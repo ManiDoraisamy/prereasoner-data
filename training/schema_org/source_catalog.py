@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 MAPPING_SCHEMA_VERSION = 2
 DEFAULT_ROWS_PER_MAPPING = 5_000
+INHERITED = chr(0x2191) * 3     # CLDR's three up-arrows: "this locale inherits the value from its parent", no name
 
 
 @dataclass(frozen=True)
@@ -20,6 +21,7 @@ class SourceMapping:
     static_properties: tuple[str, ...] = ()
     static_text: tuple[tuple[str, str], ...] = ()
     max_rows: int = DEFAULT_ROWS_PER_MAPPING
+    absent: tuple[str, ...] = ()        # what the publisher writes in a cell that has no value of its own
 
     def record(self) -> dict:
         return {
@@ -27,7 +29,7 @@ class SourceMapping:
             "classes": self.classes, "id_columns": self.id_columns,
             "columns": self.columns, "text_columns": self.text_columns,
             "static_properties": self.static_properties, "static_text": self.static_text,
-            "max_rows": self.max_rows,
+            "max_rows": self.max_rows, "absent": self.absent,
         }
 
 
@@ -48,7 +50,7 @@ SOURCE_MAPPINGS = (
                   ("locale", "currency_code", "plural_count", "alt"), (
         ("currency_code", ("termCode",)), ("name", ("name",)),
         ("locale", ("inLanguage",)),
-    )),
+    ), absent=(INHERITED,)),
     SourceMapping("cldr", "unit_conversion", ("DefinedTerm",), ("source_unit",), (
         ("source_unit", ("termCode", "name")), ("base_unit", ("isPartOf",)),
         ("description", ("description",)),
