@@ -39,6 +39,10 @@ const tall=XLSX.utils.aoa_to_sheet([['State','Benefits',null,null,'Administratio
 tall['!merges']=[{s:{r:0,c:0},e:{r:1,c:0}},{s:{r:0,c:1},e:{r:0,c:3}},{s:{r:0,c:4},e:{r:0,c:6}}];
 assert.equal(WORKBOOK_IMPORT.normalize(tall,XLSX).csv.split('\n')[0],
   'State,Benefits Total,Benefits Federal,Benefits State,Administration Total,Administration Federal,Administration State');
+const blocks=normalize([['Year and area','Rate'],[],[1964,null],['Midwest',69.1],['South',64.4],[],[1965,null],['Midwest',68.1],['South',64.9],[],[]]);
+assert.equal(blocks.csv,'Year and area,Rate\n,\n1964,\nMidwest,69.1\nSouth,64.4\n,\n1965,\nMidwest,68.1\nSouth,64.9');
+assert.equal(blocks.import.dataRows,6);
+assert.deepEqual(blocks.import.skippedBlankRows,[2,6]);
 const fixtures=[['eval-formesign-assets-xls/assets.xls',3,4],['eval-neartail-supplier-report-xlsx/payments.xlsx',30,11],
   ['eval-formesign-procurement-xlsx/procurement.xlsx',1007,2]];
 for(const [file,rows,header] of fixtures){

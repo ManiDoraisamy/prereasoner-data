@@ -149,6 +149,13 @@
          rows.slice(i).every(r=>count(r)<=1)) {end=i;break;}
     }
     const data=[]; const skipped=[]; const summaryRows=[];
+    // The lines as the CSV gives them: the data lines with the sheet's blank lines between them kept as blank lines.
+    // A blank line is how a sheet sets a block apart ("1964", a blank line, five regions, a blank line, "1965"): the
+    // engine reads its tables' lines from this text with blank lines kept (engine/tables.py table_grid) and reads
+    // such a block's label as the section of the lines under it, while every reader of the rows themselves skips a
+    // blank line (engine/tables.py parse_rows, lib/shared.js parseCSV). Dropped here, the Census housing table's
+    // years were 65 more data lines and no question could ask for a year's figures (2026-11-28).
+    const lines=[];
     const dataSourceRows=[],summarySourceRows=[];
     // Compact positional lineage: [output row index, original 1-based sheet row,
     // run length]. Gaps and separated totals start a new run; repeated data rows
@@ -166,7 +173,7 @@
         m.s.c<width+bounds.s.c&&m.e.c>=bounds.s.c))
       warnings.push('Merged data cells were kept as stored: blank cells were not filled with invented values.');
     for(let i=start+1;i<end;i++){
-      if(!count(rows[i])){skipped.push(i+bounds.s.r+1);continue;}
+      if(!count(rows[i])){skipped.push(i+bounds.s.r+1);lines.push(null);continue;}
       const row=rows[i];
       const values=row.filter(filled);
       // A row led by a total label sums rows above it, whatever else it carries ("Total, FR, 3" is
@@ -181,12 +188,14 @@
         return iso.endsWith('T00:00:00.000Z')?iso.slice(0,10):iso.slice(0,-1);
       });
       if(summary){summaryRows.push(normalizedRow);summarySourceRows.push(i+bounds.s.r+1);}
-      else{data.push(normalizedRow);dataSourceRows.push(i+bounds.s.r+1);}
+      else{data.push(normalizedRow);dataSourceRows.push(i+bounds.s.r+1);lines.push(normalizedRow);}
     }
     if(summaryRows.length)warnings.push('Explicit total/subtotal rows were separated into a summaries table to avoid counting them twice.');
     if(!data.length)return null;
-    const normalized=XLSX.utils.aoa_to_sheet([columns,...data]);
-    return {csv:XLSX.utils.sheet_to_csv(normalized,{blankrows:false}),
+    while(lines.length&&!lines[lines.length-1])lines.pop();
+    const blank=Array(columns.length).fill(null);
+    const normalized=XLSX.utils.aoa_to_sheet([columns,...lines.map(line=>line||blank)]);
+    return {csv:XLSX.utils.sheet_to_csv(normalized,{blankrows:true}),
       summaryCsv:summaryRows.length?XLSX.utils.sheet_to_csv(XLSX.utils.aoa_to_sheet([columns,...summaryRows]),{blankrows:false}):null,import:{
       version:2,method:'deterministic-layout',headerRow:start<0?null:start+bounds.s.r+1,
       dataRows:data.length,columns:keep.length,leftOutColumns:[],skippedBlankRows:skipped,warnings,
