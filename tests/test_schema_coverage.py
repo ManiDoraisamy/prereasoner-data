@@ -498,9 +498,28 @@ def test_a_publishers_mark_for_no_value_is_not_taught_as_a_value():
     print("  PASS  a publisher's mark for a value it does not hold is not a value")
 
 
+def test_a_facet_claims_only_the_classes_it_shows_a_property_of():
+    # Every facet of a postal-code table claimed PostalAddress, the facet showing longitude alone among them.
+    from engine.schema_org import load_contract, schema_uri
+    from training.schema_org.source_adapters import classes_shown
+
+    contract = load_contract()
+    both = ("PostalAddress", "GeoCoordinates")
+    uris = lambda *names: {schema_uri(name) for name in names}  # noqa: E731
+    assert classes_shown(both, uris("longitude"), contract) == ("GeoCoordinates",), "coordinates alone claimed a postal address"
+    assert classes_shown(both, uris("latitude", "longitude", "name"), contract) == ("GeoCoordinates",)
+    assert classes_shown(both, uris("addressLocality", "name"), contract) == ("PostalAddress",)
+    assert classes_shown(both, uris("postalCode", "addressCountry"), contract) == both
+    assert classes_shown(("Place", "GeoCoordinates"), uris("addressCountry"), contract) == ("GeoCoordinates",)
+    assert classes_shown(both, uris("name", "identifier"), contract) == (), "a generic property showed a class"
+    assert classes_shown(("MedicalCode",), uris("codeValue"), contract) == ("MedicalCode",)
+    print("  PASS  a facet claims a class only when it shows a property the ontology admits for it")
+
+
 TESTS = [
     test_a_source_is_drawn_across_its_key_range,
     test_a_publishers_mark_for_no_value_is_not_taught_as_a_value,
+    test_a_facet_claims_only_the_classes_it_shows_a_property_of,
     test_legacy_basis_is_the_documented_size,
     test_trained_basis_covers_the_legacy_one,
     test_entity_properties_are_trained_not_starved,
