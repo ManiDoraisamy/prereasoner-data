@@ -1,0 +1,204 @@
+[
+ {
+  "id": "messy19",
+  "question": "how many will drop off at the end of their billing cycle",
+  "kind": "answered",
+  "confidence": 0.7131882696957569,
+  "shown": 3,
+  "rows": [
+   [
+    4821
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the number of lines on \"nt\" where Cancel At Period End is \"TRUE\"",
+  "listed_right": [
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "the number of lines on \"nt\" where Cancel At Period End is \"TRUE\"",
+    "rows": [
+     [
+      4821
+     ]
+    ],
+    "p": 0.6928895487744918
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "the number of lines on \"nt\" where Cancel At Period End is \"TRUE\" and Status is filled",
+    "rows": [
+     [
+      4821
+     ]
+    ],
+    "p": 0.0017200060181827752
+   },
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "the number of lines on \"nt\" where Cancel At Period End is other than \"FALSE\"",
+    "rows": [
+     [
+      4821
+     ]
+    ],
+    "p": 0.016205222102920122
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "the number of lines on \"nt\" where Cancel At Period End is \"TRUE\"",
+    "rows": [
+     [
+      4821
+     ]
+    ],
+    "p": 0.6928895487744918
+   },
+   {
+    "at": 14,
+    "right": false,
+    "read_as": "the number of lines on \"nt\" where Cancel At Period End is other than \"TRUE\" and Canceled At (UTC) is blank",
+    "rows": [
+     [
+      1055
+     ]
+    ],
+    "p": 0.056795074230682745
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the number of lines on \"nt\" where Cancel At Period End is other than \"TRUE\"",
+    "rows": [
+     [
+      4920
+     ]
+    ],
+    "p": 0.03406058772390316
+   },
+   {
+    "at": 20,
+    "right": false,
+    "read_as": "the number of lines on \"nt\" where Cancel At Period End is \"FALSE\"",
+    "rows": [
+     [
+      4920
+     ]
+    ],
+    "p": 0.034060327863232744
+   }
+  ]
+ },
+ {
+  "id": "messy191",
+  "question": "which payer covers the most visits",
+  "kind": "answered",
+  "confidence": 0.9290973529569674,
+  "shown": 0,
+  "rows": [
+   [
+    "None",
+    794
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the Insurance with the most lines on \"appointments\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the Insurance with the most lines on \"appointments\"",
+    "rows": [
+     [
+      "None",
+      794
+     ]
+    ],
+    "p": 0.9290973529569674
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the Insurance with the most lines on \"appointments\" where No Show is \"N\"",
+    "rows": [
+     [
+      "None",
+      710
+     ]
+    ],
+    "p": 0.007679330625985969
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "the Insurance with the highest total of Fee on \"appointments\"",
+    "rows": [
+     [
+      "None",
+      85890.0
+     ]
+    ],
+    "p": 0.0017674136509636174
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the Insurance with the most lines on \"appointments\"",
+    "rows": [
+     [
+      "None",
+      794
+     ]
+    ],
+    "p": 0.9290973529569674
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the Insurance with the most lines on \"appointments\" where No Show is \"N\"",
+    "rows": [
+     [
+      "None",
+      710
+     ]
+    ],
+    "p": 0.007679330625985969
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the Insurance with the highest average of Fee on \"appointments\"",
+    "rows": [
+     [
+      "Cigna",
+      110.35416666666667
+     ]
+    ],
+    "p": 0.005765534938268402
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the Insurance with the fewest lines on \"appointments\"",
+    "rows": [
+     [
+      "Humana",
+      371
+     ]
+    ],
+    "p": 0.005513718609043755
+   }
+  ]
+ }
+]

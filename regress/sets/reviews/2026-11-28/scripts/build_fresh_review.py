@@ -52,10 +52,11 @@ VERDICTS = {
 }
 
 # Yes/no answers of the engine that match the key while their reading (the answer's read-as line, in engine_sidebar.json
-# and engine_yesno.json: the Sheets sidebar's payload at 5309cbd9) is not the question's comparison.
+# and engine_yesno.json: the Sheets sidebar's payload at 5309cbd9) is not the question's comparison. FD-0059 is not one:
+# its reading is roundabout but keeps the lines where the rate is above 1,000, the question's own threshold.
 ACCIDENTAL = {
     "FD-0016": "compares a sum across unrelated columns with the donor count; female and male donors are never compared",
-    "FD-0059": "multiplies the rate by a quarter label; no comparison with 1,000",
+    "FD-0052": "compares a total with itself over the lines where the rate is at least 0.9, on a column of whole percents: Yes whatever the rate",
     "FD-0076": "compares the Child Core Set's count with the number 2023, not with the Adult Core Set's count",
     "FD-0092": "compares the payments with the number 2024, not with one billion",
     "FD-0099": "tests whether the cases equal the number 2020",
@@ -128,7 +129,7 @@ for row in questions:
 
 # The as-served records keep no answer rows. A replayed first answer stands for the served one only where the served
 # record shows the same reading and no retry took its place; the other misses stay as the key graded them.
-RECORDS_AT = "5309cbd9"      # the commit whose as-served records this review re-scores
+RECORDS_AT = "ec71528c"      # the commit whose as-served records this review re-scores (run on the code of 5309cbd9)
 as_served = {}
 by_id = {f"fd/{row['id']}": row for row in questions}
 for way, name in (("whole", "served"), ("sidebar", "served_upload_sidebar")):

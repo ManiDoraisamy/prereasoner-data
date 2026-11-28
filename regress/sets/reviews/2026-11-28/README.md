@@ -35,11 +35,13 @@ state sources [H]", the sheet's column, where the key writes "State sources". No
 caused by the key's choice of reading.
 
 The grader also counts wrong answers right on yes/no questions. Of the 21, the engine's first answer on the sidebar's
-payload matches the key on 14, and on 7 of those 14 its reading is not the question's comparison (FD-0016, FD-0059,
+payload matches the key on 14, and on 7 of those 14 its reading is not the question's comparison (FD-0016, FD-0052,
 FD-0076, FD-0092, FD-0099, FD-0111, FD-0190: four compare a figure with the year's number instead of the asked
-threshold or the other party). The word matches by chance and the read-as line shows it. Four of the seven carried
-the mark "likely correct", two "likely wrong", and one was very likely wrong and retried. That is 6 of 176 answers
-(3.4 points) left in fresh dev's "right" that a person reading the answer's explanation would not call right.
+threshold or the other party; one compares a total with itself). The word matches by chance and the read-as line
+shows it. Five of the seven carried the mark "likely correct", one "likely wrong", and one was very likely wrong and
+retried. That is 6 of 176 answers (3.4 points) left in fresh dev's "right" that a person reading the answer's
+explanation would not call right. The same misreading makes wrong answers too: a year taken for the threshold in
+FD-0064 and FD-0084, "one million" read as 1 in FD-0128.
 
 **Messy dev.** The key agrees outright on 31 of 120, agrees while other readings exist on 71, takes the reading the
 reviewer ranked second on 16, and differs on 2. The keys are computed correctly; what is in question is which reading
@@ -48,22 +50,29 @@ they take, and they are not consistent about it:
   (Status T). The same key reads "how many people left the company" as Status T.
 - The key takes both lines and people for "how many people cancelled" and "how many flunked", and lines alone for
   "how many people opted in to our emails", "how many returning patients", "how many skipped the exam" and three more.
-- "Pipeline by rep" adds won and lost deals; "likely to close" counts deals already won; "will drop off at the end of
-  their billing cycle" counts subscriptions already canceled; "need reordering" counts discontinued items.
+- "Pipeline by rep" adds won and lost deals; "likely to close" counts deals already won; "need reordering" counts
+  discontinued items.
+- Two keys take an answer the reviewer would not accept, and the engine gives exactly that answer and is graded
+  right: "which payer covers the most visits" takes "None", the visits with no insurer (messy191); "how many will
+  drop off at the end of their billing cycle" counts every flagged subscription, 4,309 of 4,821 already canceled
+  (messy19).
 - "Churn by year" (messy14) can never be graded right: the grader takes a row's label from its first cell that is no
   number, so a row of a year and a count has no label.
 
-The proposal accepts another reading on 27 questions and another form of the same answer on one (messy17), each
-computed from the workbook's rows in `scripts/build_messy_review.py`. Seven of the engine's twelve as-served misses on the whole workbook are such answers:
+The proposal accepts another reading beside the key on 26 questions, another form of the same answer on one
+(messy17), and replaces the key on the two above, each computed from the workbook's rows in
+`scripts/build_messy_review.py`. Seven of the engine's twelve as-served misses on the whole workbook become right:
 distinct people where the key counts lines (messy40, messy194), active staff (messy87), paid orders (messy41), all four
 keyword tabs for "across everything" (messy36), the customer named by e-mail (messy17), and the ungradeable messy14.
-The roster is the owner's ruling to make: if only the people still here count, ten answers now graded right become
-wrong.
+Two answers now graded right become wrong (messy19, messy191). The roster is the owner's ruling to make: if only the
+people still here count, ten more answers now graded right become wrong.
 
 **Demo gate.** 101 of 105 expectations match the independent answer.
 - `formesign-hospital-transfers`, the prompt: the expectation is 32. The file's four United States hospitals report
   46. The 14 left out are Mayo Clinic's, which the knowledgebase does not hold as a hospital: the expectation is what
-  the engine reaches, not what the file says.
+  the engine reaches, not what the file says. The same request matched the file's "Toronto General Hospital" to
+  another hospital, "Toronto East General Hospital" (`regress/sets/demo_maps/formesign-hospital-transfers.kb.sqlite`):
+  the follow-up on Canada is right only because both are in Canada.
 - `neartail-orders`, two follow-ups: the expectations are fractions (0.6232, 0.3) for a share and a percentage; a
   person answers 62.3% and 30%.
 - All 18 currency expectations are stored numbers computed at older rates: 0.45% to 5.45% from the answer at the rates
@@ -98,17 +107,19 @@ dataset. The shared encoder's training data is mostly not held and cannot be rev
 The as-served records keep no answer rows, so a served miss is re-scored only where the replayed answer is the same
 reading, no retry took its place, and the replayed answer is itself wrong by the key.
 
-| As served (records at commit 5309cbd9) | by the key | by the proposals | changed |
+| As served (records at commit ec71528c) | by the key | by the proposals | changed |
 |---|---|---|---|
-| Fresh dev, the whole sheet, 176 | 146 | 148 | FD-0112, FD-0188 (11 of the 30 misses could not be re-scored) |
-| Fresh dev, the Sheets sidebar's payload, 176 (the record of code 8ef59459) | 146 | 146 | none (16 of the 30 misses could not be re-scored: the reading changed with the code, or a retry took the answer's place) |
-| Messy, the whole workbook, 120 | 108 | 115 | messy14, 17, 36, 40, 41, 87, 194 |
-| Messy, as a client uploads it, 120 (the record of code 8ef59459) | 104 | 113 | the same seven, and messy93, messy111 |
+| Fresh dev, the whole sheet, 176 (a record of earlier code) | 146 | 148 | FD-0112, FD-0188 (11 of the 30 misses could not be re-scored: the reading changed with the code, or a retry took the answer's place) |
+| Fresh dev, the Sheets sidebar's payload, 176 (code 5309cbd9) | 150 | 152 | FD-0173, FD-0188 (8 of the 26 misses could not be re-scored) |
+| Messy, the whole workbook, 120 | 108 | 113 | right: messy14, 17, 36, 40, 41, 87, 194; wrong: messy19, 191 |
+| Messy, as a client uploads it, 120 (code 5309cbd9) | 105 | 112 | the same, and right: messy93, messy111 |
 
 First answers replayed at 5309cbd9: fresh dev 140 to 142 of 176 on the whole sheet, 136 to 138 on the sidebar's
-payload. Two of the nine messy changes on a client's payload rest on readings the reviewer ranked low (the average
-incentive in money, messy93; the two bills given apart, messy111): without them 111. If the owner rules that the
-roster's present-tense questions count only the people still here, the messy figures are 105 and 103.
+payload. Two of the nine messy gains on a client's payload rest on readings the reviewer ranked low (the average
+incentive in money, messy93; the two bills given apart, messy111): without them 110. If the owner rules that the
+roster's present-tense questions count only the people still here, the messy figures are 103 and 102. None of these
+figures takes out fresh dev's six yes/no answers that are right by accident: without them the sidebar's payload
+stands at 146 of 176 by the proposals.
 
 ## Files
 
@@ -119,7 +130,8 @@ roster's present-tense questions count only the people still here, the messy fig
   `demo/rates.json` is the ECB table the demo's request databases held on 2026-11-18.
 - `engine_whole.json`, `engine_sidebar.json`, `engine_messy_whole.json`, `engine_messy_upload.json`: the engine's
   replayed answers (`scripts/dump_answers.py`); `engine_whole_erred.json`, the whole-sheet answers marked very likely
-  wrong with the retry's recorded answer; `engine_yesno.json`, the yes/no questions not among the others.
+  wrong with the retry's recorded answer; `engine_yesno.json`, the yes/no questions not among the others;
+  `engine_messy_*_more.json`, the two questions whose key the proposal replaces.
 - `scripts/prep_fresh.py`, `scripts/prep_messy_demo.py`: what built the reviewers' inputs (the questions without
   their keys); `scripts/enron_shape_check.py`: the shape check, which reads the archived corpus.
 - `training_data_review.json`, `enron_header_labels_shape_check.json`: the training data, the encoder, the ledger.

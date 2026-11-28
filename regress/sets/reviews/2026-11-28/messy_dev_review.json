@@ -10,11 +10,13 @@
   "agree": 31
  },
  "verdicts": {
-  "Key right": 91,
+  "Key right": 90,
   "Key right; the grader cannot read a right answer": 1,
   "Key right; accept the customer's e-mail": 1,
-  "Accept both": 15,
-  "Accept three readings": 12
+  "Key wrong: accept instead": 1,
+  "Accept three readings": 12,
+  "Accept both": 14,
+  "Key too generous: accept instead": 1
  },
  "grader": {
   "tolerance": "0.5% of the key on every scalar: 48 count-like keys of 200 or more accept a count off by one or more (213 takes 212 and 214; 7,630 takes 7,592 to 7,668).",
@@ -37,7 +39,7 @@
  "engine_as_served_rescored": {
   "whole": {
    "right_by_key": 108,
-   "right_by_proposal": 115,
+   "right_by_proposal": 113,
    "became_right": [
     "messy14",
     "messy17",
@@ -47,6 +49,10 @@
     "messy87",
     "messy194"
    ],
+   "became_wrong": [
+    "messy19",
+    "messy191"
+   ],
    "misses_not_rescored": [
     "messy26",
     "messy111",
@@ -54,8 +60,8 @@
    ]
   },
   "upload": {
-   "right_by_key": 104,
-   "right_by_proposal": 113,
+   "right_by_key": 105,
+   "right_by_proposal": 112,
    "became_right": [
     "messy14",
     "messy17",
@@ -67,10 +73,13 @@
     "messy111",
     "messy194"
    ],
+   "became_wrong": [
+    "messy19",
+    "messy191"
+   ],
    "misses_not_rescored": [
     "messy0",
     "messy7",
-    "messy11",
     "messy156"
    ]
   }

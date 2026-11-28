@@ -59,7 +59,7 @@ formesign-contracts,2,,Expectation right,,4.0,4,yes,,,,,"How many contracts were
 formesign-hospital-transfers,0,,Expectation wrong,,32,46,no,,,,"The file's four United States hospitals report 14 + 11 + 9 + 12 = 46 transfers. The expectation, 32, leaves out Mayo Clinic's 14 because the knowledgebase holds no hospital of that name: it is what the engine can reach, not what the file says.",total transfers for hospitals in United States,
 formesign-hospital-transfers,1,,Expectation right,,14.0,14,yes,,,,,total transfers for Mayo Clinic,
 formesign-hospital-transfers,2,,Expectation right,,"{""columns"": [""country""], ""rows"": [[""United States""]]}","[[""United States"", 46]]",yes,,,,,which country has the most transfers?,
-formesign-hospital-transfers,3,,Expectation right,,8.0,8,yes,,,,Each line states a hospital's number of transfers; the question asks for transfers.,how many transfers in Canada?,
+formesign-hospital-transfers,3,,Expectation right,,8.0,8,yes,,,,"Each line states a hospital's number of transfers; the question asks for transfers. The engine reaches 8 through a wrong match: the knowledgebase's row for this cell is Toronto East General Hospital, another hospital of the same country.",how many transfers in Canada?,
 formesign-hospital-transfers,4,,Expectation right,,61.0,61,yes,,,,,total transfers signed in August,
 formesign-intake,0,,Expectation right,,6,6,yes,,,,,how many Intake Consent documents,
 formesign-intake,1,,Expectation right,,3.0,3,yes,,,,,how many Treatment Agreement documents,

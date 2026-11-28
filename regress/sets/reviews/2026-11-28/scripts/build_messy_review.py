@@ -76,8 +76,11 @@ def proposals() -> dict:
     tables = workbook("subscriptions")
     s = mc.Sheet(tables[0])
     flagged = equals("Cancel At Period End", "TRUE")
-    found["how many will drop off at the end of their billing cycle"] = ("Accept both", [("scalar", [s.count(lambda r: flagged(r) and r["Status"] == "active"), s.count(lambda r: flagged(r) and r["Status"] in ("active", "past_due", "unpaid"))])],
-                                                                         "The key counts every line with the flag; most of them are already canceled. \"Will drop off\" is said of subscriptions still running.")
+    found["how many will drop off at the end of their billing cycle"] = ("Key wrong: accept instead", [("scalar", [s.count(lambda r: flagged(r) and r["Status"] == "active"), s.count(lambda r: flagged(r) and r["Status"] in ("active", "past_due", "unpaid"))])],
+                                                                         "The key counts every line with the flag, and 4,309 of its 4,821 are already canceled. \"Will drop off\" is said of subscriptions still running; the reviewer would not accept the key's count.")
+    insured = mc.Sheet(workbook("appointments")[0]).by("Insurance", test=lambda r: r["Insurance"] != "None")
+    found["which payer covers the most visits"] = ("Key too generous: accept instead", [("first", sorted(k for k, v in insured.items() if v == max(insured.values())))],
+                                                   "The key also takes \"None\", the visits with no insurer: the largest group and not a payer. The reviewer would not accept it.")
     key_first = next(c.expected[1] for c in mc.cases(["subscriptions"]) if c.question == "who is our biggest customer by spend")
     emails = sorted({r["Customer Email"] for r in s.rows if r["Customer ID"] in key_first})
     found["who is our biggest customer by spend"] = ("Key right; accept the customer's e-mail", [("first", emails)],
@@ -120,7 +123,10 @@ def right(expected, rows) -> bool:
     return bool(rows) and mc.grade(expected, {"result": {"columns": [], "rows": rows}})[0] == "right"
 
 
-def right_by_proposal(case, also, rows) -> bool:
+def right_by_proposal(case, verdict, also, rows) -> bool:
+    """Right by the key or by a form the proposal also accepts; by the proposal's forms alone where it replaces the key."""
+    if "accept instead" in verdict:
+        return bool(rows) and any(right(e, rows) for e in also)
     return bool(rows) and (right(case.expected, rows) or year_rows_right(case.expected, rows) or any(right(e, rows) for e in also))
 
 
@@ -131,17 +137,19 @@ def short(value, limit=160):
 
 found = proposals()
 comparison = {r["id"]: r for r in json.loads((HERE / "messy" / "comparison.json").read_text(encoding="utf-8"))}
-RECORDS_AT = "5309cbd9"      # the commit whose as-served records this review re-scores
+RECORDS_AT = "ec71528c"      # the commit whose as-served records this review re-scores (run on the code of 5309cbd9)
 served = {}
 for way, name in (("whole", "served"), ("upload", "served_upload_web")):
     blob = subprocess.run(["git", "show", f"{RECORDS_AT}:regress/sets/dev_decisions/{name}/messy.jsonl.gz"], capture_output=True, check=True).stdout
     served[way] = {r["id"]: r for r in map(json.loads, gzip.decompress(blob).decode("utf-8").splitlines())}
 engine = {}
 for way in ("whole", "upload"):
-    path = HERE / f"engine_messy_{way}.json"
-    engine[way] = {r["id"]: r for r in json.loads(path.read_text(encoding="utf-8"))} if path.exists() else {}
+    engine[way] = {}
+    for path in (HERE / f"engine_messy_{way}.json", HERE / f"engine_messy_{way}_more.json"):     # the misses; the keys the proposal replaces
+        if path.exists():
+            engine[way].update({r["id"]: r for r in json.loads(path.read_text(encoding="utf-8"))})
 
-lines, tallies = [], {way: {"right_by_key": 0, "right_by_proposal": 0, "became_right": [], "misses_not_rescored": []} for way in served}
+lines, tallies = [], {way: {"right_by_key": 0, "right_by_proposal": 0, "became_right": [], "became_wrong": [], "misses_not_rescored": []} for way in served}
 for at, case in enumerate(mc.cases()):
     if case.split != "dev":
         continue
@@ -151,7 +159,8 @@ for at, case in enumerate(mc.cases()):
     others = "; ".join(f"{short(a['reading'], 110)} -> {short(a['answer'], 50)}" for a in seen["alternatives"] if not a["right"])
     line = {"ID": qid, "Workbook": case.workbook, "Verdict (proposed)": verdict, "Owner's verdict": "", "Question": case.question, "Key": seen["key"],
             "Independent answer": short(seen["reviewer"], 200), "Independent reading": short(seen["reading"], 260),
-            "Key against the independent answer": seen["class"], "Also accept (proposed)": "; ".join(f"{k}: {short(g if not isinstance(g, dict) else {str(a): b for a, b in g.items()}, 200)}" for k, g in also),
+            "Key against the independent answer": seen["class"],
+            "Also accept (proposed; in place of the key where the verdict says instead)": "; ".join(f"{k}: {short(g if not isinstance(g, dict) else {str(a): b for a, b in g.items()}, 200)}" for k, g in also),
             "Reason": reason, "Other readings the reviewer named (not proposed)": short(others, 600)}
     for way in served:
         record, replayed = served[way].get(qid), engine[way].get(qid)
@@ -163,18 +172,22 @@ for at, case in enumerate(mc.cases()):
             # the served record keeps no rows: the replayed answer stands for the served one only where it is the same
             # reading, no retry took its place, and the replayed answer is itself wrong by the key (a miss the later
             # code already answers is that code's gain, not the proposal's)
-            same = (record is not None and not record["retried"] and not replayed.get("right")
-                    and str(replayed.get("read_as") or "")[:280] == str(record["read_as"])[:280])
-            if not by_key and same:
-                by_proposal = right_by_proposal(case, also, replayed.get("rows") or [])
+            same_reading = record is not None and not record["retried"] and str(replayed.get("read_as") or "")[:280] == str(record["read_as"])[:280]
+            if not by_key and same_reading and not replayed.get("right"):
+                by_proposal = right_by_proposal(case, verdict, also, replayed.get("rows") or [])
             elif not by_key:
                 tallies[way]["misses_not_rescored"].append(qid)
+            elif "accept instead" in verdict and same_reading and replayed.get("right"):
+                # a key the proposal replaces: an answer the key took is right only if the proposal's forms take it
+                by_proposal = right_by_proposal(case, verdict, also, replayed.get("rows") or [])
         elif not by_key:
             tallies[way]["misses_not_rescored"].append(qid)
         tallies[way]["right_by_key"] += by_key
         tallies[way]["right_by_proposal"] += by_proposal
         if by_proposal and not by_key:
             tallies[way]["became_right"].append(qid)
+        if by_key and not by_proposal:
+            tallies[way]["became_wrong"].append(qid)
         line[f"Engine as served, {way}: right by the key / by the proposal"] = f"{'yes' if by_key else 'no'} / {'yes' if by_proposal else 'no'}"
         line[f"Engine, {way}: answer (misses replayed)"] = answer
     lines.append(line)

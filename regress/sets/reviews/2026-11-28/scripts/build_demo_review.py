@@ -27,7 +27,7 @@ VERDICTS = {
     ("orders-tiers", 1): ("Expectation right", "The tier's discount applies to the tier's customers; min_order_amount says how a customer earns the tier."),
     ("orders-tiers", 2): ("Expectation right", "The shorthand keeps France from the turn before."),
     ("formfacade-leads", 6): ("Expectation right", "Both end days are inside \"between August 4 and August 9\"."),
-    ("formesign-hospital-transfers", 3): ("Expectation right", "Each line states a hospital's number of transfers; the question asks for transfers."),
+    ("formesign-hospital-transfers", 3): ("Expectation right", "Each line states a hospital's number of transfers; the question asks for transfers. The engine reaches 8 through a wrong match: the knowledgebase's row for this cell is Toronto East General Hospital, another hospital of the same country."),
 }
 
 lines = []

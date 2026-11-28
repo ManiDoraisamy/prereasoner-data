@@ -10,7 +10,7 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
-## The evaluation and training data reviewed: fresh dev's keys hold (175 of 176 re-derived, one footnote mark kept in a key); messy dev's keys take one reading where a second is as good on 27 of 120; one demo expectation is the engine's reach and not the file's; verdicts proposed, nothing changed (2026-11-28)
+## The evaluation and training data reviewed: fresh dev's keys hold (175 of 176 re-derived, one footnote mark kept in a key); messy dev's keys take one reading where a second is as good on 26 of 120 and two keys accept a wrong answer; one demo expectation is the engine's reach and not the file's; verdicts proposed, nothing changed (2026-11-28)
 
 - **The record**: `regress/sets/reviews/2026-11-28/` (its README; one CSV a set with a proposed verdict a question and
   an empty column for the owner's). Reviewers were given the data and the questions, never a key; the standard public
@@ -19,19 +19,24 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 - **Fresh dev** (176): the independent answer agrees with the key on 175; FD-0040's key holds the cell's footnote
   mark ("California5"). Three questions have a second reading as good as the key's. Two of the engine's misses are
   right answers the grader rejects ("Sep-23" for September 2023; the sheet's own column label where the key shortens
-  it). As served on the whole sheet 146 of 176 by the key, 148 by the proposals. Against that: of the 21 yes/no
+  it). As served on the whole sheet 146 of 176 by the key, 148 by the proposals; on the Sheets sidebar's payload 150
+  and 152. Against that: of the 21 yes/no
   questions the engine's first answer on the sidebar's payload matches the key on 14, and on 7 of those its reading
   is not the question's comparison (four compare a figure with the year's number); the word matches by chance, and 6
   of them stay in the count of right answers (3.4 points of 176).
 - **Messy dev** (120): the keys are computed correctly and are inconsistent about which reading they take: 11 roster
   questions in the present tense count the people who left; six questions count lines where "how many people" as
-  well means people, which the key accepts elsewhere; five count what is already closed, canceled or discontinued;
+  well means people, which the key accepts elsewhere; four count what is already closed or discontinued; two keys take
+  an answer the reviewer would not, which the engine gives and is graded right on ("None" as the payer covering the
+  most visits; subscriptions already canceled as ones that will drop off);
   "churn by year" can never be graded right (the grader reads a year label as a number). As served 108 of 120 on the
-  whole workbook by the key, 115 by the proposals; 104 and 113 as a client uploads it. If the owner rules that the
-  roster's questions count only the people still here: 105 and 103.
+  whole workbook by the key, 113 by the proposals (seven misses become right, two right answers wrong); 105 and 112
+  as a client uploads it. If the owner rules that the roster's questions count only the people still here: 103 and
+  102.
 - **Demo gate** (105 turns): 101 expectations match. `formesign-hospital-transfers` expects 32 where the file's four
   United States hospitals report 46 (Mayo Clinic's 14 are left out because the knowledgebase does not hold it as a
-  hospital). Two expectations are fractions where the question asks a percentage. All 18 currency expectations are
+  hospital; the same request matched "Toronto General Hospital" to another Toronto hospital, right on the country by
+  luck). Two expectations are fractions where the question asks a percentage. All 18 currency expectations are
   stored at older rates (0.45% to 5.45% from the answer at the rates of 2026-11-18) under a 15% tolerance that an
   answer with no conversion at all falls inside for the euro questions; the typed currency record still catches
   that in `tests.test_datasets` and the browser grader, and the dev replay's demo grade does not look at it.

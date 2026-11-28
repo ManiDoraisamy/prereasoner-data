@@ -86,7 +86,7 @@
   "engine_first_answers_right_by_the_key_on_the_sidebar_payload": 14,
   "of_them_the_right_word_by_accident": {
    "FD-0016": "compares a sum across unrelated columns with the donor count; female and male donors are never compared",
-   "FD-0059": "multiplies the rate by a quarter label; no comparison with 1,000",
+   "FD-0052": "compares a total with itself over the lines where the rate is at least 0.9, on a column of whole percents: Yes whatever the rate",
    "FD-0076": "compares the Child Core Set's count with the number 2023, not with the Adult Core Set's count",
    "FD-0092": "compares the payments with the number 2024, not with one billion",
    "FD-0099": "tests whether the cases equal the number 2020",
@@ -96,7 +96,7 @@
   "note": "A yes/no key is matched half the time by any answer. The grader cannot tell these from right answers; the read-as line can."
  },
  "engine_as_served_rescored": {
-  "records_at_commit": "5309cbd9",
+  "records_at_commit": "ec71528c",
   "whole": {
    "questions": 176,
    "right_by_key": 146,
@@ -109,10 +109,13 @@
   },
   "sidebar": {
    "questions": 176,
-   "right_by_key": 146,
-   "became_right": [],
-   "misses_not_rescored": 16,
-   "right_by_proposal": 146
+   "right_by_key": 150,
+   "became_right": [
+    "FD-0173",
+    "FD-0188"
+   ],
+   "misses_not_rescored": 8,
+   "right_by_proposal": 152
   }
  }
 }

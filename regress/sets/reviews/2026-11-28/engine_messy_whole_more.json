@@ -1,0 +1,221 @@
+[
+ {
+  "id": "messy19",
+  "question": "how many will drop off at the end of their billing cycle",
+  "kind": "answered",
+  "confidence": 0.888118335731403,
+  "shown": 2,
+  "rows": [
+   [
+    4821
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the number of lines on \"NT\" where Cancel At Period End is \"TRUE\"",
+  "listed_right": [
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the number of lines on \"NT\" where Cancel At Period End is \"TRUE\"",
+    "rows": [
+     [
+      4821
+     ]
+    ],
+    "p": 0.8706634205411938
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "the number of lines on \"NT\" where Cancel At Period End is \"TRUE\" and Status is filled",
+    "rows": [
+     [
+      4821
+     ]
+    ],
+    "p": 0.008780186459004614
+   },
+   {
+    "at": 12,
+    "right": true,
+    "read_as": "the number of lines on \"NT\" where Cancel At Period End is \"TRUE\" and Current Period End (UTC) is filled",
+    "rows": [
+     [
+      4821
+     ]
+    ],
+    "p": 0.003233236808820068
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the number of lines on \"NT\" where Cancel At Period End is \"TRUE\"",
+    "rows": [
+     [
+      4821
+     ]
+    ],
+    "p": 0.8706634205411938
+   },
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "the number of lines on \"NT\" where Cancel At Period End is filled and Canceled At (UTC) is blank",
+    "rows": [
+     [
+      2111
+     ]
+    ],
+    "p": 0.017944235386346766
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the number of lines on \"NT\" where Cancel At Period End is \"TRUE\" and Canceled At (UTC) is filled",
+    "rows": [
+     [
+      3765
+     ]
+    ],
+    "p": 0.010899995418802419
+   },
+   {
+    "at": 49,
+    "right": false,
+    "read_as": "the number of lines for each Cancel At Period End on \"NT\" where Cancel At Period End is filled",
+    "rows": [
+     [
+      "FALSE",
+      4920
+     ],
+     [
+      "TRUE",
+      4821
+     ]
+    ],
+    "p": 0.010038003696111145
+   }
+  ]
+ },
+ {
+  "id": "messy191",
+  "question": "which payer covers the most visits",
+  "kind": "answered",
+  "confidence": 0.8963724604343873,
+  "shown": 0,
+  "rows": [
+   [
+    "None",
+    794
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the Insurance with the most lines on \"Appointments\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the Insurance with the most lines on \"Appointments\"",
+    "rows": [
+     [
+      "None",
+      794
+     ]
+    ],
+    "p": 0.8963724604343873
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the Insurance with the highest total of Fee on \"Appointments\"",
+    "rows": [
+     [
+      "None",
+      85890.0
+     ]
+    ],
+    "p": 0.00849344406738891
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "the Insurance with the highest total of the size of Fee on \"Appointments\"",
+    "rows": [
+     [
+      "None",
+      85890.0
+     ]
+    ],
+    "p": 0.0036351012750363825
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the Insurance with the most lines on \"Appointments\"",
+    "rows": [
+     [
+      "None",
+      794
+     ]
+    ],
+    "p": 0.8963724604343873
+   },
+   {
+    "at": 48,
+    "right": true,
+    "read_as": "the number of lines for each Insurance on \"Appointments\"",
+    "rows": [
+     [
+      "Aetna",
+      555
+     ],
+     [
+      "Humana",
+      371
+     ],
+     [
+      "Cigna",
+      480
+     ],
+     [
+      "None",
+      794
+     ]
+    ],
+    "p": 0.022766211262788508
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the Insurance with the highest total of Fee on \"Appointments\"",
+    "rows": [
+     [
+      "None",
+      85890.0
+     ]
+    ],
+    "p": 0.00849344406738891
+   },
+   {
+    "at": 10,
+    "right": false,
+    "read_as": "the Insurance with the highest average of Fee on \"Appointments\"",
+    "rows": [
+     [
+      "Cigna",
+      110.35416666666667
+     ]
+    ],
+    "p": 0.005808443211224874
+   }
+  ]
+ }
+]
