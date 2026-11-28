@@ -47,6 +47,36 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   read.
 
 
+## Release 5309cbd9 (layout read on what clients send) live; Chrome gate 77 of 78 existing and 102 of 102 fresh; as served on clients' payloads fresh dev 146 -> 150 of 176 (85.2%) and messy 104 -> 105 of 120 (87.5%) (2026-11-28)
+
+- **What is live.** Engine `prereasoner-api-00379-leb` (`engine@sha256:3aa54ffa...`, Cloud Build 5367d32a: build,
+  offline regression gate, runtime server smoke, live product suite), tag `layout`, health ok, the release smoke job
+  ok (execution wfpdd), 100% of traffic from 2026-11-28 20:28 UTC, both engine jobs on the image. Hosting from
+  5309cbd9, live 20:29 UTC (the importer's two new rules; every script is served no-cache). Chat
+  `prereasoner-chat-00251-rer` stays: no file of the chat service changed. Rollback: engine
+  `prereasoner-api-00376-jej` by name, Hosting's previous release.
+- **What changed**: the entry below (four engine rules of the sheet compiler and the answer, two importer rules).
+- **As served on what clients send, on this code** (`--served --upload sidebar` for fresh dev, `--served --upload`
+  for messy, from a checkout frozen at 5309cbd9; records `regress/sets/dev_decisions/served_upload_sidebar/` and
+  `served_upload_web/`, which these replace; recorded answers `regress/sets/calls/2026-11-28-served-*-c-*`).
+
+  | Right as served | the engine's own answer | after the retry | at release a71d6cc8, after the retry |
+  |---|---|---|---|
+  | fresh dev, the Sheets sidebar's payload, 176 | 139 | 150 (85.2%) | 146 (83.0%) |
+  | messy, a client's payload, 120 | 102 | 105 (87.5%) | 104 (86.7%) |
+
+  Fresh dev by kind, after the retry: lookup 42 of 43; group-by 10 of 10; filtered count 17 of 18; filtered sum 7 of
+  8; date or period 18 of 21; comparison 21 of 26; yes/no 15 of 19; top-N 20 of 28; average 0 of 3. Of the 26 wrong
+  at the end, 12 were served as likely or very likely correct, 11 as likely wrong, 3 otherwise; 13 answers were
+  retried and 12 were right afterwards.
+- **Chrome gate** on the deployed site (Claude in Chrome on the owner's account, the in-page controller; harness,
+  captures and notes in `prereasoner-scratch/gate-5309cbd9/`). Existing conversations (the 24 of a71d6cc8's fresh
+  pass): 77 of 78. Fresh pass on the 24 datasets, the six uploads among them: 102 of 102. Marks on the fresh pass: 41 very likely correct, 18 likely correct, 1 a question back, 42 none. The question box was open at every timed turn's end (73 of 73 and 65 of 65). The existing pass's miss is the known one (customer-orders "in GBP for the whole of Europe?" after an average). Asking to the turn's end, fresh pass: median 4.75 s (a71d6cc8 4.5 s), p90 7.0 s, longest 13.4 s; own-data answers 4.2 -> 4.7 s (47), conversions 4.3 -> 4.55 s (16), other world or composed answers 6.9 -> 6.0 s (14). The existing pass, begun three minutes after the traffic shift, was slow (median 7.0 s where a71d6cc8's was 5.0 s, four answers at 60 s): the engine's own requests on the new revision were normal (median 3.8 s over 94), and the slow ones spent their time preparing a workbook for the first time on a new instance (`decompose_probe_ms`, `prepare_table_ms`, `prepare_workbook_ms`); compiling the largest demo workbooks took 5.0 s at the top where the previous revision took 4.2 s, a difference not separated from the cold start. Four datasets of the fresh pass stopped at the driver before a question was asked ("prompt not prefilled") and passed run again alone: the gate tab is a background tab, and the site served those datasets normally. The engine tag `nogate` was removed after the gate.
+- **Ninety percent is not reached**: 85.2% on government workbooks and 87.5% on messy as the product serves them,
+  both on development sets these rules were written against. The two frozen real-sheet sets are spent; a figure on
+  unseen workbooks needs a new set, which the owner verifies.
+
+
 ## Layout read on what clients send (blank lines, three header shapes, a subtotal's lines, a printed row total): fresh dev's first answers 136 -> 140 of 176 given the whole sheet with none lost, 134 -> 136 as the Sheets sidebar sends it (6 gained, 4 lost); every other dev set and the demo set unchanged (2026-11-28)
 
 - **The change** (`DECISIONS.md`, 2026-11-28): four importer fixes (two of them live since release a71d6cc8: a year
