@@ -1,0 +1,770 @@
+[
+ {
+  "dataset": "complex-category-gaps",
+  "n": 0,
+  "question": "Find the top 2 product categories by revenue and the top 2 customers by total spend, then list each top-customer and top-category pair where that customer has never bought from that category. Order customers by spend descending and categories by revenue descending.",
+  "answer": [
+   {
+    "customer": "Ava",
+    "category": "Travel"
+   }
+  ],
+  "resolved": null,
+  "how": "purchases.csv joined to products.csv on product_id (for category) and to customers.csv on customer_id; revenue per category = sum(line_total): Office 300, Travel 240, Home 145; spend per customer: Cleo 340, Ava 200, Ben 120, Dev 25; the top-2 customers (Cleo, Ava) crossed with the top-2 categories (Office, Travel), keeping the pairs with no purchase row (Cleo has bought from both).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "complex-category-gaps",
+  "n": 1,
+  "question": "Find the top 3 categories by revenue and the top 3 customers by total spend, then list each customer-category pair where that customer has never bought from that category. Order customers by spend descending and categories by revenue descending.",
+  "answer": [
+   {
+    "customer": "Cleo",
+    "category": "Home"
+   },
+   {
+    "customer": "Ava",
+    "category": "Travel"
+   },
+   {
+    "customer": "Ava",
+    "category": "Home"
+   },
+   {
+    "customer": "Ben",
+    "category": "Office"
+   },
+   {
+    "customer": "Ben",
+    "category": "Travel"
+   }
+  ],
+  "resolved": "Self-contained as asked: find the top 3 categories by revenue and the top 3 customers by total spend, then list each customer-category pair where that customer has never bought from that category, customers by spend descending and categories by revenue descending.",
+  "how": "Same three-table join; the top-3 customers (Cleo 340, Ava 200, Ben 120) crossed with the top-3 categories (Office 300, Travel 240, Home 145), minus the customer-category pairs that have a purchase row, customers in spend order and categories in revenue order.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "complex-category-gaps",
+  "n": 2,
+  "question": "only use the top 2 customers",
+  "answer": [
+   {
+    "customer": "Cleo",
+    "category": "Home"
+   },
+   {
+    "customer": "Ava",
+    "category": "Travel"
+   },
+   {
+    "customer": "Ava",
+    "category": "Home"
+   }
+  ],
+  "resolved": "Find the top 3 categories by revenue and the top 2 customers by total spend, then list each customer-category pair where that customer has never bought from that category, customers by spend descending and categories by revenue descending.",
+  "how": "The previous turn's question with its three categories kept (Office, Travel, Home) and the customers cut to the top 2 by spend (Cleo, Ava); same join, pairs with no purchase row.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "complex-promotions-xlsx",
+  "n": 0,
+  "question": "Find the top 3 products by units sold and the top 2 customers by total spend, then list each top-customer and top-product pair where that customer has never bought that product. Order customers by spend descending and products by units sold descending.",
+  "answer": [
+   {
+    "customer": "Cara",
+    "product": "Beta"
+   },
+   {
+    "customer": "Cara",
+    "product": "Alpha"
+   },
+   {
+    "customer": "Bob",
+    "product": "Gamma"
+   }
+  ],
+  "resolved": null,
+  "how": "order_items.xlsx joined to orders.xlsx on order_id (for customer_id), to customers.xlsx on customer_id and to products.xlsx on product_id; units = sum(quantity) per product: Beta 9, Alpha 8, Gamma 6, Delta 1; spend = sum(line_total) per customer: Cara 190, Bob 130, Alice 120, Dan 40; the top-2 customers (Cara, Bob) crossed with the top-3 products (Beta, Alpha, Gamma), minus the pairs that have an order line.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "complex-promotions-xlsx",
+  "n": 1,
+  "question": "Find the top 2 products by revenue and the top 3 customers by total spend, then list each customer-product pair where that customer has never bought that product. Order customers by spend descending and products by revenue descending.",
+  "answer": [
+   {
+    "customer": "Cara",
+    "product": "Beta"
+   },
+   {
+    "customer": "Bob",
+    "product": "Gamma"
+   }
+  ],
+  "resolved": "Self-contained as asked: find the top 2 products by revenue and the top 3 customers by total spend, then list each customer-product pair where that customer has never bought that product, customers by spend descending and products by revenue descending.",
+  "how": "Same four-table join; revenue = sum(line_total) per product: Beta 180 and Gamma 180 (tied, and both in the top 2 whichever is put first), Alpha 80, Delta 40; top-3 customers Cara 190, Bob 130, Alice 120; Cara has no Beta line, Bob has no Gamma line, Alice has bought both.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "complex-promotions-xlsx",
+  "n": 2,
+  "question": "use the top 3 products instead",
+  "answer": [
+   {
+    "customer": "Cara",
+    "product": "Beta"
+   },
+   {
+    "customer": "Cara",
+    "product": "Alpha"
+   },
+   {
+    "customer": "Bob",
+    "product": "Gamma"
+   }
+  ],
+  "resolved": "Find the top 3 products by revenue and the top 3 customers by total spend, then list each customer-product pair where that customer has never bought that product, customers by spend descending and products by revenue descending.",
+  "how": "The previous turn's question with three products: by revenue Beta 180, Gamma 180, Alpha 80, against Cara, Bob, Alice; Alice has bought all three; the list is the same whichever way the Beta/Gamma tie is ordered, and also if 'top 3 products' is ranked by units sold (Beta, Alpha, Gamma).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 0,
+  "question": "total amount in France in US dollars",
+  "answer": 1065.933,
+  "resolved": null,
+  "how": "orders.csv rows whose city is in France (Paris: 5 orders, all EUR, 970), each amount x EUR->USD 1.0989, summed; cities placed from general knowledge: London = United Kingdom, Brussels = Belgium, Paris = France (Europe); Burbank, Toledo (Ohio; its rows are in USD) and Cleveland = United States; Kolkata = India.",
+  "native": {
+   "EUR": 970
+  },
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 1,
+  "question": "in GBP for the whole of Europe?",
+  "answer": 1886.3006,
+  "resolved": "total amount in Europe in GBP",
+  "how": "orders.csv rows whose city is in Europe (London: 5 GBP orders = 810; Brussels 3 and Paris 5 EUR orders = 1292), each amount converted to GBP from its own currency (EUR x 0.83305 = 1076.3006), summed; cities placed from general knowledge: London = United Kingdom, Brussels = Belgium, Paris = France (Europe); Burbank, Toledo (Ohio; its rows are in USD) and Cleveland = United States; Kolkata = India.",
+  "native": {
+   "GBP": 810,
+   "EUR": 1292
+  },
+  "ambiguity": "If Toledo were read as Toledo, Spain, its 3 USD orders (3008 USD) would join Europe: 4166.593984293384 GBP.",
+  "confidence": "high"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 2,
+  "question": "total amount in Europe in GBP",
+  "answer": 1886.3006,
+  "resolved": null,
+  "how": "orders.csv rows whose city is in Europe (London: 5 GBP orders = 810; Brussels 3 and Paris 5 EUR orders = 1292), each amount converted to GBP from its own currency (EUR x 0.83305 = 1076.3006), summed; cities placed from general knowledge: London = United Kingdom, Brussels = Belgium, Paris = France (Europe); Burbank, Toledo (Ohio; its rows are in USD) and Cleveland = United States; Kolkata = India.",
+  "native": {
+   "GBP": 810,
+   "EUR": 1292
+  },
+  "ambiguity": "If Toledo were read as Toledo, Spain, its 3 USD orders (3008 USD) would join Europe: 4166.593984293384 GBP.",
+  "confidence": "high"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 3,
+  "question": "total amount in Europe in British pounds",
+  "answer": 1886.3006,
+  "resolved": null,
+  "how": "orders.csv rows whose city is in Europe (London: 5 GBP orders = 810; Brussels 3 and Paris 5 EUR orders = 1292), each amount converted to GBP from its own currency (EUR x 0.83305 = 1076.3006), summed; cities placed from general knowledge: London = United Kingdom, Brussels = Belgium, Paris = France (Europe); Burbank, Toledo (Ohio; its rows are in USD) and Cleveland = United States; Kolkata = India.",
+  "native": {
+   "GBP": 810,
+   "EUR": 1292
+  },
+  "ambiguity": "If Toledo were read as Toledo, Spain, its 3 USD orders (3008 USD) would join Europe: 4166.593984293384 GBP.",
+  "confidence": "high"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 4,
+  "question": "total amount of GBP orders in Europe",
+  "answer": 810,
+  "resolved": null,
+  "how": "orders.csv rows with currency = GBP whose city is in Europe (the 5 London orders, IDs 101-105), amounts summed in their own currency with no conversion.",
+  "native": {
+   "GBP": 810
+  },
+  "ambiguity": "Read as the whole Europe total expressed in GBP (all 13 Europe orders, EUR ones converted): 1886.3006.",
+  "confidence": "medium"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 5,
+  "question": "how many orders in GBP",
+  "answer": 5,
+  "resolved": null,
+  "how": "orders.csv rows with currency = GBP (order IDs 101-105, all in London), counted.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 6,
+  "question": "total amount in Belgium in USD",
+  "answer": 353.8458,
+  "resolved": null,
+  "how": "orders.csv rows whose city is in Belgium (Brussels: 3 orders, all EUR, 38 + 64 + 220 = 322), each amount x EUR->USD 1.0989, summed.",
+  "native": {
+   "EUR": 322
+  },
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 7,
+  "question": "total amount in Belgium in US dollars",
+  "answer": 353.8458,
+  "resolved": null,
+  "how": "orders.csv rows whose city is in Belgium (Brussels: 3 orders, all EUR, 38 + 64 + 220 = 322), each amount x EUR->USD 1.0989, summed.",
+  "native": {
+   "EUR": 322
+  },
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 8,
+  "question": "how about Belgium?",
+  "answer": 353.8458,
+  "resolved": "total amount in Belgium in US dollars",
+  "how": "'How about Belgium?' keeps the measure and unit of the turns before it (total amount, in US dollars) for Belgium, so it repeats the previous turn: Brussels' 3 EUR orders (322) x 1.0989.",
+  "native": {
+   "EUR": 322
+  },
+  "ambiguity": "Only if the shorthand were hung on an earlier turn: orders in Belgium counted = 3, or Belgium's total in GBP = 268.2421.",
+  "confidence": "high"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 9,
+  "question": "which city has the highest total amount in US dollars?",
+  "answer": [
+   {
+    "city": "Cleveland",
+    "total_usd": 3495
+   }
+  ],
+  "resolved": null,
+  "how": "orders.csv grouped by city, each amount converted to USD from its own currency, then summed: Cleveland 3495, Toledo 3008, London 1068.4941 (810 GBP), Paris 1065.933 (970 EUR), Burbank 505, Brussels 353.8458 (322 EUR), Kolkata 1.3373 (125 INR).",
+  "native": {
+   "London": {
+    "GBP": 810
+   },
+   "Brussels": {
+    "EUR": 322
+   },
+   "Paris": {
+    "EUR": 970
+   },
+   "Burbank": {
+    "USD": 505
+   },
+   "Toledo": {
+    "USD": 3008
+   },
+   "Cleveland": {
+    "USD": 3495
+   },
+   "Kolkata": {
+    "INR": 125
+   }
+  },
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 10,
+  "question": "average amount in US dollars",
+  "answer": 412.93957129314146,
+  "resolved": null,
+  "how": "All 23 rows of orders.csv, each amount converted to USD from its own currency (total 9497.610139742254), divided by 23 (5 GBP, 8 EUR, 8 USD and 2 INR orders).",
+  "native": {
+   "GBP": 810,
+   "EUR": 1292,
+   "USD": 7008,
+   "INR": 125
+  },
+  "ambiguity": "Read as the average of only the orders placed in USD (8 orders, 7008 USD): 876.",
+  "confidence": "medium"
+ },
+ {
+  "dataset": "customer-orders",
+  "n": 11,
+  "question": "which country has the highest average amount in US dollars?",
+  "answer": [
+   {
+    "country": "United States",
+    "average_usd": 876
+   }
+  ],
+  "resolved": null,
+  "how": "orders.csv cities mapped to countries (cities placed from general knowledge: London = United Kingdom, Brussels = Belgium, Paris = France (Europe); Burbank, Toledo (Ohio; its rows are in USD) and Cleveland = United States; Kolkata = India), each amount converted to USD, averaged per country: United States 876 (8 orders, 7008 USD), United Kingdom 213.6988 (5), France 213.1866 (5), Belgium 117.9486 (3), India 0.6686 (2).",
+  "native": {
+   "United Kingdom": {
+    "orders": 5,
+    "GBP": 810
+   },
+   "Belgium": {
+    "orders": 3,
+    "EUR": 322
+   },
+   "France": {
+    "orders": 5,
+    "EUR": 970
+   },
+   "United States": {
+    "orders": 8,
+    "USD": 7008
+   },
+   "India": {
+    "orders": 2,
+    "INR": 125
+   }
+  },
+  "ambiguity": "If Toledo were read as Toledo, Spain (3 orders): Spain would lead at 1002.6666666666666 and the United States would be 800.",
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-formesign-assets-xls",
+  "n": 0,
+  "question": "What is the total purchase cost of the assets?",
+  "answer": 1509.36,
+  "resolved": null,
+  "how": "assets.xls, Sheet1 (a title line, the header on row 4, three asset lines on rows 6-8, then a 'Last reviewed' note; Sheet2 and Sheet3 are empty): Purchase Cost summed over the three listed assets, 491.38 + 847.98 + 170.00; the Samsung laptop is marked Scrapped but is still listed (without it: 1017.98).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-formesign-assets-xls",
+  "n": 1,
+  "question": "What is the total purchase cost of the assets?",
+  "answer": 1509.36,
+  "resolved": null,
+  "how": "assets.xls, Sheet1 (a title line, the header on row 4, three asset lines on rows 6-8, then a 'Last reviewed' note; Sheet2 and Sheet3 are empty): Purchase Cost summed over the three listed assets, 491.38 + 847.98 + 170.00; the Samsung laptop is marked Scrapped but is still listed (without it: 1017.98).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-formesign-assets-xls",
+  "n": 2,
+  "question": "How many assets are listed?",
+  "answer": 3,
+  "resolved": null,
+  "how": "assets.xls, Sheet1: the lines under the row-4 header that carry a Ref No. and a description (1 Samsung laptop, 2 Lenovo Desktop, 3 Epson Printer); the title, the empty ruled lines and the 'Last reviewed' note are not assets.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-formesign-assets-xls",
+  "n": 3,
+  "question": "What is the highest purchase cost?",
+  "answer": 847.98,
+  "resolved": null,
+  "how": "assets.xls, Sheet1: the largest Purchase Cost among the three asset lines (Lenovo Desktop; the others are 491.38 and 170.00).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-formesign-termination-xlsx",
+  "n": 0,
+  "question": "What is the average notice_days?",
+  "answer": 56.30434782608695,
+  "resolved": null,
+  "how": "contracts.xlsx, sheet 'contracts' (header on row 1, 183 contract rows): mean of notice_days over the 23 rows that hold a value (sum 1295); the other 160 cells are empty and are left out, as an average does.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-formesign-termination-xlsx",
+  "n": 1,
+  "question": "maximum notice_days",
+  "answer": 180,
+  "resolved": null,
+  "how": "contracts.xlsx: the largest notice_days among the 23 rows that hold a value (two contracts at 180).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-formesign-termination-xlsx",
+  "n": 2,
+  "question": "minimum notice_days",
+  "answer": 5,
+  "resolved": null,
+  "how": "contracts.xlsx: the smallest notice_days among the 23 rows that hold a value (one contract at 5).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-formesign-termination-xlsx",
+  "n": 3,
+  "question": "number of contracts",
+  "answer": 183,
+  "resolved": null,
+  "how": "contracts.xlsx: the data rows counted, one contract each (183 rows, 183 distinct contract_name values; 23 of them have a notice_days value).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-neartail-ecommerce",
+  "n": 0,
+  "question": "How many orders were returned?",
+  "answer": 502,
+  "resolved": null,
+  "how": "orders.csv (10,000 rows, one per order_id): rows with delivery_status = Returned.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-neartail-ecommerce",
+  "n": 1,
+  "question": "total quantity for VIP customers",
+  "answer": 10925,
+  "resolved": null,
+  "how": "orders.csv: quantity summed over the 5,149 rows with customer_segment = VIP.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-neartail-ecommerce",
+  "n": 2,
+  "question": "average price for VIP customers",
+  "answer": 250.77935327248008,
+  "resolved": null,
+  "how": "orders.csv: mean of price over the 5,149 rows with customer_segment = VIP (sum 1291262.89), one price per order, not weighted by quantity.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-neartail-ecommerce",
+  "n": 3,
+  "question": "number of orders with PayPal",
+  "answer": 1977,
+  "resolved": null,
+  "how": "orders.csv: rows with payment_method = PayPal.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "eval-neartail-ecommerce",
+  "n": 4,
+  "question": "number of orders with Email",
+  "answer": 2474,
+  "resolved": null,
+  "how": "orders.csv: rows with channel = Email (the only column where Email occurs).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formesign-contracts",
+  "n": 0,
+  "question": "total value for contracts in Asia in US dollars",
+  "answer": 24175.21781744745,
+  "resolved": null,
+  "how": "contracts.csv rows whose country is in Asia (Japan, India, South Korea, China), each value converted to USD from its own currency (JPY 900000 = 5649.8715, INR 400000 = 4279.2056, KRW 3000000 = 2245.1579, CNY 80000 = 12000.9829), summed.",
+  "native": {
+   "JPY": 900000,
+   "INR": 400000,
+   "KRW": 3000000,
+   "CNY": 80000
+  },
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formesign-contracts",
+  "n": 1,
+  "question": "total value for contracts in Europe in US dollars",
+  "answer": 18463.31401476502,
+  "resolved": null,
+  "how": "contracts.csv rows whose country is in Europe (Germany, United Kingdom): 12000 EUR x 1.0989 = 13186.8 plus 4000 GBP x 1.319128503691255 = 5276.5140.",
+  "native": {
+   "EUR": 12000,
+   "GBP": 4000
+  },
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formesign-contracts",
+  "n": 2,
+  "question": "How many contracts were signed before July 10, 2026?",
+  "answer": 4,
+  "resolved": null,
+  "how": "contracts.csv rows with signed earlier than 2026-07-10 (July 2, 5, 6 and 8); the contract signed on July 10 itself is not before it.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formesign-intake",
+  "n": 0,
+  "question": "how many Intake Consent documents",
+  "answer": 6,
+  "resolved": null,
+  "how": "intake.csv (12 rows): rows with document = Intake Consent.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formesign-intake",
+  "n": 1,
+  "question": "how many Treatment Agreement documents",
+  "answer": 3,
+  "resolved": null,
+  "how": "intake.csv: rows with document = Treatment Agreement.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formesign-intake",
+  "n": 2,
+  "question": "How many documents are still pending?",
+  "answer": 5,
+  "resolved": null,
+  "how": "intake.csv: rows with status = Pending (the other 7 are Signed).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formfacade-leads",
+  "n": 0,
+  "question": "total budget in Europe",
+  "answer": 62000,
+  "resolved": null,
+  "how": "responses.csv rows whose country is in Europe (Germany twice, France, Italy, United Kingdom, Austria): budget summed, 15000 + 8000 + 18000 + 6000 + 4000 + 11000; the sheet names no currency, so nothing is converted.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formfacade-leads",
+  "n": 1,
+  "question": "total budget in Germany",
+  "answer": 33000,
+  "resolved": null,
+  "how": "responses.csv rows with country = Germany: budget summed, 15000 + 18000.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formfacade-leads",
+  "n": 2,
+  "question": "This is in euros. Whats in USD",
+  "answer": 36263.7,
+  "resolved": "The total budget in Germany (33000) is in euros; what is it in US dollars?",
+  "how": "The figure just given (Germany's budget total, 33000) taken as euros on the user's word, x EUR->USD 1.0989.",
+  "native": {
+   "EUR": 33000
+  },
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formfacade-leads",
+  "n": 3,
+  "question": "total budget in Africa",
+  "answer": 0,
+  "resolved": null,
+  "how": "responses.csv has no row whose country is in Africa (its countries: Germany, France, United States, Japan, Brazil, Italy, India, United Kingdom, Austria), so there is nothing to sum and the total is 0.",
+  "native": null,
+  "ambiguity": "No row matches, so the same finding may be stated as 'no leads from Africa' (an empty result) rather than the number 0.",
+  "confidence": "high"
+ },
+ {
+  "dataset": "formfacade-leads",
+  "n": 4,
+  "question": "How about all of Europe?",
+  "answer": 62000,
+  "resolved": "total budget in all of Europe",
+  "how": "'How about' puts Europe in the place of Africa in the previous turn (total budget in Africa): the six European rows' budget summed, in the sheet's own figures, which the user has said are euros.",
+  "native": {
+   "EUR": 62000
+  },
+  "ambiguity": "If the US-dollar conversion asked for two turns earlier is carried along: 62000 EUR x 1.0989 = 68131.8 USD.",
+  "confidence": "medium"
+ },
+ {
+  "dataset": "formfacade-leads",
+  "n": 5,
+  "question": "How many leads were submitted after August 10, 2026?",
+  "answer": 5,
+  "resolved": null,
+  "how": "responses.csv rows with submitted later than 2026-08-10 (August 11, 12, 14, 15 and 18); no lead is dated August 10.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "formfacade-leads",
+  "n": 6,
+  "question": "How many leads were submitted between August 4 and August 9, 2026?",
+  "answer": 4,
+  "resolved": null,
+  "how": "responses.csv rows with submitted from 2026-08-04 to 2026-08-09, both days included (August 4, 5, 7 and 9).",
+  "native": null,
+  "ambiguity": "Both end days carry a lead; counting only the days strictly between them (August 5 and 7): 2.",
+  "confidence": "high"
+ },
+ {
+  "dataset": "formfacade-leads",
+  "n": 7,
+  "question": "What is the total budget from August 11 to August 15, 2026?",
+  "answer": 37000,
+  "resolved": null,
+  "how": "responses.csv rows with submitted from 2026-08-11 to 2026-08-15, both days included: budget summed, 18000 + 6000 + 9000 + 4000.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "neartail-catering",
+  "n": 0,
+  "question": "total amount for restaurants in United States",
+  "answer": 9600,
+  "resolved": null,
+  "how": "catering.csv has no country column, so each restaurant is placed from general knowledge: The French Laundry (Yountville, California) and Eleven Madison Park (New York) are in the United States; amount summed, 5200 + 4400.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "neartail-catering",
+  "n": 1,
+  "question": "total amount for Noma",
+  "answer": 4800,
+  "resolved": null,
+  "how": "catering.csv: the one row with restaurant = Noma.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "neartail-catering",
+  "n": 2,
+  "question": "which country spent the most on catering?",
+  "answer": [
+   {
+    "country": "United States",
+    "total_amount": 9600
+   }
+  ],
+  "resolved": null,
+  "how": "catering.csv amount summed by each restaurant's country, placed from general knowledge: United States 9600 (The French Laundry 5200, Eleven Madison Park 4400), Denmark 4800 (Noma), Spain 4100 (El Celler de Can Roca), Italy 3900 (Osteria Francescana), United Kingdom 3600 (The Fat Duck).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "neartail-orders-xlsx",
+  "n": 0,
+  "question": "how many orders in Paris",
+  "answer": 5,
+  "resolved": null,
+  "how": "orders.xlsx, Sheet1 (10 order rows): rows with city = Paris (orders 5001, 5003, 5005, 5007, 5009).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "neartail-orders-xlsx",
+  "n": 1,
+  "question": "how many orders in Lyon",
+  "answer": 3,
+  "resolved": null,
+  "how": "orders.xlsx, Sheet1: rows with city = Lyon (orders 5002, 5006, 5010).",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "neartail-orders-xlsx",
+  "n": 2,
+  "question": "total amount in Paris",
+  "answer": 129,
+  "resolved": null,
+  "how": "orders.xlsx, Sheet1: amount summed over the 5 rows with city = Paris, 12 + 27 + 32 + 36 + 22.",
+  "native": null,
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "orders-tiers",
+  "n": 0,
+  "question": "total amount in France in US dollars",
+  "answer": 1065.933,
+  "resolved": null,
+  "how": "orders.csv rows whose city is in France (Paris: 5 orders, all EUR, 970), each amount x EUR->USD 1.0989, summed; Paris placed in France from general knowledge.",
+  "native": {
+   "EUR": 970
+  },
+  "ambiguity": null,
+  "confidence": "high"
+ },
+ {
+  "dataset": "orders-tiers",
+  "n": 1,
+  "question": "total amount in France in US dollars after customer tier discount",
+  "answer": 963.18585,
+  "resolved": null,
+  "how": "orders.csv rows in France (Paris) joined to tier.csv on tier, each amount x (1 - discount_percent/100): Bronze 5% on Inspector Clouseau's 310 + 210 gives 494, Gold 15% on Arsene Lupin's 180 + 95 + 175 gives 382.5; 876.5 EUR (970 before the discount) x EUR->USD 1.0989.",
+  "native": {
+   "EUR": 876.5
+  },
+  "ambiguity": "If a tier's discount applied only to an order of at least its min_order_amount (Gold 10000, Silver 5000, Bronze 0, so only the Bronze 5% would bite): 944 EUR = 1037.3616 USD.",
+  "confidence": "high"
+ },
+ {
+  "dataset": "orders-tiers",
+  "n": 2,
+  "question": "reduce the discount from total amount based on customer's tier",
+  "answer": 963.18585,
+  "resolved": "total amount in France in US dollars after subtracting each customer's tier discount",
+  "how": "The same computation as the previous turn: 'total amount' is the France total in US dollars the conversation is about, each order reduced by its customer's tier discount_percent (orders.csv joined to tier.csv on tier), 876.5 EUR x 1.0989.",
+  "native": {
+   "EUR": 876.5
+  },
+  "ambiguity": "Taken over all 23 orders rather than France's: 8539.555404590426 USD after the tier discounts (GBP 714.75, EUR 1150.2, USD 6331.55, INR 112.5).",
+  "confidence": "medium"
+ }
+]

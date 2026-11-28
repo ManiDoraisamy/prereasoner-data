@@ -1,0 +1,50 @@
+{
+ "reviewed": "2026-11-28",
+ "status": "proposed; the owner confirms or overrides each verdict",
+ "enron_header_labels": {
+  "file": "training/sheet/line_labels.json",
+  "trains": "engine/data/sheet_line_model.json (the sheet compiler's header-line model)",
+  "tabs": {"hand": 44, "markup": 1939, "free": 94},
+  "what_the_markup_was": "Gemini (gemini-3.8-flash, thinking LOW, through engine/llm.py on Vertex AI) read one text view of each tab and returned the row numbers of its header blocks, totals, bands, titles and notes: 1,983 calls on 2026-11-02 (1,939 train-family tabs, one a family, and the 44 hand-labelled tabs to measure it), no failure, 6,636,186 prompt tokens. The view held cell text: up to 130 rows a tab, 36 cells a row, 28 characters a cell. Screen before sending: no workbook with a sensitive word on any sheet, in a file name or a tab name, or with more than two e-mail addresses (5 workbooks screened out of 3,185 families tried). The views were deleted after use; the journal keeps row numbers and token counts only. Script and journal: evals/enron/design/phase1_finish_markup.py, phase1_finish_markup_draw.py, phase1_finish_markup_journal.jsonl, phase1_finish_labels.py, under prereasoner-readers-artifacts/ in the archive (training/archive.json, group readers-artifacts).",
+  "who_checked_the_labels": "No person. The 44 'hand' tabs were labelled by Claude from a text view, not by the owner. Against them the markup found 64 of 64 header lines and marked 67 (precision 64 of 67): one model agreeing with another. The 'free' labels are what a workbook's author marked (a frozen pane or a filter row).",
+  "shape_check_2026_11_28": {
+   "method": "Local and model-free, counts only: 100 marked-up tabs drawn with seed 20261128, each read from the corpus file; a labelled header line has a header's shape when at least two thirds of its filled cells are words and one of the five lines under it fills its columns.",
+   "tabs": 100, "tabs_with_no_header_block": 18, "header_lines": 178, "header_blocks": 126,
+   "words_in_two_thirds_of_cells": 165, "figures_in_most_cells": 6, "a_body_under_it": 175, "one_filled_cell_only": 15, "last_line_of_the_tab": 0,
+   "tabs_with_a_suspect_header_line": 7,
+   "lines_not_labelled_header": 4364, "of_them_all_words_over_a_body": 474,
+   "reading": "93% to 98% of the labelled header lines have a header's shape; 6 lines (3%) are lines of figures and 7 tabs in 100 hold a suspect line. The check cannot see a missed header: 474 unlabelled lines (11%) are word-only lines over a body, which a list of text records also is."
+  },
+  "proposed_verdict": "Keep, as unreviewed machine labels. They are one model's reading, never checked by a person, and the model they train reached .863 line recall and .830 precision on 60 blind tabs (labels also by Claude). A person's review of a sample (100 tabs, about an hour in a sheet viewer on this machine) is the only way to put a true error rate on them. Owner's ruling needed on one fact: Enron cell text of 1,983 screened tabs went to Gemini on Vertex AI on 2026-11-02; the rule this work has kept since is that no Enron sheet goes to an outside model."
+ },
+ "schema_org_corpus": {
+  "file": "training/schema_org/data/semantic_instances.jsonl (sha256 2bef200d..., equal to semantic_manifest.json)",
+  "trains": "engine/data/schema_property_head.pt (column typing for the world routes; the own-data path does not use it)",
+  "instances": 48507, "groups": 33591, "splits": {"train": 39173, "validation": 4745, "test": 4589},
+  "isolation": {"groups_in_two_splits": 0, "texts_in_two_splits": 0,
+   "test_values_also_in_train_by_source_percent": {"nager_date": 92, "ec_tedb": 68, "ecb": 63, "cldr": 56, "geonames": 42, "nlm_cde": 30, "wikidata": 24, "cdc": 14, "product_templates": 14, "google_libphonenumber": 11, "iana": 0},
+   "reading": "The split isolates derivation groups, not values: for closed vocabularies (holiday names, currency codes, VAT categories) the test split repeats the training split's values, so its figures measure recall of seen values more than typing of new ones."},
+  "label_mappings": "Labels are the adapters' column-to-property mappings, not a model's. Three instances of every source read on 2026-11-28: every mapping read is defensible (code to codeValue, quote currency to priceCurrency, place name to addressLocality, holiday date to startDate and endDate, tiny id to identifier).",
+  "defects": [
+   {"what": "Each source relation is drawn from the head of its key order (source_adapters.py: ORDER BY id LIMIT max_rows), not across it.",
+    "measured": {"geonames.postal_code": "3,275 instances from two countries, AD and AE (AE has no postal codes; its values are not codes)", "geonames.place": "43 countries, the lowest geoname ids (Russia, Iran, Turkey, east Africa)", "cldr.currency_name": "11 locales, every one beginning with 'a' (ab to az)", "ecb.exchange_rate": "every dated rate is of 1999, defunct currencies among them", "cdc.icd10cm_code": "codes A to F only", "nager_date.holiday": "country codes A to M only: no holiday of NL, NO, PL, SE or US"},
+    "proposed_verdict": "Defect. Rebuild the draw across each key range (a seeded draw by key hash) and retrain the property head: a training run, so it needs the owner's request and a written contract. Not on the path to own-data accuracy."},
+   {"what": "CLDR's inheritance marker (three up-arrows, 'same as the parent locale') is kept as a currency name.", "measured": "693 instances (537 train, 83 validation, 73 test)", "proposed_verdict": "Defect, small: drop the marker in the adapter at the same rebuild."},
+   {"what": "50 training instances (source demo_uploads) are built from training/schema_org/fixtures/customers.csv and orders.csv, byte-identical to web/public/dataset/customers-orders/.", "measured": "44 table instances and 6 column instances, all in train; the same rows ship in the demo datasets customer-orders, customers-orders and orders-tiers", "proposed_verdict": "Keep, and say so: on those three demo datasets the gate tests column typing the model was trained on. The gate stays a regression gate; it is no evidence that typing generalizes."}
+  ]
+ },
+ "shared_encoder": {
+  "files": "engine/data/encoder.pt, encoder_meta.pt, qwen_lora/ (hashes in engine/data/weights_manifest.json; Hugging Face prereasoner/prereasoner-weights at cd8a03ab)",
+  "known": ["base Qwen/Qwen2.5-0.5B at revision 060db649, LoRA rank 32 on q/k/v/o of 24 layers, trained jointly with the relational readout", "the runtime bytes, pinned by hash", "6,481 question and program-token pairs of its graph corpus, recovered from prereasoner-flat-data at a2cb5dd3, and their generators", "118 of its 874 source CSVs, recovered by git blob hash"],
+  "not_known": ["the other 756 source tables", "the split of the original run, its seed and its settings", "whether evaluation questions were in training: the recovered evaluation set had to be cut to 670 pairs after removing questions also in training", "42 training and 16 evaluation records give one question and schema two different gold projections"],
+  "used_today": "Structural intent for composition and the world routes, column typing, and the representation the Schema.org property head reads. The own-data path does not use it.",
+  "proposed_verdict": "Keep frozen, as documented (docs/TRAINING.md, docs/MODEL_CARD.md say the same). Its training data cannot be reviewed because most of it is not held. Replace it only by a run under a written contract, when the world routes are next worked on."
+ },
+ "public_sets_ledger": {
+  "wikitablequestions": {"dev_sample": "300 of random-split-1-dev, seed 20261110: the dev replay's reference, read at every kept change", "train": "seeded find set, read for diagnosis (42 runs kept, 15 more of the open-ended subset)", "test": "4,344 questions; four seeded samples of 1,000 ids each have been read: wtq-test (15 kept runs, 8 of them the engine's), wtq-fresh (2), wtq-fresh2 (13), wtq-fresh3 (4). 344 test ids have never been sampled. No sample is unseen any more."},
+  "databench": {"train": "datasets 1 to 49, read for diagnosis (12 kept runs)", "dev": "datasets 50 to 65, 300 questions in the dev replay", "test": "datasets 66 to 80, 522 questions: 10 kept runs, 4 of them the engine's. Spent."},
+  "fresh_frozen": "212 scored questions on 54 government workbooks, owner-reviewed; read once through the served entry on 2026-11-28 (172 right). Spent.",
+  "messy_frozen": "79 questions; read once on 2026-11-28 (69 right). Spent.",
+  "proposed_verdict": "No error to fix in the public sets; their graders are the publishers'. What is left unseen is 344 WikiTableQuestions test ids and nothing else, so the next claim of an unseen figure needs a new real-sheet set."
+ }
+}

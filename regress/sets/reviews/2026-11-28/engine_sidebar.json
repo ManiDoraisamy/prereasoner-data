@@ -1,0 +1,5139 @@
+[
+ {
+  "id": "fd/FD-0015",
+  "question": "Which three individual organs had the highest number of distinct recipients from deceased donors in 2023?",
+  "kind": "erred",
+  "confidence": 0.4170446045009313,
+  "shown": 12,
+  "rows": [
+   [
+    "Kidney",
+    21034.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "Organ Transplanted of the 3 lines with the highest Total Distinct Recipients on \"recipient_demographics\" where Transplant Year is \"2023\" and Donor Type is \"Deceased Donor\" and on the line \"deceased donor kidney october 23, 2026 january 1, 2021 march 31, 2026\" and Male Distinct Recipients is other than 2023",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 12,
+    "right": false,
+    "read_as": "Organ Transplanted of the 3 lines with the highest Total Distinct Recipients on \"recipient_demographics\" where Transplant Year is \"2023\" and Donor Type is \"Deceased Donor\" and on the line \"deceased donor kidney october 23, 2026 january 1, 2021 march 31, 2026\" and Male Distinct Recipients is other than 2023",
+    "rows": [
+     [
+      "Kidney",
+      21034.0
+     ]
+    ],
+    "p": 0.40193598745928044
+   },
+   {
+    "at": 21,
+    "right": false,
+    "read_as": "Organ Transplanted of the 3 lines with the highest Total Distinct Recipients on \"recipient_demographics\" where Transplant Year is other than 3 and Donor Type is \"Deceased Donor\" and on the line \"deceased donor kidney october 23, 2026 january 1, 2021 march 31, 2026\"",
+    "rows": [
+     [
+      "Kidney",
+      21327.0
+     ],
+     [
+      "Kidney",
+      21040.0
+     ],
+     [
+      "Kidney",
+      21034.0
+     ]
+    ],
+    "p": 0.20642827718749418
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "Organ Transplanted of the 3 lines with the highest Total Distinct Recipients on \"recipient_demographics\" where Transplant Year is other than 2023 and Donor Type is \"Deceased Donor\" and on the line \"deceased donor kidney october 23, 2026 january 1, 2021 march 31, 2026\"",
+    "rows": [
+     [
+      "Kidney",
+      21327.0
+     ],
+     [
+      "Kidney",
+      21040.0
+     ],
+     [
+      "Kidney",
+      19621.0
+     ]
+    ],
+    "p": 0.02861426902115415
+   },
+   {
+    "at": 23,
+    "right": false,
+    "read_as": "Organ Transplanted of the 3 lines with the highest the size of Total Distinct Recipients on \"recipient_demographics\" where Transplant Year is other than 3 and Donor Type is \"Deceased Donor\" and on the line \"deceased donor kidney october 23, 2026 january 1, 2021 march 31, 2026\"",
+    "rows": [
+     [
+      "Kidney",
+      21327.0
+     ],
+     [
+      "Kidney",
+      21040.0
+     ],
+     [
+      "Kidney",
+      21034.0
+     ]
+    ],
+    "p": 0.015565080833323702
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry af83cea8cab9df360e226c7145d6349c962a6d3de9013b99fb2dca4a4c8762f7)"
+  }
+ },
+ {
+  "id": "fd/FD-0018",
+  "question": "Did the Hospital Insurance Trust Fund end calendar year 2008 with a larger total balance than it did in 2007?",
+  "kind": "warned",
+  "confidence": 0.8067746961986743,
+  "shown": 5,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "whether Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2008\" is below Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2007\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2007\" is equal to Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2008\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.007572502496798688
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2008\" is equal to Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2007\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.004934819990729234
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "whether Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2008\" is above Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2007\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.1373328751124901
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "whether Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2008\" is below Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2007\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.6472096040961376
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "whether Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2007\" is above Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2008\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.15267177701292606
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "whether Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2008\" is above Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2007\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.1373328751124901
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "whether Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2007\" is below Balance at end of year (see note 21) (Trust Fund) on \"hi\" where Calendar Year is \"2008\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.0085125482501313
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0022",
+  "question": "Which three state-based marketplace states had the highest number of consumers selecting a standalone dental plan during the 2024 open enrollment period?",
+  "kind": "answered",
+  "confidence": 0.6849311675099515,
+  "shown": 5,
+  "rows": [
+   [
+    "California",
+    350468.0
+   ],
+   [
+    "Texas",
+    307869.0
+   ],
+   [
+    "Florida",
+    249497.0
+   ]
+  ],
+  "row_count": 3,
+  "right": false,
+  "read_as": "the 3 values of State Name with the highest highest of Number of Consumers with a Market…(SADP) Selection [column D] on \"9_dental\" where Number of Consumers with a Market…(SADP) Selection [column D] is other than 3 and Platform is filled",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "the 3 values of State Name with the highest highest of Number of Consumers with a Market…(SADP) Selection [column D] on \"9_dental\" where Number of Consumers with a Market…(SADP) Selection [column D] is other than 3 and Platform is filled",
+    "rows": [
+     [
+      "California",
+      350468.0
+     ],
+     [
+      "Texas",
+      307869.0
+     ],
+     [
+      "Florida",
+      249497.0
+     ]
+    ],
+    "p": 0.40999512141498917
+   },
+   {
+    "at": 21,
+    "right": false,
+    "read_as": "State Name of the 3 lines with the highest Number of Consumers with a Market…(SADP) Selection [column D] on \"9_dental\" where Number of Consumers with a Market…(SADP) Selection [column D] is other than 3 and Platform is filled",
+    "rows": [
+     [
+      "California",
+      350468.0
+     ],
+     [
+      "Texas",
+      307869.0
+     ],
+     [
+      "Florida",
+      249497.0
+     ]
+    ],
+    "p": 0.13725496055140837
+   },
+   {
+    "at": 38,
+    "right": false,
+    "read_as": "the 3 values of State Name with the highest highest of Number of Consumers with a Market…(SADP) Selection [column D] on \"9_dental\" where Number of Consumers with a Market…(SADP) Selection [column D] is other than 3",
+    "rows": [
+     [
+      "California",
+      350468.0
+     ],
+     [
+      "Texas",
+      307869.0
+     ],
+     [
+      "Florida",
+      249497.0
+     ]
+    ],
+    "p": 0.10588392152652808
+   },
+   {
+    "at": 12,
+    "right": false,
+    "read_as": "the 3 values of State Abbr. with the highest highest of Number of Consumers with a Market…(SADP) Selection [column D] on \"9_dental\" where Number of Consumers with a Market…(SADP) Selection [column D] is other than 3 and Platform is filled",
+    "rows": [
+     [
+      "CA",
+      350468.0
+     ],
+     [
+      "TX",
+      307869.0
+     ],
+     [
+      "FL",
+      249497.0
+     ]
+    ],
+    "p": 0.022913683921989107
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0035",
+  "question": "Between Florida and Ohio, which state spent more on Medicaid benefits from federal funds in FY 2024?",
+  "kind": "answered",
+  "confidence": 0.6384555209935175,
+  "shown": 30,
+  "rows": [
+   [
+    "Subtotal (states)",
+    23873.51371
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "§ of the line with the highest Benefits Federal on \"exhibit_16\" and \"exhibit_16_summaries\" together where State1 is \"Florida\" or \"Ohio\"",
+  "listed_right": [
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "the State1 with the highest highest of Benefits Federal on \"exhibit_16\" where on the line \"ohio\" and under \"subtotal (states)\"",
+    "rows": [
+     [
+      "Ohio",
+      23873.51371
+     ]
+    ],
+    "p": 0.19431759478770538
+   },
+   {
+    "at": 18,
+    "right": true,
+    "read_as": "the State1 with the highest highest of Benefits Federal on \"exhibit_16\" where on the line \"ohio\"",
+    "rows": [
+     [
+      "Ohio",
+      23873.51371
+     ]
+    ],
+    "p": 0.0037739640576066515
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 30,
+    "right": false,
+    "read_as": "§ of the line with the highest Benefits Federal on \"exhibit_16\" and \"exhibit_16_summaries\" together where State1 is \"Florida\" or \"Ohio\"",
+    "rows": [
+     [
+      "Subtotal (states)",
+      23873.51371
+     ]
+    ],
+    "p": 0.2979929927883552
+   },
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "the State1 with the highest highest of Benefits Federal on \"exhibit_16\" where on the line \"ohio\" and under \"subtotal (states)\"",
+    "rows": [
+     [
+      "Ohio",
+      23873.51371
+     ]
+    ],
+    "p": 0.19431759478770538
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "§ of the line with the highest Benefits Federal on \"exhibit_16\" where on the line \"ohio\" and State1 is \"Ohio\" and under \"subtotal (states)\"",
+    "rows": [
+     [
+      "Subtotal (states)",
+      23873.51371
+     ]
+    ],
+    "p": 0.11786049221108116
+   },
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "§ of the line with the highest Benefits Federal on \"exhibit_16\" where on the line \"ohio\" and State1 is \"Ohio\"",
+    "rows": [
+     [
+      "Subtotal (states)",
+      23873.51371
+     ]
+    ],
+    "p": 0.10351653689498196
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0036",
+  "question": "Did federal funds account for more than half of Wyoming's total Medicaid spending in FY 2024?",
+  "kind": "answered",
+  "confidence": 0.8624632454788883,
+  "shown": 42,
+  "rows": [
+   [
+    "No"
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "whether the total of Total Medicaid Federal over Total Medicaid Total on \"exhibit_16\" where State1 holds \"for\" and Total Medicaid Total is above Total Medicaid Federal is above the total of Total Medicaid Total on \"exhibit_16\" where State1 holds \"for\" and Total Medicaid Total is above Total Medicaid Federal",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the total of Total Medicaid Total times Total Medicaid Federal on \"exhibit_16\" where State1 holds \"for\" and Total Medicaid Total is above Total Medicaid Federal and under \"subtotal (states)\" is above the total of Total Medicaid Total on \"exhibit_16\" where State1 holds \"for\" and Total Medicaid Total is above Total Medicaid Federal and under \"subtotal (states)\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.003434235770064485
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the total of Total Medicaid Total times Total Medicaid Federal on \"exhibit_16\" where State1 holds \"of\" and Total Medicaid Total is above Total Medicaid Federal and under \"subtotal (states)\" is above the total of Total Medicaid Total on \"exhibit_16\" where State1 holds \"of\" and Total Medicaid Total is above Total Medicaid Federal and under \"subtotal (states)\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.0024409111287150825
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the total of Total Medicaid Total plus Total Medicaid Federal on \"exhibit_16\" where State1 holds \"for\" and Total Medicaid Total is above Total Medicaid Federal and under \"subtotal (states)\" is above the total of Total Medicaid Total on \"exhibit_16\" where State1 holds \"for\" and Total Medicaid Total is above Total Medicaid Federal and under \"subtotal (states)\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.0019030440905866716
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 42,
+    "right": false,
+    "read_as": "whether the total of Total Medicaid Federal over Total Medicaid Total on \"exhibit_16\" where State1 holds \"for\" and Total Medicaid Total is above Total Medicaid Federal is above the total of Total Medicaid Total on \"exhibit_16\" where State1 holds \"for\" and Total Medicaid Total is above Total Medicaid Federal",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.3301308947719338
+   },
+   {
+    "at": 12,
+    "right": false,
+    "read_as": "whether the total of Total Medicaid Federal over Total Medicaid Total on \"exhibit_16\" where State1 holds \"for\" and Total Medicaid Total is above Total Medicaid Federal and under \"subtotal (states)\" is above the total of Total Medicaid Total on \"exhibit_16\" where State1 holds \"for\" and Total Medicaid Total is above Total Medicaid Federal and under \"subtotal (states)\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.16548084581057107
+   },
+   {
+    "at": 43,
+    "right": false,
+    "read_as": "whether the total of Total Medicaid Federal over Total Medicaid Total on \"exhibit_16\" where State1 holds \"medicaid\" and Total Medicaid Total is above Total Medicaid Federal is above the total of Total Medicaid Total on \"exhibit_16\" where State1 holds \"medicaid\" and Total Medicaid Total is above Total Medicaid Federal",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.10362896688447953
+   },
+   {
+    "at": 49,
+    "right": false,
+    "read_as": "whether the total of Total Medicaid Federal minus Total Medicaid Total on \"exhibit_16\" where State1 holds \"medicaid\" and Total Medicaid Total is above Total Medicaid Federal is above the total of Total Medicaid Federal on \"exhibit_16\" where State1 holds \"medicaid\" and Total Medicaid Total is above Total Medicaid Federal",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.04106749127573017
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0039",
+  "question": "How many states reported an enrollment of zero for the new adult group in FY 2023?",
+  "kind": "erred",
+  "confidence": 0.2800302935361065,
+  "shown": 2,
+  "rows": [
+   [
+    1
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the number of lines on \"exhibit_14\" where New adult group3 is a number and on the line \"alabama\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the number of lines on \"exhibit_14\" where New adult group3 is a number and on the line \"alabama\"",
+    "rows": [
+     [
+      1
+     ]
+    ],
+    "p": 0.20070955359753095
+   },
+   {
+    "at": 20,
+    "right": false,
+    "read_as": "the number of lines on \"exhibit_14\" where New adult group3 is a number and State is \"District of Columbia6\" or \"Georgia\"",
+    "rows": [
+     [
+      2
+     ]
+    ],
+    "p": 0.06656628068717
+   },
+   {
+    "at": 33,
+    "right": false,
+    "read_as": "the number of lines on \"exhibit_14\" where New adult group3 is a number and on the line \"kansas\"",
+    "rows": [
+     [
+      2
+     ]
+    ],
+    "p": 0.030532701254340492
+   },
+   {
+    "at": 27,
+    "right": false,
+    "read_as": "the number of lines on \"exhibit_14\" where New adult group3 is a number and State is \"Florida\" or \"Georgia\"",
+    "rows": [
+     [
+      2
+     ]
+    ],
+    "p": 0.025895424740385933
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry 6e1611e6712fe3015d9642a6474073a5b4fd81dfa773a75aaef36391dfc3cc16)"
+  }
+ },
+ {
+  "id": "fd/FD-0040",
+  "question": "Which three states each had more than one million total dually eligible Medicaid enrollees in FY 2023?",
+  "kind": "erred",
+  "confidence": 0.32620369895080414,
+  "shown": 11,
+  "rows": [
+   [
+    "Total"
+   ],
+   [
+    "California5"
+   ],
+   [
+    "New York"
+   ]
+  ],
+  "row_count": 3,
+  "right": false,
+  "read_as": "the different State on \"exhibit_14\" where All dually eligible enrollees Total is above the All dually eligible enrollees Total of the line where State is \"Florida\"",
+  "listed_right": [],
+  "listed": 49,
+  "top": [
+   {
+    "at": 11,
+    "right": false,
+    "read_as": "the different State on \"exhibit_14\" where All dually eligible enrollees Total is above the All dually eligible enrollees Total of the line where State is \"Florida\"",
+    "rows": [
+     [
+      "Total"
+     ],
+     [
+      "California5"
+     ],
+     [
+      "New York"
+     ]
+    ],
+    "p": 0.32620369895080414
+   },
+   {
+    "at": 37,
+    "right": false,
+    "read_as": "State of the 3 lines with the highest All dually eligible enrollees Total on \"exhibit_14\" where All dually eligible enrollees Total is above 3",
+    "rows": [
+     [
+      "Total",
+      14299.85667
+     ],
+     [
+      "California5",
+      1953.249683
+     ],
+     [
+      "New York",
+      1323.428
+     ]
+    ],
+    "p": 0.2481768880292481
+   },
+   {
+    "at": 6,
+    "right": false,
+    "read_as": "the different State on \"exhibit_14\" where All dually eligible enrollees Total is above the All dually eligible enrollees Total of the line where State is \"Florida\" and on the line \"california5\"",
+    "rows": [
+     [
+      "California5"
+     ]
+    ],
+    "p": 0.11843985894618897
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the different State on \"exhibit_14\" where All dually eligible enrollees Total is above 3 and on the line \"california5\"",
+    "rows": [
+     [
+      "California5"
+     ]
+    ],
+    "p": 0.062457600756985025
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry c1fbc4d1cc16c9ea0d2389306e82f38015e14b79195a49f60f1b65469e5b7c96)"
+  }
+ },
+ {
+  "id": "fd/FD-0043",
+  "question": "What are the three foodborne pathogens with the greatest mean total cost in millions of dollars?",
+  "kind": "warned",
+  "confidence": 0.43849232854328474,
+  "shown": 1,
+  "rows": [
+   [
+    "Total",
+    74716.1
+   ],
+   [
+    "Subtotal",
+    44743.3
+   ],
+   [
+    "Other foodborne gastroenteritis",
+    29972.8
+   ]
+  ],
+  "row_count": 3,
+  "right": false,
+  "read_as": "Pathogen of the 3 lines with the highest Mean total cost (millions) on \"meantotalandpercasecosts\" where Mean total cost (millions) is above 3",
+  "listed_right": [],
+  "listed": 45,
+  "top": [
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "Pathogen of the 3 lines with the highest Mean total cost (millions) on \"meantotalandpercasecosts\" where Mean total cost (millions) is above 3",
+    "rows": [
+     [
+      "Total",
+      74716.1
+     ],
+     [
+      "Subtotal",
+      44743.3
+     ],
+     [
+      "Other foodborne gastroenteritis",
+      29972.8
+     ]
+    ],
+    "p": 0.27987144374748474
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "Pathogen of the 3 lines with the highest Mean total cost (millions) on \"meantotalandpercasecosts\" where Mean total cost (millions) is above 3 and on the line \"bacteria salmonella spp., nontyphoidal\"",
+    "rows": [
+     [
+      "Salmonella spp., nontyphoidal",
+      17127.0
+     ]
+    ],
+    "p": 0.13113331541199963
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "Pathogen of the 3 lines with the highest the size of Mean total cost (millions) on \"meantotalandpercasecosts\" where Mean total cost (millions) is above 3",
+    "rows": [
+     [
+      "Total",
+      74716.1
+     ],
+     [
+      "Subtotal",
+      44743.3
+     ],
+     [
+      "Other foodborne gastroenteritis",
+      29972.8
+     ]
+    ],
+    "p": 0.09610933094857133
+   },
+   {
+    "at": 8,
+    "right": false,
+    "read_as": "Pathogen of the 3 lines with the highest Mean total cost (millions) on \"meantotalandpercasecosts\" where Mean total cost (millions) is at least 3",
+    "rows": [
+     [
+      "Total",
+      74716.1
+     ],
+     [
+      "Subtotal",
+      44743.3
+     ],
+     [
+      "Other foodborne gastroenteritis",
+      29972.8
+     ]
+    ],
+    "p": 0.055379909094299254
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0049",
+  "question": "What overall percentage of healthcare personnel were vaccinated against the flu at Alameda Hospital during the 2025-26 season?",
+  "kind": "answered",
+  "confidence": 0.9318643324131693,
+  "shown": 0,
+  "rows": [
+   [
+    "81"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"ALAMEDA HOSPITAL\" and Influenza_Season is \"2025-26\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"ALAMEDA HOSPITAL\" and Influenza_Season is \"2025-26\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.6290922813308915
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"ALAMEDA HOSPITAL\" and Influenza_Season holds \"2025\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.10536674614124843
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"ALAMEDA HOSPITAL\" and Influenza_Season holds \"26\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.07335860669525684
+   }
+  ],
+  "listed": 47,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"ALAMEDA HOSPITAL\" and Influenza_Season is \"2025-26\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.6290922813308915
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"ALAMEDA HOSPITAL\" and Influenza_Season holds \"2025\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.10536674614124843
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name holds \"alameda\" and Influenza_Season is \"2025-26\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.10149946371519238
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"ALAMEDA HOSPITAL\" and Influenza_Season holds \"26\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.07335860669525684
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0050",
+  "question": "How many hospitals in this dataset were classified as Critical Access facilities?",
+  "kind": "answered",
+  "confidence": 0.977479083978743,
+  "shown": 0,
+  "rows": [
+   [
+    38
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the number of lines on \"hcp_flu_by_hosp_cnty\" where Hospital_Type is \"Critical Access\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the number of lines on \"hcp_flu_by_hosp_cnty\" where Hospital_Type is \"Critical Access\"",
+    "rows": [
+     [
+      38
+     ]
+    ],
+    "p": 0.42379432596292504
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the number of lines on \"hcp_flu_by_hosp_cnty\" where Hospital_Type holds \"access\"",
+    "rows": [
+     [
+      38
+     ]
+    ],
+    "p": 0.19480775999891764
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the number of lines on \"hcp_flu_by_hosp_cnty\" where Hospital_Type holds \"critical\"",
+    "rows": [
+     [
+      38
+     ]
+    ],
+    "p": 0.17866304723776877
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the number of lines on \"hcp_flu_by_hosp_cnty\" where Hospital_Type is \"Critical Access\"",
+    "rows": [
+     [
+      38
+     ]
+    ],
+    "p": 0.42379432596292504
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the number of lines on \"hcp_flu_by_hosp_cnty\" where Hospital_Type holds \"access\"",
+    "rows": [
+     [
+      38
+     ]
+    ],
+    "p": 0.19480775999891764
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the number of lines on \"hcp_flu_by_hosp_cnty\" where Hospital_Type holds \"critical\"",
+    "rows": [
+     [
+      38
+     ]
+    ],
+    "p": 0.17866304723776877
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "the number of different Facility_ID on \"hcp_flu_by_hosp_cnty\" where Hospital_Type is \"Critical Access\"",
+    "rows": [
+     [
+      38
+     ]
+    ],
+    "p": 0.15939644795177552
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0058",
+  "question": "Across the entire dataset, how many distinct causes of death are tracked?",
+  "kind": "answered",
+  "confidence": 0.9606227497259052,
+  "shown": 1,
+  "rows": [
+   [
+    21
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the number of different Cause of Death on \"cdc_vsrr_quarterly_mortal_2adbac07\"",
+  "listed_right": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the number of different Cause of Death on \"cdc_vsrr_quarterly_mortal_2adbac07\"",
+    "rows": [
+     [
+      21
+     ]
+    ],
+    "p": 0.7541916250438633
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "the number of different Cause of Death on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Unit holds \"death\"",
+    "rows": [
+     [
+      21
+     ]
+    ],
+    "p": 0.2063332309730902
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "the number of different Rate Age 15-24 on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Cause of Death holds \"causes\"",
+    "rows": [
+     [
+      21
+     ]
+    ],
+    "p": 4.736101173796482e-05
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the number of different Cause of Death on \"cdc_vsrr_quarterly_mortal_2adbac07\"",
+    "rows": [
+     [
+      21
+     ]
+    ],
+    "p": 0.7541916250438633
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "the number of different Cause of Death on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Unit holds \"death\"",
+    "rows": [
+     [
+      21
+     ]
+    ],
+    "p": 0.2063332309730902
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the number of different Cause of Death on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Cause of Death holds \"causes\"",
+    "rows": [
+     [
+      1
+     ]
+    ],
+    "p": 0.02154559258373293
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the number of different Cause of Death on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Cause of Death holds \"causes\" and Unit holds \"death\"",
+    "rows": [
+     [
+      1
+     ]
+    ],
+    "p": 0.005697906759410797
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0060",
+  "question": "During the single 3-month period of 2023 Q1, what was the average crude death rate from firearm-related injuries across the three youngest age groups: ages 1-4, ages 5-14, and ages 15-24?",
+  "kind": "erred",
+  "confidence": 0.1856148011521026,
+  "shown": 1,
+  "rows": [
+   [
+    21.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the average of Rate Age 1-4 plus Rate Age 15-24 of the first 15 lines on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Crude\" and Cause of Death is \"Firearm-related injury\" and Time Period is \"3-month period\" and Year and Quarter is \"2023 Q1\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the average of Rate Age 1-4 plus Rate Age 15-24 of the first 15 lines on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Crude\" and Cause of Death is \"Firearm-related injury\" and Time Period is \"3-month period\" and Year and Quarter is \"2023 Q1\"",
+    "rows": [
+     [
+      21.0
+     ]
+    ],
+    "p": 0.1667522773306072
+   },
+   {
+    "at": 11,
+    "right": false,
+    "read_as": "the average of Rate Age 5-14 plus Rate Age 15-24 of the first 15 lines on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Crude\" and Cause of Death is \"Firearm-related injury\" and Time Period is \"3-month period\" and Year and Quarter is \"2023 Q1\"",
+    "rows": [
+     [
+      22.2
+     ]
+    ],
+    "p": 0.035775788501881775
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the average of Rate Age 1-4 times Rate Age 15-24 of the first 15 lines on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Crude\" and Cause of Death is \"Firearm-related injury\" and Time Period is \"3-month period\" and Year and Quarter is \"2023 Q1\"",
+    "rows": [
+     [
+      12.239999999999998
+     ]
+    ],
+    "p": 0.034588419322511964
+   },
+   {
+    "at": 45,
+    "right": false,
+    "read_as": "the average of Rate Age 1-4 plus Rate Age 15-24 of the first 15 lines on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Crude\" and Time Period is \"3-month period\" and Year and Quarter is \"2023 Q1\" and Cause of Death holds \"and\" and Rate Age 15-24 is below 1",
+    "rows": [
+     [
+      0.7000000000000001
+     ]
+    ],
+    "p": 0.027920730714637878
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry a830afed87d5847ff1afa544a42b5332171bb297c5f1c4c63ce5b7ea2cf52c76)"
+  }
+ },
+ {
+  "id": "fd/FD-0063",
+  "question": "Across all of 2021, how many more deaths had COVID-19 listed as a multiple cause compared to those where it was the underlying cause?",
+  "kind": "warned",
+  "confidence": 0.562593804057305,
+  "shown": 16,
+  "rows": [
+   [
+    -417869.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the total of COVID-19 (Multiple Cause of Death) minus COVID-19 (Underlying Cause of Death) on \"cdc_monthly_deaths_select_07a5f408\" where Year is \"2021\", minus the total of COVID-19 (Multiple Cause of Death) on \"cdc_monthly_deaths_select_07a5f408\" where Year is \"2021\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 16,
+    "right": false,
+    "read_as": "the total of COVID-19 (Multiple Cause of Death) minus COVID-19 (Underlying Cause of Death) on \"cdc_monthly_deaths_select_07a5f408\" where Year is \"2021\", minus the total of COVID-19 (Multiple Cause of Death) on \"cdc_monthly_deaths_select_07a5f408\" where Year is \"2021\"",
+    "rows": [
+     [
+      -417869.0
+     ]
+    ],
+    "p": 0.562593804057305
+   },
+   {
+    "at": 17,
+    "right": false,
+    "read_as": "the total of COVID-19 (Underlying Cause of Death) minus COVID-19 (Multiple Cause of Death) on \"cdc_monthly_deaths_select_07a5f408\" where Year is \"2021\", minus the total of COVID-19 (Underlying Cause of Death) on \"cdc_monthly_deaths_select_07a5f408\" where Year is \"2021\"",
+    "rows": [
+     [
+      -463267.0
+     ]
+    ],
+    "p": 0.050747725323106084
+   },
+   {
+    "at": 15,
+    "right": false,
+    "read_as": "the total of COVID-19 (Multiple Cause of Death) minus COVID-19 (Underlying Cause of Death) on \"cdc_monthly_deaths_select_07a5f408\" where Year is \"2021\", minus the total of COVID-19 (Underlying Cause of Death) on \"cdc_monthly_deaths_select_07a5f408\" where Year is \"2021\"",
+    "rows": [
+     [
+      -372471.0
+     ]
+    ],
+    "p": 0.026346360502130944
+   },
+   {
+    "at": 9,
+    "right": false,
+    "read_as": "the total of COVID-19 (Multiple Cause of Death) plus COVID-19 (Underlying Cause of Death) on \"cdc_monthly_deaths_select_07a5f408\" where Year is \"2021\", minus the total of COVID-19 (Multiple Cause of Death) on \"cdc_monthly_deaths_select_07a5f408\" where Year is \"2021\"",
+    "rows": [
+     [
+      417869.0
+     ]
+    ],
+    "p": 0.019821762116955282
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0064",
+  "question": "In how many months of 2021 did unintentional injury deaths exceed 19,000?",
+  "kind": "warned",
+  "confidence": 0.5617681239656624,
+  "shown": 3,
+  "rows": [
+   [
+    12
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the number of lines on \"cdc_monthly_deaths_select_07a5f408\" where Accidents (Unintentional Injuries) is above 2021 and Year is \"2021\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the number of lines on \"cdc_monthly_deaths_select_07a5f408\" where Accidents (Unintentional Injuries) is above 2021 and Year is \"2021\"",
+    "rows": [
+     [
+      12
+     ]
+    ],
+    "p": 0.5526911837163279
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the number of lines on \"cdc_monthly_deaths_select_07a5f408\" where Accidents (Unintentional Injuries) is above 2021 and Year is \"2021\" and on the line \"2023-09-27 2021-05-01 2021-05-31 united states\"",
+    "rows": [
+     [
+      1
+     ]
+    ],
+    "p": 0.01983981871821711
+   },
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "the number of lines on \"cdc_monthly_deaths_select_07a5f408\" where Accidents (Unintentional Injuries) is above 2021 and Year is \"2021\" and on the line \"2023-09-27 2021-07-01 2021-07-31 united states\"",
+    "rows": [
+     [
+      1
+     ]
+    ],
+    "p": 0.01857330458033169
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the number of lines on \"cdc_monthly_deaths_select_07a5f408\" where Accidents (Unintentional Injuries) is above 2021 and Year is \"2021\" and on the line \"2023-09-27 2021-01-01 2021-01-31 united states\"",
+    "rows": [
+     [
+      1
+     ]
+    ],
+    "p": 0.018272731232368153
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0067",
+  "question": "Did the general fertility rate in the United States ever drop below 60 births per 1,000 women between 1909 and 2018?",
+  "kind": "answered",
+  "confidence": 0.7900444328765766,
+  "shown": 1,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the lowest of General Fertility Rate on \"cdc_births_fertility_rates_us\" where General Fertility Rate is below 1000 and Year is from 1909 to 2018 is below 60",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the lowest of General Fertility Rate on \"cdc_births_fertility_rates_us\" where General Fertility Rate is below 60 and Year is from 1909 to 2018 is below 1000",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.03196176588912491
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the lowest of General Fertility Rate on \"cdc_births_fertility_rates_us\" where General Fertility Rate is below 1000 and Year is from 1909 to 2018 is below 60",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.3483031182952175
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the lowest of General Fertility Rate on \"cdc_births_fertility_rates_us\" where General Fertility Rate is below 1000 and Year is from 1909 to 2018 is below 1000",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.03264049294165175
+   }
+  ],
+  "listed": 32,
+  "top": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the lowest of General Fertility Rate on \"cdc_births_fertility_rates_us\" where General Fertility Rate is below 1000 and Year is from 1909 to 2018 is below 60",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.3483031182952175
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "whether the lowest of General Fertility Rate on \"cdc_births_fertility_rates_us\" where Year is from 1909 to 2018 is below 1000",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.16128512508617696
+   },
+   {
+    "at": 25,
+    "right": false,
+    "read_as": "whether the highest of General Fertility Rate on \"cdc_births_fertility_rates_us\" where General Fertility Rate is below 1000 and Year is from 1909 to 2018 is below 60",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.12573217129149045
+   },
+   {
+    "at": 7,
+    "right": true,
+    "read_as": "whether the lowest of General Fertility Rate on \"cdc_births_fertility_rates_us\" where Year is from 1909 to 2018 is below 60",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.047890326949211116
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0077",
+  "question": "How many total births were recorded across all New York State hospitals combined in 2023?",
+  "kind": "answered",
+  "confidence": 0.7571823793759181,
+  "shown": 0,
+  "rows": [
+   [
+    200975.0
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the highest of Count on \"nydoh_hospital_maternity_2c70dcef\" where Year is \"2023\" and Hospital Name is \"Statewide - All Hospitals\" and Denominator holds \"all\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the highest of Count on \"nydoh_hospital_maternity_2c70dcef\" where Year is \"2023\" and Hospital Name is \"Statewide - All Hospitals\" and Denominator holds \"all\"",
+    "rows": [
+     [
+      200975.0
+     ]
+    ],
+    "p": 0.2525442999313037
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "Count on \"nydoh_hospital_maternity_2c70dcef\" where Year is \"2023\" and Hospital Name is \"Statewide - All Hospitals\" and Denominator holds \"all\"",
+    "rows": [
+     [
+      "200975"
+     ]
+    ],
+    "p": 0.1703466594833974
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the highest of the size of Count on \"nydoh_hospital_maternity_2c70dcef\" where Year is \"2023\" and Hospital Name is \"Statewide - All Hospitals\" and Denominator holds \"all\"",
+    "rows": [
+     [
+      200975.0
+     ]
+    ],
+    "p": 0.06330073354283301
+   }
+  ],
+  "listed": 10,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the highest of Count on \"nydoh_hospital_maternity_2c70dcef\" where Year is \"2023\" and Hospital Name is \"Statewide - All Hospitals\" and Denominator holds \"all\"",
+    "rows": [
+     [
+      200975.0
+     ]
+    ],
+    "p": 0.2525442999313037
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "the highest of Count on \"nydoh_hospital_maternity_2c70dcef\" where Year is \"2023\" and Hospital Name is \"Statewide - All Hospitals\" and Denominator is \"All Deliveries\"",
+    "rows": [
+     [
+      200975.0
+     ]
+    ],
+    "p": 0.19530489734598314
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "Count on \"nydoh_hospital_maternity_2c70dcef\" where Year is \"2023\" and Hospital Name is \"Statewide - All Hospitals\" and Denominator holds \"all\"",
+    "rows": [
+     [
+      "200975"
+     ]
+    ],
+    "p": 0.1703466594833974
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "the highest of the size of Count on \"nydoh_hospital_maternity_2c70dcef\" where Year is \"2023\" and Hospital Name is \"Statewide - All Hospitals\" and Denominator is \"All Deliveries\"",
+    "rows": [
+     [
+      200975.0
+     ]
+    ],
+    "p": 0.13725489513958086
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0084",
+  "question": "Did Richmond University Medical Center have a significantly higher rate than the New York State average for hospital-onset Clostridium difficile infections in 2017?",
+  "kind": "answered",
+  "confidence": 0.6827666782960334,
+  "shown": 0,
+  "rows": [
+   [
+    "No"
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "whether the average of Indicator Value on \"nydoh_hospital_acquired_infections\" where Indicator Name is \"CDI Hospital Onset\" and Hospital Name is \"Richmond University Medical Center\" and Year is \"2017\" and Comparison Results is \"Significantly higher than NYS 2017 average\" is above 2017",
+  "listed_right": [],
+  "listed": 16,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "whether the average of Indicator Value on \"nydoh_hospital_acquired_infections\" where Indicator Name is \"CDI Hospital Onset\" and Hospital Name is \"Richmond University Medical Center\" and Year is \"2017\" and Comparison Results is \"Significantly higher than NYS 2017 average\" is above 2017",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.47565719100562726
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "whether the average of Indicator Value on \"nydoh_hospital_acquired_infections\" where Year is above 2017 and Indicator Name is \"CDI Hospital Onset\" and Hospital Name is \"Richmond University Medical Center\" and Comparison Results holds \"significantly higher\" is above 2017",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.08490474056236369
+   },
+   {
+    "at": 11,
+    "right": false,
+    "read_as": "whether the average of Indicator Value on \"nydoh_hospital_acquired_infections\" where Indicator Name is \"CDI Hospital Onset\" and Hospital Name is \"Richmond University Medical Center\" and Year is \"2017\" and Comparison Results is \"Significantly higher than NYS 2017 average\" and Denominator is above 2017 is above 2017",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.032196898353105574
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "whether the average of Indicator Value on \"nydoh_hospital_acquired_infections\" where Year is above 2017 and Indicator Name is \"CDI Hospital Onset\" and Hospital Name is \"Richmond University Medical Center\" and Comparison Results holds \"average\" is above 2017",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.0168440814263835
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0086",
+  "question": "Between Bucks and Carbon, which county had more children enrolled in Medical Assistance in March 2025?",
+  "kind": "erred",
+  "confidence": 0.4386804850659089,
+  "shown": 0,
+  "rows": [
+   [
+    "Statewide",
+    1258146.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the County Name with the highest highest of MA Children on \"pa_medical_assistance_enr_e0ebcf82\" where Month Name is \"March\" and Date falls in 2025",
+  "listed_right": [],
+  "listed": 31,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the County Name with the highest highest of MA Children on \"pa_medical_assistance_enr_e0ebcf82\" where Month Name is \"March\" and Date falls in 2025",
+    "rows": [
+     [
+      "Statewide",
+      1258146.0
+     ]
+    ],
+    "p": 0.10936845445260097
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the County Name with the highest highest of MA Children on \"pa_medical_assistance_enr_e0ebcf82\" where Month Name is \"March\" and Date falls in 2025-03",
+    "rows": [
+     [
+      "Statewide",
+      1258146.0
+     ]
+    ],
+    "p": 0.06622520940807845
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the County Name with the highest highest of MA Children on \"pa_medical_assistance_enr_e0ebcf82\" where Month Name is \"March\" and Date is \"03/2025\"",
+    "rows": [
+     [
+      "Statewide",
+      1258146.0
+     ]
+    ],
+    "p": 0.0567086635962392
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the County Name with the highest highest of MA Children on \"pa_medical_assistance_enr_e0ebcf82\" where Month Name is \"March\" and Date holds \"2025\"",
+    "rows": [
+     [
+      "Statewide",
+      1258146.0
+     ]
+    ],
+    "p": 0.04606470212029195
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"County Name\" AS \"County\", SUM(\"MA Children\") AS \"MA Children\" FROM \"pa_medical_assistance_enr_e0ebcf82\" WHERE \"Calendar Year\" = 2025 AND \"Calendar Month\" = 3 AND \"County Name\" IN ('Bucks', 'Carbon') GROUP BY \"County Name\" ORDER BY SUM(\"MA Children\") DESC LIMIT 1",
+   "reason": "The query compares the total Medical Assistance children enrolled in March 2025 for Bucks and Carbon counties and returns the county with the higher count.",
+   "error": null,
+   "rows": [
+    [
+     "Bucks",
+     39960
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0089",
+  "question": "What was the reported loss ratio for Delta Dental of Washington in 2024?",
+  "kind": "answered",
+  "confidence": 0.9076197762235485,
+  "shown": 0,
+  "rows": [
+   [
+    "81"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "Dental Loss Ratio on \"wa_oic_dental_loss_ratios\" where Company Name is \"Delta Dental of Washington\" and Year is \"2024\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "Dental Loss Ratio on \"wa_oic_dental_loss_ratios\" where Company Name is \"Delta Dental of Washington\" and Year is \"2024\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.4224277385025679
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "Dental Loss Ratio on \"wa_oic_dental_loss_ratios\" where Year is \"2024\" and Company Name holds \"delta dental of\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.07268440784871608
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "Dental Loss Ratio on \"wa_oic_dental_loss_ratios\" where Year is \"2024\" and Company Name holds \"dental of washington\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.21733728414001852
+   }
+  ],
+  "listed": 47,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "Dental Loss Ratio on \"wa_oic_dental_loss_ratios\" where Company Name is \"Delta Dental of Washington\" and Year is \"2024\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.4224277385025679
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "Dental Loss Ratio on \"wa_oic_dental_loss_ratios\" where Year is \"2024\" and Company Name holds \"dental of washington\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.21733728414001852
+   },
+   {
+    "at": 8,
+    "right": true,
+    "read_as": "Dental Loss Ratio on \"wa_oic_dental_loss_ratios\" where Year is \"2024\" and Company Name holds \"of washington\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.08145113189855924
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "Dental Loss Ratio on \"wa_oic_dental_loss_ratios\" where Year is \"2024\" and Company Name holds \"delta dental\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.07314529769846663
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0100",
+  "question": "Which MMWR surveillance year contains the largest number of weekly disease reports in the dataset?",
+  "kind": "warned",
+  "confidence": 0.5433446899828478,
+  "shown": 0,
+  "rows": [
+   [
+    "2025",
+    2014
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the MMWRyear with the most lines on \"or_weekly_reportable_diseases\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the MMWRyear with the most lines on \"or_weekly_reportable_diseases\"",
+    "rows": [
+     [
+      "2025",
+      2014
+     ]
+    ],
+    "p": 0.5433446899828478
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "the MMWRyear with the most lines on \"or_weekly_reportable_diseases\" where Disease holds \"disease\"",
+    "rows": [
+     [
+      "2025",
+      106
+     ]
+    ],
+    "p": 0.0038155530777408283
+   },
+   {
+    "at": 8,
+    "right": true,
+    "read_as": "the MMWRyear with the highest total of MMWRweek on \"or_weekly_reportable_diseases\"",
+    "rows": [
+     [
+      "2025",
+      54378.0
+     ]
+    ],
+    "p": 0.010194875160314441
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the MMWRyear with the most lines on \"or_weekly_reportable_diseases\"",
+    "rows": [
+     [
+      "2025",
+      2014
+     ]
+    ],
+    "p": 0.5433446899828478
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the MMWRyear with the highest total of Cases on \"or_weekly_reportable_diseases\"",
+    "rows": [
+     [
+      "2021",
+      30920.0
+     ]
+    ],
+    "p": 0.214520927833667
+   },
+   {
+    "at": 49,
+    "right": false,
+    "read_as": "the number of lines for each MMWRyear on \"or_weekly_reportable_diseases\"",
+    "rows": [
+     [
+      "2020",
+      342
+     ],
+     [
+      "2021",
+      1976
+     ],
+     [
+      "2022",
+      1976
+     ],
+     [
+      "2023",
+      1976
+     ],
+     [
+      "2024",
+      1976
+     ],
+     [
+      "2025",
+      2014
+     ]
+    ],
+    "p": 0.03617445500393444
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the MMWRyear with the highest total of Cases by size on \"or_weekly_reportable_diseases\"",
+    "rows": [
+     [
+      "2021",
+      30920.0
+     ]
+    ],
+    "p": 0.024577628922987847
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0104",
+  "question": "Which reporting time period has the highest total number of recorded observations in the dataset?",
+  "kind": "answered",
+  "confidence": 0.609312729506004,
+  "shown": 0,
+  "rows": [
+   [
+    "2019",
+    1472
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the Time Period with the most lines on \"nyc_dohmh_air_quality\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the Time Period with the most lines on \"nyc_dohmh_air_quality\"",
+    "rows": [
+     [
+      "2019",
+      1472
+     ]
+    ],
+    "p": 0.415966076578222
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the Time Period with the most lines on \"nyc_dohmh_air_quality\" where Time Period is a number",
+    "rows": [
+     [
+      "2019",
+      1472
+     ]
+    ],
+    "p": 0.19334665292778205
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "the Time Period with the highest total of Unique ID on \"nyc_dohmh_air_quality\"",
+    "rows": [
+     [
+      "2019",
+      1049797464.0
+     ]
+    ],
+    "p": 0.09847999872895656
+   }
+  ],
+  "listed": 30,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the Time Period with the most lines on \"nyc_dohmh_air_quality\"",
+    "rows": [
+     [
+      "2019",
+      1472
+     ]
+    ],
+    "p": 0.415966076578222
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the Time Period with the most lines on \"nyc_dohmh_air_quality\" where Time Period is a number",
+    "rows": [
+     [
+      "2019",
+      1472
+     ]
+    ],
+    "p": 0.19334665292778205
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "the Time Period with the highest total of Unique ID on \"nyc_dohmh_air_quality\"",
+    "rows": [
+     [
+      "2019",
+      1049797464.0
+     ]
+    ],
+    "p": 0.09847999872895656
+   },
+   {
+    "at": 14,
+    "right": true,
+    "read_as": "the Time Period with the highest total of the size of Unique ID on \"nyc_dohmh_air_quality\" where Time Period is a number",
+    "rows": [
+     [
+      "2019",
+      1049797464.0
+     ]
+    ],
+    "p": 0.04497740062872439
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0106",
+  "question": "In fiscal year 2023, which three states had the largest collections from severance taxes?",
+  "kind": "erred",
+  "confidence": 0.285479459400163,
+  "shown": 0,
+  "rows": [
+   [
+    "79953",
+    "9475528",
+    "42596",
+    1114210407480.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "Nevada, Texas, Washington of the 3 lines with the highest United States (excludes Washington, DC) times Washington on \"state_tax_collection_2023\" where Tax Type is \"Severance\" and Washington is above 3 and on the line \"severance t53 x x x x x x x x x x x x x x x\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "Nevada, Texas, Washington of the 3 lines with the highest United States (excludes Washington, DC) times Washington on \"state_tax_collection_2023\" where Tax Type is \"Severance\" and Washington is above 3 and on the line \"severance t53 x x x x x x x x x x x x x x x\"",
+    "rows": [
+     [
+      "79953",
+      "9475528",
+      "42596",
+      1114210407480.0
+     ]
+    ],
+    "p": 0.285479459400163
+   },
+   {
+    "at": 12,
+    "right": false,
+    "read_as": "Texas, Washington, Wyoming of the 3 lines with the highest United States (excludes Washington, DC) times Washington on \"state_tax_collection_2023\" where Tax Type is \"Severance\" and Washington is above 3 and on the line \"severance t53 x x x x x x x x x x x x x x x\"",
+    "rows": [
+     [
+      "9475528",
+      "42596",
+      "1145516",
+      1114210407480.0
+     ]
+    ],
+    "p": 0.06932137934808437
+   },
+   {
+    "at": 8,
+    "right": false,
+    "read_as": "California, Texas, Washington of the 3 lines with the highest United States (excludes Washington, DC) times Washington on \"state_tax_collection_2023\" where Tax Type is \"Severance\" and Washington is above 3 and on the line \"severance t53 x x x x x x x x x x x x x x x\"",
+    "rows": [
+     [
+      "135200",
+      "9475528",
+      "42596",
+      1114210407480.0
+     ]
+    ],
+    "p": 0.05781080410396248
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "Nevada, Texas, Washington of the 3 lines with the highest United States (excludes Washington, DC) minus Washington on \"state_tax_collection_2023\" where Tax Type is \"Severance\" and Washington is above 3 and on the line \"severance t53 x x x x x x x x x x x x x x x\"",
+    "rows": [
+     [
+      "79953",
+      "9475528",
+      "42596",
+      26115034.0
+     ]
+    ],
+    "p": 0.043080733244942354
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"State\", \"Severance Tax Collection\" FROM (SELECT 'Alabama' AS \"State\", \"Alabama\" AS \"Severance Tax Collection\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Alaska', \"Alaska\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Arizona', \"Arizona\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Arkansas', \"Arkansas\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'California', \"California\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Colorado', \"Colorado\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Connecticut', \"Connecticut\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Delaware', \"Delaware\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Florida', \"Florida\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Georgia', \"Georgia\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Hawaii', \"Hawaii\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Idaho', \"Idaho\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Illinois', \"Illinois\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Indiana', \"Indiana\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Iowa', \"Iowa\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Kansas', \"Kansas\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Kentucky', \"Kentucky\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Louisiana', \"Louisiana\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Maine', \"Maine\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Maryland', \"Maryland\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Massachusetts', \"Massachusetts\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Michigan', \"Michigan\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Minnesota', \"Minnesota\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Mississippi', \"Mississippi\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Missouri', \"Missouri\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Montana', \"Montana\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Nebraska', \"Nebraska\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Nevada', \"Nevada\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'New Hampshire', \"New Hampshire\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'New Jersey', \"New Jersey\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'New Mexico', \"New Mexico\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'New York', \"New York\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'North Carolina', \"North Carolina\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'North Dakota', \"North Dakota\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Ohio', \"Ohio\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Oklahoma', \"Oklahoma\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Oregon', \"Oregon\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Pennsylvania', \"Pennsylvania\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Rhode Island', \"Rhode Island\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'South Carolina', \"South Carolina\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'South Dakota', \"South Dakota\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Tennessee', \"Tennessee\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Texas', \"Texas\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Utah', \"Utah\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Vermont', \"Vermont\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Virginia', \"Virginia\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Washington', \"Washington\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'West Virginia', \"West Virginia\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Wisconsin', \"Wisconsin\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%' UNION ALL SELECT 'Wyoming', \"Wyoming\" FROM \"state_tax_collection_2023\" WHERE LOWER(\"Tax Type\") LIKE '%severance%') WHERE \"Severance Tax Collection\" IS NOT NULL ORDER BY \"Severance Tax Collection\" DESC LIMIT 3",
+   "reason": "Unpivots the 50 state columns for the severance taxes row in the 2023 state tax collection table and returns the top three states by collection amount.",
+   "error": null,
+   "rows": [
+    [
+     "Texas",
+     9475528
+    ],
+    [
+     "New Mexico",
+     5304420
+    ],
+    [
+     "North Dakota",
+     3167768
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0107",
+  "question": "Across all 50 states, what was the average collection from hunting and fishing licenses in fiscal year 2023, in thousands of dollars?",
+  "kind": "answered",
+  "confidence": 0.9204190317017171,
+  "shown": 4,
+  "rows": [
+   [
+    1943411.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the average of United States (excludes Washington, DC) on \"state_tax_collection_2023\" where Tax Type is \"Hunting and fishing\" and on the line \"hunting and fishing t23\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the average of United States (excludes Washington, DC) on \"state_tax_collection_2023\" where Tax Type is \"Hunting and fishing\" and on the line \"hunting and fishing t23\"",
+    "rows": [
+     [
+      1943411.0
+     ]
+    ],
+    "p": 0.850116467053255
+   },
+   {
+    "at": 25,
+    "right": false,
+    "read_as": "the average of the size of United States (excludes Washington, DC) on \"state_tax_collection_2023\" where Tax Type is \"Hunting and fishing\" and on the line \"hunting and fishing t23\"",
+    "rows": [
+     [
+      1943411.0
+     ]
+    ],
+    "p": 0.07030256464846207
+   },
+   {
+    "at": 24,
+    "right": false,
+    "read_as": "the average of United States (excludes Washington, DC) over DC on \"state_tax_collection_2023\" where Tax Type is \"Hunting and fishing\" and on the line \"hunting and fishing t23\"",
+    "rows": [
+     [
+      19434.11
+     ]
+    ],
+    "p": 0.002745571386905017
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the average of United States (excludes Washington, DC) plus DC on \"state_tax_collection_2023\" where Tax Type is \"Hunting and fishing\" and on the line \"hunting and fishing t23\"",
+    "rows": [
+     [
+      1943511.0
+     ]
+    ],
+    "p": 0.0014805569458426007
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0108",
+  "question": "Which state collected the highest amount of motor fuel taxes in fiscal year 2023?",
+  "kind": "answered",
+  "confidence": 0.8840249631418526,
+  "shown": 5,
+  "rows": [
+   [
+    "California",
+    8653271.0
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "which of Alabama to Wyoming is highest on \"state_tax_collection_2023\" where Tax Type is \"Motor fuels\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "which of Alabama to Wyoming is highest on \"state_tax_collection_2023\" where Tax Type is \"Motor fuels\" and on the line \"motor fuels t13\"",
+    "rows": [
+     [
+      "California",
+      8653271.0
+     ]
+    ],
+    "p": 0.339104803130092
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "which of Alabama to Wyoming is highest by size on \"state_tax_collection_2023\" where Tax Type is \"Motor fuels\" and on the line \"motor fuels t13\"",
+    "rows": [
+     [
+      "California",
+      8653271.0
+     ]
+    ],
+    "p": 0.07770434095575557
+   },
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "which of Alabama to Wyoming is highest on \"state_tax_collection_2023\" where Tax Type is \"Motor fuels\"",
+    "rows": [
+     [
+      "California",
+      8653271.0
+     ]
+    ],
+    "p": 0.37227467940001
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "which of Alabama to Wyoming is highest on \"state_tax_collection_2023\" where Tax Type is \"Motor fuels\"",
+    "rows": [
+     [
+      "California",
+      8653271.0
+     ]
+    ],
+    "p": 0.37227467940001
+   },
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "which of Alabama to Wyoming is highest on \"state_tax_collection_2023\" where Tax Type is \"Motor fuels\" and on the line \"motor fuels t13\"",
+    "rows": [
+     [
+      "California",
+      8653271.0
+     ]
+    ],
+    "p": 0.339104803130092
+   },
+   {
+    "at": 14,
+    "right": true,
+    "read_as": "which of Alabama to Wyoming is highest by size on \"state_tax_collection_2023\" where Tax Type is \"Motor fuels\"",
+    "rows": [
+     [
+      "California",
+      8653271.0
+     ]
+    ],
+    "p": 0.09494113965599504
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "which of Alabama to Wyoming is highest by size on \"state_tax_collection_2023\" where Tax Type is \"Motor fuels\" and on the line \"motor fuels t13\"",
+    "rows": [
+     [
+      "California",
+      8653271.0
+     ]
+    ],
+    "p": 0.07770434095575557
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0111",
+  "question": "In fiscal year 2022, did Texas public elementary-secondary school systems issue more long-term debt than California public school systems?",
+  "kind": "erred",
+  "confidence": 0.3163932604248264,
+  "shown": 8,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the total of Long-term minus issued on \"10\" where Column A is \"Texas\" is above the total of issued on \"10\" where Column A is \"Texas\"",
+  "listed_right": [
+   {
+    "at": 8,
+    "right": true,
+    "read_as": "whether the total of Long-term minus issued on \"10\" where Column A is \"Texas\" is above the total of issued on \"10\" where Column A is \"Texas\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.08006392264246741
+   },
+   {
+    "at": 12,
+    "right": true,
+    "read_as": "whether the total of Long-term times issued on \"10\" where Column A is \"Texas\" is above the total of issued on \"10\" where Column A is \"Texas\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.07361301910913903
+   },
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "whether the total of Long-term plus issued on \"10\" where Column A is \"Texas\" is above the total of issued on \"10\" where Column A is \"Texas\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.039099382535736325
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 8,
+    "right": true,
+    "read_as": "whether the total of Long-term minus issued on \"10\" where Column A is \"Texas\" is above the total of issued on \"10\" where Column A is \"Texas\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.08006392264246741
+   },
+   {
+    "at": 12,
+    "right": true,
+    "read_as": "whether the total of Long-term times issued on \"10\" where Column A is \"Texas\" is above the total of issued on \"10\" where Column A is \"Texas\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.07361301910913903
+   },
+   {
+    "at": 49,
+    "right": true,
+    "read_as": "whether the total of issued over Long-term on \"10\" where Column A is \"Texas\" is below the total of issued on \"10\" where Column A is \"Texas\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.0449437536772596
+   },
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "whether the total of Long-term plus issued on \"10\" where Column A is \"Texas\" is above the total of issued on \"10\" where Column A is \"Texas\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.039099382535736325
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT CASE WHEN (SELECT \"issued\" FROM \"10\" WHERE LOWER(\"Column A\") = 'texas') > (SELECT \"issued\" FROM \"10\" WHERE LOWER(\"Column A\") = 'california') THEN 'Yes' ELSE 'No' END AS \"Texas Issued More Than California\", (SELECT \"issued\" FROM \"10\" WHERE LOWER(\"Column A\") = 'texas') AS \"Texas Long-Term Debt Issued\", (SELECT \"issued\" FROM \"10\" WHERE LOWER(\"Column A\") = 'california') AS \"California Long-Term Debt Issued\"",
+   "reason": "Compares the long-term debt issued by Texas and California public elementary-secondary school systems in Table 10 to determine whether Texas issued more.",
+   "error": null,
+   "rows": [
+    [
+     "Yes",
+     15487670,
+     10066705
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0112",
+  "question": "For Vermont public school systems in fiscal year 2022, which major revenue source—Federal sources, State sources, or Local sources—provided the largest percentage of total funding?",
+  "kind": "answered",
+  "confidence": 0.9602379273731609,
+  "shown": 5,
+  "rows": [
+   [
+    "Total 1 [column F]",
+    87.38291773
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "which of Total 1 [column D], Total 1 [column F], Total 1 [column H] is highest by size on \"5\" where Column A is \"Vermont\"",
+  "listed_right": [],
+  "listed": 47,
+  "top": [
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "which of Total 1 [column D], Total 1 [column F], Total 1 [column H] is highest by size on \"5\" where Column A is \"Vermont\"",
+    "rows": [
+     [
+      "Total 1 [column F]",
+      87.38291773
+     ]
+    ],
+    "p": 0.7398230218325599
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "which of Total 1 [column D], Total 1 [column F], Total 1 [column H] is highest on \"5\" where Column A is \"Vermont\"",
+    "rows": [
+     [
+      "Total 1 [column F]",
+      87.38291773
+     ]
+    ],
+    "p": 0.22041490554060106
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "which of Total to Total 1 [column H] is highest by size on \"5\" where Column A is \"Vermont\"",
+    "rows": [
+     [
+      "Total",
+      100.0
+     ]
+    ],
+    "p": 0.0019550988427631632
+   },
+   {
+    "at": 8,
+    "right": false,
+    "read_as": "which of Total 1 [column D], Total 1 [column F], Total 1 [column H] is highest on \"5\" where Column A holds \"state\" and on the line \"united states\"",
+    "rows": [
+     [
+      "Total 1 [column F]",
+      43.71551799
+     ]
+    ],
+    "p": 0.0019161906981009363
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0116",
+  "question": "What is the net migration between Florida and New York in 2023 (calculated as people moving from New York to Florida minus people moving from Florida to New York)?",
+  "kind": "erred",
+  "confidence": 0.29210675773985484,
+  "shown": 4,
+  "rows": [
+   [
+    0.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the total of the size of Estimate on \"tool_input\" where Current Residence holds \"new\" and Residence 1 Year Ago is \"Florida\" and State is blank, minus the total of Estimate on \"tool_input\" where Current Residence holds \"new\" and Residence 1 Year Ago is \"Florida\" and State is blank",
+  "listed_right": [],
+  "listed": 39,
+  "top": [
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the total of the size of Estimate on \"tool_input\" where Current Residence holds \"new\" and Residence 1 Year Ago is \"Florida\" and State is blank, minus the total of Estimate on \"tool_input\" where Current Residence holds \"new\" and Residence 1 Year Ago is \"Florida\" and State is blank",
+    "rows": [
+     [
+      0.0
+     ]
+    ],
+    "p": 0.04646280897893668
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the total of Estimate to Out-Movers MOE added across on \"tool_input\" where Current Residence holds \"new\" and Residence 1 Year Ago is \"Florida\" and State is blank, minus the total of Estimate on \"tool_input\" where Current Residence holds \"new\" and Residence 1 Year Ago is \"Florida\" and State is blank",
+    "rows": [
+     [
+      7284.0
+     ]
+    ],
+    "p": 0.03641868102311667
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the total of Estimate to Out-Movers MOE added across on \"tool_input\" where Current Residence holds \"york\" and Residence 1 Year Ago is \"Florida\" and State is blank, minus the total of Estimate on \"tool_input\" where Current Residence holds \"york\" and Residence 1 Year Ago is \"Florida\" and State is blank",
+    "rows": [
+     [
+      3312.0
+     ]
+    ],
+    "p": 0.030549732242841774
+   },
+   {
+    "at": 35,
+    "right": false,
+    "read_as": "the total of the size of Estimate on \"tool_input\" where Current Residence is \"Florida\" and State is blank and Residence 1 Year Ago is \"New York\", minus the total of Estimate on \"tool_input\" where Current Residence is \"Florida\" and State is blank and Residence 1 Year Ago is \"New York\"",
+    "rows": [
+     [
+      0.0
+     ]
+    ],
+    "p": 0.02838995916797766
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry 19a0baab4eaf6d2e765b87bc126c91b20a90315ff937f83793092bf43d4c70bc)"
+  }
+ },
+ {
+  "id": "fd/FD-0118",
+  "question": "In the third quarter of 2024, by how many percentage points did the homeownership rate in the Midwest exceed that of the Northeast?",
+  "kind": "answered",
+  "confidence": 0.8599336068102478,
+  "shown": 0,
+  "rows": [
+   [
+    7.8999999999999915
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the total of Third Quarter on \"sheet1\" where under \"2024\" and Year and Area is \"Midwest\", minus the total of Third Quarter on \"sheet1\" where under \"2024\" and Year and Area is \"Northeast\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the total of Third Quarter on \"sheet1\" where under \"2024\" and Year and Area is \"Midwest\", minus the total of Third Quarter on \"sheet1\" where under \"2024\" and Year and Area is \"Northeast\"",
+    "rows": [
+     [
+      7.8999999999999915
+     ]
+    ],
+    "p": 0.8599336068102478
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the total of Third Quarter on \"sheet1\" where under \"2024\" and Year and Area is \"Midwest\", minus the total of Third Quarter on \"sheet1\" where under \"2024\" and Year and Area is \"Northeast\"",
+    "rows": [
+     [
+      7.8999999999999915
+     ]
+    ],
+    "p": 0.8599336068102478
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "Third Quarter on \"sheet1\" where Year and Area is \"Midwest\", minus Third Quarter on \"sheet1\" where Year and Area is \"Northeast\"",
+    "rows": [
+     [
+      11.700000000000003
+     ]
+    ],
+    "p": 0.03548842036587378
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the total of Third Quarter on \"sheet1\" where under \"2024\" and Year and Area is \"Northeast\", minus the total of Third Quarter on \"sheet1\" where under \"2024\" and Year and Area is \"Midwest\"",
+    "rows": [
+     [
+      -7.8999999999999915
+     ]
+    ],
+    "p": 0.02131974148182106
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "Third Quarter on \"sheet1\" where Year and Area is \"Northeast\", minus Third Quarter on \"sheet1\" where Year and Area is \"Midwest\"",
+    "rows": [
+     [
+      -11.700000000000003
+     ]
+    ],
+    "p": 0.006508196303981699
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0120",
+  "question": "In which year between 2015 and 2019 was the fourth-quarter homeownership rate for the United States the highest?",
+  "kind": "answered",
+  "confidence": 0.8525728305993843,
+  "shown": 26,
+  "rows": [
+   [
+    "2019",
+    65.1
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "§ of the line with the highest Fourth Quarter on \"sheet1\" where Year and Area is \"United States\" and on the line \"united states\" and under \"2019\"",
+  "listed_right": [
+   {
+    "at": 26,
+    "right": true,
+    "read_as": "§ of the line with the highest Fourth Quarter on \"sheet1\" where Year and Area is \"United States\" and on the line \"united states\" and under \"2019\"",
+    "rows": [
+     [
+      "2019",
+      65.1
+     ]
+    ],
+    "p": 0.645439962199606
+   },
+   {
+    "at": 30,
+    "right": true,
+    "read_as": "§ of the line with the highest the size of Fourth Quarter on \"sheet1\" where Year and Area is \"United States\" and on the line \"united states\" and under \"2019\"",
+    "rows": [
+     [
+      "2019",
+      65.1
+     ]
+    ],
+    "p": 0.08834338291526585
+   },
+   {
+    "at": 34,
+    "right": true,
+    "read_as": "the § with the highest highest of Fourth Quarter on \"sheet1\" where Year and Area is \"United States\" and on the line \"united states\" and under \"2019\"",
+    "rows": [
+     [
+      "2019",
+      65.1
+     ]
+    ],
+    "p": 0.1187894854845124
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 26,
+    "right": true,
+    "read_as": "§ of the line with the highest Fourth Quarter on \"sheet1\" where Year and Area is \"United States\" and on the line \"united states\" and under \"2019\"",
+    "rows": [
+     [
+      "2019",
+      65.1
+     ]
+    ],
+    "p": 0.645439962199606
+   },
+   {
+    "at": 34,
+    "right": true,
+    "read_as": "the § with the highest highest of Fourth Quarter on \"sheet1\" where Year and Area is \"United States\" and on the line \"united states\" and under \"2019\"",
+    "rows": [
+     [
+      "2019",
+      65.1
+     ]
+    ],
+    "p": 0.1187894854845124
+   },
+   {
+    "at": 30,
+    "right": true,
+    "read_as": "§ of the line with the highest the size of Fourth Quarter on \"sheet1\" where Year and Area is \"United States\" and on the line \"united states\" and under \"2019\"",
+    "rows": [
+     [
+      "2019",
+      65.1
+     ]
+    ],
+    "p": 0.08834338291526585
+   },
+   {
+    "at": 22,
+    "right": false,
+    "read_as": "§ of the line with the highest Fourth Quarter on \"sheet1\" where Year and Area is \"United States\" and on the line \"united states\" and under \"2015\"",
+    "rows": [
+     [
+      "2015",
+      63.8
+     ]
+    ],
+    "p": 0.025295310954458285
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0121",
+  "question": "According to the November 2020 survey, what percentage of citizens in Florida reported voting?",
+  "kind": "answered",
+  "confidence": 0.7504920898979862,
+  "shown": 0,
+  "rows": [
+   [
+    "62.1"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "Voted Percent voted (Citizen) on \"table_4a\" where STATE is \"FLORIDA\" and on the line \"florida\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "Voted Percent voted (Citizen) on \"table_4a\" where STATE is \"FLORIDA\" and on the line \"florida\"",
+    "rows": [
+     [
+      "62.1"
+     ]
+    ],
+    "p": 0.3854137856775917
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "Voted Percent voted (Citizen) on \"table_4a\" where STATE is \"FLORIDA\"",
+    "rows": [
+     [
+      "62.1"
+     ]
+    ],
+    "p": 0.3548269291947651
+   },
+   {
+    "at": 15,
+    "right": true,
+    "read_as": "Voted Percent voted (Citizen) on \"table_4a\" where on the line \"florida\"",
+    "rows": [
+     [
+      "62.1"
+     ]
+    ],
+    "p": 0.010251375025629287
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "Voted Percent voted (Citizen) on \"table_4a\" where STATE is \"FLORIDA\" and on the line \"florida\"",
+    "rows": [
+     [
+      "62.1"
+     ]
+    ],
+    "p": 0.3854137856775917
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "Voted Percent voted (Citizen) on \"table_4a\" where STATE is \"FLORIDA\"",
+    "rows": [
+     [
+      "62.1"
+     ]
+    ],
+    "p": 0.3548269291947651
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "Voted Percent voted (Total) on \"table_4a\" where STATE is \"FLORIDA\" and on the line \"florida\"",
+    "rows": [
+     [
+      "56.4"
+     ]
+    ],
+    "p": 0.10553280049910238
+   },
+   {
+    "at": 10,
+    "right": false,
+    "read_as": "Voted Percent voted (Total), Voted Percent voted (Citizen) on \"table_4a\" where STATE is \"FLORIDA\"",
+    "rows": [
+     [
+      "56.4",
+      "62.1"
+     ]
+    ],
+    "p": 0.051329873310554566
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0122",
+  "question": "Which three states or jurisdictions had the highest citizen voter registration rates in November 2020?",
+  "kind": "answered",
+  "confidence": 0.943700028563348,
+  "shown": 5,
+  "rows": [
+   [
+    "DISTRICT OF COLUMBIA",
+    86.9
+   ],
+   [
+    "NEW JERSEY",
+    84.6
+   ],
+   [
+    "MINNESOTA",
+    82.9
+   ]
+  ],
+  "row_count": 3,
+  "right": true,
+  "read_as": "STATE of the 3 lines with the highest Registered Percent registered (Citizen) on \"table_4a\" where Registered Percent registered (Citizen) is above 3",
+  "listed_right": [
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "STATE of the 3 lines with the highest Registered Percent registered (Citizen) on \"table_4a\" where Registered Percent registered (Citizen) is above 3",
+    "rows": [
+     [
+      "DISTRICT OF COLUMBIA",
+      86.9
+     ],
+     [
+      "NEW JERSEY",
+      84.6
+     ],
+     [
+      "MINNESOTA",
+      82.9
+     ]
+    ],
+    "p": 0.40801170444046897
+   },
+   {
+    "at": 8,
+    "right": true,
+    "read_as": "STATE of the 3 lines with the highest the size of Registered Percent registered (Citizen) on \"table_4a\" where Registered Percent registered (Citizen) is above 3",
+    "rows": [
+     [
+      "DISTRICT OF COLUMBIA",
+      86.9
+     ],
+     [
+      "NEW JERSEY",
+      84.6
+     ],
+     [
+      "MINNESOTA",
+      82.9
+     ]
+    ],
+    "p": 0.2862115419564676
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "STATE, Registered Percent registered (Citizen) of the 3 lines with the highest Registered Percent registered (Citizen) on \"table_4a\" where Registered Percent registered (Citizen) is above 3",
+    "rows": [
+     [
+      "DISTRICT OF COLUMBIA",
+      "86.9",
+      86.9
+     ],
+     [
+      "NEW JERSEY",
+      "84.6",
+      84.6
+     ],
+     [
+      "MINNESOTA",
+      "82.9",
+      82.9
+     ]
+    ],
+    "p": 0.004993579225345167
+   }
+  ],
+  "listed": 48,
+  "top": [
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "STATE of the 3 lines with the highest Registered Percent registered (Citizen) on \"table_4a\" where Registered Percent registered (Citizen) is above 3",
+    "rows": [
+     [
+      "DISTRICT OF COLUMBIA",
+      86.9
+     ],
+     [
+      "NEW JERSEY",
+      84.6
+     ],
+     [
+      "MINNESOTA",
+      82.9
+     ]
+    ],
+    "p": 0.40801170444046897
+   },
+   {
+    "at": 8,
+    "right": true,
+    "read_as": "STATE of the 3 lines with the highest the size of Registered Percent registered (Citizen) on \"table_4a\" where Registered Percent registered (Citizen) is above 3",
+    "rows": [
+     [
+      "DISTRICT OF COLUMBIA",
+      86.9
+     ],
+     [
+      "NEW JERSEY",
+      84.6
+     ],
+     [
+      "MINNESOTA",
+      82.9
+     ]
+    ],
+    "p": 0.2862115419564676
+   },
+   {
+    "at": 26,
+    "right": true,
+    "read_as": "the 3 values of STATE with the highest highest of Registered Percent registered (Citizen) on \"table_4a\" where Registered Percent registered (Citizen) is above 3",
+    "rows": [
+     [
+      "DISTRICT OF COLUMBIA",
+      86.9
+     ],
+     [
+      "NEW JERSEY",
+      84.6
+     ],
+     [
+      "MINNESOTA",
+      82.9
+     ]
+    ],
+    "p": 0.24947678216641145
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "STATE of the 3 lines with the highest Registered Percent registered (Citizen) on \"table_4a\" where Registered Percent registered (Citizen) is above the Registered Percent registered (Citizen) of the line where STATE is \"MINNESOTA\" and on the line \"district of columbia\"",
+    "rows": [
+     [
+      "DISTRICT OF COLUMBIA",
+      86.9
+     ]
+    ],
+    "p": 0.009990325866966545
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0124",
+  "question": "In how many states (including the District of Columbia) did at least 70 percent of the citizen population vote in the November 2020 election?",
+  "kind": "answered",
+  "confidence": 0.9636454920360773,
+  "shown": 0,
+  "rows": [
+   [
+    16
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the number of lines on \"table_4a\" where Voted Percent voted (Citizen) is at least 70",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the number of lines on \"table_4a\" where Voted Percent voted (Citizen) is at least 70",
+    "rows": [
+     [
+      16
+     ]
+    ],
+    "p": 0.9636454920360773
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the number of lines on \"table_4a\" where Voted Percent voted (Citizen) is at least 70",
+    "rows": [
+     [
+      16
+     ]
+    ],
+    "p": 0.9636454920360773
+   },
+   {
+    "at": 8,
+    "right": false,
+    "read_as": "the number of lines on \"table_4a\" where Voted Percent voted (Citizen) is a number and Voted Percent voted (Total) is at least 70",
+    "rows": [
+     [
+      7
+     ]
+    ],
+    "p": 0.0020242322569211588
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the number of lines on \"table_4a\" where Voted Percent voted (Citizen) is a number and on the line \"united states\"",
+    "rows": [
+     [
+      1
+     ]
+    ],
+    "p": 0.0012159735531447936
+   },
+   {
+    "at": 16,
+    "right": false,
+    "read_as": "the number of different Voted Percent voted (Citizen) on \"table_4a\" where Voted Percent voted (Citizen) is at least 70",
+    "rows": [
+     [
+      14
+     ]
+    ],
+    "p": 0.0010979582199642304
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0128",
+  "question": "Does projected net international migration ever reach or exceed one million people in any individual year between 2023 and 2100?",
+  "kind": "erred",
+  "confidence": 0.3426596374078473,
+  "shown": 3,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "whether the highest of Net international migration1 on \"main_series\" where Year is at least 2023 is at least 1",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the highest of Net international migration1 on \"main_series\" where Net international migration1 is at least 1 and Year is \"2023\" is at least 2023",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.014083362345210206
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the highest of Net international migration1 on \"main_series\" where Net international migration1 is at least 1 and Year is \"2100\" is at least 2023",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.007586587121863462
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the highest of Net international migration1 on \"main_series\" where Year is at least 2100 is at least 2023",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.03182330062428985
+   }
+  ],
+  "listed": 28,
+  "top": [
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "whether the highest of Net international migration1 on \"main_series\" where Year is at least 2023 is at least 1",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.16874468628948858
+   },
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "whether the highest of Net international migration1 on \"main_series\" where Year is at least 2023 is at least 2023",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.08289361672465687
+   },
+   {
+    "at": 14,
+    "right": false,
+    "read_as": "whether the highest of Net international migration1 on \"main_series\" where Year is at least Net international migration1 is at least 1",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.05267029264861578
+   },
+   {
+    "at": 12,
+    "right": true,
+    "read_as": "whether the highest of Net international migration1 on \"main_series\" where Net international migration1 is at least 1 is at least 2023",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.04871456630608492
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT CASE WHEN MAX(\"Net international migration1\") >= 1000 THEN 'Yes' ELSE 'No' END AS \"Reaches or exceeds 1 million\", MAX(\"Net international migration1\") AS \"Max net international migration (thousands)\" FROM \"main_series\" WHERE \"Year\" BETWEEN 2023 AND 2100",
+   "reason": "Checks whether net international migration (reported in thousands) reaches or exceeds 1,000 (one million people) in any year from 2023 to 2100.",
+   "error": null,
+   "rows": [
+    [
+     "No",
+     976
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0141",
+  "question": "Which three states had the largest estimated veteran populations as of September 30, 2023?",
+  "kind": "warned",
+  "confidence": 0.5637343278473921,
+  "shown": 16,
+  "rows": [
+   [
+    "Totals",
+    18182788.62
+   ],
+   [
+    "Texas",
+    1534356.088
+   ],
+   [
+    "California",
+    1487167.091
+   ]
+  ],
+  "row_count": 3,
+  "right": false,
+  "read_as": "the 3 values of State with the highest highest of Veteran Population* on \"state_level_expenditures\" where Veteran Population* is above 3",
+  "listed_right": [],
+  "listed": 41,
+  "top": [
+   {
+    "at": 16,
+    "right": false,
+    "read_as": "the 3 values of State with the highest highest of Veteran Population* on \"state_level_expenditures\" where Veteran Population* is above 3",
+    "rows": [
+     [
+      "Totals",
+      18182788.62
+     ],
+     [
+      "Texas",
+      1534356.088
+     ],
+     [
+      "California",
+      1487167.091
+     ]
+    ],
+    "p": 0.5182638847112846
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "State of the 3 lines with the highest Veteran Population* on \"state_level_expenditures\" where Veteran Population* is above 3",
+    "rows": [
+     [
+      "Totals",
+      18182788.62
+     ],
+     [
+      "Totals",
+      18182788.62
+     ],
+     [
+      "Texas",
+      1534356.088
+     ]
+    ],
+    "p": 0.0632978953327888
+   },
+   {
+    "at": 25,
+    "right": false,
+    "read_as": "the 3 values of State with the highest highest of Veteran Population* on \"state_level_expenditures\" where Veteran Population* is at least 3",
+    "rows": [
+     [
+      "Totals",
+      18182788.62
+     ],
+     [
+      "Texas",
+      1534356.088
+     ],
+     [
+      "California",
+      1487167.091
+     ]
+    ],
+    "p": 0.045470443136107486
+   },
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "State of the 3 lines with the highest Veteran Population* on \"state_level_expenditures\" where Veteran Population* is at least 3",
+    "rows": [
+     [
+      "Totals",
+      18182788.62
+     ],
+     [
+      "Totals",
+      18182788.62
+     ],
+     [
+      "Texas",
+      1534356.088
+     ]
+    ],
+    "p": 0.010104612402002968
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0143",
+  "question": "Between Hawaii County and Maui County, which had more unique patients receiving VA medical care in FY 2023?",
+  "kind": "warned",
+  "confidence": 0.4984430865689482,
+  "shown": 1,
+  "rows": [
+   [
+    "HAWAII (Totals)",
+    4848.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "§ of the line with the highest Unique Patients** on \"hi\" where County/ Congressional District is \"HAWAII\" and on the line \"hawaii\" and under \"hawaii (totals)\"",
+  "listed_right": [
+   {
+    "at": 11,
+    "right": true,
+    "read_as": "the County/ Congressional District with the highest highest of Unique Patients** on \"hi\" where on the line \"hawaii\" and under \"hawaii (totals)\"",
+    "rows": [
+     [
+      "HAWAII",
+      4848.0
+     ]
+    ],
+    "p": 0.22263157896576596
+   }
+  ],
+  "listed": 49,
+  "top": [
+   {
+    "at": 11,
+    "right": true,
+    "read_as": "the County/ Congressional District with the highest highest of Unique Patients** on \"hi\" where on the line \"hawaii\" and under \"hawaii (totals)\"",
+    "rows": [
+     [
+      "HAWAII",
+      4848.0
+     ]
+    ],
+    "p": 0.22263157896576596
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "§ of the line with the highest Unique Patients** on \"hi\" where County/ Congressional District is \"HAWAII\" and on the line \"hawaii\" and under \"hawaii (totals)\"",
+    "rows": [
+     [
+      "HAWAII (Totals)",
+      4848.0
+     ]
+    ],
+    "p": 0.17440689031771925
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "§ of the line with the highest Unique Patients** on \"hi\" where County/ Congressional District is \"HAWAII\" and on the line \"hawaii\"",
+    "rows": [
+     [
+      "HAWAII (Totals)",
+      4848.0
+     ]
+    ],
+    "p": 0.15343079465309548
+   },
+   {
+    "at": 9,
+    "right": false,
+    "read_as": "the § with the highest highest of Unique Patients** on \"hi\" where County/ Congressional District is \"HAWAII\" and on the line \"hawaii\" and under \"hawaii (totals)\"",
+    "rows": [
+     [
+      "HAWAII (Totals)",
+      4848.0
+     ]
+    ],
+    "p": 0.04529907181156937
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0147",
+  "question": "What is the earliest year for which retail electricity prices are reported in the table?",
+  "kind": "warned",
+  "confidence": 0.5147333195721604,
+  "shown": 2,
+  "rows": [
+   [
+    1996.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the lowest of Year on \"price\" where Industry Sector Category holds \"retail\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the lowest of Year on \"price\"",
+    "rows": [
+     [
+      1990.0
+     ]
+    ],
+    "p": 0.27031243157191875
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the lowest of the size of Year on \"price\"",
+    "rows": [
+     [
+      1990.0
+     ]
+    ],
+    "p": 0.03087457823758108
+   },
+   {
+    "at": 15,
+    "right": true,
+    "read_as": "the lowest of Year on \"price\" where Other is a number",
+    "rows": [
+     [
+      1990.0
+     ]
+    ],
+    "p": 0.0009320721063618216
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the lowest of Year on \"price\" where Industry Sector Category holds \"retail\"",
+    "rows": [
+     [
+      1996.0
+     ]
+    ],
+    "p": 0.4134678034689713
+   },
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the lowest of Year on \"price\"",
+    "rows": [
+     [
+      1990.0
+     ]
+    ],
+    "p": 0.27031243157191875
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the lowest of the size of Year on \"price\" where Industry Sector Category holds \"retail\"",
+    "rows": [
+     [
+      1996.0
+     ]
+    ],
+    "p": 0.10126551610318918
+   },
+   {
+    "at": 19,
+    "right": false,
+    "read_as": "the lowest of Year on \"price\" where Industry Sector Category holds \"retail\" and Transportation is a number",
+    "rows": [
+     [
+      2003.0
+     ]
+    ],
+    "p": 0.08388979566375453
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0148",
+  "question": "Which two industry sector categories have the largest number of entries in the dataset?",
+  "kind": "answered",
+  "confidence": 0.9659340550725789,
+  "shown": 0,
+  "rows": [
+   [
+    "Full-Service Providers",
+    1612
+   ],
+   [
+    "Total Electric Industry",
+    1612
+   ]
+  ],
+  "row_count": 2,
+  "right": true,
+  "read_as": "the 2 values of Industry Sector Category with the most lines on \"price\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the 2 values of Industry Sector Category with the most lines on \"price\"",
+    "rows": [
+     [
+      "Full-Service Providers",
+      1612
+     ],
+     [
+      "Total Electric Industry",
+      1612
+     ]
+    ],
+    "p": 0.816505134688837
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the Industry Sector Category with the most lines on \"price\"",
+    "rows": [
+     [
+      "Full-Service Providers",
+      1612
+     ],
+     [
+      "Total Electric Industry",
+      1612
+     ]
+    ],
+    "p": 0.05614553844721072
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "the Industry Sector Category with the most lines on \"price\" where Industry Sector Category is \"Full-Service Providers\" or \"Total Electric Industry\"",
+    "rows": [
+     [
+      "Full-Service Providers",
+      1612
+     ],
+     [
+      "Total Electric Industry",
+      1612
+     ]
+    ],
+    "p": 0.009554553849582415
+   }
+  ],
+  "listed": 41,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the 2 values of Industry Sector Category with the most lines on \"price\"",
+    "rows": [
+     [
+      "Full-Service Providers",
+      1612
+     ],
+     [
+      "Total Electric Industry",
+      1612
+     ]
+    ],
+    "p": 0.816505134688837
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the Industry Sector Category with the most lines on \"price\"",
+    "rows": [
+     [
+      "Full-Service Providers",
+      1612
+     ],
+     [
+      "Total Electric Industry",
+      1612
+     ]
+    ],
+    "p": 0.05614553844721072
+   },
+   {
+    "at": 7,
+    "right": true,
+    "read_as": "the 2 values of Industry Sector Category with the most lines on \"price\" where Year is above 2",
+    "rows": [
+     [
+      "Full-Service Providers",
+      1612
+     ],
+     [
+      "Total Electric Industry",
+      1612
+     ]
+    ],
+    "p": 0.021547048821000447
+   },
+   {
+    "at": 14,
+    "right": true,
+    "read_as": "the 2 values of Industry Sector Category with the most lines on \"price\" where Year is at least 2",
+    "rows": [
+     [
+      "Full-Service Providers",
+      1612
+     ],
+     [
+      "Total Electric Industry",
+      1612
+     ]
+    ],
+    "p": 0.017023642344925243
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0150",
+  "question": "Among the states in the New England division, which one had the highest residential electricity price in August 2026?",
+  "kind": "answered",
+  "confidence": 0.7800445861869937,
+  "shown": 0,
+  "rows": [
+   [
+    "New England",
+    28.31
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "Census Division and State of the line with the highest Residential August 2026 on \"table_5_06_a\" where Census Division and State holds \"england\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "Census Division and State of the line with the highest Residential August 2026 on \"table_5_06_a\" where Census Division and State holds \"england\"",
+    "rows": [
+     [
+      "New England",
+      28.31
+     ]
+    ],
+    "p": 0.6107618285338299
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "Census Division and State of the line with the highest the size of Residential August 2026 on \"table_5_06_a\" where Census Division and State holds \"england\"",
+    "rows": [
+     [
+      "New England",
+      28.31
+     ]
+    ],
+    "p": 0.09615612525440027
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "Census Division and State of the line with the highest Residential August 2026 on \"table_5_06_a\" where Census Division and State holds \"new\"",
+    "rows": [
+     [
+      "New York",
+      28.65
+     ]
+    ],
+    "p": 0.04669821887943058
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the Census Division and State with the highest highest of Residential August 2026 on \"table_5_06_a\" where Census Division and State holds \"england\"",
+    "rows": [
+     [
+      "New England",
+      28.31
+     ]
+    ],
+    "p": 0.04579778875412655
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0151",
+  "question": "Which three Census divisions had the highest average electricity prices across all sectors in August 2026?",
+  "kind": "answered",
+  "confidence": 0.9411892083839495,
+  "shown": 0,
+  "rows": [
+   [
+    "Hawaii",
+    43.04
+   ],
+   [
+    "Pacific Noncontiguous",
+    36.46
+   ],
+   [
+    "California",
+    29.02
+   ]
+  ],
+  "row_count": 3,
+  "right": false,
+  "read_as": "the 3 values of Census Division and State with the highest highest of All Sectors August 2026 on \"table_5_06_a\" where All Sectors August 2026 is above 3",
+  "listed_right": [],
+  "listed": 26,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the 3 values of Census Division and State with the highest highest of All Sectors August 2026 on \"table_5_06_a\" where All Sectors August 2026 is above 3",
+    "rows": [
+     [
+      "Hawaii",
+      43.04
+     ],
+     [
+      "Pacific Noncontiguous",
+      36.46
+     ],
+     [
+      "California",
+      29.02
+     ]
+    ],
+    "p": 0.4333271954617733
+   },
+   {
+    "at": 6,
+    "right": false,
+    "read_as": "the 3 values of Census Division and State with the highest average of All Sectors August 2026 on \"table_5_06_a\" where All Sectors August 2026 is above 3",
+    "rows": [
+     [
+      "Hawaii",
+      43.04
+     ],
+     [
+      "Pacific Noncontiguous",
+      36.46
+     ],
+     [
+      "California",
+      29.02
+     ]
+    ],
+    "p": 0.17477871620065208
+   },
+   {
+    "at": 10,
+    "right": false,
+    "read_as": "the 3 values of Census Division and State with the highest average of All Sectors August 2026 on \"table_5_06_a\" where All Sectors August 2026 is at least 3",
+    "rows": [
+     [
+      "Hawaii",
+      43.04
+     ],
+     [
+      "Pacific Noncontiguous",
+      36.46
+     ],
+     [
+      "California",
+      29.02
+     ]
+    ],
+    "p": 0.09983314557470428
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the 3 values of Census Division and State with the highest highest of All Sectors August 2026 on \"table_5_06_a\"",
+    "rows": [
+     [
+      "Hawaii",
+      43.04
+     ],
+     [
+      "Pacific Noncontiguous",
+      36.46
+     ],
+     [
+      "California",
+      29.02
+     ]
+    ],
+    "p": 0.06710001510979832
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0152",
+  "question": "Did the U.S. national average electricity price across all sectors increase from August 2025 to August 2026?",
+  "kind": "warned",
+  "confidence": 0.465129710973226,
+  "shown": 1,
+  "rows": [
+   [
+    "No"
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "whether the average of All Sectors August 2025 on \"table_5_06_a\" where Census Division and State is \"U.S. Total\" is above the average of All Sectors August 2026 on \"table_5_06_a\" where Census Division and State is \"U.S. Total\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the average of All Sectors August 2026 on \"table_5_06_a\" where Census Division and State is \"U.S. Total\" is above the average of All Sectors August 2025 on \"table_5_06_a\" where Census Division and State is \"U.S. Total\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.41197282625311393
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the average of All Sectors August 2026 on \"table_5_06_a\" where Census Division and State holds \"s\" is above the average of All Sectors August 2025 on \"table_5_06_a\" where Census Division and State holds \"s\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.016486240064658153
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "whether the average of All Sectors August 2026 on \"table_5_06_a\" where Census Division and State holds \"u\" is above the average of All Sectors August 2025 on \"table_5_06_a\" where Census Division and State holds \"u\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.010466567361376796
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "whether the average of All Sectors August 2025 on \"table_5_06_a\" where Census Division and State is \"U.S. Total\" is above the average of All Sectors August 2026 on \"table_5_06_a\" where Census Division and State is \"U.S. Total\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.4204990901993763
+   },
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the average of All Sectors August 2026 on \"table_5_06_a\" where Census Division and State is \"U.S. Total\" is above the average of All Sectors August 2025 on \"table_5_06_a\" where Census Division and State is \"U.S. Total\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.41197282625311393
+   },
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "whether the average of All Sectors August 2025 on \"table_5_06_a\" where Census Division and State holds \"u\" is above the average of All Sectors August 2026 on \"table_5_06_a\" where Census Division and State holds \"u\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.020610449051472454
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the average of All Sectors August 2026 on \"table_5_06_a\" where Census Division and State holds \"s\" is above the average of All Sectors August 2025 on \"table_5_06_a\" where Census Division and State holds \"s\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.016486240064658153
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0155",
+  "question": "Which two sub-regions of Appalachia produced the highest amounts of coal in 2024?",
+  "kind": "answered",
+  "confidence": 0.6403269733679302,
+  "shown": 36,
+  "rows": [
+   [
+    "Appalachia Total",
+    157710.0
+   ],
+   [
+    "Appalachia Northern",
+    83951.0
+   ]
+  ],
+  "row_count": 2,
+  "right": false,
+  "read_as": "the 2 values of Coal-Producing State and Region1 with the highest highest of 2024 Production on \"table1\" where 2024 Production is above 2 and Coal-Producing State and Region1 holds \"appalachia\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 36,
+    "right": false,
+    "read_as": "the 2 values of Coal-Producing State and Region1 with the highest highest of 2024 Production on \"table1\" where 2024 Production is above 2 and Coal-Producing State and Region1 holds \"appalachia\"",
+    "rows": [
+     [
+      "Appalachia Total",
+      157710.0
+     ],
+     [
+      "Appalachia Northern",
+      83951.0
+     ]
+    ],
+    "p": 0.3720349829091119
+   },
+   {
+    "at": 14,
+    "right": false,
+    "read_as": "the 2 values of Coal-Producing State and Region1 with the highest highest of 2024 Production on \"table1\" where 2024 Production is above the 2024 Production of the line where Coal-Producing State and Region1 is \"Appalachia Central\" and Coal-Producing State and Region1 holds \"appalachia\"",
+    "rows": [
+     [
+      "Appalachia Total",
+      157710.0
+     ],
+     [
+      "Appalachia Northern",
+      83951.0
+     ]
+    ],
+    "p": 0.26829199045881835
+   },
+   {
+    "at": 10,
+    "right": false,
+    "read_as": "the 2 values of Coal-Producing State and Region1 with the highest highest of 2024 Production on \"table1\" where 2024 Production is above the 2024 Production of the line where Coal-Producing State and Region1 is \"Appalachia Central\" and on the line \"appalachia northern\" and Coal-Producing State and Region1 holds \"appalachia\"",
+    "rows": [
+     [
+      "Appalachia Northern",
+      83951.0
+     ]
+    ],
+    "p": 0.06821616782847208
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the Coal-Producing State and Region1 with the highest highest of 2024 Production on \"table1\" where Coal-Producing State and Region1 is \"Appalachia Central\" or \"Appalachia Northern\" and 2024 Production is above 2 and on the line \"appalachia northern\"",
+    "rows": [
+     [
+      "Appalachia Northern",
+      83951.0
+     ]
+    ],
+    "p": 0.0307115653246475
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0156",
+  "question": "Between 2023 and 2024, which year saw the greater total coal production in the United States?",
+  "kind": "answered",
+  "confidence": 0.9146109125348153,
+  "shown": 18,
+  "rows": [
+   [
+    "2023",
+    577954.0
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "which of 2024 Production, 2023 Production, Percent Change Production is highest by size on \"table1\" where on the line \"u.s. total\" and Coal-Producing State and Region1 is \"U.S. Total\"",
+  "listed_right": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "which of 2024 Number of Mines, 2023 Number of Mines, Percent Change Number of Mines is highest on \"table1\" where on the line \"u.s. total\"",
+    "rows": [
+     [
+      "2023",
+      560.0
+     ]
+    ],
+    "p": 0.001351437093327345
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "which of 2024 Production, 2023 Production, Percent Change Production is highest on \"table1\" where on the line \"u.s. total\"",
+    "rows": [
+     [
+      "2023",
+      577954.0
+     ]
+    ],
+    "p": 0.15032797214951132
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "which of 2024 Number of Mines, 2023 Number of Mines, Percent Change Number of Mines is highest on \"table1\" where on the line \"u.s. total\" and Coal-Producing State and Region1 is \"U.S. Total\"",
+    "rows": [
+     [
+      "2023",
+      560.0
+     ]
+    ],
+    "p": 0.01141135095162607
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 18,
+    "right": true,
+    "read_as": "which of 2024 Production, 2023 Production, Percent Change Production is highest by size on \"table1\" where on the line \"u.s. total\" and Coal-Producing State and Region1 is \"U.S. Total\"",
+    "rows": [
+     [
+      "2023",
+      577954.0
+     ]
+    ],
+    "p": 0.2634747508787598
+   },
+   {
+    "at": 7,
+    "right": true,
+    "read_as": "which of 2024 Production, 2023 Production, Percent Change Production is highest on \"table1\" where on the line \"u.s. total\" and Coal-Producing State and Region1 is \"U.S. Total\"",
+    "rows": [
+     [
+      "2023",
+      577954.0
+     ]
+    ],
+    "p": 0.22447173401986126
+   },
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "which of 2024 Number of Mines to Percent Change Production is highest on \"table1\" where on the line \"u.s. total\" and Coal-Producing State and Region1 is \"U.S. Total\"",
+    "rows": [
+     [
+      "2023 Production",
+      577954.0
+     ]
+    ],
+    "p": 0.15381894614243477
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "which of 2024 Production, 2023 Production, Percent Change Production is highest on \"table1\" where on the line \"u.s. total\"",
+    "rows": [
+     [
+      "2023",
+      577954.0
+     ]
+    ],
+    "p": 0.15032797214951132
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0165",
+  "question": "In which surveyed year did the number of doctorates awarded in education reach its highest level?",
+  "kind": "erred",
+  "confidence": 0.21690321149754632,
+  "shown": 0,
+  "rows": [
+   [
+    "7194",
+    4562.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the 1978 with the highest highest of 2023 on \"table_1_6\" where Field and citizenship status is \"Education\" and on the line \"education\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the 1978 with the highest highest of 2023 on \"table_1_6\" where Field and citizenship status is \"Education\" and on the line \"education\"",
+    "rows": [
+     [
+      "7194",
+      4562.0
+     ]
+    ],
+    "p": 0.1736721795705408
+   },
+   {
+    "at": 13,
+    "right": false,
+    "read_as": "1998 of the line with the highest 1978 on \"table_1_6\" where Field and citizenship status is \"Education\" and on the line \"education\"",
+    "rows": [
+     [
+      "6569",
+      7194.0
+     ]
+    ],
+    "p": 0.1653995827531587
+   },
+   {
+    "at": 12,
+    "right": false,
+    "read_as": "1978 of the line with the highest 1998 on \"table_1_6\" where Field and citizenship status is \"Education\" and on the line \"education\"",
+    "rows": [
+     [
+      "7194",
+      6569.0
+     ]
+    ],
+    "p": 0.14555260523262456
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the 1978 with the highest highest of 1998 on \"table_1_6\" where Field and citizenship status is \"Education\" and on the line \"education\"",
+    "rows": [
+     [
+      "7194",
+      6569.0
+     ]
+    ],
+    "p": 0.05392544198837197
+   }
+  ],
+  "retry": {
+   "outcome": "unanswerable",
+   "sql": "",
+   "reason": "The table lists citizenship statuses across multiple groups of rows but does not include any field labels to identify which rows correspond to education.",
+   "error": null,
+   "rows": []
+  }
+ },
+ {
+  "id": "fd/FD-0166",
+  "question": "What was the average annual number of doctorates awarded in computer and information sciences across the 10 surveyed years from 1978 to 2023?",
+  "kind": "answered",
+  "confidence": 0.8236496615050065,
+  "shown": 0,
+  "rows": [
+   [
+    11912.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the average of 1978 to 2023 added across on \"table_1_6\" where Field and citizenship status is \"Computer and information sciences\" and on the line \"computer and information sciences\"",
+  "listed_right": [],
+  "listed": 45,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the average of 1978 to 2023 added across on \"table_1_6\" where Field and citizenship status is \"Computer and information sciences\" and on the line \"computer and information sciences\"",
+    "rows": [
+     [
+      11912.0
+     ]
+    ],
+    "p": 0.7446436626416807
+   },
+   {
+    "at": 21,
+    "right": false,
+    "read_as": "the average of 1978 to 2023 added across on \"table_1_6\" where on the line \"computer and information sciences\" and Field and citizenship status holds \"and information sciences\"",
+    "rows": [
+     [
+      11912.0
+     ]
+    ],
+    "p": 0.036239619342690946
+   },
+   {
+    "at": 22,
+    "right": false,
+    "read_as": "the average of 1978 to 2023 added across on \"table_1_6\" where on the line \"computer and information sciences\" and Field and citizenship status holds \"computer and information\"",
+    "rows": [
+     [
+      11912.0
+     ]
+    ],
+    "p": 0.014540852993044615
+   },
+   {
+    "at": 24,
+    "right": false,
+    "read_as": "the average of 1978 to 2023 added across on \"table_1_6\" where on the line \"computer and information sciences\" and Field and citizenship status holds \"computer and\"",
+    "rows": [
+     [
+      11912.0
+     ]
+    ],
+    "p": 0.013430813508508357
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0167",
+  "question": "Which two non-science and engineering fields awarded the highest number of doctorates in 2023?",
+  "kind": "answered",
+  "confidence": 0.8277848501100881,
+  "shown": 8,
+  "rows": [
+   [
+    "Non-science and engineering",
+    12329.0
+   ],
+   [
+    "Other non-science and engineering",
+    1754.0
+   ]
+  ],
+  "row_count": 2,
+  "right": false,
+  "read_as": "Field and citizenship status of the 2 lines with the highest 2023 on \"table_1_6\" where 2023 is other than 2 and Field and citizenship status holds \"and engineering\" and on the line \"non-science and engineering\"",
+  "listed_right": [],
+  "listed": 44,
+  "top": [
+   {
+    "at": 8,
+    "right": false,
+    "read_as": "Field and citizenship status of the 2 lines with the highest 2023 on \"table_1_6\" where 2023 is other than 2 and Field and citizenship status holds \"and engineering\" and on the line \"non-science and engineering\"",
+    "rows": [
+     [
+      "Non-science and engineering",
+      12329.0
+     ],
+     [
+      "Other non-science and engineering",
+      1754.0
+     ]
+    ],
+    "p": 0.28018735332743006
+   },
+   {
+    "at": 10,
+    "right": false,
+    "read_as": "Field and citizenship status of the 2 lines with the highest 2023 on \"table_1_6\" where 2023 is other than 2 and Field and citizenship status holds \"and\" and on the line \"non-science and engineering\"",
+    "rows": [
+     [
+      "Non-science and engineering",
+      12329.0
+     ],
+     [
+      "Other non-science and engineering",
+      1754.0
+     ]
+    ],
+    "p": 0.06795488070900589
+   },
+   {
+    "at": 26,
+    "right": false,
+    "read_as": "Field and citizenship status of the 2 lines with the highest 2023 on \"table_1_6\" where 2023 is other than 2 and on the line \"non-science and engineering\"",
+    "rows": [
+     [
+      "Non-science and engineering",
+      12329.0
+     ],
+     [
+      "Other non-science and engineering",
+      1754.0
+     ]
+    ],
+    "p": 0.06391677427993774
+   },
+   {
+    "at": 11,
+    "right": false,
+    "read_as": "Field and citizenship status of the 2 lines with the highest 2023 on \"table_1_6\" where 2023 is other than 2 and Field and citizenship status holds \"non\" and on the line \"non-science and engineering\"",
+    "rows": [
+     [
+      "Non-science and engineering",
+      12329.0
+     ],
+     [
+      "Other non-science and engineering",
+      1754.0
+     ]
+    ],
+    "p": 0.056334963050963555
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0171",
+  "question": "Among the four red meats tracked (beef, veal, pork, and lamb), which three had the highest per capita availability on a boneless basis in 2019?",
+  "kind": "warned",
+  "confidence": 0.4763682416605424,
+  "shown": 0,
+  "rows": [
+   [
+    "55.35906176",
+    "48.8014439",
+    "0.842050062",
+    54.517011698000005
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------, Pork, Lamb of the 3 lines with the highest Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------ minus Lamb on \"boneles",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------, Pork, Lamb of the 3 lines with the highest Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------ minus Lamb on \"boneles",
+    "rows": [
+     [
+      "55.35906176",
+      "48.8014439",
+      "0.842050062",
+      54.517011698000005
+     ]
+    ],
+    "p": 0.43979687111694443
+   },
+   {
+    "at": 13,
+    "right": false,
+    "read_as": "Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------, Pork, Lamb of the 3 lines with the highest Pork over Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------ on \"boneless",
+    "rows": [
+     [
+      "55.35906176",
+      "48.8014439",
+      "0.842050062",
+      0.8815439125679286
+     ]
+    ],
+    "p": 0.04634673186147044
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------, Pork, Lamb of the 3 lines with the highest Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------ over Lamb on \"boneless",
+    "rows": [
+     [
+      "55.35906176",
+      "48.8014439",
+      "0.842050062",
+      65.74319539685516
+     ]
+    ],
+    "p": 0.039003973307281385
+   },
+   {
+    "at": 10,
+    "right": false,
+    "read_as": "Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------, Pork, Lamb of the 4 lines with the highest Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------ minus Lamb on \"boneles",
+    "rows": [
+     [
+      "55.35906176",
+      "48.8014439",
+      "0.842050062",
+      54.517011698000005
+     ]
+    ],
+    "p": 0.036571370543598
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0173",
+  "question": "What percentage of non-student, non-sport, non-recreational pilots held an instrument rating as of December 31, 2025?",
+  "kind": "answered",
+  "confidence": 0.8915033875522455,
+  "shown": 0,
+  "rows": [
+   [
+    0.6973764490543011
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the total of Number times Percent of Total on \"t11\" where Calendar Year is \"2025\" and Percent of Total is other than 2025, over the total of Number on \"t11\" where Calendar Year is \"2025\" and Percent of Total is other than 2025",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the total of Number times Percent of Total on \"t11\" where Calendar Year is \"2025\" and Percent of Total is other than 2025, over the total of Number on \"t11\" where Calendar Year is \"2025\" and Percent of Total is other than 2025",
+    "rows": [
+     [
+      0.6973764490543011
+     ]
+    ],
+    "p": 0.8915033875522455
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the total of Number times Percent of Total on \"t11\" where Calendar Year is other than 2025, over the total of Number on \"t11\" where Calendar Year is other than 2025",
+    "rows": [
+     [
+      0.6428936260129237
+     ]
+    ],
+    "p": 0.012429070115305694
+   },
+   {
+    "at": 12,
+    "right": false,
+    "read_as": "the total of Number times Percent of Total on \"t11\" where Calendar Year is \"2025\" and Percent of Total is other than 2025, over the total of Percent of Total on \"t11\" where Calendar Year is \"2025\" and Percent of Total is other than 2025",
+    "rows": [
+     [
+      355473.0
+     ]
+    ],
+    "p": 0.003336362549065098
+   },
+   {
+    "at": 17,
+    "right": false,
+    "read_as": "the total of Percent of Total on \"t11\" where Percent of Total is other than Calendar Year and Calendar Year is \"2025\", over the total of Percent of Total on \"t11\" where Percent of Total is other than Calendar Year and Calendar Year is other than 2025",
+    "rows": [
+     [
+      0.04520955355999611
+     ]
+    ],
+    "p": 0.0010938087317577787
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0174",
+  "question": "Which three states in the Central Region had the highest count of active pilots as of the end of 2025?",
+  "kind": "erred",
+  "confidence": 0.09496221727709403,
+  "shown": 0,
+  "rows": [
+   [
+    "Central Region--Total",
+    66396.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "FAA REGION AND STATE of the 3 lines with the highest Total Pilots on \"t5\" where Total Pilots is above 3 and FAA REGION AND STATE holds \"central region\"",
+  "listed_right": [],
+  "listed": 48,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "FAA REGION AND STATE of the 3 lines with the highest Total Pilots on \"t5\" where Total Pilots is above 3 and FAA REGION AND STATE holds \"central region\"",
+    "rows": [
+     [
+      "Central Region--Total",
+      66396.0
+     ]
+    ],
+    "p": 0.032664040335379146
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "FAA REGION AND STATE of the 3 lines with the highest Total Pilots on \"t5\" where Total Pilots is above 3 and FAA REGION AND STATE holds \"central\"",
+    "rows": [
+     [
+      "Central Region--Total",
+      66396.0
+     ]
+    ],
+    "p": 0.022995571630829784
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "FAA REGION AND STATE of the 3 lines with the highest Total Pilots on \"t5\" where Total Pilots is above 3 and FAA REGION AND STATE holds \"region\"",
+    "rows": [
+     [
+      "Southern Region--Total",
+      152814.0
+     ],
+     [
+      "Eastern Region--Total",
+      148195.0
+     ],
+     [
+      "Western-Pacific Region--Total",
+      131537.0
+     ]
+    ],
+    "p": 0.019437443876364882
+   },
+   {
+    "at": 6,
+    "right": false,
+    "read_as": "FAA REGION AND STATE of the 3 lines with the highest the size of Total Pilots on \"t5\" where Total Pilots is above 3 and FAA REGION AND STATE holds \"central\"",
+    "rows": [
+     [
+      "Central Region--Total",
+      66396.0
+     ]
+    ],
+    "p": 0.016171568880766655
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"FAA REGION AND STATE\" AS \"State\", \"Total Pilots\" FROM \"t5\" WHERE rowid > (SELECT rowid FROM \"t5\" WHERE \"FAA REGION AND STATE\" = 'Central Region--Total') AND rowid < (SELECT MIN(rowid) FROM \"t5\" WHERE \"FAA REGION AND STATE\" LIKE '%--Total%' AND rowid > (SELECT rowid FROM \"t5\" WHERE \"FAA REGION AND STATE\" = 'Central Region--Total')) ORDER BY \"Total Pilots\" DESC LIMIT 3",
+   "reason": "The query selects the three states listed between the Central Region total and the next region total in table t5 with the highest Total Pilots count.",
+   "error": null,
+   "rows": [
+    [
+     "Tennessee",
+     21250
+    ],
+    [
+     "Missouri",
+     13964
+    ],
+    [
+     "Kentucky",
+     9578
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0175",
+  "question": "Did commercial rotorcraft pilots outnumber private rotorcraft pilots at the end of 2025?",
+  "kind": "erred",
+  "confidence": 0.3731077932132976,
+  "shown": 2,
+  "rows": [
+   [
+    "No"
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "whether the total of 2025 to 2001 added across on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial helicopter\" is equal to the total of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial helicopter\"",
+  "listed_right": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the total of the size of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"private\" and on the line \"private--total\" is equal to the total of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"private\" and on the line \"private--total\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.021530980211642594
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "whether the total of the size of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial helicopter\" is equal to the total of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial helicopter\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.10568327663196095
+   },
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "whether the total of the size of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"private\" and on the line \"commercial helicopter\" is equal to the total of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"private\" and on the line \"commercial helicopter\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.023030564954886503
+   }
+  ],
+  "listed": 46,
+  "top": [
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "whether the total of the size of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial helicopter\" is equal to the total of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial helicopter\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.10568327663196095
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "whether the total of 2025 to 2001 added across on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial helicopter\" is equal to the total of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial helicopter\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.03395487853827415
+   },
+   {
+    "at": 16,
+    "right": false,
+    "read_as": "whether the total of the size of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial helicopter\" is above the total of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial helicopter\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.028804437176039355
+   },
+   {
+    "at": 12,
+    "right": true,
+    "read_as": "whether the total of the size of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial--total\" is equal to the total of 2025 on \"t7\" where CLASS OF CERTIFICATE holds \"commercial\" and on the line \"commercial--total\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.026091424950685112
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT CASE WHEN (SELECT \"2025\" FROM \"t7\" WHERE LOWER(\"CLASS OF CERTIFICATE\") LIKE 'commercial%total%') > (SELECT \"2025\" FROM \"t7\" WHERE LOWER(\"CLASS OF CERTIFICATE\") LIKE 'private%total%') THEN 'Yes' ELSE 'No' END AS \"Commercial Outnumbered Private\", (SELECT \"2025\" FROM \"t7\" WHERE LOWER(\"CLASS OF CERTIFICATE\") LIKE 'commercial%total%') AS \"Commercial Rotorcraft Pilots 2025\", (SELECT \"2025\" FROM \"t7\" WHERE LOWER(\"CLASS OF CERTIFICATE\") LIKE 'private%total%') AS \"Private Rotorcraft Pilots 2025\"",
+   "reason": "The query compares the 2025 counts for Commercial total and Private total rotorcraft pilots in table t7 to determine whether commercial pilots outnumbered private pilots.",
+   "error": null,
+   "rows": [
+    [
+     "Yes",
+     19230,
+     5492
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0176",
+  "question": "Which FAA region had the greatest number of instrument ratings held at the end of 2025?",
+  "kind": "erred",
+  "confidence": 0.3582833378228552,
+  "shown": 1,
+  "rows": [
+   [
+    "Total--All Pilots",
+    68788.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the CLASS OF CERTIFICATE with the highest highest of Southern on \"t9\" where on the line \"total--all pilots\"",
+  "listed_right": [],
+  "listed": 48,
+  "top": [
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the CLASS OF CERTIFICATE with the highest highest of Southern on \"t9\" where on the line \"total--all pilots\"",
+    "rows": [
+     [
+      "Total--All Pilots",
+      68788.0
+     ]
+    ],
+    "p": 0.3582833378228552
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the CLASS OF CERTIFICATE with the highest highest of Total 1/ on \"t9\" where on the line \"total--all pilots\"",
+    "rows": [
+     [
+      "Total--All Pilots",
+      355473.0
+     ]
+    ],
+    "p": 0.23426046664040562
+   },
+   {
+    "at": 6,
+    "right": false,
+    "read_as": "the CLASS OF CERTIFICATE with the highest highest of Total 1/ on \"t9\"",
+    "rows": [
+     [
+      "Airline Transport Airplane (only)",
+      177188.0
+     ]
+    ],
+    "p": 0.034067780667045064
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the CLASS OF CERTIFICATE with the highest highest of Southern on \"t9\" where under \"airplane\"",
+    "rows": [
+     [
+      "Airline Transport Airplane (only)",
+      36584.0
+     ]
+    ],
+    "p": 0.022996169178144954
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"FAA Region\", \"Instrument Ratings\" FROM (SELECT 'Alaskan' AS \"FAA Region\", \"Alaskan\" AS \"Instrument Ratings\" FROM \"t9\" WHERE \"Total 1/\" = (SELECT MAX(\"Total 1/\") FROM \"t9\") UNION ALL SELECT 'Central', \"Central\" FROM \"t9\" WHERE \"Total 1/\" = (SELECT MAX(\"Total 1/\") FROM \"t9\") UNION ALL SELECT 'Eastern', \"Eastern\" FROM \"t9\" WHERE \"Total 1/\" = (SELECT MAX(\"Total 1/\") FROM \"t9\") UNION ALL SELECT 'Great Lakes', \"Great Lakes\" FROM \"t9\" WHERE \"Total 1/\" = (SELECT MAX(\"Total 1/\") FROM \"t9\") UNION ALL SELECT 'Northwest Mountain', \"Northwest Mountain\" FROM \"t9\" WHERE \"Total 1/\" = (SELECT MAX(\"Total 1/\") FROM \"t9\") UNION ALL SELECT 'Southern', \"Southern\" FROM \"t9\" WHERE \"Total 1/\" = (SELECT MAX(\"Total 1/\") FROM \"t9\") UNION ALL SELECT 'Southwest', \"South- west\" FROM \"t9\" WHERE \"Total 1/\" = (SELECT MAX(\"Total 1/\") FROM \"t9\") UNION ALL SELECT 'Western-Pacific', \"Western- Pacific\" FROM \"t9\" WHERE \"Total 1/\" = (SELECT MAX(\"Total 1/\") FROM \"t9\")) ORDER BY \"Instrument Ratings\" DESC LIMIT 1",
+   "reason": "Finds the FAA region with the highest total instrument ratings from the grand total row of table t9.",
+   "error": null,
+   "rows": [
+    [
+     "Southern",
+     36584
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0180",
+  "question": "In 2024, how many states or territories reported having zero unsheltered homeless veterans?",
+  "kind": "answered",
+  "confidence": 0.7687078017688855,
+  "shown": 0,
+  "rows": [
+   [
+    0
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the number of lines on \"2024\" where Unsheltered Homeless Veterans, 2024 is at most 0",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the number of lines on \"2024\" where Unsheltered Homeless Veterans, 2024 is at most 0",
+    "rows": [
+     [
+      0
+     ]
+    ],
+    "p": 0.7311407682210839
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "the number of different Unsheltered Homeless Veterans, 2024 on \"2024\" where Unsheltered Homeless Veterans, 2024 is at most 0",
+    "rows": [
+     [
+      0
+     ]
+    ],
+    "p": 0.010649209845320131
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "the number of lines on \"2024\" where Unsheltered Homeless Veterans, 2024 is blank",
+    "rows": [
+     [
+      0
+     ]
+    ],
+    "p": 0.00606299367293703
+   }
+  ],
+  "listed": 27,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the number of lines on \"2024\" where Unsheltered Homeless Veterans, 2024 is at most 0",
+    "rows": [
+     [
+      0
+     ]
+    ],
+    "p": 0.7311407682210839
+   },
+   {
+    "at": 25,
+    "right": true,
+    "read_as": "the number of different State on \"2024\" where Unsheltered Homeless Veterans, 2024 is at most 0",
+    "rows": [
+     [
+      0
+     ]
+    ],
+    "p": 0.01930140568541731
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "the number of different Unsheltered Homeless Veterans, 2024 on \"2024\" where Unsheltered Homeless Veterans, 2024 is at most 0",
+    "rows": [
+     [
+      0
+     ]
+    ],
+    "p": 0.010649209845320131
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the number of different Unsheltered Homeless Veterans, 2024 on the 7 tabs \"2024\" to \"2018\" together where Unsheltered Homeless Veterans, 2024 is at most 0",
+    "rows": [
+     [
+      1
+     ]
+    ],
+    "p": 0.010216447855072787
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0188",
+  "question": "In which month of fiscal year 2023 did the U.S. total number of child TANF recipients reach its lowest level?",
+  "kind": "answered",
+  "confidence": 0.9607617533243266,
+  "shown": 18,
+  "rows": [
+   [
+    "Sep-23",
+    1409991.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "which of Oct-22 to Sep-23 is lowest on \"children\" where on the line \"u.s. totals\" and State is \"U.S. Totals\"",
+  "listed_right": [],
+  "listed": 47,
+  "top": [
+   {
+    "at": 18,
+    "right": false,
+    "read_as": "which of Oct-22 to Sep-23 is lowest on \"children\" where on the line \"u.s. totals\" and State is \"U.S. Totals\"",
+    "rows": [
+     [
+      "Sep-23",
+      1409991.0
+     ]
+    ],
+    "p": 0.3936985860644464
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "which of Oct-22 to Sep-23 is lowest on \"children\" where on the line \"u.s. totals\" and State holds \"s\"",
+    "rows": [
+     [
+      "Sep-23",
+      1409991.0
+     ]
+    ],
+    "p": 0.17873550592209997
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "which of Oct-22 to Sep-23 is lowest on \"children\" where on the line \"u.s. totals\" and State holds \"u\"",
+    "rows": [
+     [
+      "Sep-23",
+      1409991.0
+     ]
+    ],
+    "p": 0.08573877022961324
+   },
+   {
+    "at": 21,
+    "right": false,
+    "read_as": "which of Oct-22 to Sep-23 is lowest by size on \"children\" where on the line \"u.s. totals\" and State is \"U.S. Totals\"",
+    "rows": [
+     [
+      "Sep-23",
+      1409991.0
+     ]
+    ],
+    "p": 0.08167078409875479
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0192",
+  "question": "Among state FIPS codes 48, 49, 50, and 51, which two states had the highest number of establishments in 2022?",
+  "kind": "erred",
+  "confidence": 0.24180887366893764,
+  "shown": 2,
+  "rows": [
+   [
+    "6",
+    892820.0
+   ],
+   [
+    "48",
+    591418.0
+   ]
+  ],
+  "row_count": 2,
+  "right": false,
+  "read_as": "the 2 values of st with the highest highest of estabs on \"census_business_dynamics_by_state\" where year is equal to 2022 and st is above 2",
+  "listed_right": [],
+  "listed": 43,
+  "top": [
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the 2 values of st with the highest highest of estabs on \"census_business_dynamics_by_state\" where year is equal to 2022 and st is above 2",
+    "rows": [
+     [
+      "6",
+      892820.0
+     ],
+     [
+      "48",
+      591418.0
+     ]
+    ],
+    "p": 0.08338332261728187
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the 2 values of st with the highest highest of estabs on \"census_business_dynamics_by_state\" where year is equal to 2022",
+    "rows": [
+     [
+      "6",
+      892820.0
+     ],
+     [
+      "48",
+      591418.0
+     ]
+    ],
+    "p": 0.07984784582739203
+   },
+   {
+    "at": 9,
+    "right": false,
+    "read_as": "the 2 values of st with the highest highest of estabs on \"census_business_dynamics_by_state\" where year is \"2022\"",
+    "rows": [
+     [
+      "6",
+      892820.0
+     ],
+     [
+      "48",
+      591418.0
+     ]
+    ],
+    "p": 0.02570522613919983
+   },
+   {
+    "at": 19,
+    "right": false,
+    "read_as": "the 2 values of st with the highest highest of estabs on \"census_business_dynamics_by_state\" where year is \"2022\" and st is above 2",
+    "rows": [
+     [
+      "6",
+      892820.0
+     ],
+     [
+      "48",
+      591418.0
+     ]
+    ],
+    "p": 0.013794460490385813
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"st\" AS \"state_fips\", \"estabs\" AS \"establishments\" FROM \"census_business_dynamics_by_state\" WHERE \"year\" = 2022 AND \"st\" IN (48, 49, 50, 51) ORDER BY \"estabs\" DESC LIMIT 2",
+   "reason": "Finds the two state FIPS codes among 48, 49, 50, and 51 with the highest number of establishments in 2022.",
+   "error": null,
+   "rows": [
+    [
+     48,
+     591418
+    ],
+    [
+     51,
+     189321
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0195",
+  "question": "Across all recorded months, how many months had at least one fatality involving commercial air carriers?",
+  "kind": "erred",
+  "confidence": 0.096156674362039,
+  "shown": 14,
+  "rows": [
+   [
+    221
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the number of lines on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is at least 1 and Air Safety - Air Carrier Fatalities is blank",
+  "listed_right": [],
+  "listed": 45,
+  "top": [
+   {
+    "at": 14,
+    "right": false,
+    "read_as": "the number of lines on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is at least 1 and Air Safety - Air Carrier Fatalities is blank",
+    "rows": [
+     [
+      221
+     ]
+    ],
+    "p": 0.096156674362039
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the number of lines on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is at least 1",
+    "rows": [
+     [
+      545
+     ]
+    ],
+    "p": 0.051565353067186966
+   },
+   {
+    "at": 11,
+    "right": false,
+    "read_as": "the number of lines on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is at least 1 and Air Safety - Air Carrier Fatalities is \"1\"",
+    "rows": [
+     [
+      9
+     ]
+    ],
+    "p": 0.03904052675585862
+   },
+   {
+    "at": 18,
+    "right": false,
+    "read_as": "the number of lines on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is at least 1 and Air Safety - Air Carrier Fatalities is \"0\"",
+    "rows": [
+     [
+      294
+     ]
+    ],
+    "p": 0.028550567770278163
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT COUNT(*) AS \"Months with Air Carrier Fatalities\" FROM \"dot_bts_monthly_transport_63509c09\" WHERE \"Air Safety - Air Carrier Fatalities\" >= 1",
+   "reason": "Counts the number of monthly records where Air Safety - Air Carrier Fatalities is at least 1.",
+   "error": null,
+   "rows": [
+    [
+     30
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0196",
+  "question": "What was the combined number of air carrier fatalities across all months where more than 10 fatalities occurred?",
+  "kind": "warned",
+  "confidence": 0.4491309428938505,
+  "shown": 8,
+  "rows": [
+   [
+    571.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the total of Air Safety - General Aviation Fatalities on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is above 10 and Air Safety - Air Carrier Fatalities is above 10, plus the total of Air Safety - General Aviation Fatalities on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is above 10 and Air Safety - Air Carrier Fatalit",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 8,
+    "right": false,
+    "read_as": "the total of Air Safety - General Aviation Fatalities on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is above 10 and Air Safety - Air Carrier Fatalities is above 10, plus the total of Air Safety - General Aviation Fatalities on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is above 10 and Air Safety - Air Carrier Fatalit",
+    "rows": [
+     [
+      571.0
+     ]
+    ],
+    "p": 0.41097431048828315
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the total of Air Safety - General Aviation Fatalities on \"dot_bts_monthly_transport_63509c09\" where U.S. Air Carrier Cargo (millions of revenue ton-miles) - International is above Air Safety - General Aviation Fatalities and Air Safety - Air Carrier Fatalities is above 10, plus the total of Air Safety - General Aviation Fatalities on \"dot_bts_monthly_transport_63509c09\" where U.S. Air Carrier Carg",
+    "rows": [
+     [
+      142.0
+     ]
+    ],
+    "p": 0.18797838329150912
+   },
+   {
+    "at": 22,
+    "right": false,
+    "read_as": "the total of Air Safety - General Aviation Fatalities on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is above Rail Fatalities at Highway-Rail Crossings and Air Safety - Air Carrier Fatalities is above 10, plus the total of Air Safety - General Aviation Fatalities on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is above ",
+    "rows": [
+     [
+      571.0
+     ]
+    ],
+    "p": 0.03815663240556738
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the total of Air Safety - General Aviation Fatalities on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General Aviation Fatalities is above Air Safety - Air Carrier Fatalities and U.S. Air Carrier Cargo (millions of revenue ton-miles) - International is above 10, plus the total of Air Safety - General Aviation Fatalities on \"dot_bts_monthly_transport_63509c09\" where Air Safety - General ",
+    "rows": [
+     [
+      17984.0
+     ]
+    ],
+    "p": 0.024508621571240907
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0199",
+  "question": "Does international flight activity account for more reporting entries than domestic flight activity?",
+  "kind": "warned",
+  "confidence": 0.529215101547683,
+  "shown": 0,
+  "rows": [
+   [
+    "No"
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "whether Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"International\" is above Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"Domestic\"",
+  "listed_right": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"Domestic\" is above Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"International\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.1161821758936303
+   },
+   {
+    "at": 7,
+    "right": true,
+    "read_as": "whether the total of Activity Period plus Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"International\" is above the total of Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"International\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.009708860547984014
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "whether the total of Activity Period plus Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"Domestic\" is above the total of Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"Domestic\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.0038574566750728696
+   }
+  ],
+  "listed": 10,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "whether Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"International\" is above Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"Domestic\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.30156749511654074
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"Domestic\" is above Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"International\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.1161821758936303
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "whether Activity Period on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"International\" is above Activity Period on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"Domestic\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.08514819601669689
+   },
+   {
+    "at": 6,
+    "right": false,
+    "read_as": "whether the number of different Passenger Count on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"International\" is equal to the number of lines on \"sf_air_traffic_passenger_98644713\" where GEO Summary is \"International\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.05222427346653766
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0208",
+  "question": "How many cyclists were counted on the east sidewalk during the hour recorded at 5:00 PM on October 2, 2012?",
+  "kind": "erred",
+  "confidence": 0.10753011271972933,
+  "shown": 3,
+  "rows": [
+   [
+    "81"
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk on \"seattle_fremont_bridge_bi_3b7ac1e4\" on the line after the line where Date is \"10/03/2015 05:00:00 PM\"",
+  "listed_right": [],
+  "listed": 9,
+  "top": [
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk on \"seattle_fremont_bridge_bi_3b7ac1e4\" on the line after the line where Date is \"10/03/2015 05:00:00 PM\"",
+    "rows": [
+     [
+      "81"
+     ]
+    ],
+    "p": 0.10753011271972933
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk on \"seattle_fremont_bridge_bi_3b7ac1e4\" on the line before the line where Date is \"10/03/2015 05:00:00 PM\"",
+    "rows": [
+     [
+      "83"
+     ]
+    ],
+    "p": 0.08672648623028792
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk on \"seattle_fremont_bridge_bi_3b7ac1e4\" where Date holds \"2012\"",
+    "rows": [
+     [
+      "7"
+     ]
+    ],
+    "p": 0.038510418279737224
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk on \"seattle_fremont_bridge_bi_3b7ac1e4\" on the line after the line where Date holds \"2012\"",
+    "rows": [
+     [
+      "55"
+     ]
+    ],
+    "p": 0.022062472856651534
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk\" AS \"East Sidewalk Cyclists\" FROM \"seattle_fremont_bridge_bi_3b7ac1e4\" WHERE \"Date\" = '10/02/2012 05:00:00 PM'",
+   "reason": "The query selects the east sidewalk cyclist count for the row matching 5:00 PM on October 2, 2012.",
+   "error": null,
+   "rows": [
+    [
+     393
+    ]
+   ]
+  }
+ }
+]

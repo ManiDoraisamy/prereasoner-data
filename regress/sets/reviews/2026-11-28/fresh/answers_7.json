@@ -1,0 +1,150 @@
+[
+ {
+  "id": "fd/FD-0097",
+  "answer": 381,
+  "confidence": "high",
+  "how": "CSV: the one row with FirstDateOfWeek 2020-11-08, LastDateOfWeek 2020-11-14 (MMWR week 46 of 2020), Disease 'Chlamydia', Place_name 'Oregon'; its Cases cell.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0098",
+  "answer": "Gonorrhea",
+  "confidence": "high",
+  "how": "CSV: rows for the week 2020-11-15 to 2020-11-21 (MMWR week 47 of 2020), Cases for Disease 'Gonorrhea' (128) against 'Salmonellosis' (6).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0099",
+  "answer": "no",
+  "confidence": "high",
+  "how": "CSV: the one row with LastDateOfWeek 2020-11-07 (MMWR week 45 of 2020), Disease 'Congenital syphilis'; its Cases cell is 0.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0100",
+  "answer": "2025",
+  "confidence": "medium",
+  "how": "CSV: count of rows (one row is one condition's report for one week) by MMWRyear; 2025 has 2014 rows (53 MMWR weeks x 38 conditions), every other full year has 1976 (52 weeks).",
+  "ambiguity": "If 'number of weekly disease reports' is read as the number of cases reported (sum of Cases by MMWRyear) the answer is 2021 (30920 cases; 2025 has 26511). The row-count lead of 2025 comes only from its 53rd MMWR week."
+ },
+ {
+  "id": "fd/FD-0109",
+  "answer": 16297551,
+  "confidence": "high",
+  "how": "Sheet '1' (Table 1, thousand dollars): the California line, column 'Elementary-secondary revenue / From federal sources' (cell D16); Table 2's California total is the same figure.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0110",
+  "answer": 13,
+  "confidence": "high",
+  "how": "Sheet '10' (Table 10, thousand dollars): column 'Debt outstanding at end of fiscal year / Total' (column C) over the 50 state lines and the District of Columbia line, the 'United States' line left out; lines above 10,000,000: Texas, California, New York, Pennsylvania, Illinois, Michigan, Minnesota, Washington, Ohio, Colorado, Florida, Oregon, Indiana. South Carolina (9,925,283) is the nearest below.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0111",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "Sheet '10' (Table 10, thousand dollars): column 'Debt transactions / Long-term debt issued' (column F), Texas line (15487670) against California line (10066705).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0112",
+  "answer": "State sources",
+  "confidence": "high",
+  "how": "Sheet '5' (Table 5, percentage distribution): the Vermont line, the 'Total' columns under 'Federal sources' (10.5), 'State sources' (87.4) and 'Local sources' (2.1).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0169",
+  "answer": "2010",
+  "confidence": "high",
+  "how": "Sheet 'Leading' (boneless weight, pounds per capita), years 1909-2021: column 'Chicken' against column 'Beef'; beef is higher in every year through 2009 (58.1 vs 56.1) and chicken is higher from 2010 on (58.0 vs 56.7). The 'Boneless' sheet holds the same figures (the 'Carcass' and 'Retail' sheets, which are not boneless weight, cross earlier: 2003 and 1993).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0170",
+  "answer": 203.9352090166692,
+  "confidence": "high",
+  "how": "Sheet 'Boneless' (pounds per capita): the 2019 line, last column 'Total' (cell L117, the sum of the red meat total 105.2, the poultry total 79.6 and fish and shellfish 19.1); the sheet prints it as 203.9.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0171",
+  "answer": [
+   "Beef",
+   "Pork",
+   "Lamb"
+  ],
+  "confidence": "high",
+  "how": "Sheet 'Boneless' (pounds per capita): the 2019 line, the red meat columns Beef (55.4), Veal (0.2), Pork (48.8) and Lamb (0.8), highest first.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0172",
+  "answer": 8,
+  "confidence": "high",
+  "how": "Sheet 'Leading' (boneless weight, pounds per capita): column 'Chicken' for the 21 lines 2000-2020, the years above 60: 2005, 2006, 2015, 2016, 2017, 2018, 2019, 2020. 2007 (59.9) and 2004 (59.3) are the nearest below; the 'Boneless' sheet's Chicken column is identical.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0125",
+  "answer": "2080",
+  "confidence": "high",
+  "how": "Sheet 'Main series' (thousands, July 1): column 'Population' over the lines 2022-2100; the highest is 369363 in 2080, and the 'Numeric change since prior year' column turns negative in 2081.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0126",
+  "answer": 29134,
+  "confidence": "high",
+  "how": "Sheet 'Main series' (thousands): column 'Vital events / Births', sum of the eight lines 2023-2030 (3627 + 3632 + 3637 + 3641 + 3645 + 3648 + 3651 + 3653).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0127",
+  "answer": 360639,
+  "confidence": "high",
+  "how": "Sheet 'Main series' (thousands, resident population as of July 1): the 2050 line, column 'Population' (cell B36).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0128",
+  "answer": "no",
+  "confidence": "high",
+  "how": "Sheet 'Main series' (thousands): column 'Net international migration' over the lines 2023-2100; its highest value is 976 (thousand), in 2077, 2078, 2079, 2080, below 1,000.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0129",
+  "answer": 39576757,
+  "confidence": "high",
+  "how": "Sheet 'Table 1': the California line, column 'APPORTIONMENT POPULATION (APRIL 1, 2020)' (cell B9).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0130",
+  "answer": "Texas",
+  "confidence": "high",
+  "how": "Sheet 'Table 1': column 'CHANGE FROM 2010 CENSUS APPORTIONMENT' over the 50 state lines; the only value of 2 or more is Texas (+2); Colorado, Florida, Montana, North Carolina and Oregon gained 1 each.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0131",
+  "answer": [
+   "California",
+   "Texas",
+   "Florida"
+  ],
+  "confidence": "high",
+  "how": "Sheet 'Table 1': column 'APPORTIONMENT POPULATION (APRIL 1, 2020)' over the 50 state lines (the total line left out), largest first: California 39,576,757, Texas 29,183,290, Florida 21,570,527; New York is fourth with 20,215,751.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0132",
+  "answer": 7612763,
+  "confidence": "high",
+  "how": "Sheet 'Table 1': column 'APPORTIONMENT POPULATION (APRIL 1, 2020)', the Texas line (29,183,290) minus the Florida line (21,570,527).",
+  "ambiguity": null
+ }
+]

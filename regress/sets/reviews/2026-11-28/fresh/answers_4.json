@@ -1,0 +1,150 @@
+[
+ {
+  "id": "fd/FD-0205",
+  "answer": 13421194,
+  "confidence": "high",
+  "how": "CSV (no sheet): sum of the 'Fremont Bridge Sidewalks, south of N 34th St Total' column over all 122,675 hourly lines (30 of them blank), which equals the 'Cyclist West Sidewalk' sum 7,422,004 plus the 'Cyclist East Sidewalk' sum 5,999,190; Total equals West plus East on every line.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0206",
+  "answer": 1422814,
+  "confidence": "high",
+  "how": "CSV (no sheet): sum of the 'Cyclist West Sidewalk' column (7,422,004) minus the sum of the 'Cyclist East Sidewalk' column (5,999,190) over every line, 10/02/2012 01:00 PM to 09/30/2026 11:00 PM.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0207",
+  "answer": 30,
+  "confidence": "high",
+  "how": "CSV (no sheet): count of hourly lines whose Total cell is blank (the same 30 lines are blank in West and East: the 14 spring clock-change 2 AM hours of 2013-2026, 2 on 06/14/2013, 3 on 04/21/2015, 11 on 04/18/2023); no hour of the span is absent from the file.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0208",
+  "answer": 393,
+  "confidence": "high",
+  "how": "CSV (no sheet): the line dated '10/02/2012 05:00:00 PM', column 'Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk' (that line: Total 563, West 170, East 393).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0117",
+  "answer": 71.4,
+  "confidence": "high",
+  "how": "Sheet1: the block under the year line 2020, line 'Midwest', column 'Second Quarter' (cell C423).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0118",
+  "answer": 7.9,
+  "confidence": "high",
+  "how": "Sheet1: the block under the year line 2024, column 'Third Quarter': Midwest 70.1 (D451) minus Northeast 62.2 (D450).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0119",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "Sheet1: the block under the year line 2020, line 'South', column 'Second Quarter' = 71.1 (C424), which is above 70.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0120",
+  "answer": "2019",
+  "confidence": "high",
+  "how": "Sheet1: line 'United States', column 'Fourth Quarter', under the year lines 2015 to 2019: 63.8, 63.7, 64.2, 64.8, 65.1; the highest is 2019.",
+  "ambiguity": "If 'between 2015 and 2019' is read as excluding the end years (2016-2018 only), the answer is 2018 (64.8)."
+ },
+ {
+  "id": "fd/FD-0053",
+  "answer": 26.4,
+  "confidence": "high",
+  "how": "Sheet1: the line with Year 2024, County 'STATEWIDE', Procedure 'Uncomplicated Cesarean Delivery', column Rate (its Count is 87,617); the separate 'Uncomplicated Primary Cesarean Delivery' line reads 15.3.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0054",
+  "answer": "2020",
+  "confidence": "high",
+  "how": "Sheet1: count of data lines for each value of column Year: 2020 699, 2021 675, 2022 660, 2023 651, 2024 621 (3,306 lines in all).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0055",
+  "answer": "Los Angeles",
+  "confidence": "high",
+  "how": "Sheet1: count of data lines for each value of column County: Los Angeles 714, then San Bernardino 204 (the STATEWIDE lines number 15); the sum of column Count also puts Los Angeles first among counties.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0056",
+  "answer": [
+   "Los Angeles",
+   "San Bernardino",
+   "Riverside"
+  ],
+  "confidence": "high",
+  "how": "Sheet1: count of data lines for each value of column County, largest first: Los Angeles 714, San Bernardino 204, Riverside 201 (Orange and San Diego follow, tied at 189).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0049",
+  "answer": 81,
+  "confidence": "high",
+  "how": "Sheet HCP_FLU_BY_HOSP_CNTY: the line with Facility_Name 'ALAMEDA HOSPITAL' (Influenza_Season 2025-26), column HCP_Percent_Vaccinated = 81 (HCP_Total_Number_Vaccinated 557 of HCP_Total_Number_Working 691).",
+  "ambiguity": "The sheet prints whole percents; computed from the same line's counts, 557 / 691 = 80.6078 percent (80.6)."
+ },
+ {
+  "id": "fd/FD-0050",
+  "answer": 38,
+  "confidence": "high",
+  "how": "Sheet HCP_FLU_BY_HOSP_CNTY: count of lines whose Hospital_Type is 'Critical Access' (38 lines, 38 distinct Facility_IDs, all of season 2025-26).",
+  "ambiguity": "5 of the 38 are marked 'Non-reporter' in Notes and carry no counts; counting only the Critical Access hospitals that reported gives 33."
+ },
+ {
+  "id": "fd/FD-0051",
+  "answer": "UCSF MEDICAL CENTER",
+  "confidence": "high",
+  "how": "Sheet HCP_FLU_BY_HOSP_CNTY: column HCP_Total_Number_Vaccinated, line 'UCSF MEDICAL CENTER' 11,244 against line 'KECK HOSPITAL OF USC' 5,203 (the other UCSF lines, Mission Bay 1,875 and Mount Zion, a non-reporter, are separate facilities and do not change the outcome).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0052",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "Sheet HCP_FLU_BY_HOSP_CNTY: the line with Facility_Name \"RADY CHILDREN'S HOSPITAL - SAN DIEGO\", column HCP_Percent_Vaccinated = 93 (6,532 vaccinated of 7,030 working, 92.9 percent), which is at least 90.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0149",
+  "answer": 47.18,
+  "confidence": "high",
+  "how": "Sheet Table_5_06_A: line 'Hawaii', column Residential / August 2026 (cell B65), in cents per kilowatthour as the title states.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0150",
+  "answer": "Maine",
+  "confidence": "high",
+  "how": "Sheet Table_5_06_A: the six state lines printed under the 'New England' line, column Residential / August 2026: Maine 32.11, Massachusetts 30.48, Rhode Island 28.18, New Hampshire 27.64, Connecticut 24.51, Vermont 23.84.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0151",
+  "answer": [
+   "Pacific Noncontiguous",
+   "New England",
+   "Pacific Contiguous"
+  ],
+  "confidence": "medium",
+  "how": "Sheet Table_5_06_A: the ten Census division lines (the lines that are not states and not 'U.S. Total'), column All Sectors / August 2026, largest first: Pacific Noncontiguous 36.46, New England 24.41, Pacific Contiguous 23.44, then Middle Atlantic 20.61.",
+  "ambiguity": "The sheet prints the Pacific Census division as two lines (Pacific Contiguous and Pacific Noncontiguous) and gives no combined Pacific figure; if Pacific is counted as one division, the three are Pacific, New England and Middle Atlantic (20.61), and the sheet does not say whether the combined Pacific ranks above New England's 24.41. Taking the mean of the four sector columns instead of the 'All Sectors' column gives the same three divisions in the order Pacific Noncontiguous, Pacific Contiguous, New England."
+ },
+ {
+  "id": "fd/FD-0152",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "Sheet Table_5_06_A: line 'U.S. Total', column All Sectors: August 2026 14.87 against August 2025 14.15 (up 0.72 cents per kilowatthour).",
+  "ambiguity": null
+ }
+]

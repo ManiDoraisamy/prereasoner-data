@@ -1,0 +1,27 @@
+{
+ "dataset": "the demo gate: web/public/dataset/*/prompt.txt and eval.txt, tests/test_datasets.py EXPECTED (24 datasets, 24 prompts and 81 follow-ups)",
+ "status": "proposed 2026-11-28; the owner confirms or overrides each verdict. No expectation is changed.",
+ "method": "Two reviewers (Claude Fable 5.2), each given half the datasets' data files, the questions in order and the ECB rates of 2026-11-18 (regress/sets/demo_maps), and no expectation, answered every turn with their own code; places from their own geography. Compared with the shipped expectations: a number within one cent, a currency figure by its distance from the expectation.",
+ "compared": 105,
+ "agree": 101,
+ "verdicts": {
+  "Expectation right": 87,
+  "Expectation right; stored at an older rate": 13,
+  "Expectation right; the gate's second pass asks it out of context": 1,
+  "Expectation wrong": 1,
+  "Expectation right; the tolerance cannot test it": 1,
+  "Accept both scales": 2
+ },
+ "currency_expectations": {
+  "count": 18,
+  "tolerance": 0.15,
+  "stored_values_from_the_answer_at_2026_11_18_rates": "0.45% to 5.45% (customer-orders and customers-orders expect 365.63 and 374.23 for the same 322 euros: computed on different days)",
+  "an_answer_with_no_conversion_falls_inside_the_tolerance_for": [
+   "total in France in US dollars (970 against 1126.66, 13.9%)",
+   "Europe in pounds (2102 against 1917.48, 9.6%)",
+   "Belgium in US dollars (322 against 365.63, 11.9%)",
+   "leads: all of Europe in US dollars (62000 against 72056.40, 14.0%)"
+  ],
+  "what_still_catches_it": "tests/test_datasets.py grade_answer and regress/browser_gold.py also require the response's typed currency record (converted or identity); the dev replay's demo_grade (regress/run_dev_decisions.py) checks the number alone."
+ }
+}

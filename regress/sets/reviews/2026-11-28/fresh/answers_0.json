@@ -1,0 +1,189 @@
+[
+ {
+  "id": "fd/FD-0077",
+  "answer": 200975,
+  "confidence": "medium",
+  "how": "CSV row Year=2023, Hospital Name='Statewide - All Hospitals', Measure Name='Total Births' (Measure ID 1), column Count.",
+  "ambiguity": "Summing Count over the 117 individual hospital rows (Facility ID not blank) for 2023 'Total Births' gives 200928, 47 fewer than the statewide row; summing every 2023 'Total Births' row, the statewide row included, double counts to 401903."
+ },
+ {
+  "id": "fd/FD-0078",
+  "answer": "Spinal Anesthesia",
+  "confidence": "high",
+  "how": "CSV rows Year=2023, Hospital Name='Statewide - All Hospitals', Denominator='Cesarean Deliveries', column Count: Spinal Anesthesia (Measure ID 29) 48209 vs Epidural/Local Anesthesia (Measure ID 30) 17945; the sums over the 117 hospital rows agree (48202 vs 17942).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0079",
+  "answer": "2008",
+  "confidence": "high",
+  "how": "CSV rows counted per value of the Year column: 2008 has 4338 rows, the most (2009 next with 4245); still 2008 (4307) without the statewide and rest-of-state aggregate rows.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0080",
+  "answer": [
+   "NEW YORK",
+   "KINGS",
+   "SUFFOLK"
+  ],
+  "confidence": "high",
+  "how": "CSV rows counted per value of the Hospital County column: NEW YORK 5292, KINGS 4648, SUFFOLK 3999 (WESTCHESTER next with 3968); the pseudo-counties 'Statewide' (448) and 'Rest of State' (48) are far below.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0173",
+  "answer": 69.73764490543014,
+  "confidence": "high",
+  "how": "Sheet T11, row Calendar Year 2025: 'Instrument Rated Pilots / Number' 355473 over 'Total Number 1/' 509729 (footnote 1/: excludes student, sport, and recreational pilots), which is the 'Percent of Total' column.",
+  "ambiguity": "Units only: the 'Percent of Total' cell (E10, formula =D10/C10, format 0%) stores the fraction 0.6973764490543014 and displays 70%; as a percentage it is 69.73764490543014."
+ },
+ {
+  "id": "fd/FD-0174",
+  "answer": [
+   "Tennessee",
+   "Missouri",
+   "Kentucky"
+  ],
+  "confidence": "high",
+  "how": "Sheet T5, the six state rows under 'Central Region--Total' (Iowa, Kansas, Kentucky, Missouri, Nebraska, Tennessee), column 'Total Pilots': Tennessee 21250, Missouri 13964, Kentucky 9578 (Kansas next with 9240).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0175",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "Sheet T7, column 2025: row 'Commercial--Total' 19230 vs row 'Private--Total' 5492 (the helicopter-only rows agree: Commercial Helicopter 9197 vs Private Helicopter 2591).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0176",
+  "answer": "Southern",
+  "confidence": "high",
+  "how": "Sheet T9, row 'Total--All Pilots' across the region columns: Southern 68788 is the largest (Eastern 56606, Western-Pacific 49419, Southwest 48909).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0201",
+  "answer": 1532389753,
+  "confidence": "high",
+  "how": "CSV column Attendance summed over all 5499 rows (years 2003 to 2025; the file has no total or subtotal rows).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0202",
+  "answer": 291,
+  "confidence": "high",
+  "how": "CSV rows counted where the Attendance column equals 0: 291 of 5499 rows (no blank Attendance cells).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0203",
+  "answer": 1961135,
+  "confidence": "high",
+  "how": "CSV row Year=2025, Facility='Green Lakes State Park' (OPRHP Region Central, County Onondaga), column Attendance.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0204",
+  "answer": "Allegany Quaker Area",
+  "confidence": "high",
+  "how": "CSV rows Year=2025, column Attendance: Facility 'Allegany Quaker Area' 812860 vs 'Allegany Red House Area' 782080.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0021",
+  "answer": 4226461,
+  "confidence": "high",
+  "how": "Sheet '(2) by Enrollment Status', row Total with Platform 'HC.gov', column 'New Consumers'; it equals the sum of the 32 state rows whose Platform is 'HC.gov'.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0022",
+  "answer": [
+   "California",
+   "Massachusetts",
+   "New Jersey"
+  ],
+  "confidence": "high",
+  "how": "Sheet '(9) Dental', state rows with Platform 'SBM', column 'Number of Consumers with a Marketplace Standalone Dental Plan (SADP) Selection': California 350468, Massachusetts 146305, New Jersey 124298 (Pennsylvania next with 101947).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0023",
+  "answer": 671527,
+  "confidence": "high",
+  "how": "Sheet '(10) BHP', column 'Female': Minnesota 56110 + New York 615417, which is the Total row's 671527.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0024",
+  "answer": 4682452,
+  "confidence": "high",
+  "how": "Sheet '(3) by Switching Status', row Total (Platform 'HC.gov'), column 'Active Re-enrollees who Switched Plans'; it equals the sum of the 32 state rows (the sheet lists HealthCare.gov states only).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0037",
+  "answer": 604.853,
+  "confidence": "high",
+  "how": "Sheet 'Exhibit 14' (values in thousands), row Pennsylvania, column 'Disabled' under 'Basis of eligibility'; the cell holds 604.853 and its format displays 605.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0038",
+  "answer": "New York",
+  "confidence": "high",
+  "how": "Sheet 'Exhibit 14', column 'Total' (thousands): row New York 8217.133 vs row Florida 6118.788.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0039",
+  "answer": 10,
+  "confidence": "high",
+  "how": "Sheet 'Exhibit 14', column 'New adult group', the 51 state rows (50 states and DC) whose cell is exactly 0: Alabama, Florida, Georgia, Kansas, Mississippi, North Carolina, South Carolina, Tennessee, Wisconsin, Wyoming.",
+  "ambiguity": "Texas holds 0.039 thousand (39 enrollees; footnote 8 says it reported new adult group enrollment without having expanded), which the cell format displays as '0' while the ten exact zeros display as a dash (note: dash indicates zero; 0 indicates an amount under 500 that rounds to zero); counting Texas as zero gives 11."
+ },
+ {
+  "id": "fd/FD-0040",
+  "answer": [
+   "California",
+   "New York",
+   "Florida"
+  ],
+  "confidence": "high",
+  "how": "Sheet 'Exhibit 14', column 'All dually eligible enrollees / Total' (thousands), the state rows above 1,000: California 1953.25, New York 1323.428, Florida 1118.223 (Texas next with 863.715); the question sets no order, listed largest first; the sheet's cell reads 'California5' where 5 is a superscript footnote mark.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0165",
+  "answer": "1978",
+  "confidence": "high",
+  "how": "Sheet 'Table 1–6', row 'Education' across the ten year columns 1978 to 2023: the maximum is 7194 in 1978 (1983 next with 7174).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0166",
+  "answer": 1191.2,
+  "confidence": "high",
+  "how": "Sheet 'Table 1–6', row 'Computer and information sciences', mean of the ten year columns 1978, 1983, ..., 2023 (121+286+515+880+927+866+1787+1843+2000+2687 = 11912, divided by 10).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0167",
+  "answer": [
+   "Education",
+   "Humanities and arts"
+  ],
+  "confidence": "high",
+  "how": "Sheet 'Table 1–6', column 2023, the four field rows under 'Non-science and engineering': Education 4562, Humanities and arts 4453, Other non-science and engineering 1754, Business 1560.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0168",
+  "answer": "no",
+  "confidence": "high",
+  "how": "Sheet 'Table 1–6', column 1978: row 'Psychology' 3055 vs row 'Humanities and arts' 4176.",
+  "ambiguity": null
+ }
+]

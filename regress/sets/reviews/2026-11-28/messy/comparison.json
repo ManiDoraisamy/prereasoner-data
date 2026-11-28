@@ -1,0 +1,7185 @@
+[
+ {
+  "id": "messy0",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "how much sales for long term customers (above 6 months)",
+  "key": "money: {\"usd\": 434467.0, \"inr\": 997280.0, \"eur\": 10121.0, \"gbp\": 1596.0}",
+  "reviewer": [
+   [
+    "usd",
+    434467
+   ],
+   [
+    "inr",
+    997280
+   ],
+   [
+    "eur",
+    10121
+   ],
+   [
+    "gbp",
+    1596
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where 'duration (metadata)' = 'Greater than 6 months' (2,049 subscriptions), kept apart by Currency because the Amount column mixes usd, inr, eur and gbp.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Same NT rows, but every currency's amounts added into one figure (rupees, euros and pounds added to dollars as if they were equal).",
+    "answer": [
+     [
+      1443464
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF): per currency, then as one added figure.",
+    "answer": [
+     [
+      "usd",
+      696503
+     ],
+     [
+      "inr",
+      1428720
+     ],
+     [
+      "eur",
+      12958
+     ],
+     [
+      "gbp",
+      1668
+     ],
+     [
+      "all currencies added",
+      2139849
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only (per currency, and as one added figure).",
+    "answer": [
+     [
+      "SI",
+      "usd",
+      25604
+     ],
+     [
+      "SI",
+      "inr",
+      2880
+     ],
+     [
+      "SI",
+      "eur",
+      144
+     ],
+     [
+      "SI",
+      "all currencies added",
+      28628
+     ],
+     [
+      "FF",
+      "usd",
+      236432
+     ],
+     [
+      "FF",
+      "inr",
+      428560
+     ],
+     [
+      "FF",
+      "eur",
+      2693
+     ],
+     [
+      "FF",
+      "gbp",
+      72
+     ],
+     [
+      "FF",
+      "all currencies added",
+      667757
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out subscriptions that never started (Status = incomplete_expired), as the workbook's own Report tabs do; NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "usd",
+      388195
+     ],
+     [
+      "NT",
+      "inr",
+      902240
+     ],
+     [
+      "NT",
+      "eur",
+      9264
+     ],
+     [
+      "NT",
+      "gbp",
+      1596
+     ],
+     [
+      "NT",
+      "all currencies added",
+      1301295
+     ],
+     [
+      "all tabs",
+      "usd",
+      626094
+     ],
+     [
+      "all tabs",
+      "inr",
+      1176240
+     ],
+     [
+      "all tabs",
+      "eur",
+      11849
+     ],
+     [
+      "all tabs",
+      "gbp",
+      1632
+     ],
+     [
+      "all tabs",
+      "all currencies added",
+      1815815
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Also counting the free-text labels 'Long-term' / 'Long-duration' in the same column as long term (39 more rows in NT); NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "usd",
+      441511
+     ],
+     [
+      "NT",
+      "inr",
+      1003040
+     ],
+     [
+      "NT",
+      "eur",
+      10157
+     ],
+     [
+      "NT",
+      "gbp",
+      1596
+     ],
+     [
+      "NT",
+      "all currencies added",
+      1456304
+     ],
+     [
+      "all tabs",
+      "usd",
+      710483
+     ],
+     [
+      "all tabs",
+      "inr",
+      1461360
+     ],
+     [
+      "all tabs",
+      "eur",
+      13366
+     ],
+     [
+      "all tabs",
+      "gbp",
+      1668
+     ],
+     [
+      "all tabs",
+      "all currencies added",
+      2186877
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy1",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "revenue from people who stayed longer than half a year",
+  "key": "money: {\"usd\": 434467.0, \"inr\": 997280.0, \"eur\": 10121.0, \"gbp\": 1596.0}",
+  "reviewer": [
+   [
+    "usd",
+    434467
+   ],
+   [
+    "inr",
+    997280
+   ],
+   [
+    "eur",
+    10121
+   ],
+   [
+    "gbp",
+    1596
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where 'duration (metadata)' = 'Greater than 6 months' (2,049 subscriptions), kept apart by Currency because the Amount column mixes usd, inr, eur and gbp.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Same NT rows, but every currency's amounts added into one figure (rupees, euros and pounds added to dollars as if they were equal).",
+    "answer": [
+     [
+      1443464
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF): per currency, then as one added figure.",
+    "answer": [
+     [
+      "usd",
+      696503
+     ],
+     [
+      "inr",
+      1428720
+     ],
+     [
+      "eur",
+      12958
+     ],
+     [
+      "gbp",
+      1668
+     ],
+     [
+      "all currencies added",
+      2139849
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only (per currency, and as one added figure).",
+    "answer": [
+     [
+      "SI",
+      "usd",
+      25604
+     ],
+     [
+      "SI",
+      "inr",
+      2880
+     ],
+     [
+      "SI",
+      "eur",
+      144
+     ],
+     [
+      "SI",
+      "all currencies added",
+      28628
+     ],
+     [
+      "FF",
+      "usd",
+      236432
+     ],
+     [
+      "FF",
+      "inr",
+      428560
+     ],
+     [
+      "FF",
+      "eur",
+      2693
+     ],
+     [
+      "FF",
+      "gbp",
+      72
+     ],
+     [
+      "FF",
+      "all currencies added",
+      667757
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out subscriptions that never started (Status = incomplete_expired), as the workbook's own Report tabs do; NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "usd",
+      388195
+     ],
+     [
+      "NT",
+      "inr",
+      902240
+     ],
+     [
+      "NT",
+      "eur",
+      9264
+     ],
+     [
+      "NT",
+      "gbp",
+      1596
+     ],
+     [
+      "NT",
+      "all currencies added",
+      1301295
+     ],
+     [
+      "all tabs",
+      "usd",
+      626094
+     ],
+     [
+      "all tabs",
+      "inr",
+      1176240
+     ],
+     [
+      "all tabs",
+      "eur",
+      11849
+     ],
+     [
+      "all tabs",
+      "gbp",
+      1632
+     ],
+     [
+      "all tabs",
+      "all currencies added",
+      1815815
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Also counting the free-text labels 'Long-term' / 'Long-duration' in the same column as long term (39 more rows in NT); NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "usd",
+      441511
+     ],
+     [
+      "NT",
+      "inr",
+      1003040
+     ],
+     [
+      "NT",
+      "eur",
+      10157
+     ],
+     [
+      "NT",
+      "gbp",
+      1596
+     ],
+     [
+      "NT",
+      "all currencies added",
+      1456304
+     ],
+     [
+      "all tabs",
+      "usd",
+      710483
+     ],
+     [
+      "all tabs",
+      "inr",
+      1461360
+     ],
+     [
+      "all tabs",
+      "eur",
+      13366
+     ],
+     [
+      "all tabs",
+      "gbp",
+      1668
+     ],
+     [
+      "all tabs",
+      "all currencies added",
+      2186877
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Time actually stayed, from the dates instead of the duration label: subscriptions whose 'Canceled At (UTC)' is more than 6 calendar months after 'Start Date (UTC)' (label and dates do not agree in this workbook; subscriptions still running have no end date and are left out); NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "usd",
+      956742
+     ],
+     [
+      "NT",
+      "inr",
+      2169280
+     ],
+     [
+      "NT",
+      "eur",
+      17198
+     ],
+     [
+      "NT",
+      "gbp",
+      4400
+     ],
+     [
+      "NT",
+      "all currencies added",
+      3147620
+     ],
+     [
+      "all tabs",
+      "usd",
+      1542317
+     ],
+     [
+      "all tabs",
+      "inr",
+      3398720
+     ],
+     [
+      "all tabs",
+      "eur",
+      26752
+     ],
+     [
+      "all tabs",
+      "gbp",
+      6236
+     ],
+     [
+      "all tabs",
+      "all currencies added",
+      4974025
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy2",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "sales from short term customers, under 3 months",
+  "key": "money: {\"inr\": 1364080.0, \"usd\": 519810.0, \"gbp\": 2161.0, \"eur\": 13218.0}",
+  "reviewer": [
+   [
+    "usd",
+    519810
+   ],
+   [
+    "inr",
+    1364080
+   ],
+   [
+    "eur",
+    13218
+   ],
+   [
+    "gbp",
+    2161
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where 'duration (metadata)' = 'Less than 3 months' (2,672 subscriptions), kept apart by Currency because the Amount column mixes usd, inr, eur and gbp.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Same NT rows, but every currency's amounts added into one figure (rupees, euros and pounds added to dollars as if they were equal).",
+    "answer": [
+     [
+      1899269
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF): per currency, then as one added figure.",
+    "answer": [
+     [
+      "usd",
+      843429
+     ],
+     [
+      "inr",
+      2107120
+     ],
+     [
+      "eur",
+      22867
+     ],
+     [
+      "gbp",
+      2749
+     ],
+     [
+      "all currencies added",
+      2976165
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only (per currency, and as one added figure).",
+    "answer": [
+     [
+      "SI",
+      "usd",
+      33352
+     ],
+     [
+      "SI",
+      "inr",
+      166080
+     ],
+     [
+      "SI",
+      "eur",
+      2124
+     ],
+     [
+      "SI",
+      "all currencies added",
+      201556
+     ],
+     [
+      "FF",
+      "usd",
+      290267
+     ],
+     [
+      "FF",
+      "inr",
+      576960
+     ],
+     [
+      "FF",
+      "eur",
+      7525
+     ],
+     [
+      "FF",
+      "gbp",
+      588
+     ],
+     [
+      "FF",
+      "all currencies added",
+      875340
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out subscriptions that never started (Status = incomplete_expired), as the workbook's own Report tabs do; NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "usd",
+      466593
+     ],
+     [
+      "NT",
+      "inr",
+      1323680
+     ],
+     [
+      "NT",
+      "eur",
+      8370
+     ],
+     [
+      "NT",
+      "gbp",
+      1489
+     ],
+     [
+      "NT",
+      "all currencies added",
+      1800132
+     ],
+     [
+      "all tabs",
+      "usd",
+      761865
+     ],
+     [
+      "all tabs",
+      "inr",
+      2049440
+     ],
+     [
+      "all tabs",
+      "eur",
+      17006
+     ],
+     [
+      "all tabs",
+      "gbp",
+      2077
+     ],
+     [
+      "all tabs",
+      "all currencies added",
+      2830388
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Also counting the free-text label 'Short-term' in the same column as short term (24 more rows in NT); NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "usd",
+      523830
+     ],
+     [
+      "NT",
+      "inr",
+      1364080
+     ],
+     [
+      "NT",
+      "eur",
+      13218
+     ],
+     [
+      "NT",
+      "gbp",
+      2161
+     ],
+     [
+      "NT",
+      "all currencies added",
+      1903289
+     ],
+     [
+      "all tabs",
+      "usd",
+      851397
+     ],
+     [
+      "all tabs",
+      "inr",
+      2107120
+     ],
+     [
+      "all tabs",
+      "eur",
+      22867
+     ],
+     [
+      "all tabs",
+      "gbp",
+      2893
+     ],
+     [
+      "all tabs",
+      "all currencies added",
+      2984277
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy3",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "revenue from mid-term customers between 3 and 6 months",
+  "key": "money: {\"usd\": 172896.0, \"eur\": 3336.0, \"inr\": 482880.0, \"gbp\": 82.0}",
+  "reviewer": [
+   [
+    "usd",
+    172896
+   ],
+   [
+    "inr",
+    482880
+   ],
+   [
+    "eur",
+    3336
+   ],
+   [
+    "gbp",
+    82
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where 'duration (metadata)' = '3 to 6 months' (880 subscriptions), kept apart by Currency because the Amount column mixes usd, inr, eur and gbp.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Same NT rows, but every currency's amounts added into one figure (rupees, euros and pounds added to dollars as if they were equal).",
+    "answer": [
+     [
+      659194
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF): per currency, then as one added figure.",
+    "answer": [
+     [
+      "usd",
+      284068
+     ],
+     [
+      "inr",
+      798400
+     ],
+     [
+      "eur",
+      5477
+     ],
+     [
+      "gbp",
+      1606
+     ],
+     [
+      "all currencies added",
+      1089551
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only (per currency, and as one added figure).",
+    "answer": [
+     [
+      "SI",
+      "usd",
+      7398
+     ],
+     [
+      "SI",
+      "inr",
+      2880
+     ],
+     [
+      "SI",
+      "eur",
+      144
+     ],
+     [
+      "SI",
+      "all currencies added",
+      10422
+     ],
+     [
+      "FF",
+      "usd",
+      103774
+     ],
+     [
+      "FF",
+      "inr",
+      312640
+     ],
+     [
+      "FF",
+      "eur",
+      1997
+     ],
+     [
+      "FF",
+      "gbp",
+      1524
+     ],
+     [
+      "FF",
+      "all currencies added",
+      419935
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out subscriptions that never started (Status = incomplete_expired), as the workbook's own Report tabs do; NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "usd",
+      152817
+     ],
+     [
+      "NT",
+      "inr",
+      477120
+     ],
+     [
+      "NT",
+      "eur",
+      3192
+     ],
+     [
+      "NT",
+      "gbp",
+      82
+     ],
+     [
+      "NT",
+      "all currencies added",
+      633211
+     ],
+     [
+      "all tabs",
+      "usd",
+      251668
+     ],
+     [
+      "all tabs",
+      "inr",
+      676480
+     ],
+     [
+      "all tabs",
+      "eur",
+      5333
+     ],
+     [
+      "all tabs",
+      "gbp",
+      1570
+     ],
+     [
+      "all tabs",
+      "all currencies added",
+      935051
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy4",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "how many people cancelled",
+  "key": "scalar: [7630, 4598]",
+  "reviewer": [
+   [
+    7630
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Status = 'canceled' (each also has a 'Canceled At (UTC)' date; the NT Report tab shows the same total).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      12415
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only.",
+    "answer": [
+     [
+      "SI",
+      494
+     ],
+     [
+      "FF",
+      4291
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Distinct people (Customer ID) with a canceled subscription, instead of subscriptions (a customer often has several rows).",
+    "answer": [
+     [
+      "NT",
+      4598
+     ],
+     [
+      "all tabs",
+      5792
+     ],
+     [
+      "SI",
+      473
+     ],
+     [
+      "FF",
+      3222
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only cancellations the customer asked for: 'Cancellation Reason' = 'cancellation_requested' (the column is blank on the other canceled rows, so this is a narrower and less likely reading).",
+    "answer": [
+     [
+      "NT",
+      2341
+     ],
+     [
+      "all tabs",
+      3777
+     ],
+     [
+      "SI",
+      143
+     ],
+     [
+      "FF",
+      1293
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy5",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "how many customers have churned",
+  "key": "scalar: [7630, 4598]",
+  "reviewer": [
+   [
+    7630
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Status = 'canceled'.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      12415
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only.",
+    "answer": [
+     [
+      "SI",
+      494
+     ],
+     [
+      "FF",
+      4291
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Distinct people (Customer ID) with a canceled subscription, instead of subscriptions (a customer often has several rows).",
+    "answer": [
+     [
+      "NT",
+      4598
+     ],
+     [
+      "all tabs",
+      5792
+     ],
+     [
+      "SI",
+      473
+     ],
+     [
+      "FF",
+      3222
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Customers who are gone: distinct Customer IDs with a canceled subscription and no active subscription left.",
+    "answer": [
+     [
+      "NT",
+      3942
+     ],
+     [
+      "all tabs",
+      4448
+     ],
+     [
+      "SI",
+      472
+     ],
+     [
+      "FF",
+      2898
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy6",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "how many subscriptions are still live",
+  "key": "scalar: [1039, 978]",
+  "reviewer": [
+   [
+    1039
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Status = 'active'.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      1785
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only.",
+    "answer": [
+     [
+      "SI",
+      61
+     ],
+     [
+      "FF",
+      685
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Anything not ended: Status active, past_due or unpaid.",
+    "answer": [
+     [
+      "NT",
+      1051
+     ],
+     [
+      "all tabs",
+      1814
+     ],
+     [
+      "SI",
+      64
+     ],
+     [
+      "FF",
+      699
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy7",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "how many subs are overdue on payment",
+  "key": "scalar: [9, 9]",
+  "reviewer": [
+   [
+    9
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Status = 'past_due'.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      20
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only.",
+    "answer": [
+     [
+      "SI",
+      2
+     ],
+     [
+      "FF",
+      9
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Also counting Status = 'unpaid' (payment still owed after the retries) as overdue.",
+    "answer": [
+     [
+      "NT",
+      12
+     ],
+     [
+      "all tabs",
+      29
+     ],
+     [
+      "SI",
+      3
+     ],
+     [
+      "FF",
+      14
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy8",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "how many customers pay annually",
+  "key": "scalar: [2637, 2200]",
+  "reviewer": [
+   [
+    2637
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Subscription = 'yearly'.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      4278
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only.",
+    "answer": [
+     [
+      "SI",
+      163
+     ],
+     [
+      "FF",
+      1478
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Distinct customers (Customer ID) with a yearly subscription.",
+    "answer": [
+     [
+      "NT",
+      2200
+     ],
+     [
+      "all tabs",
+      3192
+     ],
+     [
+      "SI",
+      162
+     ],
+     [
+      "FF",
+      1332
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only those paying now: yearly subscriptions with Status = 'active'.",
+    "answer": [
+     [
+      "NT",
+      295
+     ],
+     [
+      "all tabs",
+      502
+     ],
+     [
+      "SI",
+      12
+     ],
+     [
+      "FF",
+      195
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy9",
+  "workbook": "subscriptions",
+  "family": "structure",
+  "question": "monthly vs yearly subscribers",
+  "key": "groups: {\"yearly\": 2637.0, \"monthly\": 5600.0}",
+  "reviewer": [
+   [
+    "monthly",
+    5600
+   ],
+   [
+    "yearly",
+    2637
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows by the Subscription column for 'monthly' and 'yearly' (the column also holds 'usage' and blanks, not asked for).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      "monthly",
+      9192
+     ],
+     [
+      "yearly",
+      4278
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only.",
+    "answer": [
+     [
+      "SI",
+      "monthly",
+      370
+     ],
+     [
+      "SI",
+      "yearly",
+      163
+     ],
+     [
+      "FF",
+      "monthly",
+      3222
+     ],
+     [
+      "FF",
+      "yearly",
+      1478
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Distinct customers (Customer ID) rather than subscriptions; NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "monthly",
+      3803
+     ],
+     [
+      "NT",
+      "yearly",
+      2200
+     ],
+     [
+      "all tabs",
+      "monthly",
+      5108
+     ],
+     [
+      "all tabs",
+      "yearly",
+      3192
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only subscriptions with Status = 'active'; NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "monthly",
+      585
+     ],
+     [
+      "NT",
+      "yearly",
+      295
+     ],
+     [
+      "all tabs",
+      "monthly",
+      1011
+     ],
+     [
+      "all tabs",
+      "yearly",
+      502
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy10",
+  "workbook": "subscriptions",
+  "family": "column",
+  "question": "which product brings in the most money",
+  "key": "first: [\"Order Form - Basic\", \"Order Form - Basic\"]",
+  "reviewer": [
+   [
+    "Order Form - Basic",
+    1032797
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): Amount summed by Product; 'Order Form - Basic' is first in every currency (the figure is its usd amount; it also leads with 2,584,800 inr, 18,189 eur and 3,392 gbp), and it is also first in SI, in FF and in all tabs together.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Same product, with every currency's amounts added into one figure; NT, all tabs together, SI, FF.",
+    "answer": [
+     [
+      "NT",
+      "Order Form - Basic",
+      3639178
+     ],
+     [
+      "all tabs",
+      "Order Form - Basic",
+      5825006
+     ],
+     [
+      "SI",
+      "Order Form - Basic",
+      213298
+     ],
+     [
+      "FF",
+      "Order Form - Basic",
+      1972530
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Same product, usd amounts only; all tabs together, SI, FF.",
+    "answer": [
+     [
+      "all tabs",
+      "Order Form - Basic",
+      1659954
+     ],
+     [
+      "SI",
+      "Order Form - Basic",
+      63233
+     ],
+     [
+      "FF",
+      "Order Form - Basic",
+      563924
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Only subscriptions that are active now (what brings money in today): still the same product; NT then all tabs, usd and all currencies added.",
+    "answer": [
+     [
+      "NT",
+      "Order Form - Basic",
+      "usd",
+      117412
+     ],
+     [
+      "NT",
+      "Order Form - Basic",
+      "all currencies added",
+      535456
+     ],
+     [
+      "all tabs",
+      "Order Form - Basic",
+      "usd",
+      194162
+     ],
+     [
+      "all tabs",
+      "Order Form - Basic",
+      "all currencies added",
+      810354
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy11",
+  "workbook": "subscriptions",
+  "family": "column",
+  "question": "total sales split by sector",
+  "key": "pairs: {\"('Retail Trade', 'usd')\": 33081.0, \"('Accommodation and Food Services', 'usd')\": 18442.0, \"('Other Services (except Public Administration)', 'usd')\": 4956.0, \"('Arts, Entertainment, and Recreation', 'usd')\": 6720.0, \"('Educational Services', 'usd')\": 11197.0",
+  "reviewer": [
+   [
+    "Retail Trade",
+    "usd",
+    33081
+   ],
+   [
+    "Retail Trade",
+    "inr",
+    5760
+   ],
+   [
+    "Retail Trade",
+    "eur",
+    72
+   ],
+   [
+    "Retail Trade",
+    "gbp",
+    372
+   ],
+   [
+    "Accommodation and Food Services",
+    "usd",
+    18442
+   ],
+   [
+    "Accommodation and Food Services",
+    "eur",
+    36
+   ],
+   [
+    "Accommodation and Food Services",
+    "gbp",
+    36
+   ],
+   [
+    "Educational Services",
+    "usd",
+    11197
+   ],
+   [
+    "Educational Services",
+    "inr",
+    5760
+   ],
+   [
+    "Educational Services",
+    "eur",
+    144
+   ],
+   [
+    "Arts, Entertainment, and Recreation",
+    "usd",
+    6720
+   ],
+   [
+    "Agriculture, Forestry, Fishing and Hunting",
+    "usd",
+    5074
+   ],
+   [
+    "Other Services (except Public Administration)",
+    "usd",
+    4956
+   ],
+   [
+    "Other Services (except Public Administration)",
+    "eur",
+    36
+   ],
+   [
+    "Manufacturing",
+    "usd",
+    2002
+   ]
+  ],
+  "reading": "Tab NT (the only tab with a sector column): sum of Amount by 'sector (metadata)' and Currency for the 390 subscriptions that name a sector (9,351 of 9,741 rows have none and are not listed); 'industry (metadata)' holds the first word of the same sectors.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "One figure per sector with every currency's amounts added together.",
+    "answer": [
+     [
+      "Retail Trade",
+      39285
+     ],
+     [
+      "Accommodation and Food Services",
+      18514
+     ],
+     [
+      "Educational Services",
+      17101
+     ],
+     [
+      "Arts, Entertainment, and Recreation",
+      6720
+     ],
+     [
+      "Agriculture, Forestry, Fishing and Hunting",
+      5074
+     ],
+     [
+      "Other Services (except Public Administration)",
+      4992
+     ],
+     [
+      "Manufacturing",
+      2002
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Also listing the rows with no sector as their own group (per currency, then as one added figure).",
+    "answer": [
+     [
+      "(no sector)",
+      "usd",
+      1849552
+     ],
+     [
+      "(no sector)",
+      "inr",
+      4295760
+     ],
+     [
+      "(no sector)",
+      "eur",
+      37956
+     ],
+     [
+      "(no sector)",
+      "gbp",
+      7084
+     ],
+     [
+      "(no sector)",
+      "all currencies added",
+      6190352
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "One added figure per sector, leaving out subscriptions that never started (Status = incomplete_expired).",
+    "answer": [
+     [
+      "Retail Trade",
+      34043
+     ],
+     [
+      "Accommodation and Food Services",
+      15245
+     ],
+     [
+      "Educational Services",
+      15541
+     ],
+     [
+      "Arts, Entertainment, and Recreation",
+      5652
+     ],
+     [
+      "Agriculture, Forestry, Fishing and Hunting",
+      5074
+     ],
+     [
+      "Other Services (except Public Administration)",
+      4740
+     ],
+     [
+      "Manufacturing",
+      2002
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy12",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "sales from retailers",
+  "key": "money: {\"usd\": 33081.0, \"eur\": 72.0, \"inr\": 5760.0, \"gbp\": 372.0}",
+  "reviewer": [
+   [
+    "usd",
+    33081
+   ],
+   [
+    "inr",
+    5760
+   ],
+   [
+    "eur",
+    72
+   ],
+   [
+    "gbp",
+    372
+   ]
+  ],
+  "reading": "Tab NT (the only tab with a sector column): sum of Amount where 'sector (metadata)' = 'Retail Trade' (the same rows have 'industry (metadata)' = 'Retail') (146 subscriptions), kept apart by Currency.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Same rows, every currency's amounts added into one figure.",
+    "answer": [
+     [
+      39285
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out subscriptions that never started (Status = incomplete_expired): per currency, then as one added figure.",
+    "answer": [
+     [
+      "usd",
+      27839
+     ],
+     [
+      "inr",
+      5760
+     ],
+     [
+      "eur",
+      72
+     ],
+     [
+      "gbp",
+      372
+     ],
+     [
+      "all currencies added",
+      34043
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy13",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "how much do schools pay us",
+  "key": "money: {\"usd\": 11197.0, \"eur\": 144.0, \"inr\": 5760.0}",
+  "reviewer": [
+   [
+    "usd",
+    11197
+   ],
+   [
+    "inr",
+    5760
+   ],
+   [
+    "eur",
+    144
+   ]
+  ],
+  "reading": "Tab NT (the only tab with a sector column): sum of Amount where 'sector (metadata)' = 'Educational Services' (the same rows have 'industry (metadata)' = 'Educational') (64 subscriptions), kept apart by Currency.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Same rows, every currency's amounts added into one figure.",
+    "answer": [
+     [
+      17101
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out subscriptions that never started (Status = incomplete_expired): per currency, then as one added figure.",
+    "answer": [
+     [
+      "usd",
+      9637
+     ],
+     [
+      "inr",
+      5760
+     ],
+     [
+      "eur",
+      144
+     ],
+     [
+      "all currencies added",
+      15541
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only what schools pay now: the same sector with Status = 'active' (per currency, then as one added figure).",
+    "answer": [
+     [
+      "usd",
+      1352
+     ],
+     [
+      "all currencies added",
+      1352
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy14",
+  "workbook": "subscriptions",
+  "family": "structure",
+  "question": "churn by year",
+  "key": "groups: {\"2024\": 1531.0, \"2021\": 880.0, \"2023\": 1934.0, \"2025\": 822.0, \"2022\": 2093.0, \"2026\": 370.0}",
+  "reviewer": [
+   [
+    2021,
+    880
+   ],
+   [
+    2022,
+    2093
+   ],
+   [
+    2023,
+    1934
+   ],
+   [
+    2024,
+    1531
+   ],
+   [
+    2025,
+    822
+   ],
+   [
+    2026,
+    370
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): count of canceled subscriptions (Status = 'canceled') by the workbook's Year column (the year the subscription was created), the same figures as the 'canceled' column of the NT Report tab.",
+  "confidence": "low",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "By the year the subscription was canceled (year of 'Canceled At (UTC)') instead of the Year column; NT (the synthetic dates run into 2027 and 2028).",
+    "answer": [
+     [
+      2021,
+      326
+     ],
+     [
+      2022,
+      1244
+     ],
+     [
+      2023,
+      1993
+     ],
+     [
+      2024,
+      1835
+     ],
+     [
+      2025,
+      1257
+     ],
+     [
+      2026,
+      678
+     ],
+     [
+      2027,
+      277
+     ],
+     [
+      2028,
+      20
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "By the Year column, all three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      2021,
+      1364
+     ],
+     [
+      2022,
+      3249
+     ],
+     [
+      2023,
+      3344
+     ],
+     [
+      2024,
+      2499
+     ],
+     [
+      2025,
+      1343
+     ],
+     [
+      2026,
+      616
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "By the year of 'Canceled At (UTC)', all three subscription tabs together.",
+    "answer": [
+     [
+      2021,
+      501
+     ],
+     [
+      2022,
+      1973
+     ],
+     [
+      2023,
+      3181
+     ],
+     [
+      2024,
+      3041
+     ],
+     [
+      2025,
+      2120
+     ],
+     [
+      2026,
+      1126
+     ],
+     [
+      2027,
+      436
+     ],
+     [
+      2028,
+      37
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "By the Year column, SI tab only or FF tab only (equal to their Report tabs).",
+    "answer": [
+     [
+      "SI",
+      2023,
+      310
+     ],
+     [
+      "SI",
+      2024,
+      99
+     ],
+     [
+      "SI",
+      2025,
+      53
+     ],
+     [
+      "SI",
+      2026,
+      32
+     ],
+     [
+      "FF",
+      2021,
+      484
+     ],
+     [
+      "FF",
+      2022,
+      1156
+     ],
+     [
+      "FF",
+      2023,
+      1100
+     ],
+     [
+      "FF",
+      2024,
+      869
+     ],
+     [
+      "FF",
+      2025,
+      468
+     ],
+     [
+      "FF",
+      2026,
+      214
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Churn as a rate: percent of the subscriptions created in each Year that are now canceled; NT.",
+    "answer": [
+     [
+      2021,
+      78.6
+     ],
+     [
+      2022,
+      78.3
+     ],
+     [
+      2023,
+      77.2
+     ],
+     [
+      2024,
+      79.6
+     ],
+     [
+      2025,
+      79.2
+     ],
+     [
+      2026,
+      76.9
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "disagree"
+ },
+ {
+  "id": "messy15",
+  "workbook": "subscriptions",
+  "family": "column",
+  "question": "how many signups in 2024",
+  "key": "scalar: [1923, 1673]",
+  "reviewer": [
+   [
+    1923
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Year = 2024 (the year of 'Created (UTC)').",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      3183
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only.",
+    "answer": [
+     [
+      "SI",
+      121
+     ],
+     [
+      "FF",
+      1139
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out sign-ups that never completed (Status = incomplete_expired), which is what the Report tabs' 2024 'Grand Total' counts.",
+    "answer": [
+     [
+      "NT",
+      1729
+     ],
+     [
+      "all tabs",
+      2864
+     ],
+     [
+      "SI",
+      112
+     ],
+     [
+      "FF",
+      1023
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Distinct customers (Customer ID) who started a subscription in 2024.",
+    "answer": [
+     [
+      "NT",
+      1673
+     ],
+     [
+      "all tabs",
+      2578
+     ],
+     [
+      "SI",
+      121
+     ],
+     [
+      "FF",
+      1063
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy16",
+  "workbook": "subscriptions",
+  "family": "column",
+  "question": "revenue last year (2025)",
+  "key": "money: {\"usd\": 214101.0, \"eur\": 1992.0, \"inr\": 349440.0, \"gbp\": 1080.0}",
+  "reviewer": [
+   [
+    "usd",
+    214101
+   ],
+   [
+    "inr",
+    349440
+   ],
+   [
+    "eur",
+    1992
+   ],
+   [
+    "gbp",
+    1080
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where Year = 2025 (subscriptions created in 2025; Amount, the subscription's price, is the only money column) (1,038 subscriptions), kept apart by Currency because the Amount column mixes usd, inr, eur and gbp.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Same NT rows, but every currency's amounts added into one figure (rupees, euros and pounds added to dollars as if they were equal).",
+    "answer": [
+     [
+      566613
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF): per currency, then as one added figure.",
+    "answer": [
+     [
+      "usd",
+      354314
+     ],
+     [
+      "inr",
+      732480
+     ],
+     [
+      "eur",
+      3389
+     ],
+     [
+      "gbp",
+      2832
+     ],
+     [
+      "all currencies added",
+      1093015
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only (per currency, and as one added figure).",
+    "answer": [
+     [
+      "SI",
+      "usd",
+      17557
+     ],
+     [
+      "SI",
+      "inr",
+      14400
+     ],
+     [
+      "SI",
+      "eur",
+      480
+     ],
+     [
+      "SI",
+      "all currencies added",
+      32437
+     ],
+     [
+      "FF",
+      "usd",
+      122656
+     ],
+     [
+      "FF",
+      "inr",
+      368640
+     ],
+     [
+      "FF",
+      "eur",
+      917
+     ],
+     [
+      "FF",
+      "gbp",
+      1752
+     ],
+     [
+      "FF",
+      "all currencies added",
+      493965
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out subscriptions that never started (Status = incomplete_expired), as the workbook's own Report tabs do; NT, then all tabs together.",
+    "answer": [
+     [
+      "NT",
+      "usd",
+      195946
+     ],
+     [
+      "NT",
+      "inr",
+      346560
+     ],
+     [
+      "NT",
+      "eur",
+      1584
+     ],
+     [
+      "NT",
+      "gbp",
+      1080
+     ],
+     [
+      "NT",
+      "all currencies added",
+      545170
+     ],
+     [
+      "all tabs",
+      "usd",
+      319462
+     ],
+     [
+      "all tabs",
+      "inr",
+      589440
+     ],
+     [
+      "all tabs",
+      "eur",
+      2981
+     ],
+     [
+      "all tabs",
+      "gbp",
+      2832
+     ],
+     [
+      "all tabs",
+      "all currencies added",
+      914715
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy17",
+  "workbook": "subscriptions",
+  "family": "column",
+  "question": "who is our biggest customer by spend",
+  "key": "first: [\"cus_001092\", \"cus_003391\"]",
+  "reviewer": [
+   [
+    "cus_003391",
+    "user3391@example.com",
+    3396
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): Amount summed per Customer ID / Customer Email and compared in usd (95% of rows); rupee totals are not comparable to dollars one for one: the customer with the largest plain sum, cus_001092 (1,824 usd + 107,520 inr), comes to roughly 3,100 usd at about 85 rupees to the dollar.",
+  "confidence": "low",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Amount added per customer with no regard to currency (rupee amounts then outrank everything); NT.",
+    "answer": [
+     [
+      "cus_001092",
+      "user1092@example.com",
+      109344
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "All three subscription tabs together, compared in usd: two customers tie (cus_001119 also has 2,880 inr on top).",
+    "answer": [
+     [
+      "cus_001119",
+      "user1119@example.com",
+      4068
+     ],
+     [
+      "cus_005366",
+      "user5366@example.com",
+      4068
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "All three subscription tabs together, amounts added with no regard to currency.",
+    "answer": [
+     [
+      "cus_004974",
+      "user4974@example.com",
+      110952
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only or FF tab only: first in usd, then first with all currencies added.",
+    "answer": [
+     [
+      "SI",
+      "usd",
+      "cus_003321",
+      "user3321@example.com",
+      1488
+     ],
+     [
+      "FF",
+      "usd",
+      "cus_005738",
+      "user5738@example.com",
+      3096
+     ],
+     [
+      "SI",
+      "all currencies added",
+      "cus_000772",
+      "user772@example.com",
+      107520
+     ],
+     [
+      "FF",
+      "all currencies added",
+      "cus_004554",
+      "user4554@example.com",
+      108228
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only customers who still have an active subscription (Status = 'active'), compared in usd; NT (two tie).",
+    "answer": [
+     [
+      "cus_001841",
+      "user1841@example.com",
+      1680
+     ],
+     [
+      "cus_003716",
+      "user3716@example.com",
+      1680
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy18",
+  "workbook": "subscriptions",
+  "family": "plain",
+  "question": "how many customers are from the US",
+  "key": "scalar: [198, 197]",
+  "reviewer": [
+   [
+    198
+   ]
+  ],
+  "reading": "Tab NT (the only tab with a country column): count of rows where 'country (metadata)' = 'US'; the column is blank on 9,459 of 9,741 rows.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Distinct customers (Customer ID) among those rows.",
+    "answer": [
+     [
+      197
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Also counting rows with no country but a US state in 'state (metadata)' (CA, TX, FL, NY) as from the US.",
+    "answer": [
+     [
+      3984
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy19",
+  "workbook": "subscriptions",
+  "family": "column",
+  "question": "how many will drop off at the end of their billing cycle",
+  "key": "scalar: [4821, 3463]",
+  "reviewer": [
+   [
+    506
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where 'Cancel At Period End' = TRUE and Status = 'active'; the flag alone is TRUE on 4,821 NT rows (7,967 over all tabs), but 4,309 of those are already canceled or never started and cannot still drop off, so that count is not offered as a reading.",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      886
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only.",
+    "answer": [
+     [
+      "SI",
+      37
+     ],
+     [
+      "FF",
+      343
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Any subscription not yet ended (Status active, past_due or unpaid) with 'Cancel At Period End' = TRUE.",
+    "answer": [
+     [
+      "NT",
+      512
+     ],
+     [
+      "all tabs",
+      902
+     ],
+     [
+      "SI",
+      39
+     ],
+     [
+      "FF",
+      351
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "disagree"
+ },
+ {
+  "id": "messy20",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "how many said it was too pricey",
+  "key": "scalar: [4, 4]",
+  "reviewer": [
+   [
+    4
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where 'Cancellation Feedback' = 'too_expensive' (each such row is a different customer).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      6
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only.",
+    "answer": [
+     [
+      "SI",
+      1
+     ],
+     [
+      "FF",
+      1
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy21",
+  "workbook": "subscriptions",
+  "family": "value",
+  "question": "how much did we make in rupees",
+  "key": "money: {\"inr\": 4307280.0}",
+  "reviewer": [
+   [
+    4307280
+   ]
+  ],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where Currency = 'inr' (271 subscriptions).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All three subscription tabs together (NT + SI + FF).",
+    "answer": [
+     [
+      7365200
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "SI tab only, or FF tab only.",
+    "answer": [
+     [
+      "SI",
+      186240
+     ],
+     [
+      "FF",
+      2871680
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out subscriptions that never started (Status = incomplete_expired).",
+    "answer": [
+     [
+      "NT",
+      4066240
+     ],
+     [
+      "all tabs",
+      6712320
+     ],
+     [
+      "SI",
+      180480
+     ],
+     [
+      "FF",
+      2465600
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy22",
+  "workbook": "keywords",
+  "family": "column",
+  "question": "which keywords get the most traffic",
+  "key": "first: [\"4 point home inspection form\", \"aerial lift template\", \"commercial building list\", \"condo list\", \"dental osha maintenance checklist\", \"excel 4 point home audit checklist\", \"excel aerial lift audit checklist\", \"excel aerial lift maintenance checklist\", \"excel",
+  "reviewer": {
+   "row_count": 52,
+   "first": [
+    [
+     "pdf annual apartment for buyers",
+     10000
+    ],
+    [
+     "sample home inspection maintenance checklist",
+     10000
+    ],
+    [
+     "sample building form",
+     10000
+    ]
+   ]
+  },
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the rows where 'Avg. monthly searches' is at its highest value, 10,000, in sheet order; the top value is shared by many keywords, so there is no single winner (rows are [Keyword, Avg. monthly searches]).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All four keyword tabs together (sheet order, Checklist first).",
+    "answer": {
+     "row_count": 98,
+     "first": [
+      [
+       "pdf annual apartment for buyers",
+       10000
+      ],
+      [
+       "sample home inspection maintenance checklist",
+       10000
+      ],
+      [
+       "sample building form",
+       10000
+      ]
+     ]
+    },
+    "right": true
+   },
+   {
+    "reading": "One of the other tabs on its own (number of rows).",
+    "answer": [
+     [
+      "Forklift",
+      13
+     ],
+     [
+      "Inspection",
+      16
+     ],
+     [
+      "Sheet1",
+      17
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy23",
+  "workbook": "keywords",
+  "family": "column",
+  "question": "what are the priciest terms to advertise on",
+  "key": "first: [\"excel commercial building list\"]",
+  "reviewer": [
+   [
+    "excel commercial building list",
+    19.1
+   ],
+   [
+    "free condo inspection form",
+    18.14
+   ],
+   [
+    "excel ppe safety inspection form",
+    18.04
+   ],
+   [
+    "printable fire extinguisher maintenance checklist",
+    17.91
+   ],
+   [
+    "excel commercial building audit checklist",
+    17.9
+   ],
+   [
+    "free commercial building for buyers",
+    17.84
+   ],
+   [
+    "printable condo inspection form",
+    17.62
+   ],
+   [
+    "crane for buyers",
+    17.4
+   ],
+   [
+    "pdf 4 point home for buyers",
+    17.37
+   ],
+   [
+    "online condo inspection form",
+    17.27
+   ]
+  ],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): keywords ranked by 'Top of page bid (high range)', highest first (top 10 shown; the 110 keywords with no bid are left out).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All four keyword tabs together, by the high-range bid (top 10).",
+    "answer": [
+     [
+      "scissor lift checklist",
+      19.35
+     ],
+     [
+      "excel commercial building list",
+      19.1
+     ],
+     [
+      "pdf telehandler audit checklist",
+      18.92
+     ],
+     [
+      "sample toolbox talk maintenance checklist",
+      18.26
+     ],
+     [
+      "free condo inspection form",
+      18.14
+     ],
+     [
+      "excel ppe safety inspection form",
+      18.04
+     ],
+     [
+      "printable fire extinguisher maintenance checklist",
+      17.91
+     ],
+     [
+      "excel commercial building audit checklist",
+      17.9
+     ],
+     [
+      "free commercial building for buyers",
+      17.84
+     ],
+     [
+      "forklift for buyers",
+      17.77
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Ranked by 'Top of page bid (low range)' instead; Checklist (top 10).",
+    "answer": [
+     [
+      "sample construction safety template",
+      4.99
+     ],
+     [
+      "construction safety template",
+      4.97
+     ],
+     [
+      "house inspection for buyers",
+      4.96
+     ],
+     [
+      "excel house inspection list",
+      4.94
+     ],
+     [
+      "printable building template",
+      4.93
+     ],
+     [
+      "sample aerial lift inspection form",
+      4.93
+     ],
+     [
+      "sample annual apartment form",
+      4.93
+     ],
+     [
+      "online balcony audit checklist",
+      4.92
+     ],
+     [
+      "printable city rental template",
+      4.9
+     ],
+     [
+      "printable fire extinguisher maintenance checklist",
+      4.9
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Ranked by the low-range bid, all four tabs together (top 10; ties in keyword order).",
+    "answer": [
+     [
+      "online hvac inspection inspection form",
+      4.99
+     ],
+     [
+      "online scissor lift for buyers",
+      4.99
+     ],
+     [
+      "pdf toolbox talk form",
+      4.99
+     ],
+     [
+      "safety audit template",
+      4.99
+     ],
+     [
+      "sample construction safety template",
+      4.99
+     ],
+     [
+      "free safety audit form",
+      4.98
+     ],
+     [
+      "sample toolbox talk maintenance checklist",
+      4.98
+     ],
+     [
+      "construction safety template",
+      4.97
+     ],
+     [
+      "pdf scissor lift for buyers",
+      4.97
+     ],
+     [
+      "house inspection for buyers",
+      4.96
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own: its priciest term by the high-range bid.",
+    "answer": [
+     [
+      "Forklift",
+      "scissor lift checklist",
+      19.35
+     ],
+     [
+      "Inspection",
+      "vehicle inspection audit checklist",
+      17.19
+     ],
+     [
+      "Sheet1",
+      "sample toolbox talk maintenance checklist",
+      18.26
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy24",
+  "workbook": "keywords",
+  "family": "value",
+  "question": "how many easy to rank for keywords do we have",
+  "key": "scalar: 347",
+  "reviewer": [
+   [
+    347
+   ]
+  ],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): count of keywords where Competition = 'Low' (keywords with no competition rating are not counted).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All four keyword tabs together.",
+    "answer": [
+     [
+      705
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own.",
+    "answer": [
+     [
+      "Forklift",
+      134
+     ],
+     [
+      "Inspection",
+      110
+     ],
+     [
+      "Sheet1",
+      114
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy25",
+  "workbook": "keywords",
+  "family": "value",
+  "question": "how many low comp terms are there",
+  "key": "scalar: 347",
+  "reviewer": [
+   [
+    347
+   ]
+  ],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): count of keywords where Competition = 'Low' (keywords with no competition rating are not counted).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All four keyword tabs together.",
+    "answer": [
+     [
+      705
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own.",
+    "answer": [
+     [
+      "Forklift",
+      134
+     ],
+     [
+      "Inspection",
+      110
+     ],
+     [
+      "Sheet1",
+      114
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy26",
+  "workbook": "keywords",
+  "family": "column",
+  "question": "average cpc for high competition terms",
+  "key": "scalar: 6.702761904761904",
+  "reviewer": [
+   [
+    "Top of page bid (low range)",
+    2.4564
+   ],
+   [
+    "Top of page bid (high range)",
+    6.7028
+   ]
+  ],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the 105 keywords with Competition = 'High'; the sheet has no single CPC column, only a low and a high top-of-page bid, so the average of each is given.",
+  "confidence": "low",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "CPC taken as the high-range bid alone; Checklist.",
+    "answer": [
+     [
+      6.7028
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "CPC taken as the low-range bid alone; Checklist.",
+    "answer": [
+     [
+      2.4564
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "CPC taken as the midpoint of the two bids; Checklist.",
+    "answer": [
+     [
+      4.5796
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "All four keyword tabs together (209 High-competition keywords): low range, high range, midpoint.",
+    "answer": [
+     [
+      "Top of page bid (low range)",
+      2.4479
+     ],
+     [
+      "Top of page bid (high range)",
+      6.7649
+     ],
+     [
+      "midpoint",
+      4.6064
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own: low range, high range, midpoint.",
+    "answer": [
+     [
+      "Forklift",
+      2.4127,
+      6.6305,
+      4.5216
+     ],
+     [
+      "Inspection",
+      2.4858,
+      7.0726,
+      4.7792
+     ],
+     [
+      "Sheet1",
+      2.4269,
+      6.8194,
+      4.6232
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy27",
+  "workbook": "keywords",
+  "family": "structure",
+  "question": "how many terms are growing year over year",
+  "key": "scalar: 289",
+  "reviewer": [
+   [
+    289
+   ]
+  ],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): count of keywords where 'YoY change' is above 0%.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All four keyword tabs together.",
+    "answer": [
+     [
+      598
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own.",
+    "answer": [
+     [
+      "Forklift",
+      119
+     ],
+     [
+      "Inspection",
+      97
+     ],
+     [
+      "Sheet1",
+      93
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy28",
+  "workbook": "keywords",
+  "family": "column",
+  "question": "how many keywords have zero volume",
+  "key": "scalar: 54",
+  "reviewer": [
+   [
+    54
+   ]
+  ],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): count of keywords where 'Avg. monthly searches' = 0.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All four keyword tabs together.",
+    "answer": [
+     [
+      103
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own.",
+    "answer": [
+     [
+      "Forklift",
+      17
+     ],
+     [
+      "Inspection",
+      19
+     ],
+     [
+      "Sheet1",
+      13
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy29",
+  "workbook": "keywords",
+  "family": "column",
+  "question": "total volume for fire extinguisher stuff",
+  "key": "scalar: 64680.0",
+  "reviewer": [
+   [
+    64680
+   ]
+  ],
+  "reading": "Tab Checklist: sum of 'Avg. monthly searches' over the 44 keywords containing 'fire extinguisher'; no other tab has such a keyword, so all tabs together give the same figure.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy30",
+  "workbook": "keywords",
+  "family": "value",
+  "question": "what did we shortlist",
+  "key": "rows: 151",
+  "reviewer": {
+   "row_count": 151,
+   "first": [
+    [
+     "free home inspection template",
+     "USD",
+     "50",
+     "-30%",
+     "0%",
+     "",
+     "",
+     "",
+     "",
+     "Yes"
+    ],
+    [
+     "excel annual apartment checklist",
+     "USD",
+     "5000",
+     "0%",
+     "-50%",
+     "Low",
+     "72",
+     "3.11",
+     "7.91",
+     "Yes"
+    ],
+    [
+     "sample city rental for buyers",
+     "USD",
+     "5000",
+     "50%",
+     "900%",
+     "",
+     "",
+     "",
+     "",
+     "Yes"
+    ]
+   ]
+  },
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the rows where shortlist = 'Yes', in sheet order.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All four keyword tabs together (sheet order, Checklist first).",
+    "answer": {
+     "row_count": 302,
+     "first": [
+      [
+       "free home inspection template",
+       "USD",
+       "50",
+       "-30%",
+       "0%",
+       "",
+       "",
+       "",
+       "",
+       "Yes"
+      ],
+      [
+       "excel annual apartment checklist",
+       "USD",
+       "5000",
+       "0%",
+       "-50%",
+       "Low",
+       "72",
+       "3.11",
+       "7.91",
+       "Yes"
+      ],
+      [
+       "sample city rental for buyers",
+       "USD",
+       "5000",
+       "50%",
+       "900%",
+       "",
+       "",
+       "",
+       "",
+       "Yes"
+      ]
+     ]
+    },
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own (number of rows).",
+    "answer": [
+     [
+      "Forklift",
+      53
+     ],
+     [
+      "Inspection",
+      57
+     ],
+     [
+      "Sheet1",
+      41
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy31",
+  "workbook": "keywords",
+  "family": "column",
+  "question": "which term fell the most yoy",
+  "key": "first: [\"4 point home for buyers\", \"aerial lift checklist\", \"balcony list\", \"condo checklist\", \"dental osha checklist\", \"excel 4 point home inspection form\", \"excel building checklist\", \"excel building form\", \"excel building inspection form\", \"excel commercial buildi",
+  "reviewer": {
+   "row_count": 67,
+   "first": [
+    [
+     "excel building checklist",
+     "-90%"
+    ],
+    [
+     "pdf balcony inspection form",
+     "-90%"
+    ],
+    [
+     "free 4 point home inspection form",
+     "-90%"
+    ]
+   ]
+  },
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the rows where 'YoY change' is at its lowest value, -90%, in sheet order; the lowest value is shared by many keywords, so there is no single biggest faller (rows are [Keyword, YoY change]).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All four keyword tabs together (sheet order, Checklist first).",
+    "answer": {
+     "row_count": 132,
+     "first": [
+      [
+       "excel building checklist",
+       "-90%"
+      ],
+      [
+       "pdf balcony inspection form",
+       "-90%"
+      ],
+      [
+       "free 4 point home inspection form",
+       "-90%"
+      ]
+     ]
+    },
+    "right": true
+   },
+   {
+    "reading": "One of the other tabs on its own (number of rows).",
+    "answer": [
+     [
+      "Forklift",
+      25
+     ],
+     [
+      "Inspection",
+      25
+     ],
+     [
+      "Sheet1",
+      15
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy32",
+  "workbook": "keywords",
+  "family": "column",
+  "question": "cheapest shortlisted term to bid on",
+  "key": "first: [\"online aerial lift checklist\"]",
+  "reviewer": [
+   [
+    "online aerial lift checklist",
+    0.22
+   ]
+  ],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): among the 151 keywords with shortlist = 'Yes' (123 have bids), the lowest 'Top of page bid (low range)'; the same keyword also has the lowest high-range bid (0.34).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Same keyword, with the high-range bid as its price; Checklist.",
+    "answer": [
+     [
+      "online aerial lift checklist",
+      0.34
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "All four keyword tabs together, by the low-range bid.",
+    "answer": [
+     [
+      "printable elevator inspection checklist",
+      0.21
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "All four keyword tabs together, by the high-range bid.",
+    "answer": [
+     [
+      "online aerial lift checklist",
+      0.34
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "One of the other tabs on its own, by the low-range bid.",
+    "answer": [
+     [
+      "Forklift",
+      "excel warehouse inspection form",
+      0.3
+     ],
+     [
+      "Forklift",
+      "forklift audit checklist",
+      0.3
+     ],
+     [
+      "Inspection",
+      "printable elevator inspection checklist",
+      0.21
+     ],
+     [
+      "Sheet1",
+      "excel toolbox talk form",
+      0.33
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own, by the high-range bid.",
+    "answer": [
+     [
+      "Forklift",
+      "free forklift inspection form",
+      0.71
+     ],
+     [
+      "Inspection",
+      "printable elevator inspection checklist",
+      0.38
+     ],
+     [
+      "Sheet1",
+      "excel toolbox talk form",
+      0.66
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy33",
+  "workbook": "keywords",
+  "family": "column",
+  "question": "search volume by how competitive it is",
+  "key": "groups: {\"Low\": 499270.0, \"Medium\": 128720.0, \"High\": 110880.0}",
+  "reviewer": [
+   [
+    "Low",
+    499270
+   ],
+   [
+    "Medium",
+    128720
+   ],
+   [
+    "High",
+    110880
+   ]
+  ],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): sum of 'Avg. monthly searches' by Competition (Low, Medium, High); the 110 keywords with no competition rating are not listed.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Same, with the keywords that have no competition rating as a fourth group.",
+    "answer": [
+     [
+      "Low",
+      499270
+     ],
+     [
+      "Medium",
+      128720
+     ],
+     [
+      "High",
+      110880
+     ],
+     [
+      "(no rating)",
+      164820
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "All four keyword tabs together (with the unrated group last).",
+    "answer": [
+     [
+      "Low",
+      964840
+     ],
+     [
+      "Medium",
+      275680
+     ],
+     [
+      "High",
+      258790
+     ],
+     [
+      "(no rating)",
+      320660
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Average searches per keyword at each level instead of the total; Checklist, then all four tabs.",
+    "answer": [
+     [
+      "Checklist",
+      "Low",
+      1438.8184
+     ],
+     [
+      "Checklist",
+      "Medium",
+      1170.1818
+     ],
+     [
+      "Checklist",
+      "High",
+      1056
+     ],
+     [
+      "all tabs",
+      "Low",
+      1368.5674
+     ],
+     [
+      "all tabs",
+      "Medium",
+      1225.2444
+     ],
+     [
+      "all tabs",
+      "High",
+      1238.2297
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own (totals for Low, Medium, High).",
+    "answer": [
+     [
+      "Forklift",
+      180940,
+      31880,
+      37300
+     ],
+     [
+      "Inspection",
+      129830,
+      80830,
+      40890
+     ],
+     [
+      "Sheet1",
+      154800,
+      34250,
+      69720
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy34",
+  "workbook": "keywords",
+  "family": "value",
+  "question": "keywords with over 1000 searches a month and not much competition",
+  "key": "rows: 52",
+  "reviewer": {
+   "row_count": 52,
+   "first": [
+    [
+     "excel annual apartment checklist",
+     "USD",
+     "5000",
+     "0%",
+     "-50%",
+     "Low",
+     "72",
+     "3.11",
+     "7.91",
+     "Yes"
+    ],
+    [
+     "sample home inspection maintenance checklist",
+     "USD",
+     "10000",
+     "0%",
+     "50%",
+     "Low",
+     "66",
+     "4.34",
+     "15.93",
+     ""
+    ],
+    [
+     "sample building form",
+     "USD",
+     "10000",
+     "0%",
+     "25%",
+     "Low",
+     "17",
+     "0.81",
+     "2.35",
+     ""
+    ]
+   ]
+  },
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the rows where 'Avg. monthly searches' is above 1,000 (the sheet's values there are 5,000 and 10,000) and Competition = 'Low', in sheet order.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All four keyword tabs together (sheet order, Checklist first).",
+    "answer": {
+     "row_count": 104,
+     "first": [
+      [
+       "excel annual apartment checklist",
+       "USD",
+       "5000",
+       "0%",
+       "-50%",
+       "Low",
+       "72",
+       "3.11",
+       "7.91",
+       "Yes"
+      ],
+      [
+       "sample home inspection maintenance checklist",
+       "USD",
+       "10000",
+       "0%",
+       "50%",
+       "Low",
+       "66",
+       "4.34",
+       "15.93",
+       ""
+      ],
+      [
+       "sample building form",
+       "USD",
+       "10000",
+       "0%",
+       "25%",
+       "Low",
+       "17",
+       "0.81",
+       "2.35",
+       ""
+      ]
+     ]
+    },
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own (number of rows).",
+    "answer": [
+     [
+      "Forklift",
+      21
+     ],
+     [
+      "Inspection",
+      13
+     ],
+     [
+      "Sheet1",
+      18
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Counting 1,000 itself as well (1,000 or more searches) with Competition = 'Low'; Checklist.",
+    "answer": {
+     "row_count": 102,
+     "first": [
+      [
+       "excel building checklist",
+       "USD",
+       "1000",
+       "0%",
+       "-90%",
+       "Low",
+       "51",
+       "1.21",
+       "4.01",
+       ""
+      ],
+      [
+       "excel annual apartment checklist",
+       "USD",
+       "5000",
+       "0%",
+       "-50%",
+       "Low",
+       "72",
+       "3.11",
+       "7.91",
+       "Yes"
+      ],
+      [
+       "printable 4 point home inspection form",
+       "USD",
+       "1000",
+       "25%",
+       "0%",
+       "Low",
+       "62",
+       "1.85",
+       "6.86",
+       ""
+      ]
+     ]
+    },
+    "right": false
+   },
+   {
+    "reading": "1,000 or more searches with Competition = 'Low': all four tabs together, then the other tabs (number of rows).",
+    "answer": [
+     [
+      "all tabs",
+      217
+     ],
+     [
+      "Forklift",
+      42
+     ],
+     [
+      "Inspection",
+      34
+     ],
+     [
+      "Sheet1",
+      39
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy35",
+  "workbook": "keywords",
+  "family": "structure",
+  "question": "how many terms mention crane",
+  "key": "scalar: 46",
+  "reviewer": [
+   [
+    46
+   ]
+  ],
+  "reading": "Tab Checklist: count of keywords containing 'crane'; no other tab has such a keyword, so all tabs together give the same count.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy36",
+  "workbook": "keywords",
+  "family": "column",
+  "question": "avg searches across everything",
+  "key": "scalar: 1344.7767857142858",
+  "reviewer": [
+   [
+    1344.7768
+   ]
+  ],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): mean of 'Avg. monthly searches' over all 672 keywords of the tab, zeros included.",
+  "confidence": "low",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "'Everything' taken as all four keyword tabs together (1,344 keywords).",
+    "answer": [
+     [
+      1354.1443
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own.",
+    "answer": [
+     [
+      "Forklift",
+      1181.746
+     ],
+     [
+      "Inspection",
+      1367.381
+     ],
+     [
+      "Sheet1",
+      1577.7619
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy37",
+  "workbook": "keywords",
+  "family": "structure",
+  "question": "what's trending up in the last 3 months",
+  "key": "rows: 276",
+  "reviewer": {
+   "row_count": 276,
+   "first": [
+    [
+     "pdf annual apartment for buyers",
+     "USD",
+     "10000",
+     "25%",
+     "25%",
+     "Medium",
+     "43",
+     "3.29",
+     "5.03",
+     ""
+    ],
+    [
+     "printable balcony maintenance checklist",
+     "USD",
+     "50",
+     "100%",
+     "900%",
+     "High",
+     "47",
+     "4.0",
+     "6.79",
+     ""
+    ],
+    [
+     "printable 4 point home inspection form",
+     "USD",
+     "1000",
+     "25%",
+     "0%",
+     "Low",
+     "62",
+     "1.85",
+     "6.86",
+     ""
+    ]
+   ]
+  },
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the rows where 'Three month change' is above 0%, in sheet order; 50 of them are at the largest rise, +100%.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "All four keyword tabs together (sheet order, Checklist first).",
+    "answer": {
+     "row_count": 570,
+     "first": [
+      [
+       "pdf annual apartment for buyers",
+       "USD",
+       "10000",
+       "25%",
+       "25%",
+       "Medium",
+       "43",
+       "3.29",
+       "5.03",
+       ""
+      ],
+      [
+       "printable balcony maintenance checklist",
+       "USD",
+       "50",
+       "100%",
+       "900%",
+       "High",
+       "47",
+       "4.0",
+       "6.79",
+       ""
+      ],
+      [
+       "printable 4 point home inspection form",
+       "USD",
+       "1000",
+       "25%",
+       "0%",
+       "Low",
+       "62",
+       "1.85",
+       "6.86",
+       ""
+      ]
+     ]
+    },
+    "right": false
+   },
+   {
+    "reading": "One of the other tabs on its own (number of rows).",
+    "answer": [
+     [
+      "Forklift",
+      102
+     ],
+     [
+      "Inspection",
+      102
+     ],
+     [
+      "Sheet1",
+      90
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy38",
+  "workbook": "orders",
+  "family": "value",
+  "question": "how much money did we give back to customers",
+  "key": "scalar: [11711.1, 16107.87]",
+  "reviewer": [
+   [
+    11711.1
+   ]
+  ],
+  "reading": "Tab orders_export_1 (one row per order): sum of Total over the 190 orders with Financial Status = 'refunded'; the sheet has no refund-amount column, so the 69 'partially_refunded' orders (Total 4,396.77) are left out because the part returned is unknown.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Also adding the full Total of the 'partially_refunded' orders (an upper bound on what went back).",
+    "answer": [
+     [
+      16107.87
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy39",
+  "workbook": "orders",
+  "family": "value",
+  "question": "orders that havent gone out yet",
+  "key": "scalar: 493",
+  "reviewer": {
+   "row_count": 493,
+   "first": [
+    [
+     "#1002",
+     "buyer1451@example.com",
+     "pending",
+     "",
+     "unfulfilled",
+     "no",
+     "USD",
+     "80",
+     "0",
+     "6.4",
+     "86.4",
+     "",
+     "0",
+     "Free Shipping",
+     "2023-10-13 21:01",
+     "5",
+     "Ceramic Mug",
+     "16",
+     "CM-02",
+     "City0",
+     "CA",
+     "US",
+     "Hearth & Co",
+     "pos"
+    ],
+    [
+     "#1006",
+     "buyer60@example.com",
+     "paid",
+     "2024-06-21 13:25",
+     "unfulfilled",
+     "yes",
+     "USD",
+     "22",
+     "18",
+     "1.76",
+     "41.76",
+     "",
+     "0",
+     "Express",
+     "2024-06-21 13:25",
+     "1",
+     "Soy Candle",
+     "22",
+     "SC-05",
+     "City3",
+     "SCT",
+     "GB",
+     "Hearth & Co",
+     "web"
+    ],
+    [
+     "#1013",
+     "buyer37@example.com",
+     "paid",
+     "2025-01-19 08:42",
+     "unfulfilled",
+     "yes",
+     "USD",
+     "27",
+     "6.5",
+     "2.16",
+     "35.66",
+     "",
+     "0",
+     "Standard",
+     "2025-01-19 08:42",
+     "3",
+     "Brass Hook",
+     "9",
+     "BH-06",
+     "City28",
+     "VIC",
+     "AU",
+     "Hearth & Co",
+     "web"
+    ]
+   ]
+  },
+  "reading": "Tab orders_export_1 (one row per order): the rows with Fulfillment Status = 'unfulfilled', in sheet order.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Also counting 'partial' orders, where part of the order has not gone out.",
+    "answer": {
+     "row_count": 654,
+     "first": [
+      [
+       "#1002",
+       "buyer1451@example.com",
+       "pending",
+       "",
+       "unfulfilled",
+       "no",
+       "USD",
+       "80",
+       "0",
+       "6.4",
+       "86.4",
+       "",
+       "0",
+       "Free Shipping",
+       "2023-10-13 21:01",
+       "5",
+       "Ceramic Mug",
+       "16",
+       "CM-02",
+       "City0",
+       "CA",
+       "US",
+       "Hearth & Co",
+       "pos"
+      ],
+      [
+       "#1006",
+       "buyer60@example.com",
+       "paid",
+       "2024-06-21 13:25",
+       "unfulfilled",
+       "yes",
+       "USD",
+       "22",
+       "18",
+       "1.76",
+       "41.76",
+       "",
+       "0",
+       "Express",
+       "2024-06-21 13:25",
+       "1",
+       "Soy Candle",
+       "22",
+       "SC-05",
+       "City3",
+       "SCT",
+       "GB",
+       "Hearth & Co",
+       "web"
+      ],
+      [
+       "#1008",
+       "buyer728@example.com",
+       "paid",
+       "2024-11-18 13:05",
+       "partial",
+       "no",
+       "USD",
+       "24",
+       "18",
+       "1.92",
+       "43.92",
+       "",
+       "0",
+       "Express",
+       "2024-11-18 13:05",
+       "2",
+       "Wool Socks",
+       "12",
+       "WS-04",
+       "City37",
+       "WA",
+       "US",
+       "Hearth & Co",
+       "web"
+      ]
+     ]
+    },
+    "right": false
+   },
+   {
+    "reading": "Unfulfilled orders that are still due to ship: leaving out those whose payment was voided or refunded.",
+    "answer": {
+     "row_count": 439,
+     "first": [
+      [
+       "#1002",
+       "buyer1451@example.com",
+       "pending",
+       "",
+       "unfulfilled",
+       "no",
+       "USD",
+       "80",
+       "0",
+       "6.4",
+       "86.4",
+       "",
+       "0",
+       "Free Shipping",
+       "2023-10-13 21:01",
+       "5",
+       "Ceramic Mug",
+       "16",
+       "CM-02",
+       "City0",
+       "CA",
+       "US",
+       "Hearth & Co",
+       "pos"
+      ],
+      [
+       "#1006",
+       "buyer60@example.com",
+       "paid",
+       "2024-06-21 13:25",
+       "unfulfilled",
+       "yes",
+       "USD",
+       "22",
+       "18",
+       "1.76",
+       "41.76",
+       "",
+       "0",
+       "Express",
+       "2024-06-21 13:25",
+       "1",
+       "Soy Candle",
+       "22",
+       "SC-05",
+       "City3",
+       "SCT",
+       "GB",
+       "Hearth & Co",
+       "web"
+      ],
+      [
+       "#1013",
+       "buyer37@example.com",
+       "paid",
+       "2025-01-19 08:42",
+       "unfulfilled",
+       "yes",
+       "USD",
+       "27",
+       "6.5",
+       "2.16",
+       "35.66",
+       "",
+       "0",
+       "Standard",
+       "2025-01-19 08:42",
+       "3",
+       "Brass Hook",
+       "9",
+       "BH-06",
+       "City28",
+       "VIC",
+       "AU",
+       "Hearth & Co",
+       "web"
+      ]
+     ]
+    },
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy40",
+  "workbook": "orders",
+  "family": "column",
+  "question": "how many people opted in to our emails",
+  "key": "scalar: 815",
+  "reviewer": [
+   [
+    815
+   ]
+  ],
+  "reading": "Tab orders_export_1 (one row per order): count of rows with Accepts Marketing = 'yes' (orders, not people: 1,189 distinct emails placed the 2,400 orders, and the flag differs between orders of the same email).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Distinct people: emails with at least one order marked Accepts Marketing = 'yes'.",
+    "answer": [
+     [
+      619
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy41",
+  "workbook": "orders",
+  "family": "column",
+  "question": "what's our aov",
+  "key": "scalar: 56.41095",
+  "reviewer": [
+   [
+    56.41
+   ]
+  ],
+  "reading": "Tab orders_export_1 (one row per order): mean of Total over all 2,400 orders (order value with shipping, tax and discount, as charged).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Order value before shipping and tax: mean of Subtotal over all orders.",
+    "answer": [
+     [
+      46.5
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Subtotal less the discount, before shipping and tax (gross sales minus discounts per order).",
+    "answer": [
+     [
+      45.16
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only orders with Financial Status = 'paid': mean of Total.",
+    "answer": [
+     [
+      55.44
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy44",
+  "workbook": "orders",
+  "family": "value",
+  "question": "sales from canada",
+  "key": "scalar: 18765.07",
+  "reviewer": [
+   [
+    18765.07
+   ]
+  ],
+  "reading": "Tab orders_export_1 (one row per order): sum of Total over the 328 orders with Shipping Country = 'CA' (provinces ON, BC, QC); 'CA' in Shipping Province is California (329 US orders, Total 17,926.30) and is not Canada, so it is not offered as a reading.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Sales before shipping and tax: sum of Subtotal for Shipping Country = 'CA'.",
+    "answer": [
+     [
+      15713
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only orders with Financial Status = 'paid': sum of Total for Shipping Country = 'CA'.",
+    "answer": [
+     [
+      14305.4
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out orders whose payment was voided or refunded: sum of Total for Shipping Country = 'CA'.",
+    "answer": [
+     [
+      16476.31
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy45",
+  "workbook": "orders",
+  "family": "structure",
+  "question": "how many used a promo",
+  "key": "scalar: 489",
+  "reviewer": [
+   [
+    489
+   ]
+  ],
+  "reading": "Tab orders_export_1 (one row per order): count of orders with a Discount Code (WELCOME10 or SPRING20); the same rows have a Discount Amount above 0.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Distinct customers (Email) who used a code on at least one order.",
+    "answer": [
+     [
+      401
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy46",
+  "workbook": "orders",
+  "family": "column",
+  "question": "revenue by sales channel",
+  "key": "groups: {\"pos\": 20010.410000000007, \"web\": 82953.90000000021, \"instagram\": 22281.709999999977, \"wholesale\": 10140.26}",
+  "reviewer": [
+   [
+    "web",
+    82953.9
+   ],
+   [
+    "instagram",
+    22281.71
+   ],
+   [
+    "pos",
+    20010.41
+   ],
+   [
+    "wholesale",
+    10140.26
+   ]
+  ],
+  "reading": "Tab orders_export_1 (one row per order): sum of Total by Source (web, instagram, pos, wholesale), all orders.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Revenue before shipping and tax: sum of Subtotal by Source.",
+    "answer": [
+     [
+      "web",
+      68100
+     ],
+     [
+      "instagram",
+      18262
+     ],
+     [
+      "pos",
+      16754
+     ],
+     [
+      "wholesale",
+      8473
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only orders with Financial Status = 'paid': sum of Total by Source.",
+    "answer": [
+     [
+      "web",
+      63348
+     ],
+     [
+      "instagram",
+      16483.88
+     ],
+     [
+      "pos",
+      15534.67
+     ],
+     [
+      "wholesale",
+      7812.92
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Leaving out orders whose payment was voided or refunded: sum of Total by Source.",
+    "answer": [
+     [
+      "web",
+      72310.51
+     ],
+     [
+      "instagram",
+      19492.56
+     ],
+     [
+      "pos",
+      18152.18
+     ],
+     [
+      "wholesale",
+      9263.67
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy48",
+  "workbook": "orders",
+  "family": "column",
+  "question": "biggest order we ever got",
+  "key": "first: [\"#1040\", \"#1615\", \"#2503\", \"#2921\", \"#2937\"]",
+  "reviewer": [
+   [
+    "#1040",
+    277.2
+   ],
+   [
+    "#1615",
+    277.2
+   ],
+   [
+    "#2503",
+    277.2
+   ],
+   [
+    "#2921",
+    277.2
+   ],
+   [
+    "#2937",
+    277.2
+   ]
+  ],
+  "reading": "Tab orders_export_1 (one row per order): the highest Total, 277.2, which 5 orders share (each is 5 Linen Throw sent Express, Subtotal 240).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy49",
+  "workbook": "orders",
+  "family": "column",
+  "question": "how much did customers pay for delivery",
+  "key": "scalar: 18327.0",
+  "reviewer": [
+   [
+    18327
+   ]
+  ],
+  "reading": "Tab orders_export_1 (one row per order): sum of the Shipping column over all 2,400 orders.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Only orders with Financial Status = 'paid'.",
+    "answer": [
+     [
+      14176.5
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy52",
+  "workbook": "orders",
+  "family": "column",
+  "question": "which state orders the most",
+  "key": "first: [\"NY\"]",
+  "reviewer": [
+   [
+    "NY",
+    363
+   ]
+  ],
+  "reading": "Tab orders_export_1 (one row per order): number of orders by Shipping Province; NY has the most (TX is next with 344).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "'Orders the most' by money rather than by number of orders: sum of Total by Shipping Province.",
+    "answer": [
+     [
+      "WA",
+      19994.77
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy55",
+  "workbook": "orders",
+  "family": "plain",
+  "question": "orders placed in 2024",
+  "key": "scalar: 984",
+  "reviewer": {
+   "row_count": 984,
+   "first": [
+    [
+     "#1001",
+     "buyer792@example.com",
+     "paid",
+     "2024-12-27 11:38",
+     "fulfilled",
+     "no",
+     "USD",
+     "34",
+     "18",
+     "2.72",
+     "54.72",
+     "",
+     "0",
+     "Express",
+     "2024-12-27 11:38",
+     "1",
+     "Oak Tray",
+     "34",
+     "OT-03",
+     "City29",
+     "TX",
+     "US",
+     "Hearth & Co",
+     "pos"
+    ],
+    [
+     "#1006",
+     "buyer60@example.com",
+     "paid",
+     "2024-06-21 13:25",
+     "unfulfilled",
+     "yes",
+     "USD",
+     "22",
+     "18",
+     "1.76",
+     "41.76",
+     "",
+     "0",
+     "Express",
+     "2024-06-21 13:25",
+     "1",
+     "Soy Candle",
+     "22",
+     "SC-05",
+     "City3",
+     "SCT",
+     "GB",
+     "Hearth & Co",
+     "web"
+    ],
+    [
+     "#1007",
+     "buyer947@example.com",
+     "paid",
+     "2024-04-29 18:23",
+     "fulfilled",
+     "no",
+     "USD",
+     "24",
+     "6.5",
+     "1.54",
+     "27.24",
+     "SPRING20",
+     "4.8",
+     "Standard",
+     "2024-04-29 18:23",
+     "2",
+     "Wool Socks",
+     "12",
+     "WS-04",
+     "City25",
+     "IL",
+     "US",
+     "Hearth & Co",
+     "web"
+    ]
+   ]
+  },
+  "reading": "Tab orders_export_1 (one row per order): the rows whose 'Created at' date is in 2024, in sheet order (984 orders).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy58",
+  "workbook": "orders",
+  "family": "value",
+  "question": "how many payments were cancelled",
+  "key": "scalar: 84",
+  "reviewer": [
+   [
+    84
+   ]
+  ],
+  "reading": "Tab orders_export_1 (one row per order): count of rows with Financial Status = 'voided' (a payment cancelled before it was captured); refunded and pending orders are different states.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy59",
+  "workbook": "deals",
+  "family": "value",
+  "question": "how many deals did we win",
+  "key": "scalar: 329",
+  "reviewer": [
+   [
+    329
+   ]
+  ],
+  "reading": "Deals tab: count of rows whose Stage is 'Closed Won'.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy69",
+  "workbook": "deals",
+  "family": "value",
+  "question": "how many expansion deals",
+  "key": "scalar: 200",
+  "reviewer": [
+   [
+    200
+   ]
+  ],
+  "reading": "Deals tab: count of rows whose Type is 'Upsell', the one type that expands an existing account (the others are 'New Business' and 'Renewal'); every stage counted.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy70",
+  "workbook": "deals",
+  "family": "column",
+  "question": "pipeline by rep",
+  "key": "groups: {\"Ines Quist\": 7818000.0, \"Tara Patel\": 7861500.0, \"Omar Silva\": 7540000.0, \"Jonas Lopez\": 8154000.0, \"Farid Haddad\": 7105500.0, \"Zane Tanaka\": 7261500.0, \"Mina Xu\": 7557750.0, \"Hugo Silva\": 7356250.0}",
+  "reviewer": [
+   [
+    "Tara Patel",
+    4295750
+   ],
+   [
+    "Jonas Lopez",
+    4237250
+   ],
+   [
+    "Ines Quist",
+    4228500
+   ],
+   [
+    "Hugo Silva",
+    3435750
+   ],
+   [
+    "Farid Haddad",
+    3300750
+   ],
+   [
+    "Zane Tanaka",
+    3242500
+   ],
+   [
+    "Omar Silva",
+    3240500
+   ],
+   [
+    "Mina Xu",
+    3206750
+   ]
+  ],
+  "reading": "Deals tab: sum of Amount by Deal Owner over the 577 open deals (Stage other than 'Closed Won' and 'Closed Lost'), since a pipeline is the deals still in play.",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Sum of Amount by Deal Owner over all 1,200 deals, closed ones included (the whole sheet read as the pipeline).",
+    "answer": [
+     [
+      "Jonas Lopez",
+      8154000
+     ],
+     [
+      "Tara Patel",
+      7861500
+     ],
+     [
+      "Ines Quist",
+      7818000
+     ],
+     [
+      "Mina Xu",
+      7557750
+     ],
+     [
+      "Omar Silva",
+      7540000
+     ],
+     [
+      "Hugo Silva",
+      7356250
+     ],
+     [
+      "Zane Tanaka",
+      7261500
+     ],
+     [
+      "Farid Haddad",
+      7105500
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Number of open deals by Deal Owner instead of their Amount.",
+    "answer": [
+     [
+      "Ines Quist",
+      84
+     ],
+     [
+      "Tara Patel",
+      84
+     ],
+     [
+      "Jonas Lopez",
+      82
+     ],
+     [
+      "Omar Silva",
+      71
+     ],
+     [
+      "Zane Tanaka",
+      69
+     ],
+     [
+      "Hugo Silva",
+      64
+     ],
+     [
+      "Mina Xu",
+      62
+     ],
+     [
+      "Farid Haddad",
+      61
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Weighted pipeline: Amount x Probability (%) of the open deals, summed by Deal Owner.",
+    "answer": [
+     [
+      "Ines Quist",
+      1671950
+     ],
+     [
+      "Tara Patel",
+      1413750
+     ],
+     [
+      "Mina Xu",
+      1355025
+     ],
+     [
+      "Jonas Lopez",
+      1346250
+     ],
+     [
+      "Omar Silva",
+      1307187.5
+     ],
+     [
+      "Hugo Silva",
+      1126875
+     ],
+     [
+      "Farid Haddad",
+      1113150
+     ],
+     [
+      "Zane Tanaka",
+      905487.5
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy72",
+  "workbook": "deals",
+  "family": "column",
+  "question": "how many deals are likely to close, over 75 percent",
+  "key": "scalar: 419",
+  "reviewer": [
+   [
+    90
+   ]
+  ],
+  "reading": "Deals tab: count of open deals whose Probability (%) is above 75, which is the Negotiation deals at 80; the Closed Won rows at 100 have already closed, so they are not counted as 'likely to close'.",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Every row whose Probability (%) is above 75, the 329 'Closed Won' rows at 100 included.",
+    "answer": [
+     [
+      419
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy75",
+  "workbook": "deals",
+  "family": "plain",
+  "question": "how much came through partners",
+  "key": "scalar: [8003750.0, 3002750.0]",
+  "reviewer": [
+   [
+    8003750
+   ]
+  ],
+  "reading": "Deals tab: sum of Amount over the 151 deals whose Lead Source is 'Partner', every stage.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Only what actually came in: sum of Amount over the 59 'Closed Won' deals whose Lead Source is 'Partner'.",
+    "answer": [
+     [
+      3002750
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy76",
+  "workbook": "deals",
+  "family": "value",
+  "question": "how many early stage deals are there",
+  "key": "scalar: [189, 348]",
+  "reviewer": [
+   [
+    348
+   ]
+  ],
+  "reading": "Deals tab: count of rows in the first two stages of the funnel, Stage 'Prospecting' (10%) or 'Qualification' (25%).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Only the very first stage, Stage 'Prospecting'.",
+    "answer": [
+     [
+      189
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy79",
+  "workbook": "deals",
+  "family": "column",
+  "question": "what is everyone's target added up",
+  "key": "scalar: 4150000.0",
+  "reviewer": [
+   [
+    4150000
+   ]
+  ],
+  "reading": "Reps tab: sum of Quota over its 8 reps.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy80",
+  "workbook": "roster",
+  "family": "value",
+  "question": "how many people left the company",
+  "key": "scalar: 116",
+  "reviewer": [
+   [
+    116
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Status 'T' (terminated); they are exactly the rows that carry a Term Dt.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy81",
+  "workbook": "roster",
+  "family": "value",
+  "question": "avg pay in engineering",
+  "key": "scalar: 141227.27272727274",
+  "reviewer": [
+   [
+    138837.4
+   ]
+  ],
+  "reading": "Roster tab: mean of Base Sal where Dept is 'Eng' (138837.3984), over the 123 people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Mean of Base Sal over all 154 rows with Dept 'Eng', the people who left included.",
+    "answer": [
+     [
+      141227.27
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Mean of Base Sal over the 117 active people (Status 'A') in Dept 'Eng'.",
+    "answer": [
+     [
+      138076.92
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy82",
+  "workbook": "roster",
+  "family": "column",
+  "question": "headcount by office",
+  "key": "groups: {\"BLR\": 113.0, \"SFO\": 99.0, \"NYC\": 134.0, \"LON\": 101.0, \"remote\": 53.0}",
+  "reviewer": [
+   [
+    "NYC",
+    101
+   ],
+   [
+    "BLR",
+    90
+   ],
+   [
+    "LON",
+    83
+   ],
+   [
+    "SFO",
+    74
+   ],
+   [
+    "remote",
+    36
+   ]
+  ],
+  "reading": "Roster tab: count of people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left) by Loc; 'remote' is kept as its own line beside the four offices.",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Count of all 500 rows by Loc, the people who left included.",
+    "answer": [
+     [
+      "NYC",
+      134
+     ],
+     [
+      "BLR",
+      113
+     ],
+     [
+      "LON",
+      101
+     ],
+     [
+      "SFO",
+      99
+     ],
+     [
+      "remote",
+      53
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Count of active people only (Status 'A') by Loc.",
+    "answer": [
+     [
+      "NYC",
+      96
+     ],
+     [
+      "BLR",
+      87
+     ],
+     [
+      "LON",
+      77
+     ],
+     [
+      "SFO",
+      70
+     ],
+     [
+      "remote",
+      32
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy83",
+  "workbook": "roster",
+  "family": "value",
+  "question": "how many part timers do we have",
+  "key": "scalar: 67",
+  "reviewer": [
+   [
+    53
+   ]
+  ],
+  "reading": "Roster tab: count of rows with FT/PT 'PT' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Every row with FT/PT 'PT', the people who left included.",
+    "answer": [
+     [
+      67
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Only active people (Status 'A') with FT/PT 'PT', leaving out those on leave as well.",
+    "answer": [
+     [
+      48
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy84",
+  "workbook": "roster",
+  "family": "value",
+  "question": "who is on leave right now",
+  "key": "rows: 22",
+  "reviewer": {
+   "row_count": 22,
+   "first": [
+    [
+     "Liam Okafor"
+    ],
+    [
+     "Elif Weber"
+    ],
+    [
+     "Jonas Kumar"
+    ]
+   ]
+  },
+  "reading": "Roster tab: Full Name of every row with Status 'L' (on leave), in sheet order (Emp # 1044, 1111, 1112 first); none of them has a Term Dt.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy87",
+  "workbook": "roster",
+  "family": "value",
+  "question": "how many women work here",
+  "key": "scalar: 213",
+  "reviewer": [
+   [
+    162
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Gender 'F' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Every row with Gender 'F', the people who left included.",
+    "answer": [
+     [
+      213
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Only active people (Status 'A') with Gender 'F', leaving out those on leave as well.",
+    "answer": [
+     [
+      153
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy88",
+  "workbook": "roster",
+  "family": "value",
+  "question": "how many people in marketing",
+  "key": "scalar: 52",
+  "reviewer": [
+   [
+    39
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Dept 'Mktg' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Every row with Dept 'Mktg', the people who left included.",
+    "answer": [
+     [
+      52
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Only active people (Status 'A') with Dept 'Mktg', leaving out those on leave as well.",
+    "answer": [
+     [
+      36
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy89",
+  "workbook": "roster",
+  "family": "value",
+  "question": "how many in the london office",
+  "key": "scalar: 101",
+  "reviewer": [
+   [
+    83
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Loc 'LON' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Every row with Loc 'LON', the people who left included.",
+    "answer": [
+     [
+      101
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Only active people (Status 'A') with Loc 'LON', leaving out those on leave as well.",
+    "answer": [
+     [
+      77
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy90",
+  "workbook": "roster",
+  "family": "value",
+  "question": "how many work from home",
+  "key": "scalar: 53",
+  "reviewer": [
+   [
+    36
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Loc 'remote' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Every row with Loc 'remote', the people who left included.",
+    "answer": [
+     [
+      53
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Only active people (Status 'A') with Loc 'remote', leaving out those on leave as well.",
+    "answer": [
+     [
+      32
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy91",
+  "workbook": "roster",
+  "family": "column",
+  "question": "how many people have a perfect review",
+  "key": "scalar: 64",
+  "reviewer": [
+   [
+    49
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Rating '5' (the top of the 1-5 scale) among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Every row with Rating '5' (the top of the 1-5 scale), the people who left included.",
+    "answer": [
+     [
+      64
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Only active people (Status 'A') with Rating '5' (the top of the 1-5 scale), leaving out those on leave as well.",
+    "answer": [
+     [
+      47
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy92",
+  "workbook": "roster",
+  "family": "column",
+  "question": "how many joined in 2019",
+  "key": "scalar: 55",
+  "reviewer": [
+   [
+    55
+   ]
+  ],
+  "reading": "Roster tab: count of rows whose Hire Dt (MM/DD/YYYY) falls in 2019, whatever the Status, since joining is a past fact.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Of the people still employed (Status 'A' or 'L'), those whose Hire Dt falls in 2019.",
+    "answer": [
+     [
+      37
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Of the active people only (Status 'A'), those whose Hire Dt falls in 2019.",
+    "answer": [
+     [
+      35
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy93",
+  "workbook": "roster",
+  "family": "column",
+  "question": "average incentive",
+  "key": "scalar: 10.56",
+  "reviewer": [
+   [
+    10.44
+   ]
+  ],
+  "reading": "Roster tab: mean of Bonus % (the only incentive column), in percent (10.4427), over the 384 people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "confidence": "low",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Mean of Bonus % over all 500 rows, the people who left included.",
+    "answer": [
+     [
+      10.56
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Mean of Bonus % over the 362 active people only (Status 'A').",
+    "answer": [
+     [
+      10.51
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Incentive as money: mean of Base Sal x Bonus % / 100 over the people still employed.",
+    "answer": [
+     [
+      15056.9
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Incentive as money: mean of Base Sal x Bonus % / 100 over all 500 rows.",
+    "answer": [
+     [
+      15001.8
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy94",
+  "workbook": "roster",
+  "family": "structure",
+  "question": "which team pays the most on average",
+  "key": "first: [\"HR\"]",
+  "reviewer": [
+   [
+    "HR",
+    163032.26
+   ]
+  ],
+  "reading": "Roster tab: mean of Base Sal by Dept (team read as department) over people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left); HR is highest (163032.2581 over 31 people) and stays highest over all rows and over active people only.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Mean of Base Sal by Dept over all 500 rows, the people who left included.",
+    "answer": [
+     [
+      "HR",
+      155861.11
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Mean of Base Sal by Dept over active people only (Status 'A').",
+    "answer": [
+     [
+      "HR",
+      160206.9
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Team read as a manager's reports: mean of Base Sal by Mgr over the people still employed.",
+    "answer": [
+     [
+      "Kira Xu",
+      155205.13
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Team read as a manager's reports: mean of Base Sal by Mgr over all 500 rows.",
+    "answer": [
+     [
+      "Priya Young",
+      154558.14
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy95",
+  "workbook": "roster",
+  "family": "value",
+  "question": "what do we pay the finance folks in total",
+  "key": "scalar: 5311000.0",
+  "reviewer": [
+   [
+    3871000
+   ]
+  ],
+  "reading": "Roster tab: sum of Base Sal where Dept is 'Fin', over the 29 people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Sum of Base Sal over all 40 rows with Dept 'Fin', the people who left included.",
+    "answer": [
+     [
+      5311000
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Sum of Base Sal over the 28 active people (Status 'A') in Dept 'Fin'.",
+    "answer": [
+     [
+      3654000
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Pay read as salary plus bonus: sum of Base Sal x (1 + Bonus % / 100) over the people still employed in Dept 'Fin'.",
+    "answer": [
+     [
+      4280150
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Pay read as salary plus bonus: sum of Base Sal x (1 + Bonus % / 100) over all rows with Dept 'Fin'.",
+    "answer": [
+     [
+      5896900
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy98",
+  "workbook": "roster",
+  "family": "value",
+  "question": "how many full timers in bangalore",
+  "key": "scalar: 101",
+  "reviewer": [
+   [
+    81
+   ]
+  ],
+  "reading": "Roster tab: count of rows with FT/PT 'FT' and Loc 'BLR' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Every row with FT/PT 'FT' and Loc 'BLR', the people who left included.",
+    "answer": [
+     [
+      101
+     ]
+    ],
+    "right": true
+   },
+   {
+    "reading": "Only active people (Status 'A') with FT/PT 'FT' and Loc 'BLR', leaving out those on leave as well.",
+    "answer": [
+     [
+      78
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy101",
+  "workbook": "expenses",
+  "family": "value",
+  "question": "food and drinks spend",
+  "key": "scalar: 465789.29",
+  "reviewer": [
+   [
+    465789.29
+   ]
+  ],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): sum of Amt (text like '$1,483.64') over the 401 rows with Category = 'Meals' (Sweetgreen 175,363.61, DoorDash 161,542.89, Blue Bottle 128,882.79).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy105",
+  "workbook": "expenses",
+  "family": "value",
+  "question": "how many expenses have no proof of purchase",
+  "key": "scalar: 451",
+  "reviewer": [
+   [
+    451
+   ]
+  ],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): count of rows with 'Receipt?' = FALSE.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy107",
+  "workbook": "expenses",
+  "family": "column",
+  "question": "total spend",
+  "key": "scalar: 2146908.38",
+  "reviewer": [
+   [
+    2146908.38
+   ]
+  ],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): sum of Amt over all 1,800 rows.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy110",
+  "workbook": "expenses",
+  "family": "value",
+  "question": "how much on ads",
+  "key": "scalar: 255861.04",
+  "reviewer": [
+   [
+    255861.04
+   ]
+  ],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): sum of Amt over the 218 rows with Category = 'Marketing', which are exactly the vendors Meta Ads and Google Ads (Meta Ads 132,110.89, Google Ads 123,750.15).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy111",
+  "workbook": "expenses",
+  "family": "value",
+  "question": "electricity and internet bills",
+  "key": "scalar: 198949.44",
+  "reviewer": [
+   [
+    198949.44
+   ]
+  ],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): sum of Amt over the 167 rows with Category = 'Utilities', whose vendors are PG&E (electricity) and Comcast (internet).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "The same rows split into electricity (PG&E) and internet (Comcast).",
+    "answer": [
+     [
+      "PG&E",
+      105248.64
+     ],
+     [
+      "Comcast",
+      93700.8
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "The bills themselves as a list of rows (Category = 'Utilities', sheet order).",
+    "answer": {
+     "row_count": 167,
+     "first": [
+      [
+       "2024-07-13",
+       "PG&E",
+       "Utilities",
+       "$1,672.33",
+       "Uma Jensen",
+       "N",
+       "Borealis",
+       "TRUE",
+       "client visit"
+      ],
+      [
+       "2025-04-29",
+       "Comcast",
+       "Utilities",
+       "$1,343.57",
+       "Uma Jensen",
+       "Y",
+       "",
+       "TRUE",
+       "team offsite"
+      ],
+      [
+       "2024-05-01",
+       "Comcast",
+       "Utilities",
+       "$802.50",
+       "Quinn Moreau",
+       "N",
+       "Borealis",
+       "TRUE",
+       "team offsite"
+      ]
+     ]
+    },
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy115",
+  "workbook": "expenses",
+  "family": "plain",
+  "question": "how many amazon purchases",
+  "key": "scalar: 122",
+  "reviewer": [
+   [
+    122
+   ]
+  ],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): count of rows with Vendor = 'Amazon' (all Office Supplies).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy116",
+  "workbook": "expenses",
+  "family": "plain",
+  "question": "what did we pay uber",
+  "key": "scalar: 167320.59",
+  "reviewer": [
+   [
+    167320.59
+   ]
+  ],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): sum of Amt over the 141 rows with Vendor = 'Uber'.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy119",
+  "workbook": "tickets",
+  "family": "value",
+  "question": "how many urgent tickets",
+  "key": "scalar: 178",
+  "reviewer": [
+   [
+    178
+   ]
+  ],
+  "reading": "Tickets tab: count of rows whose Priority is 'P1', the top of the four levels P1-P4.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Urgent read loosely as the two top levels, Priority 'P1' or 'P2'.",
+    "answer": [
+     [
+      728
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy121",
+  "workbook": "tickets",
+  "family": "column",
+  "question": "average time to fix",
+  "key": "scalar: 59.67645336679213",
+  "reviewer": [
+   [
+    59.68
+   ]
+  ],
+  "reading": "Tickets tab: mean of Resolution (hrs) over the 2391 tickets that have one (every Solved or Closed ticket; Open and Pending are blank), in hours (59.6765).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy122",
+  "workbook": "tickets",
+  "family": "column",
+  "question": "who handled the most",
+  "key": "first: [\"Viktor Abbott\"]",
+  "reviewer": [
+   [
+    "Viktor Abbott",
+    369
+   ]
+  ],
+  "reading": "Tickets tab: count of rows by Assignee; the assignee with the most tickets.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Handled read as resolved: count of 'Solved' or 'Closed' rows by Assignee, the largest.",
+    "answer": [
+     [
+      "Viktor Abbott",
+      296
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy124",
+  "workbook": "tickets",
+  "family": "value",
+  "question": "how many phone calls",
+  "key": "scalar: 398",
+  "reviewer": [
+   [
+    398
+   ]
+  ],
+  "reading": "Tickets tab: count of rows whose Channel is 'Phone'.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy125",
+  "workbook": "tickets",
+  "family": "value",
+  "question": "tickets from big accounts",
+  "key": "scalar: 584",
+  "reviewer": {
+   "row_count": 584,
+   "first": [
+    [
+     "T-50005",
+     "Issue 113",
+     "P3",
+     "Open",
+     "Phone",
+     "Gita Vega",
+     "2025-01-23 05:18",
+     "425",
+     "",
+     "",
+     "Mobile",
+     "Enterprise"
+    ],
+    [
+     "T-50009",
+     "Issue 54",
+     "P3",
+     "Closed",
+     "Phone",
+     "Viktor Gupta",
+     "2025-05-13 06:56",
+     "82",
+     "2.0",
+     "3",
+     "Billing",
+     "Enterprise"
+    ],
+    [
+     "T-50016",
+     "Issue 130",
+     "P4",
+     "Solved",
+     "Email",
+     "Viktor Abbott",
+     "2025-02-11 20:54",
+     "470",
+     "28.5",
+     "5",
+     "Integrations",
+     "Enterprise"
+    ]
+   ]
+  },
+  "reading": "Tickets tab: the rows whose Customer Tier is 'Enterprise', the largest of the three tiers (Free, Pro, Enterprise), in sheet order with all 12 columns.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "The same filter given as a count of tickets.",
+    "answer": [
+     [
+      584
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy127",
+  "workbook": "tickets",
+  "family": "column",
+  "question": "tickets per agent",
+  "key": "groups: {\"Farid Xu\": 312.0, \"Kira Tanaka\": 321.0, \"Chen Vega\": 316.0, \"Tara Abbott\": 311.0, \"Gita Vega\": 349.0, \"Viktor Gupta\": 361.0, \"Viktor Abbott\": 369.0, \"Tara Costa\": 347.0, \"Liam Quist\": 314.0}",
+  "reviewer": [
+   [
+    "Viktor Abbott",
+    369
+   ],
+   [
+    "Viktor Gupta",
+    361
+   ],
+   [
+    "Gita Vega",
+    349
+   ],
+   [
+    "Tara Costa",
+    347
+   ],
+   [
+    "Kira Tanaka",
+    321
+   ],
+   [
+    "Chen Vega",
+    316
+   ],
+   [
+    "Liam Quist",
+    314
+   ],
+   [
+    "Farid Xu",
+    312
+   ],
+   [
+    "Tara Abbott",
+    311
+   ]
+  ],
+  "reading": "Tickets tab: count of rows by Assignee.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Read as a ratio: 3,000 tickets divided by the 9 assignees.",
+    "answer": [
+     [
+      333.33
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy130",
+  "workbook": "tickets",
+  "family": "column",
+  "question": "tickets by urgency",
+  "key": "groups: {\"P3\": 1482.0, \"P4\": 790.0, \"P1\": 178.0, \"P2\": 550.0}",
+  "reviewer": [
+   [
+    "P1",
+    178
+   ],
+   [
+    "P2",
+    550
+   ],
+   [
+    "P3",
+    1482
+   ],
+   [
+    "P4",
+    790
+   ]
+  ],
+  "reading": "Tickets tab: count of rows by Priority, P1 (most urgent) to P4.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy134",
+  "workbook": "tickets",
+  "family": "plain",
+  "question": "how many came through live chat",
+  "key": "scalar: 898",
+  "reviewer": [
+   [
+    898
+   ]
+  ],
+  "reading": "Tickets tab: count of rows whose Channel is 'Chat'.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy138",
+  "workbook": "tickets",
+  "family": "value",
+  "question": "how many tickets are waiting on the customer",
+  "key": "scalar: 263",
+  "reviewer": [
+   [
+    263
+   ]
+  ],
+  "reading": "Tickets tab: count of rows whose Status is 'Pending', the helpdesk status of a ticket that awaits the customer's reply ('Open' awaits the agent; 'Solved' and 'Closed' are done).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy140",
+  "workbook": "inventory",
+  "family": "column",
+  "question": "most expensive thing for us to buy",
+  "key": "first: [\"Enamel 14\", \"SKU10198\"]",
+  "reviewer": [
+   [
+    "SKU10198",
+    "Enamel 14",
+    89.97
+   ]
+  ],
+  "reading": "Items tab: the row with the highest Unit Cost (what we pay, as against Unit Price), over all 900 items; it is SKU10198 (another SKU shares the description) and is flagged Discontinued.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "The highest Unit Cost among items not Discontinued, since a discontinued item is no longer bought.",
+    "answer": [
+     [
+      "SKU10195",
+      "Chisel 43",
+      89.87
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy143",
+  "workbook": "inventory",
+  "family": "column",
+  "question": "total units on hand",
+  "key": "scalar: 47431.0",
+  "reviewer": [
+   [
+    47431
+   ]
+  ],
+  "reading": "Items tab: sum of QOH (quantity on hand) over all 900 items.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Sum of QOH over the 768 items not Discontinued.",
+    "answer": [
+     [
+      40514
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy144",
+  "workbook": "inventory",
+  "family": "column",
+  "question": "stock in the west warehouse",
+  "key": "scalar: 16332.0",
+  "reviewer": [
+   [
+    16332
+   ]
+  ],
+  "reading": "Items tab: sum of QOH (units on hand) over the 283 items whose WH is 'West'.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Number of items (rows) whose WH is 'West'.",
+    "answer": [
+     [
+      283
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "The items themselves: every row whose WH is 'West', in sheet order with all 11 columns.",
+    "answer": {
+     "row_count": 283,
+     "first": [
+      [
+       "SKU10000",
+       "Junction Box 26",
+       "Electrical",
+       "40",
+       "50",
+       "50.7",
+       "88.18",
+       "Shenzhen Volt",
+       "West",
+       "0",
+       "2025-04-28"
+      ],
+      [
+       "SKU10001",
+       "Wrench 21",
+       "Hand Tools",
+       "25",
+       "10",
+       "30.69",
+       "52.99",
+       "Kessel AG",
+       "West",
+       "0",
+       "2025-01-30"
+      ],
+      [
+       "SKU10003",
+       "Breaker 30",
+       "Electrical",
+       "12",
+       "10",
+       "62.17",
+       "122.69",
+       "Kessel AG",
+       "West",
+       "1",
+       "2025-06-02"
+      ]
+     ]
+    },
+    "right": false
+   },
+   {
+    "reading": "Sum of QOH over the items in 'West' that are not Discontinued.",
+    "answer": [
+     [
+      13701
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy146",
+  "workbook": "inventory",
+  "family": "column",
+  "question": "average selling price",
+  "key": "scalar: 83.52982222222222",
+  "reviewer": [
+   [
+    83.53
+   ]
+  ],
+  "reading": "Items tab: mean of Unit Price over all 900 items (83.5298).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Mean of Unit Price over the 768 items not Discontinued.",
+    "answer": [
+     [
+      84.17
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy147",
+  "workbook": "inventory",
+  "family": "plain",
+  "question": "how many hand tools",
+  "key": "scalar: 208",
+  "reviewer": [
+   [
+    208
+   ]
+  ],
+  "reading": "Items tab: count of items (rows, one per SKU) whose Cat is 'Hand Tools'.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Units rather than items: sum of QOH over the rows whose Cat is 'Hand Tools'.",
+    "answer": [
+     [
+      12659
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only hand tools still carried: rows whose Cat is 'Hand Tools' and that are not Discontinued.",
+    "answer": [
+     [
+      183
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy149",
+  "workbook": "inventory",
+  "family": "plain",
+  "question": "how many electrical parts",
+  "key": "scalar: 236",
+  "reviewer": [
+   [
+    236
+   ]
+  ],
+  "reading": "Items tab: count of items (rows, one per SKU) whose Cat is 'Electrical'.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Units rather than items: sum of QOH over the rows whose Cat is 'Electrical'.",
+    "answer": [
+     [
+      12486
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only electrical parts still carried: rows whose Cat is 'Electrical' and that are not Discontinued.",
+    "answer": [
+     [
+      203
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy153",
+  "workbook": "inventory",
+  "family": "column",
+  "question": "which vendor takes longest to deliver",
+  "key": "first: [\"Shenzhen Volt\"]",
+  "reviewer": [
+   [
+    "Shenzhen Volt",
+    45
+   ]
+  ],
+  "reading": "Suppliers tab: the supplier with the largest Lead Time (days).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy155",
+  "workbook": "inventory",
+  "family": "plain",
+  "question": "how many paint products",
+  "key": "scalar: 217",
+  "reviewer": [
+   [
+    217
+   ]
+  ],
+  "reading": "Items tab: count of items (rows, one per SKU) whose Cat is 'Paint'.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Units rather than items: sum of QOH over the rows whose Cat is 'Paint'.",
+    "answer": [
+     [
+      10926
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only paint products still carried: rows whose Cat is 'Paint' and that are not Discontinued.",
+    "answer": [
+     [
+      183
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy156",
+  "workbook": "inventory",
+  "family": "structure",
+  "question": "how many items need reordering",
+  "key": "scalar: 434",
+  "reviewer": [
+   [
+    365
+   ]
+  ],
+  "reading": "Items tab: count of items whose QOH is below their ROP (reorder point) and that are not Discontinued, since a discontinued item is not reordered; no item sits exactly at its ROP.",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Every item whose QOH is below its ROP, discontinued ones included.",
+    "answer": [
+     [
+      434
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy157",
+  "workbook": "inventory",
+  "family": "plain",
+  "question": "how many items are in central",
+  "key": "scalar: 311",
+  "reviewer": [
+   [
+    311
+   ]
+  ],
+  "reading": "Items tab: count of items (rows, one per SKU) whose WH is 'Central'.",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Units rather than items: sum of QOH over the rows whose WH is 'Central'.",
+    "answer": [
+     [
+      16887
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only items not Discontinued whose WH is 'Central'.",
+    "answer": [
+     [
+      262
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only items actually in stock there: WH 'Central' and QOH above zero.",
+    "answer": [
+     [
+      254
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy159",
+  "workbook": "marks",
+  "family": "value",
+  "question": "how many flunked",
+  "key": "scalar: [345, 134]",
+  "reviewer": [
+   [
+    345
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Result is 'Fail' (one row per student, subject and term).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "People rather than results: distinct students (Roll No) with at least one 'Fail' row, of 150.",
+    "answer": [
+     [
+      134
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy160",
+  "workbook": "marks",
+  "family": "column",
+  "question": "who topped",
+  "key": "first: [\"Asha Dube\", \"Ben Rossi\", \"Elif Costa\", \"Gita Costa\", \"Gita Quist\", \"Kira Costa\", \"Kira Gupta\", \"Kira Ito\", \"Mina Moreau\", \"Quinn Abbott\", \"Quinn Vega\", \"Wen Ito\", \"Yara Ito\", \"Zane Weber\"]",
+  "reviewer": [
+   [
+    "Ben Kumar",
+    914
+   ]
+  ],
+  "reading": "Marksheet tab: Marks summed per student over their 12 exams (6 subjects x 2 terms), the highest total; Ben Kumar (Roll No 2127, class X) also has the highest average.",
+  "confidence": "medium",
+  "main_right": false,
+  "alternatives": [
+   {
+    "reading": "Highest average of Marks per student over the exams taken.",
+    "answer": [
+     [
+      "Ben Kumar",
+      76.17
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Highest single mark: 14 different students have a row with Marks 100, so this reading names no one topper; in sheet order: Ben Rossi, Quinn Abbott, Quinn Vega, Gita Costa, Kira Gupta, Mina Moreau, Kira Ito, Zane Weber, Yara Ito, Asha Dube, Gita Quist, Wen Ito, Kira Costa, Elif Costa.",
+    "answer": {
+     "row_count": 14,
+     "first": [
+      [
+       "Ben Rossi",
+       100
+      ],
+      [
+       "Quinn Abbott",
+       100
+      ],
+      [
+       "Quinn Vega",
+       100
+      ]
+     ]
+    },
+    "right": true
+   },
+   {
+    "reading": "The topper of each Class by total Marks.",
+    "answer": [
+     [
+      "VIII",
+      "Priya Weber",
+      853
+     ],
+     [
+      "IX",
+      "Mina Kumar",
+      875
+     ],
+     [
+      "X",
+      "Ben Kumar",
+      914
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "key is the reviewer's other reading"
+ },
+ {
+  "id": "messy161",
+  "workbook": "marks",
+  "family": "value",
+  "question": "average score in maths",
+  "key": "scalar: 59.389655172413796",
+  "reviewer": [
+   [
+    59.39
+   ]
+  ],
+  "reading": "Marksheet tab: mean of Marks where Subject is 'Mathematics', over the 290 rows that have a mark (the Absent rows have none) (59.3897).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy162",
+  "workbook": "marks",
+  "family": "value",
+  "question": "how many skipped the exam",
+  "key": "scalar: 81",
+  "reviewer": [
+   [
+    81
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Result is 'Absent' (their Marks are blank).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "People rather than exams: distinct students (Roll No) with at least one 'Absent' row.",
+    "answer": [
+     [
+      68
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy164",
+  "workbook": "marks",
+  "family": "column",
+  "question": "average score by grade",
+  "key": "groups: {\"IX\": 57.74727272727273, \"X\": 59.42261904761905, \"VIII\": 58.866165413533835}",
+  "reviewer": [
+   [
+    "VIII",
+    58.87
+   ],
+   [
+    "IX",
+    57.75
+   ],
+   [
+    "X",
+    59.42
+   ]
+  ],
+  "reading": "Marksheet tab: mean of Marks by Class (the grade: VIII, IX, X), over the rows that have a mark (58.8662, 57.7473, 59.4226).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy166",
+  "workbook": "marks",
+  "family": "plain",
+  "question": "how many history results",
+  "key": "scalar: 300",
+  "reviewer": [
+   [
+    300
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Subject is 'History' (150 students x 2 terms).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Only results with a mark: Subject 'History' rows whose Result is not 'Absent'.",
+    "answer": [
+     [
+      289
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy167",
+  "workbook": "marks",
+  "family": "value",
+  "question": "how many students in tenth grade",
+  "key": "scalar: [528, 44]",
+  "reviewer": [
+   [
+    44
+   ]
+  ],
+  "reading": "Marksheet tab: count of distinct students (Roll No) whose Class is 'X'; they fill 528 result rows, 12 each, which is not a number of students.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy169",
+  "workbook": "marks",
+  "family": "column",
+  "question": "best score in english",
+  "key": "scalar: 100.0",
+  "reviewer": [
+   [
+    100
+   ]
+  ],
+  "reading": "Marksheet tab: the highest Marks where Subject is 'English' (out of Max Marks 100; five students reached it).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy171",
+  "workbook": "marks",
+  "family": "plain",
+  "question": "how many scored above 90",
+  "key": "scalar: 204",
+  "reviewer": [
+   [
+    204
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Marks are above 90, strictly (one row per student, subject and term).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "People rather than results: distinct students (Roll No) with at least one mark above 90, of 150.",
+    "answer": [
+     [
+      123
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy172",
+  "workbook": "marks",
+  "family": "plain",
+  "question": "average attendance",
+  "key": "scalar: 77.18277777777777",
+  "reviewer": [
+   [
+    77.18
+   ]
+  ],
+  "reading": "Marksheet tab: mean of Attendance % over all 1,800 rows (77.1828); every student has 12 rows, so the mean per student is the same.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy173",
+  "workbook": "marks",
+  "family": "structure",
+  "question": "failures per subject",
+  "key": "groups: {\"Computer Science\": 68.0, \"Science\": 52.0, \"English\": 55.0, \"History\": 57.0, \"Mathematics\": 58.0, \"Biology\": 55.0}",
+  "reviewer": [
+   [
+    "Computer Science",
+    68
+   ],
+   [
+    "Mathematics",
+    58
+   ],
+   [
+    "History",
+    57
+   ],
+   [
+    "Biology",
+    55
+   ],
+   [
+    "English",
+    55
+   ],
+   [
+    "Science",
+    52
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Result is 'Fail', by Subject.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy177",
+  "workbook": "marks",
+  "family": "value",
+  "question": "how many results for class 9",
+  "key": "scalar: 576",
+  "reviewer": [
+   [
+    576
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Class is 'IX' (48 students x 12 exams).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Only results with a mark: Class 'IX' rows whose Result is not 'Absent'.",
+    "answer": [
+     [
+      550
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy178",
+  "workbook": "marks",
+  "family": "value",
+  "question": "how many exams were cleared",
+  "key": "scalar: 1374",
+  "reviewer": [
+   [
+    1374
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Result is 'Pass'.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy184",
+  "workbook": "appointments",
+  "family": "value",
+  "question": "first time visitors",
+  "key": "scalar: 733",
+  "reviewer": {
+   "row_count": 733,
+   "first": [
+    [
+     "A70000",
+     "Patient 0798",
+     "Dr. Quill",
+     "Ophthalmology",
+     "25-Sep-2024",
+     "Evening",
+     "N",
+     "60",
+     "Aetna",
+     "TRUE",
+     "No"
+    ],
+    [
+     "A70001",
+     "Patient 0475",
+     "Dr. Quill",
+     "Ophthalmology",
+     "22-Mar-2024",
+     "Afternoon",
+     "N",
+     "60",
+     "Humana",
+     "TRUE",
+     "No"
+    ],
+    [
+     "A70008",
+     "Patient 0299",
+     "Dr. Osei",
+     "Pediatrics",
+     "08-Oct-2025",
+     "Morning",
+     "N",
+     "60",
+     "Humana",
+     "TRUE",
+     "No"
+    ]
+   ]
+  },
+  "reading": "Tab Appointments (one row per appointment): the rows with New Patient = TRUE, in sheet order (733 appointments).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Distinct patients among those rows (some patients are marked new on more than one appointment).",
+    "answer": [
+     [
+      577
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Only first-time appointments the patient came to (No Show = 'N').",
+    "answer": {
+     "row_count": 648,
+     "first": [
+      [
+       "A70000",
+       "Patient 0798",
+       "Dr. Quill",
+       "Ophthalmology",
+       "25-Sep-2024",
+       "Evening",
+       "N",
+       "60",
+       "Aetna",
+       "TRUE",
+       "No"
+      ],
+      [
+       "A70001",
+       "Patient 0475",
+       "Dr. Quill",
+       "Ophthalmology",
+       "22-Mar-2024",
+       "Afternoon",
+       "N",
+       "60",
+       "Humana",
+       "TRUE",
+       "No"
+      ],
+      [
+       "A70008",
+       "Patient 0299",
+       "Dr. Osei",
+       "Pediatrics",
+       "08-Oct-2025",
+       "Morning",
+       "N",
+       "60",
+       "Humana",
+       "TRUE",
+       "No"
+      ]
+     ]
+    },
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy186",
+  "workbook": "appointments",
+  "family": "column",
+  "question": "busiest physician",
+  "key": "first: [\"Dr. Bose\"]",
+  "reviewer": [
+   [
+    "Dr. Bose",
+    297
+   ]
+  ],
+  "reading": "Tab Appointments (one row per appointment): number of appointments by Doctor; Dr. Bose has the most, one ahead of Dr. Ford (296), who has more distinct patients (271 to 266).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Counting only appointments the patient came to (No Show = 'N').",
+    "answer": [
+     [
+      "Dr. Bose",
+      263
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy187",
+  "workbook": "appointments",
+  "family": "column",
+  "question": "average consultation charge",
+  "key": "scalar: 108.46363636363637",
+  "reviewer": [
+   [
+    108.46
+   ]
+  ],
+  "reading": "Tab Appointments (one row per appointment): mean of Fee over all 2,200 appointments.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Only appointments the patient came to (leaving out the 279 with No Show = 'Y').",
+    "answer": [
+     [
+      108.57
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy191",
+  "workbook": "appointments",
+  "family": "column",
+  "question": "which payer covers the most visits",
+  "key": "first: [\"Aetna\", \"None\"]",
+  "reviewer": [
+   [
+    "Aetna",
+    555
+   ]
+  ],
+  "reading": "Tab Appointments (one row per appointment): number of appointments by Insurance; Aetna covers the most (Aetna 555, Cigna 480, Humana 371); the largest group, 'None' (794), is patients with no insurer, not a payer, and is not offered as a reading.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Counting only appointments the patient came to (No Show = 'N').",
+    "answer": [
+     [
+      "Aetna",
+      480
+     ]
+    ],
+    "right": true
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy194",
+  "workbook": "appointments",
+  "family": "value",
+  "question": "how many returning patients",
+  "key": "scalar: 1467",
+  "reviewer": [
+   [
+    1467
+   ]
+  ],
+  "reading": "Tab Appointments (one row per appointment): count of rows with New Patient = FALSE (appointments by returning patients).",
+  "confidence": "medium",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Distinct patients among those rows.",
+    "answer": [
+     [
+      900
+     ]
+    ],
+    "right": false
+   },
+   {
+    "reading": "Patients who appear on more than one appointment in the sheet.",
+    "answer": [
+     [
+      635
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy195",
+  "workbook": "appointments",
+  "family": "column",
+  "question": "most anyone paid for one visit",
+  "key": "scalar: 200.0",
+  "reviewer": [
+   [
+    200
+   ]
+  ],
+  "reading": "Tab Appointments (one row per appointment): the highest Fee; 376 appointments carry it.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ },
+ {
+  "id": "messy196",
+  "workbook": "appointments",
+  "family": "plain",
+  "question": "fees from aetna",
+  "key": "scalar: 60920.0",
+  "reviewer": [
+   [
+    60920
+   ]
+  ],
+  "reading": "Tab Appointments (one row per appointment): sum of Fee over the 555 appointments with Insurance = 'Aetna'.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Only appointments the patient came to (No Show = 'N').",
+    "answer": [
+     [
+      52770
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy197",
+  "workbook": "appointments",
+  "family": "column",
+  "question": "visits per department",
+  "key": "groups: {\"Ophthalmology\": 228.0, \"Orthopedics\": 364.0, \"General Medicine\": 593.0, \"Pediatrics\": 489.0, \"Dermatology\": 244.0, \"Cardiology\": 282.0}",
+  "reviewer": [
+   [
+    "General Medicine",
+    593
+   ],
+   [
+    "Pediatrics",
+    489
+   ],
+   [
+    "Orthopedics",
+    364
+   ],
+   [
+    "Cardiology",
+    282
+   ],
+   [
+    "Dermatology",
+    244
+   ],
+   [
+    "Ophthalmology",
+    228
+   ]
+  ],
+  "reading": "Tab Appointments (one row per appointment): number of appointments by Specialty.",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [
+   {
+    "reading": "Counting only appointments the patient came to (No Show = 'N').",
+    "answer": [
+     [
+      "General Medicine",
+      521
+     ],
+     [
+      "Pediatrics",
+      431
+     ],
+     [
+      "Orthopedics",
+      309
+     ],
+     [
+      "Cardiology",
+      251
+     ],
+     [
+      "Ophthalmology",
+      205
+     ],
+     [
+      "Dermatology",
+      204
+     ]
+    ],
+    "right": false
+   }
+  ],
+  "class": "agree, other readings exist"
+ },
+ {
+  "id": "messy198",
+  "workbook": "appointments",
+  "family": "plain",
+  "question": "how many appointments did Dr. Rao have",
+  "key": "scalar: 151",
+  "reviewer": [
+   [
+    151
+   ]
+  ],
+  "reading": "Tab Appointments (one row per appointment): count of rows with Doctor = 'Dr. Rao' (15 of them were no-shows, which are still appointments).",
+  "confidence": "high",
+  "main_right": true,
+  "alternatives": [],
+  "class": "agree"
+ }
+]

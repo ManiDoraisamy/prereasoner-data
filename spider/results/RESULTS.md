@@ -10,6 +10,43 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## The evaluation and training data reviewed: fresh dev's keys hold (175 of 176 re-derived, one footnote mark kept in a key); messy dev's keys take one reading where a second is as good on 27 of 120; one demo expectation is the engine's reach and not the file's; verdicts proposed, nothing changed (2026-11-28)
+
+- **The record**: `regress/sets/reviews/2026-11-28/` (its README; one CSV a set with a proposed verdict a question and
+  an empty column for the owner's). Reviewers were given the data and the questions, never a key; the standard public
+  benchmarks were not re-derived. No key, expectation, grader or loader was changed, so every figure in the entries
+  below stands as measured.
+- **Fresh dev** (176): the independent answer agrees with the key on 175; FD-0040's key holds the cell's footnote
+  mark ("California5"). Three questions have a second reading as good as the key's. Two of the engine's misses are
+  right answers the grader rejects ("Sep-23" for September 2023; the sheet's own column label where the key shortens
+  it). As served on the whole sheet 146 of 176 by the key, 148 by the proposals. Against that: of the 21 yes/no
+  questions the engine's first answer on the sidebar's payload matches the key on 14, and on 7 of those its reading
+  is not the question's comparison (four compare a figure with the year's number); the word matches by chance, and 6
+  of them stay in the count of right answers (3.4 points of 176).
+- **Messy dev** (120): the keys are computed correctly and are inconsistent about which reading they take: 11 roster
+  questions in the present tense count the people who left; six questions count lines where "how many people" as
+  well means people, which the key accepts elsewhere; five count what is already closed, canceled or discontinued;
+  "churn by year" can never be graded right (the grader reads a year label as a number). As served 108 of 120 on the
+  whole workbook by the key, 115 by the proposals; 104 and 113 as a client uploads it. If the owner rules that the
+  roster's questions count only the people still here: 105 and 103.
+- **Demo gate** (105 turns): 101 expectations match. `formesign-hospital-transfers` expects 32 where the file's four
+  United States hospitals report 46 (Mayo Clinic's 14 are left out because the knowledgebase does not hold it as a
+  hospital). Two expectations are fractions where the question asks a percentage. All 18 currency expectations are
+  stored at older rates (0.45% to 5.45% from the answer at the rates of 2026-11-18) under a 15% tolerance that an
+  answer with no conversion at all falls inside for the euro questions; the typed currency record still catches
+  that in `tests.test_datasets` and the browser grader, and the dev replay's demo grade does not look at it.
+- **Graders**: messy's 0.5% tolerance lets 48 whole-number key values of 200 or more accept a count off by one or
+  more; a one-row answer is right if any number in it is the key.
+- **Training data** (`training_data_review.json`): the 1,939 Enron header labels are Gemini's reading of 2026-11-02,
+  never checked by a person (93% to 98% of 178 labelled header lines in 100 tabs have a header's shape, by a local
+  check with no model). The Schema.org corpus is split cleanly by group, and each source is drawn from the head of
+  its key order (postal codes of two countries, holidays of countries A to M, exchange rates of 1999); 50 of its
+  training instances are built from a demo dataset the gate asks about. The shared encoder's training data is mostly
+  not held.
+- **What is left unseen**: 344 WikiTableQuestions test ids. Every other test sample and both frozen sets have been
+  read.
+
+
 ## Layout read on what clients send (blank lines, three header shapes, a subtotal's lines, a printed row total): fresh dev's first answers 136 -> 140 of 176 given the whole sheet with none lost, 134 -> 136 as the Sheets sidebar sends it (6 gained, 4 lost); every other dev set and the demo set unchanged (2026-11-28)
 
 - **The change** (`DECISIONS.md`, 2026-11-28): four importer fixes (two of them live since release a71d6cc8: a year

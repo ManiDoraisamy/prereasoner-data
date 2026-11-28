@@ -1,0 +1,1193 @@
+[
+ {
+  "id": "fd/FD-0014",
+  "question": "According to the organ donor demographics summary, how many living organ donors were classified as uninsured?",
+  "kind": "erred",
+  "confidence": 0.15140646358737664,
+  "shown": 31,
+  "rows": [
+   [
+    "36143"
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "Donor Count on \"Donor Demographics\" where Donor Type Filter is \"Living Donor\"",
+  "listed_right": [],
+  "listed": 36,
+  "top": [
+   {
+    "at": 31,
+    "right": false,
+    "read_as": "Donor Count on \"Donor Demographics\" where Donor Type Filter is \"Living Donor\"",
+    "rows": [
+     [
+      "36143"
+     ]
+    ],
+    "p": 0.15140646358737664
+   },
+   {
+    "at": 34,
+    "right": false,
+    "read_as": "Donor Count on \"Donor Demographics\" on the line after the line where Donor Type Filter is \"Living Donor\"",
+    "rows": [
+     [
+      "33341"
+     ]
+    ],
+    "p": 0.05639439263716937
+   },
+   {
+    "at": 20,
+    "right": false,
+    "read_as": "the lowest of Donor Count on \"Donor Demographics\" where Donor Type Filter is \"Living Donor\"",
+    "rows": [
+     [
+      9.0
+     ]
+    ],
+    "p": 0.03411742200375177
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the total of Donor Count on \"Donor Demographics\" where Donor Type Filter is \"Living Donor\"",
+    "rows": [
+     [
+      216549.0
+     ]
+    ],
+    "p": 0.027977216973668676
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry 8ddb3efa665c80a56a67b4023355cc8c015c1a4b96d2811272dee34e8c375a29)"
+  }
+ },
+ {
+  "id": "fd/FD-0015",
+  "question": "Which three individual organs had the highest number of distinct recipients from deceased donors in 2023?",
+  "kind": "erred",
+  "confidence": 0.3348454950432991,
+  "shown": 1,
+  "rows": [
+   [
+    "All",
+    39975.0
+   ],
+   [
+    "Kidney",
+    21327.0
+   ],
+   [
+    "Liver",
+    11447.0
+   ]
+  ],
+  "row_count": 3,
+  "right": false,
+  "read_as": "the 3 values of Organ with the highest highest of Number of deceased donor organ transplant recipients on \"Overview - National\" where Number of deceased donor organ transplant recipients is above 3",
+  "listed_right": [],
+  "listed": 47,
+  "top": [
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the 3 values of Organ with the highest highest of Number of deceased donor organ transplant recipients on \"Overview - National\" where Number of deceased donor organ transplant recipients is above 3",
+    "rows": [
+     [
+      "All",
+      39975.0
+     ],
+     [
+      "Kidney",
+      21327.0
+     ],
+     [
+      "Liver",
+      11447.0
+     ]
+    ],
+    "p": 0.31059662719587616
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the 3 values of Organ with the highest highest of Number of deceased donor organ transplant recipients on \"Overview - National\" where Number of deceased donor organ transplant recipients is above 3 and on the line \"heart october 23, 2026 january 1, 2021 march 31, 2026\"",
+    "rows": [
+     [
+      "Heart",
+      4579.0
+     ]
+    ],
+    "p": 0.050178021566502536
+   },
+   {
+    "at": 46,
+    "right": false,
+    "read_as": "the 3 values of Organ Transplanted with the highest total of Distinct Recipients with Medicare Advantage Payment Source to Distinct Recipients with Medicaid and CHIP Payment Source added across on \"Recipient Demographics\" where Donor Type holds \"deceased\" and Distinct Recipients with Other Insurance Payment Sources is above 3",
+    "rows": [
+     [
+      "All Transplanted Organ Types",
+      188457.0
+     ],
+     [
+      "Kidney",
+      103789.0
+     ],
+     [
+      "Liver",
+      50256.0
+     ]
+    ],
+    "p": 0.03325553239688829
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the 3 values of Organ with the highest highest of Number of deceased donor organ transplant recipients on \"Overview - National\" where Number of deceased donor organ transplant recipients is above 3 and on the line \"kidney october 23, 2026 january 1, 2021 march 31, 2026\"",
+    "rows": [
+     [
+      "Kidney",
+      21327.0
+     ]
+    ],
+    "p": 0.032201519862126486
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry 01f2a1b309a49ee9eb8f6e46168ba3bf597168cf485dcd4fbf1353c78465ffa8)"
+  }
+ },
+ {
+  "id": "fd/FD-0040",
+  "question": "Which three states each had more than one million total dually eligible Medicaid enrollees in FY 2023?",
+  "kind": "erred",
+  "confidence": 0.29860275771707745,
+  "shown": 7,
+  "rows": [
+   [
+    "California5",
+    1953.2496832000002
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "State of the 3 lines with the highest Dually eligible status2 All dually eligible enrollees Total on \"Exhibit 14\" where Dually eligible status2 All dually eligible enrollees Total is above the Dually eligible status2 All dually eligible enrollees Total of the line where State is \"Massachusetts\" and on the line \"california5\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 33,
+    "right": false,
+    "read_as": "State of the 3 lines with the highest Dually eligible status2 All dually eligible enrollees Total on \"Exhibit 14\" where Dually eligible status2 All dually eligible enrollees Total is above 3",
+    "rows": [
+     [
+      "Total",
+      14299.856671
+     ],
+     [
+      "California5",
+      1953.2496832000002
+     ],
+     [
+      "New York",
+      1323.428
+     ]
+    ],
+    "p": 0.15106769307571213
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "State of the 3 lines with the highest Dually eligible status2 All dually eligible enrollees Total on \"Exhibit 14\" where Dually eligible status2 All dually eligible enrollees Total is above the Dually eligible status2 All dually eligible enrollees Total of the line where State is \"Massachusetts\" and on the line \"florida\"",
+    "rows": [
+     [
+      "Florida",
+      1118.223
+     ]
+    ],
+    "p": 0.1002972370980851
+   },
+   {
+    "at": 13,
+    "right": false,
+    "read_as": "State of the 3 lines with the highest Dually eligible status2 All dually eligible enrollees Total on \"Exhibit 14\" where Dually eligible status2 All dually eligible enrollees Total is above the Dually eligible status2 All dually eligible enrollees Total of the line where State is \"Massachusetts\" and on the line \"new york\"",
+    "rows": [
+     [
+      "New York",
+      1323.428
+     ]
+    ],
+    "p": 0.0878543575050571
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "State of the 3 lines with the highest Dually eligible status2 All dually eligible enrollees Total on \"Exhibit 14\" where Dually eligible status2 All dually eligible enrollees Total is above the Dually eligible status2 All dually eligible enrollees Total of the line where State is \"Massachusetts\" and on the line \"california5\"",
+    "rows": [
+     [
+      "California5",
+      1953.2496832000002
+     ]
+    ],
+    "p": 0.08561827758845315
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"State\", \"Dually eligible status2 All dually eligible enrollees Total\" AS \"Total Dually Eligible Enrollees (Thousands)\" FROM \"Exhibit 14\" WHERE \"State\" != 'Total' AND \"Dually eligible status2 All dually eligible enrollees Total\" > 1000 ORDER BY \"Dually eligible status2 All dually eligible enrollees Total\" DESC",
+   "reason": "Filters out the Total row and selects states where total dually eligible enrollees exceed 1,000 (representing one million, since values are in thousands), ordered from highest to lowest.",
+   "error": null,
+   "rows": [
+    [
+     "California5",
+     1953.2496832
+    ],
+    [
+     "New York",
+     1323.428
+    ],
+    [
+     "Florida",
+     1118.223
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0060",
+  "question": "During the single 3-month period of 2023 Q1, what was the average crude death rate from firearm-related injuries across the three youngest age groups: ages 1-4, ages 5-14, and ages 15-24?",
+  "kind": "erred",
+  "confidence": 0.04205240554084909,
+  "shown": 3,
+  "rows": [
+   [
+    22.2
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the average of Rate Age 5-14 plus Rate Age 15-24 of the first 3 lines on \"cdc_vsrr_quarterly_mortality_estimates\" where Time Period is \"3-month period\" and Rate Type is \"Crude\" and Cause of Death is \"Firearm-related injury\" and Year and Quarter is \"2023 Q1\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the average of Rate Age 5-14 plus Rate Age 15-24 of the first 3 lines on \"cdc_vsrr_quarterly_mortality_estimates\" where Time Period is \"3-month period\" and Rate Type is \"Crude\" and Cause of Death is \"Firearm-related injury\" and Year and Quarter is \"2023 Q1\"",
+    "rows": [
+     [
+      22.2
+     ]
+    ],
+    "p": 0.017568773136714986
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the average of Rate Age 5-14 times Rate Age 15-24 of the first 15 lines on \"cdc_vsrr_quarterly_mortality_estimates\" where Time Period is \"3-month period\" and Rate Type is \"Crude\" and Cause of Death is \"Firearm-related injury\" and Year and Quarter is \"2023 Q1\"",
+    "rows": [
+     [
+      36.72
+     ]
+    ],
+    "p": 0.01727954474830813
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the average of Rate Age 5-14 plus Rate Age 15-24 of the first 15 lines on \"cdc_vsrr_quarterly_mortality_estimates\" where Time Period is \"3-month period\" and Rate Type is \"Crude\" and Cause of Death is \"Firearm-related injury\" and Year and Quarter is \"2023 Q1\"",
+    "rows": [
+     [
+      22.2
+     ]
+    ],
+    "p": 0.015876726651065248
+   },
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "the average of Rate Age 1-4 plus Rate Age 15-24 of the first 15 lines on \"cdc_vsrr_quarterly_mortality_estimates\" where Time Period is \"3-month period\" and Rate Type is \"Crude\" and Cause of Death is \"Firearm-related injury\" and Year and Quarter is \"2023 Q1\"",
+    "rows": [
+     [
+      21.0
+     ]
+    ],
+    "p": 0.011625081096064126
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry 84ec0825853272a5949d3b1ac1c5e4e0bc324ddbcfb03114748545b26bce756a)"
+  }
+ },
+ {
+  "id": "fd/FD-0107",
+  "question": "Across all 50 states, what was the average collection from hunting and fishing licenses in fiscal year 2023, in thousands of dollars?",
+  "kind": "erred",
+  "confidence": 0.10580655974224192,
+  "shown": 2,
+  "rows": [
+   [
+    1898726.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the average of United States (excludes Washington, DC) minus Washington on \"State Tax Collection 2023\" where Tax Type is \"Hunting and fishing\" and on the line \"hunting and fishing t23\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the average of United States (excludes Washington, DC) minus Washington on \"State Tax Collection 2023\" where Tax Type is \"Hunting and fishing\" and on the line \"hunting and fishing t23\"",
+    "rows": [
+     [
+      1898726.0
+     ]
+    ],
+    "p": 0.10523603361100209
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the average of United States (excludes Washington, DC) plus Washington on \"State Tax Collection 2023\" where Tax Type is \"Hunting and fishing\" and on the line \"hunting and fishing t23\"",
+    "rows": [
+     [
+      1988096.0
+     ]
+    ],
+    "p": 0.05601615454566452
+   },
+   {
+    "at": 17,
+    "right": false,
+    "read_as": "the average of United States (excludes Washington, DC) times Washington on \"State Tax Collection 2023\" where Tax Type holds \"hunting and\" and on the line \"hunting and fishing t23\"",
+    "rows": [
+     [
+      86841320535.0
+     ]
+    ],
+    "p": 0.03558539458392048
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the average of United States (excludes Washington, DC) times Washington on \"State Tax Collection 2023\" where Tax Type is \"Hunting and fishing\" and on the line \"hunting and fishing t23\"",
+    "rows": [
+     [
+      86841320535.0
+     ]
+    ],
+    "p": 0.029991637597787075
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"United States (excludes Washington, DC)\" / 50.0 AS \"Average Collection (in thousands)\" FROM \"State Tax Collection 2023\" WHERE LOWER(\"Tax Type\") LIKE '%hunting and fishing%'",
+   "reason": "The query divides the 50-state total (United States excluding Washington, DC) for the hunting and fishing tax type by 50 to get the average collection per state in thousands of dollars.",
+   "error": null,
+   "rows": [
+    [
+     38868.22
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0111",
+  "question": "In fiscal year 2022, did Texas public elementary-secondary school systems issue more long-term debt than California public school systems?",
+  "kind": "erred",
+  "confidence": 0.3323052497431275,
+  "shown": 33,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the highest of Debt outstanding at end of fiscal year 1 Geographic area Long-term on \"10\" where under \"united states\" is above the highest of Debt transactions Long-term debt issued on \"10\" where under \"united states\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether Debt transactions Long-term debt issued on \"10\" where on the line \"united states\" is above Debt transactions Long-term debt issued on \"10\" where on the line \"alabama\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.029023020665382232
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "whether the total of Debt outstanding at end of fiscal year 1 Geographic area Total plus Debt outstanding at end of fiscal year 1 Geographic area Long-term plus Debt outstanding at end of fiscal year 1 Geographic area Short-term on \"10\" where under \"united states\" is above the total of Debt transactions Long-term debt issued on \"10\" where under \"united states\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.0063153106097022065
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "whether the total of Debt outstanding at end of fiscal year 1 Geographic area Total to Debt transactions Long-term debt retired added across on \"10\" where under \"united states\" is above the total of Debt transactions Long-term debt issued on \"10\" where under \"united states\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.007411706512398013
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 33,
+    "right": true,
+    "read_as": "whether the highest of Debt outstanding at end of fiscal year 1 Geographic area Long-term on \"10\" where under \"united states\" is above the highest of Debt transactions Long-term debt issued on \"10\" where under \"united states\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.1742447780437934
+   },
+   {
+    "at": 32,
+    "right": false,
+    "read_as": "whether the highest of Debt transactions Long-term debt issued on \"10\" where under \"united states\" is above the highest of Debt outstanding at end of fiscal year 1 Geographic area Long-term on \"10\" where under \"united states\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.03229351778415069
+   },
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether Debt transactions Long-term debt issued on \"10\" where on the line \"united states\" is above Debt transactions Long-term debt issued on \"10\" where on the line \"alabama\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.029023020665382232
+   },
+   {
+    "at": 46,
+    "right": true,
+    "read_as": "whether the total of the size of Debt transactions Long-term debt issued on \"10\" where on the line \"united states\" is above the total of Debt transactions Long-term debt retired on \"10\" where on the line \"united states\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.019783337604641266
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT CASE WHEN (SELECT \"Debt transactions Long-term debt issued\" FROM \"10\" WHERE \"Geographic area\" = 'Texas') > (SELECT \"Debt transactions Long-term debt issued\" FROM \"10\" WHERE \"Geographic area\" = 'California') THEN 'Yes' ELSE 'No' END AS \"Texas Issued More Long-Term Debt Than California\", (SELECT \"Debt transactions Long-term debt issued\" FROM \"10\" WHERE \"Geographic area\" = 'Texas') AS \"Texas Long-Term Debt Issued\", (SELECT \"Debt transactions Long-term debt issued\" FROM \"10\" WHERE \"Geographic area\" = 'California') AS \"California Long-Term Debt Issued\"",
+   "reason": "Compares the long-term debt issued by Texas and California public school systems in Table 10 to determine whether Texas issued more.",
+   "error": null,
+   "rows": [
+    [
+     "Yes",
+     15487670,
+     10066705
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0114",
+  "question": "Which state had the greatest total number of people moving out to other states in 2023?",
+  "kind": "erred",
+  "confidence": 0.3998167471408318,
+  "shown": 7,
+  "rows": [
+   [
+    "United States2",
+    7550415.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the Current residence in with the highest highest of Different residence 1 year ago Different state of residence 1 year ago Total Estimate on \"Table\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the Current residence in with the highest highest of Different residence 1 year ago Different state of residence 1 year ago Total Estimate on \"Table\" where on the line \"california n/a n/a\"",
+    "rows": [
+     [
+      "California",
+      422075.0
+     ]
+    ],
+    "p": 0.09518890232135574
+   },
+   {
+    "at": 8,
+    "right": true,
+    "read_as": "Current residence in of the line with the highest Different residence 1 year ago Different state of residence 1 year ago Total Estimate on \"Table\" where on the line \"california n/a n/a\"",
+    "rows": [
+     [
+      "California",
+      422075.0
+     ]
+    ],
+    "p": 0.21118583531736695
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "Current residence in of the line with the highest Different residence 1 year ago Different state of residence 1 year ago Total Estimate minus Different residence 1 year ago Different state of residence 1 year ago California Estimate on \"Table\" where on the line \"california n/a n/a\"",
+    "rows": [
+     [
+      "California",
+      422075.0
+     ]
+    ],
+    "p": 0.012933084088063115
+   }
+  ],
+  "listed": 36,
+  "top": [
+   {
+    "at": 8,
+    "right": true,
+    "read_as": "Current residence in of the line with the highest Different residence 1 year ago Different state of residence 1 year ago Total Estimate on \"Table\" where on the line \"california n/a n/a\"",
+    "rows": [
+     [
+      "California",
+      422075.0
+     ]
+    ],
+    "p": 0.21118583531736695
+   },
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the Current residence in with the highest highest of Different residence 1 year ago Different state of residence 1 year ago Total Estimate on \"Table\" where on the line \"california n/a n/a\"",
+    "rows": [
+     [
+      "California",
+      422075.0
+     ]
+    ],
+    "p": 0.09518890232135574
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the Current residence in with the highest highest of Different residence 1 year ago Different state of residence 1 year ago Total Estimate on \"Table\"",
+    "rows": [
+     [
+      "United States2",
+      7550415.0
+     ]
+    ],
+    "p": 0.0882961637015087
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the Current residence in with the highest highest of Different residence 1 year ago Different state of residence 1 year ago Total Estimate on \"Table\" where Current residence in holds \"state\" and on the line \"united states2\"",
+    "rows": [
+     [
+      "United States2",
+      7550415.0
+     ]
+    ],
+    "p": 0.08613356913757005
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry 4310cbe22e35fdb561c1fff5a31e54e961af64c77ed8aa253d587c635d074a37)"
+  }
+ },
+ {
+  "id": "fd/FD-0116",
+  "question": "What is the net migration between Florida and New York in 2023 (calculated as people moving from New York to Florida minus people moving from Florida to New York)?",
+  "kind": "erred",
+  "confidence": null,
+  "shown": null,
+  "rows": [],
+  "row_count": 0,
+  "right": false,
+  "read_as": null,
+  "listed_right": [],
+  "listed": 0,
+  "top": [],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT (SELECT \"Different residence 1 year ago (continued) Different state of residence 1 year ago (continued) New York Estimate\" FROM \"Table\" WHERE \"Current residence in\" = 'Florida') - (SELECT \"Different residence 1 year ago (continued) Different state of residence 1 year ago (continued) Florida Estimate\" FROM \"Table\" WHERE \"Current residence in\" = 'New York') AS \"Net Migration (NY to FL minus FL to NY)\"",
+   "reason": "The query subtracts the estimated number of people moving from Florida to New York from the estimated number of people moving from New York to Florida using the Table tab.",
+   "error": null,
+   "rows": [
+    [
+     46389
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0143",
+  "question": "Between Hawaii County and Maui County, which had more unique patients receiving VA medical care in FY 2023?",
+  "kind": "erred",
+  "confidence": 0.3045406223168986,
+  "shown": 2,
+  "rows": [
+   [
+    "HONOLULU",
+    22292.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the County/ Congressional District with the highest highest of Unique Patients** on \"HI\" where Unique Patients** is a number",
+  "listed_right": [],
+  "listed": 30,
+  "top": [
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the County/ Congressional District with the highest highest of Unique Patients** on \"HI\" where Unique Patients** is a number",
+    "rows": [
+     [
+      "HONOLULU",
+      22292.0
+     ]
+    ],
+    "p": 0.3045406223168986
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the County/ Congressional District with the highest highest of Unique Patients** on \"HI\" where Unique Patients** is a number and on the line \"hawaii (totals)\"",
+    "rows": [
+     [
+      "HAWAII (Totals)",
+      31207.0
+     ]
+    ],
+    "p": 0.10421130370194817
+   },
+   {
+    "at": 19,
+    "right": false,
+    "read_as": "the Medical Care with the highest highest of Unique Patients** on \"HI\" where Unique Patients** is a number",
+    "rows": [
+     [
+      "373543.4903874412",
+      22292.0
+     ]
+    ],
+    "p": 0.05159778316929361
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the County/ Congressional District with the highest highest of Unique Patients** on \"HI\" where on the line \"hawaii (totals)\"",
+    "rows": [
+     [
+      "HAWAII (Totals)",
+      31207.0
+     ]
+    ],
+    "p": 0.03544157352016477
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"County/ Congressional District\" AS \"County\", \"Unique Patients**\" AS \"Unique Patients\" FROM \"HI\" WHERE \"County/ Congressional District\" IN ('HAWAII', 'MAUI') ORDER BY \"Unique Patients**\" DESC LIMIT 1",
+   "reason": "The query compares the Unique Patients** counts for Hawaii and Maui counties in the HI tab and returns the county with the higher number.",
+   "error": null,
+   "rows": [
+    [
+     "HAWAII",
+     4848
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0171",
+  "question": "Among the four red meats tracked (beef, veal, pork, and lamb), which three had the highest per capita availability on a boneless basis in 2019?",
+  "kind": "erred",
+  "confidence": 0.265505949434989,
+  "shown": 17,
+  "rows": [
+   [
+    "88.78340645492696",
+    "2.7101255991010618",
+    "40.6765106175614",
+    48.10689583736556
+   ],
+   [
+    "83.15529083024265",
+    "2.847463297194557",
+    "38.44152032893",
+    44.71377050131265
+   ],
+   [
+    "86.34938131756864",
+    "2.6272419689519118",
+    "42.266553246700184",
+    44.08282807086846
+   ]
+  ],
+  "row_count": 3,
+  "right": false,
+  "read_as": "Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------, Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Veal -------------------------------------------------------------------",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 17,
+    "right": false,
+    "read_as": "Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------, Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Veal -------------------------------------------------------------------",
+    "rows": [
+     [
+      "88.78340645492696",
+      "2.7101255991010618",
+      "40.6765106175614",
+      48.10689583736556
+     ],
+     [
+      "83.15529083024265",
+      "2.847463297194557",
+      "38.44152032893",
+      44.71377050131265
+     ],
+     [
+      "86.34938131756864",
+      "2.6272419689519118",
+      "42.266553246700184",
+      44.08282807086846
+     ]
+    ],
+    "p": 0.20399630845211883
+   },
+   {
+    "at": 16,
+    "right": false,
+    "read_as": "Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------, Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Veal -------------------------------------------------------------------",
+    "rows": [
+     [
+      "56.17763850836371",
+      "0.13198820066890787",
+      "47.49650439300883",
+      8.68113411535488
+     ],
+     [
+      "55.70251808726334",
+      "0.1371519012917902",
+      "48.36884081591822",
+      7.333677271345124
+     ]
+    ],
+    "p": 0.10862135356495344
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------, Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Veal -------------------------------------------------------------------",
+    "rows": [
+     [
+      "55.35906175702785",
+      "0.16947325021903123",
+      "48.80144390017965",
+      6.5576178568482035
+     ]
+    ],
+    "p": 0.08894752079524454
+   },
+   {
+    "at": 20,
+    "right": false,
+    "read_as": "Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------, Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Veal -------------------------------------------------------------------",
+    "rows": [
+     [
+      "88.78340645492696",
+      "2.7101255991010618",
+      "40.6765106175614",
+      2.1826701727113296
+     ],
+     [
+      "83.15529083024265",
+      "2.847463297194557",
+      "38.44152032893",
+      2.1631634263867117
+     ],
+     [
+      "86.34938131756864",
+      "2.6272419689519118",
+      "42.266553246700184",
+      2.0429719171460965
+     ]
+    ],
+    "p": 0.08646136087925324
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT meat, pounds_per_capita FROM (SELECT 'Beef' AS meat, \"Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Beef --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------\" AS pounds_per_capita FROM \"Boneless\" WHERE \"Red meat, poultry, and fish (boneless weight): Per capita availability Year\" = 2019 UNION ALL SELECT 'Veal' AS meat, \"Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Veal --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------\" AS pounds_per_capita FROM \"Boneless\" WHERE \"Red meat, poultry, and fish (boneless weight): Per capita availability Year\" = 2019 UNION ALL SELECT 'Pork' AS meat, \"Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Pork --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------\" AS pounds_per_capita FROM \"Boneless\" WHERE \"Red meat, poultry, and fish (boneless weight): Per capita availability Year\" = 2019 UNION ALL SELECT 'Lamb' AS meat, \"Red meat, poultry, and fish (boneless weight): Per capita availability Red meat Lamb --------------------------------------------------------------------------------- Pounds ------------------------------------------------------------------------\" AS pounds_per_capita FROM \"Boneless\" WHERE \"Red meat, poultry, and fish (boneless weight): Per capita availability Year\" = 2019) ORDER BY pounds_per_capita DESC LIMIT 3",
+   "reason": "The query unpivots the 2019 boneless per capita availability for beef, veal, pork, and lamb from the Boneless tab and returns the top three by pounds per capita.",
+   "error": null,
+   "rows": [
+    [
+     "Beef",
+     55.359061757
+    ],
+    [
+     "Pork",
+     48.8014439002
+    ],
+    [
+     "Lamb",
+     0.842050062421
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0173",
+  "question": "What percentage of non-student, non-sport, non-recreational pilots held an instrument rating as of December 31, 2025?",
+  "kind": "erred",
+  "confidence": 0.10148619224824981,
+  "shown": 1,
+  "rows": [
+   [
+    1.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the total of the size of 2025 on \"T10\" where 2025 is other than 2025 and on the line \"total--all pilots\" and under \"as of december 31\", over the total of 2025 on \"T10\" where 2025 is other than 2025 and on the line \"total--all pilots\" and under \"as of december 31\"",
+  "listed_right": [],
+  "listed": 30,
+  "top": [
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the total of the size of 2025 on \"T10\" where 2025 is other than 2025 and on the line \"total--all pilots\" and under \"as of december 31\", over the total of 2025 on \"T10\" where 2025 is other than 2025 and on the line \"total--all pilots\" and under \"as of december 31\"",
+    "rows": [
+     [
+      1.0
+     ]
+    ],
+    "p": 0.05294552098322533
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the total of 2025 to 2001 added across on \"T10\" where 2025 is other than 2025 and on the line \"total--all pilots\" and under \"as of december 31\", over the total of 2025 on \"T10\" where 2025 is other than 2025 and on the line \"total--all pilots\" and under \"as of december 31\"",
+    "rows": [
+     [
+      22.287523946966438
+     ]
+    ],
+    "p": 0.04221933799222377
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the total of 2025 to 2001 added across on \"T10\" where 2025 is other than 2025 and on the line \"total--all pilots\", over the total of 2025 on \"T10\" where 2025 is other than 2025 and on the line \"total--all pilots\"",
+    "rows": [
+     [
+      22.287523946966438
+     ]
+    ],
+    "p": 0.020217842288036535
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the total of 2025 to 2001 added across on \"T10\" where 2025 is other than 2025, over the total of 2025 on \"T10\" where 2025 is other than 2025",
+    "rows": [
+     [
+      22.287523946966438
+     ]
+    ],
+    "p": 0.018964886838967483
+   }
+  ],
+  "retry": {
+   "outcome": "wrong",
+   "sql": "SELECT \"Instrument Rated Pilots Percent of Total\" AS \"Instrument Rated Percent\" FROM \"T11\" WHERE \"Calendar Year\" = 2025;",
+   "reason": "The query retrieves the percentage of instrument-rated pilots out of total non-student, non-sport, non-recreational pilots for calendar year 2025 from table T11.",
+   "error": null,
+   "rows": [
+    [
+     0.697376449054
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0176",
+  "question": "Which FAA region had the greatest number of instrument ratings held at the end of 2025?",
+  "kind": "erred",
+  "confidence": 0.26619902668188833,
+  "shown": 0,
+  "rows": [
+   [
+    "Southern Region--Total",
+    277036.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the FAA REGION AND STATE with the highest total of Students to Remote Pilots 3/ added across on \"T5\" and \"T6\" together where on the line \"southern region--total\" and FAA REGION AND STATE holds \"region\"",
+  "listed_right": [],
+  "listed": 47,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the FAA REGION AND STATE with the highest total of Students to Remote Pilots 3/ added across on \"T5\" and \"T6\" together where on the line \"southern region--total\" and FAA REGION AND STATE holds \"region\"",
+    "rows": [
+     [
+      "Southern Region--Total",
+      277036.0
+     ]
+    ],
+    "p": 0.16426575222639084
+   },
+   {
+    "at": 14,
+    "right": false,
+    "read_as": "the FAA REGION AND STATE with the highest highest of Airline Transport 1/ on \"T5\" and \"T6\" together where on the line \"southern region--total\"",
+    "rows": [
+     [
+      "Southern Region--Total",
+      38736.0
+     ]
+    ],
+    "p": 0.11190867566061147
+   },
+   {
+    "at": 43,
+    "right": false,
+    "read_as": "the FAA REGION AND STATE with the highest total of Students to Remote Pilots 3/ added across on \"T5\" and \"T6\" together where on the line \"southern region--total\"",
+    "rows": [
+     [
+      "Southern Region--Total",
+      277036.0
+     ]
+    ],
+    "p": 0.10193327445549748
+   },
+   {
+    "at": 10,
+    "right": false,
+    "read_as": "the FAA REGION AND STATE with the highest total of Private 1/ plus Commercial 1/ plus Airline Transport 1/ on \"T5\" and \"T6\" together where on the line \"southern region--total\" and FAA REGION AND STATE holds \"region\"",
+    "rows": [
+     [
+      "Southern Region--Total",
+      97370.0
+     ]
+    ],
+    "p": 0.0706125027192457
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT region AS \"FAA Region\" FROM (SELECT 'Alaskan' AS region, SUM(\"Alaskan\") AS total FROM \"T9\" UNION ALL SELECT 'Central', SUM(\"Central\") FROM \"T9\" UNION ALL SELECT 'Eastern', SUM(\"Eastern\") FROM \"T9\" UNION ALL SELECT 'Great Lakes', SUM(\"Great Lakes\") FROM \"T9\" UNION ALL SELECT 'Northwest Mountain', SUM(\"Northwest Mountain\") FROM \"T9\" UNION ALL SELECT 'Southern', SUM(\"Southern\") FROM \"T9\" UNION ALL SELECT 'Southwest', SUM(\"South- west\") FROM \"T9\" UNION ALL SELECT 'Western-Pacific', SUM(\"Western- Pacific\") FROM \"T9\") ORDER BY total DESC LIMIT 1",
+   "reason": "The query sums the instrument ratings held in 2025 across all certificate classes for each of the eight FAA regions in table T9 and returns the region with the highest total.",
+   "error": null,
+   "rows": [
+    [
+     "Southern"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0192",
+  "question": "Among state FIPS codes 48, 49, 50, and 51, which two states had the highest number of establishments in 2022?",
+  "kind": "erred",
+  "confidence": 0.24180887366893764,
+  "shown": 2,
+  "rows": [
+   [
+    "6",
+    892820.0
+   ],
+   [
+    "48",
+    591418.0
+   ]
+  ],
+  "row_count": 2,
+  "right": false,
+  "read_as": "the 2 values of st with the highest highest of estabs on \"census_business_dynamics_by_state\" where year is equal to 2022 and st is above 2",
+  "listed_right": [],
+  "listed": 43,
+  "top": [
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the 2 values of st with the highest highest of estabs on \"census_business_dynamics_by_state\" where year is equal to 2022 and st is above 2",
+    "rows": [
+     [
+      "6",
+      892820.0
+     ],
+     [
+      "48",
+      591418.0
+     ]
+    ],
+    "p": 0.08338332261728187
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the 2 values of st with the highest highest of estabs on \"census_business_dynamics_by_state\" where year is equal to 2022",
+    "rows": [
+     [
+      "6",
+      892820.0
+     ],
+     [
+      "48",
+      591418.0
+     ]
+    ],
+    "p": 0.07984784582739203
+   },
+   {
+    "at": 9,
+    "right": false,
+    "read_as": "the 2 values of st with the highest highest of estabs on \"census_business_dynamics_by_state\" where year is \"2022\"",
+    "rows": [
+     [
+      "6",
+      892820.0
+     ],
+     [
+      "48",
+      591418.0
+     ]
+    ],
+    "p": 0.02570522613919983
+   },
+   {
+    "at": 19,
+    "right": false,
+    "read_as": "the 2 values of st with the highest highest of estabs on \"census_business_dynamics_by_state\" where year is \"2022\" and st is above 2",
+    "rows": [
+     [
+      "6",
+      892820.0
+     ],
+     [
+      "48",
+      591418.0
+     ]
+    ],
+    "p": 0.013794460490385813
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"st\" AS \"state_fips\", \"estabs\" AS \"establishments\" FROM \"census_business_dynamics_by_state\" WHERE \"year\" = 2022 AND \"st\" IN (48, 49, 50, 51) ORDER BY \"estabs\" DESC LIMIT 2",
+   "reason": "Finds the two state FIPS codes among 48, 49, 50, and 51 with the highest number of establishments in 2022.",
+   "error": null,
+   "rows": [
+    [
+     48,
+     591418
+    ],
+    [
+     51,
+     189321
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fd/FD-0208",
+  "question": "How many cyclists were counted on the east sidewalk during the hour recorded at 5:00 PM on October 2, 2012?",
+  "kind": "erred",
+  "confidence": 0.15278020895021102,
+  "shown": 1,
+  "rows": [
+   [
+    "55"
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk on \"seattle_fremont_bridge_bicycle_counter\" on the line after the line where Date holds \"2012\"",
+  "listed_right": [],
+  "listed": 9,
+  "top": [
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk on \"seattle_fremont_bridge_bicycle_counter\" on the line after the line where Date holds \"2012\"",
+    "rows": [
+     [
+      "55"
+     ]
+    ],
+    "p": 0.15278020895021102
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk on \"seattle_fremont_bridge_bicycle_counter\" where Date holds \"2012\"",
+    "rows": [
+     [
+      "7"
+     ]
+    ],
+    "p": 0.12727750823793363
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the total of Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk on \"seattle_fremont_bridge_bicycle_counter\"",
+    "rows": [
+     [
+      5999190.0
+     ]
+    ],
+    "p": 0.016730208590518623
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the total of Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk on \"seattle_fremont_bridge_bicycle_counter\" where Date holds \"2012\"",
+    "rows": [
+     [
+      75442.0
+     ]
+    ],
+    "p": 0.013316750779637124
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk\" AS \"East Sidewalk Cyclists\" FROM \"seattle_fremont_bridge_bicycle_counter\" WHERE \"Date\" = '10/02/2012 05:00:00 PM'",
+   "reason": "Selects the east sidewalk cyclist count for the row matching 5:00 PM on October 2, 2012.",
+   "error": null,
+   "rows": [
+    [
+     393
+    ]
+   ]
+  }
+ }
+]

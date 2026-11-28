@@ -1,0 +1,170 @@
+[
+ {
+  "id": "fd/FD-0081",
+  "answer": 8.75,
+  "confidence": "high",
+  "how": "CSV line 31629 (Facility ID 1045, Hospital Name 'White Plains Hospital Center', Indicator Name 'SSI Colon', Year 2014): Indicator Value 8.75, Indicator Units '# SSI per 100 procedures, risk-adjusted'; it is the only row for that hospital, indicator and year.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0082",
+  "answer": 2.81,
+  "confidence": "high",
+  "how": "CSV line 4772 (Facility ID 1, Hospital Name 'Albany Medical Center Hospital', Indicator Name 'CLABSI Cardiothoracic ICU', Year 2012): Infections Predicted 2.81 (Infections Observed is 4); the only row for that hospital, indicator and year.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0083",
+  "answer": "2019",
+  "confidence": "high",
+  "how": "Count of CSV data rows by the Year column over all 34,945 rows: 2019 has 2,819, next 2017 with 2,747; 2019 also leads when counting distinct (Facility ID, Indicator Name) pairs (2,807) or only rows with an Indicator Value (2,638).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0084",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "CSV line 34939 (Facility ID 1738, 'Richmond University Medical Center', Indicator Name 'CDI Hospital Onset', Year 2017): Comparison Results reads 'Significantly higher than NYS 2017 average' (Indicator Value 7.94 per 10,000 patient days, risk-adjusted); the only such row.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0013",
+  "answer": "2025",
+  "confidence": "high",
+  "how": "Sheet 'Overview - National', the Organ = 'All' line of each Year, column 'Number of living organ donors recovered': 2021 6542, 2022 6467, 2023 6955, 2024 7031, 2025 7237 (2026 is a partial year, 1911, and outside the range).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0014",
+  "answer": 2188,
+  "confidence": "high",
+  "how": "Sheet 'Donor Demographics', the row with Category '2 - Insurance', Donor Type Filter 'Living Donor', Level 'Uninsured': Donor Count 2188 (Insured 33341, Unknown 614; the counts cover January 1, 2021 to March 31, 2026).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0015",
+  "answer": ["Kidney", "Liver", "Heart"],
+  "confidence": "high",
+  "how": "Sheet 'Recipient Demographics', rows with Transplant Year 2023 and Donor Type 'Deceased Donor', column 'Total Distinct Recipients', leaving out the 'All Transplanted Organ Types' line (37898): Kidney 21034, Liver 9863, Heart 4532, then Lung 3018, Kidney-Pancreas 812, Pancreas 101.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0016",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "Sheet 'Donor Demographics', Category '4 - Sex' rows with Donor Type Filter 'Living Donor', column Donor Count: Female 23028 against Male 13115.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0145",
+  "answer": 30.28,
+  "confidence": "high",
+  "how": "Sheet 'Price' (title: Average Price, Cents/kilowatthour), the row Year 2020, State 'HI', Industry Sector Category 'Total Electric Industry': Residential 30.28.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0146",
+  "answer": "HI",
+  "confidence": "high",
+  "how": "Sheet 'Price', rows Year 2020, Industry Sector Category 'Total Electric Industry', column Residential: State 'HI' (Hawaii) 30.28 against 'AK' (Alaska) 22.57; the sheet writes states as two-letter codes, so the answer is Hawaii, written 'HI'.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0147",
+  "answer": "1990",
+  "confidence": "high",
+  "how": "Sheet 'Price', the smallest value in the Year column over all data rows is 1990 (104 rows, all with prices); the title line also reads '1990-2020'.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0148",
+  "answer": ["Total Electric Industry", "Full-Service Providers"],
+  "confidence": "high",
+  "how": "Sheet 'Price', count of data rows by the 'Industry Sector Category' column: 'Total Electric Industry' 1612 and 'Full-Service Providers' 1612 (52 state codes x 31 years each), then 'Restructured Retail Service Providers' 476, 'Energy-Only Providers' 474, 'Delivery-Only Service' 431.",
+  "ambiguity": "The two categories are tied at 1,612 rows each, so the order between them is arbitrary (given here in the order the sheet first lists them); the pair itself is not in doubt, the third category has 476."
+ },
+ {
+  "id": "fd/FD-0177",
+  "answer": 9310,
+  "confidence": "high",
+  "how": "Sheet '2024', the State 'CA' row, column 'Homeless Veterans, 2024': 9310 (sheltered total 2900 plus unsheltered 6410).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0178",
+  "answer": "CA",
+  "confidence": "high",
+  "how": "Sheet '2023', column 'Homeless Veterans, 2023' over the 54 state and territory rows that hold a number (the 'Total' line left out): 'CA' (California) 10589, next 'FL' 2558 and 'TX' 2036; the sheet writes states as two-letter codes.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0179",
+  "answer": ["CA", "WA", "FL"],
+  "confidence": "high",
+  "how": "Sheet '2024', column 'Unsheltered Homeless Veterans, 2024' over the state and territory rows (the 'Total' line left out), largest first: 'CA' 6410, 'WA' 1048, 'FL' 1045, then 'OR' 769 and 'TX' 714; states are written as two-letter codes (California, Washington, Florida).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0180",
+  "answer": 0,
+  "confidence": "medium",
+  "how": "Sheet '2024', column 'Unsheltered Homeless Veterans, 2024' over the 56 state and territory rows: none holds 0 (the smallest are WY 3, VT 6, ND 8, NE 9, VI 9); 'AS' and 'MP' hold '.' in every count column with 'Number of CoCs' 0, meaning no count was reported.",
+  "ambiguity": "If the '.' cells of AS and MP (no CoC, nothing reported) are read as zero, the answer is 2. No row reports a zero in this column; the zeros that do exist are in other columns (VI has 0 in 'Sheltered Total Homeless Veterans, 2024'; 24 rows have 0 in 'Sheltered SH Homeless Veterans, 2024')."
+ },
+ {
+  "id": "fd/FD-0017",
+  "answer": 397668,
+  "confidence": "high",
+  "how": "Sheet 'HI' (in millions, cash basis), the Calendar Year 2020 row, column 'Benefit payments (Expenditures)': 397668 (Total expenditures is 402167 with administrative expenses of 4499).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0018",
+  "answer": "no",
+  "confidence": "high",
+  "how": "Sheet 'HI', column 'Balance at end of year (Trust Fund)': 2008 is 321270, below 2007 at 326011 (net change in 2008 is -4741).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0019",
+  "answer": "2020",
+  "confidence": "high",
+  "how": "Sheet 'HI', column 'Net change (Trust Fund)' over the Calendar Year rows 2000 to 2023: the lowest is 2020 at -60449, next 2010 at -32303 and 2011 at -27728; it matches the fall in 'Balance at end of year' from 194568 to 134119.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0020",
+  "answer": [2020, 2019, 2018],
+  "confidence": "high",
+  "how": "Sheet 'HI', column 'Total income (Income)' over the Calendar Year rows 2015 to 2020, largest first: 2020 341718, 2019 322459, 2018 306620 (then 2017 299387, 2016 290769, 2015 275352).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0061",
+  "answer": "2021-01",
+  "confidence": "high",
+  "how": "CSV column 'COVID-19 (Underlying Cause of Death)' over all 45 monthly rows (Jurisdiction 'United States'): the largest is Year 2021, Month 1 at 96438, next 2020 Month 12 at 89612; the 'Multiple Cause' column peaks in the same month (105566).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0062",
+  "answer": 698359,
+  "confidence": "high",
+  "how": "CSV column 'Diseases of Heart' summed over the twelve rows with Year 2020 (60896, 56851, 60229, 62285, 56561, 53590, 57193, 56245, 53889, 56898, 58308, 65414).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0063",
+  "answer": 45398,
+  "confidence": "high",
+  "how": "CSV, the twelve rows with Year 2021: sum of 'COVID-19 (Multiple Cause of Death)' 463267 minus sum of 'COVID-19 (Underlying Cause of Death)' 417869.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0064",
+  "answer": 7,
+  "confidence": "high",
+  "how": "CSV column 'Accidents (Unintentional Injuries)' over the twelve rows with Year 2021: above 19,000 in months 5 (19139), 6 (19472), 7 (20078), 8 (19943), 9 (19278), 10 (19170) and 12 (19149); no month equals 19,000 exactly.",
+  "ambiguity": null
+ }
+]

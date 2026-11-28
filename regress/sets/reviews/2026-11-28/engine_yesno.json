@@ -1,0 +1,1166 @@
+[
+ {
+  "id": "fd/FD-0016",
+  "question": "Based on the donor demographics data, did female living donors outnumber male living donors overall?",
+  "kind": "answered",
+  "confidence": 0.7003552727728536,
+  "shown": 20,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the total of Level to Date Range for Data - End #2 added across on \"donor_demographics\" where Donor Type Filter is \"Living Donor\" is above the total of Donor Count on \"donor_demographics\" where Donor Type Filter is \"Living Donor\"",
+  "listed_right": [
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the total of Level to Date Range for Data - End #2 added across on \"donor_demographics\" where Donor Type Filter is \"Living Donor\" and Category holds \"donor\" is above the total of Donor Count on \"donor_demographics\" where Donor Type Filter is \"Living Donor\" and Category holds \"donor\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.2166083522249951
+   },
+   {
+    "at": 11,
+    "right": true,
+    "read_as": "whether the total of Level to Date Range for Data - End #2 added across on \"donor_demographics\" where Donor Type Filter holds \"donor\" and Category holds \"donor\" is above the total of Donor Count on \"donor_demographics\" where Donor Type Filter holds \"donor\" and Category holds \"donor\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.022021919753728143
+   },
+   {
+    "at": 12,
+    "right": true,
+    "read_as": "whether the total of Level to Date Range for Data - End #2 added across on \"donor_demographics\" where Donor Type Filter holds \"living\" and Category holds \"donor\" is above the total of Donor Count on \"donor_demographics\" where Donor Type Filter holds \"living\" and Category holds \"donor\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.10626628528100228
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 20,
+    "right": true,
+    "read_as": "whether the total of Level to Date Range for Data - End #2 added across on \"donor_demographics\" where Donor Type Filter is \"Living Donor\" is above the total of Donor Count on \"donor_demographics\" where Donor Type Filter is \"Living Donor\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.23383720442589367
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the total of Level to Date Range for Data - End #2 added across on \"donor_demographics\" where Donor Type Filter is \"Living Donor\" and Category holds \"donor\" is above the total of Donor Count on \"donor_demographics\" where Donor Type Filter is \"Living Donor\" and Category holds \"donor\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.2166083522249951
+   },
+   {
+    "at": 12,
+    "right": true,
+    "read_as": "whether the total of Level to Date Range for Data - End #2 added across on \"donor_demographics\" where Donor Type Filter holds \"living\" and Category holds \"donor\" is above the total of Donor Count on \"donor_demographics\" where Donor Type Filter holds \"living\" and Category holds \"donor\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.10626628528100228
+   },
+   {
+    "at": 33,
+    "right": true,
+    "read_as": "whether the total of Level to Date Range for Data - End #2 added across on \"donor_demographics\" where Donor Type Filter holds \"living\" is above the total of Donor Count on \"donor_demographics\" where Donor Type Filter holds \"living\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.0918548365760352
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0044",
+  "question": "Does Campylobacter spp. cause more average annual cases than non-typhoidal Salmonella?",
+  "kind": "answered",
+  "confidence": 0.7552458332162519,
+  "shown": 0,
+  "rows": [
+   [
+    "No"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Campylobacter spp.\" is above Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Salmonella spp., nontyphoidal\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Campylobacter spp.\" is above Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Salmonella spp., nontyphoidal\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.5088211091033313
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the total of the size of Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Salmonella spp., nontyphoidal\" and on the line \"bacteria salmonella spp., nontyphoidal\" is above the total of Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Salmonella spp., nontyphoidal\" and on the line \"bacteria salmonella spp., nontyphoidal\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.020496792009974514
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "whether Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Campylobacter spp.\" is above Mean number of cases on \"meantotalandpercasecosts\" where Pathogen holds \"campylobacter spp\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.00658086180515671
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Campylobacter spp.\" is above Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Salmonella spp., nontyphoidal\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.5088211091033313
+   },
+   {
+    "at": 28,
+    "right": true,
+    "read_as": "whether Mean number of cases on \"meantotalandpercasecosts\" where on the line \"bacteria campylobacter spp.\" is above Mean number of cases on \"meantotalandpercasecosts\" where on the line \"bacteria salmonella spp., nontyphoidal\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.1955206624265907
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "whether Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Salmonella spp., nontyphoidal\" is above Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Campylobacter spp.\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.15062283308836535
+   },
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "whether Mean number of cases on \"meantotalandpercasecosts\" where Pathogen is \"Salmonella spp., nontyphoidal\" is above Mean number of cases on \"meantotalandpercasecosts\" where Pathogen holds \"campylobacter spp\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.03163495498958545
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0052",
+  "question": "Did Rady Children's Hospital - San Diego achieve at least a 90% overall healthcare personnel vaccination rate in the 2025-26 season?",
+  "kind": "answered",
+  "confidence": 0.940466584889071,
+  "shown": 23,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the total of the size of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name holds \"rady children\" and HCP_Percent_Vaccinated is at least 0.9 and Influenza_Season is \"2025-26\" is at least the total of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name holds \"rady children\" and HCP_Percent_Vaccinated is at least 0.9 and Influenza_Season is \"2025-26\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the average of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"RADY CHILDREN'S HOSPITAL - SAN DIEGO\" and HCP_Percent_Vaccinated is at least 90 and Influenza_Season is \"2025-26\" is at least 0.9",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.01996147907792721
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the average of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"RADY CHILDREN'S HOSPITAL - SAN DIEGO\" and HCP_Percent_Vaccinated is at least 0.9 and Influenza_Season is \"2025-26\" is at least 90",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.009014744498220905
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the average of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"RADY CHILDREN'S HOSPITAL - SAN DIEGO\" and HCP_Percent_Vaccinated is at least 0.9 and Influenza_Season is \"2025-26\" is at least 0.9",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.010528655336230756
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 23,
+    "right": true,
+    "read_as": "whether the total of the size of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name holds \"rady children\" and HCP_Percent_Vaccinated is at least 0.9 and Influenza_Season is \"2025-26\" is at least the total of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name holds \"rady children\" and HCP_Percent_Vaccinated is at least 0.9 and Influenza_Season is \"2025-26\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.2508693535721142
+   },
+   {
+    "at": 38,
+    "right": true,
+    "read_as": "whether the total of the size of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name holds \"rady children\" and HCP_Percent_Vaccinated is at least 90 and Influenza_Season is \"2025-26\" is at least the total of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name holds \"rady children\" and HCP_Percent_Vaccinated is at least 90 and Influenza_Season is \"2025-26\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.06186022276001828
+   },
+   {
+    "at": 22,
+    "right": true,
+    "read_as": "whether the total of the size of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"RADY CHILDREN'S HOSPITAL - SAN DIEGO\" and Influenza_Season is \"2025-26\" is at least the total of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"RADY CHILDREN'S HOSPITAL - SAN DIEGO\" and Influenza_Season is \"2025-26\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.05559008231363048
+   },
+   {
+    "at": 11,
+    "right": true,
+    "read_as": "whether the total of the size of HCP_Percent_Vaccinated on \"hcp_flu_by_hosp_cnty\" where Facility_Name is \"RADY CHILDREN'S HOSPITAL - SAN DIEGO\" and HCP_Percent_Vaccinated is at least 0.9 and Influenza_Season is \"2025-26\" is at least 0.9",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.05374519542840455
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0059",
+  "question": "In the 12-month period ending in 2023 Q1, did West Virginia have an age-adjusted overall death rate exceeding 1,000 deaths per 100,000 across all causes?",
+  "kind": "warned",
+  "confidence": 0.5047432225532597,
+  "shown": 2,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the total of Rate West Virginia times Year and Quarter #2 on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Age-adjusted\" and Cause of Death is \"All causes\" and Year and Quarter is \"2023 Q1\" and Time Period is \"12 months ending with quarter\" and Rate West Virginia is above 1000 and Year and Quarter #2 is a number is above the total of Year and Quarter #2 on \"cdc_vsrr_quarterly_mo",
+  "listed_right": [
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the total of Rate West Virginia times Year and Quarter #2 on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Age-adjusted\" and Cause of Death is \"All causes\" and Year and Quarter is \"2023 Q1\" and Time Period is \"12 months ending with quarter\" and Rate West Virginia is above 1000 and Year and Quarter #2 is a number is above the total of Year and Quarter #2 on \"cdc_vsrr_quarterly_mo",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.14127868955866282
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "whether the total of Rate West Virginia times Year and Quarter #2 on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Age-adjusted\" and Cause of Death is \"All causes\" and Year and Quarter is \"2023 Q1\" and Time Period is \"12 months ending with quarter\" and Rate West Virginia is above 12 and Year and Quarter #2 is a number is above the total of Year and Quarter #2 on \"cdc_vsrr_quarterly_mort",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.02274226268097116
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "whether the total of Rate West Virginia plus Year and Quarter #2 on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Age-adjusted\" and Cause of Death is \"All causes\" and Year and Quarter is \"2023 Q1\" and Time Period is \"12 months ending with quarter\" and Rate West Virginia is above 1000 and Year and Quarter #2 is a number is above the total of Year and Quarter #2 on \"cdc_vsrr_quarterly_mor",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.04128323338311399
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the total of Rate West Virginia times Year and Quarter #2 on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Age-adjusted\" and Cause of Death is \"All causes\" and Year and Quarter is \"2023 Q1\" and Time Period is \"12 months ending with quarter\" and Rate West Virginia is above 1000 and Year and Quarter #2 is a number is above the total of Year and Quarter #2 on \"cdc_vsrr_quarterly_mo",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.14127868955866282
+   },
+   {
+    "at": 6,
+    "right": false,
+    "read_as": "whether the total of Rate West Virginia times Year and Quarter #2 on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Age-adjusted\" and Cause of Death is \"All causes\" and Year and Quarter is \"2023 Q1\" and Time Period is \"12 months ending with quarter\" and Rate West Virginia is above 1000 and Year and Quarter #2 is a number is above the total of Rate West Virginia on \"cdc_vsrr_quarterly_mor",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.09871762921008759
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "whether the highest of Year and Quarter #2 on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Age-adjusted\" and Cause of Death is \"All causes\" and Year and Quarter is \"2023 Q1\" and Time Period is \"12 months ending with quarter\" and Rate West Virginia is above 1000 and Year and Quarter #2 is a number is above the highest of Rate West Virginia on \"cdc_vsrr_quarterly_mortal_2adbac07\" where R",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.09726021737240344
+   },
+   {
+    "at": 42,
+    "right": true,
+    "read_as": "whether the total of Rate West Virginia minus Year and Quarter #2 on \"cdc_vsrr_quarterly_mortal_2adbac07\" where Rate Type is \"Age-adjusted\" and Cause of Death is \"All causes\" and Year and Quarter is \"2023 Q1\" and Time Period is \"12 months ending with quarter\" and Rate West Virginia is above Year and Quarter #2 is above the total of Year and Quarter #2 on \"cdc_vsrr_quarterly_mortal_2adbac07\" where ",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.07489156861059039
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0076",
+  "question": "In the 2023 dataset, does the Child Core Set have more total reported records than the Adult Core Set?",
+  "kind": "answered",
+  "confidence": 0.802354287696421,
+  "shown": 1,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the number of lines on \"medicaid_child_adult_qual_7b7bdb96\" where Core Set Year is \"2023\" and Reporting Program is \"Child Core Set\" is above 2023",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the number of lines on \"medicaid_child_adult_qual_7b7bdb96\" where Core Set Year is \"2023\" and Reporting Program is \"Adult Core Set\" is above 2023",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.16333554271093403
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the number of lines on \"medicaid_child_adult_qual_7b7bdb96\" where Core Set Year is \"2023\" and Reporting Program is \"Child Core Set\" is above 2023",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.249480104225779
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the number of lines on \"medicaid_child_adult_qual_7b7bdb96\" where Core Set Year is \"2023\" is above 2023",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.01935573051562452
+   }
+  ],
+  "listed": 46,
+  "top": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the number of lines on \"medicaid_child_adult_qual_7b7bdb96\" where Core Set Year is \"2023\" and Reporting Program is \"Child Core Set\" is above 2023",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.249480104225779
+   },
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the number of lines on \"medicaid_child_adult_qual_7b7bdb96\" where Core Set Year is \"2023\" and Reporting Program is \"Adult Core Set\" is above 2023",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.16333554271093403
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "whether the number of lines on \"medicaid_child_adult_qual_7b7bdb96\" where Core Set Year is \"2023\" and Reporting Program holds \"child core\" is above 2023",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.09487330399191073
+   },
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "whether the total of Number of States Reporting on \"medicaid_child_adult_qual_7b7bdb96\" where Core Set Year is \"2023\" and Reporting Program is \"Child Core Set\" is above 2023",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.040286674345600224
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0092",
+  "question": "Did UnitedHealthcare Insurance Company report more than one billion dollars in dental claims payments in 2024?",
+  "kind": "answered",
+  "confidence": 0.8850346176427688,
+  "shown": 4,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the total of Dental Payments on \"wa_oic_dental_loss_ratios\" where Dental Payments is above 2024 and Year is \"2024\" and Company Name is \"UnitedHealthcare Insurance Company\" is above 2024",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the total of Dental Payments on \"wa_oic_dental_loss_ratios\" where Dental Payments is above 2024 and Year is \"2024\" and Company Name is \"UnitedHealthcare Insurance Company\" is above 1",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.1510113843159581
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the total of Dental Payments on \"wa_oic_dental_loss_ratios\" where Year is \"2024\" and Company Name is \"UnitedHealthcare Insurance Company\" and Dental Payments is above 1 is above 2024",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.07674781638447038
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the total of the size of Dental Payments on \"wa_oic_dental_loss_ratios\" where Dental Payments is above 2024 and Year is \"2024\" and Company Name is \"UnitedHealthcare Insurance Company\" is above 1",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.029023591839545188
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "whether the total of Dental Payments on \"wa_oic_dental_loss_ratios\" where Dental Payments is above 2024 and Year is \"2024\" and Company Name is \"UnitedHealthcare Insurance Company\" is above 2024",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.22331406285376104
+   },
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the total of Dental Payments on \"wa_oic_dental_loss_ratios\" where Dental Payments is above 2024 and Year is \"2024\" and Company Name is \"UnitedHealthcare Insurance Company\" is above 1",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.1510113843159581
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the total of Dental Payments on \"wa_oic_dental_loss_ratios\" where Year is \"2024\" and Company Name is \"UnitedHealthcare Insurance Company\" and Dental Payments is above 1 is above 2024",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.07674781638447038
+   },
+   {
+    "at": 15,
+    "right": true,
+    "read_as": "whether the total of Dental Payments on \"wa_oic_dental_loss_ratios\" where Year is \"2024\" and Company Name is \"UnitedHealthcare Insurance Company\" and Dental Payments is above 1 is above 1",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.07177190288134706
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0099",
+  "question": "Did Oregon report any cases of Congenital syphilis for the surveillance week ending November 7, 2020?",
+  "kind": "warned",
+  "confidence": 0.5325085742138314,
+  "shown": 0,
+  "rows": [
+   [
+    "No"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the total of Cases on \"or_weekly_reportable_diseases\" where LastDateOfWeek falls in 2020-11-07 and Place_name is \"Oregon\" and Disease is \"Congenital syphilis\" is equal to 2020",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the total of Cases on \"or_weekly_reportable_diseases\" where LastDateOfWeek falls in 2020-11-07 and Place_name is \"Oregon\" and Disease is \"Congenital syphilis\" is equal to 2020",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.208551522789873
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the total of the size of Cases on \"or_weekly_reportable_diseases\" where LastDateOfWeek falls in 2020-11-07 and Place_name is \"Oregon\" and Disease is \"Congenital syphilis\" is equal to 2020",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.09553886447315495
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the total of Cases on \"or_weekly_reportable_diseases\" where LastDateOfWeek falls in 2020-11-07 and Place_name is \"Oregon\" and Disease is filled is equal to 2020",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.0173764674860214
+   }
+  ],
+  "listed": 40,
+  "top": [
+   {
+    "at": 11,
+    "right": false,
+    "read_as": "whether the total of the size of Cases on \"or_weekly_reportable_diseases\" where LastDateOfWeek falls in 2020-11-07 and Place_name is \"Oregon\" and Disease is \"Congenital syphilis\" is equal to the total of Cases on \"or_weekly_reportable_diseases\" where LastDateOfWeek falls in 2020-11-07 and Place_name is \"Oregon\" and Disease is \"Congenital syphilis\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.2626315625630891
+   },
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the total of Cases on \"or_weekly_reportable_diseases\" where LastDateOfWeek falls in 2020-11-07 and Place_name is \"Oregon\" and Disease is \"Congenital syphilis\" is equal to 2020",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.208551522789873
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the total of the size of Cases on \"or_weekly_reportable_diseases\" where LastDateOfWeek falls in 2020-11-07 and Place_name is \"Oregon\" and Disease is \"Congenital syphilis\" is equal to 2020",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.09553886447315495
+   },
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "whether the total of Cases on \"or_weekly_reportable_diseases\" where Place_name is \"Oregon\" and LastDateOfWeek is \"2020-11-07\" and Disease is \"Congenital syphilis\" is equal to 2020",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.060553545675739506
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0119",
+  "question": "Did the homeownership rate in the South exceed 70 percent in the second quarter of 2020?",
+  "kind": "answered",
+  "confidence": 0.9326037524368603,
+  "shown": 0,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the highest of Second Quarter on \"sheet1\" where under \"2020\" and Year and Area is \"South\" and Second Quarter is above 70 and on the line \"south\" is above 70",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the highest of Second Quarter on \"sheet1\" where under \"2020\" and Year and Area is \"South\" and Second Quarter is above 70 and on the line \"south\" is above 70",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.39161160158115177
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the highest of Second Quarter on \"sheet1\" where under \"2020\" and Year and Area is \"South\" and on the line \"south\" is above 70",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.12122865012100946
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether the average of Second Quarter on \"sheet1\" where under \"2020\" and Year and Area is \"South\" and Second Quarter is above 70 and on the line \"south\" is above 70",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.028723238788498185
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether the highest of Second Quarter on \"sheet1\" where under \"2020\" and Year and Area is \"South\" and Second Quarter is above 70 and on the line \"south\" is above 70",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.39161160158115177
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the highest of Second Quarter on \"sheet1\" where under \"2020\" and Year and Area is \"South\" and on the line \"south\" is above 70",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.12122865012100946
+   },
+   {
+    "at": 11,
+    "right": true,
+    "read_as": "whether the highest of Second Quarter on \"sheet1\" where under \"2020\" and Year and Area is \"South\" is above 70",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.10813233168923385
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "whether the highest of Second Quarter on \"sheet1\" where under \"2020\" and Year and Area is \"South\" and Second Quarter is above 70 is above 70",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.06795137669015815
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0144",
+  "question": "In fiscal year 2023, did Florida have a higher number of unique patients treated at VA health care facilities than California?",
+  "kind": "answered",
+  "confidence": 0.7779121999613555,
+  "shown": 1,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether Unique Patients ** on \"state_level_expenditures\" where State is \"Florida\" is above Unique Patients ** on \"state_level_expenditures\" where State is \"California\"",
+  "listed_right": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether Unique Patients ** on \"state_level_expenditures\" where State is \"Florida\" is above Unique Patients ** on \"state_level_expenditures\" where State is \"California\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.5375295948661067
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "whether Unique Patients ** on \"state_level_expenditures\" where State is \"California\" is above Unique Patients ** on \"state_level_expenditures\" where State holds \"of\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.0022651361140364505
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "whether Unique Patients ** on \"state_level_expenditures\" where State is \"Florida\" is above Unique Patients ** on \"state_level_expenditures\" where State holds \"of\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.002979709326559002
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether Unique Patients ** on \"state_level_expenditures\" where State is \"Florida\" is above Unique Patients ** on \"state_level_expenditures\" where State is \"California\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.5375295948661067
+   },
+   {
+    "at": 7,
+    "right": true,
+    "read_as": "whether Unique Patients ** on \"state_level_expenditures\" where on the line \"florida\" is above Unique Patients ** on \"state_level_expenditures\" where on the line \"california\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.23454413473868302
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "whether Unique Patients ** on \"state_level_expenditures\" where State is \"California\" is above Unique Patients ** on \"state_level_expenditures\" where State is \"Florida\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.18982482031220074
+   },
+   {
+    "at": 8,
+    "right": false,
+    "read_as": "whether Unique Patients ** on \"state_level_expenditures\" where on the line \"california\" is above Unique Patients ** on \"state_level_expenditures\" where on the line \"florida\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.02088725288418543
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0168",
+  "question": "In 1978, were more doctorates conferred in psychology than in humanities and arts?",
+  "kind": "answered",
+  "confidence": 0.7513257397233672,
+  "shown": 3,
+  "rows": [
+   [
+    "No"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether 1978 on \"table_1_6\" where Field and citizenship status is \"Psychology\" is above 1978 on \"table_1_6\" where Field and citizenship status is \"Humanities and arts\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether 1978 on \"table_1_6\" where Field and citizenship status is \"Humanities and arts\" is equal to 1978 on \"table_1_6\" where Field and citizenship status is \"Psychology\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.010859865970758093
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether 1978 on \"table_1_6\" where Field and citizenship status is \"Psychology\" is equal to 1978 on \"table_1_6\" where Field and citizenship status is \"Humanities and arts\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.004544732085407874
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "whether 1978 on \"table_1_6\" where Field and citizenship status is \"Psychology\" is above 1978 on \"table_1_6\" where Field and citizenship status is \"Humanities and arts\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.7085053436434431
+   }
+  ],
+  "listed": 46,
+  "top": [
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "whether 1978 on \"table_1_6\" where Field and citizenship status is \"Psychology\" is above 1978 on \"table_1_6\" where Field and citizenship status is \"Humanities and arts\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.7085053436434431
+   },
+   {
+    "at": 20,
+    "right": false,
+    "read_as": "whether 1978 on \"table_1_6\" where Field and citizenship status is \"Psychology\" is below 1978 on \"table_1_6\" where Field and citizenship status is \"Humanities and arts\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.1585092038988817
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "whether 1978 on \"table_1_6\" where Field and citizenship status is \"Humanities and arts\" is above 1978 on \"table_1_6\" where Field and citizenship status is \"Psychology\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.04014564697151087
+   },
+   {
+    "at": 19,
+    "right": true,
+    "read_as": "whether 1978 on \"table_1_6\" where Field and citizenship status is \"Humanities and arts\" is below 1978 on \"table_1_6\" where Field and citizenship status is \"Psychology\"",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.01989344684858547
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0184",
+  "question": "Did any statistical area report a weighted annual mean sulfur dioxide (SO2) level of 10 ppb or higher in 2025?",
+  "kind": "answered",
+  "confidence": 0.9240029121124997,
+  "shown": 0,
+  "rows": [
+   [
+    "No"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether there is any line on \"aq_stats_by_city_2025\" where SO2 Wtd AM (ppb) is at least 10",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether there is any line on \"aq_stats_by_city_2025\" where SO2 Wtd AM (ppb) is at least 10",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.840340590780492
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the highest of SO2 Wtd AM (ppb) on \"aq_stats_by_city_2025\" where SO2 Wtd AM (ppb) is a number is at least 10",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.04656972547427233
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "whether the number of different SO2 Wtd AM (ppb) on \"aq_stats_by_city_2025\" where SO2 Wtd AM (ppb) is at least 10 is at least 10",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.0008945331113250267
+   }
+  ],
+  "listed": 26,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "whether there is any line on \"aq_stats_by_city_2025\" where SO2 Wtd AM (ppb) is at least 10",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.840340590780492
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "whether the highest of SO2 Wtd AM (ppb) on \"aq_stats_by_city_2025\" where SO2 Wtd AM (ppb) is a number is at least 10",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.04656972547427233
+   },
+   {
+    "at": 17,
+    "right": true,
+    "read_as": "whether the highest of SO2 Wtd AM (ppb) on \"aq_stats_by_city_2025\" is at least 10",
+    "rows": [
+     [
+      "No"
+     ]
+    ],
+    "p": 0.024714509032723864
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "whether there is no line on \"aq_stats_by_city_2025\" where SO2 Wtd AM (ppb) is at least 10",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.024613132577409
+   }
+  ]
+ },
+ {
+  "id": "fd/FD-0190",
+  "question": "Did state FIPS code 2 experience an overall net job loss in 1978?",
+  "kind": "answered",
+  "confidence": 0.6854189739899275,
+  "shown": 33,
+  "rows": [
+   [
+    "Yes"
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "whether the total of net_job_creation minus net_job_creation_rate on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\" is below 1978",
+  "listed_right": [
+   {
+    "at": 24,
+    "right": true,
+    "read_as": "whether the total of net_job_creation minus net_job_creation_rate on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\" is above the total of net_job_creation on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.0882041489979607
+   },
+   {
+    "at": 25,
+    "right": true,
+    "read_as": "whether the total of net_job_creation over net_job_creation_rate on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\" is above the total of net_job_creation on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.006486876816124076
+   },
+   {
+    "at": 32,
+    "right": true,
+    "read_as": "whether the total of net_job_creation times net_job_creation_rate on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\" is above the total of net_job_creation on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.010258254811154156
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 33,
+    "right": true,
+    "read_as": "whether the total of net_job_creation minus net_job_creation_rate on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\" is below 1978",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.21695911688524488
+   },
+   {
+    "at": 48,
+    "right": true,
+    "read_as": "whether the total of net_job_creation_rate minus net_job_creation on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\" is below 1978",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.1138847783539864
+   },
+   {
+    "at": 24,
+    "right": true,
+    "read_as": "whether the total of net_job_creation minus net_job_creation_rate on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\" is above the total of net_job_creation on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\"",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.0882041489979607
+   },
+   {
+    "at": 49,
+    "right": true,
+    "read_as": "whether the total of net_job_creation_rate over net_job_creation on \"census_business_dynamics_by_state\" where year is equal to 1978 and st is \"2\" is below 1978",
+    "rows": [
+     [
+      "Yes"
+     ]
+    ],
+    "p": 0.07309563982615264
+   }
+  ]
+ }
+]

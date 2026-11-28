@@ -1,0 +1,194 @@
+[
+ {
+  "id": "fd/FD-0197",
+  "answer": 4244,
+  "confidence": "high",
+  "how": "CSV: count of data rows whose 'Price Category Code' is 'Low Fare' (4,244; the only other value is 'Other', 36,559, of 40,803 rows).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0198",
+  "answer": "Asia",
+  "confidence": "high",
+  "how": "CSV: row counts by 'GEO Region' leaving out 'US' (14,015): Asia 8,851, Europe 6,898, Canada 3,864, Mexico 3,076, Australia / Oceania 2,152, Central America 1,053, Middle East 803, South America 91; Asia also leads on summed 'Passenger Count'.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0199",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "CSV: row counts by 'GEO Summary': International 26,788 against Domestic 14,015 (the question asks for entries; on summed 'Passenger Count' Domestic is the larger, 860.7M against 272.2M).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0200",
+  "answer": [
+   "A",
+   "G",
+   "B"
+  ],
+  "confidence": "high",
+  "how": "CSV: row counts by 'Boarding Area': A 14,693, G 11,097, B 4,399, then F 3,179, D 2,814, C 2,522, E 2,068, Other 31 (the question asks for records; on summed 'Passenger Count' the order would be F, B, G).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0141",
+  "answer": [
+   "Texas",
+   "California",
+   "Florida"
+  ],
+  "confidence": "high",
+  "how": "Sheet 'State Level Expenditures': column 'Veteran Population*' over the 53 state/DC/territory rows (both 'Totals' rows left out): Texas 1,534,356, California 1,487,167, Florida 1,432,721, then Pennsylvania 697,655; the state names carry trailing spaces in the sheet.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0142",
+  "answer": 5447,
+  "confidence": "high",
+  "how": "Sheet 'DE': row 'KENT', column 'Unique Patients**' (the sheet counts patients by home county; it holds no other Kent figure).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0143",
+  "answer": "HAWAII",
+  "confidence": "high",
+  "how": "Sheet 'HI': column 'Unique Patients**', county rows 'HAWAII' 4,848 against 'MAUI' 2,444 (the state line 'HAWAII (Totals)', 31,207, is not the county).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0144",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "Sheet 'State Level Expenditures': column 'Unique Patients **', rows 'Florida' 554,965 against 'California' 453,584 (the FL and CA sheets' totals agree).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0185",
+  "answer": 835847,
+  "confidence": "high",
+  "how": "Sheet 'TFam' (TANF: Total Number of Families): row 'U.S. Totals', column 'Oct-22'; it equals the sum of the 54 state and territory lines, and the 'Oct22' sheet's Total Families gives the same.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0186",
+  "answer": "California",
+  "confidence": "high",
+  "how": "Sheet 'FY2023-Families': column 'Total Families' over the state lines ('U.S. Totals' left out): California 306,906.5, then New York 80,279.92 and Ohio 40,822.58.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0187",
+  "answer": [
+   "California",
+   "New York",
+   "Massachusetts"
+  ],
+  "confidence": "high",
+  "how": "Sheet 'FY2023-Recipients': column 'Total Recipients' over the state lines ('U.S. Totals' left out): California 824,566.5, New York 181,516.75, Massachusetts 82,469.5, then Washington 79,425.75 (the 'Adults' and 'Children' columns alone would put Florida or Ohio third, but the question asks for recipients).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0188",
+  "answer": "2023-09",
+  "confidence": "high",
+  "how": "Sheet 'Children' (TANF: Total Number of Child Recipients): row 'U.S. Totals' across 'Oct-22' to 'Sep-23'; the lowest is 1,409,991 under 'Sep-23' (next lowest Jul-23, 1,435,447).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0161",
+  "answer": 4524095,
+  "confidence": "high",
+  "how": "Sheet 'Table 5': row 'California', column 'Estate tax' (column 9), money in thousands of dollars; the separate 'Estate and trust income tax [4]' column (2,014,700) is an income tax, not the estate tax.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0162",
+  "answer": "Texas",
+  "confidence": "high",
+  "how": "Sheet 'Table 5': column 'Total Internal Revenue collections [1]', rows 'Texas' 413,010,962 against 'New York' 373,831,039 (thousands of dollars).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0163",
+  "answer": [
+   "California",
+   "New York",
+   "Texas"
+  ],
+  "confidence": "high",
+  "how": "Sheet 'Table 5': column 'Business income taxes [2]' over the state rows: California 52,424,035, New York 39,096,901, Texas 33,595,913, then New Jersey 29,541,383.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0164",
+  "answer": 16,
+  "confidence": "high",
+  "how": "Sheet 'Table 5': column 'Total Internal Revenue collections [1]' above 100,000,000 over the 51 rows Alabama to Wyoming with District of Columbia: California, Texas, New York, Florida, Illinois, Ohio, New Jersey, Pennsylvania, Washington, Massachusetts, Georgia, North Carolina, Minnesota, Virginia, Missouri, Michigan (lowest in, Michigan 105,697,501; highest out, Tennessee 95,563,141).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0105",
+  "answer": 217707953,
+  "confidence": "high",
+  "how": "Sheet 'State Tax Collection 2023': row 'Total Taxes' (item T00), column 'California', in thousands of dollars.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0106",
+  "answer": [
+   "Texas",
+   "New Mexico",
+   "North Dakota"
+  ],
+  "confidence": "high",
+  "how": "Sheet 'State Tax Collection 2023': row 'Severance' (item T53) across the state columns: Texas 9,475,528, New Mexico 5,304,420, North Dakota 3,167,768, then Oklahoma 1,834,786 and Alaska 1,819,179 (15 columns hold 'X', not available; the header cells print New Mexico and North Dakota over two lines).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0107",
+  "answer": 38868.22,
+  "confidence": "high",
+  "how": "Sheet 'State Tax Collection 2023': row 'Hunting and fishing' (item T23), mean of the 50 state columns = 1,943,411 / 50, the sum being the 'United States (excludes Washington, DC)' cell; the 'DC' column (100) is left out as the question says 50 states (with DC as a 51st it would be 38,108.06).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0108",
+  "answer": "California",
+  "confidence": "high",
+  "how": "Sheet 'State Tax Collection 2023': row 'Motor fuels' (item T13) across the state columns: California 8,653,271, then Texas 3,832,081 and Pennsylvania 3,373,838.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0093",
+  "answer": 458,
+  "confidence": "high",
+  "how": "CSV: row Year 2012, column 'Infant Deaths (Total)'.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0094",
+  "answer": "2012",
+  "confidence": "high",
+  "how": "CSV: lowest 'Infant Mortality Rate (Total)' over the years that have one: 6.3 in 2012 (next 6.5 in 2014, 6.6 in 2013).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0095",
+  "answer": 1349,
+  "confidence": "high",
+  "how": "CSV: column 'Infant Deaths (Black)' summed over Year 2010 to 2014: 295 + 293 + 251 + 250 + 260 (the 2015 row, 272, sits between 2012 and 2013 in file order and is outside the range).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0096",
+  "answer": [
+   "1907",
+   "1904",
+   "1906"
+  ],
+  "confidence": "high",
+  "how": "CSV: three largest 'Infant Mortality Rate (Total)': 1907 361.3, 1904 347.6, 1906 324, then 1909 305.5 (1905 has no value); listed highest first.",
+  "ambiguity": null
+ }
+]

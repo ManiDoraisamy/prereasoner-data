@@ -1,0 +1,533 @@
+[
+ {"id": "messy0",
+  "answer": [["usd", 434467], ["inr", 997280], ["eur", 10121], ["gbp", 1596]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where 'duration (metadata)' = 'Greater than 6 months' (2,049 subscriptions), kept apart by Currency because the Amount column mixes usd, inr, eur and gbp.",
+  "alternatives": [
+   {"reading": "Same NT rows, but every currency's amounts added into one figure (rupees, euros and pounds added to dollars as if they were equal).", "answer": [[1443464]]},
+   {"reading": "All three subscription tabs together (NT + SI + FF): per currency, then as one added figure.", "answer": [["usd", 696503], ["inr", 1428720], ["eur", 12958], ["gbp", 1668], ["all currencies added", 2139849]]},
+   {"reading": "SI tab only, or FF tab only (per currency, and as one added figure).", "answer": [["SI", "usd", 25604], ["SI", "inr", 2880], ["SI", "eur", 144], ["SI", "all currencies added", 28628], ["FF", "usd", 236432], ["FF", "inr", 428560], ["FF", "eur", 2693], ["FF", "gbp", 72], ["FF", "all currencies added", 667757]]},
+   {"reading": "Leaving out subscriptions that never started (Status = incomplete_expired), as the workbook's own Report tabs do; NT, then all tabs together.", "answer": [["NT", "usd", 388195], ["NT", "inr", 902240], ["NT", "eur", 9264], ["NT", "gbp", 1596], ["NT", "all currencies added", 1301295], ["all tabs", "usd", 626094], ["all tabs", "inr", 1176240], ["all tabs", "eur", 11849], ["all tabs", "gbp", 1632], ["all tabs", "all currencies added", 1815815]]},
+   {"reading": "Also counting the free-text labels 'Long-term' / 'Long-duration' in the same column as long term (39 more rows in NT); NT, then all tabs together.", "answer": [["NT", "usd", 441511], ["NT", "inr", 1003040], ["NT", "eur", 10157], ["NT", "gbp", 1596], ["NT", "all currencies added", 1456304], ["all tabs", "usd", 710483], ["all tabs", "inr", 1461360], ["all tabs", "eur", 13366], ["all tabs", "gbp", 1668], ["all tabs", "all currencies added", 2186877]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy1",
+  "answer": [["usd", 434467], ["inr", 997280], ["eur", 10121], ["gbp", 1596]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where 'duration (metadata)' = 'Greater than 6 months' (2,049 subscriptions), kept apart by Currency because the Amount column mixes usd, inr, eur and gbp.",
+  "alternatives": [
+   {"reading": "Same NT rows, but every currency's amounts added into one figure (rupees, euros and pounds added to dollars as if they were equal).", "answer": [[1443464]]},
+   {"reading": "All three subscription tabs together (NT + SI + FF): per currency, then as one added figure.", "answer": [["usd", 696503], ["inr", 1428720], ["eur", 12958], ["gbp", 1668], ["all currencies added", 2139849]]},
+   {"reading": "SI tab only, or FF tab only (per currency, and as one added figure).", "answer": [["SI", "usd", 25604], ["SI", "inr", 2880], ["SI", "eur", 144], ["SI", "all currencies added", 28628], ["FF", "usd", 236432], ["FF", "inr", 428560], ["FF", "eur", 2693], ["FF", "gbp", 72], ["FF", "all currencies added", 667757]]},
+   {"reading": "Leaving out subscriptions that never started (Status = incomplete_expired), as the workbook's own Report tabs do; NT, then all tabs together.", "answer": [["NT", "usd", 388195], ["NT", "inr", 902240], ["NT", "eur", 9264], ["NT", "gbp", 1596], ["NT", "all currencies added", 1301295], ["all tabs", "usd", 626094], ["all tabs", "inr", 1176240], ["all tabs", "eur", 11849], ["all tabs", "gbp", 1632], ["all tabs", "all currencies added", 1815815]]},
+   {"reading": "Also counting the free-text labels 'Long-term' / 'Long-duration' in the same column as long term (39 more rows in NT); NT, then all tabs together.", "answer": [["NT", "usd", 441511], ["NT", "inr", 1003040], ["NT", "eur", 10157], ["NT", "gbp", 1596], ["NT", "all currencies added", 1456304], ["all tabs", "usd", 710483], ["all tabs", "inr", 1461360], ["all tabs", "eur", 13366], ["all tabs", "gbp", 1668], ["all tabs", "all currencies added", 2186877]]},
+   {"reading": "Time actually stayed, from the dates instead of the duration label: subscriptions whose 'Canceled At (UTC)' is more than 6 calendar months after 'Start Date (UTC)' (label and dates do not agree in this workbook; subscriptions still running have no end date and are left out); NT, then all tabs together.", "answer": [["NT", "usd", 956742], ["NT", "inr", 2169280], ["NT", "eur", 17198], ["NT", "gbp", 4400], ["NT", "all currencies added", 3147620], ["all tabs", "usd", 1542317], ["all tabs", "inr", 3398720], ["all tabs", "eur", 26752], ["all tabs", "gbp", 6236], ["all tabs", "all currencies added", 4974025]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy2",
+  "answer": [["usd", 519810], ["inr", 1364080], ["eur", 13218], ["gbp", 2161]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where 'duration (metadata)' = 'Less than 3 months' (2,672 subscriptions), kept apart by Currency because the Amount column mixes usd, inr, eur and gbp.",
+  "alternatives": [
+   {"reading": "Same NT rows, but every currency's amounts added into one figure (rupees, euros and pounds added to dollars as if they were equal).", "answer": [[1899269]]},
+   {"reading": "All three subscription tabs together (NT + SI + FF): per currency, then as one added figure.", "answer": [["usd", 843429], ["inr", 2107120], ["eur", 22867], ["gbp", 2749], ["all currencies added", 2976165]]},
+   {"reading": "SI tab only, or FF tab only (per currency, and as one added figure).", "answer": [["SI", "usd", 33352], ["SI", "inr", 166080], ["SI", "eur", 2124], ["SI", "all currencies added", 201556], ["FF", "usd", 290267], ["FF", "inr", 576960], ["FF", "eur", 7525], ["FF", "gbp", 588], ["FF", "all currencies added", 875340]]},
+   {"reading": "Leaving out subscriptions that never started (Status = incomplete_expired), as the workbook's own Report tabs do; NT, then all tabs together.", "answer": [["NT", "usd", 466593], ["NT", "inr", 1323680], ["NT", "eur", 8370], ["NT", "gbp", 1489], ["NT", "all currencies added", 1800132], ["all tabs", "usd", 761865], ["all tabs", "inr", 2049440], ["all tabs", "eur", 17006], ["all tabs", "gbp", 2077], ["all tabs", "all currencies added", 2830388]]},
+   {"reading": "Also counting the free-text label 'Short-term' in the same column as short term (24 more rows in NT); NT, then all tabs together.", "answer": [["NT", "usd", 523830], ["NT", "inr", 1364080], ["NT", "eur", 13218], ["NT", "gbp", 2161], ["NT", "all currencies added", 1903289], ["all tabs", "usd", 851397], ["all tabs", "inr", 2107120], ["all tabs", "eur", 22867], ["all tabs", "gbp", 2893], ["all tabs", "all currencies added", 2984277]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy3",
+  "answer": [["usd", 172896], ["inr", 482880], ["eur", 3336], ["gbp", 82]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where 'duration (metadata)' = '3 to 6 months' (880 subscriptions), kept apart by Currency because the Amount column mixes usd, inr, eur and gbp.",
+  "alternatives": [
+   {"reading": "Same NT rows, but every currency's amounts added into one figure (rupees, euros and pounds added to dollars as if they were equal).", "answer": [[659194]]},
+   {"reading": "All three subscription tabs together (NT + SI + FF): per currency, then as one added figure.", "answer": [["usd", 284068], ["inr", 798400], ["eur", 5477], ["gbp", 1606], ["all currencies added", 1089551]]},
+   {"reading": "SI tab only, or FF tab only (per currency, and as one added figure).", "answer": [["SI", "usd", 7398], ["SI", "inr", 2880], ["SI", "eur", 144], ["SI", "all currencies added", 10422], ["FF", "usd", 103774], ["FF", "inr", 312640], ["FF", "eur", 1997], ["FF", "gbp", 1524], ["FF", "all currencies added", 419935]]},
+   {"reading": "Leaving out subscriptions that never started (Status = incomplete_expired), as the workbook's own Report tabs do; NT, then all tabs together.", "answer": [["NT", "usd", 152817], ["NT", "inr", 477120], ["NT", "eur", 3192], ["NT", "gbp", 82], ["NT", "all currencies added", 633211], ["all tabs", "usd", 251668], ["all tabs", "inr", 676480], ["all tabs", "eur", 5333], ["all tabs", "gbp", 1570], ["all tabs", "all currencies added", 935051]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy4",
+  "answer": [[7630]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Status = 'canceled' (each also has a 'Canceled At (UTC)' date; the NT Report tab shows the same total).",
+  "alternatives": [
+   {"reading": "All three subscription tabs together (NT + SI + FF).", "answer": [[12415]]},
+   {"reading": "SI tab only, or FF tab only.", "answer": [["SI", 494], ["FF", 4291]]},
+   {"reading": "Distinct people (Customer ID) with a canceled subscription, instead of subscriptions (a customer often has several rows).", "answer": [["NT", 4598], ["all tabs", 5792], ["SI", 473], ["FF", 3222]]},
+   {"reading": "Only cancellations the customer asked for: 'Cancellation Reason' = 'cancellation_requested' (the column is blank on the other canceled rows, so this is a narrower and less likely reading).", "answer": [["NT", 2341], ["all tabs", 3777], ["SI", 143], ["FF", 1293]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy5",
+  "answer": [[7630]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Status = 'canceled'.",
+  "alternatives": [
+   {"reading": "All three subscription tabs together (NT + SI + FF).", "answer": [[12415]]},
+   {"reading": "SI tab only, or FF tab only.", "answer": [["SI", 494], ["FF", 4291]]},
+   {"reading": "Distinct people (Customer ID) with a canceled subscription, instead of subscriptions (a customer often has several rows).", "answer": [["NT", 4598], ["all tabs", 5792], ["SI", 473], ["FF", 3222]]},
+   {"reading": "Customers who are gone: distinct Customer IDs with a canceled subscription and no active subscription left.", "answer": [["NT", 3942], ["all tabs", 4448], ["SI", 472], ["FF", 2898]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy6",
+  "answer": [[1039]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Status = 'active'.",
+  "alternatives": [
+   {"reading": "All three subscription tabs together (NT + SI + FF).", "answer": [[1785]]},
+   {"reading": "SI tab only, or FF tab only.", "answer": [["SI", 61], ["FF", 685]]},
+   {"reading": "Anything not ended: Status active, past_due or unpaid.", "answer": [["NT", 1051], ["all tabs", 1814], ["SI", 64], ["FF", 699]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy7",
+  "answer": [[9]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Status = 'past_due'.",
+  "alternatives": [
+   {"reading": "All three subscription tabs together (NT + SI + FF).", "answer": [[20]]},
+   {"reading": "SI tab only, or FF tab only.", "answer": [["SI", 2], ["FF", 9]]},
+   {"reading": "Also counting Status = 'unpaid' (payment still owed after the retries) as overdue.", "answer": [["NT", 12], ["all tabs", 29], ["SI", 3], ["FF", 14]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy8",
+  "answer": [[2637]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Subscription = 'yearly'.",
+  "alternatives": [
+   {"reading": "All three subscription tabs together (NT + SI + FF).", "answer": [[4278]]},
+   {"reading": "SI tab only, or FF tab only.", "answer": [["SI", 163], ["FF", 1478]]},
+   {"reading": "Distinct customers (Customer ID) with a yearly subscription.", "answer": [["NT", 2200], ["all tabs", 3192], ["SI", 162], ["FF", 1332]]},
+   {"reading": "Only those paying now: yearly subscriptions with Status = 'active'.", "answer": [["NT", 295], ["all tabs", 502], ["SI", 12], ["FF", 195]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy9",
+  "answer": [["monthly", 5600], ["yearly", 2637]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows by the Subscription column for 'monthly' and 'yearly' (the column also holds 'usage' and blanks, not asked for).",
+  "alternatives": [
+   {"reading": "All three subscription tabs together (NT + SI + FF).", "answer": [["monthly", 9192], ["yearly", 4278]]},
+   {"reading": "SI tab only, or FF tab only.", "answer": [["SI", "monthly", 370], ["SI", "yearly", 163], ["FF", "monthly", 3222], ["FF", "yearly", 1478]]},
+   {"reading": "Distinct customers (Customer ID) rather than subscriptions; NT, then all tabs together.", "answer": [["NT", "monthly", 3803], ["NT", "yearly", 2200], ["all tabs", "monthly", 5108], ["all tabs", "yearly", 3192]]},
+   {"reading": "Only subscriptions with Status = 'active'; NT, then all tabs together.", "answer": [["NT", "monthly", 585], ["NT", "yearly", 295], ["all tabs", "monthly", 1011], ["all tabs", "yearly", 502]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy10",
+  "answer": [["Order Form - Basic", 1032797]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): Amount summed by Product; 'Order Form - Basic' is first in every currency (the figure is its usd amount; it also leads with 2,584,800 inr, 18,189 eur and 3,392 gbp), and it is also first in SI, in FF and in all tabs together.",
+  "alternatives": [
+   {"reading": "Same product, with every currency's amounts added into one figure; NT, all tabs together, SI, FF.", "answer": [["NT", "Order Form - Basic", 3639178], ["all tabs", "Order Form - Basic", 5825006], ["SI", "Order Form - Basic", 213298], ["FF", "Order Form - Basic", 1972530]]},
+   {"reading": "Same product, usd amounts only; all tabs together, SI, FF.", "answer": [["all tabs", "Order Form - Basic", 1659954], ["SI", "Order Form - Basic", 63233], ["FF", "Order Form - Basic", 563924]]},
+   {"reading": "Only subscriptions that are active now (what brings money in today): still the same product; NT then all tabs, usd and all currencies added.", "answer": [["NT", "Order Form - Basic", "usd", 117412], ["NT", "Order Form - Basic", "all currencies added", 535456], ["all tabs", "Order Form - Basic", "usd", 194162], ["all tabs", "Order Form - Basic", "all currencies added", 810354]]}
+  ],
+  "confidence": "high"},
+ {"id": "messy11",
+  "answer": [["Retail Trade", "usd", 33081], ["Retail Trade", "inr", 5760], ["Retail Trade", "eur", 72], ["Retail Trade", "gbp", 372], ["Accommodation and Food Services", "usd", 18442], ["Accommodation and Food Services", "eur", 36], ["Accommodation and Food Services", "gbp", 36], ["Educational Services", "usd", 11197], ["Educational Services", "inr", 5760], ["Educational Services", "eur", 144], ["Arts, Entertainment, and Recreation", "usd", 6720], ["Agriculture, Forestry, Fishing and Hunting", "usd", 5074], ["Other Services (except Public Administration)", "usd", 4956], ["Other Services (except Public Administration)", "eur", 36], ["Manufacturing", "usd", 2002]],
+  "reading": "Tab NT (the only tab with a sector column): sum of Amount by 'sector (metadata)' and Currency for the 390 subscriptions that name a sector (9,351 of 9,741 rows have none and are not listed); 'industry (metadata)' holds the first word of the same sectors.",
+  "alternatives": [
+   {"reading": "One figure per sector with every currency's amounts added together.", "answer": [["Retail Trade", 39285], ["Accommodation and Food Services", 18514], ["Educational Services", 17101], ["Arts, Entertainment, and Recreation", 6720], ["Agriculture, Forestry, Fishing and Hunting", 5074], ["Other Services (except Public Administration)", 4992], ["Manufacturing", 2002]]},
+   {"reading": "Also listing the rows with no sector as their own group (per currency, then as one added figure).", "answer": [["(no sector)", "usd", 1849552], ["(no sector)", "inr", 4295760], ["(no sector)", "eur", 37956], ["(no sector)", "gbp", 7084], ["(no sector)", "all currencies added", 6190352]]},
+   {"reading": "One added figure per sector, leaving out subscriptions that never started (Status = incomplete_expired).", "answer": [["Retail Trade", 34043], ["Accommodation and Food Services", 15245], ["Educational Services", 15541], ["Arts, Entertainment, and Recreation", 5652], ["Agriculture, Forestry, Fishing and Hunting", 5074], ["Other Services (except Public Administration)", 4740], ["Manufacturing", 2002]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy12",
+  "answer": [["usd", 33081], ["inr", 5760], ["eur", 72], ["gbp", 372]],
+  "reading": "Tab NT (the only tab with a sector column): sum of Amount where 'sector (metadata)' = 'Retail Trade' (the same rows have 'industry (metadata)' = 'Retail') (146 subscriptions), kept apart by Currency.",
+  "alternatives": [
+   {"reading": "Same rows, every currency's amounts added into one figure.", "answer": [[39285]]},
+   {"reading": "Leaving out subscriptions that never started (Status = incomplete_expired): per currency, then as one added figure.", "answer": [["usd", 27839], ["inr", 5760], ["eur", 72], ["gbp", 372], ["all currencies added", 34043]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy13",
+  "answer": [["usd", 11197], ["inr", 5760], ["eur", 144]],
+  "reading": "Tab NT (the only tab with a sector column): sum of Amount where 'sector (metadata)' = 'Educational Services' (the same rows have 'industry (metadata)' = 'Educational') (64 subscriptions), kept apart by Currency.",
+  "alternatives": [
+   {"reading": "Same rows, every currency's amounts added into one figure.", "answer": [[17101]]},
+   {"reading": "Leaving out subscriptions that never started (Status = incomplete_expired): per currency, then as one added figure.", "answer": [["usd", 9637], ["inr", 5760], ["eur", 144], ["all currencies added", 15541]]},
+   {"reading": "Only what schools pay now: the same sector with Status = 'active' (per currency, then as one added figure).", "answer": [["usd", 1352], ["all currencies added", 1352]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy14",
+  "answer": [[2021, 880], [2022, 2093], [2023, 1934], [2024, 1531], [2025, 822], [2026, 370]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): count of canceled subscriptions (Status = 'canceled') by the workbook's Year column (the year the subscription was created), the same figures as the 'canceled' column of the NT Report tab.",
+  "alternatives": [
+   {"reading": "By the year the subscription was canceled (year of 'Canceled At (UTC)') instead of the Year column; NT (the synthetic dates run into 2027 and 2028).", "answer": [[2021, 326], [2022, 1244], [2023, 1993], [2024, 1835], [2025, 1257], [2026, 678], [2027, 277], [2028, 20]]},
+   {"reading": "By the Year column, all three subscription tabs together (NT + SI + FF).", "answer": [[2021, 1364], [2022, 3249], [2023, 3344], [2024, 2499], [2025, 1343], [2026, 616]]},
+   {"reading": "By the year of 'Canceled At (UTC)', all three subscription tabs together.", "answer": [[2021, 501], [2022, 1973], [2023, 3181], [2024, 3041], [2025, 2120], [2026, 1126], [2027, 436], [2028, 37]]},
+   {"reading": "By the Year column, SI tab only or FF tab only (equal to their Report tabs).", "answer": [["SI", 2023, 310], ["SI", 2024, 99], ["SI", 2025, 53], ["SI", 2026, 32], ["FF", 2021, 484], ["FF", 2022, 1156], ["FF", 2023, 1100], ["FF", 2024, 869], ["FF", 2025, 468], ["FF", 2026, 214]]},
+   {"reading": "Churn as a rate: percent of the subscriptions created in each Year that are now canceled; NT.", "answer": [[2021, 78.6], [2022, 78.3], [2023, 77.2], [2024, 79.6], [2025, 79.2], [2026, 76.9]]}
+  ],
+  "confidence": "low"},
+ {"id": "messy15",
+  "answer": [[1923]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where Year = 2024 (the year of 'Created (UTC)').",
+  "alternatives": [
+   {"reading": "All three subscription tabs together (NT + SI + FF).", "answer": [[3183]]},
+   {"reading": "SI tab only, or FF tab only.", "answer": [["SI", 121], ["FF", 1139]]},
+   {"reading": "Leaving out sign-ups that never completed (Status = incomplete_expired), which is what the Report tabs' 2024 'Grand Total' counts.", "answer": [["NT", 1729], ["all tabs", 2864], ["SI", 112], ["FF", 1023]]},
+   {"reading": "Distinct customers (Customer ID) who started a subscription in 2024.", "answer": [["NT", 1673], ["all tabs", 2578], ["SI", 121], ["FF", 1063]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy16",
+  "answer": [["usd", 214101], ["inr", 349440], ["eur", 1992], ["gbp", 1080]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where Year = 2025 (subscriptions created in 2025; Amount, the subscription's price, is the only money column) (1,038 subscriptions), kept apart by Currency because the Amount column mixes usd, inr, eur and gbp.",
+  "alternatives": [
+   {"reading": "Same NT rows, but every currency's amounts added into one figure (rupees, euros and pounds added to dollars as if they were equal).", "answer": [[566613]]},
+   {"reading": "All three subscription tabs together (NT + SI + FF): per currency, then as one added figure.", "answer": [["usd", 354314], ["inr", 732480], ["eur", 3389], ["gbp", 2832], ["all currencies added", 1093015]]},
+   {"reading": "SI tab only, or FF tab only (per currency, and as one added figure).", "answer": [["SI", "usd", 17557], ["SI", "inr", 14400], ["SI", "eur", 480], ["SI", "all currencies added", 32437], ["FF", "usd", 122656], ["FF", "inr", 368640], ["FF", "eur", 917], ["FF", "gbp", 1752], ["FF", "all currencies added", 493965]]},
+   {"reading": "Leaving out subscriptions that never started (Status = incomplete_expired), as the workbook's own Report tabs do; NT, then all tabs together.", "answer": [["NT", "usd", 195946], ["NT", "inr", 346560], ["NT", "eur", 1584], ["NT", "gbp", 1080], ["NT", "all currencies added", 545170], ["all tabs", "usd", 319462], ["all tabs", "inr", 589440], ["all tabs", "eur", 2981], ["all tabs", "gbp", 2832], ["all tabs", "all currencies added", 914715]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy17",
+  "answer": [["cus_003391", "user3391@example.com", 3396]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): Amount summed per Customer ID / Customer Email and compared in usd (95% of rows); rupee totals are not comparable to dollars one for one: the customer with the largest plain sum, cus_001092 (1,824 usd + 107,520 inr), comes to roughly 3,100 usd at about 85 rupees to the dollar.",
+  "alternatives": [
+   {"reading": "Amount added per customer with no regard to currency (rupee amounts then outrank everything); NT.", "answer": [["cus_001092", "user1092@example.com", 109344]]},
+   {"reading": "All three subscription tabs together, compared in usd: two customers tie (cus_001119 also has 2,880 inr on top).", "answer": [["cus_001119", "user1119@example.com", 4068], ["cus_005366", "user5366@example.com", 4068]]},
+   {"reading": "All three subscription tabs together, amounts added with no regard to currency.", "answer": [["cus_004974", "user4974@example.com", 110952]]},
+   {"reading": "SI tab only or FF tab only: first in usd, then first with all currencies added.", "answer": [["SI", "usd", "cus_003321", "user3321@example.com", 1488], ["FF", "usd", "cus_005738", "user5738@example.com", 3096], ["SI", "all currencies added", "cus_000772", "user772@example.com", 107520], ["FF", "all currencies added", "cus_004554", "user4554@example.com", 108228]]},
+   {"reading": "Only customers who still have an active subscription (Status = 'active'), compared in usd; NT (two tie).", "answer": [["cus_001841", "user1841@example.com", 1680], ["cus_003716", "user3716@example.com", 1680]]}
+  ],
+  "confidence": "low"},
+ {"id": "messy18",
+  "answer": [[198]],
+  "reading": "Tab NT (the only tab with a country column): count of rows where 'country (metadata)' = 'US'; the column is blank on 9,459 of 9,741 rows.",
+  "alternatives": [
+   {"reading": "Distinct customers (Customer ID) among those rows.", "answer": [[197]]},
+   {"reading": "Also counting rows with no country but a US state in 'state (metadata)' (CA, TX, FL, NY) as from the US.", "answer": [[3984]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy19",
+  "answer": [[506]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where 'Cancel At Period End' = TRUE and Status = 'active'; the flag alone is TRUE on 4,821 NT rows (7,967 over all tabs), but 4,309 of those are already canceled or never started and cannot still drop off, so that count is not offered as a reading.",
+  "alternatives": [
+   {"reading": "All three subscription tabs together (NT + SI + FF).", "answer": [[886]]},
+   {"reading": "SI tab only, or FF tab only.", "answer": [["SI", 37], ["FF", 343]]},
+   {"reading": "Any subscription not yet ended (Status active, past_due or unpaid) with 'Cancel At Period End' = TRUE.", "answer": [["NT", 512], ["all tabs", 902], ["SI", 39], ["FF", 351]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy20",
+  "answer": [[4]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others), one row per subscription: count of rows where 'Cancellation Feedback' = 'too_expensive' (each such row is a different customer).",
+  "alternatives": [
+   {"reading": "All three subscription tabs together (NT + SI + FF).", "answer": [[6]]},
+   {"reading": "SI tab only, or FF tab only.", "answer": [["SI", 1], ["FF", 1]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy21",
+  "answer": [[4307280]],
+  "reading": "Tab NT (the first and largest of three subscription tabs laid out alike; SI and FF are the others): sum of Amount where Currency = 'inr' (271 subscriptions).",
+  "alternatives": [
+   {"reading": "All three subscription tabs together (NT + SI + FF).", "answer": [[7365200]]},
+   {"reading": "SI tab only, or FF tab only.", "answer": [["SI", 186240], ["FF", 2871680]]},
+   {"reading": "Leaving out subscriptions that never started (Status = incomplete_expired).", "answer": [["NT", 4066240], ["all tabs", 6712320], ["SI", 180480], ["FF", 2465600]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy22",
+  "answer": {"row_count": 52, "first": [["pdf annual apartment for buyers", 10000], ["sample home inspection maintenance checklist", 10000], ["sample building form", 10000]]},
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the rows where 'Avg. monthly searches' is at its highest value, 10,000, in sheet order; the top value is shared by many keywords, so there is no single winner (rows are [Keyword, Avg. monthly searches]).",
+  "alternatives": [
+   {"reading": "All four keyword tabs together (sheet order, Checklist first).", "answer": {"row_count": 98, "first": [["pdf annual apartment for buyers", 10000], ["sample home inspection maintenance checklist", 10000], ["sample building form", 10000]]}},
+   {"reading": "One of the other tabs on its own (number of rows).", "answer": [["Forklift", 13], ["Inspection", 16], ["Sheet1", 17]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy23",
+  "answer": [["excel commercial building list", 19.1], ["free condo inspection form", 18.14], ["excel ppe safety inspection form", 18.04], ["printable fire extinguisher maintenance checklist", 17.91], ["excel commercial building audit checklist", 17.9], ["free commercial building for buyers", 17.84], ["printable condo inspection form", 17.62], ["crane for buyers", 17.4], ["pdf 4 point home for buyers", 17.37], ["online condo inspection form", 17.27]],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): keywords ranked by 'Top of page bid (high range)', highest first (top 10 shown; the 110 keywords with no bid are left out).",
+  "alternatives": [
+   {"reading": "All four keyword tabs together, by the high-range bid (top 10).", "answer": [["scissor lift checklist", 19.35], ["excel commercial building list", 19.1], ["pdf telehandler audit checklist", 18.92], ["sample toolbox talk maintenance checklist", 18.26], ["free condo inspection form", 18.14], ["excel ppe safety inspection form", 18.04], ["printable fire extinguisher maintenance checklist", 17.91], ["excel commercial building audit checklist", 17.9], ["free commercial building for buyers", 17.84], ["forklift for buyers", 17.77]]},
+   {"reading": "Ranked by 'Top of page bid (low range)' instead; Checklist (top 10).", "answer": [["sample construction safety template", 4.99], ["construction safety template", 4.97], ["house inspection for buyers", 4.96], ["excel house inspection list", 4.94], ["printable building template", 4.93], ["sample aerial lift inspection form", 4.93], ["sample annual apartment form", 4.93], ["online balcony audit checklist", 4.92], ["printable city rental template", 4.9], ["printable fire extinguisher maintenance checklist", 4.9]]},
+   {"reading": "Ranked by the low-range bid, all four tabs together (top 10; ties in keyword order).", "answer": [["online hvac inspection inspection form", 4.99], ["online scissor lift for buyers", 4.99], ["pdf toolbox talk form", 4.99], ["safety audit template", 4.99], ["sample construction safety template", 4.99], ["free safety audit form", 4.98], ["sample toolbox talk maintenance checklist", 4.98], ["construction safety template", 4.97], ["pdf scissor lift for buyers", 4.97], ["house inspection for buyers", 4.96]]},
+   {"reading": "One of the other tabs on its own: its priciest term by the high-range bid.", "answer": [["Forklift", "scissor lift checklist", 19.35], ["Inspection", "vehicle inspection audit checklist", 17.19], ["Sheet1", "sample toolbox talk maintenance checklist", 18.26]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy24",
+  "answer": [[347]],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): count of keywords where Competition = 'Low' (keywords with no competition rating are not counted).",
+  "alternatives": [
+   {"reading": "All four keyword tabs together.", "answer": [[705]]},
+   {"reading": "One of the other tabs on its own.", "answer": [["Forklift", 134], ["Inspection", 110], ["Sheet1", 114]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy25",
+  "answer": [[347]],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): count of keywords where Competition = 'Low' (keywords with no competition rating are not counted).",
+  "alternatives": [
+   {"reading": "All four keyword tabs together.", "answer": [[705]]},
+   {"reading": "One of the other tabs on its own.", "answer": [["Forklift", 134], ["Inspection", 110], ["Sheet1", 114]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy26",
+  "answer": [["Top of page bid (low range)", 2.4564], ["Top of page bid (high range)", 6.7028]],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the 105 keywords with Competition = 'High'; the sheet has no single CPC column, only a low and a high top-of-page bid, so the average of each is given.",
+  "alternatives": [
+   {"reading": "CPC taken as the high-range bid alone; Checklist.", "answer": [[6.7028]]},
+   {"reading": "CPC taken as the low-range bid alone; Checklist.", "answer": [[2.4564]]},
+   {"reading": "CPC taken as the midpoint of the two bids; Checklist.", "answer": [[4.5796]]},
+   {"reading": "All four keyword tabs together (209 High-competition keywords): low range, high range, midpoint.", "answer": [["Top of page bid (low range)", 2.4479], ["Top of page bid (high range)", 6.7649], ["midpoint", 4.6064]]},
+   {"reading": "One of the other tabs on its own: low range, high range, midpoint.", "answer": [["Forklift", 2.4127, 6.6305, 4.5216], ["Inspection", 2.4858, 7.0726, 4.7792], ["Sheet1", 2.4269, 6.8194, 4.6232]]}
+  ],
+  "confidence": "low"},
+ {"id": "messy27",
+  "answer": [[289]],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): count of keywords where 'YoY change' is above 0%.",
+  "alternatives": [
+   {"reading": "All four keyword tabs together.", "answer": [[598]]},
+   {"reading": "One of the other tabs on its own.", "answer": [["Forklift", 119], ["Inspection", 97], ["Sheet1", 93]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy28",
+  "answer": [[54]],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): count of keywords where 'Avg. monthly searches' = 0.",
+  "alternatives": [
+   {"reading": "All four keyword tabs together.", "answer": [[103]]},
+   {"reading": "One of the other tabs on its own.", "answer": [["Forklift", 17], ["Inspection", 19], ["Sheet1", 13]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy29",
+  "answer": [[64680]],
+  "reading": "Tab Checklist: sum of 'Avg. monthly searches' over the 44 keywords containing 'fire extinguisher'; no other tab has such a keyword, so all tabs together give the same figure.",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy30",
+  "answer": {"row_count": 151, "first": [["free home inspection template", "USD", "50", "-30%", "0%", "", "", "", "", "Yes"], ["excel annual apartment checklist", "USD", "5000", "0%", "-50%", "Low", "72", "3.11", "7.91", "Yes"], ["sample city rental for buyers", "USD", "5000", "50%", "900%", "", "", "", "", "Yes"]]},
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the rows where shortlist = 'Yes', in sheet order.",
+  "alternatives": [
+   {"reading": "All four keyword tabs together (sheet order, Checklist first).", "answer": {"row_count": 302, "first": [["free home inspection template", "USD", "50", "-30%", "0%", "", "", "", "", "Yes"], ["excel annual apartment checklist", "USD", "5000", "0%", "-50%", "Low", "72", "3.11", "7.91", "Yes"], ["sample city rental for buyers", "USD", "5000", "50%", "900%", "", "", "", "", "Yes"]]}},
+   {"reading": "One of the other tabs on its own (number of rows).", "answer": [["Forklift", 53], ["Inspection", 57], ["Sheet1", 41]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy31",
+  "answer": {"row_count": 67, "first": [["excel building checklist", "-90%"], ["pdf balcony inspection form", "-90%"], ["free 4 point home inspection form", "-90%"]]},
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the rows where 'YoY change' is at its lowest value, -90%, in sheet order; the lowest value is shared by many keywords, so there is no single biggest faller (rows are [Keyword, YoY change]).",
+  "alternatives": [
+   {"reading": "All four keyword tabs together (sheet order, Checklist first).", "answer": {"row_count": 132, "first": [["excel building checklist", "-90%"], ["pdf balcony inspection form", "-90%"], ["free 4 point home inspection form", "-90%"]]}},
+   {"reading": "One of the other tabs on its own (number of rows).", "answer": [["Forklift", 25], ["Inspection", 25], ["Sheet1", 15]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy32",
+  "answer": [["online aerial lift checklist", 0.22]],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): among the 151 keywords with shortlist = 'Yes' (123 have bids), the lowest 'Top of page bid (low range)'; the same keyword also has the lowest high-range bid (0.34).",
+  "alternatives": [
+   {"reading": "Same keyword, with the high-range bid as its price; Checklist.", "answer": [["online aerial lift checklist", 0.34]]},
+   {"reading": "All four keyword tabs together, by the low-range bid.", "answer": [["printable elevator inspection checklist", 0.21]]},
+   {"reading": "All four keyword tabs together, by the high-range bid.", "answer": [["online aerial lift checklist", 0.34]]},
+   {"reading": "One of the other tabs on its own, by the low-range bid.", "answer": [["Forklift", "excel warehouse inspection form", 0.3], ["Forklift", "forklift audit checklist", 0.3], ["Inspection", "printable elevator inspection checklist", 0.21], ["Sheet1", "excel toolbox talk form", 0.33]]},
+   {"reading": "One of the other tabs on its own, by the high-range bid.", "answer": [["Forklift", "free forklift inspection form", 0.71], ["Inspection", "printable elevator inspection checklist", 0.38], ["Sheet1", "excel toolbox talk form", 0.66]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy33",
+  "answer": [["Low", 499270], ["Medium", 128720], ["High", 110880]],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): sum of 'Avg. monthly searches' by Competition (Low, Medium, High); the 110 keywords with no competition rating are not listed.",
+  "alternatives": [
+   {"reading": "Same, with the keywords that have no competition rating as a fourth group.", "answer": [["Low", 499270], ["Medium", 128720], ["High", 110880], ["(no rating)", 164820]]},
+   {"reading": "All four keyword tabs together (with the unrated group last).", "answer": [["Low", 964840], ["Medium", 275680], ["High", 258790], ["(no rating)", 320660]]},
+   {"reading": "Average searches per keyword at each level instead of the total; Checklist, then all four tabs.", "answer": [["Checklist", "Low", 1438.8184], ["Checklist", "Medium", 1170.1818], ["Checklist", "High", 1056], ["all tabs", "Low", 1368.5674], ["all tabs", "Medium", 1225.2444], ["all tabs", "High", 1238.2297]]},
+   {"reading": "One of the other tabs on its own (totals for Low, Medium, High).", "answer": [["Forklift", 180940, 31880, 37300], ["Inspection", 129830, 80830, 40890], ["Sheet1", 154800, 34250, 69720]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy34",
+  "answer": {"row_count": 52, "first": [["excel annual apartment checklist", "USD", "5000", "0%", "-50%", "Low", "72", "3.11", "7.91", "Yes"], ["sample home inspection maintenance checklist", "USD", "10000", "0%", "50%", "Low", "66", "4.34", "15.93", ""], ["sample building form", "USD", "10000", "0%", "25%", "Low", "17", "0.81", "2.35", ""]]},
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the rows where 'Avg. monthly searches' is above 1,000 (the sheet's values there are 5,000 and 10,000) and Competition = 'Low', in sheet order.",
+  "alternatives": [
+   {"reading": "All four keyword tabs together (sheet order, Checklist first).", "answer": {"row_count": 104, "first": [["excel annual apartment checklist", "USD", "5000", "0%", "-50%", "Low", "72", "3.11", "7.91", "Yes"], ["sample home inspection maintenance checklist", "USD", "10000", "0%", "50%", "Low", "66", "4.34", "15.93", ""], ["sample building form", "USD", "10000", "0%", "25%", "Low", "17", "0.81", "2.35", ""]]}},
+   {"reading": "One of the other tabs on its own (number of rows).", "answer": [["Forklift", 21], ["Inspection", 13], ["Sheet1", 18]]},
+   {"reading": "Counting 1,000 itself as well (1,000 or more searches) with Competition = 'Low'; Checklist.", "answer": {"row_count": 102, "first": [["excel building checklist", "USD", "1000", "0%", "-90%", "Low", "51", "1.21", "4.01", ""], ["excel annual apartment checklist", "USD", "5000", "0%", "-50%", "Low", "72", "3.11", "7.91", "Yes"], ["printable 4 point home inspection form", "USD", "1000", "25%", "0%", "Low", "62", "1.85", "6.86", ""]]}},
+   {"reading": "1,000 or more searches with Competition = 'Low': all four tabs together, then the other tabs (number of rows).", "answer": [["all tabs", 217], ["Forklift", 42], ["Inspection", 34], ["Sheet1", 39]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy35",
+  "answer": [[46]],
+  "reading": "Tab Checklist: count of keywords containing 'crane'; no other tab has such a keyword, so all tabs together give the same count.",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy36",
+  "answer": [[1344.7768]],
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): mean of 'Avg. monthly searches' over all 672 keywords of the tab, zeros included.",
+  "alternatives": [
+   {"reading": "'Everything' taken as all four keyword tabs together (1,344 keywords).", "answer": [[1354.1443]]},
+   {"reading": "One of the other tabs on its own.", "answer": [["Forklift", 1181.746], ["Inspection", 1367.381], ["Sheet1", 1577.7619]]}
+  ],
+  "confidence": "low"},
+ {"id": "messy37",
+  "answer": {"row_count": 276, "first": [["pdf annual apartment for buyers", "USD", "10000", "25%", "25%", "Medium", "43", "3.29", "5.03", ""], ["printable balcony maintenance checklist", "USD", "50", "100%", "900%", "High", "47", "4.0", "6.79", ""], ["printable 4 point home inspection form", "USD", "1000", "25%", "0%", "Low", "62", "1.85", "6.86", ""]]},
+  "reading": "Tab Checklist (the first and largest of four keyword tabs with the same columns; Forklift, Inspection and Sheet1 are the others): the rows where 'Three month change' is above 0%, in sheet order; 50 of them are at the largest rise, +100%.",
+  "alternatives": [
+   {"reading": "All four keyword tabs together (sheet order, Checklist first).", "answer": {"row_count": 570, "first": [["pdf annual apartment for buyers", "USD", "10000", "25%", "25%", "Medium", "43", "3.29", "5.03", ""], ["printable balcony maintenance checklist", "USD", "50", "100%", "900%", "High", "47", "4.0", "6.79", ""], ["printable 4 point home inspection form", "USD", "1000", "25%", "0%", "Low", "62", "1.85", "6.86", ""]]}},
+   {"reading": "One of the other tabs on its own (number of rows).", "answer": [["Forklift", 102], ["Inspection", 102], ["Sheet1", 90]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy38",
+  "answer": [[11711.1]],
+  "reading": "Tab orders_export_1 (one row per order): sum of Total over the 190 orders with Financial Status = 'refunded'; the sheet has no refund-amount column, so the 69 'partially_refunded' orders (Total 4,396.77) are left out because the part returned is unknown.",
+  "alternatives": [
+   {"reading": "Also adding the full Total of the 'partially_refunded' orders (an upper bound on what went back).", "answer": [[16107.87]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy39",
+  "answer": {"row_count": 493, "first": [["#1002", "buyer1451@example.com", "pending", "", "unfulfilled", "no", "USD", "80", "0", "6.4", "86.4", "", "0", "Free Shipping", "2023-10-13 21:01", "5", "Ceramic Mug", "16", "CM-02", "City0", "CA", "US", "Hearth & Co", "pos"], ["#1006", "buyer60@example.com", "paid", "2024-06-21 13:25", "unfulfilled", "yes", "USD", "22", "18", "1.76", "41.76", "", "0", "Express", "2024-06-21 13:25", "1", "Soy Candle", "22", "SC-05", "City3", "SCT", "GB", "Hearth & Co", "web"], ["#1013", "buyer37@example.com", "paid", "2025-01-19 08:42", "unfulfilled", "yes", "USD", "27", "6.5", "2.16", "35.66", "", "0", "Standard", "2025-01-19 08:42", "3", "Brass Hook", "9", "BH-06", "City28", "VIC", "AU", "Hearth & Co", "web"]]},
+  "reading": "Tab orders_export_1 (one row per order): the rows with Fulfillment Status = 'unfulfilled', in sheet order.",
+  "alternatives": [
+   {"reading": "Also counting 'partial' orders, where part of the order has not gone out.", "answer": {"row_count": 654, "first": [["#1002", "buyer1451@example.com", "pending", "", "unfulfilled", "no", "USD", "80", "0", "6.4", "86.4", "", "0", "Free Shipping", "2023-10-13 21:01", "5", "Ceramic Mug", "16", "CM-02", "City0", "CA", "US", "Hearth & Co", "pos"], ["#1006", "buyer60@example.com", "paid", "2024-06-21 13:25", "unfulfilled", "yes", "USD", "22", "18", "1.76", "41.76", "", "0", "Express", "2024-06-21 13:25", "1", "Soy Candle", "22", "SC-05", "City3", "SCT", "GB", "Hearth & Co", "web"], ["#1008", "buyer728@example.com", "paid", "2024-11-18 13:05", "partial", "no", "USD", "24", "18", "1.92", "43.92", "", "0", "Express", "2024-11-18 13:05", "2", "Wool Socks", "12", "WS-04", "City37", "WA", "US", "Hearth & Co", "web"]]}},
+   {"reading": "Unfulfilled orders that are still due to ship: leaving out those whose payment was voided or refunded.", "answer": {"row_count": 439, "first": [["#1002", "buyer1451@example.com", "pending", "", "unfulfilled", "no", "USD", "80", "0", "6.4", "86.4", "", "0", "Free Shipping", "2023-10-13 21:01", "5", "Ceramic Mug", "16", "CM-02", "City0", "CA", "US", "Hearth & Co", "pos"], ["#1006", "buyer60@example.com", "paid", "2024-06-21 13:25", "unfulfilled", "yes", "USD", "22", "18", "1.76", "41.76", "", "0", "Express", "2024-06-21 13:25", "1", "Soy Candle", "22", "SC-05", "City3", "SCT", "GB", "Hearth & Co", "web"], ["#1013", "buyer37@example.com", "paid", "2025-01-19 08:42", "unfulfilled", "yes", "USD", "27", "6.5", "2.16", "35.66", "", "0", "Standard", "2025-01-19 08:42", "3", "Brass Hook", "9", "BH-06", "City28", "VIC", "AU", "Hearth & Co", "web"]]}}
+  ],
+  "confidence": "high"},
+ {"id": "messy40",
+  "answer": [[815]],
+  "reading": "Tab orders_export_1 (one row per order): count of rows with Accepts Marketing = 'yes' (orders, not people: 1,189 distinct emails placed the 2,400 orders, and the flag differs between orders of the same email).",
+  "alternatives": [
+   {"reading": "Distinct people: emails with at least one order marked Accepts Marketing = 'yes'.", "answer": [[619]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy41",
+  "answer": [[56.41]],
+  "reading": "Tab orders_export_1 (one row per order): mean of Total over all 2,400 orders (order value with shipping, tax and discount, as charged).",
+  "alternatives": [
+   {"reading": "Order value before shipping and tax: mean of Subtotal over all orders.", "answer": [[46.5]]},
+   {"reading": "Subtotal less the discount, before shipping and tax (gross sales minus discounts per order).", "answer": [[45.16]]},
+   {"reading": "Only orders with Financial Status = 'paid': mean of Total.", "answer": [[55.44]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy44",
+  "answer": [[18765.07]],
+  "reading": "Tab orders_export_1 (one row per order): sum of Total over the 328 orders with Shipping Country = 'CA' (provinces ON, BC, QC); 'CA' in Shipping Province is California (329 US orders, Total 17,926.30) and is not Canada, so it is not offered as a reading.",
+  "alternatives": [
+   {"reading": "Sales before shipping and tax: sum of Subtotal for Shipping Country = 'CA'.", "answer": [[15713]]},
+   {"reading": "Only orders with Financial Status = 'paid': sum of Total for Shipping Country = 'CA'.", "answer": [[14305.4]]},
+   {"reading": "Leaving out orders whose payment was voided or refunded: sum of Total for Shipping Country = 'CA'.", "answer": [[16476.31]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy45",
+  "answer": [[489]],
+  "reading": "Tab orders_export_1 (one row per order): count of orders with a Discount Code (WELCOME10 or SPRING20); the same rows have a Discount Amount above 0.",
+  "alternatives": [
+   {"reading": "Distinct customers (Email) who used a code on at least one order.", "answer": [[401]]}
+  ],
+  "confidence": "high"},
+ {"id": "messy46",
+  "answer": [["web", 82953.9], ["instagram", 22281.71], ["pos", 20010.41], ["wholesale", 10140.26]],
+  "reading": "Tab orders_export_1 (one row per order): sum of Total by Source (web, instagram, pos, wholesale), all orders.",
+  "alternatives": [
+   {"reading": "Revenue before shipping and tax: sum of Subtotal by Source.", "answer": [["web", 68100], ["instagram", 18262], ["pos", 16754], ["wholesale", 8473]]},
+   {"reading": "Only orders with Financial Status = 'paid': sum of Total by Source.", "answer": [["web", 63348], ["instagram", 16483.88], ["pos", 15534.67], ["wholesale", 7812.92]]},
+   {"reading": "Leaving out orders whose payment was voided or refunded: sum of Total by Source.", "answer": [["web", 72310.51], ["instagram", 19492.56], ["pos", 18152.18], ["wholesale", 9263.67]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy48",
+  "answer": [["#1040", 277.2], ["#1615", 277.2], ["#2503", 277.2], ["#2921", 277.2], ["#2937", 277.2]],
+  "reading": "Tab orders_export_1 (one row per order): the highest Total, 277.2, which 5 orders share (each is 5 Linen Throw sent Express, Subtotal 240).",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy49",
+  "answer": [[18327]],
+  "reading": "Tab orders_export_1 (one row per order): sum of the Shipping column over all 2,400 orders.",
+  "alternatives": [
+   {"reading": "Only orders with Financial Status = 'paid'.", "answer": [[14176.5]]}
+  ],
+  "confidence": "high"},
+ {"id": "messy52",
+  "answer": [["NY", 363]],
+  "reading": "Tab orders_export_1 (one row per order): number of orders by Shipping Province; NY has the most (TX is next with 344).",
+  "alternatives": [
+   {"reading": "'Orders the most' by money rather than by number of orders: sum of Total by Shipping Province.", "answer": [["WA", 19994.77]]}
+  ],
+  "confidence": "high"},
+ {"id": "messy55",
+  "answer": {"row_count": 984, "first": [["#1001", "buyer792@example.com", "paid", "2024-12-27 11:38", "fulfilled", "no", "USD", "34", "18", "2.72", "54.72", "", "0", "Express", "2024-12-27 11:38", "1", "Oak Tray", "34", "OT-03", "City29", "TX", "US", "Hearth & Co", "pos"], ["#1006", "buyer60@example.com", "paid", "2024-06-21 13:25", "unfulfilled", "yes", "USD", "22", "18", "1.76", "41.76", "", "0", "Express", "2024-06-21 13:25", "1", "Soy Candle", "22", "SC-05", "City3", "SCT", "GB", "Hearth & Co", "web"], ["#1007", "buyer947@example.com", "paid", "2024-04-29 18:23", "fulfilled", "no", "USD", "24", "6.5", "1.54", "27.24", "SPRING20", "4.8", "Standard", "2024-04-29 18:23", "2", "Wool Socks", "12", "WS-04", "City25", "IL", "US", "Hearth & Co", "web"]]},
+  "reading": "Tab orders_export_1 (one row per order): the rows whose 'Created at' date is in 2024, in sheet order (984 orders).",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy58",
+  "answer": [[84]],
+  "reading": "Tab orders_export_1 (one row per order): count of rows with Financial Status = 'voided' (a payment cancelled before it was captured); refunded and pending orders are different states.",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy101",
+  "answer": [[465789.29]],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): sum of Amt (text like '$1,483.64') over the 401 rows with Category = 'Meals' (Sweetgreen 175,363.61, DoorDash 161,542.89, Blue Bottle 128,882.79).",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy105",
+  "answer": [[451]],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): count of rows with 'Receipt?' = FALSE.",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy107",
+  "answer": [[2146908.38]],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): sum of Amt over all 1,800 rows.",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy110",
+  "answer": [[255861.04]],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): sum of Amt over the 218 rows with Category = 'Marketing', which are exactly the vendors Meta Ads and Google Ads (Meta Ads 132,110.89, Google Ads 123,750.15).",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy111",
+  "answer": [[198949.44]],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): sum of Amt over the 167 rows with Category = 'Utilities', whose vendors are PG&E (electricity) and Comcast (internet).",
+  "alternatives": [
+   {"reading": "The same rows split into electricity (PG&E) and internet (Comcast).", "answer": [["PG&E", 105248.64], ["Comcast", 93700.8]]},
+   {"reading": "The bills themselves as a list of rows (Category = 'Utilities', sheet order).", "answer": {"row_count": 167, "first": [["2024-07-13", "PG&E", "Utilities", "$1,672.33", "Uma Jensen", "N", "Borealis", "TRUE", "client visit"], ["2025-04-29", "Comcast", "Utilities", "$1,343.57", "Uma Jensen", "Y", "", "TRUE", "team offsite"], ["2024-05-01", "Comcast", "Utilities", "$802.50", "Quinn Moreau", "N", "Borealis", "TRUE", "team offsite"]]}}
+  ],
+  "confidence": "high"},
+ {"id": "messy115",
+  "answer": [[122]],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): count of rows with Vendor = 'Amazon' (all Office Supplies).",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy116",
+  "answer": [[167320.59]],
+  "reading": "Tab 'Expenses 2024' (every row; its dates run from 2023-06-01 to 2025-04-30): sum of Amt over the 141 rows with Vendor = 'Uber'.",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy184",
+  "answer": {"row_count": 733, "first": [["A70000", "Patient 0798", "Dr. Quill", "Ophthalmology", "25-Sep-2024", "Evening", "N", "60", "Aetna", "TRUE", "No"], ["A70001", "Patient 0475", "Dr. Quill", "Ophthalmology", "22-Mar-2024", "Afternoon", "N", "60", "Humana", "TRUE", "No"], ["A70008", "Patient 0299", "Dr. Osei", "Pediatrics", "08-Oct-2025", "Morning", "N", "60", "Humana", "TRUE", "No"]]},
+  "reading": "Tab Appointments (one row per appointment): the rows with New Patient = TRUE, in sheet order (733 appointments).",
+  "alternatives": [
+   {"reading": "Distinct patients among those rows (some patients are marked new on more than one appointment).", "answer": [[577]]},
+   {"reading": "Only first-time appointments the patient came to (No Show = 'N').", "answer": {"row_count": 648, "first": [["A70000", "Patient 0798", "Dr. Quill", "Ophthalmology", "25-Sep-2024", "Evening", "N", "60", "Aetna", "TRUE", "No"], ["A70001", "Patient 0475", "Dr. Quill", "Ophthalmology", "22-Mar-2024", "Afternoon", "N", "60", "Humana", "TRUE", "No"], ["A70008", "Patient 0299", "Dr. Osei", "Pediatrics", "08-Oct-2025", "Morning", "N", "60", "Humana", "TRUE", "No"]]}}
+  ],
+  "confidence": "medium"},
+ {"id": "messy186",
+  "answer": [["Dr. Bose", 297]],
+  "reading": "Tab Appointments (one row per appointment): number of appointments by Doctor; Dr. Bose has the most, one ahead of Dr. Ford (296), who has more distinct patients (271 to 266).",
+  "alternatives": [
+   {"reading": "Counting only appointments the patient came to (No Show = 'N').", "answer": [["Dr. Bose", 263]]}
+  ],
+  "confidence": "high"},
+ {"id": "messy187",
+  "answer": [[108.46]],
+  "reading": "Tab Appointments (one row per appointment): mean of Fee over all 2,200 appointments.",
+  "alternatives": [
+   {"reading": "Only appointments the patient came to (leaving out the 279 with No Show = 'Y').", "answer": [[108.57]]}
+  ],
+  "confidence": "high"},
+ {"id": "messy191",
+  "answer": [["Aetna", 555]],
+  "reading": "Tab Appointments (one row per appointment): number of appointments by Insurance; Aetna covers the most (Aetna 555, Cigna 480, Humana 371); the largest group, 'None' (794), is patients with no insurer, not a payer, and is not offered as a reading.",
+  "alternatives": [
+   {"reading": "Counting only appointments the patient came to (No Show = 'N').", "answer": [["Aetna", 480]]}
+  ],
+  "confidence": "high"},
+ {"id": "messy194",
+  "answer": [[1467]],
+  "reading": "Tab Appointments (one row per appointment): count of rows with New Patient = FALSE (appointments by returning patients).",
+  "alternatives": [
+   {"reading": "Distinct patients among those rows.", "answer": [[900]]},
+   {"reading": "Patients who appear on more than one appointment in the sheet.", "answer": [[635]]}
+  ],
+  "confidence": "medium"},
+ {"id": "messy195",
+  "answer": [[200]],
+  "reading": "Tab Appointments (one row per appointment): the highest Fee; 376 appointments carry it.",
+  "alternatives": [],
+  "confidence": "high"},
+ {"id": "messy196",
+  "answer": [[60920]],
+  "reading": "Tab Appointments (one row per appointment): sum of Fee over the 555 appointments with Insurance = 'Aetna'.",
+  "alternatives": [
+   {"reading": "Only appointments the patient came to (No Show = 'N').", "answer": [[52770]]}
+  ],
+  "confidence": "high"},
+ {"id": "messy197",
+  "answer": [["General Medicine", 593], ["Pediatrics", 489], ["Orthopedics", 364], ["Cardiology", 282], ["Dermatology", 244], ["Ophthalmology", 228]],
+  "reading": "Tab Appointments (one row per appointment): number of appointments by Specialty.",
+  "alternatives": [
+   {"reading": "Counting only appointments the patient came to (No Show = 'N').", "answer": [["General Medicine", 521], ["Pediatrics", 431], ["Orthopedics", 309], ["Cardiology", 251], ["Ophthalmology", 205], ["Dermatology", 204]]}
+  ],
+  "confidence": "high"},
+ {"id": "messy198",
+  "answer": [[151]],
+  "reading": "Tab Appointments (one row per appointment): count of rows with Doctor = 'Dr. Rao' (15 of them were no-shows, which are still appointments).",
+  "alternatives": [],
+  "confidence": "high"}
+]

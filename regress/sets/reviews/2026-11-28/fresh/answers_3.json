@@ -1,0 +1,181 @@
+[
+ {
+  "id": "fd/FD-0073",
+  "answer": "Behavioral Health Care",
+  "confidence": "high",
+  "how": "CSV: counted the 5,662 data rows by the Domain column; Behavioral Health Care has 1681 rows, next is Primary Care Access and Preventive Care with 1257.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0074",
+  "answer": [
+   "Alabama",
+   "Texas",
+   "Nevada"
+  ],
+  "confidence": "high",
+  "how": "CSV: counted data rows by the State column; Alabama 169, Texas 168, Nevada 167; fourth is West Virginia with 157 (no tie).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0075",
+  "answer": 5037,
+  "confidence": "high",
+  "how": "CSV: rows whose 'Rate Used in Calculating State Mean and Median' column is Yes (5037 Yes, 625 No of 5,662).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0076",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "CSV: rows by the Reporting Program column: Child Core Set 3105 against Adult Core Set 2557; counting only rows with a numeric State Rate it is 2931 against 2493, the same answer.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0193",
+  "answer": 1030008,
+  "confidence": "high",
+  "how": "CSV: the 'Freight Rail Carloads' column on the line dated 03/01/2019.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0194",
+  "answer": "2018-08",
+  "confidence": "high",
+  "how": "CSV: the largest value of the 'Transit Ridership - Other Transit Modes - Adjusted' column (296 months, 2002-01 to 2026-08) is 20691435 on the line dated 08/01/2018; next is 20593034 in 2019-08.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0195",
+  "answer": 30,
+  "confidence": "high",
+  "how": "CSV: months whose 'Air Safety - Air Carrier Fatalities' value is 1 or more (30 of the 323 months that carry a value; the month printed twice, 04/2023, is 0).",
+  "ambiguity": "'Commercial air carriers' read as the Air Carrier column gives 30; if commuter and air-taxi operations are also counted as commercial (a fatality in either 'Air Safety - Air Carrier Fatalities' or 'Air Safety - Air Taxi and Commuter Fatalities'), 170 months."
+ },
+ {
+  "id": "fd/FD-0196",
+  "answer": 381,
+  "confidence": "high",
+  "how": "CSV: sum of 'Air Safety - Air Carrier Fatalities' over the months where it exceeds 10: 1992-03 27, 1995-12 160, 2001-09 65, 2004-10 13, 2009-02 49, 2025-01 67.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0045",
+  "answer": 1.540923561959653,
+  "confidence": "high",
+  "how": "Sheet 'Case Mix Index': the FY2025 column on the only line whose Hospital is HIGHLAND HOSPITAL (County ALAMEDA, oshpd_id 010846); the cell shows as 1.54.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0046",
+  "answer": "WOODLAND MEMORIAL HOSPITAL",
+  "confidence": "high",
+  "how": "Sheet 'Case Mix Index': the FY2025 column of the two YOLO lines: WOODLAND MEMORIAL HOSPITAL 1.487459; SUTTER DAVIS HOSPITAL 1.204724.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0047",
+  "answer": 28,
+  "confidence": "high",
+  "how": "Sheet 'Case Mix Index': lines whose County column is ALAMEDA (28 lines, each with its own oshpd_id; EDEN MEDICAL CENTER is listed under two ids, so 27 distinct names; 18 of the lines carry a FY2025 value).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0048",
+  "answer": "LOS ANGELES",
+  "confidence": "high",
+  "how": "Sheet 'Case Mix Index': counted the 648 hospital lines by the County column; LOS ANGELES has 153, next is ORANGE with 51.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0181",
+  "answer": 916528,
+  "confidence": "high",
+  "how": "Sheet 'AQ Stats by City 2025': the 'Population (2020 Census)' column on the Albuquerque, NM line.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0182",
+  "answer": "Dallas-Fort Worth-Arlington, TX",
+  "confidence": "high",
+  "how": "Sheet 'AQ Stats by City 2025': the 'Ozone 8-hour (ppb)' column: Austin-Round Rock-Georgetown, TX 71; Dallas-Fort Worth-Arlington, TX 85.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0183",
+  "answer": [
+   "El Paso, TX",
+   "Las Cruces, NM",
+   "Phoenix-Mesa-Chandler, AZ"
+  ],
+  "confidence": "high",
+  "how": "Sheet 'AQ Stats by City 2025': the 'PM10 24-hour (µg/m3)' column over the 205 areas with a number (ND left out), largest first: El Paso, TX 1361, Las Cruces, NM 601, Phoenix-Mesa-Chandler, AZ 514; fourth is St. Louis, MO-IL 463.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0184",
+  "answer": "no",
+  "confidence": "high",
+  "how": "Sheet 'AQ Stats by City 2025': the 'SO2 Wtd AM (ppb)' column over the 166 areas with a number (ND and IN left out); the largest is 8.7 at Big Spring, TX.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0153",
+  "answer": 190731,
+  "confidence": "high",
+  "how": "Sheet 'table1' (thousand short tons): the 2024 Production column on the Wyoming line (all of it surface mining).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0154",
+  "answer": "Underground",
+  "confidence": "high",
+  "how": "Sheet 'table1': the 2024 Production column of the Underground and Surface lines under 'Pennsylvania Total': 36119 against 4478 of 40597.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0155",
+  "answer": [
+   "Appalachia Northern",
+   "Appalachia Central"
+  ],
+  "confidence": "high",
+  "how": "Sheet 'table1': the 2024 Production column of the three lines under 'Appalachia Total': Appalachia Northern 83951, Appalachia Central 59377, Appalachia Southern 14382.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0156",
+  "answer": "2023",
+  "confidence": "high",
+  "how": "Sheet 'table1': the 'U.S. Total' line's Production columns: 2023 577954 against 2024 512540 thousand short tons (the 'U.S. Subtotal' line agrees).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0065",
+  "answer": "2007",
+  "confidence": "high",
+  "how": "CSV: the largest 'Birth Number' over 1909-2018 is 4316233 in 2007; next is 4300000 in 1957.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0066",
+  "answer": 11.6,
+  "confidence": "high",
+  "how": "CSV: the 'Crude Birth Rate' column on the 2018 line.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0067",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "CSV: the 'General Fertility Rate' column over 1909-2018; below 60 only in 2018 (59.1); 2017 is 60.3.",
+  "ambiguity": "The only year below 60 is 2018, the last year of the range: if 'between 1909 and 2018' is read as leaving out the end years, the answer is no."
+ },
+ {
+  "id": "fd/FD-0068",
+  "answer": 460733,
+  "confidence": "high",
+  "how": "CSV: 'Birth Number' of 2007 (4316233) minus that of 2017 (3855500).",
+  "ambiguity": null
+ }
+]

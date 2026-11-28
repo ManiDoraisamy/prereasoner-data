@@ -1,0 +1,150 @@
+[
+ {
+  "id": "fd/FD-0085",
+  "answer": 296307,
+  "confidence": "high",
+  "how": "CSV: the single row with County Name 'Allegheny', Calendar Year 2022, Calendar Month 10 (Date 10/2022), column 'MA Individuals'.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0086",
+  "answer": "Bucks",
+  "confidence": "high",
+  "how": "CSV: rows with Date 03/2025 for County Name 'Bucks' and 'Carbon', column 'MA Children' (Bucks 39960, Carbon 6558).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0087",
+  "answer": "2003",
+  "confidence": "high",
+  "how": "CSV: minimum of column 'Calendar Year' over all 18,972 rows (earliest month is 07/2003; the 'Date' column and the 'State Fiscal Year' column, 2003-2004, start in the same year).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0088",
+  "answer": 279,
+  "confidence": "high",
+  "how": "CSV: count of rows with County Name 'Adams' (one row per month from 07/2003 to 09/2026, no duplicate months, no blank values).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0057",
+  "answer": 27.9,
+  "confidence": "high",
+  "how": "CSV: row with Year and Quarter '2023 Q1', Time Period '12 months ending with quarter', Cause of Death 'Alzheimer disease', Rate Type 'Age-adjusted', column 'Overall Rate' (deaths per 100,000).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0058",
+  "answer": 21,
+  "confidence": "medium",
+  "how": "CSV: number of distinct values in column 'Cause of Death' over all 924 rows (each value has 44 rows).",
+  "ambiguity": "One of the 21 distinct values is the aggregate 'All causes'; if that line is not counted as a cause of death, the answer is 20 specific causes."
+ },
+ {
+  "id": "fd/FD-0059",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "CSV: row with Year and Quarter '2023 Q1', Time Period '12 months ending with quarter', Cause of Death 'All causes', Rate Type 'Age-adjusted', column 'Rate West Virginia' = 1059.4, above 1,000.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0060",
+  "answer": 7.6,
+  "confidence": "high",
+  "how": "CSV: row with Year and Quarter '2023 Q1', Time Period '3-month period', Cause of Death 'Firearm-related injury', Rate Type 'Crude'; mean of columns 'Rate Age 1-4' (0.6), 'Rate Age 5-14' (1.8) and 'Rate Age 15-24' (20.4) = 22.8 / 3.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0089",
+  "answer": 81,
+  "confidence": "high",
+  "how": "CSV: row with Company Name 'Delta Dental of Washington' and Year 2024, column 'Dental Loss Ratio'.",
+  "ambiguity": "Units: the column prints the ratio as a whole-number percent (81); as a fraction it is 0.81, and payments / premiums of the same row (396,986,238 / 492,612,307) is 0.8059, i.e. 80.59%."
+ },
+ {
+  "id": "fd/FD-0090",
+  "answer": 92,
+  "confidence": "high",
+  "how": "CSV: count of rows with column 'Domicile State' equal to 'WA' (11 companies, none of which changes domicile between years).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0091",
+  "answer": "TX",
+  "confidence": "high",
+  "how": "CSV: rows counted per value of column 'Domicile State' over all 958 rows; 'TX' (Texas) has the most, 126, ahead of WA 92 and NE 80, and also has the most distinct companies (19 names, 16 NAIC codes).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0092",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "CSV: row with Company Name 'UnitedHealthcare Insurance Company' and Year 2024, column 'Dental Payments' = 1196359105.00 dollars, above 1,000,000,000.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0033",
+  "answer": 157098.11517210002,
+  "confidence": "high",
+  "how": "Exhibit 16: row 'California' (row 9), column H = 'Total Medicaid' / 'Total' (title says millions; the cell displays as 157,098 and equals Benefits total 148,772.636 plus State program administration total 8,325.479).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0034",
+  "answer": [
+   "California",
+   "New York",
+   "Texas"
+  ],
+  "confidence": "high",
+  "how": "Exhibit 16: the 51 state lines (rows 5-55, subtotal, territory and total lines left out) sorted by column H = 'Total Medicaid' / 'Total': California 157,098, New York 98,178, Texas 49,398 (next is Pennsylvania 44,432).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0035",
+  "answer": "Ohio",
+  "confidence": "high",
+  "how": "Exhibit 16: rows 'Florida' and 'Ohio', column C = 'Benefits' / 'Federal' (Ohio 23,873.5 against Florida 20,333.7; 'Total Medicaid' / 'Federal' in column J gives the same order, 24,572.9 against 20,902.1).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0036",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "Exhibit 16: row 'Wyoming' (row 55), 'Total Medicaid' / 'Federal' (column J, 470.773) divided by 'Total Medicaid' / 'Total' (column H, 830.737) = 56.7%, above half.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0121",
+  "answer": 62.1,
+  "confidence": "high",
+  "how": "Table 4a: row 'FLORIDA' (row 17), column L = 'Voted' / 'Percent voted (Citizen)'.",
+  "ambiguity": "Weaker reading: column J 'Percent voted (Total)', the share of the whole population rather than of citizens, is 56.4."
+ },
+ {
+  "id": "fd/FD-0122",
+  "answer": [
+   "DISTRICT OF COLUMBIA",
+   "NEW JERSEY",
+   "MINNESOTA"
+  ],
+  "confidence": "high",
+  "how": "Table 4a: the 51 state lines (rows 8-58, the UNITED STATES line left out) sorted by column G = 'Registered' / 'Percent registered (Citizen)': 86.9, 84.6, 82.9 (next is MISSISSIPPI 80.4).",
+  "ambiguity": "Weaker reading: by column E 'Percent registered (Total)' the top three are DISTRICT OF COLUMBIA (80.5), MINNESOTA (79.2), MISSISSIPPI (79.1)."
+ },
+ {
+  "id": "fd/FD-0123",
+  "answer": "CALIFORNIA",
+  "confidence": "high",
+  "how": "Table 4a: rows 'CALIFORNIA' and 'TEXAS', column J = 'Voted' / 'Percent voted (Total)' (55.7 against 55.3; the citizen-based column L gives the same order, 65.1 against 63.9).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0124",
+  "answer": 16,
+  "confidence": "high",
+  "how": "Table 4a: count of the 51 state lines (rows 8-58, District of Columbia included, UNITED STATES left out) with column L = 'Voted' / 'Percent voted (Citizen)' at or above 70 (lowest counted is OHIO 70.1; none sits on 70.0).",
+  "ambiguity": "Weaker reading: by column J 'Percent voted (Total)' only 7 lines reach 70."
+ }
+]

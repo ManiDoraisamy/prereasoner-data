@@ -1,0 +1,2963 @@
+[
+ {
+  "id": "messy0",
+  "question": "how much sales for long term customers (above 6 months)",
+  "kind": "answered",
+  "confidence": 0.6616002567942075,
+  "shown": 20,
+  "rows": [
+   [
+    "usd",
+    434467.0
+   ],
+   [
+    "inr",
+    997280.0
+   ],
+   [
+    "eur",
+    10121.0
+   ],
+   [
+    "gbp",
+    1596.0
+   ]
+  ],
+  "row_count": 4,
+  "right": true,
+  "read_as": "the total of Amount for each Currency on \"NT\" where duration (metadata) is \"Greater than 6 months\"",
+  "listed_right": [
+   {
+    "at": 20,
+    "right": true,
+    "read_as": "the total of Amount for each Currency on \"NT\" where duration (metadata) is \"Greater than 6 months\"",
+    "rows": [
+     [
+      "usd",
+      434467.0
+     ],
+     [
+      "inr",
+      997280.0
+     ],
+     [
+      "eur",
+      10121.0
+     ],
+     [
+      "gbp",
+      1596.0
+     ]
+    ],
+    "p": 0.5273742417952624
+   },
+   {
+    "at": 33,
+    "right": true,
+    "read_as": "the total of the size of Amount for each Currency on \"NT\" where duration (metadata) is \"Greater than 6 months\"",
+    "rows": [
+     [
+      "usd",
+      434467.0
+     ],
+     [
+      "inr",
+      997280.0
+     ],
+     [
+      "eur",
+      10121.0
+     ],
+     [
+      "gbp",
+      1596.0
+     ]
+    ],
+    "p": 0.13422601499894518
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 20,
+    "right": true,
+    "read_as": "the total of Amount for each Currency on \"NT\" where duration (metadata) is \"Greater than 6 months\"",
+    "rows": [
+     [
+      "usd",
+      434467.0
+     ],
+     [
+      "inr",
+      997280.0
+     ],
+     [
+      "eur",
+      10121.0
+     ],
+     [
+      "gbp",
+      1596.0
+     ]
+    ],
+    "p": 0.5273742417952624
+   },
+   {
+    "at": 33,
+    "right": true,
+    "read_as": "the total of the size of Amount for each Currency on \"NT\" where duration (metadata) is \"Greater than 6 months\"",
+    "rows": [
+     [
+      "usd",
+      434467.0
+     ],
+     [
+      "inr",
+      997280.0
+     ],
+     [
+      "eur",
+      10121.0
+     ],
+     [
+      "gbp",
+      1596.0
+     ]
+    ],
+    "p": 0.13422601499894518
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the total of Amount for each Currency on \"NT\" where duration (metadata) holds \"6 months\"",
+    "rows": [
+     [
+      "usd",
+      607363.0
+     ],
+     [
+      "inr",
+      1480160.0
+     ],
+     [
+      "eur",
+      13457.0
+     ],
+     [
+      "gbp",
+      1678.0
+     ]
+    ],
+    "p": 0.12092588402409261
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the total of Amount for each Currency on \"NT\" where duration (metadata) is \"Long-term\"",
+    "rows": [
+     [
+      "usd",
+      7044.0
+     ],
+     [
+      "inr",
+      5760.0
+     ],
+     [
+      "eur",
+      36.0
+     ]
+    ],
+    "p": 0.03657439618144025
+   }
+  ]
+ },
+ {
+  "id": "messy7",
+  "question": "how many subs are overdue on payment",
+  "kind": "erred",
+  "confidence": 0.3191600126229165,
+  "shown": 0,
+  "rows": [
+   [
+    9
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the number of lines on \"NT\" where Status is \"past_due\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the number of lines on \"NT\" where Status is \"past_due\"",
+    "rows": [
+     [
+      9
+     ]
+    ],
+    "p": 0.3191600126229165
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "the total of past_due on \"NT Report summaries\" where on the line \"grand total\"",
+    "rows": [
+     [
+      9.0
+     ]
+    ],
+    "p": 0.228140800634036
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "the total of past_due on \"NT Report summaries\"",
+    "rows": [
+     [
+      9.0
+     ]
+    ],
+    "p": 0.04210813881575542
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the number of lines on \"NT\" where Status is \"past_due\"",
+    "rows": [
+     [
+      9
+     ]
+    ],
+    "p": 0.3191600126229165
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "the total of past_due on \"NT Report summaries\" where on the line \"grand total\"",
+    "rows": [
+     [
+      9.0
+     ]
+    ],
+    "p": 0.228140800634036
+   },
+   {
+    "at": 20,
+    "right": false,
+    "read_as": "the total of past_due plus unpaid on \"NT Report\"",
+    "rows": [
+     [
+      12.0
+     ]
+    ],
+    "p": 0.11073827398707589
+   },
+   {
+    "at": 8,
+    "right": false,
+    "read_as": "the total of past_due plus unpaid on \"NT Report summaries\" where on the line \"grand total\"",
+    "rows": [
+     [
+      12.0
+     ]
+    ],
+    "p": 0.07988008199201319
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry f6fe1854000f272ee76c07616c0c19bc76d140df5e134699c5cdb0f2be1560f9)"
+  }
+ },
+ {
+  "id": "messy14",
+  "question": "churn by year",
+  "kind": "warned",
+  "confidence": 0.45267429289726435,
+  "shown": 4,
+  "rows": [
+   [
+    "2021",
+    880.0
+   ],
+   [
+    "2022",
+    2093.0
+   ],
+   [
+    "2023",
+    1934.0
+   ],
+   [
+    "2024",
+    1531.0
+   ],
+   [
+    "2025",
+    822.0
+   ],
+   [
+    "2026",
+    370.0
+   ]
+  ],
+  "row_count": 6,
+  "right": false,
+  "read_as": "the total of canceled for each Year on \"NT Report\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the number of lines for each Year on \"NT\" where Status is \"canceled\"",
+    "rows": [
+     [
+      "2024",
+      1531
+     ],
+     [
+      "2021",
+      880
+     ],
+     [
+      "2023",
+      1934
+     ],
+     [
+      "2025",
+      822
+     ],
+     [
+      "2022",
+      2093
+     ],
+     [
+      "2026",
+      370
+     ]
+    ],
+    "p": 0.4278137802109017
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the total of canceled for each Year on \"NT Report\"",
+    "rows": [
+     [
+      "2021",
+      880.0
+     ],
+     [
+      "2022",
+      2093.0
+     ],
+     [
+      "2023",
+      1934.0
+     ],
+     [
+      "2024",
+      1531.0
+     ],
+     [
+      "2025",
+      822.0
+     ],
+     [
+      "2026",
+      370.0
+     ]
+    ],
+    "p": 0.4211546329576322
+   },
+   {
+    "at": 19,
+    "right": false,
+    "read_as": "the total of canceled for each Year on the 5 tabs \"NT Report\" to \"FF Report\" together",
+    "rows": [
+     [
+      "2021",
+      1364.0
+     ],
+     [
+      "2022",
+      3249.0
+     ],
+     [
+      "2023",
+      3344.0
+     ],
+     [
+      "2024",
+      2499.0
+     ],
+     [
+      "2025",
+      1343.0
+     ],
+     [
+      "2026",
+      616.0
+     ]
+    ],
+    "p": 0.0402587953110377
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the number of lines for each Year on \"NT\"",
+    "rows": [
+     [
+      "2022",
+      2674
+     ],
+     [
+      "2024",
+      1923
+     ],
+     [
+      "2021",
+      1120
+     ],
+     [
+      "2023",
+      2505
+     ],
+     [
+      "2025",
+      1038
+     ],
+     [
+      "2026",
+      481
+     ]
+    ],
+    "p": 0.017549932441743667
+   }
+  ]
+ },
+ {
+  "id": "messy17",
+  "question": "who is our biggest customer by spend",
+  "kind": "answered",
+  "confidence": 0.6591905290444463,
+  "shown": 0,
+  "rows": [
+   [
+    "user1092@example.com",
+    109344.0
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the Customer Email with the highest total of Amount on \"NT\"",
+  "listed_right": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the Customer ID with the highest total of Amount on \"NT\"",
+    "rows": [
+     [
+      "cus_001092",
+      109344.0
+     ]
+    ],
+    "p": 0.20056660032770632
+   },
+   {
+    "at": 4,
+    "right": true,
+    "read_as": "the Customer ID with the highest total of the size of Amount on \"NT\"",
+    "rows": [
+     [
+      "cus_001092",
+      109344.0
+     ]
+    ],
+    "p": 0.022265991257759406
+   },
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "the Customer ID with the highest total of Amount by size on \"NT\"",
+    "rows": [
+     [
+      "cus_001092",
+      109344.0
+     ]
+    ],
+    "p": 0.029411914420952815
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the Customer Email with the highest total of Amount on \"NT\"",
+    "rows": [
+     [
+      "user1092@example.com",
+      109344.0
+     ]
+    ],
+    "p": 0.5293506800845885
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the Customer ID with the highest total of Amount on \"NT\"",
+    "rows": [
+     [
+      "cus_001092",
+      109344.0
+     ]
+    ],
+    "p": 0.20056660032770632
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the Customer Email with the highest total of the size of Amount on \"NT\"",
+    "rows": [
+     [
+      "user1092@example.com",
+      109344.0
+     ]
+    ],
+    "p": 0.08664566746132546
+   },
+   {
+    "at": 6,
+    "right": false,
+    "read_as": "the userId (metadata) [AL] with the highest total of Amount on \"NT\"",
+    "rows": [
+     [
+      "u1092",
+      109344.0
+     ]
+    ],
+    "p": 0.05092130365718321
+   }
+  ]
+ },
+ {
+  "id": "messy24",
+  "question": "how many easy to rank for keywords do we have",
+  "kind": "warned",
+  "confidence": 0.49225224333374634,
+  "shown": 11,
+  "rows": [
+   [
+    347
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the number of lines on \"Checklist\" where Competition is \"Low\"",
+  "listed_right": [
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "the number of lines on \"Checklist\" where Competition is \"Low\" and Competition (indexed value) is filled",
+    "rows": [
+     [
+      347
+     ]
+    ],
+    "p": 0.12915672957973787
+   },
+   {
+    "at": 11,
+    "right": true,
+    "read_as": "the number of lines on \"Checklist\" where Competition is \"Low\"",
+    "rows": [
+     [
+      347
+     ]
+    ],
+    "p": 0.35044947715740404
+   },
+   {
+    "at": 36,
+    "right": true,
+    "read_as": "the number of lines on \"Checklist\" where Competition is \"Low\" and Top of page bid (low range) is filled",
+    "rows": [
+     [
+      347
+     ]
+    ],
+    "p": 0.0008546994014670533
+   }
+  ],
+  "listed": 49,
+  "top": [
+   {
+    "at": 11,
+    "right": true,
+    "read_as": "the number of lines on \"Checklist\" where Competition is \"Low\"",
+    "rows": [
+     [
+      347
+     ]
+    ],
+    "p": 0.35044947715740404
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the number of lines on \"Checklist\" where shortlist is filled and Competition is \"Low\"",
+    "rows": [
+     [
+      80
+     ]
+    ],
+    "p": 0.24295214012601354
+   },
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "the number of lines on \"Checklist\" where Competition is \"Low\" and Competition (indexed value) is filled",
+    "rows": [
+     [
+      347
+     ]
+    ],
+    "p": 0.12915672957973787
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the number of lines on \"Checklist\" where shortlist is filled",
+    "rows": [
+     [
+      151
+     ]
+    ],
+    "p": 0.036877689543802786
+   }
+  ]
+ },
+ {
+  "id": "messy26",
+  "question": "average cpc for high competition terms",
+  "kind": "erred",
+  "confidence": 0.414008955130029,
+  "shown": 6,
+  "rows": [
+   [
+    6.702761904761904
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the average of Top of page bid (high range) on \"Checklist\" where Competition is \"High\"",
+  "listed_right": [
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "the average of Top of page bid (high range) on \"Checklist\" where Competition is \"High\"",
+    "rows": [
+     [
+      6.702761904761904
+     ]
+    ],
+    "p": 0.39142585861660495
+   },
+   {
+    "at": 15,
+    "right": true,
+    "read_as": "the average of the size of Top of page bid (high range) on \"Checklist\" where Competition is \"High\"",
+    "rows": [
+     [
+      6.702761904761904
+     ]
+    ],
+    "p": 0.022583096513424068
+   }
+  ],
+  "listed": 41,
+  "top": [
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "the average of Top of page bid (high range) on \"Checklist\" where Competition is \"High\"",
+    "rows": [
+     [
+      6.702761904761904
+     ]
+    ],
+    "p": 0.39142585861660495
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the average of Top of page bid (high range) minus Top of page bid (low range) on \"Checklist\" where Competition is \"High\"",
+    "rows": [
+     [
+      4.246380952380952
+     ]
+    ],
+    "p": 0.32047395815825713
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the average of Top of page bid (low range) plus Top of page bid (high range) on \"Checklist\" where Competition is \"High\"",
+    "rows": [
+     [
+      9.159142857142857
+     ]
+    ],
+    "p": 0.10562749054532992
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the average of Top of page bid (high range) minus Top of page bid (low range) on \"Checklist\"",
+    "rows": [
+     [
+      4.264661921708185
+     ]
+    ],
+    "p": 0.03349759131268755
+   }
+  ],
+  "retry": {
+   "outcome": "unanswerable",
+   "sql": "",
+   "reason": "The spreadsheet does not include a CPC (cost per click) column, only low and high ranges for top of page bids.",
+   "error": null,
+   "rows": []
+  }
+ },
+ {
+  "id": "messy27",
+  "question": "how many terms are growing year over year",
+  "kind": "erred",
+  "confidence": 0.09840576008602116,
+  "shown": 48,
+  "rows": [
+   [
+    "-0.9",
+    67
+   ],
+   [
+    "0",
+    135
+   ],
+   [
+    "0.25",
+    66
+   ],
+   [
+    "9",
+    63
+   ],
+   [
+    "-0.5",
+    70
+   ],
+   [
+    "0.5",
+    48
+   ],
+   [
+    "-0.1",
+    47
+   ],
+   [
+    "1",
+    57
+   ],
+   [
+    "-0.3",
+    64
+   ],
+   [
+    "0.1",
+    55
+   ]
+  ],
+  "row_count": 10,
+  "right": false,
+  "read_as": "the number of lines for each YoY change on \"Checklist\" where YoY change is a number",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 48,
+    "right": false,
+    "read_as": "the number of lines for each YoY change on \"Checklist\" where YoY change is a number",
+    "rows": [
+     [
+      "-0.9",
+      67
+     ],
+     [
+      "0",
+      135
+     ],
+     [
+      "0.25",
+      66
+     ],
+     [
+      "9",
+      63
+     ],
+     [
+      "-0.5",
+      70
+     ],
+     [
+      "0.5",
+      48
+     ]
+    ],
+    "p": 0.09155580410943452
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the number of lines on the 4 tabs \"Checklist\" to \"Sheet1\" together where YoY change is a number",
+    "rows": [
+     [
+      1344
+     ]
+    ],
+    "p": 0.04741778230093944
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the number of lines on \"Checklist\" where YoY change is a number",
+    "rows": [
+     [
+      672
+     ]
+    ],
+    "p": 0.04665272984859291
+   },
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the number of lines on the 4 tabs \"Checklist\" to \"Sheet1\" together where YoY change is \"0.25\"",
+    "rows": [
+     [
+      124
+     ]
+    ],
+    "p": 0.046324828404198874
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT COUNT(*) AS \"Growing terms\" FROM \"Checklist\" WHERE \"YoY change\" > 0",
+   "reason": "Counts the number of keywords in the Checklist tab with a positive year-over-year change.",
+   "error": null,
+   "rows": [
+    [
+     289
+    ]
+   ]
+  }
+ },
+ {
+  "id": "messy33",
+  "question": "search volume by how competitive it is",
+  "kind": "answered",
+  "confidence": 0.66319977521937,
+  "shown": 5,
+  "rows": [
+   [
+    "Low",
+    499270.0
+   ],
+   [
+    "Medium",
+    128720.0
+   ],
+   [
+    "High",
+    110880.0
+   ]
+  ],
+  "row_count": 3,
+  "right": true,
+  "read_as": "the total of Avg. monthly searches for each Competition on \"Checklist\"",
+  "listed_right": [
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "the total of Avg. monthly searches for each Competition on \"Checklist\"",
+    "rows": [
+     [
+      "Low",
+      499270.0
+     ],
+     [
+      "Medium",
+      128720.0
+     ],
+     [
+      "High",
+      110880.0
+     ]
+    ],
+    "p": 0.6614411012280298
+   },
+   {
+    "at": 11,
+    "right": true,
+    "read_as": "the total of the size of Avg. monthly searches for each Competition on \"Checklist\"",
+    "rows": [
+     [
+      "Low",
+      499270.0
+     ],
+     [
+      "Medium",
+      128720.0
+     ],
+     [
+      "High",
+      110880.0
+     ]
+    ],
+    "p": 0.0017586739913401845
+   }
+  ],
+  "listed": 25,
+  "top": [
+   {
+    "at": 5,
+    "right": true,
+    "read_as": "the total of Avg. monthly searches for each Competition on \"Checklist\"",
+    "rows": [
+     [
+      "Low",
+      499270.0
+     ],
+     [
+      "Medium",
+      128720.0
+     ],
+     [
+      "High",
+      110880.0
+     ]
+    ],
+    "p": 0.6614411012280298
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the average of Avg. monthly searches for each Competition on \"Checklist\"",
+    "rows": [
+     [
+      "Low",
+      1438.8184438040346
+     ],
+     [
+      "Medium",
+      1170.1818181818182
+     ],
+     [
+      "High",
+      1056.0
+     ]
+    ],
+    "p": 0.17284433121551393
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the average of Avg. monthly searches for each Competition (indexed value) on \"Checklist\"",
+    "rows": [
+     [
+      "51",
+      2765.0
+     ],
+     [
+      "43",
+      2465.0
+     ],
+     [
+      "47",
+      1594.2857142857142
+     ],
+     [
+      "28",
+      2286.6666666666665
+     ],
+     [
+      "72",
+      1028.3333333333333
+     ],
+     [
+      "34",
+      144.0
+     ]
+    ],
+    "p": 0.03634836128220998
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the average of Competition (indexed value) for each Competition on \"Checklist\"",
+    "rows": [
+     [
+      "Low",
+      51.636887608069166
+     ],
+     [
+      "Medium",
+      44.53636363636364
+     ],
+     [
+      "High",
+      47.114285714285714
+     ]
+    ],
+    "p": 0.027112254513825262
+   }
+  ]
+ },
+ {
+  "id": "messy34",
+  "question": "keywords with over 1000 searches a month and not much competition",
+  "kind": "warned",
+  "confidence": 0.46224466850415674,
+  "shown": 0,
+  "rows": [
+   [
+    "excel building checklist"
+   ],
+   [
+    "excel annual apartment checklist"
+   ],
+   [
+    "printable 4 point home inspection form"
+   ],
+   [
+    "online condo maintenance checklist"
+   ],
+   [
+    "pdf fire extinguisher for buyers"
+   ],
+   [
+    "pdf construction safety audit checklist"
+   ],
+   [
+    "sample home inspection maintenance checklist"
+   ],
+   [
+    "sample building form"
+   ],
+   [
+    "dental osha for buyers"
+   ],
+   [
+    "excel balcony checklist"
+   ],
+   [
+    "sample crane inspection form"
+   ],
+   [
+    "online fire extinguisher inspection form"
+   ],
+   [
+    "sample crane for buyers"
+   ],
+   [
+    "printable construction safety list"
+   ],
+   [
+    "sample ppe safety inspection form"
+   ],
+   [
+    "home inspection inspection form"
+   ],
+   [
+    "house inspection list"
+   ],
+   [
+    "sample construction safety audit checklist"
+   ],
+   [
+    "printable annual apartment list"
+   ],
+   [
+    "crane maintenance checklist"
+   ],
+   [
+    "free townhouse inspection inspection form"
+   ],
+   [
+    "excel 4 point home form"
+   ],
+   [
+    "online home inspection inspection form"
+   ],
+   [
+    "excel condo audit checklist"
+   ],
+   [
+    "printable fire extinguisher audit checklist"
+   ],
+   [
+    "balcony checklist"
+   ],
+   [
+    "printable fire extinguisher template"
+   ],
+   [
+    "online 4 point home inspection form"
+   ],
+   [
+    "excel 4 point home inspection form"
+   ],
+   [
+    "excel balcony template"
+   ],
+   [
+    "online construction safety form"
+   ],
+   [
+    "pdf dental osha checklist"
+   ],
+   [
+    "pdf building for buyers"
+   ],
+   [
+    "printable commercial building maintenance checklist"
+   ],
+   [
+    "online construction safety template"
+   ],
+   [
+    "online ppe safety checklist"
+   ],
+   [
+    "excel building inspection form"
+   ],
+   [
+    "printable aerial lift checklist"
+   ],
+   [
+    "printable dental osha list"
+   ],
+   [
+    "pdf condo maintenance checklist"
+   ]
+  ],
+  "row_count": 237,
+  "right": false,
+  "read_as": "the different Keyword on \"Checklist\" where Avg. monthly searches is above Competition (indexed value) and Competition is \"Low\"",
+  "listed_right": [
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the different Keyword on \"Checklist\" where Avg. monthly searches is above 1000 and Competition is \"Low\"",
+    "rows": [
+     [
+      "excel annual apartment checklist"
+     ],
+     [
+      "sample home inspection maintenance checklist"
+     ],
+     [
+      "sample building form"
+     ],
+     [
+      "sample crane inspection form"
+     ],
+     [
+      "balcony checklist"
+     ],
+     [
+      "online construction safety form"
+     ]
+    ],
+    "p": 0.13634898193159178
+   }
+  ],
+  "listed": 49,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the different Keyword on \"Checklist\" where Avg. monthly searches is above Competition (indexed value) and Competition is \"Low\"",
+    "rows": [
+     [
+      "excel building checklist"
+     ],
+     [
+      "excel annual apartment checklist"
+     ],
+     [
+      "printable 4 point home inspection form"
+     ],
+     [
+      "online condo maintenance checklist"
+     ],
+     [
+      "pdf fire extinguisher for buyers"
+     ],
+     [
+      "pdf construction safety audit checklist"
+     ]
+    ],
+    "p": 0.46224466850415674
+   },
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "the different Keyword on \"Checklist\" where Avg. monthly searches is above Competition (indexed value)",
+    "rows": [
+     [
+      "excel building checklist"
+     ],
+     [
+      "pdf annual apartment for buyers"
+     ],
+     [
+      "printable balcony maintenance checklist"
+     ],
+     [
+      "excel annual apartment checklist"
+     ],
+     [
+      "printable 4 point home inspection form"
+     ],
+     [
+      "online condo maintenance checklist"
+     ]
+    ],
+    "p": 0.2113797033554799
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the different Keyword on \"Checklist\" where Avg. monthly searches is above 1000 and Competition is \"Low\"",
+    "rows": [
+     [
+      "excel annual apartment checklist"
+     ],
+     [
+      "sample home inspection maintenance checklist"
+     ],
+     [
+      "sample building form"
+     ],
+     [
+      "sample crane inspection form"
+     ],
+     [
+      "balcony checklist"
+     ],
+     [
+      "online construction safety form"
+     ]
+    ],
+    "p": 0.13634898193159178
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the different combinations of Keyword and Competition on \"Checklist\" where Avg. monthly searches is above Competition (indexed value)",
+    "rows": [
+     [
+      "excel building checklist",
+      "Low"
+     ],
+     [
+      "pdf annual apartment for buyers",
+      "Medium"
+     ],
+     [
+      "printable balcony maintenance checklist",
+      "High"
+     ],
+     [
+      "excel annual apartment checklist",
+      "Low"
+     ],
+     [
+      "printable 4 point home inspection form",
+      "Low"
+     ],
+     [
+      "online condo maintenance checklist",
+      "Low"
+     ]
+    ],
+    "p": 0.038997264091517964
+   }
+  ]
+ },
+ {
+  "id": "messy36",
+  "question": "avg searches across everything",
+  "kind": "warned",
+  "confidence": 0.5746410581430504,
+  "shown": 0,
+  "rows": [
+   [
+    1354.1443452380952
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the average of Avg. monthly searches on the 4 tabs \"Checklist\" to \"Sheet1\" together",
+  "listed_right": [
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the average of Avg. monthly searches on \"Checklist\"",
+    "rows": [
+     [
+      1344.7767857142858
+     ]
+    ],
+    "p": 0.3009500187287253
+   },
+   {
+    "at": 3,
+    "right": true,
+    "read_as": "the average of the size of Avg. monthly searches on \"Checklist\"",
+    "rows": [
+     [
+      1344.7767857142858
+     ]
+    ],
+    "p": 0.0024440411760093417
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "the average of Avg. monthly searches on the 4 tabs \"Checklist\" to \"Sheet1\" together where  is \"Checklist\"",
+    "rows": [
+     [
+      1344.7767857142858
+     ]
+    ],
+    "p": 0.05567004958427482
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the average of Avg. monthly searches on the 4 tabs \"Checklist\" to \"Sheet1\" together",
+    "rows": [
+     [
+      1354.1443452380952
+     ]
+    ],
+    "p": 0.5672889262707369
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the average of Avg. monthly searches on \"Checklist\"",
+    "rows": [
+     [
+      1344.7767857142858
+     ]
+    ],
+    "p": 0.3009500187287253
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "the average of Avg. monthly searches on the 4 tabs \"Checklist\" to \"Sheet1\" together where  is \"Checklist\"",
+    "rows": [
+     [
+      1344.7767857142858
+     ]
+    ],
+    "p": 0.05567004958427482
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the average of the size of Avg. monthly searches on the 4 tabs \"Checklist\" to \"Sheet1\" together",
+    "rows": [
+     [
+      1354.1443452380952
+     ]
+    ],
+    "p": 0.0073521318723135
+   }
+  ]
+ },
+ {
+  "id": "messy37",
+  "question": "what's trending up in the last 3 months",
+  "kind": "warned",
+  "confidence": 0.4244141893606352,
+  "shown": 5,
+  "rows": [
+   [
+    "printable balcony maintenance checklist",
+    "100%",
+    "100%"
+   ],
+   [
+    "pdf fire extinguisher for buyers",
+    "100%",
+    "100%"
+   ],
+   [
+    "excel 4 point home form",
+    "100%",
+    "100%"
+   ]
+  ],
+  "row_count": 3,
+  "right": false,
+  "read_as": "Keyword, Three month change of the 3 lines with the highest Three month change on \"Checklist\" where Three month change is a number",
+  "listed_right": [],
+  "listed": 31,
+  "top": [
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "Keyword, Three month change of the 3 lines with the highest Three month change on \"Checklist\" where Three month change is a number",
+    "rows": [
+     [
+      "printable balcony maintenance checklist",
+      "100%",
+      "100%"
+     ],
+     [
+      "pdf fire extinguisher for buyers",
+      "100%",
+      "100%"
+     ],
+     [
+      "excel 4 point home form",
+      "100%",
+      "100%"
+     ]
+    ],
+    "p": 0.24419232155076367
+   },
+   {
+    "at": 12,
+    "right": false,
+    "read_as": "Keyword of the line with the highest Three month change on \"Checklist\" where Three month change is a number",
+    "rows": [
+     [
+      "printable balcony maintenance checklist",
+      "100%"
+     ],
+     [
+      "pdf fire extinguisher for buyers",
+      "100%"
+     ],
+     [
+      "excel 4 point home form",
+      "100%"
+     ],
+     [
+      "printable home inspection list",
+      "100%"
+     ],
+     [
+      "pdf fire extinguisher template",
+      "100%"
+     ],
+     [
+      "online construction safety form",
+      "100%"
+     ]
+    ],
+    "p": 0.2217323402609322
+   },
+   {
+    "at": 11,
+    "right": false,
+    "read_as": "Keyword of the 3 lines with the highest Three month change on \"Checklist\" where Three month change is a number",
+    "rows": [
+     [
+      "printable balcony maintenance checklist",
+      "100%"
+     ],
+     [
+      "pdf fire extinguisher for buyers",
+      "100%"
+     ],
+     [
+      "excel 4 point home form",
+      "100%"
+     ]
+    ],
+    "p": 0.09091672005500678
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "Keyword, Three month change of the 3 lines with the highest Three month change on \"Checklist\" where Three month change is a number and Top of page bid (high range) is above 3",
+    "rows": [
+     [
+      "printable balcony maintenance checklist",
+      "100%",
+      "100%"
+     ],
+     [
+      "pdf fire extinguisher for buyers",
+      "100%",
+      "100%"
+     ],
+     [
+      "excel 4 point home form",
+      "100%",
+      "100%"
+     ]
+    ],
+    "p": 0.06260908527150891
+   }
+  ]
+ },
+ {
+  "id": "messy39",
+  "question": "orders that havent gone out yet",
+  "kind": "erred",
+  "confidence": 0.30950401446824377,
+  "shown": 4,
+  "rows": [
+   [
+    "#1002",
+    "unfulfilled"
+   ],
+   [
+    "#1006",
+    "unfulfilled"
+   ],
+   [
+    "#1008",
+    "partial"
+   ],
+   [
+    "#1013",
+    "unfulfilled"
+   ],
+   [
+    "#1014",
+    "unfulfilled"
+   ],
+   [
+    "#1015",
+    "partial"
+   ],
+   [
+    "#1018",
+    "unfulfilled"
+   ],
+   [
+    "#1020",
+    "unfulfilled"
+   ],
+   [
+    "#1021",
+    "unfulfilled"
+   ],
+   [
+    "#1023",
+    "unfulfilled"
+   ],
+   [
+    "#1025",
+    "unfulfilled"
+   ],
+   [
+    "#1028",
+    "unfulfilled"
+   ],
+   [
+    "#1039",
+    "unfulfilled"
+   ],
+   [
+    "#1045",
+    "unfulfilled"
+   ],
+   [
+    "#1048",
+    "unfulfilled"
+   ],
+   [
+    "#1055",
+    "partial"
+   ],
+   [
+    "#1056",
+    "unfulfilled"
+   ],
+   [
+    "#1061",
+    "unfulfilled"
+   ],
+   [
+    "#1067",
+    "unfulfilled"
+   ],
+   [
+    "#1068",
+    "unfulfilled"
+   ],
+   [
+    "#1071",
+    "unfulfilled"
+   ],
+   [
+    "#1073",
+    "unfulfilled"
+   ],
+   [
+    "#1074",
+    "unfulfilled"
+   ],
+   [
+    "#1075",
+    "partial"
+   ],
+   [
+    "#1077",
+    "unfulfilled"
+   ],
+   [
+    "#1085",
+    "unfulfilled"
+   ],
+   [
+    "#1086",
+    "partial"
+   ],
+   [
+    "#1090",
+    "unfulfilled"
+   ],
+   [
+    "#1091",
+    "unfulfilled"
+   ],
+   [
+    "#1097",
+    "partial"
+   ],
+   [
+    "#1099",
+    "unfulfilled"
+   ],
+   [
+    "#1101",
+    "unfulfilled"
+   ],
+   [
+    "#1102",
+    "unfulfilled"
+   ],
+   [
+    "#1110",
+    "unfulfilled"
+   ],
+   [
+    "#1116",
+    "unfulfilled"
+   ],
+   [
+    "#1119",
+    "unfulfilled"
+   ],
+   [
+    "#1121",
+    "unfulfilled"
+   ],
+   [
+    "#1123",
+    "unfulfilled"
+   ],
+   [
+    "#1125",
+    "unfulfilled"
+   ],
+   [
+    "#1128",
+    "unfulfilled"
+   ]
+  ],
+  "row_count": 654,
+  "right": false,
+  "read_as": "the different combinations of Name and Fulfillment Status on \"orders_export_1\" where Fulfillment Status is other than \"fulfilled\"",
+  "listed_right": [
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "the different Name on \"orders_export_1\" where Fulfillment Status is \"unfulfilled\"",
+    "rows": [
+     [
+      "#1002"
+     ],
+     [
+      "#1006"
+     ],
+     [
+      "#1013"
+     ],
+     [
+      "#1014"
+     ],
+     [
+      "#1018"
+     ],
+     [
+      "#1020"
+     ]
+    ],
+    "p": 0.1873977696627932
+   }
+  ],
+  "listed": 43,
+  "top": [
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the different combinations of Name and Fulfillment Status on \"orders_export_1\" where Fulfillment Status is other than \"fulfilled\"",
+    "rows": [
+     [
+      "#1002",
+      "unfulfilled"
+     ],
+     [
+      "#1006",
+      "unfulfilled"
+     ],
+     [
+      "#1008",
+      "partial"
+     ],
+     [
+      "#1013",
+      "unfulfilled"
+     ],
+     [
+      "#1014",
+      "unfulfilled"
+     ],
+     [
+      "#1015",
+      "partial"
+     ]
+    ],
+    "p": 0.30950401446824377
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the different combinations of Name and Fulfillment Status on \"orders_export_1\" where Fulfillment Status is other than \"unfulfilled\"",
+    "rows": [
+     [
+      "#1001",
+      "fulfilled"
+     ],
+     [
+      "#1003",
+      "fulfilled"
+     ],
+     [
+      "#1004",
+      "fulfilled"
+     ],
+     [
+      "#1005",
+      "fulfilled"
+     ],
+     [
+      "#1007",
+      "fulfilled"
+     ],
+     [
+      "#1008",
+      "partial"
+     ]
+    ],
+    "p": 0.2365832198696957
+   },
+   {
+    "at": 6,
+    "right": true,
+    "read_as": "the different Name on \"orders_export_1\" where Fulfillment Status is \"unfulfilled\"",
+    "rows": [
+     [
+      "#1002"
+     ],
+     [
+      "#1006"
+     ],
+     [
+      "#1013"
+     ],
+     [
+      "#1014"
+     ],
+     [
+      "#1018"
+     ],
+     [
+      "#1020"
+     ]
+    ],
+    "p": 0.1873977696627932
+   },
+   {
+    "at": 3,
+    "right": false,
+    "read_as": "the different Name on \"orders_export_1\" where Fulfillment Status is other than \"unfulfilled\"",
+    "rows": [
+     [
+      "#1001"
+     ],
+     [
+      "#1003"
+     ],
+     [
+      "#1004"
+     ],
+     [
+      "#1005"
+     ],
+     [
+      "#1007"
+     ],
+     [
+      "#1008"
+     ]
+    ],
+    "p": 0.10711995251010226
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"Name\" AS \"Order\", \"Email\", \"Created at\", \"Fulfillment Status\", \"Total\" FROM \"orders_export_1\" WHERE \"Fulfillment Status\" = 'unfulfilled'",
+   "reason": "Lists orders from orders_export_1 where Fulfillment Status is unfulfilled.",
+   "error": null,
+   "rows": [
+    [
+     "#1002",
+     "buyer1451@example.com",
+     "2023-10-13",
+     "unfulfilled",
+     86.4
+    ],
+    [
+     "#1006",
+     "buyer60@example.com",
+     "2024-06-21",
+     "unfulfilled",
+     41.76
+    ],
+    [
+     "#1013",
+     "buyer37@example.com",
+     "2025-01-19",
+     "unfulfilled",
+     35.66
+    ],
+    [
+     "#1014",
+     "buyer1039@example.com",
+     "2023-10-22",
+     "unfulfilled",
+     51.84
+    ],
+    [
+     "#1018",
+     "buyer1195@example.com",
+     "2024-01-21",
+     "unfulfilled",
+     23.78
+    ]
+   ]
+  }
+ },
+ {
+  "id": "messy40",
+  "question": "how many people opted in to our emails",
+  "kind": "answered",
+  "confidence": 0.7852704038318433,
+  "shown": 0,
+  "rows": [
+   [
+    619
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the number of different Email on \"orders_export_1\" where Accepts Marketing is \"yes\"",
+  "listed_right": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the number of lines on \"orders_export_1\" where Accepts Marketing is \"yes\"",
+    "rows": [
+     [
+      815
+     ]
+    ],
+    "p": 0.14073484159298635
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the number of different Name on \"orders_export_1\" where Accepts Marketing is \"yes\"",
+    "rows": [
+     [
+      815
+     ]
+    ],
+    "p": 0.044528882039862265
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the number of different Email on \"orders_export_1\" where Accepts Marketing is \"yes\"",
+    "rows": [
+     [
+      619
+     ]
+    ],
+    "p": 0.7852704038318433
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the number of lines on \"orders_export_1\" where Accepts Marketing is \"yes\"",
+    "rows": [
+     [
+      815
+     ]
+    ],
+    "p": 0.14073484159298635
+   },
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the number of different Name on \"orders_export_1\" where Accepts Marketing is \"yes\"",
+    "rows": [
+     [
+      815
+     ]
+    ],
+    "p": 0.044528882039862265
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the number of different Source on \"orders_export_1\" where Accepts Marketing is \"yes\"",
+    "rows": [
+     [
+      4
+     ]
+    ],
+    "p": 0.0018845856176631936
+   }
+  ]
+ },
+ {
+  "id": "messy41",
+  "question": "what's our aov",
+  "kind": "warned",
+  "confidence": 0.4344266418506474,
+  "shown": 7,
+  "rows": [
+   [
+    55.44302525523912
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the average of Total on \"orders_export_1\" where Financial Status is \"paid\"",
+  "listed_right": [
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the average of Total on \"orders_export_1\"",
+    "rows": [
+     [
+      56.41095
+     ]
+    ],
+    "p": 0.3869660353286262
+   },
+   {
+    "at": 15,
+    "right": true,
+    "read_as": "the average of the size of Total on \"orders_export_1\"",
+    "rows": [
+     [
+      56.41095
+     ]
+    ],
+    "p": 0.01775227533120919
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 2,
+    "right": true,
+    "read_as": "the average of Total on \"orders_export_1\"",
+    "rows": [
+     [
+      56.41095
+     ]
+    ],
+    "p": 0.3869660353286262
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the average of Total on \"orders_export_1\" where Financial Status is \"paid\"",
+    "rows": [
+     [
+      55.44302525523912
+     ]
+    ],
+    "p": 0.33793454731534844
+   },
+   {
+    "at": 16,
+    "right": false,
+    "read_as": "the average of the size of Total on \"orders_export_1\" where Financial Status is \"paid\"",
+    "rows": [
+     [
+      55.44302525523912
+     ]
+    ],
+    "p": 0.09649209453529897
+   },
+   {
+    "at": 14,
+    "right": false,
+    "read_as": "the average of Subtotal on \"orders_export_1\"",
+    "rows": [
+     [
+      46.495416666666664
+     ]
+    ],
+    "p": 0.03373387244579637
+   }
+  ]
+ },
+ {
+  "id": "messy55",
+  "question": "orders placed in 2024",
+  "kind": "erred",
+  "confidence": 0.3991118416022051,
+  "shown": 5,
+  "rows": [
+   [
+    "#1001",
+    "2024-12-27 11:38"
+   ],
+   [
+    "#1006",
+    "2024-06-21 13:25"
+   ],
+   [
+    "#1007",
+    "2024-04-29"
+   ],
+   [
+    "#1008",
+    "2024-11-18"
+   ],
+   [
+    "#1010",
+    "2024-01-27"
+   ],
+   [
+    "#1012",
+    "2024-01-18"
+   ],
+   [
+    "#1015",
+    "2024-01-13"
+   ],
+   [
+    "#1018",
+    "2024-01-21 20:02"
+   ],
+   [
+    "#1019",
+    "2024-07-02 22:31"
+   ],
+   [
+    "#1020",
+    "2024-07-29"
+   ],
+   [
+    "#1025",
+    "2024-10-24"
+   ],
+   [
+    "#1027",
+    "2024-10-01 04:53"
+   ],
+   [
+    "#1028",
+    "2024-08-30"
+   ],
+   [
+    "#1030",
+    "2024-12-31"
+   ],
+   [
+    "#1033",
+    "2024-09-12"
+   ],
+   [
+    "#1034",
+    "2024-12-21"
+   ],
+   [
+    "#1037",
+    "2024-10-30"
+   ],
+   [
+    "#1039",
+    "2024-07-09"
+   ],
+   [
+    "#1040",
+    "2024-05-31"
+   ],
+   [
+    "#1042",
+    "2024-12-22 07:22"
+   ],
+   [
+    "#1044",
+    "2024-04-08"
+   ],
+   [
+    "#1045",
+    "2024-05-19"
+   ],
+   [
+    "#1048",
+    "2024-08-25"
+   ],
+   [
+    "#1050",
+    "2024-05-11"
+   ],
+   [
+    "#1051",
+    "2024-12-12"
+   ],
+   [
+    "#1054",
+    "2024-12-29"
+   ],
+   [
+    "#1055",
+    "2024-07-28"
+   ],
+   [
+    "#1061",
+    "2024-07-12"
+   ],
+   [
+    "#1065",
+    "2024-11-29"
+   ],
+   [
+    "#1066",
+    "2024-11-04"
+   ],
+   [
+    "#1068",
+    "2024-11-20"
+   ],
+   [
+    "#1069",
+    "2024-09-15"
+   ],
+   [
+    "#1074",
+    "2024-12-30"
+   ],
+   [
+    "#1078",
+    "2024-10-03"
+   ],
+   [
+    "#1087",
+    "2024-06-01"
+   ],
+   [
+    "#1089",
+    "2024-07-21"
+   ],
+   [
+    "#1090",
+    "2024-07-10"
+   ],
+   [
+    "#1091",
+    "2024-02-04"
+   ],
+   [
+    "#1095",
+    "2024-08-05"
+   ],
+   [
+    "#1098",
+    "2024-11-08"
+   ]
+  ],
+  "row_count": 912,
+  "right": false,
+  "read_as": "the different combinations of Name and Created at on \"orders_export_1\" where Created at holds \"2024\" and Paid at falls in 2024",
+  "listed_right": [
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "the different combinations of Name and Created at on \"orders_export_1\" where Created at falls in 2024",
+    "rows": [
+     [
+      "#1001",
+      "2024-12-27 11:38"
+     ],
+     [
+      "#1006",
+      "2024-06-21 13:25"
+     ],
+     [
+      "#1007",
+      "2024-04-29"
+     ],
+     [
+      "#1008",
+      "2024-11-18"
+     ],
+     [
+      "#1010",
+      "2024-01-27"
+     ],
+     [
+      "#1012",
+      "2024-01-18"
+     ]
+    ],
+    "p": 0.12673430321159435
+   },
+   {
+    "at": 16,
+    "right": true,
+    "read_as": "the different combinations of Name and Created at on \"orders_export_1\" where Created at holds \"2024\"",
+    "rows": [
+     [
+      "#1001",
+      "2024-12-27 11:38"
+     ],
+     [
+      "#1006",
+      "2024-06-21 13:25"
+     ],
+     [
+      "#1007",
+      "2024-04-29"
+     ],
+     [
+      "#1008",
+      "2024-11-18"
+     ],
+     [
+      "#1010",
+      "2024-01-27"
+     ],
+     [
+      "#1012",
+      "2024-01-18"
+     ]
+    ],
+    "p": 0.03394153242753692
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "the different combinations of Name and Created at on \"orders_export_1\" where Created at falls in 2024",
+    "rows": [
+     [
+      "#1001",
+      "2024-12-27 11:38"
+     ],
+     [
+      "#1006",
+      "2024-06-21 13:25"
+     ],
+     [
+      "#1007",
+      "2024-04-29"
+     ],
+     [
+      "#1008",
+      "2024-11-18"
+     ],
+     [
+      "#1010",
+      "2024-01-27"
+     ],
+     [
+      "#1012",
+      "2024-01-18"
+     ]
+    ],
+    "p": 0.12673430321159435
+   },
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "the different combinations of Name and Created at on \"orders_export_1\" where Created at holds \"2024\" and Paid at falls in 2024",
+    "rows": [
+     [
+      "#1001",
+      "2024-12-27 11:38"
+     ],
+     [
+      "#1006",
+      "2024-06-21 13:25"
+     ],
+     [
+      "#1007",
+      "2024-04-29"
+     ],
+     [
+      "#1008",
+      "2024-11-18"
+     ],
+     [
+      "#1010",
+      "2024-01-27"
+     ],
+     [
+      "#1012",
+      "2024-01-18"
+     ]
+    ],
+    "p": 0.1030167699715472
+   },
+   {
+    "at": 7,
+    "right": false,
+    "read_as": "the different combinations of Name and Created at on \"orders_export_1\" where Created at holds \"2024\" and Paid at holds \"2024\"",
+    "rows": [
+     [
+      "#1001",
+      "2024-12-27 11:38"
+     ],
+     [
+      "#1006",
+      "2024-06-21 13:25"
+     ],
+     [
+      "#1007",
+      "2024-04-29"
+     ],
+     [
+      "#1008",
+      "2024-11-18"
+     ],
+     [
+      "#1010",
+      "2024-01-27"
+     ],
+     [
+      "#1012",
+      "2024-01-18"
+     ]
+    ],
+    "p": 0.0603940985176594
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the number of lines on \"orders_export_1\" where Created at falls in 2024 and Paid at holds \"2024\"",
+    "rows": [
+     [
+      912
+     ]
+    ],
+    "p": 0.05607723090742529
+   }
+  ],
+  "retry": {
+   "outcome": "right",
+   "sql": "SELECT \"Name\" AS \"Order\", \"Created at\", \"Email\", \"Total\", \"Financial Status\" FROM \"orders_export_1\" WHERE \"Created at\" LIKE '2024-%' ORDER BY \"Created at\"",
+   "reason": "Lists orders from orders_export_1 whose Created at date falls in 2024.",
+   "error": null,
+   "rows": [
+    [
+     "#1146",
+     "2024-01-01",
+     "buyer1445@example.com",
+     47.52,
+     "paid"
+    ],
+    [
+     "#1252",
+     "2024-01-01",
+     "buyer608@example.com",
+     25.94,
+     "paid"
+    ],
+    [
+     "#2986",
+     "2024-01-01",
+     "buyer966@example.com",
+     77.78,
+     "paid"
+    ],
+    [
+     "#1652",
+     "2024-01-02",
+     "buyer702@example.com",
+     69.84,
+     "paid"
+    ],
+    [
+     "#2008",
+     "2024-01-02",
+     "buyer3@example.com",
+     25.94,
+     "paid"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "messy87",
+  "question": "how many women work here",
+  "kind": "warned",
+  "confidence": 0.5084623677212864,
+  "shown": 1,
+  "rows": [
+   [
+    153
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the number of lines on \"Roster\" where Gender is \"F\" and Status is \"A\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the number of lines on \"Roster\" where Gender is \"F\"",
+    "rows": [
+     [
+      213
+     ]
+    ],
+    "p": 0.413959373908475
+   },
+   {
+    "at": 8,
+    "right": true,
+    "read_as": "the number of different Emp # on \"Roster\" where Gender is \"F\"",
+    "rows": [
+     [
+      213
+     ]
+    ],
+    "p": 0.005944090565661028
+   },
+   {
+    "at": 9,
+    "right": true,
+    "read_as": "the number of different Full Name on \"Roster\" where Gender is \"F\"",
+    "rows": [
+     [
+      213
+     ]
+    ],
+    "p": 0.0006463812314785042
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the number of lines on \"Roster\" where Gender is \"F\" and Status is \"A\"",
+    "rows": [
+     [
+      153
+     ]
+    ],
+    "p": 0.5080223937459797
+   },
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the number of lines on \"Roster\" where Gender is \"F\"",
+    "rows": [
+     [
+      213
+     ]
+    ],
+    "p": 0.413959373908475
+   },
+   {
+    "at": 8,
+    "right": true,
+    "read_as": "the number of different Emp # on \"Roster\" where Gender is \"F\"",
+    "rows": [
+     [
+      213
+     ]
+    ],
+    "p": 0.005944090565661028
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the number of lines on \"Roster\"",
+    "rows": [
+     [
+      500
+     ]
+    ],
+    "p": 0.003816318155165111
+   }
+  ]
+ },
+ {
+  "id": "messy93",
+  "question": "average incentive",
+  "kind": "answered",
+  "confidence": 0.8500533898851229,
+  "shown": 0,
+  "rows": [
+   [
+    10.56
+   ]
+  ],
+  "row_count": 1,
+  "right": true,
+  "read_as": "the average of Bonus % on \"Roster\"",
+  "listed_right": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the average of Bonus % on \"Roster\"",
+    "rows": [
+     [
+      10.56
+     ]
+    ],
+    "p": 0.6485308000105655
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the average of the size of Bonus % on \"Roster\"",
+    "rows": [
+     [
+      10.56
+     ]
+    ],
+    "p": 0.2015225898745574
+   },
+   {
+    "at": 16,
+    "right": true,
+    "read_as": "the average of Bonus % on \"Roster\" where Status is \"A\"",
+    "rows": [
+     [
+      10.511049723756907
+     ]
+    ],
+    "p": 0.008614797123680181
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": true,
+    "read_as": "the average of Bonus % on \"Roster\"",
+    "rows": [
+     [
+      10.56
+     ]
+    ],
+    "p": 0.6485308000105655
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the average of the size of Bonus % on \"Roster\"",
+    "rows": [
+     [
+      10.56
+     ]
+    ],
+    "p": 0.2015225898745574
+   },
+   {
+    "at": 10,
+    "right": false,
+    "read_as": "the average of Bonus % on \"Roster\" where Term Dt is blank",
+    "rows": [
+     [
+      10.442708333333334
+     ]
+    ],
+    "p": 0.07272665445421941
+   },
+   {
+    "at": 2,
+    "right": false,
+    "read_as": "the average of Rating % of Bonus % on \"Roster\"",
+    "rows": [
+     [
+      0.3281
+     ]
+    ],
+    "p": 0.008854672036674295
+   }
+  ]
+ },
+ {
+  "id": "messy111",
+  "question": "electricity and internet bills",
+  "kind": "erred",
+  "confidence": 0.34259695028373105,
+  "shown": 0,
+  "rows": [
+   [
+    "PG&E"
+   ],
+   [
+    "Comcast"
+   ]
+  ],
+  "row_count": 2,
+  "right": false,
+  "read_as": "the different Vendor on \"Expenses 2024\" where Category is \"Utilities\"",
+  "listed_right": [
+   {
+    "at": 24,
+    "right": true,
+    "read_as": "the total of Amt on \"Expenses 2024\" where Category is \"Utilities\"",
+    "rows": [
+     [
+      198949.44
+     ]
+    ],
+    "p": 0.2133807810774107
+   },
+   {
+    "at": 27,
+    "right": true,
+    "read_as": "the total of the size of Amt on \"Expenses 2024\" where Category is \"Utilities\"",
+    "rows": [
+     [
+      198949.44
+     ]
+    ],
+    "p": 0.000685548834063536
+   },
+   {
+    "at": 28,
+    "right": true,
+    "read_as": "the size of the total of Amt on \"Expenses 2024\" where Category is \"Utilities\"",
+    "rows": [
+     [
+      198949.44
+     ]
+    ],
+    "p": 0.0010498529051239938
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the different Vendor on \"Expenses 2024\" where Category is \"Utilities\"",
+    "rows": [
+     [
+      "PG&E"
+     ],
+     [
+      "Comcast"
+     ]
+    ],
+    "p": 0.34259695028373105
+   },
+   {
+    "at": 24,
+    "right": true,
+    "read_as": "the total of Amt on \"Expenses 2024\" where Category is \"Utilities\"",
+    "rows": [
+     [
+      198949.44
+     ]
+    ],
+    "p": 0.2133807810774107
+   },
+   {
+    "at": 44,
+    "right": false,
+    "read_as": "the total of Amt for each Vendor on \"Expenses 2024\" where Category is \"Utilities\"",
+    "rows": [
+     [
+      "PG&E",
+      105248.64
+     ],
+     [
+      "Comcast",
+      93700.8
+     ]
+    ],
+    "p": 0.19136123896710266
+   },
+   {
+    "at": 42,
+    "right": true,
+    "read_as": "the total of Amt on \"Expenses 2024\" where Category is \"Utilities\" and Vendor is \"Comcast\", plus the total of Amt on \"Expenses 2024\" where Category is \"Utilities\" and Vendor is \"PG&E\"",
+    "rows": [
+     [
+      198949.44
+     ]
+    ],
+    "p": 0.07046665554829692
+   }
+  ],
+  "retry": {
+   "outcome": "wrong",
+   "sql": "SELECT \"Vendor\", \"Date\", \"Amt\", \"Category\", \"Paid By\" FROM \"Expenses 2024\" WHERE \"Vendor\" IN ('PG&E', 'Comcast') ORDER BY \"Date\"",
+   "reason": "Lists all expenses for PG&E (electricity) and Comcast (internet) from the Expenses 2024 tab.",
+   "error": null,
+   "rows": [
+    [
+     "Comcast",
+     "2023-06-03",
+     284.77,
+     "Utilities",
+     "Omar Abbott"
+    ],
+    [
+     "Comcast",
+     "2023-06-03",
+     1098.67,
+     "Utilities",
+     "Jonas Gupta"
+    ],
+    [
+     "Comcast",
+     "2023-06-12",
+     670.52,
+     "Utilities",
+     "Omar Abbott"
+    ],
+    [
+     "PG&E",
+     "2023-06-13",
+     716.5,
+     "Utilities",
+     "Jonas Gupta"
+    ],
+    [
+     "Comcast",
+     "2023-06-16",
+     1794.97,
+     "Utilities",
+     "Omar Abbott"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "messy156",
+  "question": "how many items need reordering",
+  "kind": "erred",
+  "confidence": 0.273070579541149,
+  "shown": 5,
+  "rows": [
+   [
+    614
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the number of lines on \"Items\" where QOH is above Discontinued and Discontinued is \"0\"",
+  "listed_right": [],
+  "listed": 50,
+  "top": [
+   {
+    "at": 5,
+    "right": false,
+    "read_as": "the number of lines on \"Items\" where QOH is above Discontinued and Discontinued is \"0\"",
+    "rows": [
+     [
+      614
+     ]
+    ],
+    "p": 0.26975373225366867
+   },
+   {
+    "at": 1,
+    "right": false,
+    "read_as": "the number of lines on \"Items\" where QOH is above Discontinued",
+    "rows": [
+     [
+      719
+     ]
+    ],
+    "p": 0.06774209911907446
+   },
+   {
+    "at": 6,
+    "right": false,
+    "read_as": "the number of lines on \"Items\" where QOH is at least Discontinued and Discontinued is \"0\"",
+    "rows": [
+     [
+      768
+     ]
+    ],
+    "p": 0.06091747103966897
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the number of lines on \"Items\" where Discontinued is above QOH",
+    "rows": [
+     [
+      27
+     ]
+    ],
+    "p": 0.0163359999183084
+   }
+  ],
+  "retry": {
+   "outcome": "not recorded for this code (retry d7de82e0119959305273a50c3e175d028ea14970dacac9412a54f57dc0b4a7e8)"
+  }
+ },
+ {
+  "id": "messy194",
+  "question": "how many returning patients",
+  "kind": "warned",
+  "confidence": 0.46662787298479624,
+  "shown": 4,
+  "rows": [
+   [
+    900
+   ]
+  ],
+  "row_count": 1,
+  "right": false,
+  "read_as": "the number of different Patient on \"Appointments\" where New Patient is \"FALSE\"",
+  "listed_right": [
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the number of lines on \"Appointments\" where New Patient is \"FALSE\"",
+    "rows": [
+     [
+      1467
+     ]
+    ],
+    "p": 0.3021211381663645
+   },
+   {
+    "at": 7,
+    "right": true,
+    "read_as": "the number of different Appt ID on \"Appointments\" where New Patient is \"FALSE\"",
+    "rows": [
+     [
+      1467
+     ]
+    ],
+    "p": 0.006816764509514437
+   },
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "the number of lines on \"Appointments\" where New Patient is other than \"TRUE\"",
+    "rows": [
+     [
+      1467
+     ]
+    ],
+    "p": 0.0675151507509437
+   }
+  ],
+  "listed": 50,
+  "top": [
+   {
+    "at": 4,
+    "right": false,
+    "read_as": "the number of different Patient on \"Appointments\" where New Patient is \"FALSE\"",
+    "rows": [
+     [
+      900
+     ]
+    ],
+    "p": 0.4283961163165725
+   },
+   {
+    "at": 1,
+    "right": true,
+    "read_as": "the number of lines on \"Appointments\" where New Patient is \"FALSE\"",
+    "rows": [
+     [
+      1467
+     ]
+    ],
+    "p": 0.3021211381663645
+   },
+   {
+    "at": 0,
+    "right": false,
+    "read_as": "the number of lines on \"Appointments\" where New Patient is other than \"FALSE\"",
+    "rows": [
+     [
+      733
+     ]
+    ],
+    "p": 0.09520199893412709
+   },
+   {
+    "at": 13,
+    "right": true,
+    "read_as": "the number of lines on \"Appointments\" where New Patient is other than \"TRUE\"",
+    "rows": [
+     [
+      1467
+     ]
+    ],
+    "p": 0.0675151507509437
+   }
+  ]
+ }
+]

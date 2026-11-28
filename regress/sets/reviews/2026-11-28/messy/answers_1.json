@@ -1,0 +1,1531 @@
+[
+ {
+  "id": "messy59",
+  "answer": [
+   [
+    329
+   ]
+  ],
+  "reading": "Deals tab: count of rows whose Stage is 'Closed Won'.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy69",
+  "answer": [
+   [
+    200
+   ]
+  ],
+  "reading": "Deals tab: count of rows whose Type is 'Upsell', the one type that expands an existing account (the others are 'New Business' and 'Renewal'); every stage counted.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy70",
+  "answer": [
+   [
+    "Tara Patel",
+    4295750
+   ],
+   [
+    "Jonas Lopez",
+    4237250
+   ],
+   [
+    "Ines Quist",
+    4228500
+   ],
+   [
+    "Hugo Silva",
+    3435750
+   ],
+   [
+    "Farid Haddad",
+    3300750
+   ],
+   [
+    "Zane Tanaka",
+    3242500
+   ],
+   [
+    "Omar Silva",
+    3240500
+   ],
+   [
+    "Mina Xu",
+    3206750
+   ]
+  ],
+  "reading": "Deals tab: sum of Amount by Deal Owner over the 577 open deals (Stage other than 'Closed Won' and 'Closed Lost'), since a pipeline is the deals still in play.",
+  "alternatives": [
+   {
+    "reading": "Sum of Amount by Deal Owner over all 1,200 deals, closed ones included (the whole sheet read as the pipeline).",
+    "answer": [
+     [
+      "Jonas Lopez",
+      8154000
+     ],
+     [
+      "Tara Patel",
+      7861500
+     ],
+     [
+      "Ines Quist",
+      7818000
+     ],
+     [
+      "Mina Xu",
+      7557750
+     ],
+     [
+      "Omar Silva",
+      7540000
+     ],
+     [
+      "Hugo Silva",
+      7356250
+     ],
+     [
+      "Zane Tanaka",
+      7261500
+     ],
+     [
+      "Farid Haddad",
+      7105500
+     ]
+    ]
+   },
+   {
+    "reading": "Number of open deals by Deal Owner instead of their Amount.",
+    "answer": [
+     [
+      "Ines Quist",
+      84
+     ],
+     [
+      "Tara Patel",
+      84
+     ],
+     [
+      "Jonas Lopez",
+      82
+     ],
+     [
+      "Omar Silva",
+      71
+     ],
+     [
+      "Zane Tanaka",
+      69
+     ],
+     [
+      "Hugo Silva",
+      64
+     ],
+     [
+      "Mina Xu",
+      62
+     ],
+     [
+      "Farid Haddad",
+      61
+     ]
+    ]
+   },
+   {
+    "reading": "Weighted pipeline: Amount x Probability (%) of the open deals, summed by Deal Owner.",
+    "answer": [
+     [
+      "Ines Quist",
+      1671950
+     ],
+     [
+      "Tara Patel",
+      1413750
+     ],
+     [
+      "Mina Xu",
+      1355025
+     ],
+     [
+      "Jonas Lopez",
+      1346250
+     ],
+     [
+      "Omar Silva",
+      1307187.5
+     ],
+     [
+      "Hugo Silva",
+      1126875
+     ],
+     [
+      "Farid Haddad",
+      1113150
+     ],
+     [
+      "Zane Tanaka",
+      905487.5
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy72",
+  "answer": [
+   [
+    90
+   ]
+  ],
+  "reading": "Deals tab: count of open deals whose Probability (%) is above 75, which is the Negotiation deals at 80; the Closed Won rows at 100 have already closed, so they are not counted as 'likely to close'.",
+  "alternatives": [
+   {
+    "reading": "Every row whose Probability (%) is above 75, the 329 'Closed Won' rows at 100 included.",
+    "answer": [
+     [
+      419
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy75",
+  "answer": [
+   [
+    8003750
+   ]
+  ],
+  "reading": "Deals tab: sum of Amount over the 151 deals whose Lead Source is 'Partner', every stage.",
+  "alternatives": [
+   {
+    "reading": "Only what actually came in: sum of Amount over the 59 'Closed Won' deals whose Lead Source is 'Partner'.",
+    "answer": [
+     [
+      3002750
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy76",
+  "answer": [
+   [
+    348
+   ]
+  ],
+  "reading": "Deals tab: count of rows in the first two stages of the funnel, Stage 'Prospecting' (10%) or 'Qualification' (25%).",
+  "alternatives": [
+   {
+    "reading": "Only the very first stage, Stage 'Prospecting'.",
+    "answer": [
+     [
+      189
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy79",
+  "answer": [
+   [
+    4150000
+   ]
+  ],
+  "reading": "Reps tab: sum of Quota over its 8 reps.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy80",
+  "answer": [
+   [
+    116
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Status 'T' (terminated); they are exactly the rows that carry a Term Dt.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy81",
+  "answer": [
+   [
+    138837.4
+   ]
+  ],
+  "reading": "Roster tab: mean of Base Sal where Dept is 'Eng' (138837.3984), over the 123 people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "alternatives": [
+   {
+    "reading": "Mean of Base Sal over all 154 rows with Dept 'Eng', the people who left included.",
+    "answer": [
+     [
+      141227.27
+     ]
+    ]
+   },
+   {
+    "reading": "Mean of Base Sal over the 117 active people (Status 'A') in Dept 'Eng'.",
+    "answer": [
+     [
+      138076.92
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy82",
+  "answer": [
+   [
+    "NYC",
+    101
+   ],
+   [
+    "BLR",
+    90
+   ],
+   [
+    "LON",
+    83
+   ],
+   [
+    "SFO",
+    74
+   ],
+   [
+    "remote",
+    36
+   ]
+  ],
+  "reading": "Roster tab: count of people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left) by Loc; 'remote' is kept as its own line beside the four offices.",
+  "alternatives": [
+   {
+    "reading": "Count of all 500 rows by Loc, the people who left included.",
+    "answer": [
+     [
+      "NYC",
+      134
+     ],
+     [
+      "BLR",
+      113
+     ],
+     [
+      "LON",
+      101
+     ],
+     [
+      "SFO",
+      99
+     ],
+     [
+      "remote",
+      53
+     ]
+    ]
+   },
+   {
+    "reading": "Count of active people only (Status 'A') by Loc.",
+    "answer": [
+     [
+      "NYC",
+      96
+     ],
+     [
+      "BLR",
+      87
+     ],
+     [
+      "LON",
+      77
+     ],
+     [
+      "SFO",
+      70
+     ],
+     [
+      "remote",
+      32
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy83",
+  "answer": [
+   [
+    53
+   ]
+  ],
+  "reading": "Roster tab: count of rows with FT/PT 'PT' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "alternatives": [
+   {
+    "reading": "Every row with FT/PT 'PT', the people who left included.",
+    "answer": [
+     [
+      67
+     ]
+    ]
+   },
+   {
+    "reading": "Only active people (Status 'A') with FT/PT 'PT', leaving out those on leave as well.",
+    "answer": [
+     [
+      48
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy84",
+  "answer": {
+   "row_count": 22,
+   "first": [
+    [
+     "Liam Okafor"
+    ],
+    [
+     "Elif Weber"
+    ],
+    [
+     "Jonas Kumar"
+    ]
+   ]
+  },
+  "reading": "Roster tab: Full Name of every row with Status 'L' (on leave), in sheet order (Emp # 1044, 1111, 1112 first); none of them has a Term Dt.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy87",
+  "answer": [
+   [
+    162
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Gender 'F' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "alternatives": [
+   {
+    "reading": "Every row with Gender 'F', the people who left included.",
+    "answer": [
+     [
+      213
+     ]
+    ]
+   },
+   {
+    "reading": "Only active people (Status 'A') with Gender 'F', leaving out those on leave as well.",
+    "answer": [
+     [
+      153
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy88",
+  "answer": [
+   [
+    39
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Dept 'Mktg' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "alternatives": [
+   {
+    "reading": "Every row with Dept 'Mktg', the people who left included.",
+    "answer": [
+     [
+      52
+     ]
+    ]
+   },
+   {
+    "reading": "Only active people (Status 'A') with Dept 'Mktg', leaving out those on leave as well.",
+    "answer": [
+     [
+      36
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy89",
+  "answer": [
+   [
+    83
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Loc 'LON' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "alternatives": [
+   {
+    "reading": "Every row with Loc 'LON', the people who left included.",
+    "answer": [
+     [
+      101
+     ]
+    ]
+   },
+   {
+    "reading": "Only active people (Status 'A') with Loc 'LON', leaving out those on leave as well.",
+    "answer": [
+     [
+      77
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy90",
+  "answer": [
+   [
+    36
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Loc 'remote' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "alternatives": [
+   {
+    "reading": "Every row with Loc 'remote', the people who left included.",
+    "answer": [
+     [
+      53
+     ]
+    ]
+   },
+   {
+    "reading": "Only active people (Status 'A') with Loc 'remote', leaving out those on leave as well.",
+    "answer": [
+     [
+      32
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy91",
+  "answer": [
+   [
+    49
+   ]
+  ],
+  "reading": "Roster tab: count of rows with Rating '5' (the top of the 1-5 scale) among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "alternatives": [
+   {
+    "reading": "Every row with Rating '5' (the top of the 1-5 scale), the people who left included.",
+    "answer": [
+     [
+      64
+     ]
+    ]
+   },
+   {
+    "reading": "Only active people (Status 'A') with Rating '5' (the top of the 1-5 scale), leaving out those on leave as well.",
+    "answer": [
+     [
+      47
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy92",
+  "answer": [
+   [
+    55
+   ]
+  ],
+  "reading": "Roster tab: count of rows whose Hire Dt (MM/DD/YYYY) falls in 2019, whatever the Status, since joining is a past fact.",
+  "alternatives": [
+   {
+    "reading": "Of the people still employed (Status 'A' or 'L'), those whose Hire Dt falls in 2019.",
+    "answer": [
+     [
+      37
+     ]
+    ]
+   },
+   {
+    "reading": "Of the active people only (Status 'A'), those whose Hire Dt falls in 2019.",
+    "answer": [
+     [
+      35
+     ]
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "messy93",
+  "answer": [
+   [
+    10.44
+   ]
+  ],
+  "reading": "Roster tab: mean of Bonus % (the only incentive column), in percent (10.4427), over the 384 people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "alternatives": [
+   {
+    "reading": "Mean of Bonus % over all 500 rows, the people who left included.",
+    "answer": [
+     [
+      10.56
+     ]
+    ]
+   },
+   {
+    "reading": "Mean of Bonus % over the 362 active people only (Status 'A').",
+    "answer": [
+     [
+      10.51
+     ]
+    ]
+   },
+   {
+    "reading": "Incentive as money: mean of Base Sal x Bonus % / 100 over the people still employed.",
+    "answer": [
+     [
+      15056.9
+     ]
+    ]
+   },
+   {
+    "reading": "Incentive as money: mean of Base Sal x Bonus % / 100 over all 500 rows.",
+    "answer": [
+     [
+      15001.8
+     ]
+    ]
+   }
+  ],
+  "confidence": "low"
+ },
+ {
+  "id": "messy94",
+  "answer": [
+   [
+    "HR",
+    163032.26
+   ]
+  ],
+  "reading": "Roster tab: mean of Base Sal by Dept (team read as department) over people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left); HR is highest (163032.2581 over 31 people) and stays highest over all rows and over active people only.",
+  "alternatives": [
+   {
+    "reading": "Mean of Base Sal by Dept over all 500 rows, the people who left included.",
+    "answer": [
+     [
+      "HR",
+      155861.11
+     ]
+    ]
+   },
+   {
+    "reading": "Mean of Base Sal by Dept over active people only (Status 'A').",
+    "answer": [
+     [
+      "HR",
+      160206.9
+     ]
+    ]
+   },
+   {
+    "reading": "Team read as a manager's reports: mean of Base Sal by Mgr over the people still employed.",
+    "answer": [
+     [
+      "Kira Xu",
+      155205.13
+     ]
+    ]
+   },
+   {
+    "reading": "Team read as a manager's reports: mean of Base Sal by Mgr over all 500 rows.",
+    "answer": [
+     [
+      "Priya Young",
+      154558.14
+     ]
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "messy95",
+  "answer": [
+   [
+    3871000
+   ]
+  ],
+  "reading": "Roster tab: sum of Base Sal where Dept is 'Fin', over the 29 people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "alternatives": [
+   {
+    "reading": "Sum of Base Sal over all 40 rows with Dept 'Fin', the people who left included.",
+    "answer": [
+     [
+      5311000
+     ]
+    ]
+   },
+   {
+    "reading": "Sum of Base Sal over the 28 active people (Status 'A') in Dept 'Fin'.",
+    "answer": [
+     [
+      3654000
+     ]
+    ]
+   },
+   {
+    "reading": "Pay read as salary plus bonus: sum of Base Sal x (1 + Bonus % / 100) over the people still employed in Dept 'Fin'.",
+    "answer": [
+     [
+      4280150
+     ]
+    ]
+   },
+   {
+    "reading": "Pay read as salary plus bonus: sum of Base Sal x (1 + Bonus % / 100) over all rows with Dept 'Fin'.",
+    "answer": [
+     [
+      5896900
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy98",
+  "answer": [
+   [
+    81
+   ]
+  ],
+  "reading": "Roster tab: count of rows with FT/PT 'FT' and Loc 'BLR' among people still employed (Status 'A' or 'L'; the 116 with Status 'T' have left).",
+  "alternatives": [
+   {
+    "reading": "Every row with FT/PT 'FT' and Loc 'BLR', the people who left included.",
+    "answer": [
+     [
+      101
+     ]
+    ]
+   },
+   {
+    "reading": "Only active people (Status 'A') with FT/PT 'FT' and Loc 'BLR', leaving out those on leave as well.",
+    "answer": [
+     [
+      78
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy119",
+  "answer": [
+   [
+    178
+   ]
+  ],
+  "reading": "Tickets tab: count of rows whose Priority is 'P1', the top of the four levels P1-P4.",
+  "alternatives": [
+   {
+    "reading": "Urgent read loosely as the two top levels, Priority 'P1' or 'P2'.",
+    "answer": [
+     [
+      728
+     ]
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "messy121",
+  "answer": [
+   [
+    59.68
+   ]
+  ],
+  "reading": "Tickets tab: mean of Resolution (hrs) over the 2391 tickets that have one (every Solved or Closed ticket; Open and Pending are blank), in hours (59.6765).",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy122",
+  "answer": [
+   [
+    "Viktor Abbott",
+    369
+   ]
+  ],
+  "reading": "Tickets tab: count of rows by Assignee; the assignee with the most tickets.",
+  "alternatives": [
+   {
+    "reading": "Handled read as resolved: count of 'Solved' or 'Closed' rows by Assignee, the largest.",
+    "answer": [
+     [
+      "Viktor Abbott",
+      296
+     ]
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "messy124",
+  "answer": [
+   [
+    398
+   ]
+  ],
+  "reading": "Tickets tab: count of rows whose Channel is 'Phone'.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy125",
+  "answer": {
+   "row_count": 584,
+   "first": [
+    [
+     "T-50005",
+     "Issue 113",
+     "P3",
+     "Open",
+     "Phone",
+     "Gita Vega",
+     "2025-01-23 05:18",
+     "425",
+     "",
+     "",
+     "Mobile",
+     "Enterprise"
+    ],
+    [
+     "T-50009",
+     "Issue 54",
+     "P3",
+     "Closed",
+     "Phone",
+     "Viktor Gupta",
+     "2025-05-13 06:56",
+     "82",
+     "2.0",
+     "3",
+     "Billing",
+     "Enterprise"
+    ],
+    [
+     "T-50016",
+     "Issue 130",
+     "P4",
+     "Solved",
+     "Email",
+     "Viktor Abbott",
+     "2025-02-11 20:54",
+     "470",
+     "28.5",
+     "5",
+     "Integrations",
+     "Enterprise"
+    ]
+   ]
+  },
+  "reading": "Tickets tab: the rows whose Customer Tier is 'Enterprise', the largest of the three tiers (Free, Pro, Enterprise), in sheet order with all 12 columns.",
+  "alternatives": [
+   {
+    "reading": "The same filter given as a count of tickets.",
+    "answer": [
+     [
+      584
+     ]
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "messy127",
+  "answer": [
+   [
+    "Viktor Abbott",
+    369
+   ],
+   [
+    "Viktor Gupta",
+    361
+   ],
+   [
+    "Gita Vega",
+    349
+   ],
+   [
+    "Tara Costa",
+    347
+   ],
+   [
+    "Kira Tanaka",
+    321
+   ],
+   [
+    "Chen Vega",
+    316
+   ],
+   [
+    "Liam Quist",
+    314
+   ],
+   [
+    "Farid Xu",
+    312
+   ],
+   [
+    "Tara Abbott",
+    311
+   ]
+  ],
+  "reading": "Tickets tab: count of rows by Assignee.",
+  "alternatives": [
+   {
+    "reading": "Read as a ratio: 3,000 tickets divided by the 9 assignees.",
+    "answer": [
+     [
+      333.33
+     ]
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "messy130",
+  "answer": [
+   [
+    "P1",
+    178
+   ],
+   [
+    "P2",
+    550
+   ],
+   [
+    "P3",
+    1482
+   ],
+   [
+    "P4",
+    790
+   ]
+  ],
+  "reading": "Tickets tab: count of rows by Priority, P1 (most urgent) to P4.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy134",
+  "answer": [
+   [
+    898
+   ]
+  ],
+  "reading": "Tickets tab: count of rows whose Channel is 'Chat'.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy138",
+  "answer": [
+   [
+    263
+   ]
+  ],
+  "reading": "Tickets tab: count of rows whose Status is 'Pending', the helpdesk status of a ticket that awaits the customer's reply ('Open' awaits the agent; 'Solved' and 'Closed' are done).",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy140",
+  "answer": [
+   [
+    "SKU10198",
+    "Enamel 14",
+    89.97
+   ]
+  ],
+  "reading": "Items tab: the row with the highest Unit Cost (what we pay, as against Unit Price), over all 900 items; it is SKU10198 (another SKU shares the description) and is flagged Discontinued.",
+  "alternatives": [
+   {
+    "reading": "The highest Unit Cost among items not Discontinued, since a discontinued item is no longer bought.",
+    "answer": [
+     [
+      "SKU10195",
+      "Chisel 43",
+      89.87
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy143",
+  "answer": [
+   [
+    47431
+   ]
+  ],
+  "reading": "Items tab: sum of QOH (quantity on hand) over all 900 items.",
+  "alternatives": [
+   {
+    "reading": "Sum of QOH over the 768 items not Discontinued.",
+    "answer": [
+     [
+      40514
+     ]
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "messy144",
+  "answer": [
+   [
+    16332
+   ]
+  ],
+  "reading": "Items tab: sum of QOH (units on hand) over the 283 items whose WH is 'West'.",
+  "alternatives": [
+   {
+    "reading": "Number of items (rows) whose WH is 'West'.",
+    "answer": [
+     [
+      283
+     ]
+    ]
+   },
+   {
+    "reading": "The items themselves: every row whose WH is 'West', in sheet order with all 11 columns.",
+    "answer": {
+     "row_count": 283,
+     "first": [
+      [
+       "SKU10000",
+       "Junction Box 26",
+       "Electrical",
+       "40",
+       "50",
+       "50.7",
+       "88.18",
+       "Shenzhen Volt",
+       "West",
+       "0",
+       "2025-04-28"
+      ],
+      [
+       "SKU10001",
+       "Wrench 21",
+       "Hand Tools",
+       "25",
+       "10",
+       "30.69",
+       "52.99",
+       "Kessel AG",
+       "West",
+       "0",
+       "2025-01-30"
+      ],
+      [
+       "SKU10003",
+       "Breaker 30",
+       "Electrical",
+       "12",
+       "10",
+       "62.17",
+       "122.69",
+       "Kessel AG",
+       "West",
+       "1",
+       "2025-06-02"
+      ]
+     ]
+    }
+   },
+   {
+    "reading": "Sum of QOH over the items in 'West' that are not Discontinued.",
+    "answer": [
+     [
+      13701
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy146",
+  "answer": [
+   [
+    83.53
+   ]
+  ],
+  "reading": "Items tab: mean of Unit Price over all 900 items (83.5298).",
+  "alternatives": [
+   {
+    "reading": "Mean of Unit Price over the 768 items not Discontinued.",
+    "answer": [
+     [
+      84.17
+     ]
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "messy147",
+  "answer": [
+   [
+    208
+   ]
+  ],
+  "reading": "Items tab: count of items (rows, one per SKU) whose Cat is 'Hand Tools'.",
+  "alternatives": [
+   {
+    "reading": "Units rather than items: sum of QOH over the rows whose Cat is 'Hand Tools'.",
+    "answer": [
+     [
+      12659
+     ]
+    ]
+   },
+   {
+    "reading": "Only hand tools still carried: rows whose Cat is 'Hand Tools' and that are not Discontinued.",
+    "answer": [
+     [
+      183
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy149",
+  "answer": [
+   [
+    236
+   ]
+  ],
+  "reading": "Items tab: count of items (rows, one per SKU) whose Cat is 'Electrical'.",
+  "alternatives": [
+   {
+    "reading": "Units rather than items: sum of QOH over the rows whose Cat is 'Electrical'.",
+    "answer": [
+     [
+      12486
+     ]
+    ]
+   },
+   {
+    "reading": "Only electrical parts still carried: rows whose Cat is 'Electrical' and that are not Discontinued.",
+    "answer": [
+     [
+      203
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy153",
+  "answer": [
+   [
+    "Shenzhen Volt",
+    45
+   ]
+  ],
+  "reading": "Suppliers tab: the supplier with the largest Lead Time (days).",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy155",
+  "answer": [
+   [
+    217
+   ]
+  ],
+  "reading": "Items tab: count of items (rows, one per SKU) whose Cat is 'Paint'.",
+  "alternatives": [
+   {
+    "reading": "Units rather than items: sum of QOH over the rows whose Cat is 'Paint'.",
+    "answer": [
+     [
+      10926
+     ]
+    ]
+   },
+   {
+    "reading": "Only paint products still carried: rows whose Cat is 'Paint' and that are not Discontinued.",
+    "answer": [
+     [
+      183
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy156",
+  "answer": [
+   [
+    365
+   ]
+  ],
+  "reading": "Items tab: count of items whose QOH is below their ROP (reorder point) and that are not Discontinued, since a discontinued item is not reordered; no item sits exactly at its ROP.",
+  "alternatives": [
+   {
+    "reading": "Every item whose QOH is below its ROP, discontinued ones included.",
+    "answer": [
+     [
+      434
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy157",
+  "answer": [
+   [
+    311
+   ]
+  ],
+  "reading": "Items tab: count of items (rows, one per SKU) whose WH is 'Central'.",
+  "alternatives": [
+   {
+    "reading": "Units rather than items: sum of QOH over the rows whose WH is 'Central'.",
+    "answer": [
+     [
+      16887
+     ]
+    ]
+   },
+   {
+    "reading": "Only items not Discontinued whose WH is 'Central'.",
+    "answer": [
+     [
+      262
+     ]
+    ]
+   },
+   {
+    "reading": "Only items actually in stock there: WH 'Central' and QOH above zero.",
+    "answer": [
+     [
+      254
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy159",
+  "answer": [
+   [
+    345
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Result is 'Fail' (one row per student, subject and term).",
+  "alternatives": [
+   {
+    "reading": "People rather than results: distinct students (Roll No) with at least one 'Fail' row, of 150.",
+    "answer": [
+     [
+      134
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy160",
+  "answer": [
+   [
+    "Ben Kumar",
+    914
+   ]
+  ],
+  "reading": "Marksheet tab: Marks summed per student over their 12 exams (6 subjects x 2 terms), the highest total; Ben Kumar (Roll No 2127, class X) also has the highest average.",
+  "alternatives": [
+   {
+    "reading": "Highest average of Marks per student over the exams taken.",
+    "answer": [
+     [
+      "Ben Kumar",
+      76.17
+     ]
+    ]
+   },
+   {
+    "reading": "Highest single mark: 14 different students have a row with Marks 100, so this reading names no one topper; in sheet order: Ben Rossi, Quinn Abbott, Quinn Vega, Gita Costa, Kira Gupta, Mina Moreau, Kira Ito, Zane Weber, Yara Ito, Asha Dube, Gita Quist, Wen Ito, Kira Costa, Elif Costa.",
+    "answer": {
+     "row_count": 14,
+     "first": [
+      [
+       "Ben Rossi",
+       100
+      ],
+      [
+       "Quinn Abbott",
+       100
+      ],
+      [
+       "Quinn Vega",
+       100
+      ]
+     ]
+    }
+   },
+   {
+    "reading": "The topper of each Class by total Marks.",
+    "answer": [
+     [
+      "VIII",
+      "Priya Weber",
+      853
+     ],
+     [
+      "IX",
+      "Mina Kumar",
+      875
+     ],
+     [
+      "X",
+      "Ben Kumar",
+      914
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy161",
+  "answer": [
+   [
+    59.39
+   ]
+  ],
+  "reading": "Marksheet tab: mean of Marks where Subject is 'Mathematics', over the 290 rows that have a mark (the Absent rows have none) (59.3897).",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy162",
+  "answer": [
+   [
+    81
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Result is 'Absent' (their Marks are blank).",
+  "alternatives": [
+   {
+    "reading": "People rather than exams: distinct students (Roll No) with at least one 'Absent' row.",
+    "answer": [
+     [
+      68
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy164",
+  "answer": [
+   [
+    "VIII",
+    58.87
+   ],
+   [
+    "IX",
+    57.75
+   ],
+   [
+    "X",
+    59.42
+   ]
+  ],
+  "reading": "Marksheet tab: mean of Marks by Class (the grade: VIII, IX, X), over the rows that have a mark (58.8662, 57.7473, 59.4226).",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy166",
+  "answer": [
+   [
+    300
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Subject is 'History' (150 students x 2 terms).",
+  "alternatives": [
+   {
+    "reading": "Only results with a mark: Subject 'History' rows whose Result is not 'Absent'.",
+    "answer": [
+     [
+      289
+     ]
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "messy167",
+  "answer": [
+   [
+    44
+   ]
+  ],
+  "reading": "Marksheet tab: count of distinct students (Roll No) whose Class is 'X'; they fill 528 result rows, 12 each, which is not a number of students.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy169",
+  "answer": [
+   [
+    100
+   ]
+  ],
+  "reading": "Marksheet tab: the highest Marks where Subject is 'English' (out of Max Marks 100; five students reached it).",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy171",
+  "answer": [
+   [
+    204
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Marks are above 90, strictly (one row per student, subject and term).",
+  "alternatives": [
+   {
+    "reading": "People rather than results: distinct students (Roll No) with at least one mark above 90, of 150.",
+    "answer": [
+     [
+      123
+     ]
+    ]
+   }
+  ],
+  "confidence": "medium"
+ },
+ {
+  "id": "messy172",
+  "answer": [
+   [
+    77.18
+   ]
+  ],
+  "reading": "Marksheet tab: mean of Attendance % over all 1,800 rows (77.1828); every student has 12 rows, so the mean per student is the same.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy173",
+  "answer": [
+   [
+    "Computer Science",
+    68
+   ],
+   [
+    "Mathematics",
+    58
+   ],
+   [
+    "History",
+    57
+   ],
+   [
+    "Biology",
+    55
+   ],
+   [
+    "English",
+    55
+   ],
+   [
+    "Science",
+    52
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Result is 'Fail', by Subject.",
+  "alternatives": [],
+  "confidence": "high"
+ },
+ {
+  "id": "messy177",
+  "answer": [
+   [
+    576
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Class is 'IX' (48 students x 12 exams).",
+  "alternatives": [
+   {
+    "reading": "Only results with a mark: Class 'IX' rows whose Result is not 'Absent'.",
+    "answer": [
+     [
+      550
+     ]
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "messy178",
+  "answer": [
+   [
+    1374
+   ]
+  ],
+  "reading": "Marksheet tab: count of rows whose Result is 'Pass'.",
+  "alternatives": [],
+  "confidence": "high"
+ }
+]

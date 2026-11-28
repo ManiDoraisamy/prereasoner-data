@@ -1,0 +1,157 @@
+[
+ {
+  "id": "fd/FD-0101",
+  "answer": 117.7,
+  "confidence": "high",
+  "how": "CSV: the one row with Name 'Deaths due to PM2.5' (Measure 'Estimated annual rate (age 30+)', 'per 100,000 adults'), Geo Place Name 'Kingsbridge - Riverdale' (UHF42 101), Time Period '2005-2007'; its Data Value.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0102",
+  "answer": "Central Harlem - Morningside Heights",
+  "confidence": "high",
+  "how": "CSV: 'Deaths due to PM2.5' rows for Time Period '2005-2007' (UHF42): Central Harlem - Morningside Heights 105.2 against East Harlem 100.5 in Data Value.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0103",
+  "answer": [
+   "UHF42",
+   "CD",
+   "UHF34"
+  ],
+  "confidence": "high",
+  "how": "CSV: row counts by the 'Geo Type Name' column over all 19,827 rows: UHF42 7,602, CD 7,257, UHF34 3,876 (then Borough 910, Citywide 182), largest first.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0104",
+  "answer": "2019",
+  "confidence": "high",
+  "how": "CSV: row counts by the 'Time Period' column over all rows: '2019' has 1,472 rows, the most (next '2010' 1,308, '2011' 1,201).",
+  "ambiguity": "Counting by the 'Start_Date' column instead gives 01/01/2015 (1,520 rows), because the annual '2015' rows (1,040) and the three-year '2015-2017' rows (480) share that start date; that reading answers 2015. The 'Time Period' column itself answers 2019."
+ },
+ {
+  "id": "fd/FD-0189",
+  "answer": 11489625,
+  "confidence": "high",
+  "how": "CSV: the row year 2022, st 48; column 'emp'.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0190",
+  "answer": "yes",
+  "confidence": "high",
+  "how": "CSV: the row year 1978, st 02; 'net_job_creation' is -904 (job_creation 35,185 less job_destruction 36,089; net_job_creation_rate -0.834).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0191",
+  "answer": "1978",
+  "confidence": "high",
+  "how": "CSV: the smallest value of the 'year' column (45 years, 1978 to 2022, 51 rows each).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0192",
+  "answer": [
+   "48",
+   "51"
+  ],
+  "confidence": "high",
+  "how": "CSV: rows year 2022 with st 48, 49, 50, 51; column 'estabs': 48 has 591,418, 51 has 189,321, 49 has 80,292, 50 has 18,714; the two largest, largest first.",
+  "ambiguity": "The sheet identifies states only by FIPS code in 'st', so the answer is the codes 48 and 51; the sheet prints no state names (by the FIPS standard these are Texas and Virginia)."
+ },
+ {
+  "id": "fd/FD-0113",
+  "answer": 93970,
+  "confidence": "high",
+  "how": "Sheet tool_input, left block (columns A-D): the row with 'Residence 1 Year Ago' California and 'Current Residence' Texas; its 'Estimate' (MOE 9,663); the Table sheet's Texas row under California agrees.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0114",
+  "answer": "California",
+  "confidence": "high",
+  "how": "Sheet tool_input, summary block (columns F-J): the largest 'Out-Movers Estimate' is California's 690,127 (then Florida 510,925, New York 481,544, Texas 478,570); summing the left block's flows out of each state gives the same order.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0115",
+  "answer": [
+   "Florida",
+   "Texas",
+   "California"
+  ],
+  "confidence": "high",
+  "how": "Sheet tool_input, summary block (columns F-J): the three largest 'In-Movers Estimate' values: Florida 636,933, Texas 611,942, California 422,075 (next North Carolina 339,255); the left block's flows summed by 'Current Residence' give the same order with or without Puerto Rico as an origin.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0116",
+  "answer": 46389,
+  "confidence": "high",
+  "how": "Sheet tool_input, left block (columns A-D): Estimate for Residence 1 Year Ago New York / Current Residence Florida (71,138) minus Estimate for Residence 1 Year Ago Florida / Current Residence New York (24,749).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0069",
+  "answer": 477,
+  "confidence": "high",
+  "how": "CSV: the row dated 'January 31 2024' (the first row that carries the CBP columns); column 'Children in CBP custody' (the separate column 'Children apprehended and placed in CBP custody*' reads 203 that day).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0070",
+  "answer": 61,
+  "confidence": "high",
+  "how": "CSV: the row dated 'February 15 2024': 'Children apprehended and placed in CBP custody*' 333 minus 'Children transferred out of CBP custody' 272.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0071",
+  "answer": 1693,
+  "confidence": "high",
+  "how": "CSV: the seven rows dated in March 2021 (March 23, 24, 25, 28, 29, 30, 31; the file begins March 23 2021); sum of 'Children discharged from HHS Care' = 209+268+280+248+229+215+244.",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0072",
+  "answer": "2021-08-19",
+  "confidence": "high",
+  "how": "CSV: the 23 rows dated in August 2021; the largest 'Children discharged from HHS Care' is 827 on 'August 19 2021' (next 743 on August 12, 719 on August 25).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0041",
+  "answer": 17127,
+  "confidence": "high",
+  "how": "Sheet MeanTotalAndPerCaseCosts: the row 'Salmonella spp., nontyphoidal' (Bacteria); column 'Mean total cost (millions)' (the title states 2023 U.S. dollars).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0042",
+  "answer": "Vibrio vulnificus",
+  "confidence": "high",
+  "how": "Sheet MeanTotalAndPerCaseCosts: the largest 'Mean per-case cost' over the 31 pathogen rows (and over every row, the subtotal and total lines included) is Vibrio vulnificus at 4,566,666.67 (next Listeria monocytogenes (total) 2,504,295.64, Clostridium botulinum 2,101,818.18).",
+  "ambiguity": null
+ },
+ {
+  "id": "fd/FD-0043",
+  "answer": [
+   "Salmonella spp., nontyphoidal",
+   "Campylobacter spp.",
+   "Toxoplasma gondii (total)"
+  ],
+  "confidence": "high",
+  "how": "Sheet MeanTotalAndPerCaseCosts: the three largest 'Mean total cost (millions)' over the 31 named pathogen rows (Bacteria, Parasites, Viruses): 17,127, 11,327.3 and 5,719.3, largest first; the 'Subtotal' and 'Total' lines left out.",
+  "ambiguity": "The sheet also prints a row 'Other foodborne gastroenteritis' (unspecified agents, 29,972.8 million), which is not a named pathogen; counting it as one gives ['Other foodborne gastroenteritis', 'Salmonella spp., nontyphoidal', 'Campylobacter spp.']. The 'Subtotal' (44,743.3) and 'Total' (74,716.1) lines are sums, not pathogens."
+ },
+ {
+  "id": "fd/FD-0044",
+  "answer": "no",
+  "confidence": "high",
+  "how": "Sheet MeanTotalAndPerCaseCosts: column 'Mean number of cases': Campylobacter spp. 845,024 against Salmonella spp., nontyphoidal 1,027,561.",
+  "ambiguity": null
+ }
+]

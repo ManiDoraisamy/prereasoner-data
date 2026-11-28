@@ -1,0 +1,118 @@
+{
+ "dataset": "fresh-dev (regress/sets/fresh_dev/questions.jsonl, the 176 questions the dev set uses)",
+ "questions_sha256": "e3cecca17046aaa1c1d8560c0d5f16a51c296a2171f298ae2547a82870d2f627",
+ "status": "proposed 2026-11-28; the owner confirms or overrides each verdict. questions.jsonl and the loader are unchanged.",
+ "method": "Eight reviewers (Claude Fable 5.2), each given a share of the workbooks, the questions and their answer types and nothing else, answered every question from the cells with their own code and named any second defensible reading. Their answers were compared with the key by the set's grader (regress/eval_sets.py fresh_agree); every disagreement and every second reading was then judged against the sheet. The engine's own answers are the dev replay's, on the recorded API answers, at commit 5309cbd9.",
+ "reviewed": 176,
+ "independent_answer_agrees_with_key": 175,
+ "verdicts": {
+  "Key right": 168,
+  "Key text wrong": 1,
+  "Accept both": 3,
+  "Key right; weak question": 2,
+  "Key right; accept the sheet's label": 1,
+  "Key right; grader rejects a right form": 1
+ },
+ "proposals": {
+  "FD-0040": {
+   "verdict": "Key text wrong",
+   "also_accept": [
+    [
+     "California",
+     "Florida",
+     "New York"
+    ]
+   ],
+   "reason": "The key's \"California5\" is the sheet's cell with its footnote mark 5; the state is California. Accept the name without the mark."
+  },
+  "FD-0058": {
+   "verdict": "Accept both",
+   "also_accept": [
+    20
+   ],
+   "reason": "21 distinct values of Cause of Death, one of them the line \"All causes\", which is no cause: 20 is as good an answer."
+  },
+  "FD-0077": {
+   "verdict": "Accept both",
+   "also_accept": [
+    200928
+   ],
+   "reason": "The statewide line prints 200,975; the 117 hospital lines add to 200,928. \"Across all hospitals combined\" allows either."
+  },
+  "FD-0173": {
+   "verdict": "Accept both",
+   "also_accept": [
+    0.6973764490543014
+   ],
+   "reason": "The cell stores the fraction 0.69738 and shows 70%; the key holds it as 69.738. The same answer at either scale."
+  },
+  "FD-0112": {
+   "verdict": "Key right; accept the sheet's label",
+   "also_accept": [
+    "From state sources [H]"
+   ],
+   "reason": "The sheet names the column \"From state sources [H]\"; the key writes \"State sources\". An answer in the sheet's own words is right."
+  },
+  "FD-0188": {
+   "verdict": "Key right; grader rejects a right form",
+   "also_accept": [
+    "Sep-23"
+   ],
+   "reason": "The sheet's column for September 2023 is headed \"Sep-23\"; the grader reads that text as 23 September of this year and rejects it."
+  }
+ },
+ "engine_first_answers_rescored": {
+  "whole": {
+   "replayed": 56,
+   "first_right_by_key": 21,
+   "first_right_by_proposal": 23,
+   "changed": [
+    "FD-0112",
+    "FD-0188"
+   ]
+  },
+  "sidebar": {
+   "replayed": 57,
+   "first_right_by_key": 18,
+   "first_right_by_proposal": 20,
+   "changed": [
+    "FD-0173",
+    "FD-0188"
+   ]
+  }
+ },
+ "yes_no_answers": {
+  "questions": 21,
+  "engine_first_answers_right_by_the_key_on_the_sidebar_payload": 14,
+  "of_them_the_right_word_by_accident": {
+   "FD-0016": "compares a sum across unrelated columns with the donor count; female and male donors are never compared",
+   "FD-0059": "multiplies the rate by a quarter label; no comparison with 1,000",
+   "FD-0076": "compares the Child Core Set's count with the number 2023, not with the Adult Core Set's count",
+   "FD-0092": "compares the payments with the number 2024, not with one billion",
+   "FD-0099": "tests whether the cases equal the number 2020",
+   "FD-0111": "compares two figures of Texas; California is never read (marked very likely wrong and retried)",
+   "FD-0190": "compares with the number 1978, not with zero"
+  },
+  "note": "A yes/no key is matched half the time by any answer. The grader cannot tell these from right answers; the read-as line can."
+ },
+ "engine_as_served_rescored": {
+  "records_at_commit": "5309cbd9",
+  "whole": {
+   "questions": 176,
+   "right_by_key": 146,
+   "became_right": [
+    "FD-0112",
+    "FD-0188"
+   ],
+   "misses_not_rescored": 11,
+   "right_by_proposal": 148
+  },
+  "sidebar": {
+   "questions": 176,
+   "right_by_key": 146,
+   "became_right": [],
+   "misses_not_rescored": 16,
+   "right_by_proposal": 146
+  }
+ }
+}
