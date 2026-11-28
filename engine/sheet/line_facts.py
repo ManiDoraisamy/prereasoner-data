@@ -87,9 +87,22 @@ def _block_ties(grid: Grid) -> dict[int, int]:
     subtotals leave lines outside them); and the same two read upward from the bottom, for a total printed over its
     block ("United States" over the states), where at least OVER_TIE_FIGURES figures must tie. A line that ties one way is
     no part of a sum the other way."""
-    under = _ties_one_way(grid, grid.filled, {}, 1)
-    over = _ties_one_way(grid, list(reversed(grid.filled)), under, OVER_TIE_FIGURES)
-    return {**over, **under}
+    return _blocks(grid)[0]
+
+
+def _blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
+    """_block_ties, and for each line that ties its own block the first and last row of the lines it adds up."""
+    spans: dict[int, tuple[int, int]] = {}
+    under = _ties_one_way(grid, grid.filled, {}, 1, spans)
+    over = _ties_one_way(grid, list(reversed(grid.filled)), under, OVER_TIE_FIGURES, spans)
+    return {**over, **under}, spans
+
+
+def block_spans(grid: Grid) -> dict[int, tuple[int, int]]:
+    """For each line whose figures tie the block of lines beside it (_block_ties: the lines since the last such line,
+    under it or over it), the first and last row of that block. A line that ties only the whole sum since the top, a
+    total of several blocks, has none: it adds up no block of its own."""
+    return _blocks(grid)[1]
 
 
 def _group_ties(grid: Grid, taken: dict[int, int]) -> dict[int, int]:
@@ -139,8 +152,9 @@ def _tied(total: float, value: float, cells: int, whole: bool) -> bool:
     return gap < 0.005 or (whole and gap <= min((cells + 1) / 2, ROUNDED_SHARE * abs(value)))
 
 
-def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: int) -> dict[int, int]:
+def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: int, spans: dict[int, tuple[int, int]] | None = None) -> dict[int, int]:
     ties: dict[int, int] = {}
+    block: list[int] = []                   # the rows summed since the last tie
     running: dict[int, float] = {}
     counted: dict[int, int] = {}
     whole: dict[int, float] = {}
@@ -160,15 +174,19 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
                    and _tied(running.get(c, 0.0), v, counted[c], c not in fractional and float(v).is_integer()))
         if hits >= fewest and hits * 2 >= len(numbers):
             ties[r] = hits
-            running, counted, fractional, closed = {}, {}, set(), True
+            if spans is not None and block:
+                spans[r] = (min(block), max(block))
+            running, counted, fractional, closed, block = {}, {}, set(), True, []
             continue
         if closed:
             hits = sum(1 for c, v in numbers.items() if v and c not in running_cells and whole_counted.get(c, 0) >= BLOCK_TIE_CELLS
                        and _tied(whole.get(c, 0.0), v, whole_counted[c], c not in whole_fractional and float(v).is_integer()))
             if hits >= fewest and hits * 2 >= len(numbers):
                 ties[r] = hits
-                running, counted, fractional = {}, {}, set()     # the whole sum runs on: a wider total may follow ("states", "states and territories", "total")
+                running, counted, fractional, block = {}, {}, set(), []     # the whole sum runs on: a wider total may follow ("states", "states and territories", "total")
                 continue
+        if numbers:
+            block.append(r)
         for c, v in numbers.items():
             running[c] = running.get(c, 0.0) + v
             whole[c] = whole.get(c, 0.0) + v

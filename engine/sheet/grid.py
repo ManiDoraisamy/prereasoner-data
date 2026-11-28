@@ -16,7 +16,9 @@ from engine.sheet.values import aside_number, format_kind, is_error, is_marker, 
 _RULE = re.compile(r"^(?:[-=_~]\s*){2,}$|^(?:[*.]\s*){3,}$")
 # The leader a printed table runs from a label to its figures ("Alabama...............", "  United States......."):
 # four dots or more ending a text that holds something else. An ellipsis is three.
-_LEADER = re.compile(r"(?<=\S)\s*(?:\.\s*){4,}$")
+# A leader: four or more dots to the cell's end, or two or more of the one-character leaders a word processor writes
+# for a run of dots (the ellipsis, the two-dot leader, the middle dot), with any dots after them.
+_LEADER = re.compile(r"(?<=\S)\s*(?:(?:\.\s*){4,}|(?:[\u2026\u2025\u00b7]\s*){2,}[.\u2026\u2025\u00b7\s]*)$")
 _LEADERS_FEWEST = 3
 
 

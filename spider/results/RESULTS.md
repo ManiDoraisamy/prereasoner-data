@@ -10,6 +10,70 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## Layout read on what clients send (blank lines, three header shapes, a subtotal's lines, a printed row total): fresh dev's first answers 136 -> 140 of 176 given the whole sheet with none lost, 134 -> 136 as the Sheets sidebar sends it (6 gained, 4 lost); every other dev set and the demo set unchanged (2026-11-28)
+
+- **The change** (`DECISIONS.md`, 2026-11-28): four importer fixes (two of them live since release a71d6cc8: a year
+  merged over the header, a header of years across; two new: a label merged down over the header's lines, the
+  sheet's blank lines kept) and four engine rules (a subtotal's label is the section of the lines it adds up; a
+  column printing the sum or mean of the columns beside it is a row total without a formula; a leader of ellipsis
+  characters; a compared column named by the period that tells it apart).
+- **Whole-sheet replay** (`python -X utf8 -m regress.run_dev_decisions --record --keep`, tag `c-1128`; the
+  references are these records). First answers right, before and after: fresh dev 136 -> 140 of 176 (gained
+  FD-0108, a printed row total; FD-0156, the year named; FD-0174, the states under "Central Region--Total";
+  FD-0175; none lost); messy 100 -> 100 of 120; WikiTableQuestions dev 229 -> 229 of 300; DataBench dev 257 -> 257
+  of 300; the demo set 86 -> 86 of 91, every label the reference's.
+- **As the Sheets sidebar sends fresh dev** (`--upload sidebar`, tags `upload-sidebar-1128` and `c-sidebar-1128`).
+  First answers right 134 -> 136 of 176; a right answer among the listed candidates 142 -> 146. Gained: FD-0108
+  (row total), FD-0117, FD-0118, FD-0120 (the Census housing table's 66 year bands, read once its blank lines
+  reach the compiler), FD-0154, FD-0156 (the coal table's year columns). Lost: FD-0173 and FD-0175 (the FAA
+  workbook, both thin-margin choices that flipped when another tab of the workbook gained sections; FD-0175 is
+  right in the whole-sheet replay), FD-0039 (now marked very likely wrong, so retried as served), FD-0035 (the
+  Medicaid table's first column is now named "State1" and the reading shows the tab's name in its place).
+  Messy as a client sends it: 98 -> 98 of 120.
+- **What it is and is not.** The six gains are the questions the rules were written for; the four losses are the
+  choice re-rolled on changed listings, not a rule misreading a sheet. Net it is two questions in 176 on the
+  product's path, four on the whole sheet. Ninety percent is not reached.
+- **Checks.** Hermetic `tests.run_all` passes but for one live test reached by direct address (it passes through
+  the proxy); the live suites pass through the database proxy, `tests.test_datasets` among them with the importer's
+  blank line under the demo assets workbook's header; `tests.test_sheet_compile` 82 of 82, `tests.test_program`
+  105 of 105; the web and add-on node tests pass.
+
+
+## As served on what clients send: fresh dev 146 of 176 right through the Sheets sidebar's payload (83.0%, the whole-sheet figure exactly), messy 104 of 120 (86.7%, against 108); every lookup right, no average right (2026-11-28)
+
+- **The measurement.** `python -X utf8 -m regress.run_dev_decisions --sets freshdev --served --upload sidebar` and
+  `--sets messy --served --upload`: each question through `KnowledgeReasoner.serve` and the retry its mark owes, on
+  the tables a client sends (the browser importer's CSV; fresh dev's workbooks as the Sheets sidebar reads them, the
+  tab in view first and eight tabs a read). Code 8ef59459 (release a71d6cc8's engine), run from a checkout frozen at
+  that commit so that later edits to the importer could not enter; the fresh dev run was stopped for the release's
+  gate and resumed (`--resume`). Records: `regress/sets/dev_decisions/served_upload_sidebar/freshdev.jsonl.gz`,
+  `served_upload_web/messy.jsonl.gz`; recorded answers `regress/sets/calls/2026-11-28-served-*`,
+  `regress/sets/retry_calls/2026-11-28-served-*`.
+
+  | As served, right | the engine's own answer | after the retry | the whole sheet, after the retry |
+  |---|---|---|---|
+  | fresh dev, sidebar payload, 176 | 135 | 146 (83.0%) | 146 (83.0%) |
+  | messy, a client's payload, 120 | 101 | 104 (86.7%) | 108 (90.0%) |
+
+- **Fresh dev by the mark its own answer carried**: very likely correct 40, 38 right; likely correct 102, 90
+  right; likely wrong 20, 7 right; very likely wrong 12, none right, 11 retried and all 11 right afterwards; 2 with
+  no mark (a request for the question's parts, a world route). So of the 30 wrong at the end, 14 were served as
+  likely or very likely correct, 13 as likely wrong with the retry one click away, and 3 otherwise.
+- **By the kind of question, after the retry**: lookup 43 of 43; filtered count 16 of 18; filtered sum 7 of 8;
+  group-by 9 of 10; date or period 16 of 21; yes/no 15 of 19; comparison 21 of 26; top-N 19 of 28; average 0 of 3.
+  The last two are where the sheets print regions and totals among their states, and where an average runs across
+  the columns of one line: neither is built today.
+- **Where a right answer exists at all** (the selection replay's listings, first answers). Fresh dev: a right
+  answer is among the listed candidates for 142 of 176 (80.7%) and served for 136. Messy 116 and 100 of 120;
+  WikiTableQuestions dev 263 and 229 of 300; DataBench dev 281 and 257 of 300. On government sheets the limit is
+  what the engine builds; on the others it is the choice among what it built. Choosing the single likeliest
+  candidate in place of the summed answer changes nothing (within one question on every set). The eight messy
+  answers listed right, served wrong and not retried are questions with two defensible readings ("how many women
+  work here": every woman, or the active ones).
+- **Ninety percent is not reached**, on either payload. Each reading fix measured this day moved about one
+  government question in 176.
+
+
 ## Release a71d6cc8 (no word list before the reader; "very likely correct" from 0.95; the chat prompt quotes no gate question; two importer fixes) live; Chrome gate 77 of 78 existing and 102 of 102 fresh (2026-11-28)
 
 - **What is live.** Engine `prereasoner-api-00376-jej` (`engine@sha256:c717a0ad...`, built from 8ef59459 by Cloud

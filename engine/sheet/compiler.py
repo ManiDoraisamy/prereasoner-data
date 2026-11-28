@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 
 from engine.sheet.formulas import column_letter
 from engine.sheet.grid import Grid, clean
+from engine.sheet.line_facts import block_spans
 from engine.sheet.line_roles import read_roles, repeats_line, spanned_columns
 from engine.sheet.model import Axis, Cell, Column, Context, Line, Note, Stray, TabModel, Table
 from engine.sheet.names import (AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, BLANK, DATE, DERIVED, F_CURRENCY, F_GENERAL, F_NUMBER, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_ROW_ARITH, FX_VOLATILE, HEADER, KEY, LABEL, MEASURE, MIXED, NOTE,
@@ -575,6 +576,60 @@ def _ties_to_others(member: Column, others: list[Column], records: list[Line]) -
     return nonzero >= 3 and tied >= _AXIS_TIE_SHARE * nonzero
 
 
+_ROW_TOTAL_MEMBERS = 4     # a printed row total adds at least this many figure columns beside it
+
+
+def _adds_up(total: Column, others: list[Column], records: list[Line]) -> bool:
+    """``total`` is the sum of ``others`` on most lines where it holds a nonzero figure (_AXIS_TIE_SHARE of at least
+    three): of all of them, or of all but one, the same one on those lines, while at least _ROW_TOTAL_MEMBERS are
+    added. Or it is their mean, of all that hold a figure on the line: a printed average of its line ("Average FY
+    2023" after twelve months) is a summary of the columns beside it as a total is."""
+    nonzero = whole = mean = 0
+    without: Counter = Counter()
+    for line in records:
+        cell = line.cells.get(total.position)
+        if cell is None or cell.kind != V_NUMBER or not cell.value:
+            continue
+        nonzero += 1
+        held = {o.position: c.value for o in others if (c := line.cells.get(o.position)) is not None and c.kind == V_NUMBER}
+        over = sum(held.values()) - cell.value
+        whole += abs(over) < 0.01
+        mean += len(held) >= _ROW_TOTAL_MEMBERS and abs(sum(held.values()) / len(held) - cell.value) < 0.005
+        for position, value in held.items():
+            if value and abs(over - value) < 0.01:
+                without[position] += 1
+    if nonzero < 3:
+        return False
+    if len(others) >= _ROW_TOTAL_MEMBERS and max(whole, mean) >= _AXIS_TIE_SHARE * nonzero:
+        return True
+    return len(others) > _ROW_TOTAL_MEMBERS and bool(without) and max(without.values()) >= _AXIS_TIE_SHARE * nonzero
+
+
+def _printed_row_totals(columns: list[Column], records: list[Line]) -> None:
+    """A figure column that prints the sum, or the mean, of the run of figure columns beside it, with no formula and
+    whatever its header says: all of the run, or for a sum all but one of them ("United States (excludes Washington, DC)" before fifty states
+    and Washington, DC; "which state collected the most" read the United States as the largest state, 2026-11-28). It
+    stands at an end of its run. It is marked ROW_TOTAL: it adds up its peers and is none of them."""
+    runs: list[list[Column]] = []
+    run: list[Column] = []
+    for column in columns:
+        if column.kind == V_NUMBER and column.role == MEASURE:
+            run.append(column)
+        elif column.role == SPACER or not column.filled:
+            continue
+        else:
+            runs.append(run)
+            run = []
+    runs.append(run)
+    for run in runs:
+        if len(run) <= _ROW_TOTAL_MEMBERS:
+            continue
+        for total, others in ((run[0], run[1:]), (run[-1], run[:-1])):
+            if _adds_up(total, others, records):
+                total.role = ROW_TOTAL
+                break
+
+
 def _true_members(members: list[Column], records: list[Line]) -> list[Column]:
     """An axis's members, without those that print a total of the others: one that ties to those before it. It is marked as what it is."""
     kept: list[Column] = []
@@ -764,6 +819,38 @@ def _printed_kinds(printed: list[Line], last_record_row: int) -> None:
             line.role = TOTAL
         else:
             line.role = SUBTOTAL
+
+
+_SUBTOTAL_LINES = 2     # a subtotal names a block of at least this many lines
+
+
+def _lines_of_subtotals(records: list[Line], printed: list[Line], grid: Grid) -> None:
+    """A subtotal names the lines it adds up, where the sheet gives them no section of their own: its label is their
+    section ("Central Region--Total" printed over six states: each state is under it, and "the states of the Central
+    Region" reads them; no band says so, the subtotal does). Which lines it adds: the rows its formulas read
+    (Line.scope), else the block its figures tie to (line_facts.block_spans). A label another printed line of the
+    table repeats ("Subtotal" under every block) names no block; a line adding other printed lines is a total of
+    blocks, and names none."""
+    subtotals = [line for line in printed if line.role == SUBTOTAL and line.label]
+    if not subtotals:
+        return
+    said = Counter(" ".join(line.label.split()).casefold() for line in printed if line.label)
+    spans: dict[int, tuple[int, int]] | None = None
+    printed_rows = {line.row for line in printed}
+    by_row = {line.row: line for line in records}
+    for line in subtotals:
+        span = line.scope
+        if span is None:
+            spans = block_spans(grid) if spans is None else spans
+            span = spans.get(line.row)
+        if span is None or said[" ".join(line.label.split()).casefold()] > 1:
+            continue
+        if any(span[0] <= r <= span[1] for r in printed_rows if r != line.row):
+            continue
+        members = [by_row[r] for r in range(span[0], span[1] + 1) if r in by_row]
+        if len(members) >= _SUBTOTAL_LINES and not any(member.section for member in members):
+            for member in members:
+                member.section = (line.label,)
 
 
 def _stray_key_lines(columns: list[Column], records: list[Line]) -> set[int]:
@@ -962,9 +1049,11 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
             header_grain[column.position] = period.kind if period is not None else P_YEAR if cell.kind == V_NUMBER and year_number(cell.value) else None
             if cell.kind == V_NUMBER and float(cell.value).is_integer():
                 sequence[column.position] = cell.value
+    _printed_row_totals(columns, records)
     axes = _axes(columns, header_grain, sequence, records)
     last_record = records[-1].row if records else 0
     _printed_kinds(printed, last_record)
+    _lines_of_subtotals(records, printed, grid)
     if not records and not printed and not header_rows:
         return None
     rows_seen = [line.row for line in records] + [line.row for line in printed]

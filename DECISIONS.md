@@ -5,6 +5,40 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## What a sheet's layout says, read on what clients send: blank lines, three header shapes, a subtotal's lines, a printed row total (2026-11-28)
+
+Every client sends the engine the browser importer's flat CSV of each worksheet, not the sheet
+(`spider/results/RESULTS.md`, 2026-11-28). These rules read more of a sheet's layout from that payload; none needs a
+formula or a style, which the payload does not carry.
+
+- **The importer** (`web/public/lib/workbook-import.js`; the web upload, the Sheets sidebar and the Excel task pane).
+  - The sheet's blank lines between its data lines stay in the CSV. A blank line is how a sheet sets a block apart,
+    and the engine's sheet compiler reads an uploaded table's lines with blank lines kept (`engine/tables.py`
+    `table_grid`) and a block's lone label as the section of the lines under it. Every reader of the rows themselves
+    skips a blank line (`engine/tables.py` `parse_rows`, `lib/shared.js` `parseCSV`), so the planner's tables, the
+    row counts and the import lineage are as they were.
+  - A header line may name its columns by years across (three or more whole numbers that read as years, rising or
+    falling along the line, beside a word); a number merged over the header's columns (a year) is their group
+    label as a word is; a header cell under a label merged down over it takes that label.
+  - Not changed: the importer still picks one header line and drops the lines over it, moves lines labelled with
+    an English total word to a "summaries" table, and refuses a workbook of more than eight worksheets. Sending the
+    sheet itself to the compiler would retire the first two; it changes the request API, three clients and what a
+    conversation stores, and is the owner's decision.
+- **The sheet compiler** (`engine/sheet/compiler.py`, `line_facts.py`, `grid.py`).
+  - A subtotal names the lines it adds up, where no band already names them: its label is their section
+    (`_lines_of_subtotals`). Which lines: the rows its formulas read, else the block its figures tie to
+    (`line_facts.block_spans`). A label another printed line of the table repeats names none.
+  - A figure column printing the sum, or the mean, of the run of figure columns beside it is a row total with no
+    formula needed: of all of the run, or for a sum of all but the same one ("United States (excludes Washington,
+    DC)" before fifty states and Washington, DC). At least four columns are added (`_printed_row_totals`).
+  - A leader written with ellipsis characters is a leader, as a run of dots is.
+- **The answer** (`engine/program/execute.py` `period_apart`): the column a rank across columns names is called by
+  the period that tells it apart from the others compared, where that is a period written in digits ("2023", not
+  "2023 Production", to "which year saw the greater production").
+- **Measured and not built**: an average across the columns of one line (no average of fresh dev is right as
+  served). It needs the query over a table's cells, the worded reading and the spreadsheet formula of the answer,
+  each for a new kind of aggregate.
+
 ## No word list stands before the reader; "very likely correct" is cut where it is true; the chat prompt quotes no gate question (2026-11-28)
 
 Three findings of the audit of 2026-11-28 (`spider/results/RESULTS.md`), fixed together.

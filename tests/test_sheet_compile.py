@@ -597,6 +597,55 @@ def test_rule_lines_are_spacers_and_never_names():
     assert model.lines[1].role == names.BLANK and names.S_RULE_LINE in model.lines[1].signals
 
 
+def test_a_subtotal_names_the_lines_it_adds_up():
+    """The FAA's pilots by region and state print each region's total over its states, with no band: "Central
+    Region--Total", then Iowa to Tennessee. "Which three states in the Central Region had the most pilots" could
+    name no such lines, and the retry it was owed came back empty (fresh dev as served, 2026-11-28). A subtotal's
+    label is the section of the lines it adds up: by its formulas' rows, else by the block its figures tie to. A
+    label every block's subtotal repeats names none of them."""
+    rows = [["Region and state", "Pilots", "Students"],
+            ["Central Region--Total", 60, 30], ["Iowa", 10, 5], ["Kansas", 20, 10], ["Missouri", 30, 15],
+            ["Eastern Region--Total", 600, 300], ["Maine", 100, 50], ["Ohio", 200, 100], ["Vermont", 300, 150]]
+    formulas = [[1, 1, "=SUM(B3:B5)"], [1, 2, "=SUM(C3:C5)"], [5, 1, "=SUM(B7:B9)"], [5, 2, "=SUM(C7:C9)"]]
+    for more in ({"formulas": formulas}, {}):
+        table = _tab(rows, **more).tables[0]
+        assert [line.label for line in table.printed] == ["Central Region--Total", "Eastern Region--Total"], (more, [line.label for line in table.printed])
+        assert all(line.role == names.SUBTOTAL for line in table.printed)
+        sections = {line.label: line.section for line in table.lines}
+        assert sections == {"Iowa": ("Central Region--Total",), "Kansas": ("Central Region--Total",), "Missouri": ("Central Region--Total",),
+                            "Maine": ("Eastern Region--Total",), "Ohio": ("Eastern Region--Total",), "Vermont": ("Eastern Region--Total",)}, (more, sections)
+    under = [["State", "Pilots", "Students"], ["Iowa", 10, 5], ["Kansas", 20, 10], ["Missouri", 30, 15], ["Subtotal", 60, 30],
+             ["Maine", 100, 50], ["Ohio", 200, 100], ["Vermont", 300, 150], ["Subtotal", 600, 300], ["Total", 660, 330]]
+    table = _tab(under).tables[0]
+    assert len(table.printed) == 3 and not any(line.section for line in table.lines), "a label the blocks share names no block"
+    named = [["State", "Pilots", "Students"], ["Iowa", 10, 5], ["Kansas", 20, 10], ["Missouri", 30, 15], ["Central", 60, 30],
+             ["Maine", 100, 50], ["Ohio", 200, 100], ["Vermont", 300, 150], ["Eastern", 600, 300], ["All regions", 660, 330]]
+    table = _tab(named).tables[0]
+    assert {line.label: line.section for line in table.lines}["Ohio"] == ("Eastern",) and {line.label: line.section for line in table.lines}["Iowa"] == ("Central",)
+
+
+def test_a_column_adding_up_the_columns_beside_it_is_a_row_total():
+    """The Census Bureau's state tax collections print "United States (excludes Washington, DC)" before fifty state
+    columns and Washington, DC, as values with no formula. "Which state collected the most motor fuel tax" read the
+    United States as the largest state (fresh dev as served, 2026-11-28). A figure column at an end of its run that
+    is the sum of the others on most lines, of all of them or of all but the same one, is the run's row total."""
+    head = ["Tax", "United States", "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Washington, DC"]
+    body = [["Property", 1, 2, 3, 4, 5, 9], ["Sales", 10, 20, 30, 40, 50, 7], ["Fuel", 3, 1, 4, 1, 5, 2], ["Income", 8, 6, 7, 5, 3, 1]]
+    without = [head] + [[row[0], sum(row[1:6]), *row[1:]] for row in body]
+    roles = {column.name: column.role for column in _tab(without).tables[0].columns}
+    assert roles["United States"] == names.ROW_TOTAL and roles["Alabama"] != names.ROW_TOTAL and roles["Washington, DC"] != names.ROW_TOTAL, roles
+    whole = [head] + [[row[0], sum(row[1:]), *row[1:]] for row in body]
+    assert {column.name: column.role for column in _tab(whole).tables[0].columns}["United States"] == names.ROW_TOTAL
+    last = [[*head[:1], *head[2:], "All"]] + [[row[0], *row[1:], sum(row[1:])] for row in body]
+    assert {column.name: column.role for column in _tab(last).tables[0].columns}["All"] == names.ROW_TOTAL
+    mean = [[*head[:1], *head[2:], "Average"]] + [[row[0], *row[1:], sum(row[1:]) / len(row[1:])] for row in body]
+    assert {column.name: column.role for column in _tab(mean).tables[0].columns}["Average"] == names.ROW_TOTAL, "a printed mean of its line"
+    apart = [head] + [[row[0], 1000 + at, *row[1:]] for at, row in enumerate(body)]
+    assert names.ROW_TOTAL not in {column.role for column in _tab(apart).tables[0].columns}, "a column that adds up nothing is a measure"
+    few = [["Nation", "Gold", "Silver", "Bronze", "Sum"], ["A", 1, 2, 3, 6], ["B", 2, 2, 2, 6], ["C", 5, 0, 1, 6], ["D", 3, 3, 3, 9]]
+    assert names.ROW_TOTAL not in {column.role for column in _tab(few).tables[0].columns}, "three columns are too few to say so by arithmetic alone"
+
+
 def test_a_label_columns_leader_dots_are_the_pages():
     """A printed table runs dots from each label to its figures (the Census Bureau's school finance tables:
     "Alabama...............", "  United States......."). Read as part of the name, no question found the line
@@ -615,6 +664,9 @@ def test_a_label_columns_leader_dots_are_the_pages():
     # two led cells are not a column of leaders
     few = _tab([["Name", "Amount"], ["Ann....", 1], ["Bob....", 2], ["Cy", 3], ["Di", 4], ["Ed", 5]]).tables[0]
     assert [cell_text(line.cells.get(0)) for line in few.lines][:2] == ["Ann....", "Bob...."]
+    # the leader a word processor writes: ellipsis characters, then a dot (the Census Bureau's housing tables)
+    dotted = _tab([["Area", "Rate"], ["United States\u2026\u2026\u2026.", 63.1], ["Northeast\u2026\u2026\u2026\u2026\u2026", 57.8], ["Midwest\u2026\u2026\u2026\u2026\u2026.", 69.1], ["West", 59.2]]).tables[0]
+    assert [cell_text(line.cells.get(0)) for line in dotted.lines] == ["United States", "Northeast", "Midwest", "West"]
     # a label that is a year under its leader is read as the year it is
     years = _tab([["Year", "Amount"], ["1990.....", 1], ["1991.....", 2], ["1992.....", 3]]).tables[0]
     assert [cell_text(line.cells.get(0)) for line in years.lines] == ["1990", "1991", "1992"]
@@ -1088,7 +1140,7 @@ TESTS = [
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
     test_a_closing_total_ends_its_table_when_records_resume, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
-    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
+    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,

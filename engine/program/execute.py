@@ -16,6 +16,7 @@ from engine.program.language import Agg, Breakdown, Calc, Check, Col, Program, R
 from engine.program.lowering import to_plan, to_query
 from engine.program.names import ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, GRAIN_CALENDAR_MONTH, MAX, MIN
 from engine.program.store import RequestTables
+from engine.sheet.values import parse_period
 from engine.sql_ast import render_query
 
 # The candidates run on SQLite's own floats: fifty of them on a large table cost what one costs in exact decimals. Their answers are compared with printed figures at 1e-6 and differ from exact arithmetic at about 1e-13. A chosen program's answer comes from run_dual, in exact decimals.
@@ -121,13 +122,35 @@ def displayed(program: Program, rows, tables: RequestTables) -> tuple[tuple, ...
     return _displayed(program, [tuple(_plain(cell) for cell in row) for row in rows], tables)
 
 
+def period_apart(table: CatalogTable, positions) -> dict[str, str]:
+    """{a compared column's name -> the period that tells it apart}: the words of its name that no other compared
+    column's name shares with all, where they are a period written in digits. "2023 Production" among "2024
+    Production" and "Percent Change Production" is 2023, the year "which year saw the greater production" asks for;
+    "Percent Change Production" keeps its name. Columns that share no word, or whose own words are no period, keep
+    their names: a month in words is a language's, and no rule of this file reads one."""
+    columns = [table.columns[position] for position in positions if position < len(table.columns)]
+    words = [column.name.split() for column in columns]
+    if len(words) < 2:
+        return {}
+    shared = set(words[0]).intersection(*words[1:])
+    if not shared:
+        return {}
+    own = {column.name: " ".join(word for word in held if word not in shared) for column, held in zip(columns, words)}
+    return {name: text for name, text in own.items() if text and parse_period(text) is not None and list(own.values()).count(text) == 1}
+
+
 def answered(program: Program, rows, catalog) -> tuple[tuple, ...]:
     """The rows as the answer gives them, the choice having read them as shown (_displayed): a verdict says Yes or No,
-    and a cell the answer takes from a column of numbers or days (a shown cell, the top line's, a column's lowest or
-    highest) reads as the sheet writes it ("£5.00", "April 27, 1966") where the column writes that value one way."""
+    a cell the answer takes from a column of numbers or days (a shown cell, the top line's, a column's lowest or
+    highest) reads as the sheet writes it ("£5.00", "April 27, 1966") where the column writes that value one way, and
+    the column a rank across columns names is called by the period that tells it apart from the others compared
+    (period_apart)."""
     rows = tuple(tuple(row) for row in rows)
     if not rows:
         return rows
+    if isinstance(program, Rank) and program.entity == ENTITY_PEER:
+        periods = period_apart(catalog.table(program.table), program.peers)
+        return tuple((periods.get(row[0], row[0]), *row[1:]) for row in rows) if periods else rows
     if isinstance(program, Check) and program.said is None:
         return tuple((("Yes" if row[0] == "True" else "No" if row[0] == "False" else row[0]), *row[1:]) for row in rows)
     sources: tuple = ()
