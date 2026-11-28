@@ -34,6 +34,11 @@ assert.equal(yearsHead.csv.split('\n')[0],'Field,1978,1983,1988,1993');
 assert.equal(yearsHead.csv.split('\n').length,3);
 assert.equal(normalize([['Alabama',2020,1999,2005],['Alaska',1,2,3]]).import.headerRow,null);
 assert.equal(normalize([['Region',5,6,7],['East',1,2,3]]).import.headerRow,null);
+const tall=XLSX.utils.aoa_to_sheet([['State','Benefits',null,null,'Administration',null,null],[null,'Total','Federal','State','Total','Federal','State'],
+  ['Alabama',8109,5977,2132,292,173,119],['Alaska',2715,2074,640,188,108,80]]);
+tall['!merges']=[{s:{r:0,c:0},e:{r:1,c:0}},{s:{r:0,c:1},e:{r:0,c:3}},{s:{r:0,c:4},e:{r:0,c:6}}];
+assert.equal(WORKBOOK_IMPORT.normalize(tall,XLSX).csv.split('\n')[0],
+  'State,Benefits Total,Benefits Federal,Benefits State,Administration Total,Administration Federal,Administration State');
 const fixtures=[['eval-formesign-assets-xls/assets.xls',3,4],['eval-neartail-supplier-report-xlsx/payments.xlsx',30,11],
   ['eval-formesign-procurement-xlsx/procurement.xlsx',1007,2]];
 for(const [file,rows,header] of fixtures){

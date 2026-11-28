@@ -73,7 +73,15 @@
     if(start<0)start=rows.findIndex((r,i)=>i<64&&count(r)*3>=width*2&&yearsAcross(r));
     const inferredHeader=start>=0;
     if(!inferredHeader){start=-1;warnings.push('No header row was identified. All rows were kept with column-letter names.');}
-    const headers=inferredHeader?rows[start]:Array(width).fill(null);
+    // A label merged down over the header's lines ("State" beside "Benefits" over "Total, Federal, State") sits in
+    // the merge's first cell, above the line that names the other columns: the header cell under it is blank, and
+    // the states' column was named "Column A" (MACPAC's Medicaid spending by state, 2026-11-28). It names its column.
+    const mergedDown=c=>{
+      const at=start+bounds.s.r, column=c+bounds.s.c;
+      const merge=merges.find(m=>m.s.c===column&&m.e.c===column&&m.s.r<at&&m.e.r>=at);
+      return merge?named(rows[merge.s.r-bounds.s.r]?.[c]):'';
+    };
+    const headers=inferredHeader?rows[start].map((v,c)=>filled(v)?v:(mergedDown(c)||v)):Array(width).fill(null);
     const unnamed=headers.map((v,c)=>c).filter(c=>!filled(headers[c]));
     // A merged header can span multiple fields; preserve each cell position.
     if(unnamed.some(c=>merges.some(m=>m.s.r<=start+bounds.s.r&&m.e.r>=start+bounds.s.r&&m.s.c<=c+bounds.s.c&&m.e.c>=c+bounds.s.c)))
