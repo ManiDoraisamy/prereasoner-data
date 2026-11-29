@@ -758,6 +758,7 @@
 {"pair": "5e0661245ab9e362", "set": "wtq", "book": "csv/204-csv/944.csv", "table": "table", "column": "*", "kind": "table", "property": "geo", "judge_a": "right", "judge_b": "right"}
 {"pair": "5e1cc77604c0c971", "set": "wtq", "book": "csv/203-csv/621.csv", "table": "table", "column": "*", "kind": "table", "property": "numberOfEmployees", "judge_a": "wrong", "judge_b": "wrong"}
 {"pair": "5e1fc934a87742ea", "set": "wtq", "book": "csv/203-csv/116.csv", "table": "table", "column": "*", "kind": "table", "property": "birthDate", "judge_a": "right", "judge_b": "right"}
+{"pair": "5e303538bc32b5b6", "set": "messy", "book": "orders", "table": "orders_export_1", "column": "Lineitem sku", "kind": "column", "property": "codeValue", "judge_a": "right", "judge_b": "wrong", "text": "table Lineitem sku | Lineitem sku: OT-03; CM-02; WS-04; CT-07; SC-05; BH-06"}
 {"pair": "5e47066d4312412c", "set": "wtq", "book": "csv/204-csv/154.csv", "table": "table", "column": "*", "kind": "table", "property": "duration", "judge_a": "wrong", "judge_b": "wrong"}
 {"pair": "5e7211bc80dfa30c", "set": "messy", "book": "roster", "table": "roster", "column": "FT/PT", "kind": "column", "property": "aggregateRating", "judge_a": "wrong", "judge_b": "wrong", "text": "table FT/PT | FT/PT: FT; PT"}
 {"pair": "5e914ad2ebc404b2", "set": "wtq", "book": "csv/204-csv/564.csv", "table": "table", "column": "*", "kind": "table", "property": "inLanguage", "judge_a": "wrong", "judge_b": "wrong"}
