@@ -125,6 +125,8 @@ Important invariants:
   128 tokens is judged as cut there); the ones left undecided, and the properties any entity has, are unknown; every
   other property is taken as not held. An unknown label is no part of the loss, of a threshold or of a score, and an
   instance that leaves one unknown states no class and is no part of a class's signature, fit or calibration.
+- A label of an ordinary table weighs four times a publisher's in the loss (`ORDINARY_TABLE_WEIGHT`, chosen on the
+  judged development fires): one instance in sixteen is an ordinary table, and all of what serving reads is.
 - A property's threshold holds the precision floor on the ordinary tables among its validation instances as well as
   on all of them: nine validation instances in ten are a publisher's rows, and a threshold certified on the whole
   says little of what a person uploads. Promotion checks it.

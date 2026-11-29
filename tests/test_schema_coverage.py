@@ -698,7 +698,7 @@ def test_an_unknown_label_is_no_part_of_the_fit_or_of_a_score():
     a, b = "https://schema.org/postalCode", "https://schema.org/codeValue"
     known = np.ones(labels.shape, dtype=bool)
     known[::3, 0] = False                              # a third of the first property's labels, on every split
-    fit = lambda y, mask: fit_head(vectors, y, split, (a, b), device=torch.device("cpu"), known=mask)  # noqa: E731
+    fit = lambda y, mask: fit_head(vectors, y, split, (a, b), device=torch.device("cpu"), weights=mask.astype(np.float64))  # noqa: E731
     said_no, said_yes = labels.copy(), labels.copy()
     said_no[::3, 0], said_yes[::3, 0] = 0.0, 1.0       # whatever stands where nothing is known
     first, probabilities, _record = fit(said_no, known)
@@ -708,6 +708,15 @@ def test_an_unknown_label_is_no_part_of_the_fit_or_of_a_score():
     plain = fit_head(vectors, labels, split, (a, b), device=torch.device("cpu"))[0]
     assert all(torch.equal(whole[key], plain[key]) for key in whole), "a corpus with nothing unknown lost its head"
     assert not torch.equal(first["weight"], whole["weight"]), "the mask changed nothing: the unknown labels were fitted"
+    # An ordinary table's labels weigh more than a publisher's, and an unknown one still weighs nothing.
+    from training.schema_org.train_property_head import ORDINARY_TABLE_WEIGHT, label_weights
+
+    ordinary_rows = np.zeros(240, dtype=bool)
+    ordinary_rows[:40] = True
+    weighed = label_weights(known, ordinary_rows)
+    assert ORDINARY_TABLE_WEIGHT > 1 and weighed[1, 0] == ORDINARY_TABLE_WEIGHT and weighed[41, 0] == 1.0 and weighed[0, 0] == 0.0
+    heavier = fit_head(vectors, labels, split, (a, b), device=torch.device("cpu"), weights=weighed)[0]
+    assert not torch.equal(heavier["weight"], first["weight"]), "the ordinary tables' weight changed nothing"
 
     # Calibration: a validation instance scored at the top whose label is unknown is no false positive.
     scores = np.zeros((240, 2), dtype=np.float32)

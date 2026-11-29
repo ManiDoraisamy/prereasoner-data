@@ -70,6 +70,13 @@ MIN_CLASS_EVIDENCE_COVERAGE = 0.25
 MIN_CLASS_TEST_PRECISION = 0.90
 MIN_CLASS_TEST_RECALL = 0.60
 MIN_CLASS_TEST_EVIDENCE_COVERAGE = 0.20
+# How many times a label of an ordinary table weighs in the loss against a publisher's. One instance in sixteen
+# is an ordinary table, and at an equal weight the head still fired, on the ordinary tables it was fitted on, 40
+# labels the judges call wrong. Read on the judged development workbooks at single precision (right / wrong
+# fires): 89 / 52 at a weight of 1, 88 / 39 at 4, 78 / 29 where the two populations weigh the same (16.4); the
+# corpus's own held-out rows stand level at all three (spider/results/RESULTS.md, 2026-11-29). Chosen on those
+# development fires, so their precision is no longer an estimate free of this choice.
+ORDINARY_TABLE_WEIGHT = 4.0
 
 
 def _training_properties(property_order, property_support, property_groups) -> tuple[str, ...]:
@@ -429,8 +436,17 @@ def load_training_set(corpus_path: str | Path, contract) -> dict:
     # The instances labelled fire by fire are the ordinary tables: what a person uploads (calibrate_properties).
     ordinary = np.array([not item.states_classes for item in instances], dtype=bool)
     return {"instances": instances, "properties": properties, "prop_index": prop_index, "labels": labels,
-            "known": known, "ordinary": ordinary, "property_support": property_support,
-            "property_groups": property_groups, "split_index": split_index, "class_index": class_index}
+            "known": known, "ordinary": ordinary, "weights": label_weights(known, ordinary),
+            "property_support": property_support, "property_groups": property_groups,
+            "split_index": split_index, "class_index": class_index}
+
+
+def label_weights(known: np.ndarray, ordinary: np.ndarray) -> np.ndarray:
+    """What each label weighs in the loss: nothing where it is not known, ORDINARY_TABLE_WEIGHT on an ordinary
+    table, one on any other instance."""
+    weights = known.astype(np.float64)
+    weights[ordinary] *= ORDINARY_TABLE_WEIGHT
+    return weights
 
 
 # The L2 penalties tried, strongest first: each solve starts from the stronger one's solution, and the search ends
@@ -441,7 +457,7 @@ MAX_ITERATIONS = 5000
 
 
 def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, properties, *, device,
-             known: np.ndarray | None = None):
+             weights: np.ndarray | None = None):
     """SOLVE the head; do not search for it.
 
     The head is one linear layer under a convex loss, so a corpus has one best head for a given penalty. It was
@@ -453,8 +469,9 @@ def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, prop
     negatives over positives, capped at 30) with an L2 penalty on the weights of the standardised features,
     minimised from zero by full-batch L-BFGS to a gradient tolerance. No step draws a random number.
 
-    ``known`` (instances x properties) says which labels are established. One that is not is no part of the loss, on
-    train or on validation: the mean is over the known labels, and a property's negatives are its known ones.
+    ``weights`` (instances x properties; label_weights) says what each label weighs: nothing where it is not
+    established, more on an ordinary table. The loss, on train and on validation, is the weighted mean over the
+    labels, and a property's negatives over positives are counted by weight.
 
     -> (state, the probability of every property on every instance, what the fit did)."""
     import torch
@@ -468,16 +485,16 @@ def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, prop
     mean, scale = raw[train].mean(0), raw[train].std(0).clamp(min=1e-12)
     x_train, x_held = (raw[train] - mean) / scale, (raw[validation] - mean) / scale
     y_train, y_held = y[train], y[validation]
-    counted = torch.ones_like(y) if known is None else torch.from_numpy(known).to(device).double()
+    counted = torch.ones_like(y) if weights is None else torch.from_numpy(weights).to(device).double()
     k_train, k_held = counted[train], counted[validation]
     positives = (y_train * k_train).sum(0)
     pos_weight = ((k_train.sum(0) - positives) / positives.clamp(min=1)).clamp(max=30)
 
     def loss_fn(logits, target, kept):
-        # The mean over the known labels: an unknown one weighs nothing, and the mean over all of them is rescaled.
-        # Written so, a corpus with nothing unknown is the plain mean in every operation, forward and backward, and
-        # keeps the head it had to the last bit (a mean rewritten as a sum over a count moved the last bits of the
-        # gradient and, on real data, of the solved weights).
+        # The weighted mean over the labels: an unknown one weighs nothing, and the mean over all of them is
+        # rescaled. Written so, a corpus of publishers' rows alone is the plain mean in every operation, forward and
+        # backward, and keeps the head it had to the last bit (a mean rewritten as a sum over a count moved the last
+        # bits of the gradient and, on real data, of the solved weights).
         mean = torch.nn.functional.binary_cross_entropy_with_logits(logits, target, weight=kept, pos_weight=pos_weight)
         return mean * (kept.numel() / kept.sum())
 
@@ -621,7 +638,7 @@ def main() -> None:
         batch_size=args.batch_size, encoder_artifact_sha256=encoder_artifact_sha256,
     )
     best_state, probabilities, fit = fit_head(
-        embeddings, labels, split_index, properties, device=device, known=known,
+        embeddings, labels, split_index, properties, device=device, weights=training_set["weights"],
     )
     thresholds, property_metrics, qualified_properties = calibrate_properties(
         probabilities, labels, split_index, prop_index,
@@ -774,6 +791,7 @@ def main() -> None:
             "embedding_precision": EMBEDDING_PRECISION,
             "best_validation_bce": fit["best_validation_bce"],
             "unknown_labels": int((~known).sum()),
+            "ordinary_table_weight": ORDINARY_TABLE_WEIGHT,
             "selection_data": ("train", "validation"),
             "evaluation_data": ("test",),
         },
