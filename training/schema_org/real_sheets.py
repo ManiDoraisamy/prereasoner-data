@@ -29,7 +29,10 @@ from collections import Counter
 from pathlib import Path
 
 SETS = ("demo", "messy", "databench", "wtq", "freshdev")       # the development workbooks: the measure
-TRAINING = "wtq-train"                                          # ordinary tables the corpus is fitted on
+# Ordinary tables the corpus is fitted on, never a measure: WikiTableQuestions' training tables that no dev question
+# reads, and the tables of BIRD's training databases (not fetched by regress.eval_sets: bird_training_databases).
+TRAINING = ("wtq-train", "bird-train")
+BIRD_ROWS = 500                 # the rows of a database table read as a sheet someone uploads
 
 
 def pair_id(text: str, uri: str) -> str:
@@ -53,17 +56,55 @@ def table_texts(table: dict):
             {"name": str(column or "column"), "columns": [str(column or "value")], "rows": [[cell] for cell in kept][:MAXVALS]})
 
 
+def bird_training_databases(books=None):
+    """(database, request tables) of BIRD's training databases (Li et al., NeurIPS 2023; CC BY-SA 4.0), each table's
+    first BIRD_ROWS rows as a client would upload them: a CSV of the header and the rows, read as an uploaded sheet
+    is. The databases are BIRD's train.zip (https://bird-bench.github.io/) unpacked under
+    PREREASONER_DATASETS/bird/extracted/train/train_databases; regress.eval_sets does not fetch them."""
+    import sqlite3
+
+    from engine.tables import canonical_table_name, csv_table, normalize_tables
+    from regress import eval_sets
+    from regress.run_dev_decisions import csv_text
+
+    root = eval_sets.datasets() / "bird" / "extracted" / "train" / "train_databases"
+    if not root.is_dir():
+        raise FileNotFoundError(f"{root} is missing: unpack BIRD's train.zip there (https://bird-bench.github.io/)")
+    for path in sorted(root.glob("*/*.sqlite")):
+        if books is not None and path.parent.name not in books:
+            continue
+        connection = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+        connection.text_factory = lambda value: value.decode("utf-8", errors="replace")
+        try:
+            names = [row[0] for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")]
+            request = []
+            for position, name in enumerate(names):
+                quoted = '"' + name.replace('"', '""') + '"'        # a table's own name, from the database's catalog
+                cursor = connection.execute(f"SELECT * FROM {quoted} LIMIT {BIRD_ROWS}")  # nosec B608
+                header = [column[0] for column in cursor.description]
+                rows = cursor.fetchall()
+                if len(rows) >= 3:
+                    request.append(csv_table(csv_text([header, *rows]), canonical_table_name(name, position)))
+        finally:
+            connection.close()
+        yield path.parent.name, normalize_tables(request)
+
+
 def workbook_tables(name: str, books=None):
-    """(workbook, request tables) of a set, each workbook as a client uploads it: a development set, or
-    ``wtq-train``, the WikiTableQuestions training tables no dev question reads (``books``: only these)."""
+    """(workbook, request tables) of a set, each workbook as a client uploads it: a development set, or a training
+    set (TRAINING; ``books``: only these)."""
     from engine.tables import csv_table
     from regress import eval_sets
     from regress import run_dev_decisions as dev
 
-    if name == TRAINING:
+    if name == "wtq-train":
         for item in eval_sets.wtq_training_tables():
             if books is None or item.book in books:
                 yield item.book, dev.tables_of(item, "csv")
+        return
+    if name == "bird-train":
+        yield from bird_training_databases(books)
         return
     if name == "demo":
         for folder in sorted(Path("web/public/dataset").iterdir()):
@@ -150,7 +191,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     texts = commands.add_parser("texts")
     texts.add_argument("--out", required=True)
-    texts.add_argument("--sets", nargs="+", default=list(SETS), choices=(*SETS, TRAINING))
+    texts.add_argument("--sets", nargs="+", default=list(SETS), choices=(*SETS, *TRAINING))
     fires = commands.add_parser("fires")
     fires.add_argument("--texts", required=True)
     fires.add_argument("--cache", action="append", required=True)

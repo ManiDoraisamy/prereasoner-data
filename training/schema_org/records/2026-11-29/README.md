@@ -20,7 +20,7 @@ it, the scored corpus by hash, the encoder each embedding cache states, and ever
 | `weight_grid_on_its_test.json` | Those three fits on their corpus's test split (716a2756: the equal draw and the 3,204 texts with the third judge's labels) |
 | `second_on_its_test.json`, `second_on_released_test.json`, `second_real_workbooks.json` | The second head promoted (07573040: corpus cfe5bcb4, the official job at d974962a) against the first (ca66e5f2) and the head before the day (cef8a43c), at single precision, written by the code at d974962a |
 | `weights_real_workbooks.json`, `round_two_weights_on_its_test.json` | Fits at other weights of an ordinary table's label, on the 899 tables and on all 1,331 (the strict check in force), on the real-workbook texts and on the corpus's test split |
-| `ordinary_tables_judgments.jsonl` | Every judge's verdict on every fire on the WikiTableQuestions training tables, by the text's sha256, and the label settled from them: what `training/schema_org/fixtures/ordinary_sheets.jsonl` holds (`scripts/ordinary_tables_fixture.py` settles them) |
+| `ordinary_tables_judgments.jsonl` | Every judge's verdict on every fire on the training tables (WikiTableQuestions' and BIRD's), by the text's sha256, and the label settled from them: what `training/schema_org/fixtures/ordinary_sheets.jsonl` holds (`scripts/ordinary_tables_fixture.py` settles them) |
 
 `scripts/` holds what `training/schema_org` does not: `embed_job.sh` and `embed_texts.py` (one GPU lease that embeds a
 list of texts by the trainer's own call), `exact_fit.py` (the fit with no seed), `exact_fit_real.py` and
@@ -29,7 +29,7 @@ root at 26e92285, whose trainer they call; none of them writes a head that `trai
 The pod's: `pod_fit_job.sh` (one lease: the official job on a candidate corpus and its manifest, then the scores read
 there), `fetch_bundle.py` (the adapter and the released head from the public bundle), `embed_extra.py`, `probe_pod.py`,
 `weighted_fit.py` (the trainer's fit at another weight of the ordinary tables), `two_floor.py` (what the threshold rule
-does with no refit), `floor_rules.py` (how a threshold should answer to the ordinary tables, with no refit: the rules
+does with no refit), `bird_texts.py` (what the head reads on BIRD's training tables, before the loader was in `real_sheets`), `floor_rules.py` (how a threshold should answer to the ordinary tables, with no refit: the rules
 compared before the check became a test) and `prep_round2.py` (the unjudged fires as the judges read them); they run
 at 9d657f3d or later. `pod_fit_job.sh` also fits at other weights when given them.
 

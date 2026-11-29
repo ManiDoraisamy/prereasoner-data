@@ -844,12 +844,13 @@ def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
     digest = lambda text: hashlib.sha256(text.encode("utf-8")).hexdigest()  # noqa: E731
     with tempfile.TemporaryDirectory() as folder:
         fixture = Path(folder) / "ordinary.jsonl"
-        lines = [{"book": "csv/1.csv", "table": "table", "column": "*", "kind": "table", "text_sha256": digest(texts["*"]),
-                  "right": [], "wrong": ["dissolutionDate"], "aside": ["foundingDate"]},
-                 {"book": "csv/1.csv", "table": "table", "column": "Team", "kind": "column", "text_sha256": digest(texts["Team"]),
-                  "right": ["sportsTeam"], "wrong": [], "aside": []}]
+        lines = [{"set": "wtq-train", "book": "csv/1.csv", "table": "table", "column": "*", "kind": "table",
+                  "text_sha256": digest(texts["*"]), "right": [], "wrong": ["dissolutionDate"], "aside": ["foundingDate"]},
+                 {"set": "wtq-train", "book": "csv/1.csv", "table": "table", "column": "Team", "kind": "column",
+                  "text_sha256": digest(texts["Team"]), "right": ["sportsTeam"], "wrong": [], "aside": []}]
         fixture.write_text("".join(json.dumps(line) + "\n" for line in lines), encoding="utf-8", newline="\n")
-        made = {item.relation: item for item in ordinary_sheet_instances(contract, fixture=fixture, tables=[("csv/1.csv", [table])])}
+        made = {item.relation: item for item in ordinary_sheet_instances(
+            contract, fixture=fixture, tables={"wtq-train": [("csv/1.csv", [table])]})}
         whole, column = made["ordinary_sheets.table"], made["ordinary_sheets.column"]
         assert whole.properties == () and set(whole.unknown) == generic | {uri("foundingDate")}
         assert uri("dissolutionDate") not in whole.unknown, "a property both judges call wrong is known: it is not held"
@@ -861,7 +862,7 @@ def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
         # The judges read a text. A table that no longer reads as that text has no label.
         moved = {**table, "rows": table["rows"][:4]}
         try:
-            list(ordinary_sheet_instances(contract, fixture=fixture, tables=[("csv/1.csv", [moved])]))
+            list(ordinary_sheet_instances(contract, fixture=fixture, tables={"wtq-train": [("csv/1.csv", [moved])]}))
         except ValueError as said:
             assert "2 of 2 judged texts" in str(said), said
         else:
@@ -870,15 +871,19 @@ def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
     held = _ordinary_lines(ORDINARY_SHEETS)
     names = {prop.name for prop in contract.properties.values()}
     generic_names = {contract.properties[item].name for item in generic}
-    assert len({line["text_sha256"] for line in held}) == len(held) == 4782 and len({line["book"] for line in held}) == 1331
+    from training.schema_org.real_sheets import TRAINING
+
+    assert len({line["text_sha256"] for line in held}) == len(held) == 6210
+    assert {name: sum(1 for line in held if line["set"] == name) for name in TRAINING} == {"wtq-train": 4782, "bird-train": 1428}
+    assert len({(line["set"], line["book"], line["table"]) for line in held}) == 1843
     assert all("text" not in line for line in held), "the fixture names a text by its hash; the dataset holds the text"
     for line in held:
         said = [*line["right"], *line["wrong"], *line["aside"]]
         assert len(set(said)) == len(said) and set(said) <= names - generic_names, (line["book"], line["column"], said)
     assert {key: sum(len(line[key]) for line in held) for key in ("right", "wrong", "aside")} == {
-        "right": 644, "wrong": 1839, "aside": 325}
+        "right": 812, "wrong": 2155, "aside": 370}
     print("  PASS  an ordinary table's text holds what both judges call right, leaves unknown what they set aside, "
-          f"and loses its label when it is no longer that text ({len(held)} texts of 1,331 tables)")
+          f"and loses its label when it is no longer that text ({len(held)} texts of 1,843 tables of two training sets)")
 
 
 TESTS = [

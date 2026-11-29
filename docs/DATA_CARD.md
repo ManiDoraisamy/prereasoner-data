@@ -118,6 +118,6 @@ ignored experiment directories; promotion is the only writer of runtime model fi
 
 Source terms and attribution are in `THIRD_PARTY.md` and `docs/SOURCE_DATA.md`. Mapping an
 observation into Schema.org does not change its upstream license. Public fixtures contain no
-customer rows. The ordinary tables are WikiTableQuestions tables (CC BY-SA 4.0), read from the fetched
-dataset: the repository holds each text's hash and labels, never the tables. Consent-bound evaluation metadata, when an operator has it, belongs under ignored
+customer rows. The ordinary tables are WikiTableQuestions tables and the tables of BIRD's training databases
+(both CC BY-SA 4.0), read from the datasets: the repository holds each text's hash and labels, never the tables. Consent-bound evaluation metadata, when an operator has it, belongs under ignored
 `regress/private/` and must not be published.

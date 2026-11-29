@@ -1,4 +1,4 @@
-"""The ordinary-sheets fixture from every judgement so far: one line a text of a WikiTableQuestions training table (its
+"""The ordinary-sheets fixture from every judgement so far: one line a text of a table of a training set (its set,
 table, column and kind, the text's sha256, never the text) with the properties held right, held wrong and set aside.
 
 A fire is right or wrong where two judges say so; where one says so and the other only doubts, a third judge's verdict
@@ -15,6 +15,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+SETS = tuple(os.environ.get("SETS", "wtq-train,bird-train").split(","))     # the training sets the fixture holds
 split = sys.argv.index("--")
 texts_path, out_path, pair_files = sys.argv[1], sys.argv[2], sys.argv[3:split]
 said: dict[str, dict[str, str]] = {"a": {}, "b": {}, "c": {}}
@@ -53,7 +54,7 @@ for path in pair_files:
 labels: dict[str, dict[str, list]] = {}
 counts = Counter()
 for pair, row in pairs.items():
-    if row["set"] != "wtq-train":
+    if row["set"] not in SETS:
         continue
     verdict = settle(pair)
     counts[verdict] += 1
@@ -62,13 +63,13 @@ for pair, row in pairs.items():
     labels.setdefault(row["text"], {"right": [], "wrong": [], "aside": []})[verdict].append(row["property"])
 lines = []
 for row in map(json.loads, open(texts_path, encoding="utf-8")):
-    if row["set"] != "wtq-train":
+    if row["set"] not in SETS:
         continue
     found = labels.get(row["text"], {"right": [], "wrong": [], "aside": []})
-    lines.append({"book": row["book"], "table": row["table"], "column": row["column"], "kind": row["kind"],
+    lines.append({"set": row["set"], "book": row["book"], "table": row["table"], "column": row["column"], "kind": row["kind"],
                   "text_sha256": hashlib.sha256(row["text"].encode("utf-8")).hexdigest(),
                   "right": sorted(found["right"]), "wrong": sorted(found["wrong"]), "aside": sorted(found["aside"])})
-lines.sort(key=lambda line: (line["book"], line["kind"], line["column"], line["text_sha256"]))
+lines.sort(key=lambda line: (line["set"], line["book"], line["table"], line["kind"], line["column"], line["text_sha256"]))
 with open(out_path, "w", encoding="utf-8", newline="\n") as target:
     for line in lines:
         target.write(json.dumps(line, ensure_ascii=False, sort_keys=True) + "\n")
@@ -76,12 +77,13 @@ record = os.environ.get("RECORD")
 if record:      # every judge's verdict on every fire, by the text's hash: what the fixture's labels were settled from
     with open(record, "w", encoding="utf-8", newline="\n") as target:
         for pair, row in sorted(pairs.items()):
-            if row["set"] != "wtq-train":
+            if row["set"] not in SETS:
                 continue
-            line = {"pair": pair, "book": row["book"], "column": row["column"], "kind": row["kind"],
+            line = {"pair": pair, "set": row["set"], "book": row["book"], "table": row["table"], "column": row["column"], "kind": row["kind"],
                     "text_sha256": hashlib.sha256(row["text"].encode("utf-8")).hexdigest(), "property": row["property"],
                     **{f"judge_{judge}": said[judge][pair] for judge in "abc" if pair in said[judge]},
                     "read_as_cut": pair in cut, "label": settle(pair)}
             target.write(json.dumps(line, ensure_ascii=False) + "\n")
-print({"texts": len(lines), "tables": len({line["book"] for line in lines}), **dict(counts),
-       "judged as cut": sum(1 for pair in pairs if pair in cut and pairs[pair]["set"] == "wtq-train")})
+print({"texts": len(lines), "tables": len({(line["set"], line["book"], line["table"]) for line in lines}), **dict(counts),
+       "judged as cut": sum(1 for pair in pairs if pair in cut and pairs[pair]["set"] in SETS),
+       "texts by set": {name: sum(1 for line in lines if line["set"] == name) for name in SETS}})

@@ -302,9 +302,10 @@ def ordinary_sheet_instances(contract, *, fixture: Path = ORDINARY_SHEETS, table
 
     Every other instance is a relation whose columns a mapping names, so a head fitted on them alone has never read
     a column that is no Schema.org property at all, and on real workbooks four in five of the specific properties it
-    fired were wrong (spider/results/RESULTS.md, 2026-11-29). These are WikiTableQuestions TRAINING tables that no
-    dev question reads (regress/eval_sets.wtq_training_tables), each as a client sends it and as the head reads it
-    (real_sheets.table_texts): the table's summary and each column the served column path types.
+    fired were wrong (spider/results/RESULTS.md, 2026-11-29). These are tables of public TRAINING sets
+    (real_sheets.TRAINING: WikiTableQuestions' training tables that no dev question reads, and the tables of BIRD's
+    training databases), each as a client sends it and as the head reads it (real_sheets.table_texts): the table's
+    summary and each column the served column path types.
 
     The fixture names each text by its sha256, never holding it, with the specific properties some head fired on it
     that blind judges call right, call wrong, or leave undecided. A fire is right or wrong where two judges say so;
@@ -312,32 +313,38 @@ def ordinary_sheet_instances(contract, *, fixture: Path = ORDINARY_SHEETS, table
     aside. A text longer than the 128 tokens the encoder reads is judged as cut there. A property held right is held.
     One set aside is unknown, and so is every property any entity has (source_adapters.generic_evidence), which
     nobody judged. Every other property is taken as not held: the judges said so, or no head fired it there. A table
-    is one split group, and no class is stated (SemanticInstance.states_classes).
+    (a database, with all of its tables) is one split group, and no class is stated
+    (SemanticInstance.states_classes).
 
-    ``tables``: (table name, request tables) to read instead of the fetched dataset's."""
+    ``tables``: {set: (workbook, request tables)} to read instead of the datasets'."""
     from training.schema_org.real_sheets import TRAINING, table_texts, workbook_tables
 
     lines = _ordinary_lines(fixture)
     wanted = {line["text_sha256"]: line for line in lines}
     if len(wanted) != len(lines):
         raise ValueError(f"{fixture}: a text is listed twice")
+    strangers = sorted({line["set"] for line in lines} - set(TRAINING))
+    if strangers:
+        raise ValueError(f"{fixture}: not a training set: {strangers}")
     release = "ordinary-sheets+sha256:" + sha256_file(fixture)
     generic = generic_evidence(contract)
     found = set()
-    for book, request in (workbook_tables(TRAINING, books={line["book"] for line in lines}) if tables is None else tables):
+    sources = ((name, workbook_tables(name, books={line["book"] for line in lines if line["set"] == name}) if tables is None
+                else tables.get(name, ())) for name in TRAINING if any(line["set"] == name for line in lines))
+    for name, book, request in ((name, book, request) for name, books in sources for book, request in books):
         for table in request:
             for _column, kind, text in table_texts(table):
                 digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
                 line = wanted.get(digest)
-                if line is None or digest in found or line["book"] != book:
+                if line is None or digest in found or (line["set"], line["book"]) != (name, book):
                     continue
                 found.add(digest)
-                held = {schema_uri(name) for name in line["right"]}
+                held = {schema_uri(name_) for name_ in line["right"]}
                 instance = SemanticInstance.create(
                     source="ordinary_sheets", release_id=release, relation=f"ordinary_sheets.{kind}",
-                    instance_id=f"ordinary_sheets.wtq:{_token(book)}{DERIVATION_SEP}{digest[:16]}",
+                    instance_id=f"ordinary_sheets.{name.removesuffix('-train')}:{_token(book)}{DERIVATION_SEP}{digest[:16]}",
                     text=text, classes=(), properties=held,
-                    unknown=(generic | {schema_uri(name) for name in line["aside"]}) - held,
+                    unknown=(generic | {schema_uri(name_) for name_ in line["aside"]}) - held,
                     mapping_version="ordinary-sheets:v1",
                 )
                 instance.validate(contract)         # an instance holds its text without the spaces at its ends
@@ -499,9 +506,11 @@ def build(*, corpus_path: str | Path = DEFAULT_CORPUS,
         # Ordinary tables labelled fire by fire (ordinary_sheet_instances): what the fixture's judges settled.
         "ordinary_sheets": {
             "fixture_sha256": sha256_file(ORDINARY_SHEETS),
-            "tables": len({line["book"] for line in _ordinary_lines(ORDINARY_SHEETS)}),
+            "tables": len({(line["set"], line["book"], line["table"]) for line in _ordinary_lines(ORDINARY_SHEETS)}),
             "texts": len(ordinary),
             **{key: sum(len(line[key]) for line in _ordinary_lines(ORDINARY_SHEETS)) for key in ("right", "wrong", "aside")},
+            "sets": {name: sum(1 for line in _ordinary_lines(ORDINARY_SHEETS) if line["set"] == name)
+                     for name in sorted({line["set"] for line in _ordinary_lines(ORDINARY_SHEETS)})},
         },
         "unavailable_sources": {
             "who": "credentials-required", "loinc": "licensed-archive-required",

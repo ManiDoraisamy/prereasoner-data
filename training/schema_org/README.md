@@ -33,7 +33,8 @@ committed trainer sources, immutable published weight revision, and all artifact
 atomic install.
 
 The corpus build reads PostgreSQL and, for its ordinary tables, the fetched WikiTableQuestions dataset
-(`python -m regress.eval_sets fetch`); `fixtures/ordinary_sheets.jsonl` names each judged text by its hash.
+(`python -m regress.eval_sets fetch`) and BIRD's training databases (its `train.zip` unpacked under
+`PREREASONER_DATASETS/bird/extracted/train/`); `fixtures/ordinary_sheets.jsonl` names each judged text by its hash.
 
 The head is solved, with no seed, so a corpus has one head. `python -m training.schema_org.evaluate`
 compares heads on the properties all of them qualify, and `python -m training.schema_org.real_sheets`
