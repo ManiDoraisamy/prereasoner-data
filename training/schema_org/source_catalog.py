@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 MAPPING_SCHEMA_VERSION = 2
 DEFAULT_ROWS_PER_MAPPING = 5_000
+INHERITED = chr(0x2191) * 3     # CLDR's three up-arrows: "this locale inherits the value from its parent", no name
 
 
 @dataclass(frozen=True)
@@ -20,6 +21,11 @@ class SourceMapping:
     static_properties: tuple[str, ...] = ()
     static_text: tuple[tuple[str, str], ...] = ()
     max_rows: int = DEFAULT_ROWS_PER_MAPPING
+    absent: tuple[str, ...] = ()        # what the publisher writes in a cell that has no value of its own
+    # (column, leading characters): what the rows fall into strata by, each drawn alike and one in ten held out
+    # of training whole. The column's whole text at 0 leading characters; otherwise that many of them with the
+    # text's length (an ICD code's chapter letter and its depth). () where the relation is one stratum.
+    stratum: tuple = ()
 
     def record(self) -> dict:
         return {
@@ -27,7 +33,7 @@ class SourceMapping:
             "classes": self.classes, "id_columns": self.id_columns,
             "columns": self.columns, "text_columns": self.text_columns,
             "static_properties": self.static_properties, "static_text": self.static_text,
-            "max_rows": self.max_rows,
+            "max_rows": self.max_rows, "absent": self.absent, "stratum": self.stratum,
         }
 
 
@@ -48,7 +54,7 @@ SOURCE_MAPPINGS = (
                   ("locale", "currency_code", "plural_count", "alt"), (
         ("currency_code", ("termCode",)), ("name", ("name",)),
         ("locale", ("inLanguage",)),
-    )),
+    ), absent=(INHERITED,), stratum=("locale", 0)),
     SourceMapping("cldr", "unit_conversion", ("DefinedTerm",), ("source_unit",), (
         ("source_unit", ("termCode", "name")), ("base_unit", ("isPartOf",)),
         ("description", ("description",)),
@@ -63,20 +69,20 @@ SOURCE_MAPPINGS = (
         ("longitude", ("longitude",)), ("country_code", ("addressCountry",)),
         ("population", ("population",)), ("timezone_id", ("timezone",)),
         ("modified_on", ("dateModified",)),
-    )),
+    ), stratum=("country_code", 0)),
     SourceMapping("geonames", "postal_code", ("PostalAddress", "GeoCoordinates"),
                   ("source_order",), (
         ("country_code", ("addressCountry",)), ("postal_code", ("postalCode",)),
         ("place_name", ("addressLocality", "name")),
         ("admin_name1", ("addressRegion",)), ("latitude", ("latitude",)),
         ("longitude", ("longitude",)),
-    ), max_rows=8_000),
+    ), max_rows=8_000, stratum=("country_code", 0)),
     SourceMapping("ecb", "exchange_rate", ("ExchangeRateSpecification", "UnitPriceSpecification"),
                   ("effective_date", "quote_currency"), (
         ("quote_currency", ("priceCurrency",)),
         ("units_per_eur", ("currentExchangeRate", "price")),
     ), text_columns=("effective_date",), static_properties=("currency",),
-                  static_text=(("base_currency", "EUR"),)),
+                  static_text=(("base_currency", "EUR"),), stratum=("effective_date", 4)),
     SourceMapping("ec_tedb", "vat_rate", ("QuantitativeValue",), ("source_order",), (
         ("rate_percent", ("value",)), ("category_description", ("name",)),
         ("comment", ("description",)),
@@ -85,16 +91,17 @@ SOURCE_MAPPINGS = (
     SourceMapping("nager_date", "holiday", ("Event",), ("holiday_id",), (
         ("name", ("name",)), ("holiday_date", ("startDate", "endDate")),
         ("country_code", ("location",)),
-    )),
+    ), stratum=("country_code", 0)),
     SourceMapping("cdc", "icd10cm_code", ("MedicalCode",), ("code",), (
         ("code", ("codeValue",)), ("description", ("name",)),
     ), text_columns=("parent_code", "effective_from", "effective_to"),
                   static_properties=("codingSystem", "inCodeSet"),
-                  static_text=(("coding_system", "ICD-10-CM"),)),
+                  static_text=(("coding_system", "ICD-10-CM"),), stratum=("code", 1)),
     SourceMapping("nlm_cde", "cde", ("DefinedTerm",), ("tiny_id",), (
         ("tiny_id", ("termCode", "identifier")), ("preferred_name", ("name",)),
         ("preferred_definition", ("description",)),
-    ), text_columns=("datatype", "steward_organization", "registration_status")),
+    ), text_columns=("datatype", "steward_organization", "registration_status"),
+                  stratum=("steward_organization", 0)),
     SourceMapping("nlm_cde", "form", ("DigitalDocument",), ("tiny_id",), (
         ("tiny_id", ("identifier",)), ("preferred_name", ("name",)),
         ("version", ("version",)),
@@ -103,7 +110,7 @@ SOURCE_MAPPINGS = (
                   ("form_tiny_id", "element_path"), (
         ("label", ("name",)), ("required", ("valueRequired",)),
         ("cde_tiny_id", ("identifier",)),
-    ), text_columns=("element_type", "datatype"), max_rows=8_000),
+    ), text_columns=("element_type", "datatype"), max_rows=8_000, stratum=("form_tiny_id", 0)),
 )
 
 

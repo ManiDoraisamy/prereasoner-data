@@ -440,6 +440,82 @@ def test_promoted_head_is_paired_with_the_promoted_adapter():
     print(f"  PASS  the promoted head is paired with the promoted adapter ({live[:12]})")
 
 
+class _PublisherCursor:
+    """A SQLite cursor behind the adapters' PostgreSQL placeholders: a publisher relation to draw from, in memory."""
+
+    def __init__(self, connection):
+        self.cursor = connection.cursor()
+
+    def execute(self, sql, parameters=()):
+        self.cursor.execute(sql.replace("%s", "?").replace("%%", "%"), parameters)
+
+    def fetchone(self):
+        return self.cursor.fetchone()
+
+    def __iter__(self):
+        return iter(self.cursor)
+
+
+def _publisher_relation():
+    """One stratum of 900 rows, twenty of 40 and one of 3, as a publisher's file holds its countries; and an older
+    release the draw must not read."""
+    import sqlite3
+
+    connection = sqlite3.connect(":memory:")
+    connection.execute("ATTACH DATABASE ':memory:' AS publisher")
+    connection.execute("CREATE TABLE publisher.code (release_id TEXT, country TEXT, code INTEGER, label TEXT)")
+    rows = [("r1", "AA", n, f"label {n}") for n in range(900)]
+    for k in range(20):
+        rows += [("r1", f"C{k:02d}", n, f"label {n}") for n in range(1000 + 100 * k, 1040 + 100 * k)]
+    rows += [("r1", "ZZ", n, "few") for n in range(9000, 9003)]
+    rows += [("r0", "AA", n, "an older release") for n in range(50)]
+    connection.executemany("INSERT INTO publisher.code VALUES (?, ?, ?, ?)", rows)
+    return connection
+
+
+def test_a_source_is_drawn_alike_from_every_stratum():
+    # The draw was ORDER BY key LIMIT max_rows: 999 of 1,000 runs of postal codes came from one country of 121
+    # (regress/sets/reviews/2026-11-28/training_data_review.json). An even stride across the key order then copied
+    # the file's row counts: five countries held 45% of the runs and 37 of 64 fewer than five.
+    from collections import Counter
+
+    from training.schema_org.instances import stratum_id
+    from training.schema_org.source_adapters import GROUP_SIZE, _drawn_runs, _quota, draw_record
+    from training.schema_org.source_catalog import SourceMapping
+
+    connection = _publisher_relation()
+    columns = (("code", ("termCode",)), ("label", ("name",)))
+    mapping = SourceMapping("publisher", "code", ("DefinedTerm",), ("code",), columns, max_rows=800, stratum=("country", 0))
+    runs = list(_drawn_runs(_PublisherCursor(connection), mapping, "r1"))
+    per = Counter(stratum_id(run_id) for run_id, _rows in runs)
+    assert _quota([900] + [40] * 20 + [3], 100) == 4
+    assert per == {"publisher.code::AA": 4, **{f"publisher.code::C{k:02d}": 4 for k in range(20)}, "publisher.code::ZZ": 1}, (
+        f"the strata are not drawn alike: {per}")
+    assert runs[0][0] == "publisher.code::AA::0..7", runs[0][0]
+    starts = [rows[0]["code"] for run_id, rows in runs if stratum_id(run_id) == "publisher.code::AA"]
+    assert starts == [0, 232, 456, 680], f"a stratum's runs stand at {starts}: the head of it, not its range"
+    assert all([row["code"] for row in rows] == list(range(rows[0]["code"], rows[0]["code"] + len(rows)))
+               and len(rows) <= GROUP_SIZE for _run_id, rows in runs), "a drawn run is no longer consecutive rows"
+    record = draw_record()["publisher.code"]
+    assert {key: record[key] for key in ("rows", "row_cap", "strata", "strata_drawn", "runs_per_stratum", "runs", "rows_drawn")} == {
+        "rows": 1703, "row_cap": 800, "strata": 22, "strata_drawn": 22, "runs_per_stratum": 4, "runs": 85, "rows_drawn": 675}, record
+    # More strata than runs to give: one run from each of evenly chosen strata.
+    few = SourceMapping("publisher", "code", ("DefinedTerm",), ("code",), columns, max_rows=80, stratum=("country", 0))
+    chosen = [stratum_id(run_id).rsplit("::", 1)[1] for run_id, _rows in _drawn_runs(_PublisherCursor(connection), few, "r1")]
+    assert len(chosen) == len(set(chosen)) == 10 and chosen[0] == "AA" and chosen[-1] > "C15", chosen
+    # Leading characters and the length: a code's chapter letter and its depth.
+    shaped = SourceMapping("publisher", "code", ("DefinedTerm",), ("code",), columns, max_rows=800, stratum=("label", 5))
+    shapes = {stratum_id(run_id).rsplit("::", 1)[1] for run_id, _rows in _drawn_runs(_PublisherCursor(connection), shaped, "r1")}
+    assert shapes == {"label.7", "label.8", "label.9", "label.10", "few.3"}, shapes
+    # A relation that declares no stratum and fits its cap is read whole and in order, under the ids it always had.
+    whole = SourceMapping("publisher", "code", ("DefinedTerm",), ("code",), columns, max_rows=5000)
+    plain = list(_drawn_runs(_PublisherCursor(connection), whole, "r1"))
+    assert [row["code"] for _run_id, rows in plain for row in rows] == sorted(
+        list(range(900)) + [n for k in range(20) for n in range(1000 + 100 * k, 1040 + 100 * k)] + [9000, 9001, 9002])
+    assert plain[0][0] == "publisher.code:0..7" and all(stratum_id(run_id) is None for run_id, _rows in plain)
+    print("  PASS  a publisher relation is drawn in runs of consecutive rows, alike from every stratum and across each")
+
+
 def test_a_stratum_in_ten_is_held_out_whole():
     # The split was by run of eight rows alone: a country's test rows sat 1,800 rows from its training rows, and
     # "held-out" recall said nothing of a country the head had never seen.
@@ -461,6 +537,78 @@ def test_a_stratum_in_ten_is_held_out_whole():
     assert [deterministic_split(group) for group in plain] == ["train", "train", "train", "train"], (
         [deterministic_split(group) for group in plain])
     print(f"  PASS  one stratum in ten is test in every row ({len(held)} of 400); a group with no stratum draws as before")
+
+
+def test_a_mixed_slice_takes_one_row_from_each_of_many_runs_of_one_split():
+    # A run is eight neighbours of a reference file; a person's column holds values from across it.
+    from training.schema_org.instances import deterministic_split, group_id, held_out
+    from training.schema_org.source_adapters import GROUP_SIZE, MIN_MIXED_RUNS, _mixed
+
+    runs = [(f"publisher.code::S{n:03d}::{n * 100}..{n * 100 + 7}", [{"code": n * 100 + row} for row in range(GROUP_SIZE)])
+            for n in range(300)]
+    run_of = {n: run_id for n, (run_id, _rows) in enumerate(runs)}
+    mixed = list(_mixed(runs))
+    assert len(mixed) >= 0.9 * len(runs), f"{len(mixed)} mixed slices of {len(runs)} runs"
+    for slice_id, rows in mixed:
+        sources = [row["code"] // 100 for row in rows]
+        assert MIN_MIXED_RUNS <= len(rows) <= GROUP_SIZE and len(set(sources)) == len(rows), (
+            f"{slice_id} takes two rows of one run: {sources}")
+        sides = {(deterministic_split(run_of[n]), held_out(run_of[n])) for n in sources}
+        assert sides == {(deterministic_split(slice_id), held_out(slice_id))}, (
+            f"{slice_id} mixes rows of {sides}: a held-out row sits in a training text")
+        assert group_id(slice_id) == run_of[sources[0]], "a mixed slice does not hang off its first run"
+    assert len({tuple(row["code"] for row in rows) for _slice_id, rows in mixed}) == len(mixed)
+    print(f"  PASS  {len(mixed)} mixed slices of {len(runs)} runs: one row from each of up to {GROUP_SIZE} runs of one split")
+
+
+def test_a_column_is_left_out_by_a_draw_of_its_own():
+    # Columns only parted where the token budget split a facet: a postal table showing a country and a code alone
+    # was one country's rows, and the head trained across 64 countries fired addressLocality on it.
+    from engine.schema_org import load_contract
+    from training.schema_org.source_adapters import _derived, _source_columns
+    from training.schema_org.source_catalog import SOURCE_MAPPINGS
+
+    postal = next(m for m in SOURCE_MAPPINGS if (m.source, m.relation) == ("geonames", "postal_code"))
+    rows = [{"country_code": "NO", "postal_code": f"00{n}0", "place_name": "Oslo", "admin_name1": "Oslo",
+             "latitude": 59.9, "longitude": 10.7} for n in range(8)]
+    contract = load_contract()
+    shown = lambda without: [header for header, _values, _uris in _source_columns(  # noqa: E731
+        postal, rows, contract, drop_static=False, drop_text=False, without=without)]
+    assert shown(None) == ["country code", "postal code", "place name", "admin name1", "latitude", "longitude"]
+    assert shown("place_name") == ["country code", "postal code", "admin name1", "latitude", "longitude"]
+    assert _derived("a.b::NO::0..7", "without=place_name") == "a.b::NO::0..7#without=place_name"
+    assert _derived("a.b::NO::0..7#mix=2", "v1") == "a.b::NO::0..7#mix=2+v1"
+    print("  PASS  a slice is also shown with one mapped column left out, whatever the lengths of its values")
+
+
+def test_a_publishers_mark_for_no_value_is_not_taught_as_a_value():
+    from training.schema_org.source_adapters import _own_values
+    from training.schema_org.source_catalog import INHERITED, SOURCE_MAPPINGS
+
+    names = next(m for m in SOURCE_MAPPINGS if (m.source, m.relation) == ("cldr", "currency_name"))
+    rows = [{"name": INHERITED, "currency_code": "LYD"}, {"name": "Libyan dinar", "currency_code": "LYD"}]
+    assert list(_own_values(names, rows, "name")) == ["Libyan dinar"], "CLDR's inheritance mark was kept as a currency's name"
+    assert list(_own_values(names, rows, "currency_code")) == ["LYD", "LYD"]
+    assert all(not m.absent for m in SOURCE_MAPPINGS if m is not names), "a mark was declared for a publisher that writes none"
+    print("  PASS  a publisher's mark for a value it does not hold is not a value")
+
+
+def test_a_facet_claims_only_the_classes_it_shows_a_property_of():
+    # Every facet of a postal-code table claimed PostalAddress, the facet showing longitude alone among them.
+    from engine.schema_org import load_contract, schema_uri
+    from training.schema_org.source_adapters import classes_shown
+
+    contract = load_contract()
+    both = ("PostalAddress", "GeoCoordinates")
+    uris = lambda *names: {schema_uri(name) for name in names}  # noqa: E731
+    assert classes_shown(both, uris("longitude"), contract) == ("GeoCoordinates",), "coordinates alone claimed a postal address"
+    assert classes_shown(both, uris("latitude", "longitude", "name"), contract) == ("GeoCoordinates",)
+    assert classes_shown(both, uris("addressLocality", "name"), contract) == ("PostalAddress",)
+    assert classes_shown(both, uris("postalCode", "addressCountry"), contract) == both
+    assert classes_shown(("Place", "GeoCoordinates"), uris("addressCountry"), contract) == ("GeoCoordinates",)
+    assert classes_shown(both, uris("name", "identifier"), contract) == (), "a generic property showed a class"
+    assert classes_shown(("MedicalCode",), uris("codeValue"), contract) == ("MedicalCode",)
+    print("  PASS  a facet claims a class only when it shows a property the ontology admits for it")
 
 
 def test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges():
@@ -527,9 +675,14 @@ def test_the_head_is_seeded_at_its_own_fit():
 
 
 TESTS = [
+    test_a_source_is_drawn_alike_from_every_stratum,
     test_a_stratum_in_ten_is_held_out_whole,
+    test_a_mixed_slice_takes_one_row_from_each_of_many_runs_of_one_split,
+    test_a_column_is_left_out_by_a_draw_of_its_own,
     test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges,
     test_the_head_is_seeded_at_its_own_fit,
+    test_a_publishers_mark_for_no_value_is_not_taught_as_a_value,
+    test_a_facet_claims_only_the_classes_it_shows_a_property_of,
     test_legacy_basis_is_the_documented_size,
     test_trained_basis_covers_the_legacy_one,
     test_entity_properties_are_trained_not_starved,

@@ -21,9 +21,11 @@ from engine.schema_model import sample_values
 from engine.schema_org import CONTRACT_PATH, load_contract, schema_uri
 from regress.product_templates import CASES
 from training.schema_org.instances import (
+    HELD_OUT_STRATA,
     SPLIT_SALT,
     SemanticInstance,
     group_id,
+    held_out,
     write_jsonl,
 )
 from training.schema_org.paths import CORPUS_PATH, MANIFEST_PATH
@@ -39,6 +41,7 @@ from training.schema_org.source_adapters import (
     WIKIDATA_PROPERTY_ENTITY_OVERRIDES,
     active_source_manifest,
     active_wikidata_label_release,
+    draw_record,
     drop_counts,
     emit_instance,
     reset_drop_counts,
@@ -441,6 +444,10 @@ def build(*, corpus_path: str | Path = DEFAULT_CORPUS,
         "split_policy": {
             "salt": SPLIT_SALT,
             "key": "group_id(instance_id) = text left of the first '#'",
+            # Strata kept whole out of training (instances.held_out): test holds values of countries, locales,
+            # years and code shapes no row of which was trained on, beside unseen rows of the strata that were.
+            "held_out_strata_per_100": HELD_OUT_STRATA,
+            "held_out_instances": sum(1 for item in instances if held_out(item.instance_id)),
             "text_collisions_dropped": len(collisions),
             "text_collision_examples": [f"{a} == {b}" for a, b in collisions[:5]],
         },
@@ -451,6 +458,8 @@ def build(*, corpus_path: str | Path = DEFAULT_CORPUS,
         "evidence_gate": "token-accurate at emission (Qwen/Qwen2.5-0.5B, 112-token budget)",
         # What the bounded sweeps discarded. A cap without a denominator reads as full coverage.
         "dropped": {**drop_counts(), "duplicate_text": len(collisions)},
+        # Each publisher relation's rows at its release, and how its draw spans them (source_adapters._drawn_rows).
+        "source_draw": draw_record(),
         "caps": {
             "max_facets": MAX_FACETS,
             "per_property_entities": PER_PROPERTY_ENTITIES,

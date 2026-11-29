@@ -9,13 +9,18 @@ from __future__ import annotations
 import hashlib
 import re
 from collections import Counter
-from collections.abc import Iterable
 from pathlib import Path
 
 from engine.model_revisions import QWEN_MODEL_ID, QWEN_REVISION
 from engine.schema_model import MAX_SAMPLE_VALUES, sample_values
 from engine.schema_org import SchemaContract, schema_uri
-from training.schema_org.instances import SemanticInstance, deterministic_split
+from training.schema_org.instances import (
+    STRATUM_SEP,
+    SemanticInstance,
+    deterministic_split,
+    held_out,
+    stratum_id,
+)
 from training.schema_org.source_catalog import (
     SOURCE_MAPPINGS,
     WIKIDATA_MAPPINGS,
@@ -25,6 +30,7 @@ from training.schema_org.source_catalog import (
 
 GROUP_SIZE = 8
 VARIANT_EVERY = 4                   # 1 in N groups ALSO emits a presentation variant (canonical rows unchanged)
+WITHOUT_EVERY = 4                   # 1 in N groups ALSO emits itself with one mapped column left out
 
 
 def _active_release(cur, source: str) -> dict | None:
@@ -59,20 +65,158 @@ def _column_names(mapping: SourceMapping) -> tuple[str, ...]:
     ))
 
 
-def _chunks(rows: Iterable[dict], size: int = GROUP_SIZE):
-    chunk = []
-    for row in rows:
-        chunk.append(row)
-        if len(chunk) == size:
-            yield chunk
-            chunk = []
-    if chunk:
-        yield chunk
+# What each relation's draw read and left out, for the manifest: a cap without its denominator reads as the whole.
+DRAWN: dict[str, dict] = {}
+
+
+def draw_record() -> dict:
+    return dict(sorted(DRAWN.items()))
+
+
+def _stratum_sql(mapping: SourceMapping) -> str:
+    """The SQL of a row's stratum: the declared column's text, or its leading characters with its length (ICD's
+    chapter letter and the depth of the code: 'S.7'). One stratum, '', where the mapping declares none."""
+    if not mapping.stratum:
+        return "''"
+    column, leading = mapping.stratum
+    value = f"COALESCE(CAST(\"{column}\" AS TEXT), '')"
+    return value if not leading else f"substr({value}, 1, {int(leading)}) || '.' || length({value})"
+
+
+def _quota(sizes: list[int], wanted: int) -> int:
+    """The most runs one stratum gives so that all of them together give at most ``wanted``: a small stratum gives
+    what it has, and the rest share what that leaves."""
+    runs = [-(-size // GROUP_SIZE) for size in sizes]
+    low, high = 1, max(runs, default=1)
+    while low < high:
+        middle = (low + high + 1) // 2
+        if sum(min(have, middle) for have in runs) <= wanted:
+            low = middle
+        else:
+            high = middle - 1
+    return low
+
+
+def _token(value) -> str:
+    """A value as it may stand in a split group id, where ':' and '#' are separators."""
+    return re.sub(r"[^A-Za-z0-9._+=/-]", "_", str(value)) or "_"
+
+
+def _run_id(mapping: SourceMapping, stratum: str, rows: list[dict]) -> str:
+    """The id of a run of rows, which is its SPLIT KEY and must be globally unique, so it carries the source. A
+    run of a relation that falls into strata names its stratum between separators (instances.stratum_id)."""
+    first, last = ("/".join(str(row[c]) for c in mapping.id_columns) for row in (rows[0], rows[-1]))
+    head = f"{mapping.source}.{mapping.relation}"
+    if not mapping.stratum:
+        return f"{head}:{first}..{last}"
+    return f"{head}{STRATUM_SEP}{_token(stratum).replace('/', '_')}{STRATUM_SEP}{_token(first)}..{_token(last)}"
+
+
+def _drawn_runs(cur, mapping: SourceMapping, release_id: str):
+    """(run id, rows) as the corpus draws the mapping: runs of GROUP_SIZE consecutive rows in key order, as many
+    from each stratum as from any other and spread evenly across it, at most max_rows in all. A relation no larger
+    than max_rows is read whole, in order.
+
+    The draw was the head of the key order (ORDER BY key LIMIT max_rows): 999 of 1,000 runs of postal codes from one
+    country of 121, eleven locales beginning with "a" of CLDR's 312, the exchange rates of 1999 alone, ICD chapters
+    A to F (regress/sets/reviews/2026-11-28/training_data_review.json). An even stride across the key order mends
+    the range and copies the file's row counts: five countries held 45% of the postal runs, 37 of 64 fewer than
+    five, and ICD's seven-character injury codes went from a tenth of the code cells to four tenths
+    (spider/results/RESULTS.md, 2026-11-29)."""
+    columns = _column_names(mapping)
+    quoted = ",".join(f'"{column}"' for column in columns)
+    order = ",".join(f'"{column}"' for column in mapping.id_columns)
+    relation = f'"{mapping.source}"."{mapping.relation}"'
+    stratum = _stratum_sql(mapping)
+    cur.execute(f"SELECT {stratum} AS drawn_stratum, count(*) FROM {relation} WHERE release_id=%s "
+                f"GROUP BY 1 ORDER BY 1", (release_id,))
+    sizes = [int(row[1]) for row in cur]
+    wanted = max(1, mapping.max_rows // GROUP_SIZE)
+    kept = min(len(sizes), wanted)                       # more strata than runs to give: one run from every nth
+    quota = 1 if kept < len(sizes) else _quota(sizes, wanted)
+    record = DRAWN[f"{mapping.source}.{mapping.relation}"] = {
+        "rows": sum(sizes), "row_cap": mapping.max_rows, "strata": len(sizes), "strata_drawn": kept,
+        "runs_per_stratum": quota, "runs": 0, "rows_drawn": 0, "strata_held_out": 0,
+    }
+    if not sizes:
+        return
+    cur.execute(
+        f"SELECT {quoted}, drawn_stratum, drawn_at FROM ("
+        f"SELECT {quoted}, {stratum} AS drawn_stratum, "
+        f"ROW_NUMBER() OVER (PARTITION BY {stratum} ORDER BY {order}) - 1 AS drawn_at, "
+        f"COUNT(*) OVER (PARTITION BY {stratum}) AS stratum_rows, "
+        f"DENSE_RANK() OVER (ORDER BY {stratum}) - 1 AS stratum_at "
+        f"FROM {relation} WHERE release_id=%s) numbered "
+        f"WHERE (stratum_at * %s) %% %s < %s "
+        f"AND ((drawn_at / {GROUP_SIZE}) * %s) %% ((stratum_rows + {GROUP_SIZE - 1}) / {GROUP_SIZE}) < %s "
+        f"ORDER BY stratum_at, drawn_at",
+        (release_id, kept, len(sizes), kept, quota, quota),
+    )
+    run, at = [], None
+    for row in list(cur):
+        values, stratum_value, position = dict(zip(columns, row)), row[-2], int(row[-1])
+        here = (stratum_value, position // GROUP_SIZE)
+        if run and here != at:
+            yield _run_id(mapping, at[0], run), run
+            run = []
+        at = here
+        run.append(values)
+        record["rows_drawn"] += 1
+        if position % GROUP_SIZE == 0:
+            record["runs"] += 1
+    if run:
+        yield _run_id(mapping, at[0], run), run
+
+
+MIN_MIXED_RUNS = GROUP_SIZE // 2    # a block of fewer runs than this is too few to mix
+
+
+def _mixed(runs: list[tuple[str, list[dict]]]):
+    """(id, rows) of slices that take one row from each of GROUP_SIZE runs.
+
+    A run is eight neighbours of a reference file: one country's postal codes, one chapter's codes in order. A
+    person's column holds values from across such a file. The runs of a mixed slice share one split, and stand all
+    inside or all outside the held-out strata; the slice hangs off the first of them and so draws that split."""
+    cells: dict[tuple[str, bool], list] = {}
+    for run_id, rows in runs:
+        cells.setdefault((deterministic_split(run_id), held_out(run_id)), []).append((run_id, rows))
+    for key in sorted(cells):
+        ordered = sorted(cells[key], key=lambda run: hashlib.sha256(("mix\0" + run[0]).encode("utf-8")).hexdigest())
+        for start in range(0, len(ordered), GROUP_SIZE):
+            block = ordered[start:start + GROUP_SIZE]
+            if len(block) < MIN_MIXED_RUNS:
+                continue
+            for turn in range(GROUP_SIZE):
+                rows = [run_rows[(turn + place) % len(run_rows)] for place, (_run_id, run_rows) in enumerate(block)]
+                yield f"{block[0][0]}#mix={turn}", rows
+
+
+def _slices(cur, mapping: SourceMapping, release_id: str):
+    """(base id, rows) of every slice the corpus draws from the mapping: its runs, then the slices mixed from them."""
+    runs = list(_drawn_runs(cur, mapping, release_id))
+    record = DRAWN[f"{mapping.source}.{mapping.relation}"]
+    record["strata_held_out"] = len({stratum_id(run_id) for run_id, _rows in runs if held_out(run_id)})
+    mixed = list(_mixed(runs))
+    record["mixed_slices"] = len(mixed)
+    yield from runs
+    yield from mixed
+
+
+def _derived(base_id: str, tag: str) -> str:
+    """The id of an instance derived from a slice: everything right of the first '#' is invisible to the split."""
+    return f"{base_id}{'+' if '#' in base_id else '#'}{tag}"
+
+
+def _own_values(mapping: SourceMapping, rows: list[dict], column: str):
+    """The column's cells that hold a value of their own: a publisher's mark for "none here" (CLDR's three up-arrows
+    for a name inherited from the parent locale) is no value, and was taught as a currency's name."""
+    return (row.get(column) for row in rows if row.get(column) not in mapping.absent)
 
 
 def _source_columns(mapping: SourceMapping, rows: list[dict], contract: SchemaContract, *,
-                    drop_static: bool, drop_text: bool) -> list[tuple[str, list[str], tuple[str, ...]]]:
-    """(header, values, property URIs) per column, ready for facet packing.
+                    drop_static: bool, drop_text: bool,
+                    without: str | None = None) -> list[tuple[str, list[str], tuple[str, ...]]]:
+    """(header, values, property URIs) per column, ready for facet packing; ``without`` names a column left out.
 
     A `static_text` entry becomes a REAL column carrying the mapping's `static_properties`, so a label can
     never outlive the value that evidences it: previously `static_properties` were attached unconditionally
@@ -93,8 +237,8 @@ def _source_columns(mapping: SourceMapping, rows: list[dict], contract: SchemaCo
         tuple(c for c, _ in mapping.columns) + ((), mapping.text_columns)[not drop_text]
     ))
     for column in names:
-        values = sample_values(row.get(column) for row in rows)
-        if not values:
+        values = sample_values(_own_values(mapping, rows, column))
+        if not values or column == without:
             continue
         uris = tuple(sorted({schema_uri(n) for n in declared.get(column, ())}
                             & set(contract.properties)))
@@ -117,23 +261,20 @@ def source_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MAPPINGS)
         if active is None:
             continue
         release_id = active["release_id"]
-        columns = _column_names(mapping)
-        quoted = ",".join(f'"{column}"' for column in columns)
-        order = ",".join(f'"{column}"' for column in mapping.id_columns)
-        cur.execute(
-            f'SELECT {quoted} FROM "{mapping.source}"."{mapping.relation}" '
-            f'WHERE release_id=%s ORDER BY {order} LIMIT %s',
-            (release_id, mapping.max_rows),
-        )
-        rows = (dict(zip(columns, row)) for row in cur)
-        for group in _chunks(rows):
-            first_id = "/".join(str(group[0][c]) for c in mapping.id_columns)
-            last_id = "/".join(str(group[-1][c]) for c in mapping.id_columns)
-            # The group id is the SPLIT KEY and must be globally unique, so it carries the source: every
-            # instance derived from these rows hangs off it after a '#'.
-            base_id = f"{mapping.source}.{mapping.relation}:{first_id}..{last_id}"
+        # Every instance derived from a slice's rows hangs off its id after a '#' (or a '+' once it holds one).
+        for base_id, group in _slices(cur, mapping, release_id):
             bucket = int(hashlib.sha256(("present\0" + base_id).encode("utf-8")).hexdigest()[:8], 16)
-            renderings = [(base_id, f"{mapping.source}.{mapping.relation}", False, False)]
+            canonical = f"{mapping.source}.{mapping.relation}"
+            renderings = [(base_id, canonical, False, False, None)]
+            left_out = int(hashlib.sha256(("without\0" + base_id).encode("utf-8")).hexdigest()[:8], 16)
+            if left_out % WITHOUT_EVERY == 0 and len(mapping.columns) > 1:
+                # THE SAME TABLE WITH ONE MAPPED COLUMN LEFT OUT. Columns only ever parted where the token
+                # budget split a facet, so which columns a text showed together followed how long their values
+                # were: a postal table showing a country and a code alone was one country's rows, and the head
+                # trained across 64 countries fired addressLocality on it without a place name in sight. Leaving
+                # a column out by a draw of its own makes its property depend on the column and nothing beside.
+                column = mapping.columns[(left_out // WITHOUT_EVERY) % len(mapping.columns)][0]
+                renderings.append((_derived(base_id, f"without={column}"), canonical, False, False, column))
             if bucket % VARIANT_EVERY == 0:
                 # PRESENTATION VARIANTS of the same rows, with table name and auxiliary columns varied
                 # INDEPENDENTLY. Coupling them (canonical+aux vs renamed+no-aux) leaves the combination
@@ -148,23 +289,21 @@ def source_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MAPPINGS)
                 # actually takes, all sharing the parent group so none can leak.
                 bare = mapping.relation.replace("_", " ")
                 variant_name = (bare, bare if bare.endswith("s") else bare + "s")[(bucket >> 2) % 2]
-                renderings.append((base_id + "#v1", variant_name, True, True))    # renamed, bare columns
-                renderings.append((base_id + "#v2", variant_name, False, False))  # renamed, everything kept
-                renderings.append((base_id + "#v3", variant_name, True, False))   # renamed, context kept,
-                                                                                  # annotations dropped
-            for instance_id, table_name, drop_static, drop_text in renderings:
+                renderings.append((_derived(base_id, "v1"), variant_name, True, True, None))    # renamed, bare columns
+                renderings.append((_derived(base_id, "v2"), variant_name, False, False, None))  # renamed, all kept
+                renderings.append((_derived(base_id, "v3"), variant_name, True, False, None))   # renamed, context
+                                                                                                # kept, annotations dropped
+            for instance_id, table_name, drop_static, drop_text, without in renderings:
                 packed = _source_columns(mapping, group, contract,
-                                         drop_static=drop_static, drop_text=drop_text)
+                                         drop_static=drop_static, drop_text=drop_text, without=without)
                 for index, facet in enumerate(_facets(table_name, [], packed)):
                     if not facet:
                         continue
-                    suffix = "" if index == 0 else (
-                        f"#facet={index}" if "#" not in instance_id else f"+facet={index}")
                     instance = emit_instance(
                         columns=facet, text=_facet_text(table_name, facet), contract=contract,
                         source=mapping.source, release_id=release_id,
                         relation=f"{mapping.source}.{mapping.relation}",
-                        instance_id=instance_id + suffix,
+                        instance_id=instance_id if index == 0 else _derived(instance_id, f"facet={index}"),
                         classes=mapping.classes, mapping_version=version,
                     )
                     if instance is not None:
@@ -407,6 +546,19 @@ def _visible(text: str) -> str:
     return tokenizer.decode(tokenizer(text, truncation=True, max_length=ENCODER_BUDGET_TOKENS)["input_ids"])
 
 
+def classes_shown(classes, properties, contract: SchemaContract) -> tuple[str, ...]:
+    """The classes a facet may claim: those it shows a property of their own for, as the ontology admits properties to
+    classes, beyond the generic properties every entity has.
+
+    A relation carries every class of its mapping onto every facet. The facet of a postal-code table showing longitude
+    alone claimed PostalAddress beside GeoCoordinates: 1,338 of the 2,773 PostalAddress positives of the corpus drawn
+    across each source showed coordinates and nothing of an address, the very evidence a place's facet shows without
+    that class, and the class fell to .58 validation recall. It had looked decodable only while every postal row was
+    one country's."""
+    specific = set(properties) - generic_evidence(contract)
+    return tuple(name for name in classes if specific & set(contract.classes[schema_uri(name)].compatible_properties))
+
+
 def emit_instance(*, columns, text: str, contract: SchemaContract, **fields):
     """The ONE way to construct a semantic instance. Returns the instance, or None if it is not emittable.
 
@@ -435,6 +587,10 @@ def emit_instance(*, columns, text: str, contract: SchemaContract, **fields):
         if fields.get("classes"):
             DROPPED["class_stripped_generic_only"] += 1
         fields = {**fields, "classes": ()}
+    elif fields.get("classes"):
+        shown = classes_shown(fields["classes"], properties, contract)
+        DROPPED["class_stripped_no_property_of_its_own"] += len(fields["classes"]) - len(shown)
+        fields = {**fields, "classes": shown}
     instance = SemanticInstance.create(text=text, properties=properties, **fields)
     instance.validate(contract)
     return instance
@@ -621,19 +777,7 @@ def source_column_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MA
         if active is None:
             continue
         release_id = active["release_id"]
-        columns = _column_names(mapping)
-        quoted = ",".join(f'"{column}"' for column in columns)
-        order = ",".join(f'"{column}"' for column in mapping.id_columns)
-        cur.execute(
-            f'SELECT {quoted} FROM "{mapping.source}"."{mapping.relation}" '
-            f'WHERE release_id=%s ORDER BY {order} LIMIT %s',
-            (release_id, mapping.max_rows),
-        )
-        rows = (dict(zip(columns, row)) for row in cur)
-        for group in _chunks(rows):
-            first_id = "/".join(str(group[0][c]) for c in mapping.id_columns)
-            last_id = "/".join(str(group[-1][c]) for c in mapping.id_columns)
-            base_id = f"{mapping.source}.{mapping.relation}:{first_id}..{last_id}"
+        for base_id, group in _slices(cur, mapping, release_id):
             if int(hashlib.sha256(("col\0" + base_id).encode("utf-8")).hexdigest()[:8], 16) % COLUMN_EVERY:
                 continue
             for column, properties in mapping.columns:
@@ -642,7 +786,7 @@ def source_column_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MA
                     continue
                 # limit=len(group): a source COLUMN instance may show every row of its group, unlike a table
                 # summary which caps each column at MAX_SAMPLE_VALUES.
-                values = sample_values((row.get(column) for row in group), limit=len(group))
+                values = sample_values(_own_values(mapping, group, column), limit=len(group))
                 if len(values) < 2:
                     continue
                 instance = emit_instance(
@@ -650,7 +794,7 @@ def source_column_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MA
                     text=_column_text(f"{mapping.source}.{mapping.relation}", column, values),
                     source=f"{mapping.source}_columns", release_id=release_id,
                     relation=f"{mapping.source}.{mapping.relation}.{column}",
-                    instance_id=f"{base_id}#col={column}",
+                    instance_id=_derived(base_id, f"col={column}"),
                     classes=(), mapping_version=version,
                 )
                 if instance is not None:
