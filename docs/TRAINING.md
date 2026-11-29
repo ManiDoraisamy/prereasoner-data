@@ -148,6 +148,23 @@ Promotion rejects a candidate unless it can prove:
 6. all candidate artifacts agree by hash; and
 7. the exact property head is present at an immutable public weight revision.
 
+## Comparing A Candidate
+
+One fit of a corpus is one draw. Five seeds of the released corpus qualify 56 to 62 properties and stand more than a
+point apart on 41 of the 54 they share (`spider/results/RESULTS.md`, 2026-11-29), so a candidate corpus is compared
+with the released one by families of fits, never by one fit of each:
+
+```powershell
+python -m training.schema_org.refits --corpus <corpus.jsonl> --cache <embeddings.npz> --out <dir> --seeds 17 18 19 20 21
+python -m training.schema_org.evaluate --corpus <corpus.jsonl> --cache <embeddings.npz> `
+    --head released=<dir>/seed_17,<dir>/seed_18,... --head candidate=<other>/seed_17,...
+```
+
+`refits` runs the trainer's own fit and calibration (`fit_head`, `calibrate_properties`) on cached embeddings; what it
+writes cannot be promoted. `evaluate` scores every family on the properties all of them qualify, lists the properties a
+family gains or loses apart, and calls two families apart on a measure only where their ranges across seeds do not touch.
+It reads cached embeddings and never runs the encoder.
+
 ## Compute And GPU Leases
 
 Embedding-cache generation is the expensive encoder stage. A cache may be reused only when its text

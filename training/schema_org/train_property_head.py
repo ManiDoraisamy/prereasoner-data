@@ -361,41 +361,11 @@ def _embeddings(instances, *, cache_path: Path, device, batch_size: int,
     return embeddings
 
 
-def main() -> None:
-    import torch
-
-    from engine.schema_model import NamedPropertyHead
-
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--corpus", default=str(CORPUS_PATH))
-    parser.add_argument("--manifest", default=str(MANIFEST_PATH))
-    parser.add_argument("--signatures", default=None)
-    parser.add_argument("--cache", default=str(CACHE_PATH))
-    parser.add_argument("--epochs", type=int, default=160)
-    parser.add_argument("--batch-size", type=int, default=128)
-    parser.add_argument("--lr", type=float, default=2e-3)
-    parser.add_argument("--seed", type=int, default=17)
-    parser.add_argument(
-        "--runner-image",
-        default=os.environ.get("PREREASONER_TRAINING_IMAGE", "local"),
-        help="immutable container image digest, or 'local' for a non-container run",
-    )
-    args = parser.parse_args()
-
-    random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(args.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    contract = load_contract()
-    corpus_manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    # Candidates go to a disposable, corpus-keyed experiment directory. engine/data/ is the PROMOTED
-    # bundle and is written only by training.schema_org.promote, after the gates pass.
-    out_dir = experiment_dir(corpus_manifest["corpus"]["sha256"])
-    out_dir.mkdir(parents=True, exist_ok=True)
-    model_path = out_dir / "schema_property_head.pt"
-    meta_path = out_dir / "schema_property_model.json"
-    signatures_path = Path(args.signatures) if args.signatures else out_dir / SIGNATURES_NAME
-    instances = list(read_jsonl(args.corpus))
+def load_training_set(corpus_path: str | Path, contract, keep=None) -> dict:
+    """The corpus as the head is fitted on it: its instances (those ``keep`` admits, where given), the properties
+    with enough support (chosen from train and validation only; test remains untouched evidence), their labels and
+    the three splits."""
+    instances = [item for item in read_jsonl(corpus_path) if keep is None or keep(item)]
     property_support = {split: Counter() for split in ("train", "validation", "test")}
     property_groups: dict[str, dict[str, set]] = {}
     for item in instances:
@@ -403,10 +373,6 @@ def main() -> None:
         group = group_id(item.instance_id)
         for uri in item.properties:
             property_groups.setdefault(uri, {}).setdefault(item.split, set()).add(group)
-
-    def _groups(uri, split):
-        return len(property_groups.get(uri, {}).get(split, ()))
-
     properties = _training_properties(contract.property_order, property_support, property_groups)
     if not properties:
         raise ValueError("no Schema.org properties clear the support gates")
@@ -417,18 +383,29 @@ def main() -> None:
             index = prop_index.get(uri)
             if index is not None:
                 labels[row, index] = 1.0
-
-    encoder_artifact_sha256 = semantic_encoder_fingerprint(
-        DATA_DIR / "qwen_lora", BASE_MODEL_ID, BASE_MODEL_REVISION
-    )
-    embeddings = _embeddings(
-        instances, cache_path=Path(args.cache), device=device,
-        batch_size=args.batch_size, encoder_artifact_sha256=encoder_artifact_sha256,
-    )
     split_index = {
         split: np.array([i for i, item in enumerate(instances) if item.split == split], dtype=np.int64)
         for split in ("train", "validation", "test")
     }
+    return {"instances": instances, "properties": properties, "prop_index": prop_index, "labels": labels,
+            "property_support": property_support, "property_groups": property_groups, "split_index": split_index}
+
+
+def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, properties, *,
+             seed: int, epochs: int, batch_size: int, lr: float, device):
+    """Fit the linear head on the train split and keep the state of lowest validation loss.
+
+    -> (state, the probability of every property on every instance, what the fit did)."""
+    import torch
+
+    from engine.schema_model import NamedPropertyHead
+
+    # Seeded HERE, at the head's own initialisation. Seeded at the start of the run, a fit that loaded the encoder
+    # for uncached texts first began from another random state than one that read every embedding from the cache:
+    # the same corpus, seed and embeddings gave two heads.
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
     x = torch.from_numpy(embeddings).to(device)
     y = torch.from_numpy(labels).to(device)
     head = NamedPropertyHead(embeddings.shape[1], properties).module.to(device)
@@ -438,14 +415,14 @@ def main() -> None:
     negatives = len(train_idx) - positives
     pos_weight = (negatives / positives.clamp(min=1)).clamp(max=30)
     loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
-    optimizer = torch.optim.AdamW(head.parameters(), lr=args.lr, weight_decay=1e-4)
-    generator = torch.Generator(device="cpu").manual_seed(args.seed)
+    optimizer = torch.optim.AdamW(head.parameters(), lr=lr, weight_decay=1e-4)
+    generator = torch.Generator(device="cpu").manual_seed(seed)
     best_loss = math.inf; best_state = None; stale = 0
-    for epoch in range(args.epochs):
+    for epoch in range(epochs):
         head.train()
         order = train_idx[torch.randperm(len(train_idx), generator=generator, device="cpu").to(device)]
-        for start in range(0, len(order), args.batch_size):
-            batch = order[start:start + args.batch_size]
+        for start in range(0, len(order), batch_size):
+            batch = order[start:start + batch_size]
             loss = loss_fn(head(x[batch]), y[batch])
             optimizer.zero_grad(); loss.backward(); optimizer.step()
         head.eval()
@@ -456,7 +433,7 @@ def main() -> None:
             best_state = copy.deepcopy(head.state_dict()); stale = 0
         else:
             stale += 1
-        if epoch % 10 == 0 or epoch == args.epochs - 1:
+        if epoch % 10 == 0 or epoch == epochs - 1:
             print(f"epoch={epoch:03d} validation_bce={validation_loss:.6f} best={best_loss:.6f}", flush=True)
         if stale >= 25:
             break
@@ -464,10 +441,15 @@ def main() -> None:
     head.load_state_dict(best_state); head.eval()
     with torch.no_grad():
         probabilities = torch.sigmoid(head(x)).cpu().numpy()
+    return best_state, probabilities, {"epochs_completed": epoch + 1, "best_validation_bce": best_loss}
 
-    thresholds = {}
-    property_metrics = {}
-    qualified_properties = set()
+
+def calibrate_properties(probabilities: np.ndarray, labels: np.ndarray, split_index: dict, prop_index: dict,
+                         property_support: dict, property_groups: dict):
+    """Each property's threshold, from validation alone; whether it qualifies; its metrics.
+
+    -> (thresholds, metrics, the qualified properties)."""
+    thresholds, property_metrics, qualified_properties = {}, {}, set()
     for uri, index in prop_index.items():
         validation_scores = probabilities[split_index["validation"], index]
         validation_labels = labels[split_index["validation"], index]
@@ -486,7 +468,7 @@ def main() -> None:
         property_metrics[uri] = {
             "support": {split: property_support[split][uri]
                         for split in ("train", "validation", "test")},
-            "group_support": {split: _groups(uri, split)
+            "group_support": {split: len(property_groups.get(uri, {}).get(split, ()))
                               for split in ("train", "validation", "test")},
             "threshold": round(threshold, 8),
             "calibration_feasible": feasible,
@@ -495,6 +477,57 @@ def main() -> None:
             "test": _metrics(probabilities[split_index["test"], index],
                              labels[split_index["test"], index], threshold),
         }
+    return thresholds, property_metrics, qualified_properties
+
+
+def main() -> None:
+    import torch
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--corpus", default=str(CORPUS_PATH))
+    parser.add_argument("--manifest", default=str(MANIFEST_PATH))
+    parser.add_argument("--signatures", default=None)
+    parser.add_argument("--cache", default=str(CACHE_PATH))
+    parser.add_argument("--epochs", type=int, default=160)
+    parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--lr", type=float, default=2e-3)
+    parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument(
+        "--runner-image",
+        default=os.environ.get("PREREASONER_TRAINING_IMAGE", "local"),
+        help="immutable container image digest, or 'local' for a non-container run",
+    )
+    args = parser.parse_args()
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    contract = load_contract()
+    corpus_manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    # Candidates go to a disposable, corpus-keyed experiment directory. engine/data/ is the PROMOTED
+    # bundle and is written only by training.schema_org.promote, after the gates pass.
+    out_dir = experiment_dir(corpus_manifest["corpus"]["sha256"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    model_path = out_dir / "schema_property_head.pt"
+    meta_path = out_dir / "schema_property_model.json"
+    signatures_path = Path(args.signatures) if args.signatures else out_dir / SIGNATURES_NAME
+    training_set = load_training_set(args.corpus, contract)
+    instances, properties = training_set["instances"], training_set["properties"]
+    prop_index, labels, split_index = training_set["prop_index"], training_set["labels"], training_set["split_index"]
+
+    encoder_artifact_sha256 = semantic_encoder_fingerprint(
+        DATA_DIR / "qwen_lora", BASE_MODEL_ID, BASE_MODEL_REVISION
+    )
+    embeddings = _embeddings(
+        instances, cache_path=Path(args.cache), device=device,
+        batch_size=args.batch_size, encoder_artifact_sha256=encoder_artifact_sha256,
+    )
+    best_state, probabilities, fit = fit_head(
+        embeddings, labels, split_index, properties,
+        seed=args.seed, epochs=args.epochs, batch_size=args.batch_size, lr=args.lr, device=device,
+    )
+    thresholds, property_metrics, qualified_properties = calibrate_properties(
+        probabilities, labels, split_index, prop_index,
+        training_set["property_support"], training_set["property_groups"],
+    )
 
     signatures = json.loads(signatures_path.read_text(encoding="utf-8"))
     by_uri = {row["uri"]: row for row in signatures["classes"]}
@@ -634,10 +667,10 @@ def main() -> None:
         "training": {
             "seed": args.seed,
             "epochs_requested": args.epochs,
-            "epochs_completed": epoch + 1,
+            "epochs_completed": fit["epochs_completed"],
             "batch_size": args.batch_size,
             "learning_rate": args.lr,
-            "best_validation_bce": best_loss,
+            "best_validation_bce": fit["best_validation_bce"],
             "selection_data": ("train", "validation"),
             "evaluation_data": ("test",),
         },

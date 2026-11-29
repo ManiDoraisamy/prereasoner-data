@@ -440,7 +440,96 @@ def test_promoted_head_is_paired_with_the_promoted_adapter():
     print(f"  PASS  the promoted head is paired with the promoted adapter ({live[:12]})")
 
 
+def test_a_stratum_in_ten_is_held_out_whole():
+    # The split was by run of eight rows alone: a country's test rows sat 1,800 rows from its training rows, and
+    # "held-out" recall said nothing of a country the head had never seen.
+    from collections import Counter
+
+    from training.schema_org.instances import deterministic_split, held_out, stratum_id
+
+    runs = [f"publisher.code::S{n:03d}::{row}..{row + 7}" for n in range(400) for row in (0, 80, 160)]
+    held = {stratum_id(run_id) for run_id in runs if held_out(run_id)}
+    assert 20 <= len(held) <= 60, f"{len(held)} of 400 strata are held out; one in ten was meant"
+    assert all(deterministic_split(run_id) == "test" for run_id in runs if stratum_id(run_id) in held), (
+        "a run of a held-out stratum is not test: the stratum is on both sides again")
+    assert all(deterministic_split(f"{run_id}#mix=3+v1+facet=1") == deterministic_split(run_id) for run_id in runs)
+    seen = Counter(deterministic_split(run_id) for run_id in runs if stratum_id(run_id) not in held)
+    assert set(seen) == {"train", "validation", "test"} and seen["train"] > 0.7 * sum(seen.values()), seen
+    # A group that names no stratum draws as it always did.
+    plain = ("geonames.place:100399..101322", "wikidata:Q42", "demo_uploads.CUST", "iana.zone:Africa/Abidjan..Africa/Johannesburg")
+    assert all(stratum_id(group) is None and not held_out(group) for group in plain)
+    assert [deterministic_split(group) for group in plain] == ["train", "train", "train", "train"], (
+        [deterministic_split(group) for group in plain])
+    print(f"  PASS  one stratum in ten is test in every row ({len(held)} of 400); a group with no stratum draws as before")
+
+
+def test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges():
+    # The first write-up of the corpus experiment scored one head on its 63 qualified properties and the other on 56,
+    # and read a drop on the old test split that did not exist; and its "no property loses a point" failed between
+    # two fits of the same corpus on 29 of 55 properties (spider/results/RESULTS.md, 2026-11-29).
+    from training.schema_org.evaluate import against, compare
+
+    a, b, c = (f"https://schema.org/{name}" for name in ("postalCode", "codeValue", "latitude"))
+
+    def head(seed, qualified, weight, bias=(0.0, 0.0, 0.0)):
+        return {"folder": f"fit-{seed}", "corpus": "c", "seed": seed, "weights": "w", "properties": (a, b, c),
+                "weight": np.array(weight, dtype=np.float32), "bias": np.array(bias, dtype=np.float32),
+                "thresholds": {a: 0.5, b: 0.5, c: 0.5}, "qualified": frozenset(qualified)}
+
+    vectors = np.array([[1, -1, -1], [0.5, -0.5, -0.5], [-1, 1, -1], [-1, -1, 1]], dtype=np.float32)
+    items = [{"instance_id": f"src.rel:{n}", "source": "src", "text": f"t{n}", "properties": labels}
+             for n, labels in enumerate(([a], [a], [b], [c]))]
+    identity = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    families = {
+        "old": [head(1, {a, b}, identity), head(2, {a, b, c}, identity, bias=(-0.75, 0, 0))],     # the second misses a label of a
+        "new": [head(1, {a, b, c}, [[1, 0, 0], [0, 1, 0], [0, 0, -1]])],                          # reads c backwards
+        "worse": [head(1, {a, b}, [[-1, 0, 0], [0, 1, 0], [0, 0, 1]])],                           # reads a backwards
+    }
+    report = compare(items, vectors, families)
+    assert report["common_properties"] == 2 and report["gained"]["new"] == ["latitude"] and report["lost"]["new"] == []
+    assert report["unsteady"]["old"] == ["latitude"], "a property one fit of a family qualifies and another does not is not served by it"
+    view = report["views"]["all"]["families"]
+    assert view["old"]["micro"]["recall"] == [0.6667, 1.0], view["old"]["micro"]
+    # A property only the new head serves is no part of the comparison, however it reads it.
+    assert view["new"]["micro"] == {"recall": [1.0, 1.0], "precision": [1.0, 1.0]}, view["new"]["micro"]
+    assert view["new"]["against_baseline"]["recall"] == "within" and view["new"]["properties_apart"] == {}
+    assert view["new"]["properties"]["latitude"]["recall"] == [0.0, 0.0]
+    assert view["worse"]["against_baseline"]["recall"] == "lower"
+    assert view["worse"]["properties_apart"]["postalCode"]["recall"]["is"] == "lower"
+    assert (against([0.9, 0.95], [0.8, 0.85]), against([0.8, 0.9], [0.85, 0.95]), against(None, [0.1, 0.2])) == (
+        "higher", "within", "unmeasured")
+    print("  PASS  heads are compared on the properties all of them qualify, apart only where their seed ranges do not touch")
+
+
+def test_the_head_is_seeded_at_its_own_fit():
+    # Seeded at the start of the run, a fit that loaded the encoder for uncached texts began from another random
+    # state than one that read every embedding from the cache: one corpus, seed and set of embeddings, two heads.
+    try:
+        import torch
+    except ImportError:
+        print("  SKIP  the head's fit is seeded at its own start (torch is not installed)")
+        return
+    from training.schema_org.train_property_head import fit_head
+
+    rng = np.random.default_rng(0)
+    vectors = rng.normal(size=(90, 8)).astype(np.float32)
+    labels = (vectors[:, :2] > 0).astype(np.float32)
+    split = {"train": np.arange(0, 60), "validation": np.arange(60, 75), "test": np.arange(75, 90)}
+    properties = ("https://schema.org/name", "https://schema.org/description")
+    fit = lambda seed: fit_head(vectors, labels, split, properties, seed=seed, epochs=3, batch_size=16, lr=2e-3,  # noqa: E731
+                                device=torch.device("cpu"))[0]
+    first = fit(5)
+    torch.rand(1000)                                   # what loading a model does to the random state
+    again, other = fit(5), fit(6)
+    assert all(torch.equal(first[key], again[key]) for key in first), "the same seed gave two heads"
+    assert not all(torch.equal(first[key], other[key]) for key in first), "the seed does not reach the fit"
+    print("  PASS  the head's fit is seeded at its own start: the same seed gives the same head whatever ran before")
+
+
 TESTS = [
+    test_a_stratum_in_ten_is_held_out_whole,
+    test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges,
+    test_the_head_is_seeded_at_its_own_fit,
     test_legacy_basis_is_the_documented_size,
     test_trained_basis_covers_the_legacy_one,
     test_entity_properties_are_trained_not_starved,

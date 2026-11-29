@@ -16,6 +16,8 @@ SPLITS = ("train", "validation", "test")
 SPLIT_SALT = "schema-org-corpus:v8"     # fresh heldout split after class-evidence scope correction
 DERIVATION_SEP = "#"                    # everything right of the FIRST separator is invisible to the split
 SPLIT_BOUNDARIES = ((80, "train"), (90, "validation"), (100, "test"))
+STRATUM_SEP = "::"                      # '<relation>::<stratum>::<rows>': a group that names the stratum it was drawn from
+HELD_OUT_STRATA = 10                    # of 100 strata: every row of these is test
 
 
 def group_id(instance_id: str) -> str:
@@ -24,6 +26,33 @@ def group_id(instance_id: str) -> str:
     Instances derived from the same underlying rows/entity (a table and its columns, a presentation
     variant, a row window, an anonymised twin) share one group and therefore ONE split draw."""
     return instance_id.split(DERIVATION_SEP, 1)[0]
+
+
+def tags(instance_id: str) -> list[str]:
+    """What an instance was derived as, after its split group: ['mix=3', 'v1', 'facet=1']."""
+    derived = instance_id.split(DERIVATION_SEP, 1)[1:]
+    return re.split(r"[+#]", derived[0]) if derived else []
+
+
+def _bucket(key: str) -> int:
+    return int(hashlib.sha256(f"{SPLIT_SALT}\0{key}".encode()).hexdigest()[:8], 16) % 100
+
+
+def stratum_id(instance_id: str) -> str | None:
+    """'<relation>::<stratum>' of a group drawn from a relation that falls into strata (a country's postal codes, a
+    locale's currency names, a year's rates), else None."""
+    parts = group_id(instance_id).split(STRATUM_SEP)
+    return STRATUM_SEP.join(parts[:2]) if len(parts) == 3 else None
+
+
+def held_out(instance_id: str) -> bool:
+    """Whether the instance comes from a stratum kept whole out of training.
+
+    A split by row group alone puts every stratum on both sides: the test rows of a country's postal codes sit
+    1,800 rows from training rows of the same country, so a held-out score says how the head reads more rows of
+    what it trained on and nothing of a country it never saw. One stratum in ten is test in every row."""
+    stratum = stratum_id(instance_id)
+    return stratum is not None and _bucket("stratum\0" + stratum) < HELD_OUT_STRATA
 
 
 def deterministic_split(instance_id: str) -> str:
@@ -35,11 +64,13 @@ def deterministic_split(instance_id: str) -> str:
     (one linear layer over a FROZEN encoder) could satisfy the held-out gate by memorising the surface
     form. `source` is deliberately NOT in the key: a derived family carries a different source string
     (`geonames` vs `geonames_columns`), which would split it away from its parent. Group ids are globally
-    unique by construction instead."""
+    unique by construction instead. A group of a held-out stratum is test whatever its own draw."""
     group = group_id(instance_id)
     if not _GROUP_ID.fullmatch(group):
         raise ValueError(f"invalid split group id: {group!r}")
-    bucket = int(hashlib.sha256(f"{SPLIT_SALT}\0{group}".encode()).hexdigest()[:8], 16) % 100
+    if held_out(instance_id):
+        return "test"
+    bucket = _bucket(group)
     for upper, name in SPLIT_BOUNDARIES:
         if bucket < upper:
             return name
