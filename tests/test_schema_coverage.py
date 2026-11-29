@@ -886,7 +886,48 @@ def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
           f"and loses its label when it is no longer that text ({len(held)} texts of 1,843 tables of two training sets)")
 
 
+def test_a_database_table_is_read_as_an_uploaded_sheet():
+    # BIRD's training tables are read as a sheet someone uploads: a CSV of the header and the first rows. A cell
+    # holding a carriage return stopped the corpus build under Python 3.11, whose CSV writer does not quote it.
+    import os
+    import sqlite3
+
+    try:
+        from training.schema_org.real_sheets import BIRD_ROWS, bird_training_databases, table_texts
+    except ImportError as missing:
+        print(f"  SKIP  a database table is read as an uploaded sheet (the evaluation's dependencies are not installed: {missing.name})")
+        return
+    held = os.environ.get("PREREASONER_DATASETS")
+    with tempfile.TemporaryDirectory() as folder:
+        home = Path(folder) / "bird" / "extracted" / "train" / "train_databases" / "shop"
+        home.mkdir(parents=True)
+        connection = sqlite3.connect(home / "shop.sqlite")
+        connection.execute('CREATE TABLE "order notes" (city TEXT, note TEXT)')
+        connection.executemany('INSERT INTO "order notes" VALUES (?, ?)', [
+            ("Lyon", "left at the door\r\nring twice"), ("Paris", "call first\rthen deliver"), ("Nice", "none"), ("Lille", "fragile")])
+        connection.execute("CREATE TABLE tiny (a TEXT)")
+        connection.execute("INSERT INTO tiny VALUES ('one row')")
+        connection.commit()
+        connection.close()
+        os.environ["PREREASONER_DATASETS"] = folder
+        try:
+            found = list(bird_training_databases())
+            assert list(bird_training_databases(books={"elsewhere"})) == []
+        finally:
+            if held is None:
+                del os.environ["PREREASONER_DATASETS"]
+            else:
+                os.environ["PREREASONER_DATASETS"] = held
+    assert [book for book, _request in found] == ["shop"] and BIRD_ROWS >= 100
+    (table,) = found[0][1]                                   # the table of one row is no sheet anyone asks about
+    assert table["columns"] == ["city", "note"] and len(table["rows"]) == 4, table["columns"]
+    assert table["rows"][0][1] == "left at the door\nring twice" and "\r" not in "".join(map(str, sum(table["rows"], [])))
+    assert any(column == "city" for column, _kind, _text in table_texts(table))
+    print("  PASS  a database table is read as an uploaded sheet, a carriage return in a cell and all")
+
+
 TESTS = [
+    test_a_database_table_is_read_as_an_uploaded_sheet,
     test_a_source_is_drawn_alike_from_every_stratum,
     test_a_stratum_in_ten_is_held_out_whole,
     test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges,

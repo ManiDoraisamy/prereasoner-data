@@ -83,7 +83,10 @@ def bird_training_databases(books=None):
                 quoted = '"' + name.replace('"', '""') + '"'        # a table's own name, from the database's catalog
                 cursor = connection.execute(f"SELECT * FROM {quoted} LIMIT {BIRD_ROWS}")  # nosec B608
                 header = [column[0] for column in cursor.description]
-                rows = cursor.fetchall()
+                # A carriage return in a cell becomes a line feed: a CSV writer quotes a line feed under every Python,
+                # and a bare carriage return only since 3.13, where an older reader then refuses the row.
+                rows = [[cell.replace("\r\n", "\n").replace("\r", "\n") if isinstance(cell, str) else cell for cell in row]
+                        for row in cursor.fetchall()]
                 if len(rows) >= 3:
                     request.append(csv_table(csv_text([header, *rows]), canonical_table_name(name, position)))
         finally:
