@@ -57,6 +57,8 @@ keeps the retry's answers as --retry does), and reports, per set, what the perso
 a request for the question's parts, an error), how many are right before and after the retry, and each question
 the served entry loses or gains against the reference's always-answering pick. Its records are
 <out>/<set>.served.jsonl; --keep writes them to regress/sets/dev_decisions/served/<set>.jsonl.gz.
+An answer served likely wrong offers a Retry: a served record also holds what a click on it gives (clicked,
+clicked_right), and the run's counts the set with every such answer clicked (clicked_right).
 
 usage: python -X utf8 -m regress.run_dev_decisions [--sets messy,freshdev] [--limit N] [--tag NAME] [--threads 4] [--resume]
                                                    [--record] [--keep] [--upload [web|sidebar] | --unstyled] [--sets demo [--demo-maps [DIR]]] [--retry]
@@ -91,7 +93,7 @@ from engine.prepared import scratch_database
 from engine.program.answer import ANSWERED, ERRED, WARNED
 from engine.program.closed import answer_key
 from engine.request_validation import canonical_table_name
-from engine.tables import TableQuery, csv_table, level_of, normalize_tables
+from engine.tables import LIKELY_WRONG, TableQuery, csv_table, level_of, normalize_tables
 from regress import eval_sets
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,7 +108,7 @@ SETS = ("messy", "wtq", "databench", "freshdev", "demo")
 KEPT = ("id", "set", "kind", "label", "mass", "listed", "listed_answer", "listed_right", "choose_p", "read_as", "error", "miss", "convert_to", "calls", "level")
 # The fields of a served record that are kept (--served --keep)
 SERVED_KEPT = ("id", "set", "route", "level", "confidence", "first", "first_right", "first_by_key", "final", "final_right", "final_by_key", "final_route", "retried",
-               "yes_no", "first_rows", "final_rows", "read_as", "why", "calls")
+               "yes_no", "first_rows", "final_rows", "read_as", "why", "calls", "clicked", "clicked_right", "clicked_rows")
 SERVED_ROWS, SERVED_CELLS, SERVED_CHARS = 5, 6, 80     # the answer's first rows a served record keeps: enough to re-grade it without a replay
 DEMO_AS_OF = "2026-11-18"
 CENT = 0.01                 # run_connected.py: a scalar within one cent, a row's cells to the cent
@@ -397,6 +399,18 @@ class ServedEntry:
         final = served(self.schema, self.serve, tables, question, self.schema)
         return self.first, final
 
+    def click(self, tables, question, held: dict) -> dict:
+        """The Retry a likely-wrong answer offers, clicked: the request a client sends for it, served on its own request
+        database as the answer was (KnowledgeReasoner.retry). The answer the person held stays where the retry neither
+        answers nor asks, as for the retry a very-likely-wrong answer is owed (KnowledgeReasoner.settled)."""
+        from regress.live_schema import served
+
+        def retry(tables, question):
+            return self.reasoner.retry(tables, question)
+
+        again = served(self.schema, retry, tables, question)
+        return again if isinstance(again, dict) and (again.get("result") is not None or again.get("clarify") is True) else held
+
 
 def served_rows(response) -> list:
     """A served answer's rows, or none: a question back and an error hold none."""
@@ -445,7 +459,8 @@ def served_row(item, name: str, first: dict, final: dict) -> dict:
 
 def served_summary(rows: list[dict], held: dict) -> dict:
     """A served run's counts: what the person gets and how many are right, before the retry (the engine's own answer)
-    and after it; by route and by mark; by the key alone, without the answers a review accepts beside it; the answers
+    and after it, and with the Retry of every likely-wrong answer clicked too (clicked_right: the click's answer where
+    one was made, the served one elsewhere); by route and by mark; by the key alone, without the answers a review accepts beside it; the answers
     that say yes or no apart from the rest (the word alone does not show the reading was the question's: seven of
     fourteen right ones were not, reviewed 2026-11-28); and, against the reference's always-answering pick on the same
     questions (pick_right: the selection alone, below the served entry), the questions the served entry loses and gains."""
@@ -458,6 +473,7 @@ def served_summary(rows: list[dict], held: dict) -> dict:
         return dict(sorted(groups.items()))
 
     counts = {"n": len(rows), "first_right": sum(row["first_right"] for row in rows), "final_right": sum(row["final_right"] for row in rows),
+              "clicked_right": sum(bool(row.get("clicked_right", row["final_right"])) for row in rows),
               "first": tally("first", "first_right"), "final": tally("final", "final_right"), "route": tally("route", "first_right"),
               "level": tally("level", "first_right"), "retried": tally("retried", "final_right"),
               "by_key_alone": {"first_right": sum(bool(row.get("first_by_key", row["first_right"])) for row in rows), "final_right": sum(bool(row.get("final_by_key", row["final_right"])) for row in rows)},
@@ -504,6 +520,11 @@ def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: 
                         book, tables = workbook_key(item, upload_of(name, args)), tables_of(item, upload_of(name, args), args.unstyled)
                     first, final = entry.ask(tables, item.question)
                     row = served_row(item, name, first if isinstance(first, dict) else {}, final if isinstance(final, dict) else {})
+                    if row["level"] == LIKELY_WRONG and row["first"] == "answer":
+                        # the owner's table (2026-11-29): the set as served, and with every likely-wrong answer's Retry clicked
+                        clicked = entry.click(tables, item.question, final)
+                        row["clicked"], row["clicked_right"], _ = served_outcome(item, clicked)
+                        row["clicked_rows"] = kept_rows(served_rows(clicked))
                 except Exception as error:     # a request that raises is an error the person sees
                     row = {"id": item.id, "set": name, "route": None, "level": None, "confidence": None, "first": "error", "first_right": False,
                            "final": "error", "final_right": False, "final_route": None, "retried": False, "read_as": "",
