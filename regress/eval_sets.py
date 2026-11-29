@@ -7,6 +7,7 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
   wtq_dev_sample()            WikiTableQuestions dev (random-split-1-dev), the seeded 300 of the dev measurement
   wtq_train(n, skip)          seeded training questions (training.tsv minus dev) that SQUALL annotates, with its SQL
                               (annotated=False: the ones it leaves out, no SQL)
+  wtq_training_tables()       the training tables no dev question reads, without questions: tables to fit on
   wtq_test(ids)               test questions (pristine-unseen-tables) by id: the public benchmark's samples only
   wtq_test_sample(n, seed, exclude)  a seeded sample of the test ids, leaving out the ids already sampled
   databench(split)            DataBench train 001-049, dev 050-065 (graded as the dev measurement graded), test 066-080
@@ -209,6 +210,15 @@ def wtq_train(n: int = 600, skip: int = 0, seed: int = WTQ_TRAIN_SEED, annotated
     random.Random(seed).shuffle(items)
     chosen = sorted(items[skip:skip + n], key=lambda item: (item.book, item.id))
     return chosen, {item.id: " ".join(token[1] for token in squall[item.id]["sql"]) for item in chosen if item.id in squall}
+
+
+def wtq_training_tables() -> list[Item]:
+    """One item with no question per WikiTableQuestions training table that no dev question reads (random-split-1-dev),
+    by the table's name: ordinary tables a model may be fitted on (training/schema_org/corpus.py), never a measure."""
+    dev = {row["context"] for row in _wtq_rows("random-split-1-dev.tsv")}
+    tables = sorted({row["context"] for row in _wtq_rows("training.tsv")} - dev)
+    return [Item(f"wtq-table/{context}", "", context, context, "", "gold", _wtq_loader(context), lambda rows: False, None, [])
+            for context in tables]
 
 
 def wtq_test_ids() -> list[str]:

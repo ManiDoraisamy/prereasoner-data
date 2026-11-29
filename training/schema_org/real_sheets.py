@@ -28,7 +28,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-SETS = ("demo", "messy", "databench", "wtq", "freshdev")
+SETS = ("demo", "messy", "databench", "wtq", "freshdev")       # the development workbooks: the measure
+TRAINING = "wtq-train"                                          # ordinary tables the corpus is fitted on
 
 
 def pair_id(text: str, uri: str) -> str:
@@ -52,11 +53,18 @@ def table_texts(table: dict):
             {"name": str(column or "column"), "columns": [str(column or "value")], "rows": [[cell] for cell in kept][:MAXVALS]})
 
 
-def workbook_tables(name: str):
-    """(workbook, request tables) of a development set, each workbook as a client uploads it."""
+def workbook_tables(name: str, books=None):
+    """(workbook, request tables) of a set, each workbook as a client uploads it: a development set, or
+    ``wtq-train``, the WikiTableQuestions training tables no dev question reads (``books``: only these)."""
     from engine.tables import csv_table
+    from regress import eval_sets
     from regress import run_dev_decisions as dev
 
+    if name == TRAINING:
+        for item in eval_sets.wtq_training_tables():
+            if books is None or item.book in books:
+                yield item.book, dev.tables_of(item, "csv")
+        return
     if name == "demo":
         for folder in sorted(Path("web/public/dataset").iterdir()):
             for path in sorted(folder.glob("*.csv")):
@@ -134,7 +142,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     texts = commands.add_parser("texts")
     texts.add_argument("--out", required=True)
-    texts.add_argument("--sets", nargs="+", default=list(SETS), choices=SETS)
+    texts.add_argument("--sets", nargs="+", default=list(SETS), choices=(*SETS, TRAINING))
     fires = commands.add_parser("fires")
     fires.add_argument("--texts", required=True)
     fires.add_argument("--cache", action="append", required=True)

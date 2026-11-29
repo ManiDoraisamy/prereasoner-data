@@ -105,8 +105,11 @@ their Spider runs remain in `spider/results/RESULTS.md` as measurements of those
 
 `training/schema_org/corpus.py` reads only explicit source adapters and release records. Current
 sources include Wikidata, IANA, Unicode CLDR, Google libphonenumber, GeoNames, ECB, European
-Commission TEDB, Nager.Date, CDC/NCHS, NIH/NLM CDE, public product-template fixtures, and class-free
-demo uploads.
+Commission TEDB, Nager.Date, CDC/NCHS, NIH/NLM CDE, public product-template fixtures, class-free
+demo uploads, and ordinary tables: WikiTableQuestions training tables that no dev question reads, each as a client
+sends it, labelled where a head fired (`training/schema_org/fixtures/ordinary_sheets.jsonl`). The build reads those
+tables from the fetched dataset (`python -m regress.eval_sets fetch`) and stops if a judged text is no longer what its
+table reads as.
 
 Important invariants:
 
@@ -117,6 +120,10 @@ Important invariants:
 - One stratum in ten is test in every row, so test holds countries, locales, years and code shapes the head never
   trained on, beside unseen rows of the strata it did.
 - Source identities and identical text cannot cross splits.
+- A label may be unknown (`SemanticInstance.unknown`). An ordinary table's text holds the specific properties two
+  blind judges both call right; the ones they set aside, and the properties any entity has, are unknown; every other
+  property is taken as not held. An unknown label is no part of the loss, of a threshold or of a score, and an
+  instance that leaves one unknown states no class and is no part of a class's signature, fit or calibration.
 - A property label is kept only when its evidence survives tokenization and truncation.
 - Wide tables become bounded related facets.
 - Source release IDs, URLs, content hashes, licenses, mappings, drop reasons, and split counts are

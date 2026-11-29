@@ -21,6 +21,7 @@ from engine.schema_model import sample_values
 from engine.schema_org import CONTRACT_PATH, load_contract, schema_uri
 from regress.product_templates import CASES
 from training.schema_org.instances import (
+    DERIVATION_SEP,
     HELD_OUT_STRATA,
     SPLIT_SALT,
     SemanticInstance,
@@ -40,10 +41,12 @@ from training.schema_org.source_adapters import (
     WIKIDATA_COLUMNS_PER_PROPERTY,
     WIKIDATA_PROPERTY_ENTITY_OVERRIDES,
     active_source_manifest,
+    _token,
     active_wikidata_label_release,
     draw_record,
     drop_counts,
     emit_instance,
+    generic_evidence,
     reset_drop_counts,
     source_column_instances,
     source_instances,
@@ -65,6 +68,8 @@ _GENERATOR_INPUTS = (
     "engine/data/schema_org_v30.json",
     "training/schema_org/fixtures/customers.csv",
     "training/schema_org/fixtures/orders.csv",
+    "training/schema_org/fixtures/ordinary_sheets.jsonl",
+    "training/schema_org/real_sheets.py",
 )
 
 
@@ -285,6 +290,67 @@ def demo_column_instances(contract):
                 yield instance
 
 
+ORDINARY_SHEETS = Path("training/schema_org/fixtures/ordinary_sheets.jsonl")
+
+
+def _ordinary_lines(fixture: Path) -> list[dict]:
+    return [json.loads(line) for line in fixture.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def ordinary_sheet_instances(contract, *, fixture: Path = ORDINARY_SHEETS, tables=None):
+    """Ordinary tables, labelled where a head fired: the corpus's only texts that are not a publisher's rows.
+
+    Every other instance is a relation whose columns a mapping names, so a head fitted on them alone has never read
+    a column that is no Schema.org property at all, and on real workbooks four in five of the specific properties it
+    fired were wrong (spider/results/RESULTS.md, 2026-11-29). These are WikiTableQuestions TRAINING tables that no
+    dev question reads (regress/eval_sets.wtq_training_tables), each as a client sends it and as the head reads it
+    (real_sheets.table_texts): the table's summary and each column the served column path types.
+
+    The fixture names each text by its sha256, never holding it, with the specific properties some head fired on it
+    that two blind judges both call right, the ones both call wrong, and the ones set aside (the judges differ or are
+    unsure, or read more of the text than the encoder does). A property both call right is held. One set aside is
+    unknown, and so is every property any entity has (source_adapters.generic_evidence), which nobody judged. Every
+    other property is taken as not held: both judges said so, or no head fired it there. A table is one split group,
+    and no class is stated (SemanticInstance.states_classes).
+
+    ``tables``: (table name, request tables) to read instead of the fetched dataset's."""
+    from training.schema_org.real_sheets import TRAINING, table_texts, workbook_tables
+
+    lines = _ordinary_lines(fixture)
+    wanted = {line["text_sha256"]: line for line in lines}
+    if len(wanted) != len(lines):
+        raise ValueError(f"{fixture}: a text is listed twice")
+    release = "ordinary-sheets+sha256:" + sha256_file(fixture)
+    generic = generic_evidence(contract)
+    found = set()
+    for book, request in (workbook_tables(TRAINING, books={line["book"] for line in lines}) if tables is None else tables):
+        for table in request:
+            for _column, kind, text in table_texts(table):
+                digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+                line = wanted.get(digest)
+                if line is None or digest in found or line["book"] != book:
+                    continue
+                found.add(digest)
+                held = {schema_uri(name) for name in line["right"]}
+                instance = SemanticInstance.create(
+                    source="ordinary_sheets", release_id=release, relation=f"ordinary_sheets.{kind}",
+                    instance_id=f"ordinary_sheets.wtq:{_token(book)}{DERIVATION_SEP}{digest[:16]}",
+                    text=text, classes=(), properties=held,
+                    unknown=(generic | {schema_uri(name) for name in line["aside"]}) - held,
+                    mapping_version="ordinary-sheets:v1",
+                )
+                if instance.text != text:
+                    raise ValueError(f"{book}: a judged text does not survive as written; its label is of another text")
+                instance.validate(contract)
+                yield instance
+    if len(found) != len(wanted):
+        lost = sorted(line["book"] for digest, line in wanted.items() if digest not in found)
+        raise ValueError(
+            f"{len(lost)} of {len(wanted)} judged texts are no longer what their tables read as (first: {lost[:3]}): "
+            f"what a table sends or how the head reads it has changed, and the judges read the old text. "
+            f"Judge the new texts; do not relabel by position")
+
+
 def _pin_wikidata(instances: list[SemanticInstance]) -> list[SemanticInstance]:
     payload = [
         {"relation": item.relation, "instance_id": item.instance_id,
@@ -397,7 +463,8 @@ def build(*, corpus_path: str | Path = DEFAULT_CORPUS,
         conn.close()
     templates = list(product_template_instances(contract))
     demo = list(demo_upload_instances(contract)) + list(demo_column_instances(contract))
-    instances = sorted(source + wikidata + templates + demo,
+    ordinary = list(ordinary_sheet_instances(contract))
+    instances = sorted(source + wikidata + templates + demo + ordinary,
                        key=lambda item: (item.source, item.relation, item.instance_id))
     keys = [(item.source, item.instance_id) for item in instances]
     if len(keys) != len(set(keys)):
@@ -429,6 +496,13 @@ def build(*, corpus_path: str | Path = DEFAULT_CORPUS,
             "release_id": wikidata[0].release_id if wikidata else "",
             "instances": len(wikidata),
             "reference_label_release": wikidata_label_release,
+        },
+        # Ordinary tables labelled fire by fire (ordinary_sheet_instances): what the fixture's judges settled.
+        "ordinary_sheets": {
+            "fixture_sha256": sha256_file(ORDINARY_SHEETS),
+            "tables": len({line["book"] for line in _ordinary_lines(ORDINARY_SHEETS)}),
+            "texts": len(ordinary),
+            **{key: sum(len(line[key]) for line in _ordinary_lines(ORDINARY_SHEETS)) for key in ("right", "wrong", "aside")},
         },
         "unavailable_sources": {
             "who": "credentials-required", "loinc": "licensed-archive-required",

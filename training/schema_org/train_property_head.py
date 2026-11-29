@@ -362,7 +362,8 @@ def _embeddings(instances, *, cache_path: Path, device, batch_size: int,
 
 def load_training_set(corpus_path: str | Path, contract) -> dict:
     """The corpus as the head is fitted on it: its instances, the properties with enough support (chosen from train
-    and validation only; test remains untouched evidence), their labels and the three splits."""
+    and validation only; test remains untouched evidence), their labels, which of those labels are known
+    (SemanticInstance.unknown), and the three splits, whole and of the instances that state their classes."""
     instances = list(read_jsonl(corpus_path))
     property_support = {split: Counter() for split in ("train", "validation", "test")}
     property_groups: dict[str, dict[str, set]] = {}
@@ -376,17 +377,27 @@ def load_training_set(corpus_path: str | Path, contract) -> dict:
         raise ValueError("no Schema.org properties clear the support gates")
     prop_index = {uri: index for index, uri in enumerate(properties)}
     labels = np.zeros((len(instances), len(properties)), dtype=np.float32)
+    known = np.ones((len(instances), len(properties)), dtype=bool)
     for row, item in enumerate(instances):
         for uri in item.properties:
             index = prop_index.get(uri)
             if index is not None:
                 labels[row, index] = 1.0
+        for uri in item.unknown:
+            index = prop_index.get(uri)
+            if index is not None:
+                known[row, index] = False
     split_index = {
         split: np.array([i for i, item in enumerate(instances) if item.split == split], dtype=np.int64)
         for split in ("train", "validation", "test")
     }
+    class_index = {
+        split: np.array([i for i in rows if instances[int(i)].states_classes], dtype=np.int64)
+        for split, rows in split_index.items()
+    }
     return {"instances": instances, "properties": properties, "prop_index": prop_index, "labels": labels,
-            "property_support": property_support, "property_groups": property_groups, "split_index": split_index}
+            "known": known, "property_support": property_support, "property_groups": property_groups,
+            "split_index": split_index, "class_index": class_index}
 
 
 # The L2 penalties tried, strongest first: each solve starts from the stronger one's solution, and the search ends
@@ -396,7 +407,8 @@ GRADIENT_TOLERANCE = 1e-7       # the largest coordinate of the gradient at whic
 MAX_ITERATIONS = 5000
 
 
-def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, properties, *, device):
+def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, properties, *, device,
+             known: np.ndarray | None = None):
     """SOLVE the head; do not search for it.
 
     The head is one linear layer under a convex loss, so a corpus has one best head for a given penalty. It was
@@ -407,6 +419,9 @@ def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, prop
     (spider/results/RESULTS.md, 2026-11-29). The loss is the same (each property's positives weighted by its
     negatives over positives, capped at 30) with an L2 penalty on the weights of the standardised features,
     minimised from zero by full-batch L-BFGS to a gradient tolerance. No step draws a random number.
+
+    ``known`` (instances x properties) says which labels are established. One that is not is no part of the loss, on
+    train or on validation: the mean is over the known labels, and a property's negatives are its known ones.
 
     -> (state, the probability of every property on every instance, what the fit did)."""
     import torch
@@ -420,9 +435,19 @@ def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, prop
     mean, scale = raw[train].mean(0), raw[train].std(0).clamp(min=1e-12)
     x_train, x_held = (raw[train] - mean) / scale, (raw[validation] - mean) / scale
     y_train, y_held = y[train], y[validation]
-    positives = y_train.sum(0)
-    pos_weight = ((len(train) - positives) / positives.clamp(min=1)).clamp(max=30)
-    loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
+    counted = torch.ones_like(y) if known is None else torch.from_numpy(known).to(device).double()
+    k_train, k_held = counted[train], counted[validation]
+    positives = (y_train * k_train).sum(0)
+    pos_weight = ((k_train.sum(0) - positives) / positives.clamp(min=1)).clamp(max=30)
+
+    def loss_fn(logits, target, kept):
+        # The mean over the known labels: an unknown one weighs nothing, and the mean over all of them is rescaled.
+        # Written so, a corpus with nothing unknown is the plain mean in every operation, forward and backward, and
+        # keeps the head it had to the last bit (a mean rewritten as a sum over a count moved the last bits of the
+        # gradient and, on real data, of the solved weights).
+        mean = torch.nn.functional.binary_cross_entropy_with_logits(logits, target, weight=kept, pos_weight=pos_weight)
+        return mean * (kept.numel() / kept.sum())
+
     weight = torch.zeros(len(properties), raw.shape[1], dtype=torch.float64, device=device, requires_grad=True)
     bias = torch.zeros(len(properties), dtype=torch.float64, device=device, requires_grad=True)
 
@@ -435,7 +460,7 @@ def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, prop
         def closure():
             evaluations[0] += 1
             solver.zero_grad()
-            loss = loss_fn(x_train @ weight.T + bias, y_train) + penalty * (weight ** 2).sum()
+            loss = loss_fn(x_train @ weight.T + bias, y_train, k_train) + penalty * (weight ** 2).sum()
             loss.backward()
             return loss
 
@@ -443,7 +468,7 @@ def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, prop
         closure()
         steepest = float(max(weight.grad.abs().max(), bias.grad.abs().max()))
         with torch.no_grad():
-            held = float(loss_fn(x_held @ weight.T + bias, y_held))
+            held = float(loss_fn(x_held @ weight.T + bias, y_held, k_held))
         return {"penalty": penalty, "validation_bce": held, "evaluations": evaluations[0],
                 "steepest_gradient": steepest, "at_tolerance": steepest <= GRADIENT_TOLERANCE}
 
@@ -478,14 +503,16 @@ def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, prop
 
 
 def calibrate_properties(probabilities: np.ndarray, labels: np.ndarray, split_index: dict, prop_index: dict,
-                         property_support: dict, property_groups: dict):
-    """Each property's threshold, from validation alone; whether it qualifies; its metrics.
+                         property_support: dict, property_groups: dict, known: np.ndarray | None = None):
+    """Each property's threshold, from validation alone; whether it qualifies; its metrics. An instance whose label
+    for the property is not known (``known``) is no part of its threshold or of its metrics.
 
     -> (thresholds, metrics, the qualified properties)."""
     thresholds, property_metrics, qualified_properties = {}, {}, set()
     for uri, index in prop_index.items():
-        validation_scores = probabilities[split_index["validation"], index]
-        validation_labels = labels[split_index["validation"], index]
+        rows = {split: found if known is None else found[known[found, index]] for split, found in split_index.items()}
+        validation_scores = probabilities[rows["validation"], index]
+        validation_labels = labels[rows["validation"], index]
         threshold, feasible = _precision_threshold(
             validation_scores, validation_labels, MIN_PROPERTY_PRECISION
         )
@@ -507,8 +534,7 @@ def calibrate_properties(probabilities: np.ndarray, labels: np.ndarray, split_in
             "calibration_feasible": feasible,
             "qualified": qualified,
             "validation": validation_metrics,
-            "test": _metrics(probabilities[split_index["test"], index],
-                             labels[split_index["test"], index], threshold),
+            "test": _metrics(probabilities[rows["test"], index], labels[rows["test"], index], threshold),
         }
     return thresholds, property_metrics, qualified_properties
 
@@ -542,6 +568,7 @@ def main() -> None:
     training_set = load_training_set(args.corpus, contract)
     instances, properties = training_set["instances"], training_set["properties"]
     prop_index, labels, split_index = training_set["prop_index"], training_set["labels"], training_set["split_index"]
+    known, class_index = training_set["known"], training_set["class_index"]
 
     encoder_artifact_sha256 = semantic_encoder_fingerprint(
         DATA_DIR / "qwen_lora", BASE_MODEL_ID, BASE_MODEL_REVISION
@@ -551,21 +578,22 @@ def main() -> None:
         batch_size=args.batch_size, encoder_artifact_sha256=encoder_artifact_sha256,
     )
     best_state, probabilities, fit = fit_head(
-        embeddings, labels, split_index, properties, device=device,
+        embeddings, labels, split_index, properties, device=device, known=known,
     )
     thresholds, property_metrics, qualified_properties = calibrate_properties(
         probabilities, labels, split_index, prop_index,
-        training_set["property_support"], training_set["property_groups"],
+        training_set["property_support"], training_set["property_groups"], known,
     )
 
     signatures = json.loads(signatures_path.read_text(encoding="utf-8"))
     by_uri = {row["uri"]: row for row in signatures["classes"]}
     class_metrics = {}
     profiles = [dict(zip(properties, row)) for row in probabilities]
-    validation_profiles = [profiles[int(index)] for index in split_index["validation"]]
-    train_profiles = [profiles[int(index)] for index in split_index["train"]]
+    # A class is fitted, calibrated and tested on the instances that say what they are (class_index).
+    validation_profiles = [profiles[int(index)] for index in class_index["validation"]]
+    train_profiles = [profiles[int(index)] for index in class_index["train"]]
     validation_property_sets = [
-        frozenset(instances[int(index)].properties) for index in split_index["validation"]
+        frozenset(instances[int(index)].properties) for index in class_index["validation"]
     ]
     for uri, row in by_uri.items():
         if row["state"] != "data_ready_uncalibrated":
@@ -588,8 +616,8 @@ def main() -> None:
             row["signature"], row["bias"], threshold, feasible,
             validation_metrics, row["regularization_c"],
         ) = _fit_continuous_class_model(
-            row["signature"], train_profiles, truth[split_index["train"]],
-            validation_profiles, truth[split_index["validation"]],
+            row["signature"], train_profiles, truth[class_index["train"]],
+            validation_profiles, truth[class_index["validation"]],
             validation_property_sets,
         )
         row["score_model"] = "logistic_property_probability"
@@ -600,16 +628,16 @@ def main() -> None:
             )
             for profile in profiles
         ])
-        test_scores = scores[split_index["test"]]
-        test_truth = truth[split_index["test"]]
+        test_scores = scores[class_index["test"]]
+        test_truth = truth[class_index["test"]]
         test_property_sets = [
-            frozenset(instances[int(index)].properties) for index in split_index["test"]
+            frozenset(instances[int(index)].properties) for index in class_index["test"]
         ]
         test_metrics, test_scope = _class_metrics(
             test_scores, test_truth, test_property_sets, row["signature"], threshold,
         )
         test_metrics.update(_error_sources(
-            test_scores, test_truth, threshold, split_index["test"], instances, test_scope,
+            test_scores, test_truth, threshold, class_index["test"], instances, test_scope,
         ))
         servable = (
             feasible
@@ -700,6 +728,7 @@ def main() -> None:
             "gradient_tolerance": fit["gradient_tolerance"],
             "embedding_batch_size": args.batch_size,
             "best_validation_bce": fit["best_validation_bce"],
+            "unknown_labels": int((~known).sum()),
             "selection_data": ("train", "validation"),
             "evaluation_data": ("test",),
         },

@@ -83,6 +83,8 @@ def build(*, corpus_path: str | Path = CORPUS_PATH,
     global_property = Counter()
     train_instances = 0
     for item in instances:
+        if not item.states_classes:         # not a class's background either: how often a class shows a property
+            continue                        # is counted among the instances that say what they are
         for class_uri in item.classes:
             split_counts[class_uri][item.split] += 1
             source_counts[class_uri][item.source] += 1

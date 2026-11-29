@@ -664,11 +664,154 @@ def test_real_workbook_judgements_are_whole():
     print(f"  PASS  {len(rows)} real-workbook fires judged twice: {dict(Counter(verdicts.values()))}")
 
 
+def test_an_unknown_label_is_no_part_of_the_fit_or_of_a_score():
+    # An ordinary sheet is judged only where a head fired on it. A label nobody established must teach nothing and
+    # count as nothing: neither as a column the head should have read nor as one it should not.
+    try:
+        import torch
+    except ImportError:
+        print("  SKIP  an unknown label is no part of the fit or of a score (torch is not installed)")
+        return
+    from training.schema_org.evaluate import compare
+    from training.schema_org.train_property_head import calibrate_properties, fit_head
+
+    rng = np.random.default_rng(0)
+    vectors = rng.normal(size=(240, 8)).astype(np.float32)
+    labels = (vectors[:, :2] + 0.3 * rng.normal(size=(240, 2)) > 0).astype(np.float32)
+    split = {"train": np.arange(0, 160), "validation": np.arange(160, 200), "test": np.arange(200, 240)}
+    a, b = "https://schema.org/postalCode", "https://schema.org/codeValue"
+    known = np.ones(labels.shape, dtype=bool)
+    known[::3, 0] = False                              # a third of the first property's labels, on every split
+    fit = lambda y, mask: fit_head(vectors, y, split, (a, b), device=torch.device("cpu"), known=mask)  # noqa: E731
+    said_no, said_yes = labels.copy(), labels.copy()
+    said_no[::3, 0], said_yes[::3, 0] = 0.0, 1.0       # whatever stands where nothing is known
+    first, probabilities, _record = fit(said_no, known)
+    again = fit(said_yes, known)[0]
+    assert all(torch.equal(first[key], again[key]) for key in first), "a label marked unknown moved the head"
+    whole = fit(labels, np.ones(labels.shape, dtype=bool))[0]
+    plain = fit_head(vectors, labels, split, (a, b), device=torch.device("cpu"))[0]
+    assert all(torch.equal(whole[key], plain[key]) for key in whole), "a corpus with nothing unknown lost its head"
+    assert not torch.equal(first["weight"], whole["weight"]), "the mask changed nothing: the unknown labels were fitted"
+
+    # Calibration: a validation instance scored at the top whose label is unknown is no false positive.
+    scores = np.zeros((240, 2), dtype=np.float32)
+    truth = np.zeros((240, 2), dtype=np.float32)
+    held = split["validation"]
+    truth[held[:20], 0], scores[held[:20], 0] = 1.0, 0.9
+    scores[held[20], 0] = 0.99                          # fires hardest, labelled 0
+    support = {name: {a: 30, b: 30} for name in split}
+    index = {a: 0, b: 1}
+    _thresholds, strict, _qualified = calibrate_properties(scores, truth, split, index, support, {})
+    assert strict[a]["validation"]["fp"] == 1 and strict[a]["validation"]["precision"] < 1.0
+    unknown = np.ones((240, 2), dtype=bool)
+    unknown[held[20], 0] = False
+    _thresholds, lenient, qualified = calibrate_properties(scores, truth, split, index, support, {}, unknown)
+    assert lenient[a]["validation"] == {**lenient[a]["validation"], "fp": 0, "tp": 20, "precision": 1.0} and a in qualified
+
+    # A score: the same fire is counted against a head only where the label is known.
+    head = {"folder": "fit", "corpus": "c", "seed": None, "weights": "w", "properties": (a, b),
+            "weight": np.eye(2, dtype=np.float32), "bias": np.zeros(2, dtype=np.float32),
+            "thresholds": {a: 0.5, b: 0.5}, "qualified": frozenset((a, b))}
+    read = np.array([[1, -1], [1, -1], [-1, 1]], dtype=np.float32)
+    items = [{"instance_id": "src.rel:0", "source": "src", "text": "t0", "properties": [a]},
+             {"instance_id": "ordinary_sheets.wtq:t#1", "source": "ordinary_sheets", "text": "t1", "properties": [], "unknown": [a]},
+             {"instance_id": "ordinary_sheets.wtq:t#2", "source": "ordinary_sheets", "text": "t2", "properties": []}]
+    report = compare(items, read, {"head": [head]})
+    assert report["views"]["all"]["families"]["head"]["micro"] == {"recall": [1.0, 1.0], "precision": [0.5, 0.5]}, (
+        report["views"]["all"]["families"]["head"]["micro"])            # codeValue's fire on t2 is wrong; postalCode's on t1 is unknown
+    assert report["views"]["publishers"]["instances"] == 1 and report["views"]["ordinary_sheets"]["instances"] == 2
+    print("  PASS  a label nobody established moves neither the head, nor a threshold, nor a score")
+
+
+def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
+    # Every publisher row is a relation whose columns a mapping names; a head fitted on those alone has never read a
+    # column that is no Schema.org property, and fired wrong four times in five on real workbooks.
+    from engine.schema_org import load_contract, schema_uri
+    from training.schema_org.instances import SemanticInstance, deterministic_split, group_id
+    from training.schema_org.source_adapters import generic_evidence
+
+    contract = load_contract()
+    generic = generic_evidence(contract)
+    uri = schema_uri
+    one = SemanticInstance.create(
+        source="ordinary_sheets", release_id="r", relation="ordinary_sheets.column", instance_id="ordinary_sheets.wtq:csv/1.csv#abc",
+        text="table year | columns: year", classes=(), properties=(), unknown=("dissolutionDate",), mapping_version="v")
+    one.validate(contract)
+    assert not one.states_classes and one.record()["unknown"] == (uri("dissolutionDate"),)
+    assert SemanticInstance.from_record(json.loads(json.dumps(one.record()))) == one
+    plain = SemanticInstance.create(source="s", release_id="r", relation="s.r", instance_id="s.r:1", text="t", classes=(),
+                                    properties=("name",), mapping_version="v")
+    assert plain.states_classes and "unknown" not in plain.record(), "an instance with nothing unknown is written as it always was"
+    for wrong in ({"properties": ("postalCode",), "unknown": ("postalCode",)},        # held and unknown at once
+                  {"classes": ("Place",), "properties": (), "unknown": ("postalCode",)},     # no source identity, yet a class
+                  {"properties": (), "unknown": ()}):                                   # says nothing at all
+        fields = {"source": "s", "release_id": "r", "relation": "s.r", "instance_id": "s.r:1", "text": "t",
+                  "classes": (), "mapping_version": "v", **wrong}
+        try:
+            SemanticInstance.create(**fields).validate(contract)
+        except ValueError:
+            continue
+        raise AssertionError(f"an instance that contradicts itself was accepted: {wrong}")
+
+    try:
+        from training.schema_org.corpus import ORDINARY_SHEETS, _ordinary_lines, ordinary_sheet_instances
+        from training.schema_org.real_sheets import table_texts
+    except ImportError as missing:
+        print(f"  SKIP  an ordinary sheet is labelled where it was judged (the corpus's dependencies are not installed: {missing.name})")
+        return
+    import hashlib
+
+    table = {"name": "table", "columns": ["Year", "Team"], "rows": [[str(1990 + n), team] for n, team in enumerate(
+        ("Ajax", "Feyenoord", "PSV", "Twente", "Utrecht", "Vitesse"))]}
+    texts = {column: text for column, _kind, text in table_texts(table)}
+    assert set(texts) == {"*", "Team"}, f"what the head reads on a table changed: {sorted(texts)}"
+    digest = lambda text: hashlib.sha256(text.encode("utf-8")).hexdigest()  # noqa: E731
+    with tempfile.TemporaryDirectory() as folder:
+        fixture = Path(folder) / "ordinary.jsonl"
+        lines = [{"book": "csv/1.csv", "table": "table", "column": "*", "kind": "table", "text_sha256": digest(texts["*"]),
+                  "right": [], "wrong": ["dissolutionDate"], "aside": ["foundingDate"]},
+                 {"book": "csv/1.csv", "table": "table", "column": "Team", "kind": "column", "text_sha256": digest(texts["Team"]),
+                  "right": ["sportsTeam"], "wrong": [], "aside": []}]
+        fixture.write_text("".join(json.dumps(line) + "\n" for line in lines), encoding="utf-8", newline="\n")
+        made = {item.relation: item for item in ordinary_sheet_instances(contract, fixture=fixture, tables=[("csv/1.csv", [table])])}
+        whole, column = made["ordinary_sheets.table"], made["ordinary_sheets.column"]
+        assert whole.properties == () and set(whole.unknown) == generic | {uri("foundingDate")}
+        assert uri("dissolutionDate") not in whole.unknown, "a property both judges call wrong is known: it is not held"
+        assert column.properties == (uri("sportsTeam"),) and set(column.unknown) == generic
+        assert whole.text == texts["*"] and whole.classes == () and not whole.states_classes
+        assert group_id(whole.instance_id) == group_id(column.instance_id) == "ordinary_sheets.wtq:csv/1.csv", (
+            "a table's texts are not one split group")
+        assert whole.split == column.split == deterministic_split(whole.instance_id)
+        # The judges read a text. A table that no longer reads as that text has no label.
+        moved = {**table, "rows": table["rows"][:4]}
+        try:
+            list(ordinary_sheet_instances(contract, fixture=fixture, tables=[("csv/1.csv", [moved])]))
+        except ValueError as said:
+            assert "2 of 2 judged texts" in str(said), said
+        else:
+            raise AssertionError("a judged label was carried over to a text the judges never read")
+
+    held = _ordinary_lines(ORDINARY_SHEETS)
+    names = {prop.name for prop in contract.properties.values()}
+    generic_names = {contract.properties[item].name for item in generic}
+    assert len({line["text_sha256"] for line in held}) == len(held) == 3204 and len({line["book"] for line in held}) == 899
+    assert all("text" not in line for line in held), "the fixture names a text by its hash; the dataset holds the text"
+    for line in held:
+        said = [*line["right"], *line["wrong"], *line["aside"]]
+        assert len(set(said)) == len(said) and set(said) <= names - generic_names, (line["book"], line["column"], said)
+    assert {key: sum(len(line[key]) for line in held) for key in ("right", "wrong", "aside")} == {
+        "right": 276, "wrong": 1271, "aside": 535}
+    print("  PASS  an ordinary table's text holds what both judges call right, leaves unknown what they set aside, "
+          f"and loses its label when it is no longer that text ({len(held)} texts of 899 tables)")
+
+
 TESTS = [
     test_a_source_is_drawn_alike_from_every_stratum,
     test_a_stratum_in_ten_is_held_out_whole,
     test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges,
     test_the_head_is_solved_not_searched,
+    test_an_unknown_label_is_no_part_of_the_fit_or_of_a_score,
+    test_an_ordinary_sheet_is_labelled_where_it_was_judged,
     test_real_workbook_judgements_are_whole,
     test_a_publishers_mark_for_no_value_is_not_taught_as_a_value,
     test_a_facet_claims_only_the_classes_it_shows_a_property_of,

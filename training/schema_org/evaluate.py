@@ -30,6 +30,7 @@ import numpy as np
 from training.schema_org.instances import group_id, held_out, stratum_id
 
 FIXTURES = ("demo_uploads", "product_templates")
+ORDINARY = "ordinary_sheets"        # tables labelled fire by fire (corpus.ordinary_sheet_instances): a view of their own
 
 
 def _text_hash(text: str) -> str:
@@ -101,9 +102,9 @@ def served(family: list[dict]) -> frozenset[str]:
 
 def views(items: list[dict]) -> dict[str, np.ndarray]:
     """Named subsets of the scored instances: all of them; the publishers' together, by whether their stratum was
-    kept out of training, and each publisher alone; Wikidata's."""
+    kept out of training, and each publisher alone; Wikidata's; the ordinary sheets'."""
     sources = [item["source"].removesuffix("_columns") for item in items]
-    publisher = np.array([s != "wikidata" and s not in FIXTURES for s in sources])
+    publisher = np.array([s not in ("wikidata", ORDINARY, *FIXTURES) for s in sources])
     unseen = np.array([held_out(item["instance_id"]) for item in items])
     stratified = np.array([stratum_id(item["instance_id"]) is not None for item in items])
     found = {"all": np.ones(len(items), dtype=bool), "publishers": publisher,
@@ -123,6 +124,8 @@ def compare(items: list[dict], vectors: np.ndarray, families: dict[str, list[dic
     common = sorted(frozenset.intersection(*offered.values()))
     every = sorted(frozenset.union(*(member["qualified"] for family in families.values() for member in family)))
     truth = {uri: np.array([uri in item["properties"] for item in items]) for uri in every}
+    # A label nobody established (an instance's "unknown") is no part of a score: neither a miss nor a wrong fire.
+    known = {uri: np.array([uri not in item.get("unknown", ()) for item in items]) for uri in every}
     decisions = {name: [fired(member, vectors) for member in family] for name, family in families.items()}
     short = lambda uri: uri.rsplit("/", 1)[-1]  # noqa: E731
 
@@ -145,7 +148,7 @@ def compare(items: list[dict], vectors: np.ndarray, families: dict[str, list[dic
         for name in names:
             members, by_property = [], {uri: [] for uri in offered[name]}
             for decision in decisions[name]:
-                counts = {uri: tally(decision[uri][mask], truth[uri][mask]) for uri in offered[name]}
+                counts = {uri: tally(decision[uri][mask & known[uri]], truth[uri][mask & known[uri]]) for uri in offered[name]}
                 members.append(rates(sum((counts[uri] for uri in common), np.zeros(3, dtype=int))))
                 for uri, value in counts.items():
                     by_property[uri].append(rates(value))

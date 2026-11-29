@@ -83,17 +83,29 @@ class SemanticInstance:
     split: str
     mapping_version: str
     provenance_ids: tuple[str, ...] = ()
+    # Properties whose label on this text nobody has established: no part of the loss, of calibration or of a score.
+    # Every other property is known: held where listed in ``properties``, not held otherwise. A publisher's row
+    # states all of its own; an ordinary sheet is judged only where a head fired on it (corpus.ordinary_sheet_instances).
+    unknown: tuple[str, ...] = ()
+
+    @property
+    def states_classes(self) -> bool:
+        """Whether the instance says which classes it is of. A source's identity tells a class; an instance that
+        leaves a property unknown was labelled fire by fire with no such identity behind it, says nothing of classes
+        either way, and is no part of a class's signature, fit or calibration."""
+        return not self.unknown
 
     @classmethod
     def create(cls, *, source: str, release_id: str, relation: str, instance_id: str,
                text: str, classes, properties, mapping_version: str,
-               provenance_ids=()) -> SemanticInstance:
+               provenance_ids=(), unknown=()) -> SemanticInstance:
         return cls(
             source.strip(), release_id.strip(), relation.strip(), instance_id.strip(), text.strip(),
             tuple(sorted({schema_uri(value) for value in classes})),
             tuple(sorted({schema_uri(value) for value in properties})),
             deterministic_split(instance_id.strip()), mapping_version.strip(),
             tuple(sorted({str(value).strip() for value in provenance_ids if str(value).strip()})),
+            tuple(sorted({schema_uri(value) for value in unknown})),
         )
 
     def validate(self, contract: SchemaContract) -> None:
@@ -117,14 +129,18 @@ class SemanticInstance:
                 f"split {self.split!r} is not derived from group {group_id(self.instance_id)!r} "
                 f"(instance {self.instance_id!r}); derive it, do not assign it"
             )
-        if not self.properties:
-            raise ValueError("semantic instance requires at least one property")
+        if not self.properties and not self.unknown:
+            raise ValueError("semantic instance requires at least one property, or to say which it does not know")
+        if set(self.properties) & set(self.unknown):
+            raise ValueError(f"a property is both held and unknown: {sorted(set(self.properties) & set(self.unknown))}")
+        if self.unknown and self.classes:
+            raise ValueError("an instance that leaves a property unknown states no class (states_classes)")
         # classes MAY be empty: a class-free instance is a LABELED NEGATIVE — a real table that is none of
         # the ontology's classes (e.g. the demo uploads). It still supervises its property labels and puts
         # negative pressure on every class calibration; an instance with neither classes nor properties
         # would be vacuous and is still rejected above.
         unknown_classes = set(self.classes) - set(contract.classes)
-        unknown_properties = set(self.properties) - set(contract.properties)
+        unknown_properties = (set(self.properties) | set(self.unknown)) - set(contract.properties)
         if unknown_classes or unknown_properties:
             raise ValueError(
                 f"semantic instance uses unknown terms: classes={sorted(unknown_classes)} "
@@ -132,13 +148,16 @@ class SemanticInstance:
             )
 
     def record(self) -> dict:
-        return {
+        record = {
             "source": self.source, "release_id": self.release_id,
             "relation": self.relation, "instance_id": self.instance_id,
             "text": self.text, "classes": self.classes, "properties": self.properties,
             "split": self.split, "mapping_version": self.mapping_version,
             "provenance_ids": self.provenance_ids,
         }
+        if self.unknown:            # written only where it says something: every other instance's line is as it was
+            record["unknown"] = self.unknown
+        return record
 
     @classmethod
     def from_record(cls, record: dict) -> SemanticInstance:
@@ -146,6 +165,7 @@ class SemanticInstance:
             record["source"], record["release_id"], record["relation"], record["instance_id"],
             record["text"], tuple(record["classes"]), tuple(record["properties"]),
             record["split"], record["mapping_version"], tuple(record.get("provenance_ids", ())),
+            tuple(record.get("unknown", ())),
         )
 
 
