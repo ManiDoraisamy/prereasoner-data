@@ -10,6 +10,60 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## The Schema.org corpus drawn across each source: the head types the rows beyond each source's head far better (held-out tail recall .831 -> .968, precision .893 -> .944), keeps every released class once a slice claims only the classes it shows, and fails a serving probe and the per-property gate; not promoted, both generator commits reverted (2026-11-29)
+
+Owner's go-ahead (2026-11-28) on a corpus rebuild and retrain, after the data review found the generator drew each publisher
+relation from the head of its key order (`regress/sets/reviews/2026-11-28/training_data_review.json`): postal codes of 2
+countries, currency names of 11 locales, the exchange rates of 1999, ICD chapters A to F. Two experiments, one variable each;
+the promoted head (corpus 2bef200d, 48,507 instances, weights cef8a43c, fitted on CPU 2026-09-03) is unchanged.
+
+1. 07c2f163: runs of 8 consecutive rows at an even stride over each release (65 countries of postal codes, 197 locales,
+   rates 1999 to 2026, every ICD chapter, holidays of 204 countries), CLDR's inheritance mark no value. Corpus 334c3ef7
+   (47,256 instances, 12,885 texts new). One RunPod lease (RTX 4090, the pinned runner image, about $0.35) fitted a control
+   on the promoted corpus (weights afb2c15a, same 56 qualified properties and 11 servable classes as the promoted head) and
+   the candidate (weights 41f305d1). The promotion gate refused the candidate in a dry run: it removes the released class
+   PostalAddress. Cause, a label: every slice of a relation carried every class of its mapping, so a postal-code slice
+   showing longitude alone claimed PostalAddress (1,338 of its 2,773 positives).
+2. 86eb2b73: a slice keeps a class only when it shows a property the ontology admits for that class beyond the generic
+   ones (2,036 labels stripped; PostalAddress 2,775 -> 1,437 slices). Corpus 0687d85b: the same instances, texts, splits
+   and properties, so the property head is the first candidate's exactly (weights daf467b1, refit on the same embeddings,
+   63 qualified properties). The dry run passes: 12 servable classes, the promoted 11 and GeoCoordinates; PostalAddress
+   validation precision .981 recall .975, test 1.000 / .967.
+
+Property micro recall / precision at each head's own thresholds (embeddings of the lease's GPU run for every head; the
+candidate is daf467b1, and the lease's own fit 41f305d1 reads .972 / .942 on the tail):
+
+| held-out set | promoted | control | candidate |
+|---|---|---|---|
+| tail: 1,249 test instances of the publishers in groups the promoted corpus never held (2,524 / 2,681 labels) | .831 / .893 | .832 / .883 | .968 / .944 |
+| old test: the promoted corpus's test split, less what the candidate trained on (4,587; 14,083 / 14,667) | .968 / .961 | .968 / .958 | .963 / .961 |
+| new test: the candidate corpus's test split (4,483; 13,780 / 14,423) | .939 / .951 | .939 / .947 | .960 / .961 |
+
+The tail's recall by source: geonames .662 -> .956, cldr .922 -> .982, nlm_cde .939 -> .949; cdc, ecb and nager_date 1.0
+for every head. The gates the candidate fails:
+
+- `tests.test_schema_probes` on the candidate's bundle: a diagnosis-code table with no coding-system column no longer
+  fires codeValue (0.534 against a threshold of 0.623). The promoted head fires it, and so does the control retrained on
+  the GPU from the promoted corpus (threshold 0.572): the corpus moved it, not the runtime. Both heads separate codeValue
+  on train and validation with a wide margin, and the threshold is the midpoint of that interval; this unseen shape falls
+  inside it, on the other side.
+- No property may lose more than a point on the old test split: addressLocality precision .969 -> .821 (it fires on
+  29 postal-code slices showing a country and a code only), addressCountry precision .965 -> .943, dateCreated recall
+  .851 -> .780; smaller moves both ways on properties of under 100 labels.
+- Passed on the bundle: `tests.test_schema_decode` 17 of 17, `tests.test_route_wired`, `tests.test_router_evidence` 12 of
+  12, `tests.test_schema_coverage` 17 of 18 (the one: the committed manifest describes the promoted corpus, as it must
+  for a candidate not promoted). `tests.test_datasets` was not run: the probe ended the experiment.
+
+The GPU run embeds under bf16 autocast (`engine/encoder.py` `LiveQwen.encode`); serving and the promoted head use fp32 on
+the CPU. On the promoted corpus's 48,507 texts the two agree to cosine .9996 or more and move 263 of 2,716,392 property
+decisions of the promoted head; a head fitted for promotion would be fitted on CPU embeddings.
+
+Not promoted, and 07c2f163 and 86eb2b73 are reverted, as they said they would be on a failed gate; `engine/data` never
+changed. What it shows: the head reads rows beyond each source's head only once the corpus holds them, and the two misses
+left are a bare code column (where a threshold sits) and a locality guessed on a country-and-code slice. The candidates,
+corpora and scoring scripts are on the machine that ran them (`prereasoner-scratch/schema-corpus-20261128`); each corpus is
+rebuilt from its commit and the releases its manifest names.
+
 ## A figure across columns, totals by their figures, a choice named by its own column, a threshold at its size: fresh dev's first answers 136 -> 147 of 176 as the Sheets sidebar sends it (13 gained, 2 lost), unwarned wrong 13 -> 8; every other dev set level or up (2026-11-29)
 
 - **The change** (`DECISIONS.md`, 2026-11-29): the families the data review found in fresh dev's as-served misses

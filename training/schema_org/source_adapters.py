@@ -70,55 +70,6 @@ def _chunks(rows: Iterable[dict], size: int = GROUP_SIZE):
         yield chunk
 
 
-# What each relation's draw read and left out, for the manifest: a cap without its denominator reads as the whole.
-DRAWN: dict[str, dict] = {}
-
-
-def draw_record() -> dict:
-    return dict(sorted(DRAWN.items()))
-
-
-def _stride(rows: int, max_rows: int, size: int = GROUP_SIZE) -> int:
-    """How many row-groups apart the drawn groups stand so that at most max_rows span the relation: 1 while it fits."""
-    groups, wanted = -(-rows // size), max(1, max_rows // size)
-    return max(1, -(-groups // wanted))
-
-
-def _drawn_rows(cur, mapping: SourceMapping, release_id: str):
-    """The mapping's rows as the corpus draws them: runs of GROUP_SIZE consecutive rows in key order, one run every
-    ``_stride`` runs across the whole release, so at most max_rows of them. A relation no larger than max_rows is read
-    whole, in order.
-
-    The draw was the head of the key order (ORDER BY key LIMIT max_rows): two countries of 1.8 million postal codes,
-    eleven locales beginning with "a" of CLDR's currency names, the exchange rates of 1999 alone, ICD chapters A to F,
-    the holidays of countries A to M (regress/sets/reviews/2026-11-28/training_data_review.json). A head trained on
-    that types the head of each publisher's file."""
-    columns = _column_names(mapping)
-    quoted = ",".join(f'"{column}"' for column in columns)
-    order = ",".join(f'"{column}"' for column in mapping.id_columns)
-    relation = f'"{mapping.source}"."{mapping.relation}"'
-    cur.execute(f"SELECT count(*) FROM {relation} WHERE release_id=%s", (release_id,))
-    total = int(cur.fetchone()[0])
-    stride = _stride(total, mapping.max_rows)
-    DRAWN[f"{mapping.source}.{mapping.relation}"] = {
-        "rows": total, "row_cap": mapping.max_rows, "groups_apart": stride,
-        "rows_drawn": sum(min(GROUP_SIZE, total - start) for start in range(0, total, GROUP_SIZE * stride)),
-    }
-    cur.execute(
-        f"SELECT {quoted} FROM (SELECT {quoted}, ROW_NUMBER() OVER (ORDER BY {order}) - 1 AS drawn_at "
-        f"FROM {relation} WHERE release_id=%s) numbered "
-        f"WHERE (drawn_at / %s) %% %s = 0 ORDER BY drawn_at",
-        (release_id, GROUP_SIZE, stride),
-    )
-    return (dict(zip(columns, row)) for row in cur)
-
-
-def _own_values(mapping: SourceMapping, rows: list[dict], column: str):
-    """The column's cells that hold a value of their own: a publisher's mark for "none here" (CLDR's three up-arrows
-    for a name inherited from the parent locale) is no value, and was taught as a currency's name."""
-    return (row.get(column) for row in rows if row.get(column) not in mapping.absent)
-
-
 def _source_columns(mapping: SourceMapping, rows: list[dict], contract: SchemaContract, *,
                     drop_static: bool, drop_text: bool) -> list[tuple[str, list[str], tuple[str, ...]]]:
     """(header, values, property URIs) per column, ready for facet packing.
@@ -142,7 +93,7 @@ def _source_columns(mapping: SourceMapping, rows: list[dict], contract: SchemaCo
         tuple(c for c, _ in mapping.columns) + ((), mapping.text_columns)[not drop_text]
     ))
     for column in names:
-        values = sample_values(_own_values(mapping, rows, column))
+        values = sample_values(row.get(column) for row in rows)
         if not values:
             continue
         uris = tuple(sorted({schema_uri(n) for n in declared.get(column, ())}
@@ -166,7 +117,16 @@ def source_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MAPPINGS)
         if active is None:
             continue
         release_id = active["release_id"]
-        for group in _chunks(_drawn_rows(cur, mapping, release_id)):
+        columns = _column_names(mapping)
+        quoted = ",".join(f'"{column}"' for column in columns)
+        order = ",".join(f'"{column}"' for column in mapping.id_columns)
+        cur.execute(
+            f'SELECT {quoted} FROM "{mapping.source}"."{mapping.relation}" '
+            f'WHERE release_id=%s ORDER BY {order} LIMIT %s',
+            (release_id, mapping.max_rows),
+        )
+        rows = (dict(zip(columns, row)) for row in cur)
+        for group in _chunks(rows):
             first_id = "/".join(str(group[0][c]) for c in mapping.id_columns)
             last_id = "/".join(str(group[-1][c]) for c in mapping.id_columns)
             # The group id is the SPLIT KEY and must be globally unique, so it carries the source: every
@@ -447,19 +407,6 @@ def _visible(text: str) -> str:
     return tokenizer.decode(tokenizer(text, truncation=True, max_length=ENCODER_BUDGET_TOKENS)["input_ids"])
 
 
-def classes_shown(classes, properties, contract: SchemaContract) -> tuple[str, ...]:
-    """The classes a facet may claim: those it shows a property of their own for, as the ontology admits properties to
-    classes, beyond the generic properties every entity has.
-
-    A relation carries every class of its mapping onto every facet. The facet of a postal-code table showing longitude
-    alone claimed PostalAddress beside GeoCoordinates: 1,338 of the 2,773 PostalAddress positives of the corpus drawn
-    across each source showed coordinates and nothing of an address, the very evidence a place's facet shows without
-    that class, and the class fell to .58 validation recall. It had looked decodable only while every postal row was
-    one country's."""
-    specific = set(properties) - generic_evidence(contract)
-    return tuple(name for name in classes if specific & set(contract.classes[schema_uri(name)].compatible_properties))
-
-
 def emit_instance(*, columns, text: str, contract: SchemaContract, **fields):
     """The ONE way to construct a semantic instance. Returns the instance, or None if it is not emittable.
 
@@ -488,10 +435,6 @@ def emit_instance(*, columns, text: str, contract: SchemaContract, **fields):
         if fields.get("classes"):
             DROPPED["class_stripped_generic_only"] += 1
         fields = {**fields, "classes": ()}
-    elif fields.get("classes"):
-        shown = classes_shown(fields["classes"], properties, contract)
-        DROPPED["class_stripped_no_property_of_its_own"] += len(fields["classes"]) - len(shown)
-        fields = {**fields, "classes": shown}
     instance = SemanticInstance.create(text=text, properties=properties, **fields)
     instance.validate(contract)
     return instance
@@ -678,7 +621,16 @@ def source_column_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MA
         if active is None:
             continue
         release_id = active["release_id"]
-        for group in _chunks(_drawn_rows(cur, mapping, release_id)):
+        columns = _column_names(mapping)
+        quoted = ",".join(f'"{column}"' for column in columns)
+        order = ",".join(f'"{column}"' for column in mapping.id_columns)
+        cur.execute(
+            f'SELECT {quoted} FROM "{mapping.source}"."{mapping.relation}" '
+            f'WHERE release_id=%s ORDER BY {order} LIMIT %s',
+            (release_id, mapping.max_rows),
+        )
+        rows = (dict(zip(columns, row)) for row in cur)
+        for group in _chunks(rows):
             first_id = "/".join(str(group[0][c]) for c in mapping.id_columns)
             last_id = "/".join(str(group[-1][c]) for c in mapping.id_columns)
             base_id = f"{mapping.source}.{mapping.relation}:{first_id}..{last_id}"
@@ -690,7 +642,7 @@ def source_column_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MA
                     continue
                 # limit=len(group): a source COLUMN instance may show every row of its group, unlike a table
                 # summary which caps each column at MAX_SAMPLE_VALUES.
-                values = sample_values(_own_values(mapping, group, column), limit=len(group))
+                values = sample_values((row.get(column) for row in group), limit=len(group))
                 if len(values) < 2:
                     continue
                 instance = emit_instance(

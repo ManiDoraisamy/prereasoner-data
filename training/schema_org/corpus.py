@@ -39,7 +39,6 @@ from training.schema_org.source_adapters import (
     WIKIDATA_PROPERTY_ENTITY_OVERRIDES,
     active_source_manifest,
     active_wikidata_label_release,
-    draw_record,
     drop_counts,
     emit_instance,
     reset_drop_counts,
@@ -452,8 +451,6 @@ def build(*, corpus_path: str | Path = DEFAULT_CORPUS,
         "evidence_gate": "token-accurate at emission (Qwen/Qwen2.5-0.5B, 112-token budget)",
         # What the bounded sweeps discarded. A cap without a denominator reads as full coverage.
         "dropped": {**drop_counts(), "duplicate_text": len(collisions)},
-        # Each publisher relation's rows at its release, and how its draw spans them (source_adapters._drawn_rows).
-        "source_draw": draw_record(),
         "caps": {
             "max_facets": MAX_FACETS,
             "per_property_entities": PER_PROPERTY_ENTITIES,
