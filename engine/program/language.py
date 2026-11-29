@@ -570,6 +570,8 @@ class Check:
                 raise ValueError("same compares the top line or group of two different ranks of one table")
             if a.entity == ENTITY_GROUP and a.key != b.key:
                 raise ValueError("same compares two ranks of the same groups")
+            if a.function == b.function and a.measure is not None and b.measure is not None and set(measure_columns(a.measure)) & set(measure_columns(b.measure)):
+                raise ValueError("same compares ranks by measures sharing no column: a column against its own size, its other end, or itself under arithmetic with the other, names one of the two twice")
             if self.op is not None or self.number is not None or self.text is not None:
                 raise ValueError("same states nothing to compare with")
             return

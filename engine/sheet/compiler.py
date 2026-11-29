@@ -16,11 +16,11 @@ from engine.sheet.grid import Grid, clean
 from engine.sheet.line_facts import block_spans
 from engine.sheet.line_roles import read_roles, repeats_line, spanned_columns
 from engine.sheet.model import Axis, Cell, Column, Context, Line, Note, Stray, TabModel, Table
-from engine.sheet.names import (AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, BLANK, DATE, DERIVED, F_CURRENCY, F_GENERAL, F_NUMBER, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_ROW_ARITH, FX_VOLATILE, HEADER, KEY, LABEL, MEASURE, MIXED, NOTE,
-                                P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
+from engine.sheet.names import (AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, BLANK, DATE, DERIVED, F_CURRENCY, F_DATE, F_GENERAL, F_NUMBER, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_ROW_ARITH, FX_VOLATILE, HEADER, KEY, LABEL, MEASURE, MIXED, NOTE,
+                                P_DAY, P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
                                 STRAY_ERROR, STRAY_LABEL, STRAY_MARKER, STRAY_NOTE, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TITLE, TOTAL, V_BLANK, V_BOOL, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
 from engine.sheet.payload import TabPayload
-from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, figure_share, number_with_word, parse_period, quantity_of, section_year, year_number
+from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, digit_period, figure_share, number_with_word, parse_period, quantity_of, section_year, year_number
 
 _UNIT_IN_NAME = re.compile(r"\(([^()]{1,12})\)\s*$")
 _DATE_IN_TEXT = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b")     # a date written in digits; a month in words is no date here
@@ -38,6 +38,7 @@ PART_MARK = "#"      # a part column's name: its column's name, the mark and the
 SECTION_MARK = "§"   # the heading a line stands under, as a name shows it: a sign, not a word a question could hold
 MONTH_ALONE = "--"   # how the workbook's loading types a cell that names a month and no year: "--04" (engine/program/dates.py)
 _SECTION_MONTHS_FEWEST = 3
+_DIGIT_DATES_FEWEST = 8   # a column of numbers is dates written in digits when every one reads as a month or a day, this many or more
 _PARTS_MOST = 3
 
 
@@ -445,6 +446,8 @@ def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: st
             if quantity is not None and quantity[1] == unit:
                 cell.kind, cell.value = V_NUMBER, quantity[0]
         top, column.unit = V_NUMBER, unit
+    if top == V_NUMBER and counts[V_NUMBER] == counted:
+        top = _digit_dates(cells) or top
     if top is None:
         top_share = max(counts[V_TEXT], 0) * 2 >= counted
         column.kind = V_TEXT if top_share else MIXED
@@ -472,6 +475,28 @@ def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: st
         column.role = PERIOD
     else:
         column.role = KEY if column.distinct * 10 >= len(cells) * 9 else LABEL
+
+
+def _digit_dates(cells: list[Cell]) -> str | None:
+    """A column of whole numbers that each write a month (202404) or each a day (20240115) in digits with no mark is a
+    column of dates: its cells become those periods and print as the month or the day they are ("2024-04",
+    "2024-01-15"), as a typed date prints. Only where every number of the column reads so, _DIGIT_DATES_FEWEST or more
+    and three different ones or more: twelve counts all ending 01 to 12 under a year from 1800 to 2100 are no chance, one
+    such number is. Returns the column's kind (V_PERIOD or V_DATE), or None. NOAA's monthly series write their months so
+    ("Date" 189512, 189601, ...): no condition kept a year's months and "Date is above 12" was built (fresh dev,
+    2026-11-29)."""
+    numbers = [cell for cell in cells if cell.kind == V_NUMBER]
+    if len(numbers) < _DIGIT_DATES_FEWEST or len({cell.value for cell in numbers}) < 3:
+        return None
+    periods = [digit_period(cell.value) for cell in numbers]
+    if not all(periods) or len({period.kind for period in periods}) != 1:
+        return None
+    day = periods[0].kind == P_DAY
+    for cell, period in zip(numbers, periods):
+        written = period.start if day else period.start[:7]
+        cell.kind, cell.value, cell.period, cell.raw = (V_DATE if day else V_PERIOD), written, period, written
+        cell.format_kind = F_DATE if day else F_GENERAL
+    return V_DATE if day else V_PERIOD
 
 
 def _part_columns(columns: list[Column], records: list[Line], printed: list[Line]) -> list[Column]:

@@ -5,6 +5,27 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A same-top check ranks by two measures that share no column; a column of dates written in digits is dates (2026-11-29)
+
+Two rules from the dev sets' misses, each generic semantics and neither a word list.
+
+- **The two ranks of a same-top check share no column** (`engine/program/language.py`, `Check` under `SAME`).
+  "Does the oldest borrower also have the highest loan amount?" asks whether one line tops two ranks. The decoder
+  scores a measure option by the columns it names, so a rank by the age against a rank by the age's own size, or by
+  the amount times the age, outscored the rank by the amount alone: the age was counted twice. Such a check says
+  nothing (a column and its size rank alike wherever no figure is negative) and was listed first on DataBench dev's
+  055_German and 052_Professional questions. A check whose two ranks, under one function, rank by measures sharing a
+  column is now refused where it is built; a group's total and its average of one column stay two ranks. What it gives
+  up: "is the store with the highest sales also the one with the highest sales per employee" cannot be built as a
+  same-top check. It is rare beside the questions the double count spoiled, and is recorded here as the price.
+- **A column of dates written in digits** (`engine/sheet/values.py` `digit_period`; `engine/sheet/compiler.py`
+  `_digit_dates`). NOAA's series write a month as 189512 and a day as 20240701, with no mark, and the column was typed
+  a number: no period could be asked of it, "in 2024" found nothing, and a rank answered 202407 where the question
+  wanted 2024-07. A number column is typed a period or a date when every number it holds reads as a year and month
+  (180001 to 210012, the month 01 to 12) or as a year, month and day of the calendar, all of one kind, eight numbers
+  or more and three different ones. A column of counts or codes fails the test on its first figure whose month part
+  is 00 or above 12.
+
 ## A month under its heading's year, a run of months, totals printed over their blocks above a total at the foot, a block's title over its year bands (2026-11-29)
 
 Fresh dev's second round (FD-0209 to FD-0352, 144 questions on 27 workbooks of publications no rule was written for)
