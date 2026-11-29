@@ -119,21 +119,29 @@ def pooled_fires(rows: list[dict], vectors, families: dict[str, list[dict]]) -> 
 
 def score(pairs: dict, rows: list[dict], verdicts: dict[str, str], families: dict[str, list[dict]]) -> dict:
     """Per family, across its fits: fires both judges call right, call wrong, set aside, not yet judged; precision
-    over the fires judged right or wrong."""
+    over the fires judged right or wrong; and the right and wrong fires by development set."""
     report = {"texts": len(rows), "pairs": len(pairs), "families": {}}
+    sets = sorted({row["set"] for row in rows})
     for name, family in families.items():
         fits = []
         for member in family:
-            counts = Counter(verdicts.get(pair_id(rows[index]["text"], uri), "unjudged")
-                             for (index, uri), by in pairs.items() if member["seed"] in by.get(name, ()))
+            said = Counter((rows[index]["set"], verdicts.get(pair_id(rows[index]["text"], uri), "unjudged"))
+                           for (index, uri), by in pairs.items() if member["seed"] in by.get(name, ()))
+            counts = Counter()
+            for (_set, verdict), count in said.items():
+                counts[verdict] += count
             judged = counts["right"] + counts["wrong"]
             fits.append({"seed": member["seed"], "right": counts["right"], "wrong": counts["wrong"],
                          "set_aside": counts["set aside"], "unjudged": counts["unjudged"],
-                         "precision": round(counts["right"] / judged, 4) if judged else None})
+                         "precision": round(counts["right"] / judged, 4) if judged else None,
+                         "by_set": {each: {"right": said[(each, "right")], "wrong": said[(each, "wrong")]} for each in sets}})
         span = lambda key: [min(fit[key] for fit in fits), max(fit[key] for fit in fits)]  # noqa: E731
+        within = lambda each, key: [min(fit["by_set"][each][key] for fit in fits), max(fit["by_set"][each][key] for fit in fits)]  # noqa: E731
         report["families"][name] = {
             "fits": fits, "right": span("right"), "wrong": span("wrong"), "unjudged": span("unjudged"),
-            "precision": span("precision") if all(fit["precision"] is not None for fit in fits) else None}
+            "precision": span("precision") if all(fit["precision"] is not None for fit in fits) else None,
+            # Where the fires fall: a head fitted on one public set's tables is read on the other sets too.
+            "by_set": {each: {"right": within(each, "right"), "wrong": within(each, "wrong")} for each in sets}}
     return report
 
 
@@ -183,6 +191,7 @@ def main() -> None:
     print(f"{report['texts']} texts, {report['pairs']} (text, property) fires pooled; judged so far {report['judged']}")
     for name, family in report["families"].items():
         print(f"  {name:16s} right {family['right']} wrong {family['wrong']} unjudged {family['unjudged']} precision {family['precision']}")
+        print("      " + "; ".join(f"{each} {found['right']} right {found['wrong']} wrong" for each, found in family["by_set"].items()))
 
 
 if __name__ == "__main__":

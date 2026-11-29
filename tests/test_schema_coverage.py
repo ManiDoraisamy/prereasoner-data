@@ -647,21 +647,30 @@ def test_real_workbook_judgements_are_whole():
     except ImportError as missing:
         print(f"  SKIP  the real-workbook judgements are whole (the evaluation's dependencies are not installed: {missing.name})")
         return
-    from training.schema_org.real_sheets import pair_id
+    from training.schema_org.real_sheets import pair_id, score
 
     rows = [json.loads(line) for line in (SCHEMA_COLUMNS / "judgments.jsonl").open(encoding="utf-8")]
     said = ("right", "wrong", "unsure")
-    assert len({row["pair"] for row in rows}) == len(rows) == 2056, "a judged pair is missing or twice in the set"
+    assert len({row["pair"] for row in rows}) == len(rows) == 2100, "a judged pair is missing or twice in the set"
     assert all(row["judge_a"] in said and row["judge_b"] in said for row in rows), "a pair lacks a judge's verdict"
     verdicts = schema_column_verdicts()
-    assert Counter(verdicts.values()) == {"wrong": 1569, "right": 198, "set aside": 289}, Counter(verdicts.values())
+    assert Counter(verdicts.values()) == {"wrong": 1603, "right": 201, "set aside": 296}, Counter(verdicts.values())
     # A text of our own workbooks is kept, and its pair's id is the hash of that text and the property: a text
     # rebuilt from the workbooks (real_sheets texts) meets its verdict by it.
     ours = [row for row in rows if "text" in row]
     assert {row["set"] for row in ours} == {"demo", "messy", "freshdev"} and all(
         ("text" in row) == (row["set"] in ("demo", "messy", "freshdev")) for row in rows)
     assert all(pair_id(row["text"], f"https://schema.org/{row['property']}") == row["pair"] for row in ours)
-    print(f"  PASS  {len(rows)} real-workbook fires judged twice: {dict(Counter(verdicts.values()))}")
+    # A head's fires are counted by the set their workbook is of: a head fitted on one public set's tables is read
+    # on the others too. A fire nobody judged is counted apart, never as right or wrong.
+    a, b = "https://schema.org/postalCode", "https://schema.org/height"
+    texts = [{"set": "wtq", "text": "t0"}, {"set": "freshdev", "text": "t1"}, {"set": "freshdev", "text": "t2"}]
+    fires = {(0, a): {"head": [None]}, (1, a): {"head": [None]}, (2, b): {"head": [None]}, (1, b): {"other": [None]}}
+    judged = {pair_id("t0", a): "right", pair_id("t1", a): "wrong", pair_id("t1", b): "right"}
+    family = score(fires, texts, judged, {"head": [{"seed": None}]})["families"]["head"]
+    assert (family["right"], family["wrong"], family["unjudged"], family["precision"]) == ([1, 1], [1, 1], [1, 1], [0.5, 0.5])
+    assert family["by_set"] == {"freshdev": {"right": [0, 0], "wrong": [1, 1]}, "wtq": {"right": [1, 1], "wrong": [0, 0]}}, family["by_set"]
+    print(f"  PASS  {len(rows)} real-workbook fires judged twice: {dict(Counter(verdicts.values()))}; fires are counted by set")
 
 
 def test_an_unknown_label_is_no_part_of_the_fit_or_of_a_score():
