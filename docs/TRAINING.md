@@ -126,7 +126,8 @@ Important invariants:
 - A label may be unknown (`SemanticInstance.unknown`). An ordinary table's text holds the specific properties blind
   judges call right (two of them, or one and a third where the second only doubts; a text longer than the encoder's
   128 tokens is judged as cut there); the ones left undecided, and the properties any entity has, are unknown; every
-  other property is taken as not held. An unknown label is no part of the loss, of a threshold or of a score, and an
+  other property is taken as not held. The judges read every property a head fired on the text or gave three
+  chances in ten: one a head nearly fired is not assumed away. An unknown label is no part of the loss, of a threshold or of a score, and an
   instance that leaves one unknown states no class and is no part of a class's signature, fit or calibration.
 - A label of an ordinary table weighs four times a publisher's in the loss (`ORDINARY_TABLE_WEIGHT`, chosen on the
   judged development fires): one instance in sixteen is an ordinary table, and all of what serving reads is.

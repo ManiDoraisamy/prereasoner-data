@@ -308,11 +308,13 @@ def ordinary_sheet_instances(contract, *, fixture: Path = ORDINARY_SHEETS, table
     summary and each column the served column path types.
 
     The fixture names each text by its sha256, never holding it, with the specific properties some head fired on it
-    that blind judges call right, call wrong, or leave undecided. A fire is right or wrong where two judges say so;
-    where one says so and the other only doubts, a third judge settles it if it says the same; anything else is set
-    aside. A text longer than the 128 tokens the encoder reads is judged as cut there. A property held right is held.
-    One set aside is unknown, and so is every property any entity has (source_adapters.generic_evidence), which
-    nobody judged. Every other property is taken as not held: the judges said so, or no head fired it there. A table
+    or gave three chances in ten, as blind judges call them: right, wrong, or undecided. A property is right or wrong
+    where two judges say so; where one says so and the other only doubts, a third judge settles it if it says the
+    same; anything else is set aside. A text longer than the 128 tokens the encoder reads is judged as cut there. A
+    property held right is held. One set aside is unknown, and so is every property any entity has
+    (source_adapters.generic_evidence), which nobody judged. Every other property is taken as not held: the judges
+    said so, or no head gave it three chances in ten there. (It was "no head fired it there": of the 610 properties a
+    head gave that much without firing, the judges call 290 right, and they were being taught as not held.) A table
     (a database, with all of its tables) is one split group, and no class is stated
     (SemanticInstance.states_classes).
 

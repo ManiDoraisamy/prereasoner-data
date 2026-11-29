@@ -30,7 +30,7 @@ root at 26e92285, whose trainer they call; none of them writes a head that `trai
 The pod's: `pod_fit_job.sh` (one lease: the official job on a candidate corpus and its manifest, then the scores read
 there), `fetch_bundle.py` (the adapter and the released head from the public bundle), `embed_extra.py`, `probe_pod.py`,
 `weighted_fit.py` (the trainer's fit at another weight of the ordinary tables), `two_floor.py` (what the threshold rule
-does with no refit), `bird_texts.py` (what the head reads on BIRD's training tables, before the loader was in `real_sheets`), `floor_rules.py` (how a threshold should answer to the ordinary tables, with no refit: the rules
+does with no refit), `bird_texts.py` (what the head reads on BIRD's training tables, before the loader was in `real_sheets`), `near_misses.py` (the properties a head gives a training table's text some chance of and does not fire, written as fires are for the judges), `floor_rules.py` (how a threshold should answer to the ordinary tables, with no refit: the rules
 compared before the check became a test) and `prep_round2.py` (the unjudged fires as the judges read them); they run
 at 9d657f3d or later. `pod_fit_job.sh` also fits at other weights when given them.
 

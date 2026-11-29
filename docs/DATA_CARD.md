@@ -41,9 +41,10 @@ intentionally ignored; its digest and complete derivation recipe are committed.
   truncation.
 - Wide relations are emitted as bounded facets so a label cannot refer only to hidden columns.
 - Mutable values teach relation shapes; runtime answers use pinned source tables instead of weights.
-- Ordinary tables carry no mapping. A text of one holds a specific property where a head fired it and blind judges
-  call it right (two of them, or one and a third where the second only doubts); a fire they leave undecided, and
-  every property any entity has, is unknown and teaches nothing; every other property is taken as not held. Such an
+- Ordinary tables carry no mapping. A text of one holds a specific property where a head fired it, or gave it three
+  chances in ten, and blind judges call it right (two of them, or one and a third where the second only doubts); one
+  they leave undecided, and every property any entity has, is unknown and teaches nothing; every other property is
+  taken as not held. Such an
   instance states no class. Each judge's verdict on each fire is in
   `training/schema_org/records/2026-11-29/ordinary_tables_judgments.jsonl`.
 
