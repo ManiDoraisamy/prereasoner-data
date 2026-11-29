@@ -171,6 +171,22 @@ def test_a_total_printed_over_its_block_is_printed():
     assert [line.row for line in table.lines] == [2, 3, 4, 5, 6, 7] and not table.printed
 
 
+def test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed():
+    """EIA's sales by state (fresh dev, 2026-11-29): each census division prints over its states and "U.S. Total" sums
+    them all at the foot. Read upward the foot entered every sum and no division tied its states, so "the states of the
+    Middle Atlantic" read the division's own line and a total over all states counted the divisions twice. Read without
+    the foot the divisions tie their blocks (Pacific Noncontiguous over two states: a sum of two lines on four figures at
+    once is no chance), and the foot ties their sum."""
+    rows = [["Area", "A", "B", "C", "D"], ["North", 15, 18, 21, 24], ["n1", 1, 2, 3, 4], ["n2", 5, 6, 7, 8], ["n3", 9, 10, 11, 12],
+            ["South", 8, 10, 12, 14], ["s1", 2, 3, 4, 5], ["s2", 6, 7, 8, 9], ["Total", 23, 28, 33, 38]]
+    table = _tab(rows).tables[0]
+    assert [line.row for line in table.printed] == [2, 6, 9]
+    assert {line.label: line.section for line in table.lines} == {"n1": ("North",), "n2": ("North",), "n3": ("North",), "s1": ("South",), "s2": ("South",)}
+    # a foot that does not tie the heads' sum leaves every line a record
+    rows[-1] = ["Total", 99, 98, 97, 96]
+    assert not _tab(rows).tables[0].printed
+
+
 def test_a_total_over_subtotals_and_loose_lines_is_printed():
     """"States", then two more lines, "States and territories", two more, "Total": each wider line sums every record
     above it, not only those since the last printed line (two records are too few to tie on their own)."""
@@ -466,6 +482,31 @@ def test_a_lone_year_after_a_gap_opens_a_section():
     # A year alone on a line among the years of its column, with no gap, is a record whose other cells are blank.
     series = _tab([["Year", "Deaths", "Rate"], [1905.0, 10.0, 1.5], [1906.0], [1907.0, 12.0, 1.25], [1908.0, 9.0, 1.0], [1909.0, 11.0, 1.75]]).tables[0]
     assert len(series.lines) == 5 and not any(line.section for line in series.lines)
+
+
+def test_a_month_under_its_headings_year_is_that_years_month():
+    # EIA's and the Census Bureau's monthly tables (fresh dev, 2026-11-29): a year heads the months under it ("Year 2024"
+    # over "January" ...), a heading the flat CSV a client sends keeps as a line of its own, so no condition kept "the
+    # months of 2024" or "April through June of 2024", and "Period is 2024" took the annual line. The month a cell names
+    # is the workbook loading's reading ("--MM"); the year is its heading's.
+    rows = [["Period", "Coal", "Gas"], ["Annual Totals"], [2023.0, 100.0, 200.0], [2024.0, 110.0, 210.0], ["Year 2023"], ["January", 10.0, 20.0],
+            ["February", 11.0, 21.0], ["March", 12.0, 22.0], ["Year 2024"], ["Jan. - Feb.", 27.0, 47.0], ["January", 13.0, 23.0], ["February", 14.0, 24.0]]
+    typed = {"January": "--01", "February": "--02", "March": "--03"}
+    table = compile_tab(tab_from_json({"name": "Sheet1", "rows": rows}), typed).tables[0]
+    column = next(c for c in table.columns if c.name == "Period #§")
+    assert column.kind == names.V_PERIOD and column.role == names.PERIOD and column.col == -1
+    held = {line.row: line.cells[column.position] for line in table.lines if column.position in line.cells}
+    assert {row: cell.period.start[:7] for row, cell in held.items()} == {6: "2023-01", 7: "2023-02", 8: "2023-03", 11: "2024-01", 12: "2024-02"}, \
+        "the annual lines and the line naming two months hold none: the months are never added to the lines that add them up"
+    assert held[6].raw == "January" and held[6].col == 1, "the cell prints as the sheet wrote it and traces to its label"
+    # A year heading written as a number ("1992" over its months) heads them as well.
+    numbered = compile_tab(tab_from_json({"name": "Sheet1", "rows": [["Period", "Total"], [1992.0], ["January", 1.0], ["February", 2.0], ["March", 3.0]]}), typed).tables[0]
+    column = next(c for c in numbered.columns if c.name == "Period #§")
+    assert [line.cells[column.position].period.start[:7] for line in numbered.lines if column.position in line.cells] == ["1992-01", "1992-02", "1992-03"]
+    # No reading of the words, or a heading that names no year: no column.
+    assert not any(c.name.endswith("#§") for c in compile_tab(tab_from_json({"name": "Sheet1", "rows": rows})).tables[0].columns)
+    unheaded = [["Period", "Coal"], ["Annual Totals"], ["January", 1.0], ["February", 2.0], ["March", 3.0]]
+    assert not any(c.name.endswith("#§") for c in compile_tab(tab_from_json({"name": "Sheet1", "rows": unheaded}), typed).tables[0].columns)
 
 
 def test_a_label_and_value_the_records_hold_in_their_column_is_no_note():
@@ -913,6 +954,20 @@ def test_a_repeat_after_a_band_keeps_the_bands_section():
     assert table.repeated_header_rows == (12,) and {line.section for line in table.lines if line.row > 12} == {("ESTATE",)}
 
 
+def test_bands_under_a_titled_block_stand_under_its_title():
+    # The Census Bureau's construction tables (fresh dev, 2026-11-29): "Table 5a - Seasonally adjusted" over the header,
+    # "Table 5b - Not seasonally adjusted" over the header again, and in each a year band over its months. Each year band
+    # replaced the block's title, so "the unadjusted figures for July 2026" could not tell the two Julys apart.
+    head = ["Period", "Total", "One unit", "Two units"]
+    rows = ([["Table 5a - Seasonally adjusted"], head, [], ["2025"], ["October", 140.0, 100.0, 40.0], ["November", 144.0, 101.0, 43.0], [],
+             ["2026"], ["January", 143.0, 93.0, 50.0], ["February", 132.0, 92.0, 40.0], [], ["Table 5b - Not seasonally adjusted"], head, [],
+             ["2025"], ["October", 12.3, 8.9, 3.4], ["November", 11.8, 8.4, 3.4], [], ["2026"], ["January", 9.8, 6.2, 3.6], ["February", 9.5, 6.7, 2.8]])
+    table = _tab(rows).tables[0]
+    sections = {line.row: line.section for line in table.lines}
+    assert sections[5] == ("Table 5a - Seasonally adjusted", "2025") and sections[9] == ("Table 5a - Seasonally adjusted", "2026")
+    assert sections[16] == ("Table 5b - Not seasonally adjusted", "2025") and sections[20] == ("Table 5b - Not seasonally adjusted", "2026")
+
+
 def test_the_lone_title_over_a_header_is_the_first_band():
     # F9: the first section sits above the header and reads as a title, so "the NEWCO section" found nothing.
     rows = [["NEWCO"], [], ["Area", "Amt"]] + [[f"a{i}", i] for i in range(1, 5)] + [["ESTATE"]] + [[f"e{i}", i] for i in range(1, 5)]
@@ -1195,18 +1250,18 @@ def test_xlsx_reader_builds_the_wire_payload():
 TESTS = [
     test_number_parser, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges,
     test_total_lines_are_printed_and_never_records, test_total_word_inside_a_name_stays_a_record, test_total_word_in_prose_is_no_mark,
-    test_a_total_printed_over_its_block_is_printed, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
+    test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
     test_a_closing_total_ends_its_table_when_records_resume, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
     test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
-    test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
+    test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
     test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
-    test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section,
+    test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month,
     test_a_label_and_value_the_records_hold_in_their_column_is_no_note, test_a_header_set_apart_from_its_units_line_by_blank_lines_is_one_header, test_a_value_spanning_columns_is_a_record_not_a_header, test_short_last_lines_under_their_records_are_records, test_a_chart_tab_and_empty_tabs_do_not_crash,
     test_origin_shifts_addresses, test_compile_is_deterministic, test_every_fact_traces_to_a_cell, test_header_decision_is_a_sum_over_named_features, test_xlsx_reader_builds_the_wire_payload,
 ]

@@ -102,12 +102,14 @@ class TableIndex:
 
     @cached_property
     def value_lines(self) -> dict[int, dict[str, list[int]]]:
-        """Per column, fold -> the lines holding it."""
+        """Per column, fold -> the lines holding it. A cell read as a month in its heading's year is no value
+        (CatalogTable.month_cells): the period questions read it."""
         out: dict[int, dict[str, list[int]]] = {}
+        months = self.table.month_cells
         for position, folds in enumerate(self.table.folds):
             lines: dict[str, list[int]] = {}
             for i, folded in enumerate(folds):
-                if folded is not None:
+                if folded is not None and (position, i) not in months:
                     lines.setdefault(folded, []).append(i)
             out[position] = lines
         return out

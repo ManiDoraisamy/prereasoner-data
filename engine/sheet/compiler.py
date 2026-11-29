@@ -20,7 +20,7 @@ from engine.sheet.names import (AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENC
                                 P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
                                 STRAY_ERROR, STRAY_LABEL, STRAY_MARKER, STRAY_NOTE, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TITLE, TOTAL, V_BLANK, V_BOOL, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
 from engine.sheet.payload import TabPayload
-from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, figure_share, number_with_word, parse_period, quantity_of, year_number
+from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, figure_share, number_with_word, parse_period, quantity_of, section_year, year_number
 
 _UNIT_IN_NAME = re.compile(r"\(([^()]{1,12})\)\s*$")
 _DATE_IN_TEXT = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b")     # a date written in digits; a month in words is no date here
@@ -35,6 +35,9 @@ _KEYS_ALONE = 0.6
 _FLAG_VALUES = 3
 _FLAG_LENGTH = 3
 PART_MARK = "#"      # a part column's name: its column's name, the mark and the figure's place ("Score #1")
+SECTION_MARK = "§"   # the heading a line stands under, as a name shows it: a sign, not a word a question could hold
+MONTH_ALONE = "--"   # how the workbook's loading types a cell that names a month and no year: "--04" (engine/program/dates.py)
+_SECTION_MONTHS_FEWEST = 3
 _PARTS_MOST = 3
 
 
@@ -523,6 +526,68 @@ def _part_columns(columns: list[Column], records: list[Line], printed: list[Line
     return parts
 
 
+def heading_years(lines: list[Line]) -> dict[tuple[str, int], int]:
+    """{(tab, row): the one year a line stands under}: its heading's (section_year), else the year the last line above
+    it in its table names when that line holds nothing but its label ("Year 2023" or 1992 over "January", a heading a
+    sheet's flat CSV keeps as a line of its own, with no merge or style to set it apart), until a label-only line that
+    names no year ("Annual Totals"). A label-only line itself stands under none."""
+    out: dict[tuple[str, int], int] = {}
+    held: int | None = None
+    for line in sorted(lines, key=lambda line: (line.tab, line.row)):
+        own = [cell for cell in line.cells.values() if cell.row == line.row]
+        if len(own) == 1 and own[0].kind in (V_TEXT, V_NUMBER):
+            value = own[0].value
+            held = section_year((str(value),)) if own[0].kind == V_TEXT else int(value) if year_number(value) else None
+            continue
+        year = section_year(line.section) if line.section else None
+        year = held if year is None else year
+        if year is not None:
+            out[(line.tab, line.row)] = year
+    return out
+
+
+def _section_months(columns: list[Column], records: list[Line], printed: list[Line], typed: Mapping[str, str]) -> list[Column]:
+    """A label column whose cells name a month and no year, on lines under a heading that names one year ("Year 2024"
+    over "January" to "December", "2026" over "January . . ."; heading_years), gets a period column: each such line's
+    month in its heading's year (2024-04), the cell printing as the sheet wrote it ("April"). A condition then reads the
+    months of a year or a run of them ("April through June of 2024"); a line of the column that names no single month
+    (an annual line, "Jan. - Dec.") holds none, so the months are never counted with the line that adds them up. The
+    month a cell names is the workbook loading's reading (typed: cell text -> "--MM", engine/program/dates.py). Only
+    where _SECTION_MONTHS_FEWEST lines or more hold one. Named as part columns are, the column's name, PART_MARK and
+    SECTION_MARK ("Period #§"); each cell traces to the label it was read from."""
+    out: list[Column] = []
+    if not typed:
+        return out
+    years = heading_years([*records, *printed])
+    names = {column.name for column in columns}
+    for column in columns:
+        if column.col < 0 or column.kind not in (V_TEXT, MIXED):
+            continue
+        found: list[tuple[Line, Cell, str]] = []
+        for line in (*records, *printed):
+            cell = line.cells.get(column.position)
+            if cell is None or cell.row != line.row or cell.kind != V_TEXT:
+                continue
+            month = typed.get(clean(str(cell.value)))
+            year = years.get((line.tab, line.row)) if month and month.startswith(MONTH_ALONE) else None
+            if year is not None:
+                found.append((line, cell, f"{year}-{month[len(MONTH_ALONE):]}"))
+        name = f"{column.name} {PART_MARK}{SECTION_MARK}"
+        if len(found) < _SECTION_MONTHS_FEWEST or name in names:
+            continue
+        position = len(columns) + len(out)
+        filled, seen = 0, set()
+        for line, cell, month in found:
+            line.cells[position] = Cell(row=cell.row, col=cell.col, raw=cell.raw, kind=V_PERIOD, value=cell.value, period=parse_period(month))
+            if line.role not in PRINTED_ROLES:
+                filled += 1
+                seen.add(month)
+        names.add(name)
+        out.append(Column(position=position, col=-1, letter="", name=name, path=(*(column.path or (column.name,)), SECTION_MARK),
+                          role=PERIOD, kind=V_PERIOD, format_kind=F_GENERAL, filled=filled, distinct=len(seen)))
+    return out
+
+
 _OPENING_LETTERS = re.compile(r"^\W*([^\W\d_]+)")     # the run of letters, of any script, a cell opens with
 _MARKS_MOST = 3
 
@@ -980,6 +1045,13 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
     elif first_band is not None:
         section = (_text_of([cell for c, cell in grid.rows[first_band].items() if holds(c)]),)
         bands.append((first_band, section[0]))
+    # Where a band titles a repeat of the header ("Table 5b - Not seasonally adjusted" over the header again), each block
+    # has a title: the first block's is its band over the header ("Table 5a ..."), and the bands under a block's header
+    # stand under its title ("2025" over its months), so a condition on either keeps them. With no titled repeat the
+    # first band is the first section, and the bands after it are its peers ("NEWCO" ... "ESTATE").
+    body = sorted(region.body)
+    titled_repeat = any((above := [x for x in body if x < rows[0]]) and roles[above[-1]][0] == BAND for rows in region.repeats)
+    titled = section if titled_repeat else ()
     repeat_rows = {r for rows in region.repeats for r in rows}
     key_heads = _keys_over_keys(grid, region, block, roles) if block_number else set()
     for r in sorted({*region.body, *repeat_rows}):
@@ -988,6 +1060,8 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
             if r in repeat_sections and not previous_band:
                 section = (repeat_sections[r],)
                 bands.append((r, section[0]))
+            if titled_repeat and (previous_band or r in repeat_sections):
+                section = titled = section[-1:]
             previous_band = False
             continue
         role, signals = roles[r]
@@ -1012,7 +1086,7 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
             continue
         if role == BAND:
             text = " ".join(_label_of(cell) for _, cell in sorted(cut.items()))
-            section = section + (text,) if previous_band else (text,)
+            section = section + (text,) if previous_band else (*titled, text)
             bands.append((r, text))
             previous_band = True
             continue
@@ -1047,6 +1121,7 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
         column.unit = _unit_of(column) or column.unit
     strays.sort(key=lambda s: (s.row, s.position))
     columns = columns + _part_columns(columns, records, printed)
+    columns = columns + _section_months(columns, records, printed, grid.typed)
     header_grain: dict[int, str | None] = {}
     sequence: dict[int, float] = {}
     for column in columns:

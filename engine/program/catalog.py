@@ -11,13 +11,14 @@ from functools import cached_property
 from engine.program.language import (Between, Col, Compare, CompareColumns, CompareLine, Condition, LineOrder, Contains, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, NotEquals, OnLine, OneOf, SECTION)
 from engine.program.names import ANYWHERE, ENDS, EQ, FIRST, GE, GT, LE, LT, NE, STARTS
 from engine.program.semantics import cell_day, cell_fold, cell_number, cell_text, cell_written, duration_numbers, fold, is_filled
+from engine.sheet.compiler import SECTION_MARK
 from engine.sheet.model import Cell, Column, Context, Line, SheetModel, Table
 from engine.sheet.names import LABEL, NOTE, PRINTED_ROLES, RECORD, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
 
 KIND_TABLE = "table"
 KIND_FAMILY = "family"
 KIND_NOTES = "notes"
-SECTION_NAME = "§"      # the band column's shown name: a sign, not a word a question could hold
+SECTION_NAME = SECTION_MARK      # the band column's shown name: a sign, not a word a question could hold
 PROSE_WORDS = 5         # a text column of prose: half its cells hold at least this many words
 PROSE_LINES = 5         # ... over at least this many filled text cells
 
@@ -67,6 +68,22 @@ class CatalogTable:
     @property
     def tab(self) -> str:
         return self.table.tab
+
+    @cached_property
+    def month_cells(self) -> frozenset[tuple[int, int]]:
+        """(position, line) of each cell read as a month in its heading's year: a period column's own cells
+        (engine/sheet/compiler.py _section_months, its path ending SECTION_MARK) and the label cells they were read
+        from. A question's month there is a period, read by the period questions, not a value (index.value_lines)."""
+        periods = [column.position for column in self.table.columns if column.col < 0 and column.path and column.path[-1] == SECTION_MARK]
+        out: set[tuple[int, int]] = set()
+        for i, line in enumerate(self.lines):
+            sources = {(line.cells[position].row, line.cells[position].col) for position in periods if position in line.cells}
+            if not sources:
+                continue
+            for position, cell in line.cells.items():
+                if position in periods or (cell.row, cell.col) in sources:
+                    out.add((position, i))
+        return frozenset(out)
 
     def column_name(self, position: int) -> str:
         return SECTION_NAME if position == SECTION else self.table.columns[position].name

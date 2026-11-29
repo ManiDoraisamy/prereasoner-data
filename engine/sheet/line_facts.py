@@ -75,6 +75,7 @@ def _style_share(grid: Grid, row: int) -> tuple[float, float, float]:
 
 
 BLOCK_TIE_CELLS = 3     # a block total sums at least this many nonzero cells: two small figures adding to a third is chance
+PAIR_TIE_FIGURES = 4    # ...unless its line ties a sum of two cells on each of its nonzero figures, this many or more: Alaska and Hawaii under Pacific Noncontiguous
 ROUNDED_SHARE = 0.001   # a total of published whole numbers may miss its sum by the cells' rounding, never by more than this share of itself
 OVER_TIE_FIGURES = 2    # a total printed over its block ties on at least two figures: one small figure equal to the sum of the lines under it is chance (10 golds over 3, 1, 3 and 3)
 NEAR_TIE_SHARE = 0.05   # a line at an end of the table within this share of the sum of every other line, in each of its figure columns...
@@ -86,7 +87,8 @@ LONG_TIE_SIZE = 10_000  # ...and at least this large is a total by itself: the l
 
 def _block_ties(grid: Grid) -> dict[int, int]:
     """For each line, how many of its nonzero figures equal (_tied: to the cent, or within rounding for whole numbers) the
-    sum of their column over a block of lines beside it, summing at least BLOCK_TIE_CELLS nonzero cells: a printed total or subtotal by its arithmetic, in
+    sum of their column over a block of lines beside it, summing at least BLOCK_TIE_CELLS nonzero cells (two, where every
+    nonzero figure of the line ties, PAIR_TIE_FIGURES or more): a printed total or subtotal by its arithmetic, in
     any language and whatever its label says. Three blocks count: the lines since the last such line (a subtotal under
     its block); every summed line since the top once a subtotal has closed a block (the total of a table whose
     subtotals leave lines outside them); and the same two read upward from the bottom, for a total printed over its
@@ -108,9 +110,41 @@ def _blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
     spans: dict[int, tuple[int, int]] = {}
     under = _ties_one_way(grid, grid.filled, {}, 1, spans)
     over = _ties_one_way(grid, list(reversed(grid.filled)), under, OVER_TIE_FIGURES, spans)
+    if not over:
+        over = _over_a_foot(grid, under, spans)
     ties = {**over, **under}
     ties.update(_near_ties(grid, ties, spans))
     return ties, spans
+
+
+FOOT_HEADS = 2    # a table's total at its foot is read over the totals printed over their blocks when at least this many tie
+
+
+def _over_a_foot(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, int]]) -> dict[int, int]:
+    """Totals printed over their blocks above a total of the whole table at its foot (each census division over its
+    states, "U.S. Total" under them all): read upward, the foot's figures enter every running sum first and no division
+    ties its states. Read again without the last line of figures, at least FOOT_HEADS lines tie the blocks under them;
+    they are totals when the foot ties their sum (_tied over as many cells as there are heads, on OVER_TIE_FIGURES
+    figures or more and half of its own), and the foot is the total of every block they head. Empty otherwise."""
+    rows = [r for r in grid.filled if r not in taken and any(cell.kind == V_NUMBER for cell in grid.rows[r].values())]
+    if len(rows) <= FOOT_HEADS:
+        return {}
+    foot = rows[-1]
+    held: dict[int, tuple[int, int]] = {}
+    heads = _ties_one_way(grid, [r for r in reversed(grid.filled) if r != foot], taken, OVER_TIE_FIGURES, held)
+    if len(heads) < FOOT_HEADS:
+        return {}
+    numbers = {c: cell.value for c, cell in grid.rows[foot].items() if cell.kind == V_NUMBER}
+    hits = 0
+    for c, v in numbers.items():
+        cells = [grid.rows[r][c].value for r in heads if c in grid.rows[r] and grid.rows[r][c].kind == V_NUMBER]
+        whole = all(float(x).is_integer() for x in cells) and float(v).is_integer()
+        if v and len(cells) == len(heads) and _tied(sum(cells), v, len(cells), whole):
+            hits += 1
+    if hits < OVER_TIE_FIGURES or hits * 2 < len(numbers):
+        return {}
+    spans.update(held)     # the foot adds up no block of its own, as a total of several blocks does not (block_spans)
+    return {**heads, foot: hits}
 
 
 def _near_ties(grid: Grid, ties: dict[int, int], spans: dict[int, tuple[int, int]]) -> dict[int, int]:
@@ -215,8 +249,11 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
         # a cell its own formula computes other than as its column's sum (a running balance, a line's arithmetic) is no
         # block's total, whatever it equals; a formula sum is read as one by the formula rules
         running_cells = {c for c in numbers if (shape := shapes.get((r, c))) is not None and shape.kind != FX_AGG_COLUMN}
-        hits = sum(1 for c, v in numbers.items() if v and c not in running_cells and counted.get(c, 0) >= BLOCK_TIE_CELLS
-                   and _tied(running.get(c, 0.0), v, counted[c], c not in fractional and float(v).is_integer()))
+        tied = [c for c, v in numbers.items() if v and c not in running_cells and counted.get(c, 0) >= 2
+                and _tied(running.get(c, 0.0), v, counted[c], c not in fractional and float(v).is_integer())]
+        hits = sum(1 for c in tied if counted[c] >= BLOCK_TIE_CELLS)
+        if hits < fewest and len(tied) >= PAIR_TIE_FIGURES and len(tied) == sum(1 for c, v in numbers.items() if v and c not in running_cells):
+            hits = len(tied)     # the sum of two lines on every one of many figures at once is no chance
         long = any(v and c not in running_cells and _long_tie(running.get(c, 0.0), v, counted.get(c, 0)) for c, v in numbers.items())
         if (hits >= fewest and hits * 2 >= len(numbers)) or long:
             ties[r] = max(hits, 1)

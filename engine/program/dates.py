@@ -23,6 +23,7 @@ import re
 
 from engine.llm import decide
 from engine.program.catalog import Catalog, CatalogTable
+from engine.sheet.compiler import MONTH_ALONE, heading_years
 
 COLUMN_QUESTION = ("Does this column hold calendar dates or date-times written as text (a day, or a month with its year)? other for "
                    "anything else: names, codes, amounts, plain years, durations.")
@@ -134,20 +135,7 @@ def worded_dates(texts: list[str], examples: list[str]) -> dict[str, str]:
             words.setdefault(word.casefold(), word)
     if not words:
         return {}
-    listed = list(words.items())[:WORDS_MOST]
-    months = {f"o{month:02d}": f"{month:02d}" for month in range(1, 13)}
-    # a question is named by letters and quotes its word: named "w05", the fifth word was read as month 05 whatever it
-    # said (August as 05 on 249 cells of one sheet)
-    keys = ["w" + chr(97 + at // 26) + chr(97 + at % 26) for at in range(len(listed))]
-    questions = {key: {"instructions": f'The word "{shown}". {MONTH_QUESTION}', "criteria": {**months, "none": "no month"}}
-                 for key, (_, shown) in zip(keys, listed)}
-    fields = decide({"column examples": list(examples)[:EXAMPLES]}, questions).fields
-    month_of = {}
-    for key, (folded, _) in zip(keys, listed):
-        p = fields[key]
-        best = max(months, key=lambda option: p.get(option, 0.0))
-        if p.get(best, 0.0) > p.get("none", 0.0):
-            month_of[folded] = months[best]
+    month_of = _month_words(words, examples)
     read = {}
     for text, date in dates.items():
         named = {month_of[word.casefold()] for word in WORD.findall(date) if word.casefold() in month_of}
@@ -179,6 +167,62 @@ def worded_dates(texts: list[str], examples: list[str]) -> dict[str, str]:
     return out
 
 
+def _month_words(words: dict[str, str], examples: list[str]) -> dict[str, str]:
+    """{folded word: "MM"} for the words (folded -> as written) the API reads as naming a month: one call, one question
+    per word, at most WORDS_MOST words."""
+    listed = list(words.items())[:WORDS_MOST]
+    months = {f"o{month:02d}": f"{month:02d}" for month in range(1, 13)}
+    # a question is named by letters and quotes its word: named "w05", the fifth word was read as month 05 whatever it
+    # said (August as 05 on 249 cells of one sheet)
+    keys = ["w" + chr(97 + at // 26) + chr(97 + at % 26) for at in range(len(listed))]
+    questions = {key: {"instructions": f'The word "{shown}". {MONTH_QUESTION}', "criteria": {**months, "none": "no month"}}
+                 for key, (_, shown) in zip(keys, listed)}
+    fields = decide({"column examples": list(examples)[:EXAMPLES]}, questions).fields
+    month_of = {}
+    for key, (folded, _) in zip(keys, listed):
+        p = fields[key]
+        best = max(months, key=lambda option: p.get(option, 0.0))
+        if p.get(best, 0.0) > p.get("none", 0.0):
+            month_of[folded] = months[best]
+    return month_of
+
+
+SECTION_MONTH_TEXTS_MOST = 40     # distinct cells of one column under year headings; more and it holds no months alone
+
+
+def section_months(catalog: Catalog, typed: dict[str, str]) -> dict[str, str]:
+    """{cell text: "--MM"} for the text cells that name a month and no year (no digit) on lines under a heading that
+    names one year (engine/sheet/compiler.py heading_years): "January" under "Year 2024", "August (r)" under "2026". The
+    sheet compiler gives each such line its heading's year (compiler._section_months). The words are read as
+    worded_dates reads them, one call for the workbook; only columns not typed as days with 3 to
+    SECTION_MONTH_TEXTS_MOST distinct such cells are asked about."""
+    texts: list[str] = []
+    examples: list[str] = []
+    for table in catalog.tables:
+        years = heading_years(table.lines)
+        for position in range(len(table.columns)):
+            if any(table.days[position]):
+                continue
+            column = [table.texts[position][i] for i, line in enumerate(table.lines) if (line.tab, line.row) in years]
+            held = [text for text in dict.fromkeys(column) if text and text not in typed and not any(ch.isdigit() for ch in text) and WORD.search(text)]
+            if 3 <= len(held) <= SECTION_MONTH_TEXTS_MOST:
+                texts.extend(text for text in held if text not in texts)
+                examples = examples or held[:EXAMPLES]
+    if not texts:
+        return {}
+    words: dict[str, str] = {}
+    for text in texts:
+        for word in WORD.findall(text):
+            words.setdefault(word.casefold(), word)
+    month_of = _month_words(words, examples)
+    out = {}
+    for text in texts:
+        named = {month_of[word.casefold()] for word in WORD.findall(text) if word.casefold() in month_of}
+        if len(named) == 1:
+            out[text] = MONTH_ALONE + named.pop()
+    return out
+
+
 def typed_dates(catalog: Catalog) -> dict[str, str]:
     """Cell text -> the ISO day or month it names, for the columns the API reads as dates written as text. Empty when the
     workbook writes none. Raises LLMUnavailable."""
@@ -190,6 +234,7 @@ def typed_dates(catalog: Catalog) -> dict[str, str]:
         by_rule = digit_dates(distinct, _examples(table, position, ORDER_EXAMPLES))
         typed.update(by_rule)
         typed.update(worded_dates([text for text in distinct if text not in by_rule], _examples(table, position)))
+    typed.update(section_months(catalog, typed))
     return typed
 
 

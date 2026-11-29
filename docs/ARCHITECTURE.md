@@ -355,7 +355,7 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision |
 | `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`; `T_ERR` 0.42, `T_FLAG` 0.575, `T_SURE` 0.95: the four levels of an answer's mark) |
 | `engine/program/stock.py` | The stock reading: the word reader plus stock bge-m3 similarity (the shortlist of options) |
-| `engine/program/dates.py` | Text dates typed by one Decisions call when a workbook is prepared |
+| `engine/program/dates.py` | Text dates typed by one Decisions call when a workbook is prepared, and the month words of lines under a heading that names a year (the compiler gives each its heading's year) |
 | `engine/program/catalog.py`, `language.py`, `decoder.py`, `verifier.py` | The workbook's tables, the program language, the typed k-best decoder (50 programs) and the verifier's named evidence |
 | `engine/program/lowering.py`, `store.py`, `execute.py`, `output.py` | A program as a typed AST and one plan (`to_query`, `to_plan`) over the request's store tables (`_t0`, ... on the request database); its rows as the sheet spells them (`displayed`); its read-as line, answer column names and sheet formula |
 | `engine/named/` | The stock reading's backbone (`backbone.py`: bge-m3 by pinned revision) and shared reading types |

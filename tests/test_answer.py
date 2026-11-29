@@ -19,8 +19,10 @@ from engine.program.answer import ANSWERED, ERRED, WARNED, answer, prepare
 from engine.program.closed import T_SURE
 from engine.program.catalog import Catalog
 from engine.program.closed import (CHOICE_NONE, CHOOSE_K, NONE, SAID_OPTIONS_MOST, T_ERR, T_FLAG, TAB_IN_VIEW_CONVENTION, W, answer_key, choice_record, choose_answer, fused_reading, preview,
-                                   reading_record, said_record, said_scores, said_spans, sheet_state, value_set_question)
+                                   ReadingRecord, composed_period_scores, reading_record, said_record, said_scores, said_spans, sheet_state, stated_period_question,
+                                   value_set_question, written_day_questions)
 from engine.program.dates import typed_dates
+from engine.program.index import index_of
 from engine.program.decoder import Decoder
 from engine.program.names import PERCENT_OP, SAID_ABOVE, SLOT_NUMBER, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SAID, coordinate
 from engine.program.store import RequestTables
@@ -635,6 +637,55 @@ def test_a_failed_call_reaches_the_caller() -> None:
     raise AssertionError("an unavailable API was not reported")
 
 
+def test_months_under_a_years_heading_are_read_and_are_no_values() -> None:
+    """The month words of lines under a heading that names a year are read once for the workbook ("--MM"), the workbook
+    compiled again gives each line its heading's year in a period column, and neither that column nor the label cells
+    it was read from offers its month as a value: "April through June of 2024" read "Period is April" and summed April
+    alone (fresh dev FD-0222, 2026-11-29)."""
+    months = {"january": "o01", "february": "o02", "march": "o03"}
+    rows = [["Period", "Coal"], ["Annual Totals"], [2023.0, 100.0], ["Year 2023"], ["January", 10.0], ["February", 11.0], ["March", 12.0],
+            ["Year 2024"], ["January", 13.0], ["February", 14.0], ["March", 15.0]]
+
+    def rule(name, question, state):
+        if name.startswith("c"):
+            return {"other": 0.95}     # the column of years and month words holds no dates written as text
+        word = question["instructions"].split('"')[1].casefold()
+        return {months[word]: 0.9} if word in months else {NONE: 0.9}
+    transport = FakeTransport(rule)
+    workbook = _workbook(rows)
+    catalog = Catalog.from_model(compile_workbook(workbook))
+    typed = _with_transport(transport, lambda: typed_dates(catalog))
+    assert typed == {"January": "--01", "February": "--02", "March": "--03"}
+    retyped = Catalog.from_model(compile_workbook(workbook, typed))
+    table = retyped.tables[0]
+    position = next(c.position for c in table.columns if c.name == "Period #§")
+    assert [day for day in table.days[position] if day] == ["2023-01-01", "2023-02-01", "2023-03-01", "2024-01-01", "2024-02-01", "2024-03-01"]
+    values = index_of(table).value_lines
+    assert not values[position] and "january" not in values[0] and "annual totals" in values[0]
+
+
+def test_a_run_of_months_is_the_range_between_its_ends() -> None:
+    """The period question takes one choice, and "from January through June of 2025" names two months: June alone was
+    read (fresh dev FD-0243, 2026-11-29). The run's first and last month are asked beside it, and the relation is asked
+    where the question writes a year and no day number; under "between" they are one range."""
+    rows = [["When", "Amount"], ["2025-01-15", 1.0], ["2025-03-15", 2.0], ["2025-07-15", 3.0]]
+    catalog = Catalog.from_model(compile_workbook(_workbook(rows)))
+    question = "total amount from January through June of 2025"
+    scores = {coordinate(SLOT_PERIOD, "2025"): 1.0}
+    questions = {}
+    periods = stated_period_question(questions, scores, catalog, question)
+    assert written_day_questions(questions, question, scores, catalog) == {}
+    assert {"stated_period", "run_first", "run_last", "date_relation"} <= set(questions)
+    first = next(option for option, text in questions["run_first"]["criteria"].items() if text == "2025-01")
+    last = next(option for option, text in questions["run_last"]["criteria"].items() if text == "2025-06")
+    record = ReadingRecord({}, questions, {}, {}, periods, {}, {}, False, ())
+    fields = {"run_first": {first: 0.9, NONE: 0.05}, "run_last": {last: 0.9, NONE: 0.05}, "date_relation": {"between": 0.9, NONE: 0.05},
+              "stated_period": {NONE: 0.9}}
+    assert coordinate(SLOT_PERIOD, "2025-01-01..2025-06-30") in composed_period_scores(scores, record, fields)
+    on = {**fields, "date_relation": {"on": 0.9, NONE: 0.05}}
+    assert coordinate(SLOT_PERIOD, "2025-01-01..2025-06-30") not in composed_period_scores(scores, record, on), "no run without between"
+
+
 def test_text_dates_are_typed_when_the_workbook_loads() -> None:
     """A column of dates written with a month word is typed by one column question and one month question per word, and
     the workbook compiled again reads those cells as days."""
@@ -773,6 +824,7 @@ TESTS = [
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_choice_alone,
     test_a_failed_call_reaches_the_caller,
     test_a_batch_another_run_is_writing_is_read_to_its_last_whole_line, test_packing_a_batch_again_keeps_what_was_packed, test_text_dates_are_typed_when_the_workbook_loads, test_digit_dates_ask_the_order_only_when_the_column_never_shows_it,
+    test_months_under_a_years_heading_are_read_and_are_no_values, test_a_run_of_months_is_the_range_between_its_ends,
     test_the_dev_replay_runs_from_a_clean_clone,
 ]
 

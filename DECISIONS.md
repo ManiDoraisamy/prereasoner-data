@@ -5,6 +5,52 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A month under its heading's year, a run of months, totals printed over their blocks above a total at the foot, a block's title over its year bands (2026-11-29)
+
+Fresh dev's second round (FD-0209 to FD-0352, 144 questions on 27 workbooks of publications no rule was written for)
+was read once as served at release d6d95bc6 before any of this: 111 right after the retry, 93 by the engine's own
+answer. Its misses were sorted into families; these rules take the four a rule can reach on what clients send. Each is
+generic semantics, none a word list.
+
+- **A month under its heading's year** (`engine/sheet/compiler.py` `heading_years`, `_section_months`;
+  `engine/program/dates.py` `section_months`). Monthly government tables print a year over its months ("Year 2024"
+  over "January" to "December", "2026" over "January . . ."), a heading a sheet's flat CSV keeps as a line of its own.
+  No date condition could keep "the months of 2024" or "April through June of 2024", and "Period is 2024" took the
+  annual line. When the workbook loads, the words of the text cells on lines under a heading that names one year are
+  read once for the workbook by the same per-word month question that reads written dates (`_month_words`), and a
+  cell naming one month and no digit is typed "--MM". Compiled again, the label column gets a period column
+  ("Period #§", named as part columns are, `SECTION_MARK`): each such line's month in its heading's year, the cell
+  printing as the sheet wrote it ("April") and tracing to its label. A line naming no single month (an annual line,
+  "Jan. - Dec.") holds none, so months are never added to the lines that add them up. The heading's year is the
+  innermost band naming one year, or the last line above holding nothing but a label (or a year number) naming one,
+  until a label-only line naming none ("Annual Totals").
+- **A month there is a period, not a value** (`CatalogTable.month_cells`, `TableIndex.value_lines`): neither the
+  period column nor the label cells it was read from offers its month as a cell value, so "April through June"
+  is no longer "Period is April".
+- **A run of months** (`closed.RUN_FIRST_QUESTION`, `RUN_LAST_QUESTION`, `_run_of_months`). The period question takes
+  one choice, and "from January through June of 2025" names two months: June alone was read. With a year written,
+  the month a run begins with and the month it ends with are asked beside the period question, the date relation is
+  asked wherever the period question is (it was asked only beside a day number), and under "between" the two are one
+  range.
+- **Totals printed over their blocks above a total at the foot** (`engine/sheet/line_facts.py` `_over_a_foot`,
+  `PAIR_TIE_FIGURES`). EIA's sales by state print each census division over its states and "U.S. Total" under them
+  all. Read upward, the foot entered every running sum and no division tied its states, so "the states of the
+  Middle Atlantic" read the division's own line and a total over the states counted every division too. Where the
+  upward reading finds no total, it is read again without the last line of figures; when two or more lines then tie
+  their blocks and the foot ties their sum, all are printed lines and the states stand under their division. A
+  block of two lines ties when every nonzero figure of the line is their sum, four figures or more (Alaska and Hawaii
+  under Pacific Noncontiguous); one pair of small figures adding to a third stays chance.
+- **A block's title over its year bands** (`compiler._table_of`, `titled`). The Census Bureau's construction tables
+  print "Table 5a - Seasonally adjusted" over the header and "Table 5b - Not seasonally adjusted" over the header again,
+  and in each a year band over its months. Each year band replaced the block's title, so the two Julys of 2026 could
+  not be told apart. Where a band titles a repeat of the header, each block's bands stand under its title. With no
+  titled repeat the first band is the first section and later bands its peers, as before ("NEWCO" ... "ESTATE").
+
+Not reached, recorded for the owner: a worksheet over the add-ins' 256-column limit (one workbook, six questions:
+its tab is left out, as both add-ins do); answers the question asks rounded ("to two decimal places") or in a unit
+the sheet does not hold ("in trillions"), which need a rounding node in both emitters; a count of lines with a
+negative figure; a heading of three totals at the foot (Washington's state, unincorporated and incorporated totals).
+
 ## A figure across columns, a total by its figures, a choice named by its own column, a threshold at its size; the data review's accepted answers (2026-11-29)
 
 The data review of 2026-11-28 (`regress/sets/reviews/2026-11-28/`) sorted fresh dev's 26 as-served misses into

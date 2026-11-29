@@ -247,6 +247,22 @@ def year_number(value: float) -> bool:
     return float(value).is_integer() and 1900 <= value <= 2100
 
 
+_DIGIT_GROUP = re.compile(r"\d+")
+
+
+def section_year(section: tuple[str, ...]) -> int | None:
+    """The one year a line's heading names: the innermost heading written as one group of digits that reads as a year,
+    with words or none beside it ("Year 2024", "2026"); None where no heading does, or one names two numbers ("2023 to
+    2024", "Table 5 - 2025")."""
+    for text in reversed(section):
+        groups = _DIGIT_GROUP.findall(text)
+        if len(groups) == 1 and len(groups[0]) == 4 and year_number(int(groups[0])):
+            return int(groups[0])
+        if groups:
+            return None
+    return None
+
+
 # ------------------------------------------------------------------------------------------- serial days and formats
 _QUOTED = re.compile(r'"[^"]*"|\\.')
 _BRACKET = re.compile(r"\[[^\]]*\]")

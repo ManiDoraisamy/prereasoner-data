@@ -312,6 +312,10 @@ STATED_PERIOD_QUESTION = ("Which period does the question restrict a date to, be
                           "a quarter, a range between two years or two dates, or everything before or after one? none if it "
                           "names no such period, or only a year or a date already written in digits.")
 PERIOD_FIRST, PERIOD_LAST = "0001-01-01", "9999-12-31"
+RUN_FIRST_QUESTION = ("Where the question restricts a date to a run of months it names by its first and last month (from "
+                      "January through June of 2025), which month does the run begin with? none if it names no such run.")
+RUN_LAST_QUESTION = ("Where the question restricts a date to a run of months it names by its first and last month (from "
+                     "January through June of 2025), which month does the run end with? none if it names no such run.")
 PERIODS_STATED_MOST = 2
 WRITTEN_DAY_QUESTION = ("Which calendar days does the question write with the month as a word (July 10, 2026; 4 Aug 2026)? "
                         "none if it writes no day that way.")
@@ -373,7 +377,10 @@ def stated_period_question(questions: dict, scores: Mapping[str, float], catalog
     day, the range between two of them, the ten years and, ending in 00, the hundred years that a year written with
     letters glued on begins ("the 1970s", "the 1800's": words.YEARS_FROM), and (with none stated) each month of any
     year. Asked of a workbook holding a
-    column of days or a column of year numbers (a span of whole years tests those, InYears). Returns {option: coordinate}."""
+    column of days or a column of year numbers (a span of whole years tests those, InYears). With a year written, the
+    month a run of months begins with and the month it ends with are asked beside it (RUN_FIRST_QUESTION,
+    RUN_LAST_QUESTION): the period question takes one choice, and "from January through June of 2025" names two months
+    (composed_period_scores joins them). Returns {option: coordinate}."""
     if not _has_days(catalog) and not any(index_of(table).year_columns for table in catalog.tables):
         return {}
     stated = sorted((name for name, score in scores.items() if name.startswith(f"{SLOT_PERIOD}:") and score > 0), key=lambda name: (-scores[name], name))
@@ -386,6 +393,10 @@ def stated_period_question(questions: dict, scores: Mapping[str, float], catalog
     def ranged(first: str, last: str, words: str) -> None:
         options.append((PeriodSpan(P_RANGE, first, last).name, words))
 
+    if years:
+        months = {f"r{at:02d}": f"{year}-{month:02d}" for at, (year, month) in enumerate((year, month) for year in years for month in range(1, 13))}
+        for key, instructions in (("run_first", RUN_FIRST_QUESTION), ("run_last", RUN_LAST_QUESTION)):
+            questions[key] = {"instructions": instructions, "criteria": {**months, NONE: "no such run"}}
     for year in years:
         y = int(year)
         options += [(f"{year}-{month:02d}", f"{year}-{month:02d}") for month in range(1, 13)]
@@ -421,11 +432,16 @@ def written_day_questions(questions: dict, question: str, scores: Mapping[str, f
     """A day the question writes with its month as a word ("before July 10, 2026"): which day, and how the question
     restricts a date to it. The day's options are every month of each year the question writes in digits with each whole
     number from 1 to 31 its text writes in digits, as ISO days; the relation's options are DATE_RELATIONS. Asked when the
-    workbook holds a column of days and the question writes a year and such a number. Returns {option: ISO day}."""
+    workbook holds a column of days and the question writes a year and such a number. With a year and no such number,
+    the relation alone is asked where the period question is: the months it names in words are then the named periods
+    ("from January through June of 2025" is the range between two of them, composed_period_scores). Returns {option:
+    ISO day}."""
     if not _has_days(catalog):
         return {}
     years = sorted({int(span.start[:4]) for span in _stated_periods(scores, P_YEAR) if span.start})[:PERIODS_STATED_MOST]
     numbers = sorted({int(text) for text in DAY_NUMBER.findall(question) if 1 <= int(text) <= 31})[:DAY_NUMBERS_MOST]
+    if years and not numbers and "stated_period" in questions:
+        questions["date_relation"] = {"instructions": DATE_RELATION_QUESTION, "criteria": {**{r: r for r in DATE_RELATIONS}, NONE: "no date is restricted that way"}}
     if not years or not numbers:
         return {}
     days = []
@@ -716,18 +732,47 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
     return out
 
 
+def _run_of_months(record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], term) -> tuple[float, PeriodSpan] | None:
+    """(term, range) of the run of months the two run questions name: from the first day of the likeliest first month
+    to the last day of the likeliest last month, each likelier than none and the first no later than the last; its term
+    the smaller of the two. None where either names none."""
+    ends = []
+    for key in ("run_first", "run_last"):
+        p, criteria = fields.get(key) or {}, (record.questions.get(key) or {}).get("criteria") or {}
+        months = [option for option in criteria if option != NONE]
+        if not p or not months:
+            return None
+        best = max(months, key=lambda option: (p.get(option, 0.0), option))
+        if term(p, best) <= 0:
+            return None
+        ends.append((term(p, best), period_from_name(criteria[best])))
+    (t_first, first), (t_last, last) = ends
+    if not first.start or not last.start or first.start > last.start:
+        return None
+    return min(t_first, t_last), PeriodSpan(P_RANGE, first.start, last.end or last.start)
+
+
 def composed_period_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
     """The period the three date questions say together, as a coordinate the reading does not already hold. The named
     periods are the days read as written in words or, with none, the months and quarters the period question read. With
     no relation (or "on") each named day is a period of its own; with a relation likelier than none the period is
     everything before, up to, from or after the likeliest named one, or the range between the two likeliest, its term the
-    smaller of the relation's and the named one's log odds against none."""
+    smaller of the relation's and the named one's log odds against none. A run of months the two run questions name
+    (_run_of_months), under the relation between, is that range."""
     day_p, relation_p, span_p = fields.get("written_day") or {}, fields.get("date_relation") or {}, fields.get("stated_period") or {}
 
     def term(p: Mapping[str, float], option: str) -> float:
         return W * (_log(p.get(option, 0.0)) - _log(p.get(NONE, 0.0)))
 
     named = [(term(day_p, option), PeriodSpan(P_DAY, day, day)) for option, day in record.days.items() if term(day_p, option) > 0]
+    run = _run_of_months(record, fields, term)
+    if run is not None and relation_p and max(DATE_RELATIONS, key=lambda r: relation_p.get(r, 0.0)) == "between":
+        t, span = run
+        t = min(t, term(relation_p, "between"))
+        out = dict(scores)
+        if t > 0 and coordinate(SLOT_PERIOD, span.name) not in scores:
+            out[coordinate(SLOT_PERIOD, span.name)] = t
+        return out
     if not named:
         for option, name in record.periods.items():
             span = period_from_name(name.split(":", 1)[1])

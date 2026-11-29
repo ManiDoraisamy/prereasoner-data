@@ -92,6 +92,7 @@ class Grid:
 
     def __init__(self, tab: TabPayload, typed: Mapping[str, str] | None = None):
         self.tab = tab
+        self.typed: Mapping[str, str] = typed or {}     # what the workbook's loading read text cells as (engine/program/dates.py)
         self.rows: dict[int, dict[int, Cell]] = {}
         formats, exceptions = tab.formats, tab.format_exceptions
         date1904 = tab.date1904
