@@ -819,8 +819,9 @@ def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
         return
     import hashlib
 
+    # The last value ends in a space, as a summary cut at its length does: the instance holds the text without it.
     table = {"name": "table", "columns": ["Year", "Team"], "rows": [[str(1990 + n), team] for n, team in enumerate(
-        ("Ajax", "Feyenoord", "PSV", "Twente", "Utrecht", "Vitesse"))]}
+        ("Ajax", "Feyenoord", "PSV", "Twente", "Utrecht", "Vitesse "))]}
     texts = {column: text for column, _kind, text in table_texts(table)}
     assert set(texts) == {"*", "Team"}, f"what the head reads on a table changed: {sorted(texts)}"
     digest = lambda text: hashlib.sha256(text.encode("utf-8")).hexdigest()  # noqa: E731
@@ -836,7 +837,7 @@ def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
         assert whole.properties == () and set(whole.unknown) == generic | {uri("foundingDate")}
         assert uri("dissolutionDate") not in whole.unknown, "a property both judges call wrong is known: it is not held"
         assert column.properties == (uri("sportsTeam"),) and set(column.unknown) == generic
-        assert whole.text == texts["*"] and whole.classes == () and not whole.states_classes
+        assert whole.text == texts["*"].strip() and whole.classes == () and not whole.states_classes
         assert group_id(whole.instance_id) == group_id(column.instance_id) == "ordinary_sheets.wtq:csv/1.csv", (
             "a table's texts are not one split group")
         assert whole.split == column.split == deterministic_split(whole.instance_id)

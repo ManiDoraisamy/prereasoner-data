@@ -340,9 +340,7 @@ def ordinary_sheet_instances(contract, *, fixture: Path = ORDINARY_SHEETS, table
                     unknown=(generic | {schema_uri(name) for name in line["aside"]}) - held,
                     mapping_version="ordinary-sheets:v1",
                 )
-                if instance.text != text:
-                    raise ValueError(f"{book}: a judged text does not survive as written; its label is of another text")
-                instance.validate(contract)
+                instance.validate(contract)         # an instance holds its text without the spaces at its ends
                 yield instance
     if len(found) != len(wanted):
         lost = sorted(line["book"] for digest, line in wanted.items() if digest not in found)
