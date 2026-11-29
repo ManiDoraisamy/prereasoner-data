@@ -28,12 +28,6 @@ def group_id(instance_id: str) -> str:
     return instance_id.split(DERIVATION_SEP, 1)[0]
 
 
-def tags(instance_id: str) -> list[str]:
-    """What an instance was derived as, after its split group: ['mix=3', 'v1', 'facet=1']."""
-    derived = instance_id.split(DERIVATION_SEP, 1)[1:]
-    return re.split(r"[+#]", derived[0]) if derived else []
-
-
 def _bucket(key: str) -> int:
     return int(hashlib.sha256(f"{SPLIT_SALT}\0{key}".encode()).hexdigest()[:8], 16) % 100
 

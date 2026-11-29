@@ -10,6 +10,47 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## The Schema.org head is solved, with no seed: two runs of the trainer on the released corpus write the same bytes, qualify 66 properties where five seeds qualified 56 to 62 and lose none, and keep the eleven released classes; on real workbooks it fires half as often, a quarter fewer right (2026-11-29)
+
+The owner asked which of the two things the Schema.org entry on a fit with no seed and on ordinary sheets left open
+(below, this date) to do. I recommended both, the trainer
+first, and began under his standing word that training needs no asking under $100. This is the trainer. Nothing is
+promoted and `engine/data` was not written; the released head is still the seeded fit cef8a43c, which the trainer at
+26e92285 and before reproduces with seed 17.
+
+**What changed** (`training/schema_org/train_property_head.py` `fit_head`). The head is one linear layer under a
+convex loss. It was reached by shuffled minibatches stopped at the epoch of lowest validation loss, five to ten epochs
+in, and the seed decided where that left each property (the entries below). Now the same loss, each property's
+positives weighted by its negatives over positives and capped at 30, carries an L2 penalty on the weights of the
+standardised features and is minimised from zero by full-batch L-BFGS until the largest coordinate of the gradient is
+under 1e-7. The penalty is the one of seven (1e-3 down to 1e-6, each solve started from the stronger one's) with the
+lowest validation loss; the trainer stops with an error if a solve ends short of its tolerance. No step draws a random
+number. `--seed`, `--epochs` and `--lr` are gone, and with them `training/schema_org/refits.py`, a seed sweep of a fit
+that has no seed.
+
+**On the released corpus** (2bef200d, the released head's own CPU embeddings):
+
+| | five seeds (17 is the released head) | solved |
+|---|---|---|
+| two runs | n/a | the same bytes: head 2a055f17, metadata d976d053, class signatures 83f6a3b6 |
+| validation loss | .0532-.0557 | .0507, penalty 3e-5; each of six solves at tolerance in 568 to 1,216 evaluations |
+| properties qualified | 56, 61, 62, 57, 62 | 66; none of the 54 every seed qualifies is lost |
+| test split, all (4,589 instances): recall / precision | .969-.980 / .958-.965 | .981 / .960 |
+| publishers (1,665) | .984-.994 / .939-.963 | .994 / .950 |
+| Wikidata (2,921) | .964-.976 / .963-.966 | .977 / .964 |
+| classes released | 11 to 13 by the seed | the released eleven and Event |
+| hand-written probes, property layer | pass under all five | pass (codeValue on the bare code column 0.90 against 0.58) |
+| real workbooks: right fires, wrong fires, precision | 97-115, 477-835, .116-.169 | 78, 226, .257 (9 fires not judged) |
+
+The twelve properties gained are the ones the seeds disagreed on and three more (contentLocation, foundingLocation,
+location). The last row is the one that is not all gain: the solved head fires half as often on real workbooks, so
+six wrong fires in ten are gone and so is a quarter of the right ones. A run takes 27 minutes on this machine with
+other work running, where the seeded fit took one.
+
+The probes and the real workbooks are read on GPU embeddings with a head fitted on the CPU's, as the released head
+is in the entries below.
+
+Records: `training/schema_org/records/2026-11-29/solved_released_corpus.json`, `solved_released_real_workbooks.json`.
 ## Each model alone on our own dev sets: Gemini 4 Neon 302 of 320 on fresh dev and 109 of 120 on messy, Claude Opus 5.5 290 and 111; the engine's own answer 260 and 108, as served 283 and 114 (2026-11-29)
 
 - **Why.** The owner's question (2026-11-29): how is the engine's loss known on rows where no model alone was
@@ -172,9 +213,9 @@ properties every entity has. Fitted with no seed. The other half, 160 workbooks 
 | equal draw with ordinary sheets, no seed | 52 | 92 | .361 (1 not judged) |
 
 On the corpus's own held-out rows nothing moves (recall .9714 -> .9716, precision .958 -> .959 over 69 properties). The
-first-names probe still fails (termCode 0.94). The labels are two models' agreed verdicts that no person has reviewed,
-so this is a slope and not a candidate: the owner's rule is that a model's labels train nothing before he has reviewed
-them.
+first-names probe still fails (termCode 0.94). The labels are two models' agreed verdicts (Claude Haiku 5.5 and Claude
+Sonnet 5.5) that no person has reviewed and no stronger model has audited, and the texts are the development
+workbooks' own, so this is a slope and not a candidate.
 
 **What a promotion waits on**, in the order the numbers give: ordinary sheets in the corpus with labels he accepts
 (the trainer has to take a text labelled for some properties and unknown for the rest, which it cannot today); the fit

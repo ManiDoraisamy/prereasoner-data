@@ -145,7 +145,7 @@ training manifest, and class signatures in `engine/data/`.
 
 Promotion rejects a candidate unless it can prove:
 
-1. the ontology, corpus, encoder, trainer source, seed, and dependency identity;
+1. the ontology, corpus, encoder, trainer source, and dependency identity;
 2. validation-only property and class qualification;
 3. untouched-test release floors for every class being promoted;
 4. valid finite logistic weights, bias, and thresholds;
@@ -155,20 +155,20 @@ Promotion rejects a candidate unless it can prove:
 
 ## Comparing A Candidate
 
-One fit of a corpus is one draw. Five seeds of the released corpus qualify 56 to 62 properties and stand more than a
-point apart on 41 of the 54 they share (`spider/results/RESULTS.md`, 2026-11-29), so a candidate corpus is compared
-with the released one by families of fits, never by one fit of each:
+The head is solved, with no seed: the trainer minimises its weighted cross-entropy with an L2 penalty by full-batch
+L-BFGS to a gradient tolerance, the penalty the one of a fixed grid with the lowest validation loss, so a corpus has
+one head. The heads fitted before 2026-11-29 were reached by shuffled minibatches stopped early; five seeds of the
+released corpus qualified 56 to 62 properties and stood more than a point apart on 41 of the 54 they shared
+(`spider/results/RESULTS.md`).
 
 ```powershell
-python -m training.schema_org.refits --corpus <corpus.jsonl> --cache <embeddings.npz> --out <dir> --seeds 17 18 19 20 21
 python -m training.schema_org.evaluate --corpus <corpus.jsonl> --cache <embeddings.npz> `
-    --head released=<dir>/seed_17,<dir>/seed_18,... --head candidate=<other>/seed_17,...
+    --head released=<folder> --head candidate=<other folder>
 ```
 
-`refits` runs the trainer's own fit and calibration (`fit_head`, `calibrate_properties`) on cached embeddings; what it
-writes cannot be promoted. `evaluate` scores every family on the properties all of them qualify, lists the properties a
-family gains or loses apart, and calls two families apart on a measure only where their ranges across seeds do not touch.
-It reads cached embeddings and never runs the encoder.
+`evaluate` scores heads on the properties all of them qualify and lists the properties one gains or loses apart.
+Several folders under one name are several fits of one corpus, compared by their ranges. It reads cached embeddings
+and never runs the encoder.
 
 Neither split of the corpus is a person's sheet. `python -m training.schema_org.real_sheets texts` writes what the head
 reads on the development workbooks as a client sends them, and `real_sheets fires` scores families of fits against the

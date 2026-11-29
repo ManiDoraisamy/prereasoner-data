@@ -4,15 +4,15 @@
         --head NAME=FOLDER[,FOLDER...] [--head ...] [--seen CORPUS.jsonl ...] [--out REPORT.json]
 
 A head is a candidate folder (training/schema_org/data/experiments/<corpus>/) or the runtime bundle. The first
---head is the baseline. Several folders under one name are refits of one corpus with other seeds: a family. Two
-families differ on a measure only where their ranges across seeds do not overlap. A flat tolerance on one fit of
-each is no test: two fits of the same corpus stand more than a point apart on half the properties
-(spider/results/RESULTS.md, 2026-11-29).
+--head is the baseline. Rates are over the properties EVERY head qualifies, so two heads are never compared on
+different label sets; the properties a head gains or loses against the baseline are listed apart, with their own
+rates. --seen names a corpus a head was fitted on when the scored corpus is another one: an instance whose text or
+split group that corpus holds outside its test split is left out, so no head is scored on what it trained on.
 
-Rates are over the properties EVERY head qualifies, so two heads are never compared on different label sets; the
-properties a family gains or loses against the baseline are listed apart, with their own rates. --seen names a
-corpus a head was fitted on when the scored corpus is another one: an instance whose text or split group that corpus
-holds outside its test split is left out, so no head is scored on what it trained on.
+Several folders under one name are several fits of one corpus, a family, and two families differ on a measure only
+where their ranges do not touch. The head is solved now and a corpus has one (train_property_head.fit_head); the
+heads fitted before 2026-11-29 were one of many a seed could give, five seeds of one corpus standing more than a
+point apart on half the properties (spider/results/RESULTS.md), and are compared as families.
 
 Reads cached embeddings only (the trainer's cache format, any number of files). It never runs the encoder, and it
 stops when a scored text has no embedding rather than scoring fewer.

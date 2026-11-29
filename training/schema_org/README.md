@@ -32,10 +32,9 @@ model metadata, training manifest, and class signatures. Promotion verifies the 
 committed trainer sources, immutable published weight revision, and all artifact hashes before an
 atomic install.
 
-A candidate corpus is compared with the released one by families of fits, never one fit of each: five
-seeds of one corpus qualify 56 to 62 properties. `python -m training.schema_org.refits` refits the head
-alone with several seeds on cached embeddings, and `python -m training.schema_org.evaluate` scores
-families on the properties all of them qualify (`../../docs/TRAINING.md`, Comparing A Candidate).
+The head is solved, with no seed, so a corpus has one head. `python -m training.schema_org.evaluate`
+compares heads on the properties all of them qualify, and `python -m training.schema_org.real_sheets`
+scores them on real workbooks (`../../docs/TRAINING.md`, Comparing A Candidate).
 
 GPU runs use `training/tools/run_schema_training.sh` inside a clean checkout. The RunPod wrapper
 creates a time-bounded lease and terminates it on success, failure, timeout, interruption, and

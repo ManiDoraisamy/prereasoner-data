@@ -12,6 +12,7 @@ it, the scored corpus by hash, the encoder each embedding cache states, and ever
 | `real_workbooks.json` | Each of those corpora's five fits on the 1,836 real-workbook texts, against `regress/sets/schema_columns` |
 | `probes.txt` | The hand-written probes of `tests/test_schema_probes.py`, property layer, for every fit |
 | `no_seed_released_corpus.json`, `no_seed_on_equal_draw_test.json`, `no_seed_on_released_test.json`, `no_seed_real_workbooks.json` | The fit with no seed against the seeded fits |
+| `solved_released_corpus.json`, `solved_released_real_workbooks.json` | The trainer's solved head on the released corpus against the five seeded fits (the trainer since this commit) |
 | `ordinary_sheets_held_out_workbooks.json`, `ordinary_sheets_on_equal_draw_test.json` | The equal draw with half the development workbooks' texts in the corpus, on the other half and on the corpus's held-out rows |
 
 `scripts/` holds what `training/schema_org` does not: `embed_job.sh` and `embed_texts.py` (one GPU lease that embeds a
@@ -20,7 +21,7 @@ list of texts by the trainer's own call), `exact_fit.py` (the fit with no seed),
 root; none of them writes a head that `training/schema_org/promote.py` accepts.
 
 The corpora are rebuilt by `python -m training.schema_org.corpus` at the commits named above from the source releases
-each manifest names; the seeded fits by `python -m training.schema_org.refits --seeds 17 18 19 20 21`; the comparisons
+each manifest names; the seeded fits by `python -m training.schema_org.refits --seeds 17 18 19 20 21` at 26e92285 (the seed sweep left the tree with the seeded fit); the comparisons
 by `python -m training.schema_org.evaluate` and `python -m training.schema_org.real_sheets fires`. The GPU embeds under
 bf16 where serving embeds in fp32 on the CPU: on the released corpus's texts the two agree to a cosine of .9996 and
 move 263 of 2.7 million decisions, and a head for promotion is fitted on the CPU's.

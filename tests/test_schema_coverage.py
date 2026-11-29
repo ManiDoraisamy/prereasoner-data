@@ -607,29 +607,34 @@ def test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_rang
     print("  PASS  heads are compared on the properties all of them qualify, apart only where their seed ranges do not touch")
 
 
-def test_the_head_is_seeded_at_its_own_fit():
-    # Seeded at the start of the run, a fit that loaded the encoder for uncached texts began from another random
-    # state than one that read every embedding from the cache: one corpus, seed and set of embeddings, two heads.
+def test_the_head_is_solved_not_searched():
+    # The head was reached by shuffled minibatches stopped early, and the seed decided which properties it carried:
+    # five seeds of one corpus qualified 56 to 62 (spider/results/RESULTS.md, 2026-11-29). One corpus has one head.
     try:
         import torch
     except ImportError:
-        print("  SKIP  the head's fit is seeded at its own start (torch is not installed)")
+        print("  SKIP  the head is solved, not searched (torch is not installed)")
         return
-    from training.schema_org.train_property_head import fit_head
+    from training.schema_org.train_property_head import GRADIENT_TOLERANCE, PENALTIES, fit_head
 
     rng = np.random.default_rng(0)
-    vectors = rng.normal(size=(90, 8)).astype(np.float32)
-    labels = (vectors[:, :2] > 0).astype(np.float32)
-    split = {"train": np.arange(0, 60), "validation": np.arange(60, 75), "test": np.arange(75, 90)}
+    vectors = rng.normal(size=(240, 8)).astype(np.float32)
+    labels = (vectors[:, :2] + 0.3 * rng.normal(size=(240, 2)) > 0).astype(np.float32)     # a column's sign, with noise
+    split = {"train": np.arange(0, 160), "validation": np.arange(160, 200), "test": np.arange(200, 240)}
     properties = ("https://schema.org/name", "https://schema.org/description")
-    fit = lambda seed: fit_head(vectors, labels, split, properties, seed=seed, epochs=3, batch_size=16, lr=2e-3,  # noqa: E731
-                                device=torch.device("cpu"))[0]
-    first = fit(5)
-    torch.rand(1000)                                   # what loading a model does to the random state
-    again, other = fit(5), fit(6)
-    assert all(torch.equal(first[key], again[key]) for key in first), "the same seed gave two heads"
-    assert not all(torch.equal(first[key], other[key]) for key in first), "the seed does not reach the fit"
-    print("  PASS  the head's fit is seeded at its own start: the same seed gives the same head whatever ran before")
+    fit = lambda: fit_head(vectors, labels, split, properties, device=torch.device("cpu"))  # noqa: E731
+    first, probabilities, record = fit()
+    torch.manual_seed(99)
+    torch.rand(1000)                                   # whatever ran before, and whatever the random state
+    again = fit()[0]
+    assert all(torch.equal(first[key], again[key]) for key in first), "one corpus gave two heads"
+    assert set(first) == {"weight", "bias"} and first["weight"].dtype == torch.float32, "not the head serving loads"
+    assert record["penalty"] in PENALTIES and record["gradient_tolerance"] == GRADIENT_TOLERANCE
+    assert all(step["at_tolerance"] for step in record["penalties_tried"]), "a solve was stopped short of its tolerance"
+    held = split["test"]
+    right = ((probabilities[held] >= 0.5) == labels[held].astype(bool)).mean()
+    assert right > 0.8, f"the solved head reads {right:.2f} of held-out labels: it has not learned the columns it was given"
+    print(f"  PASS  the head is solved to its tolerance with no seed: two fits are one head (penalty {record['penalty']:.0e})")
 
 
 def test_real_workbook_judgements_are_whole():
@@ -663,7 +668,7 @@ TESTS = [
     test_a_source_is_drawn_alike_from_every_stratum,
     test_a_stratum_in_ten_is_held_out_whole,
     test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges,
-    test_the_head_is_seeded_at_its_own_fit,
+    test_the_head_is_solved_not_searched,
     test_real_workbook_judgements_are_whole,
     test_a_publishers_mark_for_no_value_is_not_taught_as_a_value,
     test_a_facet_claims_only_the_classes_it_shows_a_property_of,

@@ -1,8 +1,8 @@
 """Train and calibrate the explicit Schema.org named-property head.
 
-The Qwen encoder is frozen.  Only the URI-indexed linear property head is trained, so this
+The Qwen encoder is frozen.  Only the URI-indexed linear property head is fitted, so this
 cannot regress SQL intent or the existing world router.  Run on a GPU for embedding speed;
-the head itself is small and deterministic.
+the head itself is small and is solved, with no seed: one corpus, one head (fit_head).
 """
 from __future__ import annotations
 
@@ -14,7 +14,6 @@ import json
 import math
 import os
 import platform
-import random
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -361,11 +360,10 @@ def _embeddings(instances, *, cache_path: Path, device, batch_size: int,
     return embeddings
 
 
-def load_training_set(corpus_path: str | Path, contract, keep=None) -> dict:
-    """The corpus as the head is fitted on it: its instances (those ``keep`` admits, where given), the properties
-    with enough support (chosen from train and validation only; test remains untouched evidence), their labels and
-    the three splits."""
-    instances = [item for item in read_jsonl(corpus_path) if keep is None or keep(item)]
+def load_training_set(corpus_path: str | Path, contract) -> dict:
+    """The corpus as the head is fitted on it: its instances, the properties with enough support (chosen from train
+    and validation only; test remains untouched evidence), their labels and the three splits."""
+    instances = list(read_jsonl(corpus_path))
     property_support = {split: Counter() for split in ("train", "validation", "test")}
     property_groups: dict[str, dict[str, set]] = {}
     for item in instances:
@@ -391,57 +389,92 @@ def load_training_set(corpus_path: str | Path, contract, keep=None) -> dict:
             "property_support": property_support, "property_groups": property_groups, "split_index": split_index}
 
 
-def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, properties, *,
-             seed: int, epochs: int, batch_size: int, lr: float, device):
-    """Fit the linear head on the train split and keep the state of lowest validation loss.
+# The L2 penalties tried, strongest first: each solve starts from the stronger one's solution, and the search ends
+# once the validation loss has risen twice. The one with the lowest validation loss is the head.
+PENALTIES = (1e-3, 3e-4, 1e-4, 3e-5, 1e-5, 3e-6, 1e-6)
+GRADIENT_TOLERANCE = 1e-7       # the largest coordinate of the gradient at which a solve has ended
+MAX_ITERATIONS = 5000
+
+
+def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, properties, *, device):
+    """SOLVE the head; do not search for it.
+
+    The head is one linear layer under a convex loss, so a corpus has one best head for a given penalty. It was
+    reached by shuffled minibatches stopped at the epoch of lowest validation loss, five to ten epochs in, and where
+    that left each property was the seed's doing: five seeds of the released corpus qualified 56, 61, 62, 57 and 62
+    properties, released 11 to 13 classes and stood more than a point apart on 41 of the 54 properties they shared; on
+    the corpus drawn alike from every stratum the seed of record alone lost addressCountry
+    (spider/results/RESULTS.md, 2026-11-29). The loss is the same (each property's positives weighted by its
+    negatives over positives, capped at 30) with an L2 penalty on the weights of the standardised features,
+    minimised from zero by full-batch L-BFGS to a gradient tolerance. No step draws a random number.
 
     -> (state, the probability of every property on every instance, what the fit did)."""
     import torch
 
     from engine.schema_model import NamedPropertyHead
 
-    # Seeded HERE, at the head's own initialisation. Seeded at the start of the run, a fit that loaded the encoder
-    # for uncached texts first began from another random state than one that read every embedding from the cache:
-    # the same corpus, seed and embeddings gave two heads.
-    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
-    x = torch.from_numpy(embeddings).to(device)
-    y = torch.from_numpy(labels).to(device)
-    head = NamedPropertyHead(embeddings.shape[1], properties).module.to(device)
-    train_idx = torch.from_numpy(split_index["train"]).to(device)
-    validation_idx = torch.from_numpy(split_index["validation"]).to(device)
-    positives = y[train_idx].sum(0)
-    negatives = len(train_idx) - positives
-    pos_weight = (negatives / positives.clamp(min=1)).clamp(max=30)
+    raw = torch.from_numpy(embeddings).to(device).double()
+    y = torch.from_numpy(labels).to(device).double()
+    train = torch.from_numpy(split_index["train"]).to(device)
+    validation = torch.from_numpy(split_index["validation"]).to(device)
+    mean, scale = raw[train].mean(0), raw[train].std(0).clamp(min=1e-12)
+    x_train, x_held = (raw[train] - mean) / scale, (raw[validation] - mean) / scale
+    y_train, y_held = y[train], y[validation]
+    positives = y_train.sum(0)
+    pos_weight = ((len(train) - positives) / positives.clamp(min=1)).clamp(max=30)
     loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
-    optimizer = torch.optim.AdamW(head.parameters(), lr=lr, weight_decay=1e-4)
-    generator = torch.Generator(device="cpu").manual_seed(seed)
-    best_loss = math.inf; best_state = None; stale = 0
-    for epoch in range(epochs):
-        head.train()
-        order = train_idx[torch.randperm(len(train_idx), generator=generator, device="cpu").to(device)]
-        for start in range(0, len(order), batch_size):
-            batch = order[start:start + batch_size]
-            loss = loss_fn(head(x[batch]), y[batch])
-            optimizer.zero_grad(); loss.backward(); optimizer.step()
-        head.eval()
+    weight = torch.zeros(len(properties), raw.shape[1], dtype=torch.float64, device=device, requires_grad=True)
+    bias = torch.zeros(len(properties), dtype=torch.float64, device=device, requires_grad=True)
+
+    def solve(penalty: float) -> dict:
+        solver = torch.optim.LBFGS([weight, bias], max_iter=MAX_ITERATIONS, max_eval=MAX_ITERATIONS * 2,
+                                   tolerance_grad=GRADIENT_TOLERANCE, tolerance_change=0.0, history_size=30,
+                                   line_search_fn="strong_wolfe")
+        evaluations = [0]
+
+        def closure():
+            evaluations[0] += 1
+            solver.zero_grad()
+            loss = loss_fn(x_train @ weight.T + bias, y_train) + penalty * (weight ** 2).sum()
+            loss.backward()
+            return loss
+
+        solver.step(closure)
+        closure()
+        steepest = float(max(weight.grad.abs().max(), bias.grad.abs().max()))
         with torch.no_grad():
-            validation_loss = float(loss_fn(head(x[validation_idx]), y[validation_idx]).item())
-        if validation_loss < best_loss - 1e-5:
-            best_loss = validation_loss
-            best_state = copy.deepcopy(head.state_dict()); stale = 0
+            held = float(loss_fn(x_held @ weight.T + bias, y_held))
+        return {"penalty": penalty, "validation_bce": held, "evaluations": evaluations[0],
+                "steepest_gradient": steepest, "at_tolerance": steepest <= GRADIENT_TOLERANCE}
+
+    tried, best, rising = [], None, 0
+    for penalty in PENALTIES:
+        step = solve(penalty)
+        tried.append(step)
+        print(f"penalty={penalty:.0e} validation_bce={step['validation_bce']:.6f} evaluations={step['evaluations']} "
+              f"at_tolerance={step['at_tolerance']}", flush=True)
+        if not step["at_tolerance"]:
+            raise RuntimeError(f"the solve at penalty {penalty:.0e} ended at a gradient of {step['steepest_gradient']:.1e}, "
+                               f"not at its tolerance: this is a search stopped early, not the head")
+        if best is None or step["validation_bce"] < best[0]["validation_bce"] - 1e-9:
+            best, rising = (step, weight.detach().clone(), bias.detach().clone()), 0
         else:
-            stale += 1
-        if epoch % 10 == 0 or epoch == epochs - 1:
-            print(f"epoch={epoch:03d} validation_bce={validation_loss:.6f} best={best_loss:.6f}", flush=True)
-        if stale >= 25:
-            break
-    assert best_state is not None
-    head.load_state_dict(best_state); head.eval()
+            rising += 1
+            if rising == 2:
+                break
+    chosen, solved, offset = best
+    # The head as serving loads it: weights on the raw embedding, single precision.
+    head = NamedPropertyHead(raw.shape[1], properties).module.to(device)
     with torch.no_grad():
-        probabilities = torch.sigmoid(head(x)).cpu().numpy()
-    return best_state, probabilities, {"epochs_completed": epoch + 1, "best_validation_bce": best_loss}
+        head.weight.copy_((solved / scale).float())
+        head.bias.copy_((offset - (solved * (mean / scale)).sum(1)).float())
+    head.eval()
+    with torch.no_grad():
+        probabilities = torch.sigmoid(head(torch.from_numpy(embeddings).to(device))).cpu().numpy()
+    return copy.deepcopy(head.state_dict()), probabilities, {
+        "penalty": chosen["penalty"], "best_validation_bce": chosen["validation_bce"], "penalties_tried": tried,
+        "gradient_tolerance": GRADIENT_TOLERANCE,
+    }
 
 
 def calibrate_properties(probabilities: np.ndarray, labels: np.ndarray, split_index: dict, prop_index: dict,
@@ -488,10 +521,7 @@ def main() -> None:
     parser.add_argument("--manifest", default=str(MANIFEST_PATH))
     parser.add_argument("--signatures", default=None)
     parser.add_argument("--cache", default=str(CACHE_PATH))
-    parser.add_argument("--epochs", type=int, default=160)
-    parser.add_argument("--batch-size", type=int, default=128)
-    parser.add_argument("--lr", type=float, default=2e-3)
-    parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument("--batch-size", type=int, default=128, help="texts embedded at a time")
     parser.add_argument(
         "--runner-image",
         default=os.environ.get("PREREASONER_TRAINING_IMAGE", "local"),
@@ -521,8 +551,7 @@ def main() -> None:
         batch_size=args.batch_size, encoder_artifact_sha256=encoder_artifact_sha256,
     )
     best_state, probabilities, fit = fit_head(
-        embeddings, labels, split_index, properties,
-        seed=args.seed, epochs=args.epochs, batch_size=args.batch_size, lr=args.lr, device=device,
+        embeddings, labels, split_index, properties, device=device,
     )
     thresholds, property_metrics, qualified_properties = calibrate_properties(
         probabilities, labels, split_index, prop_index,
@@ -638,7 +667,7 @@ def main() -> None:
         "property_metrics": property_metrics,
         "qualified_properties": tuple(uri for uri in properties if uri in qualified_properties),
         "class_metrics": class_metrics,
-        "seed": args.seed,
+        "fit": fit,
     }
     state_bytes = model_path.read_bytes()
     meta["weights_sha256"] = hashlib.sha256(state_bytes).hexdigest()
@@ -665,11 +694,11 @@ def main() -> None:
             "ontology_contract_sha256": contract.contract_sha256,
         },
         "training": {
-            "seed": args.seed,
-            "epochs_requested": args.epochs,
-            "epochs_completed": fit["epochs_completed"],
-            "batch_size": args.batch_size,
-            "learning_rate": args.lr,
+            "fit": "weighted cross-entropy with an L2 penalty, solved by full-batch L-BFGS; no seed",
+            "penalty": fit["penalty"],
+            "penalties_tried": fit["penalties_tried"],
+            "gradient_tolerance": fit["gradient_tolerance"],
+            "embedding_batch_size": args.batch_size,
             "best_validation_bce": fit["best_validation_bce"],
             "selection_data": ("train", "validation"),
             "evaluation_data": ("test",),
