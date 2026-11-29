@@ -67,9 +67,9 @@ can be independently recreated byte for byte.
 
 This is the active ontology-validated property and class layer:
 
-- 50,577 derivation-group-isolated instances
-- 39,327 train, 4,797 validation, 6,453 untouched test
-- 81 trained property URIs; 66 validation-qualified
+- 52,155 derivation-group-isolated instances
+- 40,568 train, 4,920 validation, 6,667 untouched test
+- 81 trained property URIs; 65 validation-qualified
 - all 1,521 properties and 926 classes represented
 - 13 classes released; every unsupported class abstains
 
@@ -232,7 +232,7 @@ command for repository training.
 | `engine/data/weights_manifest.json` | public weight revision and every runtime SHA-256; under `base_models`, the hashes of the stock bge-m3 files the image bakes from the hub (not trained here) |
 
 The public bundle is `prereasoner/prereasoner-weights` at immutable revision
-`27d8ea412bfa2f5acabac5854f700556fab8c00f`. `python -m engine.fetch_weights` downloads and verifies
+`5109131f8e6054525970d67117c50fd093e524a7`. `python -m engine.fetch_weights` downloads and verifies
 it without requiring a token. That revision also holds the retired readers' files (`readers/`); the
 manifest does not list them and the fetcher does not download them.
 

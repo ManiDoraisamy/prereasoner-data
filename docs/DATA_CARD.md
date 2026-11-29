@@ -11,16 +11,16 @@ but it neither defines Schema.org nor overrides publisher-owned facts.
 
 The authoritative record is `training/schema_org/data/semantic_manifest.json`.
 
-- Corpus SHA-256: `bd831282eff7009829c30173f4e799dd0236e34dfb5ebe4636ce935b3e707c53`
-- Instances: 50,577
-- Derivation groups: 34,343
-- Train: 39,327
-- Validation: 4,797
-- Untouched test: 6,453
+- Corpus SHA-256: `cfe5bcb478885d882044b240ad5f8e80bc04016e2f20d240a425a80134c14cce`
+- Instances: 52,155
+- Derivation groups: 34,775
+- Train: 40,568
+- Validation: 4,920
+- Untouched test: 6,667
 - Split salt: `schema-org-corpus:v8`
 - Ontology: Schema.org 30.0, pinned by source and compiled-contract hashes
 - Wikidata observations: 28,884 entity instances plus 2,081 column instances
-- Ordinary tables: 3,204 texts of 899 WikiTableQuestions training tables, labelled where a head fired and blind judges agree (276 fires held right, 1,271 wrong, 535 set aside and left unknown)
+- Ordinary tables: 4,782 texts of 1,331 WikiTableQuestions training tables, labelled where a head fired and blind judges agree (644 fires held right, 1,839 wrong, 325 set aside and left unknown)
 
 Publisher observations come from active, release-pinned IANA, Unicode CLDR, Google
 libphonenumber, GeoNames, ECB, European Commission TEDB, Nager.Date, CDC/NCHS, and NIH/NLM CDE
@@ -65,7 +65,7 @@ group splits, and the builder rejects any source identity observed in multiple s
 ## Promoted Coverage
 
 - 81 Schema.org properties have trained coordinates.
-- 66 pass validation qualification.
+- 65 pass validation qualification.
 - 13 of 926 classes pass validation-only selection and untouched-test release gates.
 - Unsupported properties and classes remain representable and explicitly abstain.
 

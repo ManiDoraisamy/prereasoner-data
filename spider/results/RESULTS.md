@@ -10,6 +10,81 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## The Schema.org property head, second promotion of the day: every training table as an ordinary table, three judges, an ordinary table's label weighing four, and a threshold check that knows how few ordinary tables it has: 91 right and 34 wrong on real workbooks (the first promoted head 82 and 52, the head before it 98 and 481) (2026-11-29)
+
+The runtime bundle holds the head 07573040 (corpus cfe5bcb4, 52,155 instances; the official job at d974962a on a
+leased GPU; single-precision embeddings). No served answer moves, as in the entry below.
+
+**What changed since the head promoted in the entry below.**
+
+- **More right labels from the same fires.** The first two judges had set aside 535 of the 2,082 fires on the 899
+  tables, and every right verdict on a text longer than the encoder's 128 tokens. A third judge (Claude Opus)
+  settles a fire where one judge says right or wrong and the other only doubts, if it says the same; the long texts
+  were judged again, by all three, as cut where the encoder cuts them. 455 fires held right where there were 276,
+  1,381 wrong (1,271), 246 set aside.
+- **Every training table.** The 433 WikiTableQuestions training tables the fixture lacked add 1,578 texts; the
+  fires of five heads on all 4,782 texts were judged by the three (726 new fires). The fixture holds 644 right,
+  1,839 wrong, 325 set aside, and every verdict is in
+  `training/schema_org/records/2026-11-29/ordinary_tables_judgments.jsonl`.
+- **An ordinary table's label weighs four times a publisher's in the loss** (`ORDINARY_TABLE_WEIGHT`). One
+  training instance in sixteen was an ordinary table, and the head still fired, on the ordinary tables it was
+  fitted on, 40 labels the judges call wrong. On the 899 tables with the third judge's labels, right / wrong fires on
+  real workbooks: 89 / 52 at a weight of 1, 88 / 39 at 4, 78 / 29 where the two populations weigh the same. On all
+  1,331 tables: 80 / 44 at 1, 73 / 30 at 4, 72 / 33 at 8, 71 / 29 at the same weight (the strict check below in
+  force). Chosen on these development fires.
+- **The ordinary tables refuse a threshold only where they show the floor broken.** The check of the entry below
+  asked the ordinary tables' own fires for a precision of .95. A property has a handful of validation instances
+  among them, and with all 1,331 tables duration, right on eleven columns of the development workbooks and wrong on
+  one, stopped qualifying on a single wrong fire. The check is now a one-sided binomial test at one in twenty
+  (`shown_under`). On this head's weights, with no refit: 92 / 36 with no check on ordinary tables, 73 / 30 with the
+  strict one, 91 / 34 with this; on the corpus's held-out ordinary tables 41 right and 8 wrong, 34 and 6, 41 and 6.
+
+**The three heads, read at single precision:**
+
+| | before today (cef8a43c) | first promoted (ca66e5f2) | second (07573040) |
+|---|---|---|---|
+| real workbooks (1,836 texts, 2,105 judged fires): right / wrong | 98 / 481 | 82 / 52 | 91 / 34 |
+| precision | .169 | .612 | .728 |
+| WikiTableQuestions dev: right / wrong | 61 / 201 | 51 / 15 | 61 / 10 |
+| the fresh workbooks | 15 / 234 | 15 / 23 | 12 / 14 |
+| the demo datasets | 13 / 14 | 11 / 6 | 11 / 6 |
+| messy | 5 / 15 | 4 / 3 | 5 / 2 |
+| DataBench | 4 / 17 | 1 / 5 | 2 / 2 |
+| this corpus's test split less what the corpus before today trained on (6,612): recall / precision | .920 / .937 | .978 / .959 | .978 / .955 |
+| its publishers (3,099) | .848 / .908 | .987 / .947 | .987 / .939 |
+| strata kept out of training (1,759) | .848 / .908 | .987 / .942 | .988 / .934 |
+| Wikidata (2,921) | .965 / .967 | .975 / .967 | .974 / .965 |
+| ordinary tables no head was fitted on (589 texts, 51 held labels) | .61 / .17 | .65 / .79 | .78 / .91 |
+| the test split of the corpus before today, less what the others trained on (4,565): all | .969 / .962 | .975 / .962 | .975 / .959 |
+| its publishers (1,641) | .984 / .947 | .974 / .950 | .979 / .941 |
+| properties qualified | 56 | 66 | 65: productionCompany back, actor and byArtist lost |
+| classes released | 11 | 13 | the same 13 |
+
+Rates are over the 54 properties all three qualify.
+
+**Gates.** As for the first: `training.schema_org.promote` accepts the candidate, and on a copy of the runtime
+bundle with the head installed `tests.test_schema_probes` with the encoder loaded, `tests.test_schema_coverage` 25 of
+25, `tests.test_schema_decode` 17 of 17, `tests.test_release` 70 of 70, `tests.test_promotion_gate`,
+`tests.test_provenance` 23 of 23, and on live Postgres `tests.test_route_wired` and `tests.test_datasets`.
+
+**What it cost.** Against the first promoted head: most of a point of precision on publishers' rows (.947 ->
+.939), three right fires on the fresh workbooks, and two properties (actor, byArtist). Against the head before
+today it is seven right fires short on real workbooks (98 -> 91) and one property (actor).
+
+**What is still wrong.** A quarter of the fires both judges settle are wrong (34 of 125), and 62 more fires are ones
+the two judges leave undecided: a column of dates read as startDate, a column of nations as countryOfOrigin, a
+column of times as duration. Of the 34: a date of one kind read as another (endDate on a column headed Start Date,
+nine in all); numberOfEmployees and currency fired on the summary of a whole table of counts or prices (seven);
+termCode on a short column of codes that are currencies or yes and no; dissolutionDate on a column of years; United
+States states and counties read as countries and towns. The tables fitted on are Wikipedia's; the misses are on
+order, price and statistics tables.
+
+The weight and the level of the check were chosen on the development fires, so their precision is not free of those
+choices; the corpus's held-out ordinary tables, which chose nothing, read .78 / .91.
+
+Records: `training/schema_org/records/2026-11-29/second_on_its_test.json`, `second_on_released_test.json`,
+`second_real_workbooks.json`, `weights_real_workbooks.json`, `round_two_weights_on_its_test.json`, `probes.txt`.
+
 ## The Schema.org property head is promoted: fitted at serving precision on the corpus with ordinary tables, it fires 82 right and 52 wrong on real workbooks where the released head fired 98 and 480 (precision .17 -> .61), and reads strata it never trained on at .99 recall where the released head read .85 (2026-11-29)
 
 The owner's order: carry the head through to promotion and fix what is wrong with it. The runtime bundle now holds

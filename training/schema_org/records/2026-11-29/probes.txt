@@ -50,3 +50,5 @@ recovered_labels_weight_1: 1 of 1 fits pass the property probes
 recovered_labels_weight_4: 1 of 1 fits pass the property probes
   recovered_labels_weight_equal     seed None: PASS  codeValue on the bare code table 0.947 against 0.812
 recovered_labels_weight_equal: 1 of 1 fits pass the property probes
+  promoted_second_07573040 seed None: PASS  codeValue on the bare code table 0.950 against 0.761
+promoted_second_07573040: 1 of 1 fits pass the property probes

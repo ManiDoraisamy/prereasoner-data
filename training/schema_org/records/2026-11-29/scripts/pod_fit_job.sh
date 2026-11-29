@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# One GPU lease: the official Schema.org job at COMMIT on a candidate corpus and its manifest (single-precision
-# embeddings, the solved head, class calibration), then every score read on the pod; only the candidate and the
-# reports come back.
-# usage: bash job.sh COMMIT RUNNER_IMAGE     (inputs under /workspace/in, results under /workspace/out)
+# One GPU lease on the round-two corpus: the official Schema.org job at COMMIT (single-precision embeddings, the
+# solved head at the trainer's weight, class calibration), its held-out scores and probes, then the same fit at
+# other weights of the ordinary tables (weighted_fit.py, a measurement). The candidate, the heads and the reports
+# come back; the judged real-workbook fires are scored locally.
+# usage: bash job.sh COMMIT RUNNER_IMAGE WEIGHT [WEIGHT ...]
 set -euo pipefail
-commit="$1"; image="$2"
+commit="$1"; image="$2"; shift 2
 in=/workspace/in; out=/workspace/out; work=/workspace/work
-mkdir -p "$out" "$work"
+mkdir -p "$out/heads" "$work/heads"
 cd /workspace
 rm -rf repo
 git init --quiet repo
@@ -25,15 +26,20 @@ for artifact in schema_property_head.pt schema_property_model.json schema_class_
   cp "$work/candidate/$artifact" "$out/candidate/$artifact"
 done
 cache=training/schema_org/data/schema_embeddings.npz
-python "$in/embed_extra.py" "$cache" "$work/extra.npz" "$in/real_texts.jsonl" "$in/training_texts.jsonl" "$in/probe_texts.json" "$work/released.jsonl"
+python "$in/embed_extra.py" "$cache" "$work/extra.npz" "$work/released.jsonl"
 flags="--cache $cache --cache $work/extra.npz"
 heads="--head released=$work/released_head --head candidate=$work/candidate"
 score() { local name="$1"; shift; "$@" > "$out/$name.txt" 2>&1 || echo "FAILED: $name (see $name.txt)"; }
 score on_its_test python -m training.schema_org.evaluate --corpus "$work/corpus.jsonl" --seen "$work/released.jsonl" $flags $heads --out "$out/on_its_test.json"
 score on_released_test python -m training.schema_org.evaluate --corpus "$work/released.jsonl" --seen "$work/corpus.jsonl" $flags $heads --out "$out/on_released_test.json"
-score fires_dev python -m training.schema_org.real_sheets fires --texts "$in/real_texts.jsonl" $flags $heads --out "$out/fires_dev"
-score fires_training python -m training.schema_org.real_sheets fires --texts "$in/training_texts.jsonl" $flags $heads --out "$out/fires_training"
-score probes python "$in/probe_pod.py" "$in/probe_texts.json" "$work/extra.npz" "released=$work/released_head" "candidate=$work/candidate"
+grid=""
+for weight in "$@"; do
+  python "$in/weighted_fit.py" "$work/corpus.jsonl" "$work/heads/weight_$weight" "$weight" "$cache" > "$out/fit_weight_$weight.txt" 2>&1 || { echo "FAILED: fit at weight $weight"; tail -5 "$out/fit_weight_$weight.txt"; continue; }
+  tail -1 "$out/fit_weight_$weight.txt"
+  mkdir -p "$out/heads/weight_$weight"
+  cp "$work/heads/weight_$weight/"* "$out/heads/weight_$weight/"
+  grid="$grid --head weight_$weight=$work/heads/weight_$weight"
+done
+score grid_on_its_test python -m training.schema_org.evaluate --corpus "$work/corpus.jsonl" --cache "$cache" --head "candidate=$work/candidate" $grid --out "$out/grid_on_its_test.json"
 python -c "import torch; print(torch.__version__, torch.cuda.get_device_name(0))" > "$out/runtime.txt"
-tail -3 "$out/fires_dev.txt" "$out/probes.txt"
 ls -la "$out" "$out/candidate"
