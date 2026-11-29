@@ -10,10 +10,147 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
-## The Schema.org corpus experiment reviewed: its two failed gates were mine and do not hold; five seeds of the unchanged corpus qualify 56 to 62 properties and stand more than a point apart on 41 of 54; on the same properties, five seeds a side, the corpus drawn across each source is higher on the publishers' rows beyond each file's head (recall .85-.87 -> .99) and level on the old ones (2026-11-29)
+## Two measurements after the equal draw, neither in the trainer or the corpus: a fit of the Schema.org head with no seed qualifies every property the five seeds disagree on and is higher on held-out rows; ordinary sheets in the corpus (744 real-workbook texts, the judges' unreviewed verdicts) cut wrong fires on 160 unseen workbooks by two thirds, precision .17 -> .36, at no cost on the corpus's own held-out rows (2026-11-29)
+
+Both follow from the entry below and decide what a promotion waits on. Scratch fits on the GPU embeddings of that
+entry; nothing was promoted and `engine/data` was not written.
+
+**A fit with no seed** (`training/schema_org/records/2026-11-29/scripts/exact_fit.py`). The head is a linear layer
+under a convex loss; the trainer reaches it by shuffled minibatches stopped at the epoch of lowest validation loss,
+five to ten epochs in, and the seed decides where that leaves each property. Here the same loss carries an L2 penalty on the
+weights and is solved by full-batch L-BFGS from zero, the penalty the one of a fixed grid with the lowest validation
+loss, each solve started from the stronger penalty's. Both corpora choose 3e-5. Each solve ran to its cap of 400
+iterations and not to its tolerance, so this is a procedure with no random draw in it and not yet the exact minimum;
+no run was repeated to confirm the bytes.
+
+| | five seeds | no seed |
+|---|---|---|
+| released corpus, validation loss | .0532-.0557 | .0500 |
+| released corpus, properties qualified | 56-62 | 68, none lost |
+| released corpus, its test split, recall / precision | .969-.980 / .958-.965 | .983 / .964 |
+| equal draw, properties qualified | 61-63, addressCountry lost under seed 17 | 69, none lost |
+| equal draw, strata kept out of training | .984-.990 / .914-.927 | .994 / .938 |
+| equal draw, the released corpus's test split | .970-.975 / .955-.958 | .980 / .961 |
+| equal draw, real workbooks: right, wrong, precision | 100-129, 519-728, .121-.188 | 118, 498, .192 (43 fires not judged) |
+
+The probes: the released corpus's no-seed head passes; the equal draw's fires termCode on the table of first names
+(0.95), as its seed 21 does. The released corpus's rows are on the released head's own CPU embeddings (seed 17 there is
+the released head); the equal draw's on the GPU embeddings.
+
+**Ordinary sheets in the corpus** (`scripts/exact_fit_real.py`). The equal draw with the texts of the development
+workbooks whose hash falls in one half (744 texts; 58 of them calibrate thresholds), each labelled only where it is
+known: right where both judges call a fired property right (96), wrong where both call it wrong (667) and for a
+specific property none of 20 fits fired there, and left out of the loss where the judges set a pair aside and for the
+properties every entity has. Fitted with no seed. The other half, 160 workbooks and 1,092 texts, is held out.
+
+| on the 160 held-out workbooks | right fires | wrong fires | precision |
+|---|---|---|---|
+| released corpus, seed 17 | 45 | 248 | .154 |
+| equal draw, no seed | 57 | 278 | .170 (22 fires not judged) |
+| equal draw with ordinary sheets, no seed | 52 | 92 | .361 (1 not judged) |
+
+On the corpus's own held-out rows nothing moves (recall .9714 -> .9716, precision .958 -> .959 over 69 properties). The
+first-names probe still fails (termCode 0.94). The labels are two models' agreed verdicts that no person has reviewed,
+so this is a slope and not a candidate: the owner's rule is that a model's labels train nothing before he has reviewed
+them.
+
+**What a promotion waits on**, in the order the numbers give: ordinary sheets in the corpus with labels he accepts
+(the trainer has to take a text labelled for some properties and unknown for the rest, which it cannot today); the fit
+with no seed in the trainer, solved to its tolerance; then the equal draw's head on the serving runtime's embeddings,
+through every gate, the first-names probe among them.
+
+Records: `training/schema_org/records/2026-11-29/` (`no_seed_*.json`, `ordinary_sheets_*.json`, `probes.txt`, `scripts/`).
+
+## The Schema.org corpus drawn alike from every stratum, strata held out whole: on strata never trained on, recall .87-.89 -> .98-.99 and precision .88-.91 -> .91-.93, five seeds a side; on real workbooks every head, the released one included, is wrong on more than four of five specific properties it fires; slices mixed across runs raised held-out precision and fired termCode on first names under every seed, and are not drawn; not promoted (2026-11-29)
+
+The owner's go-ahead (2026-11-29: training without asking under $100). Contract written before any result on the new
+corpus was read: seed 17 the candidate of record, five seeds a side, the hand-written probes a gate. The released head
+(weights cef8a43c, corpus 2bef200d) is unchanged and `engine/data` was not written.
+
+**The corpus** (3f74d1d3, corpus 1f238362, 47,373 instances). A mapping declares the stratum its rows fall into (a
+country, a locale, a rate's year, an ICD code's chapter letter and depth, a steward, a form). Every stratum gives the
+same number of runs of eight consecutive rows, spread across it, within the relation's row cap: 121 countries of
+postal codes at up to 11 runs each where one country had 999 of 1,000; 312 locales; 109 ICD strata, so three-character
+codes are a quarter of the code runs where the even stride (07c2f163) left a twenty-fifth. One stratum in ten is test
+in every row (1,781 instances), so test holds countries, locales, years and code shapes the head never trained on. The
+split salt is unchanged: Wikidata's, the fixtures' and the unstratified relations' groups keep their splits. A slice
+claims a class only when it shows a property of it, and CLDR's mark for an inherited name is no value (both first made
+in 07c2f163 and 86eb2b73, reverted then).
+
+**Held-out rows**, each measure the range across seeds 17 to 21, over the 53 properties every fit of both corpora
+qualifies; embeddings from one GPU lease for every head (`training/schema_org/evaluate.py`):
+
+| held-out instances | released corpus, recall / precision | equal draw |
+|---|---|---|
+| strata the equal draw kept out of training, and the released corpus never held (1,759; 3,466 labels) | .870-.892 / .883-.909 | .984-.990 / .914-.927 |
+| rows of strata it trained on, other runs (1,230; 2,397) | .877-.893 / .883-.912 | .988-.992 / .927-.937 |
+| Wikidata (2,921; 10,652) | .966-.977 / .963-.971 | .970-.975 / .966-.969 |
+| the released corpus's test split less what the equal draw trained on, all (4,565; 13,727) | .971-.981 / .956-.963 | .970-.975 / .955-.958 |
+| the same, publishers (1,641; 3,070) | .988-.997 / .935-.954 | .960-.980 / .913-.919 |
+
+The last row is lower beyond the seeds' spread, in the United Arab Emirates' postal slices (addressLocality recall
+.994-1.0 -> .571-.904 on 156 labels) and in `name` (precision .828-.892 -> .761-.798): the released corpus's publisher
+test is the head of each file, which the equal draw holds a tenth as much of. Apart from it, lower beyond the spread:
+longitude's precision on held-out strata (.990-1.0 -> .922-.970).
+
+Classes hold under every seed: each of the five releases the released eleven with Event and GeoCoordinates, and each
+passes the held-out gates on strata it never saw. The released corpus releases 11 to 13 by the seed.
+
+**Real workbooks** (`training/schema_org/real_sheets.py`, `regress/sets/schema_columns`): the 1,836 table and column
+texts the head reads on the demo, messy, DataBench dev, WikiTableQuestions dev and fresh dev workbooks as a client
+sends them. Every (text, specific property) any of 20 fits fired, 2,056 in all, went to two judges (Claude Haiku 5.5
+and Claude Sonnet 5.5) who read the text and the property's schema.org definition and nothing of which head fired it.
+Both say wrong of 1,569 and right of 198; 289 are set aside (they contradict each other on 28).
+
+| corpus | right fires | wrong fires | precision |
+|---|---|---|---|
+| released | 98-113 | 473-853 | .113-.172 |
+| equal draw | 100-129 | 519-728 | .121-.188 (3 to 15 fires a fit not judged) |
+| equal draw with mixed slices | 120-150 | 525-702 | .176-.186 |
+| equal draw with mixed and left-out slices | 118-145 | 530-723 | .166-.202 |
+
+Every head is wrong on more than four of five specific properties it fires on a real workbook. What fires wrongly is
+what the corpus only ever showed as a Wikidata value: numberOfEmployees on a column of counts (841 wrong fires over
+the released corpus's five fits, 5 right), dissolutionDate on a column of years (409, none right), aggregateRating on
+a decimal (241, none), timeRequired (221, none), longitude (194, 7 right). The corpus holds 50 instances of an ordinary
+sheet, all from one demo dataset's two tables, and no held-out split of it could show this. No served answer reads the
+head (the review below), so no answer was wrong for it; the typing record of a response carries these.
+
+**Tried and not kept** (1d8b3a8e, taken out in 3f74d1d3): slices of one row from each of eight runs of one split, as a
+person's column holds values from across a file and not eight neighbours; and one slice in four also shown with one
+mapped column left out. On held-out strata they raise precision (.891-.901 for the draw alone on that corpus, .921-.942
+with the mixed slices, .943-.954 with both) and on real workbooks a little (table). The hand-written probes
+(`tests/test_schema_probes.py`, property layer, the same embeddings): with the mixed slices every one of five seeds
+fires termCode on the probe's table of first names (0.99 to 1.00) and three to five put codeValue's threshold above a
+bare column of diagnosis codes. A column of short codes from across a list reads like a column of short names, and the
+corpus has no ordinary sheet to say otherwise. I committed them before running the probes, which was the wrong order.
+
+**The probes, by corpus** (fits passing of five): released 5; drawn at an even stride (07c2f163) 0; equal draw 4
+(seed 21 fires termCode on the first names, 0.98); with mixed slices 0; with mixed and left-out 0. The stride's
+failure on the bare code column was real and repeatable: codeValue 0.41 to 0.54 against thresholds of 0.56 to 0.62
+under all five seeds. The equal draw mends it (0.96 to 0.99 against 0.68 to 0.89).
+
+**Not promoted.** The equal draw's seed 17, the candidate of record, does not qualify addressCountry (validation
+recall .515 at the precision floor; seeds 18 to 21 qualify it at .79 to .90), a property the released head serves. One
+seed of five trips the first-names probe. The fits are on GPU embeddings, which serving does not use. And a promotion
+would carry the real-workbook fires above unchanged. The generator on main draws this corpus; the released head is
+still the one fitted on corpus 2bef200d, which `python -m training.schema_org.corpus` rebuilds at the commit its
+manifest names.
+
+Spend: two GPU leases, about eight and five minutes at $0.89 an hour, about $0.20; about $0.55 with the earlier experiment's lease.
+
+Records: `training/schema_org/records/2026-11-29/` (`equal_draw_on_its_test.json`, `equal_draw_on_released_test.json`,
+`real_workbooks.json`, `probes.txt`; for the corpus with the slices not kept, 1d8b3a8e, corpus 86368bc3, 68,604
+instances: `with_slices_on_its_test.json`, `with_slices_on_released_test.json`). The corpus is rebuilt by
+`python -m training.schema_org.corpus` at 3f74d1d3 from the releases its manifest names, the fits by
+`python -m training.schema_org.refits` with seeds 17 to 21, the embeddings by `scripts/embed_job.sh` on a leased GPU.
+
+## The Schema.org corpus experiment reviewed: its per-property gate was noise and its old test split one country, both mine; its probe failure was real (entry above); five seeds of the unchanged corpus qualify 56 to 62 properties and stand more than a point apart on 41 of 54; on the same properties, five seeds a side, the corpus drawn across each source is higher on the publishers' rows beyond each file's head (recall .85-.87 -> .99) and level on the old ones (2026-11-29)
 
 The owner asked whether the experiment in the entry below failed because the thing is not possible or because of my
-mistakes. It was my mistakes. Nothing in `engine/data` changed, and the released head (weights cef8a43c) is unchanged.
+mistakes. It was my mistakes: two of what stopped it were gates I made badly, and the third, the probe, was a real
+fault of the even stride I chose, which an equal draw mends (entry above). Nothing in `engine/data` changed, and the
+released head (weights cef8a43c) is unchanged.
 
 **What the entry below got wrong.**
 
@@ -32,6 +169,9 @@ mistakes. It was my mistakes. Nothing in `engine/data` changed, and the released
   slices; across the candidate's five seeds that precision ranges .821 to .968.
 - The probe that ended the experiment is drawn from where the released corpus is densest: five of its six diagnosis
   codes are cells of that corpus, whose ICD rows are 98% chapters A to E (11% in the corpus drawn across the file).
+  That did not make its failure noise, as I first wrote here: under five seeds the stride's head fails it five times
+  (codeValue 0.41 to 0.54 against thresholds of 0.56 to 0.62), the stride having left three-character codes a
+  twenty-fifth of its code cells, and the equal draw's passes it (entry above).
 - The control was fitted on a GPU, whose embeddings are bf16, and could not reproduce the released weights, the first
   gate of the experiment's own contract; the entry reported equal counts in its place. Fitted here on the released
   head's CPU embeddings, seed 17 reproduces the head, its metadata and its class signatures byte for byte.
@@ -70,8 +210,8 @@ two apart only where their ranges across seeds do not touch.
 
 ## The Schema.org corpus drawn across each source: the head types the rows beyond each source's head far better (held-out tail recall .831 -> .968, precision .893 -> .944), keeps every released class once a slice claims only the classes it shows, and fails a serving probe and the per-property gate; not promoted, both generator commits reverted (2026-11-29)
 
-**Read with the entry above, which reviews this one: its table compares heads on different property sets, and its two
-failed gates do not hold.**
+**Read with the entry above, which reviews this one: its table compares heads on different property sets, and its
+per-property gate does not hold. Its probe failure does: it repeats under five seeds.**
 
 Owner's go-ahead (2026-11-28) on a corpus rebuild and retrain, after the data review found the generator drew each publisher
 relation from the head of its key order (`regress/sets/reviews/2026-11-28/training_data_review.json`): postal codes of 2

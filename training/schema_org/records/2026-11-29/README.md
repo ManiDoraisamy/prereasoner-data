@@ -1,0 +1,26 @@
+# Records of 2026-11-29: the Schema.org property head
+
+What `spider/results/RESULTS.md` reports under this date. Every `.json` here names the commit of the code that wrote
+it, the scored corpus by hash, the encoder each embedding cache states, and every fit by its weights.
+
+| File | What it holds |
+|---|---|
+| `released_corpus_five_seeds.json` | Five seeds of the released corpus on the released head's own CPU embeddings, set against the released head: the spread a comparison is read against |
+| `drawn_across_on_its_test.json`, `drawn_across_on_released_test.json` | The earlier experiment (an even stride across each source, 07c2f163) scored again, five seeds a side |
+| `equal_draw_on_its_test.json`, `equal_draw_on_released_test.json` | The equal draw (corpus 1f238362, the generator at 3f74d1d3) against the released corpus, five seeds a side |
+| `with_slices_on_its_test.json`, `with_slices_on_released_test.json` | The equal draw with the mixed and left-out slices (corpus 86368bc3, the generator at 1d8b3a8e), each addition left out of a fit in turn; not kept |
+| `real_workbooks.json` | Each of those corpora's five fits on the 1,836 real-workbook texts, against `regress/sets/schema_columns` |
+| `probes.txt` | The hand-written probes of `tests/test_schema_probes.py`, property layer, for every fit |
+| `no_seed_released_corpus.json`, `no_seed_on_equal_draw_test.json`, `no_seed_on_released_test.json`, `no_seed_real_workbooks.json` | The fit with no seed against the seeded fits |
+| `ordinary_sheets_held_out_workbooks.json`, `ordinary_sheets_on_equal_draw_test.json` | The equal draw with half the development workbooks' texts in the corpus, on the other half and on the corpus's held-out rows |
+
+`scripts/` holds what `training/schema_org` does not: `embed_job.sh` and `embed_texts.py` (one GPU lease that embeds a
+list of texts by the trainer's own call), `exact_fit.py` (the fit with no seed), `exact_fit_real.py` and
+`held_texts.py` (the ordinary-sheets measurement), `probe_scores.py`. They are measurements, run from the repository
+root; none of them writes a head that `training/schema_org/promote.py` accepts.
+
+The corpora are rebuilt by `python -m training.schema_org.corpus` at the commits named above from the source releases
+each manifest names; the seeded fits by `python -m training.schema_org.refits --seeds 17 18 19 20 21`; the comparisons
+by `python -m training.schema_org.evaluate` and `python -m training.schema_org.real_sheets fires`. The GPU embeds under
+bf16 where serving embeds in fp32 on the CPU: on the released corpus's texts the two agree to a cosine of .9996 and
+move 263 of 2.7 million decisions, and a head for promotion is fitted on the CPU's.

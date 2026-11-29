@@ -1,0 +1,38 @@
+  released         seed 17: PASS  codeValue on the bare code table 0.925 against 0.551
+released: 1 of 1 fits pass the property probes
+  released_corpus  seed 17: PASS  codeValue on the bare code table 0.923 against 0.553
+  released_corpus  seed 18: PASS  codeValue on the bare code table 0.932 against 0.496
+  released_corpus  seed 19: PASS  codeValue on the bare code table 0.892 against 0.554
+  released_corpus  seed 20: PASS  codeValue on the bare code table 0.952 against 0.611
+  released_corpus  seed 21: PASS  codeValue on the bare code table 0.889 against 0.512
+released_corpus: 5 of 5 fits pass the property probes
+  even_stride_2026_11_28 seed 17: FAIL  codeValue on the bare code table 0.543 against 0.623  | diagnosis codes, no system: codeValue must fire (0.543 against 0.623)
+  even_stride_2026_11_28 seed 18: FAIL  codeValue on the bare code table 0.509 against 0.583  | diagnosis codes, no system: codeValue must fire (0.509 against 0.583)
+  even_stride_2026_11_28 seed 19: FAIL  codeValue on the bare code table 0.512 against 0.560  | diagnosis codes, no system: codeValue must fire (0.512 against 0.560)
+  even_stride_2026_11_28 seed 20: FAIL  codeValue on the bare code table 0.450 against 0.608  | diagnosis codes, no system: codeValue must fire (0.450 against 0.608)
+  even_stride_2026_11_28 seed 21: FAIL  codeValue on the bare code table 0.413 against 0.556  | diagnosis codes, no system: codeValue must fire (0.413 against 0.556)
+even_stride_2026_11_28: 0 of 5 fits pass the property probes
+  equal_draw       seed 17: PASS  codeValue on the bare code table 0.985 against 0.886
+  equal_draw       seed 18: PASS  codeValue on the bare code table 0.979 against 0.819
+  equal_draw       seed 19: PASS  codeValue on the bare code table 0.977 against 0.732
+  equal_draw       seed 20: PASS  codeValue on the bare code table 0.987 against 0.750
+  equal_draw       seed 21: FAIL  codeValue on the bare code table 0.963 against 0.675  | customers: termCode must not fire (0.979)
+equal_draw: 4 of 5 fits pass the property probes
+  equal_draw_with_mixed seed 17: FAIL  codeValue on the bare code table 0.735 against 0.923  | diagnosis codes, no system: codeValue must fire (0.735 against 0.923); customers: termCode must not fire (0.997)
+  equal_draw_with_mixed seed 18: FAIL  codeValue on the bare code table 0.795 against 0.935  | diagnosis codes, no system: codeValue must fire (0.795 against 0.935); customers: termCode must not fire (0.993)
+  equal_draw_with_mixed seed 19: FAIL  codeValue on the bare code table 0.807 against 0.891  | diagnosis codes, no system: codeValue must fire (0.807 against 0.891); customers: termCode must not fire (1.000)
+  equal_draw_with_mixed seed 20: FAIL  codeValue on the bare code table 0.769 against 0.862  | diagnosis codes, no system: codeValue must fire (0.769 against 0.862); customers: termCode must not fire (0.998)
+  equal_draw_with_mixed seed 21: FAIL  codeValue on the bare code table 0.714 against 0.829  | diagnosis codes, no system: codeValue must fire (0.714 against 0.829); customers: termCode must not fire (0.999)
+equal_draw_with_mixed: 0 of 5 fits pass the property probes
+  equal_draw_with_mixed_and_left_out seed 17: FAIL  codeValue on the bare code table 0.615 against 0.600  | customers: termCode must not fire (0.997)
+  equal_draw_with_mixed_and_left_out seed 18: FAIL  codeValue on the bare code table 0.673 against 0.900  | diagnosis codes, no system: codeValue must fire (0.673 against 0.900); customers: termCode must not fire (0.996)
+  equal_draw_with_mixed_and_left_out seed 19: FAIL  codeValue on the bare code table 0.858 against 0.923  | diagnosis codes, no system: codeValue must fire (0.858 against 0.923); customers: termCode must not fire (0.988)
+  equal_draw_with_mixed_and_left_out seed 20: FAIL  codeValue on the bare code table 0.906 against 0.860  | customers: termCode must not fire (0.998)
+  equal_draw_with_mixed_and_left_out seed 21: FAIL  codeValue on the bare code table 0.677 against 0.876  | diagnosis codes, no system: codeValue must fire (0.677 against 0.876); customers: termCode must not fire (1.000)
+equal_draw_with_mixed_and_left_out: 0 of 5 fits pass the property probes
+  released_corpus_no_seed seed None: PASS  codeValue on the bare code table 0.912 against 0.511
+released_corpus_no_seed: 1 of 1 fits pass the property probes
+  equal_draw_no_seed seed None: FAIL  codeValue on the bare code table 0.958 against 0.787  | customers: termCode must not fire (0.949)
+equal_draw_no_seed: 0 of 1 fits pass the property probes
+  equal_draw_no_seed_with_ordinary_sheets seed None: FAIL  codeValue on the bare code table 0.961 against 0.782  | customers: termCode must not fire (0.941)
+equal_draw_no_seed_with_ordinary_sheets: 0 of 1 fits pass the property probes
