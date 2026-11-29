@@ -64,6 +64,27 @@ left are a bare code column (where a threshold sits) and a locality guessed on a
 corpora and scoring scripts are on the machine that ran them (`prereasoner-scratch/schema-corpus-20261128`); each corpus is
 rebuilt from its commit and the releases its manifest names.
 
+## Release d6d95bc6 (readings across columns, totals by their figures, checks of a kept line) live; Chrome gate 77 of 78 existing and 102 of 102 fresh (2026-11-29)
+
+- **What is live.** Engine `prereasoner-api-00382-bop` (`engine@sha256:d8db86a4...`, Cloud Build 10140936: build,
+  offline regression gate, runtime server smoke, live product suite), tag `readings`, health ok, the release smoke
+  job ok (execution txl7n), 100% of traffic from 2026-11-29 04:14 UTC, both engine jobs on the image. The first
+  build of c5363bc2 (7aa44f09) failed its live product suite on one test that needs pandas, absent from the engine
+  image; d6d95bc6 makes it say it is skipped there. Chat `prereasoner-chat-00251-rer` and Hosting unchanged: no file
+  of either changed. Rollback: engine `prereasoner-api-00379-leb` by name.
+- **What changed**: the two entries below this one's served measurement (2026-11-29, both parts).
+- **Chrome gate** on the deployed site (Claude in Chrome on the owner's account, the in-page controller; captures and
+  notes in `prereasoner-scratch/gate-c5363bc2/`). Existing conversations (the 24 of 5309cbd9's fresh pass): 77 of 78,
+  the known "in GBP for the whole of Europe?" after an average. Fresh pass on the 24 datasets, the six uploads among
+  them: 102 of 102; asking to the turn's end median 4.35 s, p90 7.0 s, longest 19.2 s; the question box open at
+  every turn's end and each mark on screen with its answer. The gate account's conversation storage was full (256 MB):
+  the 96 oldest gate test conversations were deleted under the owner's standing instruction (2026-11-27), 268 MB ->
+  178 MB, before the fresh pass ran.
+- **As served on what clients send** (the entry below): fresh dev 163 of 176 (92.6%), messy 114 of 120 (95.0%) by its
+  review and 109 (90.8%) by the key as written; **on the unseen set 153 of 208 (73.6%)**. Ninety percent holds on the
+  development sets and not on unseen workbooks.
+
+
 ## The unseen set read once at release d6d95bc6's launch: 153 of 208 right as served through the Sheets sidebar's payload (73.6%), the engine's own answer 128 (61.5%) (2026-11-29)
 
 - **The read.** `python -X utf8 -m regress.run_frozen --set unseen --upload --tag launch-d6d95bc6`, on the main
