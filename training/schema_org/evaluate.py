@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -35,6 +36,14 @@ def _text_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def load_head(folder: str | Path) -> dict:
     import torch
 
@@ -42,7 +51,7 @@ def load_head(folder: str | Path) -> dict:
     meta = json.loads((folder / "schema_property_model.json").read_text(encoding="utf-8"))
     state = torch.load(folder / "schema_property_head.pt", map_location="cpu")
     return {
-        "folder": folder.as_posix(), "corpus": meta["corpus_sha256"][:12], "seed": meta.get("seed"),
+        "folder": "/".join(folder.parts[-2:]), "corpus": meta["corpus_sha256"][:12], "seed": meta.get("seed"),
         "weights": meta["weights_sha256"][:12], "properties": tuple(meta["trained_properties"]),
         "weight": state["weight"].numpy().astype(np.float32), "bias": state["bias"].numpy().astype(np.float32),
         "thresholds": {uri: float(value) for uri, value in meta["thresholds"].items()},
@@ -178,6 +187,22 @@ def scored_instances(corpus: Path, split: str, seen: list[Path]) -> list[dict]:
     return items
 
 
+def cache_encoders(caches: list[Path]) -> dict[str, str | None]:
+    """The encoder each cache says embedded it: a record's reader can see that two caches are one encoder's."""
+    stated = {}
+    for cache in caches:
+        held = np.load(cache, allow_pickle=False)
+        stated[cache.name] = str(held["encoder_artifact_sha256"].item()) if "encoder_artifact_sha256" in held.files else None
+    return stated
+
+
+def code_identity() -> dict:
+    """The commit this code is at and whether the checkout holds uncommitted changes."""
+    root = Path(__file__).resolve().parents[2]
+    run = lambda *command: subprocess.check_output(("git", "-C", str(root), *command), text=True).strip()  # noqa: E731
+    return {"repository_commit": run("rev-parse", "HEAD"), "worktree_clean": not run("status", "--porcelain")}
+
+
 def embeddings(texts: list[str], caches: list[Path]) -> np.ndarray:
     """The cached embedding of every text, from the trainer's caches; never the encoder."""
     known: dict[str, np.ndarray] = {}
@@ -231,8 +256,10 @@ def main() -> None:
         families[name] = [load_head(folder) for folder in folders.split(",")]
     items = scored_instances(Path(args.corpus), args.split, [Path(value) for value in args.seen])
     report = compare(items, embeddings([item["text"] for item in items], [Path(value) for value in args.cache]), families)
-    report = {"corpus": Path(args.corpus).as_posix(), "split": args.split,
-              "seen": [Path(value).as_posix() for value in args.seen], **report}
+    report = {"evaluator": code_identity(),
+              "corpus": {"file": Path(args.corpus).name, "sha256": _file_sha256(Path(args.corpus)), "split": args.split},
+              "seen": [{"file": Path(value).name, "sha256": _file_sha256(Path(value))} for value in args.seen],
+              "caches": cache_encoders([Path(value) for value in args.cache]), **report}
     _show(report)
     if args.out:
         Path(args.out).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
