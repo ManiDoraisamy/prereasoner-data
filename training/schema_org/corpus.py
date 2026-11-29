@@ -307,11 +307,12 @@ def ordinary_sheet_instances(contract, *, fixture: Path = ORDINARY_SHEETS, table
     (real_sheets.table_texts): the table's summary and each column the served column path types.
 
     The fixture names each text by its sha256, never holding it, with the specific properties some head fired on it
-    that two blind judges both call right, the ones both call wrong, and the ones set aside (the judges differ or are
-    unsure, or read more of the text than the encoder does). A property both call right is held. One set aside is
-    unknown, and so is every property any entity has (source_adapters.generic_evidence), which nobody judged. Every
-    other property is taken as not held: both judges said so, or no head fired it there. A table is one split group,
-    and no class is stated (SemanticInstance.states_classes).
+    that blind judges call right, call wrong, or leave undecided. A fire is right or wrong where two judges say so;
+    where one says so and the other only doubts, a third judge settles it if it says the same; anything else is set
+    aside. A text longer than the 128 tokens the encoder reads is judged as cut there. A property held right is held.
+    One set aside is unknown, and so is every property any entity has (source_adapters.generic_evidence), which
+    nobody judged. Every other property is taken as not held: the judges said so, or no head fired it there. A table
+    is one split group, and no class is stated (SemanticInstance.states_classes).
 
     ``tables``: (table name, request tables) to read instead of the fetched dataset's."""
     from training.schema_org.real_sheets import TRAINING, table_texts, workbook_tables

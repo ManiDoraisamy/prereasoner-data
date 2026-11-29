@@ -15,6 +15,7 @@ it, the scored corpus by hash, the encoder each embedding cache states, and ever
 | `solved_released_corpus.json`, `solved_released_real_workbooks.json` | The trainer's solved head on the released corpus against the five seeded fits (the trainer since this commit) |
 | `ordinary_sheets_held_out_workbooks.json`, `ordinary_sheets_on_equal_draw_test.json` | The equal draw with half the development workbooks' texts in the corpus, on the other half and on the corpus's held-out rows |
 | `ordinary_tables_on_its_test.json`, `ordinary_tables_on_released_test.json`, `ordinary_tables_real_workbooks.json` | The corpus with ordinary tables (bd831282, the generator and the trainer at 74fb3f24) against the equal draw, both solved, and the released corpus's five seeds; written by the code at cefe9a01 |
+| `ordinary_tables_judgments.jsonl` | Every judge's verdict on every fire on the WikiTableQuestions training tables, by the text's sha256, and the label settled from them: what `training/schema_org/fixtures/ordinary_sheets.jsonl` holds (`scripts/ordinary_tables_fixture.py` settles them) |
 
 `scripts/` holds what `training/schema_org` does not: `embed_job.sh` and `embed_texts.py` (one GPU lease that embeds a
 list of texts by the trainer's own call), `exact_fit.py` (the fit with no seed), `exact_fit_real.py` and

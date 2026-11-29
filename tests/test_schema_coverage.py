@@ -849,7 +849,7 @@ def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
         said = [*line["right"], *line["wrong"], *line["aside"]]
         assert len(set(said)) == len(said) and set(said) <= names - generic_names, (line["book"], line["column"], said)
     assert {key: sum(len(line[key]) for line in held) for key in ("right", "wrong", "aside")} == {
-        "right": 276, "wrong": 1271, "aside": 535}
+        "right": 455, "wrong": 1381, "aside": 246}
     print("  PASS  an ordinary table's text holds what both judges call right, leaves unknown what they set aside, "
           f"and loses its label when it is no longer that text ({len(held)} texts of 899 tables)")
 
