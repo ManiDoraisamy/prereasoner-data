@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-from training.schema_org.instances import group_id, held_out, stratum_id, tags
+from training.schema_org.instances import group_id, held_out, stratum_id
 
 FIXTURES = ("demo_uploads", "product_templates")
 
@@ -101,18 +101,13 @@ def served(family: list[dict]) -> frozenset[str]:
 
 def views(items: list[dict]) -> dict[str, np.ndarray]:
     """Named subsets of the scored instances: all of them; the publishers' together, by whether their stratum was
-    kept out of training, by the kind of slice, and each publisher alone; Wikidata's."""
+    kept out of training, and each publisher alone; Wikidata's."""
     sources = [item["source"].removesuffix("_columns") for item in items]
     publisher = np.array([s != "wikidata" and s not in FIXTURES for s in sources])
     unseen = np.array([held_out(item["instance_id"]) for item in items])
     stratified = np.array([stratum_id(item["instance_id"]) is not None for item in items])
-    kinds = [tags(item["instance_id"]) for item in items]
-    mixed = np.array([any(tag.startswith("mix=") for tag in kind) for kind in kinds])
-    without = np.array([any(tag.startswith("without=") for tag in kind) for kind in kinds])
     found = {"all": np.ones(len(items), dtype=bool), "publishers": publisher,
              "strata kept out of training": unseen, "strata trained on, other rows": publisher & stratified & ~unseen,
-             "kept out: runs of neighbouring rows": unseen & ~mixed & ~without, "kept out: rows mixed across runs": unseen & mixed,
-             "kept out: one column left out": unseen & without,
              "wikidata": np.array([s == "wikidata" for s in sources])}
     for source in sorted(set(sources) - {"wikidata", *FIXTURES}):
         found[source] = np.array([s == source for s in sources])

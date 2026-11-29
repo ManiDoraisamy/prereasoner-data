@@ -528,7 +528,7 @@ def test_a_stratum_in_ten_is_held_out_whole():
     assert 20 <= len(held) <= 60, f"{len(held)} of 400 strata are held out; one in ten was meant"
     assert all(deterministic_split(run_id) == "test" for run_id in runs if stratum_id(run_id) in held), (
         "a run of a held-out stratum is not test: the stratum is on both sides again")
-    assert all(deterministic_split(f"{run_id}#mix=3+v1+facet=1") == deterministic_split(run_id) for run_id in runs)
+    assert all(deterministic_split(f"{run_id}#v1+facet=1") == deterministic_split(run_id) for run_id in runs)
     seen = Counter(deterministic_split(run_id) for run_id in runs if stratum_id(run_id) not in held)
     assert set(seen) == {"train", "validation", "test"} and seen["train"] > 0.7 * sum(seen.values()), seen
     # A group that names no stratum draws as it always did.
@@ -537,48 +537,6 @@ def test_a_stratum_in_ten_is_held_out_whole():
     assert [deterministic_split(group) for group in plain] == ["train", "train", "train", "train"], (
         [deterministic_split(group) for group in plain])
     print(f"  PASS  one stratum in ten is test in every row ({len(held)} of 400); a group with no stratum draws as before")
-
-
-def test_a_mixed_slice_takes_one_row_from_each_of_many_runs_of_one_split():
-    # A run is eight neighbours of a reference file; a person's column holds values from across it.
-    from training.schema_org.instances import deterministic_split, group_id, held_out
-    from training.schema_org.source_adapters import GROUP_SIZE, MIN_MIXED_RUNS, _mixed
-
-    runs = [(f"publisher.code::S{n:03d}::{n * 100}..{n * 100 + 7}", [{"code": n * 100 + row} for row in range(GROUP_SIZE)])
-            for n in range(300)]
-    run_of = {n: run_id for n, (run_id, _rows) in enumerate(runs)}
-    mixed = list(_mixed(runs))
-    assert len(mixed) >= 0.9 * len(runs), f"{len(mixed)} mixed slices of {len(runs)} runs"
-    for slice_id, rows in mixed:
-        sources = [row["code"] // 100 for row in rows]
-        assert MIN_MIXED_RUNS <= len(rows) <= GROUP_SIZE and len(set(sources)) == len(rows), (
-            f"{slice_id} takes two rows of one run: {sources}")
-        sides = {(deterministic_split(run_of[n]), held_out(run_of[n])) for n in sources}
-        assert sides == {(deterministic_split(slice_id), held_out(slice_id))}, (
-            f"{slice_id} mixes rows of {sides}: a held-out row sits in a training text")
-        assert group_id(slice_id) == run_of[sources[0]], "a mixed slice does not hang off its first run"
-    assert len({tuple(row["code"] for row in rows) for _slice_id, rows in mixed}) == len(mixed)
-    print(f"  PASS  {len(mixed)} mixed slices of {len(runs)} runs: one row from each of up to {GROUP_SIZE} runs of one split")
-
-
-def test_a_column_is_left_out_by_a_draw_of_its_own():
-    # Columns only parted where the token budget split a facet: a postal table showing a country and a code alone
-    # was one country's rows, and the head trained across 64 countries fired addressLocality on it.
-    from engine.schema_org import load_contract
-    from training.schema_org.source_adapters import _derived, _source_columns
-    from training.schema_org.source_catalog import SOURCE_MAPPINGS
-
-    postal = next(m for m in SOURCE_MAPPINGS if (m.source, m.relation) == ("geonames", "postal_code"))
-    rows = [{"country_code": "NO", "postal_code": f"00{n}0", "place_name": "Oslo", "admin_name1": "Oslo",
-             "latitude": 59.9, "longitude": 10.7} for n in range(8)]
-    contract = load_contract()
-    shown = lambda without: [header for header, _values, _uris in _source_columns(  # noqa: E731
-        postal, rows, contract, drop_static=False, drop_text=False, without=without)]
-    assert shown(None) == ["country code", "postal code", "place name", "admin name1", "latitude", "longitude"]
-    assert shown("place_name") == ["country code", "postal code", "admin name1", "latitude", "longitude"]
-    assert _derived("a.b::NO::0..7", "without=place_name") == "a.b::NO::0..7#without=place_name"
-    assert _derived("a.b::NO::0..7#mix=2", "v1") == "a.b::NO::0..7#mix=2+v1"
-    print("  PASS  a slice is also shown with one mapped column left out, whatever the lengths of its values")
 
 
 def test_a_publishers_mark_for_no_value_is_not_taught_as_a_value():
@@ -704,8 +662,6 @@ def test_real_workbook_judgements_are_whole():
 TESTS = [
     test_a_source_is_drawn_alike_from_every_stratum,
     test_a_stratum_in_ten_is_held_out_whole,
-    test_a_mixed_slice_takes_one_row_from_each_of_many_runs_of_one_split,
-    test_a_column_is_left_out_by_a_draw_of_its_own,
     test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges,
     test_the_head_is_seeded_at_its_own_fit,
     test_real_workbook_judgements_are_whole,

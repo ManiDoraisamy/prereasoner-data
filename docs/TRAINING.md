@@ -113,8 +113,7 @@ Important invariants:
 - Split assignment is by derivation group, never by rendered instance.
 - A publisher relation is drawn in runs of eight consecutive rows, as many from each stratum (a country, a locale, a
   year, a code's chapter and depth) as from any other and spread across it; the manifest's `source_draw` records each
-  relation's rows, strata and runs. Each slice is also shown mixed, one row from each of eight runs of one split, and
-  one slice in four with one mapped column left out.
+  relation's rows, strata and runs.
 - One stratum in ten is test in every row, so test holds countries, locales, years and code shapes the head never
   trained on, beside unseen rows of the strata it did.
 - Source identities and identical text cannot cross splits.

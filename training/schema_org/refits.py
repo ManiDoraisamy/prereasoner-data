@@ -8,8 +8,8 @@ training.schema_org.evaluate reads. The fit and the calibration are the trainer'
 (train_property_head.fit_head, calibrate_properties) on embeddings already cached. No class is calibrated, and
 nothing written here can be promoted: promote.py requires the trainer's manifest and signatures.
 
---without leaves out of the fit every instance derived under that tag ('mix=' for the slices mixed across runs,
-'without=' for the ones with a column left out): the same corpus less one kind of slice, to tell what the kind adds.
+--without leaves out of the fit every instance derived under that tag ('col=' for the single-column instances, 'v'
+for the renamed presentations): the same corpus less one kind of instance, to tell what the kind adds.
 """
 from __future__ import annotations
 

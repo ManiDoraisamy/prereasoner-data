@@ -30,7 +30,6 @@ from training.schema_org.source_catalog import (
 
 GROUP_SIZE = 8
 VARIANT_EVERY = 4                   # 1 in N groups ALSO emits a presentation variant (canonical rows unchanged)
-WITHOUT_EVERY = 4                   # 1 in N groups ALSO emits itself with one mapped column left out
 
 
 def _active_release(cur, source: str) -> dict | None:
@@ -121,8 +120,14 @@ def _drawn_runs(cur, mapping: SourceMapping, release_id: str):
     country of 121, eleven locales beginning with "a" of CLDR's 312, the exchange rates of 1999 alone, ICD chapters
     A to F (regress/sets/reviews/2026-11-28/training_data_review.json). An even stride across the key order mends
     the range and copies the file's row counts: five countries held 45% of the postal runs, 37 of 64 fewer than
-    five, and ICD's seven-character injury codes went from a tenth of the code cells to four tenths
-    (spider/results/RESULTS.md, 2026-11-29)."""
+    five, ICD's seven-character injury codes went from a tenth of the code cells to four tenths, and the head no
+    longer read a bare column of short codes as codes under any of five seeds (spider/results/RESULTS.md,
+    2026-11-29).
+
+    Not drawn: slices of one row from each of eight runs, and slices with one mapped column left out. On held-out
+    strata they raised precision (.89-.90 to .94-.95), and under every one of five seeds the head then fired termCode
+    on a table of first names: a column of short codes from across a list reads like a column of short names, and the
+    corpus holds no ordinary sheet to say otherwise (the same entry)."""
     columns = _column_names(mapping)
     quoted = ",".join(f'"{column}"' for column in columns)
     order = ",".join(f'"{column}"' for column in mapping.id_columns)
@@ -152,12 +157,20 @@ def _drawn_runs(cur, mapping: SourceMapping, release_id: str):
         f"ORDER BY stratum_at, drawn_at",
         (release_id, kept, len(sizes), kept, quota, quota),
     )
-    run, at = [], None
+    run, at, kept_out = [], None, set()
+
+    def closed():
+        run_id = _run_id(mapping, at[0], run)
+        if held_out(run_id):
+            kept_out.add(stratum_id(run_id))
+            record["strata_held_out"] = len(kept_out)
+        return run_id, run
+
     for row in list(cur):
         values, stratum_value, position = dict(zip(columns, row)), row[-2], int(row[-1])
         here = (stratum_value, position // GROUP_SIZE)
         if run and here != at:
-            yield _run_id(mapping, at[0], run), run
+            yield closed()
             run = []
         at = here
         run.append(values)
@@ -165,45 +178,11 @@ def _drawn_runs(cur, mapping: SourceMapping, release_id: str):
         if position % GROUP_SIZE == 0:
             record["runs"] += 1
     if run:
-        yield _run_id(mapping, at[0], run), run
-
-
-MIN_MIXED_RUNS = GROUP_SIZE // 2    # a block of fewer runs than this is too few to mix
-
-
-def _mixed(runs: list[tuple[str, list[dict]]]):
-    """(id, rows) of slices that take one row from each of GROUP_SIZE runs.
-
-    A run is eight neighbours of a reference file: one country's postal codes, one chapter's codes in order. A
-    person's column holds values from across such a file. The runs of a mixed slice share one split, and stand all
-    inside or all outside the held-out strata; the slice hangs off the first of them and so draws that split."""
-    cells: dict[tuple[str, bool], list] = {}
-    for run_id, rows in runs:
-        cells.setdefault((deterministic_split(run_id), held_out(run_id)), []).append((run_id, rows))
-    for key in sorted(cells):
-        ordered = sorted(cells[key], key=lambda run: hashlib.sha256(("mix\0" + run[0]).encode("utf-8")).hexdigest())
-        for start in range(0, len(ordered), GROUP_SIZE):
-            block = ordered[start:start + GROUP_SIZE]
-            if len(block) < MIN_MIXED_RUNS:
-                continue
-            for turn in range(GROUP_SIZE):
-                rows = [run_rows[(turn + place) % len(run_rows)] for place, (_run_id, run_rows) in enumerate(block)]
-                yield f"{block[0][0]}#mix={turn}", rows
-
-
-def _slices(cur, mapping: SourceMapping, release_id: str):
-    """(base id, rows) of every slice the corpus draws from the mapping: its runs, then the slices mixed from them."""
-    runs = list(_drawn_runs(cur, mapping, release_id))
-    record = DRAWN[f"{mapping.source}.{mapping.relation}"]
-    record["strata_held_out"] = len({stratum_id(run_id) for run_id, _rows in runs if held_out(run_id)})
-    mixed = list(_mixed(runs))
-    record["mixed_slices"] = len(mixed)
-    yield from runs
-    yield from mixed
+        yield closed()
 
 
 def _derived(base_id: str, tag: str) -> str:
-    """The id of an instance derived from a slice: everything right of the first '#' is invisible to the split."""
+    """The id of an instance derived from a run: everything right of the first '#' is invisible to the split."""
     return f"{base_id}{'+' if '#' in base_id else '#'}{tag}"
 
 
@@ -214,9 +193,8 @@ def _own_values(mapping: SourceMapping, rows: list[dict], column: str):
 
 
 def _source_columns(mapping: SourceMapping, rows: list[dict], contract: SchemaContract, *,
-                    drop_static: bool, drop_text: bool,
-                    without: str | None = None) -> list[tuple[str, list[str], tuple[str, ...]]]:
-    """(header, values, property URIs) per column, ready for facet packing; ``without`` names a column left out.
+                    drop_static: bool, drop_text: bool) -> list[tuple[str, list[str], tuple[str, ...]]]:
+    """(header, values, property URIs) per column, ready for facet packing.
 
     A `static_text` entry becomes a REAL column carrying the mapping's `static_properties`, so a label can
     never outlive the value that evidences it: previously `static_properties` were attached unconditionally
@@ -238,7 +216,7 @@ def _source_columns(mapping: SourceMapping, rows: list[dict], contract: SchemaCo
     ))
     for column in names:
         values = sample_values(_own_values(mapping, rows, column))
-        if not values or column == without:
+        if not values:
             continue
         uris = tuple(sorted({schema_uri(n) for n in declared.get(column, ())}
                             & set(contract.properties)))
@@ -261,20 +239,10 @@ def source_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MAPPINGS)
         if active is None:
             continue
         release_id = active["release_id"]
-        # Every instance derived from a slice's rows hangs off its id after a '#' (or a '+' once it holds one).
-        for base_id, group in _slices(cur, mapping, release_id):
+        # Every instance derived from a run's rows hangs off its id after a '#' (or a '+' once it holds one).
+        for base_id, group in _drawn_runs(cur, mapping, release_id):
             bucket = int(hashlib.sha256(("present\0" + base_id).encode("utf-8")).hexdigest()[:8], 16)
-            canonical = f"{mapping.source}.{mapping.relation}"
-            renderings = [(base_id, canonical, False, False, None)]
-            left_out = int(hashlib.sha256(("without\0" + base_id).encode("utf-8")).hexdigest()[:8], 16)
-            if left_out % WITHOUT_EVERY == 0 and len(mapping.columns) > 1:
-                # THE SAME TABLE WITH ONE MAPPED COLUMN LEFT OUT. Columns only ever parted where the token
-                # budget split a facet, so which columns a text showed together followed how long their values
-                # were: a postal table showing a country and a code alone was one country's rows, and the head
-                # trained across 64 countries fired addressLocality on it without a place name in sight. Leaving
-                # a column out by a draw of its own makes its property depend on the column and nothing beside.
-                column = mapping.columns[(left_out // WITHOUT_EVERY) % len(mapping.columns)][0]
-                renderings.append((_derived(base_id, f"without={column}"), canonical, False, False, column))
+            renderings = [(base_id, f"{mapping.source}.{mapping.relation}", False, False)]
             if bucket % VARIANT_EVERY == 0:
                 # PRESENTATION VARIANTS of the same rows, with table name and auxiliary columns varied
                 # INDEPENDENTLY. Coupling them (canonical+aux vs renamed+no-aux) leaves the combination
@@ -289,13 +257,13 @@ def source_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MAPPINGS)
                 # actually takes, all sharing the parent group so none can leak.
                 bare = mapping.relation.replace("_", " ")
                 variant_name = (bare, bare if bare.endswith("s") else bare + "s")[(bucket >> 2) % 2]
-                renderings.append((_derived(base_id, "v1"), variant_name, True, True, None))    # renamed, bare columns
-                renderings.append((_derived(base_id, "v2"), variant_name, False, False, None))  # renamed, all kept
-                renderings.append((_derived(base_id, "v3"), variant_name, True, False, None))   # renamed, context
-                                                                                                # kept, annotations dropped
-            for instance_id, table_name, drop_static, drop_text, without in renderings:
+                renderings.append((_derived(base_id, "v1"), variant_name, True, True))    # renamed, bare columns
+                renderings.append((_derived(base_id, "v2"), variant_name, False, False))  # renamed, everything kept
+                renderings.append((_derived(base_id, "v3"), variant_name, True, False))   # renamed, context kept,
+                                                                                          # annotations dropped
+            for instance_id, table_name, drop_static, drop_text in renderings:
                 packed = _source_columns(mapping, group, contract,
-                                         drop_static=drop_static, drop_text=drop_text, without=without)
+                                         drop_static=drop_static, drop_text=drop_text)
                 for index, facet in enumerate(_facets(table_name, [], packed)):
                     if not facet:
                         continue
@@ -777,7 +745,7 @@ def source_column_instances(cur, contract: SchemaContract, *, mappings=SOURCE_MA
         if active is None:
             continue
         release_id = active["release_id"]
-        for base_id, group in _slices(cur, mapping, release_id):
+        for base_id, group in _drawn_runs(cur, mapping, release_id):
             if int(hashlib.sha256(("col\0" + base_id).encode("utf-8")).hexdigest()[:8], 16) % COLUMN_EVERY:
                 continue
             for column, properties in mapping.columns:
