@@ -64,6 +64,40 @@ left are a bare code column (where a threshold sits) and a locality guessed on a
 corpora and scoring scripts are on the machine that ran them (`prereasoner-scratch/schema-corpus-20261128`); each corpus is
 rebuilt from its commit and the releases its manifest names.
 
+## As served on what clients send, at c5363bc2: fresh dev 163 of 176 (92.6%) through the Sheets sidebar's payload, 162 by the key alone; messy 114 of 120 (95.0%) by its review, 109 (90.8%) by the key as written (2026-11-29)
+
+- **The measurement.** `python -X utf8 -m regress.run_dev_decisions --sets freshdev --served --upload sidebar` and
+  `--sets messy --served --upload`: each question through `KnowledgeReasoner.serve` and the retry its mark owes, on
+  the tables a client sends (the browser importer's CSV; fresh dev's workbooks as the Sheets sidebar reads them). Code
+  c5363bc2 (the change below), run from a checkout frozen at it. Records
+  `regress/sets/dev_decisions/served_upload_sidebar/freshdev.jsonl.gz` and `served_upload_web/messy.jsonl.gz`, which
+  now keep each answer's first rows; recorded answers `regress/sets/calls/` and `regress/sets/retry_calls/`
+  `2026-11-29-served-{sidebar,upload}-h-*`.
+
+  | As served, right | the engine's own answer | after the retry | by the key alone, after the retry | at release 5309cbd9, after the retry |
+  |---|---|---|---|---|
+  | fresh dev, the Sheets sidebar's payload, 176 | 156 | 163 (92.6%) | 162 (92.0%) | 150 (85.2%) |
+  | messy, a client's upload, 120 | 108 | 114 (95.0%) | 109 (90.8%) | 105 (87.5%) |
+
+  "By the key alone" is each set's key as written, without the answers its review accepts beside it; for messy it is
+  also without the two keys the review replaces (messy19 and messy191, both answered as the old keys took them). At
+  release 5309cbd9 both sets were graded by their keys as written.
+- **Fresh dev by the mark its own answer carried**: very likely correct 47, 46 right; likely correct 104, 97 right;
+  likely wrong 14, 9 right; very likely wrong 11, 4 right, all 11 retried and all 11 right afterwards. So of the 13
+  wrong at the end, 8 were served as likely or very likely correct and 5 as likely wrong with the retry one click
+  away. Answers saying Yes or No: 15 of 19 right.
+- **Messy by mark**: very likely correct 25, all right; likely correct 70, 67 right; likely wrong 18, 16 right; very
+  likely wrong 7, none right, 6 of 7 right after the retry.
+- **The 13 fresh dev questions still wrong**: four need the sheet's outline (a division among its states, a parent
+  field among its fields, a region's total among its sub-regions: FD-0150, 0151, 0155, 0167), which the payload does
+  not carry; one needs the sheet's multi-line header (FD-0112); the rest are single readings (FD-0015's "all organs"
+  line among the organs, FD-0018's side of a comparison, FD-0022's value never offered, FD-0043's line outside the
+  pathogens, FD-0059, FD-0171, FD-0175, FD-0190's net loss read as any gain).
+- **What it is and is not.** Both are development sets: the rules of 2026-11-28 and 2026-11-29 were written against
+  their misses. The figure on workbooks no rule was written against is the unseen set's (`regress/sets/fresh_unseen`,
+  read once at a launch gate, totals only).
+
+
 ## A published total, every column named, a share against a fraction, a kept line's cell, two groups set against each other, a rank across years answering a date, no rank among one line; messy dev's review applied: fresh dev's first answers 147 -> 151 of 176 as the Sheets sidebar sends it, 146 on the whole sheet (2026-11-29)
 
 - **As served at 016bf226** (the change below this entry; `--served --upload sidebar`, from a checkout frozen at
