@@ -658,10 +658,10 @@ def test_real_workbook_judgements_are_whole():
 
     rows = [json.loads(line) for line in (SCHEMA_COLUMNS / "judgments.jsonl").open(encoding="utf-8")]
     said = ("right", "wrong", "unsure")
-    assert len({row["pair"] for row in rows}) == len(rows) == 2100, "a judged pair is missing or twice in the set"
+    assert len({row["pair"] for row in rows}) == len(rows) == 2105, "a judged pair is missing or twice in the set"
     assert all(row["judge_a"] in said and row["judge_b"] in said for row in rows), "a pair lacks a judge's verdict"
     verdicts = schema_column_verdicts()
-    assert Counter(verdicts.values()) == {"wrong": 1603, "right": 201, "set aside": 296}, Counter(verdicts.values())
+    assert Counter(verdicts.values()) == {"wrong": 1604, "right": 202, "set aside": 299}, Counter(verdicts.values())
     # A text of our own workbooks is kept, and its pair's id is the hash of that text and the property: a text
     # rebuilt from the workbooks (real_sheets texts) meets its verdict by it.
     ours = [row for row in rows if "text" in row]
@@ -751,7 +751,12 @@ def test_an_unknown_label_is_no_part_of_the_fit_or_of_a_score():
 def test_a_threshold_holds_its_precision_on_ordinary_tables_too():
     # Nine validation instances in ten are a publisher's rows. A threshold certified on the whole let a property keep
     # its floor while most of what it fired on a person's sheet was wrong.
-    from training.schema_org.train_property_head import MIN_PROPERTY_PRECISION, _precision_threshold, calibrate_properties
+    from training.schema_org.train_property_head import (
+        MIN_PROPERTY_PRECISION,
+        _precision_threshold,
+        calibrate_properties,
+        shown_under,
+    )
 
     a = "https://schema.org/numberOfEmployees"
     scores = np.zeros((300, 1), dtype=np.float32)
@@ -766,15 +771,27 @@ def test_a_threshold_holds_its_precision_on_ordinary_tables_too():
     one = _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION)
     assert one[1] and one[0] < 0.61, f"on the whole, 60 right and 2 wrong hold the floor at {one[0]:.2f}"
     two = _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION, apart=ordinary[held])
-    assert two[1] and 0.64 < two[0] < 0.66, f"the threshold stands at {two[0]:.2f}: under what it fires on ordinary tables"
+    assert two[1] and 0.62 < two[0] < 0.64, (
+        f"the threshold stands at {two[0]:.2f}: two wrong fires of two on ordinary tables show the floor broken, one does not")
     support = {name: {a: 60} for name in split}
     thresholds, metrics, qualified = calibrate_properties(scores, labels, split, {a: 0}, support, {}, None, ordinary)
-    assert thresholds[a] == two[0] and metrics[a]["ordinary_tables"]["validation"]["fp"] == 0
+    assert thresholds[a] == two[0] and metrics[a]["ordinary_tables"]["validation"]["fp"] == 1
     assert 0.6 <= metrics[a]["validation"]["recall"] < 1.0 and a in qualified
     # A property the ordinary tables do hold is read on them: its right fires there carry the floor.
     labels[held[150:152], 0] = 1.0
     again = _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION, apart=ordinary[held])
     assert again[0] < 0.61, again
+    # The ordinary tables are few. One wrong fire among seven right ones shows nothing of a floor of .95, and with
+    # every training table in the corpus duration stopped qualifying on exactly that; two wrong among two do.
+    assert not shown_under(1, 8, 0.95) and not shown_under(0, 3, 0.95) and not shown_under(1, 1, 0.95)
+    assert shown_under(2, 2, 0.95) and shown_under(3, 10, 0.95) and shown_under(2, 5, 0.95)
+    labels[held[150:152], 0] = 0.0
+    labels[held[152:159], 0], scores[held[152:159], 0] = 1.0, 0.9          # seven ordinary columns of head counts
+    scores[held[151], 0] = 0.0                                              # and one wrong fire, at .62
+    lenient = _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION, apart=ordinary[held])
+    assert lenient[0] < 0.61, f"one wrong fire among eight on ordinary tables raised the threshold to {lenient[0]:.2f}"
+    labels[held[152:159], 0], scores[held[152:159], 0] = 0.0, 0.0
+    labels[held[150:152], 0] = 1.0
     # With no ordinary table among them the threshold is the one it always was.
     plain = _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION)
     assert _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION, apart=np.zeros(200, dtype=bool)) == plain

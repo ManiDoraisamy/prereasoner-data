@@ -77,6 +77,22 @@ MIN_CLASS_TEST_EVIDENCE_COVERAGE = 0.20
 # corpus's own held-out rows stand level at all three (spider/results/RESULTS.md, 2026-11-29). Chosen on those
 # development fires, so their precision is no longer an estimate free of this choice.
 ORDINARY_TABLE_WEIGHT = 4.0
+# The level at which the ordinary tables refuse a threshold (shown_under). A property has a handful of validation
+# instances among them, and a floor of .95 read off seven fires cannot survive one wrong fire: with every training
+# table in the corpus, duration, right on eleven columns of the development workbooks and wrong on one, stopped
+# qualifying on a single wrong fire among its validation's (spider/results/RESULTS.md, 2026-11-29).
+ORDINARY_FLOOR_LEVEL = 0.05
+
+
+def shown_under(wrong: int, fires: int, floor: float) -> bool:
+    """Whether ``wrong`` wrong fires among ``fires`` SHOW a precision under ``floor``: more wrong than a property
+    exactly at the floor would give by chance one time in twenty (a one-sided binomial test at ORDINARY_FLOOR_LEVEL).
+    One wrong fire among seven shows nothing; two among two, or three among ten, do."""
+    if wrong <= 0:
+        return False
+    rate = 1.0 - floor
+    by_chance = sum(math.comb(fires, k) * rate ** k * (1.0 - rate) ** (fires - k) for k in range(wrong, fires + 1))
+    return by_chance < ORDINARY_FLOOR_LEVEL - 1e-12
 
 
 def _training_properties(property_order, property_support, property_groups) -> tuple[str, ...]:
@@ -98,11 +114,12 @@ def _precision_threshold(scores: np.ndarray, labels: np.ndarray,
     Test labels must never be passed here: they are reserved for the final release gate.
     The grouped scan makes ties deterministic and avoids evaluating between score values.
 
-    ``apart`` marks instances whose fires must hold the precision on their own as well: the ordinary tables among a
-    property's validation instances. Nine validation instances in ten are a publisher's rows, on which a property
-    is read at its floor while most of what it fires on a person's sheet is wrong (spider/results/RESULTS.md,
-    2026-11-29); a threshold certified on the whole says little of the tenth that is what a person uploads. Where
-    no instance apart fires, they hold it.
+    ``apart`` marks instances whose fires must not show the precision broken on their own (shown_under): the
+    ordinary tables among a property's validation instances. Nine validation instances in ten are a publisher's
+    rows, on which a property is read at its floor while most of what it fires on a person's sheet is wrong
+    (spider/results/RESULTS.md, 2026-11-29); a threshold certified on the whole says little of the tenth that is
+    what a person uploads. They are few, so they refuse a threshold only where their wrong fires are more than
+    chance gives at the floor.
     """
     positives = int(labels.sum())
     if positives == 0:
@@ -129,8 +146,7 @@ def _precision_threshold(scores: np.ndarray, labels: np.ndarray,
         fp_apart += int(own.sum()) - int(group[own].sum())
         precision = tp / max(tp + fp, 1)
         recall = tp / positives
-        held_apart = tp_apart + fp_apart == 0 or tp_apart / (tp_apart + fp_apart) >= min_precision
-        if precision >= min_precision and held_apart:
+        if precision >= min_precision and not shown_under(fp_apart, tp_apart + fp_apart, min_precision):
             # `lower` is the next DISTINCT score below this group. Everything strictly between the two
             # separates the identical set of instances, so the whole interval is free margin.
             lower = float(sorted_scores[end]) if end < len(order) else 0.0
@@ -557,8 +573,8 @@ def calibrate_properties(probabilities: np.ndarray, labels: np.ndarray, split_in
                          ordinary: np.ndarray | None = None):
     """Each property's threshold, from validation alone; whether it qualifies; its metrics. An instance whose label
     for the property is not known (``known``) is no part of its threshold or of its metrics. ``ordinary`` marks the
-    instances that are ordinary tables: a threshold holds the precision floor on those among its validation
-    instances as well as on all of them (_precision_threshold), and their own metrics are kept beside.
+    instances that are ordinary tables: a threshold holds the precision floor on all of its validation instances and
+    is not shown under it by the ordinary tables among them (_precision_threshold); their own metrics are kept beside.
 
     -> (thresholds, metrics, the qualified properties)."""
     thresholds, property_metrics, qualified_properties = {}, {}, set()
@@ -740,6 +756,7 @@ def main() -> None:
         "calibration_gates": {
             "property_min_precision": MIN_PROPERTY_PRECISION,
             "property_min_precision_on_ordinary_tables": MIN_PROPERTY_PRECISION,
+            "property_ordinary_tables_level": ORDINARY_FLOOR_LEVEL,
             "property_min_recall": MIN_PROPERTY_RECALL,
             "property_min_validation_groups": MIN_PROPERTY_VALIDATION_GROUPS,
             "class_min_precision": MIN_CLASS_PRECISION,

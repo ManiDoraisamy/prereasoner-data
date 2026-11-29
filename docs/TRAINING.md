@@ -128,9 +128,11 @@ Important invariants:
   instance that leaves one unknown states no class and is no part of a class's signature, fit or calibration.
 - A label of an ordinary table weighs four times a publisher's in the loss (`ORDINARY_TABLE_WEIGHT`, chosen on the
   judged development fires): one instance in sixteen is an ordinary table, and all of what serving reads is.
-- A property's threshold holds the precision floor on the ordinary tables among its validation instances as well as
-  on all of them: nine validation instances in ten are a publisher's rows, and a threshold certified on the whole
-  says little of what a person uploads. Promotion checks it.
+- A property's threshold holds the precision floor on all of its validation instances and is not shown under it by
+  the ordinary tables among them: nine validation instances in ten are a publisher's rows, and a threshold certified
+  on the whole says little of what a person uploads. The ordinary tables are few, so they refuse a threshold only
+  where their wrong fires are more than a property at the floor would give by chance one time in twenty. Promotion
+  checks it.
 - A property label is kept only when its evidence survives tokenization and truncation.
 - Wide tables become bounded related facets.
 - Source release IDs, URLs, content hashes, licenses, mappings, drop reasons, and split counts are

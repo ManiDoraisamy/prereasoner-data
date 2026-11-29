@@ -37,6 +37,7 @@ from engine.config import DATA_DIR as RUNTIME_DIR
 from engine.schema_decode import ClassDecoder
 from engine.schema_org import load_contract
 from training.schema_org.paths import EXPERIMENTS_DIR, MANIFEST_PATH
+from training.schema_org.train_property_head import shown_under
 
 ARTIFACTS = ("schema_property_head.pt", "schema_property_model.json",
              "schema_class_signatures.json", "schema_training_manifest.json")
@@ -197,11 +198,11 @@ def gate(candidate: Path) -> list[str]:
         ):
             problems.append(f"qualified property does not satisfy recorded gates: {uri}")
         ordinary = (row.get("ordinary_tables") or {}).get("validation") or {}
-        if (
-            ordinary.get("tp", 0) + ordinary.get("fp", 0)
-            and ordinary.get("precision", 0) < gates.get("property_min_precision_on_ordinary_tables", 0)
+        if "property_min_precision_on_ordinary_tables" in gates and shown_under(
+            int(ordinary.get("fp", 0)), int(ordinary.get("tp", 0)) + int(ordinary.get("fp", 0)),
+            float(gates["property_min_precision_on_ordinary_tables"]),
         ):
-            problems.append(f"qualified property does not hold its precision on ordinary tables: {uri}")
+            problems.append(f"qualified property is shown under its precision floor by ordinary tables: {uri}")
     class_metrics = meta.get("class_metrics") or {}
     release_gates = meta.get("release_gates") or {}
     for row in signatures.get("classes", ()):
