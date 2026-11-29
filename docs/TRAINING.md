@@ -67,13 +67,14 @@ can be independently recreated byte for byte.
 
 This is the active ontology-validated property and class layer:
 
-- 48,507 derivation-group-isolated instances
-- 39,173 train, 4,745 validation, 4,589 untouched test
-- 80 trained property URIs; 56 validation-qualified
+- 50,577 derivation-group-isolated instances
+- 39,327 train, 4,797 validation, 6,453 untouched test
+- 81 trained property URIs; 66 validation-qualified
 - all 1,521 properties and 926 classes represented
-- 11 classes released; every unsupported class abstains
+- 13 classes released; every unsupported class abstains
 
-The released classes are `DefinedTerm`, `ExchangeRateSpecification`, `MedicalCode`, `Movie`,
+The released classes are
+`DefinedTerm`, `Event`, `ExchangeRateSpecification`, `GeoCoordinates`, `MedicalCode`, `Movie`,
 `MusicRecording`, `Periodical`, `PostalAddress`, `Product`, `PropertyValueSpecification`, `Taxon`,
 and `UnitPriceSpecification`.
 
@@ -229,7 +230,7 @@ command for repository training.
 | `engine/data/weights_manifest.json` | public weight revision and every runtime SHA-256; under `base_models`, the hashes of the stock bge-m3 files the image bakes from the hub (not trained here) |
 
 The public bundle is `prereasoner/prereasoner-weights` at immutable revision
-`cd8a03abb8fd443442f9a3e691f717f4285fd263`. `python -m engine.fetch_weights` downloads and verifies
+`27d8ea412bfa2f5acabac5854f700556fab8c00f`. `python -m engine.fetch_weights` downloads and verifies
 it without requiring a token. That revision also holds the retired readers' files (`readers/`); the
 manifest does not list them and the fetcher does not download them.
 

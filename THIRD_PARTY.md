@@ -52,6 +52,12 @@ no training step), [BIRD](https://bird-bench.github.io/) train (Li et al., NeurI
 Keep those attributions when redistributing the readers. A Spider DEV result is therefore not a held-out
 measurement of them; the Spider test set is.
 
+The Schema.org property head (`schema_property_head.pt`) is fitted, beside the publisher tables above, on tables of
+[WikiTableQuestions](https://github.com/ppasupat/WikiTableQuestions) (Pasupat and Liang, ACL 2015; CC BY-SA 4.0):
+its training tables that no dev question reads, as ordinary tables that hold few Schema.org properties. The
+repository holds each text's hash and labels (`training/schema_org/fixtures/ordinary_sheets.jsonl`), never the
+tables, which `python -m regress.eval_sets fetch` downloads. Keep that attribution when redistributing the head.
+
 Python packages installed from the requirement files and browser libraries loaded by the frontend retain their
 upstream licenses. Before publishing a model bundle or container image, preserve the notices shipped by those
 dependencies and review the exact artifact set being distributed.

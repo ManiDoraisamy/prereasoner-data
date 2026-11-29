@@ -15,12 +15,19 @@ it, the scored corpus by hash, the encoder each embedding cache states, and ever
 | `solved_released_corpus.json`, `solved_released_real_workbooks.json` | The trainer's solved head on the released corpus against the five seeded fits (the trainer since this commit) |
 | `ordinary_sheets_held_out_workbooks.json`, `ordinary_sheets_on_equal_draw_test.json` | The equal draw with half the development workbooks' texts in the corpus, on the other half and on the corpus's held-out rows |
 | `ordinary_tables_on_its_test.json`, `ordinary_tables_on_released_test.json`, `ordinary_tables_real_workbooks.json` | The corpus with ordinary tables (bd831282, the generator and the trainer at 74fb3f24) against the equal draw, both solved, and the released corpus's five seeds; written by the code at cefe9a01 |
+| `promoted_on_its_test.json`, `promoted_on_released_test.json` | The promoted head (ca66e5f2: corpus bd831282, the official job at 9d657f3d on a leased GPU, single-precision embeddings) against the released one (cef8a43c), scored on the pod |
+| `serving_precision_real_workbooks.json` | The released head, the promoted one and three fits of the recovered labels (an ordinary table's labels weighing 1, 4 and as much as the publishers' rows) on the real-workbook texts at single precision |
+| `weight_grid_on_its_test.json` | Those three fits on their corpus's test split (716a2756: the equal draw and the 3,204 texts with the third judge's labels) |
 | `ordinary_tables_judgments.jsonl` | Every judge's verdict on every fire on the WikiTableQuestions training tables, by the text's sha256, and the label settled from them: what `training/schema_org/fixtures/ordinary_sheets.jsonl` holds (`scripts/ordinary_tables_fixture.py` settles them) |
 
 `scripts/` holds what `training/schema_org` does not: `embed_job.sh` and `embed_texts.py` (one GPU lease that embeds a
 list of texts by the trainer's own call), `exact_fit.py` (the fit with no seed), `exact_fit_real.py` and
 `held_texts.py` (the ordinary-sheets measurement), `probe_scores.py`. They are measurements, run from the repository
 root at 26e92285, whose trainer they call; none of them writes a head that `training/schema_org/promote.py` accepts.
+The pod's: `pod_fit_job.sh` (one lease: the official job on a candidate corpus and its manifest, then the scores read
+there), `fetch_bundle.py` (the adapter and the released head from the public bundle), `embed_extra.py`, `probe_pod.py`,
+`weighted_fit.py` (the trainer's fit at another weight of the ordinary tables), `two_floor.py` (what the threshold rule
+does with no refit) and `prep_round2.py` (the unjudged fires as the judges read them); they run at 9d657f3d or later.
 
 The corpora are rebuilt by `python -m training.schema_org.corpus` at the commits named above from the source releases
 each manifest names; the seeded fits by `python -m training.schema_org.refits --seeds 17 18 19 20 21` at 26e92285 (the seed sweep left the tree with the seeded fit); the comparisons

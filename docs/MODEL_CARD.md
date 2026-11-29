@@ -267,19 +267,19 @@ resolve this source-label ambiguity.
 
 ### Generalized Schema.org named-dimension model
 
-- Head: a linear multi-label classifier over 80 named Schema.org property URIs using the frozen
+- Head: a linear multi-label classifier over 81 named Schema.org property URIs using the frozen
   shared encoder representation.
-- Corpus: 48,507 semantic instances; 39,173 train, 4,745 validation, and 4,589 untouched test.
-- Property release: 56 of 80 trained properties pass validation qualification. All 1,521 ontology
+- Corpus: 50,577 semantic instances; 39,327 train, 4,797 validation, and 6,453 untouched test.
+- Property release: 66 of 81 trained properties pass validation qualification. All 1,521 ontology
   properties remain representable; untrained or unqualified properties abstain.
 - Class computation: `sigmoid(bias + sum(property_probability * signed_weight))`. The bias, weights,
   property probabilities, thresholds, and individual contributions are surfaced as the actual
   computation path.
-- Class release: all 926 Schema.org 30.0 classes are represented in the signature artifact. Eleven
-  pass validation-only selection and untouched-test release gates: `DefinedTerm`,
-  `ExchangeRateSpecification`, `MedicalCode`, `Movie`, `MusicRecording`, `Periodical`,
-  `PostalAddress`, `Product`, `PropertyValueSpecification`, `Taxon`, and
-  `UnitPriceSpecification`. Every other class explicitly abstains.
+- Class release: all 926 Schema.org 30.0 classes are represented in the signature artifact. Thirteen
+  pass validation-only selection and untouched-test release gates:
+  `DefinedTerm`, `Event`, `ExchangeRateSpecification`, `GeoCoordinates`, `MedicalCode`, `Movie`,
+  `MusicRecording`, `Periodical`, `PostalAddress`, `Product`, `PropertyValueSpecification`,
+  `Taxon`, and `UnitPriceSpecification`. Every other class explicitly abstains.
 - Active serving use: `engine/router.py` maps a calibrated servable class through the pinned ontology
   to a coarse resolver family. A class can propose a family, but it cannot authorize a join by
   itself. `engine/knowledge_query.py` requires exact source-key grounding and retains a deterministic
@@ -321,8 +321,8 @@ committed Schema.org artifacts. Runtime validation rejects missing or mismatched
 
 The public bundle is
 [`prereasoner/prereasoner-weights`](https://huggingface.co/prereasoner/prereasoner-weights) at
-immutable revision `cd8a03abb8fd443442f9a3e691f717f4285fd263`. The promoted property-head SHA-256 is
-`cef8a43cfa1c5f719b9b1a7ef6e977197890d4c86236035049e1be91e9550e0c`.
+immutable revision `27d8ea412bfa2f5acabac5854f700556fab8c00f`. The promoted property-head SHA-256 is
+`ca66e5f224f6cc0dd6402e9242905876456b41592d7070b9a7a5fc453e7ea7ec`.
 `python -m engine.fetch_weights` downloads that revision without a token and verifies every digest.
 The manifest lists the encoder (`encoder.pt`, `encoder_meta.pt`, `qwen_lora/`), its heads
 (`anchor_assignment.npz`, `primitives.npz`) and `schema_property_head.pt`; the fetcher downloads only

@@ -40,3 +40,13 @@ equal_draw_no_seed_with_ordinary_sheets: 0 of 1 fits pass the property probes
 equal_draw_solved: 1 of 1 fits pass the property probes
   equal_draw_solved_with_ordinary_tables seed None: PASS  codeValue on the bare code table 0.958 against 0.859
 equal_draw_solved_with_ordinary_tables: 1 of 1 fits pass the property probes
+  released_at_single_precision seed 17: PASS  codeValue on the bare code table 0.924 against 0.551
+released_at_single_precision: 1 of 1 fits pass the property probes
+  promoted_ca66e5f2 seed None: PASS  codeValue on the bare code table 0.954 against 0.859
+promoted_ca66e5f2: 1 of 1 fits pass the property probes
+  recovered_labels_weight_1         seed None: PASS  codeValue on the bare code table 0.947 against 0.831
+recovered_labels_weight_1: 1 of 1 fits pass the property probes
+  recovered_labels_weight_4         seed None: PASS  codeValue on the bare code table 0.942 against 0.828
+recovered_labels_weight_4: 1 of 1 fits pass the property probes
+  recovered_labels_weight_equal     seed None: PASS  codeValue on the bare code table 0.947 against 0.812
+recovered_labels_weight_equal: 1 of 1 fits pass the property probes

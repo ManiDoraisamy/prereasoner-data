@@ -10,6 +10,83 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## The Schema.org property head is promoted: fitted at serving precision on the corpus with ordinary tables, it fires 82 right and 52 wrong on real workbooks where the released head fired 98 and 480 (precision .17 -> .61), and reads strata it never trained on at .99 recall where the released head read .85 (2026-11-29)
+
+The owner's order: carry the head through to promotion and fix what is wrong with it. The runtime bundle now holds
+the head ca66e5f2 at weight revision 27d8ea41 (it held cef8a43c at cd8a03ab). No served answer moves: a world route
+is granted only for a class of the place family, and neither head releases one; the typing record and `/dimension`
+read the head.
+
+**What is promoted.** The trainer's official job on a leased GPU at 9d657f3d (`training/tools/run_schema_training.sh`),
+on corpus bd831282 (50,577 instances: the equal draw and 3,204 texts of 899 ordinary tables, built clean at
+74fb3f24): single-precision embeddings, the solved head, class calibration. Three things changed in the trainer
+since the entry below.
+
+- **Every text is embedded in single precision, on a GPU as on a CPU.** A GPU's embeddings were computed under
+  bfloat16 autocast (`LiveQwen.encode`) where serving computes in float32; every fit of the entries below this one
+  is on those, and a head fitted on a lease was calibrated for scores serving never produces (a cosine of .9996
+  apart on the released corpus; 263 of 2.7 million decisions). The trainer pools with the same call and no
+  autocast, and a cache that does not say it is float32 is not reused.
+- **A property's threshold holds its precision floor on the ordinary tables among its validation instances as well
+  as on all of them.** Nine validation instances in ten are a publisher's rows. With no refit, on the head of the
+  entry below, the rule alone takes the wrong fires on real workbooks from 79 to 50 and the right ones from 84 to
+  79. Promotion checks it.
+- **The job takes a candidate corpus's manifest**, read where it lies, so the checkout stays clean and the candidate
+  records a clean trainer; promotion installs the manifest with the candidate.
+
+**Released against promoted, both read at single precision:**
+
+| | released (cef8a43c) | promoted (ca66e5f2) |
+|---|---|---|
+| real workbooks (1,836 texts, 2,100 judged fires): right / wrong | 98 / 480 (1 not judged) | 82 / 52 |
+| precision | .170 | .612 |
+| WikiTableQuestions dev: right / wrong | 61 / 201 | 51 / 15 |
+| the fresh workbooks | 15 / 234 | 15 / 23 |
+| the demo datasets | 13 / 14 | 11 / 6 |
+| messy | 5 / 15 | 4 / 3 |
+| DataBench | 4 / 16 | 1 / 5 |
+| the promoted corpus's test split less what the released corpus trained on (6,398): recall / precision | .920 / .940 | .978 / .959 |
+| its publishers (3,099) | .848 / .908 | .987 / .947 |
+| strata kept out of training (1,759) | .848 / .908 | .987 / .942 |
+| Wikidata (2,921) | .963 / .966 | .973 / .967 |
+| ordinary tables (375 texts) | .58 / .13 | .67 / .67 |
+| the released corpus's test split less what the promoted corpus trained on (4,565): all | .968 / .962 | .973 / .962 |
+| its publishers (1,641) | .984 / .947 | .974 / .950 |
+| properties qualified | 56 | 66: eleven more, and productionCompany lost |
+| classes released | 11 | 13: the eleven, Event and GeoCoordinates |
+
+Rates are over the 55 properties both heads qualify.
+
+**Gates.** `training.schema_org.promote` accepts the candidate (clean generator and trainer, the runner image
+named, no released class removed, every qualified property at its floors, ordinary tables included). On a copy of
+the runtime bundle with the head installed: `tests.test_schema_probes` (the encoder loaded: the diagnosis table
+decodes to MedicalCode, the exchange rates to their two classes, customers and orders abstain),
+`tests.test_schema_coverage` 25 of 25, `tests.test_schema_decode` 17 of 17, `tests.test_release` 70 of 70,
+`tests.test_promotion_gate`, `tests.test_provenance` 23 of 23, and on live Postgres `tests.test_route_wired` and
+`tests.test_datasets` (every demo dataset's prompt and follow-ups; the chat follow-ups are the Chrome gate's).
+`tests.run_all`'s other suites were not run: nothing they exercise reads the head.
+
+**What it cost.** Sixteen right fires on real workbooks, net (98 -> 82), productionCompany, and a point
+of recall on the released corpus's publisher rows (.984 -> .974). Four fires in ten on real workbooks are still
+wrong.
+
+**On main and not in this head; being fitted.** A third judge settled 284 of the 535 fires the first two had set
+aside, and the texts longer than the encoder's window were judged as cut there (455 right labels where there were
+276). A label of an ordinary table weighs four times a publisher's in the loss: with those labels, at single
+precision, the right / wrong fires on real workbooks are 89 / 52 at a weight of 1, 88 / 39 at 4 and 78 / 29 where the
+two populations weigh the same (16.4), the corpus's held-out rows level at all three and the probes passing; the
+weight is chosen on those development fires. And every training table no dev question reads is in the fixture
+(4,782 texts of 1,331 tables; five heads' fires on them judged by three: 644 right, 1,839 wrong, 325 set aside).
+
+One GPU lease of the day was lost to a download: a 232 MB embedding cache moved at 7 MB a minute and the lease ended
+first. Fits and scores now run on the pod and only the candidate and reports come back; the scorer of real-workbook
+fires imports a package the training image lacks, so those fires are scored here on a small single-precision cache
+of the development texts.
+
+Records: `training/schema_org/records/2026-11-29/promoted_on_its_test.json`, `promoted_on_released_test.json`,
+`serving_precision_real_workbooks.json` (the released head, the promoted one and the three weights),
+`weight_grid_on_its_test.json`, `probes.txt`, and under `scripts/` the pod's jobs.
+
 ## Ordinary tables in the Schema.org corpus, labelled where two judges agree: on real workbooks the solved head's wrong fires fall from 282 to 79 and its right fires from 94 to 84 (precision .25 -> .52), held-out rows level and no class lost; one property stops qualifying, and the bar set for right fires is missed by one fire (2026-11-29)
 
 The second of the two steps the entry on the solved head left open. This head is fitted on the GPU's bf16 embeddings,

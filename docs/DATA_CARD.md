@@ -11,15 +11,16 @@ but it neither defines Schema.org nor overrides publisher-owned facts.
 
 The authoritative record is `training/schema_org/data/semantic_manifest.json`.
 
-- Corpus SHA-256: `2bef200d6d2733ce686eda1dbca22a2fa55c655d3693825f77e698d889926340`
-- Instances: 48,507
-- Derivation groups: 33,591
-- Train: 39,173
-- Validation: 4,745
-- Untouched test: 4,589
+- Corpus SHA-256: `bd831282eff7009829c30173f4e799dd0236e34dfb5ebe4636ce935b3e707c53`
+- Instances: 50,577
+- Derivation groups: 34,343
+- Train: 39,327
+- Validation: 4,797
+- Untouched test: 6,453
 - Split salt: `schema-org-corpus:v8`
 - Ontology: Schema.org 30.0, pinned by source and compiled-contract hashes
 - Wikidata observations: 28,884 entity instances plus 2,081 column instances
+- Ordinary tables: 3,204 texts of 899 WikiTableQuestions training tables, labelled where a head fired and blind judges agree (276 fires held right, 1,271 wrong, 535 set aside and left unknown)
 
 Publisher observations come from active, release-pinned IANA, Unicode CLDR, Google
 libphonenumber, GeoNames, ECB, European Commission TEDB, Nager.Date, CDC/NCHS, and NIH/NLM CDE
@@ -40,6 +41,11 @@ intentionally ignored; its digest and complete derivation recipe are committed.
   truncation.
 - Wide relations are emitted as bounded facets so a label cannot refer only to hidden columns.
 - Mutable values teach relation shapes; runtime answers use pinned source tables instead of weights.
+- Ordinary tables carry no mapping. A text of one holds a specific property where a head fired it and blind judges
+  call it right (two of them, or one and a third where the second only doubts); a fire they leave undecided, and
+  every property any entity has, is unknown and teaches nothing; every other property is taken as not held. Such an
+  instance states no class. Each judge's verdict on each fire is in
+  `training/schema_org/records/2026-11-29/ordinary_tables_judgments.jsonl`.
 
 ## Leakage Controls
 
@@ -58,12 +64,13 @@ group splits, and the builder rejects any source identity observed in multiple s
 
 ## Promoted Coverage
 
-- 80 Schema.org properties have trained coordinates.
-- 56 pass validation qualification.
-- 11 of 926 classes pass validation-only selection and untouched-test release gates.
+- 81 Schema.org properties have trained coordinates.
+- 66 pass validation qualification.
+- 13 of 926 classes pass validation-only selection and untouched-test release gates.
 - Unsupported properties and classes remain representable and explicitly abstain.
 
-The 11 servable classes are `DefinedTerm`, `ExchangeRateSpecification`, `MedicalCode`, `Movie`,
+The 13 servable classes are
+`DefinedTerm`, `Event`, `ExchangeRateSpecification`, `GeoCoordinates`, `MedicalCode`, `Movie`,
 `MusicRecording`, `Periodical`, `PostalAddress`, `Product`, `PropertyValueSpecification`, `Taxon`,
 and `UnitPriceSpecification`. Exact metrics and support are machine-readable in
 `engine/data/schema_property_model.json`; this card intentionally does not duplicate rounded metric
@@ -77,7 +84,7 @@ tables that could drift.
   the model.
 - Many person-valued and relationship properties are dropped when referenced QIDs are absent from
   the capped snapshot; the manifest records the exact counts.
-- Only 80 of 1,521 properties are trained and only 11 of 926 classes are servable.
+- Only 81 of 1,521 properties are trained and only 13 of 926 classes are servable.
 - Product-template examples are public serving-shaped fixtures, not consented customer-heldout
   evidence.
 - Publisher snapshots differ in dates, scope, quality guarantees, and redistribution terms.
@@ -111,5 +118,6 @@ ignored experiment directories; promotion is the only writer of runtime model fi
 
 Source terms and attribution are in `THIRD_PARTY.md` and `docs/SOURCE_DATA.md`. Mapping an
 observation into Schema.org does not change its upstream license. Public fixtures contain no
-customer rows. Consent-bound evaluation metadata, when an operator has it, belongs under ignored
+customer rows. The ordinary tables are WikiTableQuestions tables (CC BY-SA 4.0), read from the fetched
+dataset: the repository holds each text's hash and labels, never the tables. Consent-bound evaluation metadata, when an operator has it, belongs under ignored
 `regress/private/` and must not be published.

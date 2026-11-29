@@ -498,7 +498,7 @@ biology anchors), followed by distinctive family evidence (in-family firing at l
 least three times the out-of-family mean). These are support/discriminability rules, not evidence
 that every ontology property underwent a downstream accuracy ablation.
 
-The later URI-indexed head separately trains 80 properties and qualifies 56 for release. Its
+The later URI-indexed head separately trains 81 properties and qualifies 66 for release. Its
 qualification is not a replacement for the historical basis-selection rationale. Freeze the reused
 coordinate order, resolve historical non-property names explicitly, and justify any additions by
 coverage and held-out task evidence. `engine/schema_org.py` and the pinned Schema.org 30.0 artifact
