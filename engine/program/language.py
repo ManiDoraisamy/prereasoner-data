@@ -532,8 +532,9 @@ class Check:
     no      no such line exists (left, a count, is 0); or there is none of a figure (left, a total, is 0);
     every   every line right keeps also meets left's one more condition (two counts of one table, equal);
     versus  one number (left) against a stated number (number) or another program's number (right), by op;
-    is      the top line's one shown value, or the top group's key (left, a rank of one), against a stated text (equal
-            or not, case and spacing aside) or a stated number (by op);
+    is      the top line's one shown value, or the top group's key (left, a rank of one), or the one cell of the line
+            the conditions keep (left, a show of one column: "did the hospital have a significantly higher rate", its
+            comparison cell), against a stated text (equal or not, case and spacing aside) or a stated number (by op);
     same    the top line of one rank of one is also the top line of another (right) on the same table, or the top
             group's key of one is the other's (the same groups); a tie goes to the first line, or the first key.
 
@@ -574,8 +575,9 @@ class Check:
             return
         if self.quantifier == IS:
             rank = self.left
-            if not (isinstance(rank, Rank) and rank.count == 1 and rank.entity in (ENTITY_LINE, ENTITY_GROUP)) or (rank.entity == ENTITY_LINE and len(rank.shown) != 1):
-                raise ValueError("is reads the top line's one shown value or the top group's key")
+            cell = isinstance(rank, Show) and len(rank.shown) == 1 and not rank.listing and not rank.every and rank.step is None and rank.absent is None
+            if not cell and (not (isinstance(rank, Rank) and rank.count == 1 and rank.entity in (ENTITY_LINE, ENTITY_GROUP)) or (rank.entity == ENTITY_LINE and len(rank.shown) != 1)):
+                raise ValueError("is reads the top line's one shown value, the top group's key, or the kept line's one cell")
             if self.op not in CHECK_OPS or (self.number is None) == (self.text is None) or self.right is not None:
                 raise ValueError("is compares with one stated number or text")
             if self.text is not None and self.op not in (EQ, NE):
@@ -775,7 +777,7 @@ def _body_coordinates(program: Program) -> list[str]:
         if program.said is not None:
             stated += [coordinate(SLOT_SAID, SAID_ABOVE, fold(program.said[0])), coordinate(SLOT_SAID, SAID_BELOW, fold(program.said[1]))]
         if program.text is not None:
-            compared = program.left.shown[0] if program.left.entity == ENTITY_LINE else program.left.key
+            compared = program.left.shown[0] if isinstance(program.left, Show) or program.left.entity == ENTITY_LINE else program.left.key
             stated.append(coordinate(SLOT_VALUE, compared.name, fold(program.text)))
         return [coordinate(SLOT_QUANTIFIER, program.quantifier), *stated, *(name for side in _sides(program) for name in _body_coordinates(side))]
     if isinstance(program, Calc):
@@ -858,7 +860,9 @@ def coordinates(program: Program, column_kind=None) -> tuple[str, ...]:
 
 
 def answer_type_of(program: Program, column_kind) -> str:
-    """The coarse type a program answers with. column_kind(Col) says a column's value kind."""
+    """The coarse type a program answers with. column_kind(Col) says a column's value kind; where it is a catalog's own
+    (Catalog.column_kind), a rank across columns compared by period answers with a date (Catalog.peers_kind: "which
+    surveyed year was highest" is answered 1978, the column's name), any other with the name of a column."""
     if isinstance(program, Check):
         return A_YES_NO
     if isinstance(program, Calc):
@@ -872,7 +876,8 @@ def answer_type_of(program: Program, column_kind) -> str:
             return A_LIST
         return _type_of_shown(program.shown, column_kind)
     if program.entity == ENTITY_PEER:
-        return A_NAME
+        catalog = getattr(column_kind, "__self__", None)
+        return A_DATE if program.mark is None and hasattr(catalog, "peers_kind") and catalog.peers_kind(program.table, program.peers) == A_DATE else A_NAME
     if program.entity == ENTITY_LINE and not program.shown:      # the figures themselves
         return A_NUMBER
     return _type_of_column(program.key, column_kind) if program.entity == ENTITY_GROUP else _type_of_shown(program.shown, column_kind)

@@ -2,7 +2,7 @@
 column's name, and the grader's three verdicts. Hermetic: the benchmark itself runs by regress.run_messy."""
 import re
 
-from regress.messy_cases import STUDIED, Case, cases, grade
+from regress.messy_cases import STUDIED, Case, cases, grade, grade_case
 from regress.messy_workbooks import BUILDERS, workbook
 
 
@@ -73,8 +73,34 @@ def test_grade():
     assert grade(("pairs", {("a", "usd"): 5, ("a", "inr"): 80}), answer(["a", 85]))[0] == "wrong"
 
 
+def test_the_review_accepts_readings_and_replaces_two_keys():
+    """The review of 2026-11-28: 27 dev questions take a reading as good as the key's beside it, two keys that accepted a
+    wrong answer are replaced, a breakdown by year can be graded, and a whole-number key is exact (213 took 212 and 214
+    within 0.5%). Each accepted reading is computed from the rows; the key alone is still graded."""
+    def answer(*rows):
+        return {"result": {"rows": [list(row) for row in rows]}}
+
+    dev = {case.question: case for case in cases() if case.split == "dev"}
+    assert sum(bool(case.also) for case in dev.values()) == 29 and {question for question, case in dev.items() if case.instead} == {
+        "how many will drop off at the end of their billing cycle", "which payer covers the most visits"}
+    payer = dev["which payer covers the most visits"]
+    assert "None" in payer.expected[1] and grade(payer.expected, answer(["None", 9]))[0] == "right", "the key as written took the visits with no insurer"
+    assert grade_case(payer, answer(["None", 9]))[0] == "wrong" and grade_case(payer, answer([payer.also[0][1][0], 9]))[0] == "right"
+    assert grade_case(payer, answer(["None", 9]), key_alone=True)[0] == "right"
+    opted = dev["how many people opted in to our emails"]
+    people = opted.also[0][1]
+    assert people != opted.expected[1] and grade_case(opted, answer([people]))[0] == "right" and grade_case(opted, answer([opted.expected[1]]))[0] == "right"
+    assert grade_case(opted, answer([people]), key_alone=True)[0] == "wrong"
+    assert grade(("scalar", 213), answer([212]))[0] == "wrong" and grade(("scalar", 213), answer([213.0]))[0] == "right"
+    assert grade(("scalar", 56.41095), answer([56.4]))[0] == "right", "a key with a fraction keeps its tolerance"
+    churn = dev["churn by year"]
+    labels = {str(year): value for year, value in churn.expected[1].items()}
+    assert grade(churn.expected, answer(*[[int(year), value] for year, value in labels.items()]))[0] == "right", "a breakdown by year reads each row's first cell"
+    assert grade(churn.expected, answer(*[[int(year), value + 1] for year, value in labels.items()]))[0] == "wrong"
+
+
 TESTS = [test_workbooks_are_seeded, test_every_answer_is_computed_and_non_empty, test_a_question_on_meaning_does_not_say_the_column,
-         test_split_keeps_studied_workbooks_out_of_frozen, test_grade]
+         test_split_keeps_studied_workbooks_out_of_frozen, test_grade, test_the_review_accepts_readings_and_replaces_two_keys]
 
 
 def main():

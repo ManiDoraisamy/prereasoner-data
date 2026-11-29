@@ -64,6 +64,39 @@ left are a bare code column (where a threshold sits) and a locality guessed on a
 corpora and scoring scripts are on the machine that ran them (`prereasoner-scratch/schema-corpus-20261128`); each corpus is
 rebuilt from its commit and the releases its manifest names.
 
+## A published total, every column named, a share against a fraction, a kept line's cell, two groups set against each other, a rank across years answering a date, no rank among one line; messy dev's review applied: fresh dev's first answers 147 -> 151 of 176 as the Sheets sidebar sends it, 146 on the whole sheet (2026-11-29)
+
+- **As served at 016bf226** (the change below this entry; `--served --upload sidebar`, from a checkout frozen at
+  that commit; record `prereasoner-scratch/overnight-20261128/batch1-served/`, recorded answers
+  `regress/sets/calls/` and `regress/sets/retry_calls/2026-11-29-served-sidebar-f-*`): fresh dev on the Sheets
+  sidebar's payload, the engine's own answer 148 of 176, after the retry 157 of 176 (89.2%); by the key alone 147 and
+  156. 11 answers were retried and 10 were right afterwards. Yes-or-no answers apart: 13 of 20 right. Messy was not
+  measured as served at 016bf226 (stopped for this change).
+- **The change** (`DECISIONS.md`, 2026-11-29, second part): a published total that is no exact sum; an option naming
+  its column past the sixty the description lists; fractions among the stated numbers and a share checked against
+  one; an is-check over the cell of the line the conditions keep; the lines of one value counted (or a measure
+  added) against another's; a rank across columns called by a period answering with a date; no rank among one line.
+  Messy dev graded by its review (`regress/messy_cases.py`): 27 readings accepted beside their keys, two keys
+  replaced, whole-number keys exact, a breakdown by year readable. Measured and not kept: a value text offered on at
+  most three columns (FD-0022 gained, FD-0059 and FD-0060 lost).
+- **Selection replays** (`--record`, from a checkout frozen at this change on 1076ddc1; the references are the
+  whole-sheet records, tags `h-1129` and `h-demo-1129`). First answers right against the change below (tags
+  `f-sidebar-1129`, `f-1129`, `f-upload-1129`, `f-demo-1129`):
+
+  | Set | before | after | gained | lost | a right answer listed | unwarned wrong |
+  |---|---|---|---|---|---|---|
+  | fresh dev, the Sheets sidebar's payload, 176 | 147 | 151 | 8 | 4 | 156 -> 159 | 8 -> 7 |
+  | fresh dev, the whole sheet, 176 | 142 | 146 | 8 | 4 | 153 -> 154 | 8 -> 10 |
+  | messy, a client's upload, 120 (graded by its review after) | 99 | 103 | 7 | 3 | 116 -> 116 | 5 -> 4 |
+  | messy, the whole workbook, 120 (graded by its review after) | 100 | 104 | 7 | 3 | 116 -> 116 | 2 -> 2 |
+  | WikiTableQuestions dev, 300 | 232 | 233 | 2 | 1 | 263 -> 263 | 24 -> 25 |
+  | DataBench dev, 300 | 258 | 257 | 1 | 2 | 281 -> 281 | 16 -> 16 |
+  | the demo set, 91 | 86 | 86 | 0 | 0 | 87 -> 87 | 1 -> 1 |
+
+- **What moved.** Fresh dev on the sidebar payload gained FD-0036 (a share against half), FD-0040 (the published total), FD-0076 and FD-0199 (two groups' lines counted), FD-0084 (the kept line's cell), FD-0165 (the years across answering a date), FD-0195 and FD-0196 (every column named); it lost FD-0016 and FD-0059 (both right by accident before: the review's FD-0016, and FD-0059's reading multiplied the rate by the quarter), FD-0061 and FD-0113 (the same answers, now under the retry's cut, so retried as served). Messy's gains are the review's accepted readings (messy14, 17, 36, 40, 87, 93, 111, 194) and its losses the two keys it replaces (messy19, messy191) and one choice re-rolled. On DataBench "are there any foods with zero calories" lost its listing to the new check readings (11 listed, then 40) and the choice said none.
+- **Checks.** `tests.test_program` 115, `tests.test_answer` 39, `tests.test_sheet_compile` 85, `tests.test_messy_benchmark` 6, `tests.test_compose` 40 (38 and 2 skipped without torch); ruff clean.
+
+
 ## A figure across columns, totals by their figures, a choice named by its own column, a threshold at its size: fresh dev's first answers 136 -> 147 of 176 as the Sheets sidebar sends it (13 gained, 2 lost), unwarned wrong 13 -> 8; every other dev set level or up (2026-11-29)
 
 - **The change** (`DECISIONS.md`, 2026-11-29): the families the data review found in fresh dev's as-served misses

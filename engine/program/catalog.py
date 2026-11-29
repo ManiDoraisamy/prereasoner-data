@@ -347,6 +347,18 @@ class Catalog:
             return V_TEXT
         return self.table(column.table).columns[column.position].kind
 
+    def peers_kind(self, table_id: str, peers: tuple[int, ...]) -> str:
+        """What a rank across these columns answers with: a date where each is called by a period, its name written in
+        digits ("1978") or the period that tells it apart from the others ("2023" of "2023 Production",
+        engine/program/execute.py period_apart); else a name."""
+        from engine.program.execute import period_apart
+        from engine.program.names import A_DATE, A_NAME
+        from engine.sheet.values import parse_period
+        table = self.table(table_id)
+        apart = period_apart(table, peers)
+        named = [table.columns[position].name for position in peers if position < len(table.columns)]
+        return A_DATE if named and all(name in apart or parse_period(name) is not None for name in named) else A_NAME
+
     def reached(self, column: Col) -> bool:
         """Whether ``column`` is one the request's links reach in the knowledgebase ("city → country", "amount →
         USD"; engine/program/connected.py connect), itself or through a key ("customer → city → country"): its

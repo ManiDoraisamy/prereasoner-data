@@ -16,7 +16,7 @@ import statistics
 import subprocess
 import time
 
-from regress.messy_cases import cases, grade
+from regress.messy_cases import cases, grade_case
 from regress.messy_workbooks import workbook
 
 
@@ -29,9 +29,9 @@ def run(selected, serve_one):
             response = serve_one(workbook(case.workbook), case.question)
         except Exception as exc:                   # noqa: BLE001 - a request that raises is an error the user sees
             response = {"error": f"{type(exc).__name__}: {exc}"}
-        verdict, note = grade(case.expected, response)
+        verdict, note = grade_case(case, response)
         records.append({"workbook": case.workbook, "question": case.question, "family": case.family, "split": case.split,
-                        "verdict": verdict, "seconds": round(time.perf_counter() - started, 1), "note": note,
+                        "verdict": verdict, "key_alone": grade_case(case, response, key_alone=True)[0], "seconds": round(time.perf_counter() - started, 1), "note": note,
                         "read_as": str(response.get("read_as") or "")[:300], "sql": str(response.get("sql") or "")[:1200]})
     return records
 

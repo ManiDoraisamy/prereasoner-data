@@ -760,6 +760,121 @@ def test_the_decoder_checks_only_when_the_reading_names_a_check():
         assert not any(isinstance(p.program, Check) for p in Decoder(catalog).decode(plain, k=50).programs)
 
 
+def test_a_rank_across_columns_called_by_a_period_answers_with_a_date():
+    """Fresh dev as served, 2026-11-29: "in which surveyed year did education doctorates reach their highest level" was
+    read across the ten year columns but ranked 57th: a rank across columns answered as a name, and the API read the
+    answer as a date. Columns called by a period, by name or by the period that tells them apart, answer with a date;
+    other columns with a name."""
+    from engine.program.language import answer_type_of
+    from engine.program.names import A_DATE, A_NAME
+    rows = [["Field", "1978", "1983", "1988", "Note"], ["Education", 7194.0, 6000.0, 5000.0, "x"], ["Arts", 100.0, 200.0, 300.0, "y"]]
+    catalog, table, tables = _setup(rows)
+    t = table.id
+    years = Rank(ENTITY_PEER, t, HIGHEST, (Equals(Col(t, 0), "education"),), peers=(1, 2, 3))
+    assert _answer(years, tables)[0][0] == "1978"
+    assert catalog.peers_kind(t, (1, 2, 3)) == A_DATE and answer_type_of(years, catalog.column_kind) == A_DATE
+    assert coordinate("answer_type", A_DATE) in coordinates(years, catalog.column_kind)
+    assert answer_type_of(years, lambda column: "number") == A_NAME, "a column kind that is no catalog's says nothing of headers"
+    named = [["Fund", "Federal", "State", "Local"], ["A", 1.0, 2.0, 3.0], ["B", 4.0, 5.0, 6.0]]
+    other, other_table, _ = _setup(named)
+    assert other.peers_kind(other_table.id, (1, 2, 3)) == A_NAME
+    production = [["State", "2024 Production", "2023 Production"], ["A", 1.0, 2.0], ["B", 3.0, 4.0], ["C", 5.0, 6.0]]
+    third, third_table, _ = _setup(production)
+    assert third.peers_kind(third_table.id, (1, 2)) == A_DATE, "called by the period that tells them apart"
+
+
+def test_a_rank_among_one_line_is_no_rank():
+    """Fresh dev as served, 2026-11-29: "1998 of the line with the highest 1978" on the one education line was chosen
+    over the rank across the year columns: a rank of lines among the one line its conditions keep answers that line's
+    cell whatever it ranks by. The decoder builds none; a rank among two lines or more, and a read of the line, stay."""
+    rows = [["Field", "1978", "1998"], ["Education", 7194.0, 6569.0], ["Arts", 100.0, 300.0], ["Arts", 50.0, 900.0]]
+    catalog, table, tables = _setup(rows)
+    t = table.id
+    field, early, late = (Col(t, at) for at in range(3))
+    one = Rank(ENTITY_LINE, t, HIGHEST, (Equals(field, "education"),), early, (late,))
+    two = Rank(ENTITY_LINE, t, HIGHEST, (Equals(field, "arts"),), early, (late,))
+    reading = Reading({**{name: 1.0 for name in coordinates(one, catalog.column_kind)}, **{name: 1.0 for name in coordinates(two, catalog.column_kind)}})
+    listed = [item.program for item in Decoder(catalog).decode(reading, k=300).programs]
+    assert one not in listed and two in listed
+    assert float(_answer(two, tables)[0][0]) == 300.0
+
+
+def test_a_check_sets_the_lines_of_one_value_against_another():
+    """Fresh dev as served, 2026-11-29: "does international flight activity account for more reporting entries than
+    domestic" was read as the first international line's passenger count against the first domestic line's: two
+    values of a column set against each other read one line each. Their lines are counted against each other, or a
+    measure added over each, the same in both programs."""
+    rows = [["Region", "Passengers"], ["Intl", 5.0], ["Dom", 50.0], ["Intl", 6.0], ["Intl", 7.0], ["Dom", 40.0]]
+    catalog, table, tables = _setup(rows)
+    t = table.id
+    region, passengers = Col(t, 0), Col(t, 1)
+    intl, dom = Equals(region, "intl"), Equals(region, "dom")
+    more_lines = Check(VERSUS, Agg(COUNT, None, t, (intl,)), op=GT, right=Agg(COUNT, None, t, (dom,)))
+    assert _answer(more_lines, tables) == (("True",),)
+    assert _answer(Check(VERSUS, Agg(SUM, passengers, t, (intl,)), op=GT, right=Agg(SUM, passengers, t, (dom,))), tables) == (("False",),)
+    assert _answer(Check(VERSUS, Show(t, (passengers,), (intl,)), op=GT, right=Show(t, (passengers,), (dom,))), tables) == (("False",),), "one line each says another thing"
+    names = coordinates(more_lines, catalog.column_kind)
+    assert coordinate("aggregate", COUNT) in names and coordinate("value", region.name, "intl") in names and coordinate("value", region.name, "dom") in names
+    reading = Reading({**{name: 1.0 for name in names}, coordinate("form", CHECK): 2.0, coordinate("comparison", GT): 1.0, coordinate("conditions", t, 2): 1.0})
+    listed = [item.program for item in Decoder(catalog).decode(reading, k=300).programs]
+    assert more_lines in listed, [read_as(program, catalog) for program in listed[:6]]
+    summed = Check(VERSUS, Agg(SUM, passengers, t, (intl,)), op=GT, right=Agg(SUM, passengers, t, (dom,)))
+    with_sum = Reading({**reading.scores, coordinate("aggregate", SUM): 1.0, coordinate("measure", passengers.name): 1.0})
+    assert summed in [item.program for item in Decoder(catalog).decode(with_sum, k=300).programs]
+
+
+def test_a_check_asks_whether_the_kept_lines_cell_is_a_text():
+    """Fresh dev as served, 2026-11-29: "did the hospital have a significantly higher rate than the state average in
+    2017" is the hospital's line's Comparison Results cell read against the text "Significantly higher than NYS 2017
+    average". An is-check read only the top line of a rank or the top group, so the reading spent a rank's form and
+    entity, which the API read as no rank. It reads the one cell of the line the conditions keep (the first, as a read
+    takes it), the same in both programs; its conditions name the line and never the cell it checks."""
+    from engine.program.decoder import _is_text
+    rows = [["Hospital", "Indicator", "Result", "Rate"], ["A", "x", "Higher", 3.0], ["A", "y", "Same", 2.0], ["B", "x", "Same", 1.0]]
+    catalog, table, tables = _setup(rows)
+    t = table.id
+    hospital, indicator, result, rate = (Col(t, at) for at in range(4))
+    where = (Equals(hospital, "a"), Equals(indicator, "x"))
+    cell = Check(IS, Show(t, (result,), where), op=EQ, text="higher")
+    assert _answer(cell, tables) == (("True",),) and _answer(Check(IS, Show(t, (result,), (Equals(hospital, "b"),)), op=EQ, text="higher"), tables) == (("False",),)
+    assert _answer(Check(IS, Show(t, (rate,), where), op=GT, number=2.5), tables) == (("True",),)
+    assert read_as(cell, catalog) == f'whether Result on "{table.tab}" where Hospital is "A" and Indicator is "x" is "higher"'
+    names = coordinates(cell, catalog.column_kind)
+    assert coordinate("value", result.name, "higher") in names and not [name for name in names if name.startswith(("entity:", "direction:", "order:"))]
+    assert _is_text(Show(t, (result,), (*where, Contains(result, "high"))), "higher") is None, "no condition reads the checked cell"
+    for bad in (lambda: Check(IS, Show(t, (result, rate), where), op=EQ, text="higher"), lambda: Check(IS, Show(t, (result,), where, listing=True), op=EQ, text="higher")):
+        try:
+            bad()
+        except ValueError:
+            continue
+        raise AssertionError("an is-check reads one cell of the kept line")
+    reading = Reading({**{name: 1.0 for name in names}, coordinate("form", CHECK): 2.0})
+    assert cell in [item.program for item in Decoder(catalog).decode(reading, k=200).programs]
+
+
+def test_a_check_compares_a_share_with_a_stated_number():
+    """Fresh dev as served, 2026-11-29: "did federal funds account for more than half of Wyoming's total spending" had
+    no reading: a versus compared an aggregate or a count with a stated number, never one total's share of another.
+    With the reading holding a division and the number, the decoder builds the share of two totals over the same
+    lines against it, the same in both programs; a column over itself is no share."""
+    rows = [["State", "Federal", "Total"], ["Wyoming", 60.0, 100.0], ["Utah", 20.0, 100.0], ["Ohio", 50.0, 100.0]]
+    catalog, table, tables = _setup(rows)
+    t = table.id
+    state, federal, total = (Col(t, at) for at in range(3))
+    wyoming = (Equals(state, "wyoming"),)
+    share = Check(VERSUS, Calc(Agg(SUM, federal, t, wyoming), OVER, Agg(SUM, total, t, wyoming)), op=GT, number=0.5)
+    assert _answer(share, tables) == (("True",),)
+    assert _answer(Check(VERSUS, Calc(Agg(SUM, federal, t, (Equals(state, "utah"),)), OVER, Agg(SUM, total, t, (Equals(state, "utah"),))), op=GT, number=0.5), tables) == (("False",),)
+    assert read_as(share, catalog).endswith("is above 0.5"), read_as(share, catalog)
+    names = coordinates(share, catalog.column_kind)
+    assert coordinate("calc_op", OVER) in names and coordinate("number", "0.5") in names and coordinate("quantifier", VERSUS) in names
+    reading = Reading({**{name: 1.0 for name in names}, coordinate("form", CHECK): 2.0})
+    listed = [item.program for item in Decoder(catalog).decode(reading, k=200).programs]
+    assert share in listed, [read_as(program, catalog) for program in listed[:5]]
+    unread = Reading({name: score for name, score in reading.scores.items() if not name.startswith("calc_op:")})
+    assert not [program for program in Decoder(catalog).decode(unread, k=200).programs if isinstance(program.program, Check) and isinstance(program.program.left, Calc)], "no division read, no share"
+
+
 def test_a_check_asks_whether_there_is_any_of_a_figure():
     """Fresh dev as served, 2026-11-28: "did Oregon report any cases of congenital syphilis that week" had no reading
     of its own: a line for the week exists (holding 0), so "any line" says Yes, and no number is stated for a versus.
@@ -2658,7 +2773,7 @@ TESTS = [
     test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
     test_every_name_is_from_a_closed_list, test_forms_refuse_what_they_cannot_say, test_signs, test_printed_lines_are_read_by_label_and_never_added, test_shortest_label_first_and_unlabelled_printed_lines, test_a_column_filled_only_on_printed_lines_reads_them,
     test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
-    test_calc_shapes, test_rank_across_peer_columns, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
+    test_calc_shapes, test_rank_across_peer_columns, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
     test_scores_come_in_as_data_and_nothing_else_moves_the_list, test_contributions_are_named_and_sum_to_the_score, test_intervention_a_named_coordinate_moves_the_score_by_its_weight, test_policy_prunes_values_only_where_it_says, test_conditions_stay_on_distinct_columns,
     test_a_value_of_a_few_valued_number_column_is_named, test_a_number_condition_may_be_an_equality, test_a_breakdown_gives_a_figure_for_each_group, test_amounts_in_several_currencies_are_given_per_currency, test_a_column_stating_its_currency_is_not_split_by_currency, test_a_rate_column_gives_a_percent_share_of_a_measure, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
     test_cells_are_the_exact_addresses_used, test_formula_a_user_can_check, test_explain_carries_the_named_contributions,

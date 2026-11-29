@@ -77,6 +77,9 @@ def _style_share(grid: Grid, row: int) -> tuple[float, float, float]:
 BLOCK_TIE_CELLS = 3     # a block total sums at least this many nonzero cells: two small figures adding to a third is chance
 ROUNDED_SHARE = 0.001   # a total of published whole numbers may miss its sum by the cells' rounding, never by more than this share of itself
 OVER_TIE_FIGURES = 2    # a total printed over its block ties on at least two figures: one small figure equal to the sum of the lines under it is chance (10 golds over 3, 1, 3 and 3)
+NEAR_TIE_SHARE = 0.05   # a line at an end of the table within this share of the sum of every other line, in each of its figure columns...
+NEAR_TIE_LINES = 10     # ...over at least this many other lines with a figure...
+NEAR_TIE_FIGURES = 3    # ...on at least this many columns, and the largest figure of each: a published total that is no exact sum
 LONG_TIE_CELLS = 8      # one figure that is to the cent the sum of this many nonzero cells or more...
 LONG_TIE_SIZE = 10_000  # ...and at least this large is a total by itself: the line's other figures may be means or rates, which add up to nothing
 
@@ -105,7 +108,39 @@ def _blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
     spans: dict[int, tuple[int, int]] = {}
     under = _ties_one_way(grid, grid.filled, {}, 1, spans)
     over = _ties_one_way(grid, list(reversed(grid.filled)), under, OVER_TIE_FIGURES, spans)
-    return {**over, **under}, spans
+    ties = {**over, **under}
+    ties.update(_near_ties(grid, ties, spans))
+    return ties, spans
+
+
+def _near_ties(grid: Grid, ties: dict[int, int], spans: dict[int, tuple[int, int]]) -> dict[int, int]:
+    """The first or the last line of figures that is a published total of every other line without being their exact
+    sum (a state count averaged over the year beside states counted otherwise: "Total" printed over fifty states,
+    two to four percent from their sum in every column). Each nonzero figure is the largest of its column and within
+    NEAR_TIE_SHARE of the column's sum over the other lines, on NEAR_TIE_FIGURES columns or more, over NEAR_TIE_LINES
+    lines or more, and so on every figure column of the line. A line that ties exactly, or any line once another
+    ties, is left to the exact rules."""
+    shapes = grid.shapes or {}
+    rows = [r for r in grid.filled if any(cell.kind == V_NUMBER for cell in grid.rows[r].values())]
+    if len(rows) <= NEAR_TIE_LINES or any(r in ties for r in rows):
+        return {}
+    numbers = {r: {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER and (shapes.get((r, c)) is None or shapes[(r, c)].kind == FX_AGG_COLUMN)} for r in rows}
+    out = {}
+    for r in (rows[0], rows[-1]):
+        own = {c: v for c, v in numbers[r].items() if v}
+        others = [o for o in rows if o != r]
+        if len(own) < NEAR_TIE_FIGURES or any(v < 0 for v in own.values()):
+            continue
+        near = 0
+        for c, v in own.items():
+            held = [numbers[o][c] for o in others if numbers[o].get(c)]
+            total = sum(held)
+            if len(held) >= NEAR_TIE_LINES and v > max(held) and abs(total - v) <= NEAR_TIE_SHARE * v:
+                near += 1
+        if near >= NEAR_TIE_FIGURES and near == len(own):
+            out[r] = near
+            spans[r] = (min(others), max(others))
+    return out
 
 
 def block_spans(grid: Grid) -> dict[int, tuple[int, int]]:

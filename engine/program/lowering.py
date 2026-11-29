@@ -339,6 +339,17 @@ def _scalar(side: Program, catalog: Catalog):
 _VERDICT_SQL = {GT: ">", GE: ">=", LT: "<", LE: "<=", EQ: "=", NE: "<>"}
 
 
+def _kept_cell(program: Show, numeric: bool) -> ScalarSubquery:
+    """The one cell an is-check reads of the line the conditions keep: the first such line, as a read takes it (its
+    number, or its folded text)."""
+    column = program.shown[0]
+    value = _number(column) if numeric and column.position != SECTION else _fold(column)
+    order = [OrderTerm(ColumnRef(sql_table(program.table), LINE, SQLType.INTEGER))]
+    if addresses_printed(program.where):
+        order.insert(0, OrderTerm(ColumnRef(sql_table(program.table), LABEL_LENGTH, SQLType.INTEGER)))
+    return ScalarSubquery(SelectQuery((SelectItem(value, VALUE),), sql_table(program.table), where=_where(*map(_condition, program.where)), order_by=tuple(order), limit=1))
+
+
 def _top_value(program: Rank, catalog: Catalog, numeric: bool, line: bool = False) -> ScalarSubquery:
     """The one value a rank of one gives a check: the top line's shown cell (its number, or its folded text; with line,
     its line number) or the top group's folded key; a tie goes to the first line in sheet order, or the first key."""
@@ -370,7 +381,7 @@ def _check_query(program: Check, catalog: Catalog) -> SelectQuery:
         same = BinaryExpr(_top_value(program.left, catalog, numeric=False, line=True), "=", _top_value(program.right, catalog, numeric=False, line=True))
         return SelectQuery((SelectItem(same, VALUE),), ONE_ROW)
     if program.quantifier == IS:
-        left = _top_value(program.left, catalog, numeric=program.number is not None)
+        left = _kept_cell(program.left, numeric=program.number is not None) if isinstance(program.left, Show) else _top_value(program.left, catalog, numeric=program.number is not None)
         right = Literal(program.number) if program.number is not None else Literal(fold_text(program.text), SQLType.TEXT)
         return SelectQuery((SelectItem(BinaryExpr(left, _VERDICT_SQL[program.op], right), VALUE),), ONE_ROW)
     left = _scalar(program.left, catalog)

@@ -269,7 +269,10 @@ def _without_choices(atoms: list) -> list:
     return [option for option in atoms if not isinstance(option.payload.condition, OneOf)]
 
 
-def _is_text(rank: Rank, text: str) -> "Check | None":
+def _is_text(rank: Rank | Show, text: str) -> "Check | None":
+    """Is the top one's (or the kept line's) cell this text; a lookup's conditions name its line, never the cell it checks."""
+    if isinstance(rank, Show) and any(getattr(condition, "column", None) == rank.shown[0] for condition in rank.where):
+        return None
     try:
         return Check(IS, rank, op=EQ, text=text) if is_sound(rank) else None
     except ValueError:
@@ -966,10 +969,10 @@ class _Search:
         for direction in DIRECTIONS:
             turn = rank + s(coordinate(SLOT_DIRECTION, direction))
             line = turn + s(coordinate(SLOT_ENTITY, ENTITY_LINE))
-            frames += self.condition_frames(line, (shown, rank_measures), lambda options, where, d=direction: _line_rank(table.id, d, where, options[1], options[0]), table, index, atoms, rank=True, choices=True)
+            frames += self.condition_frames(line, (shown, rank_measures), lambda options, where, d=direction: _line_rank(table, index, d, where, options[1], options[0]), table, index, atoms, rank=True, choices=True)
             # "between Florida and Ohio, which spent more": among one choice of named values the line is named by the
             # column the choice is in, whatever the reading's shown slot says (the answer is Florida or Ohio)
-            frames += self.condition_frames(line, (rank_measures,), lambda options, where, d=direction: _choice_rank(table.id, d, where, options[0]), table, index, atoms, min_conditions=1, rank=True, choices=True)
+            frames += self.condition_frames(line, (rank_measures,), lambda options, where, d=direction: _choice_rank(table, index, d, where, options[0]), table, index, atoms, min_conditions=1, rank=True, choices=True)
             group = turn + s(coordinate(SLOT_ENTITY, ENTITY_GROUP))
             for function in (SUM, AVG, MIN, MAX):
                 base = group + s(coordinate(SLOT_AGGREGATE, function))
@@ -1011,17 +1014,18 @@ class _Search:
                 frames += self.condition_frames(max(ranked, form) + placed_at, (shown, place), lambda options, where, d=direction: Rank(ENTITY_LINE, table.id, d, where, options[1], options[0]), table, index, atoms, rank=True, max_policy=2)
                 for n, stated in counts:
                     frames += self.condition_frames(max(ranked, listed) + placed_at + s(stated), (shown, place), lambda options, where, d=direction, n=n: Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n), table, index, atoms, rank=True, max_policy=2)
-            peer = turn + s(coordinate(SLOT_ENTITY, ENTITY_PEER)) + self.type_score(A_NAME)
-            if peer_sets:
-                frames += self.condition_frames(peer, (peer_sets,), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=options[0]), table, index, atoms, rank=True, max_policy=1)
-                frames += self.condition_frames(peer + s(coordinate(SLOT_SIZE, BY_SIZE)), (peer_sets,), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], by_size=True), table, index, atoms, rank=True, max_policy=1)
+            peer = turn + s(coordinate(SLOT_ENTITY, ENTITY_PEER))
+            if peer_sets:     # each set at its own answer type: columns called by a period answer with a date (Catalog.peers_kind)
+                typed_sets = [_Option(option.score + self.type_score(self.decoder.catalog.peers_kind(table.id, option.payload)), option.payload) for option in peer_sets]
+                frames += self.condition_frames(peer, (typed_sets,), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=options[0]), table, index, atoms, rank=True, max_policy=1)
+                frames += self.condition_frames(peer + s(coordinate(SLOT_SIZE, BY_SIZE)), (typed_sets,), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], by_size=True), table, index, atoms, rank=True, max_policy=1)
             if index.peer_marks:
                 marks = [_Option(s(coordinate(SLOT_VALUE, table.id, mark)) + s(coordinate(SLOT_PEERS, table.id, peers_name(index.mark_columns(mark)))), mark) for mark in index.peer_marks]
                 marks = sorted(marks, key=lambda option: round(-option.score, _ROUND))
                 if index.flag_sets:
                     flags = sorted((_Option(s(coordinate(SLOT_PEERS, table.id, peers_name(held))), held) for held in index.flag_sets), key=lambda option: (round(-option.score, _ROUND), sorted(table.column_rank[position] for position in option.payload)))
-                    frames += self.condition_frames(peer, (flags, marks), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], mark=options[1]), table, index, atoms, rank=True, max_policy=0)
-                frames += self.condition_frames(peer, (marks,), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=index.mark_columns(options[0]), mark=options[0]), table, index, atoms, rank=True, max_policy=0)
+                    frames += self.condition_frames(peer + self.type_score(A_NAME), (flags, marks), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], mark=options[1]), table, index, atoms, rank=True, max_policy=0)
+                frames += self.condition_frames(peer + self.type_score(A_NAME), (marks,), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=index.mark_columns(options[0]), mark=options[0]), table, index, atoms, rank=True, max_policy=0)
         # a check or a calc spends the comparison in its head: a line comparison inside one of its sides would read it twice
         unlined = [option for option in atoms if not isinstance(option.payload.condition, CompareLine)]
         frames += self.calc_frames(table, index, unlined, measures, plain)
@@ -1081,6 +1085,7 @@ class _Search:
         # versus below once, scored by the words in place of a comparison
         said = self.said_words()
         counted_columns = self.column_options(table, [column.position for column in table.columns], SLOT_MEASURE)
+        left_plain = self.left_columns(plain, SLOT_MEASURE)     # a share's two sides are columns, as a calc's share of a whole reads them
         for stated in self.positive(SLOT_NUMBER)[:2]:
             number = float(stated.split(":", 1)[1])
             for op in asked:
@@ -1090,6 +1095,11 @@ class _Search:
                 frames += self.condition_frames(head + counted, (), lambda options, where, o=op, n=number: Check(VERSUS, Agg(COUNT, None, table.id, where), op=o, number=n), table, index, atoms, max_policy=2)
                 # how many different values a column holds, against the number ("are there more than 3 regions?")
                 frames += self.condition_frames(head + s(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT)), (counted_columns,), lambda options, where, o=op, n=number: Check(VERSUS, Agg(COUNT_DISTINCT, options[0], table.id, where), op=o, number=n), table, index, atoms, max_policy=2)
+                # one total's share of another over the same lines, against the number ("did federal funds account for
+                # more than half of the total"): only where the reading holds a division
+                if coordinate(SLOT_CALC_OP, OVER) in self.reading.scores:
+                    shared = head + s(coordinate(SLOT_CALC_OP, OVER)) + s(coordinate(SLOT_AGGREGATE, SUM))
+                    frames += self.condition_frames(shared, (left_plain, plain), lambda options, where, o=op, n=number: _share_versus(table.id, options, where, o, n), table, index, atoms, max_policy=2)
             if said is not None:
                 words, spoken = said
                 head = versus + spoken + s(stated)
@@ -1113,11 +1123,18 @@ class _Search:
         # one number column on two lines or two sets of lines ("was a's time above b's?")
         shown_numbers = self.column_options(table, index.number_columns, SLOT_SHOWN)
         two = s(coordinate(SLOT_CONDITIONS, table.id, 2))
+        summed = s(coordinate(SLOT_AGGREGATE, SUM))
         for held, other in self.contrast_groups(table, _without_choices(atoms)):
             for op in asked:
                 frames.append(_Frame(versus + s(coordinate(SLOT_COMPARISON, op)) + two, (shown_numbers, held, other), lambda options, o=op: _versus_lines(table, options, o)))
+                # the lines of one value against those of another, counted or a measure added ("more reporting entries
+                # than domestic flights", "more passengers than domestic flights")
+                frames.append(_Frame(versus + s(coordinate(SLOT_COMPARISON, op)) + two + counted, (held, other), lambda options, o=op: _versus_groups(table, None, options, o)))
+                frames.append(_Frame(versus + s(coordinate(SLOT_COMPARISON, op)) + two + summed, (plain, held, other), lambda options, o=op: _versus_groups(table, options[0], options[1:], o)))
             if said is not None:
                 frames.append(_Frame(versus + said[1] + two, (shown_numbers, held, other), lambda options, w=said[0]: _versus_lines(table, options, None, w)))
+                frames.append(_Frame(versus + said[1] + two + counted, (held, other), lambda options, w=said[0]: _versus_groups(table, None, options, None, w)))
+                frames.append(_Frame(versus + said[1] + two + summed, (plain, held, other), lambda options, w=said[0]: _versus_groups(table, options[0], options[1:], None, w)))
         # whether the top one by one rank is also the top one by another: the same line, or the same group's key
         same = base + s(coordinate(SLOT_QUANTIFIER, SAME))
         rank_measures = self.measure_options(table, index, dates=True)
@@ -1150,6 +1167,13 @@ class _Search:
         numbers = [(float(name.split(":", 1)[1]), name) for name in self.positive(SLOT_NUMBER)[:2]]
         rank_measures = self.measure_options(table, index, dates=True)
         frames: list[_Frame] = []
+        # is the cell of the line the conditions keep a text the reading names ("did the hospital have a significantly
+        # higher rate": its Comparison Results is that text): a lookup, read by no rank, so no rank's form or entity is
+        # spent on it
+        kept = base + s(coordinate(SLOT_QUANTIFIER, IS))
+        for position, value, name in texts:
+            column = Col(table.id, position)
+            frames += self.condition_frames(kept + s(name) + s(coordinate(SLOT_SHOWN, column.name)), (), lambda options, where, c=column, v=value: _is_text(Show(table.id, (c,), where), v), table, index, atoms, min_conditions=1, max_policy=3)
         for direction in DIRECTIONS:
             turn = head + s(coordinate(SLOT_DIRECTION, direction))
             line = turn + s(coordinate(SLOT_ENTITY, ENTITY_LINE))
@@ -1333,6 +1357,15 @@ def _versus_lines(table, options, op, said=None):
     return Check(VERSUS, Show(table.id, (column,), (left.condition,)), op=op, right=Show(table.id, (column,), (right.condition,)), said=said)
 
 
+def _versus_groups(table, measure, options, op, said=None):
+    """The lines one condition keeps against those another keeps: counted (no measure), or a measure added."""
+    left, right = options
+    if left is right:
+        return None
+    function = COUNT if measure is None else SUM
+    return Check(VERSUS, Agg(function, measure, table.id, (left.condition,)), op=op, right=Agg(function, measure, table.id, (right.condition,)), said=said)
+
+
 def _versus_aggregate(table_id, options, where, function, op, said=None):
     a, b = options
     if a == b:
@@ -1340,17 +1373,34 @@ def _versus_aggregate(table_id, options, where, function, op, said=None):
     return Check(VERSUS, Agg(function, a, table_id, where), op=op, right=Agg(function, b, table_id, where), said=said)
 
 
-def _line_rank(table_id, direction, where, measure, shown):
+def _line_rank(table, index, direction, where, measure, shown):
     """A rank of lines showing what the reading's shown slot names; the one that shows its choice's own column is the
-    choice rank's (_choice_rank), scored without a shown column."""
-    program = Rank(ENTITY_LINE, table_id, direction, where, measure, shown)
-    return None if shows_its_choice(program) else program
+    choice rank's (_choice_rank), scored without a shown column. A rank among the one line its conditions keep is no
+    rank: its answer is that line's cell whatever it is ranked by ("1998 of the line with the highest 1978" on the
+    education line answered "in which surveyed year was education highest", 2026-11-29), which the line's read says."""
+    program = Rank(ENTITY_LINE, table.id, direction, where, measure, shown)
+    if shows_its_choice(program) or (where and _kept_lines(index, table, where) <= 1):
+        return None
+    return program
 
 
-def _choice_rank(table_id, direction, where, measure):
-    """The line a rank takes among one choice of named values, named by the column the choice is in; None without one."""
+def _kept_lines(index: TableIndex, table: CatalogTable, where: tuple) -> int:
+    """How many lines the conditions keep: data lines, or any line where one addresses a printed one."""
+    mask = table.all_mask if addresses_printed(where) else table.data_mask
+    for condition in where:
+        mask &= index.mask(condition)
+        if not mask:
+            return 0
+    return mask.bit_count()
+
+
+def _choice_rank(table, index, direction, where, measure):
+    """The line a rank takes among one choice of named values, named by the column the choice is in; None without one,
+    or where the conditions keep one line (_line_rank: a rank among one line is no rank)."""
     choices = [condition for condition in where if isinstance(condition, OneOf)]
-    return Rank(ENTITY_LINE, table_id, direction, where, measure, (choices[0].column,)) if len(choices) == 1 else None
+    if len(choices) != 1 or _kept_lines(index, table, where) <= 1:
+        return None
+    return Rank(ENTITY_LINE, table.id, direction, where, measure, (choices[0].column,))
 
 
 def _taken(function, measure, table_id, where, taken):
@@ -1385,6 +1435,14 @@ def _same_groups(table_id, key, where, left, right):
         return Check(SAME, sides[0], right=sides[1])
     except ValueError:
         return None
+
+
+def _share_versus(table_id, options, where, op, number):
+    """One total over another on the same lines, against a stated number; None for a column over itself."""
+    a, b = options
+    if a == b:
+        return None
+    return Check(VERSUS, Calc(Agg(SUM, a, table_id, where), OVER, Agg(SUM, b, table_id, where)), op=op, number=number)
 
 
 def _two_measures(table, options, op):

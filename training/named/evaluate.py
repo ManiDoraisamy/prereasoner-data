@@ -154,17 +154,21 @@ def load_messy(split: str = "dev") -> list[Item]:
     if split != "dev":
         raise ValueError("the frozen split is not read here")
     from engine.sheet import compile_workbook, workbook_from_json
-    from regress.messy_cases import cases, grade as messy_grade
+    from regress.messy_cases import cases, grade_case
     from regress.messy_workbooks import workbook
 
     def load(name: str) -> Catalog:
         tabs = [{"name": tab["name"], "rows": [list(tab["columns"]), *[[sheet_cell(cell) for cell in row] for row in tab["rows"]]]} for tab in workbook(name)]
         return Catalog.from_model(compile_workbook(workbook_from_json({"name": name, "tabs": tabs})))
 
-    def right(expected, rows) -> bool:
-        return messy_grade(expected, {"result": {"columns": [], "rows": rows}})[0] == "right"
+    def right(case, rows, key_alone=False) -> bool:
+        return grade_case(case, {"result": {"columns": [], "rows": rows}}, key_alone=key_alone)[0] == "right"
 
-    return [Item(f"messy{at}", case.question, case.workbook, case.workbook, case.family, "gold", lambda name=case.workbook: load(name), lambda rows, expected=case.expected: right(expected, rows), None, []) for at, case in enumerate(cases()) if case.split == "dev"]
+    # the grade is the key as written, but where the review replaces it (case.instead); the alternate, the forms the
+    # review accepts beside the key (regress/messy_cases.py _reviewed): one grade by both, the key alone still reported
+    return [Item(f"messy{at}", case.question, case.workbook, case.workbook, case.family, "gold", lambda name=case.workbook: load(name),
+                 lambda rows, c=case: right(c, rows, key_alone=not c.instead), (lambda rows, c=case: right(c, rows)) if case.also and not case.instead else None, [])
+            for at, case in enumerate(cases()) if case.split == "dev"]
 
 
 def words_outcome(item: Item, prepared: Prepared, k: int = 50) -> tuple[str, tuple, float]:

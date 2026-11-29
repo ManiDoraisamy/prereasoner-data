@@ -187,7 +187,9 @@ def _clipped(text: str) -> str:
 
 def _describe(slot: str, rest: str, columns: Mapping[str, dict]) -> str:
     """How an option reads: a column by id and header, a value by its column's header and its text, a line or section by
-    its label and table."""
+    its label and table. Every column of the workbook is named, past the MAX_COLUMNS of a wide table that STATE lists
+    too: an option "column t0.122" said nothing, and the API read "air carrier fatalities" as the one air safety
+    fatalities column it could see (2026-11-29)."""
     if slot in {"measure", "key", "shown", "filter"}:
         column = columns.get(rest)
         if column and "section" in column:
@@ -302,9 +304,10 @@ def _one_value_each(questions: dict, options: dict) -> None:
 
 
 # ---------------------------------------------------------------------------------------------- the added questions
-STATED_NUMBERS = tuple(range(0, 21))
+STATED_NUMBERS = (*range(0, 21), 0.25, 0.5, 0.75)     # the whole numbers, and the fractions a share is compared with
 STATED_NUMBER_QUESTION = ("Which number does the question write as a word rather than in digits: how many it asks to list, or a "
-                          "number it compares a count or an amount with? none if it writes no number as a word.")
+                          "number it compares a count, an amount or a share with (a fraction as a decimal)? none if it writes "
+                          "no number as a word.")
 STATED_PERIOD_QUESTION = ("Which period does the question restrict a date to, beyond the years and dates it writes in digits: a month, "
                           "a quarter, a range between two years or two dates, or everything before or after one? none if it "
                           "names no such period, or only a year or a date already written in digits.")
@@ -353,7 +356,8 @@ def _has_days(catalog: Catalog) -> bool:
 def stated_number_question(questions: dict) -> dict[str, str]:
     """A number the question writes as a word: the word reader reads only digits (engine/program/words.py), so "which
     three states" keeps no count and a rank of three is never built. Options: the whole numbers 0 to 20, as digits, on the
-    decoder's own number coordinates. Returns {option: coordinate}."""
+    decoder's own number coordinates; and the fractions a share is compared with ("more than half"), as decimals.
+    Returns {option: coordinate}."""
     mapping = {f"o{at:02d}": coordinate(SLOT_NUMBER, number_text(n)) for at, n in enumerate(STATED_NUMBERS)}
     criteria = {option: name.split(":", 1)[1] for option, name in mapping.items()}
     criteria[NONE] = "no number is written as a word"
@@ -501,7 +505,9 @@ def reading_record(question: str, named: NamedReading, catalog: Catalog, active_
     options or more, the stock reading's best first (at most OPTIONS_MOST; VALUE_OPTIONS_MOST for the value slot), then the
     added questions. Options are keyed o00, o01, ... in that order. active_sheet: the client's tab in view (sheet_state)."""
     state = sheet_state(catalog, question, active_sheet)
-    columns = {**{c["id"]: c for t in state["workbook"] for c in t["columns"]}, **_section_columns(catalog)}
+    # every column by its header, the ones STATE leaves out of a wide table (MAX_COLUMNS) too: an option names its column
+    columns = {**{f"{table.id}.{position}": {"header": column.name} for table in catalog.tables for position, column in enumerate(table.columns)},
+               **{c["id"]: c for t in state["workbook"] for c in t["columns"]}, **_section_columns(catalog)}
     questions: dict[str, dict] = {}
     options: dict[str, dict[str, str]] = {}
     for slot, scored in sorted(_slot_options(named, catalog).items()):

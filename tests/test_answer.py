@@ -296,6 +296,17 @@ def test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form() -> None:
     assert set(row) - {"calls"} <= set(dev.SERVED_KEPT) and len(dev.kept_rows([[str(at) * 200] * 9 for at in range(9)])) == dev.SERVED_ROWS
 
 
+def test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with() -> None:
+    """"More than half" had no number: the stated-number question offered the whole numbers 0 to 20. It offers 0.25,
+    0.5 and 0.75 too, on the decoder's own number coordinates (fresh dev, 2026-11-29)."""
+    from engine.program.closed import stated_number_question
+    questions: dict = {}
+    mapping = stated_number_question(questions)
+    criteria = questions["stated_number"]["criteria"]
+    assert {mapping[option] for option in mapping if criteria[option] in ("0.25", "0.5", "0.75")} == {coordinate(SLOT_NUMBER, "0.25"), coordinate(SLOT_NUMBER, "0.5"), coordinate(SLOT_NUMBER, "0.75")}
+    assert criteria["o00"] == "0" and criteria["o20"] == "20" and len(mapping) == 24
+
+
 def test_a_number_under_a_magnitude_is_read_at_its_size() -> None:
     """Fresh dev as served, 2026-11-28: "more than one billion dollars in dental claims payments in 2024" was read as
     above 2024, and "reach or exceed one million people" as at least 1. The word reader reads "one million" at its
@@ -322,6 +333,23 @@ def test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows() -> N
     record = reading_record(question, _stock_reading(question, catalog), catalog)
     assert record.questions["stated_year"]["instructions"] == YEAR_QUESTION and record.years
     assert "earlier or later than that year" in YEAR_QUESTION and "only names the year its rows belong to" in YEAR_QUESTION
+
+
+def test_an_option_names_its_column_past_the_columns_state_lists() -> None:
+    """Fresh dev as served, 2026-11-29: on a monthly table of 130 columns "air carrier fatalities" was read as general
+    aviation's. STATE lists a table's first MAX_COLUMNS columns, and an option for a later one read "column t0.122",
+    with no header: the API chose the one air safety fatalities column it could see. Every option names its column."""
+    from engine.program.closed import MAX_COLUMNS
+    width = MAX_COLUMNS + 15
+    head = ["Month", *[f"Series {at}" for at in range(1, width - 1)], "Air Carrier Fatalities"]
+    rows = [head, *[[f"2024-{at:02d}", *[float(at * k) for k in range(1, width - 1)], float(at)] for at in range(1, 13)]]
+    catalog = _catalog(rows)
+    table = catalog.tables[0]
+    record = reading_record("total air carrier fatalities", _stock_reading("total air carrier fatalities", catalog), catalog)
+    assert len(record.state["workbook"][0]["columns"]) == MAX_COLUMNS < len(table.columns)
+    last = f"{table.id}.{len(table.columns) - 1}"
+    described = [text for slot in ("measure", "filter") for option, text in record.questions[slot]["criteria"].items() if record.options[slot].get(option) == f"{slot}:{last}"]
+    assert described and all(text == f"column {last}: Air Carrier Fatalities" for text in described), described
 
 
 def test_a_family_and_the_tabs_it_merges_hold_one_column() -> None:
@@ -732,7 +760,7 @@ TESTS = [
     test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_a_number_under_a_magnitude_is_read_at_its_size, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_choice_alone,

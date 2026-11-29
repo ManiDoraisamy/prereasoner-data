@@ -71,6 +71,43 @@ word list.
   of a text ("FY 2023"). A served record says whether an answer met the key alone, keeps the answer's first rows,
   and marks an answer that says Yes or No; the served summary reports the key alone and the yes-or-no answers
   apart, since the word alone does not show the reading was the question's (seven of fourteen were not).
+- **A published total need not be the exact sum** (`engine/sheet/line_facts.py` `_near_ties`). MACPAC prints
+  "Total" over fifty-one states, two to four percent from their sum in every column; it tied nothing and ranked first
+  among the states. A line at an end of the table whose every figure is its column's largest and within five percent
+  of the other lines' sum, on three columns or more over ten lines or more, is their total.
+- **An option names its column past the columns the description lists** (`closed._describe`). The sheet's
+  description lists a table's first sixty columns; an option for a later one read "column t0.122" with no header, and
+  on a monthly table of 130 columns "air carrier fatalities" was read as the one air safety fatalities column the API
+  could see.
+- **A share against a stated fraction** (`closed.STATED_NUMBERS`; `decoder._share_versus`). The stated-number
+  question offered the whole numbers 0 to 20, so "more than half" had no number. It offers 0.25, 0.5 and 0.75, and a
+  check compares one total's share of another over the same lines with the stated number, where the reading holds a
+  division.
+- **A check reads the cell of the line its conditions keep** (`language.Check`, is over a show of one column;
+  `lowering._kept_cell`). "Did the hospital have a significantly higher rate than the state average" is the
+  hospital's comparison cell against that text. An is-check read only a rank's top line, so its reading spent a
+  rank's form and entity, which the API read as no rank. Its conditions name the line and never the cell it checks.
+- **The lines of one value against another's** (`decoder._versus_groups`). "More reporting entries than domestic
+  flights" was read as the first international line's passenger count against the first domestic line's. The lines
+  each value keeps are counted against each other, or a measure added over each.
+- **A rank across columns called by a period answers with a date** (`Catalog.peers_kind`,
+  `language.answer_type_of`). "In which surveyed year was it highest" was read across the ten year columns but scored
+  as answering a name, and ranked 57th of the decoded readings; the verifier runs fifty.
+- **A rank among one line is no rank** (`decoder._line_rank`, `_choice_rank`). A rank of lines among the one line its conditions keep
+  answers that line's cell whatever it ranks by; "1998 of the line with the highest 1978" was chosen over the rank
+  across the year columns, and "which of Florida or Ohio" was read on the one line "florida". The decoder builds
+  none; the line's read says the same.
+- **Measured and not kept: a value text offered on at most three columns.** On a workbook of seven tabs the value
+  question's options were the same twenty state codes on each tab, and "Platform = SBM" was never offered (FD-0022).
+  Offering a repeated text on its likeliest three columns first answered FD-0022 and lost FD-0059 and FD-0060: the
+  freed options were filled with number cells the API then read as the question's values.
+- **Messy dev's review** (`regress/messy_cases.py` `_reviewed`, `grade_case`; the loader and `regress/run_messy.py`
+  grade by it). The readings the review accepts beside 27 keys, each computed from the workbook's rows; the two keys
+  it replaces (messy19 counted subscriptions already canceled as ones that will drop off; messy191 took "None" for a
+  payer); a whole-number key exact (0.5% let a count of 213 take 212 and 214); a breakdown by year readable. The key
+  as written is still each item's own grade, and the served record reports it (`by_key_alone`), but for the two keys
+  replaced. The roster's present-tense questions accept the current-staff readings beside the key; ruling them
+  strictly is the owner's.
 - **Not built: a sheet's outline.** Four of the 26 misses take a line of one level for a line of another: a Census
   division among its states, a parent field among its fields, "Appalachia Total" among Appalachia's sub-regions.
   The sheets say the level by a cell's indent (the National Science Foundation's fields) or its bold face (the

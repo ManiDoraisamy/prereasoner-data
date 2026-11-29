@@ -13,6 +13,11 @@ A case's ``family`` says what the wording leans on: "value" a stored value named
 its meaning, "structure" a shape of question, "plain" a control that uses the data's own words. The split is by the
 question's hash on the workbooks written for this benchmark (half "frozen", scored in totals only); the owner's two sheet
 shapes were studied while the fixes of 2026-10-30 were made, so they are always "dev".
+
+The review of 2026-11-28 (regress/sets/reviews/2026-11-28/, messy_dev_review.csv; proposed, the owner's verdict there
+overrides) found readings as good as the key's on 26 dev questions and two keys that take a wrong answer. Each reading
+it accepts is computed here from the rows too (``_reviewed``): a case's ``also`` is graded beside its key, and where the
+review replaces the key (``instead``) the accepted forms alone grade it. ``grade_case`` is the one grade by both.
 """
 import hashlib
 from collections import defaultdict
@@ -30,6 +35,8 @@ class Case:
     question: str
     expected: tuple
     family: str
+    also: tuple = ()          # the forms the review accepts beside the key, each an expected tuple
+    instead: bool = False     # the review replaces the key: the accepted forms alone grade the case
 
     @property
     def split(self):
@@ -404,20 +411,110 @@ _QUESTIONS = {"subscriptions": _subscriptions, "keywords": _keywords, "orders": 
               "appointments": _appointments}
 
 
+def _distinct(sheet, column, test):
+    return len({r[column] for r in sheet.select(test)})
+
+
+def _reviewed(name, tables):
+    """{question: (forms the review accepts, whether they replace the key)} on one workbook, each computed from its rows
+    (the review's own computation, regress/sets/reviews/2026-11-28/scripts/build_messy_review.py, on these questions)."""
+    found = {}
+    if name == "roster":     # a present-tense question about the workforce, on a sheet that keeps the people who left
+        s = Sheet(tables[0])
+        employed, active = (lambda r: r["Status"] in ("A", "L")), (lambda r: r["Status"] == "A")
+        for question, test in (("how many part timers do we have", equals("FT/PT", "PT")), ("how many women work here", equals("Gender", "F")),
+                               ("how many people in marketing", equals("Dept", "Mktg")), ("how many in the london office", equals("Loc", "LON")),
+                               ("how many work from home", equals("Loc", "remote")), ("how many people have a perfect review", equals("Rating", "5")),
+                               ("how many full timers in bangalore", lambda r: r["FT/PT"] == "FT" and r["Loc"] == "BLR")):
+            found[question] = ([("scalar", [s.count(lambda r, t=test: t(r) and employed(r)), s.count(lambda r, t=test: t(r) and active(r))])], False)
+        eng, fin = equals("Dept", "Eng"), equals("Dept", "Fin")
+        found["avg pay in engineering"] = ([("scalar", [s.mean("Base Sal", lambda r: eng(r) and employed(r)), s.mean("Base Sal", lambda r: eng(r) and active(r))])], False)
+        found["what do we pay the finance folks in total"] = ([("scalar", [s.total("Base Sal", lambda r: fin(r) and employed(r)), s.total("Base Sal", lambda r: fin(r) and active(r))])], False)
+
+        def in_money(test=None):
+            rows = s.select(test)
+            return sum(number(r["Base Sal"]) * number(r["Bonus %"]) / 100 for r in rows) / len(rows)
+        found["average incentive"] = ([("scalar", [s.mean("Bonus %", employed), s.mean("Bonus %", active)]), ("scalar", [in_money(), in_money(employed)])], False)
+        found["headcount by office"] = ([("groups", s.by("Loc", test=employed)), ("groups", s.by("Loc", test=active))], False)
+    elif name == "orders":   # people or lines
+        s = Sheet(tables[0])
+        found["how many people opted in to our emails"] = ([("scalar", _distinct(s, "Email", equals("Accepts Marketing", "yes")))], False)
+        found["how many used a promo"] = ([("scalar", _distinct(s, "Email", lambda r: r["Discount Code"] != ""))], False)
+        found["what's our aov"] = ([("scalar", s.mean("Total", equals("Financial Status", "paid")))], False)
+    elif name == "appointments":
+        s = Sheet(tables[0])
+        found["first time visitors"] = ([("scalar", _distinct(s, "Patient", equals("New Patient", "TRUE")))], False)
+        found["how many returning patients"] = ([("scalar", _distinct(s, "Patient", equals("New Patient", "FALSE")))], False)
+        insured = s.by("Insurance", test=lambda r: r["Insurance"] != "None")     # "None" is the visits with no insurer: no payer
+        found["which payer covers the most visits"] = ([("first", sorted(k for k, v in insured.items() if v == max(insured.values())))], True)
+    elif name == "marks":
+        s = Sheet(tables[0])
+        found["how many skipped the exam"] = ([("scalar", _distinct(s, "Roll No", equals("Result", "Absent")))], False)
+        found["how many scored above 90"] = ([("scalar", _distinct(s, "Roll No", lambda r: (number(r["Marks"]) or 0) > 90))], False)
+        totals = {}
+        for r in s.rows:
+            totals[(r["Roll No"], r["Student"])] = totals.get((r["Roll No"], r["Student"]), 0.0) + (number(r["Marks"]) or 0.0)
+        best = max(totals.values())
+        found["who topped"] = ([("first", sorted(student for (_, student), total in totals.items() if total == best))], False)
+    elif name == "deals":    # what is still open
+        s = Sheet(tables[0])
+        open_deal = lambda r: not r["Stage"].startswith("Closed")  # noqa: E731
+        found["pipeline by rep"] = ([("groups", s.by("Deal Owner", "Amount", test=open_deal))], False)
+        found["how many deals are likely to close, over 75 percent"] = ([("scalar", s.count(lambda r: number(r["Probability (%)"]) > 75 and open_deal(r)))], False)
+    elif name == "inventory":
+        s = Sheet(tables[0])
+        kept = lambda r: str(r["Discontinued"]).strip().upper() not in ("Y", "YES", "TRUE", "1")  # noqa: E731
+        found["how many items need reordering"] = ([("scalar", s.count(lambda r: number(r["QOH"]) <= number(r["ROP"]) and kept(r)))], False)
+        found["most expensive thing for us to buy"] = ([("first", s.labels_at("Description", "Unit Cost", kept) + s.labels_at("SKU", "Unit Cost", kept))], False)
+    elif name == "subscriptions":
+        s = Sheet(tables[0])
+        flagged = equals("Cancel At Period End", "TRUE")
+        found["how many will drop off at the end of their billing cycle"] = ([("scalar", [s.count(lambda r: flagged(r) and r["Status"] == "active"),
+                                                                                            s.count(lambda r: flagged(r) and r["Status"] in ("active", "past_due", "trialing"))])], True)
+        biggest = next(expected for question, expected, _ in _subscriptions(tables) if question == "who is our biggest customer by spend")[1]
+        found["who is our biggest customer by spend"] = ([("first", sorted({r["Customer Email"] for r in s.rows if r["Customer ID"] in biggest}))], False)
+    elif name == "keywords":
+        sheets = [Sheet(t) for t in tables]
+        searches = [number(r["Avg. monthly searches"]) for sheet in sheets for r in sheet.rows if number(r["Avg. monthly searches"]) is not None]
+        found["avg searches across everything"] = ([("scalar", sum(searches) / len(searches))], False)
+        high = equals("Competition", "High")
+        low, top = sheets[0].mean("Top of page bid (low range)", high), sheets[0].mean("Top of page bid (high range)", high)
+        found["average cpc for high competition terms"] = ([("scalar", [low, (low + top) / 2])], False)
+    elif name == "expenses":
+        s = Sheet(tables[0])
+        found["electricity and internet bills"] = ([("groups", s.by("Vendor", "Amt", test=equals("Category", "Utilities")))], False)
+    return found
+
+
 def cases(names=None):
-    """Every case of the named workbooks (all by default), in order."""
-    return [Case(name, question, expected, family) for name in (names or _QUESTIONS)
-            for question, expected, family in _QUESTIONS[name](workbook(name))]
+    """Every case of the named workbooks (all by default), in order, with the forms the review accepts (``_reviewed``)."""
+    out = []
+    for name in (names or _QUESTIONS):
+        tables = workbook(name)
+        reviewed = _reviewed(name, tables)
+        for question, expected, family in _QUESTIONS[name](tables):
+            also, instead = reviewed.get(question, ((), False))
+            out.append(Case(name, question, expected, family, tuple(also), instead))
+    return out
 
 
 def _close(value, gold):
+    """Within TOLERANCE of a key; a whole-number key (a count, mostly) exactly: 0.5% let a count of 213 take 212 and 214."""
+    if float(gold).is_integer():
+        return abs(value - gold) <= max(1e-9 * abs(gold), 1e-9)
     return abs(value - gold) <= max(TOLERANCE * abs(gold), TOLERANCE)
 
 
-def _labelled(rows):
-    """{label: its row's numbers} of a result's rows."""
+def _labelled(rows, numbered=False):
+    """{label: its row's numbers} of a result's rows. numbered: the labels are numbers (a breakdown by year), each row's
+    first cell its label, written as a whole number where it is one."""
     found = {}
     for row in rows:
+        if numbered:
+            if len(row) >= 2 and number(row[0]) is not None:
+                label = number(row[0])
+                found[str(int(label)) if label.is_integer() else str(label)] = [number(v) for v in row[1:] if number(v) is not None]
+            continue
         labels = [str(v) for v in row if number(v) is None and str(v) != "None"]
         values = [number(v) for v in row if number(v) is not None]
         if labels and values:
@@ -452,9 +549,18 @@ def grade(expected, response):
                                                                                        if number(v) is not None)
                                        for row in rows) for (a, b), n in gold.items())
     elif kind == "groups":
-        labelled = _labelled(rows)
+        labelled = _labelled(rows, numbered=all(number(k) is not None for k in gold))
         right = bool(gold) and all(k in labelled and any(_close(x, v) for x in labelled[k]) for k, v in gold.items())
     else:
         raise ValueError(kind)
     first = " ".join(str(rows[:1]).split())[:200]
     return ("right" if right else "wrong"), f"{len(rows)} rows, first {first}"
+
+
+def grade_case(case: Case, response, *, key_alone: bool = False):
+    """A case's grade: by its key, or by a form the review accepts beside it (``also``); by the accepted forms alone
+    where the review replaces the key (``instead``). key_alone: the key as written, the review aside."""
+    if key_alone or not case.also:
+        return grade(case.expected, response)
+    verdicts = [grade(expected, response) for expected in ((() if case.instead else (case.expected,)) + case.also)]
+    return next((verdict for verdict in verdicts if verdict[0] == "right"), verdicts[0])
