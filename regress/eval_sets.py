@@ -15,6 +15,8 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
                               round, FD-0209 on: 144 on 27 workbooks of other publications, 2026-11-29)
   fresh_frozen(), fresh_unseen()  the frozen sets on other such workbooks, read only by regress/run_frozen.py
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
+  schema_column_verdicts()    two blind judges' verdicts on what a Schema.org property head fires on the development
+                              workbooks' tables and columns (sets/schema_columns; training/schema_org/real_sheets.py)
 
 Every set is a list of training.named.evaluate.Item: an id, the question, the workbook it reads (``load`` compiles it),
 and ``grade`` over a result's rows (each row's first cell is its answer: the engine shows the answer column first).
@@ -609,6 +611,22 @@ def messy() -> list[Item]:
 
 
 # ------------------------------------------------------------------------------------------------------- call store
+SCHEMA_COLUMNS = SETS / "schema_columns"
+
+
+def schema_column_verdicts() -> dict[str, str]:
+    """What two blind judges say of each (real workbook text, schema.org property) a property head fired, by the pair's
+    id (training/schema_org/real_sheets.py pair_id): "right" or "wrong" where both say so, else "set aside". Each judge
+    read the text the head read and the property's schema.org definition, and nothing of which head fired it
+    (sets/schema_columns/judge_brief.md)."""
+    verdicts = {}
+    with open(SCHEMA_COLUMNS / "judgments.jsonl", encoding="utf-8") as source:
+        for row in map(json.loads, source):
+            same = row["judge_a"] == row["judge_b"] and row["judge_a"] in ("right", "wrong")
+            verdicts[row["pair"]] = row["judge_a"] if same else "set aside"
+    return verdicts
+
+
 class CallStore:
     """Recorded answers by request-body hash: every *.jsonl.gz and *.jsonl of ``folder`` (one line each: hash and the
     recorded answer), read once on first use. ``keep`` adds a new answer to this run's own batch (``batch``.jsonl in the

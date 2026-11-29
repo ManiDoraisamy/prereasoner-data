@@ -674,6 +674,33 @@ def test_the_head_is_seeded_at_its_own_fit():
     print("  PASS  the head's fit is seeded at its own start: the same seed gives the same head whatever ran before")
 
 
+def test_real_workbook_judgements_are_whole():
+    # No held-out split of the corpus is a person's sheet. What the heads fire on the development workbooks was judged
+    # by two blind judges (regress/sets/schema_columns); four fires in five were wrong for every head.
+    from collections import Counter
+
+    try:
+        from regress.eval_sets import SCHEMA_COLUMNS, schema_column_verdicts
+    except ImportError as missing:
+        print(f"  SKIP  the real-workbook judgements are whole (the evaluation's dependencies are not installed: {missing.name})")
+        return
+    from training.schema_org.real_sheets import pair_id
+
+    rows = [json.loads(line) for line in (SCHEMA_COLUMNS / "judgments.jsonl").open(encoding="utf-8")]
+    said = ("right", "wrong", "unsure")
+    assert len({row["pair"] for row in rows}) == len(rows) == 2056, "a judged pair is missing or twice in the set"
+    assert all(row["judge_a"] in said and row["judge_b"] in said for row in rows), "a pair lacks a judge's verdict"
+    verdicts = schema_column_verdicts()
+    assert Counter(verdicts.values()) == {"wrong": 1569, "right": 198, "set aside": 289}, Counter(verdicts.values())
+    # A text of our own workbooks is kept, and its pair's id is the hash of that text and the property: a text
+    # rebuilt from the workbooks (real_sheets texts) meets its verdict by it.
+    ours = [row for row in rows if "text" in row]
+    assert {row["set"] for row in ours} == {"demo", "messy", "freshdev"} and all(
+        ("text" in row) == (row["set"] in ("demo", "messy", "freshdev")) for row in rows)
+    assert all(pair_id(row["text"], f"https://schema.org/{row['property']}") == row["pair"] for row in ours)
+    print(f"  PASS  {len(rows)} real-workbook fires judged twice: {dict(Counter(verdicts.values()))}")
+
+
 TESTS = [
     test_a_source_is_drawn_alike_from_every_stratum,
     test_a_stratum_in_ten_is_held_out_whole,
@@ -681,6 +708,7 @@ TESTS = [
     test_a_column_is_left_out_by_a_draw_of_its_own,
     test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges,
     test_the_head_is_seeded_at_its_own_fit,
+    test_real_workbook_judgements_are_whole,
     test_a_publishers_mark_for_no_value_is_not_taught_as_a_value,
     test_a_facet_claims_only_the_classes_it_shows_a_property_of,
     test_legacy_basis_is_the_documented_size,

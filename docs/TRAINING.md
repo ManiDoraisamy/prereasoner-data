@@ -171,6 +171,12 @@ writes cannot be promoted. `evaluate` scores every family on the properties all 
 family gains or loses apart, and calls two families apart on a measure only where their ranges across seeds do not touch.
 It reads cached embeddings and never runs the encoder.
 
+Neither split of the corpus is a person's sheet. `python -m training.schema_org.real_sheets texts` writes what the head
+reads on the development workbooks as a client sends them, and `real_sheets fires` scores families of fits against the
+verdicts two blind judges gave on every specific property any head fired there (`regress/sets/schema_columns`); a fire
+no one has judged is written out for judging and counted apart. On 2026-11-29 every head, the released one included,
+was wrong on more than four of five such fires.
+
 ## Compute And GPU Leases
 
 Embedding-cache generation is the expensive encoder stage. A cache may be reused only when its text
