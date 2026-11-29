@@ -10,6 +10,52 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## Each model alone on our own dev sets: Gemini 4 Neon 302 of 320 on fresh dev and 109 of 120 on messy, Claude Opus 5.5 290 and 111; the engine's own answer 260 and 108, as served 283 and 114 (2026-11-29)
+
+- **Why.** The owner's question (2026-11-29): how is the engine's loss known on rows where no model alone was
+  measured? Until today the two model columns held only the public sets.
+- **The run** (`python -X utf8 -m regress.run_public --run 2026-11-29-alone --set freshdev|messy --system neon|opus`,
+  at d66544b4; records `regress/sets/public/records/2026-11-29-alone`, recorded answers
+  `regress/sets/public/calls/{neon,opus}/2026-11-29-alone-*`; spend $23.85 Neon, $7.45 Opus). The public rows'
+  harness unchanged: the model writes one SQLite query under the retry's prompt, which shows each table's columns
+  with their types, its row count, its first five lines and the values of short text columns. The tables are each
+  workbook as a client sends it (fresh dev as the Sheets sidebar reads it, messy as a client's upload), every
+  worksheet one table under its first line, with nothing of the engine's reading. The one workbook the clients
+  refuse (a worksheet over 256 columns, 6 questions) is read by no system and counts wrong for all.
+- **Right, beside the engine at d8944086** (the entry below):
+
+  | Set | the engine's own answer | as served | with every likely-wrong answer's Retry clicked | Gemini 4 Neon alone | Claude Opus 5.5 alone |
+  |---|---|---|---|---|---|
+  | fresh dev, round one, 176 | 156 | 163 | 167 | 169 | 166 |
+  | fresh dev, round two, 144 | 104 | 120 | 122 | 133 | 124 |
+  | fresh dev, 320 | 260 (81.2%) | 283 (88.4%) | 289 (90.3%) | 302 (94.4%) | 290 (90.6%) |
+  | messy, by its review, 120 | 108 (90.0%) | 114 (95.0%) | 112 (93.3%) | 109 (90.8%) | 111 (92.5%) |
+  | both, 440 | 368 (83.6%) | 397 (90.2%) | 401 (91.1%) | 411 (93.4%) | 401 (91.1%) |
+
+  Neon: 302 right, 5 wrong, 7 it called unanswerable, 6 refused on fresh dev; 109 right, 4 wrong, 7 unanswerable on
+  messy. Opus: 290 right, 16 wrong, 8 unanswerable, 6 refused; 111 right, 8 wrong, 1 unanswerable.
+- **Against the engine's own answer, question by question.** Fresh dev: the engine wrong and Neon right on 49 (20 of
+  them answers the engine gave marked likely or very likely correct), the engine right and Neon not on 7; the
+  engine or Neon right on 309. The engine wrong and Opus right on 47 (19 unwarned), the engine right and Opus not on
+  17; either right on 307. Messy: the engine wrong and Neon right on 10, the reverse on 9.
+- **The 19 unwarned answers Opus had right**, each read against its query: 5 ask for a rounded or scaled figure ("in
+  trillions, rounded to two decimal places", "exceed 50 billion dollars"; FD-0250, 0297, 0298, 0306, 0323), which no
+  program of the engine's states; 4 name a group whose lines the sheet does not mark (the New England states, the
+  Census divisions, the non-science fields, five fuel categories; FD-0150, 0151, 0167, 0211), which the model
+  supplied from what it knows; 2 read dates written in digits (FD-0285, 0295); 2 turn on a sign ("negative", "net job
+  loss"; FD-0229, 0190); the rest are one each (a key by its number and name where the name alone was wanted, a
+  header whose upper line was lost, a column coding the kind of line, a figure across years on the wrong one of two
+  nested lines, a threshold taken as a condition).
+- **What favours the models here.** Fresh dev's questions and keys were written by a Gemini model from a text
+  rendering of each sheet, and a question was kept only when a second, independent Gemini pass computed the same
+  value (`regress/sets/fresh_dev/manifest.json`): the set holds, by construction, questions a model answers by
+  writing a program. The unseen set comes from the same pipeline. The public sets' questions and keys are people's,
+  and there Neon alone is right on 86.8% and Opus on 85.9%.
+- **What it says.** The engine's own answer is behind each model alone on every row, the sets its rules were written
+  from included; only messy as served is above both. The misses are answerable from the sheet as a client sends it.
+  The unseen row's model cells are read only at a launch.
+
+
 ## Fresh dev's second round (144 questions on 27 new workbooks) read as served: 111 right at release d6d95bc6, 120 at d8944086 (months under a year's heading, a run of months, totals over their blocks, a block's title); the public sets level, 1,144 of 1,450 as served and 1,181 with every likely-wrong answer's Retry clicked, against Gemini 4 Neon's 1,258 and Claude Opus 5.5's 1,245 (2026-11-29)
 
 - **The second round** (d23ae329; `regress/sets/fresh_dev`, FD-0209 to FD-0352): 144 questions on 27 workbooks of
