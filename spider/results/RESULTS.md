@@ -10,6 +10,82 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## Ordinary tables in the Schema.org corpus, labelled where two judges agree: on real workbooks the solved head's wrong fires fall from 282 to 79 and its right fires from 94 to 84 (precision .25 -> .52), held-out rows level and no class lost; one property stops qualifying, and the bar set for right fires is missed by one fire (2026-11-29)
+
+The second of the two steps the entry on the solved head left open. This head is fitted on the GPU's bf16 embeddings,
+as every comparison here is; the one for promotion is fitted on single-precision embeddings and reported apart. The
+released head is still the seeded fit cef8a43c.
+
+**What changed.** Every instance of the corpus was a publisher's relation or a Wikidata entity, whose columns a mapping
+names. A head fitted on those alone has never read a column that is no Schema.org property, and on real workbooks four
+in five of the specific properties it fired were wrong. The corpus now holds ordinary tables
+(`training/schema_org/corpus.py` `ordinary_sheet_instances`): 3,204 texts of 899 WikiTableQuestions training tables
+that no dev question reads, each table as a client sends it and as the head reads it (its summary, and each column
+the served column path types). `training/schema_org/fixtures/ordinary_sheets.jsonl` names each text by its sha256 and
+never holds it; the build reads the tables from the fetched dataset and stops if a judged text is no longer what its
+table reads as. A table is one split group: 2,492 texts train, 337 validation, 375 test.
+
+**The labels.** Two heads (the released one's seed of record and a fit of the equal draw with no seed) fired 2,082
+specific properties on those texts. Two blind judges (Claude Haiku, Claude Sonnet) read each text and the property's
+schema.org definition and nothing else, as on the development workbooks (`regress/sets/schema_columns/judge_brief.md`).
+Both call 276 fires right and 1,271 wrong; 535 are set aside (the judges differ or are unsure, or call right a text
+longer than the 128 tokens the encoder reads). Claude Opus read a blind 350 of the pairs the two agree on: it agrees on
+343, is unsure of 7 and contradicts none. A property both call right is held. One set aside is unknown, and so is
+every property any entity has (name, description, identifier), which nobody judged. Every other property is taken as
+not held: both judges said so, or neither head fired it there. That last is an assumption, not a verdict: a column a
+head should have read and did not is taught as no column. DataBench's training datasets were judged too (272 texts of
+38 datasets) and are not in the fixture: the corpus build's environment does not read their files.
+
+**A label may be unknown** (`SemanticInstance.unknown`). It is no part of the trainer's loss, of a property's
+threshold or of an evaluator's score, and an instance that leaves one unknown states no class: it is no part of a
+class's signature, fit or calibration. On a corpus with nothing unknown the trainer solves the head it solved before to
+the last bit (checked on a twelfth of the released corpus). Writing the masked mean as a sum over a count, the same
+number, moved the last bits of the gradient and with them the solved float32 weights on real data, the validation loss
+equal to six digits: "one corpus, one head" holds for one way of writing the loss on one runtime.
+
+**The fit** (corpus bd831282, 50,577 instances: the equal draw's 47,373 and the 3,204; built by the generator at
+74fb3f24, which also fitted it). Penalty 3e-5, as without the tables; every solve at tolerance; 26,167 labels unknown.
+
+| | equal draw, solved | with ordinary tables, solved |
+|---|---|---|
+| properties qualified | 67 | 66: productionCompany is lost (validation recall at its threshold .91 -> .50) |
+| classes released | 13 | the same 13: the released eleven, Event and GeoCoordinates |
+| real workbooks (1,836 texts): right fires | 94 | 84 (16 lost, 6 gained) |
+| wrong fires | 282 | 79 |
+| precision | .250 | .515 |
+| the corpus's test split, all (6,453 instances): recall / precision | .9695 / .9526 | .9683 / .9555 |
+| publishers (3,154) | .9775 / .9427 | .9760 / .9441 |
+| strata kept out of training (1,781) | .9763 / .9358 | .9753 / .9376 |
+| Wikidata (2,921) | .9655 / .9636 | .9644 / .9641 |
+| ordinary tables (375 texts, 25 held labels) | .60 / .21 | .64 / .48 |
+| the released corpus's test split, less what these trained on (4,565): all | .9770 / .9589 | .9737 / .9607 |
+| its publishers (1,641) | .9790 / .9420 | .9690 / .9474 |
+| hand-written probes, property layer | pass | pass (codeValue on the bare code column 0.96 against 0.86) |
+
+The five seeds of the released corpus fire 98 to 113 right and 473 to 853 wrong on the same texts (precision .113 to
+.172), and stand at .969-.980 / .957-.963 on the released test split. Each class's test precision and recall is within
+four points of what it was (MusicRecording's recall, .871 -> .836, the largest move). Against the released head the
+head with ordinary tables qualifies eleven properties more and one fewer, productionCompany.
+
+**Where the wrong fires went, by development set** (right / wrong): WikiTableQuestions 59 / 134 -> 53 / 25; the fresh
+workbooks 15 / 121 -> 15 / 40; the demo datasets 13 / 9 -> 11 / 7; messy 6 / 11 -> 4 / 3; DataBench 1 / 7 -> 1 / 4.
+The tables fitted on are one public set's; two thirds of the wrong fires on the fresh workbooks go too, and no right
+one. By property: numberOfEmployees 66 -> 17 wrong, dissolutionDate 43 -> 8, aggregateRating 30 -> 3, timeRequired
+20 -> 1, longitude 13 -> 2.
+
+**What it cost.** Ten right fires in 94, net (addressCountry 4, height 3, countryOfOrigin 2, duration 2 among the 16
+lost; addressLocality 4 among the 6 gained). The bar written before the run was wrong fires at least halved and right
+fires down by no more than a tenth, on the 2,056 fires judged then: 278 -> 78 and 93 -> 84, 9.7%. Forty-four fires
+nobody had judged were judged after (34 wrong, 3 right, 7 set aside; the set is 2,100), and on all of them it is
+94 -> 84, 10.6%: the second bar is missed by one fire. On the released corpus's GeoNames test rows addressLocality's
+recall falls from .84 to .65 (156 labels) as its precision rises from .90 to 1.0; on the strata this corpus keeps out
+of training it is .963 -> .954. Half the head's fires on real workbooks are still wrong.
+
+`python -m training.schema_org.real_sheets fires` now counts a head's fires by development set.
+
+Records: `training/schema_org/records/2026-11-29/ordinary_tables_on_its_test.json`,
+`ordinary_tables_on_released_test.json`, `ordinary_tables_real_workbooks.json`, `probes.txt`.
+
 ## A same-top check ranks by two measures sharing no column, and dates written in digits are dates: DataBench dev's first answers 257 -> 260 of 300, fresh dev's 253 -> 258 of 320 as the Sheets sidebar sends it, none lost on any set (2026-11-29)
 
 - **The change** (`DECISIONS.md`, 2026-11-29, the entry above the months'): a check whether one line or group tops

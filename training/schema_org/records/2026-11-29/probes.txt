@@ -36,3 +36,7 @@ released_corpus_no_seed: 1 of 1 fits pass the property probes
 equal_draw_no_seed: 0 of 1 fits pass the property probes
   equal_draw_no_seed_with_ordinary_sheets seed None: FAIL  codeValue on the bare code table 0.961 against 0.782  | customers: termCode must not fire (0.941)
 equal_draw_no_seed_with_ordinary_sheets: 0 of 1 fits pass the property probes
+  equal_draw_solved seed None: PASS  codeValue on the bare code table 0.955 against 0.830
+equal_draw_solved: 1 of 1 fits pass the property probes
+  equal_draw_solved_with_ordinary_tables seed None: PASS  codeValue on the bare code table 0.958 against 0.859
+equal_draw_solved_with_ordinary_tables: 1 of 1 fits pass the property probes

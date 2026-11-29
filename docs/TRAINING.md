@@ -180,8 +180,9 @@ and never runs the encoder.
 Neither split of the corpus is a person's sheet. `python -m training.schema_org.real_sheets texts` writes what the head
 reads on the development workbooks as a client sends them, and `real_sheets fires` scores families of fits against the
 verdicts two blind judges gave on every specific property any head fired there (`regress/sets/schema_columns`); a fire
-no one has judged is written out for judging and counted apart. On 2026-11-29 every head, the released one included,
-was wrong on more than four of five such fires.
+no one has judged is written out for judging and counted apart; the report counts a head's fires by development set.
+On 2026-11-29 every head fitted on publishers' rows alone, the released one included, was wrong on more than four of
+five such fires; with ordinary tables in the corpus the solved head is wrong on half.
 
 ## Compute And GPU Leases
 

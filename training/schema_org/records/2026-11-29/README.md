@@ -14,11 +14,12 @@ it, the scored corpus by hash, the encoder each embedding cache states, and ever
 | `no_seed_released_corpus.json`, `no_seed_on_equal_draw_test.json`, `no_seed_on_released_test.json`, `no_seed_real_workbooks.json` | The fit with no seed against the seeded fits |
 | `solved_released_corpus.json`, `solved_released_real_workbooks.json` | The trainer's solved head on the released corpus against the five seeded fits (the trainer since this commit) |
 | `ordinary_sheets_held_out_workbooks.json`, `ordinary_sheets_on_equal_draw_test.json` | The equal draw with half the development workbooks' texts in the corpus, on the other half and on the corpus's held-out rows |
+| `ordinary_tables_on_its_test.json`, `ordinary_tables_on_released_test.json`, `ordinary_tables_real_workbooks.json` | The corpus with ordinary tables (bd831282, the generator and the trainer at 74fb3f24) against the equal draw, both solved, and the released corpus's five seeds; written by the code at cefe9a01 |
 
 `scripts/` holds what `training/schema_org` does not: `embed_job.sh` and `embed_texts.py` (one GPU lease that embeds a
 list of texts by the trainer's own call), `exact_fit.py` (the fit with no seed), `exact_fit_real.py` and
 `held_texts.py` (the ordinary-sheets measurement), `probe_scores.py`. They are measurements, run from the repository
-root; none of them writes a head that `training/schema_org/promote.py` accepts.
+root at 26e92285, whose trainer they call; none of them writes a head that `training/schema_org/promote.py` accepts.
 
 The corpora are rebuilt by `python -m training.schema_org.corpus` at the commits named above from the source releases
 each manifest names; the seeded fits by `python -m training.schema_org.refits --seeds 17 18 19 20 21` at 26e92285 (the seed sweep left the tree with the seeded fit); the comparisons
