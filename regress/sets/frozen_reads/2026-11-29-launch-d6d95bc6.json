@@ -1,0 +1,130 @@
+{
+ "calls_batch": "2026-11-29-launch-d6d95bc6-freshunseen-4424",
+ "commit": "90114ade5fe927a7db6bfa0ef934fd2cf71a3745",
+ "date": "2026-11-29",
+ "dirty": true,
+ "questions": 208,
+ "retry_tokens_sent": [
+  182948,
+  34690
+ ],
+ "seconds": 9322.3,
+ "set": "fresh_unseen",
+ "tag": "launch-d6d95bc6",
+ "totals": {
+  "domain": {
+   "health": {
+    "n": 56,
+    "right": 44
+   },
+   "other": {
+    "n": 152,
+    "right": 109
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 200,
+    "right": 153
+   },
+   "asked": {
+    "n": 7,
+    "right": 0
+   },
+   "parts": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "final_right": 153,
+  "first": {
+   "answer": {
+    "n": 207,
+    "right": 128
+   },
+   "parts": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "first_right": 128,
+  "form": {
+   "average": {
+    "n": 24,
+    "right": 17
+   },
+   "comparison": {
+    "n": 23,
+    "right": 18
+   },
+   "count": {
+    "n": 24,
+    "right": 17
+   },
+   "group": {
+    "n": 25,
+    "right": 20
+   },
+   "lookup": {
+    "n": 24,
+    "right": 20
+   },
+   "period": {
+    "n": 28,
+    "right": 20
+   },
+   "sum": {
+    "n": 22,
+    "right": 12
+   },
+   "top_n": {
+    "n": 38,
+    "right": 29
+   }
+  },
+  "level": {
+   "None": {
+    "n": 1,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 101,
+    "right": 76
+   },
+   "likely_wrong": {
+    "n": 24,
+    "right": 11
+   },
+   "very_likely_correct": {
+    "n": 44,
+    "right": 41
+   },
+   "very_likely_wrong": {
+    "n": 38,
+    "right": 0
+   }
+  },
+  "n": 208,
+  "retried": {
+   "False": {
+    "n": 173,
+    "right": 128
+   },
+   "True": {
+    "n": 35,
+    "right": 25
+   }
+  },
+  "route": {
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 207,
+    "right": 128
+   },
+   "engine - typed AST decomposition requested": {
+    "n": 1,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}

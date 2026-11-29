@@ -64,6 +64,27 @@ left are a bare code column (where a threshold sits) and a locality guessed on a
 corpora and scoring scripts are on the machine that ran them (`prereasoner-scratch/schema-corpus-20261128`); each corpus is
 rebuilt from its commit and the releases its manifest names.
 
+## The unseen set read once at release d6d95bc6's launch: 153 of 208 right as served through the Sheets sidebar's payload (73.6%), the engine's own answer 128 (61.5%) (2026-11-29)
+
+- **The read.** `python -X utf8 -m regress.run_frozen --set unseen --upload --tag launch-d6d95bc6`, on the main
+  checkout at 90114ade (the release's engine code, d6d95bc6; the tree dirty only by a listing file of the add-on):
+  `regress/sets/fresh_unseen`, 208 questions on 52 public U.S. federal workbooks from sites no other set draws on,
+  frozen by another session on 2026-11-29 and never opened here. Report (totals only):
+  `regress/sets/frozen_reads/2026-11-29-launch-d6d95bc6.json`; recorded answers
+  `regress/sets/calls/` and `regress/sets/retry_calls/2026-11-29-launch-d6d95bc6-freshunseen-4424.jsonl.gz`.
+- **Totals.** Right after the retry 153 of 208 (73.6%); the engine's own answer 128 (61.5%). 200 answers, 7 questions
+  asked back, 1 asked for its parts. By form, right after the retry: lookup 20 of 24, group-by 20 of 25, comparison
+  18 of 23, top-N 29 of 38, date or period 20 of 28, average 17 of 24, count 17 of 24, sum 12 of 22. Health 44 of 56,
+  the rest 109 of 152.
+- **By the mark the engine's own answer carried**: very likely correct 44, 41 right; likely correct 101, 76 right;
+  likely wrong 24, 11 right; very likely wrong 38, none right, 35 retried and 25 right afterwards.
+- **What it says.** On development sets the same code is right on 163 of 176 government questions and 114 of 120
+  messy ones as served; on unseen government workbooks on 153 of 208. The rules of the last days were written
+  against the development sets' misses, and most of the gain stayed there: the engine's own answer is right on 89% of
+  fresh dev and 62% of the unseen set. "Likely correct" is right on 93% of fresh dev and 75% of the unseen set, so
+  the marks are too sure on new workbooks. Ninety percent is reached on the development sets, not on unseen ones.
+
+
 ## As served on what clients send, at c5363bc2: fresh dev 163 of 176 (92.6%) through the Sheets sidebar's payload, 162 by the key alone; messy 114 of 120 (95.0%) by its review, 109 (90.8%) by the key as written (2026-11-29)
 
 - **The measurement.** `python -X utf8 -m regress.run_dev_decisions --sets freshdev --served --upload sidebar` and
