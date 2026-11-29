@@ -20,7 +20,9 @@ Systems:
                the mark it is served with (kind, and level: one of the four, engine/tables.py level_of), the choice's
                own. A run recorded before 2026-11-27 holds the marks a second judge (Gemini 4 Neon) also set (doubt).
   prereasoner  the same, served: an erred answer retried by Gemini 4 Neon's written query (engine/retry.py); a failed
-               retry serves the erred pick.
+               retry serves the erred pick. An answer served likely wrong offers the same retry on a click: its record
+               holds what the click gives (click, clicked), and the summary counts the set with every such answer
+               clicked beside the set as served ("prereasoner, likely wrong retried too").
   neon, opus, fable
                Gemini 4 Neon at its default thinking, Claude Opus 5.5 at its default effort (medium) and Claude Fable
                5.2 at its default effort (high) write the query for
@@ -80,6 +82,7 @@ SAMPLES = PUBLIC / "samples"
 WORK = eval_sets.REPO / "regress" / "results" / "public"
 FRONTIER = ("neon", "opus", "fable")     # the systems in which a model writes the query for every question
 SYSTEMS = ("engine", "prereasoner", *FRONTIER)
+CLICKED = "prereasoner, likely wrong retried too"     # a summary's line: the served set with every likely-wrong answer's Retry clicked
 NEON_MODEL, OPUS_MODEL, FABLE_MODEL = "gemini-4-neon", "claude-opus-5-5", "claude-fable-5-2"
 # Dollars per million tokens (input; output with thinking) on 2026-11-22: OpenRouter's model list for Gemini 4 Neon, the
 # Claude API's price table for Opus 5.5, Google's Decisions API page for gemini-decision-1 (no output charge). Fable
@@ -365,7 +368,7 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
     import regress.run_dev_decisions as dev
     from engine.prepared import scratch_database
     from engine.program.answer import ERRED
-    from engine.tables import TableQuery, level_of
+    from engine.tables import LIKELY_WRONG, TableQuery, level_of
 
     torch.set_num_threads(threads)
     llm.DECISIONS_TRANSPORT = Decisions(ledger, batch)
@@ -406,6 +409,12 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
                         row["retry"] = retried
                         row["served"] = retried["outcome"] == "right" or (retried["outcome"] == "failed" and right)
                         row["infra"] = row.get("infra", False) or _infra(retried.get("error"))
+                    elif system == "prereasoner" and row["level"] == LIKELY_WRONG:
+                        # the Retry a likely-wrong answer offers, clicked: what the person holds after it
+                        clicked = dev.retry_row(planner, item, selection)
+                        row["click"] = clicked
+                        row["clicked"] = clicked["outcome"] == "right" or (clicked["outcome"] == "failed" and right)
+                        row["infra"] = row.get("infra", False) or _infra(clicked.get("error"))
                 except BudgetStop:
                     break
                 except Exception as error:
@@ -563,6 +572,8 @@ def summary(run: str) -> dict:
                 continue
             verdicts[system] = {i: verdict(r, system) for i, r in held.items()}
             refused |= {i for i, r in held.items() if r.get("kind") == "refused"}
+            if system == "prereasoner" and any("click" in r for r in held.values()):
+                verdicts[CLICKED] = {i: bool(r.get("clicked", r["served"])) for i, r in held.items()}
         if not verdicts:
             continue
         common = set.intersection(*(set(v) for v in verdicts.values()))
