@@ -328,7 +328,13 @@ def _runtime_identity(torch, device, runner_image: str) -> dict:
     }
 
 
+EMBEDDING_PRECISION = "float32"     # serving's arithmetic; a cache says which it was computed in
+
+
 def _cached_embeddings(cache_path: Path, encoder_artifact_sha256: str) -> dict[str, np.ndarray]:
+    """A cache's embeddings by text hash, if the adapter that made them is this one and they were computed in
+    single precision. A cache that does not say how it was computed is not reused: a GPU's used to be computed
+    under bfloat16 autocast (_embeddings)."""
     if not cache_path.exists():
         return {}
     cached = np.load(cache_path, allow_pickle=False)
@@ -336,6 +342,8 @@ def _cached_embeddings(cache_path: Path, encoder_artifact_sha256: str) -> dict[s
         "encoder_artifact_sha256" not in cached.files
         or str(cached["encoder_artifact_sha256"].item()) != encoder_artifact_sha256
         or "text_hashes" not in cached.files
+        or "precision" not in cached.files
+        or str(cached["precision"].item()) != EMBEDDING_PRECISION
     ):
         return {}
     return dict(zip([str(h) for h in cached["text_hashes"]], cached["embeddings"]))
@@ -343,20 +351,28 @@ def _cached_embeddings(cache_path: Path, encoder_artifact_sha256: str) -> dict[s
 
 def _embeddings(instances, *, cache_path: Path, device, batch_size: int,
                 encoder_artifact_sha256: str) -> np.ndarray:
-    """Per-text cache bound to the exact encoder adapter that produced every embedding."""
+    """Per-text cache bound to the exact encoder adapter that produced every embedding.
+
+    Every text is embedded in single precision, on a GPU as on a CPU: what serving computes. LiveQwen.encode
+    computes under bfloat16 autocast on a GPU, and a head fitted on those embeddings is calibrated for scores
+    serving never produces (on the released corpus the two stand a cosine of .9996 apart and move 263 of 2.7
+    million decisions; spider/results/RESULTS.md, 2026-11-29). The pooling is the same call without the autocast."""
+    import torch
+
     texts = [item.text for item in instances]
     hashes = [_text_hash(text) for text in texts]
     texts_hash = hashlib.sha256("\0".join(texts).encode("utf-8")).hexdigest()
     known = _cached_embeddings(cache_path, encoder_artifact_sha256)
     missing = [i for i, h in enumerate(hashes) if h not in known]
     if missing:
-        from engine.encoder import LiveQwen
+        from engine.encoder import LiveQwen, pooled_vectors
         print(f"encoding {len(missing)} new texts ({len(texts) - len(missing)} cached)", flush=True)
         encoder = LiveQwen(device, warm_lora=str(DATA_DIR / "qwen_lora"), serving=True)
         for start in range(0, len(missing), batch_size):
             batch = missing[start:start + batch_size]
-            encoded = encoder.encode([texts[i] for i in batch], max_len=128,
-                                     grad=False, bs=batch_size).cpu().numpy()
+            with torch.no_grad():
+                encoded = pooled_vectors(encoder.qwen, encoder.tok, [texts[i] for i in batch], 128, device,
+                                         budget=batch_size * 128).cpu().numpy()
             for i, row in zip(batch, encoded):
                 known[hashes[i]] = row.astype(np.float32)
             print(f"embedded {min(start + batch_size, len(missing))}/{len(missing)}", flush=True)
@@ -370,7 +386,8 @@ def _embeddings(instances, *, cache_path: Path, device, batch_size: int,
     np.savez_compressed(cache_path, embeddings=np.stack(list(unique.values())),
                         text_hashes=np.array(list(unique.keys())),
                         texts_sha256=np.array(texts_hash),
-                        encoder_artifact_sha256=np.array(encoder_artifact_sha256))
+                        encoder_artifact_sha256=np.array(encoder_artifact_sha256),
+                        precision=np.array(EMBEDDING_PRECISION))
     return embeddings
 
 
@@ -754,6 +771,7 @@ def main() -> None:
             "penalties_tried": fit["penalties_tried"],
             "gradient_tolerance": fit["gradient_tolerance"],
             "embedding_batch_size": args.batch_size,
+            "embedding_precision": EMBEDDING_PRECISION,
             "best_validation_bce": fit["best_validation_bce"],
             "unknown_labels": int((~known).sum()),
             "selection_data": ("train", "validation"),

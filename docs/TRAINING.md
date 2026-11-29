@@ -189,11 +189,16 @@ five such fires; with ordinary tables in the corpus the solved head is wrong on 
 
 ## Compute And GPU Leases
 
-Embedding-cache generation is the expensive encoder stage. A cache may be reused only when its text
-and encoder fingerprints match. The linear property-head optimizer can run deterministically on CPU
-and records Python, Torch, NumPy, scikit-learn, device, and platform versions.
+Embedding-cache generation is the expensive encoder stage. Every text is embedded in single precision, on
+a GPU as on a CPU: what serving computes (a GPU's embeddings were computed under bfloat16 autocast until
+2026-11-29, and a head fitted on those is calibrated for scores serving never produces). A cache may be
+reused only when its text and encoder fingerprints match and it states that precision. The linear
+property-head optimizer can run deterministically on CPU and records Python, Torch, NumPy, scikit-learn,
+device, and platform versions.
 
-For a GPU run, use `training/tools/run_schema_training.sh` through:
+For a GPU run, use `training/tools/run_schema_training.sh` through the wrapper below. Its optional last
+argument names the manifest of a corpus that is not the committed one yet, read where it lies so that the
+checkout stays clean; promotion installs that manifest with the candidate.
 
 ```powershell
 python -m training.tools.runpod_api lease --help

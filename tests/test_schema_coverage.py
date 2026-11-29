@@ -353,11 +353,18 @@ def test_schema_embedding_cache_is_bound_to_its_encoder():
             embeddings=np.array([[1.0, 2.0]], dtype=np.float32),
             text_hashes=np.array(["text-sha"]),
             encoder_artifact_sha256=np.array("encoder-a"),
+            precision=np.array("float32"),
         )
         assert set(_cached_embeddings(path, "encoder-a")) == {"text-sha"}
         assert not _cached_embeddings(path, "encoder-b"), (
             "embeddings from a different encoder adapter were reused"
         )
+        # A GPU's embeddings used to be computed under bfloat16 autocast, where serving computes in float32. A
+        # cache that does not say it is single precision is one of those, or may be.
+        unstated = Path(directory) / "unstated.npz"
+        np.savez(unstated, embeddings=np.array([[1.0, 2.0]], dtype=np.float32), text_hashes=np.array(["text-sha"]),
+                 encoder_artifact_sha256=np.array("encoder-a"))
+        assert not _cached_embeddings(unstated, "encoder-a"), "a cache that does not state its precision was reused"
         legacy = Path(directory) / "legacy.npz"
         np.savez(
             legacy,
@@ -367,7 +374,7 @@ def test_schema_embedding_cache_is_bound_to_its_encoder():
         assert not _cached_embeddings(legacy, "encoder-a"), (
             "an unversioned legacy embedding cache was accepted"
         )
-    print("  PASS  Schema.org embedding caches are invalidated when the encoder changes")
+    print("  PASS  Schema.org embedding caches are invalidated when the encoder changes or the precision is unstated")
 
 
 def test_source_entity_cannot_span_semantic_splits():
