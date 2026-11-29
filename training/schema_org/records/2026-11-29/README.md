@@ -20,6 +20,7 @@ it, the scored corpus by hash, the encoder each embedding cache states, and ever
 | `weight_grid_on_its_test.json` | Those three fits on their corpus's test split (716a2756: the equal draw and the 3,204 texts with the third judge's labels) |
 | `second_on_its_test.json`, `second_on_released_test.json`, `second_real_workbooks.json` | The second head promoted (07573040: corpus cfe5bcb4, the official job at d974962a) against the first (ca66e5f2) and the head before the day (cef8a43c), at single precision, written by the code at d974962a |
 | `weights_real_workbooks.json`, `round_two_weights_on_its_test.json` | Fits at other weights of an ordinary table's label, on the 899 tables and on all 1,331 (the strict check in force), on the real-workbook texts and on the corpus's test split |
+| `round_three_real_workbooks.json`, `round_three_on_its_test.json`, `round_three_weights_on_its_test.json` | The head fitted with BIRD's training tables as ordinary tables (corpus 10861aa9, the official job at b35dc99a; not promoted), at a weight of 4 and of 2 and 8, against the promoted head (called `released` in the two scored on the pod) |
 | `ordinary_tables_judgments.jsonl` | Every judge's verdict on every fire on the training tables (WikiTableQuestions' and BIRD's), by the text's sha256, and the label settled from them: what `training/schema_org/fixtures/ordinary_sheets.jsonl` holds (`scripts/ordinary_tables_fixture.py` settles them) |
 
 `scripts/` holds what `training/schema_org` does not: `embed_job.sh` and `embed_texts.py` (one GPU lease that embeds a

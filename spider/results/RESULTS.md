@@ -10,6 +10,68 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## BIRD's training tables as ordinary tables of the Schema.org corpus: the head fitted with them fires 81 right and 21 wrong on real workbooks where the promoted one fires 91 and 34; fewer wrong fires and fewer right ones, so it is not promoted (2026-11-29)
+
+The head in the runtime bundle is still 07573040, the second promoted in the entry below. What is on main is the
+corpus source and its labels; the next fit uses them.
+
+**Why these tables.** The promoted head has five fires left on WikiTableQuestions' training tables that nobody has
+judged, so those tables have no more labels to give it, and its wrong fires on real workbooks are on tables of other
+shapes: orders, prices, staff, statistics. Going from 899 of those tables to all 1,331 took the wrong fires from 40
+to 34 under one rule. BIRD's 69 training databases hold the other shapes (retail, sales, staff, government,
+geography). Each table's first 500 rows are read as a sheet someone uploads (`training/schema_org/real_sheets.py`
+`bird_training_databases`); a database with all of its tables is one split group. 512 tables give 1,428 texts. Three
+heads fired 529 specific properties on them, which three blind judges read: 166 right (addresses, countries,
+telephone numbers, postal codes), 316 wrong (durations, currencies, end dates, head counts), 45 set aside. The
+fixture holds 6,210 texts of 1,843 tables of the two sets: 812 right, 2,155 wrong, 370 set aside.
+
+**What the head fitted on them does** (corpus 10861aa9, 53,583 instances, the corpus the generator builds clean at
+4b7c6dc1; the official job at b35dc99a on a leased GPU; single precision):
+
+| | promoted (07573040) | with BIRD's tables, weight 4 | weight 2 | weight 8 |
+|---|---|---|---|---|
+| real workbooks (2,105 judged fires): right / wrong | 91 / 34 | 81 / 21 (and one fire not judged, as in the next two) | 84 / 28 | 82 / 22 |
+| precision | .728 | .794 | .750 | .788 |
+| fires the two judges leave undecided | 62 | 57 | 59 | 57 |
+| WikiTableQuestions dev: right / wrong | 61 / 10 | 59 / 7 | 60 / 9 | 59 / 4 |
+| the fresh workbooks | 12 / 14 | 9 / 11 | 9 / 15 | 9 / 14 |
+| the demo datasets | 11 / 6 | 7 / 1 | 9 / 2 | 9 / 0 |
+| messy | 5 / 2 | 4 / 1 | 4 / 1 | 3 / 1 |
+| DataBench | 2 / 2 | 2 / 1 | 2 / 1 | 2 / 3 |
+| this corpus's test split, all (6,953): recall / precision | .965 / .954 | .963 / .954 | | |
+| publishers (3,099) | .972 / .939 | .970 / .936 | | |
+| strata kept out of training (1,759) | .973 / .932 | .969 / .929 | | |
+| Wikidata (2,921) | .962 / .965 | .959 / .966 | | |
+| ordinary tables no head was fitted on (930 texts, BIRD's among them) | .79 / .73 | .77 / .83 | | |
+| properties qualified, classes released | 65, 13 | the same 65, the same 13 | | |
+| hand-written probes, property layer | pass | pass | pass | pass |
+
+No property is lost or gained. The head is more careful everywhere: thirteen wrong fires fewer and ten right ones
+(addressLocality 10 / 2 -> 7 / 1, currency 5 / 3 -> 3 / 0, address 4 / 2 -> 4 / 0, termCode 2 / 3 -> 2 / 1, endDate
+3 / 6 -> 3 / 4). The judges' labels on BIRD's tables read sound: currency is called wrong on tables of amounts that
+show no currency, addressLocality right on columns of cities and wrong on surnames and provinces. Four of the ten
+right fires lost are on the demo datasets, all on the summary of a whole table (currency and priceCurrency on the
+contracts and orders tables, addressLocality on customers): BIRD's tables give `currency` 26 wrong labels on table
+summaries and no right one.
+
+The loss of right fires is in the weights, not in the thresholds: with no check on ordinary tables at all this head
+fires 82 right and 23 wrong, where the promoted head's weights fire 92 and 36. Where the two can be set at the same
+count of right fires, about 81, this head has 21 wrong where the promoted head's weights have 30 at 73 right and 31
+at 89. It is the better separator and it sits
+at a more careful point; the promoted head's point was the bar (wrong fires down by half, right fires by no more
+than a tenth: here 38% and 11%).
+
+**Not promoted.** It trades right fires for wrong ones about one for one, and takes right fires off the product's
+own demo tables. What would move both: right labels on business tables for the properties BIRD's tables only
+refute (currency, priceCurrency, endDate on the summary of a table), which neither public set holds in number.
+
+A cell of one BIRD table holds a carriage return, which stopped the corpus build under Python 3.11 (its CSV writer
+leaves it unquoted; 3.13 and later quote it, and the fixture's texts were written under 3.14). The loader reads it
+as a line feed and all 6,210 judged texts read the same under both.
+
+Records: `training/schema_org/records/2026-11-29/round_three_real_workbooks.json`,
+`round_three_on_its_test.json`, `round_three_weights_on_its_test.json`, `probes.txt`.
+
 ## The Schema.org property head, second promotion of the day: every training table as an ordinary table, three judges, an ordinary table's label weighing four, and a threshold check that knows how few ordinary tables it has: 91 right and 34 wrong on real workbooks (the first promoted head 82 and 52, the head before it 98 and 481) (2026-11-29)
 
 The runtime bundle holds the head 07573040 (corpus cfe5bcb4, 52,155 instances; the official job at d974962a on a
