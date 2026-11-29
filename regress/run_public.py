@@ -14,6 +14,10 @@ Sets (regress/eval_sets.py loads them; a sample is a committed list of ids, regr
   wtq-train-open   seeded training questions SQUALL does not annotate (a fifth of training, the questions its SQL did not
                    write; test questions are not screened so): read for diagnosis, never a gate
   databench-train  DataBench train 001-049 (at most 60,000 rows), 400 seeded questions; never a gate
+  freshdev, messy  our own dev sets (regress/run_dev_decisions.py serves them), read here by the models that write every
+                   query only: each workbook as a client sends it (fresh dev as the Sheets sidebar reads it, messy as a
+                   client's upload), every worksheet one table under its first line, so that the table of accuracy holds
+                   each model alone on every row. A workbook the clients refuse is read by no model (outcome refused).
 Systems:
   engine       the Decisions path alone (engine/tables.py TableQuery.select_query): the erred answer's likeliest pick
                is its answer, no model writes a query. Its records hold every listed answer's grade (built right) and
@@ -82,6 +86,9 @@ SAMPLES = PUBLIC / "samples"
 WORK = eval_sets.REPO / "regress" / "results" / "public"
 FRONTIER = ("neon", "opus", "fable")     # the systems in which a model writes the query for every question
 SYSTEMS = ("engine", "prereasoner", *FRONTIER)
+# Our own dev sets, read by the models that write every query (the owner's table, 2026-11-29: each model alone on every row): a
+# workbook as a client sends it, every worksheet one table under its first line (run_dev_decisions.UPLOADS).
+OWN_SETS = {"freshdev": ("fd/", "sidebar"), "messy": ("messy", "grids")}
 CLICKED = "prereasoner, likely wrong retried too"     # a summary's line: the served set with every likely-wrong answer's Retry clicked
 NEON_MODEL, OPUS_MODEL, FABLE_MODEL = "gemini-4-neon", "claude-opus-5-5", "claude-fable-5-2"
 # Dollars per million tokens (input; output with thinking) on 2026-11-22: OpenRouter's model list for Gemini 4 Neon, the
@@ -299,13 +306,21 @@ def items_of(name: str, size: int | None, skip: int) -> tuple[list, dict, dict]:
         return items, {}, sql
     if name.startswith("wtq-"):
         return eval_sets.wtq_test(sample(name)["ids"]), {}, {}
+    if name in OWN_SETS:
+        import regress.run_dev_decisions as dev
+        return dev.items_of(name, None), {}, {}
     raise SystemExit(f"unknown set {name}")
 
 
 def raw_tables(item) -> list[dict]:
     """The question's table as its dataset ships it, one SQL table: a DataBench dataset's all.parquet named by its tab,
-    or a WikiTableQuestions csv named "table"; a blank header is "column N", a repeated one "name (2)"."""
+    or a WikiTableQuestions csv named "table"; a blank header is "column N", a repeated one "name (2)". A workbook of
+    our own sets (OWN_SETS): the tables a client sends for it, one per worksheet."""
     import csv
+    own = next((upload for prefix, upload in OWN_SETS.values() if item.id.startswith(prefix)), None)
+    if own is not None:     # a workbook of ours: its worksheets as a client sends them, each one table under its first line
+        import regress.run_dev_decisions as dev
+        return [{"name": table["name"], "columns": table["columns"], "rows": table["rows"]} for table in dev.tables_of(item, own)]
     if item.id.startswith("db/"):
         import pandas as pd
         frame = pd.read_parquet(eval_sets._databench_root() / item.book / "all.parquet")
@@ -475,7 +490,14 @@ def run_frontier(system: str, items, sink, done, ledger: Ledger, batch: str, thr
         for group in groups.values():
             if ledger.stopped:
                 break
-            tables = raw_tables(group[0])
+            try:
+                tables = raw_tables(group[0])
+            except Exception as error:     # a workbook the clients refuse (a worksheet over their limits): no model reads it
+                for item in group:
+                    sink.write(json.dumps({"id": item.id, "book": item.book, "question": item.question, "outcome": "refused", "right": False,
+                                           "error": f"{type(error).__name__}: {str(error)[:200]}"}, ensure_ascii=False) + "\n")
+                sink.flush()
+                continue
             pending.extend((item, pool.submit(one, item, tables)) for item in group)
             while len(pending) > threads * 3:
                 keep(*pending.pop(0))
@@ -1059,6 +1081,8 @@ def main() -> int:
         target.write_text("".join(json.dumps(held[key], ensure_ascii=False, default=str) + "\n" for key in held if key in done), encoding="utf-8", newline="\n")
     print(f"{args.run} {args.set} / {args.system}: {len(items)} questions, {len(done)} already done, refused: {limits or 'none'}; "
           f"spend so far ${ledger.total():.2f} of ${args.cap:g}", flush=True)
+    if args.set in OWN_SETS and args.system not in FRONTIER:
+        raise SystemExit(f"{args.set} is served by regress/run_dev_decisions.py --served; here only {', '.join(FRONTIER)} read it")
     with open(target, "a", encoding="utf-8", newline="\n") as sink:
         if args.system in ("engine", "prereasoner"):
             run_engine(args.system, items, limits, sql, sink, done, ledger, batch, args.threads)

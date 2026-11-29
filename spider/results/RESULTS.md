@@ -10,6 +10,82 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## Fresh dev's second round (144 questions on 27 new workbooks) read as served: 111 right at release d6d95bc6, 120 at d8944086 (months under a year's heading, a run of months, totals over their blocks, a block's title); the public sets level, 1,144 of 1,450 as served and 1,181 with every likely-wrong answer's Retry clicked, against Gemini 4 Neon's 1,258 and Claude Opus 5.5's 1,245 (2026-11-29)
+
+- **The second round** (d23ae329; `regress/sets/fresh_dev`, FD-0209 to FD-0352): 144 questions on 27 workbooks of
+  publications no rule was written for, built as the first round was, so that the gap the unseen set showed could be
+  worked on without opening it. Fresh dev is now 320 questions on 71 workbooks.
+- **Its first read, before any rule** (as served through the Sheets sidebar's payload at release d6d95bc6): 111 of
+  144 right after the retry (77.1%), the engine's own answer 93 (64.6%); the unseen set read 73.6% and 61.5% at the
+  same release. By the mark the engine's own answer carried: very likely correct 36, 33 right; likely correct 72, 53
+  right; likely wrong 9, 5 right; very likely wrong 20, 2 right, all 20 right after the retry; 7 requests refused or
+  failed and 1 asked for its parts. The 51 first answers that were not right, by family: 12 a month under a year's
+  heading; 6 a worksheet over the add-ins' 256-column limit (one workbook); 4 a YYYYMM date column; 4 an answer asked
+  rounded or in a unit the sheet does not hold; 4 a state, unincorporated and incorporated total over counties and
+  cities; 3 a census division over its states with the total at the foot; 18 others.
+- **The change** (d8944086; `DECISIONS.md`, 2026-11-29): a month under its heading's year, a run of months, totals
+  printed over their blocks above a total at the foot, a block's title over its year bands.
+- **Selection replays** (`--record`, a checkout frozen at d8944086 against one frozen at d23ae329; tags
+  `first-sel-1129` before, `n-sidebar-1129`, `n-1129`, `n-upload-1129`, `n-demo-1129` after; the references are the
+  whole-sheet records). First answers right:
+
+  | Set | before | after | gained | lost | a right answer listed | unwarned wrong |
+  |---|---|---|---|---|---|---|
+  | fresh dev, the Sheets sidebar's payload, 320 | 240 | 253 | 14 | 1 | 257 -> 269 | 31 -> 24 |
+  | of it round one, 176 | 151 | 151 | 0 | 0 | 159 -> 159 | 7 -> 7 |
+  | of it round two, 144 | 89 | 102 | 14 | 1 | 98 -> 110 | 24 -> 17 |
+  | messy, a client's upload, 120 | 103 | 103 | 0 | 0 | | |
+  | messy, the whole workbook, 120 | 104 | 104 | 0 | 0 | | |
+  | the demo set, 91 | 86 | 86 | 0 | 0 | | |
+
+  Gained: FD-0215 to FD-0218, FD-0221 to FD-0223, FD-0226, FD-0232, FD-0233, FD-0242 to FD-0245. Lost: FD-0225, now
+  very likely wrong, so retried as served. On the whole sheet round one is 146 -> 147 (FD-0109). WikiTableQuestions dev
+  and DataBench dev replay at exact parity with their references at d8944086 (tag `base-1129`).
+- **As served at d8944086** (`--served --upload sidebar --keep`, tag `served-sidebar-n`; `--served --upload --keep`,
+  tag `served-messy-n`; references `regress/sets/dev_decisions/served_upload_sidebar/freshdev.jsonl.gz` and
+  `served_upload_web/messy.jsonl.gz`). Fresh dev: the engine's own answer 249 -> 260 of 320, after the retry
+  274 -> 283 (88.4%); round one unchanged at 156 and 163 of 176; round two 93 -> 104 and 111 -> 120 of 144 (gained
+  after the retry: FD-0215, 0216, 0217, 0221, 0222, 0232, 0233, 0242, 0244; none lost). Messy unchanged: 108 and 114
+  of 120 by its review, 102 and 107 by the key alone.
+- **The public benchmark** (`regress/run_public.py --run 2026-11-29-months --system prereasoner`, at 5c8de261, which
+  is d8944086's engine with the runner's click measure; records `regress/sets/public/records/2026-11-29-months`;
+  spend $3.85). Against `2026-11-27-four-marks`, right of the questions within the upload limit:
+
+  | Set | the engine's own answer | as served (very likely wrong retried) | with every likely-wrong answer's Retry clicked | Gemini 4 Neon | Claude Opus 5.5 |
+  |---|---|---|---|---|---|
+  | DataBench test, 450 | 339 -> 342 | 365 -> 363 | 375 (83.3%) | 399 | 404 |
+  | WikiTableQuestions test, 1,000 | 745 -> 746 | 780 -> 781 | 806 (80.6%) | 859 | 841 |
+  | both, 1,450 | 1,084 -> 1,088 (75.0%) | 1,145 -> 1,144 (78.9%) | 1,181 (81.4%) | 1,258 (86.8%) | 1,245 (85.9%) |
+
+  The rules of 28 and 29 November were written from real sheets' misses and leave the public sets where they were.
+- **Where the public gap is** (the same records, totals by the mark the engine's own answer carried; Neon's and
+  Opus's answers from `2026-11-22-benchmark` on the same questions):
+
+  | Mark | answers | engine right | right after the retries | Neon right | Opus right | the engine or Neon right |
+  |---|---|---|---|---|---|---|
+  | very likely correct | 281 | 262 | 262 | 264 | 260 | 268 |
+  | likely correct | 862 | 703 | 703 | 760 | 760 | 793 |
+  | likely wrong | 148 | 81 | 118 | 124 | 119 | 130 |
+  | very likely wrong | 159 | 42 | 98 | 110 | 106 | 119 |
+  | all | 1,450 | 1,088 | 1,181 | 1,258 | 1,245 | 1,310 |
+
+  On the 307 retried answers the retries end 18 behind Neon alone (216 against 234): 16 answers the engine had right
+  are wrong afterwards, and on 18 the retry is wrong where Neon alone was right. The other 57 of the 77 behind Neon
+  are answers marked likely correct, where the engine is right on 81.6% and Neon on 88.2%. The engine or Neon is right
+  on 1,310 of 1,450 (90.3%): ninety percent on the public sets cannot come from the retry, and needs the engine right
+  on a large share of the 178 answers it gives wrong with no warning.
+- **A Retry click on every likely-wrong answer, on the dev sets** (measured by replaying the click,
+  `KnowledgeReasoner.retry`, on each served record's likely-wrong answers, outside the evaluator; its recorded
+  answers are `regress/sets/retry_calls/*retry-likely-wrong*`). At d8944086: fresh dev 20 such answers, 13 right before and 19 after, so 283 ->
+  289 of 320 (round one 163 -> 167, round two 120 -> 122); messy 18, 16 right before and 14 after, so 114 -> 112 of
+  120 (messy7 fixed; messy11, messy95 and messy111 broken). At release d6d95bc6 the same click gave fresh dev 274 ->
+  282 and messy 114 -> 112.
+- **Measured and not kept.** A printed row total read by its figures on sheets of months across (written for the
+  climate workbook's miss): WikiTableQuestions dev unchanged in first answers, and two answers that were flagged
+  wrong became unwarned wrong. A stated value's key pooled across the columns that hold it: no set gained.
+- **Checks.** `tests.test_sheet_compile` 88, `tests.test_answer` 41, `tests.test_program` 115; ruff clean.
+
+
 ## Two measurements after the equal draw, neither in the trainer or the corpus: a fit of the Schema.org head with no seed qualifies every property the five seeds disagree on and is higher on held-out rows; ordinary sheets in the corpus (744 real-workbook texts, the judges' unreviewed verdicts) cut wrong fires on 160 unseen workbooks by two thirds, precision .17 -> .36, at no cost on the corpus's own held-out rows (2026-11-29)
 
 Both follow from the entry below and decide what a promotion waits on. Scratch fits on the GPU embeddings of that

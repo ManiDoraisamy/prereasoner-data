@@ -1,4 +1,4 @@
-"""The dev replay: the Decisions path through the one own-data selection on the 896 dev questions (messy dev, the
+"""The dev replay: the Decisions path through the one own-data selection on the 1,040 dev questions (messy dev, the
 WikiTableQuestions dev sample, DataBench dev and our fresh dev set; regress/eval_sets.py loads them) and the demo gate's
 91 questions, each held to its measured reference. No frozen set is read.
 
