@@ -1,0 +1,182 @@
+[
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\eeoc_eeo3_public_use_file_2012_2022.csv",
+  "question": "On the US line (the national total) for 2022, how many Hispanic female members are reported?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\eeoc_eeo3_public_use_file_2012_2022.csv",
+  "question": "In 2022, how many of the state lines (DC counts as one; the US total line does not) report more than 20,000 white male members?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\eeoc_eeo3_public_use_file_2012_2022.csv",
+  "question": "On the US line for 2022, what is the total number of members summed over all seven races and both sexes?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\eeoc_eeo3_public_use_file_2012_2022.csv",
+  "question": "top 3 states by hispanic male applicants in 2022, not counting the US line",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\eeoc_eeo3_public_use_file_2012_2022.csv",
+  "question": "which year had the most white male members on the US line",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\eeoc_eeo3_public_use_file_2012_2022.csv",
+  "question": "which race had the fewest referrals on the US line in 2022, men and women together",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nhtsa_nits_noncrash_injuries_2020_2021.xlsx",
+  "question": "In the Hazard sheet, which of the four section headings of hazard patterns (falls, vehicle parts, burns, other injuries/incidents) has the largest combined sample size? Do not count the separate 'Other or Not Specified' line or the TOTAL line.",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nhtsa_nits_noncrash_injuries_2020_2021.xlsx",
+  "question": "In the Pattern by age sheet, what is the sample size for 'Injured by Closing Door' among people aged 15 to 24?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nhtsa_nits_noncrash_injuries_2020_2021.xlsx",
+  "question": "In the Pattern by age sheet, what is the average sample size per age group for 'Cut by Part of Vehicle', taken over the nine age groups?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nhtsa_nits_noncrash_injuries_2020_2021.xlsx",
+  "question": "how many hazard patterns have more than 1,000 sampled cases, total line excluded",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nhtsa_nits_noncrash_injuries_2020_2021.xlsx",
+  "question": "top 3 age groups by sampled cases of overexertion",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nhtsa_nits_noncrash_injuries_2020_2021.xlsx",
+  "question": "total sampled cases across the five burn diagnoses (scald, thermal, chemical, not spec., electrical)",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\sba_7a_504_monthly_yearly_activity_fy2025.xlsx",
+  "question": "According to the Yearly sheet, how many 504 loans were approved in fiscal year 2012?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\sba_7a_504_monthly_yearly_activity_fy2025.xlsx",
+  "question": "In fiscal year 2025, in which approval month did the 7(a) program approve the most loans?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\sba_7a_504_monthly_yearly_activity_fy2025.xlsx",
+  "question": "In fiscal year 2020, how many more loans did the 7(a) program approve than the 504 program, according to the Yearly sheet?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\sba_7a_504_monthly_yearly_activity_fy2025.xlsx",
+  "question": "how many fiscal years did 504 approve more than 9,000 loans",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\sba_7a_504_monthly_yearly_activity_fy2025.xlsx",
+  "question": "total 504 dollars approved in the approval months oct through dec 2024",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\sba_7a_504_monthly_yearly_activity_fy2025.xlsx",
+  "question": "avg 7(a) loans approved per month in fy2025",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nps_acreage_summary_fy2026.xlsx",
+  "question": "In the Listing of Acreage, what is the gross area of Yosemite National Park, in acres?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nps_acreage_summary_fy2026.xlsx",
+  "question": "In the Summary of Acreage, not counting the Total line, which type of area has the most private acres?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nps_acreage_summary_fy2026.xlsx",
+  "question": "In the Acreage by State sheet, how many of the states and territories listed (not counting the Total line) have a gross area of more than 1,000,000 acres?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nps_acreage_summary_fy2026.xlsx",
+  "question": "top 3 states by acres the park service owns in fee",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nps_acreage_summary_fy2026.xlsx",
+  "question": "how many more gross acres does yellowstone have than yosemite",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nps_acreage_summary_fy2026.xlsx",
+  "question": "avg private acres per type of area, total line excluded",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_report_federal_obligations_health_rd_by_agency_fy2002_2018.xlsx",
+  "question": "How much did the Food & Drug Administration obligate for health research and development in fiscal year 2012, in millions of dollars as the sheet reports?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_report_federal_obligations_health_rd_by_agency_fy2002_2018.xlsx",
+  "question": "From fiscal year 2002 through 2017, in which year did the Department of Defense report its largest health R&D obligation?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_report_federal_obligations_health_rd_by_agency_fy2002_2018.xlsx",
+  "question": "What was the average annual health R&D obligation of the National Institutes of Health over fiscal years 2013 through 2017, in millions of dollars?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_report_federal_obligations_health_rd_by_agency_fy2002_2018.xlsx",
+  "question": "top 3 agencies listed under other agencies (outside HHS) by 2016 health r&d obligations, leaving out the other agencies total and grand total lines",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_report_federal_obligations_health_rd_by_agency_fy2002_2018.xlsx",
+  "question": "which got more health r&d money in 2015, cdc or fda",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_report_federal_obligations_health_rd_by_agency_fy2002_2018.xlsx",
+  "question": "how many agencies listed under other agencies (outside HHS) had more than $200 million in 2014, leaving out the other agencies total and grand total lines",
+  "answer_type": "number"
+ }
+]

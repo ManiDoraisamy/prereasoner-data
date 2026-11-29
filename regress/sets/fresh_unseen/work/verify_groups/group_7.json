@@ -1,0 +1,182 @@
+[
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_pdg_area_rates_fy2025.xlsx",
+  "question": "How many patients were counted in the Diabetes mellitus diagnosis group in the Navajo Area in fiscal year 2023?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_pdg_area_rates_fy2025.xlsx",
+  "question": "Adding together fiscal years 2021 through 2025, which IHS Area had the highest total number of visits for the Alcohol dependence syndrome diagnosis group?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_pdg_area_rates_fy2025.xlsx",
+  "question": "In fiscal year 2025, how many diagnosis groups in the Alaska Area had more than 10,000 patients?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_pdg_area_rates_fy2025.xlsx",
+  "question": "top 3 diagnosis groups by visits in navajo for fy 2024, highest first",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_pdg_area_rates_fy2025.xlsx",
+  "question": "which fiscal year had the most normal pregnancy visits in navajo",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_pdg_area_rates_fy2025.xlsx",
+  "question": "total diabetes visits across all 12 areas in fy 2025",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fs_fia_reference_species.csv",
+  "question": "How many records in the species reference table have a created date in 2024?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fs_fia_reference_species.csv",
+  "question": "What is the average wood specific gravity (green volume, dry weight basis) across all rows whose genus is Pinus, counting the variety rows and the genus-level 'pine spp.' row?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fs_fia_reference_species.csv",
+  "question": "Which species has the higher bark volume percentage in the table: ponderosa pine or lodgepole pine?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fs_fia_reference_species.csv",
+  "question": "scientific name for nuttall oak",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fs_fia_reference_species.csv",
+  "question": "which 3 genera have the most rows in the table, most first",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fs_fia_reference_species.csv",
+  "question": "which genus has the most woodland species",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_cder_nme_new_biologic_approvals_1985_2025.xlsx",
+  "question": "How many of the products approved in 2016 had a Priority review designation?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_cder_nme_new_biologic_approvals_1985_2025.xlsx",
+  "question": "In which month of 1996 did FDA approve the largest number of the products listed in this compilation?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_cder_nme_new_biologic_approvals_1985_2025.xlsx",
+  "question": "On what date did FDA approve Viagra (sildenafil citrate)?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_cder_nme_new_biologic_approvals_1985_2025.xlsx",
+  "question": "top 3 years by number of orphan drug approvals, most first",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_cder_nme_new_biologic_approvals_1985_2025.xlsx",
+  "question": "average number of approvals per year from 2015 through 2024",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_cder_nme_new_biologic_approvals_1985_2025.xlsx",
+  "question": "how many more NDAs than BLAs were approved in 2020",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nasa_roses_grant_stats_through_roses24.xlsx",
+  "question": "In ROSES 2003, how many proposals in total were submitted to the program elements of the Planetary Science division?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nasa_roses_grant_stats_through_roses24.xlsx",
+  "question": "For ROSES 2004, what was the average number of proposals selected per program element in the Heliophysics division?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nasa_roses_grant_stats_through_roses24.xlsx",
+  "question": "In which ROSES year did the program element 'Planetary Geology and Geophysics (PGG)' receive the largest number of submitted proposals?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nasa_roses_grant_stats_through_roses24.xlsx",
+  "question": "how many terrestrial hydrology proposals were selected in roses 2024",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nasa_roses_grant_stats_through_roses24.xlsx",
+  "question": "top 3 programs in the heliophysics division by proposals submitted in roses 2024, most first",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nasa_roses_grant_stats_through_roses24.xlsx",
+  "question": "how many earth science division programs had a selection rate above 50% in roses 2024",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscourts_bankruptcy_filings_table_f2_dec_2025.xlsx",
+  "question": "Across the four Texas districts (TX,N, TX,E, TX,S and TX,W), how many nonbusiness Chapter 13 cases were commenced in total during the 12-month period ending December 31, 2025?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscourts_bankruptcy_filings_table_f2_dec_2025.xlsx",
+  "question": "How many more Chapter 7 cases in total (business and nonbusiness together) were commenced in the CA,C district than in the FL,M district?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscourts_bankruptcy_filings_table_f2_dec_2025.xlsx",
+  "question": "Which of the eleven numbered circuits had the largest number of Chapter 12 cases commenced during the 12-month period ending December 31, 2025?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscourts_bankruptcy_filings_table_f2_dec_2025.xlsx",
+  "question": "business chapter 11 cases in NY,S",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscourts_bankruptcy_filings_table_f2_dec_2025.xlsx",
+  "question": "top 3 districts by chapter 15 cases, most first, not counting circuit or total lines",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscourts_bankruptcy_filings_table_f2_dec_2025.xlsx",
+  "question": "average total filings per district in the 10th circuit",
+  "answer_type": "number"
+ }
+]

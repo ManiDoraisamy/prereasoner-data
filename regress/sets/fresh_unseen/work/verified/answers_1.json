@@ -1,0 +1,349 @@
+[
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#1",
+  "sheet": "Table 8 (Patents)",
+  "answer": 5667,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 8 (patents issued to U.S. residents), row Michigan, FY 2026 column (col E); FY 2025 is 5584."
+ },
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#2",
+  "sheet": "Table 6 (Patents)",
+  "answer": "2026",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 6 Design column, maximum over all years is 54678 in 2026; Table 1's Patents Issued > Design row agrees (54678 in FY 2026)."
+ },
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#3",
+  "sheet": "Table 6 (Patents)",
+  "answer": 1559153,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 6 Utility column summed over the 2015-2019 rows (295460+304568+315367+306912+336846); Table 1 has 295459 for 2015 but the question names Table 6."
+ },
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#4",
+  "sheet": "Table 8 (Patents)",
+  "answer": [
+   "California",
+   "Texas",
+   "New York"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 8 FY 2026 column over state/territory rows excluding the Total line: California 46913, Texas 10590, New York 7452 (next Massachusetts 6338)."
+ },
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#5",
+  "sheet": "Table 29A (TM)",
+  "answer": 16,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 29A Classes column over the 50 applicant rows, counting values > 200 (lowest counted is Ghost Global LLC 201; none equal 200)."
+ },
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#6",
+  "sheet": "Table 8 (Patents)",
+  "answer": 3677,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 8 row California: FY 2025 50590 minus FY 2026 46913."
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#1",
+  "sheet": "A1",
+  "answer": 28229,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table A1 Self-Insured block, row Health Benefits Only, Number of Plans column (A2 agrees)."
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#2",
+  "sheet": "A6",
+  "answer": [
+   "Assets in Registered Investment Companies",
+   "Assets in Direct Filing Entities",
+   "Debt Instruments"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table A6 asset rows (excluding TOTAL ASSETS), All Plans Total column: 51055, 45185, 41483 (next Partnership/Joint Venture Interests 34956)."
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#3",
+  "sheet": "B1",
+  "answer": 16544,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table B1 All Plans section, All Plans Total Participants (thousands) column: Health and Other 42673 minus Other 26129."
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#4",
+  "sheet": "A1",
+  "answer": "Health Benefits Only",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table A1 Self-Insured block, Number of Plans by Type of Benefit: Health Benefits Only 28229 beats the Health and Other Benefits subtotal 22443 and every detailed type (largest 17360)."
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#5",
+  "sheet": "A6",
+  "answer": 5,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table A6 asset rows excluding TOTAL ASSETS, All Plans Total column > 30000: Registered Investment Companies, Direct Filing Entities, Debt Instruments, Partnership/Joint Venture Interests, U.S. Government Securities."
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#6",
+  "sheet": "A6",
+  "answer": 5404.0,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table A6 Stock row, Total columns of Self-Insured 10276, Mixed-Insured 5475, Fully Insured 461, averaged."
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#1",
+  "sheet": "Data for Diagnoses",
+  "answer": 561825.067823473,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows Year 2023, Characteristic Level Age 75+ Years, Maternal/Neonatal Stays Excluded, Diagnosis Heart failure (CIR019); Total Number of Stays, Weighted."
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#2",
+  "sheet": "Data for Diagnoses",
+  "answer": "2021",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "All Inpatient Stays rows with Diagnosis COVID-19 (listed only 2020-2022): rate 320.52, 468.24, 246.15; 2023 is not in the top ten (below 145)."
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#3",
+  "sheet": "Data for Diagnoses",
+  "answer": 8,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "All Inpatient Stays, Maternal/Neonatal Excluded, Rank 1 rows for 2004-2014: Pneumonia in 2004-2011, Septicemia in 2012-2014."
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#4",
+  "sheet": "Data for Diagnoses",
+  "answer": [
+   "Septicemia",
+   "Diabetes mellitus with complication",
+   "Depressive disorders"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows Year 2023, Characteristic Level Medicaid, Maternal/Neonatal Excluded, ranks 1-3 (by weighted stays 384365, 172790, 155700)."
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#5",
+  "sheet": "Data for Diagnoses",
+  "answer": 38474.99590381002,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Year 2023, Characteristic Sex, Diagnosis Septicemia: weighted stays Males 1300115.248228 minus Females 1261640.252324 (same with maternal stays included or excluded)."
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#6",
+  "sheet": "Data for Diagnoses",
+  "answer": 650.7421719863488,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "All Inpatient Stays rows for Septicemia, years 2016-2019, Rate of Stays per 100,000 (589.62, 641.62, 679.4886, 692.2401) averaged; identical with maternal included or excluded."
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#1",
+  "sheet": "Supplement 2",
+  "answer": 39.89931183701968,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Supplement 2 Baseline rows, Census division 8. Mountain, Urban/rural location 6. Noncore, p50 column."
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#2",
+  "sheet": "Supplement 2",
+  "answer": 4,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Supplement 2 Baseline rows for the nine divisions with location 0. Total, p90 > 30: West North Central 44.8, East South Central 41.7, West South Central 38.0, Mountain 33.9 (South Atlantic 29.25 is below)."
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#3",
+  "sheet": "Supplement 1",
+  "answer": "5. Micropolitan",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Supplement 1 Hospital location geocodes (Google Maps vs. AHA), region and division 0. Total, Mean area of patient's ZIP Code column: Micropolitan 219.17 vs Noncore 218.59 (sheet label carries the code prefix '5.')."
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#4",
+  "sheet": "Supplement 2",
+  "answer": [
+   "8. Mountain",
+   "9. Pacific"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Supplement 2 Scenario 2 (driving) rows with location 6. Noncore by division, p50: Mountain 46.92, Pacific 40.36 (next West South Central 38.89); sheet labels carry code prefixes '8.' and '9.'."
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#5",
+  "sheet": "Supplement 2",
+  "answer": "3. Medium metropolitan",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Supplement 2 Baseline rows with region and division 0. Total, p50: Medium metropolitan 6.273 vs Small metropolitan 5.979 (sheet label carries the code prefix '3.')."
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#6",
+  "sheet": "Supplement 2",
+  "answer": 6.365777313065717,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Supplement 2 Baseline region rows (Northeast, Midwest, South, West with division and location 0. Total), p50 averaged: 5.3654, 6.4419, 7.8274, 5.8284."
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#1",
+  "sheet": "2022 Page",
+  "answer": 4.31,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Q11 block, Total row, Mean column."
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#2",
+  "sheet": "2022 Page",
+  "answer": [
+   "Benefits/Incentives/Work-Life Balance",
+   "Staff Training/Staff Development",
+   "Operations Management"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Q10 block, Number of Responses column: 389, 313, 191 (next Teamwork/Team-Building 176); the Percentage column ranks the same three first."
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#3",
+  "sheet": "2022 Page",
+  "answer": "EMA",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Q4_2 block, Region rows, Strongly agree column: AF 0.162, EMA 0.227, IAP 0.136."
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#4",
+  "sheet": "2022 Page",
+  "answer": 17,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Total-row Mean of each of the 30 rated items (Q1 through Q11, sub-items counted separately) >= 4.00; Q2_2 is exactly 4 and is counted (16 if strictly above 4)."
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#5",
+  "sheet": "2022 Page",
+  "answer": 26.11438806291746,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Q12 (Do you telework?) Region rows, Yes column: EMA 0.69952 minus AF 0.43838, times 100."
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#6",
+  "sheet": "2022 Page",
+  "answer": 19.666666666666668,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Q1 (My training needs are assessed) Region rows, Strongly agree column: AF 0.148, EMA 0.274, IAP 0.168, simple mean times 100."
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#1",
+  "sheet": "fdic_failed_bank_list",
+  "answer": 92,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Count of rows whose Closing Date (d-Mon-yy) falls in 2011."
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#2",
+  "sheet": "fdic_failed_bank_list",
+  "answer": "2010",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows counted by Closing Date year: 2010 has 157 (2009 has 140)."
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#3",
+  "sheet": "fdic_failed_bank_list",
+  "answer": "Flagstar Bank, N.A.",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row Bank Name Signature Bank, City New York, State NY (closed 12-Mar-23), Acquiring Institution column; the other Signature Bank is in Windsor, CO."
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#4",
+  "sheet": "fdic_failed_bank_list",
+  "answer": [
+   "GA",
+   "FL",
+   "IL"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows counted by State: GA 94, FL 76, IL 71 (next CA 44)."
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#5",
+  "sheet": "fdic_failed_bank_list",
+  "answer": 18,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows counted by State: GA 94 minus FL 76."
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#6",
+  "sheet": "fdic_failed_bank_list",
+  "answer": 93.0,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows counted by Closing Date year for 2008-2012 (25, 140, 157, 92, 51), averaged over 5 years."
+ }
+]

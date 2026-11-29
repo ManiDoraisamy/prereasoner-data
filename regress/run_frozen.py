@@ -1,8 +1,12 @@
-"""The frozen read: our frozen questions on public US government workbooks (regress/sets/fresh_frozen: the 212 its
-review found right) through the served entry and the retry each mark owes, as regress/run_dev_decisions.py --served
-measures the dev sets (ServedEntry: engine/knowledge.py KnowledgeReasoner.serve inside an analysis execution context
-on its own request database, then KnowledgeReasoner.settled). A launch gate reads it once; it is never read for
-development.
+"""The frozen read: our frozen questions on public US government workbooks through the served entry and the retry each
+mark owes, as regress/run_dev_decisions.py --served measures the dev sets (ServedEntry: engine/knowledge.py
+KnowledgeReasoner.serve inside an analysis execution context on its own request database, then
+KnowledgeReasoner.settled). --set unseen reads regress/sets/fresh_unseen (208 questions on 52 workbooks from sites the
+other sets do not draw on, each key reached again by a blind check); --set frozen reads regress/sets/fresh_frozen (the
+212 its review found right, read on 2026-11-28 and spent). A launch gate reads a set once; neither is read for
+development. --upload sends each workbook as a client does (run_dev_decisions.uploaded_tables): sidebar, the Google
+Sheets sidebar's payload, the tab the question was written on first and eight tabs at most; web, the web upload's,
+which refuses a workbook of more than eight worksheets. Without it the engine is given the whole file.
 
 Totals only. No question, answer, reading or id is printed, and the report written to
 regress/sets/frozen_reads/<date>-<tag>.json holds counts alone: how many answers are right before the retry (the
@@ -15,7 +19,7 @@ the Decisions API and kept in regress/sets/calls, and the retry model's answers 
 read can be replayed. The messy benchmark's frozen split is read by its own owner (python -m regress.run_messy
 --split frozen), which also reports totals only.
 
-usage: python -X utf8 -m regress.run_frozen --tag NAME [--threads 4] [--resume]
+usage: python -X utf8 -m regress.run_frozen --set unseen|frozen --tag NAME [--upload [sidebar|web]] [--threads 4] [--resume]
 """
 from __future__ import annotations
 
@@ -34,7 +38,8 @@ import regress.run_dev_decisions as dev
 from regress import eval_sets
 
 READS = eval_sets.SETS / "frozen_reads"
-SET = "freshfrozen"
+SETS = {"unseen": ("freshunseen", "fresh_unseen", eval_sets.fresh_unseen), "frozen": ("freshfrozen", "fresh_frozen", eval_sets.fresh_frozen)}
+UPLOADS = {"sidebar": "sidebar", "web": "file"}     # --upload -> the way run_dev_decisions.uploaded_tables sends a file
 
 
 def totals(rows: list[dict]) -> dict:
@@ -55,7 +60,10 @@ def totals(rows: list[dict]) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--set", required=True, choices=sorted(SETS), dest="which")
     parser.add_argument("--tag", required=True)
+    parser.add_argument("--upload", nargs="?", const="sidebar", choices=sorted(UPLOADS),
+                        help="send each workbook as a client does: sidebar (default), or web")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--resume", action="store_true", help="skip the questions this tag's progress file already holds")
     args = parser.parse_args()
@@ -63,15 +71,17 @@ def main() -> int:
     # the code this run reads with is the code loaded now: its commit is read before the first question, not after the last
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip())
+    name, folder, load = SETS[args.which]
+    upload = UPLOADS.get(args.upload)
     out = dev.ROOT / "regress" / "results" / "frozen" / args.tag
     out.mkdir(parents=True, exist_ok=True)
-    batch = f"{datetime.date.today().isoformat()}-{args.tag}-{SET}-{os.getpid()}"
+    batch = f"{datetime.date.today().isoformat()}-{args.tag}-{name}-{os.getpid()}"
     replay = dev.Replay(eval_sets.CallStore(eval_sets.CALLS, batch), out / "misses", True)
     llm.DECISIONS_TRANSPORT = replay
     query_replay = dev.QueryReplay(eval_sets.CallStore(dev.RETRY_CALLS, batch))
     llm.QUERY_TRANSPORT = query_replay
     with dev.capturing():
-        items = eval_sets.fresh_frozen()
+        items = load()
     progress = out / "progress.jsonl"
     measured = []
     if args.resume and progress.exists():
@@ -86,12 +96,12 @@ def main() -> int:
                 continue
             clock = time.perf_counter()
             try:
-                if item.book != book:
-                    book, tables = item.book, dev.tables_of(item)
+                if dev.workbook_key(item, upload) != book:
+                    book, tables = dev.workbook_key(item, upload), dev.tables_of(item, upload)
                 first, final = entry.ask(tables, item.question)
-                row = dev.served_row(item, SET, first if isinstance(first, dict) else {}, final if isinstance(final, dict) else {})
-            except Exception as error:     # a request that raises is an error the person sees
-                row = {"id": item.id, "set": SET, "route": None, "level": None, "first": "error", "first_right": False, "final": "error",
+                row = dev.served_row(item, name, first if isinstance(first, dict) else {}, final if isinstance(final, dict) else {})
+            except Exception as error:     # a request that raises (an upload the importer refuses too) is an error the person sees
+                row = {"id": item.id, "set": name, "route": None, "level": None, "first": "error", "first_right": False, "final": "error",
                        "final_right": False, "retried": False, "why": type(error).__name__}
             row = {key: row.get(key) for key in ("id", "route", "level", "first", "first_right", "final", "final_right", "retried")}
             row.update(form=item.form, domain=item.family, seconds=round(time.perf_counter() - clock, 1))
@@ -100,8 +110,8 @@ def main() -> int:
             measured.append(row)
             if (at + 1) % 20 == 0:     # progress without outcomes
                 print(f"{at + 1}/{len(items)} {round(time.time() - started)}s", flush=True)
-    report = {"set": "fresh_frozen", "questions": len(items), "tag": args.tag, "date": datetime.date.today().isoformat(),
-              "commit": commit, "dirty": dirty,
+    report = {"set": folder, "questions": len(items), "tag": args.tag, "date": datetime.date.today().isoformat(),
+              "upload": args.upload, "commit": commit, "dirty": dirty,
               "calls_batch": batch, "retry_tokens_sent": list(query_replay.tokens), "seconds": round(time.time() - started, 1),
               "totals": totals(measured)}
     READS.mkdir(parents=True, exist_ok=True)

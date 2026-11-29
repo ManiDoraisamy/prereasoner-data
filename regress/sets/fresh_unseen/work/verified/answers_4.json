@@ -1,0 +1,350 @@
+[
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#1",
+  "sheet": "Table 1a",
+  "answer": "2022",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 1a row '20–24' (Age at diagnosis), No. columns 2021-2024: 5596, 5711, 5675, 5461; Table 1b's same row also peaks in 2022."
+ },
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#2",
+  "sheet": "Table 1a",
+  "answer": 12051,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 1a Region of residence rows South (19816) and West (7765), 2024 No. column; Tables 1b, 2a and 2b give the same two figures."
+ },
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#3",
+  "sheet": "Table 1a",
+  "answer": 7161.5,
+  "other_reading": "The same 'Female' line under Sex in Table 1b (United States plus the 7 territories and freely associated states) gives (6617+7048+7405+7851)/4.",
+  "other_answer": 7230.25,
+  "problem": null,
+  "how": "Table 1a row 'Female' under Sex, No. columns 2021-2024 (6531, 6986, 7344, 7785), mean of the four."
+ },
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#4",
+  "sheet": "Table 16",
+  "answer": [
+   "District of Columbia",
+   "Georgia",
+   "Nevada"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 16 rows Alabama..Wyoming (50 states + DC), Diagnosis 2024 'Total' Rate column: 26.5, 21.9, 19.2 (next Florida 18.5); the aged-13+ rate gives the same three."
+ },
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#5",
+  "sheet": "Table 16",
+  "answer": 8,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 16 rows Alabama..Wyoming, Diagnosis 2024 'Total' No. > 1000: CA, FL, GA, IL, NJ, NY, NC, TX."
+ },
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#6",
+  "sheet": "Table 18",
+  "answer": "Miami-Fort Lauderdale-Pompano Beach, FL",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 18 'Rank' column (based on 2024 diagnosis rate) equal to 1 (rate 29.7)."
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#1",
+  "sheet": "Res Bldg Prop Typ Est 2003-2023",
+  "answer": "2005",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "DEATHS block, Multifamily column, years 2003-2023: maximum 510 in 2005 (same in the multifamily total of 'Res Bld Fire Death Est by Cause')."
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#2",
+  "sheet": "Res Bldg Prop Typ Est 2003-2023",
+  "answer": 108700,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "FIRES block, year 2023: '1 & 2 Family' 207400 minus 'Multifamily' 98700."
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#3",
+  "sheet": "Res Bldg Fire Est by Cause",
+  "answer": [
+   "Cooking",
+   "Other Unintentional, Careless",
+   "Heating"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "OVERALL Residential Building Fires block, 2023 row, cause columns: Cooking 167800, Other Unintentional, Careless 31500, Heating 27900."
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#4",
+  "sheet": "Res Bldg Fire Est by Cause",
+  "answer": 887100,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "OVERALL Residential Building Fires block, Cooking column, 2019-2023: 178100+192600+170000+178600+167800."
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#5",
+  "sheet": "Nonres Bldg Est 2003-2023",
+  "answer": 12,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "FIRES block 'Overall Nonresidential Buildings' column, 2003-2023 values > 100000 (2003-2005, 2007, 2015, 2017-2023)."
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#6",
+  "sheet": "Nonres Prop Type Est 2003-2023",
+  "answer": 17560,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "FIRES block 'Stores and Offices' column, 2019-2023 (18700, 16500, 17500, 18900, 16200), mean."
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#1",
+  "sheet": "TOTAL DUCK SUMM",
+  "answer": "2024-11-16",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'# DUCKS' column over all dated rows: maximum 249 on 2024-11-16 (DUCK by BLIND TOTAL agrees)."
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#2",
+  "sheet": "TOTAL DUCK SUMM",
+  "answer": 7,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'# HUNTERS' column > 50 on dated rows (10-12, 11-16, 11-23, 12-07, 12-14, 12-15, 01-11); HUNTER by BLIND TOTAL and TOTAL BIRD SUMM agree."
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#3",
+  "sheet": "TOTAL BIRD SUMM",
+  "answer": "Slough - West Side",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Blind table (BLIND #, LOCATION, # DUCKS) summed by LOCATION: Slough - West Side 2356, Slough - East Side 2048, Field 32 (DUCK by BLIND totals agree)."
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#4",
+  "sheet": "TOTAL DUCK SUMM",
+  "answer": 804,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'# DUCKS' summed over the 12 dated rows in December 2024."
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#5",
+  "sheet": "TOTAL DUCK SUMM",
+  "answer": 29.75,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'# HUNTERS' over the 12 dated rows in January 2025 (sum 357) divided by 12."
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#6",
+  "sheet": "HUNTER by BLIND",
+  "answer": [
+   "4",
+   "6",
+   "11"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "TOTAL row by blind column: blind 4 143, blind 6 134, blind 11 132 (next 21 with 125); the blind table on TOTAL BIRD SUMM agrees."
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#1",
+  "sheet": "Historical Data",
+  "answer": 8784,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'UPR Examiner Staff' (Staffing block), column dated 2026-10-01."
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#2",
+  "sheet": "Historical Data",
+  "answer": 963,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'Examiner Hires' (monthly), columns 2025-10 through 2026-09 summed."
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#3",
+  "sheet": "Historical Data",
+  "answer": "2025-12",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'UPR Unexamined Inventory', columns 2025-10 through 2026-10: maximum 795610 in 2025-12."
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#4",
+  "sheet": "Historical Data",
+  "answer": [
+   "2800",
+   "3600",
+   "3700"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'UPR Examiner Staff by Technology Center' rows, column 2026-10: 2800 1382, 3600 1376, 3700 1246."
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#5",
+  "sheet": "Historical Data",
+  "answer": 7.5,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'UPR Traditional First Action Pendency by Technology Center' rows 1600 (23.6) and 3600 (16.1), column 2026-10."
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#6",
+  "sheet": "Historical Data",
+  "answer": 62.916666666666664,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'Examiner Attritions', columns 2025-10 through 2026-09 (sum 755) divided by 12."
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#1",
+  "sheet": " Mech Pg. 1",
+  "answer": 346522441,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'Cancer Centers Grants-P20/P30', Amount/Total column."
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#2",
+  "sheet": " Mech Pg. 1",
+  "answer": [
+   "Clinical Investigator Award-K08",
+   "Physician Scientist Award (Program)-K12",
+   "Career Transition Award-K99"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 10 K-award lines under Career Program (K00..K99), Amount column: 52509965, 17127656, 13210377."
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#3",
+  "sheet": " Mech Pg. 1",
+  "answer": 3,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 10 K-award lines under Career Program, Number column > 50: K00 80, K08 225, K99 96."
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#4",
+  "sheet": " Mech Pg. 1",
+  "answer": "Other Specialized Centers",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows 'SPOREs' (119314520) and 'Other Specialized Centers' (135793355), Amount column."
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#5",
+  "sheet": " Mech Pg. 1",
+  "answer": 505776407,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The three 'NIH Management Fund/SSF Assessment' rows (R&D Contracts 71094961, Intramural Research 310781833, RMS 123899613), Amount column summed."
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#6",
+  "sheet": " Mech Pg. 1",
+  "answer": 51.9,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 10 K-award lines under Career Program, Number column: 519 (equals the Subtotal, Career Program line) divided by 10."
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#1",
+  "sheet": "25tbl11",
+  "answer": 366,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Agency row 'Navajo Nation' (Arizona), 'Aggravated assault' column."
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#2",
+  "sheet": "25tbl11",
+  "answer": [
+   "San Carlos Apache",
+   "Navajo Nation",
+   "Chickasaw Nation"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "All 130 agency rows, 'Violent crime' column: 612, 404, 149 (next Cheyenne River Tribal 144)."
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#3",
+  "sheet": "25tbl11",
+  "answer": 5,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 25 agency rows under Washington with 'Violent crime' = 0 (Quinault, Sauk-Suiattle, Shoalwater Bay, Snoqualmie, Upper Skagit)."
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#4",
+  "sheet": "25tbl11",
+  "answer": "Oklahoma",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'Property crime' column summed by state header: Oklahoma 1748, Washington 1318, Florida 689."
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#5",
+  "sheet": "25tbl11",
+  "answer": 117,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 11 agency rows under Arizona, 'Motor vehicle theft' column summed."
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#6",
+  "sheet": "25tbl11",
+  "answer": 30.75,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 4 agency rows under Montana, 'Violent crime' column (15, 70, 14, 24) mean."
+ }
+]

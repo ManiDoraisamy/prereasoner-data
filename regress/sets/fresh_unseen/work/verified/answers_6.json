@@ -1,0 +1,342 @@
+[
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#1",
+  "sheet": "T1",
+  "answer": 422.496,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "T1 row 'LME, grade A cash' (unit 'do.' = cents per pound) under the 'Price, annual average' block, 2021 column."
+ },
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#2",
+  "sheet": "T1",
+  "answer": "2021",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "T1 row 'Imports for consumption, refined' across 2018-2022 (919,000 t in 2021 is the highest; T16's Refined total for 2021 and 2022 agrees)."
+ },
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#3",
+  "sheet": "T2",
+  "answer": 8,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "T2's 14 mine rows (ranked and '(9)' rows), counting those whose 'County and State' ends in ', AZ' (Morenci, Safford, Sierrita, Bagdad, Pinto Valley, Ray, Mission, Silver Bell)."
+ },
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#4",
+  "sheet": "T2",
+  "answer": 222000,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "T2 2022 quantity column: Morenci 401,000 minus Bingham Canyon 179,000 metric tons."
+ },
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#5",
+  "sheet": "T18",
+  "answer": [
+   "India",
+   "Canada",
+   "Malaysia"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "T18 2022 country rows (excluding Other and Total), Copper-alloy scrap 'Gross weight' column, sorted descending (65,700; 46,200; 41,700); the copper-content column gives the same order."
+ },
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#6",
+  "sheet": "T18",
+  "answer": 470300,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "T18 2022 country rows, Unalloyed copper scrap quantity > 20,000 t (Belgium, Canada, China, Japan, Korea, Malaysia, Thailand), summed; T14's unalloyed scrap column gives the same."
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#1",
+  "sheet": "Table 1",
+  "answer": 87.6,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 1 row 'Northeast' (US geographic region), column 'Reported percentage (%)' = 0.876, i.e. 87.6%."
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#2",
+  "sheet": "Table 1",
+  "answer": [
+   "25-34",
+   "35-44",
+   "13-24"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 1 'Age at test' rows, 'Number of HIV tests' column sorted descending (660,412; 444,931; 388,432); Tables 6 and 7 (non-health care only) give the same order."
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#3",
+  "sheet": "Table 3",
+  "answer": 4,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 3 the 11 site-type rows under 'Total, Health care settings', 'Persons tested for HIV No.' column > 100,000 (CHCs, STD clinics, Emergency department, Other clinical site types)."
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#4",
+  "sheet": "Table 3",
+  "answer": 638,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 3 the ten rows labelled 'Community settings - ...', 'Persons newly diagnosed with HIV No.' column, summed."
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#5",
+  "sheet": "Appendix Table 1",
+  "answer": 197601,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Appendix Table 1 'Number of HIV tests' column: Florida 290,259 minus Georgia 92,658."
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#6",
+  "sheet": "Appendix Table 1",
+  "answer": "Florida",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Appendix Table 1 jurisdiction rows (excluding Total), 'Persons previously diagnosed with HIV No.' column max (Florida 2,450; next Texas excl. Houston 1,330); Appendix Table 5 agrees."
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#1",
+  "sheet": "Table 16",
+  "answer": "1991",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 16 year rows 1990-2024, Total column minimum (5,040 in 1991)."
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#2",
+  "sheet": "Table 16",
+  "answer": 4,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 16 year rows 1990-2024 where Defensive > Affirmative (2006, 2007, 2022, 2023); no ties."
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#3",
+  "sheet": "Table 17",
+  "answer": [
+   "Afghanistan",
+   "China, People's Republic",
+   "Turkey"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 17 COUNTRY block (excluding Total, All other countries, Unknown), 2024 column sorted descending (25,410; 1,560; 1,080; next Ethiopia 1,060)."
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#4",
+  "sheet": "Table 17",
+  "answer": "Asia",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 17 REGION block rows (excluding Total), 2019 column max (Asia 9,230)."
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#5",
+  "sheet": "Table 20",
+  "answer": 2630,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 20 SEX block, 2024 column: Male 13,900 minus Female 11,270."
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#6",
+  "sheet": "Table 20",
+  "answer": 2656,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 20 row '0 to 17 years', columns 2015-2024 (10 values summing to 26,560), mean."
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#1",
+  "sheet": "Table 1",
+  "answer": 2622.40965963849,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 1 row 'Automated clearinghouse (ACH)', 2024 'Average ($)' column."
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#2",
+  "sheet": "Table 1",
+  "answer": "Credit cards",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 1 rows 'Credit cards' and 'Debit cards', 2021 and 2024 Number columns (credit +31.8%, CAGR 9.64%; debit +13.0%, CAGR 4.15%; credit also larger in absolute increase)."
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#3",
+  "sheet": "Figure 1. Value",
+  "answer": "2006",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Figure 1. Value, Checks column over Period 2000-2024 years with data (ND years skipped); max 41.47 trillion in 2006."
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#4",
+  "sheet": "Figure 2. Number",
+  "answer": 4,
+  "other_reading": "Most years 2000-2024 are ND (not reported) for checks; read as every calendar year rather than only the surveyed years, the count cannot be determined, and 2001-02, 2004-05 and 2007-08 lie between surveyed values above 20 billion (linear interpolation would give 12 years, 2000-2011).",
+  "other_answer": null,
+  "problem": null,
+  "how": "Figure 2. Number, Checks column, surveyed years with values > 20 billion (2000, 2003, 2006, 2009; 2012 is 19.75)."
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#5",
+  "sheet": "Table 1",
+  "answer": 25.4731928046838,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 1 row 'Checks' (not 'Checks written'), Value ($ trillions) columns for 2015, 2018, 2021, 2024, mean."
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#6",
+  "sheet": "Table 1",
+  "answer": 187.715409445,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 1 2024 Number (billions): 'Credit cards' 67.1456 plus 'Debit cards' 120.5698 (equals the 'Cards' line; Figure 2's credit + non-prepaid + prepaid debit gives the same)."
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#1",
+  "sheet": "Unit Profile",
+  "answer": 0.768,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Unit Profile row with Unit ID 782 (unique), Upload column."
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#2",
+  "sheet": "Unit Profile",
+  "answer": 106,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Unit Profile rows with State 'OH' and Technology 'Fiber', counted."
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#3",
+  "sheet": "Unit Profile",
+  "answer": [
+   "OH",
+   "FL",
+   "AZ"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Unit Profile rows counted by State (OH 197, FL 115, AZ 107, next GA 105)."
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#4",
+  "sheet": "Unit Profile",
+  "answer": "Cox",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Unit Profile mean of Download grouped by ISP (Cox 352.02, next Charter 341.58)."
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#5",
+  "sheet": "Unit Profile",
+  "answer": 122.0873786407767,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Unit Profile rows with ISP 'Verizon' (103 units), mean of Upload."
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#6",
+  "sheet": "Unit Profile",
+  "answer": 538,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Unit Profile Technology counts: DSL 1,139 minus Cable 601."
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#1",
+  "sheet": "National",
+  "answer": 200369,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "National sheet FY 2012 row, Wyoming block Acres column."
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#2",
+  "sheet": "National",
+  "answer": "1997",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "National sheet FY rows 1990-2025, Total block Sales column max (10 in FY1997, unique; the sum of the state Sales columns peaks there too)."
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#3",
+  "sheet": "National",
+  "answer": 41,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "National sheet Total block Sales column, FY 2000-2009 rows summed (3+2+4+2+6+9+5+5+2+3)."
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#4",
+  "sheet": "National",
+  "answer": "Wyoming",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "National sheet FY 2025 row, Leases column of each state block (Wyoming 95, next Utah 55)."
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#5",
+  "sheet": "National",
+  "answer": 98183,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "National sheet FY 2025 row, Acres: Wyoming 179,891 minus Colorado 81,708."
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#6",
+  "sheet": "National",
+  "answer": 16,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "National sheet Utah block Acres column, FY rows with value > 100,000 (FY1990-FY2005)."
+ }
+]

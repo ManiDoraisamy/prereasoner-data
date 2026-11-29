@@ -1,0 +1,350 @@
+[
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#1",
+  "sheet": "nass_quickstats_land_values_by_state",
+  "answer": 3060,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Value of the one row with State KENTUCKY, Year 2019, Data Item 'AG LAND, PASTURELAND - ASSET VALUE, MEASURED IN $ / ACRE'."
+ },
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#2",
+  "sheet": "nass_quickstats_land_values_by_state",
+  "answer": [
+   "RHODE ISLAND",
+   "NEW JERSEY",
+   "MASSACHUSETTS"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Year 2026 rows with Data Item 'AG LAND, INCL BUILDINGS - ASSET VALUE, MEASURED IN $ / ACRE' (48 states, no OTHER STATES row), sorted by Value: 23,600, 17,000, 15,200."
+ },
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#3",
+  "sheet": "nass_quickstats_land_values_by_state",
+  "answer": "1981",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "IOWA rows for 'AG LAND, INCL BUILDINGS - ASSET VALUE, MEASURED IN $ / ACRE', Years 1970-1990; maximum Value 1,999 in 1981."
+ },
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#4",
+  "sheet": "nass_quickstats_land_values_by_state",
+  "answer": 6,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Year 2026 'AG LAND, INCL BUILDINGS - ASSET VALUE, MEASURED IN $ / ACRE' rows with Value > 10,000 (RI, NJ, MA, CT, CA, IA at 10,100; next is MD at 9,950)."
+ },
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#5",
+  "sheet": "nass_quickstats_land_values_by_state",
+  "answer": 2260,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "NEBRASKA 2020: 'AG LAND, CROPLAND, IRRIGATED' 5,570 minus 'AG LAND, CROPLAND, NON-IRRIGATED' 3,310 ($ / acre)."
+ },
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#6",
+  "sheet": "nass_quickstats_land_values_by_state",
+  "answer": 1550,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of TEXAS 'AG LAND, PASTURELAND - ASSET VALUE, MEASURED IN $ / ACRE' Values for 2015-2019 (1,530, 1,500, 1,520, 1,570, 1,630)."
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#1",
+  "sheet": "Table4A_Duals",
+  "answer": 174351,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Kentucky row, CMS (July 1, 2011) column 'Medicaid Dually Enrolled'."
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#2",
+  "sheet": "Table4A_Duals",
+  "answer": 18,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Count of the 46 state rows with CMS 'Medicaid Enrollment, Unduplicated counts' > 1,000,000 (same column and values on Table4C)."
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#3",
+  "sheet": "Table4H1_Uninsured Pct Total",
+  "answer": 23608583,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of ACS 'Uninsured Population' for the states with ACS 'Total Population' > 10 million (California, Florida, Illinois, New York, Ohio, Pennsylvania, Texas)."
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#4",
+  "sheet": "Table4D_All Managed Care",
+  "answer": [
+   "Hawaii",
+   "California",
+   "Massachusetts"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "46 state rows sorted by KFF 'State HMO Penetration' (0.5296, 0.4293, 0.3454; next New York 0.3133)."
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#5",
+  "sheet": "Table4D_All Managed Care",
+  "answer": "Maryland",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'State HMO Penetration' Maryland 0.3019 vs Michigan 0.2955."
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#6",
+  "sheet": "Table4H1_Uninsured Pct Total",
+  "answer": 1014907.8260869565,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of ACS 'Uninsured Population' over the 46 state rows (sum 46,685,760 / 46)."
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#1",
+  "sheet": "Table 1",
+  "answer": -509694,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Annual section, row 2009, Balance 'Goods' column (equals the sum of the 2009 monthly goods balances)."
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#2",
+  "sheet": "Table 1",
+  "answer": "2025-03",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Monthly section (1992 Jan - 2026 Sep), Balance 'Total' column; minimum -132,983 in 2025 Mar."
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#3",
+  "sheet": "Table 2",
+  "answer": 179814,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Annual row 2025 of the exports table: 'Financial Services' 214,010 minus 'Insurance Services' 34,196."
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#4",
+  "sheet": "Table 1",
+  "answer": 2810214,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of the Imports 'Goods' column over the monthly rows 2026 Jan through 2026 Sep (Aug marked (R))."
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#5",
+  "sheet": "Table 2",
+  "answer": [
+   "Other Business Services",
+   "Travel",
+   "Financial Services"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Annual row 2025 of the exports table, the 11 category columns excluding Total, sorted: 284,149, 214,094 ('Travel 1', footnote mark dropped), 214,010."
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#6",
+  "sheet": "Table 5",
+  "answer": 26910.4,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of the annual 'Passenger Fares' imports for 2015-2019 (23,929, 22,182, 27,888, 29,793, 30,760); Table 5 is the only sheet with a passenger fares column."
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#1",
+  "sheet": "MPR",
+  "answer": 583024,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row with PRESS RELEASE NUMBER 24-084, column NUMBER OF PRODUCTS RECALLED."
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#2",
+  "sheet": "MPR",
+  "answer": 4,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows with TOTAL PERCENT CORRECTED** > 0.60 (24-740 at 1.0, 23-780 0.69, 23-025 0.64, 23-080 0.74); 3 rows have no value."
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#3",
+  "sheet": "MPR",
+  "answer": 576378,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 23-204: CORRECTED MANUFACTURER LEVEL 612,252 minus CORRECTED CONSUMER LEVEL 35,874."
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#4",
+  "sheet": "MPR",
+  "answer": [
+   "23-022",
+   "23-204",
+   "23-201"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 33 rows with a NUMBER OF PRODUCTS RECALLED, sorted: 37,000,000, 5,521,749, 2,429,800 (next 24-109 at 1,898,761)."
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#5",
+  "sheet": "MPR",
+  "answer": 129496,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of NUMBER OF PRODUCTS RECALLED for the five rows with PRESS RELEASE DATE 2024-02-22 (24-127, 24-128, 24-130, 24-129, 24-740)."
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#6",
+  "sheet": "MPR",
+  "answer": "2023",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Count of the 35 recall rows by the year of PRESS RELEASE DATE (datetime and m/d/yyyy text parsed): 2022 13, 2023 14, 2024 8."
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#1",
+  "sheet": "dhs_state_immigration_data_flat_file_2013_2024",
+  "answer": 85020,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of 'Refugees Total' over the 52 rows (50 states, DC, Puerto Rico; no total row) with Year 2016."
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#2",
+  "sheet": "dhs_state_immigration_data_flat_file_2013_2024",
+  "answer": "Texas",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of 'Refugees Total' per State over Years 2013-2024; Texas 57,580, then California 50,100."
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#3",
+  "sheet": "dhs_state_immigration_data_flat_file_2013_2024",
+  "answer": "2016",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "California rows, 'Lawful Permanent Residents Total' by Year; maximum 223,140 in 2016 (2024 is 217,420)."
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#4",
+  "sheet": "dhs_state_immigration_data_flat_file_2013_2024",
+  "answer": [
+   "Florida",
+   "New York",
+   "New Jersey"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Year 2019 rows sorted by 'Naturalizations Per Million' (4,476.682, 4,392.204, 4,127.473; ranks 1-3 in the rank column)."
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#5",
+  "sheet": "dhs_state_immigration_data_flat_file_2013_2024",
+  "answer": 15,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Year 2024 rows with 'Lawful Permanent Residents Total' > 20,000 (smallest qualifying Michigan 20,750; Ohio 19,960 below; DC and Puerto Rico below)."
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#6",
+  "sheet": "dhs_state_immigration_data_flat_file_2013_2024",
+  "answer": 2218.3333333333335,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of Ohio 'Refugees Total' over the 12 Years 2013-2024 (sum 26,620 / 12)."
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#1",
+  "sheet": "Target Table",
+  "answer": 1080,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Category 5 'Feta Cheese', column 'Short Term Targets Sales Weighted Mean (mg sodium per 100g)'."
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#2",
+  "sheet": "Target Table",
+  "answer": 212,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'2010 Baseline Sales Weighted Mean' of row 29 - R (1,134) minus row 29 - P (922)."
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#3",
+  "sheet": "Target Table",
+  "answer": "Bakery",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of '2010 Baseline Sample Size Number of products/items' over the rows under each section heading; Bakery 2,759, next Mixed Ingredient Dishes 1,877."
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#4",
+  "sheet": "Target Table",
+  "answer": [
+   "Parmesan and Other Hard Cheese",
+   "Process Cheese/Cheese Food",
+   "Blue Cheese"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows under the Dairy heading sorted by '2010 Baseline Sales Weighted Mean': 1,579, 1,351, 1,235 (next Feta Cheese 1,139)."
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#5",
+  "sheet": "Target Table",
+  "answer": 340,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of 'Short Term Targets Sales Weighted Mean' for categories 161-163 under Toddler/Baby Food (200, 250, 570)."
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#6",
+  "sheet": "Target Table",
+  "answer": 6,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows under the Snacks heading with 'Short Term Targets Upper Bound' > 800 (112, 115, 116, 117, 119, 120); the P/R pairs 111 and 113 are at 650 and 530, so counting by category number gives the same 6."
+ }
+]

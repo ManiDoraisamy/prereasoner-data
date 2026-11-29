@@ -12,6 +12,7 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
   databench(split)            DataBench train 001-049, dev 050-065 (graded as the dev measurement graded), test 066-080
                               (graded by databench_eval's own default_compare: regress/databench_compare.py)
   fresh_dev()                 our 176 questions on 44 public US government workbooks (sets/fresh_dev)
+  fresh_frozen(), fresh_unseen()  the frozen sets on other such workbooks, read only by regress/run_frozen.py
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
 
 Every set is a list of training.named.evaluate.Item: an id, the question, the workbook it reads (``load`` compiles it),
@@ -28,6 +29,7 @@ from __future__ import annotations
 
 import ast
 import csv
+import functools
 import gzip
 import hashlib
 import importlib.util
@@ -354,6 +356,8 @@ def databench(split: str = "dev", max_rows: int | None = None) -> list[Item]:
 # ------------------------------------------------------------------------------------------------------- fresh dev
 FRESH_DEV = SETS / "fresh_dev"
 FRESH_FROZEN = SETS / "fresh_frozen"
+FRESH_UNSEEN = SETS / "fresh_unseen"
+FRESH_ROOTS = {"fd": FRESH_DEV, "ff": FRESH_FROZEN, "fu": FRESH_UNSEEN}     # a fresh item's id prefix -> its set's folder
 RELATIVE = 1e-4
 SERIAL_FIRST, SERIAL_LAST = 1, 2958465     # Excel's serial days (1900-01-01 .. 9999-12-31)
 _fresh_common = None
@@ -495,6 +499,23 @@ def fresh_workbook(path: Path) -> dict:
     return {"name": path.name, "tabs": [{"name": path.stem, "rows": rows}]}
 
 
+def fresh_file(item) -> Path:
+    """The workbook file a fresh set's item reads, as downloaded: its set's folder (by the id's prefix), then its book."""
+    return FRESH_ROOTS[item.id.split("/", 1)[0]] / item.book
+
+
+@functools.lru_cache(maxsize=None)
+def _fresh_tabs(prefix: str) -> dict[str, str]:
+    with open(FRESH_ROOTS[prefix] / "questions.jsonl", encoding="utf-8") as source:
+        return {f"{prefix}/{row['id']}": str(row.get("sheet") or "") for row in map(json.loads, source)}
+
+
+def fresh_tab(item) -> str:
+    """The tab a fresh set's question was written on ("sheet"), read from that item's own set alone: the tab in view
+    when the Sheets sidebar sends the workbook."""
+    return _fresh_tabs(item.id.split("/", 1)[0]).get(item.id, "")
+
+
 def _fresh_loader(name: str, root: Path = FRESH_DEV):
     def load():
         from engine.program.catalog import Catalog
@@ -553,6 +574,30 @@ def fresh_frozen() -> list[Item]:
             items.append(Item(f"ff/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_FROZEN),
                               lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), None, []))
+    return items
+
+
+def fresh_unseen() -> list[Item]:
+    """The unseen set (sets/fresh_unseen): questions on public U.S. federal workbooks from sites neither fresh set draws
+    on, each key computed by a program and reached again by a blind check; the questions verification.json "scored",
+    graded by the same rules, an answer in the form the sheet writes it (gold_as_written) right too (Item.alternate).
+    Read at a launch gate only (regress/run_frozen.py --set unseen, totals only) and never for development: nothing
+    else loads it."""
+    verification = json.loads((FRESH_UNSEEN / "verification.json").read_text(encoding="utf-8"))
+    if _sha256(FRESH_UNSEEN / "questions.jsonl") != verification["questions_sha256"]:
+        raise RuntimeError("fresh_unseen/questions.jsonl is not the file its review verified")
+    scored = set(verification["scored"])
+    items = []
+    with open(FRESH_UNSEEN / "questions.jsonl", encoding="utf-8") as source:
+        for line in source:
+            row = json.loads(line)
+            if row["id"] not in scored:
+                continue
+            answer_type, gold, written = row["answer_type"], row["gold"], row.get("gold_as_written")
+            also = (lambda rows, t=answer_type, w=written: fresh_agree(t, fresh_answer(list(rows), t), w)) if written not in (None, "") else None
+            items.append(Item(f"fu/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
+                              _fresh_loader(row["workbook_file"], FRESH_UNSEEN),
+                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), also, []))
     return items
 
 

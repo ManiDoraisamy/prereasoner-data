@@ -214,21 +214,14 @@ def csv_text(rows) -> str:
 UPLOADS = {"freshdev": "file", "messy": "grids", "wtq": "csv", "databench": "csv"}
 # --upload sidebar: a workbook file as the Google Sheets sidebar sends it, which reads the tab in view first and as many
 # tabs as one read holds (sheets-addon/Code.js workbookPlan_, GRID_LIMITS.sheets), where the web upload refuses a
-# workbook of more worksheets than that. The tab in view is the tab the question was written on.
+# workbook of more worksheets than that. The tab in view is the tab the question was written on (eval_sets.fresh_tab).
 SIDEBAR_TABS = 8
 UPLOAD_JS = Path(__file__).with_name("upload_sheets.js")
 
 
-@functools.lru_cache(maxsize=1)
-def _question_tabs() -> dict[str, str]:
-    """{fresh dev item id: the tab its question was written on} (sets/fresh_dev/questions.jsonl "sheet")."""
-    with open(eval_sets.FRESH_DEV / "questions.jsonl", encoding="utf-8") as source:
-        return {f"fd/{row['id']}": str(row.get("sheet") or "") for row in map(json.loads, source)}
-
-
 def workbook_key(item, upload: str | None):
     """What a replay holds a workbook's request tables by: the workbook, and under the sidebar's way the tab in view."""
-    return (item.book, _question_tabs().get(item.id, "")) if upload == "sidebar" else item.book
+    return (item.book, eval_sets.fresh_tab(item)) if upload == "sidebar" else item.book
 
 
 class UploadRefused(RuntimeError):
@@ -257,7 +250,7 @@ def uploaded_tables(item, raw: dict, how: str) -> list[dict]:
     a live host's cells; "sidebar", the workbook file's tabs so, the tab in view first and SIDEBAR_TABS of them at most;
     "csv", each tab rendered to CSV text."""
     tabs = [tab for tab in raw.get("tabs") or () if (tab.get("sheetType") or "grid") == "grid"]
-    path = eval_sets.FRESH_DEV / item.book if how in ("file", "sidebar") else None
+    path = eval_sets.fresh_file(item) if how in ("file", "sidebar") else None
     if path is not None and path.suffix.lower() == ".csv":
         sheets = ((path.stem, path.read_bytes().decode("utf-8-sig", errors="replace")),)
     elif how == "file":
@@ -265,7 +258,7 @@ def uploaded_tables(item, raw: dict, how: str) -> list[dict]:
         sheets = held if len(held) > 1 else tuple((path.stem, text) for _name, text in held)
     elif how in ("grids", "sidebar"):
         if how == "sidebar":     # the tab in view first, then workbook order, as many as one read holds
-            in_view = _question_tabs().get(item.id, "")
+            in_view = eval_sets.fresh_tab(item)
             tabs = sorted((tab for tab in tabs if tab.get("rows") and len(tab["rows"]) > 1), key=lambda tab: tab["name"] != in_view)[:SIDEBAR_TABS]
         body = json.dumps(tabs, ensure_ascii=False, sort_keys=True)
         source = Path(tempfile.gettempdir()) / f"upload-grids-{hashlib.sha256(body.encode('utf-8')).hexdigest()[:20]}.json"

@@ -1,0 +1,218 @@
+[
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nass_quickstats_land_values_by_state.csv",
+  "question": "kentucky pasture value per acre in 2019",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nass_quickstats_land_values_by_state.csv",
+  "question": "In 2026, which three states had the highest value per acre of agricultural land including buildings? List them from highest to lowest.",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nass_quickstats_land_values_by_state.csv",
+  "question": "In which year from 1970 through 1990 was the value per acre of agricultural land including buildings in Iowa at its highest?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nass_quickstats_land_values_by_state.csv",
+  "question": "how many states had farmland incl buildings worth more than $10,000 an acre in 2026",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nass_quickstats_land_values_by_state.csv",
+  "question": "In Nebraska in 2020, how much higher, in dollars per acre, was the value of irrigated cropland than the value of non-irrigated cropland?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nass_quickstats_land_values_by_state#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nass_quickstats_land_values_by_state.csv",
+  "question": "avg texas pastureland value per acre, 2015 through 2019",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_expected_payer_coding_supplement4.xlsx",
+  "question": "According to the CMS enrollment data, how many of Kentucky's Medicaid enrollees were dually enrolled?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_expected_payer_coding_supplement4.xlsx",
+  "question": "how many states have cms medicaid enrollment above 1 million",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_expected_payer_coding_supplement4.xlsx",
+  "question": "What is the combined uninsured population, according to the ACS, of the listed states whose total ACS population is above 10 million?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_expected_payer_coding_supplement4.xlsx",
+  "question": "top 3 states by hmo penetration, highest first",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_expected_payer_coding_supplement4.xlsx",
+  "question": "Which state has the higher State HMO Penetration in the KFF data, Maryland or Michigan?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "ahrq_hcup_expected_payer_coding_supplement4#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_expected_payer_coding_supplement4.xlsx",
+  "question": "average acs uninsured population per state, across the states listed",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_trade_goods_services_time_series_2026_09.xlsx",
+  "question": "us goods trade balance for full-year 2009, in $ millions",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_trade_goods_services_time_series_2026_09.xlsx",
+  "question": "In which month from January 1992 through September 2026 was the monthly U.S. balance on total goods and services most negative?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_trade_goods_services_time_series_2026_09.xlsx",
+  "question": "For the full year 2025, by how many millions of dollars did U.S. exports of financial services exceed U.S. exports of insurance services?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_trade_goods_services_time_series_2026_09.xlsx",
+  "question": "Adding up the nine monthly figures from January 2026 through September 2026, what was the value of U.S. imports of goods, in millions of dollars?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_trade_goods_services_time_series_2026_09.xlsx",
+  "question": "top 3 services export categories for 2025 (annual), biggest first, not counting the total",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "bea_trade_goods_services_time_series_2026_09#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_trade_goods_services_time_series_2026_09.xlsx",
+  "question": "average annual passenger fare imports, 2015 through 2019, in $ millions",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cpsc_recall_monthly_progress_reports_2026_11.xlsx",
+  "question": "On the MPR sheet, how many products were recalled under press release number 24-084?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cpsc_recall_monthly_progress_reports_2026_11.xlsx",
+  "question": "How many recalls on the MPR sheet report a total percent corrected above 60 percent?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cpsc_recall_monthly_progress_reports_2026_11.xlsx",
+  "question": "mpr tab, recall 23-204: how many more products were corrected at the manufacturer level than at the consumer level",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cpsc_recall_monthly_progress_reports_2026_11.xlsx",
+  "question": "Among the recalls on the MPR sheet that report a number of products recalled, which three have the largest number? Give their press release numbers from largest to smallest.",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cpsc_recall_monthly_progress_reports_2026_11.xlsx",
+  "question": "total products recalled across the recalls dated feb 22 2024 on the mpr tab",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cpsc_recall_monthly_progress_reports_2026_11#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cpsc_recall_monthly_progress_reports_2026_11.xlsx",
+  "question": "which year has the most recalls on the mpr tab, going by press release date",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_state_immigration_data_flat_file_2013_2024.csv",
+  "question": "total refugees in 2016 across all the states and territories listed",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_state_immigration_data_flat_file_2013_2024.csv",
+  "question": "Summing the yearly figures from 2013 through 2024, which state had the largest total number of refugees?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_state_immigration_data_flat_file_2013_2024.csv",
+  "question": "In which year from 2013 through 2024 did California have its highest number of lawful permanent residents?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_state_immigration_data_flat_file_2013_2024.csv",
+  "question": "Which three states had the highest naturalizations per million residents in 2019? List them from highest to lowest.",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_state_immigration_data_flat_file_2013_2024.csv",
+  "question": "how many states had more than 20,000 lawful permanent residents in 2024",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dhs_state_immigration_data_flat_file_2013_2024#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_state_immigration_data_flat_file_2013_2024.csv",
+  "question": "ohio average refugees per year, 2013 through 2024",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_sodium_reduction_targets_2021.xlsx",
+  "question": "feta cheese short-term target mean, mg sodium per 100g",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_sodium_reduction_targets_2021.xlsx",
+  "question": "How many mg of sodium per 100 g higher is the 2010 baseline sales weighted mean for restaurant pickles (category 29 - R) than for packaged pickles (category 29 - P)?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_sodium_reduction_targets_2021.xlsx",
+  "question": "Which food group (the section headings of the table, such as Dairy or Snacks) has the largest total number of products/items in the 2010 baseline sample?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_sodium_reduction_targets_2021.xlsx",
+  "question": "top 3 dairy categories by 2010 baseline sodium, highest first",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_sodium_reduction_targets_2021.xlsx",
+  "question": "What is the average short-term target sales weighted mean, in mg sodium per 100 g, across the three categories in the Toddler/Baby Food group?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fda_sodium_reduction_targets_2021#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_sodium_reduction_targets_2021.xlsx",
+  "question": "in the snacks group, how many categories have a short-term upper bound over 800 mg per 100g",
+  "answer_type": "number"
+ }
+]

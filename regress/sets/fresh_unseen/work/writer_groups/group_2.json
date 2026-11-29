@@ -1,0 +1,200 @@
+[
+ {
+  "id": "nass_quickstats_land_values_by_state",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nass_quickstats_land_values_by_state.csv",
+  "title": "Land Values by State",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "1DB00A31-ED8B-3720-965B-A0F76AC57E97",
+    "rows": 10680,
+    "columns": 21
+   }
+  ]
+ },
+ {
+  "id": "ahrq_hcup_expected_payer_coding_supplement4",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_expected_payer_coding_supplement4.xlsx",
+  "title": "HCUP Methods Series 2014-03, An Examination of Expected Payer Coding in HCUP Databases, Supplement 4. Detailed Data Tables (Tables 4A-4H.3, 2011)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "rows": 1,
+    "columns": 2
+   },
+   {
+    "name": "Table of Contents",
+    "rows": 19,
+    "columns": 1
+   },
+   {
+    "name": "Table4A_Duals",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4B_Medicare Managed Care",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4C_Medicaid Managed Care ",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4D_All Managed Care",
+    "rows": 53,
+    "columns": 7
+   },
+   {
+    "name": "Table 4E1_Medicare Pct total",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4E2_Medicare 0-64 Pct",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4E3_ Medicare 65+ Pct",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4F1_Medicaid Pct total",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4F2_Medicaid 0-17 Pct",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4F3_Medicaid 18-64 Pct ",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4G1_Private Pct Total",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4G2_Private 0-17 Pct",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4G3_Private 18-64 Pct",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4H1_Uninsured Pct Total",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4H2_Uninsured 0-17 Pct ",
+    "rows": 52,
+    "columns": 7
+   },
+   {
+    "name": "Table4H3_Uninsured 18-64 Pct",
+    "rows": 52,
+    "columns": 7
+   }
+  ]
+ },
+ {
+  "id": "bea_trade_goods_services_time_series_2026_09",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_trade_goods_services_time_series_2026_09.xlsx",
+  "title": "Table 1. U.S. International Trade in Goods and Services: Exports, Imports, and Balances",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Readme",
+    "rows": 9,
+    "columns": 2
+   },
+   {
+    "name": "Table 1",
+    "rows": 499,
+    "columns": 10
+   },
+   {
+    "name": "Table 2",
+    "rows": 376,
+    "columns": 13
+   },
+   {
+    "name": "Table 3",
+    "rows": 376,
+    "columns": 13
+   },
+   {
+    "name": "Table 4",
+    "rows": 465,
+    "columns": 9
+   },
+   {
+    "name": "Table 5",
+    "rows": 465,
+    "columns": 9
+   }
+  ]
+ },
+ {
+  "id": "cpsc_recall_monthly_progress_reports_2026_11",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cpsc_recall_monthly_progress_reports_2026_11.xlsx",
+  "title": "MPR Information for Recalls Announced on or after August 1, 2022 (most up-to-date data as of November 23, 2026)",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "MPR",
+    "rows": 38,
+    "columns": 12
+   },
+   {
+    "name": "RecallsBetween 3.1.24 - 9.19.24",
+    "rows": 126,
+    "columns": 3
+   },
+   {
+    "name": "MPR 08.1.22 and Post 08.1.2 (2)",
+    "rows": 248,
+    "columns": 12
+   }
+  ]
+ },
+ {
+  "id": "dhs_state_immigration_data_flat_file_2013_2024",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_state_immigration_data_flat_file_2013_2024.csv",
+  "title": "State Immigration Data Flat File: FY 2013–2024",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "2026_0805_ohss_state_data_2013-2024_1",
+    "rows": 625,
+    "columns": 39
+   }
+  ]
+ },
+ {
+  "id": "fda_sodium_reduction_targets_2021",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_sodium_reduction_targets_2021.xlsx",
+  "title": "Table 1. Voluntary Sodium Reduction Goals: Target Mean and Upper Bound Concentrations for Sodium in Commercially Processed, Packaged, and Prepared Foods",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Target Table",
+    "rows": 255,
+    "columns": 8
+   }
+  ]
+ }
+]

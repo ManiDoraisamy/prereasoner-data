@@ -1,0 +1,72 @@
+[
+ {
+  "id": "ihs_pdg_area_rates_fy2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_pdg_area_rates_fy2025.xlsx",
+  "title": "PDG Area Rates FY2025 (Patient Diagnosis Groups 2025: patient and visit counts and rates by IHS Area, diagnosis group and fiscal year, 2021-2025)",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "Patient Diagnosis Groups 2025",
+    "rows": 10321,
+    "columns": 11
+   }
+  ]
+ },
+ {
+  "id": "fs_fia_reference_species",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fs_fia_reference_species.csv",
+  "title": "Reference Species Table (REF_SPECIES)",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "REF_SPECIES",
+    "rows": 2698,
+    "columns": 40
+   }
+  ]
+ },
+ {
+  "id": "fda_cder_nme_new_biologic_approvals_1985_2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_cder_nme_new_biologic_approvals_1985_2025.xlsx",
+  "title": "Compilation of CDER NME and New Biologic Approvals 1985-2025",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "2025 Compilation",
+    "rows": 1388,
+    "columns": 27
+   }
+  ]
+ },
+ {
+  "id": "nasa_roses_grant_stats_through_roses24",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nasa_roses_grant_stats_through_roses24.xlsx",
+  "title": "ROSES Grant Stats Through ROSES-24",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "DataThrough2024",
+    "rows": 1781,
+    "columns": 17
+   }
+  ]
+ },
+ {
+  "id": "uscourts_bankruptcy_filings_table_f2_dec_2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscourts_bankruptcy_filings_table_f2_dec_2025.xlsx",
+  "title": "Table F-2. U.S. Bankruptcy Courts—Business and Nonbusiness Cases Commenced, by Chapter of the Bankruptcy Code, During the 12-Month Period Ending December 31, 2025",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Table F-2.",
+    "rows": 110,
+    "columns": 15
+   },
+   {
+    "name": "Table F-2. (9, 12, 15)",
+    "rows": 108,
+    "columns": 6
+   }
+  ]
+ }
+]

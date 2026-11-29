@@ -1,0 +1,240 @@
+[
+ {
+  "id": "noaa_nwfsc_observer_coverage_rates_2002_2018",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\noaa_nwfsc_observer_coverage_rates_2002_2018.xlsx",
+  "title": "Fisheries Observation Science Program Coverage Rates, 2002-18",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "LimitedEntryTrawl",
+    "rows": 37,
+    "columns": 8
+   },
+   {
+    "name": "CaliforniaHalibut",
+    "rows": 43,
+    "columns": 8
+   },
+   {
+    "name": "SeaCucumber",
+    "rows": 22,
+    "columns": 8
+   },
+   {
+    "name": "IFQFishery",
+    "rows": 99,
+    "columns": 10
+   },
+   {
+    "name": "IFQFishery EM",
+    "rows": 34,
+    "columns": 8
+   },
+   {
+    "name": "Shoreside Hake",
+    "rows": 12,
+    "columns": 10
+   },
+   {
+    "name": "Shoreside Midwater",
+    "rows": 17,
+    "columns": 13
+   },
+   {
+    "name": "Shoreside Midwater EM",
+    "rows": 17,
+    "columns": 6
+   },
+   {
+    "name": "AtSeaHake",
+    "rows": 58,
+    "columns": 10
+   },
+   {
+    "name": "LEFixedGearSablefishPrimary",
+    "rows": 119,
+    "columns": 13
+   },
+   {
+    "name": "LEFixedGearNonSablefishEndorsed",
+    "rows": 21,
+    "columns": 11
+   },
+   {
+    "name": "OpenAccessFixedGear",
+    "rows": 119,
+    "columns": 11
+   },
+   {
+    "name": "PHLBDerby",
+    "rows": 22,
+    "columns": 8
+   },
+   {
+    "name": "Nearshore",
+    "rows": 101,
+    "columns": 8
+   },
+   {
+    "name": "PinkShrimp",
+    "rows": 59,
+    "columns": 8
+   },
+   {
+    "name": "RidgebackPrawn",
+    "rows": 22,
+    "columns": 8
+   }
+  ]
+ },
+ {
+  "id": "blm_oil_gas_statistics_by_state_fy2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\blm_oil_gas_statistics_by_state_fy2025.xlsx",
+  "title": "Summary Of Onshore Oil & Gas Statistics; Tables 1-10 National Totals by State, Fiscal Year 2001 - 2025",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Summary",
+    "rows": 18,
+    "columns": 26
+   },
+   {
+    "name": "Table 1 Number of Leases",
+    "rows": 58,
+    "columns": 26
+   },
+   {
+    "name": "Table 2 Acreage in Effect",
+    "rows": 58,
+    "columns": 26
+   },
+   {
+    "name": "Table 3 Number of New Leases ",
+    "rows": 58,
+    "columns": 26
+   },
+   {
+    "name": "Table 4 Acreage in New Leases ",
+    "rows": 56,
+    "columns": 26
+   },
+   {
+    "name": "Table 5 Producing Leases",
+    "rows": 56,
+    "columns": 26
+   },
+   {
+    "name": "Table 6 Producing Acres",
+    "rows": 56,
+    "columns": 26
+   },
+   {
+    "name": "Table 7 Number of Approved APDs",
+    "rows": 58,
+    "columns": 26
+   },
+   {
+    "name": "Table 8 Wells Spud",
+    "rows": 58,
+    "columns": 26
+   },
+   {
+    "name": "Table 9 Producible Well Bores",
+    "rows": 57,
+    "columns": 28
+   },
+   {
+    "name": "Table 10 Producible Completions",
+    "rows": 57,
+    "columns": 26
+   }
+  ]
+ },
+ {
+  "id": "treasury_tax_expenditures_fy2027",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\treasury_tax_expenditures_fy2027.xlsx",
+  "title": "Table 1. ESTIMATES OF TOTAL INCOME TAX EXPENDITURES FOR FISCAL YEARS 2025-2035",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Table 1 - Totals",
+    "rows": 228,
+    "columns": 14
+   },
+   {
+    "name": "Table 2a - Corporate",
+    "rows": 220,
+    "columns": 14
+   },
+   {
+    "name": "Table 2b - Individual",
+    "rows": 220,
+    "columns": 16
+   },
+   {
+    "name": "Table 3 - Ranked",
+    "rows": 180,
+    "columns": 5
+   },
+   {
+    "name": "Table 4 - Present Value",
+    "rows": 29,
+    "columns": 3
+   },
+   {
+    "name": "Table 5 - Outlays",
+    "rows": 38,
+    "columns": 14
+   }
+  ]
+ },
+ {
+  "id": "uscourts_wiretap_report_table_a1_2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscourts_wiretap_report_table_a1_2025.xlsx",
+  "title": "Wiretap Table A-1. United States District Courts: Report of Court-Authorized Intercepts of Wire, Oral, or Electronic Communications Pursuant to 18 U.S.C. 2519, For the Reporting Year 2025",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "Table A-1",
+    "rows": 1080,
+    "columns": 27
+   },
+   {
+    "name": "Data Definitions",
+    "rows": 33,
+    "columns": 6
+   }
+  ]
+ },
+ {
+  "id": "fdic_statistics_at_a_glance_historical_trends_2026q3",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fdic_statistics_at_a_glance_historical_trends_2026q3.xlsx",
+  "title": "Statistics At A Glance: Historical Trends, As of September 30, 2026",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "FDIC",
+    "rows": 51,
+    "columns": 24
+   },
+   {
+    "name": "TEMP",
+    "rows": 35,
+    "columns": 23
+   }
+  ]
+ },
+ {
+  "id": "eeoc_litigation_statistics_fy1997_fy2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\eeoc_litigation_statistics_fy1997_fy2025.xlsx",
+  "title": "Table L1. Litigation Statistics FY 1997 - FY 2025",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Table L1. Litigation Statistics",
+    "rows": 35,
+    "columns": 30
+   }
+  ]
+ }
+]

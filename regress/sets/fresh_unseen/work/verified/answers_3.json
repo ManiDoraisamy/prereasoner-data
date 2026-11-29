@@ -1,0 +1,346 @@
+[
+ {
+  "candidate_id": "noaa_nwfsc_observer_coverage_rates_2002_2018#1",
+  "sheet": "LEFixedGearNonSablefishEndorsed",
+  "answer": 464.408313072666,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Year 2014 row, Fleet Total 'Groundfish landings (mt)' column (column I)."
+ },
+ {
+  "candidate_id": "noaa_nwfsc_observer_coverage_rates_2002_2018#2",
+  "sheet": "LEFixedGearNonSablefishEndorsed",
+  "answer": "2010",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Max of Observed '# of trips' over the 2002-2018 rows: 226 in 2010 (next 201 in 2011)."
+ },
+ {
+  "candidate_id": "noaa_nwfsc_observer_coverage_rates_2002_2018#3",
+  "sheet": "PinkShrimp",
+  "answer": 5,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Oregon block, Fleet Total pink shrimp landings (mt) over 2002-2018; above 20,000 in 2011-2015."
+ },
+ {
+  "candidate_id": "noaa_nwfsc_observer_coverage_rates_2002_2018#4",
+  "sheet": "PinkShrimp",
+  "answer": 31953.76077292938,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of Washington block Fleet Total pink shrimp landings (mt) for 2015, 2016, 2017 and 2018."
+ },
+ {
+  "candidate_id": "noaa_nwfsc_observer_coverage_rates_2002_2018#5",
+  "sheet": "AtSeaHake",
+  "answer": 16.4,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of the Mothership block '# of vessels' for 2014-2018 (19, 14, 17, 15, 17)."
+ },
+ {
+  "candidate_id": "noaa_nwfsc_observer_coverage_rates_2002_2018#6",
+  "sheet": "AtSeaHake",
+  "answer": "Mothership",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of '# unsampled tows' 2002-2011 per sector block: Catcher Processor 37, Mothership 77, Tribal 21."
+ },
+ {
+  "candidate_id": "blm_oil_gas_statistics_by_state_fy2025#1",
+  "sheet": "Summary",
+  "answer": "2007",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'Total Number of APDs approved by Year on Federal Lands', max over FY 2001-FY 2025: 7,124 in FY 2007."
+ },
+ {
+  "candidate_id": "blm_oil_gas_statistics_by_state_fy2025#2",
+  "sheet": "Summary",
+  "answer": 2108,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of row 'Total Number Of Wells Started (Spud) During the Year' for FY 2021-FY 2025 (1630, 2063, 2106, 2383, 2358)."
+ },
+ {
+  "candidate_id": "blm_oil_gas_statistics_by_state_fy2025#3",
+  "sheet": "Table 7 Number of Approved APDs",
+  "answer": 13,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Count of the 50 state rows (TOTAL excluded) with FY 2025 value above zero."
+ },
+ {
+  "candidate_id": "blm_oil_gas_statistics_by_state_fy2025#4",
+  "sheet": "Table 7 Number of Approved APDs",
+  "answer": [
+   "New Mexico",
+   "Wyoming",
+   "Utah"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "State rows sorted by FY 2025 column, TOTAL excluded: New Mexico 4327, Wyoming 685, Utah 203 (next North Dakota 196)."
+ },
+ {
+  "candidate_id": "blm_oil_gas_statistics_by_state_fy2025#5",
+  "sheet": "Table 2 Acreage in Effect",
+  "answer": "Colorado",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "FY 2025 column of 'Total Number of Acres Under Lease as of the Last Day of the Fiscal Year': Colorado 2,014,042 vs Utah 2,014,003."
+ },
+ {
+  "candidate_id": "blm_oil_gas_statistics_by_state_fy2025#6",
+  "sheet": "Table 2 Acreage in Effect",
+  "answer": 10184145,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Wyoming row, FY 2015 column of the acres-under-lease table."
+ },
+ {
+  "candidate_id": "treasury_tax_expenditures_fy2027#1",
+  "sheet": "Table 3 - Ranked",
+  "answer": 2089810,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'Exclusion of net imputed rental income', column '2026-35'."
+ },
+ {
+  "candidate_id": "treasury_tax_expenditures_fy2027#2",
+  "sheet": "Table 3 - Ranked",
+  "answer": 3,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Count of the 175 provision rows with a negative '2026-35' value (business indebtedness discharge, shipping deferral, film and TV rules)."
+ },
+ {
+  "candidate_id": "treasury_tax_expenditures_fy2027#3",
+  "sheet": "Table 4 - Present Value",
+  "answer": [
+   "Defined contribution employer plans",
+   "Defined benefit employer plans",
+   "Accelerated depreciation of machinery and equipment"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Provision rows sorted by 'Present Value of Revenue Loss': 215440, 92570, 52780 (next 18800)."
+ },
+ {
+  "candidate_id": "treasury_tax_expenditures_fy2027#4",
+  "sheet": "Table 4 - Present Value",
+  "answer": 122870,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Present value of 'Defined contribution employer plans' 215440 minus 'Defined benefit employer plans' 92570."
+ },
+ {
+  "candidate_id": "treasury_tax_expenditures_fy2027#5",
+  "sheet": "Table 5 - Outlays",
+  "answer": "Income security",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of '2026-2035' per budget-category heading: Income security 1,321,570 (child credit, EITC, recovery rebates) vs Health 958,910 next."
+ },
+ {
+  "candidate_id": "treasury_tax_expenditures_fy2027#6",
+  "sheet": "Table 5 - Outlays",
+  "answer": 6190,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of the 2027 column over the 11 provisions under the 'Energy:' heading."
+ },
+ {
+  "candidate_id": "uscourts_wiretap_report_table_a1_2025#1",
+  "sheet": "Table A-1",
+  "answer": 10,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Count of the 1,078 wiretap rows whose Offense column is MURDER."
+ },
+ {
+  "candidate_id": "uscourts_wiretap_report_table_a1_2025#2",
+  "sheet": "Table A-1",
+  "answer": "COLORADO",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows counted per Jurisdiction: COLORADO 62, TEXAS NORTHERN 53 next."
+ },
+ {
+  "candidate_id": "uscourts_wiretap_report_table_a1_2025#3",
+  "sheet": "Table A-1",
+  "answer": "2025-03",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows with Application Date in 2025 counted by month: March 110, April and May 106 each (6 blank dates)."
+ },
+ {
+  "candidate_id": "uscourts_wiretap_report_table_a1_2025#4",
+  "sheet": "Table A-1",
+  "answer": 27956,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row with A.O. Number 2025-25-02231 (Alabama Middle), column 'Total Cost($)'."
+ },
+ {
+  "candidate_id": "uscourts_wiretap_report_table_a1_2025#5",
+  "sheet": "Table A-1",
+  "answer": 1770,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of 'Total Length (Days)' over the 41 rows with Jurisdiction NEW MEXICO."
+ },
+ {
+  "candidate_id": "uscourts_wiretap_report_table_a1_2025#6",
+  "sheet": "Table A-1",
+  "answer": [
+   "NARCOTICS",
+   "DRUGS - ILLEGAL",
+   "CONSPIRACY"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows counted per Offense value: NARCOTICS 570, DRUGS - ILLEGAL 315, CONSPIRACY 119 (next RACKETEERING 18)."
+ },
+ {
+  "candidate_id": "fdic_statistics_at_a_glance_historical_trends_2026q3#1",
+  "sheet": "FDIC",
+  "answer": 884,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'Problem Institutions' Number row, 2010 column."
+ },
+ {
+  "candidate_id": "fdic_statistics_at_a_glance_historical_trends_2026q3#2",
+  "sheet": "FDIC",
+  "answer": "2010",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Max of 'Number Failed Institutions' row across 2006-2026 YTD columns: 157 in 2010 (140 in 2009)."
+ },
+ {
+  "candidate_id": "fdic_statistics_at_a_glance_historical_trends_2026q3#3",
+  "sheet": "FDIC",
+  "answer": 2,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Deposit Insurance Fund 'Fund Balance' row over the 2006-2025 columns: negative in 2009 (-20.9) and 2010 (-7.4)."
+ },
+ {
+  "candidate_id": "fdic_statistics_at_a_glance_historical_trends_2026q3#4",
+  "sheet": "FDIC",
+  "answer": 42,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'Mergers' row under Commercial Banks: 2025 value 121 minus 2024 value 79."
+ },
+ {
+  "candidate_id": "fdic_statistics_at_a_glance_historical_trends_2026q3#5",
+  "sheet": "FDIC",
+  "answer": 80.44,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of the 'Percent Profitable' row for 2006-2010 (92.1, 87.9, 75.1, 69.2, 77.9)."
+ },
+ {
+  "candidate_id": "fdic_statistics_at_a_glance_historical_trends_2026q3#6",
+  "sheet": "FDIC",
+  "answer": [
+   "2025",
+   "2021",
+   "2024"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'Bank Net Income' row sorted across the year columns: 2025 295.5, 2021 279.1, 2024 268.1 (2026 YTD 254.8 is below them anyway; the TEMP sheet is a stale raw query export and was not used)."
+ },
+ {
+  "candidate_id": "eeoc_litigation_statistics_fy1997_fy2025#1",
+  "sheet": "Table L1. Litigation Statistics",
+  "answer": 132,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'Merits Suits' row under the Resolutions section, FY 2024 column."
+ },
+ {
+  "candidate_id": "eeoc_litigation_statistics_fy1997_fy2025#2",
+  "sheet": "Table L1. Litigation Statistics",
+  "answer": "2023",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "'All Suits Filed' FY 2022-FY 2025: 93, 158, 142, 107 (merits suits filed also peak in FY 2023)."
+ },
+ {
+  "candidate_id": "eeoc_litigation_statistics_fy1997_fy2025#3",
+  "sheet": "Table L1. Litigation Statistics",
+  "answer": 92.26,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of the 'Title VII' row under Monetary Benefits ($ in millions) for FY 2022-FY 2025 (34.1, 16.5, 22.4, 19.26)."
+ },
+ {
+  "candidate_id": "eeoc_litigation_statistics_fy1997_fy2025#4",
+  "sheet": "Table L1. Litigation Statistics",
+  "answer": [
+   "Title VII",
+   "ADA",
+   "ADEA"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Statute rows under Monetary Benefits, FY 2025 column: Title VII 19.26, ADA 3.96, ADEA 2.05 (multiple-statutes line 1.04 is not a statute and is lower anyway)."
+ },
+ {
+  "candidate_id": "eeoc_litigation_statistics_fy1997_fy2025#5",
+  "sheet": "Table L1. Litigation Statistics",
+  "answer": 26,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Suits section, FY 2025: 'Suits with ADA Claims' 35 minus 'Suits with ADEA Claims' 9."
+ },
+ {
+  "candidate_id": "eeoc_litigation_statistics_fy1997_fy2025#6",
+  "sheet": "Table L1. Litigation Statistics",
+  "answer": 124,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of the 'All Resolutions' row for FY 2022-FY 2025 (100, 105, 159, 132)."
+ }
+]

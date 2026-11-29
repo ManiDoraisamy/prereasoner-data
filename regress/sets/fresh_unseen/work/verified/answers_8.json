@@ -1,0 +1,288 @@
+[
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#1",
+  "sheet": "eeoc_eeo3_public_use_file_2012_2022",
+  "answer": 20623,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row STATE=US, year=2022, type=MEMBERS, race=HISPANIC, sex=FEMALE, column value."
+ },
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#2",
+  "sheet": "eeoc_eeo3_public_use_file_2012_2022",
+  "answer": 11,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows year=2022, type=MEMBERS, race=WHITE, sex=MALE over the 50 non-US STATE codes (DC included, no blanks), counted value > 20000 (CA, IL, NY, OH, WA, MN, WI, PA, IN, MO, MI)."
+ },
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#3",
+  "sheet": "eeoc_eeo3_public_use_file_2012_2022",
+  "answer": 1160943,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of value over the 14 rows STATE=US, year=2022, type=MEMBERS (7 races x 2 sexes)."
+ },
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#4",
+  "sheet": "eeoc_eeo3_public_use_file_2012_2022",
+  "answer": [
+   "CA",
+   "NV",
+   "WA"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows year=2022, type=APPLICANTS, race=HISPANIC, sex=MALE, STATE != US, sorted by value descending (CA 9920, NV 2449, WA 1934; VT blank)."
+ },
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#5",
+  "sheet": "eeoc_eeo3_public_use_file_2012_2022",
+  "answer": "2016",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows STATE=US, type=MEMBERS, race=WHITE, sex=MALE across years 2012-2022; max value 793918 in 2016."
+ },
+ {
+  "candidate_id": "eeoc_eeo3_public_use_file_2012_2022#6",
+  "sheet": "eeoc_eeo3_public_use_file_2012_2022",
+  "answer": "NATIVEHAWAIIAN",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows STATE=US, year=2022, type=REFERRALS, value summed over both sexes per race; minimum NATIVEHAWAIIAN 824 (also lowest under REFERRED and REFERRALAPPLICANTS)."
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#1",
+  "sheet": "Hazard",
+  "answer": "Incidents Related to Vehicle Parts",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "SAMPLE SIZE summed over the item rows under each section heading: Falls 4534, Vehicle Parts 7150, Burns 403, Other Injuries 3933; Other or Not Specified and TOTAL excluded."
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#2",
+  "sheet": "Pattern by age",
+  "answer": 500,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'Injured by Closing Door', SAMPLE SIZE column under 'Ages 15 to 24'."
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#3",
+  "sheet": "Pattern by age",
+  "answer": 192.0,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'Cut by Part of Vehicle', the nine SAMPLE SIZE columns (50, 80, 45, 345, 688, 386, 75, 35, 24), sum 1728 / 9."
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#4",
+  "sheet": "Hazard",
+  "answer": 6,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Hazard pattern rows (section headings and TOTAL excluded) with SAMPLE SIZE > 1000: 2914, 2344, 1547, 1728, 1850, 1059; Other or Not Specified is 834 so including it changes nothing."
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#5",
+  "sheet": "Pattern by age",
+  "answer": [
+   "Ages 25 to 44",
+   "Ages 45 to 64",
+   "Ages 15 to 24"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'Overexertion', SAMPLE SIZE per age-group column, sorted descending (718, 669, 174)."
+ },
+ {
+  "candidate_id": "nhtsa_nits_noncrash_injuries_2020_2021#6",
+  "sheet": "Diagnosis",
+  "answer": 392,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "SAMPLE SIZE of rows Burn, scald 159; Burns, thermal 158; Burn, chemical 56; Burn, not spec. 14; Burn, Electrical 5."
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#1",
+  "sheet": "Yearly",
+  "answer": 9471,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "504 block, Fiscal Year 2012 row, Approved Loans column (Monthly sheet sums agree)."
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#2",
+  "sheet": "Monthly",
+  "answer": "2025-03",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "7(a) block rows Fiscal Year 2025, max Approved Loans 8829 at Approval Month 202503."
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#3",
+  "sheet": "Yearly",
+  "answer": 35179,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Fiscal Year 2020 Approved Loans: 7(a) 42298 minus 504 7119."
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#4",
+  "sheet": "Yearly",
+  "answer": 6,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "504 block Approved Loans > 9000 in FY 2005, 2006, 2007, 2012, 2021, 2022 (Monthly sheet sums per fiscal year give the same years)."
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#5",
+  "sheet": "Monthly",
+  "answer": 1738134000,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "504 block Approved Dollars for Approval Months 202410, 202411, 202412 (542231000 + 623764000 + 572139000)."
+ },
+ {
+  "candidate_id": "sba_7a_504_monthly_yearly_activity_fy2025#6",
+  "sheet": "Monthly",
+  "answer": 6506.5,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of 7(a) Approved Loans over the 12 Fiscal Year 2025 month rows (sum 78078, equal to the Yearly figure)."
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#1",
+  "sheet": "Listing of Acreage",
+  "answer": 761747.5,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'YOSEMITE NP', column Gross Area Acres."
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#2",
+  "sheet": "Summary of Acreage",
+  "answer": "National Preserves",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Private Acres column over the 20 Type of Area rows (Total excluded); max National Preserves 1036106.09."
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#3",
+  "sheet": "Acreage by State",
+  "answer": 9,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Gross Area Acres > 1000000 over the 55 state/territory rows (Total excluded): AK, AZ, CA, FL, MT, TX, UT, WA, WY."
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#4",
+  "sheet": "Acreage by State",
+  "answer": [
+   "ALASKA",
+   "CALIFORNIA",
+   "ARIZONA"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "NPS Fee Acres column over state rows (Total excluded), sorted descending; adding less-than-fee acres keeps the same order."
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#5",
+  "sheet": "Listing of Acreage",
+  "answer": 1458043.21,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Gross Area Acres of 'YELLOWSTONE NP' 2219790.71 minus 'YOSEMITE NP' 761747.5."
+ },
+ {
+  "candidate_id": "nps_acreage_summary_fy2026#6",
+  "sheet": "Summary of Acreage",
+  "answer": 129665.7485,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of Private Acres over the 20 Type of Area rows (sum 2593314.97, equal to the Total line), Total excluded."
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#1",
+  "sheet": "Table #301",
+  "answer": 352.6,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'Food & Drug Administration (FDA)', column 2012."
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#2",
+  "sheet": "Table #301",
+  "answer": "2014",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'Department of Defense1 (DOD)', columns 2002-2017; max 1473.6 in 2014."
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#3",
+  "sheet": "Table #301",
+  "answer": 30012.72,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row 'National Institutes of Health (NIH)', columns 2013-2017 (28215.3, 29931.2, 28800.1, 30698.0, 32419.0), mean."
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#4",
+  "sheet": "Table #301",
+  "answer": [
+   "Department of Defense (DOD)",
+   "Department of the Interior (DOI) (Total)",
+   "Environmental Protection Agency (EPA)"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 14 agency rows under OTHER AGENCIES (USDA through DOI, totals excluded), column 2016, sorted descending (1338.6, 262.0, 238.7); footnote mark 1 dropped from 'Defense1'."
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#5",
+  "sheet": "Table #301",
+  "answer": "Center for Disease Control & Prevention (CDC)",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Column 2015: CDC row 444.6 versus FDA row 375.7."
+ },
+ {
+  "candidate_id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018#6",
+  "sheet": "Table #301",
+  "answer": 4,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 14 agency rows under OTHER AGENCIES, column 2014, values > 200: USDA 223.6, DOD 1473.6, EPA 205.1, DOI 305.8 (VA is blank)."
+ }
+]

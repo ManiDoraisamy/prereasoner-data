@@ -1,0 +1,218 @@
+[
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_workload_tables_fy2026.xlsx",
+  "question": "How many patents were issued to residents of Michigan in fiscal year 2026?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_workload_tables_fy2026.xlsx",
+  "question": "In which fiscal year did the USPTO issue the most design patents?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_workload_tables_fy2026.xlsx",
+  "question": "According to Table 6 (Patents Issued), what was the total number of utility patents issued from fiscal year 2015 through fiscal year 2019?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_workload_tables_fy2026.xlsx",
+  "question": "top 3 states by patents issued in fy2026",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_workload_tables_fy2026.xlsx",
+  "question": "how many of the top 50 trademark applicants had more than 200 classes",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uspto_workload_tables_fy2026#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_workload_tables_fy2026.xlsx",
+  "question": "how many fewer patents did california residents get in fy2026 than in fy2025",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_ebsa_group_health_plans_form5500_2023.xlsx",
+  "question": "According to Table A1, how many self-insured group health plans offered health benefits only in 2023?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_ebsa_group_health_plans_form5500_2023.xlsx",
+  "question": "In the Table A6 balance sheet, which three asset categories held the most assets for all plans combined, not counting the total assets line?",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_ebsa_group_health_plans_form5500_2023.xlsx",
+  "question": "In Table B1, among all plans, how many more total participants (in thousands) were in plans with health and other insurance contracts than in plans with other insurance contracts only?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_ebsa_group_health_plans_form5500_2023.xlsx",
+  "question": "which benefit type has the most self-insured plans",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_ebsa_group_health_plans_form5500_2023.xlsx",
+  "question": "balance sheet: how many asset types are over $30,000 million for all plans, not counting total assets",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dol_ebsa_group_health_plans_form5500_2023#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_ebsa_group_health_plans_form5500_2023.xlsx",
+  "question": "balance sheet: mean of the stock totals for self-insured, mixed-insured and fully insured plans, in $ millions",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_faststats_most_common_diagnoses.xlsx",
+  "question": "In 2023, with maternal and neonatal stays excluded, what was the weighted number of inpatient stays for heart failure among patients aged 75 years and older?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_faststats_most_common_diagnoses.xlsx",
+  "question": "Among all inpatient stays, in which year was the rate of COVID-19 stays per 100,000 population highest?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_faststats_most_common_diagnoses.xlsx",
+  "question": "Among all inpatient stays with maternal and neonatal stays excluded, in how many years from 2004 through 2014 was pneumonia the top-ranked principal diagnosis?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_faststats_most_common_diagnoses.xlsx",
+  "question": "top 3 diagnoses for medicaid stays in 2023, maternal and newborn stays excluded",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_faststats_most_common_diagnoses.xlsx",
+  "question": "2023 septicemia: how many more stays for males than females",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_faststats_most_common_diagnoses#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_faststats_most_common_diagnoses.xlsx",
+  "question": "avg septicemia rate per 100k across all inpatient stays, 2016 through 2019",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_patient_travel_distance_supplements.xlsx",
+  "question": "Under the baseline scenario (straight-line distance with AHA hospital and geographic patient geocodes), what was the median travel distance in miles for patients in noncore areas of the Mountain division?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_patient_travel_distance_supplements.xlsx",
+  "question": "Under the baseline scenario, in how many of the nine census divisions (all urban/rural locations combined) was the 90th-percentile travel distance greater than 30 miles?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_patient_travel_distance_supplements.xlsx",
+  "question": "In Supplement 1's comparison of hospital location geocodes (Google Maps vs. AHA), which urban/rural location had the largest mean area of the patient's ZIP Code, for the nation as a whole?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_patient_travel_distance_supplements.xlsx",
+  "question": "top 2 census divisions by median driving distance for noncore patients",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_patient_travel_distance_supplements.xlsx",
+  "question": "baseline, whole country: which has the longer median distance, small metro or medium metro patients",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "ahrq_hcup_patient_travel_distance_supplements#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_patient_travel_distance_supplements.xlsx",
+  "question": "avg of the 4 census regions' baseline median travel distances",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\peacecorps_host_country_staff_survey_2022_tabular_report.xlsx",
+  "question": "What was the overall mean rating for Q11, 'Overall, how satisfied are you working for Peace Corps?'",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\peacecorps_host_country_staff_survey_2022_tabular_report.xlsx",
+  "question": "Which three topics for improvement in Q10 received the most responses?",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\peacecorps_host_country_staff_survey_2022_tabular_report.xlsx",
+  "question": "For Q4_2, 'I have enough time to perform my secondary job duties', which region had the highest share of staff who strongly agreed?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\peacecorps_host_country_staff_survey_2022_tabular_report.xlsx",
+  "question": "how many questions have an overall mean rating of 4.00 or higher",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\peacecorps_host_country_staff_survey_2022_tabular_report.xlsx",
+  "question": "telework rate, EMA minus AF, in percentage points",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "peacecorps_host_country_staff_survey_2022_tabular_report#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\peacecorps_host_country_staff_survey_2022_tabular_report.xlsx",
+  "question": "q1 training needs assessed: avg strongly agree share across the 3 regions, as a %",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fdic_failed_bank_list.csv",
+  "question": "How many banks on the list closed in 2011?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fdic_failed_bank_list.csv",
+  "question": "In which year did the largest number of banks on the list close?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fdic_failed_bank_list.csv",
+  "question": "Which institution acquired Signature Bank of New York, NY?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fdic_failed_bank_list.csv",
+  "question": "top 3 states by number of failed banks",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fdic_failed_bank_list.csv",
+  "question": "how many more failed banks in GA than FL",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fdic_failed_bank_list#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fdic_failed_bank_list.csv",
+  "question": "avg bank failures per year from 2008 through 2012",
+  "answer_type": "number"
+ }
+]

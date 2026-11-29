@@ -1,0 +1,185 @@
+[
+ {
+  "id": "dol_eta_ui_bam_integrity_rates_piia2024",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_eta_ui_bam_integrity_rates_piia2024.xlsx",
+  "title": "PIIA 2024 Integrity Rates All States (Unemployment Insurance Improper Payment Rates; UI Benefit Integrity Accuracy Measurement Rates)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Data Warning",
+    "rows": 14,
+    "columns": 8
+   },
+   {
+    "name": "Improper Payment Rates",
+    "rows": 66,
+    "columns": 14
+   },
+   {
+    "name": "Integrity Rates",
+    "rows": 68,
+    "columns": 14
+   },
+   {
+    "name": "Integrity Rates with +-95% C.I ",
+    "rows": 68,
+    "columns": 21
+   },
+   {
+    "name": "Overpayments by Cause",
+    "rows": 693,
+    "columns": 7
+   },
+   {
+    "name": "Overpayments by Responsibility",
+    "rows": 692,
+    "columns": 7
+   },
+   {
+    "name": "Underpayments by Cause",
+    "rows": 693,
+    "columns": 7
+   },
+   {
+    "name": "Underpayments by Responsibility",
+    "rows": 587,
+    "columns": 7
+   },
+   {
+    "name": "Fraud Overpayments by Cause",
+    "rows": 746,
+    "columns": 8
+   },
+   {
+    "name": "Fraud OPs by Responsibility",
+    "rows": 587,
+    "columns": 7
+   },
+   {
+    "name": "Agency Responsible by Cause",
+    "rows": 694,
+    "columns": 7
+   },
+   {
+    "name": "AGY_RESP by Responsibility",
+    "rows": 599,
+    "columns": 7
+   },
+   {
+    "name": "PCA Weekly Sample Selection",
+    "rows": 56,
+    "columns": 63
+   },
+   {
+    "name": "PCA Completed & Deleted",
+    "rows": 55,
+    "columns": 10
+   },
+   {
+    "name": "PCA 60 & 90 & 120 day timelapse",
+    "rows": 54,
+    "columns": 13
+   },
+   {
+    "name": "PCA Comparison Rates",
+    "rows": 62,
+    "columns": 15
+   },
+   {
+    "name": "DCA Samp, Deleted, Mon elig",
+    "rows": 158,
+    "columns": 11
+   },
+   {
+    "name": "DCA Comparison Rates",
+    "rows": 175,
+    "columns": 9
+   },
+   {
+    "name": "DCA Accuracy Rates",
+    "rows": 173,
+    "columns": 9
+   },
+   {
+    "name": "DCA Error Rates",
+    "rows": 173,
+    "columns": 10
+   }
+  ]
+ },
+ {
+  "id": "ihs_cancer_cases_2018_2022",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_cancer_cases_2018_2022.xlsx",
+  "title": "Cancer Cases, Annualized total by Fiscal Year (24-136 Responsive Documents, Cancer Case 2018-2022)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "FOIA",
+    "rows": 16,
+    "columns": 7
+   },
+   {
+    "name": "Sheet2",
+    "rows": 14,
+    "columns": 7
+   },
+   {
+    "name": "Sheet1",
+    "rows": 7467,
+    "columns": 11
+   }
+  ]
+ },
+ {
+  "id": "cdc_lyme_case_counts_by_county_2023",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_lyme_case_counts_by_county_2023.csv",
+  "title": "Lyme disease case counts by county, 2001-2023 (LD_Case_Counts_by_County_2023_updated; the file carries no title line)",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "LD_Case_Counts_by_County_2023_updated",
+    "rows": 3154,
+    "columns": 28
+   }
+  ]
+ },
+ {
+  "id": "federalreserve_dfast_results_2013_2026",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_dfast_results_2013_2026.csv",
+  "title": "Stress Test Results, 2013-2026",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "public_results_DFAST_2026",
+    "rows": 666,
+    "columns": 62
+   }
+  ]
+ },
+ {
+  "id": "state_niv_detail_table_fy2024",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\state_niv_detail_table_fy2024.xlsx",
+  "title": "FY 2024 Nonimmigrant Visas Issued (FY2024 NIV Detail Table: issuances by nationality and visa class, Fiscal Year 2024)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "rows": 216,
+    "columns": 80
+   }
+  ]
+ },
+ {
+  "id": "treasury_daily_par_yield_curve_rates_2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\treasury_daily_par_yield_curve_rates_2025.csv",
+  "title": "Daily Treasury Par Yield Curve Rates",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "daily-treasury-rates",
+    "rows": 250,
+    "columns": 15
+   }
+  ]
+ }
+]

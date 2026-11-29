@@ -1,0 +1,296 @@
+[
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#1",
+  "sheet": "Patient Diagnosis Groups 2025",
+  "answer": 34397,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row IHS_Area=Navajo, PDG='Diabetes mellitus', Fiscal_Year=2023; column Patient_Count."
+ },
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#2",
+  "sheet": "Patient Diagnosis Groups 2025",
+  "answer": "Alaska",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows PDG='Alcohol dependence syndrome', Fiscal_Year 2021-2025; Visit_Count summed per IHS_Area (Alaska 159,724, next Phoenix 101,285)."
+ },
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#3",
+  "sheet": "Patient Diagnosis Groups 2025",
+  "answer": 39,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows IHS_Area=Alaska, Fiscal_Year=2025 (172 groups, none suppressed); counted Patient_Count > 10000."
+ },
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#4",
+  "sheet": "Patient Diagnosis Groups 2025",
+  "answer": [
+   "Other factors influencing health status and contact with health services",
+   "Potential health hazards related to communicable diseases",
+   "Diabetes mellitus"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows IHS_Area=Navajo, Fiscal_Year=2024; PDG sorted by Visit_Count descending (349,205; 255,520; 192,358)."
+ },
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#5",
+  "sheet": "Patient Diagnosis Groups 2025",
+  "answer": "2022",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows IHS_Area=Navajo, PDG='Normal pregnancy'; Fiscal_Year with the largest Visit_Count (6,860)."
+ },
+ {
+  "candidate_id": "ihs_pdg_area_rates_fy2025#6",
+  "sheet": "Patient Diagnosis Groups 2025",
+  "answer": 1022518,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows PDG='Diabetes mellitus', Fiscal_Year=2025, all 12 IHS_Area values; Visit_Count summed."
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#1",
+  "sheet": "fs_fia_reference_species",
+  "answer": 11,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Counted rows whose CREATED_DATE starts with 2024 (all others are 2021)."
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#2",
+  "sheet": "fs_fia_reference_species",
+  "answer": 0.42915254237288136,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "All 59 rows with GENUS='Pinus' (including the two variety rows and 'pine spp.'); mean of WOOD_SPGR_GREENVOL_DRYWT."
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#3",
+  "sheet": "fs_fia_reference_species",
+  "answer": "ponderosa pine",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows COMMON_NAME 'ponderosa pine' (BARK_VOL_PCT 25.6) and 'lodgepole pine' (8.9)."
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#4",
+  "sheet": "fs_fia_reference_species",
+  "answer": "Quercus texana",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row COMMON_NAME='Nuttall oak' (SPCD 828); column SCIENTIFIC_NAME."
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#5",
+  "sheet": "fs_fia_reference_species",
+  "answer": [
+   "Quercus",
+   "Pinus",
+   "Melicope"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row counts per GENUS: Quercus 75, Pinus 59, Melicope 41 (next Pandanus 37)."
+ },
+ {
+  "candidate_id": "fs_fia_reference_species#6",
+  "sheet": "fs_fia_reference_species",
+  "answer": "Juniperus",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows WOODLAND='Y' (45) counted per GENUS: Juniperus 9, Quercus 7, Pinus 7."
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#1",
+  "sheet": "2025 Compilation",
+  "answer": 15,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows Approval Year=2016 (22); counted Review Designation='Priority' (15; the rest Standard)."
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#2",
+  "sheet": "2025 Compilation",
+  "answer": "1996-12",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows Approval Year=1996 (59) grouped by month of FDA Approval Date; December has 13 (next June and September 9)."
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#3",
+  "sheet": "2025 Compilation",
+  "answer": "1998-03-27",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row Proprietary Name 'Viagra' (sildenafil citrate); column FDA Approval Date."
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#4",
+  "sheet": "2025 Compilation",
+  "answer": [
+   "2018",
+   "2020",
+   "2023"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows with Orphan Drug Designation starting 'Yes' counted per Approval Year: 2018 34, 2020 31, 2023 28 (same top 3 with exact 'Yes' only)."
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#5",
+  "sheet": "2025 Compilation",
+  "answer": 46.5,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row counts per Approval Year 2015-2024 (45,22,46,59,48,53,50,37,55,50 = 465) divided by 10."
+ },
+ {
+  "candidate_id": "fda_cder_nme_new_biologic_approvals_1985_2025#6",
+  "sheet": "2025 Compilation",
+  "answer": 27,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows Approval Year=2020 counted by NDA/BLA: NDA 40 minus BLA 13."
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#1",
+  "sheet": "DataThrough2024",
+  "answer": 988,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows ROSES year=2003 and SMD Division='Planetary Science' (18 elements); Submitted summed."
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#2",
+  "sheet": "DataThrough2024",
+  "answer": 42.8,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows ROSES year=2004 and SMD Division='Heliophysics' (5 elements); mean of Selected* (214/5)."
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#3",
+  "sheet": "DataThrough2024",
+  "answer": "2012",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows titled 'Planetary Geology and Geophysics (PGG)' (2003-2013); ROSES year with the largest Submitted (140)."
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#4",
+  "sheet": "DataThrough2024",
+  "answer": 12,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row ROSES year=2024, title 'Terrestrial Hydrology'; column Selected*."
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#5",
+  "sheet": "DataThrough2024",
+  "answer": [
+   "Heliophysics Supporting Research",
+   "Heliophysics Guest Investigators - Open",
+   "Living with a Star Science"
+  ],
+  "other_reading": "The 2024 row 'Future Investigators in NASA Earth and Space Science and Technology Helio' (95 submitted) is the Heliophysics part of FINESST but is filed under SMD Division 'Cross Division'; counting it as a heliophysics program puts it third.",
+  "other_answer": [
+   "Heliophysics Supporting Research",
+   "Heliophysics Guest Investigators - Open",
+   "Future Investigators in NASA Earth and Space Science and Technology Helio"
+  ],
+  "problem": null,
+  "how": "Rows ROSES year=2024 and SMD Division='Heliophysics'; sorted by Submitted (201, 152, 89)."
+ },
+ {
+  "candidate_id": "nasa_roses_grant_stats_through_roses24#6",
+  "sheet": "DataThrough2024",
+  "answer": 5,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows ROSES year=2024 and SMD Division='Earth Science' (36); counted % Selected > 0.5 (same count from Selected/Submitted)."
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#1",
+  "sheet": "Table F-2.",
+  "answer": 13435,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows TX,N, TX,E, TX,S, TX,W; column Nonbusiness Chapter 13 (4553+2391+3916+2575)."
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#2",
+  "sheet": "Table F-2.",
+  "answer": 4695,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Rows CA,C and FL,M; column Total Chapter 7 (25018-20323, equal to business+nonbusiness)."
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#3",
+  "sheet": "Table F-2. (9, 12, 15)",
+  "answer": "8th",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 11 numbered circuit lines; column Total Chapter 12 (8th 100, next 11th 47)."
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#4",
+  "sheet": "Table F-2.",
+  "answer": 354,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row NY,S; column Business Chapter 11."
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#5",
+  "sheet": "Table F-2. (9, 12, 15)",
+  "answer": [
+   "NY,S",
+   "DE",
+   "IL,N"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "District lines only (no Total or circuit lines); column Total Chapter 15 (79, 45, 12; next FL,S 11)."
+ },
+ {
+  "candidate_id": "uscourts_bankruptcy_filings_table_f2_dec_2025#6",
+  "sheet": "Table F-2.",
+  "answer": 3806.375,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 8 district lines under the 10th circuit (CO, KS, NM, OK,N, OK,E, OK,W, UT, WY); column Total All Chapters, sum 30451 / 8."
+ }
+]

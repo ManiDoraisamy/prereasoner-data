@@ -1,0 +1,638 @@
+[
+ {
+  "publisher": "CDC NCHS (Health, United States 2022)",
+  "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/Health_US/hus2022/Htn-Table.xlsx",
+  "landing_page": "https://www.cdc.gov/nchs/hus/",
+  "sha256": "a1f421d19abd84cde30f9cfa1effd42ad41760e8ef3438cd4101d8c9080874fc"
+ },
+ {
+  "publisher": "CDC NCHS (Health, United States 2020-2021)",
+  "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/Health_US/hus20-21tables/HCEmpl.xlsx",
+  "landing_page": "https://www.cdc.gov/nchs/hus/",
+  "sha256": "08fcf386361a39fe1e319b6460099608e6f19ea9591e2612c0c5e62b09999a08"
+ },
+ {
+  "publisher": "CDC NCHS (Health, United States 2020-2021)",
+  "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/Health_US/hus20-21tables/CanBrTest.xlsx",
+  "landing_page": "https://www.cdc.gov/nchs/hus/",
+  "sha256": "fae659126d6bbca6ecf100951f2e22be64ce1a9e117e27ad3e43ea50b8535f14"
+ },
+ {
+  "publisher": "HRSA (data.hrsa.gov, Organ Donation and Transplantation)",
+  "url": "https://data.hrsa.gov/DataDownload/DD_Files/Organ_Donation_and_Transplantation_Data.xlsx",
+  "landing_page": "https://data.hrsa.gov/data/download",
+  "sha256": "d1a1c66cec21efd45bf2c32ac216cb608298a360858507acc1fe770f91b6da6c"
+ },
+ {
+  "publisher": "CMS Office of the Actuary (2024 Medicare Trustees Report tables)",
+  "url": "https://www.cms.gov/files/zip/2024-expanded-and-supplementary-tables-and-figures.zip",
+  "landing_page": "https://www.cms.gov/data-research/statistics-trends-and-reports/trustees-report-trust-funds",
+  "sha256": "9177b7924438fd9ff4795ac972329eec9a8bfed34991cdadb1b7c51c9bbd0dcb"
+ },
+ {
+  "publisher": "CMS (2024 Marketplace Open Enrollment Period public use files)",
+  "url": "https://www.cms.gov/files/zip/2024-oep-state-level-public-use-file.zip",
+  "landing_page": "https://www.cms.gov/data-research/statistics-trends-reports/marketplace-products/2024-marketplace-open-enrollment-period-public-use-files",
+  "sha256": "51103265df54a9c18cd59780a9c3cb4bb906f5a5ee6d6859a1487dc0ff8f98c4"
+ },
+ {
+  "publisher": "CMS (data.cms.gov, CMS Program Statistics)",
+  "url": "https://data.cms.gov/sites/default/files/2025-09/8580dab0-0060-4c42-a897-f2599e8a35fc/MDCR%20UTLZN%20D_CPS12UPD_2023.zip",
+  "landing_page": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-service-type-reports/cms-program-statistics-medicare-part-d",
+  "sha256": "3df33833b6a3d124293e3cdf10df5deb69d8d153b36ad4e4adea51f71a815322"
+ },
+ {
+  "publisher": "CMS (data.cms.gov, CMS Program Statistics)",
+  "url": "https://data.cms.gov/sites/default/files/2026-01/7b6c177c-76bc-45db-a26f-31640033ca85/MDCR%20INPT%20HOSP_CPS_05UIP_2023.zip",
+  "landing_page": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-service-type-reports/cms-program-statistics-medicare-inpatient-hospital",
+  "sha256": "618b16ce18ad3893f1e2968e4968327ff2a2ad8378c09257d37202831f7af686"
+ },
+ {
+  "publisher": "MACPAC (MACStats: Medicaid and CHIP Data Book, exhibit 16)",
+  "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-16.-Medicaid-Spending-by-State-Category-and-Source-of-Funds-FY-2024.xlsx",
+  "landing_page": "https://www.macpac.gov/publication/medicaid-spending-by-state-category-and-source-of-funds/",
+  "sha256": "eb3a2538412abf53fc9e13071d9cf9236246207e895dbe45b7bf5a0cf0bd56f1"
+ },
+ {
+  "publisher": "MACPAC (MACStats: Medicaid and CHIP Data Book, exhibit 14)",
+  "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-14.-Medicaid-Enrollment-by-State-Eligibility-Group-and-Dually-Eligible-Status-FY-2023.xlsx",
+  "landing_page": "https://www.macpac.gov/publication/medicaid-enrollment-by-state-eligibility-group-and-dually-eligible-status/",
+  "sha256": "9a48acf2888ade6279842502e3955d84dfd0b957e17556981b1a610f7483f2f7"
+ },
+ {
+  "publisher": "USDA Economic Research Service (Cost Estimates of Foodborne Illnesses)",
+  "url": "https://www.ers.usda.gov/media/5316/cases-total-cost-and-per-case-cost-by-pathogen.xlsx?v=32738",
+  "landing_page": "https://www.ers.usda.gov/data-products/cost-estimates-of-foodborne-illnesses",
+  "sha256": "abb6bab176d41ee5891cf16d5bb1b6d6227669683b9ac1883c343f83693d8192"
+ },
+ {
+  "publisher": "California HCAI (data.chhs.ca.gov)",
+  "url": "https://data.chhs.ca.gov/dataset/5448f054-aa7f-4797-9de2-85767db93dff/resource/3ed58730-7dbb-4a48-bae5-0e66929c44f7/download/casemixindex_1996_2025.xlsx",
+  "landing_page": "https://data.chhs.ca.gov/dataset/case-mix-index",
+  "sha256": "30f4221e305882c489e27e75b6aa5d02d0f90e2e4136852cfdf23ec3e9dd26d2"
+ },
+ {
+  "publisher": "California Department of Public Health (data.chhs.ca.gov)",
+  "url": "https://data.chhs.ca.gov/dataset/690e3c15-371c-4445-bb43-04e0f926dd88/resource/1faf940e-50f1-4fd3-922a-995183cff535/download/odp_hcp_flu_vaccination_by_hospital_and_county_2025-26_season_rounded.xlsx",
+  "landing_page": "https://data.chhs.ca.gov/dataset/cdph-health-care-personnel-influenza-vaccination",
+  "sha256": "d584cca6c73c85e3ffc9543fc09a72fba9b58beee71204f031740c0308894d28"
+ },
+ {
+  "publisher": "California HCAI (data.chhs.ca.gov)",
+  "url": "https://data.chhs.ca.gov/dataset/6b63ea70-aac3-4d96-bbf7-b6e0ea54039e/resource/06f75573-e5b3-4ab3-a7a7-84ab56e83965/download/2020-2024-utilization-rates-ahrq-v2025.xlsx",
+  "landing_page": "https://data.chhs.ca.gov/dataset/utilization-rates-for-selected-medical-procedures-in-california-hospitals",
+  "sha256": "e1493f6098dc7fde06b605128522481927fe8f4939d07164083c1e6246833258"
+ },
+ {
+  "publisher": "CDC NCHS (data.cdc.gov)",
+  "url": "https://data.cdc.gov/api/views/489q-934x/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cdc.gov/d/489q-934x",
+  "sha256": "24cb6dcde3489b27769f8b6d880f8b9be868141eba505f386502f6f0bfad7b8b"
+ },
+ {
+  "publisher": "CDC NCHS (data.cdc.gov)",
+  "url": "https://data.cdc.gov/api/views/9dzk-mvmi/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cdc.gov/d/9dzk-mvmi",
+  "sha256": "93b88ba677af55f63b6b4e52d3bbab2a6fb21a0e62ae431b9066219652bdd7c2"
+ },
+ {
+  "publisher": "CDC NCHS (data.cdc.gov)",
+  "url": "https://data.cdc.gov/api/views/e6fc-ccez/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cdc.gov/d/e6fc-ccez",
+  "sha256": "b84ac66fb226eedcd6d3aca5e8584ee2acef1623c70ea405df378885d1c1d6d5"
+ },
+ {
+  "publisher": "HHS ACF Office of Refugee Resettlement (healthdata.gov)",
+  "url": "https://healthdata.gov/api/views/ehpz-xc9n/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://healthdata.gov/d/ehpz-xc9n",
+  "sha256": "f1835c9c080bc582c2e5dc0a032dcc82823140681b8f31601cb4ec36a5d1f6bd"
+ },
+ {
+  "publisher": "CMS (data.medicaid.gov)",
+  "url": "https://data.medicaid.gov/sites/default/files/uploaded_resources/2023-child-and-adult-health-care-quality-measures.csv",
+  "landing_page": "https://data.medicaid.gov/dataset/e85033c7-367e-467e-9e81-8e85048102b8",
+  "sha256": "aca9f7d29311d86df66fbde969a97f404db6e6b8b0ba22e8ffac4622c031f332"
+ },
+ {
+  "publisher": "New York State Department of Health (health.data.ny.gov)",
+  "url": "https://health.data.ny.gov/api/views/net3-iygw/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://health.data.ny.gov/d/net3-iygw",
+  "sha256": "9105421ce94910bc9c4de8f6cbe9ce07d15a5ce0958c54bd5587d5d0dd807493"
+ },
+ {
+  "publisher": "New York State Department of Health (health.data.ny.gov)",
+  "url": "https://health.data.ny.gov/api/views/utrt-zdsi/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://health.data.ny.gov/d/utrt-zdsi",
+  "sha256": "b54be00c195b35532916bff58d35fc9aa867428d7380bc762e74779cdd65adee"
+ },
+ {
+  "publisher": "Pennsylvania Department of Human Services (data.pa.gov)",
+  "url": "https://data.pa.gov/api/views/2ght-hfn9/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.pa.gov/d/2ght-hfn9",
+  "sha256": "f92a355f5eeb15f05c8418bb00f7178a25f68f0099e0301ee8e608eac7a2e083"
+ },
+ {
+  "publisher": "Washington State Office of the Insurance Commissioner (data.wa.gov)",
+  "url": "https://data.wa.gov/api/views/gi9j-78eu/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.wa.gov/d/gi9j-78eu",
+  "sha256": "6bb77db26bb9bfd73326d7d833c205a9b22ff87b735b07e08bec872b6db58512"
+ },
+ {
+  "publisher": "Maryland Department of Health (opendata.maryland.gov)",
+  "url": "https://opendata.maryland.gov/api/views/jamj-hpkk/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://opendata.maryland.gov/d/jamj-hpkk",
+  "sha256": "aa60953128b087186676c1634f871dd8a40b5fb9c5956b790feebd24f5093cce"
+ },
+ {
+  "publisher": "Oregon Health Authority (data.oregon.gov)",
+  "url": "https://data.oregon.gov/api/views/2idf-8ewz/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.oregon.gov/d/2idf-8ewz",
+  "sha256": "934f02af249999e4074b169272944e03d04fe9c1d5f07141f04f1a0b99f169c5"
+ },
+ {
+  "publisher": "NYC Department of Health and Mental Hygiene (NYC Open Data)",
+  "url": "https://data.cityofnewyork.us/api/views/c3uy-2p5r/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cityofnewyork.us/d/c3uy-2p5r",
+  "sha256": "ad786caabadb8738caaefb3425ff9dffb67e2e5e4b91ca0d3602b69ac38cc1ea"
+ },
+ {
+  "publisher": "U.S. Census Bureau (Annual Survey of State Government Tax Collections)",
+  "url": "https://www2.census.gov/programs-surveys/stc/tables/2023/FY2023-STC-Detailed-Table-Transposed.xlsx",
+  "landing_page": "https://www.census.gov/programs-surveys/stc.html",
+  "sha256": "6bca2f9a89a021467937e7e90e457abf89875631367a5292437db95c93467364"
+ },
+ {
+  "publisher": "U.S. Census Bureau (Annual Survey of School System Finances)",
+  "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2022/secondary-education-finance/elsec22_sumtables.xlsx",
+  "landing_page": "https://www.census.gov/programs-surveys/school-finances.html",
+  "sha256": "00b4d8ef0c0298c4687f1e307e4863639558fc3e767a2a68db6bfd1fc8198b12"
+ },
+ {
+  "publisher": "U.S. Census Bureau (State-to-State Migration Flows)",
+  "url": "https://www2.census.gov/programs-surveys/demo/tables/geographic-mobility/2023/state-to-state-migration/State_to_State_Migration_Table_2023_T13.xlsx",
+  "landing_page": "https://www.census.gov/data/tables/time-series/demo/geographic-mobility/state-to-state-migration.html",
+  "sha256": "2e33a91e0838abaff67de49e4299dfba72d6a59b5018bdd28d4ae963d93dd987"
+ },
+ {
+  "publisher": "U.S. Census Bureau (Housing Vacancies and Homeownership, historical tables)",
+  "url": "https://www.census.gov/housing/hvs/data/histtab14.xlsx",
+  "landing_page": "https://www.census.gov/housing/hvs/data/histtabs.html",
+  "sha256": "9ebe7c51e6c8e3120fc8ef69eb7f40c9b9391ff191fe2c120c2b7a89e87e63cb"
+ },
+ {
+  "publisher": "U.S. Census Bureau (Voting and Registration in the Election of November 2020, P20-585)",
+  "url": "https://www2.census.gov/programs-surveys/cps/tables/p20/585/table04a.xlsx",
+  "landing_page": "https://www.census.gov/data/tables/time-series/demo/voting-and-registration/p20-585.html",
+  "sha256": "8afd077c560de2605b06a65af1579f58686d5e9695d63080b07772e8eef97958"
+ },
+ {
+  "publisher": "U.S. Census Bureau (2023 National Population Projections)",
+  "url": "https://www2.census.gov/programs-surveys/popproj/tables/2023/2023-summary-tables/np2023-t1.xlsx",
+  "landing_page": "https://www.census.gov/data/tables/2023/demo/popproj/2023-summary-tables.html",
+  "sha256": "244345cf31944b1b7a7faf7dc0af171a245cf3e8cf03475ef6fd086ed31c4d4e"
+ },
+ {
+  "publisher": "U.S. Census Bureau (2020 Census Apportionment Results)",
+  "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table01.xlsx",
+  "landing_page": "https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html",
+  "sha256": "93e7e77a222f078c0af32457af2ecc7bcae2bcb9db0cedca4ad93ff3f99b55bf"
+ },
+ {
+  "publisher": "FHWA (Highway Statistics 2023, table VM-2)",
+  "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2023/xls/vm2.xlsx",
+  "landing_page": "https://www.fhwa.dot.gov/policyinformation/statistics/2023/vm2.cfm",
+  "sha256": "8b5572d55ce5c9fe1250921e9ebd39aced07ad999182298c62fcd3d9c3630168"
+ },
+ {
+  "publisher": "FHWA (Highway Statistics 2023, table HM-20)",
+  "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2023/xls/hm20.xlsx",
+  "landing_page": "https://www.fhwa.dot.gov/policyinformation/statistics/2023/hm20.cfm",
+  "sha256": "e08607685ab57b1ee50db5407d79d3231f88d4ee38082ec34d05ce7b532b3bc5"
+ },
+ {
+  "publisher": "U.S. Department of Veterans Affairs (NCVAS, Geographic Distribution of VA Expenditures)",
+  "url": "https://www.va.gov/vetdata/docs/GDX/GDX_FY23.xlsx",
+  "landing_page": "https://www.va.gov/vetdata/expenditures.asp",
+  "sha256": "5c3306d5790ec2aed7239e37da8ddd24cb6e016edcf0df95c1228acc707e5df8"
+ },
+ {
+  "publisher": "U.S. Energy Information Administration (State electricity data)",
+  "url": "https://www.eia.gov/electricity/data/state/avgprice_annual.xlsx",
+  "landing_page": "https://www.eia.gov/electricity/data/state/",
+  "sha256": "27af5b91bd669756e72912c454eb58cea88a195cc5f67548eda12213aaa24522"
+ },
+ {
+  "publisher": "U.S. Energy Information Administration (Electric Power Monthly, table 5.6.A)",
+  "url": "https://www.eia.gov/electricity/monthly/xls/table_5_06_a.xlsx",
+  "landing_page": "https://www.eia.gov/electricity/monthly/",
+  "sha256": "7830737eb277be4096b3c0eb491f53c71ff91ce7133e9869b76de61f64f679b9"
+ },
+ {
+  "publisher": "U.S. Energy Information Administration (Annual Coal Report, table 1)",
+  "url": "https://www.eia.gov/coal/annual/xls/table1.xlsx",
+  "landing_page": "https://www.eia.gov/coal/annual/",
+  "sha256": "6f25d62ed0098a9817aeb95cb6e4c6bb448feba6319b922f4787669be7fab914"
+ },
+ {
+  "publisher": "NCES (Digest of Education Statistics 2023, table 330.10)",
+  "url": "https://nces.ed.gov/programs/digest/d23/tables/xls/tabn330.10.xlsx",
+  "landing_page": "https://nces.ed.gov/programs/digest/d23/tables/dt23_330.10.asp",
+  "sha256": "4cdce190646a6c421ed478757ae8647f5298d7b13a71576b3b6de63d59ef4259"
+ },
+ {
+  "publisher": "IRS (Data Book 2023, table 5)",
+  "url": "https://www.irs.gov/pub/irs-soi/23dbs01t05co.xlsx",
+  "landing_page": "https://www.irs.gov/statistics/soi-tax-stats-gross-collections-by-type-of-tax-and-state-irs-data-book-table-5",
+  "sha256": "a0a6971ae8b150cd7f0eed2f4ae8d8563a7b4f236435789e19f56cf93764badf"
+ },
+ {
+  "publisher": "NSF NCSES (Survey of Earned Doctorates 2023)",
+  "url": "https://ncses.nsf.gov/pubs/nsf24336/assets/data-tables/tables/nsf24336-tab001-006.xlsx",
+  "landing_page": "https://ncses.nsf.gov/surveys/earned-doctorates/2023",
+  "sha256": "0cc9929fd821e7e7220bea1b194c08ec303aed5fbb60cfb0e46bd38139aeff0c"
+ },
+ {
+  "publisher": "USDA Economic Research Service (Food Availability (Per Capita) Data System)",
+  "url": "https://www.ers.usda.gov/media/5362/red-meat-poultry-and-fish.xlsx?v=32111",
+  "landing_page": "https://www.ers.usda.gov/data-products/food-availability-per-capita-data-system",
+  "sha256": "be729605ef43db1d419b53372a31af7af6e8bb7ff2ce9afef3dd99f0f7ca1e86"
+ },
+ {
+  "publisher": "FAA (U.S. Civil Airmen Statistics)",
+  "url": "https://www.faa.gov/data_research/aviation_data_statistics/civil_airmen_statistics/2025_Active_Civil_Airmen_Statistics_FINAL.xlsx",
+  "landing_page": "https://www.faa.gov/data_research/aviation_data_statistics/civil_airmen_statistics",
+  "sha256": "7aa74507cddd21476642f0e97318758c886e3edc138b77365480dc8fae8a833c"
+ },
+ {
+  "publisher": "HUD (Annual Homelessness Assessment Report, point-in-time counts)",
+  "url": "https://www.huduser.gov/portal/sites/default/files/xls/2011-2024-PIT-Veteran-Counts-by-State.xlsx",
+  "landing_page": "https://www.huduser.gov/portal/datasets/ahar/2024-ahar-part-1-pit-estimates-of-homelessness-in-the-us.html",
+  "sha256": "583e1a4173d2b04ed86e952a0292fdbeacf145d5253c8c08dae4723e07c2bf37"
+ },
+ {
+  "publisher": "U.S. EPA (Air Quality - Cities and Counties)",
+  "url": "https://www.epa.gov/system/files/documents/2026-06/aqstatsbycity2025.xlsx",
+  "landing_page": "https://www.epa.gov/air-trends/air-quality-cities-and-counties",
+  "sha256": "a8aff1a1c821d13e960f707464413eb41c7b09155cacc01ae9e3fcb28c7cf59f"
+ },
+ {
+  "publisher": "HHS ACF Office of Family Assistance (TANF caseload data)",
+  "url": "https://acf.gov/sites/default/files/documents/ofa/fy2023_tanf_caseload.xlsx",
+  "landing_page": "https://www.acf.hhs.gov/ofa/data/tanf-caseload-data-2023",
+  "sha256": "b9c209ea7da3410a86234fe72f5de6470f028606a0dce3a48e102ef46fad3f60"
+ },
+ {
+  "publisher": "U.S. Census Bureau (Business Dynamics Statistics 2022)",
+  "url": "https://www2.census.gov/programs-surveys/bds/tables/time-series/2022/bds2022_st.csv",
+  "landing_page": "https://www.census.gov/data/datasets/time-series/econ/bds/bds-datasets.html",
+  "sha256": "cfcddf0f951a42ae83fcd7b11bb3acbe5563cb2f7a077e0fc08393a4c0fb90cc"
+ },
+ {
+  "publisher": "U.S. DOT Bureau of Transportation Statistics (data.transportation.gov)",
+  "url": "https://data.transportation.gov/api/views/crem-w557/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.transportation.gov/d/crem-w557",
+  "sha256": "a3708fe670cf501bbbe5c2b16fddf6552574f67fda017ae60c45e99d67e672b5"
+ },
+ {
+  "publisher": "San Francisco International Airport (DataSF)",
+  "url": "https://data.sfgov.org/api/views/rkru-6vcg/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.sfgov.org/d/rkru-6vcg",
+  "sha256": "cade7e06a9db5a5b8753b1baebccb8ccf5cb8d08d82097df6ac437d229f85e46"
+ },
+ {
+  "publisher": "NYS Office of Parks, Recreation and Historic Preservation (data.ny.gov)",
+  "url": "https://data.ny.gov/api/views/8f3n-xj78/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.ny.gov/d/8f3n-xj78",
+  "sha256": "b440cf3dca91bf0919f7ed1cdc89bb3da6ba8f479d468885ece1f076f0a55d2e"
+ },
+ {
+  "publisher": "Seattle Department of Transportation (data.seattle.gov)",
+  "url": "https://data.seattle.gov/api/views/65db-xm6k/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.seattle.gov/d/65db-xm6k",
+  "sha256": "2c9a839fdbceba98d05700658df0ed1d42315427eeeba3c7c6afe241161c1ba7"
+ },
+ {
+  "publisher": "CDC NCHS (Health, United States 2020-2021)",
+  "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/Health_US/hus20-21tables/LExpMort.xlsx",
+  "landing_page": "https://www.cdc.gov/nchs/hus/",
+  "sha256": "1ea4870e9fa130ed6273af533acc6c9ef5ef4ec9a087c43a15f20514ca27ca4f"
+ },
+ {
+  "publisher": "CDC NCHS (Health, United States 2020-2021)",
+  "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/Health_US/hus20-21tables/HINone.xlsx",
+  "landing_page": "https://www.cdc.gov/nchs/hus/",
+  "sha256": "d866d06c828c7f60bce40629e32eccd701ed72df0c7372db8eb6ac4fbedb7bcc"
+ },
+ {
+  "publisher": "CDC NCHS (Health, United States 2020-2021)",
+  "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/Health_US/hus20-21tables/ODMort.xlsx",
+  "landing_page": "https://www.cdc.gov/nchs/hus/",
+  "sha256": "1925f8469567ad32ea6991bd3ac8fee504e1a98b6c4842ca1d8fb7039553c99f"
+ },
+ {
+  "publisher": "CDC NCHS (Health, United States 2020-2021)",
+  "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/Health_US/hus20-21tables/VaxCh.xlsx",
+  "landing_page": "https://www.cdc.gov/nchs/hus/",
+  "sha256": "2631d8f5b08ff5e05e641cb7aca7e446cc921c723f5d44f25df64c68e2613879"
+ },
+ {
+  "publisher": "CDC NCHS (Health, United States 2020-2021)",
+  "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/Health_US/hus20-21tables/EDAd.xlsx",
+  "landing_page": "https://www.cdc.gov/nchs/hus/",
+  "sha256": "5b1f397edc924df31696577f10a7f6c6febe6442f50ccb1b8ebc5e4c31c5e735"
+ },
+ {
+  "publisher": "CDC NCHS (National Vital Statistics Reports 75-05)",
+  "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/75-05/Table01.xlsx",
+  "landing_page": "https://www.cdc.gov/nchs/products/nvsr.htm",
+  "sha256": "d9ce5588403433666c26eaf178ed7afd0cd591c65b3b08dcba2b76fcf5dcdd3c"
+ },
+ {
+  "publisher": "CDC NCHS (National Vital Statistics Reports 74-12)",
+  "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/74-12/CA1.xlsx",
+  "landing_page": "https://www.cdc.gov/nchs/products/nvsr.htm",
+  "sha256": "82031a5c62d8ce62cd50a7edf337a9fdc762527622fc9a593b2916ecb7ae44f8"
+ },
+ {
+  "publisher": "CMS Office of the Actuary (National Health Expenditure tables)",
+  "url": "https://www.cms.gov/files/zip/nhe-tables.zip",
+  "landing_page": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical",
+  "sha256": "d379d2746ece097b6f864543d99832882f7dbdc197d1a25473d53d22cdfd58c7"
+ },
+ {
+  "publisher": "CMS Office of the Actuary (National Health Expenditure tables)",
+  "url": "https://www.cms.gov/files/zip/nhe-tables.zip",
+  "landing_page": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical",
+  "sha256": "96303915c5d0044eae1a7fc04646d8fddda276d08ac98cecc9c0ff89447fa9af"
+ },
+ {
+  "publisher": "CMS (data.cms.gov, CMS Program Statistics)",
+  "url": "https://data.cms.gov/sites/default/files/2026-07/8d4bfd6f-eccc-4bc3-88ce-a711a4e38c2e/MDCR%20HOSPICE_CPS_08UHS_2023.zip",
+  "landing_page": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-service-type-reports/cms-program-statistics-medicare-hospice",
+  "sha256": "6aaf2f519129ab10826f86d66ec4382a11a17ce938cd4a8dbf34e2bb37ebfe22"
+ },
+ {
+  "publisher": "CMS (data.cms.gov, CMS Program Statistics)",
+  "url": "https://data.cms.gov/sites/default/files/2026-01/35b2cc41-1f3c-4ad1-ba60-7df16cad6939/MDCR%20PREMIUMS_CPS04PRM_2023.zip",
+  "landing_page": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/cms-program-statistics-medicare-premiums",
+  "sha256": "1e94a827297f219af347c1920782d7404e124266d98cfceb3f38c79e3e76d40e"
+ },
+ {
+  "publisher": "CMS (data.cms.gov, CMS Program Statistics)",
+  "url": "https://data.cms.gov/sites/default/files/2025-09/98b01634-48a8-4bf9-911d-fdd5554d87fc/MDCR%20ENROLL%20AB%2033-39_CPS_02ENR_2023.zip",
+  "landing_page": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/cms-program-statistics-medicare-deaths",
+  "sha256": "833ba7a4407104fa6849419822b86690997070a1f09d2f8111269e5f19a96598"
+ },
+ {
+  "publisher": "CMS (data.cms.gov, CMS Program Statistics)",
+  "url": "https://data.cms.gov/sites/default/files/2025-09/7e6dbbac-0873-4fe6-9d4a-4168b79e4556/MDCR%20PROVIDERS_CPS19PRV_2023.zip",
+  "landing_page": "https://data.cms.gov/summary-statistics-on-provider-enrollment/medicare-provider-type-reports/cms-program-statistics-medicare-providers",
+  "sha256": "c6ea8eac27347f5d9ca8b778b04ec3187450585f4fac89dfb938f953e2b70e59"
+ },
+ {
+  "publisher": "CMS (data.cms.gov, CMS Program Statistics)",
+  "url": "https://data.cms.gov/sites/default/files/2026-01/MDCR%20HHA_CPS_07UHH_2023.zip",
+  "landing_page": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-service-type-reports/cms-program-statistics-medicare-home-health-agency",
+  "sha256": "427ef255cf253f9a2f2569a5a1ad5c8a127b4458b50f36418596742a16df129e"
+ },
+ {
+  "publisher": "CDC NCHS (data.cdc.gov)",
+  "url": "https://data.cdc.gov/api/views/bi63-dtpu/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cdc.gov/d/bi63-dtpu",
+  "sha256": "1971e6664c76457a5c32e4c86aa103ba404b7be5d17ddb6e6dfc0075479c85d9"
+ },
+ {
+  "publisher": "CDC NCHS (data.cdc.gov)",
+  "url": "https://data.cdc.gov/api/views/xbxb-epbu/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cdc.gov/d/xbxb-epbu",
+  "sha256": "98f8097482e28c77369f80d51b9baed8f958bbba004d860b73708df4ce40692b"
+ },
+ {
+  "publisher": "CDC NCHS (data.cdc.gov)",
+  "url": "https://data.cdc.gov/api/views/w9j2-ggv5/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cdc.gov/d/w9j2-ggv5",
+  "sha256": "c2473acf4bcc22c876ebd67abf131e89ea46c3ed35f1cdf23025301ac39b3bdf"
+ },
+ {
+  "publisher": "HHS ACF (healthdata.gov)",
+  "url": "https://healthdata.gov/api/views/xn3e-yyaj/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://healthdata.gov/d/xn3e-yyaj",
+  "sha256": "44d245506cb27d02cf57352dd14d1e79fb77ae2edeba8901274d68403628817b"
+ },
+ {
+  "publisher": "CMS (data.medicaid.gov)",
+  "url": "https://download.medicaid.gov/data/medicaid-and-chip-eligibility-levels.xy8t-auhk.csv",
+  "landing_page": "https://data.medicaid.gov/dataset/d7e4cccb-1c56-5b5d-acce-5e7744c6d3b4",
+  "sha256": "bb9b257e316ababb38187cdd90f9c1536de97620f0791a3d146cb386a32d6e50"
+ },
+ {
+  "publisher": "CMS (data.medicaid.gov)",
+  "url": "https://download.medicaid.gov/data/managed-care-enrollment-summary-2024-table1.csv",
+  "landing_page": "https://data.medicaid.gov/dataset/52ed908b-0cb8-5dd2-846d-99d4af12b369",
+  "sha256": "07420eea5ca092a4bfec114f06dab4601e7e1f30ad0592101302bf60092a8410"
+ },
+ {
+  "publisher": "CMS (data.medicaid.gov)",
+  "url": "https://download.medicaid.gov/data/medicaid-enrollment-new-adult-group-02052026.csv",
+  "landing_page": "https://data.medicaid.gov/dataset/6c114b2c-cb83-559b-832f-4d8b06d6c1b9",
+  "sha256": "319b5ab1c3b3bdfb208677f772305fdb8935e975b26ee7fe64149f2d0f5c6b62"
+ },
+ {
+  "publisher": "New York State Department of Health (health.data.ny.gov)",
+  "url": "https://health.data.ny.gov/api/views/jtip-2ccj/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://health.data.ny.gov/d/jtip-2ccj",
+  "sha256": "790fa5e14cbc49f3584f0177679a3026f4f7ced14dd6b525082a996eae6a310a"
+ },
+ {
+  "publisher": "New York State Department of Health (health.data.ny.gov)",
+  "url": "https://health.data.ny.gov/api/views/izta-vnpq/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://health.data.ny.gov/d/izta-vnpq",
+  "sha256": "7ea3d2eb8ca17e57777d0e2a692d0ff60d5e3aedd537d47bfea0fff2b31e3eff"
+ },
+ {
+  "publisher": "Connecticut Office of the Chief Medical Examiner (data.ct.gov)",
+  "url": "https://data.ct.gov/api/views/rybz-nyjw/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.ct.gov/d/rybz-nyjw",
+  "sha256": "e41e42ff9195d9f28feb1102e3c5d32a7cf1e182f4062093749905909a96d461"
+ },
+ {
+  "publisher": "Washington State Department of Health (data.wa.gov)",
+  "url": "https://data.wa.gov/api/views/i89p-imif/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.wa.gov/d/i89p-imif",
+  "sha256": "7fc3b0502998591b915975c34658ba2cec471ca5c7eeef79c2eaac877aae8cdc"
+ },
+ {
+  "publisher": "California HCAI (data.chhs.ca.gov)",
+  "url": "https://data.chhs.ca.gov/dataset/86472bc8-4db5-48a5-8147-8e07b7b7d09b/resource/c2457d51-ca74-4b4b-8c30-871b082116a7/download/rural_hospitals_overview_data.xlsx",
+  "landing_page": "https://data.chhs.ca.gov/dataset/rural-hospitals-overview-data",
+  "sha256": "9b553afbe260d28ae4c4169e857f39abf1020ccdff6760b87a3c8792525bc6a2"
+ },
+ {
+  "publisher": "California HCAI (data.chhs.ca.gov)",
+  "url": "https://data.chhs.ca.gov/dataset/7fb6eb5e-0f39-4d52-a0c5-8d638b550c24/resource/929362c5-513b-4e89-8a9e-b34834a3004d/download/emergency-department-volume-and-capacity-2021-2023.xlsx",
+  "landing_page": "https://data.chhs.ca.gov/dataset/emergency-department-volume-and-capacity",
+  "sha256": "ee718eb04c51fe22a8ce7e7703b36f5960c888e80186b35138c09bd1efadd90f"
+ },
+ {
+  "publisher": "NYC Department of Health and Mental Hygiene (NYC Open Data)",
+  "url": "https://data.cityofnewyork.us/api/views/jb7j-dtam/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cityofnewyork.us/d/jb7j-dtam",
+  "sha256": "e60c7dc7e85e1c3893cd2d504718ed134388ab51e5130aabf65b9c33cfdae552"
+ },
+ {
+  "publisher": "U.S. Census Bureau (Population Estimates)",
+  "url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2023/state/totals/NST-EST2023-POP.xlsx",
+  "landing_page": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+  "sha256": "aec49456a006a06bdaba1ec90f032e0412617da40cdda26709074fbc6bb528e6"
+ },
+ {
+  "publisher": "U.S. Census Bureau (Population Estimates)",
+  "url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2023/counties/totals/co-est2023-pop.xlsx",
+  "landing_page": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html",
+  "sha256": "58c3e2dea35857422fad63591f20df04af7c77c42bf91af248d083ca0f5961b4"
+ },
+ {
+  "publisher": "U.S. Census Bureau (CPS ASEC historical income tables)",
+  "url": "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-income-households/h08.xlsx",
+  "landing_page": "https://www.census.gov/data/tables/time-series/demo/income-poverty/historical-income-households.html",
+  "sha256": "5cd4278aafb9852f9527bc03eadc43df03616000adce4799083fc3a48be313b2"
+ },
+ {
+  "publisher": "U.S. Census Bureau (CPS ASEC historical poverty tables)",
+  "url": "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-people/hstpov21.xlsx",
+  "landing_page": "https://www.census.gov/data/tables/time-series/demo/income-poverty/historical-poverty-people.html",
+  "sha256": "c674d8812e46a8c324653500d99f1faf41c52dff2e238d675304bf80b083b455"
+ },
+ {
+  "publisher": "U.S. Census Bureau (Monthly Retail Trade)",
+  "url": "https://www.census.gov/retail/mrts/www/mrtssales92-present.xlsx",
+  "landing_page": "https://www.census.gov/retail/sales.html",
+  "sha256": "190d718b853613163d3e9c3b5fe4444966ac3a7d908b60f0526df8692ccb6119"
+ },
+ {
+  "publisher": "U.S. Census Bureau (Annual Survey of State Government Finances)",
+  "url": "https://www2.census.gov/programs-surveys/state/tables/2022/2022%20ASFIN%20State%20Totals.xlsx",
+  "landing_page": "https://www.census.gov/programs-surveys/state.html",
+  "sha256": "7f04d99fc34828edae86c8eb61f99120e4b0cecae78aab5a1b873d53e848e0b4"
+ },
+ {
+  "publisher": "U.S. Census Bureau (Annual Survey of State Government Finances)",
+  "url": "https://www2.census.gov/programs-surveys/state/tables/2022/2022%20Lottery%20Table.xlsx",
+  "landing_page": "https://www.census.gov/programs-surveys/state.html",
+  "sha256": "01322c83133f098a291d44b495914ae06e085121d551cf431a3c9e5a1f4a4813"
+ },
+ {
+  "publisher": "USDA Economic Research Service (County-level Data Sets)",
+  "url": "https://www.ers.usda.gov/media/5494/unemployment-and-median-household-income-for-the-united-states-states-and-counties-2000-23.xlsx?v=32891",
+  "landing_page": "https://www.ers.usda.gov/data-products/county-level-data-sets/county-level-data-sets-download-data",
+  "sha256": "a997974255a85d8ef5d37d3e1a38719f12feff6225c6c1bf8aed974a62811fe3"
+ },
+ {
+  "publisher": "USDA Economic Research Service (Rural-Urban Continuum Codes)",
+  "url": "https://www.ers.usda.gov/media/5767/2023-rural-urban-continuum-codes.xlsx?v=85180",
+  "landing_page": "https://www.ers.usda.gov/data-products/rural-urban-continuum-codes",
+  "sha256": "aeaae451663c7ea70cd15ef26fdc991bebcaf3a39d658ab2133d321530777df5"
+ },
+ {
+  "publisher": "USDA Economic Research Service (Food Expenditure Series)",
+  "url": "https://www.ers.usda.gov/media/5187/nominal-food-and-alcohol-expenditures-with-taxes-and-tips-for-all-purchasers.xlsx?v=73886",
+  "landing_page": "https://www.ers.usda.gov/data-products/food-expenditure-series",
+  "sha256": "7881a8ce58e329a134a0254f975dbc265e7fd0fcfa9450869b6fef2feda4402d"
+ },
+ {
+  "publisher": "NCES (Digest of Education Statistics 2023, table 203.20)",
+  "url": "https://nces.ed.gov/programs/digest/d23/tables/xls/tabn203.20.xlsx",
+  "landing_page": "https://nces.ed.gov/programs/digest/d23/tables/dt23_203.20.asp",
+  "sha256": "be040febe2cc14b461e78d4adf7561400a48c31a65e8e9fba53c345877aeb417"
+ },
+ {
+  "publisher": "NCES (Digest of Education Statistics 2023, table 236.65)",
+  "url": "https://nces.ed.gov/programs/digest/d23/tables/xls/tabn236.65.xlsx",
+  "landing_page": "https://nces.ed.gov/programs/digest/d23/tables/dt23_236.65.asp",
+  "sha256": "7bb667e1d264ed725c1bf806145feed6f771d6ddf2bf85ad045d8957ce4303e7"
+ },
+ {
+  "publisher": "NCES (Digest of Education Statistics 2022, table 318.10)",
+  "url": "https://nces.ed.gov/programs/digest/d22/tables/xls/tabn318.10.xlsx",
+  "landing_page": "https://nces.ed.gov/programs/digest/d22/tables/dt22_318.10.asp",
+  "sha256": "808086bac91faaa9185aa88a79a48dd8aada3cdc6d10120565d2f0373311ed3c"
+ },
+ {
+  "publisher": "NCES (Digest of Education Statistics 2023, table 302.10)",
+  "url": "https://nces.ed.gov/programs/digest/d23/tables/xls/tabn302.10.xlsx",
+  "landing_page": "https://nces.ed.gov/programs/digest/d23/tables/dt23_302.10.asp",
+  "sha256": "1b6817a4fc9ff87444843f6d0c7fb31b3cb31d5aca9ea21479f85742465eb37d"
+ },
+ {
+  "publisher": "NCES (Digest of Education Statistics 2023, table 219.46)",
+  "url": "https://nces.ed.gov/programs/digest/d23/tables/xls/tabn219.46.xlsx",
+  "landing_page": "https://nces.ed.gov/programs/digest/d23/tables/dt23_219.46.asp",
+  "sha256": "1913b92e5e754c99ef8aeeb443f79c7bde01243501cf608b23d66c6ef6c4e959"
+ },
+ {
+  "publisher": "FHWA (Highway Statistics 2022, table MV-1)",
+  "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2022/xls/mv1.xlsx",
+  "landing_page": "https://www.fhwa.dot.gov/policyinformation/statistics/2022/mv1.cfm",
+  "sha256": "0ec04f904a0affd882905de5cf06af2ef942a92288c5e411fbecf48d57721d2e"
+ },
+ {
+  "publisher": "FHWA (Highway Statistics 2022, table DL-22)",
+  "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2022/xls/dl22.xlsx",
+  "landing_page": "https://www.fhwa.dot.gov/policyinformation/statistics/2022/dl22.cfm",
+  "sha256": "a3e5d218a8dde087115df9b127d346a885926cec158f97fcd3a627387cf0ea01"
+ },
+ {
+  "publisher": "FHWA (Highway Statistics 2022, table MF-21)",
+  "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2022/xls/mf21.xlsx",
+  "landing_page": "https://www.fhwa.dot.gov/policyinformation/statistics/2022/mf21.cfm",
+  "sha256": "9b42f46fc1c5dcfbac45e2d2cc3f214eb856b3393a9030d78690faa1a1c25b82"
+ },
+ {
+  "publisher": "FAA (Passenger Boarding Data)",
+  "url": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.xlsx",
+  "landing_page": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger",
+  "sha256": "91c8d4457e9558b8bcb65c2a27cd9b95062e3c7b443e58e9714ba77942777b40"
+ },
+ {
+  "publisher": "IRS Statistics of Income (Historic Table 2)",
+  "url": "https://www.irs.gov/pub/irs-soi/23in54us.xlsx",
+  "landing_page": "https://www.irs.gov/statistics/soi-tax-stats-historic-table-2",
+  "sha256": "4bc45f2586fb924c1e0e7818773096bdcf71223b6407120ca058efaed728607a"
+ },
+ {
+  "publisher": "City of Chicago (Chicago Data Portal)",
+  "url": "https://data.cityofchicago.org/api/views/6iiy-9s97/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cityofchicago.org/d/6iiy-9s97",
+  "sha256": "49c9de6682dc04310a1687cf49a674404d8c28dd1bd552ce022f22a9734d70aa"
+ },
+ {
+  "publisher": "City of Chicago (Chicago Data Portal)",
+  "url": "https://data.cityofchicago.org/api/views/s6ha-ppgi/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cityofchicago.org/d/s6ha-ppgi",
+  "sha256": "852c74eb6f573ff94c73d9300f2c919b1b2505c160120478ef5a17a5dfc7a63d"
+ },
+ {
+  "publisher": "Metropolitan Transportation Authority (data.ny.gov)",
+  "url": "https://data.ny.gov/api/views/vxuj-8kew/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.ny.gov/d/vxuj-8kew",
+  "sha256": "08b2cc9cc7050eb7bc72244b8e97f63c9b07d60b1c6b90127b4249e44191b3db"
+ },
+ {
+  "publisher": "NYS Department of Agriculture and Markets (data.ny.gov)",
+  "url": "https://data.ny.gov/api/views/qq4h-8p86/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.ny.gov/d/qq4h-8p86",
+  "sha256": "485bcbac76f2892946c11b33bd1f93b8eb697769b767c223370d9cd07f48e427"
+ },
+ {
+  "publisher": "Connecticut Department of Revenue Services (data.ct.gov)",
+  "url": "https://data.ct.gov/api/views/aagd-92m2/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.ct.gov/d/aagd-92m2",
+  "sha256": "89144889d3b526e29d2388d776e1b58628feadffdf95967e2be3a4d1de1e89a7"
+ },
+ {
+  "publisher": "NYC Parks / Squirrel Census (NYC Open Data)",
+  "url": "https://data.cityofnewyork.us/api/views/vfnx-vebw/rows.csv?accessType=DOWNLOAD",
+  "landing_page": "https://data.cityofnewyork.us/d/vfnx-vebw",
+  "sha256": "947d5e9f0206a552b8e48a400eab09e5ec8d0d73922fd6d8d37376d2ecf00b2a"
+ }
+]

@@ -1,0 +1,350 @@
+[
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#1",
+  "sheet": "Improper Payment Rates",
+  "answer": 41.713,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row ST=RI, column 'Improper Payment Rate (OP+UP) (a)+(b)' = 0.41713 (equals OP rate 0.41575 + UP rate 0.00138), times 100."
+ },
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#2",
+  "sheet": "Improper Payment Rates",
+  "answer": [
+   "NJ",
+   "CA",
+   "IL"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "State rows excluding US, sorted by 'Under Payment Amount Underpaid (d)': NJ 47,144,616, CA 22,582,691, IL 21,240,353 (the per-state Totals on the Underpayments by Cause/Responsibility sheets give the same order)."
+ },
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#3",
+  "sheet": "Improper Payment Rates",
+  "answer": 6,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 52 non-US rows where 'Sample Cases Complete' < 'Valid Sample Cases': CT, DE, IA, MA, PR, WV."
+ },
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#4",
+  "sheet": "Overpayments by Cause",
+  "answer": "Work Search",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "TX block, column 'Estimated Amount': Work Search 29,602,616 vs Benefit Year Earnings 29,325,419."
+ },
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#5",
+  "sheet": "PCA Completed & Deleted",
+  "answer": 15,
+  "other_reading": "The denied-claims sheet 'DCA Samp, Deleted, Mon elig' also has a 'Count Of deleted cases' column by region; summing it over region 5's rows (all three denial sample types) gives 46.",
+  "other_answer": 46,
+  "problem": null,
+  "how": "Rows with Region No = 5 (IA, IL, IN, KS, MI, MN, MO, NE, OH, WI), sum of 'Count of deleted cases' (the PCA Weekly Sample Selection sheet's Region V 'Deleted to year to date' also sums to 15)."
+ },
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#6",
+  "sheet": "PCA Completed & Deleted",
+  "answer": 454.5,
+  "other_reading": "The denied-claims sheet 'DCA Samp, Deleted, Mon elig' also has 'Count of completed cases' by region; summing each region-6 state's three sample-type rows and averaging over the 8 states gives 455.875.",
+  "other_answer": 455.875,
+  "problem": null,
+  "how": "Rows with Region No = 6 (AK, AZ, CA, HI, ID, NV, OR, WA), mean of 'Count of completed cases' (3,636 / 8)."
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#1",
+  "sheet": "FOIA",
+  "answer": 2590,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "FOIA table row NAVAJO, column 2021 (Sheet2 pivot agrees)."
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#2",
+  "sheet": "FOIA",
+  "answer": [
+   "OKLAHOMA",
+   "ALASKA",
+   "NAVAJO"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "FOIA table area rows excluding Grand Total, column 2023 sorted descending: OKLAHOMA 5242, ALASKA 3926, NAVAJO 2265."
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#3",
+  "sheet": "Sheet1",
+  "answer": 29,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sheet1 rows with IHS Area = PHOENIX and General Description = MALIGNANT NEOPLASM OF BREAST (29 distinct ICD10 codes C50.011 to C50.929)."
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#4",
+  "sheet": "FOIA",
+  "answer": "2021",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "FOIA row PHOENIX, columns 2020-2023: 1088, 1350, 1116, 980; the maximum is fiscal year 2021."
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#5",
+  "sheet": "FOIA",
+  "answer": 134,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "FOIA column 2018: ALASKA 5847 minus NAVAJO 5713."
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#6",
+  "sheet": "FOIA",
+  "answer": 321.1666666666667,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "FOIA row TUCSON, columns 2018-2023 (638, 333, 241, 284, 216, 215), mean = 1927 / 6."
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#1",
+  "sheet": "cdc_lyme_case_counts_by_county_2023",
+  "answer": 1175,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row Ctyname = Dutchess County, stname = New York, column cases2022."
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#2",
+  "sheet": "cdc_lyme_case_counts_by_county_2023",
+  "answer": [
+   "Suffolk County",
+   "Bristol County",
+   "Allegheny County"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "All county rows sorted by cases2023: Suffolk County NY 3262, Bristol County MA 1688, Allegheny County PA 1485."
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#3",
+  "sheet": "cdc_lyme_case_counts_by_county_2023",
+  "answer": 7,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 16 rows with stname = Maine where cases2023 > 200 (Cumberland, Hancock, Kennebec, Knox, Penobscot, Waldo, York)."
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#4",
+  "sheet": "cdc_lyme_case_counts_by_county_2023",
+  "answer": "New Jersey",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of cases2021 over county rows grouped by stname: New Jersey 3509, New York 3005, Pennsylvania 2900."
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#5",
+  "sheet": "cdc_lyme_case_counts_by_county_2023",
+  "answer": "2004",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row Suffolk County, New York, columns Cases2001-cases2021; the maximum is 561 in 2004."
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#6",
+  "sheet": "cdc_lyme_case_counts_by_county_2023",
+  "answer": 103.21428571428571,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 14 rows with stname = Vermont, mean of cases2023 (1445 / 14)."
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#1",
+  "sheet": "federalreserve_dfast_results_2013_2026",
+  "answer": 9.7,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row exercise_name = 2024 Stress Test, disclosure_legal_name = Citigroup Inc., scenario Supervisory Severely Adverse, column common_equity_tier1_min_rat."
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#2",
+  "sheet": "federalreserve_dfast_results_2013_2026",
+  "answer": 13,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "2026 Stress Test rows excluding '32 participating banks' (32 banks), count with common_equity_tier1_min_rat < 10 (none equals 10)."
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#3",
+  "sheet": "federalreserve_dfast_results_2013_2026",
+  "answer": 268.8,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Wells Fargo & Company rows, Supervisory Severely Adverse, exercises 2022-2026 Stress Test, column loss_total_loan_amt: 53.3 + 54.2 + 55.7 + 50.0 + 55.6."
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#4",
+  "sheet": "federalreserve_dfast_results_2013_2026",
+  "answer": [
+   "Synchrony Financial",
+   "Capital One Financial Corporation",
+   "Barclays US LLC"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "2026 Stress Test bank rows (summary excluded) sorted by loss_total_loan_rate: 20.7, 17.1, 14.3."
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#5",
+  "sheet": "federalreserve_dfast_results_2013_2026",
+  "answer": "The Goldman Sachs Group, Inc.",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "2023 Stress Test, Supervisory Severely Adverse, common_equity_tier1_min_rat: Goldman Sachs 10.1 vs Morgan Stanley 11.2."
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#6",
+  "sheet": "federalreserve_dfast_results_2013_2026",
+  "answer": "December 2020 Stress Test",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Wells Fargo & Company rows with scenario Supervisory Severely Adverse across all exercises, max loss_total_loan_amt = 59.9 in December 2020 Stress Test."
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#1",
+  "sheet": "Sheet1",
+  "answer": 150647,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row India (Asia block), column H1B."
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#2",
+  "sheet": "Sheet1",
+  "answer": [
+   "Mexico",
+   "India",
+   "Brazil"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Nationality rows excluding 'Totals for ...' and 'Grand Total', sorted by column Grand Total: Mexico 2,408,789, India 1,374,775, Brazil 1,172,518."
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#3",
+  "sheet": "Sheet1",
+  "answer": 8,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 54 nationality rows under the Africa heading (excluding Totals for Africa) with Grand Total > 20,000: Algeria, Egypt, Ethiopia, Ghana, Kenya, Morocco, Nigeria, South Africa."
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#4",
+  "sheet": "Sheet1",
+  "answer": "Europe",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Column J1 on the 'Totals for <region>' rows: Europe 129,183, Asia 81,197, South America 56,621 (the sums of the nationality rows agree)."
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#5",
+  "sheet": "Sheet1",
+  "answer": "France",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Column F1: France 7,553 vs Germany 5,878."
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#6",
+  "sheet": "Sheet1",
+  "answer": 3983.214285714286,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 14 nationality rows under the Oceania heading (excluding Totals for Oceania), mean of column Grand Total (55,765 / 14)."
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#1",
+  "sheet": "treasury_daily_par_yield_curve_rates_2025",
+  "answer": 4.24,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row Date = 06/30/2025, column 10 Yr."
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#2",
+  "sheet": "treasury_daily_par_yield_curve_rates_2025",
+  "answer": 86,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "All 249 daily rows of 2025, count where 3 Mo > 10 Yr strictly (8 further days are equal)."
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#3",
+  "sheet": "treasury_daily_par_yield_curve_rates_2025",
+  "answer": "2025-07",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean of column 30 Yr by month: July 4.9218 is highest (May 4.9048, June 4.8910)."
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#4",
+  "sheet": "treasury_daily_par_yield_curve_rates_2025",
+  "answer": 1.17,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row Date = 12/31/2025: 30 Yr 4.84 minus 3 Mo 3.67."
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#5",
+  "sheet": "treasury_daily_par_yield_curve_rates_2025",
+  "answer": 4.2804761904761905,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The 21 rows dated March 2025, mean of column 10 Yr (89.89 / 21)."
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#6",
+  "sheet": "treasury_daily_par_yield_curve_rates_2025",
+  "answer": [
+   "30 Yr",
+   "20 Yr",
+   "10 Yr"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row Date = 12/31/2025, maturity columns sorted by yield: 30 Yr 4.84, 20 Yr 4.79, 10 Yr 4.18."
+ }
+]

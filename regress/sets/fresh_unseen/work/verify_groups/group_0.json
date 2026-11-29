@@ -1,0 +1,218 @@
+[
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\gsa_city_pair_contract_awards_fy2027.csv",
+  "question": "What is the total passenger count across all award lines whose airline code is WN?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\gsa_city_pair_contract_awards_fy2027.csv",
+  "question": "Which destination state has the highest total passenger count across its award lines? Give the state code as the file writes it.",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\gsa_city_pair_contract_awards_fy2027.csv",
+  "question": "How many award lines list a business fare greater than zero?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\gsa_city_pair_contract_awards_fy2027.csv",
+  "question": "yca fare for the BOS to DCA city pair",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\gsa_city_pair_contract_awards_fy2027.csv",
+  "question": "top 3 destination countries by number of award lines, not counting the united states",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\gsa_city_pair_contract_awards_fy2027.csv",
+  "question": "average yca fare on the awards that went to airline B6",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscis_all_forms_quarterly_fy2026_q3.xlsx",
+  "question": "How many Form N-400 military naturalization applications (the line titled Application for Naturalization (Military)) were approved in the fiscal year to date?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscis_all_forms_quarterly_fy2026_q3.xlsx",
+  "question": "Adding the six Form I-485 lines together, how many I-485 applications were received in the third quarter?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscis_all_forms_quarterly_fy2026_q3.xlsx",
+  "question": "In the third quarter, how many more Form I-90 applications (Application to Replace Permanent Resident Card) were approved than were received?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscis_all_forms_quarterly_fy2026_q3.xlsx",
+  "question": "how many lines in the table show a processing time above 20 months",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscis_all_forms_quarterly_fy2026_q3.xlsx",
+  "question": "which category had the most forms received in the 3rd quarter",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscis_all_forms_quarterly_fy2026_q3.xlsx",
+  "question": "top 3 humanitarian forms by pending cases, form numbers only",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_icd10_transition_readmission_rates_2015_2017.xlsx",
+  "question": "What was the any-cause 30-day readmission rate for MDC 5 (Diseases & Disorders of the Circulatory System) in 2015 Q1-3?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_icd10_transition_readmission_rates_2015_2017.xlsx",
+  "question": "Which MDC had the largest percent increase in index counts from 2016 Q1-3 to 2017 Q1-3?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_icd10_transition_readmission_rates_2015_2017.xlsx",
+  "question": "Which three DRGs had the highest index counts in 2015 Q1-3, listed from highest to lowest?",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_icd10_transition_readmission_rates_2015_2017.xlsx",
+  "question": "how many DRGs are rated Unstable for the change in index counts between 2015 Q1-3 and 2016 Q1-3",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_icd10_transition_readmission_rates_2015_2017.xlsx",
+  "question": "simple average of the 2017 Q1-3 any-cause 30-day readmission rates across the 25 MDC lines",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_icd10_transition_readmission_rates_2015_2017.xlsx",
+  "question": "which had the higher any-cause 30-day readmission rate in 2015 Q1-3, MDC 7 or MDC 11",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_outdoor_recreation_state_2025.xlsx",
+  "question": "Which three states had the most outdoor recreation employment in government in 2025, from most to least?",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_outdoor_recreation_state_2025.xlsx",
+  "question": "What was the combined outdoor recreation value added from snow activities in Colorado, Utah and Vermont in 2025, in thousands of dollars as the table reports?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_outdoor_recreation_state_2025.xlsx",
+  "question": "How many more outdoor recreation jobs in accommodation and food services did Florida have than California in 2025?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_outdoor_recreation_state_2025.xlsx",
+  "question": "montana outdoor recreation employment as a percent of total wage and salary employment",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_outdoor_recreation_state_2025.xlsx",
+  "question": "how many states have outdoor recreation at 4% or more of total value added",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_outdoor_recreation_state_2025.xlsx",
+  "question": "which state has the most RVing value added",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_ai_enabled_medical_devices_list.csv",
+  "question": "Which company is listed for the device named EchoNext?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_ai_enabled_medical_devices_list.csv",
+  "question": "How many more entries list Cardiovascular as the lead panel than list Neurology?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_ai_enabled_medical_devices_list.csv",
+  "question": "In which month, and of which year, did the largest number of entries receive their final decision?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_ai_enabled_medical_devices_list.csv",
+  "question": "how many submission numbers start with DEN",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_ai_enabled_medical_devices_list.csv",
+  "question": "top 3 primary product codes by number of entries",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_ai_enabled_medical_devices_list.csv",
+  "question": "most common product code among cardiovascular panel entries",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nrc_operating_power_reactors.xlsx",
+  "question": "How many of the reactors have a capacity above 1,200 MWe?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nrc_operating_power_reactors.xlsx",
+  "question": "What is the combined licensed thermal power, in MWt, of the reactors in NRC Region 4?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nrc_operating_power_reactors.xlsx",
+  "question": "What was the average capacity factor of Wolf Creek Generating Station, Unit 1 over the five years 2016 through 2020, as a percentage?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nrc_operating_power_reactors.xlsx",
+  "question": "when does the operating license for seabrook station unit 1 expire",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nrc_operating_power_reactors.xlsx",
+  "question": "top 3 reactors by capacity in MWe",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nrc_operating_power_reactors.xlsx",
+  "question": "which year had the most operating licenses first issued, not counting renewals",
+  "answer_type": "date"
+ }
+]

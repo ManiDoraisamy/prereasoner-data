@@ -1,0 +1,120 @@
+[
+ {
+  "id": "gsa_city_pair_contract_awards_fy2027",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\gsa_city_pair_contract_awards_fy2027.csv",
+  "title": "fiscal year 2027 City Pair Contract Awards",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "awards_2027",
+    "rows": 17408,
+    "columns": 24
+   }
+  ]
+ },
+ {
+  "id": "uscis_all_forms_quarterly_fy2026_q3",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uscis_all_forms_quarterly_fy2026_q3.xlsx",
+  "title": "Number of Service-wide Forms By Quarter, Form Status, and Processing Time, April 1, 2026 - June 30, 2026 (Fiscal Year 2026, Quarter 3)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "FY26Q3_All_Forms",
+    "rows": 122,
+    "columns": 13
+   }
+  ]
+ },
+ {
+  "id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ahrq_hcup_icd10_transition_readmission_rates_2015_2017.xlsx",
+  "title": "Supplemental detailed tables for the HCUP report, Impact of the ICD-10-CM/PCS Transition on Readmission Rates, 2015-2017 (Tables 1A-2B: Changes in index counts and readmission outcomes by DRG and by MDC)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Table of Contents",
+    "rows": 7,
+    "columns": 1
+   },
+   {
+    "name": "Table1A_DRG_I9 vs I10",
+    "rows": 725,
+    "columns": 17
+   },
+   {
+    "name": "Table1B_MDC_I9 vs I10",
+    "rows": 29,
+    "columns": 17
+   },
+   {
+    "name": "Table2A_DRG_I10 vs I10",
+    "rows": 722,
+    "columns": 17
+   },
+   {
+    "name": "Table2B_MDC_I10 vs I10",
+    "rows": 29,
+    "columns": 17
+   }
+  ]
+ },
+ {
+  "id": "bea_outdoor_recreation_state_2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bea_outdoor_recreation_state_2025.xlsx",
+  "title": "Table 1. Outdoor Recreation Value Added, Employment, and Compensation as a Percent of Total, 2025",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Table 1",
+    "rows": 57,
+    "columns": 7
+   },
+   {
+    "name": "Table 2",
+    "rows": 57,
+    "columns": 12
+   },
+   {
+    "name": "Table 3",
+    "rows": 57,
+    "columns": 10
+   },
+   {
+    "name": "Table 4",
+    "rows": 57,
+    "columns": 10
+   },
+   {
+    "name": "Table 5",
+    "rows": 58,
+    "columns": 10
+   }
+  ]
+ },
+ {
+  "id": "fda_ai_enabled_medical_devices_list",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fda_ai_enabled_medical_devices_list.csv",
+  "title": "AI-Enabled Medical Devices List (the file carries no title line)",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "aiml-devices-csv",
+    "rows": 1615,
+    "columns": 6
+   }
+  ]
+ },
+ {
+  "id": "nrc_operating_power_reactors",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nrc_operating_power_reactors.xlsx",
+  "title": "Commercial Nuclear Power Reactors - Operating Reactors",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "query (1)",
+    "rows": 94,
+    "columns": 51
+   }
+  ]
+ }
+]

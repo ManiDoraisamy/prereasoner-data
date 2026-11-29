@@ -1,0 +1,218 @@
+[
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_hiv_diagnoses_deaths_prevalence_2024.xlsx",
+  "question": "From 2021 through 2024, in which year were HIV diagnoses highest among persons aged 20–24 at diagnosis?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_hiv_diagnoses_deaths_prevalence_2024.xlsx",
+  "question": "how many more hiv diagnoses in the south than the west in 2024",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_hiv_diagnoses_deaths_prevalence_2024.xlsx",
+  "question": "Using the Female line under Sex, what was the average annual number of HIV diagnoses among females from 2021 through 2024?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_hiv_diagnoses_deaths_prevalence_2024.xlsx",
+  "question": "top 3 of the 50 states + dc by 2024 hiv diagnosis rate, all ages",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_hiv_diagnoses_deaths_prevalence_2024.xlsx",
+  "question": "How many of the 50 states and the District of Columbia had more than 1,000 HIV diagnoses in 2024 (all ages)?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_hiv_diagnoses_deaths_prevalence_2024#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_hiv_diagnoses_deaths_prevalence_2024.xlsx",
+  "question": "which metro area does the sheet rank #1 for 2024 hiv diagnosis rate",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fema_usfa_building_fire_loss_estimates_2003_2023.xlsx",
+  "question": "In which year from 2003 through 2023 were estimated deaths in multifamily residential building fires highest?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fema_usfa_building_fire_loss_estimates_2003_2023.xlsx",
+  "question": "2023: how many more fires in one- and two-family homes than in multifamily buildings",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fema_usfa_building_fire_loss_estimates_2003_2023.xlsx",
+  "question": "Which three causes accounted for the most fires in residential buildings overall in 2023, from most to fewest?",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fema_usfa_building_fire_loss_estimates_2003_2023.xlsx",
+  "question": "total cooking fires in all residential buildings, 2019 through 2023",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fema_usfa_building_fire_loss_estimates_2003_2023.xlsx",
+  "question": "In how many years from 2003 through 2023 did the estimated number of fires in nonresidential buildings overall exceed 100,000?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fema_usfa_building_fire_loss_estimates_2003_2023#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fema_usfa_building_fire_loss_estimates_2003_2023.xlsx",
+  "question": "avg yearly fires in stores and offices, 2019 through 2023",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fws_mcnary_nwr_hunting_data_2024_2025.xlsx",
+  "question": "On which date were the most ducks taken?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fws_mcnary_nwr_hunting_data_2024_2025.xlsx",
+  "question": "how many hunt days had more than 50 hunters",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fws_mcnary_nwr_hunting_data_2024_2025.xlsx",
+  "question": "Adding up the blinds at each location, which location had the most ducks taken over the season?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fws_mcnary_nwr_hunting_data_2024_2025.xlsx",
+  "question": "total ducks taken in december 2024",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fws_mcnary_nwr_hunting_data_2024_2025.xlsx",
+  "question": "What was the average number of hunters per hunt date in January 2025?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fws_mcnary_nwr_hunting_data_2024_2025#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fws_mcnary_nwr_hunting_data_2024_2025.xlsx",
+  "question": "top 3 blinds by number of hunters over the season",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_patents_dashboard_data.xlsx",
+  "question": "What was the UPR examiner staff count in October 2026?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_patents_dashboard_data.xlsx",
+  "question": "total examiner hires oct 2025 through sep 2026",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_patents_dashboard_data.xlsx",
+  "question": "In which month from October 2025 through October 2026 was the UPR unexamined inventory highest?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_patents_dashboard_data.xlsx",
+  "question": "top 3 tech centers by examiner staff, oct 2026",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_patents_dashboard_data.xlsx",
+  "question": "In October 2026, by how many months did the traditional first action pendency of technology center 1600 exceed that of technology center 3600?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "uspto_patents_dashboard_data#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_patents_dashboard_data.xlsx",
+  "question": "average monthly examiner attritions, oct 2025 through sep 2026",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_nci_factbook_obligations_by_mechanism_fy2025.xlsx",
+  "question": "How much did NCI obligate for Cancer Centers Grants-P20/P30 in fiscal year 2025, in whole dollars?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_nci_factbook_obligations_by_mechanism_fy2025.xlsx",
+  "question": "top 3 career (K) awards by dollars",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_nci_factbook_obligations_by_mechanism_fy2025.xlsx",
+  "question": "Among the individual Career Program award lines (not the subtotal), how many had more than 50 awards?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_nci_factbook_obligations_by_mechanism_fy2025.xlsx",
+  "question": "which got more money, spores or other specialized centers",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_nci_factbook_obligations_by_mechanism_fy2025.xlsx",
+  "question": "What is the combined amount, in whole dollars, of the three NIH Management Fund/SSF Assessment lines (under contracts, intramural research and RMS)?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "nih_nci_factbook_obligations_by_mechanism_fy2025#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_nci_factbook_obligations_by_mechanism_fy2025.xlsx",
+  "question": "average number of awards across the 10 career program k-award lines",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bjs_tribal_crime_offenses_known_by_state_agency_2025.xlsx",
+  "question": "How many aggravated assaults were known to the Navajo Nation agency in 2025?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bjs_tribal_crime_offenses_known_by_state_agency_2025.xlsx",
+  "question": "top 3 tribal agencies by violent crime",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bjs_tribal_crime_offenses_known_by_state_agency_2025.xlsx",
+  "question": "How many of the agencies listed under Washington reported no violent crimes?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bjs_tribal_crime_offenses_known_by_state_agency_2025.xlsx",
+  "question": "which state's agencies reported the most property crime combined",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bjs_tribal_crime_offenses_known_by_state_agency_2025.xlsx",
+  "question": "What is the total number of motor vehicle thefts reported by the agencies in Arizona?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "bjs_tribal_crime_offenses_known_by_state_agency_2025#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bjs_tribal_crime_offenses_known_by_state_agency_2025.xlsx",
+  "question": "avg violent crimes per agency in montana",
+  "answer_type": "number"
+ }
+]

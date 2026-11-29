@@ -1,0 +1,157 @@
+[
+ {
+  "id": "eeoc_eeo3_public_use_file_2012_2022",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\eeoc_eeo3_public_use_file_2012_2022.csv",
+  "title": "EEO-3 Public Use File (PUF), 2012 - 2022",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "puf_eeo3",
+    "rows": 20331,
+    "columns": 6
+   }
+  ]
+ },
+ {
+  "id": "nhtsa_nits_noncrash_injuries_2020_2021",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nhtsa_nits_noncrash_injuries_2020_2021.xlsx",
+  "title": "2020-2021 Noncrash Injuries (Noncrash Injuries by Hazard Pattern, Source: NEISS 2020-21, and 14 further tables)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Hazard",
+    "rows": 45,
+    "columns": 4
+   },
+   {
+    "name": "Age",
+    "rows": 14,
+    "columns": 4
+   },
+   {
+    "name": "Sex",
+    "rows": 6,
+    "columns": 4
+   },
+   {
+    "name": "Locale",
+    "rows": 13,
+    "columns": 4
+   },
+   {
+    "name": "Disposition",
+    "rows": 9,
+    "columns": 4
+   },
+   {
+    "name": "Vehicle Type",
+    "rows": 10,
+    "columns": 4
+   },
+   {
+    "name": "Motion",
+    "rows": 7,
+    "columns": 4
+   },
+   {
+    "name": "Person Location",
+    "rows": 7,
+    "columns": 4
+   },
+   {
+    "name": "Diagnosis",
+    "rows": 34,
+    "columns": 4
+   },
+   {
+    "name": "Alcohol",
+    "rows": 6,
+    "columns": 4
+   },
+   {
+    "name": "Pattern by Locale",
+    "rows": 42,
+    "columns": 17
+   },
+   {
+    "name": "Pattern by age",
+    "rows": 40,
+    "columns": 19
+   },
+   {
+    "name": "Disposition by age",
+    "rows": 10,
+    "columns": 19
+   },
+   {
+    "name": "Locale by age",
+    "rows": 13,
+    "columns": 19
+   },
+   {
+    "name": "Pattern by Person Location",
+    "rows": 40,
+    "columns": 7
+   }
+  ]
+ },
+ {
+  "id": "sba_7a_504_monthly_yearly_activity_fy2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\sba_7a_504_monthly_yearly_activity_fy2025.xlsx",
+  "title": "7(a) and 504 Monthly Activity",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "About",
+    "rows": 2,
+    "columns": 5
+   },
+   {
+    "name": "Monthly",
+    "rows": 423,
+    "columns": 12
+   },
+   {
+    "name": "Yearly",
+    "rows": 38,
+    "columns": 10
+   }
+  ]
+ },
+ {
+  "id": "nps_acreage_summary_fy2026",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nps_acreage_summary_fy2026.xlsx",
+  "title": "National Park Service - Listing of Acreage - 09/30/2026 (with Summary of Acreage and Acreage by State)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Listing of Acreage",
+    "rows": 447,
+    "columns": 11
+   },
+   {
+    "name": "Summary of Acreage",
+    "rows": 24,
+    "columns": 9
+   },
+   {
+    "name": "Acreage by State",
+    "rows": 59,
+    "columns": 9
+   }
+  ]
+ },
+ {
+  "id": "nih_report_federal_obligations_health_rd_by_agency_fy2002_2018",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_report_federal_obligations_health_rd_by_agency_fy2002_2018.xlsx",
+  "title": "Table #301: Federal Obligations for Health Research and Development by Federal Agency, Fiscal Years 2002 - 2017 Actuals with Estimates for Fiscal Year 2018",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Table #301",
+    "rows": 32,
+    "columns": 18
+   }
+  ]
+ }
+]

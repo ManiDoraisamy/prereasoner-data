@@ -1,0 +1,218 @@
+[
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_eta_ui_bam_integrity_rates_piia2024.xlsx",
+  "question": "On the Improper Payment Rates sheet, what is RI's improper payment rate (overpayments plus underpayments), as a percentage?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_eta_ui_bam_integrity_rates_piia2024.xlsx",
+  "question": "top 3 states by dollars underpaid, not counting the US line",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_eta_ui_bam_integrity_rates_piia2024.xlsx",
+  "question": "Not counting the US line, how many state lines on the Improper Payment Rates sheet completed fewer sample cases than their number of valid sample cases?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_eta_ui_bam_integrity_rates_piia2024.xlsx",
+  "question": "In TX's block on the Overpayments by Cause sheet, which cause has the larger estimated overpayment amount: Work Search or Benefit Year Earnings?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_eta_ui_bam_integrity_rates_piia2024.xlsx",
+  "question": "total deleted cases across region 5 states",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dol_eta_ui_bam_integrity_rates_piia2024#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dol_eta_ui_bam_integrity_rates_piia2024.xlsx",
+  "question": "avg completed cases per state in region 6",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_cancer_cases_2018_2022.xlsx",
+  "question": "On the FOIA sheet, how many cancer cases did the NAVAJO area have in fiscal year 2021?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_cancer_cases_2018_2022.xlsx",
+  "question": "Not counting the Grand Total line, which three IHS areas had the most cancer cases in fiscal year 2023, from most to fewest?",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_cancer_cases_2018_2022.xlsx",
+  "question": "On Sheet1, how many ICD-10 code lines for the PHOENIX area have the general description MALIGNANT NEOPLASM OF BREAST?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_cancer_cases_2018_2022.xlsx",
+  "question": "which year from 2020 through 2023 had the most phoenix cases",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_cancer_cases_2018_2022.xlsx",
+  "question": "how many more cases alaska had than navajo in fy 2018",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "ihs_cancer_cases_2018_2022#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\ihs_cancer_cases_2018_2022.xlsx",
+  "question": "tucson's average yearly cases, 2018 through 2023",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_lyme_case_counts_by_county_2023.csv",
+  "question": "How many Lyme disease cases did Dutchess County, New York report in 2022?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_lyme_case_counts_by_county_2023.csv",
+  "question": "top 3 counties by lyme cases in 2023",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_lyme_case_counts_by_county_2023.csv",
+  "question": "How many of Maine's counties reported more than 200 Lyme disease cases in 2023?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_lyme_case_counts_by_county_2023.csv",
+  "question": "which state had the most lyme cases in 2021",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_lyme_case_counts_by_county_2023.csv",
+  "question": "In which year from 2001 through 2021 did Suffolk County, New York report its highest number of Lyme disease cases?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "cdc_lyme_case_counts_by_county_2023#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_lyme_case_counts_by_county_2023.csv",
+  "question": "avg 2023 cases per vermont county",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_dfast_results_2013_2026.csv",
+  "question": "In the 2024 Stress Test, what minimum common equity tier 1 ratio was projected for Citigroup Inc. under the supervisory severely adverse scenario?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_dfast_results_2013_2026.csv",
+  "question": "2026 stress test: how many banks had a projected minimum cet1 ratio below 10, not counting the 32-banks summary line",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_dfast_results_2013_2026.csv",
+  "question": "From the 2022 Stress Test through the 2026 Stress Test, what is the sum of Wells Fargo & Company's projected total loan losses under the supervisory severely adverse scenario, in the file's own units?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_dfast_results_2013_2026.csv",
+  "question": "top 3 banks by projected total loan loss rate in the 2026 stress test, not the summary line",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_dfast_results_2013_2026.csv",
+  "question": "In the 2023 Stress Test, which firm had the lower projected minimum common equity tier 1 ratio under the severely adverse scenario: Morgan Stanley or The Goldman Sachs Group, Inc.?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "federalreserve_dfast_results_2013_2026#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_dfast_results_2013_2026.csv",
+  "question": "which exercise had wells fargo's highest projected loan losses under the severely adverse scenario",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\state_niv_detail_table_fy2024.xlsx",
+  "question": "How many H1B visas were issued to nationals of India in fiscal year 2024?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\state_niv_detail_table_fy2024.xlsx",
+  "question": "top 3 nationalities by total visas issued, not counting the regional or grand totals",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\state_niv_detail_table_fy2024.xlsx",
+  "question": "Among the nationalities listed under Africa (not counting the Totals for Africa line), how many were issued more than 20,000 nonimmigrant visas in total in fiscal year 2024?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\state_niv_detail_table_fy2024.xlsx",
+  "question": "which region got the most j1 visas",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\state_niv_detail_table_fy2024.xlsx",
+  "question": "Which nationality was issued more F1 visas in fiscal year 2024: France or Germany?",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "state_niv_detail_table_fy2024#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\state_niv_detail_table_fy2024.xlsx",
+  "question": "average total visas per oceania nationality",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\treasury_daily_par_yield_curve_rates_2025.csv",
+  "question": "What was the 10-year par yield on June 30, 2025?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\treasury_daily_par_yield_curve_rates_2025.csv",
+  "question": "how many days in 2025 was the 3 mo yield above the 10 yr",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\treasury_daily_par_yield_curve_rates_2025.csv",
+  "question": "In which month of 2025 was the 30-year yield highest on average over that month's trading days?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\treasury_daily_par_yield_curve_rates_2025.csv",
+  "question": "30 yr minus 3 mo yield on dec 31 2025",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\treasury_daily_par_yield_curve_rates_2025.csv",
+  "question": "What was the average 10-year yield across the trading days of March 2025?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "treasury_daily_par_yield_curve_rates_2025#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\treasury_daily_par_yield_curve_rates_2025.csv",
+  "question": "top 3 maturities by yield on dec 31 2025",
+  "answer_type": "list"
+ }
+]

@@ -1,0 +1,305 @@
+[
+ {
+  "id": "usgs_minerals_yearbook_copper_2022",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\usgs_minerals_yearbook_copper_2022.xlsx",
+  "title": "Copper in 2022: Table 1, Salient Copper Statistics, through Table 22, Copper: World Refinery Production, by Country or Locality",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Text",
+    "rows": 11,
+    "columns": 2
+   },
+   {
+    "name": "T1",
+    "rows": 64,
+    "columns": 13
+   },
+   {
+    "name": "T2",
+    "rows": 30,
+    "columns": 15
+   },
+   {
+    "name": "T3",
+    "rows": 16,
+    "columns": 9
+   },
+   {
+    "name": "T4",
+    "rows": 20,
+    "columns": 12
+   },
+   {
+    "name": "T5",
+    "rows": 24,
+    "columns": 12
+   },
+   {
+    "name": "T6",
+    "rows": 25,
+    "columns": 5
+   },
+   {
+    "name": "T7",
+    "rows": 15,
+    "columns": 13
+   },
+   {
+    "name": "T8",
+    "rows": 25,
+    "columns": 5
+   },
+   {
+    "name": "T9",
+    "rows": 15,
+    "columns": 16
+   },
+   {
+    "name": "T10",
+    "rows": 54,
+    "columns": 9
+   },
+   {
+    "name": "T11",
+    "rows": 14,
+    "columns": 13
+   },
+   {
+    "name": "T12",
+    "rows": 23,
+    "columns": 5
+   },
+   {
+    "name": "T13",
+    "rows": 11,
+    "columns": 9
+   },
+   {
+    "name": "T14",
+    "rows": 46,
+    "columns": 26
+   },
+   {
+    "name": "T15",
+    "rows": 43,
+    "columns": 21
+   },
+   {
+    "name": "T16",
+    "rows": 46,
+    "columns": 26
+   },
+   {
+    "name": "T17",
+    "rows": 44,
+    "columns": 21
+   },
+   {
+    "name": "T18",
+    "rows": 50,
+    "columns": 12
+   },
+   {
+    "name": "T19",
+    "rows": 51,
+    "columns": 11
+   },
+   {
+    "name": "T20",
+    "rows": 131,
+    "columns": 12
+   },
+   {
+    "name": "T21",
+    "rows": 108,
+    "columns": 12
+   },
+   {
+    "name": "T22",
+    "rows": 171,
+    "columns": 12
+   }
+  ]
+ },
+ {
+  "id": "cdc_funded_hiv_testing_2024",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_funded_hiv_testing_2024.xlsx",
+  "title": "HIV Testing 2024 Data Release Tables (first table: Table 1. CDC-funded HIV testing and linkage to HIV medical care among persons with newly diagnosed HIV, 2024)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Table 1",
+    "rows": 61,
+    "columns": 11
+   },
+   {
+    "name": "Table 2",
+    "rows": 62,
+    "columns": 12
+   },
+   {
+    "name": "Table 3",
+    "rows": 43,
+    "columns": 8
+   },
+   {
+    "name": "Table 4",
+    "rows": 9,
+    "columns": 3
+   },
+   {
+    "name": "Table 5",
+    "rows": 60,
+    "columns": 11
+   },
+   {
+    "name": "Table 6",
+    "rows": 50,
+    "columns": 13
+   },
+   {
+    "name": "Table 7",
+    "rows": 51,
+    "columns": 13
+   },
+   {
+    "name": "Appendix Table 1",
+    "rows": 76,
+    "columns": 10
+   },
+   {
+    "name": "Appendix Table 2",
+    "rows": 75,
+    "columns": 9
+   },
+   {
+    "name": "Appendix Table 3",
+    "rows": 79,
+    "columns": 10
+   },
+   {
+    "name": "Appendix Table 4",
+    "rows": 78,
+    "columns": 10
+   },
+   {
+    "name": "Appendix Table 5",
+    "rows": 80,
+    "columns": 11
+   },
+   {
+    "name": "Appendix Table 6",
+    "rows": 79,
+    "columns": 13
+   },
+   {
+    "name": "Appendix Table 7",
+    "rows": 81,
+    "columns": 13
+   },
+   {
+    "name": "Technical Notes Pt. 1",
+    "rows": 7,
+    "columns": 1
+   },
+   {
+    "name": "Technical Notes Pt. 2",
+    "rows": 75,
+    "columns": 1
+   }
+  ]
+ },
+ {
+  "id": "dhs_yearbook_asylees_2024",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_yearbook_asylees_2024.xlsx",
+  "title": "Yearbook of Immigration Statistics 2024, Asylees: Table 16. Individuals Granted Asylum Affirmatively or Defensively: Fiscal Years 1990 to 2024, with Tables 17 to 20 (asylum granted affirmatively and defensively by region and country of nationality, and by sex, age and marital status)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "TOC",
+    "rows": 7,
+    "columns": 2
+   },
+   {
+    "name": "Table 16",
+    "rows": 41,
+    "columns": 4
+   },
+   {
+    "name": "Table 17",
+    "rows": 125,
+    "columns": 11
+   },
+   {
+    "name": "Table 18",
+    "rows": 41,
+    "columns": 5
+   },
+   {
+    "name": "Table 19",
+    "rows": 119,
+    "columns": 11
+   },
+   {
+    "name": "Table 20",
+    "rows": 21,
+    "columns": 11
+   }
+  ]
+ },
+ {
+  "id": "federalreserve_payments_study_topline_cy2024",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_payments_study_topline_cy2024.xlsx",
+  "title": "Table 1. Noncash payments, 2015, 2018, 2021, and 2024",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Table and Figure Guide",
+    "rows": 17,
+    "columns": 2
+   },
+   {
+    "name": "Table 1",
+    "rows": 33,
+    "columns": 20
+   },
+   {
+    "name": "Figure 1. Value",
+    "rows": 28,
+    "columns": 8
+   },
+   {
+    "name": "Figure 2. Number",
+    "rows": 28,
+    "columns": 8
+   }
+  ]
+ },
+ {
+  "id": "fcc_mba_unit_profile_sept2022",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fcc_mba_unit_profile_sept2022.xlsx",
+  "title": "Unit Profile (Measuring Broadband America, September 2022 validated data)",
+  "kind": "records",
+  "sheets": [
+   {
+    "name": "Unit Profile",
+    "rows": 2026,
+    "columns": 10
+   }
+  ]
+ },
+ {
+  "id": "blm_federal_coal_leases_by_fiscal_year_fy2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\blm_federal_coal_leases_by_fiscal_year_fy2025.xlsx",
+  "title": "Total Federal Coal Leases in Effect, Total Acres Under Lease, and Lease Sales by Fiscal Year Since 1990",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "National",
+    "rows": 45,
+    "columns": 22
+   }
+  ]
+ }
+]

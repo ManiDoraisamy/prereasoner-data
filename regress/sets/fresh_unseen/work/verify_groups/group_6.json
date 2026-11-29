@@ -1,0 +1,218 @@
+[
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\usgs_minerals_yearbook_copper_2022.xlsx",
+  "question": "In Table 1 (salient copper statistics), what was the annual average LME grade A cash price of copper in 2021, in cents per pound?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\usgs_minerals_yearbook_copper_2022.xlsx",
+  "question": "which year had the most refined copper imports for consumption",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\usgs_minerals_yearbook_copper_2022.xlsx",
+  "question": "How many of the copper mines listed in Table 2 are located in Arizona?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\usgs_minerals_yearbook_copper_2022.xlsx",
+  "question": "how much more copper did morenci produce than bingham canyon in 2022, in metric tons",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\usgs_minerals_yearbook_copper_2022.xlsx",
+  "question": "In Table 18, which three countries received the most U.S. exports of copper-alloy scrap in 2022 by gross weight, from largest to smallest (not counting the \"Other\" and \"Total\" lines)?",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "usgs_minerals_yearbook_copper_2022#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\usgs_minerals_yearbook_copper_2022.xlsx",
+  "question": "total 2022 unalloyed copper scrap exports to the countries that each took more than 20,000 metric tons",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_funded_hiv_testing_2024.xlsx",
+  "question": "In Table 1, what percentage of persons newly diagnosed with HIV in the Northeast region were linked to HIV medical care within 30 days, as the table reports it?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_funded_hiv_testing_2024.xlsx",
+  "question": "top 3 age groups by number of hiv tests",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_funded_hiv_testing_2024.xlsx",
+  "question": "In Table 3, how many health care site types (not counting the \"Total, Health care settings\" line) had more than 100,000 CDC-funded HIV tests?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_funded_hiv_testing_2024.xlsx",
+  "question": "newly diagnosed hiv across all community settings site types combined",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_funded_hiv_testing_2024.xlsx",
+  "question": "In Appendix Table 1, how many more CDC-funded HIV tests were reported in Florida than in Georgia?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "cdc_funded_hiv_testing_2024#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_funded_hiv_testing_2024.xlsx",
+  "question": "which jurisdiction had the most people previously diagnosed with hiv, not counting the total line",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_yearbook_asylees_2024.xlsx",
+  "question": "In Table 16, in which fiscal year from 1990 through 2024 was the total number of individuals granted asylum lowest?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_yearbook_asylees_2024.xlsx",
+  "question": "how many fiscal years from 1990 through 2024 had more defensive than affirmative asylum grants",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_yearbook_asylees_2024.xlsx",
+  "question": "In Table 17, which three countries of nationality had the most individuals granted asylum affirmatively in fiscal year 2024, from most to fewest (not counting the total, \"All other countries\" or \"Unknown\" lines)?",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_yearbook_asylees_2024.xlsx",
+  "question": "which region had the most affirmative asylum grants in 2019",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_yearbook_asylees_2024.xlsx",
+  "question": "In Table 20, how many more males than females were granted asylum defensively in fiscal year 2024?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "dhs_yearbook_asylees_2024#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\dhs_yearbook_asylees_2024.xlsx",
+  "question": "average yearly defensive asylum grants for 0 to 17 year olds, fy2015 through fy2024",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_payments_study_topline_cy2024.xlsx",
+  "question": "In Table 1, what was the average value of an automated clearinghouse (ACH) payment in 2024, in dollars?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_payments_study_topline_cy2024.xlsx",
+  "question": "which grew faster in number of payments from 2021 to 2024, credit cards or debit cards",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_payments_study_topline_cy2024.xlsx",
+  "question": "In the data for Figure 1 (trends in noncash payments by value), in which year from 2000 through 2024 was the value of check payments highest?",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_payments_study_topline_cy2024.xlsx",
+  "question": "how many years from 2000 through 2024 had more than 20 billion check payments",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_payments_study_topline_cy2024.xlsx",
+  "question": "In Table 1, what is the average of the 2015, 2018, 2021 and 2024 values on the \"Checks\" line (not \"Checks written\"), in trillions of dollars?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "federalreserve_payments_study_topline_cy2024#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\federalreserve_payments_study_topline_cy2024.xlsx",
+  "question": "combined number of credit card and debit card payments in 2024, in billions",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fcc_mba_unit_profile_sept2022.xlsx",
+  "question": "What upload speed does the unit profile list for the unit with Unit ID 782?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fcc_mba_unit_profile_sept2022.xlsx",
+  "question": "how many fiber units are in ohio",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fcc_mba_unit_profile_sept2022.xlsx",
+  "question": "Which three states have the most units in the unit profile, from most to fewest?",
+  "answer_type": "list"
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fcc_mba_unit_profile_sept2022.xlsx",
+  "question": "which isp has the highest average download speed",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fcc_mba_unit_profile_sept2022.xlsx",
+  "question": "What is the average upload speed across the Verizon units in the unit profile?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "fcc_mba_unit_profile_sept2022#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fcc_mba_unit_profile_sept2022.xlsx",
+  "question": "how many more dsl units than cable units",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#1",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\blm_federal_coal_leases_by_fiscal_year_fy2025.xlsx",
+  "question": "How many acres were under federal coal lease in Wyoming at the end of fiscal year 2012?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#2",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\blm_federal_coal_leases_by_fiscal_year_fy2025.xlsx",
+  "question": "which fiscal year had the most coal lease sales nationwide",
+  "answer_type": "date"
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#3",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\blm_federal_coal_leases_by_fiscal_year_fy2025.xlsx",
+  "question": "What was the total number of federal coal lease sales nationwide (the Total block's Sales column) from fiscal year 2000 through 2009?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#4",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\blm_federal_coal_leases_by_fiscal_year_fy2025.xlsx",
+  "question": "which state had the most federal coal leases in fy2025",
+  "answer_type": "name"
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#5",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\blm_federal_coal_leases_by_fiscal_year_fy2025.xlsx",
+  "question": "In fiscal year 2025, how many more acres were under federal coal lease in Wyoming than in Colorado?",
+  "answer_type": "number"
+ },
+ {
+  "candidate_id": "blm_federal_coal_leases_by_fiscal_year_fy2025#6",
+  "workbook": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\blm_federal_coal_leases_by_fiscal_year_fy2025.xlsx",
+  "question": "in how many fiscal years were utah's acres under coal lease above 100,000",
+  "answer_type": "number"
+ }
+]

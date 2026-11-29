@@ -1,0 +1,350 @@
+[
+ {
+  "id": "cdc_hiv_diagnoses_deaths_prevalence_2024",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\cdc_hiv_diagnoses_deaths_prevalence_2024.xlsx",
+  "title": "HIV Diagnoses, Deaths, and Prevalence: 2024 Data Release Tables (first table: Table 1a. HIV diagnoses, by year of diagnosis and selected characteristics, 2020–2024—United States)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Table 1a",
+    "rows": 66,
+    "columns": 11
+   },
+   {
+    "name": "Table 1b",
+    "rows": 67,
+    "columns": 11
+   },
+   {
+    "name": "Table 2a",
+    "rows": 60,
+    "columns": 17
+   },
+   {
+    "name": "Table 2b",
+    "rows": 56,
+    "columns": 9
+   },
+   {
+    "name": "Table 3a",
+    "rows": 69,
+    "columns": 11
+   },
+   {
+    "name": "Table 3b",
+    "rows": 71,
+    "columns": 11
+   },
+   {
+    "name": "Table 4a",
+    "rows": 183,
+    "columns": 11
+   },
+   {
+    "name": "Table 4b",
+    "rows": 191,
+    "columns": 11
+   },
+   {
+    "name": "Table 5a",
+    "rows": 183,
+    "columns": 11
+   },
+   {
+    "name": "Table 5b",
+    "rows": 191,
+    "columns": 11
+   },
+   {
+    "name": "Table 6a",
+    "rows": 183,
+    "columns": 11
+   },
+   {
+    "name": "Table 6b",
+    "rows": 191,
+    "columns": 11
+   },
+   {
+    "name": "Table 7a",
+    "rows": 45,
+    "columns": 13
+   },
+   {
+    "name": "Table 7b",
+    "rows": 45,
+    "columns": 7
+   },
+   {
+    "name": "Table 8a",
+    "rows": 16,
+    "columns": 11
+   },
+   {
+    "name": "Table 8b",
+    "rows": 15,
+    "columns": 6
+   },
+   {
+    "name": "Table 9a",
+    "rows": 289,
+    "columns": 14
+   },
+   {
+    "name": "Table 9b",
+    "rows": 294,
+    "columns": 14
+   },
+   {
+    "name": "Table 10a",
+    "rows": 88,
+    "columns": 11
+   },
+   {
+    "name": "Table 10b",
+    "rows": 90,
+    "columns": 11
+   },
+   {
+    "name": "Table 11a",
+    "rows": 61,
+    "columns": 17
+   },
+   {
+    "name": "Table 11b",
+    "rows": 57,
+    "columns": 9
+   },
+   {
+    "name": "Table 12a",
+    "rows": 67,
+    "columns": 11
+   },
+   {
+    "name": "Table 12b",
+    "rows": 68,
+    "columns": 11
+   },
+   {
+    "name": "Table 13a",
+    "rows": 62,
+    "columns": 17
+   },
+   {
+    "name": "Table 13b",
+    "rows": 58,
+    "columns": 9
+   },
+   {
+    "name": "Table 14a",
+    "rows": 88,
+    "columns": 11
+   },
+   {
+    "name": "Table 14b",
+    "rows": 90,
+    "columns": 11
+   },
+   {
+    "name": "Table 15a",
+    "rows": 46,
+    "columns": 13
+   },
+   {
+    "name": "Table 15b",
+    "rows": 46,
+    "columns": 7
+   },
+   {
+    "name": "Table 16",
+    "rows": 69,
+    "columns": 13
+   },
+   {
+    "name": "Table 17",
+    "rows": 69,
+    "columns": 17
+   },
+   {
+    "name": "Table 18",
+    "rows": 162,
+    "columns": 6
+   },
+   {
+    "name": "Table A1a",
+    "rows": 47,
+    "columns": 17
+   },
+   {
+    "name": "Table A1b",
+    "rows": 48,
+    "columns": 17
+   },
+   {
+    "name": "Table A2",
+    "rows": 68,
+    "columns": 17
+   },
+   {
+    "name": "Table A3",
+    "rows": 77,
+    "columns": 17
+   },
+   {
+    "name": "Technical Notes",
+    "rows": 36,
+    "columns": 1
+   }
+  ]
+ },
+ {
+  "id": "fema_usfa_building_fire_loss_estimates_2003_2023",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fema_usfa_building_fire_loss_estimates_2003_2023.xlsx",
+  "title": "Residential and nonresidential building fire and fire loss estimates by property use and cause (2003-2023) [workbook heading: USFA's Fire Estimate Summary Series for Residential and Nonresidential Building Fire and Loss Estimates]",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Index of Worksheets",
+    "rows": 19,
+    "columns": 2
+   },
+   {
+    "name": "Res Bldg Est 2003-2023",
+    "rows": 93,
+    "columns": 3
+   },
+   {
+    "name": "Res Bldg Prop Typ Est 2003-2023",
+    "rows": 98,
+    "columns": 6
+   },
+   {
+    "name": "Res Bldg Fire Est by Cause",
+    "rows": 97,
+    "columns": 18
+   },
+   {
+    "name": "Res Bld Fire Death Est by Cause",
+    "rows": 103,
+    "columns": 18
+   },
+   {
+    "name": "Res Bld Fire Inj Est by Cause",
+    "rows": 100,
+    "columns": 18
+   },
+   {
+    "name": "Res Bld Fire Dollr Est by Cause",
+    "rows": 110,
+    "columns": 20
+   },
+   {
+    "name": "Nonres Bldg Est 2003-2023",
+    "rows": 95,
+    "columns": 3
+   },
+   {
+    "name": "Nonres Prop Type Est 2003-2023",
+    "rows": 100,
+    "columns": 14
+   },
+   {
+    "name": "Nonres Bldg Fire Est by Cause",
+    "rows": 281,
+    "columns": 18
+   },
+   {
+    "name": "Nonres Fire Dollr Loss by Cause",
+    "rows": 301,
+    "columns": 18
+   },
+   {
+    "name": "Structure Fire Cause Categories",
+    "rows": 20,
+    "columns": 2
+   }
+  ]
+ },
+ {
+  "id": "fws_mcnary_nwr_hunting_data_2024_2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\fws_mcnary_nwr_hunting_data_2024_2025.xlsx",
+  "title": "2024-2025 McNary Hunting Data",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "HUNTER by BLIND",
+    "rows": 59,
+    "columns": 34
+   },
+   {
+    "name": "DUCK by BLIND",
+    "rows": 60,
+    "columns": 34
+   },
+   {
+    "name": "GOOSE by BLIND",
+    "rows": 60,
+    "columns": 34
+   },
+   {
+    "name": "TOTAL DUCK SUMM",
+    "rows": 50,
+    "columns": 7
+   },
+   {
+    "name": "TOTAL GOOSE SUMM",
+    "rows": 58,
+    "columns": 7
+   },
+   {
+    "name": "TOTAL BIRD SUMM",
+    "rows": 58,
+    "columns": 18
+   }
+  ]
+ },
+ {
+  "id": "uspto_patents_dashboard_data",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\uspto_patents_dashboard_data.xlsx",
+  "title": "Patents data at a glance: Historical Data",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "Historical Data",
+    "rows": 85,
+    "columns": 249
+   },
+   {
+    "name": "Original",
+    "rows": 44,
+    "columns": 21
+   }
+  ]
+ },
+ {
+  "id": "nih_nci_factbook_obligations_by_mechanism_fy2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\nih_nci_factbook_obligations_by_mechanism_fy2025.xlsx",
+  "title": "NCI Obligations by Mechanism, Fiscal Year 2025 (Whole Dollars)",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": " Mech Pg. 1",
+    "rows": 58,
+    "columns": 9
+   }
+  ]
+ },
+ {
+  "id": "bjs_tribal_crime_offenses_known_by_state_agency_2025",
+  "file": "C:\\work\\prereasoner-scratch\\unseen-set-20261128\\workbooks\\bjs_tribal_crime_offenses_known_by_state_agency_2025.xlsx",
+  "title": "Tribal Crime in the United States, 2025: Offenses Known to Tribal Law Enforcement, 2025",
+  "kind": "report",
+  "sheets": [
+   {
+    "name": "25tbl11",
+    "rows": 167,
+    "columns": 12
+   }
+  ]
+ }
+]

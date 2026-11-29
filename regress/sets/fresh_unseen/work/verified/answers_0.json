@@ -1,0 +1,350 @@
+[
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#1",
+  "sheet": "gsa_city_pair_contract_awards_fy2027",
+  "answer": 1094905,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Summed PAX_COUNT over the 1,203 rows whose AIRLINE_ABBREV is WN."
+ },
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#2",
+  "sheet": "gsa_city_pair_contract_awards_fy2027",
+  "answer": "CA",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Grouped PAX_COUNT by DESTINATION_STATE and summed: CA 922,109, ahead of FL 630,129 (blank state for foreign destinations not a state)."
+ },
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#3",
+  "sheet": "gsa_city_pair_contract_awards_fy2027",
+  "answer": 1941,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Counted rows with BUSINESS_FARE > 0 out of 17,407 award rows."
+ },
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#4",
+  "sheet": "gsa_city_pair_contract_awards_fy2027",
+  "answer": 102,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The single row ORIGIN_AIRPORT_ABBREV BOS, DESTINATION_AIRPORT_ABBREV DCA (item 772, AA): YCA_FARE 102; no DCA-to-BOS row exists."
+ },
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#5",
+  "sheet": "gsa_city_pair_contract_awards_fy2027",
+  "answer": [
+   "JAPAN",
+   "GERMANY",
+   "CANADA"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Counted rows per DESTINATION_COUNTRY excluding UNITED STATES: JAPAN 267, GERMANY 195, CANADA 187 (next PUERTO RICO 167)."
+ },
+ {
+  "candidate_id": "gsa_city_pair_contract_awards_fy2027#6",
+  "sheet": "gsa_city_pair_contract_awards_fy2027",
+  "answer": 467.2618296529968,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Mean YCA_FARE over the 317 rows whose AIRLINE_ABBREV is B6 (sum 148,122; no zero fares)."
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#1",
+  "sheet": "FY26Q3_All_Forms",
+  "answer": 8671,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row N-400 'Application for Naturalization (Military)', Fiscal Year - To Date Approved column."
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#2",
+  "sheet": "FY26Q3_All_Forms",
+  "answer": 242989,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Sum of 3rd Quarter Forms Received over the six I-485 rows (Family, Employment, Asylum, Refugee, Cuban, Other)."
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#3",
+  "sheet": "FY26Q3_All_Forms",
+  "answer": 39508,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row I-90: 3rd Quarter Approved 247,819 minus 3rd Quarter Forms Received 208,311."
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#4",
+  "sheet": "FY26Q3_All_Forms",
+  "answer": 11,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Counted the 62 form rows whose Processing Time (3rd quarter, the only processing-time column) exceeds 20 (none equal 20)."
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#5",
+  "sheet": "FY26Q3_All_Forms",
+  "answer": "Employment Based",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Summed 3rd Quarter Forms Received over each category section's form rows: Employment Based 861,076, Other 510,902, Lawful Permanent Residence 242,989."
+ },
+ {
+  "candidate_id": "uscis_all_forms_quarterly_fy2026_q3#6",
+  "sheet": "FY26Q3_All_Forms",
+  "answer": [
+   "I-589",
+   "I-821",
+   "I-918"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Humanitarian section rows ranked by Pending: I-589 (written I-58912, footnote 12) 1,392,782, I-821 567,110, I-918 (written I-91818, footnote 18) 480,114."
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#1",
+  "sheet": "Table1B_MDC_I9 vs I10",
+  "answer": 17.1526952405428,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row '5: DISEASES & DISORDERS OF THE CIRCULATORY SYSTEM', column 30-Day Readmissions Any-Cause 2015 Q1-3 Rate."
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#2",
+  "sheet": "Table2B_MDC_I10 vs I10",
+  "answer": "18: INFECTIOUS & PARASITIC DISEASES, SYSTEMIC OR UNSPECIFIED SITES",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Ranked the 25 MDC rows by Index Counts Percent Change 2017 vs 2016 Q1-3: MDC 18 +8.10%, then MDC 10 +7.25%."
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#3",
+  "sheet": "Table1A_DRG_I9 vs I10",
+  "answer": [
+   "775: VAGINAL DELIVERY W/O COMPLICATING DIAGNOSES",
+   "885: PSYCHOSES",
+   "470: MAJOR JOINT REPLACEMENT OR REATTACHMENT OF LOWER EXTREMITY W/O MCC"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Ranked the 721 DRG rows by Index Counts 2015 Q1-3 Index Count: 1,400,048; 774,207; 754,212 (next DRG 871 at 589,779)."
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#4",
+  "sheet": "Table1A_DRG_I9 vs I10",
+  "answer": 331,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Counted DRG rows whose Index Counts Change Category (2016 vs 2015 Q1-3) is 'Unstable' (339 Stable, 50 suppressed '*', 1 blank)."
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#5",
+  "sheet": "Table2B_MDC_I10 vs I10",
+  "answer": 15.42867568011585,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Unweighted mean of the 30-Day Readmissions Any-Cause 2017 Q1-3 Rate over all 25 MDC rows (MDC 0 through 25; MDC 15 absent), all populated."
+ },
+ {
+  "candidate_id": "ahrq_hcup_icd10_transition_readmission_rates_2015_2017#6",
+  "sheet": "Table1B_MDC_I9 vs I10",
+  "answer": "7: DISEASES & DISORDERS OF THE HEPATOBILIARY SYSTEM & PANCREAS",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Any-Cause 2015 Q1-3 Rate: MDC 7 18.443 vs MDC 11 18.015, so MDC 7."
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#1",
+  "sheet": "Table 4",
+  "answer": [
+   "California",
+   "New York",
+   "Texas"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 4 (employment) Government column over the 51 state rows (United States row excluded): 24,319; 12,374; 10,694."
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#2",
+  "sheet": "Table 2",
+  "answer": 2580625,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 2 Snow activities column: Colorado 1,754,084 + Utah 640,143 + Vermont 186,398."
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#3",
+  "sheet": "Table 4",
+  "answer": 4513,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 4 Accommodation and food services employment: Florida 126,119 minus California 121,606."
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#4",
+  "sheet": "Table 1",
+  "answer": 6,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 1 row Montana, column Percent of total wage and salary employment."
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#5",
+  "sheet": "Table 1",
+  "answer": 5,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 1 Percent of total value added >= 4 over the 51 state rows: Hawaii 6.1, Alaska 5.3, Montana 4.9, Vermont 4.4, Wyoming 4.4 (Maine 3.9 next; DC 1.0)."
+ },
+ {
+  "candidate_id": "bea_outdoor_recreation_state_2025#6",
+  "sheet": "Table 2",
+  "answer": "Indiana",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Table 2 RVing column over the state rows (United States excluded): Indiana 4,683,724, then Texas 2,551,691."
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#1",
+  "sheet": "fda_ai_enabled_medical_devices_list",
+  "answer": "Pathwai, Inc.",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "The one row whose Device is EchoNext (K260332): Company column."
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#2",
+  "sheet": "fda_ai_enabled_medical_devices_list",
+  "answer": 81,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Counted rows by Panel (Lead): Cardiovascular 154 minus Neurology 73."
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#3",
+  "sheet": "fda_ai_enabled_medical_devices_list",
+  "answer": "2026-03",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Grouped Date of Final Decision by year-month: 2026-03 has 44 entries, next 2025-05 with 38."
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#4",
+  "sheet": "fda_ai_enabled_medical_devices_list",
+  "answer": 40,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Counted Submission Number values beginning with DEN (others: 1,553 K, 21 P)."
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#5",
+  "sheet": "fda_ai_enabled_medical_devices_list",
+  "answer": [
+   "QIH",
+   "LLZ",
+   "IYN"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Counted rows per Primary Product Code: QIH 305, LLZ 161, IYN 124 (next JAK 103)."
+ },
+ {
+  "candidate_id": "fda_ai_enabled_medical_devices_list#6",
+  "sheet": "fda_ai_enabled_medical_devices_list",
+  "answer": "DQK",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Among the 154 rows with Panel (Lead) Cardiovascular, counted Primary Product Code: DQK 28, then DQD 14."
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#1",
+  "sheet": "query (1)",
+  "answer": 19,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Counted the 93 reactor rows with Capacity MWe > 1200 (no value equals 1200)."
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#2",
+  "sheet": "query (1)",
+  "answer": 63624,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Summed Licensed MWt over the 18 rows with NRC Region 4."
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#3",
+  "sheet": "query (1)",
+  "answer": 88.2,
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row Wolf Creek Generating Station, Unit 1: mean of the 2016-2020 Capacity Factor columns (0.74, 0.96, 0.86, 0.87, 0.98 = 0.882), times 100."
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#4",
+  "sheet": "query (1)",
+  "answer": "2050-03-15",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Row Seabrook Station, Unit 1, column Operating License Expires."
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#5",
+  "sheet": "query (1)",
+  "answer": [
+   "Grand Gulf Nuclear Station, Unit 1",
+   "Palo Verde Nuclear Generating Station, Unit 2",
+   "Palo Verde Nuclear Generating Station, Unit 3"
+  ],
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Ranked rows by Capacity MWe: 1401, 1314, 1312 (Palo Verde Unit 1 next at 1311)."
+ },
+ {
+  "candidate_id": "nrc_operating_power_reactors#6",
+  "sheet": "query (1)",
+  "answer": "1974",
+  "other_reading": null,
+  "other_answer": null,
+  "problem": null,
+  "how": "Counted rows by year of Operating License Issued (matches the Year Operating License Issued column; renewal columns not used): 1974 has 13, next 1985 with 9."
+ }
+]
