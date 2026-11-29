@@ -488,6 +488,22 @@ def test_a_learned_ranking_needs_a_ranking_word():
         assert steps[-1]["op"] == "topn" and steps[0].get("by") == ["customer"], (question, steps)
 
 
+class Skipped(Exception):
+    """A test that cannot run here, said so in the summary: never counted as passed."""
+
+
+def _needs_the_reader() -> None:
+    """The own-data path reads a workbook with the stock reader, which needs torch; public CI installs none."""
+    import importlib.util
+
+    try:
+        missing = importlib.util.find_spec("torch") is None
+    except ValueError:      # a test that stands torch in as None
+        missing = True
+    if missing:
+        raise Skipped("needs torch (the stock reader); the engine image installs it")
+
+
 def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
     """An eight-tab workbook (2026-10-05): an own-data question that tripped the compose gate (a grouping, a
     top-N) first looked the upload up in the world, typing every text column of every tab, for 32 s; compose
@@ -497,6 +513,7 @@ def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
     asks back, still builds the compose plan, world lookup included. Since 2026-11-28 the delegate is told that
     the reader's reading takes nothing from the world (engine.routing.upload_answers_alone), so its own world
     routes (the knowledgebase join, the non-geo lookup, the search) are not consulted either."""
+    _needs_the_reader()
     from unittest.mock import Mock
 
     from engine.deterministic.context import analysis_execution_context
@@ -635,6 +652,7 @@ def test_a_sheets_title_is_no_column_for_the_unreadable_measure_refusal():
     sheet's labels: "which state had the highest monthly average number of total TANF recipient families" was
     refused naming the 59 states under "TANF: Total Number of Families" (fresh dev as served, 2026-11-28). The
     refusal stands only where the sheet compiler names a column so; a real column of text amounts is still one."""
+    _needs_the_reader()
     from engine.knowledge_query import KnowledgeQuery
     from engine.tables import normalize_tables
 
@@ -1020,15 +1038,18 @@ TESTS = [
 
 
 def main():
-    failed = []
+    failed, skipped = [], []
     for test in TESTS:
         try:
             test()
             print(f"  ok   {test.__name__}")
+        except Skipped as why:
+            skipped.append(test.__name__)
+            print(f"  SKIP {test.__name__}: {why}")
         except Exception as exc:  # noqa: BLE001
             failed.append(test.__name__)
             print(f"  FAIL {test.__name__}: {type(exc).__name__}: {exc}")
-    print(f"\nCompose: {len(TESTS) - len(failed)} passed, {len(failed)} failed")
+    print(f"\nCompose: {len(TESTS) - len(failed) - len(skipped)} passed, {len(skipped)} skipped, {len(failed)} failed")
     sys.exit(1 if failed else 0)
 
 

@@ -366,10 +366,11 @@ _fresh_common = None
 def _common():
     """The set's own normalizers (sets/fresh_dev/scripts/common.py: norm_text, norm_yes_no, parse_list, to_number)."""
     global _fresh_common
-    if _fresh_common is None:
+    if _fresh_common is None:     # loaded whole before it is shared: a grading thread never sees it half built
         spec = importlib.util.spec_from_file_location("fresh_dev_common", FRESH_DEV / "scripts" / "common.py")
-        _fresh_common = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(_fresh_common)
+        loaded = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(loaded)
+        _fresh_common = loaded
     return _fresh_common
 
 
