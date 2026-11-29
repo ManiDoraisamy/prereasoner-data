@@ -1,0 +1,84 @@
+{
+ "id": "census_new_residential_construction",
+ "file": "census_new_residential_construction.xlsx",
+ "questions": [
+  {
+   "question": "What was the total number of housing units completed in the United States across the third quarter of 2026 (July through September) based on unadjusted monthly figures, in thousands?",
+   "sheet": "Table 5 - Completions",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "317.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 5 - Completions', header=None)\ntable_5b_idx = df[df[0].astype(str).str.contains('Table 5b', na=False)].index[0]\nsub_df = df.iloc[table_5b_idx:]\nyear_2026_indices = sub_df[sub_df[0].astype(str).str.strip() == '2026'].index\nmonthly_2026_idx = year_2026_indices[-1]\n\nmonths = ['July', 'August', 'September']\nvals = []\nfor idx in range(monthly_2026_idx + 1, len(df)):\n    cell = str(df.iloc[idx, 0])\n    if any(cell.strip().startswith(m) for m in months):\n        vals.append(float(df.iloc[idx, 1]))\n    if 'October' in cell:\n        break\n\nresult = round(sum(vals), 1)",
+   "qid": "census_new_residential_construction#1",
+   "pass1": true,
+   "result": 317.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average seasonally adjusted annual rate of total housing units authorized in the United States during the first quarter of 2026 (January through March), in thousands of units?",
+   "sheet": "Table 1 - Permits",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "1432",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 1 - Permits', header=None)\nidx_2026 = df[(df[0].astype(str).str.strip() == '2026') & (df.index < 30)].index[0]\n\nmonths = ['January', 'February', 'March']\nvals = []\nfor idx in range(idx_2026 + 1, idx_2026 + 10):\n    cell = str(df.iloc[idx, 0])\n    if any(cell.strip().startswith(m) for m in months):\n        vals.append(float(df.iloc[idx, 1]))\n\navg = sum(vals) / len(vals)\nresult = int(avg) if avg.is_integer() else round(avg, 1)",
+   "qid": "census_new_residential_construction#2",
+   "pass1": true,
+   "result": 1432,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In how many months of 2026 did the seasonally adjusted annual rate of total completed housing units in the United States exceed 1,300 thousand?",
+   "sheet": "Table 5 - Completions",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 5 - Completions', header=None)\nidx_2026 = df[(df[0].astype(str).str.strip() == '2026') & (df.index < 30)].index[0]\n\ncount = 0\nfor idx in range(idx_2026 + 1, len(df)):\n    val_a = str(df.iloc[idx, 0]).strip()\n    if not val_a or 'RSE' in val_a or 'Percent' in val_a:\n        break\n    val_b = float(df.iloc[idx, 1])\n    if val_b > 1300:\n        count += 1\n\nresult = count",
+   "qid": "census_new_residential_construction#3",
+   "pass1": true,
+   "result": 6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which month of 2026 did the seasonally adjusted annual rate of total housing starts in the United States reach its peak?",
+   "sheet": "Table 3 - Starts",
+   "kind": "date_period",
+   "answer_type": "date",
+   "answer": "2026-03",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 3 - Starts', header=None)\nidx_2026 = df[(df[0].astype(str).str.strip() == '2026') & (df.index < 30)].index[0]\n\nmonth_map = {\n    'January': '01', 'February': '02', 'March': '03', 'April': '04',\n    'May': '05', 'June': '06', 'July': '07', 'August': '08',\n    'September': '09', 'October': '10', 'November': '11', 'December': '12'\n}\n\ndata = {}\nfor idx in range(idx_2026 + 1, len(df)):\n    val_a = str(df.iloc[idx, 0]).strip()\n    if not val_a or 'RSE' in val_a or 'Percent' in val_a:\n        break\n    m_name = val_a.split()[0]\n    if m_name in month_map:\n        data[f'2026-{month_map[m_name]}'] = float(df.iloc[idx, 1])\n\nresult = max(data, key=data.get)",
+   "qid": "census_new_residential_construction#4",
+   "pass1": true,
+   "result": "2026-03",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "At the end of October 2026, was the seasonally adjusted estimate of total housing units under construction in the South greater than 500 thousand units?",
+   "sheet": "Table 4 - Under Construction",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 4 - Under Construction', header=None)\nidx_2026 = df[(df[0].astype(str).str.strip() == '2026') & (df.index < 30)].index[0]\n\ntarget_val = None\nfor idx in range(idx_2026 + 1, len(df)):\n    val_a = str(df.iloc[idx, 0]).strip()\n    if val_a.startswith('October'):\n        target_val = float(df.iloc[idx, 9])\n        break\n\nresult = 'yes' if target_val > 500 else 'no'",
+   "qid": "census_new_residential_construction#5",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between the Midwest and the West, which region authorized more single-family housing units in the full year 2025 according to unadjusted figures?",
+   "sheet": "Table 1 - Permits",
+   "kind": "comparison",
+   "answer_type": "name",
+   "answer": "West",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 1 - Permits', header=None)\nrow_2025 = df[df[0].astype(str).str.contains('2025 Annual', na=False)].index[0]\n\nmidwest_val = float(df.iloc[row_2025, 8])\nwest_val = float(df.iloc[row_2025, 12])\n\nresult = 'West' if west_val > midwest_val else 'Midwest'",
+   "qid": "census_new_residential_construction#6",
+   "pass1": true,
+   "result": "West",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

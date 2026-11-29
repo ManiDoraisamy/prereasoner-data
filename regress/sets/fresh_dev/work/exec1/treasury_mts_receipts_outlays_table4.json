@@ -1,0 +1,84 @@
+{
+ "id": "treasury_mts_receipts_outlays_table4",
+ "file": "treasury_mts_receipts_outlays_table4.csv",
+ "questions": [
+  {
+   "question": "How many line items in the dataset are recorded under fiscal year 2015?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "375",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nresult = int((df['record_fiscal_year'] == 2015).sum())",
+   "qid": "treasury_mts_receipts_outlays_table4#1",
+   "pass1": true,
+   "result": 375,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the combined monthly gross collection of Self-Employment Contributions Act taxes across all reporting funds for March 2015?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "1955000000.0",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nsub = df[(df['record_date'] == '2015-03-31') & (df['classification_desc'] == 'Self-Employment Contributions Act Taxes')]\nresult = float(pd.to_numeric(sub['current_month_gross_rcpt_amt']).sum())",
+   "qid": "treasury_mts_receipts_outlays_table4#2",
+   "pass1": true,
+   "result": 1955000000.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average monthly gross receipt amount for Federal Insurance Contributions Act taxes across the three trust funds in March 2015?",
+   "sheet": "",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "27541000000.0",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nsub = df[(df['record_date'] == '2015-03-31') & (df['classification_desc'] == 'Federal Insurance Contributions Act Taxes')]\nresult = float(pd.to_numeric(sub['current_month_gross_rcpt_amt']).mean())",
+   "qid": "treasury_mts_receipts_outlays_table4#3",
+   "pass1": true,
+   "result": 27541000000.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In March 2015, which category brought in greater net receipts: Corporation Income Taxes or Total -- Unemployment Insurance?",
+   "sheet": "",
+   "kind": "comparison",
+   "answer_type": "name",
+   "answer": "Corporation Income Taxes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nsub = df[df['record_date'] == '2015-03-31']\ncorp = float(sub[sub['classification_desc'] == 'Corporation Income Taxes']['current_month_net_rcpt_amt'].iloc[0])\nunemp = float(sub[sub['classification_desc'] == 'Total -- Unemployment Insurance']['current_month_net_rcpt_amt'].iloc[0])\nresult = 'Corporation Income Taxes' if corp > unemp else 'Total -- Unemployment Insurance'",
+   "qid": "treasury_mts_receipts_outlays_table4#4",
+   "pass1": true,
+   "result": "Corporation Income Taxes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did individual income tax refunds exceed 50 billion dollars for the month of March 2015?",
+   "sheet": "",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nsub = df[(df['record_date'] == '2015-03-31') & (df['classification_desc'] == 'Total -- Individual Income Taxes')]\nrefunds = float(sub['current_month_refund_amt'].iloc[0])\nresult = 'yes' if refunds > 50_000_000_000 else 'no'",
+   "qid": "treasury_mts_receipts_outlays_table4#5",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which calendar year accounts for the fewest total recorded entries in the dataset?",
+   "sheet": "",
+   "kind": "date_period",
+   "answer_type": "date",
+   "answer": "2015",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\ncounts = df['record_calendar_year'].value_counts()\nresult = str(counts.idxmin())",
+   "qid": "treasury_mts_receipts_outlays_table4#6",
+   "pass1": true,
+   "result": "2015",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

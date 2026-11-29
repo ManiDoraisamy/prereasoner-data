@@ -1,0 +1,35 @@
+{
+ "id": "noaa_billion_dollar_disasters",
+ "answers": [
+  {
+   "id": "noaa_billion_dollar_disasters#1",
+   "answer": "Hurricane Katrina (August 2005)",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\nresult = df.loc[df['CPI-Adjusted Cost'].idxmax(), 'Name']"
+  },
+  {
+   "id": "noaa_billion_dollar_disasters#2",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\ndf['Year'] = df['Begin Date'].astype(str).str[:4].astype(int)\nresult = int(len(df[(df['Year'] == 2024) & (df['Disaster'] == 'Tropical Cyclone')]))"
+  },
+  {
+   "id": "noaa_billion_dollar_disasters#3",
+   "answer": "314",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\ndf['Year'] = df['Begin Date'].astype(str).str[:4].astype(int)\nresult = int(df[(df['Year'] == 2024) & (df['Disaster'] == 'Tropical Cyclone')]['Deaths'].sum())"
+  },
+  {
+   "id": "noaa_billion_dollar_disasters#4",
+   "answer": "486.7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\ndf['Year'] = df['Begin Date'].astype(str).str[:4].astype(int)\nresult = float(df[df['Year'] == 1981]['Unadjusted Cost'].mean())"
+  },
+  {
+   "id": "noaa_billion_dollar_disasters#5",
+   "answer": "[\"Hurricane Helene (September 2024)\", \"Hurricane Milton (October 2024)\", \"Hurricane Beryl (July 2024)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\ndf['Year'] = df['Begin Date'].astype(str).str[:4].astype(int)\ntop3 = df[df['Year'] == 2024].nlargest(3, 'CPI-Adjusted Cost')\nresult = top3['Name'].tolist()"
+  },
+  {
+   "id": "noaa_billion_dollar_disasters#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\ndf['Year'] = df['Begin Date'].astype(str).str[:4].astype(int)\nresult = 'yes' if (df[df['Year'] == 2024]['Deaths'] > 200).any() else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "file": "ca_hcai_top25_msdrg_statewide_benchmark.xlsx",
+ "sheets": [
+  {
+   "name": "Pivot Selection",
+   "rows": 88,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Profile",
+   "rows": 32,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Statewide",
+   "rows": 31,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Data",
+   "rows": 7650,
+   "cols": 10,
+   "shown_whole": false
+  },
+  {
+   "name": "Definitions",
+   "rows": 20,
+   "cols": 2,
+   "shown_whole": true
+  }
+ ],
+ "chars": 32543
+}

@@ -1,0 +1,12 @@
+{
+ "file": "tx_state_expenditures_by_county_2024.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 44405,
+   "cols": 7,
+   "shown_whole": false
+  }
+ ],
+ "chars": 11177
+}

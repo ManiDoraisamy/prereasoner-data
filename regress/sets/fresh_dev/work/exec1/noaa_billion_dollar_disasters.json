@@ -1,0 +1,88 @@
+{
+ "id": "noaa_billion_dollar_disasters",
+ "file": "noaa_billion_dollar_disasters.csv",
+ "questions": [
+  {
+   "question": "Which weather or climate disaster in the dataset resulted in the highest CPI-adjusted cost overall?",
+   "sheet": "",
+   "kind": "lookup",
+   "answer_type": "name",
+   "answer": "Hurricane Katrina (August 2005)",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\nresult = str(df.loc[df['CPI-Adjusted Cost'].idxmax(), 'Name'])",
+   "qid": "noaa_billion_dollar_disasters#1",
+   "pass1": true,
+   "result": "Hurricane Katrina (August 2005)",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many separate tropical cyclone events are documented as having started in 2024?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\nresult = int(len(df[(df['Disaster'] == 'Tropical Cyclone') & (df['Begin Date'].astype(str).str.startswith('2024'))]))",
+   "qid": "noaa_billion_dollar_disasters#2",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all tropical cyclones that began in 2024, how many total fatalities occurred?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "314",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\nresult = int(df[(df['Disaster'] == 'Tropical Cyclone') & (df['Begin Date'].astype(str).str.startswith('2024'))]['Deaths'].sum())",
+   "qid": "noaa_billion_dollar_disasters#3",
+   "pass1": true,
+   "result": 314,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average unadjusted cost in millions of dollars for disasters that began in 1981?",
+   "sheet": "",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "486.7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\nresult = round(float(df[df['Begin Date'].astype(str).str.startswith('1981')]['Unadjusted Cost'].mean()), 1)",
+   "qid": "noaa_billion_dollar_disasters#4",
+   "pass1": true,
+   "result": 486.7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What were the three costliest billion-dollar disasters that began in 2024, ranked by CPI-adjusted cost?",
+   "sheet": "",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"Hurricane Helene (September 2024)\", \"Hurricane Milton (October 2024)\", \"Hurricane Beryl (July 2024)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\ndf_2024 = df[df['Begin Date'].astype(str).str.startswith('2024')]\nresult = df_2024.nlargest(3, 'CPI-Adjusted Cost')['Name'].tolist()",
+   "qid": "noaa_billion_dollar_disasters#5",
+   "pass1": true,
+   "result": [
+    "Hurricane Helene (September 2024)",
+    "Hurricane Milton (October 2024)",
+    "Hurricane Beryl (July 2024)"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did any disaster event that began in 2024 cause more than 200 fatalities?",
+   "sheet": "",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_billion_dollar_disasters.csv', skiprows=2)\ndf_2024 = df[df['Begin Date'].astype(str).str.startswith('2024')]\nresult = 'yes' if (df_2024['Deaths'] > 200).any() else 'no'",
+   "qid": "noaa_billion_dollar_disasters#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

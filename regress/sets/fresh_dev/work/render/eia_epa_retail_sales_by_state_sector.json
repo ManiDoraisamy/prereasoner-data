@@ -1,0 +1,12 @@
+{
+ "file": "eia_epa_retail_sales_by_state_sector.xlsx",
+ "sheets": [
+  {
+   "name": "epa_02_08",
+   "rows": 67,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 7697
+}

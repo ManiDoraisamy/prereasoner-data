@@ -1,0 +1,60 @@
+{
+ "id": "ca_hcai_top25_msdrg_statewide_benchmark",
+ "file": "ca_hcai_top25_msdrg_statewide_benchmark.xlsx",
+ "questions": [
+  {
+   "question": "How many of California's top 25 benchmark MS-DRGs had more than 50,000 discharges statewide?",
+   "sheet": "Statewide",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Statewide Rank').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf_data = df_data[pd.to_numeric(df_data['Statewide Rank'], errors='coerce').notnull()]\ndisch_col = [c for c in df_data.columns if 'Discharges' in c][0]\nresult = int((pd.to_numeric(df_data[disch_col]) > 50000).sum())",
+   "qid": "ca_hcai_top25_msdrg_statewide_benchmark#1"
+  },
+  {
+   "question": "Across the top 25 benchmark MS-DRGs, what was the total number of statewide discharges for conditions with an average charge per stay exceeding $100,000?",
+   "sheet": "Statewide",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "378285",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Statewide Rank').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf_data = df_data[pd.to_numeric(df_data['Statewide Rank'], errors='coerce').notnull()]\navg_col = [c for c in df_data.columns if 'Average' in c][0]\ndisch_col = [c for c in df_data.columns if 'Discharges' in c][0]\ndf_data[avg_col] = pd.to_numeric(df_data[avg_col])\ndf_data[disch_col] = pd.to_numeric(df_data[disch_col])\nresult = int(df_data[df_data[avg_col] > 100000][disch_col].sum())",
+   "qid": "ca_hcai_top25_msdrg_statewide_benchmark#2"
+  },
+  {
+   "question": "What was the average number of statewide discharges per diagnosis group across all 25 benchmark MS-DRGs?",
+   "sheet": "Statewide",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "67979.04",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Statewide Rank').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf_data = df_data[pd.to_numeric(df_data['Statewide Rank'], errors='coerce').notnull()]\ndisch_col = [c for c in df_data.columns if 'Discharges' in c][0]\nresult = float(pd.to_numeric(df_data[disch_col]).mean())",
+   "qid": "ca_hcai_top25_msdrg_statewide_benchmark#3"
+  },
+  {
+   "question": "Which three benchmark MS-DRGs generated the highest total statewide charges?",
+   "sheet": "Statewide",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"SEPTICEMIA OR SEVERE SEPSIS WITHOUT MV >96 HOURS WITH MCC\", \"INFECTIOUS AND PARASITIC DISEASES WITH O.R. PROCEDURES WITH MCC\", \"HEART FAILURE AND SHOCK WITH MCC\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Statewide Rank').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf_data = df_data[pd.to_numeric(df_data['Statewide Rank'], errors='coerce').notnull()]\ncharges_col = [c for c in df_data.columns if 'Total Charges' in c][0]\ndesc_col = [c for c in df_data.columns if 'Description' in c][0]\ndf_data[charges_col] = pd.to_numeric(df_data[charges_col])\nresult = df_data.sort_values(by=charges_col, ascending=False).head(3)[desc_col].tolist()",
+   "qid": "ca_hcai_top25_msdrg_statewide_benchmark#4"
+  },
+  {
+   "question": "Which benchmark MS-DRG had the highest average statewide charge per stay?",
+   "sheet": "Statewide",
+   "kind": "lookup",
+   "answer_type": "name",
+   "answer": "INFECTIOUS AND PARASITIC DISEASES WITH O.R. PROCEDURES WITH MCC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Statewide Rank').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf_data = df_data[pd.to_numeric(df_data['Statewide Rank'], errors='coerce').notnull()]\navg_col = [c for c in df_data.columns if 'Average' in c][0]\ndesc_col = [c for c in df_data.columns if 'Description' in c][0]\ndf_data[avg_col] = pd.to_numeric(df_data[avg_col])\nresult = df_data.loc[df_data[avg_col].idxmax(), desc_col]",
+   "qid": "ca_hcai_top25_msdrg_statewide_benchmark#5"
+  },
+  {
+   "question": "Between cesarean deliveries without sterilization with CC and those without CC/MCC, which category had the higher average charge per stay statewide?",
+   "sheet": "Statewide",
+   "kind": "comparison",
+   "answer_type": "name",
+   "answer": "CESAREAN SECTION WITHOUT STERILIZATION WITH CC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Statewide Rank').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf_data = df_data[pd.to_numeric(df_data['Statewide Rank'], errors='coerce').notnull()]\navg_col = [c for c in df_data.columns if 'Average' in c][0]\ndesc_col = [c for c in df_data.columns if 'Description' in c][0]\ndf_data[avg_col] = pd.to_numeric(df_data[avg_col])\nval_with = df_data[df_data[desc_col] == 'CESAREAN SECTION WITHOUT STERILIZATION WITH CC'][avg_col].values[0]\nval_without = df_data[df_data[desc_col] == 'CESAREAN SECTION WITHOUT STERILIZATION WITHOUT CC/MCC'][avg_col].values[0]\nresult = 'CESAREAN SECTION WITHOUT STERILIZATION WITH CC' if val_with > val_without else 'CESAREAN SECTION WITHOUT STERILIZATION WITHOUT CC/MCC'",
+   "qid": "ca_hcai_top25_msdrg_statewide_benchmark#6"
+  }
+ ]
+}

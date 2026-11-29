@@ -1,0 +1,35 @@
+{
+ "id": "census_construction_spending_total",
+ "answers": [
+  {
+   "id": "census_construction_spending_total#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\n# Locate header row with years\nyear_row_idx = df[df.iloc[:, 0].astype(str).str.contains('Type of Construction', case=False, na=False)].index[0]\nyears = df.iloc[year_row_idx].tolist()\ncol_2024 = [i for i, y in enumerate(years) if str(y).strip() == '2024'][0]\n\n# Find 'Total Public Construction'\npublic_idx = df[df.iloc[:, 0].astype(str).str.contains('Total Public Construction', case=False, na=False)].index[0]\n# Within public construction, find 'Nonresidential'\npublic_nonres_idx = df.iloc[public_idx:].loc[df.iloc[public_idx:, 0].astype(str).str.strip() == 'Nonresidential'].index[0]\n\n# Detailed categories under public nonresidential go up to row before footnotes\n# Footnotes start where text starts with 1 or includes 'Includes the following'\nsub_df = df.iloc[public_nonres_idx + 1:].copy()\nend_idx = sub_df[sub_df.iloc[:, 0].astype(str).str.contains('Includes the following|Disclosure', case=False, na=False)].index[0]\npublic_categories = df.iloc[public_nonres_idx + 1:end_idx].dropna(subset=[col_2024])\n\n# Count categories > 20000\nresult = int((pd.to_numeric(public_categories.iloc[:, col_2024], errors='coerce') > 20000).sum())\n"
+  },
+  {
+   "id": "census_construction_spending_total#2",
+   "answer": "597823",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\nyear_row_idx = df[df.iloc[:, 0].astype(str).str.contains('Type of Construction', case=False, na=False)].index[0]\nyears = df.iloc[year_row_idx].tolist()\ncol_2022 = [i for i, y in enumerate(years) if str(y).strip() == '2022'][0]\n\n# Total construction nonresidential detailed items are between first Nonresidential and Total Private Construction\ntotal_nonres_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Nonresidential'].index[0]\nprivate_idx = df[df.iloc[:, 0].astype(str).str.contains('Total Private Construction', case=False, na=False)].index[0]\n\ndetailed_nonres = df.iloc[total_nonres_idx + 1:private_idx].dropna(subset=[0, col_2022])\nvalues_2022 = pd.to_numeric(detailed_nonres.iloc[:, col_2022], errors='coerce')\nresult = int(values_2022[values_2022 > 100000].sum())\n"
+  },
+  {
+   "id": "census_construction_spending_total#3",
+   "answer": "923809",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\nyear_row_idx = df[df.iloc[:, 0].astype(str).str.contains('Type of Construction', case=False, na=False)].index[0]\n\n# First Residential row under Total Construction\nres_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Residential'].index[0]\nvalues = pd.to_numeric(df.iloc[res_idx, 1:5], errors='coerce')\nresult = float(values.mean())\n"
+  },
+  {
+   "id": "census_construction_spending_total#4",
+   "answer": "[\"Manufacturing\", \"Power\", \"Commercial\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\nyear_row_idx = df[df.iloc[:, 0].astype(str).str.contains('Type of Construction', case=False, na=False)].index[0]\ncol_2025 = [i for i, y in enumerate(df.iloc[year_row_idx]) if str(y).strip() == '2025'][0]\n\nprivate_idx = df[df.iloc[:, 0].astype(str).str.contains('Total Private Construction', case=False, na=False)].index[0]\nprivate_nonres_idx = df.iloc[private_idx:].loc[df.iloc[private_idx:, 0].astype(str).str.strip() == 'Nonresidential'].index[0]\npublic_idx = df[df.iloc[:, 0].astype(str).str.contains('Total Public Construction', case=False, na=False)].index[0]\n\npriv_nonres_cats = df.iloc[private_nonres_idx + 1:public_idx].dropna(subset=[0, col_2025]).copy()\npriv_nonres_cats['val'] = pd.to_numeric(priv_nonres_cats.iloc[:, col_2025], errors='coerce')\ntop_3 = priv_nonres_cats.sort_values(by='val', ascending=False).head(3)\nresult = top_3.iloc[:, 0].str.strip().tolist()\n"
+  },
+  {
+   "id": "census_construction_spending_total#5",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\nyear_row_idx = df[df.iloc[:, 0].astype(str).str.contains('Type of Construction', case=False, na=False)].index[0]\nyears = [str(y).strip() for y in df.iloc[year_row_idx, 1:5]]\n\n# Total commercial row\ncomm_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Commercial'].index[0]\ncomm_values = pd.to_numeric(df.iloc[comm_idx, 1:5], errors='coerce')\nbest_idx = comm_values.values.argmax()\nresult = str(years[best_idx])\n"
+  },
+  {
+   "id": "census_construction_spending_total#6",
+   "answer": "Highway and street",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\nyear_row_idx = df[df.iloc[:, 0].astype(str).str.contains('Type of Construction', case=False, na=False)].index[0]\ncol_2025 = [i for i, y in enumerate(df.iloc[year_row_idx]) if str(y).strip() == '2025'][0]\n\npublic_idx = df[df.iloc[:, 0].astype(str).str.contains('Total Public Construction', case=False, na=False)].index[0]\npublic_df = df.iloc[public_idx:].copy()\n\nedu_row = public_df[public_df.iloc[:, 0].astype(str).str.strip() == 'Educational'].iloc[0]\nhwy_row = public_df[public_df.iloc[:, 0].astype(str).str.strip() == 'Highway and street'].iloc[0]\n\nedu_val = pd.to_numeric(edu_row[col_2025])\nhwy_val = pd.to_numeric(hwy_row[col_2025])\n\nresult = str(hwy_row[0]).strip() if hwy_val > edu_val else str(edu_row[0]).strip()\n"
+  }
+ ]
+}

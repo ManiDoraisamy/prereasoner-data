@@ -1,0 +1,154 @@
+FILE census_construction_spending_total.xlsx (Excel workbook) with 2 sheet(s): ["Total", "Total CV"]
+
+### Sheet "Total": 73 rows x 5 columns (Excel rows 1..73, columns A..E)
+merged cells: A1:K1
+(whole sheet shown; Excel row numbers)
+r1: A=Annual Value of Construction Put in Place 2022 - 2025
+r2: A=(Millions of dollars. Details may not add to totals due to rounding.)
+r3: (blank)
+r4: A=Type of Construction: | B=2022 | C=2023 | D=2024 | E=2025
+r5: (blank)
+r6: A=Total Construction | B=1902703 | C=2076174 | D=2240381 | E=2244029
+r7: (blank)
+r8: A=Residential | B=932768 | C=881252 | D=945081 | E=936135
+r9: (blank)
+r10: A=Nonresidential | B=969935 | C=1194922 | D=1295300 | E=1307895
+r11: A=Lodging | B=20236 | C=25897 | D=26232 | E=26868
+r12: A=Office | B=95382 | C=103158 | D=108426 | E=121480
+r13: A=Commercial | B=131503 | C=151468 | D=136570 | E=129211
+r14: A=Health care | B=58098 | C=66634 | D=70287 | E=76820
+r15: A=Educational | B=104035 | C=123067 | D=140300 | E=141034
+r16: A=Religious | B=3187 | C=3912 | D=4391 | E=5560
+r17: A=Public safety | B=11715 | C=14610 | D=19064 | E=22596
+r18: A=Amusement and recreation | B=31527 | C=37195 | D=42142 | E=47751
+r19: A=Transportation | B=60908 | C=65155 | D=66990 | E=71545
+r20: A=Communication | B=24366 | C=28501 | D=28005 | E=28425
+r21: A=Power | B=121605 | C=151105 | D=167753 | E=172217
+r22: A=Highway and street | B=115655 | C=139746 | D=148336 | E=146676
+r23: A=Sewage and waste disposal | B=33246 | C=42093 | D=46888 | E=53571
+r24: A=Water supply | B=24056 | C=28084 | D=33720 | E=36213
+r25: A=Conservation and development | B=9392 | C=11838 | D=11905 | E=12912
+r26: A=Manufacturing | B=125025 | C=202460 | D=244292 | E=215015
+r27: (blank)
+r28: A=Total Private Construction1 | B=1519223 | C=1620158 | D=1730832 | E=1707180
+r29: (blank)
+r30: A=Residential | B=922756 | C=870394 | D=933735 | E=923439
+r31: (blank)
+r32: A=Nonresidential | B=596467 | C=749763 | D=797097 | E=783741
+r33: A=Lodging | B=19650 | C=25442 | D=25539 | E=25388
+r34: A=Office | B=82372 | C=87823 | D=91658 | E=104270
+r35: A=Commercial | B=127205 | C=146779 | D=131067 | E=122481
+r36: A=Health care | B=46328 | C=53430 | D=55514 | E=59334
+r37: A=Educational | B=20000 | C=23843 | D=26692 | E=26076
+r38: A=Religious | B=3187 | C=3912 | D=4362 | E=5560
+r39: A=Public safety | B=136 | C=192 | D=259 | E=207
+r40: A=Amusement and recreation | B=17092 | C=19634 | D=19991 | E=22224
+r41: A=Transportation | B=18054 | C=20373 | D=20373 | E=20348
+r42: A=Communication | B=24209 | C=28064 | D=27211 | E=27499
+r43: A=Power | B=111073 | C=134237 | D=146745 | E=152022
+r44: A=Sewage and waste disposal | B=944 | C=1632 | D=1530 | E=1680
+r45: A=Water supply | B=828 | C=1284 | D=1508 | E=1613
+r46: A=Manufacturing | B=124458 | C=202051 | D=243350 | E=213820
+r47: (blank)
+r48: A=Total Public Construction2 | B=383480 | C=456016 | D=509549 | E=536849
+r49: (blank)
+r50: A=Residential | B=10011 | C=10858 | D=11346 | E=12695
+r51: (blank)
+r52: A=Nonresidential | B=373469 | C=445158 | D=498204 | E=524153
+r53: A=Office | B=13010 | C=15335 | D=16768 | E=17210
+r54: A=Commercial | B=4298 | C=4690 | D=5502 | E=6730
+r55: A=Health care | B=11770 | C=13204 | D=14773 | E=17486
+r56: A=Educational | B=84035 | C=99224 | D=113608 | E=114958
+r57: A=Public safety | B=11580 | C=14418 | D=18805 | E=22390
+r58: A=Amusement and recreation | B=14435 | C=17562 | D=22150 | E=25528
+r59: A=Transportation | B=42853 | C=44782 | D=46617 | E=51197
+r60: A=Power | B=10532 | C=16868 | D=21008 | E=20195
+r61: A=Highway and street | B=114779 | C=138722 | D=147155 | E=145495
+r62: A=Sewage and waste disposal | B=32301 | C=40461 | D=45358 | E=51891
+r63: A=Water supply | B=23228 | C=26800 | D=32212 | E=34600
+r64: A=Conservation and development | B=9338 | C=11794 | D=11789 | E=12871
+r65: (blank)
+r66: A=1Includes the following categories of private construction not shown separately:
+r67: A=highway and street and conservation and development.
+r68: (blank)
+r69: A=2Includes the following categories of public construction not shown separately:
+r70: A=lodging, religious, communication, and manufacturing.
+r71: (blank)
+r72: A=The Census Bureau has reviewed this data product to ensure appropriate access, use, and di...
+r73: A=(Disclosure Review Board (DRB) approval number: CBDRB-FY26-0231).
+
+### Sheet "Total CV": 72 rows x 3 columns (Excel rows 1..72, columns A..C)
+merged cells: A1:C1, A67:C67, A2:C2, A69:C69
+(whole sheet shown; Excel row numbers)
+r1: A=Coefficients of Variation and Standard Errors by Type of Construction
+r2: A=(percent)
+r3: (blank)
+r4: B=Coefficient of variation | C=Standard error
+r5: A=Type of Construction | B=Annual\nestimate | C=Year-to-date\nchange
+r6: (blank)
+r7: A=Total Construction | B=0.4 | C=0.5
+r8: (blank)
+r9: A=Residential | B=6.3 | C=1.3
+r10: (blank)
+r11: A=Nonresidential | B=0.4 | C=0.5
+r12: A=Lodging | B=2.2 | C=2.5
+r13: A=Office | B=1.1 | C=1.2
+r14: A=Commercial | B=1.2 | C=1.4
+r15: A=Health care | B=1.4 | C=1.5
+r16: A=Educational | B=1.2 | C=1.5
+r17: A=Religious | B=3.8 | C=6.1
+r18: A=Public safety | B=2.4 | C=2.7
+r19: A=Amusement and recreation | B=1.5 | C=2
+r20: A=Transportation | B=2.8 | C=1.6
+r21: A=Communication | B=NA | C=NA
+r22: A=Power | B=0.4 | C=0.5
+r23: A=Highway and street | B=1.8 | C=2.5
+r24: A=Sewage and waste disposal | B=1.8 | C=2.2
+r25: A=Water supply | B=1.6 | C=2.4
+r26: A=Conservation and development | B=5.4 | C=5.6
+r27: A=Manufacturing | B=0.8 | C=0.7
+r28: (blank)
+r29: A=Total Private Construction | B=0.4 | C=0.5
+r30: (blank)
+r31: A=Residential | B=1.1 | C=1.3
+r32: (blank)
+r33: A=Nonresidential | B=0.4 | C=0.5
+r34: A=Lodging | B=2.2 | C=2.5
+r35: A=Office | B=1 | C=1.3
+r36: A=Commercial | B=1.2 | C=1.4
+r37: A=Health care | B=1.7 | C=1.7
+r38: A=Educational | B=2.4 | C=2.5
+r39: A=Religious | B=3.8 | C=6.2
+r40: A=Public safety | B=35.5 | C=15.2
+r41: A=Amusement and recreation | B=2.3 | C=3.2
+r42: A=Transportation | B=2.4 | C=2.8
+r43: A=Communication | B=NA | C=NA
+r44: A=Power | B=0.3 | C=0.4
+r45: A=Sewage and waste disposal | B=11.4 | C=9.8
+r46: A=Water supply | B=11 | C=12.8
+r47: A=Manufacturing | B=0.7 | C=0.7
+r48: (blank)
+r49: A=Total Public Construction | B=0.8 | C=1
+r50: (blank)
+r51: A=Residential | B=6.3 | C=4.7
+r52: (blank)
+r53: A=Nonresidential | B=0.8 | C=1
+r54: A=Office | B=4.1 | C=2.9
+r55: A=Commercial | B=5.8 | C=7.6
+r56: A=Health care | B=2.2 | C=2.1
+r57: A=Educational | B=1.4 | C=1.7
+r58: A=Public safety | B=2.4 | C=2.7
+r59: A=Amusement and recreation | B=2.1 | C=2.7
+r60: A=Transportation | B=3.4 | C=1.8
+r61: A=Power | B=3.7 | C=5.3
+r62: A=Highway and street | B=1.8 | C=2.5
+r63: A=Sewage and waste disposal | B=1.8 | C=2.3
+r64: A=Water supply | B=1.6 | C=2.4
+r65: A=Conservation and development | B=5.4 | C=5.6
+r66: (blank)
+r67: A=NA Not applicable
+r68: (blank)
+r69: A=Coefficients of variation and standard errors are relevant to the estimate from the most r...
+r70: (blank)
+r71: A=The Census Bureau has reviewed this data product to ensure appropriate access, use, and di...
+r72: A=protection of the confidential source data (Disclosure Review Board (DRB) approval number:...

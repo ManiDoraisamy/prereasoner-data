@@ -1,0 +1,60 @@
+{
+ "id": "eia_aeo_total_energy_supply",
+ "file": "eia_aeo_total_energy_supply.xlsx",
+ "questions": [
+  {
+   "question": "According to the reference case projections, what is the Brent spot crude oil price in 2020 dollars per barrel for the year 2050?",
+   "sheet": "ref2021.1130a",
+   "kind": "lookup",
+   "answer_type": "number",
+   "answer": "94.969658",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_aeo_total_energy_supply.xlsx', sheet_name='ref2021.1130a', header=None)\nheader_row = df[df.iloc[:, 1] == 'Supply, Disposition, and Prices'].index[0]\nyear_col = [c for c in range(df.shape[1]) if str(df.iat[header_row, c]).strip() == '2050'][0]\nrow_idx = df[df.iloc[:, 0] == 'SUP000:ha_WorldOilPrice'].index[0]\nresult = float(df.iat[row_idx, year_col])",
+   "qid": "eia_aeo_total_energy_supply#1"
+  },
+  {
+   "question": "How many individual energy production categories are projected to experience a negative compound annual growth rate from 2020 to 2050?",
+   "sheet": "ref2021.1130a",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_aeo_total_energy_supply.xlsx', sheet_name='ref2021.1130a', header=None)\nprod_idx = df[df.iloc[:, 1] == 'Production'].index[0]\ntotal_idx = df[(df.index > prod_idx) & (df.iloc[:, 1] == 'Total')].index[0]\ngrowth_col = df.shape[1] - 1\n\nsub_df = df.iloc[prod_idx + 1:total_idx]\ncount = 0\nfor val in sub_df.iloc[:, growth_col]:\n    try:\n        if float(val) < 0:\n            count += 1\n    except (ValueError, TypeError):\n        pass\nresult = count",
+   "qid": "eia_aeo_total_energy_supply#2"
+  },
+  {
+   "question": "In the reference case projection, what is the combined consumption in 2050, in quadrillion Btu, of the energy sources that have a negative compound annual growth rate between 2020 and 2050?",
+   "sheet": "ref2021.1130a",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "15.374159",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_aeo_total_energy_supply.xlsx', sheet_name='ref2021.1130a', header=None)\ncons_idx = df[df.iloc[:, 1] == 'Consumption'].index[0]\ntotal_idx = df[(df.index > cons_idx) & (df.iloc[:, 1] == 'Total')].index[0]\n\nheader_row = df[df.iloc[:, 1] == 'Supply, Disposition, and Prices'].index[0]\ncol_2050 = [c for c in range(df.shape[1]) if str(df.iat[header_row, c]).strip() == '2050'][0]\ncol_growth = df.shape[1] - 1\n\nsub_df = df.iloc[cons_idx + 1:total_idx]\ntotal = 0.0\nfor _, r in sub_df.iterrows():\n    try:\n        if float(r.iloc[col_growth]) < 0:\n            total += float(r.iloc[col_2050])\n    except (ValueError, TypeError):\n        pass\nresult = round(total, 6)",
+   "qid": "eia_aeo_total_energy_supply#3"
+  },
+  {
+   "question": "What is the average Henry Hub natural gas spot price in 2020 dollars per mmBtu over the five-year period from 2020 through 2024?",
+   "sheet": "ref2021.1130a",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "2.8374004",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_aeo_total_energy_supply.xlsx', sheet_name='ref2021.1130a', header=None)\nheader_row = df[df.iloc[:, 1] == 'Supply, Disposition, and Prices'].index[0]\nyears = ['2020', '2021', '2022', '2023', '2024']\nyear_cols = [c for c in range(df.shape[1]) if str(df.iat[header_row, c]).strip() in years]\n\nrow_idx = df[df.iloc[:, 0] == 'SUP000:ha_GasPriceHenry'].index[0]\nvals = [float(df.iat[row_idx, c]) for c in year_cols]\nresult = sum(vals) / len(vals)",
+   "qid": "eia_aeo_total_energy_supply#4"
+  },
+  {
+   "question": "Which three individual energy production sources are projected to have the highest output in 2050?",
+   "sheet": "ref2021.1130a",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"Dry Natural Gas\", \"Crude Oil and Lease Condensate\", \"Other Renewable Energy 4/\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_aeo_total_energy_supply.xlsx', sheet_name='ref2021.1130a', header=None)\nprod_idx = df[df.iloc[:, 1] == 'Production'].index[0]\ntotal_idx = df[(df.index > prod_idx) & (df.iloc[:, 1] == 'Total')].index[0]\n\nheader_row = df[df.iloc[:, 1] == 'Supply, Disposition, and Prices'].index[0]\ncol_2050 = [c for c in range(df.shape[1]) if str(df.iat[header_row, c]).strip() == '2050'][0]\n\nsub_df = df.iloc[prod_idx + 1:total_idx].copy()\nsub_df['val'] = sub_df.iloc[:, col_2050].astype(float)\ntop3 = sub_df.sort_values(by='val', ascending=False).head(3)\nresult = top3.iloc[:, 1].tolist()",
+   "qid": "eia_aeo_total_energy_supply#5"
+  },
+  {
+   "question": "In what year is total U.S. primary energy production projected to first exceed 110 quadrillion Btu in the reference case?",
+   "sheet": "ref2021.1130a",
+   "kind": "date_period",
+   "answer_type": "date",
+   "answer": "2031",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_aeo_total_energy_supply.xlsx', sheet_name='ref2021.1130a', header=None)\nheader_row = df[df.iloc[:, 1] == 'Supply, Disposition, and Prices'].index[0]\nprod_idx = df[df.iloc[:, 1] == 'Production'].index[0]\ntotal_prod_row = df[(df.index > prod_idx) & (df.iloc[:, 1] == 'Total')].index[0]\n\nfor col in range(2, df.shape[1] - 1):\n    yr = str(df.iat[header_row, col]).strip()\n    val = float(df.iat[total_prod_row, col])\n    if val > 110:\n        result = yr\n        break",
+   "qid": "eia_aeo_total_energy_supply#6"
+  }
+ ]
+}

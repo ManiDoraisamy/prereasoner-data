@@ -1,0 +1,35 @@
+{
+ "id": "eia_epa_net_generation_by_source",
+ "answers": [
+  {
+   "id": "eia_epa_net_generation_by_source#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Year 2024'].index[0] + 1\ndf_2024 = df.iloc[start_idx:start_idx + 12]\nsolar_col = [c for c in df.columns if str(df.iloc[3, c]).strip() == 'Solar'][0]\nsolar_vals = pd.to_numeric(df_2024[solar_col])\nresult = int((solar_vals > 20000).sum())"
+  },
+  {
+   "id": "eia_epa_net_generation_by_source#2",
+   "answer": "67790",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Year 2024'].index[0] + 1\ndf_2024 = df.iloc[start_idx:start_idx + 12].copy()\nhydro_col = [c for c in df.columns if 'Hydroelectric' in str(df.iloc[3, c]) and 'Conventional' in str(df.iloc[3, c])][0]\nq2_months = ['April', 'May', 'June']\nq2_df = df_2024[df_2024[0].astype(str).str.strip().isin(q2_months)]\nresult = float(pd.to_numeric(q2_df[hydro_col]).sum())"
+  },
+  {
+   "id": "eia_epa_net_generation_by_source#3",
+   "answer": "65670",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Year 2024'].index[0] + 1\ndf_2024 = df.iloc[start_idx:start_idx + 12].copy()\nnuclear_col = [c for c in df.columns if 'Nuclear' in str(df.iloc[3, c])][0]\nq1_months = ['January', 'February', 'March']\nq1_df = df_2024[df_2024[0].astype(str).str.strip().isin(q1_months)]\nresult = float(pd.to_numeric(q1_df[nuclear_col]).mean())"
+  },
+  {
+   "id": "eia_epa_net_generation_by_source#4",
+   "answer": "July",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Year 2023'].index[0] + 1\ndf_2023 = df.iloc[start_idx:start_idx + 12].copy()\nsolar_col = [c for c in df.columns if str(df.iloc[3, c]).strip() == 'Solar'][0]\ndf_2023['solar_num'] = pd.to_numeric(df_2023[solar_col])\nmax_row = df_2023.loc[df_2023['solar_num'].idxmax()]\nresult = str(max_row[0]).strip()"
+  },
+  {
+   "id": "eia_epa_net_generation_by_source#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\ncoal_col = [c for c in df.columns if str(df.iloc[3, c]).strip() == 'Coal'][0]\ngas_col = [c for c in df.columns if 'Natural' in str(df.iloc[3, c]) and 'Gas' in str(df.iloc[3, c])][0]\nannual_rows = []\nfor idx in range(5, 20):\n    val = str(df.iloc[idx, 0]).strip()\n    if val.isdigit() and 2016 <= int(val) <= 2025:\n        annual_rows.append(idx)\ndf_years = df.iloc[annual_rows].copy()\ncoal = pd.to_numeric(df_years[coal_col])\ngas = pd.to_numeric(df_years[gas_col])\nresult = 'yes' if (gas > coal).all() else 'no'"
+  },
+  {
+   "id": "eia_epa_net_generation_by_source#6",
+   "answer": "[\"July\", \"August\", \"September\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Year 2023'].index[0] + 1\ndf_2023 = df.iloc[start_idx:start_idx + 12].copy()\ntot_col = [c for c in df.columns if 'Total Generation at Utility Scale Facilities' in str(df.iloc[3, c])][0]\ndf_2023['tot'] = pd.to_numeric(df_2023[tot_col])\ntop3 = df_2023.sort_values(by='tot', ascending=False).head(3)\nresult = [str(x).strip() for x in top3[0].tolist()]"
+  }
+ ]
+}

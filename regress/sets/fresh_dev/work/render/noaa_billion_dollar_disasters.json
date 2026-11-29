@@ -1,0 +1,13 @@
+{
+ "file": "noaa_billion_dollar_disasters.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 403,
+   "cols": 7,
+   "shown_whole": true,
+   "skiprows": 2
+  }
+ ],
+ "chars": 48989
+}

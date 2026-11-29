@@ -1,0 +1,126 @@
+{
+ "file": "doe_afdc_historical_station_counts.xlsx",
+ "sheets": [
+  {
+   "name": "About the Data",
+   "rows": 11,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "2025",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2024",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2023",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2022",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2021",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2020",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2019",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2018",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2017",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2016",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2015",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2014",
+   "rows": 114,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2013",
+   "rows": 107,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "2012",
+   "rows": 107,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "2011",
+   "rows": 107,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "2010",
+   "rows": 107,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "2009",
+   "rows": 107,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "2008",
+   "rows": 107,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "2007",
+   "rows": 107,
+   "cols": 9,
+   "shown_whole": true
+  }
+ ],
+ "chars": 125462
+}

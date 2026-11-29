@@ -1,0 +1,35 @@
+{
+ "id": "nydoh_child_adult_care_food_program",
+ "answers": [
+  {
+   "id": "nydoh_child_adult_care_food_program#1",
+   "answer": "627",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\nresult = int((df['Breastfeeding-Friendly Certified'].str.upper() == 'YES').sum())"
+  },
+  {
+   "id": "nydoh_child_adult_care_food_program#2",
+   "answer": "1014",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\nresult = int(df['County'].isin(['NASSAU', 'SUFFOLK']).sum())"
+  },
+  {
+   "id": "nydoh_child_adult_care_food_program#3",
+   "answer": "2027.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\nresult = float(df['Site Type'].value_counts().mean())"
+  },
+  {
+   "id": "nydoh_child_adult_care_food_program#4",
+   "answer": "[\"BRONX\", \"BROOKLYN\", \"QUEENS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\nresult = df['County'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nydoh_child_adult_care_food_program#5",
+   "answer": "OFFICE OF CHILDREN AND FAMILY SERVICES",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\nresult = str(df['Approval/License Type'].value_counts().idxmax())"
+  },
+  {
+   "id": "nydoh_child_adult_care_food_program#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\ncounts = df['Program Type'].value_counts()\nresult = 'yes' if counts.get('HOME', 0) > counts.get('CENTER', 0) else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "census_monthly_retail_trade_advance",
+ "file": "census_monthly_retail_trade_advance.xlsx",
+ "questions": [
+  {
+   "question": "According to the advance estimates, what were the seasonally adjusted retail and food services sales in millions of dollars for October 2026?",
+   "sheet": "Table 1.",
+   "kind": "lookup",
+   "answer_type": "number",
+   "answer": "748220",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_monthly_retail_trade_advance.xlsx', sheet_name='Table 1.', header=None)\n# Row 12 (index 11) is Retail & food services total, adjusted Oct 2026 is col J (index 9)\nrow = df[df[1].astype(str).str.contains('Retail & food services', na=False)].index[0]\n# Total line is row + 1 (Excel row 12)\nval = df.iloc[row + 1, 9]\nresult = float(val)",
+   "qid": "census_monthly_retail_trade_advance#1"
+  },
+  {
+   "question": "Across all specific 3-digit NAICS categories in Table 2, how many experienced a negative seasonally adjusted percentage change from September 2026 to October 2026?",
+   "sheet": "Table 2.",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_monthly_retail_trade_advance.xlsx', sheet_name='Table 2.', header=None)\n# Filter rows where col 0 is a 3-digit NAICS code (e.g. 441, 442, 443, 444, 445, 446, 447, 448, 451, 452, 453, 454, 722)\nnaics_3digit = df[df[0].astype(str).str.match(r'^\\d{3}$')]\n# Oct 2026 from Sep 2026 is column C (index 2)\nchanges = pd.to_numeric(naics_3digit[2], errors='coerce')\nresult = int((changes < 0).sum())",
+   "qid": "census_monthly_retail_trade_advance#2"
+  },
+  {
+   "question": "What is the combined unadjusted sales total in millions of dollars for August, September, and October of 2026 for nonstore retailers?",
+   "sheet": "Table 1.",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "368218",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_monthly_retail_trade_advance.xlsx', sheet_name='Table 1.', header=None)\nrow = df[df[0].astype(str).str.strip() == '454'].iloc[0]\n# Unadjusted 2026: Oct. is col E (idx 4), Sep. is col F (idx 5), Aug. is col G (idx 6)\nval_oct = float(row[4])\nval_sep = float(row[5])\nval_aug = float(row[6])\nresult = val_oct + val_sep + val_aug",
+   "qid": "census_monthly_retail_trade_advance#3"
+  },
+  {
+   "question": "What is the average median coefficient of variation percentage for the current month across the three-digit NAICS sectors listed in the sampling variability table?",
+   "sheet": "Table 3.",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "2.646",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_monthly_retail_trade_advance.xlsx', sheet_name='Table 3.', header=None)\nnaics_3digit = df[df[0].astype(str).str.match(r'^\\d{3}$')]\n# Column C (index 2) is Median CV for Current Mo. (%)\ncvs = pd.to_numeric(naics_3digit[2], errors='coerce')\nresult = round(float(cvs.mean()), 3)",
+   "qid": "census_monthly_retail_trade_advance#4"
+  },
+  {
+   "question": "Which three major 3-digit NAICS retail sectors experienced the largest seasonally adjusted percent increases in October 2026 compared to October 2025?",
+   "sheet": "Table 2.",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"Gasoline stations\", \"Miscellaneous store retailers\", \"Nonstore retailers\"]",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('census_monthly_retail_trade_advance.xlsx', sheet_name='Table 2.', header=None)\n# Filter rows where column A is a 3-digit NAICS code\nnaics_3digit = df[df[0].astype(str).str.match(r'^\\d{3}$')].copy()\n# Column D (index 3) is Oct. 2026 from Oct. 2025\nnaics_3digit['pct_chg'] = pd.to_numeric(naics_3digit[3], errors='coerce')\nnaics_3digit['clean_name'] = naics_3digit[1].astype(str).apply(lambda s: re.sub(r'[\\s\\.\u2026]+$', '', s.strip()))\ntop3 = naics_3digit.sort_values(by='pct_chg', ascending=False).head(3)\nresult = top3['clean_name'].tolist()",
+   "qid": "census_monthly_retail_trade_advance#5"
+  },
+  {
+   "question": "Did grocery stores generate more unadjusted sales in October 2026 than in September 2026?",
+   "sheet": "Table 1.",
+   "kind": "comparison",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_monthly_retail_trade_advance.xlsx', sheet_name='Table 1.', header=None)\nrow = df[df[0].astype(str).str.strip() == '4451'].iloc[0]\n# Col E (index 4) is Oct. 2026, Col F (index 5) is Sep. 2026\noct_val = float(row[4])\nsep_val = float(row[5])\nresult = 'yes' if oct_val > sep_val else 'no'",
+   "qid": "census_monthly_retail_trade_advance#6"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nsf_herd_rd_by_institution",
+ "answers": [
+  {
+   "id": "nsf_herd_rd_by_institution#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\nheader_row = df[df[0].astype(str).str.contains('Number, source of funds', na=False)].index[0]\nyears = df.iloc[header_row, 1:].dropna().tolist()\n\n# Row for 'Number of institutions with clinical trials R&D' under 'All institutions'\ninst_row = df[(df[0].astype(str).str.strip() == 'Number of institutions with clinical trials R&D')].index[0]\ncounts = pd.to_numeric(df.iloc[inst_row, 1:len(years)+1], errors='coerce')\nresult = int((counts >= 180).sum())"
+  },
+  {
+   "id": "nsf_herd_rd_by_institution#2",
+   "answer": "1697150.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\nheader_row = df[df[0].astype(str).str.contains('Number, source of funds', na=False)].index[0]\nyears = df.iloc[header_row].astype(str).str.strip()\n\n# Doctorate section\ndoc_idx = df[df[0].astype(str).str.strip() == 'Doctorate'].index[0]\nfed_row = df.iloc[doc_idx:doc_idx+10]\nfed_idx = fed_row[fed_row[0].astype(str).str.strip() == 'Federal clinical trials R&D'].index[0]\n\ntarget_years = ['2019', '2020', '2021', '2022', '2023']\ncols = [i for i, y in years.items() if y in target_years]\nvalues = pd.to_numeric(df.iloc[fed_idx, cols], errors='coerce')\nresult = float(values.mean())"
+  },
+  {
+   "id": "nsf_herd_rd_by_institution#3",
+   "answer": "20210",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\nheader_row = df[df[0].astype(str).str.contains('Number, source of funds', na=False)].index[0]\nyears = df.iloc[header_row, 1:].dropna()\n\nnondoc_idx = df[df[0].astype(str).str.strip() == 'Nondoctorate'].index[0]\nsub_df = df.iloc[nondoc_idx:nondoc_idx+10]\nnonfed_idx = sub_df[sub_df[0].astype(str).str.strip() == 'Nonfederal clinical trials R&D'].index[0]\n\nvalues = pd.to_numeric(df.iloc[nonfed_idx, 1:len(years)+1], errors='coerce')\nresult = int(values.sum())"
+  },
+  {
+   "id": "nsf_herd_rd_by_institution#4",
+   "answer": "2018",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\nheader_row = df[df[0].astype(str).str.contains('Number, source of funds', na=False)].index[0]\nyears = df.iloc[header_row, 1:].astype(int)\n\n# Total clinical trials R&D across all institutions is row 'All clinical trials R&D' under 'All institutions'\nrow_idx = df[(df[0].astype(str).str.strip() == 'All clinical trials R&D')].index[0]\nvalues = pd.to_numeric(df.iloc[row_idx, 1:len(years)+1], errors='coerce')\n\n# 3 billion dollars = 3,000,000 thousand dollars\nexceeded = years[values > 3000000]\nresult = str(exceeded.iloc[0])"
+  },
+  {
+   "id": "nsf_herd_rd_by_institution#5",
+   "answer": "Private",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\nheader_row = df[df[0].astype(str).str.contains('Number, source of funds', na=False)].index[0]\nyear_col = df.columns[(df.iloc[header_row].astype(str).str.strip() == '2023')][0]\n\npublic_idx = df[df[0].astype(str).str.strip() == 'Public'].index[0]\nprivate_idx = df[df[0].astype(str).str.strip() == 'Private'].index[0]\n\npub_row = df.iloc[public_idx:public_idx+10]\npub_rd_idx = pub_row[pub_row[0].astype(str).str.strip() == 'All clinical trials R&D'].index[0]\npub_val = pd.to_numeric(df.iloc[pub_rd_idx, year_col])\n\npriv_row = df.iloc[private_idx:private_idx+10]\npriv_rd_idx = priv_row[priv_row[0].astype(str).str.strip() == 'All clinical trials R&D'].index[0]\npriv_val = pd.to_numeric(df.iloc[priv_rd_idx, year_col])\n\nresult = 'Public' if pub_val > priv_val else 'Private'"
+  },
+  {
+   "id": "nsf_herd_rd_by_institution#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\nheader_row = df[df[0].astype(str).str.contains('Number, source of funds', na=False)].index[0]\nyear_col = df.columns[(df.iloc[header_row].astype(str).str.strip() == '2023')][0]\n\nall_row = df[df[0].astype(str).str.strip() == 'All clinical trials R&D'].index[0]\nfed_row = df[df[0].astype(str).str.strip() == 'Federal clinical trials R&D'].index[0]\n\ntotal_exp = pd.to_numeric(df.iloc[all_row, year_col])\nfed_exp = pd.to_numeric(df.iloc[fed_row, year_col])\n\nresult = 'yes' if fed_exp > 0.5 * total_exp else 'no'"
+  }
+ ]
+}

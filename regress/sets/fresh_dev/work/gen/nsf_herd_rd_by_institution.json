@@ -1,0 +1,60 @@
+{
+ "id": "nsf_herd_rd_by_institution",
+ "file": "nsf_herd_rd_by_institution.xlsx",
+ "questions": [
+  {
+   "question": "How many years between 2010 and 2023 saw at least 180 higher education institutions conducting clinical trials R&D?",
+   "sheet": "Table 20",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\ntarget_idx = None\nfor i in range(len(df)):\n    if 'Number of institutions with clinical trials' in str(df.iloc[i, 0]):\n        target_idx = i\n        break\n\ncounts = [float(df.iloc[target_idx, c]) for c in range(1, 15)]\nresult = int(sum(1 for c in counts if c >= 180))",
+   "qid": "nsf_herd_rd_by_institution#1"
+  },
+  {
+   "question": "What was the average annual federally funded clinical trials R&D expenditure at doctorate-granting universities from 2019 through 2023, in thousands of dollars?",
+   "sheet": "Table 20",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "1697150.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\nheader_row = 3\n\ndoc_idx = None\nfor i in range(len(df)):\n    if str(df.iloc[i, 0]).strip() == 'Doctorate':\n        doc_idx = i\n        break\n\ntarget_idx = None\nfor i in range(doc_idx, len(df)):\n    if 'Federal clinical trials R&D' in str(df.iloc[i, 0]):\n        target_idx = i\n        break\n\ncols = [c for c in range(1, 15) if int(df.iloc[header_row, c]) in range(2019, 2024)]\nvals = [float(df.iloc[target_idx, c]) for c in cols]\nresult = float(sum(vals) / len(vals))",
+   "qid": "nsf_herd_rd_by_institution#2"
+  },
+  {
+   "question": "What was the cumulative nonfederal clinical trials R&D spending by nondoctorate-granting institutions across all reported years from 2010 to 2023, in thousands of dollars?",
+   "sheet": "Table 20",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "20210",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\nnondoc_idx = None\nfor i in range(len(df)):\n    if str(df.iloc[i, 0]).strip() == 'Nondoctorate':\n        nondoc_idx = i\n        break\n\ntarget_idx = None\nfor i in range(nondoc_idx, len(df)):\n    if 'Nonfederal clinical trials R&D' in str(df.iloc[i, 0]):\n        target_idx = i\n        break\n\nvals = [float(df.iloc[target_idx, c]) for c in range(1, 15)]\nresult = float(sum(vals))",
+   "qid": "nsf_herd_rd_by_institution#3"
+  },
+  {
+   "question": "In which fiscal year did total clinical trials R&D expenditures across all surveyed institutions first exceed 3 billion dollars?",
+   "sheet": "Table 20",
+   "kind": "date_period",
+   "answer_type": "date",
+   "answer": "2018",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\nheader_row = 3\ntarget_idx = None\nfor i in range(len(df)):\n    if str(df.iloc[i, 0]).strip() == 'All clinical trials R&D':\n        target_idx = i\n        break\n\nresult = None\nfor c in range(1, 15):\n    val = float(df.iloc[target_idx, c])\n    if val > 3000000:\n        result = str(int(df.iloc[header_row, c]))\n        break",
+   "qid": "nsf_herd_rd_by_institution#4"
+  },
+  {
+   "question": "Between public and private institutions, which group had greater total clinical trials R&D spending in fiscal year 2023?",
+   "sheet": "Table 20",
+   "kind": "comparison",
+   "answer_type": "name",
+   "answer": "Private",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\ncol_2023 = 14\n\npub_idx = None\npriv_idx = None\nfor i in range(len(df)):\n    txt = str(df.iloc[i, 0]).strip()\n    if txt == 'Public':\n        pub_idx = i\n    elif txt == 'Private':\n        priv_idx = i\n\npub_val = None\nfor i in range(pub_idx, priv_idx):\n    if 'All clinical trials R&D' in str(df.iloc[i, 0]):\n        pub_val = float(df.iloc[i, col_2023])\n        break\n\npriv_val = None\nfor i in range(priv_idx, len(df)):\n    if 'All clinical trials R&D' in str(df.iloc[i, 0]):\n        priv_val = float(df.iloc[i, col_2023])\n        break\n\nresult = 'Private' if priv_val > pub_val else 'Public'",
+   "qid": "nsf_herd_rd_by_institution#5"
+  },
+  {
+   "question": "Did federal funds make up more than half of all higher education clinical trials R&D expenditures in 2023?",
+   "sheet": "Table 20",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_institution.xlsx', sheet_name='Table 20', header=None)\ncol_2023 = 14\n\nall_ct = None\nfed_ct = None\nfor i in range(len(df)):\n    txt = str(df.iloc[i, 0]).strip()\n    if txt == 'All clinical trials R&D' and all_ct is None:\n        all_ct = float(df.iloc[i, col_2023])\n    elif txt == 'Federal clinical trials R&D' and fed_ct is None:\n        fed_ct = float(df.iloc[i, col_2023])\n\nresult = 'yes' if fed_ct > (all_ct / 2.0) else 'no'",
+   "qid": "nsf_herd_rd_by_institution#6"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "nydoh_brfss_health_indicators",
+ "file": "nydoh_brfss_health_indicators.csv",
+ "questions": [
+  {
+   "question": "Which survey cycle accounts for the largest total number of health indicator records in the dataset?",
+   "sheet": "",
+   "kind": "date_period",
+   "answer_type": "date",
+   "answer": "2016",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_brfss_health_indicators.csv')\nresult = str(df['Year'].value_counts().idxmax())",
+   "qid": "nydoh_brfss_health_indicators#1"
+  },
+  {
+   "question": "How many health indicator records in the dataset are designated as Prevention Agenda indicators?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "3319",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_brfss_health_indicators.csv')\nresult = int((df['Prevention Agenda (PA)'] == 'yes').sum())",
+   "qid": "nydoh_brfss_health_indicators#2"
+  },
+  {
+   "question": "What is the average sample size across all survey records where sample size is reported, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "1352.17",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_brfss_health_indicators.csv')\nresult = round(float(df['Sample Size'].mean()), 2)",
+   "qid": "nydoh_brfss_health_indicators#3"
+  },
+  {
+   "question": "In the 2021 survey, what was the combined estimated count of adults with food security across Greene and New York counties?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "492924",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_brfss_health_indicators.csv')\nsub = df[(df['Year'] == '2021') & (df['Health Indicator Short Name'] == 'Food Security') & (df['Region/County'].isin(['Greene', 'New York']))]\nresult = int(sub['Est. Count'].sum())",
+   "qid": "nydoh_brfss_health_indicators#4"
+  },
+  {
+   "question": "Between Jefferson and St. Lawrence counties, which had a higher crude rate of adult fast food consumption in the 2013-14 survey?",
+   "sheet": "",
+   "kind": "comparison",
+   "answer_type": "name",
+   "answer": "Jefferson",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_brfss_health_indicators.csv')\nsub = df[(df['Year'] == '2013-14') & (df['Health Indicator Short Name'] == 'Fast Food Consumption') & (df['Region/County'].isin(['Jefferson', 'St. Lawrence']))]\nresult = str(sub.loc[sub['Crude Rate'].idxmax(), 'Region/County'])",
+   "qid": "nydoh_brfss_health_indicators#5"
+  },
+  {
+   "question": "In the 2021 survey, was the age-adjusted rate of overweight or obese adults in Orange County higher than 70 percent?",
+   "sheet": "",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_brfss_health_indicators.csv')\nrow = df[(df['Year'] == '2021') & (df['Health Indicator Short Name'] == 'Overweight or Obese') & (df['Region/County'] == 'Orange')]\nresult = 'yes' if float(row['Age-adjusted Rate'].iloc[0]) > 70 else 'no'",
+   "qid": "nydoh_brfss_health_indicators#6"
+  }
+ ]
+}

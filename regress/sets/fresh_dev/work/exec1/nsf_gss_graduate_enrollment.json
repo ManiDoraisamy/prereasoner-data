@@ -1,0 +1,84 @@
+{
+ "id": "nsf_gss_graduate_enrollment",
+ "file": "nsf_gss_graduate_enrollment.xlsx",
+ "questions": [
+  {
+   "question": "What is the cumulative total of postdoctoral appointees in engineering reported from 2018 through 2023?",
+   "sheet": "Table 1\u20131",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "50368",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name='Table 1\u20131', header=None)\nyears = ['2018', '2019', '2020', '2021', '2022', '2023']\nsub_df = df.iloc[5:57]\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(years)]\nresult = int(sub_df[7].astype(int).sum())",
+   "qid": "nsf_gss_graduate_enrollment#1",
+   "pass1": true,
+   "result": 50368,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average number of nonfaculty researchers in health fields each year from 2018 through 2022?",
+   "sheet": "Table 1\u20131",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "7782.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name='Table 1\u20131', header=None)\nyears = ['2018', '2019', '2020', '2021', '2022']\nsub_df = df.iloc[5:57]\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(years)]\nresult = float(sub_df[12].astype(float).mean())",
+   "qid": "nsf_gss_graduate_enrollment#2",
+   "pass1": true,
+   "result": 7782.8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "From 2018 through 2023, in how many years did the number of engineering master's students exceed 100,000?",
+   "sheet": "Table 1\u20131",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name='Table 1\u20131', header=None)\nsub_df = df.iloc[58:65]\nyears = ['2018', '2019', '2020', '2021', '2022', '2023']\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(years)]\nresult = int((sub_df[3].astype(float) > 100000).sum())",
+   "qid": "nsf_gss_graduate_enrollment#3",
+   "pass1": true,
+   "result": 2,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did the total number of engineering graduate students increase every year from 2018 through 2023?",
+   "sheet": "Table 1\u20131",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name='Table 1\u20131', header=None)\nyears = ['2018', '2019', '2020', '2021', '2022', '2023']\nsub_df = df.iloc[5:57]\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(years)]\nvals = sub_df[3].astype(float).tolist()\nresult = 'yes' if all(x < y for x, y in zip(vals, vals[1:])) else 'no'",
+   "qid": "nsf_gss_graduate_enrollment#4",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between 2018 and 2023, in which year was doctoral student enrollment in engineering the highest?",
+   "sheet": "Table 1\u20131",
+   "kind": "date_period",
+   "answer_type": "date",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name='Table 1\u20131', header=None)\nsub_df = df.iloc[66:73].copy()\nyears = ['2018', '2019', '2020', '2021', '2022', '2023']\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(years)]\nmax_row = sub_df.loc[sub_df[3].astype(float).idxmax()]\nresult = str(max_row[0]).strip()",
+   "qid": "nsf_gss_graduate_enrollment#5",
+   "pass1": true,
+   "result": "2023",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many total postdoctoral appointees across all fields were reported in 2023?",
+   "sheet": "Table 1\u20131",
+   "kind": "lookup",
+   "answer_type": "number",
+   "answer": "65850",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name='Table 1\u20131', header=None)\nsub_df = df.iloc[5:57]\nrow = sub_df[sub_df[0].astype(str).str.strip() == '2023']\nresult = int(row[5].values[0])",
+   "qid": "nsf_gss_graduate_enrollment#6",
+   "pass1": true,
+   "result": 65850,
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

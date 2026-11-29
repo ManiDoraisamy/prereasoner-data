@@ -1,0 +1,36 @@
+{
+ "file": "census_new_residential_construction.xlsx",
+ "sheets": [
+  {
+   "name": "Table 1 - Permits",
+   "rows": 74,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2 - Auth Not Started",
+   "rows": 77,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 3 - Starts",
+   "rows": 75,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 4 - Under Construction",
+   "rows": 75,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 5 - Completions",
+   "rows": 75,
+   "cols": 13,
+   "shown_whole": true
+  }
+ ],
+ "chars": 45732
+}

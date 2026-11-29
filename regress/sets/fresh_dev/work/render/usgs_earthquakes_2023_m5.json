@@ -1,0 +1,12 @@
+{
+ "file": "usgs_earthquakes_2023_m5.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1778,
+   "cols": 22,
+   "shown_whole": false
+  }
+ ],
+ "chars": 24953
+}

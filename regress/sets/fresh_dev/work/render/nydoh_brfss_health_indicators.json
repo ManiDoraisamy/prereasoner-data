@@ -1,0 +1,12 @@
+{
+ "file": "nydoh_brfss_health_indicators.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 17700,
+   "cols": 30,
+   "shown_whole": false
+  }
+ ],
+ "chars": 35743
+}

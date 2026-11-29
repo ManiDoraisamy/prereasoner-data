@@ -1,0 +1,408 @@
+FILE noaa_billion_dollar_disasters.csv (CSV) begins with 2 title line(s) above its header: ["Weather and Climate Billion-Dollar Disasters to affect the U.S. from 1980-2024", "Cost values are in millions of dollars"]. Read it with pandas.read_csv(..., skiprows=2).
+FILE noaa_billion_dollar_disasters.csv (CSV). pandas.read_csv(skiprows=2) gives 403 data rows x 7 columns.
+Columns and pandas dtypes: Name (str); Disaster (str); Begin Date (int64); End Date (int64); CPI-Adjusted Cost (float64); Unadjusted Cost (float64); Deaths (int64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=Name | B=Disaster | C=Begin Date | D=End Date | E=CPI-Adjusted Cost | F=Unadjusted Cost | G=Deaths
+r2: A=Southern Severe Storms and Flooding (April 1980) | B=Flooding | C=19800410 | D=19800417 | E=2756.4 | F=706.8 | G=30
+r3: A=Hurricane Allen (August 1980) | B=Tropical Cyclone | C=19800807 | D=19800811 | E=2236.2 | F=590 | G=13
+r4: A=Central/Eastern Drought/Heat Wave (Summer-Fall 1980) | B=Drought | C=19800601 | D=19801130 | E=40681.2 | F=10020 | G=1260
+r5: A=Florida Freeze (January 1981) | B=Freeze | C=19810112 | D=19810114 | E=2076.4 | F=572 | G=0
+r6: A=Severe Storms, Flash Floods, Hail, Tornadoes (May 1981) | B=Severe Storm | C=19810505 | D=19810510 | E=1409.1 | F=401.4 | G=20
+r7: A=Midwest/Southeast/Northeast Winter Storm, Cold Wave (January 1982) | B=Winter Storm | C=19820108 | D=19820116 | E=2217.8 | F=662 | G=85
+r8: A=Midwest/Plains/Southeast Tornadoes (April 1982) | B=Severe Storm | C=19820402 | D=19820404 | E=1609 | F=483.2 | G=33
+r9: A=Severe Storms (June 1982) | B=Severe Storm | C=19820531 | D=19820610 | E=1579 | F=479.9 | G=30
+r10: A=Gulf States Storms and Flooding (December 1982-January 1983) | B=Flooding | C=19821201 | D=19830115 | E=4946.2 | F=1536.1 | G=45
+r11: A=Western Storms and Flooding (December 1982-March 1983) | B=Flooding | C=19821213 | D=19830331 | E=4828.7 | F=1499.6 | G=50
+r12: A=Hurricane Alicia (August 1983) | B=Tropical Cyclone | C=19830817 | D=19830820 | E=9450 | F=3000 | G=21
+r13: A=Southeast Drought (Summer 1983) | B=Drought | C=19830601 | D=19830831 | E=9574 | F=2964.1 | G=0
+r14: A=Arizona Flooding (October 1983) | B=Flooding | C=19830929 | D=19831003 | E=1252 | F=400 | G=14
+r15: A=Freeze/Cold Wave (December 1983) | B=Freeze | C=19831215 | D=19831225 | E=6479.5 | F=2005.8 | G=151
+r16: A=Tornadoes, Severe Storms, Floods (Spring 1984) | B=Severe Storm | C=19840327 | D=19840407 | E=1857.4 | F=603.1 | G=80
+r17: A=Severe Storms and Hail (June 1984) | B=Severe Storm | C=19840613 | D=19840617 | E=1356.4 | F=446.2 | G=1
+r18: A=Florida Freeze (January 1985) | B=Freeze | C=19850120 | D=19850122 | E=3588 | F=1200 | G=0
+r19: A=Winter Storm, Cold Wave (January 1985) | B=Winter Storm | C=19850119 | D=19850122 | E=2502.4 | F=836.9 | G=150
+r20: A=Ohio and Pennsylvania Tornado Outbreak (June 1985) | B=Severe Storm | C=19850531 | D=19850531 | E=1758.1 | F=600 | G=89
+r21: A=Hurricane Elena (September 1985) | B=Tropical Cyclone | C=19850830 | D=19850903 | E=3788.4 | F=1297.4 | G=4
+r22: A=Hurricane Gloria (September 1985) | B=Tropical Cyclone | C=19850926 | D=19850928 | E=2491.3 | F=856.1 | G=11
+r23: A=Hurricane Juan (October 1985) | B=Tropical Cyclone | C=19851027 | D=19851031 | E=4340.4 | F=1496.7 | G=63
+r24: A=Virginia, West Virginia, Pennsylvania and Maryland Flooding (November 1985) | B=Flooding | C=19851103 | D=19851108 | E=4060 | F=1400 | G=62
+r25: A=Western Severe Storms and Flooding (February 1986) | B=Severe Storm | C=19860214 | D=19860216 | E=1531.1 | F=529.8 | G=13
+r26: A=Southeast Drought/Heat Wave (Summer 1986) | B=Drought | C=19860601 | D=19860831 | E=5194.5 | F=1803.6 | G=100
+r27: A=Michigan Flooding (September 1986) | B=Flooding | C=19860910 | D=19860912 | E=1144 | F=400 | G=10
+r28: A=U.S. Drought/Heat Wave (Summer 1988) | B=Drought | C=19880601 | D=19880831 | E=54610.4 | F=20003.8 | G=454
+r29: A=Southern Derecho and Severe Storms (May 1989) | B=Severe Storm | C=19890501 | D=19890506 | E=1406.3 | F=551.5 | G=21
+r30: A=Tropical Storm Allison (June 1989) | B=Tropical Cyclone | C=19890626 | D=19890628 | E=1485.9 | F=585 | G=11
+r31: A=Hurricane Hugo (September 1989) | B=Tropical Cyclone | C=19890921 | D=19890922 | E=22679.7 | F=8999.9 | G=86
+r32: A=Northern Plains Drought (Summer-Fall 1989) | B=Drought | C=19890601 | D=19891130 | E=7838.3 | F=3003.2 | G=0
+r33: A=Florida Freeze (December 1989) | B=Freeze | C=19891223 | D=19891225 | E=5220 | F=2000 | G=10
+r34: A=Winter Storm, Cold Wave (December 1989) | B=Winter Storm | C=19891221 | D=19891226 | E=1700.4 | F=680 | G=100
+r35: A=Southern Flooding (May 1990) | B=Flooding | C=19900511 | D=19900519 | E=2456.9 | F=1006.9 | G=13
+r36: A=Colorado Hail Storm (July 1990) | B=Severe Storm | C=19900711 | D=19900711 | E=1984.5 | F=820.1 | G=0
+r37: A=Western Fire Season (Summer 1990) | B=Wildfire | C=19900601 | D=19900831 | E=1716 | F=715 | G=17
+r38: A=California Freeze (December 1990) | B=Freeze | C=19901218 | D=19901225 | E=8432 | F=3400 | G=0
+r39: A=Severe Storms, Tornadoes (March 1991) | B=Severe Storm | C=19910326 | D=19910329 | E=1509.4 | F=645 | G=0
+r40: A=Hurricane Bob (August 1991) | B=Tropical Cyclone | C=19910818 | D=19910820 | E=3471.8 | F=1502.9 | G=18
+r41: A=U.S. Drought (Spring-Summer 1991) | B=Drought | C=19910301 | D=19910831 | E=7039.8 | F=3008.5 | G=0
+r42: A=Oakland Firestorm (October 1991) | B=Wildfire | C=19911001 | D=19911031 | E=7590 | F=3300 | G=25
+r43: A=Severe Storms (March 1992) | B=Severe Storm | C=19920324 | D=19920325 | E=1825.8 | F=804.3 | G=0
+r44: A=Hail, Tornadoes (April 1992) | B=Severe Storm | C=19920428 | D=19920429 | E=2157 | F=954.4 | G=0
+r45: A=Severe Storms, Hail (June 1992) | B=Severe Storm | C=19920619 | D=19920620 | E=1683.1 | F=748 | G=0
+r46: A=Hurricane Andrew (August 1992) | B=Tropical Cyclone | C=19920823 | D=19920827 | E=60480 | F=27000 | G=61
+r47: A=Hurricane Iniki (September 1992) | B=Tropical Cyclone | C=19920911 | D=19920912 | E=6913 | F=3100 | G=7
+r48: A=Southeast Severe Weather (November 1992) | B=Severe Storm | C=19921121 | D=19921123 | E=1458.5 | F=657 | G=26
+r49: A=Northeast Winter Storm (December 1992) | B=Winter Storm | C=19921210 | D=19921213 | E=5512.4 | F=2483 | G=19
+r50: A=East Coast Blizzard and Severe Weather (March 1993) | B=Winter Storm | C=19930311 | D=19930314 | E=12214.8 | F=5527 | G=270
+r51: A=Northern Plains and Ohio Valley Severe Weather (July 1993) | B=Severe Storm | C=19930708 | D=19930710 | E=1410.4 | F=644 | G=1
+r52: A=Midwest Flooding (Summer 1993) | B=Flooding | C=19930627 | D=19930815 | E=46323.6 | F=20960.9 | G=48
+r53: A=Southeast Drought and Heat Wave (Summer 1993) | B=Drought | C=19930601 | D=19930831 | E=2780.2 | F=1258 | G=16
+r54: A=California Wildfires (Fall 1993) | B=Wildfire | C=19930901 | D=19931130 | E=2989.9 | F=1371.5 | G=4
+r55: A=Winter Storm, Cold Wave (January 1994) | B=Winter Storm | C=19940117 | D=19940120 | E=2246.3 | F=1040 | G=70
+r56: A=Southeast Ice Storm (February 1994) | B=Winter Storm | C=19940208 | D=19940213 | E=6444.9 | F=2997.5 | G=9
+r57: A=Midwest/Plains Tornadoes (April 1994) | B=Severe Storm | C=19940425 | D=19940427 | E=2108.4 | F=985.1 | G=3
+r58: A=Tropical Storm Alberto (July 1994) | B=Tropical Cyclone | C=19940707 | D=19940710 | E=2126.8 | F=998.5 | G=32
+r59: A=Texas Flooding (October 1994) | B=Flooding | C=19941016 | D=19941025 | E=2110 | F=1000 | G=19
+r60: A=Western Fire Season (Summer-Fall 1994) | B=Wildfire | C=19940601 | D=19941130 | E=1544.4 | F=725 | G=0
+r61: A=California Flooding (January-March 1995) | B=Flooding | C=19950101 | D=19950331 | E=5250 | F=2500 | G=27
+r62: A=Texas Hail Storm (April 1995) | B=Severe Storm | C=19950428 | D=19950428 | E=1196 | F=575 | G=0
+r63: A=South Plains Severe Weather (May 1995) | B=Severe Storm | C=19950505 | D=19950507 | E=11357 | F=5486.5 | G=32
+r64: A=Hurricane Erin (August 1995) | B=Tropical Cyclone | C=19950801 | D=19950807 | E=1751 | F=850 | G=6
+r65: A=Hurricane Marilyn (September 1995) | B=Tropical Cyclone | C=19950915 | D=19950917 | E=4326 | F=2100 | G=13
+r66: A=Central, Southern and Northeast Drought/Heat Wave (September 1995) | B=Drought | C=19950701 | D=19950930 | E=2027 | F=984 | G=872
+r67: A=Hurricane Opal (October 1995) | B=Tropical Cyclone | C=19951004 | D=19951006 | E=9612.5 | F=4689 | G=27
+r68: A=Blizzard/Floods (January 1996) | B=Winter Storm | C=19960101 | D=19960131 | E=6126.2 | F=3003 | G=187
+r69: A=Pacific Northwest Severe Flooding (February 1996) | B=Flooding | C=19960207 | D=19960212 | E=2056.9 | F=1008.3 | G=9
+r70: A=Southern Plains Drought (Spring-Summer 1996) | B=Drought | C=19960301 | D=19960831 | E=3654.5 | F=1791.5 | G=0
+r71: A=Hurricane Fran (September 1996) | B=Tropical Cyclone | C=19960905 | D=19960908 | E=10014 | F=5007 | G=37
+r72: A=New England Flooding (October 1996) | B=Flooding | C=19961019 | D=19961022 | E=1352 | F=676 | G=1
+r73: A=West Coast Flooding (December 1996-January 1997) | B=Flooding | C=19970101 | D=19970111 | E=5973.6 | F=3017 | G=36
+r74: A=Mississippi and Ohio Valley Severe Weather and Flooding (March 1997) | B=Severe Storm | C=19970228 | D=19970305 | E=1935.5 | F=977.5 | G=67
+r75: A=Northern Plains Flooding (Spring 1997) | B=Flooding | C=19970203 | D=19970524 | E=7279.5 | F=3676.5 | G=11
+r76: A=Northeast Ice Storm (January 1998) | B=Winter Storm | C=19980105 | D=19980109 | E=2733.5 | F=1401.8 | G=16
+r77: A=Western/Eastern Severe Weather and Flooding (Winter-Spring 1998) | B=Severe Storm | C=19971201 | D=19980228 | E=1968.7 | F=1004.5 | G=132
+r78: A=Minnesota Severe Storms/Hail (May 1998) | B=Severe Storm | C=19980515 | D=19980515 | E=3164.6 | F=1631.3 | G=1
+r79: A=Northern Plains and Great Lakes Derecho, Tornadoes (June 1998) | B=Severe Storm | C=19980530 | D=19980602 | E=2208.3 | F=1138.4 | G=20
+r80: A=Central and Eastern Severe Storms and Flooding (June 1998) | B=Severe Storm | C=19980620 | D=19980624 | E=1734.5 | F=894 | G=12
+r81: A=Tropical Storm Frances (September 1998) | B=Tropical Cyclone | C=19980808 | D=19980813 | E=1351 | F=700 | G=2
+r82: A=Hurricane Bonnie (August 1998) | B=Tropical Cyclone | C=19980827 | D=19980829 | E=1891.4 | F=980 | G=3
+r83: A=Southern Drought and Heat Wave (Summer 1998) | B=Drought | C=19980601 | D=19980831 | E=6879.7 | F=3528 | G=200
+r84: A=Hurricane Georges (September 1998) | B=Tropical Cyclone | C=19980920 | D=19980929 | E=11550.1 | F=5984.5 | G=16
+r85: A=Texas Flooding (October 1998) | B=Flooding | C=19981016 | D=19981024 | E=1808.8 | F=942.1 | G=31
+r86: A=California Freeze (December 1998) | B=Freeze | C=19981220 | D=19981228 | E=4875 | F=2500 | G=0
+r87: A=Central and Eastern Winter Storm (January 1999) | B=Winter Storm | C=19990101 | D=19990104 | E=1982.3 | F=1032.5 | G=25
+r88: A=Central and Eastern Winter Storm (Mid-January 1999) | B=Winter Storm | C=19990113 | D=19990116 | E=1693.4 | F=882 | G=0
+r89: A=Oklahoma and Kansas Tornadoes (May 1999) | B=Severe Storm | C=19990503 | D=19990506 | E=3823.3 | F=2012.1 | G=55
+r90: A=Eastern Drought/Heat Wave (Summer 1999) | B=Drought | C=19990601 | D=19990831 | E=4797.8 | F=2498.9 | G=502
+r91: A=Hurricane Floyd (September 1999) | B=Tropical Cyclone | C=19990914 | D=19990916 | E=12203.2 | F=6491 | G=77
+r92: A=Southeast Winter Storm (January 2000) | B=Winter Storm | C=20000121 | D=20000124 | E=1320.3 | F=706 | G=4
+r93: A=Southern Severe Weather (March 2000) | B=Severe Storm | C=20000328 | D=20000329 | E=1269.6 | F=690 | G=0
+r94: A=Western Fire Season (Spring-Summer 2000) | B=Wildfire | C=20000301 | D=20000831 | E=1978 | F=1075 | G=0
+r95: A=South Florida Flooding (October 2000) | B=Flooding | C=20001003 | D=20001004 | E=1629 | F=900 | G=3
+r96: A=Western/Central/Southeast Drought/Heat Wave (Spring-Fall 2000) | B=Drought | C=20000301 | D=20001130 | E=9344.8 | F=4997.2 | G=140
+r97: A=Midwest/Ohio Valley Hail and Tornadoes (April 2001) | B=Severe Storm | C=20010406 | D=20010411 | E=5508.7 | F=3094.8 | G=3
+r98: A=North Central Severe Weather (May 2001) | B=Severe Storm | C=20010430 | D=20010501 | E=1194.3 | F=671 | G=0
+r99: A=Tropical Storm Allison (June 2001) | B=Tropical Cyclone | C=20010605 | D=20010617 | E=15084 | F=8522 | G=43
+r100: A=Severe Storms and Tornadoes (April 2002) | B=Severe Storm | C=20020427 | D=20020428 | E=3685 | F=2093.8 | G=7
+r101: A=Hurricane Lili (October 2002) | B=Tropical Cyclone | C=20020801 | D=20020805 | E=1932.9 | F=1104.5 | G=2
+r102: A=Tropical Storm Isidore (September 2002) | B=Tropical Cyclone | C=20020925 | D=20020927 | E=2001 | F=1150 | G=5
+r103: A=Eastern Tornadoes and Severe Storms (November 2002) | B=Severe Storm | C=20021109 | D=20021111 | E=1252.8 | F=720 | G=28
+r104: A=Western Fire Season (Fall 2002) | B=Wildfire | C=20020901 | D=20021130 | E=2301.8 | F=1322.8 | G=21
+r105: A=U.S. Drought (Spring-Fall 2002) | B=Drought | C=20020301 | D=20021130 | E=16031.6 | F=9006.4 | G=0
+r106: A=Severe Storms/Hail (April 2003) | B=Severe Storm | C=20030404 | D=20030407 | E=3451 | F=2006.3 | G=3
+r107: A=Severe Storms/Tornadoes (May 2003) | B=Severe Storm | C=20030503 | D=20030510 | E=7100.9 | F=4128.4 | G=51
+r108: A=Midwest/Plains Severe Weather (July 2003) | B=Severe Storm | C=20030704 | D=20030709 | E=1476 | F=858.1 | G=7
+r109: A=Southern Derecho and Eastern Severe Weather (July 2003) | B=Severe Storm | C=20030721 | D=20030723 | E=1734.2 | F=1008.2 | G=7
+r110: A=Hurricane Isabel (September 2003) | B=Tropical Cyclone | C=20030918 | D=20030919 | E=9322.9 | F=5484 | G=55
+r111: A=California Wildfires (Fall 2003) | B=Wildfire | C=20030901 | D=20031130 | E=6613.7 | F=3890.4 | G=22
+r112: A=Western/Central Drought/Heat Wave (Spring-Fall 2003) | B=Drought | C=20030301 | D=20031130 | E=8731.1 | F=5017.7 | G=35
+r113: A=Severe Storms, Hail, Tornadoes (May 2004) | B=Severe Storm | C=20040521 | D=20040527 | E=1693.3 | F=1013.9 | G=4
+r114: A=Colorado Hail Storms (June 2004) | B=Severe Storm | C=20040608 | D=20040609 | E=1153.7 | F=695 | G=0
+r115: A=Hurricane Charley (August 2004) | B=Tropical Cyclone | C=20040813 | D=20040814 | E=26719.2 | F=15999.5 | G=35
+r116: A=Hurricane Frances (September 2004) | B=Tropical Cyclone | C=20040903 | D=20040909 | E=16268 | F=9800 | G=48
+r117: A=Hurricane Ivan (September 2004) | B=Tropical Cyclone | C=20040912 | D=20040921 | E=34031 | F=20500.5 | G=57
+r118: A=Hurricane Jeanne (September 2004) | B=Tropical Cyclone | C=20040915 | D=20040929 | E=12444.5 | F=7496.5 | G=28
+r119: A=Southeast Severe Weather (March 2005) | B=Severe Storm | C=20050324 | D=20050327 | E=1410 | F=865 | G=0
+r120: A=Hurricane Dennis (July 2005) | B=Tropical Cyclone | C=20050709 | D=20050711 | E=4041.9 | F=2495 | G=15
+r121: A=Hurricane Katrina (August 2005) | B=Tropical Cyclone | C=20050825 | D=20050830 | E=201297.5 | F=125029.5 | G=1833
+r122: A=Midwest Drought (Spring-Summer 2005) | B=Drought | C=20050301 | D=20050831 | E=2433.6 | F=1474.8 | G=0
+r123: A=Hurricane Rita (September 2005) | B=Tropical Cyclone | C=20050920 | D=20050924 | E=29415.2 | F=18500.1 | G=119
+r124: A=Hurricane Wilma (October 2005) | B=Tropical Cyclone | C=20051024 | D=20051024 | E=30020 | F=19000 | G=35
+r125: A=Severe Storms and Tornadoes (March 2006) | B=Severe Storm | C=20060308 | D=20060313 | E=2113.3 | F=1337.5 | G=10
+r126: A=Midwest/Southeast Tornadoes (April 6-8, 2006) | B=Severe Storm | C=20060406 | D=20060408 | E=2518.2 | F=1603.8 | G=10
+r127: A=Midwest Tornadoes (April 2006) | B=Severe Storm | C=20060413 | D=20060416 | E=3804.9 | F=2423.5 | G=27
+r128: A=Northeast Flooding (June 2006) | B=Flooding | C=20060625 | D=20060628 | E=2373.7 | F=1521.6 | G=20
+r129: A=North Central Severe Weather and Tornadoes (August 2006) | B=Severe Storm | C=20060823 | D=20060824 | E=1176.6 | F=759 | G=1
+r130: A=Midwest/Plains/Southeast Drought (Spring-Summer 2006) | B=Drought | C=20060301 | D=20060831 | E=9536.7 | F=5997.9 | G=0
+r131: A=Central Severe Weather (October 2006) | B=Severe Storm | C=20061002 | D=20061005 | E=1371.3 | F=879 | G=1
+r132: A=Numerous Wildfires (2006) | B=Wildfire | C=20060101 | D=20061231 | E=2332.8 | F=1467.1 | G=28
+r133: A=California Freeze (January 2007) | B=Freeze | C=20070111 | D=20070117 | E=2184 | F=1400 | G=1
+r134: A=Spring Freeze (April 2007) | B=Freeze | C=20070404 | D=20070410 | E=3188.5 | F=2044 | G=0
+r135: A=East/South Severe Weather and Flooding (April 2007) | B=Severe Storm | C=20070413 | D=20070417 | E=3836.9 | F=2507.8 | G=9
+r136: A=Western Wildfires (Summer 2007) | B=Wildfire | C=20070601 | D=20070831 | E=4139.4 | F=2741.3 | G=12
+r137: A=Western/Eastern Drought/Heat Wave (Summer-Fall 2007) | B=Drought | C=20070601 | D=20071130 | E=5519.7 | F=3538.3 | G=15
+r138: A=Western, Central and Northeast Severe Weather (January 2008) | B=Severe Storm | C=20080104 | D=20080109 | E=1473 | F=982 | G=12
+r139: A=Southeast Tornadoes and Severe Weather (February 2008) | B=Severe Storm | C=20080205 | D=20080206 | E=1805.3 | F=1211.6 | G=57
+r140: A=Southeast Tornadoes (March 2008) | B=Severe Storm | C=20080314 | D=20080315 | E=1673.9 | F=1131 | G=5
+r141: A=Southern Severe Weather (April 2008) | B=Severe Storm | C=20080409 | D=20080411 | E=1528.3 | F=1039.6 | G=2
+r142: A=Midwest Tornadoes and Severe Weather (May 2008) | B=Severe Storm | C=20080522 | D=20080527 | E=4423.1 | F=3029.5 | G=13
+r143: A=Midwest/Mid-Atlantic Severe Weather (June 2008) | B=Severe Storm | C=20080606 | D=20080612 | E=2355.7 | F=1635.9 | G=18
+r144: A=Midwest Flooding (Summer 2008) | B=Flooding | C=20080401 | D=20080630 | E=14937.8 | F=9958.4 | G=24
+r145: A=Hurricane Dolly (July 2008) | B=Tropical Cyclone | C=20080723 | D=20080725 | E=1812.2 | F=1267.3 | G=3
+r146: A=Hurricane Gustav (September 2008) | B=Tropical Cyclone | C=20080831 | D=20080903 | E=8635.7 | F=5997 | G=53
+r147: A=Hurricane Ike (September 2008) | B=Tropical Cyclone | C=20080912 | D=20080914 | E=43198.4 | F=29998.8 | G=112
+r148: A=U.S. Wildfires (Fall 2008) | B=Wildfire | C=20080901 | D=20081130 | E=1777 | F=1234 | G=16
+r149: A=U.S. Drought (2008) | B=Drought | C=20080101 | D=20081231 | E=10514.8 | F=7009.8 | G=0
+r150: A=Southeast/Ohio Valley Severe Weather (February 2009) | B=Severe Storm | C=20090210 | D=20090211 | E=2592.9 | F=1740.2 | G=10
+r151: A=Midwest/Southeast Tornadoes (March 2009) | B=Severe Storm | C=20090325 | D=20090328 | E=2427.9 | F=1640.5 | G=0
+r152: A=South/Southeast Severe Weather and Tornadoes (April 2009) | B=Severe Storm | C=20090409 | D=20090410 | E=2116.4 | F=1430.1 | G=6
+r153: A=Central Derecho and Tornadoes (May 2009) | B=Severe Storm | C=20090507 | D=20090509 | E=1274.2 | F=861 | G=7
+r154: A=Midwest, South and East Severe Weather (June 2009) | B=Severe Storm | C=20090609 | D=20090612 | E=1939 | F=1328.1 | G=0
+r155: A=Colorado Hail Storm (July 2009) | B=Severe Storm | C=20090720 | D=20090720 | E=1470 | F=1000 | G=0
+r156: A=Georgia Flooding (September 2009) | B=Flooding | C=20090919 | D=20090922 | E=1311.8 | F=898.5 | G=10
+r157: A=Western Wildfires (Summer-Fall 2009) | B=Wildfire | C=20090601 | D=20091130 | E=1477.4 | F=1011.9 | G=10
+r158: A=Southwest/Great Plains Drought (2009) | B=Drought | C=20090101 | D=20091231 | E=5203.2 | F=3492 | G=0
+r159: A=Northeast Winter Storm (February 2010) | B=Winter Storm | C=20100209 | D=20100211 | E=1192.8 | F=817 | G=3
+r160: A=Northeast Flooding (March 2010) | B=Flooding | C=20100301 | D=20100331 | E=2692.6 | F=1844.2 | G=11
+r161: A=East/South Flooding and Severe Weather (May 2010) | B=Flooding | C=20100430 | D=20100502 | E=3308.8 | F=2266.3 | G=32
+r162: A=Oklahoma, Kansas, and Texas Tornadoes and Severe Weather (May 2010) | B=Severe Storm | C=20100510 | D=20100512 | E=4834 | F=3333.8 | G=3
+r163: A=Rockies/Central/East Severe Weather (June 2010) | B=Severe Storm | C=20100610 | D=20100615 | E=1306.7 | F=901 | G=2
+r164: A=Midwest/Northeast Severe Storms and Flooding (July 2010) | B=Severe Storm | C=20100720 | D=20100723 | E=1375.1 | F=948.3 | G=0
+r165: A=Arizona Severe Weather (October 2010) | B=Severe Storm | C=20101005 | D=20101006 | E=5472 | F=3800 | G=0
+r166: A=Groundhog Day Blizzard (February 2011) | B=Winter Storm | C=20110201 | D=20110203 | E=2565.7 | F=1794.2 | G=36
+r167: A=Midwest/Southeast Tornadoes and Derecho (April 2011) | B=Severe Storm | C=20110404 | D=20110405 | E=3885.3 | F=2775.2 | G=9
+r168: A=Southeast/Midwest Tornadoes (April 2011) | B=Severe Storm | C=20110408 | D=20110411 | E=3051 | F=2179.3 | G=0
+r169: A=Midwest/Southeast Tornadoes (April 2011) | B=Severe Storm | C=20110414 | D=20110416 | E=2882.9 | F=2059.2 | G=38
+r170: A=Ohio Valley Derecho and Southern Tornadoes (April 2011) | B=Severe Storm | C=20110419 | D=20110420 | E=1452.8 | F=1037.5 | G=0
+r171: A=Southeast/Ohio Valley/Midwest Tornadoes (April 2011) | B=Severe Storm | C=20110425 | D=20110428 | E=14310.7 | F=10222 | G=321
+r172: A=Midwest/Southeast Tornadoes (May 2011) | B=Severe Storm | C=20110522 | D=20110527 | E=12735.6 | F=9096.8 | G=177
+r173: A=Mississippi River flooding (April-May 2011) | B=Flooding | C=20110401 | D=20110531 | E=4270.1 | F=2986 | G=7
+r174: A=Midwest/Southeast Tornadoes and Severe Weather (June 2011) | B=Severe Storm | C=20110618 | D=20110622 | E=2152.3 | F=1537.3 | G=3
+r175: A=Missouri River flooding (May-June 2011) | B=Flooding | C=20110501 | D=20110630 | E=2863.3 | F=2002.3 | G=5
+r176: A=North Central Severe Weather (July 1, 2011) | B=Severe Storm | C=20110701 | D=20110701 | E=1243.2 | F=888 | G=0
+r177: A=Rockies and Midwest Derecho (July 10-11, 2011) | B=Severe Storm | C=20110710 | D=20110711 | E=1729.1 | F=1235 | G=2
+r178: A=Midwest/Southeast Severe Weather (August 17-18, 2011) | B=Severe Storm | C=20110817 | D=20110818 | E=1600.4 | F=1151.4 | G=0
+r179: A=Hurricane Irene (August 2011) | B=Tropical Cyclone | C=20110826 | D=20110828 | E=18756.7 | F=13494 | G=45
+r180: A=Southern Plains/Southwest Drought and Heat Wave (Spring-Summer 2011) | B=Drought | C=20110301 | D=20110831 | E=17109.5 | F=11964.8 | G=95
+r181: A=Tropical Storm Lee (September 2011) | B=Tropical Cyclone | C=20110901 | D=20110905 | E=3492.4 | F=2512.5 | G=21
+r182: A=Northeastern Winter Storm (October 2011) | B=Winter Storm | C=20111029 | D=20111030 | E=1285.8 | F=925 | G=1
+r183: A=Texas, New Mexico, Arizona Wildfires (Summer-Fall 2011) | B=Wildfire | C=20110601 | D=20111130 | E=2549.1 | F=1820.8 | G=5
+r184: A=Southeast/Ohio Valley Tornadoes (March 2012) | B=Severe Storm | C=20120302 | D=20120303 | E=4317.9 | F=3128.8 | G=42
+r185: A=Texas Tornadoes (April 2012) | B=Severe Storm | C=20120402 | D=20120403 | E=1390.9 | F=1015.3 | G=0
+r186: A=Midwest Tornadoes (April 2012) | B=Severe Storm | C=20120413 | D=20120414 | E=1539.4 | F=1123.6 | G=6
+r187: A=Midwest/Ohio Valley Severe Weather (April-May 2012) | B=Severe Storm | C=20120428 | D=20120501 | E=4488.6 | F=3276.3 | G=1
+r188: A=Southern Plains/Midwest/Northeast Severe Weather (May 2012) | B=Severe Storm | C=20120525 | D=20120530 | E=3156.1 | F=2303.7 | G=1
+r189: A=Rockies/Southwest Severe Weather (June 2012) | B=Severe Storm | C=20120606 | D=20120612 | E=3585 | F=2597.8 | G=0
+r190: A=Plains/East/Northeast Derecho (June-July 2012) | B=Severe Storm | C=20120629 | D=20120702 | E=3986 | F=2888.4 | G=28
+r191: A=Hurricane Isaac (August 2012) | B=Tropical Cyclone | C=20120826 | D=20120831 | E=3786.1 | F=2763.5 | G=9
+r192: A=Hurricane Sandy (October 2012) | B=Tropical Cyclone | C=20121030 | D=20121031 | E=88453.9 | F=65039.6 | G=159
+r193: A=Western Wildfires (Summer-Fall 2012) | B=Wildfire | C=20120601 | D=20121130 | E=2399.2 | F=1738.5 | G=8
+r194: A=U.S. Drought/Heat Wave (2012) | B=Drought | C=20120101 | D=20121231 | E=41705.2 | F=30003.6 | G=123
+r195: A=Southern Severe Weather (February 2013) | B=Severe Storm | C=20130224 | D=20130225 | E=1253.9 | F=922 | G=1
+r196: A=Southeast Severe Weather (March 2013) | B=Severe Storm | C=20130318 | D=20130318 | E=2747.2 | F=2020 | G=1
+r197: A=Midwest/Plains Severe Weather (April 2013) | B=Severe Storm | C=20130407 | D=20130411 | E=1963.8 | F=1444 | G=1
+r198: A=Illinois Flooding and Severe Weather (April 2013) | B=Flooding | C=20130416 | D=20130419 | E=1464.7 | F=1077 | G=4
+r199: A=Midwest/Plains/East Tornadoes (May 2013) | B=Severe Storm | C=20130518 | D=20130522 | E=3240.5 | F=2400.3 | G=27
+r200: A=Midwest/Plains/Northeast Tornadoes (May 2013) | B=Severe Storm | C=20130527 | D=20130531 | E=2448.4 | F=1813.5 | G=10
+r201: A=Midwest Severe Weather (August 2013) | B=Severe Storm | C=20130806 | D=20130807 | E=1406.7 | F=1041.9 | G=0
+r202: A=Colorado Flooding (September 2013) | B=Flooding | C=20130910 | D=20130916 | E=2036.5 | F=1508.5 | G=9
+r203: A=Ohio Valley Tornadoes (November 2013) | B=Severe Storm | C=20131117 | D=20131117 | E=1472.2 | F=1090.6 | G=8
+r204: A=Western/Plains Drought/Heat Wave (Spring-Fall 2013) | B=Drought | C=20130301 | D=20131130 | E=14283.6 | F=10425.9 | G=53
+r205: A=Midwest/Southeast/Northeast Winter Storm (January 2014) | B=Winter Storm | C=20140105 | D=20140108 | E=2933.4 | F=2172.7 | G=16
+r206: A=Plains Severe Weather (April 2014) | B=Severe Storm | C=20140402 | D=20140403 | E=1908.1 | F=1424 | G=0
+r207: A=Central Severe Weather (April 2014) | B=Severe Storm | C=20140412 | D=20140413 | E=1221.1 | F=918 | G=0
+r208: A=Midwest/Southeast/Northeast Tornadoes and Flooding (April 2014) | B=Severe Storm | C=20140427 | D=20140501 | E=2309.2 | F=1736.1 | G=33
+r209: A=Center Severe Weather (May 2014) | B=Severe Storm | C=20140510 | D=20140514 | E=1134.5 | F=853 | G=0
+r210: A=Rockies/Midwest/Eastern Severe Weather (May 2014) | B=Severe Storm | C=20140518 | D=20140523 | E=4938.6 | F=3713.2 | G=0
+r211: A=Rockies/Central Plains Severe Weather (June 2014) | B=Severe Storm | C=20140603 | D=20140605 | E=2533.4 | F=1919.2 | G=2
+r212: A=Michigan and Northeast Flooding (August 2014) | B=Flooding | C=20140811 | D=20140813 | E=1361.9 | F=1031.7 | G=2
+r213: A=Rockies/Plains Severe Weather (September 2014) | B=Severe Storm | C=20140929 | D=20141002 | E=1862.6 | F=1400.4 | G=0
+r214: A=Western Drought (2014) | B=Drought | C=20140101 | D=20141231 | E=5334.8 | F=3951.7 | G=0
+r215: A=Central and Eastern Winter storm, Cold Wave (February 2015) | B=Winter Storm | C=20150214 | D=20150220 | E=3969.3 | F=2962.1 | G=30
+r216: A=Midwest/Ohio Valley Severe Weather (April 2015) | B=Severe Storm | C=20150407 | D=20150409 | E=2069 | F=1555.6 | G=2
+r217: A=South/Southeast Severe Weather (April 2015) | B=Severe Storm | C=20150418 | D=20150420 | E=1707.6 | F=1283.9 | G=0
+r218: A=South and Southeast Severe Weather (April 2015) | B=Severe Storm | C=20150424 | D=20150425 | E=1255.8 | F=944 | G=3
+r219: A=Southern Plains Tornadoes (May 2015) | B=Severe Storm | C=20150506 | D=20150510 | E=1691.9 | F=1272.1 | G=4
+r220: A=Texas and Oklahoma Flooding and Severe Weather (May 2015) | B=Flooding | C=20150523 | D=20150526 | E=3375.6 | F=2500.4 | G=31
+r221: A=Central and Northeast Severe Weather (June 2015) | B=Severe Storm | C=20150621 | D=20150625 | E=1547.1 | F=1172 | G=1
+r222: A=South Carolina and East Coast Flooding (October 2015) | B=Flooding | C=20151001 | D=20151005 | E=2657.6 | F=1998.2 | G=25
+r223: A=Western and Alaskan Wildfires (Summer-Fall 2015) | B=Wildfire | C=20150601 | D=20151130 | E=3996.9 | F=3028 | G=12
+r224: A=Texas Tornadoes and Midwest Flooding (December 2015) | B=Severe Storm | C=20151226 | D=20151229 | E=2609.3 | F=1961.9 | G=50
+r225: A=Western Drought (2015) | B=Drought | C=20150101 | D=20151231 | E=6029.3 | F=4466 | G=0
+r226: A=Southeast and Eastern Tornadoes (February 2016) | B=Severe Storm | C=20160222 | D=20160224 | E=1383.5 | F=1040 | G=10
+r227: A=Texas and Louisiana Flooding (March 2016) | B=Flooding | C=20160308 | D=20160312 | E=3052.1 | F=2294.8 | G=5
+r228: A=Southern Severe Weather (March 2016) | B=Severe Storm | C=20160317 | D=20160318 | E=1609.8 | F=1210.3 | G=1
+r229: A=North Texas Hail Storm (March 2016) | B=Severe Storm | C=20160323 | D=20160324 | E=2746.1 | F=2064.8 | G=0
+r230: A=North/Central Texas Hail Storm (April 2016) | B=Severe Storm | C=20160410 | D=20160412 | E=4618.1 | F=3498.6 | G=0
+r231: A=Houston Flooding (April 2016) | B=Flooding | C=20160417 | D=20160418 | E=3559.1 | F=2676 | G=8
+r232: A=South/Southeast Tornadoes (April 2016) | B=Severe Storm | C=20160426 | D=20160502 | E=3160.8 | F=2394.5 | G=6
+r233: A=Plains Tornadoes and Central Severe Weather (May 2016) | B=Severe Storm | C=20160508 | D=20160511 | E=2252.9 | F=1719.6 | G=2
+r234: A=Rockies/Central Tornadoes and Severe Weather (May 2016) | B=Severe Storm | C=20160521 | D=20160526 | E=1501.5 | F=1146.3 | G=0
+r235: A=West Virginia Flooding and Ohio Valley Tornadoes (June 2016) | B=Flooding | C=20160622 | D=20160624 | E=1288.5 | F=968.8 | G=23
+r236: A=Rockies and Northeast Severe Weather (July 2016) | B=Severe Storm | C=20160728 | D=20160730 | E=1920 | F=1465.6 | G=0
+r237: A=Louisiana Flooding (August 2016) | B=Flooding | C=20160812 | D=20160815 | E=13300 | F=10000 | G=13
+r238: A=Hurricane Matthew (October 2016) | B=Tropical Cyclone | C=20161008 | D=20161012 | E=13100 | F=10000 | G=49
+r239: A=Western/Southeast Wildfires (Summer-Fall 2016) | B=Wildfire | C=20160601 | D=20161231 | E=3137.5 | F=2395 | G=21
+r240: A=West/Northeast/Southeast Drought (2016) | B=Drought | C=20160101 | D=20161231 | E=4580 | F=3443.5 | G=0
+r241: A=Southern Tornado Outbreak and Western Storms (January 2017) | B=Severe Storm | C=20170120 | D=20170122 | E=1436.5 | F=1105 | G=24
+r242: A=California Flooding (February 2017) | B=Flooding | C=20170208 | D=20170222 | E=1950 | F=1500 | G=5
+r243: A=Central/Southeast Tornado Outbreak (March 2017) | B=Severe Storm | C=20170228 | D=20170301 | E=2347.8 | F=1806 | G=6
+r244: A=Midwest Tornado Outbreak (March 2017) | B=Severe Storm | C=20170306 | D=20170308 | E=2828.8 | F=2176 | G=2
+r245: A=Southeast Freeze (March 2017) | B=Freeze | C=20170314 | D=20170316 | E=1300 | F=1000 | G=0
+r246: A=South/Southeast Severe Weather (March 2017) | B=Severe Storm | C=20170326 | D=20170328 | E=3476.6 | F=2695 | G=0
+r247: A=Southeast Severe Weather and Tornadoes (April 2017) | B=Severe Storm | C=20170404 | D=20170406 | E=1259.2 | F=976 | G=1
+r248: A=South and Southeast Severe Weather (April 2017) | B=Severe Storm | C=20170420 | D=20170422 | E=1152 | F=893 | G=0
+r249: A=Missouri and Arkansas Flooding and Central Severe Weather (May 2017) | B=Flooding | C=20170425 | D=20170507 | E=2156.7 | F=1659 | G=20
+r250: A=Colorado Hail Storm and Central Severe Weather (May 2017) | B=Severe Storm | C=20170508 | D=20170511 | E=4321.5 | F=3350 | G=0
+r251: A=North Central Severe Weather and Tornadoes (May 2017) | B=Severe Storm | C=20170515 | D=20170518 | E=1214.1 | F=941 | G=1
+r252: A=Minnesota Hail Storm and Upper Midwest Severe Weather (June 2017) | B=Severe Storm | C=20170609 | D=20170611 | E=3031.5 | F=2350 | G=0
+r253: A=Midwest Severe Weather (June 2017) | B=Severe Storm | C=20170612 | D=20170616 | E=1946.7 | F=1509 | G=0
+r254: A=Midwest Severe Weather (June 2017) | B=Severe Storm | C=20170627 | D=20170629 | E=1838.3 | F=1425 | G=0
+r255: A=Hurricane Harvey (August 2017) | B=Tropical Cyclone | C=20170825 | D=20170831 | E=160000 | F=125000 | G=89
+r256: A=Hurricane Irma (September 2017) | B=Tropical Cyclone | C=20170906 | D=20170912 | E=64000 | F=50000 | G=97
+r257: A=Hurricane Maria (September 2017) | B=Tropical Cyclone | C=20170919 | D=20170921 | E=115200 | F=90000 | G=2981
+r258: A=Western Wildfires, California Firestorm (Summer-Fall 2017) | B=Wildfire | C=20170601 | D=20171231 | E=23226.5 | F=18005 | G=54
+r259: A=North Dakota, South Dakota and Montana Drought (Spring-Fall 2017) | B=Drought | C=20170301 | D=20171231 | E=3250 | F=2500 | G=0
+r260: A=Central and Eastern Winter Storm (January 2018) | B=Winter Storm | C=20180103 | D=20180105 | E=1324.6 | F=1043 | G=22
+r261: A=Northeast Winter Storm (March 2018) | B=Winter Storm | C=20180301 | D=20180303 | E=2786.4 | F=2194 | G=9
+r262: A=Southeastern Tornadoes and Severe Weather (March 2018) | B=Severe Storm | C=20180318 | D=20180321 | E=1844.1 | F=1452 | G=0
+r263: A=Southern and Eastern Tornadoes and Severe Weather (April 2018) | B=Severe Storm | C=20180413 | D=20180416 | E=1660.7 | F=1318 | G=3
+r264: A=Central and Northeast Severe Weather (May 2018) | B=Severe Storm | C=20180501 | D=20180504 | E=1751.3 | F=1390 | G=0
+r265: A=Central and Eastern Severe Weather (May 2018) | B=Severe Storm | C=20180513 | D=20180515 | E=1726.2 | F=1370 | G=5
+r266: A=Texas Hail Storm (June 2018) | B=Severe Storm | C=20180606 | D=20180606 | E=1625 | F=1300 | G=0
+r267: A=Colorado Hail Storm (June 2018) | B=Severe Storm | C=20180613 | D=20180613 | E=1193.8 | F=955 | G=0
+r268: A=Colorado Hail Storm (June 2018) | B=Severe Storm | C=20180618 | D=20180619 | E=2778.8 | F=2223 | G=0
+r269: A=Central and Eastern Tornadoes and Severe Weather (July 2018) | B=Severe Storm | C=20180719 | D=20180722 | E=1981.6 | F=1585 | G=0
+r270: A=Mountain West Severe Weather (July 2018) | B=Severe Storm | C=20180726 | D=20180729 | E=1063.8 | F=851 | G=0
+r271: A=Rockies and Plains Hail Storms (August 2018) | B=Severe Storm | C=20180806 | D=20180807 | E=1281.4 | F=1025 | G=0
+r272: A=Hurricane Florence (September 2018) | B=Tropical Cyclone | C=20180913 | D=20180916 | E=30000 | F=24000 | G=53
+r273: A=Hurricane Michael (October 2018) | B=Tropical Cyclone | C=20181010 | D=20181011 | E=31218.8 | F=24975 | G=49
+r274: A=Southwest/Southern Plains Drought (Summer-Fall 2018) | B=Drought | C=20180601 | D=20181230 | E=3797.4 | F=2990 | G=0
+r275: A=Western Wildfires, California Firestorm (Summer-Fall 2018) | B=Wildfire | C=20180601 | D=20181231 | E=30000 | F=24000 | G=106
+r276: A=Southeast, Ohio Valley and Northeast Severe Weather (February 2019) | B=Severe Storm | C=20190223 | D=20190225 | E=1547.2 | F=1237.5 | G=2
+r277: A=Texas Hail Storm (March 2019) | B=Severe Storm | C=20190322 | D=20190324 | E=1903.4 | F=1535 | G=0
+r278: A=Missouri River and North Central Flooding (March 2019) | B=Flooding | C=20190314 | D=20190331 | E=13408.9 | F=10727 | G=3
+r279: A=Southern and Eastern Tornadoes and Severe Weather (April 2019) | B=Severe Storm | C=20190413 | D=20190414 | E=1552.5 | F=1252 | G=7
+r280: A=South and Southeast Severe Weather (May 2019) | B=Severe Storm | C=20190507 | D=20190513 | E=1862.4 | F=1514 | G=0
+r281: A=Central Severe Weather (May 2019) | B=Severe Storm | C=20190516 | D=20190518 | E=1196.9 | F=973 | G=0
+r282: A=Rockies, Central and Northeast Tornadoes and Severe Weather (May 2019) | B=Severe Storm | C=20190526 | D=20190529 | E=5655.6 | F=4598 | G=3
+r283: A=Arkansas River Flooding (June 2019) | B=Flooding | C=20190520 | D=20190614 | E=3720.8 | F=3025 | G=5
+r284: A=Colorado Hail Storms (July 2019) | B=Severe Storm | C=20190704 | D=20190705 | E=1239.8 | F=1008 | G=0
+r285: A=Mississippi River, Midwest and Southern Flooding (July 2019) | B=Flooding | C=20190315 | D=20190731 | E=7649.6 | F=6169 | G=4
+r286: A=Hurricane Dorian (September 2019) | B=Tropical Cyclone | C=20190828 | D=20190906 | E=1980.3 | F=1610 | G=10
+r287: A=Tropical Storm Imelda (September 2019) | B=Tropical Cyclone | C=20190917 | D=20190921 | E=6150 | F=5000 | G=5
+r288: A=Texas Tornadoes and Central Severe Weather (October 2019) | B=Severe Storm | C=20191020 | D=20191020 | E=2113.1 | F=1718 | G=2
+r289: A=California and Alaska Wildfires (Summer-Fall 2019) | B=Wildfire | C=20190601 | D=20191130 | E=5535 | F=4500 | G=3
+r290: A=Southeast Tornadoes and Northern Storms and Flooding (January 2020) | B=Severe Storm | C=20200110 | D=20200112 | E=1401.8 | F=1149 | G=10
+r291: A=South, East and Northeast Severe Weather (February 2020) | B=Severe Storm | C=20200205 | D=20200207 | E=1532.2 | F=1256 | G=3
+r292: A=Tennessee Tornadoes and Southeast Severe Weather (March 2020) | B=Severe Storm | C=20200302 | D=20200304 | E=2850 | F=2336 | G=25
+r293: A=Midwest and Ohio Valley Severe Weather (March 2020) | B=Severe Storm | C=20200327 | D=20200328 | E=3120.9 | F=2558 | G=0
+r294: A=North Central and Ohio Valley Hail Storms and Severe Weather (April 2020) | B=Severe Storm | C=20200407 | D=20200408 | E=3543.9 | F=2881 | G=0
+r295: A=Southeast and Eastern Tornado Outbreak (April 2020) | B=Severe Storm | C=20200412 | D=20200413 | E=4236.2 | F=3444 | G=35
+r296: A=Southern Severe Weather (April 2020) | B=Severe Storm | C=20200421 | D=20200423 | E=1660.6 | F=1350 | G=3
+r297: A=Central, Southern and Eastern Severe Weather (April 2020) | B=Severe Storm | C=20200427 | D=20200430 | E=1263.3 | F=1027 | G=1
+r298: A=Central and Eastern Severe Weather (May 2020) | B=Severe Storm | C=20200503 | D=20200505 | E=2598.9 | F=2113 | G=2
+r299: A=South, Central and Eastern Severe Weather (May 2020) | B=Severe Storm | C=20200520 | D=20200523 | E=1948.6 | F=1584 | G=2
+r300: A=South Texas Hail Storms (May 2020) | B=Severe Storm | C=20200527 | D=20200527 | E=1722 | F=1400 | G=0
+r301: A=Central Severe Weather (July 2020) | B=Severe Storm | C=20200710 | D=20200711 | E=1459.1 | F=1196 | G=0
+r302: A=Hurricane Hanna (July 2020) | B=Tropical Cyclone | C=20200725 | D=20200726 | E=1300.8 | F=1075 | G=0
+r303: A=Hurricane Isaias (August 2020) | B=Tropical Cyclone | C=20200803 | D=20200804 | E=5756.1 | F=4757 | G=16
+r304: A=Central Severe Weather - Derecho (August 2020) | B=Severe Storm | C=20200810 | D=20200810 | E=13452.9 | F=11027 | G=4
+r305: A=Hurricane Laura (August 2020) | B=Tropical Cyclone | C=20200827 | D=20200828 | E=28090.3 | F=23215 | G=42
+r306: A=Hurricane Sally (September 2020) | B=Tropical Cyclone | C=20200915 | D=20200917 | E=8801.5 | F=7274 | G=5
+r307: A=Hurricane Delta (October 2020) | B=Tropical Cyclone | C=20201009 | D=20201011 | E=3469.3 | F=2867 | G=5
+r308: A=Hurricane Zeta (October 2020) | B=Tropical Cyclone | C=20201028 | D=20201029 | E=5266 | F=4352 | G=6
+r309: A=Tropical Storm Eta (November 2020) | B=Tropical Cyclone | C=20201108 | D=20201112 | E=1766.7 | F=1460 | G=12
+r310: A=Western Wildfires - California, Oregon, Washington Firestorms (Fall 2020) | B=Wildfire | C=20200801 | D=20201230 | E=19904.5 | F=16450 | G=46
+r311: A=Western/Central Drought and Heat Wave (Summer-Fall 2020) | B=Drought | C=20200601 | D=20201230 | E=5439.1 | F=4495 | G=45
+r312: A=California Flooding and Severe Weather (January 2021) | B=Flooding | C=20210124 | D=20210129 | E=1325 | F=1095 | G=2
+r313: A=Northwest, Central, Eastern Winter Storm and Cold Wave (February 2021) | B=Winter Storm | C=20210210 | D=20210219 | E=27223.2 | F=22686 | G=262
+r314: A=Southeast Tornadoes and Severe Weather (March 2021) | B=Severe Storm | C=20210324 | D=20210325 | E=1995.8 | F=1677 | G=6
+r315: A=Eastern Severe Weather (March 2021) | B=Severe Storm | C=20210327 | D=20210328 | E=1601.9 | F=1346 | G=8
+r316: A=Texas Hail Storms (April 2021) | B=Severe Storm | C=20210412 | D=20210415 | E=1755.3 | F=1475 | G=0
+r317: A=Texas and Oklahoma Severe Weather (April 2021) | B=Severe Storm | C=20210427 | D=20210428 | E=3747.4 | F=3149 | G=0
+r318: A=Southern Tornadoes and Southeast Severe Weather (May 2021) | B=Severe Storm | C=20210502 | D=20210504 | E=1479.1 | F=1264 | G=4
+r319: A=Louisiana Flooding (May 2021) | B=Flooding | C=20210517 | D=20210518 | E=1569.6 | F=1319 | G=5
+r320: A=Ohio Valley Hail Storms (June 2021) | B=Severe Storm | C=20210617 | D=20210618 | E=1980.1 | F=1707 | G=0
+r321: A=Central Severe Storms (June 2021) | B=Severe Storm | C=20210624 | D=20210626 | E=1453.6 | F=1253 | G=0
+r322: A=Tropical Storm Elsa (July 2021) | B=Tropical Cyclone | C=20210707 | D=20210709 | E=1407.1 | F=1213 | G=1
+r323: A=Central Severe Storms (July 2021) | B=Severe Storm | C=20210708 | D=20210711 | E=1252.8 | F=1080 | G=0
+r324: A=North Central Severe Weather (August 2021) | B=Severe Storm | C=20210810 | D=20210813 | E=1489.5 | F=1284 | G=2
+r325: A=Tropical Storm Fred (August 2021) | B=Tropical Cyclone | C=20210816 | D=20210818 | E=1481.3 | F=1277 | G=7
+r326: A=Hurricane Ida (August 2021) | B=Tropical Cyclone | C=20210829 | D=20210901 | E=84608.1 | F=73572 | G=96
+r327: A=Hurricane Nicholas (September 2021) | B=Tropical Cyclone | C=20210914 | D=20210918 | E=1168.5 | F=1016 | G=0
+r328: A=Southeast, Central Tornado Outbreak (December 2021) | B=Severe Storm | C=20211210 | D=20211210 | E=4463.1 | F=3915 | G=93
+r329: A=Midwest Derecho and Tornado Outbreak (December 2021) | B=Severe Storm | C=20211215 | D=20211215 | E=2031.5 | F=1782 | G=1
+r330: A=Western Wildfires (2021) | B=Wildfire | C=20210601 | D=20211231 | E=12064 | F=10400 | G=8
+r331: A=Western Drought and Heat Wave (2021) | B=Drought | C=20210101 | D=20211231 | E=10201.9 | F=8431 | G=229
+r332: A=Texas Hail Storms (February 2022) | B=Severe Storm | C=20220221 | D=20220222 | E=1118.9 | F=1008 | G=0
+r333: A=Southern Tornado Outbreak (March 2022) | B=Severe Storm | C=20220330 | D=20220330 | E=1381.6 | F=1256 | G=2
+r334: A=Southeast Tornado Outbreak (April 2022) | B=Severe Storm | C=20220404 | D=20220406 | E=1544.8 | F=1417 | G=3
+r335: A=Southern Severe Weather (April 2022) | B=Severe Storm | C=20220411 | D=20220413 | E=2915.7 | F=2675 | G=1
+r336: A=Southern and Central Severe Weather (May 2022) | B=Severe Storm | C=20220501 | D=20220503 | E=1230.1 | F=1139 | G=1
+r337: A=North Central Hail Storms (May 2022) | B=Severe Storm | C=20220509 | D=20220509 | E=2354.4 | F=2160 | G=0
+r338: A=North Central Severe Weather (May 2022) | B=Severe Storm | C=20220511 | D=20220512 | E=2949.6 | F=2706 | G=1
+r339: A=North Central Hail Storms (May 2022) | B=Severe Storm | C=20220519 | D=20220519 | E=2625.4 | F=2431 | G=0
+r340: A=Central Severe Weather (June 2022) | B=Severe Storm | C=20220607 | D=20220608 | E=2044.8 | F=1911 | G=0
+r341: A=Central Derecho (June 2022) | B=Severe Storm | C=20220613 | D=20220613 | E=3418.6 | F=3195 | G=1
+r342: A=North Central and Eastern Severe Weather (July 2022) | B=Severe Storm | C=20220722 | D=20220724 | E=1433.8 | F=1340 | G=1
+r343: A=Kentucky and Missouri Flooding (July 2022) | B=Flooding | C=20220726 | D=20220728 | E=1567.6 | F=1465 | G=42
+r344: A=Hurricane Fiona (September 2022) | B=Tropical Cyclone | C=20220917 | D=20220918 | E=2685.7 | F=2510 | G=25
+r345: A=Hurricane Ian (September 2022) | B=Tropical Cyclone | C=20220928 | D=20220930 | E=119626 | F=111800 | G=152
+r346: A=Hurricane Nicole (November 2022) | B=Tropical Cyclone | C=20221110 | D=20221111 | E=1081.2 | F=1020 | G=5
+r347: A=Western Wildfires (Spring-Fall 2022) | B=Wildfire | C=20220401 | D=20221130 | E=3327.9 | F=3110 | G=17
+r348: A=Central and Eastern Winter Storm and Cold Wave (December 2022) | B=Winter Storm | C=20221221 | D=20221226 | E=8951.7 | F=8445 | G=87
+r349: A=Western/Central Drought and Heat Wave (2022) | B=Drought | C=20220101 | D=20221231 | E=23480.6 | F=20965 | G=136
+r350: A=Northeastern Winter Storm/Cold Wave (February 2023) | B=Winter Storm | C=20230202 | D=20230205 | E=1838.8 | F=1751 | G=1
+r351: A=Southern and Eastern Severe Weather (March 2023) | B=Severe Storm | C=20230302 | D=20230303 | E=6170 | F=5876 | G=13
+r352: A=California Flooding (December 2022 - March 2023) | B=Flooding | C=20221226 | D=20230319 | E=4725 | F=4500 | G=22
+r353: A=Southern and Eastern Severe Weather (April 2023) | B=Severe Storm | C=20230324 | D=20230326 | E=2956 | F=2815 | G=23
+r354: A=Central Tornado Outbreak and Eastern Severe Weather (March 2023) | B=Severe Storm | C=20230331 | D=20230401 | E=5909.8 | F=5628 | G=33
+r355: A=Central and Eastern Severe Weather (April 2023) | B=Severe Storm | C=20230404 | D=20230406 | E=2956.1 | F=2815 | G=5
+r356: A=Fort Lauderdale Flash Flood (April 2023) | B=Flooding | C=20230412 | D=20230413 | E=1144 | F=1100 | G=0
+r357: A=Central and Southern Severe Weather (April 2023) | B=Severe Storm | C=20230415 | D=20230415 | E=1401.9 | F=1335 | G=0
+r358: A=Central Severe Weather (April 2023) | B=Severe Storm | C=20230419 | D=20230420 | E=3108.3 | F=2960 | G=1
+r359: A=Southern Severe Weather (April 2023) | B=Severe Storm | C=20230425 | D=20230427 | E=1372.8 | F=1320 | G=0
+r360: A=Central Severe Weather (May 2023) | B=Severe Storm | C=20230506 | D=20230508 | E=2222.5 | F=2137 | G=1
+r361: A=Central and Eastern Tornadoes and Hail Storms (May 2023) | B=Severe Storm | C=20230510 | D=20230512 | E=3563 | F=3426 | G=1
+r362: A=Texas Hail Storms (May 2023) | B=Severe Storm | C=20230518 | D=20230519 | E=1690 | F=1625 | G=0
+r363: A=Typhoon Mawar (May 2023) | B=Tropical Cyclone | C=20230524 | D=20230525 | E=4420 | F=4250 | G=2
+r364: A=Southern Severe Weather (June 2023) | B=Severe Storm | C=20230611 | D=20230614 | E=4193.2 | F=4032 | G=0
+r365: A=Central and Southern Severe Weather (June 2023) | B=Severe Storm | C=20230615 | D=20230618 | E=3918.7 | F=3768 | G=5
+r366: A=Rockies Hail Storms and Central and Eastern Severe Weather (June 2023) | B=Severe Storm | C=20230621 | D=20230626 | E=5453.9 | F=5244 | G=8
+r367: A=Central Severe Weather (June 2023) | B=Severe Storm | C=20230628 | D=20230702 | E=1976.8 | F=1919 | G=3
+r368: A=Northeastern Flooding and North Central Severe Weather (July 2023) | B=Flooding | C=20230709 | D=20230715 | E=2230.4 | F=2165 | G=10
+r369: A=North Central and Southeastern Severe Weather (July 2023) | B=Severe Storm | C=20230719 | D=20230721 | E=1887 | F=1832 | G=1
+r370: A=North Central and Eastern Severe Weather (July 2023) | B=Severe Storm | C=20230728 | D=20230729 | E=1526.6 | F=1482 | G=2
+r371: A=Hawaii Firestorm (August 2023) | B=Wildfire | C=20230808 | D=20230808 | E=5665 | F=5500 | G=100
+r372: A=Northeastern and Eastern Severe Weather (August 2023) | B=Severe Storm | C=20230805 | D=20230808 | E=1680.2 | F=1631 | G=4
+r373: A=Minnesota Hail Storms (August 2023) | B=Severe Storm | C=20230811 | D=20230811 | E=1828.3 | F=1775 | G=0
+r374: A=Hurricane Idalia (August 2023) | B=Tropical Cyclone | C=20230829 | D=20230831 | E=3559.7 | F=3456 | G=5
+r375: A=Southern Hail Storms (September 2023) | B=Severe Storm | C=20230923 | D=20230924 | E=1694.5 | F=1645 | G=0
+r376: A=Southern/Midwestern Drought and Heatwave (Spring-Fall 2023) | B=Drought | C=20230401 | D=20230930 | E=14786.7 | F=14082 | G=247
+r377: A=East Coast Storm and Flooding (December 2023) | B=Flooding | C=20231216 | D=20231218 | E=1314.4 | F=1276 | G=5
+r378: A=Southern Tornado Outbreak and East Coast Storm (January 2024) | B=Severe Storm | C=20240108 | D=20240110 | E=2780.2 | F=2726 | G=3
+r379: A=Northwest Winter Storm (January 2024) | B=Winter Storm | C=20240112 | D=20240114 | E=1723.8 | F=1690 | G=20
+r380: A=Central, Southern, Northeastern Winter Storm and Cold Wave (January 2024) | B=Winter Storm | C=20240114 | D=20240118 | E=1948.3 | F=1910 | G=41
+r381: A=Southern Severe Weather (February 2024) | B=Severe Storm | C=20240210 | D=20240212 | E=1072 | F=1051 | G=0
+r382: A=Central and Eastern Severe Weather (February 2024) | B=Severe Storm | C=20240227 | D=20240228 | E=1534 | F=1504 | G=0
+r383: A=Central and Southern Severe Weather (March 2024) | B=Severe Storm | C=20240312 | D=20240314 | E=6151.6 | F=6031 | G=3
+r384: A=Central Tornado Outbreak and Eastern Severe Weather (April 2024) | B=Severe Storm | C=20240401 | D=20240403 | E=2465.5 | F=2441 | G=3
+r385: A=Southern and Eastern Severe Weather (April 2024) | B=Severe Storm | C=20240408 | D=20240411 | E=2725.1 | F=2698 | G=0
+r386: A=Central and Southern Tornado Outbreak (April 2024) | B=Severe Storm | C=20240426 | D=20240428 | E=1697.8 | F=1681 | G=3
+r387: A=Central, Southern, Southeastern Tornado Outbreak (May 2024) | B=Severe Storm | C=20240506 | D=20240509 | E=6571 | F=6571 | G=3
+r388: A=Southern Severe Weather (May 2024) | B=Severe Storm | C=20240511 | D=20240513 | E=1124 | F=1124 | G=1
+r389: A=Southern Derecho (May 2024) | B=Severe Storm | C=20240516 | D=20240517 | E=1551 | F=1551 | G=8
+r390: A=Central, Southern, Eastern Severe Weather (May 2024) | B=Severe Storm | C=20240518 | D=20240522 | E=4907.8 | F=4859 | G=5
+r391: A=Central Tornado Outbreak (May 2024) | B=Severe Storm | C=20240525 | D=20240526 | E=3466.4 | F=3432 | G=16
+r392: A=Texas Hail Storms (May 2024) | B=Severe Storm | C=20240527 | D=20240528 | E=2348.3 | F=2325 | G=1
+r393: A=Colorado Hail Storms and Southern Severe Weather (May 2024) | B=Severe Storm | C=20240531 | D=20240601 | E=3012.8 | F=2983 | G=0
+r394: A=Central and Eastern Severe Weather (June 2024) | B=Severe Storm | C=20240612 | D=20240614 | E=1228 | F=1228 | G=0
+r395: A=Upper Midwest Flooding (June 2024) | B=Flooding | C=20240616 | D=20240623 | E=1113 | F=1113 | G=4
+r396: A=Central and Northeast Severe Weather (June 2024) | B=Severe Storm | C=20240624 | D=20240626 | E=1704 | F=1704 | G=3
+r397: A=New Mexico Wildfires (June 2024) | B=Wildfire | C=20240617 | D=20240707 | E=1780 | F=1780 | G=2
+r398: A=Hurricane Beryl (July 2024) | B=Tropical Cyclone | C=20240708 | D=20240708 | E=7219 | F=7219 | G=46
+r399: A=Central and Eastern Tornado Outbreak and Severe Weather (July 2024) | B=Severe Storm | C=20240713 | D=20240716 | E=2435 | F=2435 | G=2
+r400: A=Hurricane Debby (August 2024) | B=Tropical Cyclone | C=20240805 | D=20240809 | E=2476 | F=2476 | G=17
+r401: A=Hurricane Francine (September 2024) | B=Tropical Cyclone | C=20240911 | D=20240912 | E=1291 | F=1291 | G=0
+r402: A=Hurricane Helene (September 2024) | B=Tropical Cyclone | C=20240924 | D=20240929 | E=78721 | F=78721 | G=219
+r403: A=Hurricane Milton (October 2024) | B=Tropical Cyclone | C=20241009 | D=20241010 | E=34250 | F=34250 | G=32
+r404: A=Southern/Eastern/Northwestern Drought and Heat Wave (2024) | B=Drought | C=20240101 | D=20241231 | E=5417 | F=5311 | G=136

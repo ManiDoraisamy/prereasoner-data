@@ -1,0 +1,13 @@
+{
+ "file": "noaa_national_average_temperature.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1549,
+   "cols": 2,
+   "shown_whole": true,
+   "skiprows": 2
+  }
+ ],
+ "chars": 39479
+}

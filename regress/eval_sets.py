@@ -11,7 +11,8 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
   wtq_test_sample(n, seed, exclude)  a seeded sample of the test ids, leaving out the ids already sampled
   databench(split)            DataBench train 001-049, dev 050-065 (graded as the dev measurement graded), test 066-080
                               (graded by databench_eval's own default_compare: regress/databench_compare.py)
-  fresh_dev()                 our 176 questions on 44 public US government workbooks (sets/fresh_dev)
+  fresh_dev()                 our 320 questions on 71 public US government workbooks (sets/fresh_dev; its second
+                              round, FD-0209 on: 144 on 27 workbooks of other publications, 2026-11-29)
   fresh_frozen(), fresh_unseen()  the frozen sets on other such workbooks, read only by regress/run_frozen.py
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
 

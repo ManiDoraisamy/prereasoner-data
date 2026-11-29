@@ -1,0 +1,35 @@
+{
+ "id": "census_trade_exhibit_history",
+ "answers": [
+  {
+   "id": "census_trade_exhibit_history#1",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\n\n# Identify 2025 section\nyear_idx = df[df[0].astype(str).str.strip() == '2025'].index[0]\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\n\n# Imports of Goods is column index 8 (Column I)\ndf_2025 = df.iloc[year_idx + 2 : year_idx + 14]\ndf_2025_months = df_2025[df_2025[0].isin(months)]\nresult = int((pd.to_numeric(df_2025_months[8]) > 300000).sum())"
+  },
+  {
+   "id": "census_trade_exhibit_history#2",
+   "answer": "1807597",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\n\nyear_idx = df[df[0].astype(str).str.strip() == '2025'].index[0]\nfirst_six = ['January', 'February', 'March', 'April', 'May', 'June']\n\ndf_2025 = df.iloc[year_idx + 2 : year_idx + 14]\ndf_h1 = df_2025[df_2025[0].isin(first_six)]\nresult = int(pd.to_numeric(df_h1[8]).sum())"
+  },
+  {
+   "id": "census_trade_exhibit_history#3",
+   "answer": "27276.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\n\nyear_idx = df[df[0].astype(str).str.strip() == '2024'].index[0]\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\n\n# Balance Services is column index 3 (Column D)\ndf_2024 = df.iloc[year_idx + 2 : year_idx + 14]\ndf_2024_months = df_2024[df_2024[0].isin(months)]\nresult = float(pd.to_numeric(df_2024_months[3]).mean())"
+  },
+  {
+   "id": "census_trade_exhibit_history#4",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\n\nyear_idx = df[df[0].astype(str).str.strip() == '2024'].index[0]\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\n\ndf_2024 = df.iloc[year_idx + 2 : year_idx + 14]\ndf_2024_months = df_2024[df_2024[0].isin(months)]\nall_positive = (pd.to_numeric(df_2024_months[3]) > 0).all()\nresult = 'yes' if all_positive else 'no'"
+  },
+  {
+   "id": "census_trade_exhibit_history#5",
+   "answer": "2011",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\n\n# Look for annual total rows (Jan. - Dec.)\nannual_rows = df[df[0].astype(str).str.contains('Jan. - Dec.', na=False)].index\n\nyear_found = None\nfor idx in annual_rows:\n    year = str(df.iloc[idx - 1, 0]).strip()\n    # Exports Total is column index 4 (Column E)\n    exports_total = pd.to_numeric(df.iloc[idx, 4], errors='coerce')\n    if exports_total > 2000000:\n        year_found = year\n        break\n\nresult = str(year_found)"
+  },
+  {
+   "id": "census_trade_exhibit_history#6",
+   "answer": "[\"October\", \"April\", \"September\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\n\nyear_idx = df[df[0].astype(str).str.strip() == '2025'].index[0]\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\n\n# Goods exports is column index 5 (Column F)\ndf_2025 = df.iloc[year_idx + 2 : year_idx + 14].copy()\ndf_2025 = df_2025[df_2025[0].isin(months)]\ndf_2025['goods_exp'] = pd.to_numeric(df_2025[5])\ntop3 = df_2025.sort_values(by='goods_exp', ascending=False).head(3)\nresult = top3[0].tolist()"
+  }
+ ]
+}

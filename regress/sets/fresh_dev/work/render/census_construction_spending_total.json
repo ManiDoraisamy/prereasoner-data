@@ -1,0 +1,18 @@
+{
+ "file": "census_construction_spending_total.xlsx",
+ "sheets": [
+  {
+   "name": "Total",
+   "rows": 73,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Total CV",
+   "rows": 72,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 7076
+}

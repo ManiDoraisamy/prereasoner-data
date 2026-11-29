@@ -1,0 +1,60 @@
+{
+ "id": "nydoh_child_adult_care_food_program",
+ "file": "nydoh_child_adult_care_food_program.csv",
+ "questions": [
+  {
+   "question": "How many participating sites statewide are certified as breastfeeding-friendly?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "627",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\nresult = int((df['Breastfeeding-Friendly Certified'] == 'YES').sum())",
+   "qid": "nydoh_child_adult_care_food_program#1"
+  },
+  {
+   "question": "What is the combined total number of food program sites in Nassau and Suffolk counties?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "1014",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\nresult = int(df['County'].isin(['NASSAU', 'SUFFOLK']).sum())",
+   "qid": "nydoh_child_adult_care_food_program#2"
+  },
+  {
+   "question": "Across all six site types in the program, what is the average number of sites per site type?",
+   "sheet": "",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "2027.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\nresult = float(df['Site Type'].value_counts().mean())",
+   "qid": "nydoh_child_adult_care_food_program#3"
+  },
+  {
+   "question": "Which three counties have the largest number of food program sites?",
+   "sheet": "",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"BRONX\", \"BROOKLYN\", \"QUEENS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\nresult = df['County'].value_counts().head(3).index.tolist()",
+   "qid": "nydoh_child_adult_care_food_program#4"
+  },
+  {
+   "question": "Which licensing or approval authority oversees the greatest number of program sites?",
+   "sheet": "",
+   "kind": "group_by",
+   "answer_type": "name",
+   "answer": "OFFICE OF CHILDREN AND FAMILY SERVICES",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\nresult = str(df['Approval/License Type'].value_counts().idxmax())",
+   "qid": "nydoh_child_adult_care_food_program#5"
+  },
+  {
+   "question": "Are there more home-based sites than center-based sites enrolled in the program?",
+   "sheet": "",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_child_adult_care_food_program.csv')\ncounts = df['Program Type'].value_counts()\nresult = 'yes' if counts['HOME'] > counts['CENTER'] else 'no'",
+   "qid": "nydoh_child_adult_care_food_program#6"
+  }
+ ]
+}

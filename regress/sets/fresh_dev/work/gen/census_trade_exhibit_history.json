@@ -1,0 +1,60 @@
+{
+ "id": "census_trade_exhibit_history",
+ "file": "census_trade_exhibit_history.xlsx",
+ "questions": [
+  {
+   "question": "In how many months of 2025 did monthly U.S. imports of goods exceed 300,000 million dollars?",
+   "sheet": "exhibit_history",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\nyear_idx = df[df[0].astype(str).str.strip() == '2025'].index[0]\nmonths_df = df.iloc[year_idx + 2 : year_idx + 14]\ngoods_imports = pd.to_numeric(months_df[8])\nresult = int((goods_imports > 300000).sum())",
+   "qid": "census_trade_exhibit_history#1"
+  },
+  {
+   "question": "What was the total value of U.S. goods imports from January through June of 2025, in millions of dollars?",
+   "sheet": "exhibit_history",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "1807597",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\nyear_idx = df[df[0].astype(str).str.strip() == '2025'].index[0]\nfirst_half = df.iloc[year_idx + 2 : year_idx + 8]\nresult = int(pd.to_numeric(first_half[8]).sum())",
+   "qid": "census_trade_exhibit_history#2"
+  },
+  {
+   "question": "What was the average monthly services trade surplus for the United States across the twelve months of 2024, in millions of dollars?",
+   "sheet": "exhibit_history",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "27276.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\nyear_idx = df[df[0].astype(str).str.strip() == '2024'].index[0]\nmonths_df = df.iloc[year_idx + 2 : year_idx + 14]\nservices_balance = pd.to_numeric(months_df[3])\nresult = float(services_balance.mean())",
+   "qid": "census_trade_exhibit_history#3"
+  },
+  {
+   "question": "Did the United States record a positive services trade balance in every month of 2024?",
+   "sheet": "exhibit_history",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\nyear_idx = df[df[0].astype(str).str.strip() == '2024'].index[0]\nmonths_df = df.iloc[year_idx + 2 : year_idx + 14]\nservices_balance = pd.to_numeric(months_df[3])\nresult = 'yes' if bool((services_balance > 0).all()) else 'no'",
+   "qid": "census_trade_exhibit_history#4"
+  },
+  {
+   "question": "In which year did total annual U.S. exports of goods and services first exceed 2 trillion dollars?",
+   "sheet": "exhibit_history",
+   "kind": "date_period",
+   "answer_type": "date",
+   "answer": "2011",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\nannual_rows = df[df[0].astype(str).str.strip() == 'Jan. - Dec.'].copy()\nyears = [str(df.iloc[idx - 1, 0]).strip() for idx in annual_rows.index]\nannual_rows['Year'] = years\nannual_rows['Exports_Total'] = pd.to_numeric(annual_rows[4])\nexceeded = annual_rows[annual_rows['Exports_Total'] > 2000000]\nresult = str(int(float(exceeded.iloc[0]['Year'])))",
+   "qid": "census_trade_exhibit_history#5"
+  },
+  {
+   "question": "Which three months in 2025 saw the highest values for U.S. goods exports?",
+   "sheet": "exhibit_history",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"October\", \"April\", \"September\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_trade_exhibit_history.xlsx', sheet_name='exhibit_history', header=None)\nyear_idx = df[df[0].astype(str).str.strip() == '2025'].index[0]\nmonths_df = df.iloc[year_idx + 2 : year_idx + 14].copy()\nmonths_df['Month'] = months_df[0].astype(str).str.strip()\nmonths_df['Goods_Exports'] = pd.to_numeric(months_df[5])\ntop3 = months_df.sort_values(by='Goods_Exports', ascending=False).head(3)\nresult = top3['Month'].tolist()",
+   "qid": "census_trade_exhibit_history#6"
+  }
+ ]
+}

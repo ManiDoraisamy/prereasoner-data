@@ -12,7 +12,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from sources import records  # noqa: E402
+from sources import records, second_round  # noqa: E402
 
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
@@ -55,8 +55,10 @@ llm = _LLM()
 # Assumed list prices (USD per 1M tokens) for the cost estimate: deliberately above Flash-class list prices.
 PRICE_IN, PRICE_OUT = 1.00, 6.00
 BUDGET_STOP = 9.5     # the owner's cap for this set is $10
+SECOND_ROUND_STOP = 5.0   # the second round's own stop (2026-11-29), logged apart
 N_QUESTIONS = 6
 USAGE = os.path.join(ROOT, "work", "usage.jsonl")
+SECOND_ROUND_USAGE = os.path.join(ROOT, "work", "usage_second_round.jsonl")
 
 _last_usage = {}
 
@@ -78,11 +80,15 @@ def _install_usage_hook():
     models.generate_content = wrapped
 
 
-def spent():
-    if not os.path.exists(USAGE):
+def _usage(sid):
+    return SECOND_ROUND_USAGE if second_round(sid) else USAGE
+
+
+def spent(path=USAGE):
+    if not os.path.exists(path):
         return 0.0, 0, 0
     pin = pout = 0
-    for line in open(USAGE, encoding="utf-8"):
+    for line in open(path, encoding="utf-8"):
         r = json.loads(line)
         pin += r.get("prompt", 0)
         pout += r.get("output", 0) + r.get("thoughts", 0)
@@ -90,8 +96,8 @@ def spent():
 
 
 def call(step, sid, system, prompt, schema, max_out=32000, timeout=240):
-    cost, _, _ = spent()
-    if cost >= BUDGET_STOP:
+    cost, _, _ = spent(_usage(sid))
+    if cost >= (SECOND_ROUND_STOP if second_round(sid) else BUDGET_STOP):
         raise SystemExit(f"budget stop: estimated ${cost:.2f}")
     for attempt in range(3):
         t0 = time.time()
@@ -105,7 +111,7 @@ def call(step, sid, system, prompt, schema, max_out=32000, timeout=240):
         rec = {"step": step, "id": sid, "attempt": attempt, "ok": ok, "seconds": round(time.time() - t0, 1),
                **_last_usage}
         _last_usage.clear()
-        with open(USAGE, "a", encoding="utf-8", newline="\n") as f:
+        with open(_usage(sid), "a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(rec) + "\n")
         if ok:
             try:
@@ -151,7 +157,7 @@ Rules for each question:
 1. Wording: plain language, the way a busy analyst or clinician would ask a colleague. Do NOT copy column headers, row labels or cell text verbatim; paraphrase them the way people do (for example "folks 65 and older" rather than "65 years and over", "kids with no coverage" rather than "Uninsured, under 19 years"). Proper names (states, hospitals, drugs, causes, places) stay recognisable. One sentence. Never mention row numbers, column letters, sheet names or file names.
 2. Exactly one correct answer, with no judgement calls. Name the year or period, the group, and the measure whenever the sheet has several (number vs percent, age-adjusted vs crude, estimate vs standard error, current vs constant dollars). If the same figure appears on several sheets, make the question specific enough that every sheet gives the same answer. Never ask about footnotes, notes, flags, standard errors, table titles, or cells marked unreliable, suppressed or not available.
 3. You must be able to work out the answer exactly from the rendering above (shown rows, or the column profiles for large sheets). Only ask about sheets shown in detail. Your stated answer must be exactly right.
-4. Mix the kinds across the {n} questions, using at least four different kinds from: lookup (one value), filtered_count, filtered_sum, average, top_n (a list of 2 to 5 names), comparison (which of two is larger, or the difference between two), yes_no (a true/false check), date_period (which year, month or date had the most or least, or a total over a period), group_by (which group has the largest total or average). Use at least two answer types other than number when the data allows.
+4. {kinds_rule}
 5. {answer_rules}
 6. {program_rules}
 
@@ -199,6 +205,25 @@ VER_SCHEMA = {
     "required": ["answers"]}
 
 
+KINDS = ("lookup (one value), filtered_count, filtered_sum, average, top_n (a list of 2 to 5 names), comparison (which "
+         "of two is larger, or the difference between two), yes_no (a true/false check), date_period (which year, month "
+         "or date had the most or least, or a total over a period), group_by (which group has the largest total or "
+         "average)")
+KINDS_RULE = ("Mix the kinds across the {n} questions, using at least four different kinds from: " + KINDS
+              + ". Use at least two answer types other than number when the data allows.")
+SECOND_ROUND_KINDS_RULE = ("Give each of the {n} questions a different kind from: " + KINDS + ". Three of them must be "
+                           "a filtered_sum (a total over the rows that meet a condition), an average (a mean over rows "
+                           "or over a period) and a filtered_count (how many rows meet a condition), each over data "
+                           "the sheet holds as separate rows or columns, never one printed figure looked up. Use at "
+                           "least two answer types other than number when the data allows.")
+
+
+def kinds_rule(sid, n):
+    """The first round's rule 4 as it was written, or the second round's: six kinds, a sum, an average and a count
+    among them (the forms the first round barely held)."""
+    return (SECOND_ROUND_KINDS_RULE if second_round(sid) else KINDS_RULE).format(n=n)
+
+
 def load(sid):
     meta = json.load(open(os.path.join(ROOT, "work", "render", sid + ".json"), encoding="utf-8"))
     text = open(os.path.join(ROOT, "work", "render", sid + ".txt"), encoding="utf-8").read()
@@ -214,7 +239,7 @@ def generate(ids):
             continue
         meta, text = load(sid)
         prompt = GEN_PROMPT.format(file=meta["file"], publisher=rec["publisher"], render_note=RENDER_NOTE,
-                                   rendering=text, n=N_QUESTIONS, answer_rules=ANSWER_RULES,
+                                   rendering=text, n=N_QUESTIONS, kinds_rule=kinds_rule(sid, N_QUESTIONS), answer_rules=ANSWER_RULES,
                                    program_rules=PROGRAM_RULES.format(file=meta["file"]))
         res = call("generate", sid, GEN_SYSTEM, prompt, GEN_SCHEMA)
         if res is None:
@@ -224,7 +249,7 @@ def generate(ids):
         for i, q in enumerate(qs):
             q["qid"] = f"{sid}#{i + 1}"
         json.dump({"id": sid, "file": meta["file"], "questions": qs}, open(out, "w", encoding="utf-8", newline="\n"), indent=1)
-        cost, pin, pout = spent()
+        cost, pin, pout = spent(_usage(sid))
         print(f"gen {sid}: {len(qs)} questions; est ${cost:.2f} ({pin} in / {pout} out)")
 
 
@@ -245,7 +270,7 @@ def more(ids):
         meta, text = load(sid)
         prev = "\n".join("- " + q["question"] for q in g["questions"])
         prompt = GEN_PROMPT.format(file=meta["file"], publisher=rec["publisher"], render_note=RENDER_NOTE,
-                                   rendering=text, n=N_QUESTIONS, answer_rules=ANSWER_RULES,
+                                   rendering=text, n=N_QUESTIONS, kinds_rule=kinds_rule(sid, N_QUESTIONS), answer_rules=ANSWER_RULES,
                                    program_rules=PROGRAM_RULES.format(file=meta["file"])) + \
             MORE_SUFFIX.format(n=N_QUESTIONS, previous=prev)
         res = call("generate_more", sid, GEN_SYSTEM, prompt, GEN_SCHEMA)
@@ -259,7 +284,7 @@ def more(ids):
         g["questions"].extend(new)
         g["rounds"] = g.get("rounds", 1) + 1
         json.dump(g, open(path, "w", encoding="utf-8", newline="\n"), indent=1)
-        cost, pin, pout = spent()
+        cost, pin, pout = spent(_usage(sid))
         print(f"more {sid}: +{len(new)} questions; est ${cost:.2f}")
 
 
@@ -302,7 +327,7 @@ def verify(ids):
         asked = {q["qid"] for q in kept}
         new = [a for a in res.get("answers", []) if a.get("id") in asked]
         json.dump({"id": sid, "answers": previous + new}, open(out, "w", encoding="utf-8", newline="\n"), indent=1)
-        cost, pin, pout = spent()
+        cost, pin, pout = spent(_usage(sid))
         print(f"ver {sid}: {len(res.get('answers', []))} answers for {len(kept)}; est ${cost:.2f}")
 
 
@@ -310,5 +335,7 @@ if __name__ == "__main__":
     _install_usage_hook()
     step, ids = sys.argv[1], set(sys.argv[2:])
     {"generate": generate, "more": more, "verify": verify}[step](ids)
-    cost, pin, pout = spent()
-    print(f"total est ${cost:.2f}: {pin} prompt tokens, {pout} output+thinking tokens")
+    cost, pin, pout = spent(USAGE)
+    cost2, pin2, pout2 = spent(SECOND_ROUND_USAGE)
+    print(f"second round est ${cost2:.2f}: {pin2} prompt tokens, {pout2} output+thinking tokens")
+    print(f"first round total est ${cost:.2f}: {pin} prompt tokens, {pout} output+thinking tokens")

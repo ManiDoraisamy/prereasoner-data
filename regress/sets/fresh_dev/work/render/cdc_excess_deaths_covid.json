@@ -1,0 +1,12 @@
+{
+ "file": "cdc_excess_deaths_covid.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 56700,
+   "cols": 14,
+   "shown_whole": false
+  }
+ ],
+ "chars": 15456
+}

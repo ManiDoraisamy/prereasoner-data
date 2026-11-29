@@ -1,0 +1,88 @@
+{
+ "id": "census_construction_spending_total",
+ "file": "census_construction_spending_total.xlsx",
+ "questions": [
+  {
+   "question": "How many public nonresidential construction categories exceeded $20,000 million in spending in 2024?",
+   "sheet": "Total",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\npub_idx = df[df[0].astype(str).str.contains('Total Public Construction', na=False)].index[0]\nnonres_pub_idx = df.loc[pub_idx:][df.loc[pub_idx:, 0].astype(str).str.strip() == 'Nonresidential'].index[0]\n\nsub_rows = []\nfor i in range(nonres_pub_idx + 1, len(df)):\n    val = df.iloc[i, 0]\n    if pd.isna(val) or str(val).strip().startswith('1') or str(val).strip().startswith('2') or 'Census' in str(val):\n        break\n    sub_rows.append(i)\n\nyear_col = None\nfor col in df.columns:\n    if 2024 in df.iloc[:5, col].values or '2024' in [str(x).strip() for x in df.iloc[:5, col].values]:\n        year_col = col\n        break\n\nvals = df.loc[sub_rows, year_col].astype(float)\nresult = int((vals > 20000).sum())",
+   "qid": "census_construction_spending_total#1",
+   "pass1": true,
+   "result": 7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In 2022, what was the total spending across all detailed nonresidential construction types that exceeded $100,000 million?",
+   "sheet": "Total",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "597823",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\nnonres_idx = df[df[0].astype(str).str.strip() == 'Nonresidential'].index[0]\n\nsub_rows = []\nfor i in range(nonres_idx + 1, len(df)):\n    val = df.iloc[i, 0]\n    if pd.isna(val) or 'Total Private' in str(val):\n        break\n    sub_rows.append(i)\n\ncol_2022 = None\nfor col in df.columns:\n    if 2022 in df.iloc[:5, col].values or '2022' in [str(x).strip() for x in df.iloc[:5, col].values]:\n        col_2022 = col\n        break\n\nvals = df.loc[sub_rows, col_2022].astype(float)\nresult = int(vals[vals > 100000].sum())",
+   "qid": "census_construction_spending_total#2",
+   "pass1": true,
+   "result": 597823,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average annual value of total residential construction put in place from 2022 through 2025, in millions of dollars?",
+   "sheet": "Total",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "923809",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\nres_idx = df[df[0].astype(str).str.strip() == 'Residential'].index[0]\n\nyears = [2022, 2023, 2024, 2025]\nheader_row = 3\ncols = []\nfor y in years:\n    for c in df.columns:\n        if str(df.iloc[header_row, c]).strip().replace('.0', '') == str(y):\n            cols.append(c)\n            break\n\nvals = df.iloc[res_idx, cols].astype(float)\nresult = round(vals.mean(), 2)\nif result.is_integer():\n    result = int(result)",
+   "qid": "census_construction_spending_total#3",
+   "pass1": true,
+   "result": 923809,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three private nonresidential construction sectors had the highest spending in 2025?",
+   "sheet": "Total",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"Manufacturing\", \"Power\", \"Commercial\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\npriv_idx = df[df[0].astype(str).str.contains('Total Private Construction', na=False)].index[0]\nnonres_priv_idx = df.loc[priv_idx:][df.loc[priv_idx:, 0].astype(str).str.strip() == 'Nonresidential'].index[0]\n\nsub_rows = []\nfor i in range(nonres_priv_idx + 1, len(df)):\n    val = df.iloc[i, 0]\n    if pd.isna(val) or 'Total Public' in str(val):\n        break\n    sub_rows.append(i)\n\ncol_2025 = None\nfor c in df.columns:\n    if 2025 in df.iloc[:5, c].values or '2025' in [str(x).strip() for x in df.iloc[:5, c].values]:\n        col_2025 = c\n        break\n\nsubset = df.loc[sub_rows, [0, col_2025]].copy()\nsubset[col_2025] = subset[col_2025].astype(float)\ntop3 = subset.sort_values(by=col_2025, ascending=False).head(3)\nresult = top3[0].str.strip().tolist()",
+   "qid": "census_construction_spending_total#4",
+   "pass1": true,
+   "result": [
+    "Manufacturing",
+    "Power",
+    "Commercial"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which year between 2022 and 2025 did total commercial construction spending reach its highest level?",
+   "sheet": "Total",
+   "kind": "date_period",
+   "answer_type": "date",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\ncomm_idx = df[df[0].astype(str).str.strip() == 'Commercial'].index[0]\n\nyears = [2022, 2023, 2024, 2025]\nheader_row = 3\nyear_cols = {}\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).strip().replace('.0', '')\n    if val in [str(y) for y in years]:\n        year_cols[val] = float(df.iloc[comm_idx, c])\n\nresult = max(year_cols, key=year_cols.get)",
+   "qid": "census_construction_spending_total#5",
+   "pass1": true,
+   "result": "2023",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between educational construction and highway and street construction, which received more public funding in 2025?",
+   "sheet": "Total",
+   "kind": "comparison",
+   "answer_type": "name",
+   "answer": "Highway and street",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_construction_spending_total.xlsx', sheet_name='Total', header=None)\npub_idx = df[df[0].astype(str).str.contains('Total Public Construction', na=False)].index[0]\ned_idx = df.loc[pub_idx:][df.loc[pub_idx:, 0].astype(str).str.strip() == 'Educational'].index[0]\nhw_idx = df.loc[pub_idx:][df.loc[pub_idx:, 0].astype(str).str.strip() == 'Highway and street'].index[0]\n\ncol_2025 = None\nfor c in df.columns:\n    if 2025 in df.iloc[:5, c].values or '2025' in [str(x).strip() for x in df.iloc[:5, c].values]:\n        col_2025 = c\n        break\n\ned_val = float(df.iloc[ed_idx, col_2025])\nhw_val = float(df.iloc[hw_idx, col_2025])\nresult = 'Highway and street' if hw_val > ed_val else 'Educational'",
+   "qid": "census_construction_spending_total#6",
+   "pass1": true,
+   "result": "Highway and street",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

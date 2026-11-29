@@ -1,0 +1,35 @@
+{
+ "id": "wa_ofm_april1_population",
+ "answers": [
+  {
+   "id": "wa_ofm_april1_population#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\nfilter_col = [c for c in data.columns if 'filter' in str(c).lower()][0]\npop_col = [c for c in data.columns if '2026' in str(c).lower()][0]\n\ncounties = data[data[filter_col].astype(str).str.strip() == '1']\npop = pd.to_numeric(counties[pop_col], errors='coerce')\nresult = int((pop >= 500000).sum())"
+  },
+  {
+   "id": "wa_ofm_april1_population#2",
+   "answer": "93680",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\nfilter_col = [c for c in data.columns if 'filter' in str(c).lower()][0]\ncounty_col = [c for c in data.columns if 'county' in str(c).lower()][0]\njur_col = [c for c in data.columns if 'jurisdiction' in str(c).lower()][0]\npop_col = [c for c in data.columns if '2026' in str(c).lower()][0]\n\nclark_inc = data[(data[county_col].astype(str).str.strip() == 'Clark') & (data[filter_col].astype(str).str.strip() == '4')]\nclark_other = clark_inc[clark_inc[jur_col].astype(str).str.strip() != 'Vancouver']\nresult = int(pd.to_numeric(clark_other[pop_col], errors='coerce').sum())"
+  },
+  {
+   "id": "wa_ofm_april1_population#3",
+   "answer": "37002",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\nfilter_col = [c for c in data.columns if 'filter' in str(c).lower()][0]\ncounty_col = [c for c in data.columns if 'county' in str(c).lower()][0]\npop_col = [c for c in data.columns if '2026' in str(c).lower()][0]\n\nbenton_cities = data[(data[county_col].astype(str).str.strip() == 'Benton') & (data[filter_col].astype(str).str.strip() == '4')]\nresult = float(pd.to_numeric(benton_cities[pop_col], errors='coerce').mean())"
+  },
+  {
+   "id": "wa_ofm_april1_population#4",
+   "answer": "[\"Everett\", \"Marysville\", \"Edmonds\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\nfilter_col = [c for c in data.columns if 'filter' in str(c).lower()][0]\ncounty_col = [c for c in data.columns if 'county' in str(c).lower()][0]\njur_col = [c for c in data.columns if 'jurisdiction' in str(c).lower()][0]\npop_col = [c for c in data.columns if '2026' in str(c).lower()][0]\n\nsnohomish = data[(data[county_col].astype(str).str.strip() == 'Snohomish') & (data[filter_col].astype(str).str.strip() == '4')].copy()\nsnohomish['pop_2026'] = pd.to_numeric(snohomish[pop_col], errors='coerce')\ntop3 = snohomish.sort_values(by='pop_2026', ascending=False).head(3)\nresult = top3[jur_col].tolist()"
+  },
+  {
+   "id": "wa_ofm_april1_population#5",
+   "answer": "Kennewick",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\nfilter_col = [c for c in data.columns if 'filter' in str(c).lower()][0]\njur_col = [c for c in data.columns if 'jurisdiction' in str(c).lower()][0]\npop_col = [c for c in data.columns if '2026' in str(c).lower()][0]\n\ncities = data[(data[filter_col].astype(str).str.strip() == '4') & (data[jur_col].isin(['Kennewick', 'Pasco']))].copy()\ncities['pop_2026'] = pd.to_numeric(cities[pop_col], errors='coerce')\nresult = str(cities.sort_values(by='pop_2026', ascending=False).iloc[0][jur_col])"
+  },
+  {
+   "id": "wa_ofm_april1_population#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\njur_col = [c for c in data.columns if 'jurisdiction' in str(c).lower()][0]\npop_col = [c for c in data.columns if '2026' in str(c).lower()][0]\n\nseattle_pop = pd.to_numeric(data[data[jur_col].astype(str).str.strip() == 'Seattle'][pop_col], errors='coerce').iloc[0]\nresult = 'yes' if seattle_pop > 800000 else 'no'"
+  }
+ ]
+}

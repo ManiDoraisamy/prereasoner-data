@@ -1,0 +1,35 @@
+{
+ "id": "nsf_herd_rd_by_source",
+ "answers": [
+  {
+   "id": "nsf_herd_rd_by_source#1",
+   "answer": "6230",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\nbusiness_col = None\nfor col in df.columns:\n    col_text = ' '.join(df[col].iloc[:5].dropna().astype(str))\n    if 'Business' in col_text:\n        business_col = col\n        break\n\nfor idx, row in df.iterrows():\n    val = str(row[0])\n    match = re.search(r'\\b(19\\d\\d|20\\d\\d)\\b', val)\n    if match and match.group(1) == '2023':\n        result = float(row[business_col])\n        break\nif result.is_integer():\n    result = int(result)"
+  },
+  {
+   "id": "nsf_herd_rd_by_source#2",
+   "answer": "9",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\nfed_col = None\nfor col in df.columns:\n    col_text = ' '.join(df[col].iloc[:5].dropna().astype(str))\n    if 'Federal government' in col_text:\n        fed_col = col\n        break\n\ncount = 0\nfor idx, row in df.iterrows():\n    val = str(row[0])\n    match = re.search(r'\\b(19\\d\\d|20\\d\\d)\\b', val)\n    if match:\n        year = int(match.group(1))\n        if 2010 <= year <= 2023:\n            fed_val = float(row[fed_col])\n            if fed_val > 40000:\n                count += 1\nresult = count"
+  },
+  {
+   "id": "nsf_herd_rd_by_source#3",
+   "answer": "24241",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\nstate_col = None\nfor col in df.columns:\n    col_text = ' '.join(df[col].iloc[:5].dropna().astype(str))\n    if 'State and local government' in col_text:\n        state_col = col\n        break\n\ntotal = 0\nfor idx, row in df.iterrows():\n    val = str(row[0])\n    match = re.search(r'\\b(19\\d\\d|20\\d\\d)\\b', val)\n    if match:\n        year = int(match.group(1))\n        if 2019 <= year <= 2023:\n            total += float(row[state_col])\nresult = int(total) if total.is_integer() else total"
+  },
+  {
+   "id": "nsf_herd_rd_by_source#4",
+   "answer": "22074.6",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\ninst_col = None\nfor col in df.columns:\n    col_text = ' '.join(df[col].iloc[:5].dropna().astype(str))\n    if 'Institution funds' in col_text:\n        inst_col = col\n        break\n\nvals = []\nfor idx, row in df.iterrows():\n    val = str(row[0])\n    match = re.search(r'\\b(19\\d\\d|20\\d\\d)\\b', val)\n    if match:\n        year = int(match.group(1))\n        if 2018 <= year <= 2022:\n            vals.append(float(row[inst_col]))\nresult = sum(vals) / len(vals)"
+  },
+  {
+   "id": "nsf_herd_rd_by_source#5",
+   "answer": "yes",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\ntotal_col = None\nfed_col = None\nfor col in df.columns:\n    col_text = ' '.join(df[col].iloc[:5].dropna().astype(str))\n    if 'All R&D expenditures' in col_text:\n        total_col = col\n    elif 'Federal government' in col_text:\n        fed_col = col\n\nfor idx, row in df.iterrows():\n    val = str(row[0])\n    match = re.search(r'\\b(19\\d\\d|20\\d\\d)\\b', val)\n    if match and match.group(1) == '2023':\n        total_exp = float(row[total_col])\n        fed_exp = float(row[fed_col])\n        result = 'yes' if fed_exp > total_exp / 2 else 'no'\n        break"
+  },
+  {
+   "id": "nsf_herd_rd_by_source#6",
+   "answer": "2023",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\ntotal_col = None\nfor col in df.columns:\n    col_text = ' '.join(df[col].iloc[:5].dropna().astype(str))\n    if 'All R&D expenditures' in col_text:\n        total_col = col\n        break\n\nresult = None\nfor idx, row in df.iterrows():\n    val = str(row[0])\n    match = re.search(r'\\b(19\\d\\d|20\\d\\d)\\b', val)\n    if match:\n        try:\n            exp = float(row[total_col])\n            if exp > 100000:\n                result = match.group(1)\n                break\n        except (ValueError, TypeError):\n            continue"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "file": "eia_aeo_total_energy_supply.xlsx",
+ "sheets": [
+  {
+   "name": "ref2021.1130a",
+   "rows": 100,
+   "cols": 34,
+   "shown_whole": true
+  }
+ ],
+ "chars": 25229
+}

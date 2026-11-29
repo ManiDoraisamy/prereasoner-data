@@ -1,0 +1,35 @@
+{
+ "id": "eia_epa_summary_statistics",
+ "answers": [
+  {
+   "id": "eia_epa_summary_statistics#1",
+   "answer": "2574705",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nfuels = ['Coal', 'Petroleum Liquids', 'Petroleum Coke', 'Natural Gas', 'Other Fossil Gas']\nmask = df[0].astype(str).str.strip().isin(fuels) & (df[1].astype(str).str.strip() == 'Utility Scale Facilities')\nresult = int(df.loc[mask, 2].astype(float).sum())"
+  },
+  {
+   "id": "eia_epa_summary_statistics#2",
+   "answer": "13.245",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nsectors = ['Residential', 'Commercial', 'Industrial', 'Transportation']\n# In rows 47-51, column 0 is Sector, column 7 is Year 2025 Average Price (cents/kWh)\nmask = df[0].astype(str).str.strip().isin(sectors) & (df.index >= 45)\nresult = float(df.loc[mask, 7].astype(float).mean())"
+  },
+  {
+   "id": "eia_epa_summary_statistics#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\n# Look at rows 14-18 (indices 14 to 18)\n# Categories start with '...' in column 0\nrenewables = [\n    'Wind',\n    'Solar Thermal and Photovoltaic',\n    'Wood and Wood-Derived Fuels',\n    'Other Biomass',\n    'Geothermal'\n]\ncleaned_fuels = df[0].astype(str).str.replace('...', '', regex=False).str.strip()\nmask = cleaned_fuels.isin(renewables) & (df.index < 23)\ngenerations = df.loc[mask, 2].astype(float)\nresult = int((generations > 20000).sum())"
+  },
+  {
+   "id": "eia_epa_summary_statistics#4",
+   "answer": "[\"Residential\", \"Transportation\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nsectors = ['Residential', 'Commercial', 'Industrial', 'Transportation']\nmask = df[0].astype(str).str.strip().isin(sectors) & (df.index >= 45)\nsub = df.loc[mask, [0, 7]].copy()\nsub[7] = sub[7].astype(float)\nsub = sub.sort_values(by=7, ascending=False)\nresult = sub[0].iloc[:2].tolist()"
+  },
+  {
+   "id": "eia_epa_summary_statistics#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nnuclear_gen = float(df.loc[df[0].astype(str).str.strip() == 'Nuclear', 2].values[0])\ncoal_gen = float(df.loc[(df[0].astype(str).str.strip() == 'Coal') & (df[1].astype(str).str.strip() == 'Utility Scale Facilities') & (df.index < 23), 2].values[0])\nresult = 'yes' if nuclear_gen > coal_gen else 'no'"
+  },
+  {
+   "id": "eia_epa_summary_statistics#6",
+   "answer": "Transportation",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nsectors = ['Residential', 'Commercial', 'Industrial', 'Transportation']\n# Column 6 is Percentage Change for Revenue (E=2025, F=2024, G=col 6)\nmask = df[0].astype(str).str.strip().isin(sectors) & (df.index >= 45)\nsub = df.loc[mask, [0, 6]].copy()\nsub[6] = sub[6].astype(float)\nresult = str(sub.loc[sub[6].idxmax(), 0]).strip()"
+  }
+ ]
+}

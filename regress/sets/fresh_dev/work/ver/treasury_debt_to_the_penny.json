@@ -1,0 +1,35 @@
+{
+ "id": "treasury_debt_to_the_penny",
+ "answers": [
+  {
+   "id": "treasury_debt_to_the_penny#1",
+   "answer": "253",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_debt_to_the_penny.csv')\nresult = int((df['record_calendar_year'] == 2020).sum())"
+  },
+  {
+   "id": "treasury_debt_to_the_penny#2",
+   "answer": "21.18",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_debt_to_the_penny.csv')\nsub = df[(df['record_date'] >= '1993-04-01') & (df['record_date'] <= '1993-04-07')]\nresult = round(float(sub['tot_pub_debt_out_amt'].sum()) / 1e12, 2)"
+  },
+  {
+   "id": "treasury_debt_to_the_penny#3",
+   "answer": "4.24",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_debt_to_the_penny.csv')\nsub = df[df['record_date'].str.startswith('1993-04')]\nresult = round(float(sub['tot_pub_debt_out_amt'].mean()) / 1e12, 2)"
+  },
+  {
+   "id": "treasury_debt_to_the_penny#4",
+   "answer": "2026-11-24",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_debt_to_the_penny.csv')\nresult = str(df.loc[df['tot_pub_debt_out_amt'].idxmax(), 'record_date'])"
+  },
+  {
+   "id": "treasury_debt_to_the_penny#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_debt_to_the_penny.csv')\nresult = 'yes' if (df['tot_pub_debt_out_amt'] > 40e12).any() else 'no'"
+  },
+  {
+   "id": "treasury_debt_to_the_penny#6",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_debt_to_the_penny.csv')\nq1 = (df['record_calendar_quarter'] == 1).sum()\nq4 = (df['record_calendar_quarter'] == 4).sum()\nresult = 1 if q1 > q4 else 4"
+  }
+ ]
+}

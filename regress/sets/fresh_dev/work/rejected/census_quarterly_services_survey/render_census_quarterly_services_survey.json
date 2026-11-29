@@ -1,0 +1,36 @@
+{
+ "file": "census_quarterly_services_survey.xlsx",
+ "sheets": [
+  {
+   "name": "tableA1-2026Q3",
+   "rows": 93,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "tableA2-2026Q3",
+   "rows": 85,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "tableA3-2026Q3",
+   "rows": 13,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "tableA4-2026Q3",
+   "rows": 210,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "tableA5-2026Q3",
+   "rows": 198,
+   "cols": 17,
+   "shown_whole": true
+  }
+ ],
+ "chars": 105761
+}

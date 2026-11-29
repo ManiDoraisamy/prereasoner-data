@@ -1,0 +1,35 @@
+{
+ "id": "nsf_gss_graduate_enrollment",
+ "answers": [
+  {
+   "id": "nsf_gss_graduate_enrollment#1",
+   "answer": "50368",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name=0, header=None)\n# Row 4 (index 3): top header; Row 5 (index 4): sub header\n# Postdoctoral appointees in Engineering: Col H (index 7)\n# Find years 2018-2023 in rows before 'Master\\'s students'\nyears = [str(y) for y in range(2018, 2024)]\nmask = df[0].astype(str).str.strip().isin(years) & (df.index < 57)\nresult = int(pd.to_numeric(df.loc[mask, 7]).sum())"
+  },
+  {
+   "id": "nsf_gss_graduate_enrollment#2",
+   "answer": "7782.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name=0, header=None)\n# Nonfaculty researchers in Health: Col M (index 12)\nyears = [str(y) for y in range(2018, 2023)]\nmask = df[0].astype(str).str.strip().isin(years) & (df.index < 57)\nresult = float(pd.to_numeric(df.loc[mask, 12]).mean())"
+  },
+  {
+   "id": "nsf_gss_graduate_enrollment#3",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name=0, header=None)\n# Master's students section starts after row with 'Master\\'s students'\nms_start = df[df[0].astype(str).str.contains(\"Master's\", case=False, na=False)].index[0]\ndoc_start = df[df[0].astype(str).str.contains(\"Doctoral\", case=False, na=False)].index[0]\nms_df = df.iloc[ms_start+1:doc_start].copy()\nms_df = ms_df[ms_df[0].astype(str).str.strip().isin([str(y) for y in range(2018, 2024)])]\n# Engineering is column D (index 3)\nvals = pd.to_numeric(ms_df[3])\nresult = int((vals > 100000).sum())"
+  },
+  {
+   "id": "nsf_gss_graduate_enrollment#4",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name=0, header=None)\nyears = [str(y) for y in range(2018, 2024)]\nmask = df[0].astype(str).str.strip().isin(years) & (df.index < 57)\n# Engineering graduate students is column D (index 3)\nseries = pd.to_numeric(df.loc[mask, 3]).reset_index(drop=True)\nresult = 'yes' if (series.diff().dropna() > 0).all() else 'no'"
+  },
+  {
+   "id": "nsf_gss_graduate_enrollment#5",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name=0, header=None)\ndoc_start = df[df[0].astype(str).str.contains(\"Doctoral\", case=False, na=False)].index[0]\ndoc_df = df.iloc[doc_start+1:].copy()\ndoc_df = doc_df[doc_df[0].astype(str).str.strip().isin([str(y) for y in range(2018, 2024)])]\n# Engineering is column D (index 3)\ndoc_df['val'] = pd.to_numeric(doc_df[3])\nresult = str(doc_df.loc[doc_df['val'].idxmax(), 0]).strip()"
+  },
+  {
+   "id": "nsf_gss_graduate_enrollment#6",
+   "answer": "65850",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_gss_graduate_enrollment.xlsx', sheet_name=0, header=None)\n# Year 2023 in top table, Postdoctoral appointees All fields is Col F (index 5)\nmask = (df[0].astype(str).str.strip() == '2023') & (df.index < 57)\nresult = int(pd.to_numeric(df.loc[mask, 5]).iloc[0])"
+  }
+ ]
+}

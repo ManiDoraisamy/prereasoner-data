@@ -1,0 +1,60 @@
+{
+ "id": "ca_hcai_hospital_annual_utilization_2025",
+ "file": "ca_hcai_hospital_annual_utilization_2025.xlsx",
+ "questions": [
+  {
+   "question": "In Alameda County, how many hospitals reported offering an inpatient palliative care program in 2025?",
+   "sheet": "Page 1-6",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i, 1] == 'FAC_NO':\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[pd.to_numeric(data['FAC_NO'], errors='coerce').notnull()]\nalameda = data[data['COUNTY'] == 'Alameda']\nresult = int((alameda['INPATIENT_PALLIATIVE_CARE_PROG_OFFERED'] == 'Yes').sum())",
+   "qid": "ca_hcai_hospital_annual_utilization_2025#1"
+  },
+  {
+   "question": "What was the total number of licensed beds across all healthcare facilities in Butte County in 2025?",
+   "sheet": "Page 1-6",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "637",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i, 1] == 'FAC_NO':\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[pd.to_numeric(data['FAC_NO'], errors='coerce').notnull()]\nbutte = data[data['COUNTY'] == 'Butte']\nresult = int(pd.to_numeric(butte['TOT_LIC_BEDS'], errors='coerce').sum())",
+   "qid": "ca_hcai_hospital_annual_utilization_2025#2"
+  },
+  {
+   "question": "Among the healthcare facilities in Butte County that reported emergency medical treatment stations at the end of 2025, what was the average number of stations per facility?",
+   "sheet": "Page 1-6",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "22",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i, 1] == 'FAC_NO':\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[pd.to_numeric(data['FAC_NO'], errors='coerce').notnull()]\nbutte = data[data['COUNTY'] == 'Butte']\nstations = pd.to_numeric(butte['EMER_MED_TREAT_STATIONS_ON_1231'], errors='coerce').dropna()\nresult = int(round(stations.mean()))",
+   "qid": "ca_hcai_hospital_annual_utilization_2025#3"
+  },
+  {
+   "question": "Who was reported as the facility administrator for Highland Hospital in Oakland on its 2025 annual utilization report?",
+   "sheet": "Page 1-6",
+   "kind": "lookup",
+   "answer_type": "name",
+   "answer": "Mark Fratzke",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i, 1] == 'FAC_NO':\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[pd.to_numeric(data['FAC_NO'], errors='coerce').notnull()]\nresult = str(data.loc[data['FAC_NAME'] == 'HIGHLAND HOSPITAL', 'FAC_ADMIN_NAME'].values[0]).strip()",
+   "qid": "ca_hcai_hospital_annual_utilization_2025#4"
+  },
+  {
+   "question": "Was Highland Hospital in Oakland designated as a teaching hospital in its 2025 utilization report?",
+   "sheet": "Page 1-6",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i, 1] == 'FAC_NO':\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[pd.to_numeric(data['FAC_NO'], errors='coerce').notnull()]\nval = data.loc[data['FAC_NAME'] == 'HIGHLAND HOSPITAL', 'TEACH_HOSP'].values[0]\nresult = 'yes' if str(val).strip().lower() == 'yes' else 'no'",
+   "qid": "ca_hcai_hospital_annual_utilization_2025#5"
+  },
+  {
+   "question": "Which three healthcare facilities in Butte County had the highest number of total licensed beds in 2025?",
+   "sheet": "Page 1-6",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"ENLOE HEALTH\", \"OROVILLE HOSPITAL\", \"ENLOE REHABILITATION CENTER\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i, 1] == 'FAC_NO':\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[pd.to_numeric(data['FAC_NO'], errors='coerce').notnull()]\nbutte = data[data['COUNTY'] == 'Butte'].copy()\nbutte['TOT_LIC_BEDS'] = pd.to_numeric(butte['TOT_LIC_BEDS'], errors='coerce')\ntop3 = butte.sort_values(by='TOT_LIC_BEDS', ascending=False).head(3)\nresult = top3['FAC_NAME'].tolist()",
+   "qid": "ca_hcai_hospital_annual_utilization_2025#6"
+  }
+ ]
+}

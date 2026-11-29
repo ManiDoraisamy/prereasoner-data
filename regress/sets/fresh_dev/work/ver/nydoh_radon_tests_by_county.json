@@ -1,0 +1,20 @@
+{
+ "id": "nydoh_radon_tests_by_county",
+ "answers": [
+  {
+   "id": "nydoh_radon_tests_by_county#1",
+   "answer": "601.4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\nsub = df[(df['County'] == 'ONEIDA') & (df['Test Location in Home'] == 'Basement')]\nresult = float(sub['Highest Reading'].iloc[0])"
+  },
+  {
+   "id": "nydoh_radon_tests_by_county#5",
+   "answer": "[\"ONEIDA\", \"CATTARAUGUS\", \"STEUBEN\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\nsub = df[df['Test Location in Home'] == 'Basement']\ntop3 = sub.sort_values(by='Highest Reading', ascending=False).head(3)\nresult = top3['County'].tolist()"
+  },
+  {
+   "id": "nydoh_radon_tests_by_county#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\ncortland = df[(df['County'] == 'CORTLAND') & (df['Test Location in Home'] == 'Basement')]['Average Radon pCi/L'].values[0]\nchemung = df[(df['County'] == 'CHEMUNG') & (df['Test Location in Home'] == 'Basement')]['Average Radon pCi/L'].values[0]\nresult = 'yes' if cortland > chemung else 'no'"
+  }
+ ]
+}

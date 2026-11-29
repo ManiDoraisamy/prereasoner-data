@@ -1,0 +1,35 @@
+{
+ "id": "noaa_national_average_temperature",
+ "answers": [
+  {
+   "id": "noaa_national_average_temperature#1",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\ndf_2024 = df[df['Year'] == '2024']\nresult = int((df_2024['Value'] >= 55.0).sum())"
+  },
+  {
+   "id": "noaa_national_average_temperature#2",
+   "answer": "661.1",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\nresult = round(float(df[df['Year'] == '2024']['Value'].sum()), 2)"
+  },
+  {
+   "id": "noaa_national_average_temperature#3",
+   "answer": "54.21",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\nresult = round(float(df[df['Year'] == '2022']['Value'].mean()), 2)"
+  },
+  {
+   "id": "noaa_national_average_temperature#4",
+   "answer": "2024-11",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\ndf_2024 = df[df['Year'] == '2024']\nmax_row = df_2024.loc[df_2024['Value'].idxmax()]\ndate_str = str(max_row['Date'])\nresult = f\"{date_str[:4]}-{date_str[4:6]}\""
+  },
+  {
+   "id": "noaa_national_average_temperature#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\ndf_2024 = df[df['Year'] == '2024']\nresult = 'yes' if (df_2024['Value'] >= 55.5).any() else 'no'"
+  },
+  {
+   "id": "noaa_national_average_temperature#6",
+   "answer": "[\"2024-10\", \"2024-11\", \"2024-12\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\ndf_2024 = df[df['Year'] == '2024']\ntop3 = df_2024.nlargest(3, 'Value')\nresult = [f\"{str(d)[:4]}-{str(d)[4:6]}\" for d in top3['Date']]"
+  }
+ ]
+}

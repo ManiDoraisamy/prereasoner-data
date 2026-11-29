@@ -1,0 +1,620 @@
+FILE census_quarterly_services_survey.xlsx (Excel workbook) with 5 sheet(s): ["tableA1-2026Q3", "tableA2-2026Q3", "tableA3-2026Q3", "tableA4-2026Q3", "tableA5-2026Q3"]
+
+### Sheet "tableA1-2026Q3": 93 rows x 9 columns (Excel rows 1..93, columns A..I)
+merged cells: A90:I90, A84:I84, A89:I89, A80:I80, A3:I3, A86:I86, A2:I2, A85:I85, G4:I4, A91:I91, A81:I81, A4:A5, A93:I93, C4:F4, A83:I83, A92:I92, A82:I82, B4:B5, A1:I1, A88:I88, A87:I87
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column B and NAICS codes in column A with column headers in rows...
+r2: A=Table A1. Selected Services - Advance Estimated Quarterly Revenue for Employer Firms, Not ...
+r3: A=[Estimates are not adjusted for seasonal variation or for price changes and are based on d...
+r4: A=2017\nNAICS\ncode¹ | B=Kind of business | C=Total revenue (millions of dollars) | G=Percent change
+r5: C=3Q\n2026\n(a) | D=2Q\n2026\n(r) | E=3Q\n2025\n(r) | F=2Q\n2025\n(r) | G=3Q 2026\nfrom\n2Q 2026\n(a) | H=3Q 2025\nfrom\n2Q 2025\n(r) | I=3Q 2026\nfrom\n3Q 2025\n(a)
+r6: B=Selected Services Total². . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=6570440 | D=6475047 | E=6168238 | F=6007698 | G=1.5 | H=2.7 | I=6.5
+r7: (blank)
+r8: A=22 | B=Utilities³. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=247675 | D=210581 | E=227530 | F=195871 | G=17.6 | H=16.2 | I=8.9
+r9: (blank)
+r10: A=48-49 | B=Transportation and warehousing⁴. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=451195 | D=431434 | E=393563 | F=383855 | G=4.6 | H=2.5 | I=14.6
+r11: A=481 | B=Air transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=108652 | D=102361 | E=87701 | F=88736 | G=6.1 | H=-1.2 | I=23.9
+r12: A=483 | B=Water transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=21798 | D=18658 | E=19616 | F=16987 | G=16.8 | H=15.5 | I=11.1
+r13: A=484 | B=Truck transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=118425 | D=114986 | E=106172 | F=104820 | G=3 | H=1.3 | I=11.5
+r14: A=485 | B=Transit and ground passenger transportation. . . . . . . . . . . . . . . . . . . . . . . .... | C=18146 | D=19241 | E=17380 | F=18467 | G=-5.7 | H=-5.9 | I=4.4
+r15: A=488 | B=Support activities for transportation. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=98312 | D=92364 | E=83350 | F=77649 | G=6.4 | H=7.3 | I=18
+r16: A=492 | B=Couriers and messengers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=43587 | D=43183 | E=40034 | F=39434 | G=0.9 | H=1.5 | I=8.9
+r17: A=493 | B=Warehousing and storage. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=17806 | D=17807 | E=17602 | F=17348 | G=Z | H=1.5 | I=1.2
+r18: (blank)
+r19: A=51 | B=Information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=733222 | D=705034 | E=644274 | F=639916 | G=4 | H=0.7 | I=13.8
+r20: A=511 | B=Publishing industries (except Internet). . . . . . . . . . . . . . . . . . . . . . . . . .... | C=213983 | D=203861 | E=182284 | F=178999 | G=5 | H=1.8 | I=17.4
+r21: A=5112 | B=Software publishers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=194545 | D=185278 | E=163051 | F=160759 | G=5 | H=1.4 | I=19.3
+r22: A=512 | B=Motion picture and sound recording industries. . . . . . . . . . . . . . . . . . . . . . .... | C=35454 | D=35145 | E=33966 | F=36938 | G=0.9 | H=-8 | I=4.4
+r23: A=517 | B=Telecommunications. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=166211 | D=163902 | E=164952 | F=166954 | G=1.4 | H=-1.2 | I=0.8
+r24: A=5173 | B=Wired and wireless telecommunications carriers. . . . . . . . . . . . . . . . . . . . . . ... | C=155351 | D=153377 | E=154560 | F=156273 | G=1.3 | H=-1.1 | I=0.5
+r25: A=517311 | B=Wired telecommunications carriers. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=74351 | D=74264 | E=75181 | F=76313 | G=0.1 | H=-1.5 | I=-1.1
+r26: A=517312 | B=Wireless telecommunications carriers \n   (except satellite). . . . . . . . . . . . . . . ... | C=81000 | D=79113 | E=79379 | F=79960 | G=2.4 | H=-0.7 | I=2
+r27: A=518 | B=Data processing, hosting, and related services. . . . . . . . . . . . . . . . . . . . . . ... | C=138213 | D=130599 | E=113079 | F=108460 | G=5.8 | H=4.3 | I=22.2
+r28: A=519 | B=Other information services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=136181 | D=128818 | E=110469 | F=108064 | G=5.7 | H=2.2 | I=23.3
+r29: (blank)
+r30: A=52 | B=Finance and insurance⁵. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=2016579 | D=2012577 | E=1916914 | F=1869888 | G=0.2 | H=2.5 | I=5.2
+r31: A=522 | B=Credit intermediation and related activities. . . . . . . . . . . . . . . . . . . . . . . ... | C=588805 | D=578860 | E=564994 | F=548923 | G=1.7 | H=2.9 | I=4.2
+r32: A=524 | B=Insurance carriers and related activities. . . . . . . . . . . . . . . . . . . . . . . . .... | C=1088398 | D=1088314 | E=1049812 | F=1028919 | G=Z | H=2 | I=3.7
+r33: (blank)
+r34: A=53 | B=Real estate and rental and leasing. . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=277902 | D=275141 | E=264025 | F=257426 | G=1 | H=2.6 | I=5.3
+r35: A=531 | B=Real estate. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=188921 | D=190085 | E=180982 | F=176641 | G=-0.6 | H=2.5 | I=4.4
+r36: A=532 | B=Rental and leasing services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=70865 | D=66891 | E=65931 | F=63216 | G=5.9 | H=4.3 | I=7.5
+r37: (blank)
+r38: A=54 | B=Professional, scientific, and technical services⁶. . . . . . . . . . . . . . . . . . . . .... | C=861654 | D=850688 | E=816177 | F=797039 | G=1.3 | H=2.4 | I=5.6
+r39: A=5411 | B=Legal services⁶. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=135308 | D=125062 | E=123440 | F=113750 | G=8.2 | H=8.5 | I=9.6
+r40: A=5412 | B=Accounting, tax preparation, bookkeeping, \n   and payroll services. . . . . . . . . . . .... | C=64918 | D=69535 | E=61906 | F=65735 | G=-6.6 | H=-5.8 | I=4.9
+r41: A=5413 | B=Architectural, engineering, and related services. . . . . . . . . . . . . . . . . . . . . ... | C=126055 | D=130399 | E=126274 | F=125241 | G=-3.3 | H=0.8 | I=-0.2
+r42: A=5415 | B=Computer systems design and related services. . . . . . . . . . . . . . . . . . . . . . . ... | C=183910 | D=182163 | E=179109 | F=177305 | G=1 | H=1 | I=2.7
+r43: A=5416 | B=Management, scientific, and technical consulting services. . . . . . . . . . . . . . . . .... | C=124377 | D=124575 | E=116373 | F=117928 | G=-0.2 | H=-1.3 | I=6.9
+r44: A=5418 | B=Advertising, public relations, and related services. . . . . . . . . . . . . . . . . . . .... | C=55337 | D=54774 | E=53488 | F=51732 | G=1 | H=3.4 | I=3.5
+r45: (blank)
+r46: A=56 | B=Administrative and support and waste management\n   and remediation services. . . . . . . ... | C=400524 | D=388735 | E=384643 | F=376414 | G=3 | H=2.2 | I=4.1
+r47: A=561 | B=Administrative and support services. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=354553 | D=345210 | E=342147 | F=334007 | G=2.7 | H=2.4 | I=3.6
+r48: A=562 | B=Waste management and remediation services. . . . . . . . . . . . . . . . . . . . . . . . .... | C=45971 | D=43525 | E=42496 | F=42407 | G=5.6 | H=0.2 | I=8.2
+r49: (blank)
+r50: A=61 | B=Educational services⁷. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=28389 | D=26526 | E=26328 | F=26948 | G=7 | H=-2.3 | I=7.8
+r51: (blank)
+r52: A=62 | B=Health care and social assistance. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=1124768 | D=1128916 | E=1072061 | F=1051212 | G=-0.4 | H=2 | I=4.9
+r53: B=Health care and social assistance - taxable. . . . . . . . . . . . . . . . . . . . . . . .... | C=565765 | D=562441 | E=539336 | F=527688 | G=0.6 | H=2.2 | I=4.9
+r54: B=Health care and social assistance - tax-exempt. . . . . . . . . . . . . . . . . . . . . . ... | C=559003 | D=566475 | E=532725 | F=523524 | G=-1.3 | H=1.8 | I=4.9
+r55: A=621 | B=Ambulatory health care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=463239 | D=460592 | E=441711 | F=433005 | G=0.6 | H=2 | I=4.9
+r56: B=Ambulatory health care services - taxable. . . . . . . . . . . . . . . . . . . . . . . . .... | C=420795 | D=417766 | E=400356 | F=391632 | G=0.7 | H=2.2 | I=5.1
+r57: B=Ambulatory health care services - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . ... | C=42444 | D=42826 | E=41355 | F=41373 | G=-0.9 | H=Z | I=2.6
+r58: A=6211 | B=Offices of physicians - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=212179 | D=210441 | E=204190 | F=200251 | G=0.8 | H=2 | I=3.9
+r59: A=6214 | B=Outpatient care centers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=75481 | D=73317 | E=70661 | F=69454 | G=3 | H=1.7 | I=6.8
+r60: A=6215 | B=Medical and diagnostic laboratories - taxable. . . . . . . . . . . . . . . . . . . . . . .... | C=22470 | D=22436 | E=21510 | F=21552 | G=0.2 | H=-0.2 | I=4.5
+r61: A=6219 | B=Other ambulatory health care services. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=21753 | D=21561 | E=20253 | F=20080 | G=0.9 | H=0.9 | I=7.4
+r62: A=622 | B=Hospitals. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=482954 | D=486659 | E=455250 | F=443546 | G=-0.8 | H=2.6 | I=6.1
+r63: B=Hospitals - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=46357 | D=45957 | E=44193 | F=43292 | G=0.9 | H=2.1 | I=4.9
+r64: B=Hospitals - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=436597 | D=440702 | E=411057 | F=400254 | G=-0.9 | H=2.7 | I=6.2
+r65: A=623 | B=Nursing and residential care facilities. . . . . . . . . . . . . . . . . . . . . . . . . .... | C=S | D=92402 | E=89836 | F=88292 | G=S | H=1.7 | I=S
+r66: B=Nursing and residential care facilities - taxable. . . . . . . . . . . . . . . . . . . . .... | C=S | D=S | E=S | F=S | G=S | H=S | I=S
+r67: B=Nursing and residential care facilities - tax-exempt. . . . . . . . . . . . . . . . . . . ... | C=27186 | D=28222 | E=27731 | F=26991 | G=-3.7 | H=2.7 | I=-2
+r68: A=624 | B=Social assistance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=86406 | D=89263 | E=85264 | F=86369 | G=-3.2 | H=-1.3 | I=1.3
+r69: (blank)
+r70: A=71 | B=Arts, entertainment, and recreation. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=118820 | D=111823 | E=111578 | F=105001 | G=6.3 | H=6.3 | I=6.5
+r71: A=711 | B=Performing arts, spectator sports, and related industries. . . . . . . . . . . . . . . . .... | C=56658 | D=48824 | E=49893 | F=43805 | G=16 | H=13.9 | I=13.6
+r72: A=712 | B=Museums, historical sites, and similar institutions. . . . . . . . . . . . . . . . . . . .... | C=6345 | D=7919 | E=6864 | F=6444 | G=-19.9 | H=6.5 | I=-7.6
+r73: A=713 | B=Amusement, gambling, and recreation industries. . . . . . . . . . . . . . . . . . . . . . ... | C=55817 | D=55080 | E=54821 | F=54752 | G=1.3 | H=0.1 | I=1.8
+r74: (blank)
+r75: A=721 | B=Accommodation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=88444 | D=86419 | E=84583 | F=82411 | G=2.3 | H=2.6 | I=4.6
+r76: (blank)
+r77: A=81 | B=Other services (except public administration)⁸. . . . . . . . . . . . . . . . . . . . . . ... | C=221268 | D=247173 | E=226562 | F=221717 | G=-10.5 | H=2.2 | I=-2.3
+r78: A=811 | B=Repair and maintenance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=79083 | D=79230 | E=74255 | F=74980 | G=-0.2 | H=-1 | I=6.5
+r79: A=812 | B=Personal and laundry services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=S | D=S | E=S | F=S | G=S | H=S | I=S
+r80: A=(a) Advance estimate.     (r) Revised estimate.   Z Absolute value is less than .05.
+r81: A=S  Estimate does not meet standards because of high variability (coefficient of variation ...
+r82: (blank)
+r83: A=(1) For a full description of the NAICS (North American Industry Classification System) co...
+r84: A=(2) Includes NAICS 22 (Utilities), NAICS 48-49 (Transportation and warehousing), NAICS 51 ...
+r85: A=(3) Excludes government owned utilities.
+r86: A=(4) Excludes NAICS 482 (Rail transportation) and 491 (Postal service).
+r87: A=(5) Excludes NAICS 525 (Funds, trusts, and other financial vehicles).
+r88: A=(6) Excludes NAICS 54112 (Offices of notaries).
+r89: A=(7) Excludes NAICS 6111 (Elementary and secondary schools), 6112 (Junior colleges), and 61...
+r90: A=(8)  Excludes NAICS 8131 (Religious organizations), 81393 (Labor unions and similar labor ...
+r91: A=Note: Estimates cover taxable and tax-exempt firms unless otherwise specified.  Additional...
+r92: (blank)
+r93: A=Source: U.S. Census Bureau, Quarterly Services Survey, November 19, 2026, Project No. P-75...
+
+### Sheet "tableA2-2026Q3": 85 rows x 9 columns (Excel rows 1..85, columns A..I)
+merged cells: A82:I82, A81:I81, A2:I2, B4:B5, A85:I85, C4:F4, A84:I84, A4:A5, A1:I1, A80:I80, G4:I4, A3:I3, A83:I83
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column B and NAICS codes in column A with column headers in rows...
+r2: A=Table A2. Selected Services - Advance Estimated Measures of Sampling Variability
+r3: A=[Estimates are not adjusted for seasonal variation or for price changes and are based on d...
+r4: A=2017\nNAICS\ncode | B=Kind of business | C=Coefficient of variation for total revenue | G=Standard error for percent change
+r5: C=3Q\n2026\n(a) | D=2Q\n2026\n(r) | E=3Q\n2025\n(r) | F=2Q\n2025\n(r) | G=3Q 2026\nfrom\n2Q 2026\n(a) | H=3Q 2025\nfrom\n2Q 2025\n(r) | I=3Q 2026\nfrom\n3Q 2025\n(a)
+r6: B=Selected Services Total. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=0.4 | D=0.6 | E=0.6 | F=0.7 | G=0.2 | H=0.2 | I=0.3
+r7: (blank)
+r8: A=22 | B=Utilities. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.5 | D=2.5 | E=2.8 | F=2.4 | G=1.3 | H=1.3 | I=0.5
+r9: (blank)
+r10: A=48-49 | B=Transportation and warehousing. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=3.2 | D=2.7 | E=2.9 | F=2.5 | G=0.8 | H=0.6 | I=0.6
+r11: A=481 | B=Air transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=11.6 | D=8.9 | E=11.1 | F=10.6 | G=2.3 | H=0.5 | I=1.2
+r12: A=483 | B=Water transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=6.7 | D=6.9 | E=6 | F=5.9 | G=1.3 | H=0.4 | I=0.9
+r13: A=484 | B=Truck transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=3.4 | D=3.4 | E=3.1 | F=3.2 | G=0.7 | H=0.8 | I=0.6
+r14: A=485 | B=Transit and ground passenger transportation. . . . . . . . . . . . . . . . . . . . . . . .... | C=3.8 | D=3.5 | E=3.7 | F=3.5 | G=1.7 | H=0.9 | I=1.9
+r15: A=488 | B=Support activities for transportation. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.2 | D=4.1 | E=4.2 | F=4.4 | G=0.5 | H=2.1 | I=1.4
+r16: A=492 | B=Couriers and messengers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=5.4 | D=4.8 | E=6.1 | F=5.8 | G=0.5 | H=0.3 | I=0.8
+r17: A=493 | B=Warehousing and storage. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=7.4 | D=7.1 | E=6.9 | F=7.9 | G=1 | H=1.4 | I=2
+r18: (blank)
+r19: A=51 | B=Information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.9 | D=2.8 | E=2.4 | F=2.5 | G=0.3 | H=0.2 | I=0.7
+r20: A=511 | B=Publishing industries (except Internet). . . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.8 | D=5 | E=4.3 | F=4.8 | G=0.5 | H=1 | I=0.9
+r21: A=5112 | B=Software publishers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=5.2 | D=5.4 | E=4.7 | F=5.2 | G=0.6 | H=1 | I=1.1
+r22: A=512 | B=Motion picture and sound recording industries. . . . . . . . . . . . . . . . . . . . . . .... | C=1.4 | D=2 | E=2.6 | F=3.6 | G=1.4 | H=1.2 | I=1.4
+r23: A=517 | B=Telecommunications. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=1.5 | D=1.6 | E=1.7 | F=1.6 | G=0.1 | H=0.1 | I=0.3
+r24: A=5173 | B=Wired and wireless telecommunications carriers. . . . . . . . . . . . . . . . . . . . . . ... | C=1.6 | D=1.7 | E=1.8 | F=1.7 | G=0.1 | H=0.2 | I=0.3
+r25: A=517311 | B=Wired telecommunications carriers. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.3 | D=2.1 | E=2.2 | F=2.1 | G=0.1 | H=0.2 | I=0.3
+r26: A=517312 | B=Wireless telecommunications carriers \n   (except satellite). . . . . . . . . . . . . . . ... | C=1.7 | D=1.9 | E=2.1 | F=2.1 | G=0.3 | H=0.2 | I=0.6
+r27: A=518 | B=Data processing, hosting, and related services. . . . . . . . . . . . . . . . . . . . . . ... | C=7.8 | D=7.3 | E=6.5 | F=6.2 | G=0.5 | H=0.4 | I=2.6
+r28: A=519 | B=Other information services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=4.3 | D=4.8 | E=5.1 | F=5.5 | G=0.9 | H=0.9 | I=1.1
+r29: (blank)
+r30: A=52 | B=Finance and insurance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.3 | D=2.4 | E=2.2 | F=2 | G=0.3 | H=0.4 | I=0.3
+r31: A=522 | B=Credit intermediation and related activities. . . . . . . . . . . . . . . . . . . . . . . ... | C=3.9 | D=3.7 | E=4 | F=4 | G=0.7 | H=0.8 | I=1
+r32: A=524 | B=Insurance carriers and related activities. . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.3 | D=2.6 | E=2.3 | F=2.1 | G=0.4 | H=0.3 | I=0.4
+r33: (blank)
+r34: A=53 | B=Real estate and rental and leasing. . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=2 | D=2.1 | E=2 | F=2 | G=0.2 | H=0.3 | I=0.6
+r35: A=531 | B=Real estate. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=1.6 | D=1.5 | E=1.5 | F=1.4 | G=0.4 | H=0.5 | I=0.9
+r36: A=532 | B=Rental and leasing services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.5 | D=4.8 | E=4.5 | F=4.4 | G=0.6 | H=0.7 | I=0.7
+r37: (blank)
+r38: A=54 | B=Professional, scientific, and technical services. . . . . . . . . . . . . . . . . . . . . ... | C=2.9 | D=3.1 | E=3 | F=3.3 | G=0.8 | H=0.7 | I=0.9
+r39: A=5411 | B=Legal services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=6.9 | D=7.3 | E=7.4 | F=7.9 | G=2.9 | H=2.7 | I=3.1
+r40: A=5412 | B=Accounting, tax preparation, bookkeeping, \n   and payroll services. . . . . . . . . . . .... | C=4.7 | D=4.9 | E=4.2 | F=4.3 | G=0.6 | H=0.9 | I=1.1
+r41: A=5413 | B=Architectural, engineering, and related services. . . . . . . . . . . . . . . . . . . . . ... | C=5.9 | D=4.6 | E=4.4 | F=4.2 | G=1.6 | H=2.1 | I=2.3
+r42: A=5415 | B=Computer systems design and related services. . . . . . . . . . . . . . . . . . . . . . . ... | C=8.1 | D=8.2 | E=7.8 | F=7.9 | G=0.4 | H=0.9 | I=2.1
+r43: A=5416 | B=Management, scientific, and technical consulting services. . . . . . . . . . . . . . . . .... | C=3.2 | D=3.7 | E=3.8 | F=3.6 | G=1 | H=1.2 | I=1.4
+r44: A=5418 | B=Advertising, public relations, and related services. . . . . . . . . . . . . . . . . . . .... | C=2.1 | D=2.4 | E=2.5 | F=2.4 | G=0.5 | H=0.3 | I=1.1
+r45: (blank)
+r46: A=56 | B=Administrative and support and waste management\n   and remediation services. . . . . . . ... | C=2.2 | D=2.2 | E=2.7 | F=2.6 | G=0.3 | H=0.4 | I=0.9
+r47: A=561 | B=Administrative and support services. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.1 | D=2.1 | E=2.8 | F=2.5 | G=0.3 | H=0.4 | I=1.1
+r48: A=562 | B=Waste management and remediation services. . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.3 | D=4.3 | E=3.9 | F=4 | G=0.5 | H=0.7 | I=0.9
+r49: (blank)
+r50: A=61 | B=Educational services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=5.6 | D=6.3 | E=5.9 | F=7.8 | G=3.6 | H=2.2 | I=1.8
+r51: (blank)
+r52: A=62 | B=Health care and social assistance. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.8 | D=2.7 | E=2.8 | F=2.8 | G=0.1 | H=0.2 | I=0.3
+r53: B=Health care and social assistance - taxable. . . . . . . . . . . . . . . . . . . . . . . .... | C=2.7 | D=2.7 | E=3 | F=2.9 | G=0.2 | H=0.2 | I=0.3
+r54: B=Health care and social assistance - tax-exempt. . . . . . . . . . . . . . . . . . . . . . ... | C=3.2 | D=3.1 | E=3.2 | F=2.9 | G=0.3 | H=0.4 | I=0.7
+r55: A=621 | B=Ambulatory health care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.3 | D=2.4 | E=2.6 | F=2.4 | G=0.2 | H=0.3 | I=0.2
+r56: B=Ambulatory health care services - taxable. . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.8 | D=2.8 | E=3 | F=2.8 | G=0.2 | H=0.3 | I=0.3
+r57: B=Ambulatory health care services - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . ... | C=3.8 | D=3.9 | E=3.7 | F=3.8 | G=0.4 | H=0.4 | I=1
+r58: A=6211 | B=Offices of physicians - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=3.7 | D=3.7 | E=3.9 | F=3.8 | G=0.3 | H=0.4 | I=0.7
+r59: A=6214 | B=Outpatient care centers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.8 | D=4.6 | E=4.3 | F=3.9 | G=0.5 | H=0.8 | I=1.7
+r60: A=6215 | B=Medical and diagnostic laboratories - taxable. . . . . . . . . . . . . . . . . . . . . . .... | C=4.3 | D=4.3 | E=3.2 | F=3 | G=0.8 | H=0.9 | I=2.1
+r61: A=6219 | B=Other ambulatory health care services. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=5.5 | D=5.6 | E=5.8 | F=5.3 | G=0.7 | H=1.2 | I=1.1
+r62: A=622 | B=Hospitals. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=5 | D=4.8 | E=5.1 | F=4.9 | G=0.4 | H=0.4 | I=0.7
+r63: B=Hospitals - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=13.9 | D=13.3 | E=14 | F=13.5 | G=0.4 | H=0.3 | I=0.3
+r64: B=Hospitals - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=4.3 | D=4.1 | E=4.2 | F=4.1 | G=0.4 | H=0.4 | I=0.7
+r65: A=623 | B=Nursing and residential care facilities. . . . . . . . . . . . . . . . . . . . . . . . . .... | C=S | D=2 | E=2.6 | F=2.6 | G=S | H=0.5 | I=S
+r66: B=Nursing and residential care facilities - taxable. . . . . . . . . . . . . . . . . . . . .... | C=S | D=S | E=S | F=S | G=S | H=S | I=S
+r67: B=Nursing and residential care facilities - tax-exempt. . . . . . . . . . . . . . . . . . . ... | C=5.3 | D=4.8 | E=5.2 | F=5 | G=0.9 | H=0.9 | I=0.9
+r68: A=624 | B=Social assistance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.4 | D=4.3 | E=4 | F=4.2 | G=0.7 | H=1.8 | I=1.3
+r69: (blank)
+r70: A=71 | B=Arts, entertainment, and recreation. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.5 | D=2.3 | E=3 | F=2.6 | G=1.7 | H=1.1 | I=1.5
+r71: A=711 | B=Performing arts, spectator sports, and related industries. . . . . . . . . . . . . . . . .... | C=2.7 | D=2.6 | E=2.5 | F=2 | G=3.7 | H=3.2 | I=1.8
+r72: A=712 | B=Museums, historical sites, and similar institutions. . . . . . . . . . . . . . . . . . . .... | C=6.3 | D=6.6 | E=3.7 | F=4.3 | G=3.5 | H=2.7 | I=4.3
+r73: A=713 | B=Amusement, gambling, and recreation industries. . . . . . . . . . . . . . . . . . . . . . ... | C=4.4 | D=4 | E=5.2 | F=4.3 | G=1.1 | H=1.1 | I=1.4
+r74: (blank)
+r75: A=721 | B=Accommodation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.6 | D=2.6 | E=2.7 | F=2.7 | G=0.5 | H=0.4 | I=0.4
+r76: (blank)
+r77: A=81 | B=Other services (except public administration). . . . . . . . . . . . . . . . . . . . . . .... | C=1.6 | D=1.8 | E=1.8 | F=1.5 | G=0.7 | H=1.5 | I=1.1
+r78: A=811 | B=Repair and maintenance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=4.9 | D=4.9 | E=4.5 | F=4.1 | G=1.1 | H=1.8 | I=3
+r79: A=812 | B=Personal and laundry services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=S | D=S | E=S | F=S | G=S | H=S | I=S
+r80: A=(a) Advance estimate.     (r) Revised estimate.
+r81: A=S  Corresponding estimate in Table A1 does not meet publication standards because of high ...
+r82: (blank)
+r83: A=Note: Estimated measures of sampling variability are based on data not adjusted for season...
+r84: (blank)
+r85: A=Source: U.S. Census Bureau, Quarterly Services Survey, November 19, 2026, Project No. P-75...
+
+### Sheet "tableA3-2026Q3": 13 rows x 14 columns (Excel rows 1..13, columns A..N)
+merged cells: A9:N9, A8:N8, A3:N3, B4:B5, A12:N12, A4:A5, A2:N2, A7:N7, C4:H4, A11:N11, A10:N10, I4:N4, A13:N13, A1:N1
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column B and NAICS codes in column A with column headers in rows...
+r2: A=Table A3. Selected Services - Advance Estimated Quarterly Revenue for Employer Firms, Seas...
+r3: A=[Estimates are adjusted for seasonal variation but not for price changes and are based on ...
+r4: A=2017\nNAICS\ncode² | B=Kind of business | C=Total revenue (millions of dollars) | I=Percent change
+r5: C=3Q\n2026\n(a) | D=2Q\n2026\n(r) | E=1Q\n2026\n(r) | F=4Q\n2025\n(r) | G=3Q\n2025\n(r) | H=2Q\n2025\n(r) | I=3Q 2026\nfrom\n2Q 2026\n(a) | J=2Q 2026\nfrom\n1Q 2026\n(r) | K=1Q 2026\nfrom\n4Q 2025\n(r) | L=4Q 2025\nfrom\n3Q 2025\n(r) | M=3Q 2026\nfrom\n3Q 2025\n(a) | N=2Q 2026\nfrom\n2Q 2025\n(r)
+r6: B=Selected Services Total³. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=6531252 | D=6468578 | E=6277886 | F=6215301 | G=6131449 | H=6007698 | I=1 | J=3 | K=1 | L=1.4 | M=6.5 | N=7.7
+r7: A=(a) Advance estimate.     (r) Revised estimate.
+r8: A=(1) The seasonal factors are based on a short time series that may not have stable seasona...
+r9: A=(2)  For a full description of the NAICS (North American Industry Classification System) c...
+r10: A=(3) Includes NAICS 22 (Utilities), NAICS 48-49 (Transportation and warehousing), NAICS 51 ...
+r11: A=Note: Estimates cover taxable and tax-exempt firms unless otherwise specified.  Additional...
+r12: (blank)
+r13: A=Source: U.S. Census Bureau, Quarterly Services Survey, November 19, 2026, Project No. P-75...
+
+### Sheet "tableA4-2026Q3": 210 rows x 15 columns (Excel rows 1..210, columns A..O)
+merged cells: A196:O196, A205:O205, A193:O193, I4:L4, A208:O208, A198:O198, A3:O3, A192:O192, A2:O2, A204:O204, A210:O210, A195:O195, A203:O203, A194:O194, A206:O206, A209:O209, A200:O200, A190:O190, A4:A5, A199:O199, M4:O4, A202:O202, A201:O201, B4:B5, A191:O191, A207:O207, A1:O1, C4:H4, A197:O197
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column B and NAICS codes in column A with column headers in rows...
+r2: A=Table A4. Selected Services - Advance Estimated Quarterly Revenue for Employer Firms, Not ...
+r3: A=[Estimates are not adjusted for seasonal variation or for price changes and are based on d...
+r4: A=2017\nNAICS\ncode¹ | B=Kind of business | C=Total revenue (millions of dollars) | I=Percent change | M=Year to date
+r5: C=3Q\n2026\n(a) | D=2Q\n2026\n(r) | E=1Q\n2026\n(r) | F=4Q\n2025\n(r) | G=3Q\n2025\n(r) | H=2Q\n2025\n(r) | I=3Q 2026\nfrom\n2Q 2026\n(a) | J=2Q 2026\nfrom\n1Q 2026\n(r) | K=3Q 2026\nfrom\n3Q 2025\n(a) | L=2Q 2026\nfrom\n2Q 2025\n(r) | M=2026\n(a) | N=2025\n(r) | O=2026\nfrom\n2025\n(a)
+r6: B=Selected Services Total². . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=6570440 | D=6475047 | E=6164884 | F=6283669 | G=6168238 | H=6007698 | I=1.5 | J=5 | K=6.5 | L=7.8 | M=19210371 | N=17972663 | O=6.9
+r7: (blank)
+r8: A=22 | B=Utilities³. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=247675 | D=210581 | E=257102 | F=218382 | G=227530 | H=195871 | I=17.6 | J=-18.1 | K=8.9 | L=7.5 | M=715358 | N=654543 | O=9.3
+r9: A=2211 | B=Electric power generation, transmission and distribution. . . . . . . . . . . . . . . . . ... | C=N | D=168676 | E=177702 | F=162814 | G=191857 | H=157251 | I=N | J=-5.1 | K=N | L=7.3 | M=N | N=510673 | O=N
+r10: A=2212 | B=Natural gas distribution. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=35793 | E=73864 | F=50105 | G=28946 | H=33005 | I=N | J=-51.5 | K=N | L=8.4 | M=N | N=126402 | O=N
+r11: A=2213 | B=Water, sewage and other systems. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=6112 | E=5536 | F=5463 | G=6727 | H=5615 | I=N | J=10.4 | K=N | L=8.9 | M=N | N=17468 | O=N
+r12: (blank)
+r13: A=48-49 | B=Transportation and warehousing⁴. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=451195 | D=431434 | E=382723 | F=390400 | G=393563 | H=383855 | I=4.6 | J=12.7 | K=14.6 | L=12.4 | M=1265352 | N=1138940 | O=11.1
+r14: A=481 | B=Air transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=108652 | D=102361 | E=84973 | F=88094 | G=87701 | H=88736 | I=6.1 | J=20.5 | K=23.9 | L=15.4 | M=295986 | N=255237 | O=16
+r15: A=483 | B=Water transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=21798 | D=18658 | E=16811 | F=16691 | G=19616 | H=16987 | I=16.8 | J=11 | K=11.1 | L=9.8 | M=57267 | N=52595 | O=8.9
+r16: A=4831 | B=Deep sea, coastal, and Great Lakes water transportation. . . . . . . . . . . . . . . . . .... | C=N | D=16079 | E=14469 | F=14309 | G=17215 | H=14660 | I=N | J=11.1 | K=N | L=9.7 | M=N | N=45710 | O=N
+r17: A=4832 | B=Inland water transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=2579 | E=2342 | F=2382 | G=2401 | H=2327 | I=N | J=10.1 | K=N | L=10.8 | M=N | N=6885 | O=N
+r18: A=484 | B=Truck transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=118425 | D=114986 | E=100610 | F=102933 | G=106172 | H=104820 | I=3 | J=14.3 | K=11.5 | L=9.7 | M=334021 | N=308305 | O=8.3
+r19: A=4841 | B=General freight trucking. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=82651 | E=72418 | F=73545 | G=72901 | H=73357 | I=N | J=14.1 | K=N | L=12.7 | M=N | N=215050 | O=N
+r20: A=48412 | B=General freight trucking, long-distance. . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=66905 | E=58401 | F=59476 | G=58394 | H=59392 | I=N | J=14.6 | K=N | L=12.6 | M=N | N=173668 | O=N
+r21: A=4842 | B=Specialized freight trucking. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=S | E=S | F=S | G=S | H=31463 | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r22: A=485 | B=Transit and ground passenger transportation. . . . . . . . . . . . . . . . . . . . . . . .... | C=18146 | D=19241 | E=17710 | F=18376 | G=17380 | H=18467 | I=-5.7 | J=8.6 | K=4.4 | L=4.2 | M=55097 | N=52830 | O=4.3
+r23: A=486 | B=Pipeline transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=21323 | E=20877 | F=20680 | G=19636 | H=18967 | I=N | J=2.1 | K=N | L=12.4 | M=N | N=58502 | O=N
+r24: A=487 | B=Scenic and sightseeing transportation. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=1511 | E=907 | F=960 | G=2072 | H=1447 | I=N | J=66.6 | K=N | L=4.4 | M=N | N=4465 | O=N
+r25: A=488 | B=Support activities for transportation. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=98312 | D=92364 | E=81674 | F=80506 | G=83350 | H=77649 | I=6.4 | J=13.1 | K=18 | L=19 | M=272350 | N=235316 | O=15.7
+r26: A=492 | B=Couriers and messengers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=43587 | D=43183 | E=41844 | F=43847 | G=40034 | H=39434 | I=0.9 | J=3.2 | K=8.9 | L=9.5 | M=128614 | N=119006 | O=8.1
+r27: A=493 | B=Warehousing and storage. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=17806 | D=17807 | E=17317 | F=18313 | G=17602 | H=17348 | I=Z | J=2.8 | K=1.2 | L=2.6 | M=52930 | N=52684 | O=0.5
+r28: (blank)
+r29: A=51 | B=Information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=733222 | D=705034 | E=675869 | F=689983 | G=644274 | H=639916 | I=4 | J=4.3 | K=13.8 | L=10.2 | M=2114125 | N=1902242 | O=11.1
+r30: A=511 | B=Publishing industries (except Internet). . . . . . . . . . . . . . . . . . . . . . . . . .... | C=213983 | D=203861 | E=193949 | F=192107 | G=182284 | H=178999 | I=5 | J=5.1 | K=17.4 | L=13.9 | M=611793 | N=533968 | O=14.6
+r31: A=5111 | B=Newspaper, periodical, book, and directory publishers. . . . . . . . . . . . . . . . . . .... | C=N | D=18583 | E=16954 | F=19472 | G=19233 | H=18240 | I=N | J=9.6 | K=N | L=1.9 | M=N | N=54395 | O=N
+r32: A=51111 | B=Newspaper publishers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=4391 | E=4194 | F=4569 | G=4213 | H=4274 | I=N | J=4.7 | K=N | L=2.7 | M=N | N=12737 | O=N
+r33: A=51112 | B=Periodical publishers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=4638 | E=4484 | F=5299 | G=4863 | H=4795 | I=N | J=3.4 | K=N | L=-3.3 | M=N | N=14184 | O=N
+r34: A=5111 pt | B=Book, directory and mailing list, and other publishers⁵. . . . . . . . . . . . . . . . . .... | C=N | D=9554 | E=8276 | F=9604 | G=10157 | H=9171 | I=N | J=15.4 | K=N | L=4.2 | M=N | N=27474 | O=N
+r35: A=5112 | B=Software publishers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=194545 | D=185278 | E=176995 | F=172635 | G=163051 | H=160759 | I=5 | J=4.7 | K=19.3 | L=15.3 | M=556818 | N=479573 | O=16.1
+r36: A=512 | B=Motion picture and sound recording industries. . . . . . . . . . . . . . . . . . . . . . .... | C=35454 | D=35145 | E=32809 | F=36120 | G=33966 | H=36938 | I=0.9 | J=7.1 | K=4.4 | L=-4.9 | M=103408 | N=102522 | O=0.9
+r37: A=515 | B=Broadcasting (except Internet). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=42709 | E=42453 | F=45710 | G=39524 | H=40501 | I=N | J=0.6 | K=N | L=5.5 | M=N | N=122064 | O=N
+r38: A=5151 | B=Radio and television broadcasting. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=23285 | E=22358 | F=24335 | G=21769 | H=21493 | I=N | J=4.1 | K=N | L=8.3 | M=N | N=65825 | O=N
+r39: A=5152 | B=Cable and other subscription programming. . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=19424 | E=20095 | F=21375 | G=17755 | H=19008 | I=N | J=-3.3 | K=N | L=2.2 | M=N | N=56239 | O=N
+r40: A=517 | B=Telecommunications. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=166211 | D=163902 | E=166004 | F=172315 | G=164952 | H=166954 | I=1.4 | J=-1.3 | K=0.8 | L=-1.8 | M=496117 | N=497806 | O=-0.3
+r41: A=5173 | B=Wired and wireless telecommunications carriers. . . . . . . . . . . . . . . . . . . . . . ... | C=155351 | D=153377 | E=155505 | F=161606 | G=154560 | H=156273 | I=1.3 | J=-1.4 | K=0.5 | L=-1.9 | M=464233 | N=466142 | O=-0.4
+r42: A=517311 | B=Wired telecommunications carriers. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=74351 | D=74264 | E=75233 | F=74991 | G=75181 | H=76313 | I=0.1 | J=-1.3 | K=-1.1 | L=-2.7 | M=223848 | N=228517 | O=-2
+r43: A=517312 | B=Wireless telecommunications carriers \n   (except satellite). . . . . . . . . . . . . . . ... | C=81000 | D=79113 | E=80272 | F=86615 | G=79379 | H=79960 | I=2.4 | J=-1.4 | K=2 | L=-1.1 | M=240385 | N=237625 | O=1.2
+r44: A=517 pt | B=Other telecommunications⁶. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=10525 | E=10499 | F=10709 | G=10392 | H=10681 | I=N | J=0.2 | K=N | L=-1.5 | M=N | N=31664 | O=N
+r45: A=518 | B=Data processing, hosting, and related services. . . . . . . . . . . . . . . . . . . . . . ... | C=138213 | D=130599 | E=121943 | F=120239 | G=113079 | H=108460 | I=5.8 | J=7.1 | K=22.2 | L=20.4 | M=390755 | N=325363 | O=20.1
+r46: A=519 | B=Other information services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=136181 | D=128818 | E=118711 | F=123492 | G=110469 | H=108064 | I=5.7 | J=8.5 | K=23.3 | L=19.2 | M=383710 | N=320519 | O=19.7
+r47: (blank)
+r48: A=52 | B=Finance and insurance⁷. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=2016579 | D=2012577 | E=1932124 | F=1940601 | G=1916914 | H=1869888 | I=0.2 | J=4.2 | K=5.2 | L=7.6 | M=5961280 | N=5610487 | O=6.3
+r49: A=52 pt | B=Finance and insurance (except monetary authorities-central bank)⁸. . . . . . . . . . . . .... | C=N | D=1963929 | E=1895789 | F=1901202 | G=1878092 | H=1828610 | I=N | J=3.6 | K=N | L=7.4 | M=N | N=5491451 | O=N
+r50: A=521 | B=Monetary authorities-central bank. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=48648 | E=36335 | F=39399 | G=38822 | H=41278 | I=N | J=33.9 | K=N | L=17.9 | M=N | N=119036 | O=N
+r51: A=522 | B=Credit intermediation and related activities. . . . . . . . . . . . . . . . . . . . . . . ... | C=588805 | D=578860 | E=557266 | F=564268 | G=564994 | H=548923 | I=1.7 | J=3.9 | K=4.2 | L=5.5 | M=1724931 | N=1643088 | O=5
+r52: A=5221 | B=Depository credit intermediation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=292486 | E=279450 | F=284732 | G=283061 | H=271661 | I=N | J=4.7 | K=N | L=7.7 | M=N | N=813101 | O=N
+r53: A=5222 | B=Nondepository credit intermediation. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=227606 | E=222745 | F=223476 | G=226452 | H=223255 | I=N | J=2.2 | K=N | L=1.9 | M=N | N=668994 | O=N
+r54: A=5223 | B=Activities related to credit intermediation. . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=58768 | E=55071 | F=56060 | G=55481 | H=54007 | I=N | J=6.7 | K=N | L=8.8 | M=N | N=160993 | O=N
+r55: A=523 | B=Securities, commodity contracts, and other financial investments\n   and related activitie... | C=N | D=296755 | E=281288 | F=280922 | G=263286 | H=250768 | I=N | J=5.5 | K=N | L=18.3 | M=N | N=759788 | O=N
+r56: A=5231 | B=Securities and commodity contracts intermediation\n   and brokerage. . . . . . . . . . . .... | C=N | D=122109 | E=117574 | F=113078 | G=109371 | H=100624 | I=N | J=3.9 | K=N | L=21.4 | M=N | N=311703 | O=N
+r57: A=5232 | B=Securities and commodity exchanges. . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=5960 | E=5885 | F=5537 | G=5226 | H=5270 | I=N | J=1.3 | K=N | L=13.1 | M=N | N=15690 | O=N
+r58: A=5239 | B=Other financial investment activities. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=168686 | E=157829 | F=162307 | G=148689 | H=144874 | I=N | J=6.9 | K=N | L=16.4 | M=N | N=432395 | O=N
+r59: A=524 | B=Insurance carriers and related activities. . . . . . . . . . . . . . . . . . . . . . . . .... | C=1088398 | D=1088314 | E=1057235 | F=1056012 | G=1049812 | H=1028919 | I=Z | J=2.9 | K=3.7 | L=5.8 | M=3233947 | N=3088575 | O=4.7
+r60: A=5241 | B=Insurance carriers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=918063 | E=893590 | F=890067 | G=883636 | H=869184 | I=N | J=2.7 | K=N | L=5.6 | M=N | N=2608949 | O=N
+r61: A=5242 | B=Agencies, brokerages, and other insurance related activities. . . . . . . . . . . . . . . ... | C=N | D=170251 | E=163645 | F=165945 | G=166176 | H=159735 | I=N | J=4 | K=N | L=6.6 | M=N | N=479626 | O=N
+r62: (blank)
+r63: A=53 | B=Real estate and rental and leasing. . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=277902 | D=275141 | E=246880 | F=266407 | G=264025 | H=257426 | I=1 | J=11.4 | K=5.3 | L=6.9 | M=799923 | N=759988 | O=5.3
+r64: A=531 | B=Real estate. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=188921 | D=190085 | E=170376 | F=183509 | G=180982 | H=176641 | I=-0.6 | J=11.6 | K=4.4 | L=7.6 | M=549382 | N=522203 | O=5.2
+r65: A=5311 | B=Lessors of real estate. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=104751 | E=97930 | F=100805 | G=99034 | H=97520 | I=N | J=7 | K=N | L=7.4 | M=N | N=290736 | O=N
+r66: A=5312 | B=Offices of real estate agents and brokers. . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=42456 | E=32582 | F=40770 | G=41512 | H=39908 | I=N | J=30.3 | K=N | L=6.4 | M=N | N=113614 | O=N
+r67: A=5313 | B=Activities related to real estate. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=42878 | E=39864 | F=41934 | G=40436 | H=39213 | I=N | J=7.6 | K=N | L=9.3 | M=N | N=117853 | O=N
+r68: A=532 | B=Rental and leasing services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=70865 | D=66891 | E=59490 | F=65225 | G=65931 | H=63216 | I=5.9 | J=12.4 | K=7.5 | L=5.8 | M=197246 | N=186672 | O=5.7
+r69: A=5321 | B=Automotive equipment rental and leasing. . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=26722 | E=23550 | F=25344 | G=26902 | H=25748 | I=N | J=13.5 | K=N | L=3.8 | M=N | N=76232 | O=N
+r70: A=53211 | B=Passenger car rental and leasing. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=17210 | E=14922 | F=16176 | G=17443 | H=16087 | I=N | J=15.3 | K=N | L=7 | M=N | N=48291 | O=N
+r71: A=53212 | B=Truck, utility trailer, and RV (recreational vehicle)\n   rental and leasing. . . . . . . ... | C=N | D=9512 | E=8628 | F=9168 | G=9459 | H=9661 | I=N | J=10.2 | K=N | L=-1.5 | M=N | N=27941 | O=N
+r72: A=5322 | B=Consumer goods rental. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=6462 | E=5236 | F=5963 | G=6036 | H=6290 | I=N | J=23.4 | K=N | L=2.7 | M=N | N=17514 | O=N
+r73: A=5323 | B=General rental centers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r74: A=5324 | B=Commercial and industrial machinery and equipment\n    rental and leasing. . . . . . . . .... | C=N | D=33115 | E=30237 | F=33362 | G=32397 | H=30598 | I=N | J=9.5 | K=N | L=8.2 | M=N | N=91291 | O=N
+r75: A=533 | B=Lessors of nonfinancial intangible assets\n   (except copyrighted works). . . . . . . . . ... | C=N | D=18165 | E=17014 | F=17673 | G=17112 | H=17569 | I=N | J=6.8 | K=N | L=3.4 | M=N | N=51113 | O=N
+r76: (blank)
+r77: A=54 | B=Professional, scientific, and technical services⁹. . . . . . . . . . . . . . . . . . . . .... | C=861654 | D=850688 | E=824623 | F=846648 | G=816177 | H=797039 | I=1.3 | J=3.2 | K=5.6 | L=6.7 | M=2536965 | N=2387445 | O=6.3
+r78: A=5411 | B=Legal services⁹. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=135308 | D=125062 | E=115271 | F=142130 | G=123440 | H=113750 | I=8.2 | J=8.5 | K=9.6 | L=9.9 | M=375641 | N=338451 | O=11
+r79: A=5412 | B=Accounting, tax preparation, bookkeeping, \n   and payroll services. . . . . . . . . . . .... | C=64918 | D=69535 | E=83099 | F=60450 | G=61906 | H=65735 | I=-6.6 | J=-16.3 | K=4.9 | L=5.8 | M=217552 | N=205999 | O=5.6
+r80: A=5413 | B=Architectural, engineering, and related services. . . . . . . . . . . . . . . . . . . . . ... | C=126055 | D=130399 | E=124958 | F=127300 | G=126274 | H=125241 | I=-3.3 | J=4.4 | K=-0.2 | L=4.1 | M=381412 | N=373673 | O=2.1
+r81: A=5413 pt | B=Architectural and related services¹⁰. . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=25711 | E=24264 | F=25779 | G=27713 | H=27543 | I=N | J=6 | K=N | L=-6.7 | M=N | N=81886 | O=N
+r82: A=54133 | B=Engineering services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=104688 | E=100694 | F=101521 | G=98561 | H=97698 | I=N | J=4 | K=N | L=7.2 | M=N | N=291787 | O=N
+r83: A=5414 | B=Specialized design services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=11915 | E=10541 | F=11770 | G=10202 | H=9844 | I=N | J=13 | K=N | L=21 | M=N | N=29311 | O=N
+r84: A=5415 | B=Computer systems design and related services. . . . . . . . . . . . . . . . . . . . . . . ... | C=183910 | D=182163 | E=179991 | F=181106 | G=179109 | H=177305 | I=1 | J=1.2 | K=2.7 | L=2.7 | M=546064 | N=525919 | O=3.8
+r85: A=5416 | B=Management, scientific, and technical consulting services. . . . . . . . . . . . . . . . .... | C=124377 | D=124575 | E=121480 | F=123397 | G=116373 | H=117928 | I=-0.2 | J=2.5 | K=6.9 | L=5.6 | M=370432 | N=352628 | O=5
+r86: A=5417 | B=Scientific research and development services. . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=108876 | E=100805 | F=100740 | G=103715 | H=96929 | I=N | J=8 | K=N | L=12.3 | M=N | N=291064 | O=N
+r87: A=5418 | B=Advertising, public relations, and related services. . . . . . . . . . . . . . . . . . . .... | C=55337 | D=54774 | E=48940 | F=59585 | G=53488 | H=51732 | I=1 | J=11.9 | K=3.5 | L=5.9 | M=159051 | N=152538 | O=4.3
+r88: A=5419 | B=Other professional, scientific, and technical services. . . . . . . . . . . . . . . . . . ... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r89: (blank)
+r90: A=56 | B=Administrative and support and waste management\n   and remediation services. . . . . . . ... | C=400524 | D=388735 | E=369061 | F=375975 | G=384643 | H=376414 | I=3 | J=5.3 | K=4.1 | L=3.3 | M=1158320 | N=1118445 | O=3.6
+r91: A=561 | B=Administrative and support services. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=354553 | D=345210 | E=328837 | F=335707 | G=342147 | H=334007 | I=2.7 | J=5 | K=3.6 | L=3.4 | M=1028600 | N=993547 | O=3.5
+r92: A=5613 | B=Employment services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=136697 | E=137138 | F=138884 | G=135510 | H=132714 | I=N | J=-0.3 | K=N | L=3 | M=N | N=404766 | O=N
+r93: A=5615 | B=Travel arrangement and reservation services. . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=26878 | E=21501 | F=22714 | G=28194 | H=24792 | I=N | J=25 | K=N | L=8.4 | M=N | N=73492 | O=N
+r94: A=561 pt | B=Other administrative and support services¹¹. . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r95: A=562 | B=Waste management and remediation services. . . . . . . . . . . . . . . . . . . . . . . . .... | C=45971 | D=43525 | E=40224 | F=40268 | G=42496 | H=42407 | I=5.6 | J=8.2 | K=8.2 | L=2.6 | M=129720 | N=124898 | O=3.9
+r96: (blank)
+r97: A=61 | B=Educational services¹². . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=28389 | D=26526 | E=25435 | F=25484 | G=26328 | H=26948 | I=7 | J=4.3 | K=7.8 | L=-1.6 | M=80350 | N=77592 | O=3.6
+r98: A=6114 | B=Business schools and computer and management training. . . . . . . . . . . . . . . . . . .... | C=N | D=4234 | E=4197 | F=4529 | G=4877 | H=5051 | I=N | J=0.9 | K=N | L=-16.2 | M=N | N=14502 | O=N
+r99: A=6115 | B=Technical and trade schools. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=4271 | E=4363 | F=4629 | G=4393 | H=5132 | I=N | J=-2.1 | K=N | L=-16.8 | M=N | N=13561 | O=N
+r100: A=6116 | B=Other schools and instruction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=10742 | E=10848 | F=9758 | G=10446 | H=9882 | I=N | J=-1 | K=N | L=8.7 | M=N | N=29976 | O=N
+r101: A=6117 | B=Educational support services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=7279 | E=6027 | F=6568 | G=6612 | H=6883 | I=N | J=20.8 | K=N | L=5.8 | M=N | N=19553 | O=N
+r102: (blank)
+r103: A=62 | B=Health care and social assistance. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=1124768 | D=1128916 | E=1066152 | F=1095632 | G=1072061 | H=1051212 | I=-0.4 | J=5.9 | K=4.9 | L=7.4 | M=3319836 | N=3125837 | O=6.2
+r104: B=Health care and social assistance - taxable. . . . . . . . . . . . . . . . . . . . . . . .... | C=565765 | D=562441 | E=537490 | F=550260 | G=539336 | H=527688 | I=0.6 | J=4.6 | K=4.9 | L=6.6 | M=1665696 | N=1574565 | O=5.8
+r105: B=Health care and social assistance - tax-exempt. . . . . . . . . . . . . . . . . . . . . . ... | C=559003 | D=566475 | E=528662 | F=545372 | G=532725 | H=523524 | I=-1.3 | J=7.2 | K=4.9 | L=8.2 | M=1654140 | N=1551272 | O=6.6
+r106: A=621 | B=Ambulatory health care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=463239 | D=460592 | E=438679 | F=453284 | G=441711 | H=433005 | I=0.6 | J=5 | K=4.9 | L=6.4 | M=1362510 | N=1288912 | O=5.7
+r107: B=Ambulatory health care services - taxable. . . . . . . . . . . . . . . . . . . . . . . . .... | C=420795 | D=417766 | E=397463 | F=410017 | G=400356 | H=391632 | I=0.7 | J=5.1 | K=5.1 | L=6.7 | M=1236024 | N=1166859 | O=5.9
+r108: B=Ambulatory health care services - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . ... | C=42444 | D=42826 | E=41216 | F=43267 | G=41355 | H=41373 | I=-0.9 | J=3.9 | K=2.6 | L=3.5 | M=126486 | N=122053 | O=3.6
+r109: A=6211 | B=Offices of physicians - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=212179 | D=210441 | E=200153 | F=211172 | G=204190 | H=200251 | I=0.8 | J=5.1 | K=3.9 | L=5.1 | M=622773 | N=597744 | O=4.2
+r110: A=6212 | B=Offices of dentists - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r111: A=6213 | B=Offices of other health practitioners - taxable. . . . . . . . . . . . . . . . . . . . . .... | C=N | D=40720 | E=38627 | F=38888 | G=37584 | H=36471 | I=N | J=5.4 | K=N | L=11.7 | M=N | N=108884 | O=N
+r112: A=6214 | B=Outpatient care centers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=75481 | D=73317 | E=71888 | F=74924 | G=70661 | H=69454 | I=3 | J=2 | K=6.8 | L=5.6 | M=220686 | N=205992 | O=7.1
+r113: B=Outpatient care centers - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=44334 | E=43430 | F=44804 | G=41851 | H=40728 | I=N | J=2.1 | K=N | L=8.9 | M=N | N=121238 | O=N
+r114: B=Outpatient care centers - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=S | E=28458 | F=30120 | G=28810 | H=28726 | I=N | J=S | K=N | L=S | M=N | N=84754 | O=N
+r115: A=6215 | B=Medical and diagnostic laboratories - taxable. . . . . . . . . . . . . . . . . . . . . . .... | C=22470 | D=22436 | E=21392 | F=21860 | G=21510 | H=21552 | I=0.2 | J=4.9 | K=4.5 | L=4.1 | M=66298 | N=63527 | O=4.4
+r116: A=6216 | B=Home health care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=41216 | E=38556 | F=39312 | G=39348 | H=37963 | I=N | J=6.9 | K=N | L=8.6 | M=N | N=113313 | O=N
+r117: B=Home health care services - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r118: B=Home health care services - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=7108 | E=6688 | F=6709 | G=6626 | H=6518 | I=N | J=6.3 | K=N | L=9.1 | M=N | N=19406 | O=N
+r119: A=6219 | B=Other ambulatory health care services. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=21753 | D=21561 | E=20120 | F=20666 | G=20253 | H=20080 | I=0.9 | J=7.2 | K=7.4 | L=7.4 | M=63434 | N=59174 | O=7.2
+r120: B=Other ambulatory health care services - taxable. . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=14228 | G=14334 | H=13951 | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r121: B=Other ambulatory health care services - tax-exempt. . . . . . . . . . . . . . . . . . . . ... | C=N | D=6735 | E=6070 | F=6438 | G=5919 | H=6129 | I=N | J=11 | K=N | L=9.9 | M=N | N=17893 | O=N
+r122: A=622 | B=Hospitals. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=482954 | D=486659 | E=453940 | F=462652 | G=455250 | H=443546 | I=-0.8 | J=7.2 | K=6.1 | L=9.7 | M=1423553 | N=1319793 | O=7.9
+r123: B=Hospitals - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=46357 | D=45957 | E=44753 | F=45001 | G=44193 | H=43292 | I=0.9 | J=2.7 | K=4.9 | L=6.2 | M=137067 | N=129928 | O=5.5
+r124: B=Hospitals - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=436597 | D=440702 | E=409187 | F=417651 | G=411057 | H=400254 | I=-0.9 | J=7.7 | K=6.2 | L=10.1 | M=1286486 | N=1189865 | O=8.1
+r125: A=6221 | B=General medical and surgical hospitals. . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=458501 | E=427023 | F=435262 | G=428567 | H=416773 | I=N | J=7.4 | K=N | L=10 | M=N | N=1240376 | O=N
+r126: B=General medical and surgical hospitals - taxable. . . . . . . . . . . . . . . . . . . . . ... | C=N | D=37636 | E=36479 | F=36828 | G=36168 | H=35461 | I=N | J=3.2 | K=N | L=6.1 | M=N | N=106281 | O=N
+r127: B=General medical and surgical hospitals - tax-exempt. . . . . . . . . . . . . . . . . . . .... | C=N | D=420865 | E=390544 | F=398434 | G=392399 | H=381312 | I=N | J=7.8 | K=N | L=10.4 | M=N | N=1134095 | O=N
+r128: A=6222 | B=Psychiatric and substance abuse hospitals. . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=9302 | E=8925 | F=9062 | G=8693 | H=9030 | I=N | J=4.2 | K=N | L=3 | M=N | N=26321 | O=N
+r129: B=Psychiatric and substance abuse hospitals - taxable. . . . . . . . . . . . . . . . . . . .... | C=N | D=3014 | E=2892 | F=2908 | G=2837 | H=2815 | I=N | J=4.2 | K=N | L=7.1 | M=N | N=8339 | O=N
+r130: B=Psychiatric and substance abuse hospitals - tax-exempt. . . . . . . . . . . . . . . . . . ... | C=N | D=6288 | E=6033 | F=6154 | G=5856 | H=6215 | I=N | J=4.2 | K=N | L=1.2 | M=N | N=17982 | O=N
+r131: A=6223 | B=Specialty (except psychiatric and substance abuse) hospitals. . . . . . . . . . . . . . . ... | C=N | D=18856 | E=17992 | F=18328 | G=17990 | H=17743 | I=N | J=4.8 | K=N | L=6.3 | M=N | N=53096 | O=N
+r132: B=Specialty (except psychiatric and substance abuse)\n   hospitals - taxable. . . . . . . . ... | C=N | D=5307 | E=5382 | F=5265 | G=5188 | H=5016 | I=N | J=-1.4 | K=N | L=5.8 | M=N | N=15308 | O=N
+r133: B=Specialty (except psychiatric and substance abuse)\n   hospitals - tax-exempt. . . . . . .... | C=N | D=13549 | E=12610 | F=13063 | G=12802 | H=12727 | I=N | J=7.4 | K=N | L=6.5 | M=N | N=37788 | O=N
+r134: A=623 | B=Nursing and residential care facilities. . . . . . . . . . . . . . . . . . . . . . . . . .... | C=S | D=92402 | E=89552 | F=90732 | G=89836 | H=88292 | I=S | J=3.2 | K=S | L=4.7 | M=S | N=264532 | O=S
+r135: B=Nursing and residential care facilities - taxable. . . . . . . . . . . . . . . . . . . . .... | C=S | D=S | E=S | F=S | G=S | H=S | I=S | J=S | K=S | L=S | M=S | N=S | O=S
+r136: B=Nursing and residential care facilities - tax-exempt. . . . . . . . . . . . . . . . . . . ... | C=27186 | D=28222 | E=26832 | F=27695 | G=27731 | H=26991 | I=-3.7 | J=5.2 | K=-2 | L=4.6 | M=82240 | N=81085 | O=1.4
+r137: A=624 | B=Social assistance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=86406 | D=89263 | E=83981 | F=88964 | G=85264 | H=86369 | I=-3.2 | J=6.3 | K=1.3 | L=3.4 | M=259650 | N=252600 | O=2.8
+r138: B=Social assistance - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r139: B=Social assistance - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=54725 | E=51427 | F=56759 | G=52582 | H=54906 | I=N | J=6.4 | K=N | L=-0.3 | M=N | N=158269 | O=N
+r140: A=6241 | B=Individual and family services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=52147 | E=48821 | F=50556 | G=49620 | H=50588 | I=N | J=6.8 | K=N | L=3.1 | M=N | N=145626 | O=N
+r141: A=6242 | B=Community food and housing, and emergency\n   and other relief services. . . . . . . . . .... | C=N | D=13372 | E=12810 | F=16338 | G=13597 | H=13724 | I=N | J=4.4 | K=N | L=-2.6 | M=N | N=41957 | O=N
+r142: A=6243 | B=Vocational rehabilitation services. . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=4410 | E=4160 | F=4192 | G=4086 | H=4141 | I=N | J=6 | K=N | L=6.5 | M=N | N=12154 | O=N
+r143: A=6244 | B=Child day care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=17878 | G=S | H=17916 | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r144: B=Child day care services - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r145: B=Child day care services - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=5932 | E=5556 | F=5343 | G=S | H=5754 | I=N | J=6.8 | K=N | L=3.1 | M=N | N=S | O=N
+r146: (blank)
+r147: A=71 | B=Arts, entertainment, and recreation. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=118820 | D=111823 | E=100397 | F=112135 | G=111578 | H=105001 | I=6.3 | J=11.4 | K=6.5 | L=6.5 | M=331040 | N=312329 | O=6
+r148: B=Arts, entertainment, and recreation - taxable. . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=92507 | E=84201 | F=94139 | G=93089 | H=87301 | I=N | J=9.9 | K=N | L=6 | M=N | N=260903 | O=N
+r149: B=Arts, entertainment, and recreation - tax-exempt. . . . . . . . . . . . . . . . . . . . . ... | C=N | D=19316 | E=16196 | F=17996 | G=18489 | H=17700 | I=N | J=19.3 | K=N | L=9.1 | M=N | N=51426 | O=N
+r150: A=711 | B=Performing arts, spectator sports, and related industries. . . . . . . . . . . . . . . . .... | C=56658 | D=48824 | E=43173 | F=52463 | G=49893 | H=43805 | I=16 | J=13.1 | K=13.6 | L=11.5 | M=148655 | N=134575 | O=10.5
+r151: B=Performing arts, spectator sports, \n   and related industries - taxable. . . . . . . . . ... | C=N | D=43616 | E=38494 | F=47545 | G=44840 | H=39262 | I=N | J=13.3 | K=N | L=11.1 | M=N | N=120498 | O=N
+r152: B=Performing arts, spectator sports, \n   and related industries - tax-exempt. . . . . . . .... | C=N | D=5208 | E=4679 | F=4918 | G=5053 | H=4543 | I=N | J=11.3 | K=N | L=14.6 | M=N | N=14077 | O=N
+r153: A=7111 | B=Performing arts companies. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=6202 | E=4928 | F=5475 | G=6555 | H=5379 | I=N | J=25.9 | K=N | L=15.3 | M=N | N=17125 | O=N
+r154: B=Performing arts companies - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=3470 | E=2488 | F=2693 | G=3571 | H=2993 | I=N | J=39.5 | K=N | L=15.9 | M=N | N=9380 | O=N
+r155: B=Performing arts companies - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=2732 | E=2440 | F=2782 | G=2984 | H=2386 | I=N | J=12 | K=N | L=14.5 | M=N | N=7745 | O=N
+r156: A=7112 | B=Spectator sports - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=17391 | E=15415 | F=20580 | G=16878 | H=16162 | I=N | J=12.8 | K=N | L=7.6 | M=N | N=47020 | O=N
+r157: A=7113 | B=Promoters of performing arts, sports, and similar events. . . . . . . . . . . . . . . . . ... | C=N | D=12565 | E=11875 | F=13429 | G=15336 | H=11573 | I=N | J=5.8 | K=N | L=8.6 | M=N | N=37673 | O=N
+r158: B=Promoters of performing arts, sports, \n   and similar events - taxable. . . . . . . . . .... | C=N | D=10089 | E=9636 | F=11293 | G=13267 | H=9416 | I=N | J=4.7 | K=N | L=7.1 | M=N | N=31341 | O=N
+r159: B=Promoters of performing arts, sports, \n   and similar events - tax-exempt. . . . . . . . ... | C=N | D=2476 | E=2239 | F=2136 | G=2069 | H=2157 | I=N | J=10.6 | K=N | L=14.8 | M=N | N=6332 | O=N
+r160: A=7114 | B=Agents and managers for artists, athletes, entertainers, \n   and other public figures - t... | C=N | D=3270 | E=2965 | F=3570 | G=3286 | H=3223 | I=N | J=10.3 | K=N | L=1.5 | M=N | N=9550 | O=N
+r161: A=7115 | B=Independent artists, writers, and performers - taxable. . . . . . . . . . . . . . . . . . ... | C=N | D=9396 | E=7990 | F=9409 | G=7838 | H=7468 | I=N | J=17.6 | K=N | L=25.8 | M=N | N=S | O=N
+r162: A=712 | B=Museums, historical sites, and similar institutions. . . . . . . . . . . . . . . . . . . .... | C=6345 | D=7919 | E=6276 | F=7659 | G=6864 | H=6444 | I=-19.9 | J=26.2 | K=-7.6 | L=22.9 | M=20540 | N=18671 | O=10
+r163: B=Museums, historical sites, and similar institutions - tax-exempt. . . . . . . . . . . . . ... | C=N | D=7252 | E=5773 | F=7028 | G=6137 | H=5696 | I=N | J=25.6 | K=N | L=27.3 | M=N | N=16672 | O=N
+r164: A=713 | B=Amusement, gambling, and recreation industries. . . . . . . . . . . . . . . . . . . . . . ... | C=55817 | D=55080 | E=50948 | F=52013 | G=54821 | H=54752 | I=1.3 | J=8.1 | K=1.8 | L=0.6 | M=161845 | N=159083 | O=1.7
+r165: B=Amusement, gambling, and recreation industries - taxable. . . . . . . . . . . . . . . . . ... | C=N | D=48224 | E=45204 | F=45963 | G=47522 | H=47291 | I=N | J=6.7 | K=N | L=2 | M=N | N=138406 | O=N
+r166: B=Amusement, gambling, and recreation industries - tax-exempt. . . . . . . . . . . . . . . .... | C=N | D=6856 | E=5744 | F=6050 | G=7299 | H=7461 | I=N | J=19.4 | K=N | L=-8.1 | M=N | N=20677 | O=N
+r167: A=7131 | B=Amusement parks and arcades - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=9299 | E=7328 | F=8746 | G=9756 | H=8932 | I=N | J=26.9 | K=N | L=4.1 | M=N | N=25324 | O=N
+r168: A=7132 | B=Gambling industries - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=13173 | E=12967 | F=13727 | G=13295 | H=13348 | I=N | J=1.6 | K=N | L=-1.3 | M=N | N=39347 | O=N
+r169: A=7139 | B=Other amusement and recreation industries. . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=32608 | E=30653 | F=29540 | G=S | H=32472 | I=N | J=6.4 | K=N | L=0.4 | M=N | N=S | O=N
+r170: B=Other amusement and recreation industries - taxable. . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=24909 | F=23490 | G=S | H=25011 | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r171: B=Other amusement and recreation industries - tax-exempt. . . . . . . . . . . . . . . . . . ... | C=N | D=6856 | E=5744 | F=6050 | G=7299 | H=7461 | I=N | J=19.4 | K=N | L=-8.1 | M=N | N=20677 | O=N
+r172: (blank)
+r173: A=721 | B=Accommodation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=88444 | D=86419 | E=77175 | F=78132 | G=84583 | H=82411 | I=2.3 | J=12 | K=4.6 | L=4.9 | M=252038 | N=240302 | O=4.9
+r174: A=7211 | B=Traveler accommodation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=83441 | E=74779 | F=76017 | G=80922 | H=79526 | I=N | J=11.6 | K=N | L=4.9 | M=N | N=231433 | O=N
+r175: A=7212 | B=RV (recreational vehicle) parks and recreational camps. . . . . . . . . . . . . . . . . . ... | C=N | D=2512 | E=1886 | F=1608 | G=3075 | H=2489 | I=N | J=33.2 | K=N | L=0.9 | M=N | N=7447 | O=N
+r176: A=7213 | B=Rooming and boarding houses. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=466 | E=510 | F=507 | G=586 | H=396 | I=N | J=-8.6 | K=N | L=17.7 | M=N | N=1422 | O=N
+r177: (blank)
+r178: A=81 | B=Other services (except public administration)¹³. . . . . . . . . . . . . . . . . . . . . .... | C=221268 | D=247173 | E=207343 | F=243890 | G=226562 | H=221717 | I=-10.5 | J=19.2 | K=-2.3 | L=11.5 | M=675784 | N=644513 | O=4.9
+r179: A=811 | B=Repair and maintenance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=79083 | D=79230 | E=74057 | F=75274 | G=74255 | H=74980 | I=-0.2 | J=7 | K=6.5 | L=5.7 | M=232370 | N=218040 | O=6.6
+r180: A=8111 | B=Automotive repair and maintenance. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=54096 | E=50124 | F=51072 | G=50680 | H=50301 | I=N | J=7.9 | K=N | L=7.5 | M=N | N=147290 | O=N
+r181: A=8112 | B=Electronic and precision equipment repair and maintenance. . . . . . . . . . . . . . . . .... | C=N | D=4888 | E=4317 | F=4488 | G=4631 | H=4412 | I=N | J=13.2 | K=N | L=10.8 | M=N | N=13533 | O=N
+r182: A=8113 | B=Commercial and industrial machinery and equipment\n   (except automotive and electronic) r... | C=N | D=16744 | E=16326 | F=16509 | G=15638 | H=16664 | I=N | J=2.6 | K=N | L=0.5 | M=N | N=47241 | O=N
+r183: A=8114 | B=Personal and household goods repair and maintenance. . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r184: A=812 | B=Personal and laundry services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=S | D=S | E=S | F=S | G=S | H=S | I=S | J=S | K=S | L=S | M=S | N=S | O=S
+r185: A=8121 | B=Personal care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r186: A=8122 | B=Death care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=6669 | E=7104 | F=6838 | G=6463 | H=6513 | I=N | J=-6.1 | K=N | L=2.4 | M=N | N=19809 | O=N
+r187: A=8123 | B=Drycleaning and laundry services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=8547 | E=8734 | F=9029 | G=9119 | H=8900 | I=N | J=-2.1 | K=N | L=-4 | M=N | N=27025 | O=N
+r188: A=8129 | B=Other personal services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=N | L=S | M=N | N=S | O=N
+r189: A=813 | B=Religious, grantmaking, civic, professional, \n   and similar organizations - tax-exempt¹⁴... | C=N | D=125446 | E=91437 | F=126837 | G=111314 | H=106062 | I=N | J=37.2 | K=N | L=18.3 | M=N | N=304733 | O=N
+r190: A=(a) Advance estimate.     (r) Revised estimate.   Z Absolute value is less than .05.
+r191: A=S Estimate does not meet standards because of high variability (coefficient of variation g...
+r192: (blank)
+r193: A=N Not available for advance release.
+r194: A=(1) For a full description of the NAICS (North American Industry Classification System) co...
+r195: A=(2) Includes NAICS 22 (Utilities), NAICS 48-49 (Transportation and warehousing), NAICS 51 ...
+r196: A=(3) Excludes government owned utilities.
+r197: A=(4) Excludes NAICS 482 (Rail transportation) and 491 (Postal service).
+r198: A=(5) Includes NAICS 51113 (Book publishers), 51114 (Directory and mailing list publishers),...
+r199: A=(6) Includes NAICS 5174 (Satellite telecommunications) and 5179 (Other telecommunications)...
+r200: A=(7) Excludes NAICS 525 (Funds, trusts, and other financial vehicles).
+r201: A=(8) Excludes NAICS 521 (Monetary authorities-central bank) and NAICS 525 (Funds, trusts, a...
+r202: A=(9) Excludes NAICS 54112 (Offices of notaries).
+r203: A=(10) Includes all of NAICS 5413 (Architectural, engineering, and related services) except ...
+r204: A=(11) Includes NAICS 5611 (Office administrative services), 5612 (Facilities support servic...
+r205: A=(12) Excludes NAICS 6111 (Elementary and secondary schools), 6112 (Junior colleges), and 6...
+r206: A=(13)  Excludes NAICS 8131 (Religious organizations), 81393 (Labor unions and similar labor...
+r207: A=(14)  Excludes NAICS 8131 (Religious organizations), 81393 (Labor unions and similar labor...
+r208: A=Note: Estimates cover taxable and tax-exempt firms unless otherwise specified.  Additional...
+r209: (blank)
+r210: A=Source: U.S. Census Bureau, Quarterly Services Survey, November 19, 2026, Project No. P-75...
+
+### Sheet "tableA5-2026Q3": 198 rows x 17 columns (Excel rows 1..198, columns A..Q)
+merged cells: A198:Q198, A197:Q197, A4:A6, A193:Q193, A3:Q3, A192:Q192, B4:B6, O5:P5, O4:Q4, A196:Q196, A194:Q194, A2:Q2, A195:Q195, A191:Q191, C4:H5, A1:Q1, I4:N5
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column B and NAICS codes in column A with column headers in rows...
+r2: A=Table A5. Selected Services - Advance Estimated Measures of Sampling Variability
+r3: A=[Estimates are shown as percents and are based on data from the Quarterly Services Survey....
+r4: A=2017\nNAICS\ncode | B=Kind of business | C=Coefficient of variation for total revenue | I=Standard error for percent change | O=Year to date
+r5: O=Coefficient of \nvariation | Q=Standard\nerror
+r6: C=3Q\n2026\n(a) | D=2Q\n2026\n(r) | E=1Q\n2026\n(r) | F=4Q\n2025\n(r) | G=3Q\n2025\n(r) | H=2Q\n2025\n(r) | I=3Q 2026\nfrom\n2Q 2026\n(a) | J=2Q 2026\nfrom\n1Q 2026\n(r) | K=1Q 2026\nfrom\n4Q 2025\n(r) | L=4Q 2025\nfrom\n3Q 2025\n(r) | M=3Q 2026\nfrom\n3Q 2025\n(a) | N=2Q 2026\nfrom\n2Q 2025\n(r) | O=2026\n(a) | P=2025\n(r) | Q=2026\nfrom\n2025\n(a)
+r7: B=Selected Services Total. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=0.4 | D=0.6 | E=0.7 | F=0.6 | G=0.6 | H=0.7 | I=0.2 | J=0.2 | K=0.2 | L=0.1 | M=0.3 | N=0.2 | O=0.6 | P=0.6 | Q=0.2
+r8: (blank)
+r9: A=22 | B=Utilities. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.5 | D=2.5 | E=2.5 | F=2.4 | G=2.8 | H=2.4 | I=1.3 | J=0.8 | K=X | L=X | M=0.5 | N=0.6 | O=2.4 | P=2.5 | Q=0.5
+r10: A=2211 | B=Electric power generation, transmission and distribution. . . . . . . . . . . . . . . . . ... | C=N | D=2.3 | E=2.1 | F=2.1 | G=2.7 | H=2.4 | I=N | J=0.9 | K=X | L=X | M=N | N=0.7 | O=N | P=2.4 | Q=N
+r11: A=2212 | B=Natural gas distribution. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=9.2 | E=8.2 | F=8.3 | G=11.5 | H=9.3 | I=N | J=0.9 | K=X | L=X | M=N | N=1.5 | O=N | P=8.5 | Q=N
+r12: A=2213 | B=Water, sewage and other systems. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=5.6 | E=7 | F=5.5 | G=6.7 | H=6.1 | I=N | J=2.4 | K=X | L=X | M=N | N=1.4 | O=N | P=6.5 | Q=N
+r13: (blank)
+r14: A=48-49 | B=Transportation and warehousing. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=3.2 | D=2.7 | E=2.7 | F=3 | G=2.9 | H=2.5 | I=0.8 | J=0.6 | K=X | L=X | M=0.6 | N=0.8 | O=2.9 | P=2.6 | Q=0.6
+r15: A=481 | B=Air transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=11.6 | D=8.9 | E=10 | F=11 | G=11.1 | H=10.6 | I=2.3 | J=2.1 | K=X | L=X | M=1.2 | N=1.8 | O=10.2 | P=10.7 | Q=0.8
+r16: A=483 | B=Water transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=6.7 | D=6.9 | E=6.4 | F=5.5 | G=6 | H=5.9 | I=1.3 | J=0.6 | K=X | L=X | M=0.9 | N=1.3 | O=6.7 | P=6.7 | Q=0.6
+r17: A=4831 | B=Deep sea, coastal, and Great Lakes water transportation. . . . . . . . . . . . . . . . . .... | C=N | D=7.8 | E=7.3 | F=6.1 | G=6.4 | H=6.6 | I=N | J=0.6 | K=X | L=X | M=N | N=1.4 | O=N | P=7.4 | Q=N
+r18: A=4832 | B=Inland water transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=4.3 | E=4.4 | F=4.5 | G=5.5 | H=5.1 | I=N | J=1.3 | K=X | L=X | M=N | N=1.4 | O=N | P=5 | Q=N
+r19: A=484 | B=Truck transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=3.4 | D=3.4 | E=3.8 | F=3.3 | G=3.1 | H=3.2 | I=0.7 | J=0.7 | K=X | L=X | M=0.6 | N=1.3 | O=3.5 | P=3.3 | Q=0.9
+r20: A=4841 | B=General freight trucking. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=4.2 | E=4.5 | F=4.1 | G=3.6 | H=3.6 | I=N | J=0.5 | K=X | L=X | M=N | N=1.4 | O=N | P=3.7 | Q=N
+r21: A=48412 | B=General freight trucking, long-distance. . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=5.1 | E=5.5 | F=5.2 | G=4.8 | H=4.5 | I=N | J=0.7 | K=X | L=X | M=N | N=1.8 | O=N | P=4.7 | Q=N
+r22: A=4842 | B=Specialized freight trucking. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=S | E=S | F=S | G=S | H=4.5 | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r23: A=485 | B=Transit and ground passenger transportation. . . . . . . . . . . . . . . . . . . . . . . .... | C=3.8 | D=3.5 | E=3.6 | F=3 | G=3.7 | H=3.5 | I=1.7 | J=0.6 | K=X | L=X | M=1.9 | N=1.8 | O=3.5 | P=3.5 | Q=1.8
+r24: A=486 | B=Pipeline transportation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=1.6 | E=2.2 | F=1.9 | G=1.7 | H=1.9 | I=N | J=0.9 | K=X | L=X | M=N | N=0.5 | O=N | P=1.9 | Q=N
+r25: A=487 | B=Scenic and sightseeing transportation. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=11.9 | E=17.2 | F=12.9 | G=9.5 | H=11.4 | I=N | J=15.2 | K=X | L=X | M=N | N=3.3 | O=N | P=10.4 | Q=N
+r26: A=488 | B=Support activities for transportation. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.2 | D=4.1 | E=4.4 | F=4 | G=4.2 | H=4.4 | I=0.5 | J=1.2 | K=X | L=X | M=1.4 | N=2.7 | O=4.2 | P=4.3 | Q=1.5
+r27: A=492 | B=Couriers and messengers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=5.4 | D=4.8 | E=4.6 | F=5 | G=6.1 | H=5.8 | I=0.5 | J=0.4 | K=X | L=X | M=0.8 | N=1.1 | O=5 | P=5.6 | Q=0.7
+r28: A=493 | B=Warehousing and storage. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=7.4 | D=7.1 | E=6.8 | F=6.5 | G=6.9 | H=7.9 | I=1 | J=0.8 | K=X | L=X | M=2 | N=2.1 | O=7.1 | P=7.6 | Q=1.8
+r29: (blank)
+r30: A=51 | B=Information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.9 | D=2.8 | E=2.5 | F=2.6 | G=2.4 | H=2.5 | I=0.3 | J=0.3 | K=X | L=X | M=0.7 | N=0.6 | O=2.7 | P=2.4 | Q=0.6
+r31: A=511 | B=Publishing industries (except Internet). . . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.8 | D=5 | E=4.4 | F=4.6 | G=4.3 | H=4.8 | I=0.5 | J=0.8 | K=X | L=X | M=0.9 | N=1.4 | O=4.7 | P=4.5 | Q=0.9
+r32: A=5111 | B=Newspaper, periodical, book, and directory publishers. . . . . . . . . . . . . . . . . . .... | C=N | D=5.2 | E=5.7 | F=4.6 | G=4.4 | H=4.9 | I=N | J=1.1 | K=X | L=X | M=N | N=1.2 | O=N | P=4.9 | Q=N
+r33: A=51111 | B=Newspaper publishers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=10.1 | E=10.3 | F=9.3 | G=8.5 | H=7.9 | I=N | J=0.8 | K=X | L=X | M=N | N=2.5 | O=N | P=8.7 | Q=N
+r34: A=51112 | B=Periodical publishers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=9.1 | E=10.6 | F=9.8 | G=9.4 | H=9.6 | I=N | J=2.4 | K=X | L=X | M=N | N=2.1 | O=N | P=9.5 | Q=N
+r35: A=5111 pt | B=Book, directory and mailing list, and other publishers. . . . . . . . . . . . . . . . . . ... | C=N | D=5.7 | E=5 | F=4.6 | G=4.9 | H=5.4 | I=N | J=1.3 | K=X | L=X | M=N | N=0.7 | O=N | P=5.1 | Q=N
+r36: A=5112 | B=Software publishers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=5.2 | D=5.4 | E=4.8 | F=5.1 | G=4.7 | H=5.2 | I=0.6 | J=1 | K=X | L=X | M=1.1 | N=1.5 | O=5.1 | P=4.9 | Q=1
+r37: A=512 | B=Motion picture and sound recording industries. . . . . . . . . . . . . . . . . . . . . . .... | C=1.4 | D=2 | E=2 | F=1.5 | G=2.6 | H=3.6 | I=1.4 | J=1 | K=X | L=X | M=1.4 | N=1.7 | O=1.6 | P=3.3 | Q=1.6
+r38: A=515 | B=Broadcasting (except Internet). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=0.8 | E=0.8 | F=0.8 | G=1 | H=0.9 | I=N | J=0.1 | K=X | L=X | M=N | N=0.4 | O=N | P=0.9 | Q=N
+r39: A=5151 | B=Radio and television broadcasting. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=1.5 | E=1.6 | F=1.4 | G=1.8 | H=1.8 | I=N | J=0.3 | K=X | L=X | M=N | N=0.8 | O=N | P=1.8 | Q=N
+r40: A=5152 | B=Cable and other subscription programming. . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=0.8 | E=0.7 | F=0.8 | G=1 | H=0.9 | I=N | J=0.1 | K=X | L=X | M=N | N=0.1 | O=N | P=0.9 | Q=N
+r41: A=517 | B=Telecommunications. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=1.5 | D=1.6 | E=1.7 | F=1.6 | G=1.7 | H=1.6 | I=0.1 | J=0.2 | K=X | L=X | M=0.3 | N=0.2 | O=1.6 | P=1.6 | Q=0.2
+r42: A=5173 | B=Wired and wireless telecommunications carriers. . . . . . . . . . . . . . . . . . . . . . ... | C=1.6 | D=1.7 | E=1.9 | F=1.7 | G=1.8 | H=1.7 | I=0.1 | J=0.2 | K=X | L=X | M=0.3 | N=0.2 | O=1.7 | P=1.7 | Q=0.2
+r43: A=517311 | B=Wired telecommunications carriers. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.3 | D=2.1 | E=2.2 | F=2.1 | G=2.2 | H=2.1 | I=0.1 | J=0.3 | K=X | L=X | M=0.3 | N=0.2 | O=2.2 | P=2.2 | Q=0.2
+r44: A=517312 | B=Wireless telecommunications carriers \n   (except satellite). . . . . . . . . . . . . . . ... | C=1.7 | D=1.9 | E=2.1 | F=1.9 | G=2.1 | H=2.1 | I=0.3 | J=0.3 | K=X | L=X | M=0.6 | N=0.3 | O=1.9 | P=2.1 | Q=0.3
+r45: A=517 pt | B=Other telecommunications. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=5.3 | E=5.1 | F=5.1 | G=5.1 | H=5 | I=N | J=0.6 | K=X | L=X | M=N | N=0.6 | O=N | P=5.1 | Q=N
+r46: A=518 | B=Data processing, hosting, and related services. . . . . . . . . . . . . . . . . . . . . . ... | C=7.8 | D=7.3 | E=7.1 | F=7 | G=6.5 | H=6.2 | I=0.5 | J=0.5 | K=X | L=X | M=2.6 | N=2.6 | O=7.4 | P=6.1 | Q=2.6
+r47: A=519 | B=Other information services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=4.3 | D=4.8 | E=5 | F=4.9 | G=5.1 | H=5.5 | I=0.9 | J=0.9 | K=X | L=X | M=1.1 | N=1.1 | O=4.7 | P=5.4 | Q=1
+r48: (blank)
+r49: A=52 | B=Finance and insurance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.3 | D=2.4 | E=2.3 | F=2.3 | G=2.2 | H=2 | I=0.3 | J=0.2 | K=X | L=X | M=0.3 | N=0.5 | O=2.3 | P=2 | Q=0.3
+r50: A=52 pt | B=Finance and insurance (except monetary authorities-central bank). . . . . . . . . . . . . ... | C=N | D=2.4 | E=2.4 | F=2.3 | G=2.3 | H=2 | I=N | J=0.3 | K=X | L=X | M=N | N=0.6 | O=N | P=2.1 | Q=N
+r51: A=521 | B=Monetary authorities-central bank. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=0 | E=0 | F=0 | G=0 | H=0 | I=N | J=0 | K=X | L=X | M=N | N=0 | O=N | P=0 | Q=N
+r52: A=522 | B=Credit intermediation and related activities. . . . . . . . . . . . . . . . . . . . . . . ... | C=3.9 | D=3.7 | E=3.9 | F=3.8 | G=4 | H=4 | I=0.7 | J=0.3 | K=X | L=X | M=1 | N=1 | O=3.8 | P=4 | Q=0.7
+r53: A=5221 | B=Depository credit intermediation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=6.4 | E=6.9 | F=6.8 | G=6.5 | H=6.5 | I=N | J=0.8 | K=X | L=X | M=N | N=1.2 | O=N | P=6.5 | Q=N
+r54: A=5222 | B=Nondepository credit intermediation. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=5.9 | E=5.9 | F=6 | G=6.6 | H=6.4 | I=N | J=0.4 | K=X | L=X | M=N | N=1.6 | O=N | P=6.3 | Q=N
+r55: A=5223 | B=Activities related to credit intermediation. . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=4.6 | E=4.7 | F=4.5 | G=4.6 | H=4.5 | I=N | J=0.6 | K=X | L=X | M=N | N=1.2 | O=N | P=4.6 | Q=N
+r56: A=523 | B=Securities, commodity contracts, and other financial investments\n   and related activitie... | C=N | D=9.2 | E=9.1 | F=9.7 | G=9.8 | H=8.7 | I=N | J=0.9 | K=X | L=X | M=N | N=1.8 | O=N | P=8.8 | Q=N
+r57: A=5231 | B=Securities and commodity contracts intermediation\n   and brokerage. . . . . . . . . . . .... | C=N | D=19.2 | E=19.3 | F=19.8 | G=19.1 | H=17.5 | I=N | J=0.9 | K=X | L=X | M=N | N=2.8 | O=N | P=17.7 | Q=N
+r58: A=5232 | B=Securities and commodity exchanges. . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=0.2 | E=0.2 | F=0.2 | G=0.2 | H=0.2 | I=N | J=0.1 | K=X | L=X | M=N | N=0.1 | O=N | P=0.2 | Q=N
+r59: A=5239 | B=Other financial investment activities. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=4.6 | E=4.2 | F=4.8 | G=5.1 | H=4.9 | I=N | J=1.3 | K=X | L=X | M=N | N=1.8 | O=N | P=4.5 | Q=N
+r60: A=524 | B=Insurance carriers and related activities. . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.3 | D=2.6 | E=2.4 | F=2.2 | G=2.3 | H=2.1 | I=0.4 | J=0.3 | K=X | L=X | M=0.4 | N=0.6 | O=2.4 | P=2.2 | Q=0.3
+r61: A=5241 | B=Insurance carriers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=3.2 | E=3 | F=2.8 | G=2.9 | H=2.7 | I=N | J=0.4 | K=X | L=X | M=N | N=0.8 | O=N | P=2.8 | Q=N
+r62: A=5242 | B=Agencies, brokerages, and other insurance related activities. . . . . . . . . . . . . . . ... | C=N | D=3 | E=3.2 | F=3 | G=3.1 | H=2.7 | I=N | J=0.6 | K=X | L=X | M=N | N=0.6 | O=N | P=2.9 | Q=N
+r63: (blank)
+r64: A=53 | B=Real estate and rental and leasing. . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=2 | D=2.1 | E=1.9 | F=2.2 | G=2 | H=2 | I=0.2 | J=0.5 | K=X | L=X | M=0.6 | N=0.6 | O=2 | P=1.8 | Q=0.5
+r65: A=531 | B=Real estate. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=1.6 | D=1.5 | E=1.3 | F=1.5 | G=1.5 | H=1.4 | I=0.4 | J=0.6 | K=X | L=X | M=0.9 | N=0.9 | O=1.4 | P=1.2 | Q=0.7
+r66: A=5311 | B=Lessors of real estate. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=1.8 | E=1.4 | F=1.6 | G=1.4 | H=1.2 | I=N | J=0.9 | K=X | L=X | M=N | N=1.5 | O=N | P=1.3 | Q=N
+r67: A=5312 | B=Offices of real estate agents and brokers. . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=4 | E=3.9 | F=4.6 | G=4.5 | H=4.2 | I=N | J=1.6 | K=X | L=X | M=N | N=1.2 | O=N | P=4.1 | Q=N
+r68: A=5313 | B=Activities related to real estate. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=3.3 | E=3.3 | F=3.8 | G=2.8 | H=3.2 | I=N | J=0.8 | K=X | L=X | M=N | N=1.2 | O=N | P=2.8 | Q=N
+r69: A=532 | B=Rental and leasing services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.5 | D=4.8 | E=4.5 | F=4.8 | G=4.5 | H=4.4 | I=0.6 | J=1 | K=X | L=X | M=0.7 | N=1 | O=4.6 | P=4.3 | Q=0.7
+r70: A=5321 | B=Automotive equipment rental and leasing. . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=3.3 | E=3.3 | F=3.4 | G=3.3 | H=3 | I=N | J=0.3 | K=X | L=X | M=N | N=1 | O=N | P=3 | Q=N
+r71: A=53211 | B=Passenger car rental and leasing. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=4.5 | E=4.4 | F=4.7 | G=4.5 | H=3.9 | I=N | J=0.1 | K=X | L=X | M=N | N=0.6 | O=N | P=3.9 | Q=N
+r72: A=53212 | B=Truck, utility trailer, and RV (recreational vehicle)\n   rental and leasing. . . . . . . ... | C=N | D=4.6 | E=5 | F=4.7 | G=4.3 | H=5.8 | I=N | J=0.7 | K=X | L=X | M=N | N=1.9 | O=N | P=5.2 | Q=N
+r73: A=5322 | B=Consumer goods rental. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=9.3 | E=8.3 | F=9.6 | G=8.9 | H=8.9 | I=N | J=8.4 | K=X | L=X | M=N | N=2.3 | O=N | P=7.9 | Q=N
+r74: A=5323 | B=General rental centers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r75: A=5324 | B=Commercial and industrial machinery and equipment\n    rental and leasing. . . . . . . . .... | C=N | D=8.1 | E=7.6 | F=8.3 | G=7.9 | H=7.4 | I=N | J=2.2 | K=X | L=X | M=N | N=2.2 | O=N | P=7.5 | Q=N
+r76: A=533 | B=Lessors of nonfinancial intangible assets\n     (except copyrighted works). . . . . . . . ... | C=N | D=9.4 | E=8.4 | F=8.6 | G=9.2 | H=8.7 | I=N | J=1.9 | K=X | L=X | M=N | N=1.9 | O=N | P=8.7 | Q=N
+r77: (blank)
+r78: A=54 | B=Professional, scientific, and technical services. . . . . . . . . . . . . . . . . . . . . ... | C=2.9 | D=3.1 | E=3.4 | F=2.8 | G=3 | H=3.3 | I=0.8 | J=0.7 | K=X | L=X | M=0.9 | N=0.9 | O=3.1 | P=3 | Q=0.7
+r79: A=5411 | B=Legal services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=6.9 | D=7.3 | E=9.8 | F=6.6 | G=7.4 | H=7.9 | I=2.9 | J=4 | K=X | L=X | M=3.1 | N=2.2 | O=7.7 | P=7.3 | Q=1.6
+r80: A=5412 | B=Accounting, tax preparation, bookkeeping, \n   and payroll services. . . . . . . . . . . .... | C=4.7 | D=4.9 | E=4.8 | F=5.5 | G=4.2 | H=4.3 | I=0.6 | J=1.2 | K=X | L=X | M=1.1 | N=0.9 | O=4.7 | P=4.3 | Q=1
+r81: A=5413 | B=Architectural, engineering, and related services. . . . . . . . . . . . . . . . . . . . . ... | C=5.9 | D=4.6 | E=4.8 | F=4.5 | G=4.4 | H=4.2 | I=1.6 | J=1.4 | K=X | L=X | M=2.3 | N=3.3 | O=5 | P=4.2 | Q=2.6
+r82: A=5413 pt | B=Architectural and related services. . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=8.6 | E=8.7 | F=10 | G=9.7 | H=11.6 | I=N | J=4.3 | K=X | L=X | M=N | N=3.9 | O=N | P=10.5 | Q=N
+r83: A=54133 | B=Engineering services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=5.7 | E=6 | F=4.9 | G=4.5 | H=4.4 | I=N | J=1.5 | K=X | L=X | M=N | N=3.8 | O=N | P=4.4 | Q=N
+r84: A=5414 | B=Specialized design services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=7.1 | E=8.5 | F=8.2 | G=9.5 | H=7.5 | I=N | J=4.4 | K=X | L=X | M=N | N=3.9 | O=N | P=8.6 | Q=N
+r85: A=5415 | B=Computer systems design and related services. . . . . . . . . . . . . . . . . . . . . . . ... | C=8.1 | D=8.2 | E=7.4 | F=7.7 | G=7.8 | H=7.9 | I=0.4 | J=1.3 | K=X | L=X | M=2.1 | N=1.6 | O=7.9 | P=7.7 | Q=1.6
+r86: A=5416 | B=Management, scientific, and technical consulting services. . . . . . . . . . . . . . . . .... | C=3.2 | D=3.7 | E=3.9 | F=3.9 | G=3.8 | H=3.6 | I=1 | J=1.7 | K=X | L=X | M=1.4 | N=2.1 | O=3.5 | P=3.6 | Q=1.1
+r87: A=5417 | B=Scientific research and development services. . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=8.4 | E=8.8 | F=7.6 | G=7.5 | H=7.4 | I=N | J=2.4 | K=X | L=X | M=N | N=1.6 | O=N | P=7.7 | Q=N
+r88: A=5418 | B=Advertising, public relations, and related services. . . . . . . . . . . . . . . . . . . .... | C=2.1 | D=2.4 | E=2.2 | F=2.2 | G=2.5 | H=2.4 | I=0.5 | J=0.8 | K=X | L=X | M=1.1 | N=1.1 | O=2.2 | P=2.4 | Q=0.8
+r89: A=5419 | B=Other professional, scientific, and technical services. . . . . . . . . . . . . . . . . . ... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r90: (blank)
+r91: A=56 | B=Administrative and support and waste management\n   and remediation services. . . . . . . ... | C=2.2 | D=2.2 | E=2.7 | F=2.7 | G=2.7 | H=2.6 | I=0.3 | J=1.1 | K=X | L=X | M=0.9 | N=0.6 | O=2.3 | P=2.6 | Q=0.7
+r92: A=561 | B=Administrative and support services. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.1 | D=2.1 | E=2.8 | F=2.8 | G=2.8 | H=2.5 | I=0.3 | J=1.2 | K=X | L=X | M=1.1 | N=0.8 | O=2.3 | P=2.6 | Q=0.9
+r93: A=5613 | B=Employment services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=6.4 | E=6.9 | F=7.3 | G=7.3 | H=7 | I=N | J=1.6 | K=X | L=X | M=N | N=1.2 | O=N | P=6.7 | Q=N
+r94: A=5615 | B=Travel arrangement and reservation services. . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=7.9 | E=7 | F=6.9 | G=6.4 | H=6.2 | I=N | J=1.7 | K=X | L=X | M=N | N=2.6 | O=N | P=6 | Q=N
+r95: A=561 pt | B=Other administrative and support services. . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r96: A=562 | B=Waste management and remediation services. . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.3 | D=4.3 | E=4 | F=3.6 | G=3.9 | H=4 | I=0.5 | J=0.8 | K=X | L=X | M=0.9 | N=1.3 | O=4.2 | P=3.8 | Q=1.1
+r97: (blank)
+r98: A=61 | B=Educational services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=5.6 | D=6.3 | E=6.3 | F=6.7 | G=5.9 | H=7.8 | I=3.6 | J=2 | K=X | L=X | M=1.8 | N=2.7 | O=5.9 | P=6.7 | Q=1.7
+r99: A=6114 | B=Business schools and computer and management training. . . . . . . . . . . . . . . . . . .... | C=N | D=11 | E=12 | F=12.2 | G=14.1 | H=11.8 | I=N | J=3.1 | K=X | L=X | M=N | N=2.7 | O=N | P=12.3 | Q=N
+r100: A=6115 | B=Technical and trade schools. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=14.5 | E=12.3 | F=16.4 | G=15.1 | H=19.6 | I=N | J=6.5 | K=X | L=X | M=N | N=8 | O=N | P=15.1 | Q=N
+r101: A=6116 | B=Other schools and instruction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=6.1 | E=7.3 | F=8.7 | G=6.4 | H=7.4 | I=N | J=2.4 | K=X | L=X | M=N | N=2.6 | O=N | P=7.2 | Q=N
+r102: A=6117 | B=Educational support services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=5.5 | E=7.9 | F=10.6 | G=9.4 | H=7.7 | I=N | J=3.2 | K=X | L=X | M=N | N=3.1 | O=N | P=8.8 | Q=N
+r103: (blank)
+r104: A=62 | B=Health care and social assistance. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.8 | D=2.7 | E=2.7 | F=2.8 | G=2.8 | H=2.8 | I=0.1 | J=0.2 | K=X | L=X | M=0.3 | N=0.3 | O=2.7 | P=2.8 | Q=0.3
+r105: B=Health care and social assistance - taxable. . . . . . . . . . . . . . . . . . . . . . . .... | C=2.7 | D=2.7 | E=2.6 | F=2.9 | G=3 | H=2.9 | I=0.2 | J=0.4 | K=X | L=X | M=0.3 | N=0.4 | O=2.7 | P=2.9 | Q=0.4
+r106: B=Health care and social assistance - tax-exempt. . . . . . . . . . . . . . . . . . . . . . ... | C=3.2 | D=3.1 | E=3.4 | F=3.3 | G=3.2 | H=2.9 | I=0.3 | J=0.5 | K=X | L=X | M=0.7 | N=0.5 | O=3.2 | P=3.1 | Q=0.4
+r107: A=621 | B=Ambulatory health care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.3 | D=2.4 | E=2.3 | F=2.5 | G=2.6 | H=2.4 | I=0.2 | J=0.5 | K=X | L=X | M=0.2 | N=0.2 | O=2.3 | P=2.4 | Q=0.2
+r108: B=Ambulatory health care services - taxable. . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.8 | D=2.8 | E=2.7 | F=3.1 | G=3 | H=2.8 | I=0.2 | J=0.5 | K=X | L=X | M=0.3 | N=0.2 | O=2.8 | P=2.9 | Q=0.3
+r109: B=Ambulatory health care services - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . ... | C=3.8 | D=3.9 | E=4.1 | F=4.1 | G=3.7 | H=3.8 | I=0.4 | J=1.7 | K=X | L=X | M=1 | N=0.9 | O=3.8 | P=3.8 | Q=0.6
+r110: A=6211 | B=Offices of physicians - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=3.7 | D=3.7 | E=3.3 | F=3.8 | G=3.9 | H=3.8 | I=0.3 | J=0.8 | K=X | L=X | M=0.7 | N=0.8 | O=3.6 | P=3.8 | Q=0.9
+r111: A=6212 | B=Offices of dentists - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r112: A=6213 | B=Offices of other health practitioners - taxable. . . . . . . . . . . . . . . . . . . . . .... | C=N | D=6 | E=5.8 | F=6.3 | G=6.1 | H=6.2 | I=N | J=1 | K=X | L=X | M=N | N=1.6 | O=N | P=6.1 | Q=N
+r113: A=6214 | B=Outpatient care centers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.8 | D=4.6 | E=4.5 | F=4.4 | G=4.3 | H=3.9 | I=0.5 | J=1.1 | K=X | L=X | M=1.7 | N=1.5 | O=4.6 | P=4 | Q=1.3
+r114: B=Outpatient care centers - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=8.1 | E=8.3 | F=8 | G=7.9 | H=7.1 | I=N | J=1 | K=X | L=X | M=N | N=1.7 | O=N | P=7.2 | Q=N
+r115: B=Outpatient care centers - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=S | E=5.8 | F=6.1 | G=4.9 | H=5.1 | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=5 | Q=N
+r116: A=6215 | B=Medical and diagnostic laboratories - taxable. . . . . . . . . . . . . . . . . . . . . . .... | C=4.3 | D=4.3 | E=3.8 | F=3.6 | G=3.2 | H=3 | I=0.8 | J=1 | K=X | L=X | M=2.1 | N=2.5 | O=4.1 | P=2.9 | Q=2.2
+r117: A=6216 | B=Home health care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=4.9 | E=5 | F=4.9 | G=4.7 | H=4.2 | I=N | J=1 | K=X | L=X | M=N | N=1.4 | O=N | P=4.2 | Q=N
+r118: B=Home health care services - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r119: B=Home health care services - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=5.9 | E=5.5 | F=5.3 | G=5.4 | H=5.2 | I=N | J=0.6 | K=X | L=X | M=N | N=1.6 | O=N | P=5.4 | Q=N
+r120: A=6219 | B=Other ambulatory health care services. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=5.5 | D=5.6 | E=4.9 | F=5.3 | G=5.8 | H=5.3 | I=0.7 | J=0.8 | K=X | L=X | M=1.1 | N=1.2 | O=5.3 | P=5.4 | Q=0.6
+r121: B=Other ambulatory health care services - taxable. . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=5.5 | G=5.5 | H=5.5 | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r122: B=Other ambulatory health care services - tax-exempt. . . . . . . . . . . . . . . . . . . . ... | C=N | D=9.2 | E=7.9 | F=7.3 | G=9 | H=8.1 | I=N | J=1.5 | K=X | L=X | M=N | N=1.6 | O=N | P=8.6 | Q=N
+r123: A=622 | B=Hospitals. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=5 | D=4.8 | E=5.3 | F=5.3 | G=5.1 | H=4.9 | I=0.4 | J=0.8 | K=X | L=X | M=0.7 | N=0.4 | O=5 | P=5 | Q=0.5
+r124: B=Hospitals - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=13.9 | D=13.3 | E=13.8 | F=13.9 | G=14 | H=13.5 | I=0.4 | J=0.4 | K=X | L=X | M=0.3 | N=0.4 | O=13.7 | P=13.6 | Q=0.3
+r125: B=Hospitals - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=4.3 | D=4.1 | E=4.6 | F=4.5 | G=4.2 | H=4.1 | I=0.4 | J=0.9 | K=X | L=X | M=0.7 | N=0.4 | O=4.3 | P=4.2 | Q=0.5
+r126: A=6221 | B=General medical and surgical hospitals. . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=4.7 | E=5.2 | F=5.2 | G=4.9 | H=4.7 | I=N | J=0.9 | K=X | L=X | M=N | N=0.4 | O=N | P=4.9 | Q=N
+r127: B=General medical and surgical hospitals - taxable. . . . . . . . . . . . . . . . . . . . . ... | C=N | D=12.6 | E=13.1 | F=13.5 | G=13.4 | H=13 | I=N | J=0.4 | K=X | L=X | M=N | N=0.4 | O=N | P=13 | Q=N
+r128: B=General medical and surgical hospitals - tax-exempt. . . . . . . . . . . . . . . . . . . .... | C=N | D=4.2 | E=4.8 | F=4.6 | G=4.3 | H=4.2 | I=N | J=1 | K=X | L=X | M=N | N=0.4 | O=N | P=4.4 | Q=N
+r129: A=6222 | B=Psychiatric and substance abuse hospitals. . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=6.1 | E=5.9 | F=5.9 | G=6.2 | H=6.2 | I=N | J=0.6 | K=X | L=X | M=N | N=0.5 | O=N | P=6.2 | Q=N
+r130: B=Psychiatric and substance abuse hospitals - taxable. . . . . . . . . . . . . . . . . . . .... | C=N | D=7.7 | E=8.2 | F=8 | G=8.3 | H=8.2 | I=N | J=0.5 | K=X | L=X | M=N | N=1.5 | O=N | P=8.3 | Q=N
+r131: B=Psychiatric and substance abuse hospitals - tax-exempt. . . . . . . . . . . . . . . . . . ... | C=N | D=9.4 | E=8.6 | F=8.6 | G=9.3 | H=9.3 | I=N | J=0.8 | K=X | L=X | M=N | N=0.8 | O=N | P=9.2 | Q=N
+r132: A=6223 | B=Specialty (except psychiatric and substance abuse) hospitals. . . . . . . . . . . . . . . ... | C=N | D=14.1 | E=13.8 | F=13.7 | G=14 | H=13.7 | I=N | J=0.3 | K=X | L=X | M=N | N=0.7 | O=N | P=13.8 | Q=N
+r133: B=Specialty (except psychiatric and substance abuse)\n   hospitals - taxable. . . . . . . . ... | C=N | D=23.7 | E=23.9 | F=23.2 | G=24.2 | H=22.9 | I=N | J=0.2 | K=X | L=X | M=N | N=1.7 | O=N | P=23.6 | Q=N
+r134: B=Specialty (except psychiatric and substance abuse)\n   hospitals - tax-exempt. . . . . . .... | C=N | D=8 | E=6.7 | F=7.4 | G=7.3 | H=8 | I=N | J=1.2 | K=X | L=X | M=N | N=0.7 | O=N | P=7.4 | Q=N
+r135: A=623 | B=Nursing and residential care facilities. . . . . . . . . . . . . . . . . . . . . . . . . .... | C=S | D=2 | E=2.1 | F=2.5 | G=2.6 | H=2.6 | I=S | J=0.7 | K=X | L=X | M=S | N=1.5 | O=S | P=2.6 | Q=S
+r136: B=Nursing and residential care facilities - taxable. . . . . . . . . . . . . . . . . . . . .... | C=S | D=S | E=S | F=S | G=S | H=S | I=S | J=S | K=X | L=X | M=S | N=S | O=S | P=S | Q=S
+r137: B=Nursing and residential care facilities - tax-exempt. . . . . . . . . . . . . . . . . . . ... | C=5.3 | D=4.8 | E=5 | F=4.7 | G=5.2 | H=5 | I=0.9 | J=1 | K=X | L=X | M=0.9 | N=0.7 | O=5 | P=5.1 | Q=0.5
+r138: A=624 | B=Social assistance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=4.4 | D=4.3 | E=4.5 | F=5 | G=4 | H=4.2 | I=0.7 | J=1.2 | K=X | L=X | M=1.3 | N=0.7 | O=4.4 | P=4.1 | Q=0.8
+r139: B=Social assistance - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r140: B=Social assistance - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=6.2 | E=6.2 | F=6.6 | G=5.7 | H=5.1 | I=N | J=2 | K=X | L=X | M=N | N=1.7 | O=N | P=5.3 | Q=N
+r141: A=6241 | B=Individual and family services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=6.8 | E=6.9 | F=7.3 | G=6.6 | H=6 | I=N | J=0.7 | K=X | L=X | M=N | N=1.3 | O=N | P=6.3 | Q=N
+r142: A=6242 | B=Community food and housing, and emergency\n   and other relief services. . . . . . . . . .... | C=N | D=6.7 | E=7.7 | F=7.7 | G=5.4 | H=7.7 | I=N | J=1.8 | K=X | L=X | M=N | N=2.8 | O=N | P=6.7 | Q=N
+r143: A=6243 | B=Vocational rehabilitation services. . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=16.7 | E=16.3 | F=15.5 | G=15.5 | H=14.4 | I=N | J=2.5 | K=X | L=X | M=N | N=2.9 | O=N | P=14.8 | Q=N
+r144: A=6244 | B=Child day care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=7.2 | G=S | H=6.7 | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r145: B=Child day care services - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r146: B=Child day care services - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=16.2 | E=13 | F=18.4 | G=S | H=13.4 | I=N | J=12.9 | K=X | L=X | M=N | N=7.6 | O=N | P=S | Q=N
+r147: (blank)
+r148: A=71 | B=Arts, entertainment, and recreation. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.5 | D=2.3 | E=2.7 | F=2.8 | G=3 | H=2.6 | I=1.7 | J=1.6 | K=X | L=X | M=1.5 | N=0.9 | O=2.3 | P=2.6 | Q=0.7
+r149: B=Arts, entertainment, and recreation - taxable. . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=3.1 | E=3.2 | F=3.1 | G=3.5 | H=3.3 | I=N | J=1.8 | K=X | L=X | M=N | N=1.1 | O=N | P=3.2 | Q=N
+r150: B=Arts, entertainment, and recreation - tax-exempt. . . . . . . . . . . . . . . . . . . . . ... | C=N | D=3.4 | E=4.6 | F=4 | G=3 | H=3.3 | I=N | J=2.1 | K=X | L=X | M=N | N=1.2 | O=N | P=3.3 | Q=N
+r151: A=711 | B=Performing arts, spectator sports, and related industries. . . . . . . . . . . . . . . . .... | C=2.7 | D=2.6 | E=4.5 | F=3.5 | G=2.5 | H=2 | I=3.7 | J=3.4 | K=X | L=X | M=1.8 | N=1.7 | O=2.3 | P=2.2 | Q=0.9
+r152: B=Performing arts, spectator sports, \n   and related industries - taxable. . . . . . . . . ... | C=N | D=2.9 | E=5.2 | F=3.9 | G=2.7 | H=2.5 | I=N | J=4.1 | K=X | L=X | M=N | N=1.8 | O=N | P=2.4 | Q=N
+r153: B=Performing arts, spectator sports, \n   and related industries - tax-exempt. . . . . . . .... | C=N | D=5 | E=5.4 | F=6 | G=6 | H=6.8 | I=N | J=4.4 | K=X | L=X | M=N | N=3.2 | O=N | P=5.1 | Q=N
+r154: A=7111 | B=Performing arts companies. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=8.9 | E=7.2 | F=7.2 | G=6.8 | H=3.5 | I=N | J=13 | K=X | L=X | M=N | N=8.1 | O=N | P=3.3 | Q=N
+r155: B=Performing arts companies - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=12.3 | E=9.1 | F=9.6 | G=7.4 | H=4.6 | I=N | J=22.2 | K=X | L=X | M=N | N=13 | O=N | P=2.5 | Q=N
+r156: B=Performing arts companies - tax-exempt. . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=6.4 | E=6.7 | F=7.7 | G=8.9 | H=6.2 | I=N | J=6.2 | K=X | L=X | M=N | N=4.7 | O=N | P=6.4 | Q=N
+r157: A=7112 | B=Spectator sports - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=2 | E=9.5 | F=5.9 | G=2.9 | H=3.5 | I=N | J=9.8 | K=X | L=X | M=N | N=2 | O=N | P=3.6 | Q=N
+r158: A=7113 | B=Promoters of performing arts, sports, and similar events. . . . . . . . . . . . . . . . . ... | C=N | D=4.3 | E=4.7 | F=5.9 | G=5.3 | H=5.6 | I=N | J=3.4 | K=X | L=X | M=N | N=1.8 | O=N | P=4.2 | Q=N
+r159: B=Promoters of performing arts, sports, \n   and similar events - taxable. . . . . . . . . .... | C=N | D=4 | E=5.6 | F=6.8 | G=6.8 | H=5.1 | I=N | J=4 | K=X | L=X | M=N | N=2.2 | O=N | P=4.6 | Q=N
+r160: B=Promoters of performing arts, sports, \n   and similar events - tax-exempt. . . . . . . . ... | C=N | D=11.6 | E=6 | F=9.8 | G=10.7 | H=11.8 | I=N | J=7.9 | K=X | L=X | M=N | N=6.7 | O=N | P=8.1 | Q=N
+r161: A=7114 | B=Agents and managers for artists, athletes, entertainers, \n   and other public figures - t... | C=N | D=7 | E=9.6 | F=9.4 | G=6.1 | H=7.3 | I=N | J=3.2 | K=X | L=X | M=N | N=3.5 | O=N | P=7.2 | Q=N
+r162: A=7115 | B=Independent artists, writers, and performers - taxable. . . . . . . . . . . . . . . . . . ... | C=N | D=13.6 | E=11.5 | F=11.3 | G=14.1 | H=12.3 | I=N | J=10.1 | K=X | L=X | M=N | N=10.1 | O=N | P=S | Q=N
+r163: A=712 | B=Museums, historical sites, and similar institutions. . . . . . . . . . . . . . . . . . . .... | C=6.3 | D=6.6 | E=7.3 | F=5.1 | G=3.7 | H=4.3 | I=3.5 | J=5.1 | K=X | L=X | M=4.3 | N=5.4 | O=6.3 | P=4.1 | Q=4
+r164: B=Museums, historical sites, and similar institutions - tax-exempt. . . . . . . . . . . . . ... | C=N | D=6.8 | E=7.6 | F=5 | G=4.8 | H=4.5 | I=N | J=5.2 | K=X | L=X | M=N | N=6.5 | O=N | P=4.6 | Q=N
+r165: A=713 | B=Amusement, gambling, and recreation industries. . . . . . . . . . . . . . . . . . . . . . ... | C=4.4 | D=4 | E=4.6 | F=5.3 | G=5.2 | H=4.3 | I=1.1 | J=1.9 | K=X | L=X | M=1.4 | N=0.6 | O=4.2 | P=4.4 | Q=0.4
+r166: B=Amusement, gambling, and recreation industries - taxable. . . . . . . . . . . . . . . . . ... | C=N | D=4.7 | E=5.1 | F=5.8 | G=6.1 | H=5.2 | I=N | J=1.8 | K=X | L=X | M=N | N=1 | O=N | P=5.3 | Q=N
+r167: B=Amusement, gambling, and recreation industries - tax-exempt. . . . . . . . . . . . . . . .... | C=N | D=7.1 | E=9.5 | F=8.9 | G=7.6 | H=6.9 | I=N | J=5.1 | K=X | L=X | M=N | N=4.2 | O=N | P=6.6 | Q=N
+r168: A=7131 | B=Amusement parks and arcades - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=4.7 | E=4.1 | F=3.2 | G=5.7 | H=4.3 | I=N | J=1.2 | K=X | L=X | M=N | N=2 | O=N | P=4.2 | Q=N
+r169: A=7132 | B=Gambling industries - taxable. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=12.1 | E=12.3 | F=13.6 | G=13.2 | H=11.6 | I=N | J=0.7 | K=X | L=X | M=N | N=2.3 | O=N | P=12.1 | Q=N
+r170: A=7139 | B=Other amusement and recreation industries. . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=4 | E=5.4 | F=6.4 | G=S | H=4.8 | I=N | J=3.6 | K=X | L=X | M=N | N=1.7 | O=N | P=S | Q=N
+r171: B=Other amusement and recreation industries - taxable. . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=5.6 | F=6.7 | G=S | H=5.8 | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r172: B=Other amusement and recreation industries - tax-exempt. . . . . . . . . . . . . . . . . . ... | C=N | D=7.1 | E=9.5 | F=8.9 | G=7.6 | H=6.9 | I=N | J=5.1 | K=X | L=X | M=N | N=4.2 | O=N | P=6.6 | Q=N
+r173: (blank)
+r174: A=721 | B=Accommodation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=2.6 | D=2.6 | E=2.9 | F=2.7 | G=2.7 | H=2.7 | I=0.5 | J=0.4 | K=X | L=X | M=0.4 | N=0.5 | O=2.7 | P=2.7 | Q=0.3
+r175: A=7211 | B=Traveler accommodation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=2.7 | E=3 | F=2.7 | G=2.8 | H=2.8 | I=N | J=0.5 | K=X | L=X | M=N | N=0.5 | O=N | P=2.8 | Q=N
+r176: A=7212 | B=RV (recreational vehicle) parks and recreational camps. . . . . . . . . . . . . . . . . . ... | C=N | D=3.2 | E=6.4 | F=6.6 | G=4 | H=4.2 | I=N | J=7.5 | K=X | L=X | M=N | N=3 | O=N | P=3.3 | Q=N
+r177: A=7213 | B=Rooming and boarding houses. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=12.2 | E=15.7 | F=13.6 | G=7.3 | H=10 | I=N | J=4 | K=X | L=X | M=N | N=2.3 | O=N | P=8.4 | Q=N
+r178: (blank)
+r179: A=81 | B=Other services (except public administration). . . . . . . . . . . . . . . . . . . . . . .... | C=1.6 | D=1.8 | E=3 | F=1.4 | G=1.8 | H=1.5 | I=0.7 | J=2.2 | K=X | L=X | M=1.1 | N=1.5 | O=2 | P=1.8 | Q=1.2
+r180: A=811 | B=Repair and maintenance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=4.9 | D=4.9 | E=5 | F=4.6 | G=4.5 | H=4.1 | I=1.1 | J=1.2 | K=X | L=X | M=3 | N=2.2 | O=4.9 | P=4.1 | Q=2.4
+r181: A=8111 | B=Automotive repair and maintenance. . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=8.7 | E=8.6 | F=8.3 | G=8.1 | H=7.7 | I=N | J=2.1 | K=X | L=X | M=N | N=2.6 | O=N | P=7.7 | Q=N
+r182: A=8112 | B=Electronic and precision equipment repair and maintenance. . . . . . . . . . . . . . . . .... | C=N | D=6.1 | E=6 | F=5.8 | G=6.6 | H=6.6 | I=N | J=3.2 | K=X | L=X | M=N | N=3.3 | O=N | P=6.2 | Q=N
+r183: A=8113 | B=Commercial and industrial machinery and equipment\n   (except automotive and electronic) r... | C=N | D=12.7 | E=13.1 | F=14.2 | G=14.4 | H=13.3 | I=N | J=2.6 | K=X | L=X | M=N | N=3.1 | O=N | P=13.7 | Q=N
+r184: A=8114 | B=Personal and household goods repair and maintenance. . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r185: A=812 | B=Personal and laundry services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=S | D=S | E=S | F=S | G=S | H=S | I=S | J=S | K=X | L=X | M=S | N=S | O=S | P=S | Q=S
+r186: A=8121 | B=Personal care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r187: A=8122 | B=Death care services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=10.8 | E=12.3 | F=12 | G=10.7 | H=10.2 | I=N | J=2.4 | K=X | L=X | M=N | N=2.8 | O=N | P=10.9 | Q=N
+r188: A=8123 | B=Drycleaning and laundry services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... | C=N | D=6.5 | E=7.1 | F=7.4 | G=7.1 | H=7.2 | I=N | J=2.3 | K=X | L=X | M=N | N=2.9 | O=N | P=7.2 | Q=N
+r189: A=8129 | B=Other personal services. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | C=N | D=S | E=S | F=S | G=S | H=S | I=N | J=S | K=X | L=X | M=N | N=S | O=N | P=S | Q=N
+r190: A=813 | B=Religious, grantmaking, civic, professional, \n   and similar organizations - tax-exempt. ... | C=N | D=3.2 | E=5.4 | F=2.6 | G=2.7 | H=3 | I=N | J=4.6 | K=X | L=X | M=N | N=2.5 | O=N | P=3.3 | Q=N
+r191: A=(a) Advance estimate.     (r) Revised estimate.   Z Absolute value is less than .05.
+r192: A=S  Corresponding estimate in Table A4 does not meet publication standards because of high ...
+r193: (blank)
+r194: A=N Not available for advance release.
+r195: A=X Not applicable. Estimated measures of sampling variability are provided for the estimate...
+r196: A=Note: Estimated measures of sampling variability are based on data not adjusted for season...
+r197: (blank)
+r198: A=Source: U.S. Census Bureau, Quarterly Services Survey, November 19, 2026, Project No. P-75...

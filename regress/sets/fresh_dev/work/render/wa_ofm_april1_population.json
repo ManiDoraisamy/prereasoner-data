@@ -1,0 +1,18 @@
+{
+ "file": "wa_ofm_april1_population.xlsx",
+ "sheets": [
+  {
+   "name": "Population",
+   "rows": 455,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Notations",
+   "rows": 461,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 71731
+}

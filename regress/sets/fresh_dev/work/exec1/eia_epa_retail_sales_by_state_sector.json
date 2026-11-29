@@ -1,0 +1,88 @@
+{
+ "id": "eia_epa_retail_sales_by_state_sector",
+ "file": "eia_epa_retail_sales_by_state_sector.xlsx",
+ "questions": [
+  {
+   "question": "How many New England states recorded more than 10,000 thousand megawatthours of total electricity sales across all sectors in 2025?",
+   "sheet": "epa_02_08",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\nne_states = ['Connecticut', 'Maine', 'Massachusetts', 'New Hampshire', 'Rhode Island', 'Vermont']\nsub = df[df[0].isin(ne_states)]\nresult = int((pd.to_numeric(sub[9], errors='coerce') > 10000).sum())",
+   "qid": "eia_epa_retail_sales_by_state_sector#1",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total industrial electricity sales in 2025 across all states where transportation sector sales exceeded 400 thousand megawatthours?",
+   "sheet": "epa_02_08",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "158067",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\ndivisions = [\n    'New England', 'Middle Atlantic', 'East North Central', 'West North Central',\n    'South Atlantic', 'East South Central', 'West South Central', 'Mountain',\n    'Pacific Contiguous', 'Pacific Noncontiguous', 'U.S. Total'\n]\ndata_rows = df.iloc[4:66].copy()\nstates = data_rows[~data_rows[0].isin(divisions)]\ntrans = pd.to_numeric(states[7], errors='coerce')\nind = pd.to_numeric(states[5], errors='coerce')\nresult = int(ind[trans > 400].sum())",
+   "qid": "eia_epa_retail_sales_by_state_sector#2",
+   "pass1": true,
+   "result": 158067,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among the states in the Middle Atlantic division, what was the average industrial electricity sales in 2025, in thousand megawatthours?",
+   "sheet": "epa_02_08",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "22934",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\nma_states = ['New Jersey', 'New York', 'Pennsylvania']\nsub = df[df[0].isin(ma_states)]\nresult = int(pd.to_numeric(sub[5], errors='coerce').mean())",
+   "qid": "eia_epa_retail_sales_by_state_sector#3",
+   "pass1": true,
+   "result": 22934,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three states had the highest total electricity sales across all sectors in 2025?",
+   "sheet": "epa_02_08",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"Texas\", \"Florida\", \"California\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\ndivisions = [\n    'New England', 'Middle Atlantic', 'East North Central', 'West North Central',\n    'South Atlantic', 'East South Central', 'West South Central', 'Mountain',\n    'Pacific Contiguous', 'Pacific Noncontiguous', 'U.S. Total'\n]\ndata_rows = df.iloc[4:66].copy()\nstates = data_rows[~data_rows[0].isin(divisions)].copy()\nstates['sales'] = pd.to_numeric(states[9], errors='coerce')\nresult = states.sort_values(by='sales', ascending=False).head(3)[0].tolist()",
+   "qid": "eia_epa_retail_sales_by_state_sector#4",
+   "pass1": true,
+   "result": [
+    "Texas",
+    "Florida",
+    "California"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between New York and Pennsylvania, which state had higher electricity sales to commercial customers in 2025?",
+   "sheet": "epa_02_08",
+   "kind": "comparison",
+   "answer_type": "name",
+   "answer": "New York",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\nny_comm = pd.to_numeric(df.loc[df[0] == 'New York', 3].values[0])\npa_comm = pd.to_numeric(df.loc[df[0] == 'Pennsylvania', 3].values[0])\nresult = 'New York' if ny_comm > pa_comm else 'Pennsylvania'",
+   "qid": "eia_epa_retail_sales_by_state_sector#5",
+   "pass1": true,
+   "result": "New York",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did residential electricity sales in Texas exceed commercial electricity sales in Texas in 2025?",
+   "sheet": "epa_02_08",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\ntx_row = df[df[0] == 'Texas'].iloc[0]\nres_sales = pd.to_numeric(tx_row[1])\ncomm_sales = pd.to_numeric(tx_row[3])\nresult = 'yes' if res_sales > comm_sales else 'no'",
+   "qid": "eia_epa_retail_sales_by_state_sector#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -40,5 +40,47 @@
   "sha256": "139264db5233859072619ca9ac88c54a918a0296edb7413ce164b0db9cf9d45f",
   "retrieved_utc": "2026-11-11T23:40:57Z",
   "reason": "all 12 generated programs failed (two rounds), so no question passed the first check"
+ },
+ "hud_fair_market_rents_fy2025": {
+  "file": "hud_fair_market_rents_fy2025.xlsx",
+  "bytes": 362523,
+  "sha256": "21217df7d8c5c2bd6633fe8d3deb460d7114712ac809fe1644235980240f2ab5",
+  "retrieved_utc": "2026-11-29T07:31:26Z",
+  "reason": "openpyxl cannot read the workbook (invalid XML in its properties), so render.py and pandas fail"
+ },
+ "uscourts_bankruptcy_filings_f2": {
+  "file": "uscourts_bankruptcy_filings_f2.xlsx",
+  "bytes": 26968,
+  "sha256": "9b5d266aced475b19cd5b50c6e64c8ab447d11ddb22594a90304cb83eec85a6d",
+  "retrieved_utc": "2026-11-29T07:31:23Z",
+  "reason": "left out at the unseen set's owner's check (2026-11-29): another edition of a table the unseen set holds; no file or question kept"
+ },
+ "uscourts_civil_cases_c1": {
+  "file": "uscourts_civil_cases_c1.xlsx",
+  "bytes": 18822,
+  "sha256": "602c6fc500a2e27abfbb02a48ba10f13e157af9bd932b5e987a19de57c3745f6",
+  "retrieved_utc": "2026-11-29T07:31:21Z",
+  "reason": "left out at the unseen set's owner's check (2026-11-29): the same site (www.uscourts.gov) the unseen set alone draws on; no file or question kept"
+ },
+ "uscourts_appeals_b1": {
+  "file": "uscourts_appeals_b1.xlsx",
+  "bytes": 20143,
+  "sha256": "1443b105014a999250d5ca751c5b10891602814554caa6241103b526cb8c33b7",
+  "retrieved_utc": "2026-11-29T07:31:22Z",
+  "reason": "left out at the unseen set's owner's check (2026-11-29): the same site (www.uscourts.gov) the unseen set alone draws on; no file or question kept"
+ },
+ "eia_aeo_total_energy_supply": {
+  "file": "eia_aeo_total_energy_supply.xlsx",
+  "bytes": 28460,
+  "sha256": "ae65553c9d4470c3bf75e752b259f473bb6edc8cd6ed454b291f68ec4479daee",
+  "retrieved_utc": "2026-11-29T07:31:15Z",
+  "reason": "all 6 generated programs failed (their labels carry leading spaces the rendering trims), so no question passed the first check"
+ },
+ "census_quarterly_services_survey": {
+  "file": "census_quarterly_services_survey.xlsx",
+  "bytes": 76842,
+  "sha256": "d9954c9a706a068ccc160a995e24a375ec9733229555e1bcb25eef2aeaba05df",
+  "retrieved_utc": "2026-11-29T07:31:19Z",
+  "reason": "generation returned no valid JSON in three tries, so the workbook has no candidate"
  }
 }

@@ -1,0 +1,12 @@
+{
+ "file": "nydoh_radon_tests_by_county.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 118,
+   "cols": 13,
+   "shown_whole": true
+  }
+ ],
+ "chars": 18578
+}

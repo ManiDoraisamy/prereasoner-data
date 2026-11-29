@@ -1,0 +1,110 @@
+{
+ "id": "nydoh_radon_tests_by_county",
+ "file": "nydoh_radon_tests_by_county.csv",
+ "questions": [
+  {
+   "question": "What is the single highest radon test reading recorded in Oneida county for basement tests?",
+   "sheet": "",
+   "kind": "lookup",
+   "answer_type": "number",
+   "answer": "601.4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\nval = df[(df['County'] == 'ONEIDA') & (df['Test Location in Home'] == 'Basement')]['Highest Reading'].iloc[0]\nresult = float(val)",
+   "qid": "nydoh_radon_tests_by_county#1",
+   "pass1": true,
+   "result": 601.4,
+   "error": null,
+   "reject1": null,
+   "pass2": true,
+   "check_stated": "601.4",
+   "check_program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\nsub = df[(df['County'] == 'ONEIDA') & (df['Test Location in Home'] == 'Basement')]\nresult = float(sub['Highest Reading'].iloc[0])",
+   "check_result": 601.4,
+   "check_error": null,
+   "reject2": null
+  },
+  {
+   "question": "How many county test records for 1st floor locations have an average radon concentration of at least 4.0 pCi/L?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\nresult = int(((df['Test Location in Home'] == '1st Floor') & (df['Average Radon pCi/L'] >= 4.0)).sum())",
+   "qid": "nydoh_radon_tests_by_county#2",
+   "pass1": false,
+   "result": 8,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "How many total homes were tested in basements across all counties categorized in the Red radon score grouping?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "45686",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\nsubset = df[(df['Test Location in Home'] == 'Basement') & (df['Average Radon Score Grouping'] == 'Red')]\nresult = int(subset['# of Homes Tested'].sum())",
+   "qid": "nydoh_radon_tests_by_county#3",
+   "pass1": false,
+   "result": 67600,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "What is the mean number of basement tests that measured 20 pCi/L or higher across all counties categorized in the Red group, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "136.21",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\nsubset = df[(df['Test Location in Home'] == 'Basement') & (df['Average Radon Score Grouping'] == 'Red')]\nresult = round(float(subset['Number of Radon Tests >=20 pCi/L'].mean()), 2)",
+   "qid": "nydoh_radon_tests_by_county#4",
+   "pass1": false,
+   "result": 126.95,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "Which three counties recorded the highest individual radon readings among all basement tests?",
+   "sheet": "",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"ONEIDA\", \"CATTARAUGUS\", \"STEUBEN\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\nbasement_df = df[df['Test Location in Home'] == 'Basement']\ntop3 = basement_df.sort_values(by='Highest Reading', ascending=False).head(3)\nresult = top3['County'].tolist()",
+   "qid": "nydoh_radon_tests_by_county#5",
+   "pass1": true,
+   "result": [
+    "ONEIDA",
+    "CATTARAUGUS",
+    "STEUBEN"
+   ],
+   "error": null,
+   "reject1": null,
+   "pass2": true,
+   "check_stated": "[\"ONEIDA\", \"CATTARAUGUS\", \"STEUBEN\"]",
+   "check_program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\nsub = df[df['Test Location in Home'] == 'Basement']\ntop3 = sub.sort_values(by='Highest Reading', ascending=False).head(3)\nresult = top3['County'].tolist()",
+   "check_result": [
+    "ONEIDA",
+    "CATTARAUGUS",
+    "STEUBEN"
+   ],
+   "check_error": null,
+   "reject2": null
+  },
+  {
+   "question": "Did Cortland County report a higher average radon level in basements than Chemung County?",
+   "sheet": "",
+   "kind": "comparison",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\ncortland = df[(df['County'] == 'CORTLAND') & (df['Test Location in Home'] == 'Basement')]['Average Radon pCi/L'].iloc[0]\nchemung = df[(df['County'] == 'CHEMUNG') & (df['Test Location in Home'] == 'Basement')]['Average Radon pCi/L'].iloc[0]\nresult = 'yes' if cortland > chemung else 'no'",
+   "qid": "nydoh_radon_tests_by_county#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null,
+   "pass2": true,
+   "check_stated": "yes",
+   "check_program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_radon_tests_by_county.csv')\ncortland = df[(df['County'] == 'CORTLAND') & (df['Test Location in Home'] == 'Basement')]['Average Radon pCi/L'].values[0]\nchemung = df[(df['County'] == 'CHEMUNG') & (df['Test Location in Home'] == 'Basement')]['Average Radon pCi/L'].values[0]\nresult = 'yes' if cortland > chemung else 'no'",
+   "check_result": "yes",
+   "check_error": null,
+   "reject2": null
+  }
+ ]
+}

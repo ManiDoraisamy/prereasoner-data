@@ -1,0 +1,35 @@
+{
+ "id": "eia_epa_retail_sales_by_state_sector",
+ "answers": [
+  {
+   "id": "eia_epa_retail_sales_by_state_sector#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\n\n# New England states appear between 'New England' and 'Middle Atlantic'\nstates = []\nrecording = False\nfor _, row in df.iterrows():\n    val = str(row[0]).strip()\n    if val == 'New England':\n        recording = True\n        continue\n    elif val == 'Middle Atlantic':\n        break\n    if recording and val:\n        states.append(row)\n\nne_df = pd.DataFrame(states)\n# Column 9 is All Sectors Year 2025\nresult = int((pd.to_numeric(ne_df[9]) > 10000).sum())\n"
+  },
+  {
+   "id": "eia_epa_retail_sales_by_state_sector#2",
+   "answer": "158067",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\n\ndivisions = {\n    'New England', 'Middle Atlantic', 'East North Central', 'West North Central',\n    'South Atlantic', 'East South Central', 'West South Central', 'Mountain',\n    'Pacific Contiguous', 'Pacific Noncontiguous', 'U.S. Total'\n}\n\n# Data rows start after header row 3 (index 3) and end before note row 66 (index 66)\ndata = df.iloc[4:66].copy()\ndata = data[~data[0].astype(str).str.strip().isin(divisions)]\n\ntransport_2025 = pd.to_numeric(data[7], errors='coerce')\nindustrial_2025 = pd.to_numeric(data[5], errors='coerce')\n\nresult = float(industrial_2025[transport_2025 > 400].sum())\nif result.is_integer():\n    result = int(result)\n"
+  },
+  {
+   "id": "eia_epa_retail_sales_by_state_sector#3",
+   "answer": "22934",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\n\nma_states = []\nrecording = False\nfor _, row in df.iterrows():\n    val = str(row[0]).strip()\n    if val == 'Middle Atlantic':\n        recording = True\n        continue\n    elif val == 'East North Central':\n        break\n    if recording and val:\n        ma_states.append(row)\n\nma_df = pd.DataFrame(ma_states)\n# Column 5 is Industrial Year 2025\nresult = float(pd.to_numeric(ma_df[5]).mean())\nif result.is_integer():\n    result = int(result)\n"
+  },
+  {
+   "id": "eia_epa_retail_sales_by_state_sector#4",
+   "answer": "[\"Texas\", \"Florida\", \"California\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\n\ndivisions = {\n    'New England', 'Middle Atlantic', 'East North Central', 'West North Central',\n    'South Atlantic', 'East South Central', 'West South Central', 'Mountain',\n    'Pacific Contiguous', 'Pacific Noncontiguous', 'U.S. Total'\n}\n\ndata = df.iloc[4:66].copy()\ndata = data[~data[0].astype(str).str.strip().isin(divisions)]\n\ndata['state'] = data[0].astype(str).str.strip()\ndata['total_sales_2025'] = pd.to_numeric(data[9], errors='coerce')\n\ntop_3 = data.sort_values(by='total_sales_2025', ascending=False).head(3)\nresult = top_3['state'].tolist()\n"
+  },
+  {
+   "id": "eia_epa_retail_sales_by_state_sector#5",
+   "answer": "New York",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\n\ndata = df.iloc[4:66].copy()\ndata['state'] = data[0].astype(str).str.strip()\n# Column 3 is Commercial Year 2025\ndata['commercial_2025'] = pd.to_numeric(data[3], errors='coerce')\n\nny_sales = data.loc[data['state'] == 'New York', 'commercial_2025'].values[0]\npa_sales = data.loc[data['state'] == 'Pennsylvania', 'commercial_2025'].values[0]\n\nresult = 'New York' if ny_sales > pa_sales else 'Pennsylvania'\n"
+  },
+  {
+   "id": "eia_epa_retail_sales_by_state_sector#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_retail_sales_by_state_sector.xlsx', sheet_name='epa_02_08', header=None)\n\ndata = df.iloc[4:66].copy()\ndata['state'] = data[0].astype(str).str.strip()\n\ntx_row = data[data['state'] == 'Texas'].iloc[0]\nres_sales = float(tx_row[1])\ncom_sales = float(tx_row[3])\n\nresult = 'yes' if res_sales > com_sales else 'no'\n"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "file": "census_trade_exhibit_history.xlsx",
+ "sheets": [
+  {
+   "name": "exhibit_history",
+   "rows": 496,
+   "cols": 10,
+   "shown_whole": true
+  }
+ ],
+ "chars": 51000
+}

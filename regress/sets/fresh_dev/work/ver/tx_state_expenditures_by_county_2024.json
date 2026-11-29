@@ -1,0 +1,35 @@
+{
+ "id": "tx_state_expenditures_by_county_2024",
+ "answers": [
+  {
+   "id": "tx_state_expenditures_by_county_2024#1",
+   "answer": "1423259.92",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('tx_state_expenditures_by_county_2024.csv')\ncond = (\n    (df['Agency Name'] == 'SENATE')\n    & (df['Major Spending Category'] == 'SALARIES AND WAGES')\n    & (df['County'].isin(['COLLIN', 'DALLAS', 'DENTON']))\n)\nresult = float(df[cond]['Amount'].sum())"
+  },
+  {
+   "id": "tx_state_expenditures_by_county_2024#2",
+   "answer": "8520.6275",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('tx_state_expenditures_by_county_2024.csv')\ncond = (\n    (df['Agency Name'] == 'STATE PRESERVATION BOARD')\n    & (df['Major Spending Category'] == 'PRINTING AND REPRODUCTION')\n)\nresult = float(df[cond]['Amount'].mean())"
+  },
+  {
+   "id": "tx_state_expenditures_by_county_2024#3",
+   "answer": "146",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('tx_state_expenditures_by_county_2024.csv')\nresult = int((df['Major Spending Category'].str.upper() == 'HIGHWAY CONSTRUCTION-CAPITAL OUTLAY').sum())"
+  },
+  {
+   "id": "tx_state_expenditures_by_county_2024#4",
+   "answer": "[\"TEXAS DEPARTMENT OF TRANSPORTATION\", \"PARKS & WILDLIFE DEPARTMENT\", \"HEALTH AND HUMAN SERVICES COMMISSION\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('tx_state_expenditures_by_county_2024.csv')\nresult = df['Agency Name'].dropna().value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "tx_state_expenditures_by_county_2024#5",
+   "answer": "DALLAS",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('tx_state_expenditures_by_county_2024.csv')\ncounts = df[df['County'].isin(['DALLAS', 'HARRIS'])]['County'].value_counts()\nresult = counts.index[0]"
+  },
+  {
+   "id": "tx_state_expenditures_by_county_2024#6",
+   "answer": "1919.73",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('tx_state_expenditures_by_county_2024.csv')\ncond = (\n    (df['Agency Name'] == 'TEXAS COMMISSION ON THE ARTS')\n    & (df['Major Spending Category'] == 'PRINTING AND REPRODUCTION')\n    & (df['County'] == 'TRAVIS')\n)\nresult = float(df[cond]['Amount'].sum())"
+  }
+ ]
+}

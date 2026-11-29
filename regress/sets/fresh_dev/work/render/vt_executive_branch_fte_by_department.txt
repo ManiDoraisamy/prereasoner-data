@@ -1,0 +1,56 @@
+FILE vt_executive_branch_fte_by_department.csv (CSV). pandas.read_csv gives 52 data rows x 7 columns.
+Columns and pandas dtypes: Department (str); Classified Count (float64); Classified FTE (float64); Exempt Count (int64); Exempt FTE (float64); Total Count (int64); Total FTE (float64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=Department | B=Classified Count | C=Classified FTE | D=Exempt Count | E=Exempt FTE | F=Total Count | G=Total FTE
+r2: A=Administration Agency | B=19 | C=19 | D=17 | E=16.75 | F=36 | G=35.75
+r3: A=Agriculture, Food & Mrkts Agen | B=146 | C=145.55 | D=6 | E=6 | F=152 | G=151.55
+r4: A=Attorney General's Office | B=35 | C=35 | D=52 | E=51.18 | F=87 | G=86.18
+r5: A=Auditor of Accounts' Office | B=10 | C=10 | D=2 | E=2 | F=12 | G=12
+r6: A=Buildings & General Services | B=322 | C=322 | D=6 | E=6 | F=328 | G=328
+r7: A=Cannabis Control Board | B=20 | C=19.8 | D=5 | E=5 | F=25 | G=24.8
+r8: A=Children and Families | B=919 | C=914.7 | D=27 | E=27 | F=946 | G=941.7
+r9: A=Commerce & Community Dev Agenc | B=74 | C=74 | D=18 | E=17.6 | F=92 | G=91.6
+r10: A=Corrections | B=917 | C=917 | D=19 | E=19 | F=936 | G=936
+r11: A=Defender General's Office | C=0 | D=78 | E=78 | F=78 | G=78
+r12: A=Digital Services Agency | B=353 | C=353 | D=16 | E=16 | F=369 | G=369
+r13: A=Disabilities Aging Ind. Living | B=299 | C=294.9 | D=6 | E=6 | F=305 | G=300.9
+r14: A=Education Agency | B=155 | C=154.5 | D=7 | E=7 | F=162 | G=161.5
+r15: A=Enhanced 911 Board | B=10 | C=9.9 | D=1 | E=1 | F=11 | G=10.9
+r16: A=Environmental Conservation | B=337 | C=334.53 | D=3 | E=3 | F=340 | G=337.53
+r17: A=Finance & Management | B=24 | C=24 | D=4 | E=3.6 | F=28 | G=27.6
+r18: A=Financial Regulation | B=82 | C=81.25 | D=16 | E=16 | F=98 | G=97.25
+r19: A=Fish & Wildlife | B=137 | C=136.75 | D=2 | E=2 | F=139 | G=138.75
+r20: A=Forests, Parks & Recreation | B=130 | C=128.75 | D=2 | E=2 | F=132 | G=130.75
+r21: A=Governor's Office | C=0 | D=10 | E=10 | F=10 | G=10
+r22: A=Green Mountain Care Board | B=22 | C=22 | D=11 | E=11 | F=33 | G=33
+r23: A=Health | B=568 | C=563.16 | D=8 | E=8 | F=576 | G=571.16
+r24: A=Human Resources | B=100 | C=98.75 | D=6 | E=6 | F=106 | G=104.75
+r25: A=Human Rights Commission | C=0 | D=10 | E=10 | F=10 | G=10
+r26: A=Human Services Agency | B=62 | C=62 | D=13 | E=13 | F=75 | G=75
+r27: A=Labor | B=217 | C=217 | D=13 | E=13 | F=230 | G=230
+r28: A=Labor Relations Board | C=0 | D=2 | E=1.5 | F=2 | G=1.5
+r29: A=Land Use Review Board | B=23 | C=22.6 | D=9 | E=9 | F=32 | G=31.6
+r30: A=Libraries | B=15 | C=15 | D=1 | E=1 | F=16 | G=16
+r31: A=Lieutenant Governor's Office | C=0 | D=2 | E=2 | F=2 | G=2
+r32: A=Liquor and Lottery | B=63 | C=62.8 | D=4 | E=4 | F=67 | G=66.8
+r33: A=Mental Health | B=215 | C=214.4 | D=10 | E=10 | F=225 | G=224.4
+r34: A=Military | B=137 | C=135.7 | D=4 | E=4 | F=141 | G=139.7
+r35: A=Natural Resources Agency | B=22 | C=22 | D=19 | E=18.88 | F=41 | G=40.88
+r36: A=Office of the Child, Youth | C=0 | D=2 | E=2 | F=2 | G=2
+r37: A=Public Safety - Civilian | B=275 | C=274 | D=40 | E=40 | F=315 | G=314
+r38: A=Public Safety - Sworn | C=0 | D=235 | E=235 | F=235 | G=235
+r39: A=Public Service Department | B=49 | C=49 | D=20 | E=19.35 | F=69 | G=68.35
+r40: A=Public Utility Commission | B=2 | C=2 | D=18 | E=18 | F=20 | G=20
+r41: A=Secretary of State's Office | B=75 | C=74 | D=12 | E=12 | F=87 | G=86
+r42: A=State Ethics Commission | C=0 | D=3 | E=2 | F=3 | G=2
+r43: A=State Treasurer's Office | B=39 | C=39 | D=7 | E=7 | F=46 | G=46
+r44: A=State's Attorneys and Sheriffs | C=0 | D=185 | E=182.75 | F=185 | G=182.75
+r45: A=Taxes | B=131 | C=131 | D=13 | E=13 | F=144 | G=144
+r46: A=Transportation Agency | B=1134 | C=1133.11 | D=15 | E=14.8 | F=1149 | G=1147.91
+r47: A=VOSHA Review Board | C=0 | D=1 | E=0.5 | F=1 | G=0.5
+r48: A=Vermont Commission on Women | B=2 | C=2 | D=1 | E=1 | F=3 | G=3
+r49: A=Vermont Criminal Justice Counc | B=12 | C=12 | D=2 | E=2 | F=14 | G=14
+r50: A=Vermont Health Access | B=348 | C=346.17 | D=13 | E=13 | F=361 | G=359.17
+r51: A=Vermont Pension Investment Com | B=4 | C=4 | D=1 | E=1 | F=5 | G=5
+r52: A=Vermont Veterans' Home | B=158 | C=155.8 | D=7 | E=7 | F=165 | G=162.8
+r53: A=Grand Total | B=7662 | C=7632.12 | D=984 | E=976.91 | F=8646 | G=8609.03

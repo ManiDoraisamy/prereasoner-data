@@ -1,0 +1,84 @@
+{
+ "id": "cdc_excess_deaths_covid",
+ "file": "cdc_excess_deaths_covid.csv",
+ "questions": [
+  {
+   "question": "What was the total excess death estimate for Alabama across all reporting weeks ending in January 2017, based on predicted weighted all-cause mortality?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "125",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_excess_deaths_covid.csv')\ncond = (\n    (df['State'] == 'Alabama')\n    & (df['Type'] == 'Predicted (weighted)')\n    & (df['Outcome'] == 'All causes')\n    & (df['Week Ending Date'].str.startswith('2017-01'))\n)\nresult = int(df.loc[cond, 'Excess Estimate'].sum())",
+   "qid": "cdc_excess_deaths_covid#1",
+   "pass1": true,
+   "result": 125,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average weekly observed death count in Alabama across the four weeks ending in January 2017 for predicted weighted all-cause mortality?",
+   "sheet": "",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "1081.25",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_excess_deaths_covid.csv')\ncond = (\n    (df['State'] == 'Alabama')\n    & (df['Type'] == 'Predicted (weighted)')\n    & (df['Outcome'] == 'All causes')\n    & (df['Week Ending Date'].str.startswith('2017-01'))\n)\nresult = float(df.loc[cond, 'Observed Number'].mean())",
+   "qid": "cdc_excess_deaths_covid#2",
+   "pass1": true,
+   "result": 1081.25,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across the entire dataset, how many weekly records show observed mortality exceeding the upper bound threshold?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "12787",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_excess_deaths_covid.csv')\nresult = int((df['Exceeds Threshold'] == True).sum())",
+   "qid": "cdc_excess_deaths_covid#3",
+   "pass1": true,
+   "result": 12787,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the estimated excess death count in Alabama for the week ending May 13, 2017, under the predicted weighted all-cause model?",
+   "sheet": "",
+   "kind": "lookup",
+   "answer_type": "number",
+   "answer": "92",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_excess_deaths_covid.csv')\ncond = (\n    (df['State'] == 'Alabama')\n    & (df['Week Ending Date'] == '2017-05-13')\n    & (df['Type'] == 'Predicted (weighted)')\n    & (df['Outcome'] == 'All causes')\n)\nresult = int(df.loc[cond, 'Excess Estimate'].iloc[0])",
+   "qid": "cdc_excess_deaths_covid#4",
+   "pass1": true,
+   "result": 92,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did the observed all-cause mortality in Alabama exceed the upper bound threshold for the week ending May 13, 2017, under the predicted weighted model?",
+   "sheet": "",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_excess_deaths_covid.csv')\ncond = (\n    (df['State'] == 'Alabama')\n    & (df['Week Ending Date'] == '2017-05-13')\n    & (df['Type'] == 'Predicted (weighted)')\n    & (df['Outcome'] == 'All causes')\n)\nval = df.loc[cond, 'Exceeds Threshold'].iloc[0]\nresult = 'yes' if bool(val) else 'no'",
+   "qid": "cdc_excess_deaths_covid#5",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between the weeks ending January 7, 2017, and January 14, 2017, which week recorded a higher observed death count in Alabama for predicted weighted all-cause mortality?",
+   "sheet": "",
+   "kind": "comparison",
+   "answer_type": "date",
+   "answer": "2017-01-14",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_excess_deaths_covid.csv')\ncond = (\n    (df['State'] == 'Alabama')\n    & (df['Type'] == 'Predicted (weighted)')\n    & (df['Outcome'] == 'All causes')\n    & (df['Week Ending Date'].isin(['2017-01-07', '2017-01-14']))\n)\nsubset = df.loc[cond]\nresult = str(subset.sort_values(by='Observed Number', ascending=False).iloc[0]['Week Ending Date'])",
+   "qid": "cdc_excess_deaths_covid#6",
+   "pass1": true,
+   "result": "2017-01-14",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

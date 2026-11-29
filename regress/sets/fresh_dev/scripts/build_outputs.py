@@ -1,4 +1,5 @@
-"""Select up to 4 doubly-checked questions per workbook and write questions.jsonl, manifest.json, verify.html.
+"""Select up to 4 doubly-checked questions per workbook (6 in the second round) and write questions.jsonl,
+manifest.json, verify.html.
 Questions listed as dropped in work/independent_check.json (a hand recomputation that could not confirm the gold) are
 left out after selection, so the other selections do not move.
 Usage: python -I scripts/build_outputs.py   (prints counts only)"""
@@ -11,9 +12,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import ROOT  # noqa: E402
-from sources import records  # noqa: E402
+from sources import SECOND_ROUND_FROM, records, second_round  # noqa: E402
 
 PER_WORKBOOK = 4
+SECOND_ROUND_PER_WORKBOOK = 6   # the second round keeps every candidate that passed both checks: its six kinds
+SECOND_ROUND_DATE = "2026-11-29"
 PRICE_IN, PRICE_OUT = 1.00, 6.00   # same assumption as gen.py
 MODEL = "gemini-3.8-flash"
 DATE = "2026-11-12"
@@ -51,11 +54,11 @@ YES_NO_SHARE = 0.12
 _running = {"yes_no": 0, "total": 0}
 
 
-def select(cands):
+def select(cands, per_workbook=PER_WORKBOOK):
     """Greedy, deterministic: prefer new answer types, then new kinds; yes/no capped at one per workbook and at
     a running share of YES_NO_SHARE over the set (yes/no answers are guessable at 50%)."""
     weight = {"number": 3.0, "name": 2.6, "date": 2.5, "list": 2.4, "yes_no": 1.2}
-    allow_yes_no = (_running["yes_no"] + 1) <= YES_NO_SHARE * (_running["total"] + PER_WORKBOOK)
+    allow_yes_no = (_running["yes_no"] + 1) <= YES_NO_SHARE * (_running["total"] + per_workbook)
     chosen, types, kinds = [], set(), set()
     pool = list(cands)
 
@@ -67,7 +70,7 @@ def select(cands):
             s -= 5.0
         return s
 
-    while pool and len(chosen) < PER_WORKBOOK:
+    while pool and len(chosen) < per_workbook:
         best = max(pool, key=lambda q: (score(q), -pool.index(q)))
         chosen.append(best)
         types.add(best["answer_type"])
@@ -99,7 +102,7 @@ def main():
                 stats["reject_reasons_second"][r2] = stats["reject_reasons_second"].get(r2, 0) + 1
         passed = [q for q in qs if q.get("pass2")]
         stats["pass_independent_check"] += len(passed)
-        chosen = select(passed)
+        chosen = select(passed, SECOND_ROUND_PER_WORKBOOK if second_round(sid) else PER_WORKBOOK)
         for q in chosen:
             rows.append({
                 "workbook_file": "workbooks/" + d["file"], "sheet": q.get("sheet") or None,
@@ -136,30 +139,14 @@ def main():
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     # usage
-    usage = {"calls": 0, "failed_calls": 0, "prompt_tokens": 0, "output_tokens": 0, "thinking_tokens": 0}
-    by_step = {}
-    upath = os.path.join(ROOT, "work", "usage.jsonl")
-    for line in open(upath, encoding="utf-8"):
-        u = json.loads(line)
-        usage["calls"] += 1
-        usage["failed_calls"] += 0 if u.get("ok") else 1
-        usage["prompt_tokens"] += u.get("prompt", 0)
-        usage["output_tokens"] += u.get("output", 0)
-        usage["thinking_tokens"] += u.get("thoughts", 0)
-        s = by_step.setdefault(u["step"], {"calls": 0, "prompt_tokens": 0, "output_plus_thinking_tokens": 0})
-        s["calls"] += 1
-        s["prompt_tokens"] += u.get("prompt", 0)
-        s["output_plus_thinking_tokens"] += u.get("output", 0) + u.get("thoughts", 0)
-    cost = usage["prompt_tokens"] / 1e6 * PRICE_IN + (usage["output_tokens"] + usage["thinking_tokens"]) / 1e6 * PRICE_OUT
-    usage.update(by_step=by_step, model=MODEL, client="engine/llm.py generate_text (temperature 0, seed 0)",
-                 assumed_price_usd_per_million={"input": PRICE_IN, "output_and_thinking": PRICE_OUT},
-                 estimated_cost_usd=round(cost, 2),
-                 note="Estimate from usage_metadata token counts at assumed prices above Flash-class list prices; "
-                      "not a billing figure.")
+    usage = usage_of(os.path.join(ROOT, "work", "usage.jsonl"))
+    second_usage = usage_of(os.path.join(ROOT, "work", "usage_second_round.jsonl"))
+    second_ids = {s["id"] for s in src_list if second_round(s["id"])}
+    second_rows = [r for r in rows if r["candidate_id"].split("#")[0] in second_ids]
 
-    def count(key):
+    def count(key, among=None):
         out = {}
-        for r in rows:
+        for r in (rows if among is None else among):
             out[r[key]] = out.get(r[key], 0) + 1
         return dict(sorted(out.items()))
 
@@ -187,6 +174,26 @@ def main():
                    "questions_by_domain": count("domain"), "questions_by_answer_type": count("answer_type"),
                    "questions_by_kind": count("kind"), "pipeline": stats},
         "gemini_usage": usage,
+        "second_round": {
+            "date": SECOND_ROUND_DATE,
+            "why": "fresh workbooks of other publications, read once by the engine before any rule is written against "
+                   "them: a development set's honest first read on workbooks no rule was written for; and the forms the "
+                   "first round barely held (8 sums, 3 averages of 208)",
+            "sources": f"from {SECOND_ROUND_FROM} to the end of scripts/sources.py",
+            "workbooks": len(second_ids),
+            "candidates": "6 per workbook, each a different kind; a filtered_sum, an average and a filtered_count among "
+                          "them (gen.py SECOND_ROUND_KINDS_RULE)",
+            "kept_per_workbook_max": SECOND_ROUND_PER_WORKBOOK,
+            "selection": "every candidate that passed both checks, yes/no capped as in the first round",
+            "independent_check": "none by hand (the first round's 20-question recomputation is not repeated)",
+            "questions": len(second_rows), "first_id": second_rows[0]["id"] if second_rows else None,
+            "questions_by_kind": count("kind", second_rows), "questions_by_answer_type": count("answer_type", second_rows),
+            "gemini_usage": second_usage,
+            "overlap": "every source differs from the first round's and the frozen set's by publication; the unseen "
+                       "set's owner checked the candidates by id (its folder is not read here) and three were dropped: "
+                       "one of a publication the unseen set holds and two of a site it alone draws on "
+                       "(work/rejected_downloads.json)",
+        },
         "independent_check": {k: check.get(k) for k in ("method", "sample_seed", "checked", "confirmed", "dropped")}
         if check else None,
         "sources": src_list,
@@ -197,9 +204,36 @@ def main():
     with open(os.path.join(ROOT, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=1, ensure_ascii=False)
     write_html(rows)
-    print(json.dumps({"kept": len(rows), "by_domain": count("domain"), "by_type": count("answer_type"),
-                      "workbooks_by_domain": wb_by_domain, "pipeline": {k: v for k, v in stats.items()},
-                      "est_cost": usage["estimated_cost_usd"], "calls": usage["calls"]}, indent=1))
+    print(json.dumps({"kept": len(rows), "second_round": len(second_rows), "by_domain": count("domain"),
+                      "by_type": count("answer_type"), "workbooks_by_domain": wb_by_domain,
+                      "pipeline": {k: v for k, v in stats.items()}, "est_cost": usage["estimated_cost_usd"],
+                      "second_round_est_cost": second_usage["estimated_cost_usd"], "calls": usage["calls"]}, indent=1))
+
+
+def usage_of(upath):
+    """The Gemini usage one log records, priced at the assumed prices."""
+    usage = {"calls": 0, "failed_calls": 0, "prompt_tokens": 0, "output_tokens": 0, "thinking_tokens": 0}
+    by_step = {}
+    if not os.path.exists(upath):
+        return {**usage, "estimated_cost_usd": 0.0}
+    for line in open(upath, encoding="utf-8"):
+        u = json.loads(line)
+        usage["calls"] += 1
+        usage["failed_calls"] += 0 if u.get("ok") else 1
+        usage["prompt_tokens"] += u.get("prompt", 0)
+        usage["output_tokens"] += u.get("output", 0)
+        usage["thinking_tokens"] += u.get("thoughts", 0)
+        s = by_step.setdefault(u["step"], {"calls": 0, "prompt_tokens": 0, "output_plus_thinking_tokens": 0})
+        s["calls"] += 1
+        s["prompt_tokens"] += u.get("prompt", 0)
+        s["output_plus_thinking_tokens"] += u.get("output", 0) + u.get("thoughts", 0)
+    cost = usage["prompt_tokens"] / 1e6 * PRICE_IN + (usage["output_tokens"] + usage["thinking_tokens"]) / 1e6 * PRICE_OUT
+    usage.update(by_step=by_step, model=MODEL, client="engine/llm.py generate_text (temperature 0, seed 0)",
+                 assumed_price_usd_per_million={"input": PRICE_IN, "output_and_thinking": PRICE_OUT},
+                 estimated_cost_usd=round(cost, 2),
+                 note="Estimate from usage_metadata token counts at assumed prices above Flash-class list prices; "
+                      "not a billing figure.")
+    return usage
 
 
 def esc(v):

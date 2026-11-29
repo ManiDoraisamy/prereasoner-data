@@ -1,0 +1,24 @@
+{
+ "file": "census_monthly_retail_trade_advance.xlsx",
+ "sheets": [
+  {
+   "name": "Table 1.",
+   "rows": 87,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2.",
+   "rows": 61,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 3.",
+   "rows": 44,
+   "cols": 8,
+   "shown_whole": true
+  }
+ ],
+ "chars": 16471
+}

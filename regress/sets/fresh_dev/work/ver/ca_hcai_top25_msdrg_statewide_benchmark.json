@@ -1,0 +1,35 @@
+{
+ "id": "ca_hcai_top25_msdrg_statewide_benchmark",
+ "answers": [
+  {
+   "id": "ca_hcai_top25_msdrg_statewide_benchmark#1",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Statewide Rank', case=False, na=False)].index[0]\ndata = df.iloc[header_row + 1:].dropna(subset=[0, 3]).copy()\ndata[3] = pd.to_numeric(data[3], errors='coerce')\nresult = int((data[3] > 50000).sum())"
+  },
+  {
+   "id": "ca_hcai_top25_msdrg_statewide_benchmark#2",
+   "answer": "378285",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Statewide Rank', case=False, na=False)].index[0]\ndata = df.iloc[header_row + 1:].dropna(subset=[0, 3, 5]).copy()\ndata[3] = pd.to_numeric(data[3], errors='coerce')\ndata[5] = pd.to_numeric(data[5], errors='coerce')\nresult = int(data.loc[data[5] > 100000, 3].sum())"
+  },
+  {
+   "id": "ca_hcai_top25_msdrg_statewide_benchmark#3",
+   "answer": "65579.04",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Statewide Rank', case=False, na=False)].index[0]\ndata = df.iloc[header_row + 1:].dropna(subset=[0, 3]).copy()\ndata[3] = pd.to_numeric(data[3], errors='coerce')\nresult = float(data[3].mean())"
+  },
+  {
+   "id": "ca_hcai_top25_msdrg_statewide_benchmark#4",
+   "answer": "[\"SEPTICEMIA OR SEVERE SEPSIS WITHOUT MV >96 HOURS WITH MCC\", \"INFECTIOUS AND PARASITIC DISEASES WITH O.R. PROCEDURES WITH MCC\", \"HEART FAILURE AND SHOCK WITH MCC\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Statewide Rank', case=False, na=False)].index[0]\ndata = df.iloc[header_row + 1:].dropna(subset=[0, 2, 4]).copy()\ndata[4] = pd.to_numeric(data[4], errors='coerce')\ntop3 = data.sort_values(by=4, ascending=False).head(3)\nresult = top3[2].astype(str).str.strip().tolist()"
+  },
+  {
+   "id": "ca_hcai_top25_msdrg_statewide_benchmark#5",
+   "answer": "INFECTIOUS AND PARASITIC DISEASES WITH O.R. PROCEDURES WITH MCC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Statewide Rank', case=False, na=False)].index[0]\ndata = df.iloc[header_row + 1:].dropna(subset=[0, 2, 5]).copy()\ndata[5] = pd.to_numeric(data[5], errors='coerce')\nidx = data[5].idxmax()\nresult = str(data.loc[idx, 2]).strip()"
+  },
+  {
+   "id": "ca_hcai_top25_msdrg_statewide_benchmark#6",
+   "answer": "CESAREAN SECTION WITHOUT STERILIZATION WITH CC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_top25_msdrg_statewide_benchmark.xlsx', sheet_name='Statewide', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Statewide Rank', case=False, na=False)].index[0]\ndata = df.iloc[header_row + 1:].dropna(subset=[0, 2, 5]).copy()\ndata[5] = pd.to_numeric(data[5], errors='coerce')\ncesarean = data[data[2].astype(str).str.contains('CESAREAN SECTION WITHOUT STERILIZATION', case=False, na=False)]\nresult = str(cesarean.sort_values(by=5, ascending=False).iloc[0][2]).strip()"
+  }
+ ]
+}

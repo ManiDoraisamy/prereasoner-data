@@ -1,0 +1,60 @@
+{
+ "id": "wa_ofm_april1_population",
+ "file": "wa_ofm_april1_population.xlsx",
+ "questions": [
+  {
+   "question": "How many Washington counties had an estimated population of at least 500,000 in 2026?",
+   "sheet": "Population",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\ncol_2026 = [c for c in df.columns if '2026' in c][0]\ncounties = df[df['Filter'].astype(str).str.strip() == '1']\nresult = int((pd.to_numeric(counties[col_2026], errors='coerce') >= 500000).sum())",
+   "qid": "wa_ofm_april1_population#1"
+  },
+  {
+   "question": "What was the combined 2026 estimated population of all incorporated places in Clark County other than Vancouver?",
+   "sheet": "Population",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "93680",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\ncol_2026 = [c for c in df.columns if '2026' in c][0]\nclark_places = df[(df['County'].astype(str).str.strip() == 'Clark') & (df['Filter'].astype(str).str.strip() == '4')]\nclark_non_vancouver = clark_places[clark_places['Jurisdiction'].astype(str).str.strip() != 'Vancouver']\nresult = int(pd.to_numeric(clark_non_vancouver[col_2026], errors='coerce').sum())",
+   "qid": "wa_ofm_april1_population#2"
+  },
+  {
+   "question": "What was the average 2026 population estimate across the five incorporated cities in Benton County?",
+   "sheet": "Population",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "37002",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\ncol_2026 = [c for c in df.columns if '2026' in c][0]\nbenton_cities = df[(df['County'].astype(str).str.strip() == 'Benton') & (df['Filter'].astype(str).str.strip() == '4')]\nresult = int(pd.to_numeric(benton_cities[col_2026], errors='coerce').mean())",
+   "qid": "wa_ofm_april1_population#3"
+  },
+  {
+   "question": "Which three incorporated cities or towns in Snohomish County had the largest estimated population in 2026?",
+   "sheet": "Population",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"Everett\", \"Marysville\", \"Edmonds\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\ncol_2026 = [c for c in df.columns if '2026' in c][0]\nsnohomish_cities = df[(df['County'].astype(str).str.strip() == 'Snohomish') & (df['Filter'].astype(str).str.strip() == '4')].copy()\nsnohomish_cities['pop'] = pd.to_numeric(snohomish_cities[col_2026], errors='coerce')\ntop3 = snohomish_cities.sort_values(by='pop', ascending=False).head(3)\nresult = top3['Jurisdiction'].astype(str).str.strip().tolist()",
+   "qid": "wa_ofm_april1_population#4"
+  },
+  {
+   "question": "Between Kennewick and Pasco, which city had a larger estimated population in 2026?",
+   "sheet": "Population",
+   "kind": "comparison",
+   "answer_type": "name",
+   "answer": "Kennewick",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\ncol_2026 = [c for c in df.columns if '2026' in c][0]\ncities = df[df['Jurisdiction'].isin(['Kennewick', 'Pasco'])].copy()\ncities['pop'] = pd.to_numeric(cities[col_2026], errors='coerce')\nresult = str(cities.sort_values(by='pop', ascending=False).iloc[0]['Jurisdiction']).strip()",
+   "qid": "wa_ofm_april1_population#5"
+  },
+  {
+   "question": "Did Seattle's population estimate exceed 800,000 by 2026?",
+   "sheet": "Population",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_ofm_april1_population.xlsx', sheet_name='Population', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'line'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\ncol_2026 = [c for c in df.columns if '2026' in c][0]\nseattle_pop = pd.to_numeric(df[df['Jurisdiction'].astype(str).str.strip() == 'Seattle'][col_2026].values[0])\nresult = 'yes' if seattle_pop >= 800000 else 'no'",
+   "qid": "wa_ofm_april1_population#6"
+  }
+ ]
+}

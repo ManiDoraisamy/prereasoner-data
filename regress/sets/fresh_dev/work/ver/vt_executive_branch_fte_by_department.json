@@ -1,0 +1,35 @@
+{
+ "id": "vt_executive_branch_fte_by_department",
+ "answers": [
+  {
+   "id": "vt_executive_branch_fte_by_department#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\ndf = df[df['Department'] != 'Grand Total']\nresult = int((df['Total Count'] > 500).sum())"
+  },
+  {
+   "id": "vt_executive_branch_fte_by_department#2",
+   "answer": "546.93",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\ndf = df[df['Department'] != 'Grand Total']\nresult = round(float(df[df['Exempt Count'] >= 50]['Exempt FTE'].sum()), 2)"
+  },
+  {
+   "id": "vt_executive_branch_fte_by_department#3",
+   "answer": "901.75",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\ndf = df[df['Department'] != 'Grand Total']\nresult = float(df[df['Total Count'] > 500]['Total Count'].mean())"
+  },
+  {
+   "id": "vt_executive_branch_fte_by_department#4",
+   "answer": "[\"Transportation Agency\", \"Children and Families\", \"Corrections\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\ndf = df[df['Department'] != 'Grand Total']\nresult = df.sort_values(by='Total FTE', ascending=False).head(3)['Department'].tolist()"
+  },
+  {
+   "id": "vt_executive_branch_fte_by_department#5",
+   "answer": "Children and Families",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\nsubset = df[df['Department'].isin(['Children and Families', 'Corrections'])]\nresult = subset.loc[subset['Total Count'].idxmax(), 'Department']"
+  },
+  {
+   "id": "vt_executive_branch_fte_by_department#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\nrow = df[df['Department'] == \"Attorney General's Office\"].iloc[0]\nresult = 'yes' if row['Exempt Count'] > row['Classified Count'] else 'no'"
+  }
+ ]
+}

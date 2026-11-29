@@ -1,0 +1,35 @@
+{
+ "id": "treasury_mts_receipts_outlays_table4",
+ "answers": [
+  {
+   "id": "treasury_mts_receipts_outlays_table4#1",
+   "answer": "375",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nresult = int((df['record_fiscal_year'] == 2015).sum())"
+  },
+  {
+   "id": "treasury_mts_receipts_outlays_table4#2",
+   "answer": "1955000000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nmarch_2015 = df[(df['record_date'] == '2015-03-31') & (df['classification_desc'] == 'Self-Employment Contributions Act Taxes')]\namts = march_2015['current_month_gross_rcpt_amt'].astype(str).str.replace(\"'\", '').str.replace(',', '').astype(float)\nresult = float(amts.sum())"
+  },
+  {
+   "id": "treasury_mts_receipts_outlays_table4#3",
+   "answer": "27541000000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nmarch_2015 = df[(df['record_date'] == '2015-03-31') & (df['classification_desc'] == 'Federal Insurance Contributions Act Taxes')]\namts = march_2015['current_month_gross_rcpt_amt'].astype(str).str.replace(\"'\", '').str.replace(',', '').astype(float)\nresult = float(amts.mean())"
+  },
+  {
+   "id": "treasury_mts_receipts_outlays_table4#4",
+   "answer": "Corporation Income Taxes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nmarch_2015 = df[df['record_date'] == '2015-03-31']\ncit = float(march_2015[march_2015['classification_desc'] == 'Corporation Income Taxes']['current_month_net_rcpt_amt'].values[0])\nui = float(march_2015[march_2015['classification_desc'] == 'Total -- Unemployment Insurance']['current_month_net_rcpt_amt'].values[0])\nresult = 'Corporation Income Taxes' if cit > ui else 'Total -- Unemployment Insurance'"
+  },
+  {
+   "id": "treasury_mts_receipts_outlays_table4#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nsub = df[(df['record_date'] == '2015-03-31') & (df['classification_desc'] == 'Total -- Individual Income Taxes')]\nrefund_amt = float(sub['current_month_refund_amt'].values[0])\nresult = 'yes' if refund_amt > 50000000000 else 'no'"
+  },
+  {
+   "id": "treasury_mts_receipts_outlays_table4#6",
+   "answer": "2015",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_mts_receipts_outlays_table4.csv')\nyear_counts = df['record_calendar_year'].value_counts()\nresult = str(year_counts.idxmin())"
+  }
+ ]
+}

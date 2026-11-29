@@ -1,0 +1,397 @@
+FILE census_new_residential_construction.xlsx (Excel workbook) with 5 sheet(s): ["Table 1 - Permits", "Table 2 - Auth Not Started", "Table 3 - Starts", "Table 4 - Under Construction", "Table 5 - Completions"]
+
+### Sheet "Table 1 - Permits": 74 rows x 13 columns (Excel rows 1..74, columns A..M)
+merged cells: A5:A6, J5:K5, A33:A34, F5:G5, H33:I33, F33:G33, L33:M33, B33:E33, J33:K33, H5:I5, L5:M5, B5:E5
+(whole sheet shown; Excel row numbers)
+r1: A=New Privately-Owned Housing Units Authorized in Permit-Issuing Places
+r2: A=(Thousands of Units.  Detail may not add to total because of rounding.)
+r3: (blank)
+r4: A=Table 1a - Seasonally adjusted annual rate
+r5: A=Period | B=United States | F=Northeast | H=Midwest | J=South | L=West
+r6: B=Total | C=1 unit | D=2 to 4 units | E=5 units\n or more | F=Total | G=1 unit | H=Total | I=1 unit | J=Total | K=1 unit | L=Total | M=1 unit
+r7: (blank)
+r8: A=2025
+r9: A=October . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1418 | C=886 | D=55 | E=477 | F=145 | G=58 | H=197 | I=123 | J=736 | K=516 | L=340 | M=189
+r10: A=November . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1414 | C=908 | D=58 | E=448 | F=115 | G=55 | H=199 | I=123 | J=764 | K=539 | L=336 | M=191
+r11: A=December . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1482 | C=892 | D=53 | E=537 | F=165 | G=58 | H=213 | I=124 | J=734 | K=509 | L=370 | M=201
+r12: (blank)
+r13: A=2026
+r14: A=January . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1393 | C=879 | D=51 | E=463 | F=153 | G=55 | H=228 | I=126 | J=703 | K=508 | L=309 | M=190
+r15: A=February . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1540 | C=929 | D=50 | E=561 | F=158 | G=50 | H=220 | I=130 | J=782 | K=553 | L=380 | M=196
+r16: A=March . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1363 | C=895 | D=49 | E=419 | F=110 | G=54 | H=213 | I=125 | J=717 | K=528 | L=323 | M=188
+r17: A=April . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1423 | C=881 | D=51 | E=491 | F=130 | G=55 | H=238 | I=123 | J=748 | K=521 | L=307 | M=182
+r18: A=May . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1410 | C=892 | D=50 | E=468 | F=133 | G=53 | H=193 | I=127 | J=762 | K=536 | L=322 | M=176
+r19: A=June . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1374 | C=872 | D=53 | E=449 | F=155 | G=52 | H=203 | I=124 | J=708 | K=515 | L=308 | M=181
+r20: A=July . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1433 | C=894 | D=57 | E=482 | F=152 | G=56 | H=225 | I=130 | J=748 | K=530 | L=308 | M=178
+r21: A=August . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1403 | C=880 | D=48 | E=475 | F=128 | G=52 | H=212 | I=130 | J=748 | K=528 | L=315 | M=170
+r22: A=September (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1398 | C=846 | D=51 | E=501 | F=145 | G=48 | H=212 | I=121 | J=756 | K=504 | L=285 | M=173
+r23: A=October (p) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1295 | C=772 | D=48 | E=475 | F=135 | G=47 | H=213 | I=111 | J=675 | K=466 | L=272 | M=148
+r24: A=.Average RSE (%)1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r25: (blank)
+r26: A=Percent Change1
+r27: A=Oct. 2026 from Sep. 2026 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | B=-0.074 | C=-0.087 | D=-0.059 | E=-0.052 | F=-0.069 | G=-0.021 | H=0.005 | I=-0.083 | J=-0.107 | K=-0.075 | L=-0.046 | M=-0.145
+r28: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r29: A=Oct. 2026 from Oct. 2025 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | B=-0.087 | C=-0.129 | D=-0.127 | E=-0.004 | F=-0.069 | G=-0.19 | H=0.081 | I=-0.098 | J=-0.083 | K=-0.097 | L=-0.2 | M=-0.217
+r30: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r31: (blank)
+r32: A=Table 1b - Not seasonally adjusted
+r33: A=Period | B=United States | F=Northeast | H=Midwest | J=South | L=West
+r34: B=Total | C=1 unit | D=2 to 4 units | E=5 units\n or more | F=Total | G=1 unit | H=Total | I=1 unit | J=Total | K=1 unit | L=Total | M=1 unit
+r35: (blank)
+r36: A=2024 Annual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1478 | C=981.911 | D=54.5 | E=441.621 | F=141.965 | G=59.146 | H=203.745 | I=124.979 | J=805.034 | K=583.293 | L=327.256 | M=214.493
+r37: A=2025 Annual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1431.616 | C=911.903 | D=55.741 | E=463.972 | F=127.828 | G=57.289 | H=210.636 | I=125.321 | J=771.2 | K=537.01 | L=321.952 | M=192.283
+r38: A=.RSE (%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r39: (blank)
+r40: A=2025 Year to date . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1214.5 | C=786.3 | D=47.3 | E=380.9 | F=104.8 | G=49.4 | H=181.3 | I=108.8 | J=662.7 | K=463.5 | L=265.7 | M=164.6
+r41: A=2026 Year to date . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1191.7 | C=753.5 | D=43.6 | E=394.6 | F=113.9 | G=43.6 | H=185 | I=108.3 | J=633.8 | K=449.4 | L=259 | M=152.1
+r42: A=.RSE (%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r43: (blank)
+r44: A=Year to date percent change¹ . . . . . . . . . . . . . . . . . . . . . | B=-0.019 | C=-0.042 | D=-0.078 | E=0.036 | F=0.087 | G=-0.117 | H=0.02 | I=-0.005 | J=-0.044 | K=-0.03 | L=-0.025 | M=-0.076
+r45: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r46: (blank)
+r47: A=2025
+r48: A=October . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=126.9 | C=77.2 | D=5.4 | E=44.3 | F=11.9 | G=5.4 | H=20.5 | I=12.2 | J=64.6 | K=43.6 | L=29.7 | M=16
+r49: A=November . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=95.5 | C=59.1 | D=4 | E=32.3 | F=8.9 | G=3.9 | H=14 | I=8.2 | J=48.5 | K=34.6 | L=24.1 | M=12.4
+r50: A=December . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=119.3 | C=64.4 | D=4 | E=51 | F=15.9 | G=4.4 | H=14.3 | I=7.6 | J=57.4 | K=37.1 | L=31.8 | M=15.2
+r51: (blank)
+r52: A=2026
+r53: A=January . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=100.2 | C=62 | D=3.7 | E=34.5 | F=11.4 | G=3.9 | H=12.8 | I=6.6 | J=54.2 | K=38.2 | L=21.7 | M=13.3
+r54: A=February . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=113.7 | C=69.8 | D=3.5 | E=40.4 | F=10.9 | G=3.3 | H=13.1 | I=7.9 | J=61.4 | K=43.7 | L=28.2 | M=14.9
+r55: A=March . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=121.8 | C=82.2 | D=4.1 | E=35.5 | F=9.9 | G=4.4 | H=18.3 | I=10.9 | J=65.2 | K=49.3 | L=28.4 | M=17.5
+r56: A=April . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=129.4 | C=84.5 | D=4.8 | E=40.1 | F=10.3 | G=5 | H=21.9 | I=12.4 | J=69.9 | K=49.6 | L=27.2 | M=17.4
+r57: A=May . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=120.5 | C=79.2 | D=4.3 | E=36.9 | F=11.4 | G=4.6 | H=17.6 | I=11.8 | J=64.1 | K=47.3 | L=27.3 | M=15.6
+r58: A=June . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=130.5 | C=83.8 | D=4.8 | E=41.9 | F=14.8 | G=5 | H=20.2 | I=12.5 | J=66.1 | K=48.7 | L=29.4 | M=17.6
+r59: A=July . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=128.9 | C=80.6 | D=5 | E=43.2 | F=13 | G=5 | H=21.2 | I=12.4 | J=67.9 | K=47.5 | L=26.8 | M=15.8
+r60: A=August . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=118.3 | C=74.2 | D=4 | E=40.1 | F=10.8 | G=4.5 | H=19.2 | I=11.7 | J=62.7 | K=44 | L=25.6 | M=14
+r61: A=September (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=115 | C=70.1 | D=4.4 | E=40.5 | F=11.7 | G=4.1 | H=19.6 | I=11.4 | J=61.1 | K=40.5 | L=22.6 | M=14.1
+r62: A=October (p) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=108.1 | C=63.6 | D=4.5 | E=40 | F=11 | G=4.1 | H=20.5 | I=10.4 | J=54.3 | K=37.3 | L=22.3 | M=11.7
+r63: A=.Average RSE (%)1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r64: (blank)
+r65: A=p  Preliminary
+r66: A=r  Revised
+r67: A=S  Does not meet publication standards because tests for identifiable and stable seasonali...
+r68: A=X  Not applicable
+r69: (blank)
+r70: A=1  Computed using unrounded data
+r71: A=Note:  Year-to-date permits estimates reflect revisions not distrubuted to months.
+r72: (blank)
+r73: A=Source: U.S. Census Bureau and U.S. Department of Housing and Urban Development, New Resid...
+r74: A=Additional information on the survey methodology may be found at <www.census.gov/construct...
+
+### Sheet "Table 2 - Auth Not Started": 77 rows x 13 columns (Excel rows 1..77, columns A..M)
+merged cells: A5:A6, J5:K5, A33:A34, F5:G5, H33:I33, F33:G33, L33:M33, B33:E33, J33:K33, H5:I5, L5:M5, B5:E5, A73:M73
+(whole sheet shown; Excel row numbers)
+r1: A=New Privately-Owned Housing Units Authorized, but Not Started, at End of Period
+r2: A=(Thousands of Units.  Detail may not add to total because of rounding.)
+r3: (blank)
+r4: A=Table 2a - Seasonally adjusted
+r5: A=Period | B=United States | F=Northeast | H=Midwest | J=South | L=West
+r6: B=Total | C=1 unit | D=2 to 4 units | E=5 units\n or more | F=Total | G=1 unit | H=Total | I=1 unit | J=Total | K=1 unit | L=Total | M=1 unit
+r7: (blank)
+r8: A=2025
+r9: A=October . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=257 | C=141 | D=S | E=112 | F=19 | G=9 | H=23 | I=12 | J=162 | K=91 | L=53 | M=29
+r10: A=November . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=259 | C=143 | D=S | E=113 | F=18 | G=8 | H=23 | I=14 | J=161 | K=90 | L=57 | M=31
+r11: A=December . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=261 | C=140 | D=S | E=118 | F=19 | G=8 | H=25 | I=15 | J=156 | K=85 | L=61 | M=32
+r12: (blank)
+r13: A=2026
+r14: A=January . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=260 | C=144 | D=S | E=113 | F=19 | G=9 | H=24 | I=16 | J=155 | K=87 | L=62 | M=32
+r15: A=February . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=268 | C=147 | D=S | E=118 | F=20 | G=8 | H=24 | I=15 | J=157 | K=91 | L=67 | M=33
+r16: A=March . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=259 | C=141 | D=S | E=115 | F=23 | G=9 | H=26 | I=15 | J=149 | K=88 | L=61 | M=29
+r17: A=April . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=256 | C=139 | D=S | E=113 | F=24 | G=9 | H=27 | I=14 | J=147 | K=86 | L=58 | M=30
+r18: A=May . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=277 | C=142 | D=S | E=131 | F=24 | G=8 | H=29 | I=15 | J=162 | K=88 | L=62 | M=31
+r19: A=June . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=269 | C=143 | D=S | E=122 | F=27 | G=8 | H=26 | I=16 | J=154 | K=88 | L=62 | M=31
+r20: A=July . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=278 | C=149 | D=S | E=125 | F=24 | G=9 | H=30 | I=17 | J=162 | K=91 | L=62 | M=32
+r21: A=August (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=283 | C=154 | D=S | E=125 | F=26 | G=10 | H=28 | I=17 | J=165 | K=95 | L=64 | M=32
+r22: A=September (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=286 | C=156 | D=S | E=125 | F=23 | G=9 | H=30 | I=17 | J=168 | K=98 | L=65 | M=32
+r23: A=October (p) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=276 | C=151 | D=S | E=120 | F=25 | G=9 | H=30 | I=17 | J=157 | K=95 | L=64 | M=30
+r24: A=.Average RSE (%)1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=5 | C=5 | D=X | E=8 | F=29 | G=17 | H=12 | I=14 | J=7 | K=7 | L=10 | M=11
+r25: (blank)
+r26: A=Percent Change2
+r27: A=Oct. 2026 from Sep. 2026 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | B=-0.035 | C=-0.032 | D=S | E=-0.04 | F=0.087 | G=0 | H=0 | I=0 | J=-0.065 | K=-0.031 | L=-0.015 | M=-0.063
+r28: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=3.6 | C=3 | D=X | E=7.1 | F=10.9 | G=10.7 | H=11.5 | I=6.7 | J=5.3 | K=4 | L=4.3 | M=5.7
+r29: A=Oct. 2026 from Oct. 2025 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | B=0.074 | C=0.071 | D=S | E=0.071 | F=0.316 | G=0 | H=0.304 | I=0.417 | J=-0.031 | K=0.044 | L=0.208 | M=0.034
+r30: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=8.1 | C=11.1 | D=X | E=15.7 | F=23.2 | G=27.7 | H=22.1 | I=28.4 | J=9.5 | K=13.1 | L=14.7 | M=21.6
+r31: (blank)
+r32: A=Table 2b - Not seasonally adjusted
+r33: A=Period | B=United States | F=Northeast | H=Midwest | J=South | L=West
+r34: B=Total | C=1 unit | D=2 to 4 units | E=5 units\n or more | F=Total | G=1 unit | H=Total | I=1 unit | J=Total | K=1 unit | L=Total | M=1 unit
+r35: (blank)
+r36: A=2024 Annual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=273.6 | C=134.5 | D=4.9 | E=134.2 | F=31.4 | G=11.3 | H=21.8 | I=9.5 | J=151.5 | K=81.7 | L=68.9 | M=31.9
+r37: A=2025 Annual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=258.7 | C=133.5 | D=2.8 | E=122.4 | F=18.9 | G=7.1 | H=22 | I=12.5 | J=154.8 | K=82 | L=63 | M=31.9
+r38: A=RSE (%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r39: (blank)
+r40: A=2025 Year to date . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r41: A=2026 Year to date . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r42: A=RSE (%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r43: (blank)
+r44: A=YTD percentage change2 . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r45: A=90 percent confidence interval3 . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r46: (blank)
+r47: A=2025
+r48: A=October . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=259.5 | C=144 | D=4 | E=111.5 | F=17.4 | G=8.4 | H=21.5 | I=12.6 | J=167 | K=93.6 | L=53.6 | M=29.3
+r49: A=November . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=248 | C=133.4 | D=3.5 | E=111.1 | F=16.5 | G=7.4 | H=20.8 | I=11.9 | J=154 | K=85.3 | L=56.8 | M=28.9
+r50: A=December . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=258.7 | C=133.5 | D=2.8 | E=122.4 | F=18.9 | G=7.1 | H=22 | I=12.5 | J=154.8 | K=82 | L=63 | M=31.9
+r51: (blank)
+r52: A=2026
+r53: A=January . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=257.9 | C=138.9 | D=2.6 | E=116.3 | F=19.2 | G=8.4 | H=23.9 | I=14 | J=153.3 | K=84.3 | L=61.6 | M=32.2
+r54: A=February . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=270 | C=144.8 | D=3.2 | E=122 | F=21.5 | G=8.6 | H=24.2 | I=14.8 | J=157.6 | K=88.5 | L=66.6 | M=32.9
+r55: A=March . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=264.9 | C=144 | D=3.4 | E=117.5 | F=23.9 | G=9.3 | H=29 | I=16.5 | J=150.8 | K=87.6 | L=61.3 | M=30.6
+r56: A=April . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=263.4 | C=145.3 | D=3.9 | E=114.1 | F=24.3 | G=9.5 | H=31.4 | I=16.8 | J=149.4 | K=87.4 | L=58.3 | M=31.6
+r57: A=May . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=280 | C=146 | D=3.9 | E=130.1 | F=25.3 | G=8.7 | H=30.7 | I=15.8 | J=161.9 | K=89.5 | L=62.1 | M=31.9
+r58: A=June . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=271 | C=146.4 | D=3.7 | E=120.8 | F=28.2 | G=8.5 | H=25.4 | I=16.6 | J=155.2 | K=89.6 | L=62.1 | M=31.7
+r59: A=July . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=278.3 | C=154.1 | D=3.8 | E=120.4 | F=24.4 | G=9.4 | H=28.9 | I=17.6 | J=162.7 | K=94.5 | L=62.4 | M=32.7
+r60: A=August (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=280.6 | C=154.1 | D=4.3 | E=122.2 | F=25.4 | G=9.5 | H=27.2 | I=16.7 | J=166.9 | K=96.9 | L=61.1 | M=30.9
+r61: A=September (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=284 | C=156.9 | D=4.7 | E=122.4 | F=21.7 | G=9 | H=29.9 | I=17.2 | J=169.1 | K=98.9 | L=63.3 | M=31.7
+r62: A=October (p) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=276 | C=151.5 | D=5.2 | E=119.3 | F=22.4 | G=8.3 | H=28.3 | I=17.1 | J=162.1 | K=97 | L=63.2 | M=29.2
+r63: A=.Average RSE (%)1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=5 | C=5 | D=20 | E=8 | F=29 | G=17 | H=12 | I=14 | J=7 | K=7 | L=10 | M=11
+r64: (blank)
+r65: A=p  Preliminary
+r66: A=r  Revised
+r67: A=S  Does not meet publication standards because tests for identifiable and stable seasonali...
+r68: A=X  Not applicable
+r69: (blank)
+r70: A=1  Average relative standard error for the latest 6-month period
+r71: A=2  Computed using unrounded data
+r72: A=3  See the Explanatory Notes in the accompanying text for an explantion of 90 percent conf...
+r73: A=Note:  These data represent the number of housing units authorized in all months up to and...
+r74: A=as of that date without regard to the months of original permit issuance.  Cancelled, aban...
+r75: (blank)
+r76: A=Source: U.S. Census Bureau and U.S. Department of Housing and Urban Development, New Resid...
+r77: A=Additional information on the survey methodology may be found at <www.census.gov/construct...
+
+### Sheet "Table 3 - Starts": 75 rows x 13 columns (Excel rows 1..75, columns A..M)
+merged cells: A5:A6, J5:K5, A33:A34, F5:G5, H33:I33, F33:G33, L33:M33, B33:E33, J33:K33, H5:I5, L5:M5, B5:E5
+(whole sheet shown; Excel row numbers)
+r1: A=New Privately-Owned Housing Units Started
+r2: A=(Thousands of Units.  Detail may not add to total because of rounding.)
+r3: (blank)
+r4: A=Table 3a - Seasonally adjusted annual rate
+r5: A=Period | B=United States | F=Northeast | H=Midwest | J=South | L=West
+r6: B=Total | C=1 unit | D=2 to 4 units | E=5 units\n or more | F=Total | G=1 unit | H=Total | I=1 unit | J=Total | K=1 unit | L=Total | M=1 unit
+r7: (blank)
+r8: A=2025
+r9: A=October . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1273 | C=893 | D=S | E=355 | F=145 | G=69 | H=204 | I=141 | J=666 | K=511 | L=258 | M=172
+r10: A=November . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1319 | C=929 | D=S | E=375 | F=151 | G=66 | H=171 | I=130 | J=745 | K=563 | L=252 | M=170
+r11: A=December . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1378 | C=946 | D=S | E=410 | F=140 | G=68 | H=186 | I=121 | J=724 | K=556 | L=328 | M=201
+r12: (blank)
+r13: A=2026
+r14: A=January . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1385 | C=894 | D=S | E=469 | F=177 | G=47 | H=162 | I=133 | J=751 | K=506 | L=295 | M=208
+r15: A=February . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1346 | C=923 | D=S | E=414 | F=137 | G=61 | H=190 | I=144 | J=733 | K=512 | L=286 | M=206
+r16: A=March . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1522 | C=1017 | D=S | E=481 | F=170 | G=64 | H=196 | I=142 | J=811 | K=559 | L=345 | M=252
+r17: A=April . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1414 | C=914 | D=S | E=494 | F=149 | G=52 | H=194 | I=128 | J=750 | K=560 | L=321 | M=174
+r18: A=May . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1182 | C=889 | D=S | E=282 | F=110 | G=61 | H=186 | I=129 | J=632 | K=529 | L=254 | M=170
+r19: A=June . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1439 | C=902 | D=S | E=519 | F=127 | G=57 | H=274 | I=117 | J=736 | K=535 | L=302 | M=193
+r20: A=July . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1369 | C=875 | D=S | E=484 | F=201 | G=48 | H=225 | I=116 | J=699 | K=557 | L=244 | M=154
+r21: A=August (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1280 | C=882 | D=S | E=379 | F=111 | G=46 | H=184 | I=139 | J=673 | K=509 | L=312 | M=188
+r22: A=September (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1191 | C=831 | D=S | E=345 | F=120 | G=51 | H=161 | I=125 | J=676 | K=477 | L=234 | M=178
+r23: A=October (p) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1309 | C=864 | D=S | E=433 | F=95 | G=59 | H=239 | I=124 | J=747 | K=497 | L=228 | M=184
+r24: A=.Average RSE (%)1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=6 | C=5 | D=X | E=16 | F=16 | G=13 | H=12 | I=12 | J=9 | K=7 | L=10 | M=9
+r25: (blank)
+r26: A=Percent Change2
+r27: A=Oct. 2026 from Sep. 2026 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | B=0.099 | C=0.04 | D=S | E=0.255 | F=-0.208 | G=0.157 | H=0.484 | I=-0.008 | J=0.105 | K=0.042 | L=-0.026 | M=0.034
+r28: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=16.8 | C=9 | D=X | E=50.6 | F=52.5 | G=48.3 | H=49 | I=38.4 | J=22.2 | K=11.6 | L=16.5 | M=13.3
+r29: A=Oct. 2026 from Oct. 2025 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | B=0.028 | C=-0.032 | D=S | E=0.22 | F=-0.345 | G=-0.145 | H=0.172 | I=-0.121 | J=0.122 | K=-0.027 | L=-0.116 | M=0.07
+r30: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=16.5 | C=10.6 | D=X | E=52.3 | F=23.2 | G=39.3 | H=26.6 | I=25.9 | J=30.8 | K=13.9 | L=16.1 | M=21
+r31: (blank)
+r32: A=Table 3b - Not seasonally adjusted
+r33: A=Period | B=United States | F=Northeast | H=Midwest | J=South | L=West
+r34: B=Total | C=1 unit | D=2 to 4 units | E=5 units\n or more | F=Total | G=1 unit | H=Total | I=1 unit | J=Total | K=1 unit | L=Total | M=1 unit
+r35: (blank)
+r36: A=2024 Annual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1367.1 | C=1012.9 | D=18 | E=336.2 | F=125.6 | G=70.3 | H=184.9 | I=131.5 | J=754.4 | K=589.4 | L=302.3 | M=221.8
+r37: A=2025 Annual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1355.8 | C=939.7 | D=19.2 | E=396.9 | F=136 | G=63.9 | H=198.6 | I=132.8 | J=721.4 | K=539.7 | L=299.8 | M=203.3
+r38: A=.RSE (%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=2 | C=1 | D=28 | E=6 | F=3 | G=4 | H=4 | I=3 | J=2 | K=2 | L=4 | M=4
+r39: (blank)
+r40: A=2025 Year to date . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1155.6 | C=802.6 | D=16.4 | E=336.6 | F=113.5 | G=53.5 | H=173.6 | I=115.9 | J=610.3 | K=455.5 | L=258.2 | M=177.7
+r41: A=2026 Year to date . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1142.7 | C=765.9 | D=12.3 | E=364.5 | F=117.8 | G=45.9 | H=172.4 | I=110.4 | J=611.5 | K=446.3 | L=240.9 | M=163.3
+r42: A=.RSE (%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=2 | C=2 | D=20 | E=8 | F=6 | G=4 | H=4 | I=4 | J=3 | K=3 | L=3 | M=3
+r43: (blank)
+r44: A=Year to date percent change² . . . . . . . . . . . . . . . . . . . . . | B=-0.011 | C=-0.046 | D=-0.248 | E=0.083 | F=0.038 | G=-0.143 | H=-0.007 | I=-0.047 | J=0.002 | K=-0.02 | L=-0.067 | M=-0.081
+r45: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=4.1 | C=3.2 | D=27.6 | E=12.8 | F=12.1 | G=6.8 | H=7 | I=5.6 | J=5.2 | K=4 | L=6.5 | M=9.4
+r46: (blank)
+r47: A=2025
+r48: A=October . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=107.5 | C=74.6 | D=2.2 | E=30.7 | F=12.7 | G=6.1 | H=20.1 | I=14.7 | J=53.6 | K=40.2 | L=21.2 | M=13.7
+r49: A=November . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=100.9 | C=70 | D=1.2 | E=29.6 | F=12.4 | G=5.6 | H=12.6 | I=9.4 | J=57 | K=42.7 | L=18.9 | M=12.4
+r50: A=December . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=99.4 | C=67.1 | D=1.6 | E=30.7 | F=10.2 | G=4.8 | H=12.4 | I=7.5 | J=54.1 | K=41.5 | L=22.8 | M=13.3
+r51: (blank)
+r52: A=2026
+r53: A=January . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=97.6 | C=60.4 | D=1.6 | E=35.5 | F=12.7 | G=2.8 | H=8.1 | I=5.9 | J=55.8 | K=37.3 | L=21 | M=14.4
+r54: A=February . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=97.7 | C=65.9 | D=0.7 | E=31.1 | F=9.3 | G=3.5 | H=10.4 | I=6.9 | J=56.6 | K=40 | L=21.4 | M=15.4
+r55: A=March . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=128.6 | C=87.7 | D=2 | E=38.9 | F=13.8 | G=5.2 | H=14.9 | I=10.5 | J=70.3 | K=49.8 | L=29.7 | M=22.1
+r56: A=April . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=128.7 | C=84.3 | D=0.6 | E=43.8 | F=13.2 | G=4.6 | H=18.1 | I=12.2 | J=67.6 | K=50.7 | L=29.8 | M=16.7
+r57: A=May . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=107.8 | C=82.7 | D=0.9 | E=24.2 | F=9.8 | G=5.6 | H=18.7 | I=13.8 | J=56.2 | K=47.4 | L=23.1 | M=15.9
+r58: A=June . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=135.3 | C=86.6 | D=1.6 | E=47.1 | F=11.9 | G=5.5 | H=26.6 | I=12.4 | J=68.5 | K=50.4 | L=28.2 | M=18.3
+r59: A=July . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=125.7 | C=80 | D=1 | E=44.7 | F=18.6 | G=4.5 | H=21.8 | I=11.7 | J=62.7 | K=49.6 | L=22.6 | M=14.3
+r60: A=August (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=110.4 | C=77.2 | D=1.6 | E=31.7 | F=9.6 | G=4.1 | H=16.6 | I=12.9 | J=57.3 | K=43.6 | L=27 | M=16.6
+r61: A=September (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=101.1 | C=70 | D=1.3 | E=29.8 | F=10.4 | G=4.4 | H=14.9 | I=11.7 | J=56.1 | K=39 | L=19.8 | M=14.9
+r62: A=October (p) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=109.7 | C=71.1 | D=1.1 | E=37.6 | F=8.6 | G=5.5 | H=22.4 | I=12.4 | J=60.3 | K=38.6 | L=18.5 | M=14.6
+r63: A=.Average RSE (%)1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=6 | C=5 | D=38 | E=16 | F=16 | G=13 | H=12 | I=12 | J=9 | K=7 | L=10 | M=9
+r64: (blank)
+r65: A=p  Preliminary
+r66: A=r  Revised
+r67: A=S  Does not meet publication standards because tests for identifiable and stable seasonali...
+r68: A=X  Not applicable
+r69: (blank)
+r70: A=1  Average relative standard error for the latest 6-month period
+r71: A=2  Computed using unrounded data
+r72: A=3  See the Explanatory Notes in the accompanying text for an explantion of 90 percent conf...
+r73: (blank)
+r74: A=Source: U.S. Census Bureau and U.S. Department of Housing and Urban Development, New Resid...
+r75: A=Additional information on the survey methodology may be found at <www.census.gov/construct...
+
+### Sheet "Table 4 - Under Construction": 75 rows x 13 columns (Excel rows 1..75, columns A..M)
+merged cells: A5:A6, J5:K5, A33:A34, F5:G5, H33:I33, F33:G33, L33:M33, B33:E33, J33:K33, H5:I5, L5:M5, B5:E5
+(whole sheet shown; Excel row numbers)
+r1: A=New Privately-Owned Housing Units Under Construction at End of Period
+r2: A=(Thousands of Units.  Detail may not add to total because of rounding.)
+r3: (blank)
+r4: A=Table 4a - Seasonally adjusted
+r5: A=Period | B=United States | F=Northeast | H=Midwest | J=South | L=West
+r6: B=Total | C=1 unit | D=2 to 4 units | E=5 units\n or more | F=Total | G=1 unit | H=Total | I=1 unit | J=Total | K=1 unit | L=Total | M=1 unit
+r7: (blank)
+r8: A=2025
+r9: A=October . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1312 | C=596 | D=S | E=696 | F=218 | G=62 | H=185 | I=93 | J=584 | K=296 | L=325 | M=145
+r10: A=November . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1301 | C=589 | D=S | E=693 | F=219 | G=62 | H=183 | I=91 | J=579 | K=292 | L=320 | M=144
+r11: A=December . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1281 | C=584 | D=S | E=679 | F=208 | G=61 | H=182 | I=88 | J=571 | K=291 | L=320 | M=144
+r12: (blank)
+r13: A=2026
+r14: A=January . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1270 | C=578 | D=S | E=674 | F=207 | G=60 | H=175 | I=86 | J=570 | K=291 | L=318 | M=141
+r15: A=February . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1270 | C=579 | D=S | E=674 | F=202 | G=58 | H=174 | I=87 | J=573 | K=290 | L=321 | M=144
+r16: A=March . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1262 | C=591 | D=S | E=654 | F=185 | G=58 | H=176 | I=88 | J=575 | K=294 | L=326 | M=151
+r17: A=April . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1268 | C=591 | D=S | E=660 | F=187 | G=58 | H=179 | I=88 | J=568 | K=295 | L=334 | M=150
+r18: A=May . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1252 | C=589 | D=S | E=647 | F=183 | G=58 | H=177 | I=87 | J=561 | K=296 | L=331 | M=148
+r19: A=June . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1256 | C=588 | D=S | E=652 | F=177 | G=58 | H=183 | I=87 | J=562 | K=293 | L=334 | M=150
+r20: A=July . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1267 | C=584 | D=S | E=667 | F=189 | G=58 | H=183 | I=87 | J=563 | K=293 | L=332 | M=146
+r21: A=August (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1267 | C=585 | D=S | E=665 | F=187 | G=58 | H=185 | I=89 | J=561 | K=292 | L=334 | M=146
+r22: A=September (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1273 | C=582 | D=S | E=674 | F=195 | G=57 | H=184 | I=90 | J=566 | K=291 | L=328 | M=144
+r23: A=October (p) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1272 | C=581 | D=S | E=674 | F=195 | G=56 | H=186 | I=90 | J=567 | K=293 | L=324 | M=142
+r24: A=.Average RSE (%)1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=3 | C=3 | D=X | E=5 | F=4 | G=10 | H=6 | I=5 | J=5 | K=5 | L=6 | M=8
+r25: (blank)
+r26: A=Percent Change2
+r27: A=Oct. 2026 from Sep. 2026 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | B=-0.001 | C=-0.002 | D=S | E=0 | F=0 | G=-0.018 | H=0.011 | I=0 | J=0.002 | K=0.007 | L=-0.012 | M=-0.014
+r28: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=1.3 | C=1.4 | D=X | E=1.9 | F=1.6 | G=3 | H=2.8 | I=3.3 | J=2.3 | K=2.3 | L=1.5 | M=2.5
+r29: A=Oct. 2026 from Oct. 2025 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | B=-0.03 | C=-0.025 | D=S | E=-0.032 | F=-0.106 | G=-0.097 | H=0.005 | I=-0.032 | J=-0.029 | K=-0.01 | L=-0.003 | M=-0.021
+r30: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=3.2 | C=4.5 | D=X | E=5 | F=5.6 | G=8 | H=5.6 | I=6.8 | J=6 | K=6.5 | L=6 | M=12.1
+r31: (blank)
+r32: A=Table 4b - Not seasonally adjusted
+r33: A=Period | B=United States | F=Northeast | H=Midwest | J=South | L=West
+r34: B=Total | C=1 unit | D=2 to 4 units | E=5 units\n or more | F=Total | G=1 unit | H=Total | I=1 unit | J=Total | K=1 unit | L=Total | M=1 unit
+r35: (blank)
+r36: A=2024 Annual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1404.3 | C=623.5 | D=17.4 | E=763.5 | F=216.4 | G=62.3 | H=177.7 | I=84.2 | J=643.8 | K=321.9 | L=366.4 | M=155
+r37: A=2025 Annual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1258.5 | C=565 | D=18.4 | E=675.1 | F=206.3 | G=60.1 | H=180.3 | I=86.9 | J=557.8 | K=279.1 | L=314.1 | M=138.9
+r38: A=RSE (%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r39: (blank)
+r40: A=2025 Year to date . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r41: A=2026 Year to date . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r42: A=RSE (%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r43: (blank)
+r44: A=YTD percentage change2 . . . . . . . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r45: A=90 percent confidence interval3 . . . . . . . . . . . . . . . | B=X | C=X | D=X | E=X | F=X | G=X | H=X | I=X | J=X | K=X | L=X | M=X
+r46: (blank)
+r47: A=2025
+r48: A=October . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1322.5 | C=605.3 | D=20.1 | E=697.1 | F=219.3 | G=63.3 | H=191.2 | I=98.8 | J=586.9 | K=298 | L=325.1 | M=145.2
+r49: A=November . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1303.3 | C=591 | D=19.3 | E=693.1 | F=220.2 | G=63.1 | H=187.5 | I=95.7 | J=577.1 | K=289.9 | L=318.6 | M=142.2
+r50: A=December . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1258.5 | C=565 | D=18.4 | E=675.1 | F=206.3 | G=60.1 | H=180.3 | I=86.9 | J=557.8 | K=279.1 | L=314.1 | M=138.9
+r51: (blank)
+r52: A=2026
+r53: A=January . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1247.3 | C=560.9 | D=17.9 | E=668.6 | F=204.9 | G=58.9 | H=170.5 | I=82.3 | J=559.3 | K=282.5 | L=312.7 | M=137.1
+r54: A=February . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1249.6 | C=560.5 | D=17.3 | E=671.7 | F=199.7 | G=55.9 | H=167.8 | I=80.9 | J=565.2 | K=283.1 | L=316.8 | M=140.6
+r55: A=March . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1250.5 | C=578.2 | D=17.2 | E=655.1 | F=184.3 | G=56.7 | H=169.8 | I=82 | J=571.1 | K=289.9 | L=325.3 | M=149.7
+r56: A=April . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1266.1 | C=589.5 | D=16.7 | E=659.9 | F=186.2 | G=57.4 | H=175.3 | I=84.4 | J=569.4 | K=296.4 | L=335.1 | M=151.3
+r57: A=May . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1258.3 | C=595.3 | D=16.4 | E=646.6 | F=183.3 | G=58.1 | H=176.5 | I=86.5 | J=564.8 | K=299.7 | L=333.7 | M=151.1
+r58: A=June . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1266.9 | C=598.2 | D=16.2 | E=652.4 | F=177.1 | G=57.7 | H=183.8 | I=87.9 | J=567.9 | K=298.6 | L=338.1 | M=153.9
+r59: A=July . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1282.2 | C=598.6 | D=16.4 | E=667.3 | F=190.1 | G=58.9 | H=185.6 | I=89 | J=569.8 | K=299.7 | L=336.7 | M=150.9
+r60: A=August (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1282.1 | C=598.2 | D=16.9 | E=666.9 | F=188.4 | G=58.9 | H=188.3 | I=92.5 | J=568.2 | K=298.5 | L=337.2 | M=148.4
+r61: A=September (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1288.3 | C=595.4 | D=16.9 | E=675.9 | F=196.8 | G=57.9 | H=187.6 | I=93.7 | J=573.2 | K=297.8 | L=330.7 | M=146
+r62: A=October (p) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1281.7 | C=589.2 | D=16.8 | E=675.7 | F=196.5 | G=57.5 | H=191.8 | I=95.8 | J=569.2 | K=294.3 | L=324.1 | M=141.6
+r63: A=.Average RSE (%)1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=3 | C=3 | D=13 | E=5 | F=4 | G=10 | H=6 | I=5 | J=5 | K=5 | L=6 | M=8
+r64: (blank)
+r65: A=p  Preliminary
+r66: A=r  Revised
+r67: A=S  Does not meet publication standards because tests for identifiable and stable seasonali...
+r68: A=X  Not applicable
+r69: (blank)
+r70: A=1  Average relative standard error for the latest 6-month period
+r71: A=2  Computed using unrounded data
+r72: A=3  See the Explanatory Notes in the accompanying text for an explantion of 90 percent conf...
+r73: (blank)
+r74: A=Source: U.S. Census Bureau and U.S. Department of Housing and Urban Development, New Resid...
+r75: A=Additional information on the survey methodology may be found at <www.census.gov/construct...
+
+### Sheet "Table 5 - Completions": 75 rows x 13 columns (Excel rows 1..75, columns A..M)
+merged cells: A5:A6, J5:K5, A33:A34, F5:G5, H33:I33, F33:G33, L33:M33, B33:E33, J33:K33, H5:I5, L5:M5, B5:E5
+(whole sheet shown; Excel row numbers)
+r1: A=New Privately-Owned Housing Units Completed
+r2: A=(Thousands of Units.  Detail may not add to total because of rounding.)
+r3: (blank)
+r4: A=Table 5a - Seasonally adjusted annual rate
+r5: A=Period | B=United States | F=Northeast | H=Midwest | J=South | L=West
+r6: B=Total | C=1 unit | D=2 to 4 units | E=5 units\n or more | F=Total | G=1 unit | H=Total | I=1 unit | J=Total | K=1 unit | L=Total | M=1 unit
+r7: (blank)
+r8: A=2025
+r9: A=October . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1419 | C=1008 | D=S | E=398 | F=119 | G=60 | H=169 | I=128 | J=830 | K=602 | L=301 | M=218
+r10: A=November . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1443 | C=1007 | D=S | E=421 | F=127 | G=71 | H=175 | I=145 | J=812 | K=598 | L=329 | M=193
+r11: A=December . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1463 | C=973 | D=S | E=470 | F=205 | G=63 | H=207 | I=167 | J=765 | K=553 | L=286 | M=190
+r12: (blank)
+r13: A=2026
+r14: A=January . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1439 | C=929 | D=S | E=485 | F=144 | G=57 | H=240 | I=155 | J=734 | K=495 | L=321 | M=222
+r15: A=February . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1324 | C=924 | D=S | E=386 | F=162 | G=92 | H=184 | I=127 | J=734 | K=533 | L=244 | M=172
+r16: A=March . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1373 | C=901 | D=S | E=455 | F=230 | G=77 | H=170 | I=133 | J=685 | K=507 | L=288 | M=184
+r17: A=April . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1454 | C=899 | D=S | E=540 | F=163 | G=51 | H=181 | I=119 | J=803 | K=533 | L=307 | M=196
+r18: A=May . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1328 | C=895 | D=S | E=418 | F=129 | G=56 | H=205 | I=138 | J=706 | K=509 | L=288 | M=192
+r19: A=June . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1345 | C=935 | D=S | E=394 | F=172 | G=59 | H=178 | I=121 | J=713 | K=577 | L=282 | M=178
+r20: A=July . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1283 | C=916 | D=S | E=357 | F=66 | G=36 | H=193 | I=121 | J=695 | K=545 | L=329 | M=214
+r21: A=August (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1177 | C=861 | D=S | E=306 | F=103 | G=44 | H=158 | I=112 | J=641 | K=508 | L=275 | M=197
+r22: A=September (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1194 | C=847 | D=S | E=332 | F=89 | G=58 | H=179 | I=110 | J=616 | K=480 | L=310 | M=199
+r23: A=October (p) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1272 | C=900 | D=S | E=362 | F=78 | G=56 | H=198 | I=116 | J=684 | K=502 | L=312 | M=226
+r24: A=.Average RSE (%)1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=6 | C=6 | D=X | E=16 | F=21 | G=19 | H=16 | I=12 | J=7 | K=9 | L=13 | M=12
+r25: (blank)
+r26: A=Percent Change2
+r27: A=Oct. 2026 from Sep. 2026 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | B=0.065 | C=0.063 | D=S | E=0.09 | F=-0.124 | G=-0.034 | H=0.106 | I=0.055 | J=0.11 | K=0.046 | L=0.006 | M=0.136
+r28: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=13.2 | C=13.3 | D=X | E=38.2 | F=34.9 | G=43.7 | H=37.9 | I=20.5 | J=20 | K=20.2 | L=24.9 | M=25.1
+r29: A=Oct. 2026 from Oct. 2025 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... | B=-0.104 | C=-0.107 | D=S | E=-0.09 | F=-0.345 | G=-0.067 | H=0.172 | I=-0.094 | J=-0.176 | K=-0.166 | L=0.037 | M=0.037
+r30: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=11.6 | C=10.4 | D=X | E=32.5 | F=40.3 | G=54.4 | H=40 | I=20.2 | J=14.8 | K=13 | L=16.8 | M=17
+r31: (blank)
+r32: A=Table 5b - Not seasonally adjusted
+r33: A=Period | B=United States | F=Northeast | H=Midwest | J=South | L=West
+r34: B=Total | C=1 unit | D=2 to 4 units | E=5 units\n or more | F=Total | G=1 unit | H=Total | I=1 unit | J=Total | K=1 unit | L=Total | M=1 unit
+r35: (blank)
+r36: A=2024 Annual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1626.9 | C=1018.6 | D=16.6 | E=591.7 | F=133.8 | G=65.8 | H=222.5 | I=135.5 | J=882.3 | K=590.7 | L=388.3 | M=226.6
+r37: A=2025 Annual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1488.5 | C=1004.8 | D=16 | E=467.7 | F=144.6 | G=65.6 | H=192.7 | I=130.6 | J=800.7 | K=584.2 | L=350.5 | M=224.4
+r38: A=.RSE (%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=3 | C=2 | D=29 | E=7 | F=6 | G=6 | H=5 | I=6 | J=3 | K=3 | L=5 | M=4
+r39: (blank)
+r40: A=2025 Year to date . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1231.9 | C=825.4 | D=13.1 | E=393.4 | F=115 | G=52.9 | H=157 | I=100.9 | J=661.8 | K=480.6 | L=298.1 | M=190.9
+r41: A=2026 Year to date . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=1080.8 | C=737 | D=11.9 | E=331.9 | F=108.8 | G=46.9 | H=152.2 | I=99.9 | J=574.5 | K=426 | L=245.3 | M=164.2
+r42: A=.RSE (%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=2 | C=2 | D=26 | E=7 | F=6 | G=7 | H=4 | I=5 | J=3 | K=3 | L=5 | M=5
+r43: (blank)
+r44: A=Year to date percent change² . . . . . . . . . . . . . . . . . . . . . | B=-0.123 | C=-0.107 | D=-0.091 | E=-0.156 | F=-0.054 | G=-0.114 | H=-0.031 | I=-0.009 | J=-0.132 | K=-0.114 | L=-0.177 | M=-0.14
+r45: A=.90 percent confidence interval3 . . . . . . . . . . . . . . . | B=4.4 | C=4.3 | D=22.4 | E=9.6 | F=12 | G=13.9 | H=11.2 | I=10.8 | J=4.5 | K=4.9 | L=10.9 | M=8.3
+r46: (blank)
+r47: A=2025
+r48: A=October . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=123.2 | C=89.1 | D=1.1 | E=33 | F=10.8 | G=5.9 | H=15 | I=11.6 | J=70.5 | K=51.6 | L=26.8 | M=19.9
+r49: A=November . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=118.6 | C=84.9 | D=1.1 | E=32.5 | F=10.3 | G=6 | H=15.5 | I=13.1 | J=66.5 | K=50 | L=26.3 | M=15.9
+r50: A=December . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=138.1 | C=94.5 | D=1.8 | E=41.8 | F=19.4 | G=6.8 | H=20.2 | I=16.6 | J=72.4 | K=53.6 | L=26.1 | M=17.6
+r51: (blank)
+r52: A=2026
+r53: A=January . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=98.5 | C=62.7 | D=1.8 | E=34 | F=9.9 | G=3.8 | H=16.2 | I=10.3 | J=50.3 | K=33.5 | L=22.1 | M=15.2
+r54: A=February . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=95.7 | C=67.8 | D=0.9 | E=27 | F=11.2 | G=6.3 | H=12.3 | I=8.4 | J=55 | K=40.9 | L=17.1 | M=12.1
+r55: A=March . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=109.7 | C=71.8 | D=1.3 | E=36.6 | F=17.5 | G=5.1 | H=12.6 | I=9.6 | J=56.8 | K=42.6 | L=22.8 | M=14.4
+r56: A=April . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=115.8 | C=72.9 | D=1.1 | E=41.8 | F=12.2 | G=3.5 | H=13.9 | I=9.1 | J=65.2 | K=44.3 | L=24.5 | M=15.9
+r57: A=May . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=113.2 | C=75.1 | D=1.3 | E=36.8 | F=11.3 | G=4.9 | H=17.6 | I=11.7 | J=59.3 | K=41.9 | L=25 | M=16.6
+r58: A=June . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=120.3 | C=81.3 | D=1.5 | E=37.5 | F=16.5 | G=5.7 | H=16.2 | I=10.8 | J=62.3 | K=49.4 | L=25.3 | M=15.4
+r59: A=July . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=112.9 | C=79.9 | D=0.9 | E=32.1 | F=5.8 | G=3 | H=17 | I=10.5 | J=61.6 | K=48.1 | L=28.6 | M=18.3
+r60: A=August (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=105.7 | C=75.5 | D=0.9 | E=29.2 | F=9.3 | G=3.7 | H=14 | I=9.6 | J=56.6 | K=43.9 | L=25.7 | M=18.2
+r61: A=September (r) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=99 | C=70.5 | D=1.2 | E=27.2 | F=7.7 | G=5.1 | H=15.4 | I=9.7 | J=50 | K=38.9 | L=25.9 | M=16.8
+r62: A=October (p) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=110.1 | C=79.6 | D=0.8 | E=29.7 | F=7.5 | G=5.7 | H=17 | I=10.3 | J=57.4 | K=42.5 | L=28.2 | M=21.1
+r63: A=.Average RSE (%)1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . | B=6 | C=6 | D=46 | E=16 | F=21 | G=19 | H=16 | I=12 | J=7 | K=9 | L=13 | M=12
+r64: (blank)
+r65: A=p  Preliminary
+r66: A=r  Revised
+r67: A=S  Does not meet publication standards because tests for identifiable and stable seasonali...
+r68: A=X  Not applicable
+r69: (blank)
+r70: A=1  Average relative standard error for the latest 6-month period
+r71: A=2  Computed using unrounded data
+r72: A=3  See the Explanatory Notes in the accompanying text for an explantion of 90 percent conf...
+r73: (blank)
+r74: A=Source: U.S. Census Bureau and U.S. Department of Housing and Urban Development, New Resid...
+r75: A=Additional information on the survey methodology may be found at <www.census.gov/construct...

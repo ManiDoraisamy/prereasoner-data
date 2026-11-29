@@ -1,0 +1,58 @@
+FILE eia_epa_summary_statistics.xlsx (Excel workbook) with 1 sheet(s): ["epa_01_01"]
+
+### Sheet "epa_01_01": 53 rows x 15 columns (Excel rows 1..53, columns A..O)
+merged cells: F4:G4, H46:J46, A37:O37, A27:O27, H4:I4, A44:J44, E46:G46, L3:M3, N3:O3, A2:O2, A42:O42, A32:O32, A3:B3, A53:O53, J4:K4, A43:O43, L4:M4, B45:J45, F3:I3, C3:E3, J3:K3, B46:D46, C4:E4, A1:O1, A6:O6, N4:O4
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1.1. Total Electric Power Industry Summary Statistics, 2025 and 2024
+r2: A=Net Generation and Consumption of Fuels for January through December
+r3: C=Total (All Sectors) | F=Electric Power Sector | J=Commercial | L=Industrial | N=Residential
+r4: F=Electric Utilities | H=Independent Power\nProducers
+r5: A=Fuel | B=Facility Type | C=Year 2025 | D=Year 2024 | E=Percentage Change | F=Year 2025 | G=Year 2024 | H=Year 2025 | I=Year 2024 | J=Year 2025 | K=Year 2024 | L=Year 2025 | M=Year 2024 | N=Year 2025 | O=Year 2024
+r6: A=Net Generation (Thousand Megawatthours)
+r7: A=Coal | B=Utility Scale Facilities | C=734928 | D=652156 | E=0.127 | F=574357 | G=508149 | H=156102 | I=139527 | J=207 | K=204 | L=4264 | M=4276 | N=0 | O=0
+r8: A=Petroleum Liquids | B=Utility Scale Facilities | C=14551 | D=11456 | E=0.27 | F=9466 | G=8504 | H=4658 | I=2567 | J=72 | K=12 | L=355 | M=372 | N=0 | O=0
+r9: A=Petroleum Coke | B=Utility Scale Facilities | C=4694 | D=3629 | E=0.294 | F=2955 | G=1946 | H=1450 | I=1377 | J=4 | K=4 | L=286 | M=302 | N=0 | O=0
+r10: A=Natural Gas | B=Utility Scale Facilities | C=1811004 | D=1869902 | E=-0.031 | F=919549 | G=953446 | H=786149 | I=812528 | J=7434 | K=7157 | L=97871 | M=96771 | N=0 | O=0
+r11: A=Other Fossil Gas | B=Utility Scale Facilities | C=9528 | D=10845 | E=-0.121 | F=0 | G=0 | H=1979 | I=2976 | J=0 | K=0 | L=7550 | M=7870 | N=0 | O=0
+r12: A=Nuclear | B=Utility Scale Facilities | C=785304 | D=781865 | E=0.004 | F=444687 | G=444521 | H=340617 | I=337345 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r13: A=Hydroelectric Conventional | B=Utility Scale Facilities | C=241303 | D=242896 | E=-0.007 | F=220961 | G=220163 | H=19333 | I=21612 | J=288 | K=311 | L=721 | M=810 | N=0 | O=0
+r14: A=Renewable Sources Excluding Hydroelectric | B=Utility Scale Facilities | C=822800 | D=733567 | E=0.122 | F=136024 | G=123555 | H=658907 | I=582350 | J=4305 | K=4441 | L=23564 | M=23220 | N=0 | O=0
+r15: A=... Wind | B=Utility Scale Facilities | C=461577 | D=451904 | E=0.021 | F=88590 | G=89056 | H=372756 | I=362616 | J=130 | K=133 | L=101 | M=99 | N=0 | O=0
+r16: A=... Solar Thermal and Photovoltaic | B=Utility Scale Facilities | C=300303 | D=219834 | E=0.366 | F=42949 | G=30347 | H=255393 | I=188376 | J=560 | K=566 | L=1401 | M=546 | N=0 | O=0
+r17: A=... Wood and Wood-Derived Fuels | B=Utility Scale Facilities | C=31179 | D=31564 | E=-0.012 | F=2791 | G=2436 | H=6875 | I=7218 | J=146 | K=111 | L=21367 | M=21800 | N=0 | O=0
+r18: A=... Other Biomass | B=Utility Scale Facilities | C=14114 | D=14858 | E=-0.05 | F=763 | G=804 | H=9187 | I=9647 | J=3469 | K=3631 | L=695 | M=776 | N=0 | O=0
+r19: A=... Geothermal | B=Utility Scale Facilities | C=15628 | D=15407 | E=0.014 | F=931 | G=914 | H=14696 | I=14493 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r20: A=Hydroelectric Pumped Storage | B=Utility Scale Facilities | C=-5362 | D=-5852 | E=-0.084 | F=-3741 | G=-4232 | H=-1621 | I=-1619 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r21: A=Other Energy Sources | B=Utility Scale Facilities | C=6279 | D=8170 | E=-0.231 | F=278 | G=285 | H=-148 | I=1627 | J=3032 | K=3130 | L=3118 | M=3127 | N=0 | O=0
+r22: A=All Energy Sources | B=Utility Scale Facilities | C=4425029 | D=4308634 | E=0.027 | F=2304535 | G=2256336 | H=1967425 | I=1900291 | J=15340 | K=15258 | L=137728 | M=136749 | N=0 | O=0
+r23: (blank)
+r24: A=Estimated Small Scale Solar Photovoltaic | B=Small Scale Facilities | C=93041 | D=83918 | E=0.109 | F=0 | G=0 | H=0 | I=0 | J=24692 | K=21652 | L=5072 | M=4719 | N=63277 | O=57547
+r25: A=Estimated Total Solar Photovoltaic | B=All Facilities | C=390489 | D=300634 | E=0.299 | F=42949 | G=30347 | H=252538 | I=185257 | J=25251 | K=22218 | L=6473 | M=5265 | N=63277 | O=57547
+r26: A=Estimated Total Solar | B=All Facilities | C=393343 | D=303752 | E=0.295 | F=42949 | G=30347 | H=255393 | I=188376 | J=25251 | K=22218 | L=6473 | M=5265 | N=63277 | O=57547
+r27: A=Consumption of Fossil Fuels for Electricity Generation
+r28: A=Coal (1000 tons) | B=Utility Scale Facilities | C=415103 | D=372931 | E=0.113 | F=317583 | G=284849 | H=96073 | I=86586 | J=69 | K=65 | L=1377 | M=1431 | N=0 | O=0
+r29: A=Petroleum Liquids (1000 barrels) | B=Utility Scale Facilities | C=26043 | D=20787 | E=0.253 | F=17786 | G=16058 | H=7703 | I=4137 | J=165 | K=179 | L=389 | M=414 | N=0 | O=0
+r30: A=Petroleum Coke (1000 tons) | B=Utility Scale Facilities | C=2065 | D=1662 | E=0.243 | F=1346 | G=960 | H=617 | I=596 | J=1 | K=1 | L=101 | M=104 | N=0 | O=0
+r31: A=Natural Gas (1000 Mcf) | B=Utility Scale Facilities | C=13378847 | D=13754749 | E=-0.027 | F=7038258 | G=7282518 | H=5686034 | I=5831864 | J=48136 | K=47993 | L=606419 | M=592373 | N=0 | O=0
+r32: A=Consumption of Fossil Fuels for Useful Thermal Output
+r33: A=Coal (1000 tons) | B=Utility Scale Facilities | C=8595 | D=8883 | E=-0.032 | F=1481 | G=1485 | H=258 | I=338 | J=353 | K=356 | L=6502 | M=6703 | N=0 | O=0
+r34: A=Petroleum Liquids (1000 barrels) | B=Utility Scale Facilities | C=2015 | D=2238 | E=-0.1 | F=68 | G=66 | H=748 | I=612 | J=155 | K=440 | L=1045 | M=1120 | N=0 | O=0
+r35: A=Petroleum Coke (1000 tons) | B=Utility Scale Facilities | C=627 | D=608 | E=0.032 | F=0.26 | G=0.23 | H=107 | I=103 | J=5 | K=5 | L=514 | M=499 | N=0 | O=0
+r36: A=Natural Gas (1000 Mcf) | B=Utility Scale Facilities | C=1210477 | D=1246683 | E=-0.029 | F=46904 | G=48851 | H=291551 | I=313214 | J=73577 | K=80431 | L=798445 | M=804187 | N=0 | O=0
+r37: A=Consumption of Fossil Fuels for Electricity Generation and Useful Thermal Output
+r38: A=Coal (1000 tons) | B=Utility Scale Facilities | C=423697 | D=381814 | E=0.11 | F=319064 | G=286334 | H=96331 | I=86924 | J=422 | K=422 | L=7880 | M=8134 | N=0 | O=0
+r39: A=Petroleum Liquids (1000 barrels) | B=Utility Scale Facilities | C=28058 | D=23025 | E=0.219 | F=17854 | G=16124 | H=8450 | I=4748 | J=320 | K=619 | L=1434 | M=1534 | N=0 | O=0
+r40: A=Petroleum Coke (1000 tons) | B=Utility Scale Facilities | C=2692 | D=2270 | E=0.186 | F=1347 | G=960 | H=724 | I=699 | J=6 | K=6 | L=616 | M=604 | N=0 | O=0
+r41: A=Natural Gas (1000 Mcf) | B=Utility Scale Facilities | C=14589324 | D=15001432 | E=-0.027 | F=7085161 | G=7331369 | H=5977585 | I=6145078 | J=121713 | K=128424 | L=1404865 | M=1396561 | N=0 | O=0
+r42: (blank)
+r43: (blank)
+r44: A=Sales, Revenue, and Average Price of Electricity to Ultimate Customers for January through...
+r45: B=Total U.S. Electric Power Industry
+r46: B=Sales of Electricity to Ultimate Customers\n(million kWh) | E=Revenue from Sales of Electricity to Ultimate Customers (million dollars) | H=Average Price of Electricity to Ultimate Customers (cents/kWh)
+r47: A=Sector | B=Year 2025 | C=Year 2024 | D=Percentage Change | E=Year 2025 | F=Year 2024 | G=Percentage Change | H=Year 2025 | I=Year 2024 | J=Percentage Change
+r48: A=Residential | B=1519151 | C=1482874 | D=0.024 | E=261819 | F=244367 | G=0.071 | H=17.23 | I=16.48 | J=0.046
+r49: A=Commercial | B=1503310 | C=1450941 | D=0.036 | E=200947 | F=185043 | G=0.086 | H=13.37 | I=12.75 | J=0.049
+r50: A=Industrial | B=1050134 | C=1034584 | D=0.015 | E=89384 | F=84095 | G=0.063 | H=8.51 | I=8.13 | J=0.047
+r51: A=Transportation | B=7314 | C=6983 | D=0.047 | E=1015 | F=890 | G=0.14 | H=13.87 | I=12.75 | J=0.088
+r52: A=All Sectors | B=4079909 | C=3975382 | D=0.026 | E=553164 | F=514396 | G=0.075 | H=13.56 | I=12.94 | J=0.048
+r53: A=NM = Not meaningful due to large relative standard error.\nW = Withheld to avoid disclosur...

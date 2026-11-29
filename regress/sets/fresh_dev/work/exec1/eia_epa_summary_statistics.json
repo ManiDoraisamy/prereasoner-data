@@ -1,0 +1,87 @@
+{
+ "id": "eia_epa_summary_statistics",
+ "file": "eia_epa_summary_statistics.xlsx",
+ "questions": [
+  {
+   "question": "What was the total utility-scale net generation in thousand megawatthours from fossil fuel sources (coal, petroleum liquids, petroleum coke, natural gas, and other fossil gas) across all sectors in 2025?",
+   "sheet": "epa_01_01",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "2574705",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nfossil_fuels = ['Coal', 'Petroleum Liquids', 'Petroleum Coke', 'Natural Gas', 'Other Fossil Gas']\nfiltered = df[df[0].astype(str).str.strip().isin(fossil_fuels)]\nresult = int(filtered[2].astype(float).sum())",
+   "qid": "eia_epa_summary_statistics#1",
+   "pass1": true,
+   "result": 2574705,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the simple average of retail electricity prices across the four consuming sectors (Residential, Commercial, Industrial, and Transportation) in 2025, in cents per kilowatt-hour?",
+   "sheet": "epa_01_01",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "13.245",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nsectors = ['Residential', 'Commercial', 'Industrial', 'Transportation']\nprice_rows = df[df[0].astype(str).str.strip().isin(sectors) & (df.index >= 45)]\nresult = float(price_rows[7].astype(float).mean())",
+   "qid": "eia_epa_summary_statistics#2",
+   "pass1": true,
+   "result": 13.245,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many of the five non-hydro renewable energy categories (wind, solar thermal and photovoltaic, wood and wood-derived fuels, other biomass, and geothermal) generated more than 20,000 thousand megawatthours at utility-scale facilities in 2025?",
+   "sheet": "epa_01_01",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nsub_renewables = df[df[0].astype(str).str.contains(r'^\\s*\\.{3}', na=False)]\nresult = int((sub_renewables[2].astype(float) > 20000).sum())",
+   "qid": "eia_epa_summary_statistics#3",
+   "pass1": true,
+   "result": 3,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which two end-use sectors paid the highest average price for electricity in 2025?",
+   "sheet": "epa_01_01",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"Residential\", \"Transportation\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nsectors = ['Residential', 'Commercial', 'Industrial', 'Transportation']\nsector_df = df[df[0].astype(str).str.strip().isin(sectors) & (df.index >= 45)].copy()\nsector_df['price_2025'] = sector_df[7].astype(float)\ntop2 = sector_df.sort_values(by='price_2025', ascending=False).head(2)\nresult = top2[0].str.strip().tolist()",
+   "qid": "eia_epa_summary_statistics#4",
+   "pass1": true,
+   "result": [
+    "Residential",
+    "Transportation"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In 2025, was more utility-scale electricity generated from nuclear power than from coal across all sectors?",
+   "sheet": "epa_01_01",
+   "kind": "comparison",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nnuc_gen = float(df[df[0].astype(str).str.strip() == 'Nuclear'][2].values[0])\ncoal_gen = float(df[df[0].astype(str).str.strip() == 'Coal'][2].values[0])\nresult = 'yes' if nuc_gen > coal_gen else 'no'",
+   "qid": "eia_epa_summary_statistics#5",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among the four end-use sectors (Residential, Commercial, Industrial, and Transportation), which sector had the largest percentage growth in retail electricity revenue from 2024 to 2025?",
+   "sheet": "epa_01_01",
+   "kind": "group_by",
+   "answer_type": "name",
+   "answer": "Transportation",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_summary_statistics.xlsx', sheet_name='epa_01_01', header=None)\nsectors = ['Residential', 'Commercial', 'Industrial', 'Transportation']\nsector_df = df[df[0].astype(str).str.strip().isin(sectors) & (df.index >= 45)].copy()\nsector_df['rev_change'] = sector_df[6].astype(float)\nresult = sector_df.sort_values(by='rev_change', ascending=False).iloc[0][0].strip()",
+   "qid": "eia_epa_summary_statistics#6",
+   "pass1": true,
+   "result": "Transportation",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

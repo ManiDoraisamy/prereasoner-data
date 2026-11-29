@@ -126,15 +126,33 @@ def guess_header(rows):
     return 0
 
 
+def title_lines(path):
+    """The lines above a CSV's header: those before the first line with the file's usual number of fields (the
+    commonest count among its first 200 lines), as (count, their text)."""
+    import csv
+    from collections import Counter
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as source:
+        lines = [row for _, row in zip(range(200), csv.reader(source))]
+    usual = Counter(len(row) for row in lines if row).most_common(1)[0][0] if lines else 0
+    skip = next((i for i, row in enumerate(lines) if len(row) == usual), 0)
+    return skip, [",".join(row) for row in lines[:skip]]
+
+
 def main(path, out):
     meta = {"file": os.path.basename(path), "sheets": []}
     parts = []
     used = 0
     if path.lower().endswith(".csv"):
         import pandas as pd
-        df = pd.read_csv(path, low_memory=False)
-        meta["sheets"].append({"name": None, "rows": int(len(df)), "cols": int(df.shape[1]), "shown_whole": None})
-        parts.append(f"FILE {meta['file']} (CSV). pandas.read_csv gives {len(df)} data rows x {df.shape[1]} columns.")
+        skip, titles = title_lines(path)
+        df = pd.read_csv(path, low_memory=False, skiprows=skip)
+        meta["sheets"].append({"name": None, "rows": int(len(df)), "cols": int(df.shape[1]), "shown_whole": None,
+                               "skiprows": skip})
+        if skip:
+            parts.append(f"FILE {meta['file']} (CSV) begins with {skip} title line(s) above its header: "
+                         + json.dumps(titles) + f". Read it with pandas.read_csv(..., skiprows={skip}).")
+        parts.append(f"FILE {meta['file']} (CSV). pandas.read_csv{'(skiprows=' + str(skip) + ')' if skip else ''} gives "
+                     f"{len(df)} data rows x {df.shape[1]} columns.")
         parts.append("Columns and pandas dtypes: " + "; ".join(f"{c} ({df[c].dtype})" for c in df.columns))
         rows = [list(df.columns)] + df.astype(object).where(df.notna(), None).values.tolist()
         del df

@@ -1,0 +1,205 @@
+FILE census_monthly_retail_trade_advance.xlsx (Excel workbook) with 3 sheet(s): ["Table 1.", "Table 2.", "Table 3."]
+
+### Sheet "Table 1.": 87 rows x 14 columns (Excel rows 1..87, columns A..N)
+merged cells: J7:L7, M7:N7, D69:N69, C7:D7, H7:I7, J6:N6, B7:B8, C6:I6, E7:G7
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1.  Estimated Monthly Sales for Retail and Food Services, by Kind of Business
+r2: (blank)
+r3: (blank)
+r4: A=(Total sales estimates are shown in millions of dollars and are based on data from the Adv...
+r5: A=and administrative records.)
+r6: C=Not Adjusted | J=Adjusted2
+r7: A=NAICS1 | B=Kind of Business | C=10 Month Total | E=2026 | H=2025 | J=2026 | M=2025
+r8: A=code | D=% Chg. | E=Oct.3 | F=Sep. | G=Aug. | H=Oct. | I=Sep. | J=Oct.3 | K=Sep. | L=Aug. | M=Oct. | N=Sep.
+r9: C=2026 | D=2025 | E=(a) | F=(p) | G=(r) | J=(a) | K=(p) | L=(r) | M=(r) | N=(r)
+r10: (blank)
+r11: B=Retail & food services,
+r12: B=total ……………………………….………..……….. | C=7209494 | D=5 | E=761378 | F=728961 | G=751781 | H=712145 | I=680630 | J=748220 | K=746637 | L=740502 | M=700427 | N=700614
+r13: B=Total (excl. motor vehicle & parts) … | C=5822426 | D=5.8 | E=625226 | F=591586 | G=606305 | H=577544 | I=546894 | J=611226 | K=607409 | L=601001 | M=565211 | N=564269
+r14: B=Total (excl. gasoline stations) …………………………. | C=6579701 | D=3.9 | E=689408 | F=659826 | G=683408 | H=656823 | I=626396 | J=679612 | K=679056 | L=676721 | M=647790 | N=647495
+r15: B=Total (excl. motor vehicle & parts &
+r16: B=gasoline stations) ………………………. | C=5192633 | D=4.5 | E=553256 | F=522451 | G=537932 | H=522222 | I=492660 | J=542618 | K=539828 | L=537220 | M=512574 | N=511150
+r17: B=Retail …..…………………………….……….. | C=6306386 | D=5 | E=665298 | F=637194 | G=656992 | H=623604 | I=595443 | J=655299 | K=653943 | L=648652 | M=613622 | N=613777
+r18: B=GAFO4………………………....……...……...…………..………..……….. | C=(*) | D=(*) | E=(*) | F=130444 | G=141752 | H=132346 | I=122502 | J=(*) | K=138330 | L=137946 | M=132746 | N=130792
+r19: (blank)
+r20: A=441 | B=Motor vehicle & parts dealers …….……….. | C=1387068 | D=1.9 | E=136152 | F=137375 | G=145476 | H=134601 | I=133736 | J=136994 | K=139228 | L=139501 | M=135216 | N=136345
+r21: A=4411, 4412 | B=Auto & other motor veh. dealers . | C=1268895 | D=1.6 | E=123531 | F=125098 | G=132940 | H=122966 | I=122420 | J=124905 | K=127132 | L=127459 | M=124208 | N=125174
+r22: A=44111 | B=New car dealers ……………….……….. | C=(*) | D=(*) | E=(*) | F=102736 | G=109717 | H=102762 | I=101640 | J=(NA) | K=(NA) | L=(NA) | M=(NA) | N=(NA)
+r23: A=4413 | B=Auto parts, acc. & tire stores…………….. | C=(*) | D=(*) | E=(*) | F=12277 | G=12536 | H=11635 | I=11316 | J=(*) | K=12096 | L=12042 | M=11008 | N=11171
+r24: (blank)
+r25: A=442 | B=Furniture & home furn. stores ……………..……….. | C=104218 | D=-0.8 | E=10706 | F=11106 | G=10745 | H=10475 | I=10232 | J=10685 | K=10931 | L=10555 | M=10423 | N=10151
+r26: A=4421 | B=Furniture stores …………………..………..……….. | C=(*) | D=(*) | E=(*) | F=6087 | G=5609 | H=5534 | I=5483 | J=(NA) | K=(NA) | L=(NA) | M=(NA) | N=(NA)
+r27: A=4422 | B=Home furnishings stores ………..……….. | C=(*) | D=(*) | E=(*) | F=(S) | G=(S) | H=(S) | I=(S) | J=(NA) | K=(NA) | L=(NA) | M=(NA) | N=(NA)
+r28: (blank)
+r29: A=443 | B=Electronics & appliance stores …………….. | C=72504 | D=7 | E=7537 | F=7519 | G=7757 | H=7005 | I=6942 | J=7818 | K=7816 | L=7796 | M=7259 | N=7179
+r30: (blank)
+r31: A=444 | B=Building material & garden eq. &
+r32: B=supplies dealers…………………….………..……….. | C=444256 | D=4.4 | E=45914 | F=43898 | G=44578 | H=44245 | I=42128 | J=44164 | K=43959 | L=44305 | M=41826 | N=42241
+r33: A=4441 | B=Building mat. & sup. dealers …………….. | C=(*) | D=(*) | E=(*) | F=38710 | G=39677 | H=38856 | I=37090 | J=(*) | K=38289 | L=38672 | M=36553 | N=36723
+r34: (blank)
+r35: A=445 | B=Food & beverage stores…………….……….. | C=838211 | D=0.9 | E=86408 | F=83208 | G=85435 | H=85352 | I=81532 | J=85057 | K=85211 | L=84709 | M=84309 | N=84230
+r36: A=4451 | B=Grocery stores …………………..………..……….. | C=762037 | D=1 | E=78470 | F=75670 | G=77619 | H=77532 | I=74160 | J=77158 | K=77293 | L=76774 | M=76462 | N=76375
+r37: A=4453 | B=Beer, wine & liquor stores ……………….. | C=(*) | D=(*) | E=(*) | F=5442 | G=5635 | H=5639 | I=5273 | J=(*) | K=5681 | L=5703 | M=5633 | N=5622
+r38: (blank)
+r39: A=446 | B=Health & personal care stores …….……….. | C=382588 | D=-1.6 | E=41940 | F=40096 | G=38645 | H=41871 | I=40289 | J=40327 | K=39738 | L=39353 | M=39915 | N=40128
+r40: A=44611 | B=Pharmacies & drug stores ……………….. | C=(*) | D=(*) | E=(*) | F=34561 | G=32728 | H=36372 | I=34759 | J=(*) | K=33883 | L=33294 | M=34281 | N=34178
+r41: (blank)
+r42: A=447 | B=Gasoline stations ……………………………..……….. | C=629793 | D=18.3 | E=71970 | F=69135 | G=68373 | H=55322 | I=54234 | J=68608 | K=67581 | L=63781 | M=52637 | N=53119
+r43: (blank)
+r44: A=448 | B=Clothing & clothing accessories
+r45: B=stores …………………………….…..………..……….. | C=244147 | D=5.3 | E=25724 | F=23723 | G=27309 | H=24528 | I=22369 | J=26377 | K=26575 | L=26505 | M=25576 | N=25130
+r46: (blank)
+r47: A=44811 | B=Men's clothing stores …………………….. | C=(*) | D=(*) | E=(*) | F=(S) | G=(S) | H=(S) | I=(S) | J=(*) | K=(S) | L=(S) | M=(S) | N=(S)
+r48: A=44812 | B=Women's clothing stores ………..……….. | C=(*) | D=(*) | E=(*) | F=2143 | G=2314 | H=2323 | I=2301 | J=(*) | K=2342 | L=2349 | M=2469 | N=2518
+r49: A=44814 | B=Family clothing stores …………………….. | C=(*) | D=(*) | E=(*) | F=12417 | G=14187 | H=12457 | I=11012 | J=(NA) | K=(NA) | L=(NA) | M=(NA) | N=(NA)
+r50: A=4482 | B=Shoe stores ………………………………..……….. | C=(*) | D=(*) | E=(*) | F=2500 | G=3784 | H=2627 | I=2407 | J=(*) | K=2894 | L=2922 | M=2896 | N=2779
+r51: (blank)
+r52: A=451 | B=Sporting goods, hobby, musical
+r53: B=instrument, & book stores …………………….. | C=81124 | D=9.1 | E=8228 | F=8267 | G=9503 | H=7694 | I=7456 | J=8670 | K=8730 | L=8734 | M=8099 | N=7873
+r54: (blank)
+r55: A=452 | B=General merchandise stores……….………..……….. | C=787361 | D=3.7 | E=83489 | F=77139 | G=83624 | H=79499 | I=73234 | J=81828 | K=81718 | L=81825 | M=79029 | N=78297
+r56: A=4522 | B=Department stores ………………….……….. | C=34664 | D=0.7 | E=3897 | F=3470 | G=3646 | H=3919 | I=3241 | J=3972 | K=3975 | L=3933 | M=4036 | N=3742
+r57: A=4523 | B=Gen. merchandise stores  \n        incl. warehouse clubs &\n        supercenters…………......... | C=(*) | D=(*) | E=(*) | F=73669 | G=79978 | H=75580 | I=69993 | J=(*) | K=77743 | L=77892 | M=74993 | N=74555
+r58: A=452311 | B=Warehouse clubs &
+r59: B=supercenters………………….………..……….. | C=(*) | D=(*) | E=(*) | F=64936 | G=71159 | H=66628 | I=61822 | J=(*) | K=68570 | L=68753 | M=66165 | N=65908
+r60: A=452319 | B=All oth. gen. merch. stores…………….. | C=(*) | D=(*) | E=(*) | F=8733 | G=8819 | H=8952 | I=8171 | J=(*) | K=9173 | L=9139 | M=8828 | N=8647
+r61: (blank)
+r62: A=453 | B=Miscellaneous store retailers ……..……….. | C=156561 | D=11.6 | E=18066 | F=15755 | G=16466 | H=15733 | I=14314 | J=16539 | K=15795 | L=16288 | M=14598 | N=14335
+r63: (blank)
+r64: A=454 | B=Nonstore retailers …………………..………..……….. | C=1178555 | D=8.5 | E=129164 | F=119973 | G=119081 | H=117279 | I=108977 | J=128232 | K=126661 | L=125300 | M=114735 | N=114749
+r65: A=4541 | B=Elect. shopping & m/o houses ….……….. | C=(*) | D=(*) | E=(*) | F=113238 | G=113182 | H=110171 | I=102970 | J=(*) | K=118947 | L=118021 | M=107905 | N=107935
+r66: (blank)
+r67: A=722 | B=Food services & drinking places ……….. | C=903108 | D=4.8 | E=96080 | F=91767 | G=94789 | H=88541 | I=85187 | J=92921 | K=92694 | L=91850 | M=86805 | N=86837
+r68: (blank)
+r69: A=(*) Advance estimates are not available for this kind of business. | D=(NA)  Not available     (a)  Advance estimate     (p)  Preliminary estimate     (r)  Revis...
+r70: (blank)
+r71: A=(S)   Estimate does not meet publication standards because of high sampling variability (c...
+r72: A=(total quantity response rate is less than 50%), or other concerns about the estimate's qu...
+r73: (blank)
+r74: A=(1)  Estimates include data only for businesses with paid employees. Prior to the benchmar...
+r75: A=For a full description of the NAICS codes used in this table, see <https://www.census.gov/...
+r76: A=(2)   Estimates are concurrently adjusted for seasonal variation and for holiday and tradi...
+r77: A=uses all available unadjusted estimates as input to the X-13ARIMA-SEATS program.  The fact...
+r78: A=adjusted estimates shown in this table.  Year-to-date seasonally adjusted sales estimates ...
+r79: A=on the Internet at <http://www.census.gov/retail>.
+r80: A=(3)   Advance estimates are based on early reports obtained from a small sample of firms s...
+r81: A=All other estimates are from the MRTS sample.
+r82: A=(4)   GAFO represents firms which specialize in department store types of merchandise and ...
+r83: A=clothing & accessories (448), sporting goods, hobby, musical instrument, and book (451), g...
+r84: (blank)
+r85: A=Source:   U.S. Census Bureau, Advance Monthly Retail Trade Survey, November 17, 2026. (Pro...
+r86: A=of sampling variability.  Additional information on confidentiality protection, sampling e...
+r87: A=<www.census.gov/retail/how_surveys_are_collected.html>.
+
+### Sheet "Table 2.": 61 rows x 8 columns (Excel rows 1..61, columns A..H)
+merged cells: C6:H6, A3:H3, B8:B10
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2.  Estimated Change in Monthly Sales for Retail and Food Services, by Kind of Busin...
+r2: (blank)
+r3: A=(Estimates are shown as percents and are based on data from the Advance Monthly Retail Tra...
+r4: A=and administrative records.)
+r5: (blank)
+r6: C=Percent Change1
+r7: G=Aug. 2026
+r8: B=Kind of Business | C=Oct. 2026 Advance | E=Sep. 2026 Preliminary | G=through
+r9: A=NAICS | C=from -- | E=from -- | G=Oct. 2026 from --
+r10: A=code | G=May 2026 | H=Aug. 2025
+r11: C=Sep. 2026 | D=Oct. 2025 | E=Aug. 2026 | F=Sep. 2025 | G=through | H=through
+r12: C=(p) | D=(r) | E=(r) | F=(r) | G=Jul. 2026 | H=Oct. 2025
+r13: (blank)
+r14: B=Retail & food services,
+r15: B=total ………………………………..…………..………….. | C=0.2 | D=6.8 | E=0.8 | F=6.6 | G=1.9 | H=6.4
+r16: B=Total (excl. motor vehicle & parts) ….. | C=0.6 | D=8.1 | E=1.1 | F=7.6 | G=2.4 | H=7.4
+r17: B=Total (excl. gasoline stations) …………………………. | C=0.1 | D=4.9 | E=0.3 | F=4.9 | G=1.5 | H=4.8
+r18: B=Total (excl. motor vehicle & parts &
+r19: B=gasoline stations) ……………………….………….. | C=0.5 | D=5.9 | E=0.5 | F=5.6 | G=2 | H=5.5
+r20: (blank)
+r21: B=Retail ………………………..………..………….. | C=0.2 | D=6.8 | E=0.8 | F=6.5 | G=1.8 | H=6.4
+r22: (blank)
+r23: A=441 | B=Motor vehicle & parts dealers ………………….. | C=-1.6 | D=1.3 | E=-0.2 | F=2.1 | G=-0.4 | H=1.9
+r24: A=4411, 4412 | B=Auto & other motor veh. dealers … | C=-1.8 | D=0.6 | E=-0.3 | F=1.6 | G=-0.8 | H=1.3
+r25: (blank)
+r26: A=442 | B=Furniture & home furn. stores ………………….. | C=-2.3 | D=2.5 | E=3.6 | F=7.7 | G=1.3 | H=3.2
+r27: (blank)
+r28: A=443 | B=Electronics & appliance stores …….………….. | C=0 | D=7.7 | E=0.3 | F=8.9 | G=2.4 | H=8.2
+r29: (blank)
+r30: A=444 | B=Building material & garden eq. &
+r31: B=supplies dealers………………………………….. | C=0.5 | D=5.6 | E=-0.8 | F=4.1 | G=0 | H=5
+r32: (blank)
+r33: A=445 | B=Food & beverage stores………………………….. | C=-0.2 | D=0.9 | E=0.6 | F=1.2 | G=0.3 | H=0.8
+r34: A=4451 | B=Grocery stores …………………….………….. | C=-0.2 | D=0.9 | E=0.7 | F=1.2 | G=0.4 | H=0.8
+r35: (blank)
+r36: A=446 | B=Health & personal care stores ………………….. | C=1.5 | D=1 | E=1 | F=-1 | G=3.2 | H=-0.2
+r37: (blank)
+r38: A=447 | B=Gasoline stations ……………………..………….. | C=1.5 | D=30.3 | E=6 | F=27.2 | G=6.2 | H=26.1
+r39: (blank)
+r40: A=448 | B=Clothing & clothing accessories
+r41: B=stores ……………………….……………………..………….. | C=-0.7 | D=3.1 | E=0.3 | F=5.8 | G=1.3 | H=4.4
+r42: (blank)
+r43: A=451 | B=Sporting goods, hobby, musical
+r44: B=instrument, & book stores ……………………….. | C=-0.7 | D=7.1 | E=0 | F=10.9 | G=0.7 | H=9.1
+r45: (blank)
+r46: A=452 | B=General merchandise stores…………………….. | C=0.1 | D=3.5 | E=-0.1 | F=4.4 | G=1 | H=4.2
+r47: A=4522 | B=Department stores ………………………. | C=-0.1 | D=-1.6 | E=1.1 | F=6.2 | G=-0.2 | H=1.9
+r48: (blank)
+r49: A=453 | B=Miscellaneous store retailers ……….………….. | C=4.7 | D=13.3 | E=-3 | F=10.2 | G=3.5 | H=13.7
+r50: (blank)
+r51: A=454 | B=Nonstore retailers …………………….………….. | C=1.2 | D=11.8 | E=1.1 | F=10.4 | G=3.6 | H=10.4
+r52: (blank)
+r53: A=722 | B=Food services & drinking places ………….. | C=0.2 | D=7 | E=0.9 | F=6.7 | G=2.7 | H=6.5
+r54: (blank)
+r55: (blank)
+r56: A=(p)  Preliminary estimate         (r)   Revised estimate
+r57: (blank)
+r58: A=(1)  Estimates shown in this table are derived from adjusted estimates provided  in Table ...
+r59: A=Source:  U.S. Census Bureau, Advance Monthly Retail Trade Survey, November 17, 2026. (Proj...
+r60: A=Table 3 provides estimated measures of sampling variability.   Additional information on c...
+r61: A=nonsampling error, sample design, and definitions may be found at  <www.census.gov/retail/...
+
+### Sheet "Table 3.": 44 rows x 8 columns (Excel rows 1..44, columns A..H)
+merged cells: G4:H4, A3:H3, D5:F5, D4:F4, G5:H5
+(whole sheet shown; Excel row numbers)
+r1: A=Table 3.   Estimated Measures of Sampling Variability and Revision to Advance Estimates Oc...
+r2: (blank)
+r3: A=(Estimates are shown as percents and are based on data from the Advance Monthly Retail Tra...
+r4: D=Median standard error(1) for | G=Revision for month-
+r5: C=Median | D=Percent change | G=to-month change(2)
+r6: A=NAICS Code | B=Kind of Business | C=CV (1) for | D=Previous Mo. | E=Previous Qtr. | F=Current Mo. | H=Median
+r7: C=Current Mo. | D=to | E=to | F=to same | G=Average | H=absolute
+r8: C=(%) | D=Current Mo. | E=Current Qtr. | F=Mo. Last Yr. | G=revision | H=revision
+r9: B=Retail & food services,
+r10: B=total ………………..……………………………………… | C=1 | D=0.2 | E=0.1 | F=0.3 | G=0 | H=0.1
+r11: B=Total (excl. motor vehicle & parts) ……….. | C=1.3 | D=0.2 | E=0.1 | F=0.3 | G=0.1 | H=0.1
+r12: B=Total (excl. gasoline stations) …………………………. | C=1 | D=0.2 | E=0.2 | F=0.4 | G=0.1 | H=0.1
+r13: B=Total (excl. motor vehicle & parts &
+r14: B=gasoline stations) ……………………………… | C=1.3 | D=0.2 | E=0.2 | F=0.4 | G=0.1 | H=0.1
+r15: B=Retail, total …..……………………………………….. | C=1 | D=0.2 | E=0.1 | F=0.3 | G=0 | H=0.1
+r16: A=441 | B=Motor vehicle & parts dealers ………………. | C=1.8 | D=0.7 | E=0.4 | F=0.9 | G=0 | H=0.2
+r17: A=4411, 4412 | B=Auto & other motor veh. dealers ………… | C=2 | D=0.7 | E=0.5 | F=1 | G=0 | H=0.2
+r18: A=442 | B=Furniture & home furn. stores………………. | C=2.8 | D=1.5 | E=0.8 | F=1.9 | G=0.2 | H=0.5
+r19: A=443 | B=Electronics & appliance stores ………………………….. | C=2.3 | D=1.1 | E=0.7 | F=1.3 | G=0.2 | H=0.3
+r20: A=444 | B=Building material & garden eq. &
+r21: B=supplies dealers………………………………………… | C=3.7 | D=0.8 | E=0.5 | F=1.1 | G=0.1 | H=0.2
+r22: A=445 | B=Food & beverage stores………………………………. | C=0.6 | D=0.2 | E=0.2 | F=0.3 | G=0 | H=0.2
+r23: A=4451 | B=Grocery stores ………………………………. | C=0.7 | D=0.1 | E=0.1 | F=0.3 | G=0 | H=0.2
+r24: A=446 | B=Health & personal care stores ……………… | C=3.9 | D=0.3 | E=0.3 | F=0.6 | G=0.1 | H=0.1
+r25: A=447 | B=Gasoline stations ……………………………………… | C=1.5 | D=0.4 | E=0.2 | F=0.6 | G=-0.1 | H=0.5
+r26: A=448 | B=Clothing & clothing accessories
+r27: B=stores …………………………………………………… | C=3.4 | D=0.9 | E=0.6 | F=1.1 | G=0.2 | H=0.5
+r28: A=451 | B=Sporting goods, hobby, musical
+r29: B=instrument, & book stores ………………..…. | C=3.9 | D=1.4 | E=0.9 | F=1.7 | G=-0.1 | H=0.5
+r30: A=452 | B=General merchandise stores………………… | C=1 | D=0.1 | E=0.1 | F=0.1 | G=0 | H=0.1
+r31: A=4522 | B=Department stores …………………………… | C=0 | D=0 | E=0 | F=0 | G=0.2 | H=0.5
+r32: A=453 | B=Miscellaneous store retailers …………………. | C=4.8 | D=2.2 | E=1.5 | F=3.2 | G=0.4 | H=0.9
+r33: A=454 | B=Nonstore retailers ………………………………….. | C=2.9 | D=0.3 | E=0.4 | F=1 | G=0 | H=0.3
+r34: A=722 | B=Food services & drinking places ……………… | C=3.2 | D=0.9 | E=0.6 | F=1 | G=0.2 | H=0.1
+r35: (blank)
+r36: A=(1)  Estimated measures of sampling variability are based on estimates not adjusted for se...
+r37: A=on estimates for the most recent 12 months.
+r38: A=(2) These columns provide measures of the difference between the advance-to-preliminary an...
+r39: A=same pair of months as measured by the Advance sample and MRTS sample.  The average and me...
+r40: A=recent 12 months.
+r41: (blank)
+r42: A=Source:  U.S. Census Bureau, Advance Monthly Retail Trade Survey, November 17, 2026.  (Pro...
+r43: A=Additional information on confidentiality protection, sampling error, nonsampling error, s...
+r44: A=<www.census.gov/retail/how_surveys_are_collected.html>.

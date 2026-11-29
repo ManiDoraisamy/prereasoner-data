@@ -1,0 +1,35 @@
+{
+ "id": "usgs_earthquakes_2023_m5",
+ "answers": [
+  {
+   "id": "usgs_earthquakes_2023_m5#1",
+   "answer": "639",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('usgs_earthquakes_2023_m5.csv')\nresult = int((df['magType'] == 'mb').sum())"
+  },
+  {
+   "id": "usgs_earthquakes_2023_m5#2",
+   "answer": "739",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('usgs_earthquakes_2023_m5.csv')\nresult = int(df[df['time'].str.startswith('2023-12-30')]['nst'].sum())"
+  },
+  {
+   "id": "usgs_earthquakes_2023_m5#3",
+   "answer": "5.36",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('usgs_earthquakes_2023_m5.csv')\nresult = round(float(df['mag'].mean()), 2)"
+  },
+  {
+   "id": "usgs_earthquakes_2023_m5#4",
+   "answer": "South Sandwich Islands region",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('usgs_earthquakes_2023_m5.csv')\nresult = str(df['place'].value_counts().index[0])"
+  },
+  {
+   "id": "usgs_earthquakes_2023_m5#5",
+   "answer": "[\"South Sandwich Islands region\", \"Izu Islands, Japan region\", \"southeast of the Loyalty Islands\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('usgs_earthquakes_2023_m5.csv')\nresult = df['place'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "usgs_earthquakes_2023_m5#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('usgs_earthquakes_2023_m5.csv')\nresult = 'yes' if (df['mag'] >= 8.0).any() else 'no'"
+  }
+ ]
+}

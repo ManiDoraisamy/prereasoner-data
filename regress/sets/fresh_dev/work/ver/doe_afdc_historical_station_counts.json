@@ -1,0 +1,30 @@
+{
+ "id": "doe_afdc_historical_station_counts",
+ "answers": [
+  {
+   "id": "doe_afdc_historical_station_counts#1",
+   "answer": "66",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_historical_station_counts.xlsx', sheet_name='2025', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('State', case=False).any() and row.astype(str).str.contains('Biodiesel', case=False).any():\n        header_idx = i\n        break\n\nstate_col = None\nbiodiesel_col = None\nfor col in df.columns:\n    val = str(df.iloc[header_idx, col])\n    if 'state' in val.lower():\n        state_col = col\n    elif 'biodiesel' in val.lower():\n        biodiesel_col = col\n\nca_row = df[df[state_col].astype(str).str.strip().str.lower() == 'california']\nresult = int(pd.to_numeric(ca_row[biodiesel_col].astype(str).str.replace(',', '').values[0]))"
+  },
+  {
+   "id": "doe_afdc_historical_station_counts#2",
+   "answer": "1",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_historical_station_counts.xlsx', sheet_name='2025', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('State', case=False).any() and row.astype(str).str.contains('CNG', case=False).any():\n        header_idx = i\n        break\n\nstate_col = None\ncng_col = None\nfor col in df.columns:\n    val = str(df.iloc[header_idx, col])\n    if 'state' in val.lower():\n        state_col = col\n    elif 'cng' in val.lower():\n        cng_col = col\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[state_col].notna()]\ndata = data[~data[state_col].astype(str).str.strip().str.lower().str.startswith('total')]\ndata = data[data[cng_col].notna()]\ncng_vals = pd.to_numeric(data[cng_col].astype(str).str.replace(',', ''), errors='coerce')\nresult = int((cng_vals >= 100).sum())"
+  },
+  {
+   "id": "doe_afdc_historical_station_counts#4",
+   "answer": "27.15686274509804",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_historical_station_counts.xlsx', sheet_name='2025', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('State', case=False).any() and row.astype(str).str.contains('CNG', case=False).any():\n        header_idx = i\n        break\n\nstate_col = None\ncng_col = None\nfor col in df.columns:\n    val = str(df.iloc[header_idx, col])\n    if 'state' in val.lower():\n        state_col = col\n    elif 'cng' in val.lower():\n        cng_col = col\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[state_col].notna()]\ndata = data[~data[state_col].astype(str).str.strip().str.lower().str.startswith('total')]\ndata = data[data[cng_col].notna()]\ncng_vals = pd.to_numeric(data[cng_col].astype(str).str.replace(',', ''), errors='coerce').dropna()\nresult = float(cng_vals.mean())"
+  },
+  {
+   "id": "doe_afdc_historical_station_counts#5",
+   "answer": "[\"California\", \"New York\", \"Florida\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_historical_station_counts.xlsx', sheet_name='2025', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('State', case=False).any() and row.astype(str).str.contains('Total', case=False).any():\n        header_idx = i\n        break\n\nstate_col = None\ntotal_col = None\nfor col in df.columns:\n    val = str(df.iloc[header_idx, col])\n    if 'state' in val.lower():\n        state_col = col\n    elif 'total' in val.lower():\n        total_col = col\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[state_col].notna()]\ndata = data[~data[state_col].astype(str).str.strip().str.lower().str.startswith('total')]\ndata = data[data[total_col].notna()]\ndata['total_num'] = pd.to_numeric(data[total_col].astype(str).str.replace(',', ''), errors='coerce')\ndata = data.sort_values(by='total_num', ascending=False)\nresult = data[state_col].head(3).tolist()"
+  },
+  {
+   "id": "doe_afdc_historical_station_counts#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_historical_station_counts.xlsx', sheet_name='2025', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('State', case=False).any() and row.astype(str).str.contains('E85', case=False).any():\n        header_idx = i\n        break\n\nstate_col = None\ne85_col = None\nfor col in df.columns:\n    val = str(df.iloc[header_idx, col])\n    if 'state' in val.lower():\n        state_col = col\n    elif 'e85' in val.lower():\n        e85_col = col\n\ntx_val = pd.to_numeric(df[df[state_col].astype(str).str.strip().str.lower() == 'texas'][e85_col].astype(str).str.replace(',', '').values[0])\nil_val = pd.to_numeric(df[df[state_col].astype(str).str.strip().str.lower() == 'illinois'][e85_col].astype(str).str.replace(',', '').values[0])\nresult = 'yes' if tx_val > il_val else 'no'"
+  }
+ ]
+}

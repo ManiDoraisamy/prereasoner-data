@@ -1,0 +1,35 @@
+{
+ "id": "census_new_residential_construction",
+ "answers": [
+  {
+   "id": "census_new_residential_construction#1",
+   "answer": "317.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 5 - Completions', header=None)\ntable5b_idx = df[df[0].astype(str).str.contains('Table 5b', case=False, na=False)].index[0]\ndf_5b = df.iloc[table5b_idx:]\nr2026 = df_5b[df_5b[0].astype(str).str.strip() == '2026'].index[0]\ndf_2026 = df.iloc[r2026 + 1:r2026 + 15]\n\nq3_months = ['july', 'august', 'september']\nval = 0.0\nfor idx, row in df_2026.iterrows():\n    month_str = str(row[0]).lower()\n    if any(m in month_str for m in q3_months):\n        val += float(row[1])\nresult = round(val, 2)"
+  },
+  {
+   "id": "census_new_residential_construction#2",
+   "answer": "1432",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 1 - Permits', header=None)\ntable1a_idx = df[df[0].astype(str).str.contains('Table 1a', case=False, na=False)].index[0]\ntable1b_idx = df[df[0].astype(str).str.contains('Table 1b', case=False, na=False)].index[0]\ndf_1a = df.iloc[table1a_idx:table1b_idx]\nr2026 = df_1a[df_1a[0].astype(str).str.strip() == '2026'].index[0]\ndf_2026 = df.iloc[r2026 + 1:table1b_idx]\n\nq1_months = ['january', 'february', 'march']\nvals = []\nfor idx, row in df_2026.iterrows():\n    month_str = str(row[0]).lower()\n    if any(m in month_str for m in q1_months):\n        vals.append(float(row[1]))\nresult = sum(vals) / len(vals)"
+  },
+  {
+   "id": "census_new_residential_construction#3",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 5 - Completions', header=None)\ntable5a_idx = df[df[0].astype(str).str.contains('Table 5a', case=False, na=False)].index[0]\ntable5b_idx = df[df[0].astype(str).str.contains('Table 5b', case=False, na=False)].index[0]\ndf_5a = df.iloc[table5a_idx:table5b_idx]\nr2026 = df_5a[df_5a[0].astype(str).str.strip() == '2026'].index[0]\ndf_2026 = df.iloc[r2026 + 1:table5b_idx]\n\ncount = 0\nfor idx, row in df_2026.iterrows():\n    val = pd.to_numeric(row[1], errors='coerce')\n    if pd.notna(val) and val > 1300:\n        count += 1\nresult = count"
+  },
+  {
+   "id": "census_new_residential_construction#4",
+   "answer": "2026-03",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 3 - Starts', header=None)\nt3a = df[df[0].astype(str).str.contains('Table 3a', case=False, na=False)].index[0]\nt3b = df[df[0].astype(str).str.contains('Table 3b', case=False, na=False)].index[0]\ndf_3a = df.iloc[t3a:t3b]\nr2026 = df_3a[df_3a[0].astype(str).str.strip() == '2026'].index[0]\ndf_2026 = df.iloc[r2026 + 1:t3b]\n\nmonth_map = {\n    'january': '01', 'february': '02', 'march': '03', 'april': '04',\n    'may': '05', 'june': '06', 'july': '07', 'august': '08',\n    'september': '09', 'october': '10', 'november': '11', 'december': '12'\n}\n\nmax_val = -1\npeak_month = None\nfor idx, row in df_2026.iterrows():\n    txt = str(row[0]).lower()\n    val = pd.to_numeric(row[1], errors='coerce')\n    for m, num in month_map.items():\n        if m in txt and pd.notna(val):\n            if val > max_val:\n                max_val = val\n                peak_month = f'2026-{num}'\nresult = peak_month"
+  },
+  {
+   "id": "census_new_residential_construction#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 4 - Under Construction', header=None)\nt4a = df[df[0].astype(str).str.contains('Table 4a', case=False, na=False)].index[0]\nt4b = df[df[0].astype(str).str.contains('Table 4b', case=False, na=False)].index[0]\ndf_4a = df.iloc[t4a:t4b]\n\nsouth_col = None\nfor c in range(df.shape[1]):\n    if 'south' in str(df.iloc[4, c]).lower():\n        south_col = c\n        break\n\nr2026 = df_4a[df_4a[0].astype(str).str.strip() == '2026'].index[0]\noct_row = None\nfor idx in range(r2026, t4b):\n    if 'october' in str(df.iloc[idx, 0]).lower():\n        oct_row = idx\n        break\n\nval = float(df.iloc[oct_row, south_col])\nresult = 'yes' if val > 500 else 'no'"
+  },
+  {
+   "id": "census_new_residential_construction#6",
+   "answer": "West",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_new_residential_construction.xlsx', sheet_name='Table 1 - Permits', header=None)\nt1b = df[df[0].astype(str).str.contains('Table 1b', case=False, na=False)].index[0]\nann_2025 = df[df[0].astype(str).str.contains('2025 Annual', case=False, na=False)].index[0]\n\nmidwest_col = None\nwest_col = None\nfor c in range(df.shape[1]):\n    val_header = str(df.iloc[t1b + 1, c]).lower()\n    if 'midwest' in val_header:\n        midwest_col = c + 1\n    elif 'west' in val_header and 'midwest' not in val_header:\n        west_col = c + 1\n\nmidwest_val = float(df.iloc[ann_2025, midwest_col])\nwest_val = float(df.iloc[ann_2025, west_col])\n\nresult = 'West' if west_val > midwest_val else 'Midwest'"
+  }
+ ]
+}

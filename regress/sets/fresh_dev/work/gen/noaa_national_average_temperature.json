@@ -1,0 +1,60 @@
+{
+ "id": "noaa_national_average_temperature",
+ "file": "noaa_national_average_temperature.csv",
+ "questions": [
+  {
+   "question": "How many 12-month reporting periods ending in 2024 had an average contiguous U.S. temperature of at least 55.0 degrees Fahrenheit?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\ndf_2024 = df[df['Year'] == '2024']\nresult = int((df_2024['Value'] >= 55.0).sum())",
+   "qid": "noaa_national_average_temperature#1"
+  },
+  {
+   "question": "What is the sum of the contiguous U.S. 12-month average temperatures recorded across all twelve months of 2024?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "661.1",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\ndf_2024 = df[df['Year'] == '2024']\nresult = round(float(df_2024['Value'].sum()), 2)",
+   "qid": "noaa_national_average_temperature#2"
+  },
+  {
+   "question": "What was the average contiguous U.S. 12-month temperature across the twelve months of 2022, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "54.21",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\ndf_2022 = df[df['Year'] == '2022']\nresult = round(float(df_2022['Value'].mean()), 2)",
+   "qid": "noaa_national_average_temperature#3"
+  },
+  {
+   "question": "Which month in 2024 recorded the highest 12-month average contiguous U.S. temperature?",
+   "sheet": "",
+   "kind": "date_period",
+   "answer_type": "date",
+   "answer": "2024-11",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\ndf_2024 = df[df['Year'] == '2024']\nmax_row = df_2024.loc[df_2024['Value'].idxmax()]\ndate_str = str(int(max_row['Date']))\nresult = f\"{date_str[:4]}-{date_str[4:]}\"",
+   "qid": "noaa_national_average_temperature#4"
+  },
+  {
+   "question": "Did the contiguous U.S. 12-month average temperature reach or exceed 55.5 degrees Fahrenheit at any point during 2024?",
+   "sheet": "",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\ndf_2024 = df[df['Year'] == '2024']\nresult = 'yes' if (df_2024['Value'] >= 55.5).any() else 'no'",
+   "qid": "noaa_national_average_temperature#5"
+  },
+  {
+   "question": "What were the three warmest 12-month periods recorded in 2024, listed in YYYY-MM format?",
+   "sheet": "",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"2024-10\", \"2024-11\", \"2024-12\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('noaa_national_average_temperature.csv', skiprows=2)\ndf['Year'] = df['Date'].astype(str).str[:4]\ndf_2024 = df[df['Year'] == '2024']\ntop3 = df_2024.nlargest(3, 'Value')\nresult = sorted([f\"{str(int(d))[:4]}-{str(int(d))[4:]}\" for d in top3['Date']])",
+   "qid": "noaa_national_average_temperature#6"
+  }
+ ]
+}

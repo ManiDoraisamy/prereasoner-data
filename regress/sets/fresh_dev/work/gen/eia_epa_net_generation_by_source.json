@@ -1,0 +1,60 @@
+{
+ "id": "eia_epa_net_generation_by_source",
+ "file": "eia_epa_net_generation_by_source.xlsx",
+ "questions": [
+  {
+   "question": "How many months in 2024 saw utility-scale solar generation exceed 20,000 thousand megawatthours?",
+   "sheet": "epa_03_01_a",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nheader_idx = df[df[0] == 'Period'].index[0]\nheaders = df.iloc[header_idx].tolist()\nsolar_col = [i for i, h in enumerate(headers) if isinstance(h, str) and h.strip() == 'Solar'][0]\ny2024_idx = df[df[0] == 'Year 2024'].index[0]\ndf_2024 = df.iloc[y2024_idx + 1: y2024_idx + 13]\nresult = int((pd.to_numeric(df_2024[solar_col]) > 20000).sum())",
+   "qid": "eia_epa_net_generation_by_source#1"
+  },
+  {
+   "question": "What was the total conventional hydroelectric generation during the second quarter (April through June) of 2024, in thousand megawatthours?",
+   "sheet": "epa_03_01_a",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "67790",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nheader_idx = df[df[0] == 'Period'].index[0]\nheaders = df.iloc[header_idx].tolist()\nhydro_col = [i for i, h in enumerate(headers) if isinstance(h, str) and 'Hydroelectric' in h and 'Conventional' in h][0]\ny2024_idx = df[df[0] == 'Year 2024'].index[0]\ndf_2024 = df.iloc[y2024_idx + 1: y2024_idx + 13].copy()\ndf_2024[0] = df_2024[0].astype(str).str.strip()\nq2_months = ['April', 'May', 'June']\nq2_df = df_2024[df_2024[0].isin(q2_months)]\nresult = int(pd.to_numeric(q2_df[hydro_col]).sum())",
+   "qid": "eia_epa_net_generation_by_source#2"
+  },
+  {
+   "question": "What was the average monthly nuclear net generation during the first quarter (January through March) of 2024, in thousand megawatthours?",
+   "sheet": "epa_03_01_a",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "65670",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nheader_idx = df[df[0] == 'Period'].index[0]\nheaders = df.iloc[header_idx].tolist()\nnuclear_col = [i for i, h in enumerate(headers) if isinstance(h, str) and h.strip() == 'Nuclear'][0]\ny2024_idx = df[df[0] == 'Year 2024'].index[0]\ndf_2024 = df.iloc[y2024_idx + 1: y2024_idx + 13].copy()\ndf_2024[0] = df_2024[0].astype(str).str.strip()\nq1_months = ['January', 'February', 'March']\nq1_df = df_2024[df_2024[0].isin(q1_months)]\nresult = float(pd.to_numeric(q1_df[nuclear_col]).mean())",
+   "qid": "eia_epa_net_generation_by_source#3"
+  },
+  {
+   "question": "In which month of 2023 did net generation from utility-scale solar reach its peak?",
+   "sheet": "epa_03_01_a",
+   "kind": "date_period",
+   "answer_type": "name",
+   "answer": "July",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nheader_idx = df[df[0] == 'Period'].index[0]\nheaders = df.iloc[header_idx].tolist()\nsolar_col = [i for i, h in enumerate(headers) if isinstance(h, str) and h.strip() == 'Solar'][0]\ny2023_idx = df[df[0] == 'Year 2023'].index[0]\ndf_2023 = df.iloc[y2023_idx + 1: y2023_idx + 13].copy()\ndf_2023[solar_col] = pd.to_numeric(df_2023[solar_col])\nmax_row = df_2023.loc[df_2023[solar_col].idxmax()]\nresult = str(max_row[0]).strip()",
+   "qid": "eia_epa_net_generation_by_source#4"
+  },
+  {
+   "question": "Did annual net generation from natural gas exceed annual generation from coal in every year from 2016 through 2025?",
+   "sheet": "epa_03_01_a",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nheader_idx = df[df[0] == 'Period'].index[0]\nheaders = df.iloc[header_idx].tolist()\ncoal_col = [i for i, h in enumerate(headers) if isinstance(h, str) and h.strip() == 'Coal'][0]\ngas_col = [i for i, h in enumerate(headers) if isinstance(h, str) and 'Natural' in h and 'Gas' in h][0]\nannual_idx = df[df[0] == 'Annual Totals'].index[0]\nnext_section_idx = df[df[0].astype(str).str.startswith('Year ')].index[0]\nannual_df = df.iloc[annual_idx + 1: next_section_idx].copy()\nannual_df[0] = pd.to_numeric(annual_df[0], errors='coerce')\nannual_df = annual_df[(annual_df[0] >= 2016) & (annual_df[0] <= 2025)]\ngas_greater = pd.to_numeric(annual_df[gas_col]) > pd.to_numeric(annual_df[coal_col])\nresult = 'yes' if gas_greater.all() else 'no'",
+   "qid": "eia_epa_net_generation_by_source#5"
+  },
+  {
+   "question": "Which three months had the highest total utility-scale electricity generation in 2023?",
+   "sheet": "epa_03_01_a",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"July\", \"August\", \"September\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_epa_net_generation_by_source.xlsx', sheet_name='epa_03_01_a', header=None)\nheader_idx = df[df[0] == 'Period'].index[0]\nheaders = df.iloc[header_idx].tolist()\ntot_col = [i for i, h in enumerate(headers) if isinstance(h, str) and 'Total Generation at Utility Scale Facilities' in h][0]\ny2023_idx = df[df[0] == 'Year 2023'].index[0]\ndf_2023 = df.iloc[y2023_idx + 1: y2023_idx + 13].copy()\ndf_2023[tot_col] = pd.to_numeric(df_2023[tot_col])\ntop3 = df_2023.sort_values(by=tot_col, ascending=False).head(3)\nresult = top3[0].str.strip().tolist()",
+   "qid": "eia_epa_net_generation_by_source#6"
+  }
+ ]
+}

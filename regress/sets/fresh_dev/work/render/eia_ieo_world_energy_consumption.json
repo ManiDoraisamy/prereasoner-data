@@ -1,0 +1,12 @@
+{
+ "file": "eia_ieo_world_energy_consumption.xlsx",
+ "sheets": [
+  {
+   "name": "A1",
+   "rows": 38,
+   "cols": 10,
+   "shown_whole": true
+  }
+ ],
+ "chars": 3581
+}

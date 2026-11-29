@@ -1,0 +1,60 @@
+{
+ "id": "vt_executive_branch_fte_by_department",
+ "file": "vt_executive_branch_fte_by_department.csv",
+ "questions": [
+  {
+   "question": "How many state departments or agencies have a total headcount exceeding 500 employees?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\ndf = df[df['Department'] != 'Grand Total']\nresult = int((df['Total Count'] > 500).sum())",
+   "qid": "vt_executive_branch_fte_by_department#1"
+  },
+  {
+   "question": "What is the combined exempt FTE for departments with at least 50 exempt staff members?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "546.93",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\ndf = df[df['Department'] != 'Grand Total']\nresult = float(df[df['Exempt Count'] >= 50]['Exempt FTE'].sum())",
+   "qid": "vt_executive_branch_fte_by_department#2"
+  },
+  {
+   "question": "Among the departments with more than 500 total employees, what is the average total headcount?",
+   "sheet": "",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "901.75",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\ndf = df[df['Department'] != 'Grand Total']\nresult = float(df[df['Total Count'] > 500]['Total Count'].mean())",
+   "qid": "vt_executive_branch_fte_by_department#3"
+  },
+  {
+   "question": "Which three departments have the highest total FTE?",
+   "sheet": "",
+   "kind": "top_n",
+   "answer_type": "list",
+   "answer": "[\"Transportation Agency\", \"Children and Families\", \"Corrections\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\ndf = df[df['Department'] != 'Grand Total']\nresult = df.nlargest(3, 'Total FTE')['Department'].tolist()",
+   "qid": "vt_executive_branch_fte_by_department#4"
+  },
+  {
+   "question": "Between Children and Families and Corrections, which department has the larger total headcount?",
+   "sheet": "",
+   "kind": "comparison",
+   "answer_type": "name",
+   "answer": "Children and Families",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\ncf = df.loc[df['Department'] == 'Children and Families', 'Total Count'].values[0]\ncorr = df.loc[df['Department'] == 'Corrections', 'Total Count'].values[0]\nresult = 'Children and Families' if cf > corr else 'Corrections'",
+   "qid": "vt_executive_branch_fte_by_department#5"
+  },
+  {
+   "question": "Does the Attorney General's Office employ more exempt staff than classified staff by headcount?",
+   "sheet": "",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('vt_executive_branch_fte_by_department.csv')\nag = df[df['Department'] == \"Attorney General's Office\"].iloc[0]\nresult = 'yes' if ag['Exempt Count'] > ag['Classified Count'] else 'no'",
+   "qid": "vt_executive_branch_fte_by_department#6"
+  }
+ ]
+}

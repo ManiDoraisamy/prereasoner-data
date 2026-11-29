@@ -1,0 +1,93 @@
+FILE cdc_excess_deaths_covid.csv (CSV). pandas.read_csv gives 56700 data rows x 14 columns.
+Columns and pandas dtypes: Week Ending Date (str); State (str); Observed Number (float64); Upper Bound Threshold (int64); Exceeds Threshold (bool); Average Expected Count (int64); Excess Estimate (int64); Total Excess Estimate (int64); Percent Excess Estimate (float64); Year (int64); Type (str); Outcome (str); Suppress (str); Note (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Week Ending Date | B=State | C=Observed Number | D=Upper Bound Threshold | E=Exceeds Threshold | F=Average Expected Count | G=Excess Estimate | H=Total Excess Estimate | I=Percent Excess Estimate | J=Year | K=Type | L=Outcome | M=Suppress | N=Note
+r2: A=2017-01-07 | B=Alabama | C=1121 | D=1136 | E=False | F=1059 | G=62 | H=29601 | I=5.852700375 | J=2017 | K=Predicted (weighted) | L=All causes
+r3: A=2017-01-14 | B=Alabama | C=1130 | D=1140 | E=False | F=1067 | G=63 | H=29601 | I=5.906101787 | J=2017 | K=Predicted (weighted) | L=All causes
+r4: A=2017-01-21 | B=Alabama | C=1048 | D=1142 | E=False | F=1071 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r5: A=2017-01-28 | B=Alabama | C=1026 | D=1142 | E=False | F=1070 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r6: A=2017-02-04 | B=Alabama | C=1036 | D=1142 | E=False | F=1068 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r7: A=2017-02-11 | B=Alabama | C=1058 | D=1136 | E=False | F=1062 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r8: A=2017-02-18 | B=Alabama | C=1060 | D=1132 | E=False | F=1057 | G=3 | H=29601 | I=0.2838036861 | J=2017 | K=Predicted (weighted) | L=All causes
+r9: A=2017-02-25 | B=Alabama | C=1099 | D=1126 | E=False | F=1051 | G=48 | H=29601 | I=4.567542416 | J=2017 | K=Predicted (weighted) | L=All causes
+r10: A=2017-03-04 | B=Alabama | C=1081 | D=1119 | E=False | F=1042 | G=39 | H=29601 | I=3.74341415 | J=2017 | K=Predicted (weighted) | L=All causes
+r11: A=2017-03-11 | B=Alabama | C=1011 | D=1113 | E=False | F=1036 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r12: A=2017-03-18 | B=Alabama | C=1067 | D=1106 | E=False | F=1031 | G=36 | H=29601 | I=3.492280987 | J=2017 | K=Predicted (weighted) | L=All causes
+r13: A=2017-03-25 | B=Alabama | C=1068 | D=1097 | E=False | F=1021 | G=47 | H=29601 | I=4.601514554 | J=2017 | K=Predicted (weighted) | L=All causes
+r14: A=2017-04-01 | B=Alabama | C=991 | D=1090 | E=False | F=1014 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r15: A=2017-04-08 | B=Alabama | C=1037 | D=1083 | E=False | F=1007 | G=30 | H=29601 | I=2.980237085 | J=2017 | K=Predicted (weighted) | L=All causes
+r16: A=2017-04-15 | B=Alabama | C=1017 | D=1066 | E=False | F=992 | G=25 | H=29601 | I=2.519156463 | J=2017 | K=Predicted (weighted) | L=All causes
+r17: A=2017-04-22 | B=Alabama | C=966 | D=1058 | E=False | F=986 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r18: A=2017-04-29 | B=Alabama | C=996 | D=1053 | E=False | F=982 | G=14 | H=29601 | I=1.425162021 | J=2017 | K=Predicted (weighted) | L=All causes
+r19: A=2017-05-06 | B=Alabama | C=907 | D=1046 | E=False | F=975 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r20: A=2017-05-13 | B=Alabama | C=1064 | D=1041 | E=True | F=972 | G=92 | H=29601 | I=9.464900782 | J=2017 | K=Predicted (weighted) | L=All causes
+r21: A=2017-05-20 | B=Alabama | C=998 | D=1037 | E=False | F=967 | G=31 | H=29601 | I=3.206490919 | J=2017 | K=Predicted (weighted) | L=All causes
+r22: A=2017-05-27 | B=Alabama | C=988 | D=1031 | E=False | F=961 | G=27 | H=29601 | I=2.810937114 | J=2017 | K=Predicted (weighted) | L=All causes
+r23: A=2017-06-03 | B=Alabama | C=925 | D=1026 | E=False | F=957 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r24: A=2017-06-10 | B=Alabama | C=984 | D=1020 | E=False | F=952 | G=32 | H=29601 | I=3.362138685 | J=2017 | K=Predicted (weighted) | L=All causes
+r25: A=2017-06-17 | B=Alabama | C=918 | D=1017 | E=False | F=949 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r26: A=2017-06-24 | B=Alabama | C=961 | D=1011 | E=False | F=946 | G=15 | H=29601 | I=1.585021707 | J=2017 | K=Predicted (weighted) | L=All causes
+r27: A=2017-07-01 | B=Alabama | C=925 | D=1012 | E=False | F=946 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r28: A=2017-07-08 | B=Alabama | C=954 | D=1010 | E=False | F=943 | G=11 | H=29601 | I=1.166744382 | J=2017 | K=Predicted (weighted) | L=All causes
+r29: A=2017-07-15 | B=Alabama | C=968 | D=1010 | E=False | F=943 | G=25 | H=29601 | I=2.650203476 | J=2017 | K=Predicted (weighted) | L=All causes
+r30: A=2017-07-22 | B=Alabama | C=964 | D=1009 | E=False | F=944 | G=20 | H=29601 | I=2.119528631 | J=2017 | K=Predicted (weighted) | L=All causes
+r31: A=2017-07-29 | B=Alabama | C=888 | D=1008 | E=False | F=941 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r32: A=2017-08-05 | B=Alabama | C=949 | D=1006 | E=False | F=941 | G=8 | H=29601 | I=0.8503643139 | J=2017 | K=Predicted (weighted) | L=All causes
+r33: A=2017-08-12 | B=Alabama | C=936 | D=1008 | E=False | F=941 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r34: A=2017-08-19 | B=Alabama | C=933 | D=1011 | E=False | F=946 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+r35: A=2017-08-26 | B=Alabama | C=917 | D=1011 | E=False | F=946 | G=0 | H=29601 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes
+... sampled rows:
+r9242: A=2018-05-19 | B=Montana | C=171 | D=224 | E=False | F=198 | G=0 | H=5343 | I=0 | J=2018 | K=Predicted (weighted) | L=All causes
+r11445: A=2020-01-04 | B=New York | C=2164 | D=2208 | E=False | F=2082 | G=82 | H=42059 | I=3.938304194 | J=2020 | K=Predicted (weighted) | L=All causes
+r11833: A=2020-09-19 | B=New York City | C=1006 | D=1087 | E=False | F=1008 | G=0 | H=41903 | I=0 | J=2020 | K=Predicted (weighted) | L=All causes
+r15022: A=2020-09-19 | B=South Carolina | C=1142 | D=1008 | E=True | F=941 | G=201 | H=28087 | I=21.36073077 | J=2020 | K=Predicted (weighted) | L=All causes
+r19642: A=2021-06-19 | B=Alaska | C=107 | D=102 | E=True | F=85 | G=22 | H=1499 | I=25.78683224 | J=2021 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r20951: A=2019-04-27 | B=Colorado | C=726 | D=849 | E=False | F=788 | G=0 | H=6425 | I=0 | J=2019 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r21479: A=2022-09-03 | B=Connecticut | C=520 | D=633 | E=False | F=591 | G=0 | H=1623 | I=0 | J=2022 | K=Predicted (weighted) | L=All causes, excluding COVID-19 | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r21524: A=2023-06-10 | B=Connecticut | C=606 | D=658 | E=False | F=616 | G=0 | H=1623 | I=0 | J=2023 | K=Predicted (weighted) | L=All causes, excluding COVID-19 | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r23099: A=2019-10-19 | B=Hawaii | C=226 | D=244 | E=False | F=217 | G=9 | H=1382 | I=4.148969398 | J=2019 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r24489: A=2019-05-11 | B=Iowa | C=569 | D=623 | E=False | F=574 | G=0 | H=1855 | I=0 | J=2019 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r26297: A=2020-03-14 | B=Maryland | C=1005 | D=1120 | E=False | F=1044 | G=0 | H=2125 | I=0 | J=2020 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r26418: A=2022-07-09 | B=Maryland | C=891 | D=1042 | E=False | F=976 | G=0 | H=2125 | I=0 | J=2022 | K=Predicted (weighted) | L=All causes, excluding COVID-19 | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r29382: A=2018-02-10 | B=New Hampshire | C=265 | D=288 | E=False | F=259 | G=6 | H=1205 | I=2.316983283 | J=2018 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r30918: A=2020-06-27 | B=New York City | C=998 | D=1064 | E=False | F=990 | G=8 | H=8119 | I=0.8083780421 | J=2020 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r34875: A=2021-12-04 | B=Tennessee | C=1698 | D=1657 | E=True | F=1564 | G=134 | H=7882 | I=8.566941066 | J=2021 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r34982: A=2017-03-25 | B=Texas | C=3937 | D=4175 | E=False | F=3957 | G=0 | H=33158 | I=0 | J=2017 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r35776: A=2018-11-24 | B=Utah | C=387 | D=414 | E=False | F=378 | G=9 | H=2800 | I=2.381110433 | J=2018 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r36714: A=2023-04-08 | B=Virginia | C=1415 | D=1571 | E=False | F=1485 | G=0 | H=8978 | I=0 | J=2023 | K=Predicted (weighted) | L=All causes, excluding COVID-19 | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r37149: A=2018-01-20 | B=West Virginia | C=570 | D=503 | E=True | F=462 | G=108 | H=3792 | I=23.39719939 | J=2018 | K=Predicted (weighted) | L=All causes, excluding COVID-19
+r38925: A=2018-03-31 | B=Arizona | C=1195 | D=1276 | E=False | F=1192 | G=3 | H=41353 | I=0.2516958918 | J=2018 | K=Unweighted | L=All causes
+r42282: A=2021-05-22 | B=Hawaii | C=254 | D=252 | E=True | F=227 | G=27 | H=2722 | I=11.89793603 | J=2021 | K=Unweighted | L=All causes
+r43370: A=2022-01-15 | B=Indiana | C=2122 | D=1510 | E=True | F=1433 | G=689 | H=28224 | I=48.0783931 | J=2022 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r45910: A=2023-04-08 | B=Massachusetts | C=1133 | D=1272 | E=False | F=1187 | G=0 | H=18068 | I=0 | J=2023 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r47077: A=2018-07-28 | B=Missouri | C=1164 | D=1245 | E=False | F=1166 | G=0 | H=25882 | I=0 | J=2018 | K=Unweighted | L=All causes
+r47496: A=2019-10-19 | B=Montana | C=203 | D=221 | E=False | F=196 | G=7 | H=5341 | I=3.579954892 | J=2019 | K=Unweighted | L=All causes
+r47705: A=2023-09-16 | B=Montana | C=106 | D=235 | E=False | F=210 | G=0 | H=5341 | I=0 | J=2023 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r47872: A=2020-03-14 | B=Nebraska | C=343 | D=381 | E=False | F=347 | G=0 | H=6136 | I=0 | J=2020 | K=Unweighted | L=All causes
+r52842: A=2018-05-05 | B=Rhode Island | C=228 | D=228 | E=False | F=201 | G=27 | H=3329 | I=13.42446694 | J=2018 | K=Unweighted | L=All causes
+r53285: A=2020-02-01 | B=South Carolina | C=1032 | D=1126 | E=False | F=1057 | G=0 | H=28025 | I=0 | J=2020 | K=Unweighted | L=All causes
+r55018: A=2018-04-14 | B=Virginia | C=1298 | D=1409 | E=False | F=1321 | G=0 | H=29786 | I=0 | J=2018 | K=Unweighted | L=All causes
+... last rows:
+r56694: A=2023-07-29 | B=Wyoming | C=85 | D=115 | E=False | F=98 | G=0 | H=2742 | I=0 | J=2023 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r56695: A=2023-08-05 | B=Wyoming | C=87 | D=116 | E=False | F=99 | G=0 | H=2742 | I=0 | J=2023 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r56696: A=2023-08-12 | B=Wyoming | C=120 | D=115 | E=True | F=98 | G=22 | H=2742 | I=22.34527861 | J=2023 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r56697: A=2023-08-19 | B=Wyoming | C=118 | D=115 | E=True | F=98 | G=20 | H=2742 | I=20.32445876 | J=2023 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r56698: A=2023-08-26 | B=Wyoming | C=76 | D=115 | E=False | F=98 | G=0 | H=2742 | I=0 | J=2023 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r56699: A=2023-09-02 | B=Wyoming | C=78 | D=115 | E=False | F=98 | G=0 | H=2742 | I=0 | J=2023 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r56700: A=2023-09-09 | B=Wyoming | C=76 | D=115 | E=False | F=98 | G=0 | H=2742 | I=0 | J=2023 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+r56701: A=2023-09-16 | B=Wyoming | C=51 | D=114 | E=False | F=97 | G=0 | H=2742 | I=0 | J=2023 | K=Unweighted | L=All causes | N=Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...
+... column profiles (data rows below Excel row 1):
+  A [Week Ending Date]: {"non_empty": 56700, "distinct": 350, "top_values": {"2017-01-07": 162, "2017-01-14": 162, "2017-01-21": 162, "2017-01-28": 162, "2017-02-04": 162, "2017-02-11": 162}}
+  B [State]: {"non_empty": 56700, "distinct": 54, "top_values": {"Alabama": 1050, "Alaska": 1050, "Arizona": 1050, "Arkansas": 1050, "California": 1050, "Colorado": 1050}}
+  C [Observed Number]: {"non_empty": 56685, "numeric": 56685, "min": "51", "max": "87415", "sum": "123395694", "distinct": 4634, "top_values": {"89": 111, "121": 108, "105": 97, "97": 95, "130": 91, "128": 88}}
+  D [Upper Bound Threshold]: {"non_empty": 56700, "numeric": 56700, "min": "97", "max": "63426", "sum": "123945869", "distinct": 3824, "top_values": {"102": 243, "107": 186, "103": 162, "101": 150, "224": 125, "105": 120}}
+  E [Exceeds Threshold]: {"non_empty": 56700, "distinct": 2, "value_counts": {"False": 43913, "True": 12787}}
+  F [Average Expected Count]: {"non_empty": 56700, "numeric": 56700, "min": "81", "max": "61689", "sum": "118016895", "distinct": 3752, "top_values": {"86": 237, "85": 210, "91": 156, "87": 141, "90": 132, "201": 130}}
+  G [Excess Estimate]: {"non_empty": 56700, "numeric": 56700, "min": "0", "max": "27680", "sum": "6739782", "distinct": 1280, "top_values": {"0": 24063, "3": 679, "6": 656, "1": 634, "5": 630, "2": 612}}
+  H [Total Excess Estimate]: {"non_empty": 56700, "numeric": 56700, "min": "599", "max": "1366642", "sum": "2153916450", "distinct": 159, "top_values": {"2829": 700, "3424": 700, "7882": 700, "10404": 350, "10470": 350, "11129": 350}}
+  I [Percent Excess Estimate]: {"non_empty": 56700, "numeric": 56700, "min": "0", "max": "642.5886824", "sum": "338947.7596", "distinct": 18103, "top_values": {"0": 24063, "0.02663996984": 3, "0.04149487368": 3, "0.05159024711": 3, "0.05429389579": 3, "0.05469267225": 3}}
+  J [Year]: {"non_empty": 56700, "numeric": 56700, "min": "2017", "max": "2023", "sum": "114527034", "distinct": 7, "value_counts": {"2022": 8586, "2017": 8424, "2018": 8424, "2019": 8424, "2020": 8424, "2021": 8424, "2023": 5994}}
+  K [Type]: {"non_empty": 56700, "distinct": 2, "value_counts": {"Predicted (weighted)": 37800, "Unweighted": 18900}}
+  L [Outcome]: {"non_empty": 56700, "distinct": 2, "value_counts": {"All causes": 37800, "All causes, excluding COVID-19": 18900}}
+  M [Suppress]: {"non_empty": 15, "distinct": 1, "value_counts": {"Suppressed (counts highly incomplete, <50% of expected)": 15}}
+  N [Note]: {"non_empty": 14580, "distinct": 1, "value_counts": {"Data in recent weeks are incomplete. Only 60% of death records are submitted to NCHS withi...": 14580}}

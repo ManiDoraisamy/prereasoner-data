@@ -1,0 +1,2208 @@
+FILE doe_afdc_historical_station_counts.xlsx (Excel workbook) with 20 sheet(s): ["About the Data", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011", "2010", "2009", "2008", "2007"]
+
+### Sheet "About the Data": 11 rows x 1 columns (Excel rows 1..11, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=About the Historical Station Locator Data Provided in this Spreadsheet
+r2: A=For help with additional questions about this data, please email the Technical Response Se...
+r3: (blank)
+r4: A=Historical Alternative Fueling Station Counts
+r5: A=This spreadsheet shows historical alternative fueling station counts by state on an annual...
+r6: (blank)
+r7: A=EV Station Count Update
+r8: A=In 2021, there was a jump in EV charging station counts. The National Renewable Energy Lab...
+r9: (blank)
+r10: A=Additional Resources
+r11: A=Alternative Fueling Station Counts by State: https://afdc.energy.gov/stations/states\n - F...
+
+### Sheet "2025": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=10 | C=23 | D=44 | E=659 | 2,119 | F=0 | 0 | 0 | G=2 | H=13 | 46 | 59 | I=0 | J=2257
+r6: E=21 | 1,229 | 869
+r7: A=Alaska | B=0 | C=1 | D=0 | E=81 | 213 | F=0 | 0 | 0 | G=0 | H=1 | 6 | 7 | I=0 | J=221
+r8: E=3 | 121 | 89
+r9: A=Arizona | B=7 | C=22 | D=24 | E=1,650 | 5,072 | F=0 | 0 | 0 | G=2 | H=16 | 59 | 75 | I=0 | J=5202
+r10: E=15 | 3,675 | 1,382
+r11: A=Arkansas | B=37 | C=12 | D=80 | E=425 | 1,192 | F=0 | 0 | 0 | G=0 | H=19 | 25 | 44 | I=0 | J=1365
+r12: E=7 | 929 | 256
+r13: A=California | B=66 | C=316 | D=609 | E=20,627 | 74,599 | F=51 | 9 | 60 | G=36 | H=55 | 197 | 252 | I=1393 | J=77331
+r14: E=788 | 56,451 | 17,344
+r15: A=Colorado | B=6 | C=28 | D=113 | E=2,795 | 7,547 | F=0 | 2 | 2 | G=0 | H=12 | 43 | 55 | I=0 | J=7751
+r16: E=87 | 5,926 | 1,534
+r17: A=Connecticut | B=1 | C=14 | D=4 | E=1,647 | 5,087 | F=0 | 0 | 0 | G=0 | H=6 | 17 | 23 | I=0 | J=5129
+r18: E=75 | 4,231 | 780
+r19: A=Delaware | B=0 | C=3 | D=3 | E=274 | 824 | F=0 | 0 | 0 | G=0 | H=1 | 17 | 18 | I=0 | J=848
+r20: E=5 | 526 | 293
+r21: A=District of Columbia | B=9 | C=2 | D=3 | E=415 | 1,391 | F=0 | 1 | 1 | G=0 | H=0 | 6 | 6 | I=0 | J=1412
+r22: E=30 | 1,301 | 60
+r23: A=Florida | B=5 | C=59 | D=194 | E=4,535 | 15,377 | F=0 | 0 | 0 | G=4 | H=19 | 116 | 135 | I=0 | J=15774
+r24: E=355 | 10,693 | 4,329
+r25: A=Georgia | B=3 | C=48 | D=80 | E=2,559 | 8,434 | F=0 | 0 | 0 | G=2 | H=18 | 78 | 96 | I=0 | J=8663
+r26: E=129 | 6,263 | 2,042
+r27: A=Hawaii | B=14 | C=0 | D=2 | E=446 | 1,156 | F=1 | 1 | 2 | G=0 | H=1 | 2 | 3 | I=0 | J=1177
+r28: E=28 | 949 | 179
+r29: A=Idaho | B=1 | C=11 | D=4 | E=259 | 745 | F=0 | 0 | 0 | G=1 | H=3 | 23 | 26 | I=1 | J=789
+r30: E=17 | 467 | 261
+r31: A=Illinois | B=474 | C=29 | D=331 | E=1,899 | 6,022 | F=0 | 0 | 0 | G=2 | H=31 | 62 | 93 | I=0 | J=6951
+r32: E=53 | 3,767 | 2,202
+r33: A=Indiana | B=33 | C=35 | D=255 | E=759 | 2,419 | F=0 | 0 | 0 | G=1 | H=16 | 33 | 49 | I=0 | J=2792
+r34: E=8 | 1,511 | 900
+r35: A=Iowa | B=343 | C=7 | D=310 | E=513 | 1,314 | F=0 | 0 | 0 | G=0 | H=22 | 16 | 38 | I=0 | J=2012
+r36: E=3 | 762 | 549
+r37: A=Kansas | B=19 | C=17 | D=68 | E=612 | 1,540 | F=0 | 0 | 0 | G=0 | H=9 | 25 | 34 | I=0 | J=1678
+r38: E=22 | 1,171 | 347
+r39: A=Kentucky | B=1 | C=6 | D=109 | E=412 | 1,264 | F=0 | 0 | 0 | G=1 | H=4 | 16 | 20 | I=1 | J=1402
+r40: E=19 | 833 | 412
+r41: A=Louisiana | B=1 | C=20 | D=24 | E=349 | 1,020 | F=0 | 0 | 0 | G=0 | H=11 | 39 | 50 | I=0 | J=1115
+r42: E=46 | 597 | 377
+r43: A=Maine | B=1 | C=0 | D=0 | E=675 | 1,664 | F=0 | 0 | 0 | G=0 | H=2 | 13 | 15 | I=0 | J=1680
+r44: E=21 | 1,275 | 368
+r45: A=Maryland | B=25 | C=14 | D=72 | E=1,928 | 6,187 | F=0 | 0 | 0 | G=0 | H=4 | 36 | 40 | I=0 | J=6338
+r46: E=48 | 4,749 | 1,390
+r47: A=Massachusetts | B=1 | C=12 | D=8 | E=4,328 | 11,081 | F=0 | 1 | 1 | G=0 | H=7 | 28 | 35 | I=0 | J=11138
+r48: E=55 | 9,296 | 1,730
+r49: A=Michigan | B=6 | C=16 | D=257 | E=2,109 | 5,870 | F=0 | 1 | 1 | G=0 | H=34 | 75 | 109 | I=0 | J=6259
+r50: E=17 | 4,303 | 1,543
+r51: A=Minnesota | B=285 | C=18 | D=382 | E=1,129 | 3,099 | F=0 | 0 | 0 | G=0 | H=28 | 23 | 51 | I=0 | J=3835
+r52: E=64 | 2,174 | 861
+r53: A=Mississippi | B=3 | C=5 | D=8 | E=259 | 859 | F=0 | 0 | 0 | G=1 | H=26 | 47 | 73 | I=0 | J=949
+r54: E=68 | 464 | 327
+r55: A=Missouri | B=34 | C=20 | D=141 | E=1,420 | 3,406 | F=0 | 0 | 0 | G=1 | H=20 | 38 | 58 | I=0 | J=3660
+r56: E=15 | 2,607 | 784
+r57: A=Montana | B=3 | C=1 | D=3 | E=163 | 490 | F=0 | 0 | 0 | G=0 | H=15 | 13 | 28 | I=1 | J=526
+r58: E=1 | 235 | 254
+r59: A=Nebraska | B=8 | C=9 | D=111 | E=331 | 732 | F=0 | 0 | 0 | G=0 | H=9 | 28 | 37 | I=0 | J=897
+r60: E=1 | 503 | 228
+r61: A=Nevada | B=2 | C=4 | D=16 | E=697 | 3,003 | F=0 | 0 | 0 | G=0 | H=8 | 17 | 25 | I=0 | J=3050
+r62: E=17 | 1,891 | 1,095
+r63: A=New Hampshire | B=2 | C=5 | D=0 | E=343 | 887 | F=0 | 0 | 0 | G=0 | H=2 | 17 | 19 | I=0 | J=913
+r64: E=9 | 549 | 329
+r65: A=New Jersey | B=6 | C=33 | D=9 | E=1,880 | 6,270 | F=0 | 1 | 1 | G=1 | H=3 | 13 | 16 | I=1 | J=6337
+r66: E=22 | 4,293 | 1,955
+r67: A=New Mexico | B=2 | C=14 | D=37 | E=496 | 1,304 | F=0 | 0 | 0 | G=1 | H=43 | 18 | 61 | I=0 | J=1419
+r68: E=14 | 739 | 551
+r69: A=New York | B=13 | C=44 | D=84 | E=5,482 | 20,363 | F=0 | 1 | 1 | G=0 | H=13 | 38 | 51 | I=2 | J=20558
+r70: E=57 | 17,344 | 2,962
+r71: A=North Carolina | B=112 | C=36 | D=133 | E=2,106 | 6,438 | F=0 | 0 | 0 | G=1 | H=27 | 61 | 88 | I=0 | J=6808
+r72: E=35 | 4,621 | 1,782
+r73: A=North Dakota | B=1 | C=0 | D=39 | E=115 | 284 | F=0 | 0 | 0 | G=0 | H=3 | 16 | 19 | I=0 | J=343
+r74: E=1 | 137 | 146
+r75: A=Ohio | B=4 | C=43 | D=292 | E=2,099 | 5,657 | F=0 | 3 | 3 | G=4 | H=25 | 63 | 88 | I=0 | J=6091
+r76: E=44 | 4,200 | 1,413
+r77: A=Oklahoma | B=15 | C=99 | D=97 | E=459 | 1,980 | F=0 | 0 | 0 | G=0 | H=90 | 72 | 162 | I=0 | J=2353
+r78: E=5 | 920 | 1,055
+r79: A=Oregon | B=24 | C=11 | D=6 | E=1,710 | 4,489 | F=0 | 0 | 0 | G=1 | H=14 | 25 | 39 | I=73 | J=4643
+r80: E=74 | 3,217 | 1,198
+r81: A=Pennsylvania | B=5 | C=72 | D=224 | E=2,209 | 6,145 | F=0 | 1 | 1 | G=1 | H=12 | 86 | 98 | I=0 | J=6546
+r82: E=49 | 4,326 | 1,770
+r83: A=Rhode Island | B=1 | C=1 | D=0 | E=391 | 1,042 | F=0 | 0 | 0 | G=0 | H=1 | 6 | 7 | I=0 | J=1051
+r84: E=84 | 823 | 135
+r85: A=South Carolina | B=6 | C=12 | D=64 | E=760 | 2,322 | F=0 | 0 | 0 | G=1 | H=23 | 23 | 46 | I=0 | J=2451
+r86: E=13 | 1,434 | 875
+r87: A=South Dakota | B=0 | C=0 | D=72 | E=121 | 323 | F=0 | 0 | 0 | G=0 | H=7 | 9 | 16 | I=0 | J=411
+r88: E=1 | 169 | 153
+r89: A=Tennessee | B=5 | C=25 | D=97 | E=1,278 | 3,471 | F=0 | 0 | 0 | G=4 | H=9 | 46 | 55 | I=0 | J=3657
+r90: E=43 | 2,457 | 971
+r91: A=Texas | B=8 | C=95 | D=273 | E=4,309 | 13,539 | F=0 | 1 | 1 | G=9 | H=139 | 232 | 371 | I=0 | J=14296
+r92: E=100 | 8,786 | 4,653
+r93: A=Utah | B=1 | C=40 | D=3 | E=1,032 | 3,133 | F=0 | 0 | 0 | G=0 | H=20 | 21 | 41 | I=0 | J=3218
+r94: E=26 | 2,372 | 735
+r95: A=Vermont | B=1 | C=2 | D=0 | E=558 | 1,462 | F=0 | 0 | 0 | G=0 | H=0 | 3 | 3 | I=0 | J=1468
+r96: E=21 | 1,159 | 282
+r97: A=Virginia | B=12 | C=25 | D=101 | E=2,097 | 6,540 | F=0 | 2 | 2 | G=2 | H=21 | 62 | 83 | I=0 | J=6765
+r98: E=233 | 4,631 | 1,676
+r99: A=Washington | B=24 | C=22 | D=15 | E=3,056 | 8,828 | F=0 | 2 | 2 | G=2 | H=31 | 44 | 75 | I=20 | J=8988
+r100: E=138 | 6,702 | 1,988
+r101: A=West Virginia | B=2 | C=2 | D=50 | E=220 | 633 | F=0 | 0 | 0 | G=0 | H=1 | 16 | 17 | I=0 | J=704
+r102: E=21 | 391 | 221
+r103: A=Wisconsin | B=2 | C=44 | D=239 | E=881 | 2,294 | F=0 | 0 | 0 | G=1 | H=16 | 53 | 69 | I=0 | J=2649
+r104: E=20 | 1,481 | 793
+r105: A=Wyoming | B=1 | C=8 | D=10 | E=135 | 358 | F=0 | 0 | 0 | G=0 | H=6 | 11 | 17 | I=1 | J=395
+r106: E=4 | 183 | 171
+r107: A=Total | B=1645 | C=1385 | D=5100 | E=85,692 | 271,488 | F=52 | 26 | 78 | G=81 | H=916 | 2,079 | 2,995 | I=1493 | J=284265
+r108: E=3,032 | 199,833 | 68,599
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2024": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=10 | C=21 | D=38 | E=592 | 1,680 | F=0 | 0 | 0 | G=2 | H=9 | 50 | 59 | I=0 | J=1810
+r6: E=18 | 986 | 676
+r7: A=Alaska | B=0 | C=0 | D=0 | E=74 | 154 | F=0 | 0 | 0 | G=0 | H=1 | 0 | 1 | I=0 | J=155
+r8: E=3 | 110 | 41
+r9: A=Arizona | B=77 | C=26 | D=26 | E=1,525 | 4,463 | F=0 | 0 | 0 | G=5 | H=18 | 53 | 71 | I=0 | J=4668
+r10: E=10 | 3,313 | 1,140
+r11: A=Arkansas | B=39 | C=14 | D=73 | E=390 | 972 | F=0 | 0 | 0 | G=0 | H=12 | 22 | 34 | I=0 | J=1132
+r12: E=3 | 797 | 172
+r13: A=California | B=68 | C=312 | D=513 | E=19,284 | 62,740 | F=58 | 9 | 67 | G=37 | H=137 | 117 | 254 | I=641 | J=64632
+r14: E=699 | 48,354 | 13,668
+r15: A=Colorado | B=5 | C=25 | D=99 | E=2,608 | 6,476 | F=0 | 1 | 1 | G=0 | H=13 | 42 | 55 | I=0 | J=6661
+r16: E=79 | 5,248 | 1,149
+r17: A=Connecticut | B=1 | C=14 | D=4 | E=1,413 | 4,109 | F=0 | 0 | 0 | G=0 | H=6 | 14 | 20 | I=0 | J=4148
+r18: E=65 | 3,471 | 572
+r19: A=Delaware | B=0 | C=3 | D=3 | E=273 | 695 | F=0 | 0 | 0 | G=0 | H=6 | 12 | 18 | I=0 | J=719
+r20: E=5 | 428 | 262
+r21: A=District of Columbia | B=9 | C=2 | D=4 | E=431 | 1,372 | F=0 | 1 | 1 | G=0 | H=0 | 6 | 6 | I=0 | J=1394
+r22: E=25 | 1,283 | 64
+r23: A=Florida | B=5 | C=63 | D=164 | E=4,183 | 12,822 | F=0 | 0 | 0 | G=3 | H=69 | 59 | 128 | I=0 | J=13185
+r24: E=364 | 9,426 | 3,032
+r25: A=Georgia | B=3 | C=51 | D=67 | E=2,404 | 6,517 | F=0 | 0 | 0 | G=2 | H=35 | 50 | 85 | I=0 | J=6725
+r26: E=224 | 4,874 | 1,419
+r27: A=Hawaii | B=11 | C=0 | D=1 | E=413 | 976 | F=1 | 1 | 2 | G=0 | H=1 | 1 | 2 | I=0 | J=992
+r28: E=26 | 830 | 120
+r29: A=Idaho | B=0 | C=12 | D=4 | E=258 | 627 | F=0 | 0 | 0 | G=1 | H=9 | 17 | 26 | I=1 | J=671
+r30: E=6 | 436 | 185
+r31: A=Illinois | B=483 | C=29 | D=293 | E=1,645 | 4,567 | F=0 | 0 | 0 | G=2 | H=45 | 42 | 87 | I=0 | J=5461
+r32: E=54 | 3,176 | 1,337
+r33: A=Indiana | B=37 | C=31 | D=241 | E=731 | 1,971 | F=0 | 0 | 0 | G=1 | H=18 | 36 | 54 | I=0 | J=2335
+r34: E=8 | 1,212 | 751
+r35: A=Iowa | B=343 | C=9 | D=337 | E=481 | 1,112 | F=0 | 0 | 0 | G=0 | H=27 | 7 | 34 | I=0 | J=1835
+r36: E=4 | 689 | 419
+r37: A=Kansas | B=22 | C=17 | D=68 | E=631 | 1,343 | F=0 | 0 | 0 | G=1 | H=9 | 26 | 35 | I=0 | J=1486
+r38: E=14 | 1,073 | 256
+r39: A=Kentucky | B=1 | C=7 | D=78 | E=377 | 1,043 | F=0 | 0 | 0 | G=1 | H=7 | 13 | 20 | I=1 | J=1151
+r40: E=20 | 710 | 313
+r41: A=Louisiana | B=1 | C=19 | D=21 | E=346 | 904 | F=0 | 0 | 0 | G=0 | H=11 | 38 | 49 | I=0 | J=994
+r42: E=21 | 587 | 296
+r43: A=Maine | B=1 | C=0 | D=0 | E=556 | 1,263 | F=0 | 0 | 0 | G=0 | H=2 | 7 | 9 | I=0 | J=1273
+r44: E=21 | 953 | 289
+r45: A=Maryland | B=25 | C=15 | D=70 | E=1,936 | 5,455 | F=0 | 0 | 0 | G=0 | H=18 | 15 | 33 | I=0 | J=5598
+r46: E=39 | 4,376 | 1,040
+r47: A=Massachusetts | B=1 | C=12 | D=7 | E=3,833 | 9,366 | F=0 | 1 | 1 | G=0 | H=8 | 24 | 32 | I=0 | J=9419
+r48: E=52 | 8,237 | 1,077
+r49: A=Michigan | B=7 | C=14 | D=248 | E=1,784 | 4,174 | F=0 | 1 | 1 | G=0 | H=46 | 64 | 110 | I=0 | J=4554
+r50: E=14 | 3,144 | 1,009
+r51: A=Minnesota | B=307 | C=15 | D=416 | E=995 | 2,617 | F=0 | 0 | 0 | G=0 | H=30 | 18 | 48 | I=0 | J=3403
+r52: E=70 | 1,863 | 684
+r53: A=Mississippi | B=2 | C=4 | D=8 | E=214 | 643 | F=0 | 0 | 0 | G=1 | H=37 | 34 | 71 | I=0 | J=729
+r54: E=139 | 351 | 153
+r55: A=Missouri | B=27 | C=18 | D=138 | E=1,452 | 3,267 | F=0 | 0 | 0 | G=1 | H=30 | 25 | 55 | I=0 | J=3506
+r56: E=14 | 2,633 | 620
+r57: A=Montana | B=0 | C=1 | D=3 | E=169 | 452 | F=0 | 0 | 0 | G=0 | H=17 | 10 | 27 | I=1 | J=484
+r58: E=3 | 214 | 235
+r59: A=Nebraska | B=17 | C=6 | D=117 | E=300 | 658 | F=0 | 0 | 0 | G=0 | H=12 | 13 | 25 | I=0 | J=823
+r60: E=2 | 453 | 203
+r61: A=Nevada | B=3 | C=5 | D=19 | E=717 | 2,745 | F=0 | 0 | 0 | G=0 | H=16 | 7 | 23 | I=0 | J=2795
+r62: E=16 | 1,858 | 871
+r63: A=New Hampshire | B=2 | C=4 | D=0 | E=321 | 787 | F=0 | 0 | 0 | G=0 | H=6 | 12 | 18 | I=0 | J=811
+r64: E=5 | 522 | 260
+r65: A=New Jersey | B=5 | C=32 | D=10 | E=1,697 | 5,177 | F=0 | 1 | 1 | G=1 | H=3 | 13 | 16 | I=1 | J=5243
+r66: E=16 | 3,716 | 1,445
+r67: A=New Mexico | B=0 | C=13 | D=20 | E=372 | 898 | F=0 | 0 | 0 | G=1 | H=46 | 15 | 61 | I=0 | J=993
+r68: E=10 | 531 | 357
+r69: A=New York | B=14 | C=45 | D=80 | E=5,182 | 17,716 | F=0 | 1 | 1 | G=0 | H=19 | 32 | 51 | I=2 | J=17909
+r70: E=40 | 15,617 | 2,059
+r71: A=North Carolina | B=108 | C=36 | D=110 | E=1,960 | 5,401 | F=0 | 0 | 0 | G=1 | H=28 | 51 | 79 | I=0 | J=5735
+r72: E=40 | 4,003 | 1,358
+r73: A=North Dakota | B=0 | C=0 | D=39 | E=106 | 245 | F=0 | 0 | 0 | G=0 | H=3 | 13 | 16 | I=0 | J=300
+r74: E=0 | 128 | 117
+r75: A=Ohio | B=4 | C=48 | D=216 | E=1,934 | 4,741 | F=0 | 2 | 2 | G=4 | H=51 | 49 | 100 | I=0 | J=5115
+r76: E=38 | 3,563 | 1,140
+r77: A=Oklahoma | B=18 | C=102 | D=100 | E=422 | 1,656 | F=0 | 0 | 0 | G=0 | H=42 | 69 | 111 | I=0 | J=1987
+r78: E=7 | 685 | 964
+r79: A=Oregon | B=30 | C=12 | D=5 | E=1,624 | 3,987 | F=0 | 1 | 1 | G=2 | H=31 | 14 | 45 | I=6 | J=4088
+r80: E=74 | 2,917 | 996
+r81: A=Pennsylvania | B=4 | C=74 | D=173 | E=2,159 | 5,439 | F=0 | 1 | 1 | G=2 | H=50 | 45 | 95 | I=0 | J=5788
+r82: E=51 | 4,105 | 1,283
+r83: A=Rhode Island | B=1 | C=1 | D=0 | E=397 | 1,026 | F=0 | 0 | 0 | G=0 | H=1 | 4 | 5 | I=0 | J=1033
+r84: E=82 | 819 | 125
+r85: A=South Carolina | B=33 | C=13 | D=63 | E=719 | 1,867 | F=0 | 0 | 0 | G=1 | H=30 | 14 | 44 | I=0 | J=2021
+r86: E=15 | 1,318 | 534
+r87: A=South Dakota | B=0 | C=0 | D=78 | E=123 | 329 | F=0 | 0 | 0 | G=0 | H=6 | 10 | 16 | I=0 | J=423
+r88: E=2 | 178 | 149
+r89: A=Tennessee | B=5 | C=23 | D=88 | E=1,080 | 2,756 | F=0 | 0 | 0 | G=4 | H=29 | 24 | 53 | I=0 | J=2929
+r90: E=34 | 1,967 | 755
+r91: A=Texas | B=8 | C=100 | D=269 | E=4,195 | 11,926 | F=0 | 1 | 1 | G=10 | H=187 | 170 | 357 | I=0 | J=12671
+r92: E=125 | 8,514 | 3,287
+r93: A=Utah | B=1 | C=39 | D=2 | E=1,035 | 2,844 | F=0 | 0 | 0 | G=0 | H=17 | 23 | 40 | I=0 | J=2926
+r94: E=23 | 2,312 | 509
+r95: A=Vermont | B=2 | C=2 | D=0 | E=483 | 1,258 | F=0 | 0 | 0 | G=0 | H=0 | 2 | 2 | I=0 | J=1264
+r96: E=22 | 1,030 | 206
+r97: A=Virginia | B=7 | C=25 | D=86 | E=2,015 | 5,712 | F=0 | 2 | 2 | G=2 | H=19 | 62 | 81 | I=0 | J=5915
+r98: E=217 | 4,145 | 1,350
+r99: A=Washington | B=23 | C=22 | D=16 | E=2,827 | 7,680 | F=0 | 2 | 2 | G=2 | H=51 | 24 | 75 | I=1 | J=7821
+r100: E=165 | 5,996 | 1,519
+r101: A=West Virginia | B=1 | C=2 | D=37 | E=184 | 510 | F=0 | 0 | 0 | G=0 | H=6 | 10 | 16 | I=0 | J=566
+r102: E=19 | 329 | 162
+r103: A=Wisconsin | B=22 | C=44 | D=259 | E=791 | 1,888 | F=0 | 0 | 0 | G=1 | H=13 | 50 | 63 | I=0 | J=2277
+r104: E=11 | 1,246 | 631
+r105: A=Wyoming | B=0 | C=7 | D=10 | E=122 | 294 | F=0 | 0 | 0 | G=0 | H=5 | 12 | 17 | I=1 | J=329
+r106: E=3 | 157 | 134
+r107: A=Total | B=1793 | C=1389 | D=4721 | E=79,763 | 229,320 | F=59 | 25 | 84 | G=88 | H=1,292 | 1,540 | 2,832 | I=655 | J=240882
+r108: E=3,017 | 174,883 | 51,393
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2023": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=9 | C=28 | D=34 | E=424 | 1,096 | F=0 | 0 | 0 | G=2 | H=25 | 36 | 61 | I=0 | J=1230
+r6: E=35 | 704 | 357
+r7: A=Alaska | B=0 | C=0 | D=0 | E=65 | 124 | F=0 | 0 | 0 | G=0 | H=1 | 0 | 1 | I=0 | J=125
+r8: E=3 | 87 | 34
+r9: A=Arizona | B=77 | C=26 | D=21 | E=1,198 | 3,506 | F=0 | 0 | 0 | G=5 | H=42 | 30 | 72 | I=0 | J=3707
+r10: E=9 | 2,478 | 1,019
+r11: A=Arkansas | B=34 | C=14 | D=74 | E=334 | 833 | F=0 | 0 | 0 | G=0 | H=17 | 17 | 34 | I=0 | J=989
+r12: E=3 | 709 | 121
+r13: A=California | B=48 | C=292 | D=369 | E=16,381 | 49,433 | F=57 | 7 | 64 | G=39 | H=136 | 119 | 255 | I=597 | J=51097
+r14: E=648 | 38,217 | 10,548
+r15: A=Colorado | B=5 | C=25 | D=95 | E=2,165 | 5,432 | F=0 | 1 | 1 | G=1 | H=28 | 26 | 54 | I=0 | J=5613
+r16: E=90 | 4,414 | 928
+r17: A=Connecticut | B=1 | C=13 | D=3 | E=865 | 2,547 | F=0 | 0 | 0 | G=0 | H=5 | 15 | 20 | I=0 | J=2584
+r18: E=64 | 2,065 | 417
+r19: A=Delaware | B=0 | C=3 | D=2 | E=197 | 523 | F=0 | 1 | 1 | G=0 | H=7 | 12 | 19 | I=0 | J=548
+r20: E=5 | 321 | 197
+r21: A=District of Columbia | B=9 | C=2 | D=4 | E=369 | 1,158 | F=0 | 0 | 0 | G=0 | H=0 | 6 | 6 | I=0 | J=1179
+r22: E=26 | 1,081 | 51
+r23: A=Florida | B=5 | C=64 | D=150 | E=3,430 | 9,763 | F=0 | 0 | 0 | G=3 | H=74 | 52 | 126 | I=0 | J=10111
+r24: E=364 | 7,235 | 2,164
+r25: A=Georgia | B=3 | C=49 | D=73 | E=1,886 | 4,994 | F=0 | 0 | 0 | G=3 | H=36 | 48 | 84 | I=0 | J=5206
+r26: E=230 | 3,675 | 1,089
+r27: A=Hawaii | B=11 | C=0 | D=1 | E=384 | 860 | F=1 | 1 | 2 | G=0 | H=1 | 0 | 1 | I=0 | J=875
+r28: E=26 | 766 | 68
+r29: A=Idaho | B=0 | C=11 | D=4 | E=205 | 517 | F=0 | 0 | 0 | G=0 | H=9 | 12 | 21 | I=1 | J=554
+r30: E=10 | 371 | 136
+r31: A=Illinois | B=474 | C=38 | D=286 | E=1,337 | 3,510 | F=0 | 0 | 0 | G=2 | H=43 | 44 | 87 | I=0 | J=4397
+r32: E=51 | 2,489 | 970
+r33: A=Indiana | B=34 | C=32 | D=240 | E=565 | 1,533 | F=0 | 0 | 0 | G=1 | H=27 | 21 | 48 | I=0 | J=1888
+r34: E=8 | 1,017 | 508
+r35: A=Iowa | B=327 | C=9 | D=342 | E=371 | 855 | F=0 | 0 | 0 | G=0 | H=26 | 8 | 34 | I=0 | J=1567
+r36: E=4 | 544 | 307
+r37: A=Kansas | B=21 | C=21 | D=67 | E=547 | 1,196 | F=0 | 0 | 0 | G=1 | H=8 | 27 | 35 | I=0 | J=1341
+r38: E=14 | 960 | 222
+r39: A=Kentucky | B=1 | C=8 | D=76 | E=328 | 849 | F=0 | 0 | 0 | G=1 | H=7 | 13 | 20 | I=0 | J=955
+r40: E=24 | 617 | 208
+r41: A=Louisiana | B=1 | C=18 | D=19 | E=265 | 709 | F=0 | 0 | 0 | G=1 | H=13 | 36 | 49 | I=0 | J=797
+r42: E=21 | 469 | 219
+r43: A=Maine | B=1 | C=2 | D=0 | E=486 | 1,084 | F=0 | 0 | 0 | G=0 | H=2 | 7 | 9 | I=0 | J=1096
+r44: E=22 | 840 | 222
+r45: A=Maryland | B=25 | C=13 | D=61 | E=1,726 | 5,022 | F=0 | 0 | 0 | G=0 | H=20 | 15 | 35 | I=0 | J=5156
+r46: E=39 | 4,054 | 929
+r47: A=Massachusetts | B=1 | C=12 | D=6 | E=2,965 | 7,032 | F=0 | 1 | 1 | G=0 | H=20 | 10 | 30 | I=0 | J=7082
+r48: E=66 | 6,300 | 666
+r49: A=Michigan | B=7 | C=13 | D=243 | E=1,447 | 3,352 | F=0 | 2 | 2 | G=0 | H=61 | 60 | 121 | I=0 | J=3738
+r50: E=13 | 2,629 | 703
+r51: A=Minnesota | B=274 | C=19 | D=415 | E=773 | 1,995 | F=0 | 0 | 0 | G=0 | H=29 | 19 | 48 | I=0 | J=2751
+r52: E=73 | 1,484 | 438
+r53: A=Mississippi | B=1 | C=4 | D=6 | E=163 | 551 | F=0 | 0 | 0 | G=2 | H=37 | 34 | 71 | I=0 | J=635
+r54: E=139 | 297 | 115
+r55: A=Missouri | B=24 | C=18 | D=135 | E=1,240 | 2,703 | F=0 | 0 | 0 | G=1 | H=29 | 26 | 55 | I=0 | J=2936
+r56: E=15 | 2,248 | 440
+r57: A=Montana | B=0 | C=1 | D=0 | E=126 | 347 | F=0 | 0 | 0 | G=0 | H=16 | 11 | 27 | I=0 | J=375
+r58: E=3 | 180 | 164
+r59: A=Nebraska | B=14 | C=6 | D=119 | E=260 | 554 | F=0 | 0 | 0 | G=0 | H=11 | 13 | 24 | I=0 | J=717
+r60: E=1 | 400 | 153
+r61: A=Nevada | B=2 | C=5 | D=20 | E=596 | 1,987 | F=0 | 0 | 0 | G=0 | H=14 | 9 | 23 | I=0 | J=2037
+r62: E=15 | 1,348 | 624
+r63: A=New Hampshire | B=2 | C=4 | D=0 | E=261 | 597 | F=0 | 0 | 0 | G=0 | H=5 | 14 | 19 | I=0 | J=622
+r64: E=5 | 415 | 177
+r65: A=New Jersey | B=5 | C=28 | D=7 | E=1,299 | 3,723 | F=0 | 0 | 0 | G=0 | H=9 | 7 | 16 | I=0 | J=3779
+r66: E=16 | 2,704 | 1,003
+r67: A=New Mexico | B=0 | C=13 | D=17 | E=278 | 695 | F=0 | 0 | 0 | G=1 | H=44 | 16 | 60 | I=0 | J=786
+r68: E=10 | 441 | 244
+r69: A=New York | B=13 | C=46 | D=75 | E=3,898 | 11,114 | F=0 | 1 | 1 | G=0 | H=19 | 30 | 49 | I=0 | J=11298
+r70: E=38 | 9,717 | 1,359
+r71: A=North Carolina | B=108 | C=31 | D=104 | E=1,595 | 4,204 | F=0 | 0 | 0 | G=1 | H=27 | 47 | 74 | I=0 | J=4522
+r72: E=37 | 3,188 | 979
+r73: A=North Dakota | B=0 | C=1 | D=38 | E=98 | 209 | F=0 | 0 | 0 | G=0 | H=4 | 12 | 16 | I=0 | J=264
+r74: E=0 | 121 | 88
+r75: A=Ohio | B=4 | C=50 | D=217 | E=1,586 | 3,653 | F=0 | 2 | 2 | G=4 | H=59 | 52 | 111 | I=0 | J=4041
+r76: E=41 | 2,864 | 748
+r77: A=Oklahoma | B=18 | C=101 | D=98 | E=358 | 1,363 | F=0 | 0 | 0 | G=0 | H=31 | 78 | 109 | I=0 | J=1689
+r78: E=6 | 514 | 843
+r79: A=Oregon | B=30 | C=13 | D=5 | E=1,263 | 3,190 | F=0 | 0 | 0 | G=1 | H=30 | 14 | 44 | I=7 | J=3290
+r80: E=74 | 2,326 | 790
+r81: A=Pennsylvania | B=4 | C=83 | D=172 | E=1,712 | 4,293 | F=0 | 0 | 0 | G=2 | H=49 | 44 | 93 | I=0 | J=4647
+r82: E=51 | 3,245 | 997
+r83: A=Rhode Island | B=1 | C=1 | D=0 | E=317 | 817 | F=0 | 0 | 0 | G=0 | H=3 | 2 | 5 | I=0 | J=824
+r84: E=82 | 644 | 91
+r85: A=South Carolina | B=33 | C=13 | D=58 | E=559 | 1,374 | F=0 | 0 | 0 | G=1 | H=25 | 17 | 42 | I=0 | J=1521
+r86: E=15 | 906 | 453
+r87: A=South Dakota | B=0 | C=0 | D=81 | E=98 | 232 | F=0 | 0 | 0 | G=0 | H=4 | 11 | 15 | I=0 | J=328
+r88: E=2 | 127 | 103
+r89: A=Tennessee | B=5 | C=22 | D=90 | E=918 | 2,225 | F=0 | 0 | 0 | G=4 | H=28 | 26 | 54 | I=0 | J=2400
+r90: E=34 | 1,712 | 479
+r91: A=Texas | B=10 | C=93 | D=265 | E=3,104 | 8,637 | F=0 | 0 | 0 | G=15 | H=177 | 179 | 356 | I=0 | J=9376
+r92: E=83 | 6,297 | 2,257
+r93: A=Utah | B=1 | C=41 | D=0 | E=893 | 2,185 | F=0 | 0 | 0 | G=0 | H=20 | 19 | 39 | I=0 | J=2266
+r94: E=15 | 1,838 | 332
+r95: A=Vermont | B=2 | C=3 | D=0 | E=381 | 978 | F=0 | 0 | 0 | G=0 | H=0 | 2 | 2 | I=0 | J=985
+r96: E=21 | 838 | 119
+r97: A=Virginia | B=7 | C=24 | D=84 | E=1,562 | 4,565 | F=0 | 1 | 1 | G=1 | H=41 | 36 | 77 | I=0 | J=4759
+r98: E=226 | 3,235 | 1,104
+r99: A=Washington | B=24 | C=23 | D=13 | E=2,202 | 5,817 | F=0 | 1 | 1 | G=1 | H=49 | 21 | 70 | I=0 | J=5949
+r100: E=165 | 4,578 | 1,074
+r101: A=West Virginia | B=1 | C=3 | D=36 | E=155 | 446 | F=0 | 0 | 0 | G=0 | H=6 | 9 | 15 | I=0 | J=501
+r102: E=19 | 286 | 141
+r103: A=Wisconsin | B=23 | C=46 | D=262 | E=577 | 1,398 | F=0 | 0 | 0 | G=1 | H=21 | 40 | 61 | I=0 | J=1791
+r104: E=7 | 977 | 414
+r105: A=Wyoming | B=0 | C=7 | D=8 | E=103 | 252 | F=0 | 0 | 0 | G=0 | H=6 | 10 | 16 | I=1 | J=284
+r106: E=4 | 140 | 108
+r107: A=Total | B=1700 | C=1392 | D=4495 | E=64,315 | 176,032 | F=58 | 18 | 76 | G=94 | H=1,401 | 1,412 | 2,813 | I=606 | J=187208
+r108: E=2,972 | 135,112 | 37,920
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2022": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=10 | C=28 | D=31 | E=327 | 851 | F=0 | 0 | 0 | G=2 | H=29 | 33 | 62 | I=0 | J=984
+r6: E=35 | 578 | 238
+r7: A=Alaska | B=0 | C=1 | D=0 | E=61 | 113 | F=0 | 0 | 0 | G=0 | H=1 | 1 | 2 | I=0 | J=116
+r8: E=3 | 81 | 29
+r9: A=Arizona | B=76 | C=28 | D=18 | E=984 | 2,661 | F=0 | 1 | 1 | G=5 | H=38 | 27 | 65 | I=0 | J=2854
+r10: E=9 | 2,043 | 609
+r11: A=Arkansas | B=17 | C=11 | D=74 | E=218 | 590 | F=0 | 0 | 0 | G=0 | H=17 | 19 | 36 | I=0 | J=728
+r12: E=3 | 509 | 78
+r13: A=California | B=33 | C=312 | D=331 | E=14,609 | 43,589 | F=51 | 6 | 57 | G=40 | H=128 | 118 | 246 | I=0 | J=44608
+r14: E=559 | 34,366 | 8,634
+r15: A=Colorado | B=5 | C=27 | D=95 | E=1,787 | 4,408 | F=0 | 1 | 1 | G=1 | H=27 | 22 | 49 | I=0 | J=4586
+r16: E=90 | 3,585 | 733
+r17: A=Connecticut | B=1 | C=13 | D=3 | E=598 | 1,643 | F=0 | 0 | 0 | G=0 | H=8 | 10 | 18 | I=0 | J=1678
+r18: E=67 | 1,225 | 349
+r19: A=Delaware | B=0 | C=2 | D=2 | E=156 | 367 | F=0 | 1 | 1 | G=0 | H=7 | 12 | 19 | I=0 | J=391
+r20: E=5 | 257 | 105
+r21: A=District of Columbia | B=9 | C=3 | D=4 | E=301 | 972 | F=0 | 0 | 0 | G=0 | H=0 | 6 | 6 | I=0 | J=994
+r22: E=43 | 891 | 38
+r23: A=Florida | B=5 | C=52 | D=144 | E=2,923 | 7,818 | F=0 | 0 | 0 | G=3 | H=74 | 51 | 125 | I=0 | J=8147
+r24: E=364 | 5,827 | 1,627
+r25: A=Georgia | B=3 | C=42 | D=59 | E=1,552 | 4,131 | F=0 | 0 | 0 | G=4 | H=43 | 37 | 80 | I=0 | J=4319
+r26: E=230 | 3,106 | 795
+r27: A=Hawaii | B=11 | C=0 | D=1 | E=405 | 938 | F=1 | 1 | 2 | G=0 | H=1 | 0 | 1 | I=0 | J=953
+r28: E=30 | 831 | 77
+r29: A=Idaho | B=0 | C=11 | D=4 | E=155 | 382 | F=0 | 0 | 0 | G=0 | H=10 | 12 | 22 | I=0 | J=419
+r30: E=10 | 285 | 87
+r31: A=Illinois | B=111 | C=36 | D=294 | E=1,342 | 3,351 | F=0 | 0 | 0 | G=2 | H=41 | 44 | 85 | I=0 | J=3879
+r32: E=50 | 2,615 | 686
+r33: A=Indiana | B=14 | C=20 | D=240 | E=404 | 1,093 | F=0 | 0 | 0 | G=1 | H=25 | 23 | 48 | I=0 | J=1416
+r34: E=8 | 747 | 338
+r35: A=Iowa | B=272 | C=9 | D=346 | E=305 | 659 | F=0 | 0 | 0 | G=0 | H=25 | 9 | 34 | I=0 | J=1320
+r36: E=4 | 420 | 235
+r37: A=Kansas | B=11 | C=19 | D=73 | E=489 | 1,045 | F=0 | 0 | 0 | G=1 | H=9 | 27 | 36 | I=0 | J=1185
+r38: E=14 | 878 | 153
+r39: A=Kentucky | B=1 | C=7 | D=73 | E=256 | 629 | F=0 | 0 | 0 | G=1 | H=4 | 15 | 19 | I=0 | J=730
+r40: E=24 | 494 | 111
+r41: A=Louisiana | B=1 | C=20 | D=18 | E=193 | 475 | F=0 | 0 | 0 | G=1 | H=12 | 36 | 48 | I=0 | J=563
+r42: E=21 | 327 | 127
+r43: A=Maine | B=1 | C=2 | D=1 | E=412 | 869 | F=0 | 0 | 0 | G=0 | H=2 | 6 | 8 | I=0 | J=881
+r44: E=25 | 665 | 179
+r45: A=Maryland | B=24 | C=15 | D=55 | E=1,384 | 3,964 | F=0 | 0 | 0 | G=0 | H=18 | 15 | 33 | I=0 | J=4091
+r46: E=45 | 3,222 | 697
+r47: A=Massachusetts | B=1 | C=13 | D=7 | E=2,406 | 5,748 | F=0 | 2 | 2 | G=0 | H=20 | 10 | 30 | I=0 | J=5801
+r48: E=64 | 5,096 | 588
+r49: A=Michigan | B=8 | C=16 | D=230 | E=1,149 | 2,703 | F=0 | 2 | 2 | G=0 | H=34 | 53 | 87 | I=0 | J=3046
+r50: E=14 | 2,153 | 526
+r51: A=Minnesota | B=245 | C=21 | D=439 | E=601 | 1,533 | F=0 | 0 | 0 | G=0 | H=26 | 21 | 47 | I=0 | J=2285
+r52: E=75 | 1,180 | 278
+r53: A=Mississippi | B=1 | C=6 | D=5 | E=114 | 440 | F=0 | 0 | 0 | G=2 | H=16 | 51 | 67 | I=0 | J=521
+r54: E=139 | 220 | 81
+r55: A=Missouri | B=14 | C=18 | D=139 | E=1,029 | 2,216 | F=0 | 0 | 0 | G=1 | H=23 | 32 | 55 | I=0 | J=2443
+r56: E=14 | 1,910 | 292
+r57: A=Montana | B=0 | C=1 | D=2 | E=98 | 253 | F=0 | 0 | 0 | G=0 | H=18 | 11 | 29 | I=0 | J=285
+r58: E=3 | 142 | 108
+r59: A=Nebraska | B=24 | C=8 | D=127 | E=214 | 446 | F=0 | 0 | 0 | G=0 | H=7 | 20 | 27 | I=0 | J=632
+r60: E=0 | 340 | 106
+r61: A=Nevada | B=2 | C=5 | D=19 | E=478 | 1,670 | F=0 | 0 | 0 | G=0 | H=10 | 12 | 22 | I=0 | J=1718
+r62: E=15 | 1,227 | 428
+r63: A=New Hampshire | B=2 | C=4 | D=0 | E=201 | 466 | F=0 | 0 | 0 | G=0 | H=5 | 11 | 16 | I=0 | J=488
+r64: E=6 | 322 | 138
+r65: A=New Jersey | B=5 | C=27 | D=6 | E=938 | 2,713 | F=0 | 0 | 0 | G=0 | H=7 | 5 | 12 | I=0 | J=2763
+r66: E=16 | 1,952 | 745
+r67: A=New Mexico | B=1 | C=11 | D=17 | E=211 | 528 | F=0 | 0 | 0 | G=1 | H=43 | 18 | 61 | I=0 | J=619
+r68: E=10 | 359 | 159
+r69: A=New York | B=20 | C=46 | D=80 | E=3,326 | 9,535 | F=0 | 1 | 1 | G=0 | H=18 | 27 | 45 | I=0 | J=9727
+r70: E=41 | 8,330 | 1,164
+r71: A=North Carolina | B=108 | C=35 | D=107 | E=1,166 | 3,040 | F=0 | 0 | 0 | G=1 | H=22 | 49 | 71 | I=0 | J=3362
+r72: E=37 | 2,312 | 691
+r73: A=North Dakota | B=1 | C=1 | D=42 | E=80 | 172 | F=0 | 0 | 0 | G=0 | H=4 | 15 | 19 | I=0 | J=235
+r74: E=0 | 111 | 61
+r75: A=Ohio | B=4 | C=47 | D=210 | E=1,247 | 2,818 | F=0 | 2 | 2 | G=4 | H=28 | 44 | 72 | I=0 | J=3157
+r76: E=40 | 2,336 | 442
+r77: A=Oklahoma | B=9 | C=112 | D=95 | E=340 | 1,093 | F=0 | 0 | 0 | G=0 | H=34 | 80 | 114 | I=0 | J=1423
+r78: E=8 | 457 | 628
+r79: A=Oregon | B=34 | C=14 | D=5 | E=1,009 | 2,475 | F=0 | 0 | 0 | G=2 | H=28 | 15 | 43 | I=0 | J=2573
+r80: E=75 | 1,921 | 479
+r81: A=Pennsylvania | B=4 | C=86 | D=172 | E=1,326 | 3,251 | F=0 | 0 | 0 | G=2 | H=40 | 42 | 82 | I=0 | J=3597
+r82: E=51 | 2,496 | 704
+r83: A=Rhode Island | B=3 | C=1 | D=0 | E=297 | 783 | F=0 | 0 | 0 | G=0 | H=3 | 2 | 5 | I=0 | J=792
+r84: E=82 | 627 | 74
+r85: A=South Carolina | B=32 | C=11 | D=60 | E=413 | 978 | F=0 | 0 | 0 | G=1 | H=21 | 25 | 46 | I=0 | J=1128
+r86: E=18 | 697 | 263
+r87: A=South Dakota | B=0 | C=0 | D=81 | E=69 | 176 | F=0 | 0 | 0 | G=0 | H=4 | 12 | 16 | I=0 | J=273
+r88: E=2 | 96 | 78
+r89: A=Tennessee | B=7 | C=18 | D=93 | E=695 | 1,683 | F=0 | 0 | 0 | G=4 | H=27 | 26 | 53 | I=0 | J=1858
+r90: E=33 | 1,384 | 266
+r91: A=Texas | B=11 | C=86 | D=262 | E=2,471 | 6,332 | F=0 | 0 | 0 | G=15 | H=170 | 193 | 363 | I=0 | J=7069
+r92: E=96 | 4,825 | 1,411
+r93: A=Utah | B=1 | C=42 | D=1 | E=780 | 1,853 | F=0 | 0 | 0 | G=1 | H=21 | 15 | 36 | I=0 | J=1934
+r94: E=17 | 1,580 | 256
+r95: A=Vermont | B=2 | C=2 | D=0 | E=351 | 898 | F=0 | 0 | 0 | G=0 | H=0 | 1 | 1 | I=0 | J=903
+r96: E=35 | 758 | 105
+r97: A=Virginia | B=7 | C=22 | D=72 | E=1,221 | 3,643 | F=0 | 1 | 1 | G=1 | H=40 | 42 | 82 | I=0 | J=3828
+r98: E=237 | 2,522 | 884
+r99: A=Washington | B=21 | C=25 | D=12 | E=1,784 | 4,533 | F=0 | 1 | 1 | G=1 | H=52 | 19 | 71 | I=0 | J=4664
+r100: E=209 | 3,511 | 813
+r101: A=West Virginia | B=1 | C=2 | D=38 | E=137 | 385 | F=0 | 0 | 0 | G=0 | H=6 | 11 | 17 | I=0 | J=443
+r102: E=19 | 259 | 107
+r103: A=Wisconsin | B=23 | C=43 | D=257 | E=470 | 1,101 | F=0 | 0 | 0 | G=1 | H=21 | 32 | 53 | I=0 | J=1478
+r104: E=6 | 824 | 271
+r105: A=Wyoming | B=0 | C=9 | D=8 | E=86 | 214 | F=0 | 0 | 0 | G=0 | H=4 | 12 | 16 | I=0 | J=247
+r106: E=6 | 114 | 94
+r107: A=Total | B=1196 | C=1390 | D=4452 | E=53,568 | 144,227 | F=52 | 19 | 71 | G=98 | H=1,271 | 1,429 | 2,700 | I=0 | J=154134
+r108: E=3,007 | 113,013 | 28,165
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2021": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=10 | C=30 | D=33 | E=277 | 682 | F=0 | 0 | 0 | G=2 | H=26 | 42 | 68 | I=0 | J=825
+r6: E=35 | 529 | 118
+r7: A=Alaska | B=0 | C=1 | D=0 | E=52 | 94 | F=0 | 0 | 0 | G=0 | H=1 | 1 | 2 | I=0 | J=97
+r8: E=3 | 75 | 16
+r9: A=Arizona | B=76 | C=30 | D=20 | E=890 | 2,259 | F=0 | 1 | 1 | G=7 | H=36 | 33 | 69 | I=0 | J=2462
+r10: E=10 | 1,825 | 424
+r11: A=Arkansas | B=17 | C=15 | D=70 | E=164 | 463 | F=0 | 0 | 0 | G=0 | H=9 | 26 | 35 | I=0 | J=600
+r12: E=3 | 394 | 66
+r13: A=California | B=27 | C=323 | D=271 | E=14,607 | 41,237 | F=47 | 5 | 52 | G=41 | H=135 | 126 | 261 | I=0 | J=42212
+r14: E=648 | 33,723 | 6,824
+r15: A=Colorado | B=6 | C=31 | D=96 | E=1,619 | 3,992 | F=0 | 1 | 1 | G=1 | H=26 | 24 | 50 | I=0 | J=4177
+r16: E=89 | 3,320 | 583
+r17: A=Connecticut | B=1 | C=17 | D=3 | E=533 | 1,430 | F=0 | 1 | 1 | G=0 | H=10 | 10 | 20 | I=0 | J=1472
+r18: E=76 | 1,040 | 312
+r19: A=Delaware | B=0 | C=2 | D=2 | E=134 | 314 | F=0 | 1 | 1 | G=0 | H=6 | 3 | 9 | I=0 | J=328
+r20: E=5 | 218 | 91
+r21: A=District of Columbia | B=8 | C=2 | D=4 | E=291 | 826 | F=0 | 0 | 0 | G=0 | H=0 | 6 | 6 | I=0 | J=846
+r22: E=43 | 742 | 41
+r23: A=Florida | B=8 | C=56 | D=112 | E=2,636 | 6,748 | F=0 | 0 | 0 | G=3 | H=75 | 64 | 139 | I=0 | J=7066
+r24: E=372 | 5,229 | 1,147
+r25: A=Georgia | B=4 | C=46 | D=67 | E=1,585 | 3,947 | F=0 | 0 | 0 | G=4 | H=35 | 47 | 82 | I=0 | J=4150
+r26: E=230 | 3,131 | 586
+r27: A=Hawaii | B=8 | C=0 | D=1 | E=386 | 839 | F=1 | 1 | 2 | G=0 | H=1 | 0 | 1 | I=0 | J=851
+r28: E=30 | 724 | 85
+r29: A=Idaho | B=0 | C=11 | D=5 | E=139 | 345 | F=0 | 0 | 0 | G=0 | H=10 | 14 | 24 | I=0 | J=385
+r30: E=10 | 255 | 80
+r31: A=Illinois | B=19 | C=39 | D=304 | E=1,079 | 2,764 | F=0 | 0 | 0 | G=2 | H=40 | 51 | 91 | I=0 | J=3219
+r32: E=60 | 2,197 | 507
+r33: A=Indiana | B=7 | C=31 | D=247 | E=357 | 971 | F=0 | 0 | 0 | G=1 | H=24 | 24 | 48 | I=0 | J=1305
+r34: E=8 | 684 | 279
+r35: A=Iowa | B=8 | C=11 | D=341 | E=281 | 584 | F=0 | 0 | 0 | G=0 | H=25 | 11 | 36 | I=0 | J=980
+r36: E=27 | 399 | 158
+r37: A=Kansas | B=7 | C=21 | D=63 | E=493 | 1,017 | F=0 | 0 | 0 | G=1 | H=6 | 28 | 34 | I=0 | J=1143
+r38: E=14 | 893 | 110
+r39: A=Kentucky | B=2 | C=9 | D=76 | E=225 | 532 | F=0 | 0 | 0 | G=1 | H=4 | 16 | 20 | I=0 | J=640
+r40: E=24 | 403 | 105
+r41: A=Louisiana | B=2 | C=22 | D=22 | E=159 | 385 | F=0 | 0 | 0 | G=1 | H=12 | 38 | 50 | I=0 | J=482
+r42: E=24 | 280 | 81
+r43: A=Maine | B=1 | C=2 | D=0 | E=301 | 639 | F=0 | 0 | 0 | G=0 | H=2 | 6 | 8 | I=0 | J=650
+r44: E=24 | 480 | 135
+r45: A=Maryland | B=27 | C=15 | D=46 | E=1,257 | 3,430 | F=0 | 0 | 0 | G=0 | H=18 | 15 | 33 | I=0 | J=3551
+r46: E=47 | 2,796 | 587
+r47: A=Massachusetts | B=1 | C=13 | D=6 | E=2,176 | 4,871 | F=0 | 2 | 2 | G=0 | H=19 | 11 | 30 | I=0 | J=4923
+r48: E=71 | 4,370 | 430
+r49: A=Michigan | B=10 | C=23 | D=244 | E=817 | 1,799 | F=1 | 1 | 2 | G=0 | H=34 | 53 | 87 | I=0 | J=2165
+r50: E=24 | 1,373 | 392
+r51: A=Minnesota | B=157 | C=23 | D=453 | E=586 | 1,385 | F=0 | 0 | 0 | G=0 | H=27 | 22 | 49 | I=0 | J=2067
+r52: E=123 | 1,027 | 235
+r53: A=Mississippi | B=1 | C=6 | D=4 | E=112 | 433 | F=0 | 0 | 0 | G=2 | H=18 | 56 | 74 | I=0 | J=520
+r54: E=139 | 222 | 72
+r55: A=Missouri | B=2 | C=19 | D=132 | E=1,047 | 2,188 | F=0 | 0 | 0 | G=1 | H=23 | 40 | 63 | I=0 | J=2405
+r56: E=16 | 1,936 | 236
+r57: A=Montana | B=0 | C=1 | D=2 | E=75 | 212 | F=0 | 0 | 0 | G=0 | H=17 | 11 | 28 | I=0 | J=243
+r58: E=3 | 107 | 102
+r59: A=Nebraska | B=3 | C=9 | D=123 | E=182 | 377 | F=0 | 0 | 0 | G=1 | H=7 | 20 | 27 | I=0 | J=540
+r60: E=7 | 290 | 80
+r61: A=Nevada | B=2 | C=5 | D=13 | E=451 | 1,361 | F=0 | 0 | 0 | G=0 | H=10 | 13 | 23 | I=0 | J=1404
+r62: E=16 | 1,001 | 344
+r63: A=New Hampshire | B=2 | C=4 | D=0 | E=164 | 357 | F=0 | 0 | 0 | G=0 | H=6 | 12 | 18 | I=0 | J=381
+r64: E=6 | 246 | 105
+r65: A=New Jersey | B=5 | C=28 | D=6 | E=749 | 2,021 | F=0 | 0 | 0 | G=0 | H=7 | 6 | 13 | I=0 | J=2073
+r66: E=16 | 1,450 | 555
+r67: A=New Mexico | B=2 | C=11 | D=18 | E=189 | 461 | F=0 | 0 | 0 | G=1 | H=34 | 20 | 54 | I=0 | J=547
+r68: E=10 | 323 | 128
+r69: A=New York | B=22 | C=57 | D=80 | E=2,983 | 7,646 | F=0 | 1 | 1 | G=0 | H=17 | 29 | 46 | I=0 | J=7852
+r70: E=42 | 6,749 | 855
+r71: A=North Carolina | B=110 | C=37 | D=101 | E=1,120 | 2,789 | F=0 | 0 | 0 | G=1 | H=19 | 51 | 70 | I=0 | J=3108
+r72: E=44 | 2,250 | 495
+r73: A=North Dakota | B=1 | C=1 | D=49 | E=61 | 139 | F=0 | 0 | 0 | G=0 | H=4 | 16 | 20 | I=0 | J=210
+r74: E=0 | 81 | 58
+r75: A=Ohio | B=10 | C=52 | D=212 | E=957 | 2,224 | F=0 | 2 | 2 | G=4 | H=28 | 46 | 74 | I=0 | J=2578
+r76: E=33 | 1,826 | 365
+r77: A=Oklahoma | B=1 | C=116 | D=88 | E=313 | 1,089 | F=0 | 0 | 0 | G=0 | H=32 | 86 | 118 | I=0 | J=1412
+r78: E=11 | 414 | 664
+r79: A=Oregon | B=37 | C=15 | D=4 | E=994 | 2,433 | F=0 | 0 | 0 | G=2 | H=29 | 15 | 44 | I=0 | J=2535
+r80: E=86 | 1,915 | 432
+r81: A=Pennsylvania | B=5 | C=91 | D=149 | E=1,148 | 2,688 | F=0 | 0 | 0 | G=3 | H=40 | 42 | 82 | I=0 | J=3018
+r82: E=50 | 2,151 | 487
+r83: A=Rhode Island | B=2 | C=1 | D=0 | E=255 | 628 | F=0 | 0 | 0 | G=0 | H=3 | 2 | 5 | I=0 | J=636
+r84: E=82 | 509 | 37
+r85: A=South Carolina | B=33 | C=11 | D=46 | E=385 | 870 | F=0 | 0 | 0 | G=1 | H=21 | 25 | 46 | I=0 | J=1007
+r86: E=17 | 675 | 178
+r87: A=South Dakota | B=0 | C=0 | D=83 | E=58 | 160 | F=0 | 0 | 0 | G=0 | H=7 | 14 | 21 | I=0 | J=264
+r88: E=2 | 91 | 67
+r89: A=Tennessee | B=9 | C=20 | D=95 | E=685 | 1,637 | F=0 | 0 | 0 | G=4 | H=23 | 32 | 55 | I=0 | J=1820
+r90: E=34 | 1,369 | 234
+r91: A=Texas | B=15 | C=107 | D=272 | E=2,320 | 5,501 | F=0 | 0 | 0 | G=15 | H=176 | 208 | 384 | I=0 | J=6294
+r92: E=112 | 4,472 | 917
+r93: A=Utah | B=1 | C=42 | D=1 | E=909 | 1,980 | F=0 | 0 | 0 | G=1 | H=21 | 15 | 36 | I=0 | J=2061
+r94: E=17 | 1,724 | 239
+r95: A=Vermont | B=2 | C=3 | D=0 | E=329 | 878 | F=0 | 0 | 0 | G=0 | H=0 | 1 | 1 | I=0 | J=884
+r96: E=71 | 732 | 75
+r97: A=Virginia | B=7 | C=23 | D=64 | E=1,139 | 3,302 | F=0 | 1 | 1 | G=1 | H=36 | 49 | 85 | I=0 | J=3483
+r98: E=244 | 2,295 | 763
+r99: A=Washington | B=23 | C=24 | D=14 | E=1,773 | 4,325 | F=0 | 1 | 1 | G=1 | H=52 | 26 | 78 | I=0 | J=4466
+r100: E=217 | 3,392 | 716
+r101: A=West Virginia | B=1 | C=2 | D=38 | E=110 | 306 | F=0 | 0 | 0 | G=0 | H=5 | 12 | 17 | I=0 | J=364
+r102: E=18 | 210 | 78
+r103: A=Wisconsin | B=4 | C=43 | D=262 | E=475 | 961 | F=0 | 0 | 0 | G=1 | H=17 | 35 | 52 | I=0 | J=1323
+r104: E=80 | 687 | 194
+r105: A=Wyoming | B=0 | C=9 | D=9 | E=70 | 184 | F=0 | 0 | 0 | G=0 | H=6 | 14 | 20 | I=0 | J=222
+r106: E=6 | 101 | 77
+r107: A=Total | B=706 | C=1510 | D=4351 | E=50,097 | 128,703 | F=49 | 18 | 67 | G=103 | H=1,239 | 1,567 | 2,806 | I=0 | J=138246
+r108: E=3,379 | 103,325 | 21,945
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2020": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, J2:J4, A114:J114, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=10 | C=30 | D=29 | E=224 | 598 | F=0 | 0 | 0 | G=2 | H=24 | 47 | 71 | I=0 | J=740
+r6: E=56 | 451 | 91
+r7: A=Alaska | B=0 | C=1 | D=0 | E=37 | 68 | F=0 | 0 | 0 | G=0 | H=1 | 2 | 3 | I=0 | J=72
+r8: E=0 | 63 | 5
+r9: A=Arizona | B=75 | C=30 | D=20 | E=573 | 1,788 | F=0 | 1 | 1 | G=7 | H=28 | 50 | 78 | I=0 | J=1999
+r10: E=3 | 1,412 | 373
+r11: A=Arkansas | B=3 | C=15 | D=50 | E=112 | 350 | F=0 | 0 | 0 | G=1 | H=9 | 27 | 36 | I=0 | J=455
+r12: E=2 | 296 | 52
+r13: A=California | B=27 | C=322 | D=198 | E=7,689 | 34,924 | F=43 | 6 | 49 | G=41 | H=86 | 182 | 268 | I=0 | J=35829
+r14: E=498 | 28,885 | 5,497
+r15: A=Colorado | B=7 | C=34 | D=88 | E=1,066 | 3,253 | F=0 | 1 | 1 | G=0 | H=12 | 41 | 53 | I=0 | J=3436
+r16: E=76 | 2,742 | 435
+r17: A=Connecticut | B=1 | C=18 | D=3 | E=456 | 1,240 | F=1 | 1 | 2 | G=0 | H=8 | 11 | 19 | I=0 | J=1283
+r18: E=70 | 926 | 242
+r19: A=Delaware | B=1 | C=2 | D=1 | E=70 | 206 | F=0 | 1 | 1 | G=0 | H=7 | 2 | 9 | I=0 | J=220
+r20: E=2 | 131 | 73
+r21: A=District of Columbia | B=7 | C=2 | D=3 | E=189 | 694 | F=0 | 0 | 0 | G=0 | H=0 | 0 | 0 | I=0 | J=706
+r22: E=50 | 611 | 33
+r23: A=Florida | B=10 | C=56 | D=94 | E=1,836 | 5,564 | F=0 | 0 | 0 | G=3 | H=24 | 90 | 114 | I=0 | J=5841
+r24: E=294 | 4,394 | 876
+r25: A=Georgia | B=6 | C=51 | D=66 | E=1,008 | 3,661 | F=0 | 0 | 0 | G=4 | H=31 | 58 | 89 | I=0 | J=3877
+r26: E=239 | 2,930 | 492
+r27: A=Hawaii | B=7 | C=0 | D=2 | E=320 | 759 | F=1 | 1 | 2 | G=1 | H=0 | 1 | 1 | I=0 | J=772
+r28: E=14 | 649 | 96
+r29: A=Idaho | B=0 | C=11 | D=5 | E=113 | 281 | F=0 | 0 | 0 | G=0 | H=10 | 17 | 27 | I=0 | J=324
+r30: E=2 | 196 | 83
+r31: A=Illinois | B=19 | C=38 | D=284 | E=805 | 2,360 | F=0 | 0 | 0 | G=2 | H=35 | 59 | 94 | I=0 | J=2797
+r32: E=38 | 1,919 | 403
+r33: A=Indiana | B=3 | C=32 | D=234 | E=282 | 784 | F=0 | 0 | 0 | G=1 | H=19 | 39 | 58 | I=0 | J=1112
+r34: E=0 | 613 | 171
+r35: A=Iowa | B=10 | C=12 | D=315 | E=188 | 487 | F=0 | 0 | 0 | G=0 | H=13 | 19 | 32 | I=0 | J=856
+r36: E=27 | 308 | 152
+r37: A=Kansas | B=1 | C=21 | D=56 | E=246 | 950 | F=0 | 0 | 0 | G=1 | H=3 | 34 | 37 | I=0 | J=1066
+r38: E=3 | 826 | 121
+r39: A=Kentucky | B=3 | C=9 | D=72 | E=168 | 383 | F=0 | 0 | 0 | G=1 | H=3 | 25 | 28 | I=0 | J=496
+r40: E=8 | 307 | 68
+r41: A=Louisiana | B=1 | C=22 | D=18 | E=141 | 360 | F=0 | 0 | 0 | G=1 | H=8 | 43 | 51 | I=0 | J=453
+r42: E=18 | 274 | 68
+r43: A=Maine | B=2 | C=2 | D=0 | E=220 | 518 | F=0 | 0 | 0 | G=0 | H=2 | 7 | 9 | I=0 | J=531
+r44: E=25 | 367 | 126
+r45: A=Maryland | B=11 | C=12 | D=43 | E=884 | 2,776 | F=0 | 0 | 0 | G=0 | H=10 | 17 | 27 | I=0 | J=2869
+r46: E=33 | 2,269 | 474
+r47: A=Massachusetts | B=10 | C=13 | D=7 | E=1,038 | 3,415 | F=0 | 1 | 1 | G=1 | H=9 | 21 | 30 | I=0 | J=3477
+r48: E=28 | 3,050 | 337
+r49: A=Michigan | B=10 | C=24 | D=236 | E=567 | 1,605 | F=0 | 2 | 2 | G=0 | H=24 | 67 | 91 | I=0 | J=1968
+r50: E=48 | 1,213 | 334
+r51: A=Minnesota | B=146 | C=23 | D=422 | E=445 | 1,218 | F=0 | 0 | 0 | G=0 | H=17 | 26 | 43 | I=0 | J=1852
+r52: E=120 | 897 | 201
+r53: A=Mississippi | B=2 | C=8 | D=5 | E=104 | 344 | F=0 | 0 | 0 | G=2 | H=16 | 60 | 76 | I=0 | J=437
+r54: E=58 | 228 | 58
+r55: A=Missouri | B=2 | C=20 | D=115 | E=508 | 2,060 | F=0 | 0 | 0 | G=1 | H=22 | 49 | 71 | I=0 | J=2269
+r56: E=9 | 1,834 | 217
+r57: A=Montana | B=1 | C=1 | D=1 | E=65 | 188 | F=0 | 0 | 0 | G=0 | H=14 | 25 | 39 | I=0 | J=230
+r58: E=3 | 85 | 100
+r59: A=Nebraska | B=3 | C=10 | D=88 | E=115 | 287 | F=0 | 0 | 0 | G=1 | H=5 | 25 | 30 | I=0 | J=419
+r60: E=7 | 212 | 68
+r61: A=Nevada | B=2 | C=8 | D=12 | E=299 | 1,166 | F=0 | 0 | 0 | G=0 | H=9 | 13 | 22 | I=0 | J=1210
+r62: E=12 | 860 | 294
+r63: A=New Hampshire | B=2 | C=4 | D=0 | E=131 | 291 | F=0 | 0 | 0 | G=0 | H=9 | 13 | 22 | I=0 | J=319
+r64: E=5 | 215 | 71
+r65: A=New Jersey | B=4 | C=28 | D=6 | E=553 | 1,652 | F=0 | 0 | 0 | G=0 | H=4 | 9 | 13 | I=0 | J=1703
+r66: E=17 | 1,205 | 430
+r67: A=New Mexico | B=3 | C=11 | D=14 | E=120 | 376 | F=0 | 0 | 0 | G=1 | H=34 | 21 | 55 | I=0 | J=460
+r68: E=24 | 226 | 126
+r69: A=New York | B=28 | C=62 | D=75 | E=2,036 | 6,134 | F=0 | 1 | 1 | G=0 | H=13 | 30 | 43 | I=0 | J=6343
+r70: E=21 | 5,456 | 657
+r71: A=North Carolina | B=112 | C=38 | D=96 | E=813 | 2,267 | F=0 | 0 | 0 | G=2 | H=13 | 69 | 82 | I=0 | J=2597
+r72: E=29 | 1,925 | 313
+r73: A=North Dakota | B=1 | C=1 | D=38 | E=42 | 101 | F=0 | 0 | 0 | G=0 | H=5 | 19 | 24 | I=0 | J=165
+r74: E=0 | 58 | 43
+r75: A=Ohio | B=12 | C=54 | D=193 | E=656 | 1,845 | F=0 | 1 | 1 | G=3 | H=27 | 48 | 75 | I=0 | J=2183
+r76: E=22 | 1,441 | 382
+r77: A=Oklahoma | B=3 | C=117 | D=69 | E=263 | 693 | F=0 | 0 | 0 | G=0 | H=29 | 93 | 122 | I=0 | J=1004
+r78: E=7 | 340 | 346
+r79: A=Oregon | B=37 | C=15 | D=4 | E=745 | 2,121 | F=0 | 0 | 0 | G=2 | H=31 | 21 | 52 | I=0 | J=2231
+r80: E=66 | 1,622 | 433
+r81: A=Pennsylvania | B=5 | C=88 | D=143 | E=757 | 2,054 | F=0 | 0 | 0 | G=3 | H=34 | 56 | 90 | I=0 | J=2383
+r82: E=31 | 1,698 | 325
+r83: A=Rhode Island | B=4 | C=3 | D=0 | E=148 | 550 | F=0 | 0 | 0 | G=0 | H=1 | 4 | 5 | I=0 | J=562
+r84: E=79 | 433 | 38
+r85: A=South Carolina | B=34 | C=11 | D=49 | E=309 | 734 | F=0 | 1 | 1 | G=1 | H=19 | 36 | 55 | I=0 | J=885
+r86: E=3 | 610 | 121
+r87: A=South Dakota | B=0 | C=0 | D=80 | E=45 | 133 | F=0 | 0 | 0 | G=0 | H=7 | 16 | 23 | I=0 | J=236
+r88: E=0 | 79 | 54
+r89: A=Tennessee | B=9 | C=21 | D=89 | E=494 | 1,345 | F=0 | 0 | 0 | G=4 | H=18 | 45 | 63 | I=0 | J=1531
+r90: E=35 | 1,122 | 188
+r91: A=Texas | B=26 | C=112 | D=241 | E=1,579 | 4,807 | F=0 | 0 | 0 | G=16 | H=159 | 269 | 428 | I=0 | J=5630
+r92: E=82 | 3,988 | 737
+r93: A=Utah | B=0 | C=48 | D=2 | E=444 | 1,606 | F=0 | 0 | 0 | G=0 | H=20 | 23 | 43 | I=0 | J=1699
+r94: E=2 | 1,397 | 207
+r95: A=Vermont | B=2 | C=3 | D=0 | E=264 | 793 | F=0 | 0 | 0 | G=0 | H=0 | 1 | 1 | I=0 | J=799
+r96: E=71 | 652 | 70
+r97: A=Virginia | B=10 | C=23 | D=61 | E=814 | 2,531 | F=0 | 0 | 0 | G=2 | H=13 | 70 | 83 | I=0 | J=2710
+r98: E=126 | 1,876 | 529
+r99: A=Washington | B=36 | C=25 | D=16 | E=1,235 | 3,817 | F=0 | 1 | 1 | G=1 | H=40 | 42 | 82 | I=0 | J=3978
+r100: E=161 | 3,011 | 645
+r101: A=West Virginia | B=0 | C=3 | D=37 | E=93 | 258 | F=0 | 0 | 0 | G=0 | H=3 | 10 | 13 | I=0 | J=311
+r102: E=9 | 189 | 60
+r103: A=Wisconsin | B=4 | C=44 | D=256 | E=381 | 828 | F=0 | 0 | 0 | G=1 | H=11 | 51 | 62 | I=0 | J=1195
+r104: E=76 | 605 | 147
+r105: A=Wyoming | B=0 | C=8 | D=10 | E=61 | 172 | F=0 | 0 | 0 | G=0 | H=9 | 15 | 24 | I=0 | J=214
+r106: E=2 | 93 | 77
+r107: A=Total | B=712 | C=1546 | D=3946 | E=31,751 | 107,395 | F=45 | 18 | 63 | G=106 | H=948 | 2,018 | 2,966 | I=0 | J=116734
+r108: E=2,611 | 87,189 | 17,539
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2019": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=10 | C=27 | D=34 | E=195 | 506 | F=0 | 0 | 0 | G=2 | H=25 | 47 | 72 | I=0 | J=651
+r6: E=56 | 385 | 65
+r7: A=Alaska | B=0 | C=1 | D=0 | E=19 | 34 | F=0 | 0 | 0 | G=0 | H=1 | 4 | 5 | I=0 | J=40
+r8: E=0 | 30 | 4
+r9: A=Arizona | B=78 | C=30 | D=22 | E=522 | 1,476 | F=0 | 1 | 1 | G=8 | H=24 | 51 | 75 | I=0 | J=1690
+r10: E=3 | 1,169 | 304
+r11: A=Arkansas | B=3 | C=16 | D=47 | E=98 | 290 | F=0 | 0 | 0 | G=1 | H=7 | 30 | 37 | I=0 | J=394
+r12: E=2 | 252 | 36
+r13: A=California | B=29 | C=321 | D=195 | E=6,439 | 27,199 | F=43 | 5 | 48 | G=44 | H=70 | 203 | 273 | I=0 | J=28109
+r14: E=532 | 22,933 | 3,661
+r15: A=Colorado | B=8 | C=35 | D=84 | E=861 | 2,516 | F=0 | 1 | 1 | G=1 | H=12 | 40 | 52 | I=0 | J=2697
+r16: E=72 | 2,195 | 249
+r17: A=Connecticut | B=2 | C=17 | D=3 | E=422 | 1,048 | F=0 | 2 | 2 | G=0 | H=10 | 11 | 21 | I=0 | J=1093
+r18: E=76 | 814 | 157
+r19: A=Delaware | B=1 | C=2 | D=1 | E=57 | 172 | F=0 | 1 | 1 | G=0 | H=3 | 6 | 9 | I=0 | J=186
+r20: E=2 | 117 | 53
+r21: A=District of Columbia | B=7 | C=2 | D=3 | E=172 | 553 | F=0 | 1 | 1 | G=0 | H=0 | 0 | 0 | I=0 | J=566
+r22: E=50 | 502 | 1
+r23: A=Florida | B=10 | C=61 | D=88 | E=1,562 | 4,562 | F=0 | 0 | 0 | G=3 | H=19 | 115 | 134 | I=0 | J=4858
+r24: E=305 | 3,622 | 635
+r25: A=Georgia | B=6 | C=50 | D=52 | E=882 | 2,939 | F=0 | 0 | 0 | G=4 | H=29 | 60 | 89 | I=0 | J=3140
+r26: E=196 | 2,395 | 348
+r27: A=Hawaii | B=7 | C=0 | D=2 | E=296 | 666 | F=1 | 1 | 2 | G=1 | H=0 | 2 | 2 | I=0 | J=680
+r28: E=14 | 575 | 77
+r29: A=Idaho | B=0 | C=11 | D=4 | E=95 | 216 | F=0 | 0 | 0 | G=0 | H=8 | 22 | 30 | I=0 | J=261
+r30: E=2 | 147 | 67
+r31: A=Illinois | B=19 | C=42 | D=279 | E=663 | 1,864 | F=0 | 0 | 0 | G=2 | H=34 | 66 | 100 | I=0 | J=2306
+r32: E=44 | 1,537 | 283
+r33: A=Indiana | B=3 | C=34 | D=221 | E=239 | 614 | F=0 | 0 | 0 | G=1 | H=19 | 46 | 65 | I=0 | J=938
+r34: E=0 | 477 | 137
+r35: A=Iowa | B=11 | C=11 | D=300 | E=141 | 348 | F=0 | 0 | 0 | G=0 | H=9 | 25 | 34 | I=0 | J=704
+r36: E=27 | 234 | 87
+r37: A=Kansas | B=1 | C=21 | D=38 | E=234 | 904 | F=0 | 0 | 0 | G=1 | H=3 | 34 | 37 | I=0 | J=1002
+r38: E=4 | 795 | 105
+r39: A=Kentucky | B=3 | C=10 | D=71 | E=133 | 315 | F=0 | 0 | 0 | G=2 | H=4 | 28 | 32 | I=0 | J=433
+r40: E=8 | 247 | 60
+r41: A=Louisiana | B=2 | C=23 | D=14 | E=107 | 293 | F=0 | 0 | 0 | G=1 | H=7 | 52 | 59 | I=0 | J=392
+r42: E=18 | 215 | 60
+r43: A=Maine | B=4 | C=1 | D=1 | E=184 | 433 | F=0 | 0 | 0 | G=0 | H=3 | 10 | 13 | I=0 | J=452
+r44: E=25 | 298 | 110
+r45: A=Maryland | B=11 | C=13 | D=39 | E=738 | 2,110 | F=0 | 0 | 0 | G=0 | H=7 | 24 | 31 | I=0 | J=2204
+r46: E=52 | 1,717 | 341
+r47: A=Massachusetts | B=10 | C=15 | D=6 | E=811 | 2,455 | F=0 | 2 | 2 | G=1 | H=9 | 23 | 32 | I=0 | J=2521
+r48: E=38 | 2,131 | 286
+r49: A=Michigan | B=9 | C=21 | D=241 | E=616 | 1,429 | F=0 | 2 | 2 | G=0 | H=26 | 74 | 100 | I=0 | J=1802
+r50: E=68 | 1,123 | 228
+r51: A=Minnesota | B=16 | C=26 | D=430 | E=380 | 1,051 | F=0 | 0 | 0 | G=0 | H=17 | 30 | 47 | I=0 | J=1570
+r52: E=123 | 777 | 151
+r53: A=Mississippi | B=2 | C=6 | D=6 | E=81 | 292 | F=0 | 0 | 0 | G=2 | H=12 | 71 | 83 | I=0 | J=391
+r54: E=58 | 178 | 56
+r55: A=Missouri | B=2 | C=20 | D=111 | E=452 | 1,895 | F=0 | 0 | 0 | G=1 | H=16 | 57 | 73 | I=0 | J=2102
+r56: E=11 | 1,712 | 172
+r57: A=Montana | B=3 | C=1 | D=1 | E=55 | 137 | F=0 | 0 | 0 | G=0 | H=10 | 31 | 41 | I=0 | J=183
+r58: E=3 | 77 | 57
+r59: A=Nebraska | B=3 | C=8 | D=97 | E=95 | 238 | F=0 | 0 | 0 | G=1 | H=4 | 24 | 28 | I=0 | J=375
+r60: E=7 | 169 | 62
+r61: A=Nevada | B=2 | C=6 | D=12 | E=284 | 927 | F=0 | 0 | 0 | G=1 | H=5 | 23 | 28 | I=0 | J=976
+r62: E=15 | 684 | 228
+r63: A=New Hampshire | B=2 | C=4 | D=0 | E=121 | 244 | F=0 | 0 | 0 | G=0 | H=7 | 20 | 27 | I=0 | J=277
+r64: E=5 | 197 | 42
+r65: A=New Jersey | B=4 | C=27 | D=6 | E=457 | 1,297 | F=0 | 0 | 0 | G=0 | H=4 | 13 | 17 | I=0 | J=1351
+r66: E=17 | 975 | 305
+r67: A=New Mexico | B=3 | C=11 | D=14 | E=82 | 245 | F=0 | 0 | 0 | G=1 | H=33 | 29 | 62 | I=0 | J=336
+r68: E=24 | 123 | 98
+r69: A=New York | B=34 | C=69 | D=71 | E=1,655 | 4,531 | F=0 | 1 | 1 | G=0 | H=16 | 43 | 59 | I=0 | J=4765
+r70: E=25 | 4,000 | 506
+r71: A=North Carolina | B=114 | C=40 | D=89 | E=732 | 1,903 | F=0 | 0 | 0 | G=2 | H=12 | 63 | 75 | I=0 | J=2223
+r72: E=28 | 1,592 | 283
+r73: A=North Dakota | B=2 | C=1 | D=41 | E=28 | 46 | F=0 | 0 | 0 | G=0 | H=5 | 19 | 24 | I=0 | J=114
+r74: E=0 | 46 | 0
+r75: A=Ohio | B=13 | C=60 | D=180 | E=544 | 1,443 | F=0 | 1 | 1 | G=5 | H=18 | 72 | 90 | I=0 | J=1792
+r76: E=20 | 1,140 | 283
+r77: A=Oklahoma | B=3 | C=118 | D=56 | E=131 | 309 | F=0 | 0 | 0 | G=1 | H=23 | 107 | 130 | I=0 | J=617
+r78: E=9 | 222 | 78
+r79: A=Oregon | B=47 | C=16 | D=9 | E=722 | 1,895 | F=0 | 0 | 0 | G=2 | H=25 | 32 | 57 | I=0 | J=2026
+r80: E=79 | 1,502 | 314
+r81: A=Pennsylvania | B=5 | C=88 | D=125 | E=572 | 1,475 | F=0 | 0 | 0 | G=3 | H=15 | 92 | 107 | I=0 | J=1803
+r82: E=25 | 1,203 | 247
+r83: A=Rhode Island | B=5 | C=4 | D=0 | E=113 | 407 | F=0 | 0 | 0 | G=0 | H=1 | 3 | 4 | I=0 | J=420
+r84: E=79 | 305 | 23
+r85: A=South Carolina | B=34 | C=12 | D=53 | E=286 | 643 | F=0 | 1 | 1 | G=1 | H=11 | 48 | 59 | I=0 | J=803
+r86: E=3 | 547 | 93
+r87: A=South Dakota | B=0 | C=0 | D=83 | E=41 | 127 | F=0 | 0 | 0 | G=0 | H=6 | 17 | 23 | I=0 | J=233
+r88: E=0 | 75 | 52
+r89: A=Tennessee | B=8 | C=24 | D=73 | E=453 | 1,207 | F=0 | 0 | 0 | G=4 | H=9 | 56 | 65 | I=0 | J=1381
+r90: E=35 | 995 | 177
+r91: A=Texas | B=23 | C=108 | D=232 | E=1,376 | 4,009 | F=0 | 0 | 0 | G=16 | H=138 | 322 | 460 | I=0 | J=4848
+r92: E=107 | 3,275 | 627
+r93: A=Utah | B=0 | C=51 | D=2 | E=289 | 950 | F=0 | 0 | 0 | G=2 | H=17 | 22 | 39 | I=0 | J=1044
+r94: E=2 | 785 | 163
+r95: A=Vermont | B=2 | C=3 | D=0 | E=237 | 664 | F=0 | 0 | 0 | G=0 | H=0 | 1 | 1 | I=0 | J=670
+r96: E=75 | 542 | 47
+r97: A=Virginia | B=10 | C=24 | D=58 | E=710 | 2,056 | F=0 | 0 | 0 | G=2 | H=10 | 78 | 88 | I=0 | J=2238
+r98: E=124 | 1,592 | 340
+r99: A=Washington | B=37 | C=24 | D=20 | E=1,095 | 3,206 | F=0 | 1 | 1 | G=1 | H=29 | 53 | 82 | I=0 | J=3371
+r100: E=178 | 2,541 | 487
+r101: A=West Virginia | B=0 | C=3 | D=34 | E=89 | 244 | F=0 | 0 | 0 | G=0 | H=0 | 14 | 14 | I=0 | J=295
+r102: E=9 | 175 | 60
+r103: A=Wisconsin | B=4 | C=50 | D=227 | E=345 | 711 | F=0 | 0 | 0 | G=1 | H=13 | 53 | 66 | I=0 | J=1059
+r104: E=78 | 492 | 141
+r105: A=Wyoming | B=0 | C=8 | D=11 | E=57 | 159 | F=0 | 0 | 0 | G=0 | H=6 | 19 | 25 | I=0 | J=203
+r106: E=4 | 90 | 65
+r107: A=Total | B=612 | C=1576 | D=3786 | E=26,968 | 85,253 | F=44 | 20 | 64 | G=118 | H=791 | 2,385 | 3,176 | I=0 | J=94585
+r108: E=2,737 | 69,921 | 12,511
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2018": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=9 | C=29 | D=40 | E=165 | 395 | F=0 | 0 | 0 | G=3 | H=3 | 79 | 82 | I=0 | J=558
+r6: E=72 | 261 | 62
+r7: A=Alaska | B=0 | C=1 | D=0 | E=7 | 11 | F=0 | 0 | 0 | G=0 | H=0 | 6 | 6 | I=0 | J=18
+r8: E=0 | 11 | 0
+r9: A=Arizona | B=77 | C=28 | D=22 | E=480 | 1,227 | F=0 | 0 | 0 | G=8 | H=20 | 66 | 86 | I=0 | J=1448
+r10: E=3 | 996 | 228
+r11: A=Arkansas | B=3 | C=14 | D=43 | E=70 | 124 | F=0 | 0 | 0 | G=1 | H=1 | 38 | 39 | I=0 | J=224
+r12: E=3 | 101 | 20
+r13: A=California | B=29 | C=322 | D=161 | E=5,480 | 21,166 | F=36 | 6 | 42 | G=47 | H=54 | 238 | 292 | I=0 | J=22059
+r14: E=641 | 17,778 | 2,657
+r15: A=Colorado | B=13 | C=41 | D=81 | E=707 | 1,788 | F=0 | 1 | 1 | G=1 | H=3 | 54 | 57 | I=0 | J=1982
+r16: E=78 | 1,499 | 211
+r17: A=Connecticut | B=2 | C=21 | D=4 | E=383 | 837 | F=0 | 2 | 2 | G=1 | H=6 | 16 | 22 | I=0 | J=889
+r18: E=37 | 670 | 129
+r19: A=Delaware | B=1 | C=1 | D=1 | E=50 | 133 | F=0 | 1 | 1 | G=0 | H=5 | 3 | 8 | I=0 | J=145
+r20: E=2 | 80 | 51
+r21: A=District of Columbia | B=7 | C=2 | D=3 | E=124 | 337 | F=0 | 1 | 1 | G=0 | H=0 | 0 | 0 | I=0 | J=350
+r22: E=43 | 290 | 4
+r23: A=Florida | B=14 | C=56 | D=88 | E=1,265 | 3,027 | F=0 | 0 | 0 | G=3 | H=13 | 126 | 139 | I=0 | J=3327
+r24: E=215 | 2,373 | 439
+r25: A=Georgia | B=23 | C=51 | D=54 | E=772 | 2,188 | F=0 | 0 | 0 | G=4 | H=13 | 77 | 90 | I=0 | J=2410
+r26: E=155 | 1,762 | 271
+r27: A=Hawaii | B=6 | C=0 | D=2 | E=278 | 536 | F=1 | 4 | 5 | G=1 | H=0 | 4 | 4 | I=0 | J=554
+r28: E=9 | 445 | 81
+r29: A=Idaho | B=0 | C=11 | D=6 | E=87 | 174 | F=0 | 0 | 0 | G=0 | H=2 | 30 | 32 | I=0 | J=223
+r30: E=2 | 130 | 42
+r31: A=Illinois | B=22 | C=46 | D=280 | E=579 | 1,399 | F=0 | 0 | 0 | G=2 | H=34 | 70 | 104 | I=0 | J=1853
+r32: E=33 | 1,133 | 233
+r33: A=Indiana | B=5 | C=33 | D=211 | E=225 | 489 | F=0 | 0 | 0 | G=1 | H=14 | 51 | 65 | I=0 | J=804
+r34: E=0 | 381 | 108
+r35: A=Iowa | B=10 | C=10 | D=267 | E=129 | 296 | F=0 | 0 | 0 | G=0 | H=3 | 30 | 33 | I=0 | J=616
+r36: E=27 | 215 | 54
+r37: A=Kansas | B=1 | C=23 | D=26 | E=198 | 783 | F=0 | 0 | 0 | G=1 | H=2 | 37 | 39 | I=0 | J=873
+r38: E=6 | 711 | 66
+r39: A=Kentucky | B=3 | C=10 | D=74 | E=114 | 221 | F=0 | 0 | 0 | G=2 | H=2 | 32 | 34 | I=0 | J=344
+r40: E=8 | 164 | 49
+r41: A=Louisiana | B=6 | C=23 | D=12 | E=102 | 213 | F=0 | 0 | 0 | G=1 | H=18 | 47 | 65 | I=0 | J=320
+r42: E=5 | 152 | 56
+r43: A=Maine | B=3 | C=2 | D=1 | E=151 | 264 | F=0 | 0 | 0 | G=0 | H=4 | 8 | 12 | I=0 | J=282
+r44: E=7 | 201 | 56
+r45: A=Maryland | B=12 | C=15 | D=35 | E=665 | 1,752 | F=0 | 0 | 0 | G=0 | H=9 | 25 | 34 | I=0 | J=1848
+r46: E=60 | 1,428 | 264
+r47: A=Massachusetts | B=12 | C=15 | D=7 | E=649 | 1,794 | F=0 | 2 | 2 | G=1 | H=2 | 31 | 33 | I=0 | J=1864
+r48: E=36 | 1,554 | 204
+r49: A=Michigan | B=7 | C=21 | D=253 | E=606 | 1,382 | F=0 | 2 | 2 | G=0 | H=18 | 91 | 109 | I=0 | J=1774
+r50: E=103 | 1,091 | 178
+r51: A=Minnesota | B=19 | C=25 | D=412 | E=318 | 788 | F=0 | 0 | 0 | G=0 | H=10 | 38 | 48 | I=0 | J=1292
+r52: E=140 | 531 | 117
+r53: A=Mississippi | B=4 | C=6 | D=5 | E=58 | 119 | F=0 | 0 | 0 | G=3 | H=7 | 79 | 86 | I=0 | J=223
+r54: E=1 | 79 | 39
+r55: A=Missouri | B=2 | C=21 | D=98 | E=409 | 1,675 | F=0 | 0 | 0 | G=1 | H=11 | 66 | 77 | I=0 | J=1874
+r56: E=12 | 1,520 | 143
+r57: A=Montana | B=7 | C=1 | D=2 | E=43 | 96 | F=0 | 0 | 0 | G=0 | H=2 | 43 | 45 | I=0 | J=151
+r58: E=1 | 47 | 48
+r59: A=Nebraska | B=2 | C=11 | D=88 | E=78 | 195 | F=0 | 0 | 0 | G=1 | H=8 | 26 | 34 | I=0 | J=331
+r60: E=8 | 129 | 58
+r61: A=Nevada | B=2 | C=5 | D=14 | E=226 | 659 | F=0 | 0 | 0 | G=1 | H=5 | 26 | 31 | I=0 | J=712
+r62: E=13 | 492 | 154
+r63: A=New Hampshire | B=3 | C=4 | D=0 | E=126 | 228 | F=0 | 0 | 0 | G=0 | H=6 | 24 | 30 | I=0 | J=265
+r64: E=10 | 171 | 47
+r65: A=New Jersey | B=5 | C=27 | D=6 | E=309 | 749 | F=0 | 0 | 0 | G=0 | H=1 | 15 | 16 | I=0 | J=803
+r66: E=18 | 552 | 179
+r67: A=New Mexico | B=5 | C=11 | D=12 | E=70 | 181 | F=0 | 0 | 0 | G=1 | H=5 | 58 | 63 | I=0 | J=273
+r68: E=25 | 87 | 69
+r69: A=New York | B=34 | C=74 | D=72 | E=1,157 | 2,562 | F=0 | 1 | 1 | G=0 | H=11 | 55 | 66 | I=0 | J=2809
+r70: E=53 | 2,189 | 320
+r71: A=North Carolina | B=111 | C=39 | D=86 | E=666 | 1,488 | F=0 | 0 | 0 | G=1 | H=10 | 81 | 91 | I=0 | J=1816
+r72: E=36 | 1,235 | 217
+r73: A=North Dakota | B=3 | C=1 | D=44 | E=20 | 28 | F=0 | 0 | 0 | G=0 | H=3 | 21 | 24 | I=0 | J=100
+r74: E=0 | 28 | 0
+r75: A=Ohio | B=14 | C=58 | D=165 | E=441 | 949 | F=0 | 2 | 2 | G=5 | H=17 | 76 | 93 | I=0 | J=1286
+r76: E=27 | 720 | 202
+r77: A=Oklahoma | B=4 | C=124 | D=52 | E=65 | 167 | F=0 | 0 | 0 | G=1 | H=10 | 125 | 135 | I=0 | J=483
+r78: E=9 | 116 | 42
+r79: A=Oregon | B=65 | C=16 | D=10 | E=669 | 1,544 | F=0 | 0 | 0 | G=2 | H=16 | 45 | 61 | I=0 | J=1698
+r80: E=85 | 1,186 | 273
+r81: A=Pennsylvania | B=6 | C=80 | D=123 | E=453 | 985 | F=0 | 0 | 0 | G=3 | H=13 | 86 | 99 | I=0 | J=1296
+r82: E=9 | 776 | 200
+r83: A=Rhode Island | B=5 | C=4 | D=0 | E=89 | 246 | F=0 | 0 | 0 | G=0 | H=0 | 6 | 6 | I=0 | J=261
+r84: E=21 | 205 | 20
+r85: A=South Carolina | B=24 | C=11 | D=66 | E=270 | 554 | F=0 | 1 | 1 | G=1 | H=7 | 42 | 49 | I=0 | J=706
+r86: E=4 | 463 | 87
+r87: A=South Dakota | B=1 | C=0 | D=77 | E=33 | 77 | F=0 | 0 | 0 | G=0 | H=3 | 23 | 26 | I=0 | J=181
+r88: E=0 | 33 | 44
+r89: A=Tennessee | B=21 | C=23 | D=78 | E=458 | 1,145 | F=0 | 0 | 0 | G=5 | H=5 | 66 | 71 | I=0 | J=1343
+r90: E=29 | 951 | 165
+r91: A=Texas | B=16 | C=119 | D=220 | E=1,180 | 3,138 | F=0 | 1 | 1 | G=21 | H=35 | 422 | 457 | I=0 | J=3972
+r92: E=98 | 2,615 | 425
+r93: A=Utah | B=1 | C=70 | D=2 | E=196 | 553 | F=0 | 0 | 0 | G=2 | H=5 | 39 | 44 | I=0 | J=672
+r94: E=2 | 434 | 117
+r95: A=Vermont | B=3 | C=3 | D=0 | E=209 | 535 | F=0 | 0 | 0 | G=0 | H=0 | 1 | 1 | I=0 | J=542
+r96: E=62 | 416 | 57
+r97: A=Virginia | B=9 | C=22 | D=47 | E=615 | 1,446 | F=0 | 0 | 0 | G=2 | H=7 | 75 | 82 | I=0 | J=1608
+r98: E=95 | 1,100 | 251
+r99: A=Washington | B=39 | C=23 | D=20 | E=961 | 2,573 | F=0 | 1 | 1 | G=1 | H=16 | 70 | 86 | I=0 | J=2743
+r100: E=171 | 2,085 | 317
+r101: A=West Virginia | B=2 | C=3 | D=33 | E=89 | 212 | F=0 | 0 | 0 | G=0 | H=0 | 10 | 10 | I=0 | J=260
+r102: E=9 | 150 | 53
+r103: A=Wisconsin | B=4 | C=54 | D=212 | E=306 | 557 | F=0 | 0 | 0 | G=1 | H=11 | 61 | 72 | I=0 | J=900
+r104: E=90 | 359 | 108
+r105: A=Wyoming | B=4 | C=13 | D=12 | E=45 | 121 | F=0 | 0 | 0 | G=0 | H=0 | 29 | 29 | I=0 | J=179
+r106: E=4 | 53 | 64
+r107: A=Total | B=680 | C=1623 | D=3627 | E=22,845 | 64,106 | F=37 | 25 | 62 | G=129 | H=450 | 2,867 | 3,317 | I=0 | J=73544
+r108: E=2,577 | 52,148 | 9,279
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2017": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=5 | C=33 | D=39 | E=145 | 319 | F=0 | 0 | 0 | G=3 | H=6 | 83 | 89 | I=0 | J=488
+r6: E=47 | 221 | 51
+r7: A=Alaska | B=0 | C=1 | D=0 | E=7 | 11 | F=0 | 0 | 0 | G=0 | H=0 | 7 | 7 | I=0 | J=19
+r8: E=0 | 11 | 0
+r9: A=Arizona | B=76 | C=30 | D=21 | E=432 | 1,041 | F=0 | 0 | 0 | G=8 | H=22 | 67 | 89 | I=0 | J=1265
+r10: E=3 | 907 | 131
+r11: A=Arkansas | B=4 | C=16 | D=43 | E=62 | 112 | F=0 | 0 | 0 | G=1 | H=0 | 40 | 40 | I=0 | J=216
+r12: E=6 | 96 | 10
+r13: A=California | B=36 | C=322 | D=146 | E=4,683 | 16,111 | F=31 | 11 | 42 | G=44 | H=44 | 251 | 295 | I=0 | J=16996
+r14: E=854 | 13,982 | 1,196
+r15: A=Colorado | B=16 | C=42 | D=91 | E=567 | 1,401 | F=0 | 1 | 1 | G=1 | H=3 | 53 | 56 | I=0 | J=1608
+r16: E=92 | 1,188 | 121
+r17: A=Connecticut | B=2 | C=21 | D=4 | E=358 | 782 | F=0 | 2 | 2 | G=1 | H=3 | 17 | 20 | I=0 | J=832
+r18: E=45 | 654 | 81
+r19: A=Delaware | B=1 | C=1 | D=1 | E=41 | 113 | F=0 | 1 | 1 | G=0 | H=6 | 3 | 9 | I=0 | J=126
+r20: E=2 | 74 | 37
+r21: A=District of Columbia | B=7 | C=2 | D=3 | E=97 | 264 | F=0 | 1 | 1 | G=0 | H=0 | 0 | 0 | I=0 | J=277
+r22: E=45 | 217 | 2
+r23: A=Florida | B=14 | C=59 | D=82 | E=1,134 | 2,508 | F=0 | 0 | 0 | G=3 | H=13 | 127 | 140 | I=0 | J=2806
+r24: E=275 | 2,015 | 218
+r25: A=Georgia | B=23 | C=48 | D=53 | E=698 | 1,882 | F=0 | 0 | 0 | G=4 | H=17 | 75 | 92 | I=0 | J=2102
+r26: E=166 | 1,504 | 212
+r27: A=Hawaii | B=8 | C=1 | D=2 | E=275 | 626 | F=0 | 4 | 4 | G=0 | H=0 | 5 | 5 | I=0 | J=646
+r28: E=21 | 534 | 70
+r29: A=Idaho | B=2 | C=11 | D=5 | E=77 | 171 | F=0 | 0 | 0 | G=2 | H=0 | 31 | 31 | I=0 | J=222
+r30: E=2 | 126 | 43
+r31: A=Illinois | B=14 | C=47 | D=270 | E=543 | 1,205 | F=0 | 1 | 1 | G=2 | H=48 | 73 | 121 | I=0 | J=1660
+r32: E=38 | 1,045 | 122
+r33: A=Indiana | B=6 | C=35 | D=204 | E=198 | 399 | F=0 | 0 | 0 | G=1 | H=14 | 171 | 185 | I=0 | J=830
+r34: E=1 | 337 | 61
+r35: A=Iowa | B=9 | C=9 | D=247 | E=117 | 258 | F=0 | 0 | 0 | G=0 | H=1 | 32 | 33 | I=0 | J=556
+r36: E=33 | 185 | 40
+r37: A=Kansas | B=3 | C=23 | D=20 | E=194 | 742 | F=0 | 0 | 0 | G=1 | H=2 | 36 | 38 | I=0 | J=827
+r38: E=7 | 691 | 44
+r39: A=Kentucky | B=5 | C=12 | D=73 | E=95 | 191 | F=0 | 0 | 0 | G=2 | H=2 | 34 | 36 | I=0 | J=319
+r40: E=8 | 143 | 40
+r41: A=Louisiana | B=7 | C=25 | D=12 | E=88 | 195 | F=0 | 0 | 0 | G=1 | H=26 | 49 | 75 | I=0 | J=315
+r42: E=8 | 142 | 45
+r43: A=Maine | B=3 | C=2 | D=0 | E=129 | 216 | F=0 | 0 | 0 | G=0 | H=4 | 10 | 14 | I=0 | J=235
+r44: E=6 | 183 | 27
+r45: A=Maryland | B=13 | C=17 | D=36 | E=563 | 1,360 | F=0 | 0 | 0 | G=1 | H=8 | 26 | 34 | I=0 | J=1461
+r46: E=74 | 1,135 | 151
+r47: A=Massachusetts | B=11 | C=16 | D=7 | E=586 | 1,474 | F=0 | 2 | 2 | G=1 | H=1 | 33 | 34 | I=0 | J=1545
+r48: E=38 | 1,335 | 101
+r49: A=Michigan | B=9 | C=23 | D=254 | E=554 | 1,206 | F=0 | 2 | 2 | G=0 | H=15 | 88 | 103 | I=0 | J=1597
+r50: E=132 | 991 | 81
+r51: A=Minnesota | B=7 | C=25 | D=372 | E=294 | 760 | F=0 | 0 | 0 | G=0 | H=7 | 41 | 48 | I=0 | J=1212
+r52: E=151 | 513 | 96
+r53: A=Mississippi | B=4 | C=7 | D=5 | E=57 | 116 | F=0 | 0 | 0 | G=2 | H=8 | 83 | 91 | I=0 | J=225
+r54: E=3 | 80 | 33
+r55: A=Missouri | B=3 | C=22 | D=94 | E=377 | 1,558 | F=0 | 0 | 0 | G=1 | H=13 | 56 | 69 | I=0 | J=1747
+r56: E=17 | 1,437 | 104
+r57: A=Montana | B=7 | C=1 | D=2 | E=33 | 84 | F=0 | 0 | 0 | G=0 | H=2 | 46 | 48 | I=0 | J=142
+r58: E=0 | 40 | 44
+r59: A=Nebraska | B=2 | C=11 | D=95 | E=64 | 163 | F=0 | 0 | 0 | G=1 | H=6 | 21 | 27 | I=0 | J=299
+r60: E=8 | 113 | 42
+r61: A=Nevada | B=4 | C=6 | D=19 | E=229 | 604 | F=0 | 0 | 0 | G=1 | H=4 | 27 | 31 | I=0 | J=665
+r62: E=15 | 483 | 106
+r63: A=New Hampshire | B=4 | C=4 | D=0 | E=100 | 189 | F=0 | 0 | 0 | G=0 | H=4 | 25 | 29 | I=0 | J=226
+r64: E=17 | 134 | 38
+r65: A=New Jersey | B=5 | C=26 | D=4 | E=265 | 553 | F=0 | 0 | 0 | G=0 | H=0 | 19 | 19 | I=0 | J=607
+r66: E=33 | 420 | 100
+r67: A=New Mexico | B=5 | C=14 | D=11 | E=61 | 165 | F=0 | 0 | 0 | G=1 | H=5 | 54 | 59 | I=0 | J=255
+r68: E=27 | 73 | 65
+r69: A=New York | B=34 | C=84 | D=72 | E=954 | 1,952 | F=0 | 1 | 1 | G=0 | H=10 | 61 | 71 | I=0 | J=2214
+r70: E=81 | 1,695 | 176
+r71: A=North Carolina | B=115 | C=43 | D=79 | E=595 | 1,352 | F=0 | 0 | 0 | G=1 | H=7 | 85 | 92 | I=0 | J=1682
+r72: E=65 | 1,130 | 157
+r73: A=North Dakota | B=2 | C=1 | D=41 | E=10 | 15 | F=0 | 0 | 0 | G=0 | H=2 | 22 | 24 | I=0 | J=83
+r74: E=0 | 15 | 0
+r75: A=Ohio | B=14 | C=59 | D=164 | E=378 | 743 | F=0 | 3 | 3 | G=6 | H=9 | 83 | 92 | I=0 | J=1081
+r76: E=20 | 598 | 125
+r77: A=Oklahoma | B=5 | C=120 | D=32 | E=60 | 137 | F=0 | 0 | 0 | G=2 | H=7 | 128 | 135 | I=0 | J=431
+r78: E=14 | 80 | 43
+r79: A=Oregon | B=70 | C=16 | D=10 | E=564 | 1,345 | F=0 | 0 | 0 | G=2 | H=14 | 43 | 57 | I=0 | J=1500
+r80: E=127 | 1,000 | 218
+r81: A=Pennsylvania | B=7 | C=77 | D=117 | E=388 | 770 | F=0 | 0 | 0 | G=3 | H=14 | 90 | 104 | I=0 | J=1078
+r82: E=11 | 630 | 129
+r83: A=Rhode Island | B=6 | C=4 | D=0 | E=85 | 213 | F=0 | 0 | 0 | G=0 | H=1 | 5 | 6 | I=0 | J=229
+r84: E=25 | 171 | 17
+r85: A=South Carolina | B=24 | C=13 | D=64 | E=243 | 480 | F=0 | 2 | 2 | G=1 | H=7 | 42 | 49 | I=0 | J=633
+r86: E=8 | 408 | 64
+r87: A=South Dakota | B=2 | C=1 | D=77 | E=26 | 47 | F=0 | 0 | 0 | G=0 | H=3 | 22 | 25 | I=0 | J=152
+r88: E=0 | 33 | 14
+r89: A=Tennessee | B=27 | C=22 | D=81 | E=450 | 1,036 | F=0 | 0 | 0 | G=6 | H=6 | 72 | 78 | I=0 | J=1250
+r90: E=35 | 884 | 117
+r91: A=Texas | B=18 | C=127 | D=215 | E=1,073 | 2,654 | F=0 | 1 | 1 | G=23 | H=36 | 434 | 470 | I=0 | J=3508
+r92: E=134 | 2,282 | 238
+r93: A=Utah | B=1 | C=79 | D=1 | E=145 | 379 | F=0 | 0 | 0 | G=6 | H=6 | 40 | 46 | I=0 | J=512
+r94: E=2 | 295 | 82
+r95: A=Vermont | B=2 | C=3 | D=0 | E=173 | 426 | F=0 | 0 | 0 | G=0 | H=0 | 2 | 2 | I=0 | J=433
+r96: E=59 | 322 | 45
+r97: A=Virginia | B=10 | C=23 | D=31 | E=474 | 1,094 | F=0 | 0 | 0 | G=2 | H=9 | 83 | 92 | I=0 | J=1252
+r98: E=167 | 783 | 144
+r99: A=Washington | B=41 | C=25 | D=18 | E=810 | 2,136 | F=0 | 0 | 0 | G=2 | H=14 | 74 | 88 | I=0 | J=2310
+r100: E=214 | 1,732 | 190
+r101: A=West Virginia | B=2 | C=3 | D=33 | E=69 | 199 | F=0 | 0 | 0 | G=0 | H=0 | 10 | 10 | I=0 | J=247
+r102: E=9 | 161 | 29
+r103: A=Wisconsin | B=5 | C=56 | D=157 | E=283 | 489 | F=0 | 0 | 0 | G=1 | H=10 | 64 | 74 | I=0 | J=782
+r104: E=104 | 325 | 60
+r105: A=Wyoming | B=4 | C=14 | D=12 | E=37 | 91 | F=0 | 0 | 0 | G=0 | H=0 | 28 | 28 | I=0 | J=149
+r106: E=5 | 46 | 40
+r107: A=Total | B=704 | C=1682 | D=3419 | E=19,940 | 52,337 | F=31 | 32 | 63 | G=137 | H=439 | 3,071 | 3,510 | I=0 | J=61852
+r108: E=3,254 | 43,599 | 5,400
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2016": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=5 | C=32 | D=32 | E=113 | 227 | F=0 | 0 | 0 | G=2 | H=2 | 90 | 92 | I=0 | J=390
+r6: E=23 | 169 | 35
+r7: A=Alaska | B=0 | C=1 | D=0 | E=3 | 5 | F=0 | 0 | 0 | G=0 | H=0 | 7 | 7 | I=0 | J=13
+r8: E=0 | 5 | 0
+r9: A=Arizona | B=76 | C=36 | D=25 | E=424 | 988 | F=0 | 0 | 0 | G=8 | H=15 | 78 | 93 | I=0 | J=1226
+r10: E=5 | 854 | 129
+r11: A=Arkansas | B=5 | C=17 | D=44 | E=63 | 89 | F=0 | 0 | 0 | G=1 | H=1 | 44 | 45 | I=0 | J=201
+r12: E=7 | 81 | 1
+r13: A=California | B=42 | C=319 | D=119 | E=4,184 | 13,655 | F=25 | 14 | 39 | G=44 | H=34 | 288 | 322 | I=0 | J=14540
+r14: E=1,029 | 11,582 | 1,044
+r15: A=Colorado | B=16 | C=46 | D=88 | E=445 | 978 | F=0 | 1 | 1 | G=1 | H=0 | 59 | 59 | I=0 | J=1189
+r16: E=61 | 822 | 95
+r17: A=Connecticut | B=3 | C=19 | D=4 | E=341 | 725 | F=0 | 2 | 2 | G=1 | H=3 | 19 | 22 | I=0 | J=776
+r18: E=47 | 619 | 59
+r19: A=Delaware | B=1 | C=1 | D=1 | E=30 | 67 | F=0 | 1 | 1 | G=0 | H=5 | 4 | 9 | I=0 | J=80
+r20: E=4 | 49 | 14
+r21: A=District of Columbia | B=8 | C=3 | D=4 | E=102 | 241 | F=0 | 1 | 1 | G=0 | H=0 | 0 | 0 | I=0 | J=257
+r22: E=47 | 192 | 2
+r23: A=Florida | B=14 | C=57 | D=74 | E=965 | 2,091 | F=0 | 0 | 0 | G=3 | H=6 | 147 | 153 | I=0 | J=2392
+r24: E=335 | 1,559 | 197
+r25: A=Georgia | B=24 | C=48 | D=56 | E=591 | 1,493 | F=0 | 0 | 0 | G=4 | H=6 | 90 | 96 | I=0 | J=1721
+r26: E=171 | 2,303 | 418
+r27: A=Hawaii | B=8 | C=1 | D=2 | E=249 | 566 | F=0 | 4 | 4 | G=0 | H=1 | 5 | 6 | I=0 | J=587
+r28: E=23 | 488 | 55
+r29: A=Idaho | B=2 | C=11 | D=6 | E=60 | 133 | F=0 | 0 | 0 | G=6 | H=4 | 30 | 34 | I=0 | J=192
+r30: E=2 | 92 | 39
+r31: A=Illinois | B=12 | C=56 | D=263 | E=524 | 1,109 | F=0 | 1 | 1 | G=2 | H=42 | 81 | 123 | I=0 | J=1566
+r32: E=47 | 943 | 119
+r33: A=Indiana | B=6 | C=35 | D=200 | E=196 | 388 | F=0 | 0 | 0 | G=2 | H=11 | 178 | 189 | I=0 | J=820
+r34: E=9 | 317 | 62
+r35: A=Iowa | B=9 | C=10 | D=210 | E=109 | 216 | F=0 | 0 | 0 | G=0 | H=3 | 32 | 35 | I=0 | J=480
+r36: E=33 | 151 | 32
+r37: A=Kansas | B=5 | C=20 | D=21 | E=197 | 725 | F=0 | 0 | 0 | G=1 | H=1 | 40 | 41 | I=0 | J=813
+r38: E=7 | 674 | 44
+r39: A=Kentucky | B=4 | C=11 | D=72 | E=82 | 167 | F=0 | 0 | 0 | G=1 | H=2 | 36 | 38 | I=0 | J=293
+r40: E=16 | 120 | 31
+r41: A=Louisiana | B=2 | C=22 | D=11 | E=79 | 155 | F=0 | 0 | 0 | G=2 | H=4 | 46 | 50 | I=0 | J=242
+r42: E=7 | 103 | 45
+r43: A=Maine | B=3 | C=2 | D=0 | E=111 | 181 | F=0 | 0 | 0 | G=0 | H=4 | 11 | 15 | I=0 | J=201
+r44: E=5 | 149 | 27
+r45: A=Maryland | B=11 | C=16 | D=34 | E=499 | 1,129 | F=0 | 0 | 0 | G=1 | H=3 | 29 | 32 | I=0 | J=1223
+r46: E=101 | 919 | 109
+r47: A=Massachusetts | B=12 | C=18 | D=7 | E=507 | 1,243 | F=0 | 2 | 2 | G=1 | H=1 | 34 | 35 | I=0 | J=1318
+r48: E=47 | 1,112 | 84
+r49: A=Michigan | B=10 | C=27 | D=254 | E=534 | 1,122 | F=0 | 2 | 2 | G=0 | H=11 | 97 | 108 | I=0 | J=1523
+r50: E=181 | 882 | 59
+r51: A=Minnesota | B=7 | C=25 | D=314 | E=286 | 687 | F=0 | 0 | 0 | G=0 | H=11 | 40 | 51 | I=0 | J=1084
+r52: E=166 | 440 | 81
+r53: A=Mississippi | B=4 | C=5 | D=3 | E=41 | 64 | F=0 | 0 | 0 | G=2 | H=4 | 93 | 97 | I=0 | J=175
+r54: E=1 | 46 | 17
+r55: A=Missouri | B=3 | C=22 | D=92 | E=295 | 1,155 | F=0 | 0 | 0 | G=1 | H=6 | 62 | 68 | I=0 | J=1341
+r56: E=18 | 1,047 | 90
+r57: A=Montana | B=7 | C=1 | D=2 | E=36 | 76 | F=0 | 0 | 0 | G=0 | H=2 | 53 | 55 | I=0 | J=141
+r58: E=0 | 40 | 36
+r59: A=Nebraska | B=1 | C=11 | D=80 | E=58 | 116 | F=0 | 0 | 0 | G=1 | H=9 | 19 | 28 | I=0 | J=237
+r60: E=8 | 100 | 8
+r61: A=Nevada | B=4 | C=6 | D=20 | E=173 | 474 | F=0 | 0 | 0 | G=2 | H=4 | 30 | 34 | I=0 | J=540
+r62: E=15 | 372 | 87
+r63: A=New Hampshire | B=4 | C=3 | D=0 | E=98 | 181 | F=0 | 0 | 0 | G=0 | H=5 | 16 | 21 | I=0 | J=209
+r64: E=17 | 124 | 40
+r65: A=New Jersey | B=5 | C=28 | D=5 | E=244 | 494 | F=0 | 0 | 0 | G=0 | H=0 | 21 | 21 | I=0 | J=553
+r66: E=34 | 372 | 88
+r67: A=New Mexico | B=5 | C=14 | D=10 | E=58 | 135 | F=0 | 0 | 0 | G=1 | H=3 | 52 | 55 | I=0 | J=220
+r68: E=28 | 58 | 49
+r69: A=New York | B=35 | C=114 | D=79 | E=862 | 1,677 | F=0 | 1 | 1 | G=0 | H=11 | 66 | 77 | I=0 | J=1983
+r70: E=86 | 1,458 | 133
+r71: A=North Carolina | B=122 | C=40 | D=58 | E=453 | 1,015 | F=0 | 0 | 0 | G=1 | H=7 | 99 | 106 | I=0 | J=1342
+r72: E=67 | 812 | 136
+r73: A=North Dakota | B=3 | C=0 | D=43 | E=7 | 9 | F=0 | 0 | 0 | G=0 | H=0 | 25 | 25 | I=0 | J=80
+r74: E=0 | 9 | 0
+r75: A=Ohio | B=14 | C=59 | D=151 | E=278 | 499 | F=0 | 1 | 1 | G=6 | H=14 | 89 | 103 | I=0 | J=833
+r76: E=14 | 376 | 109
+r77: A=Oklahoma | B=5 | C=125 | D=30 | E=54 | 103 | F=0 | 0 | 0 | G=1 | H=6 | 138 | 144 | I=0 | J=408
+r78: E=6 | 59 | 38
+r79: A=Oregon | B=52 | C=17 | D=10 | E=542 | 1,249 | F=0 | 0 | 0 | G=3 | H=17 | 44 | 61 | I=0 | J=1392
+r80: E=150 | 894 | 205
+r81: A=Pennsylvania | B=7 | C=68 | D=41 | E=352 | 654 | F=0 | 1 | 1 | G=3 | H=9 | 94 | 103 | I=0 | J=877
+r82: E=13 | 530 | 111
+r83: A=Rhode Island | B=6 | C=5 | D=0 | E=80 | 201 | F=0 | 0 | 0 | G=0 | H=1 | 6 | 7 | I=0 | J=219
+r84: E=25 | 160 | 16
+r85: A=South Carolina | B=25 | C=12 | D=67 | E=200 | 364 | F=0 | 1 | 1 | G=1 | H=10 | 43 | 53 | I=0 | J=523
+r86: E=8 | 308 | 48
+r87: A=South Dakota | B=2 | C=1 | D=74 | E=23 | 40 | F=0 | 0 | 0 | G=0 | H=3 | 24 | 27 | I=0 | J=144
+r88: E=0 | 26 | 14
+r89: A=Tennessee | B=31 | C=19 | D=78 | E=428 | 970 | F=0 | 0 | 0 | G=5 | H=3 | 85 | 88 | I=0 | J=1191
+r90: E=34 | 833 | 103
+r91: A=Texas | B=17 | C=132 | D=193 | E=998 | 2,386 | F=0 | 1 | 1 | G=20 | H=20 | 467 | 487 | I=0 | J=3236
+r92: E=205 | 1,993 | 188
+r93: A=Utah | B=1 | C=90 | D=1 | E=127 | 291 | F=0 | 0 | 0 | G=8 | H=3 | 45 | 48 | I=0 | J=439
+r94: E=4 | 207 | 80
+r95: A=Vermont | B=3 | C=3 | D=1 | E=161 | 380 | F=0 | 0 | 0 | G=0 | H=0 | 2 | 2 | I=0 | J=389
+r96: E=57 | 276 | 47
+r97: A=Virginia | B=11 | C=21 | D=22 | E=427 | 991 | F=0 | 0 | 0 | G=2 | H=8 | 80 | 88 | I=0 | J=1135
+r98: E=174 | 685 | 132
+r99: A=Washington | B=40 | C=27 | D=21 | E=738 | 1,791 | F=0 | 0 | 0 | G=2 | H=19 | 71 | 90 | I=0 | J=1971
+r100: E=238 | 1,424 | 129
+r101: A=West Virginia | B=2 | C=4 | D=12 | E=43 | 96 | F=0 | 0 | 0 | G=0 | H=1 | 12 | 13 | I=0 | J=127
+r102: E=5 | 86 | 5
+r103: A=Wisconsin | B=5 | C=57 | D=151 | E=280 | 445 | F=0 | 0 | 0 | G=1 | H=4 | 65 | 69 | I=0 | J=728
+r104: E=123 | 272 | 50
+r105: A=Wyoming | B=14 | C=13 | D=10 | E=32 | 63 | F=0 | 0 | 0 | G=0 | H=4 | 25 | 29 | I=0 | J=129
+r106: E=1 | 38 | 24
+r107: A=Total | B=713 | C=1730 | D=3095 | E=17,782 | 44,299 | F=25 | 33 | 58 | G=140 | H=343 | 3,311 | 3,654 | I=0 | J=53689
+r108: E=3,704 | 37,230 | 4,764
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2015": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=5 | C=29 | D=31 | E=105 | 211 | F=0 | 1 | 1 | G=2 | H=23 | 81 | 104 | I=0 | J=383
+r6: E=38 | 146 | 27
+r7: A=Alaska | B=0 | C=1 | D=0 | E=2 | 3 | F=0 | 0 | 0 | G=0 | H=2 | 5 | 7 | I=0 | J=11
+r8: E=0 | 3 | 0
+r9: A=Arizona | B=76 | C=38 | D=30 | E=355 | 854 | F=0 | 0 | 0 | G=8 | H=58 | 35 | 93 | I=0 | J=1099
+r10: E=6 | 737 | 111
+r11: A=Arkansas | B=4 | C=16 | D=47 | E=44 | 65 | F=0 | 0 | 0 | G=0 | H=13 | 37 | 50 | I=0 | J=182
+r12: E=7 | 58 | 0
+r13: A=California | B=62 | C=306 | D=107 | E=3,473 | 10,252 | F=0 | 18 | 18 | G=47 | H=222 | 148 | 370 | I=0 | J=11162
+r14: E=936 | 8,349 | 967
+r15: A=Colorado | B=16 | C=43 | D=89 | E=328 | 723 | F=0 | 2 | 2 | G=1 | H=31 | 27 | 58 | I=0 | J=932
+r16: E=61 | 581 | 81
+r17: A=Connecticut | B=3 | C=17 | D=4 | E=243 | 493 | F=0 | 1 | 1 | G=1 | H=9 | 12 | 21 | I=0 | J=540
+r18: E=44 | 402 | 47
+r19: A=Delaware | B=1 | C=1 | D=1 | E=28 | 55 | F=0 | 1 | 1 | G=0 | H=7 | 1 | 8 | I=0 | J=67
+r20: E=4 | 46 | 5
+r21: A=District of Columbia | B=7 | C=2 | D=3 | E=88 | 250 | F=0 | 0 | 0 | G=0 | H=0 | 0 | 0 | I=0 | J=262
+r22: E=55 | 190 | 5
+r23: A=Florida | B=17 | C=51 | D=74 | E=733 | 1,713 | F=0 | 0 | 0 | G=1 | H=101 | 52 | 153 | I=0 | J=2009
+r24: E=289 | 1,274 | 150
+r25: A=Georgia | B=23 | C=37 | D=58 | E=494 | 1,176 | F=0 | 0 | 0 | G=3 | H=41 | 46 | 87 | I=0 | J=1384
+r26: E=102 | 917 | 157
+r27: A=Hawaii | B=8 | C=1 | D=3 | E=216 | 492 | F=0 | 2 | 2 | G=0 | H=2 | 2 | 4 | I=0 | J=510
+r28: E=25 | 429 | 38
+r29: A=Idaho | B=3 | C=10 | D=7 | E=31 | 68 | F=0 | 0 | 0 | G=8 | H=15 | 18 | 33 | I=0 | J=129
+r30: E=0 | 45 | 23
+r31: A=Illinois | B=11 | C=50 | D=247 | E=473 | 943 | F=0 | 1 | 1 | G=1 | H=67 | 60 | 127 | I=0 | J=1380
+r32: E=53 | 783 | 107
+r33: A=Indiana | B=7 | C=32 | D=194 | E=158 | 307 | F=0 | 0 | 0 | G=1 | H=29 | 161 | 190 | I=0 | J=731
+r34: E=11 | 242 | 54
+r35: A=Iowa | B=10 | C=10 | D=214 | E=85 | 156 | F=0 | 0 | 0 | G=0 | H=8 | 25 | 33 | I=0 | J=423
+r36: E=31 | 117 | 8
+r37: A=Kansas | B=5 | C=16 | D=26 | E=158 | 551 | F=0 | 0 | 0 | G=1 | H=20 | 21 | 41 | I=0 | J=640
+r38: E=7 | 506 | 38
+r39: A=Kentucky | B=4 | C=8 | D=68 | E=48 | 98 | F=0 | 0 | 0 | G=1 | H=9 | 41 | 50 | I=0 | J=229
+r40: E=16 | 67 | 15
+r41: A=Louisiana | B=2 | C=24 | D=9 | E=48 | 82 | F=0 | 0 | 0 | G=2 | H=16 | 27 | 43 | I=0 | J=162
+r42: E=8 | 62 | 12
+r43: A=Maine | B=3 | C=2 | D=0 | E=54 | 87 | F=0 | 0 | 0 | G=0 | H=6 | 10 | 16 | I=0 | J=108
+r44: E=2 | 71 | 14
+r45: A=Maryland | B=9 | C=12 | D=34 | E=401 | 869 | F=0 | 0 | 0 | G=0 | H=18 | 14 | 32 | I=0 | J=956
+r46: E=117 | 687 | 65
+r47: A=Massachusetts | B=11 | C=22 | D=6 | E=430 | 1,005 | F=0 | 1 | 1 | G=1 | H=23 | 13 | 36 | I=0 | J=1082
+r48: E=58 | 872 | 75
+r49: A=Michigan | B=11 | C=26 | D=241 | E=326 | 784 | F=0 | 2 | 2 | G=0 | H=42 | 70 | 112 | I=0 | J=1176
+r50: E=134 | 621 | 29
+r51: A=Minnesota | B=6 | C=22 | D=289 | E=238 | 509 | F=0 | 0 | 0 | G=0 | H=14 | 34 | 48 | I=0 | J=874
+r52: E=127 | 329 | 53
+r53: A=Mississippi | B=4 | C=8 | D=3 | E=33 | 36 | F=0 | 0 | 0 | G=1 | H=20 | 94 | 114 | I=0 | J=166
+r54: E=2 | 33 | 1
+r55: A=Missouri | B=4 | C=22 | D=99 | E=187 | 526 | F=0 | 0 | 0 | G=0 | H=18 | 51 | 69 | I=0 | J=720
+r56: E=24 | 465 | 37
+r57: A=Montana | B=7 | C=2 | D=2 | E=15 | 45 | F=0 | 0 | 0 | G=0 | H=11 | 46 | 57 | I=0 | J=113
+r58: E=0 | 15 | 28
+r59: A=Nebraska | B=3 | C=11 | D=82 | E=32 | 57 | F=0 | 0 | 0 | G=0 | H=9 | 18 | 27 | I=0 | J=180
+r60: E=8 | 49 | 0
+r61: A=Nevada | B=4 | C=8 | D=20 | E=130 | 357 | F=0 | 0 | 0 | G=2 | H=14 | 20 | 34 | I=0 | J=425
+r62: E=18 | 297 | 42
+r63: A=New Hampshire | B=4 | C=3 | D=0 | E=73 | 131 | F=0 | 0 | 0 | G=0 | H=11 | 7 | 18 | I=0 | J=156
+r64: E=11 | 87 | 33
+r65: A=New Jersey | B=5 | C=27 | D=5 | E=204 | 423 | F=0 | 0 | 0 | G=0 | H=13 | 7 | 20 | I=0 | J=480
+r66: E=41 | 312 | 70
+r67: A=New Mexico | B=6 | C=15 | D=10 | E=34 | 97 | F=0 | 0 | 0 | G=1 | H=19 | 39 | 58 | I=0 | J=187
+r68: E=30 | 22 | 45
+r69: A=New York | B=36 | C=87 | D=86 | E=603 | 1,281 | F=0 | 1 | 1 | G=0 | H=30 | 50 | 80 | I=0 | J=1571
+r70: E=103 | 1,107 | 71
+r71: A=North Carolina | B=130 | C=43 | D=26 | E=348 | 829 | F=0 | 0 | 0 | G=1 | H=31 | 84 | 115 | I=0 | J=1144
+r72: E=74 | 664 | 91
+r73: A=North Dakota | B=3 | C=1 | D=53 | E=4 | 5 | F=0 | 0 | 0 | G=0 | H=5 | 19 | 24 | I=0 | J=86
+r74: E=0 | 5 | 0
+r75: A=Ohio | B=12 | C=54 | D=136 | E=193 | 350 | F=0 | 1 | 1 | G=3 | H=43 | 61 | 104 | I=0 | J=660
+r76: E=18 | 264 | 68
+r77: A=Oklahoma | B=5 | C=112 | D=31 | E=44 | 82 | F=0 | 0 | 0 | G=1 | H=68 | 68 | 136 | I=0 | J=367
+r78: E=6 | 50 | 26
+r79: A=Oregon | B=25 | C=15 | D=8 | E=464 | 1,096 | F=0 | 0 | 0 | G=3 | H=20 | 31 | 51 | I=0 | J=1198
+r80: E=161 | 788 | 147
+r81: A=Pennsylvania | B=6 | C=60 | D=37 | E=276 | 484 | F=0 | 1 | 1 | G=1 | H=62 | 45 | 107 | I=0 | J=696
+r82: E=13 | 423 | 48
+r83: A=Rhode Island | B=6 | C=5 | D=0 | E=68 | 178 | F=0 | 0 | 0 | G=0 | H=6 | 2 | 8 | I=0 | J=197
+r84: E=25 | 144 | 9
+r85: A=South Carolina | B=27 | C=11 | D=68 | E=180 | 328 | F=0 | 2 | 2 | G=1 | H=16 | 40 | 56 | I=0 | J=493
+r86: E=14 | 293 | 21
+r87: A=South Dakota | B=2 | C=0 | D=80 | E=19 | 36 | F=0 | 0 | 0 | G=0 | H=3 | 20 | 23 | I=0 | J=141
+r88: E=0 | 22 | 14
+r89: A=Tennessee | B=35 | C=21 | D=69 | E=384 | 867 | F=0 | 0 | 0 | G=0 | H=37 | 61 | 98 | I=0 | J=1090
+r90: E=36 | 760 | 71
+r91: A=Texas | B=21 | C=116 | D=197 | E=816 | 1,998 | F=0 | 1 | 1 | G=16 | H=192 | 297 | 489 | I=0 | J=2838
+r92: E=216 | 1,650 | 132
+r93: A=Utah | B=1 | C=92 | D=3 | E=120 | 264 | F=0 | 0 | 0 | G=6 | H=15 | 30 | 45 | I=0 | J=411
+r94: E=4 | 183 | 77
+r95: A=Vermont | B=2 | C=3 | D=1 | E=109 | 255 | F=0 | 0 | 0 | G=0 | H=1 | 3 | 4 | I=0 | J=265
+r96: E=47 | 169 | 39
+r97: A=Virginia | B=9 | C=21 | D=18 | E=311 | 766 | F=0 | 0 | 0 | G=1 | H=42 | 42 | 84 | I=0 | J=899
+r98: E=170 | 474 | 122
+r99: A=Washington | B=30 | C=24 | D=21 | E=641 | 1,576 | F=0 | 0 | 0 | G=1 | H=38 | 54 | 92 | I=0 | J=1744
+r100: E=247 | 1,210 | 119
+r101: A=West Virginia | B=2 | C=3 | D=9 | E=32 | 68 | F=0 | 0 | 0 | G=0 | H=9 | 7 | 16 | I=0 | J=98
+r102: E=4 | 59 | 5
+r103: A=Wisconsin | B=6 | C=57 | D=156 | E=225 | 376 | F=0 | 0 | 0 | G=1 | H=26 | 48 | 74 | I=0 | J=670
+r104: E=108 | 225 | 43
+r105: A=Wyoming | B=14 | C=12 | D=11 | E=15 | 32 | F=0 | 0 | 0 | G=0 | H=3 | 26 | 29 | I=0 | J=98
+r106: E=0 | 16 | 16
+r107: A=Total | B=713 | C=1609 | D=3013 | E=14,119 | 34,289 | F=0 | 35 | 35 | G=117 | H=1,538 | 2,210 | 3,748 | I=0 | J=43524
+r108: E=3,511 | 27,320 | 3,456
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2014": 114 rows x 10 columns (Excel rows 1..114, columns A..J)
+merged cells: I2:I4, A1:J1, A111:J111, A2:A4, C2:C4, G2:G4, A114:J114, J2:J4, A113:J113, B2:B4, D2:D4, A112:J112
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | E=Electrica | F=Hydrogenb | G=LNG | H=Propanec | I=Renewable Diesel | J=Totald
+r3: E=(stations / charging outlets | F=(retail / non-retail / total) | H=(primary / secondary / total)
+r4: E=Level 1 / Level 2 / DC Fast)
+r5: A=Alabama | B=6 | C=25 | D=32 | E=67 | 94 | F=0 | 0 | 0 | G=1 | H=33 | 68 | 101 | I=0 | J=259
+r6: E=10 | 81 | 3
+r7: A=Alaska | B=0 | C=1 | D=0 | E=1 | 1 | F=0 | 0 | 0 | G=0 | H=2 | 4 | 6 | I=0 | J=8
+r8: E=0 | 1 | 0
+r9: A=Arizona | B=78 | C=36 | D=29 | E=312 | 768 | F=0 | 1 | 1 | G=7 | H=37 | 29 | 66 | I=0 | J=985
+r10: E=7 | 662 | 99
+r11: A=Arkansas | B=4 | C=13 | D=43 | E=42 | 59 | F=0 | 0 | 0 | G=1 | H=13 | 24 | 37 | I=0 | J=157
+r12: E=8 | 51 | 0
+r13: A=California | B=85 | C=284 | D=94 | E=2,407 | 6,960 | F=0 | 22 | 22 | G=46 | H=107 | 130 | 237 | I=0 | J=7728
+r14: E=938 | 5,641 | 381
+r15: A=Colorado | B=17 | C=42 | D=86 | E=216 | 456 | F=0 | 1 | 1 | G=0 | H=26 | 22 | 48 | I=0 | J=650
+r16: E=40 | 369 | 47
+r17: A=Connecticut | B=3 | C=15 | D=3 | E=202 | 356 | F=0 | 1 | 1 | G=1 | H=12 | 5 | 17 | I=0 | J=396
+r18: E=31 | 300 | 25
+r19: A=Delaware | B=1 | C=1 | D=1 | E=16 | 26 | F=0 | 1 | 1 | G=0 | H=6 | 1 | 7 | I=0 | J=37
+r20: E=4 | 18 | 4
+r21: A=District of Columbia | B=7 | C=2 | D=3 | E=62 | 134 | F=0 | 0 | 0 | G=0 | H=0 | 0 | 0 | I=0 | J=146
+r22: E=39 | 92 | 3
+r23: A=Florida | B=17 | C=42 | D=62 | E=585 | 1,303 | F=0 | 0 | 0 | G=1 | H=33 | 29 | 62 | I=0 | J=1487
+r24: E=331 | 894 | 78
+r25: A=Georgia | B=24 | C=30 | D=52 | E=314 | 687 | F=0 | 0 | 0 | G=2 | H=22 | 36 | 58 | I=0 | J=853
+r26: E=92 | 546 | 49
+r27: A=Hawaii | B=9 | C=1 | D=3 | E=194 | 437 | F=0 | 2 | 2 | G=0 | H=1 | 2 | 3 | I=0 | J=455
+r28: E=13 | 391 | 33
+r29: A=Idaho | B=4 | C=10 | D=8 | E=14 | 21 | F=0 | 0 | 0 | G=8 | H=10 | 15 | 25 | I=0 | J=76
+r30: E=0 | 20 | 1
+r31: A=Illinois | B=12 | C=49 | D=234 | E=434 | 856 | F=0 | 1 | 1 | G=1 | H=53 | 51 | 104 | I=0 | J=1257
+r32: E=64 | 719 | 73
+r33: A=Indiana | B=6 | C=28 | D=188 | E=132 | 241 | F=0 | 0 | 0 | G=2 | H=21 | 153 | 174 | I=0 | J=639
+r34: E=11 | 209 | 21
+r35: A=Iowa | B=9 | C=6 | D=210 | E=59 | 111 | F=0 | 0 | 0 | G=0 | H=2 | 17 | 19 | I=0 | J=355
+r36: E=26 | 84 | 1
+r37: A=Kansas | B=6 | C=12 | D=24 | E=97 | 184 | F=0 | 0 | 0 | G=0 | H=19 | 16 | 35 | I=0 | J=261
+r38: E=7 | 158 | 19
+r39: A=Kentucky | B=4 | C=5 | D=62 | E=40 | 106 | F=0 | 0 | 0 | G=1 | H=6 | 41 | 47 | I=0 | J=225
+r40: E=50 | 56 | 0
+r41: A=Louisiana | B=2 | C=24 | D=8 | E=46 | 68 | F=0 | 0 | 0 | G=1 | H=15 | 18 | 33 | I=0 | J=136
+r42: E=10 | 58 | 0
+r43: A=Maine | B=3 | C=2 | D=0 | E=30 | 41 | F=0 | 0 | 0 | G=0 | H=6 | 9 | 15 | I=0 | J=61
+r44: E=3 | 35 | 3
+r45: A=Maryland | B=8 | C=11 | D=34 | E=294 | 674 | F=0 | 0 | 0 | G=0 | H=9 | 11 | 20 | I=0 | J=747
+r46: E=131 | 527 | 16
+r47: A=Massachusetts | B=12 | C=24 | D=9 | E=301 | 750 | F=0 | 1 | 1 | G=0 | H=10 | 11 | 21 | I=0 | J=817
+r48: E=73 | 662 | 15
+r49: A=Michigan | B=16 | C=23 | D=220 | E=289 | 721 | F=0 | 4 | 4 | G=0 | H=25 | 56 | 81 | I=0 | J=1065
+r50: E=161 | 550 | 10
+r51: A=Minnesota | B=10 | C=17 | D=278 | E=211 | 454 | F=0 | 0 | 0 | G=0 | H=11 | 18 | 29 | I=0 | J=788
+r52: E=134 | 309 | 11
+r53: A=Mississippi | B=4 | C=8 | D=3 | E=33 | 35 | F=0 | 0 | 0 | G=0 | H=40 | 71 | 111 | I=0 | J=161
+r54: E=3 | 32 | 0
+r55: A=Missouri | B=5 | C=18 | D=101 | E=108 | 196 | F=0 | 1 | 1 | G=0 | H=10 | 52 | 62 | I=0 | J=383
+r56: E=28 | 163 | 5
+r57: A=Montana | B=6 | C=2 | D=2 | E=4 | 10 | F=0 | 0 | 0 | G=0 | H=7 | 43 | 50 | I=0 | J=70
+r58: E=0 | 0 | 8
+r59: A=Nebraska | B=5 | C=11 | D=80 | E=23 | 42 | F=0 | 0 | 0 | G=0 | H=8 | 16 | 24 | I=0 | J=162
+r60: E=10 | 32 | 0
+r61: A=Nevada | B=5 | C=9 | D=21 | E=88 | 263 | F=0 | 1 | 1 | G=4 | H=7 | 25 | 32 | I=0 | J=335
+r62: E=19 | 238 | 6
+r63: A=New Hampshire | B=4 | C=3 | D=1 | E=47 | 65 | F=0 | 0 | 0 | G=0 | H=7 | 8 | 15 | I=0 | J=88
+r64: E=10 | 55 | 0
+r65: A=New Jersey | B=5 | C=25 | D=5 | E=145 | 266 | F=0 | 0 | 0 | G=0 | H=3 | 6 | 9 | I=0 | J=310
+r66: E=22 | 226 | 18
+r67: A=New Mexico | B=8 | C=14 | D=14 | E=25 | 59 | F=0 | 0 | 0 | G=1 | H=9 | 35 | 44 | I=0 | J=140
+r68: E=30 | 21 | 8
+r69: A=New York | B=37 | C=113 | D=83 | E=503 | 1,072 | F=0 | 7 | 7 | G=0 | H=12 | 45 | 57 | I=0 | J=1369
+r70: E=139 | 917 | 16
+r71: A=North Carolina | B=133 | C=39 | D=23 | E=288 | 692 | F=0 | 0 | 0 | G=0 | H=29 | 61 | 90 | I=0 | J=977
+r72: E=84 | 570 | 38
+r73: A=North Dakota | B=3 | C=1 | D=77 | E=3 | 4 | F=0 | 0 | 0 | G=0 | H=1 | 18 | 19 | I=0 | J=104
+r74: E=2 | 2 | 0
+r75: A=Ohio | B=17 | C=45 | D=128 | E=159 | 242 | F=0 | 2 | 2 | G=2 | H=40 | 28 | 68 | I=0 | J=504
+r76: E=12 | 218 | 12
+r77: A=Oklahoma | B=6 | C=102 | D=25 | E=34 | 48 | F=0 | 0 | 0 | G=1 | H=105 | 38 | 143 | I=0 | J=325
+r78: E=6 | 42 | 0
+r79: A=Oregon | B=25 | C=15 | D=7 | E=424 | 967 | F=0 | 0 | 0 | G=1 | H=10 | 24 | 34 | I=0 | J=1049
+r80: E=178 | 681 | 108
+r81: A=Pennsylvania | B=6 | C=46 | D=33 | E=242 | 386 | F=0 | 2 | 2 | G=0 | H=32 | 42 | 74 | I=0 | J=547
+r82: E=17 | 349 | 20
+r83: A=Rhode Island | B=6 | C=6 | D=0 | E=64 | 151 | F=0 | 0 | 0 | G=0 | H=2 | 3 | 5 | I=0 | J=168
+r84: E=11 | 134 | 6
+r85: A=South Carolina | B=41 | C=9 | D=71 | E=151 | 247 | F=0 | 2 | 2 | G=1 | H=15 | 30 | 45 | I=0 | J=416
+r86: E=20 | 218 | 9
+r87: A=South Dakota | B=2 | C=0 | D=82 | E=11 | 32 | F=0 | 0 | 0 | G=0 | H=2 | 16 | 18 | I=0 | J=134
+r88: E=10 | 8 | 14
+r89: A=Tennessee | B=37 | C=18 | D=66 | E=388 | 914 | F=0 | 0 | 0 | G=2 | H=48 | 43 | 91 | I=0 | J=1128
+r90: E=38 | 833 | 43
+r91: A=Texas | B=17 | C=97 | D=137 | E=711 | 1,878 | F=0 | 1 | 1 | G=10 | H=177 | 264 | 441 | I=0 | J=2581
+r92: E=297 | 1,501 | 80
+r93: A=Utah | B=3 | C=89 | D=3 | E=70 | 145 | F=0 | 0 | 0 | G=7 | H=11 | 12 | 23 | I=0 | J=270
+r94: E=4 | 106 | 35
+r95: A=Vermont | B=1 | C=3 | D=1 | E=51 | 120 | F=0 | 0 | 0 | G=0 | H=1 | 1 | 2 | I=0 | J=127
+r96: E=24 | 85 | 11
+r97: A=Virginia | B=11 | C=23 | D=17 | E=245 | 631 | F=0 | 1 | 1 | G=0 | H=36 | 37 | 73 | I=0 | J=756
+r98: E=174 | 423 | 34
+r99: A=Washington | B=31 | C=23 | D=21 | E=563 | 1,518 | F=0 | 0 | 0 | G=1 | H=29 | 41 | 70 | I=0 | J=1664
+r100: E=326 | 1,106 | 86
+r101: A=West Virginia | B=2 | C=3 | D=9 | E=28 | 101 | F=0 | 0 | 0 | G=0 | H=7 | 5 | 12 | I=0 | J=127
+r102: E=54 | 43 | 4
+r103: A=Wisconsin | B=6 | C=60 | D=136 | E=174 | 304 | F=0 | 0 | 0 | G=1 | H=30 | 24 | 54 | I=0 | J=561
+r104: E=80 | 191 | 33
+r105: A=Wyoming | B=13 | C=11 | D=10 | E=10 | 17 | F=0 | 0 | 0 | G=0 | H=2 | 16 | 18 | I=0 | J=69
+r106: E=0 | 9 | 8
+r107: A=Total | B=782 | C=1496 | D=2839 | E=10,957 | 25,913 | F=0 | 51 | 51 | G=103 | H=1,159 | 1,770 | 2,929 | I=0 | J=34113
+r108: E=3,781 | 20,636 | 1,494
+r109: (blank)
+r110: (blank)
+r111: A=(a) Includes legacy chargers but does not include residential electric vehicle charging in...
+r112: A=(b) Primary propane stations offer vehicle-specific fueling capabilities. Secondary propan...
+r113: A=(c) Retail hydrogen stations accept payment at the point of sale. Non-retail hydrogen stat...
+r114: A=(d) Totals are the number of station locations for all fuel types combined. Individual sta...
+
+### Sheet "2013": 107 rows x 9 columns (Excel rows 1..107, columns A..I)
+merged cells: D21:D22, I57:I58, B29:B30, B23:B24, H39:H40, E65:E66, G65:G66, A99:A100, D87:D88, B37:B38, F13:F14, H13:H14, H105:H106, C27:C28, H15:H16, E25:E26, F57:F58, H23:H24, E93:E94, B97:B98, A79:A80, E13:E14, G13:G14, B17:B18, A45:A46, G7:G8, B11:B12, D17:D18, I7:I8, D11:D12, H41:H42, C45:C46, B77:B78, D77:D78, A87:A88, I71:I72, C47:C48, D75:D76, F75:F76, A89:A90
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | G=LNG | I=Total
+r3: (blank)
+r4: E=Electric | F=Hydrogen | H=Propane
+r5: A=Alabama | B=2 | C=1 | D=29 | E=50 | F=0 | G=2 | H=113 | I=10
+r6: (blank)
+r7: A=Alaska | B=10 | C=21 | D=0 | E=0 | F=0 | G=0 | H=7 | I=225
+r8: (blank)
+r9: A=Arizona | B=5 | C=8 | D=31 | E=710 | F=1 | G=6 | H=62 | I=120
+r10: (blank)
+r11: A=Arkansas | B=79 | C=32 | D=30 | E=38 | F=0 | G=0 | H=39 | I=921
+r12: (blank)
+r13: A=California | B=84 | C=258 | D=88 | E=5176 | F=21 | G=43 | H=233 | I=5903
+r14: (blank)
+r15: A=Colorado | B=19 | C=36 | D=85 | E=256 | F=1 | G=0 | H=52 | I=449
+r16: (blank)
+r17: A=Connecticut | B=2 | C=16 | D=1 | E=217 | F=2 | G=1 | H=15 | I=254
+r18: (blank)
+r19: A=Delaware | B=1 | C=1 | D=1 | E=20 | F=0 | G=0 | H=4 | I=27
+r20: (blank)
+r21: A=District of Columbia | B=7 | C=2 | D=3 | E=62 | F=0 | G=0 | H=0 | I=74
+r22: (blank)
+r23: A=Florida | B=17 | C=33 | D=54 | E=996 | F=0 | G=0 | H=65 | I=1165
+r24: (blank)
+r25: A=Georgia | B=25 | C=25 | D=61 | E=370 | F=0 | G=1 | H=57 | I=539
+r26: (blank)
+r27: A=Hawaii | B=9 | C=1 | D=3 | E=351 | F=3 | G=0 | H=3 | I=370
+r28: (blank)
+r29: A=Idaho | B=7 | C=4 | D=9 | E=13 | F=0 | G=5 | H=25 | I=305
+r30: (blank)
+r31: A=Illinois | B=6 | C=8 | D=218 | E=527 | F=1 | G=0 | H=102 | I=66
+r32: (blank)
+r33: A=Indiana | B=11 | C=40 | D=169 | E=183 | F=0 | G=1 | H=174 | I=899
+r34: (blank)
+r35: A=Iowa | B=7 | C=20 | D=186 | E=87 | F=0 | G=0 | H=21 | I=554
+r36: (blank)
+r37: A=Kansas | B=7 | C=6 | D=28 | E=109 | F=0 | G=0 | H=36 | I=186
+r38: (blank)
+r39: A=Kentucky | B=4 | C=4 | D=55 | E=45 | F=0 | G=0 | H=47 | I=155
+r40: (blank)
+r41: A=Louisiana | B=2 | C=20 | D=4 | E=53 | F=0 | G=1 | H=34 | I=114
+r42: (blank)
+r43: A=Maine | B=12 | C=23 | D=1 | E=24 | F=0 | G=0 | H=12 | I=607
+r44: (blank)
+r45: A=Maryland | B=9 | C=9 | D=25 | E=553 | F=0 | G=0 | H=17 | I=613
+r46: (blank)
+r47: A=Massachusetts | B=3 | C=1 | D=8 | E=546 | F=1 | G=0 | H=17 | I=41
+r48: (blank)
+r49: A=Michigan | B=19 | C=19 | D=163 | E=721 | F=4 | G=0 | H=73 | I=999
+r50: (blank)
+r51: A=Minnesota | B=11 | C=11 | D=336 | E=235 | F=0 | G=0 | H=33 | I=626
+r52: (blank)
+r53: A=Mississippi | B=4 | C=12 | D=1 | E=37 | F=0 | G=0 | H=125 | I=333
+r54: (blank)
+r55: A=Missouri | B=4 | C=5 | D=106 | E=146 | F=1 | G=0 | H=64 | I=172
+r56: (blank)
+r57: A=Montana | B=6 | C=2 | D=4 | E=2 | F=0 | G=0 | H=45 | I=59
+r58: (blank)
+r59: A=Nebraska | B=135 | C=36 | D=75 | E=28 | F=0 | G=0 | H=22 | I=814
+r60: (blank)
+r61: A=Nevada | B=3 | C=1 | D=20 | E=107 | F=1 | G=2 | H=39 | I=84
+r62: (blank)
+r63: A=New Hampshire | B=3 | C=9 | D=0 | E=40 | F=0 | G=0 | H=10 | I=137
+r64: (blank)
+r65: A=New Jersey | B=5 | C=3 | D=5 | E=219 | F=0 | G=0 | H=10 | I=58
+r66: (blank)
+r67: A=New Mexico | B=5 | C=29 | D=13 | E=33 | F=0 | G=0 | H=45 | I=268
+r68: (blank)
+r69: A=New York | B=8 | C=11 | D=81 | E=693 | F=9 | G=0 | H=63 | I=110
+r70: (blank)
+r71: A=North Carolina | B=6 | C=7 | D=22 | E=524 | F=0 | G=0 | H=97 | I=182
+r72: (blank)
+r73: A=North Dakota | B=38 | C=111 | D=58 | E=4 | F=0 | G=0 | H=18 | I=995
+r74: (blank)
+r75: A=Ohio | B=19 | C=25 | D=97 | E=175 | F=1 | G=2 | H=66 | I=385
+r76: (blank)
+r77: A=Oklahoma | B=5 | C=94 | D=27 | E=32 | F=0 | G=0 | H=149 | I=307
+r78: (blank)
+r79: A=Oregon | B=24 | C=14 | D=8 | E=915 | F=0 | G=0 | H=34 | I=995
+r80: (blank)
+r81: A=Pennsylvania | B=7 | C=51 | D=33 | E=263 | F=2 | G=0 | H=73 | I=429
+r82: (blank)
+r83: A=Rhode Island | B=7 | C=6 | D=1 | E=143 | F=0 | G=0 | H=6 | I=163
+r84: (blank)
+r85: A=South Carolina | B=60 | C=10 | D=82 | E=218 | F=2 | G=1 | H=44 | I=417
+r86: (blank)
+r87: A=South Dakota | B=2 | C=0 | D=87 | E=13 | F=0 | G=0 | H=17 | I=119
+r88: (blank)
+r89: A=Tennessee | B=44 | C=9 | D=52 | E=866 | F=0 | G=0 | H=102 | I=1073
+r90: (blank)
+r91: A=Texas | B=20 | C=62 | D=81 | E=1599 | F=1 | G=10 | H=458 | I=2231
+r92: (blank)
+r93: A=Utah | B=3 | C=88 | D=3 | E=72 | F=0 | G=7 | H=27 | I=200
+r94: (blank)
+r95: A=Vermont | B=12 | C=3 | D=1 | E=51 | F=0 | G=0 | H=3 | I=480
+r96: (blank)
+r97: A=Virginia | B=2 | C=20 | D=19 | E=370 | F=1 | G=0 | H=58 | I=60
+r98: (blank)
+r99: A=Washington | B=33 | C=24 | D=24 | E=1325 | F=1 | G=1 | H=68 | I=1476
+r100: (blank)
+r101: A=West Virginia | B=4 | C=3 | D=4 | E=42 | F=0 | G=0 | H=12 | I=430
+r102: (blank)
+r103: A=Wisconsin | B=2 | C=45 | D=115 | E=211 | F=0 | G=1 | H=54 | I=63
+r104: (blank)
+r105: A=Wyoming | B=13 | C=11 | D=9 | E=2 | F=0 | G=0 | H=17 | I=52
+r106: (blank)
+r107: A=Total | B=832 | C=1290 | D=2616 | E=19472 | F=53 | G=84 | H=2967 | I=27314
+
+### Sheet "2012": 107 rows x 9 columns (Excel rows 1..107, columns A..I)
+merged cells: D21:D22, I57:I58, B29:B30, B23:B24, H39:H40, E65:E66, G65:G66, A99:A100, D87:D88, B37:B38, F13:F14, H13:H14, H105:H106, C27:C28, H15:H16, E25:E26, F57:F58, H23:H24, E93:E94, B97:B98, A79:A80, E13:E14, G13:G14, B17:B18, A45:A46, G7:G8, B11:B12, D17:D18, I7:I8, D11:D12, H41:H42, C45:C46, B77:B78, D77:D78, A87:A88, I71:I72, C47:C48, D75:D76, F75:F76, A89:A90
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | G=LNG | I=Total
+r3: (blank)
+r4: E=Electric | F=Hydrogen | H=Propane
+r5: A=Alabama | B=11 | C=15 | D=28 | E=48 | F=0 | G=2 | H=94 | I=198
+r6: (blank)
+r7: A=Alaska | B=0 | C=1 | D=0 | E=4 | F=0 | G=0 | H=7 | I=12
+r8: (blank)
+r9: A=Arizona | B=20 | C=33 | D=32 | E=527 | F=1 | G=6 | H=63 | I=682
+r10: (blank)
+r11: A=Arkansas | B=4 | C=5 | D=33 | E=36 | F=0 | G=0 | H=44 | I=122
+r12: (blank)
+r13: A=California | B=69 | C=256 | D=71 | E=3573 | F=24 | G=41 | H=227 | I=4261
+r14: (blank)
+r15: A=Colorado | B=21 | C=36 | D=84 | E=206 | F=1 | G=0 | H=59 | I=407
+r16: (blank)
+r17: A=Connecticut | B=2 | C=16 | D=1 | E=150 | F=2 | G=1 | H=15 | I=187
+r18: (blank)
+r19: A=Delaware | B=1 | C=1 | D=1 | E=14 | F=0 | G=0 | H=3 | I=20
+r20: (blank)
+r21: A=District of Columbia | B=2 | C=2 | D=3 | E=105 | F=0 | G=0 | H=0 | I=112
+r22: (blank)
+r23: A=Florida | B=15 | C=28 | D=51 | E=862 | F=0 | G=0 | H=68 | I=1024
+r24: (blank)
+r25: A=Georgia | B=26 | C=23 | D=59 | E=193 | F=0 | G=0 | H=46 | I=347
+r26: (blank)
+r27: A=Hawaii | B=8 | C=1 | D=3 | E=315 | F=3 | G=0 | H=3 | I=333
+r28: (blank)
+r29: A=Idaho | B=7 | C=8 | D=9 | E=11 | F=0 | G=0 | H=27 | I=62
+r30: (blank)
+r31: A=Illinois | B=10 | C=36 | D=206 | E=471 | F=1 | G=0 | H=97 | I=821
+r32: (blank)
+r33: A=Indiana | B=8 | C=15 | D=157 | E=166 | F=0 | G=0 | H=181 | I=527
+r34: (blank)
+r35: A=Iowa | B=7 | C=2 | D=188 | E=72 | F=0 | G=0 | H=20 | I=289
+r36: (blank)
+r37: A=Kansas | B=7 | C=6 | D=32 | E=67 | F=0 | G=0 | H=36 | I=148
+r38: (blank)
+r39: A=Kentucky | B=3 | C=4 | D=35 | E=36 | F=0 | G=0 | H=43 | I=121
+r40: (blank)
+r41: A=Louisiana | B=2 | C=18 | D=4 | E=61 | F=0 | G=1 | H=21 | I=107
+r42: (blank)
+r43: A=Maine | B=4 | C=1 | D=1 | E=21 | F=0 | G=0 | H=9 | I=36
+r44: (blank)
+r45: A=Maryland | B=9 | C=9 | D=22 | E=406 | F=0 | G=0 | H=18 | I=464
+r46: (blank)
+r47: A=Massachusetts | B=6 | C=20 | D=8 | E=414 | F=1 | G=0 | H=20 | I=469
+r48: (blank)
+r49: A=Michigan | B=18 | C=19 | D=129 | E=651 | F=4 | G=0 | H=75 | I=896
+r50: (blank)
+r51: A=Minnesota | B=9 | C=8 | D=360 | E=150 | F=0 | G=0 | H=37 | I=564
+r52: (blank)
+r53: A=Mississippi | B=3 | C=2 | D=1 | E=38 | F=0 | G=0 | H=138 | I=182
+r54: (blank)
+r55: A=Missouri | B=4 | C=11 | D=110 | E=120 | F=1 | G=0 | H=64 | I=310
+r56: (blank)
+r57: A=Montana | B=6 | C=2 | D=3 | E=2 | F=0 | G=0 | H=41 | I=54
+r58: (blank)
+r59: A=Nebraska | B=3 | C=8 | D=77 | E=8 | F=0 | G=0 | H=22 | I=118
+r60: (blank)
+r61: A=Nevada | B=5 | C=7 | D=19 | E=55 | F=2 | G=1 | H=39 | I=128
+r62: (blank)
+r63: A=New Hampshire | B=3 | C=3 | D=0 | E=42 | F=0 | G=0 | H=11 | I=59
+r64: (blank)
+r65: A=New Jersey | B=5 | C=27 | D=5 | E=188 | F=0 | G=0 | H=10 | I=235
+r66: (blank)
+r67: A=New Mexico | B=8 | C=10 | D=14 | E=31 | F=0 | G=0 | H=49 | I=112
+r68: (blank)
+r69: A=New York | B=21 | C=111 | D=84 | E=520 | F=9 | G=0 | H=35 | I=780
+r70: (blank)
+r71: A=North Carolina | B=137 | C=30 | D=30 | E=465 | F=0 | G=0 | H=64 | I=726
+r72: (blank)
+r73: A=North Dakota | B=3 | C=2 | D=79 | E=4 | F=0 | G=0 | H=18 | I=106
+r74: (blank)
+r75: A=Ohio | B=21 | C=24 | D=88 | E=149 | F=1 | G=1 | H=71 | I=355
+r76: (blank)
+r77: A=Oklahoma | B=5 | C=91 | D=27 | E=26 | F=0 | G=0 | H=54 | I=203
+r78: (blank)
+r79: A=Oregon | B=25 | C=14 | D=8 | E=775 | F=0 | G=0 | H=33 | I=855
+r80: (blank)
+r81: A=Pennsylvania | B=7 | C=40 | D=32 | E=217 | F=2 | G=0 | H=70 | I=368
+r82: (blank)
+r83: A=Rhode Island | B=2 | C=6 | D=0 | E=41 | F=0 | G=0 | H=6 | I=55
+r84: (blank)
+r85: A=South Carolina | B=33 | C=7 | D=84 | E=210 | F=2 | G=0 | H=34 | I=370
+r86: (blank)
+r87: A=South Dakota | B=2 | C=0 | D=100 | E=9 | F=0 | G=0 | H=17 | I=128
+r88: (blank)
+r89: A=Tennessee | B=44 | C=8 | D=43 | E=738 | F=0 | G=0 | H=75 | I=908
+r90: (blank)
+r91: A=Texas | B=17 | C=52 | D=80 | E=1310 | F=1 | G=9 | H=471 | I=1940
+r92: (blank)
+r93: A=Utah | B=3 | C=88 | D=4 | E=67 | F=0 | G=3 | H=26 | I=191
+r94: (blank)
+r95: A=Vermont | B=1 | C=3 | D=1 | E=28 | F=0 | G=0 | H=4 | I=37
+r96: (blank)
+r97: A=Virginia | B=14 | C=16 | D=18 | E=300 | F=2 | G=0 | H=58 | I=408
+r98: (blank)
+r99: A=Washington | B=37 | C=23 | D=20 | E=1068 | F=1 | G=0 | H=72 | I=1221
+r100: (blank)
+r101: A=West Virginia | B=2 | C=0 | D=4 | E=37 | F=0 | G=0 | H=9 | I=52
+r102: (blank)
+r103: A=Wisconsin | B=4 | C=31 | D=126 | E=185 | F=0 | G=1 | H=51 | I=398
+r104: (blank)
+r105: A=Wyoming | B=12 | C=11 | D=9 | E=0 | F=0 | G=0 | H=21 | I=53
+r106: (blank)
+r107: A=Total | B=696 | C=1190 | D=2583 | E=15192 | F=58 | G=66 | H=2776 | I=22561
+
+### Sheet "2011": 107 rows x 9 columns (Excel rows 1..107, columns A..I)
+merged cells: D21:D22, I57:I58, B29:B30, B23:B24, H39:H40, E65:E66, G65:G66, A99:A100, D87:D88, B37:B38, F13:F14, H13:H14, H105:H106, C27:C28, H15:H16, F57:F58, E25:E26, H23:H24, E93:E94, B97:B98, A79:A80, E13:E14, B17:B18, G13:G14, B77:B78, A45:A46, D17:D18, D77:D78, C45:C46, H41:H42, B11:B12, D11:D12, I7:I8, G7:G8, A87:A88, D75:D76, I71:I72, C47:C48, F75:F76, A89:A90
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | G=LNG | I=Total
+r3: (blank)
+r4: E=Electric | F=Hydrogen | H=Propane
+r5: A=Alabama | B=6 | C=11 | D=20 | E=4 | F=0 | G=1 | H=106 | I=148
+r6: (blank)
+r7: A=Alaska | B=0 | C=1 | D=0 | E=0 | F=0 | G=0 | H=8 | I=9
+r8: (blank)
+r9: A=Arizona | B=14 | C=30 | D=33 | E=43 | F=1 | G=1 | H=67 | I=189
+r10: (blank)
+r11: A=Arkansas | B=5 | C=6 | D=20 | E=11 | F=0 | G=0 | H=49 | I=91
+r12: (blank)
+r13: A=California | B=48 | C=224 | D=58 | E=1392 | F=23 | G=34 | H=227 | I=2006
+r14: (blank)
+r15: A=Colorado | B=14 | C=29 | D=83 | E=33 | F=1 | G=0 | H=53 | I=213
+r16: (blank)
+r17: A=Connecticut | B=3 | C=13 | D=0 | E=40 | F=2 | G=1 | H=16 | I=75
+r18: (blank)
+r19: A=Delaware | B=1 | C=1 | D=1 | E=0 | F=0 | G=0 | H=3 | I=6
+r20: (blank)
+r21: A=District of Columbia | B=2 | C=2 | D=3 | E=51 | F=0 | G=0 | H=0 | I=58
+r22: (blank)
+r23: A=Florida | B=15 | C=15 | D=62 | E=357 | F=0 | G=0 | H=71 | I=520
+r24: (blank)
+r25: A=Georgia | B=25 | C=17 | D=51 | E=44 | F=0 | G=0 | H=57 | I=194
+r26: (blank)
+r27: A=Hawaii | B=8 | C=0 | D=1 | E=60 | F=1 | G=0 | H=3 | I=73
+r28: (blank)
+r29: A=Idaho | B=9 | C=8 | D=9 | E=19 | F=0 | G=0 | H=29 | I=74
+r30: (blank)
+r31: A=Illinois | B=8 | C=27 | D=218 | E=170 | F=1 | G=0 | H=67 | I=491
+r32: (blank)
+r33: A=Indiana | B=4 | C=9 | D=153 | E=9 | F=0 | G=0 | H=52 | I=227
+r34: (blank)
+r35: A=Iowa | B=3 | C=0 | D=167 | E=24 | F=0 | G=0 | H=21 | I=215
+r36: (blank)
+r37: A=Kansas | B=6 | C=4 | D=40 | E=13 | F=0 | G=0 | H=38 | I=101
+r38: (blank)
+r39: A=Kentucky | B=4 | C=1 | D=29 | E=0 | F=0 | G=0 | H=41 | I=75
+r40: (blank)
+r41: A=Louisiana | B=2 | C=9 | D=2 | E=12 | F=0 | G=0 | H=22 | I=47
+r42: (blank)
+r43: A=Maine | B=3 | C=1 | D=0 | E=0 | F=0 | G=0 | H=7 | I=11
+r44: (blank)
+r45: A=Maryland | B=7 | C=6 | D=23 | E=167 | F=0 | G=0 | H=17 | I=220
+r46: (blank)
+r47: A=Massachusetts | B=7 | C=20 | D=4 | E=60 | F=1 | G=0 | H=21 | I=113
+r48: (blank)
+r49: A=Michigan | B=16 | C=16 | D=122 | E=355 | F=4 | G=0 | H=65 | I=578
+r50: (blank)
+r51: A=Minnesota | B=3 | C=2 | D=364 | E=69 | F=0 | G=0 | H=38 | I=476
+r52: (blank)
+r53: A=Mississippi | B=3 | C=1 | D=2 | E=6 | F=0 | G=0 | H=39 | I=51
+r54: (blank)
+r55: A=Missouri | B=4 | C=9 | D=106 | E=36 | F=1 | G=0 | H=68 | I=224
+r56: (blank)
+r57: A=Montana | B=6 | C=2 | D=1 | E=0 | F=0 | G=0 | H=46 | I=55
+r58: (blank)
+r59: A=Nebraska | B=2 | C=3 | D=68 | E=0 | F=0 | G=0 | H=19 | I=92
+r60: (blank)
+r61: A=Nevada | B=5 | C=11 | D=23 | E=27 | F=2 | G=0 | H=41 | I=109
+r62: (blank)
+r63: A=New Hampshire | B=5 | C=4 | D=0 | E=15 | F=0 | G=0 | H=12 | I=36
+r64: (blank)
+r65: A=New Jersey | B=3 | C=23 | D=4 | E=70 | F=0 | G=0 | H=10 | I=110
+r66: (blank)
+r67: A=New Mexico | B=6 | C=10 | D=9 | E=6 | F=0 | G=0 | H=50 | I=81
+r68: (blank)
+r69: A=New York | B=24 | C=105 | D=82 | E=226 | F=9 | G=0 | H=34 | I=480
+r70: (blank)
+r71: A=North Carolina | B=143 | C=22 | D=29 | E=152 | F=0 | G=0 | H=63 | I=409
+r72: (blank)
+r73: A=North Dakota | B=2 | C=2 | D=74 | E=0 | F=1 | G=0 | H=18 | I=97
+r74: (blank)
+r75: A=Ohio | B=21 | C=15 | D=84 | E=37 | F=1 | G=0 | H=65 | I=223
+r76: (blank)
+r77: A=Oklahoma | B=6 | C=63 | D=15 | E=0 | F=0 | G=0 | H=56 | I=140
+r78: (blank)
+r79: A=Oregon | B=26 | C=12 | D=9 | E=313 | F=0 | G=0 | H=32 | I=392
+r80: (blank)
+r81: A=Pennsylvania | B=8 | C=29 | D=35 | E=33 | F=2 | G=0 | H=69 | I=176
+r82: (blank)
+r83: A=Rhode Island | B=2 | C=5 | D=0 | E=5 | F=0 | G=0 | H=6 | I=18
+r84: (blank)
+r85: A=South Carolina | B=30 | C=5 | D=100 | E=82 | F=2 | G=0 | H=27 | I=246
+r86: (blank)
+r87: A=South Dakota | B=1 | C=0 | D=102 | E=0 | F=0 | G=0 | H=17 | I=120
+r88: (blank)
+r89: A=Tennessee | B=44 | C=6 | D=44 | E=126 | F=0 | G=0 | H=74 | I=294
+r90: (blank)
+r91: A=Texas | B=14 | C=35 | D=58 | E=388 | F=1 | G=5 | H=491 | I=992
+r92: (blank)
+r93: A=Utah | B=5 | C=72 | D=4 | E=13 | F=0 | G=1 | H=29 | I=124
+r94: (blank)
+r95: A=Vermont | B=1 | C=3 | D=0 | E=8 | F=1 | G=0 | H=5 | I=18
+r96: (blank)
+r97: A=Virginia | B=12 | C=11 | D=15 | E=90 | F=1 | G=0 | H=56 | I=185
+r98: (blank)
+r99: A=Washington | B=32 | C=15 | D=19 | E=438 | F=0 | G=0 | H=67 | I=571
+r100: (blank)
+r101: A=West Virginia | B=0 | C=1 | D=3 | E=6 | F=1 | G=0 | H=9 | I=20
+r102: (blank)
+r103: A=Wisconsin | B=2 | C=17 | D=140 | E=60 | F=0 | G=0 | H=48 | I=267
+r104: (blank)
+r105: A=Wyoming | B=13 | C=8 | D=5 | E=0 | F=0 | G=0 | H=22 | I=48
+r106: (blank)
+r107: A=Total | B=633 | C=941 | D=2494 | E=5070 | F=56 | G=43 | H=2551 | I=11788
+
+### Sheet "2010": 107 rows x 9 columns (Excel rows 1..107, columns A..I)
+merged cells: D21:D22, I57:I58, B29:B30, B23:B24, H39:H40, E65:E66, G65:G66, A99:A100, D87:D88, B37:B38, F13:F14, H13:H14, H105:H106, C27:C28, H15:H16, F57:F58, E25:E26, H23:H24, E93:E94, B97:B98, A79:A80, E13:E14, B17:B18, G13:G14, B77:B78, A45:A46, D17:D18, D77:D78, C45:C46, H41:H42, B11:B12, D11:D12, I7:I8, G7:G8, A87:A88, D75:D76, I71:I72, C47:C48, F75:F76, A89:A90
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | G=LNG | I=Total
+r3: (blank)
+r4: E=Electric | F=Hydrogen | H=Propane
+r5: A=Alabama | B=5 | C=4 | D=15 | E=0 | F=0 | G=1 | H=128 | I=153
+r6: (blank)
+r7: A=Alaska | B=1 | C=2 | D=0 | E=0 | F=0 | G=0 | H=8 | I=11
+r8: (blank)
+r9: A=Arizona | B=14 | C=36 | D=32 | E=8 | F=1 | G=5 | H=61 | I=157
+r10: (blank)
+r11: A=Arkansas | B=6 | C=4 | D=13 | E=1 | F=0 | G=0 | H=51 | I=75
+r12: (blank)
+r13: A=California | B=35 | C=213 | D=54 | E=428 | F=22 | G=32 | H=227 | I=1011
+r14: (blank)
+r15: A=Colorado | B=14 | C=23 | D=86 | E=5 | F=1 | G=0 | H=50 | I=179
+r16: (blank)
+r17: A=Connecticut | B=1 | C=13 | D=1 | E=4 | F=2 | G=0 | H=16 | I=37
+r18: (blank)
+r19: A=Delaware | B=3 | C=1 | D=1 | E=0 | F=0 | G=0 | H=3 | I=8
+r20: (blank)
+r21: A=District of Columbia | B=1 | C=2 | D=3 | E=1 | F=1 | G=0 | H=0 | I=8
+r22: (blank)
+r23: A=Florida | B=16 | C=14 | D=42 | E=7 | F=0 | G=0 | H=75 | I=154
+r24: (blank)
+r25: A=Georgia | B=26 | C=18 | D=41 | E=1 | F=0 | G=0 | H=47 | I=133
+r26: (blank)
+r27: A=Hawaii | B=5 | C=0 | D=1 | E=7 | F=1 | G=0 | H=3 | I=17
+r28: (blank)
+r29: A=Idaho | B=8 | C=8 | D=7 | E=5 | F=0 | G=1 | H=29 | I=58
+r30: (blank)
+r31: A=Illinois | B=5 | C=25 | D=219 | E=19 | F=1 | G=0 | H=72 | I=341
+r32: (blank)
+r33: A=Indiana | B=7 | C=10 | D=138 | E=0 | F=0 | G=0 | H=47 | I=202
+r34: (blank)
+r35: A=Iowa | B=3 | C=0 | D=144 | E=6 | F=0 | G=0 | H=20 | I=173
+r36: (blank)
+r37: A=Kansas | B=6 | C=2 | D=39 | E=0 | F=0 | G=0 | H=37 | I=84
+r38: (blank)
+r39: A=Kentucky | B=2 | C=0 | D=21 | E=0 | F=0 | G=0 | H=44 | I=67
+r40: (blank)
+r41: A=Louisiana | B=1 | C=7 | D=5 | E=0 | F=0 | G=0 | H=16 | I=29
+r42: (blank)
+r43: A=Maine | B=3 | C=1 | D=0 | E=0 | F=0 | G=0 | H=5 | I=9
+r44: (blank)
+r45: A=Maryland | B=9 | C=5 | D=19 | E=2 | F=0 | G=0 | H=22 | I=57
+r46: (blank)
+r47: A=Massachusetts | B=6 | C=22 | D=3 | E=3 | F=1 | G=0 | H=22 | I=57
+r48: (blank)
+r49: A=Michigan | B=15 | C=14 | D=109 | E=11 | F=5 | G=0 | H=67 | I=221
+r50: (blank)
+r51: A=Minnesota | B=0 | C=1 | D=360 | E=2 | F=0 | G=0 | H=33 | I=396
+r52: (blank)
+r53: A=Mississippi | B=5 | C=2 | D=3 | E=0 | F=0 | G=0 | H=40 | I=50
+r54: (blank)
+r55: A=Missouri | B=3 | C=9 | D=103 | E=1 | F=1 | G=0 | H=76 | I=193
+r56: (blank)
+r57: A=Montana | B=6 | C=3 | D=2 | E=0 | F=0 | G=0 | H=53 | I=64
+r58: (blank)
+r59: A=Nebraska | B=3 | C=1 | D=58 | E=0 | F=0 | G=0 | H=17 | I=79
+r60: (blank)
+r61: A=Nevada | B=6 | C=11 | D=26 | E=1 | F=2 | G=0 | H=43 | I=89
+r62: (blank)
+r63: A=New Hampshire | B=11 | C=3 | D=0 | E=4 | F=0 | G=0 | H=7 | I=25
+r64: (blank)
+r65: A=New Jersey | B=4 | C=20 | D=4 | E=4 | F=0 | G=0 | H=10 | I=42
+r66: (blank)
+r67: A=New Mexico | B=7 | C=10 | D=11 | E=0 | F=0 | G=0 | H=54 | I=82
+r68: (blank)
+r69: A=New York | B=16 | C=101 | D=75 | E=9 | F=10 | G=0 | H=27 | I=238
+r70: (blank)
+r71: A=North Carolina | B=141 | C=16 | D=20 | E=5 | F=0 | G=0 | H=72 | I=254
+r72: (blank)
+r73: A=North Dakota | B=3 | C=2 | D=55 | E=0 | F=1 | G=0 | H=24 | I=85
+r74: (blank)
+r75: A=Ohio | B=21 | C=11 | D=67 | E=1 | F=1 | G=0 | H=68 | I=169
+r76: (blank)
+r77: A=Oklahoma | B=5 | C=50 | D=13 | E=0 | F=0 | G=0 | H=58 | I=126
+r78: (blank)
+r79: A=Oregon | B=24 | C=12 | D=8 | E=36 | F=0 | G=0 | H=32 | I=112
+r80: (blank)
+r81: A=Pennsylvania | B=6 | C=24 | D=37 | E=1 | F=2 | G=0 | H=70 | I=140
+r82: (blank)
+r83: A=Rhode Island | B=2 | C=5 | D=0 | E=1 | F=0 | G=0 | H=5 | I=13
+r84: (blank)
+r85: A=South Carolina | B=30 | C=5 | D=101 | E=1 | F=2 | G=0 | H=26 | I=165
+r86: (blank)
+r87: A=South Dakota | B=2 | C=0 | D=101 | E=0 | F=0 | G=0 | H=18 | I=121
+r88: (blank)
+r89: A=Tennessee | B=49 | C=5 | D=39 | E=1 | F=0 | G=0 | H=76 | I=170
+r90: (blank)
+r91: A=Texas | B=17 | C=30 | D=48 | E=26 | F=1 | G=4 | H=520 | I=646
+r92: (blank)
+r93: A=Utah | B=2 | C=72 | D=5 | E=0 | F=0 | G=0 | H=30 | I=109
+r94: (blank)
+r95: A=Vermont | B=2 | C=2 | D=0 | E=2 | F=1 | G=0 | H=6 | I=13
+r96: (blank)
+r97: A=Virginia | B=15 | C=11 | D=11 | E=3 | F=1 | G=0 | H=37 | I=78
+r98: (blank)
+r99: A=Washington | B=28 | C=15 | D=15 | E=15 | F=0 | G=0 | H=69 | I=142
+r100: (blank)
+r101: A=West Virginia | B=1 | C=1 | D=3 | E=0 | F=1 | G=0 | H=8 | I=14
+r102: (blank)
+r103: A=Wisconsin | B=0 | C=16 | D=132 | E=5 | F=0 | G=0 | H=50 | I=203
+r104: (blank)
+r105: A=Wyoming | B=14 | C=7 | D=6 | E=0 | F=0 | G=0 | H=25 | I=52
+r106: (blank)
+r107: A=Total | B=615 | C=869 | D=2296 | E=626 | F=58 | G=43 | H=2604 | I=7111
+
+### Sheet "2009": 107 rows x 9 columns (Excel rows 1..107, columns A..I)
+merged cells: D21:D22, I57:I58, B29:B30, B23:B24, H39:H40, E65:E66, G65:G66, A99:A100, D87:D88, B37:B38, F13:F14, H13:H14, H105:H106, C27:C28, H15:H16, F57:F58, E25:E26, H23:H24, E93:E94, B97:B98, A79:A80, E13:E14, B17:B18, G13:G14, B77:B78, A45:A46, D17:D18, D77:D78, C45:C46, H41:H42, B11:B12, D11:D12, I7:I8, G7:G8, A87:A88, D75:D76, I71:I72, C47:C48, F75:F76, A89:A90
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | G=LNG | I=Total
+r3: (blank)
+r4: E=Electric | F=Hydrogen | H=Propane
+r5: A=Alabama | B=12 | C=5 | D=16 | E=0 | F=0 | G=0 | H=158 | I=191
+r6: (blank)
+r7: A=Alaska | B=1 | C=1 | D=0 | E=0 | F=0 | G=0 | H=9 | I=11
+r8: (blank)
+r9: A=Arizona | B=13 | C=39 | D=26 | E=5 | F=1 | G=5 | H=54 | I=143
+r10: (blank)
+r11: A=Arkansas | B=7 | C=5 | D=10 | E=0 | F=0 | G=0 | H=41 | I=63
+r12: (blank)
+r13: A=California | B=39 | C=200 | D=45 | E=411 | F=26 | G=27 | H=189 | I=937
+r14: (blank)
+r15: A=Colorado | B=19 | C=20 | D=80 | E=1 | F=2 | G=0 | H=46 | I=168
+r16: (blank)
+r17: A=Connecticut | B=1 | C=12 | D=4 | E=0 | F=2 | G=0 | H=12 | I=31
+r18: (blank)
+r19: A=Delaware | B=3 | C=1 | D=1 | E=0 | F=0 | G=0 | H=2 | I=7
+r20: (blank)
+r21: A=District of Columbia | B=1 | C=2 | D=3 | E=0 | F=1 | G=0 | H=0 | I=7
+r22: (blank)
+r23: A=Florida | B=17 | C=15 | D=30 | E=4 | F=2 | G=0 | H=57 | I=125
+r24: (blank)
+r25: A=Georgia | B=28 | C=15 | D=37 | E=1 | F=0 | G=0 | H=41 | I=122
+r26: (blank)
+r27: A=Hawaii | B=5 | C=0 | D=0 | E=3 | F=1 | G=0 | H=3 | I=12
+r28: (blank)
+r29: A=Idaho | B=8 | C=7 | D=5 | E=5 | F=0 | G=1 | H=25 | I=51
+r30: (blank)
+r31: A=Illinois | B=5 | C=23 | D=204 | E=6 | F=1 | G=0 | H=72 | I=311
+r32: (blank)
+r33: A=Indiana | B=7 | C=7 | D=112 | E=0 | F=0 | G=0 | H=43 | I=169
+r34: (blank)
+r35: A=Iowa | B=3 | C=0 | D=124 | E=0 | F=0 | G=0 | H=26 | I=153
+r36: (blank)
+r37: A=Kansas | B=6 | C=3 | D=31 | E=0 | F=0 | G=0 | H=45 | I=85
+r38: (blank)
+r39: A=Kentucky | B=2 | C=0 | D=15 | E=0 | F=0 | G=0 | H=25 | I=42
+r40: (blank)
+r41: A=Louisiana | B=1 | C=6 | D=5 | E=0 | F=0 | G=0 | H=14 | I=26
+r42: (blank)
+r43: A=Maine | B=3 | C=1 | D=0 | E=0 | F=0 | G=0 | H=9 | I=13
+r44: (blank)
+r45: A=Maryland | B=9 | C=4 | D=15 | E=0 | F=0 | G=0 | H=18 | I=46
+r46: (blank)
+r47: A=Massachusetts | B=6 | C=21 | D=2 | E=3 | F=1 | G=0 | H=22 | I=55
+r48: (blank)
+r49: A=Michigan | B=16 | C=13 | D=95 | E=0 | F=7 | G=0 | H=68 | I=199
+r50: (blank)
+r51: A=Minnesota | B=0 | C=1 | D=351 | E=2 | F=0 | G=0 | H=27 | I=381
+r52: (blank)
+r53: A=Mississippi | B=6 | C=2 | D=4 | E=0 | F=0 | G=0 | H=35 | I=47
+r54: (blank)
+r55: A=Missouri | B=5 | C=10 | D=97 | E=0 | F=1 | G=0 | H=69 | I=182
+r56: (blank)
+r57: A=Montana | B=6 | C=3 | D=1 | E=0 | F=0 | G=0 | H=43 | I=53
+r58: (blank)
+r59: A=Nebraska | B=4 | C=1 | D=48 | E=0 | F=0 | G=0 | H=18 | I=71
+r60: (blank)
+r61: A=Nevada | B=13 | C=11 | D=14 | E=0 | F=2 | G=0 | H=28 | I=68
+r62: (blank)
+r63: A=New Hampshire | B=11 | C=3 | D=0 | E=2 | F=0 | G=0 | H=9 | I=25
+r64: (blank)
+r65: A=New Jersey | B=3 | C=14 | D=2 | E=2 | F=0 | G=0 | H=10 | I=31
+r66: (blank)
+r67: A=New Mexico | B=8 | C=8 | D=10 | E=0 | F=0 | G=0 | H=51 | I=77
+r68: (blank)
+r69: A=New York | B=12 | C=97 | D=38 | E=1 | F=7 | G=0 | H=22 | I=177
+r70: (blank)
+r71: A=North Carolina | B=138 | C=14 | D=19 | E=3 | F=0 | G=0 | H=53 | I=227
+r72: (blank)
+r73: A=North Dakota | B=3 | C=2 | D=30 | E=0 | F=1 | G=0 | H=23 | I=59
+r74: (blank)
+r75: A=Ohio | B=21 | C=9 | D=63 | E=0 | F=1 | G=0 | H=68 | I=162
+r76: (blank)
+r77: A=Oklahoma | B=5 | C=49 | D=11 | E=0 | F=0 | G=0 | H=58 | I=123
+r78: (blank)
+r79: A=Oregon | B=25 | C=13 | D=8 | E=23 | F=0 | G=0 | H=30 | I=99
+r80: (blank)
+r81: A=Pennsylvania | B=12 | C=22 | D=26 | E=0 | F=2 | G=0 | H=65 | I=127
+r82: (blank)
+r83: A=Rhode Island | B=2 | C=5 | D=0 | E=0 | F=0 | G=0 | H=5 | I=12
+r84: (blank)
+r85: A=South Carolina | B=30 | C=3 | D=87 | E=0 | F=2 | G=0 | H=20 | I=142
+r86: (blank)
+r87: A=South Dakota | B=2 | C=0 | D=78 | E=0 | F=0 | G=0 | H=16 | I=96
+r88: (blank)
+r89: A=Tennessee | B=36 | C=4 | D=29 | E=1 | F=0 | G=0 | H=44 | I=114
+r90: (blank)
+r91: A=Texas | B=20 | C=20 | D=41 | E=3 | F=0 | G=4 | H=541 | I=629
+r92: (blank)
+r93: A=Utah | B=4 | C=59 | D=5 | E=0 | F=0 | G=0 | H=24 | I=92
+r94: (blank)
+r95: A=Vermont | B=1 | C=2 | D=0 | E=2 | F=1 | G=0 | H=4 | I=10
+r96: (blank)
+r97: A=Virginia | B=17 | C=11 | D=9 | E=3 | F=1 | G=0 | H=38 | I=79
+r98: (blank)
+r99: A=Washington | B=47 | C=15 | D=15 | E=3 | F=0 | G=0 | H=64 | I=144
+r100: (blank)
+r101: A=West Virginia | B=1 | C=0 | D=3 | E=0 | F=1 | G=0 | H=8 | I=13
+r102: (blank)
+r103: A=Wisconsin | B=1 | C=18 | D=127 | E=0 | F=0 | G=0 | H=45 | I=191
+r104: (blank)
+r105: A=Wyoming | B=15 | C=7 | D=6 | E=0 | F=0 | G=0 | H=23 | I=51
+r106: (blank)
+r107: A=Total | B=660 | C=803 | D=1982 | E=484 | F=63 | G=37 | H=2420 | I=6449
+
+### Sheet "2008": 107 rows x 9 columns (Excel rows 1..107, columns A..I)
+merged cells: D21:D22, I57:I58, B29:B30, B23:B24, H39:H40, E65:E66, G65:G66, A99:A100, D87:D88, B37:B38, F13:F14, H13:H14, H105:H106, C27:C28, H15:H16, F57:F58, E25:E26, H23:H24, E93:E94, B97:B98, A79:A80, E13:E14, B17:B18, G13:G14, B77:B78, A45:A46, D17:D18, D77:D78, C45:C46, H41:H42, B11:B12, D11:D12, I7:I8, G7:G8, A87:A88, D75:D76, I71:I72, C47:C48, F75:F76, A89:A90
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | G=LNG | I=Total
+r3: (blank)
+r4: E=Electric | F=Hydrogen | H=Propane
+r5: A=Alabama | B=11 | C=3 | D=6 | E=0 | F=0 | G=0 | H=40 | I=60
+r6: (blank)
+r7: A=Alaska | B=0 | C=1 | D=0 | E=0 | F=0 | G=0 | H=10 | I=11
+r8: (blank)
+r9: A=Arizona | B=10 | C=40 | D=23 | E=5 | F=1 | G=5 | H=51 | I=135
+r10: (blank)
+r11: A=Arkansas | B=2 | C=3 | D=7 | E=0 | F=0 | G=0 | H=37 | I=49
+r12: (blank)
+r13: A=California | B=36 | C=184 | D=13 | E=376 | F=26 | G=28 | H=199 | I=862
+r14: (blank)
+r15: A=Colorado | B=18 | C=18 | D=65 | E=0 | F=0 | G=0 | H=43 | I=144
+r16: (blank)
+r17: A=Connecticut | B=1 | C=9 | D=4 | E=3 | F=1 | G=0 | H=13 | I=31
+r18: (blank)
+r19: A=Delaware | B=3 | C=1 | D=1 | E=0 | F=0 | G=0 | H=2 | I=7
+r20: (blank)
+r21: A=District of Columbia | B=1 | C=1 | D=3 | E=0 | F=1 | G=0 | H=0 | I=6
+r22: (blank)
+r23: A=Florida | B=12 | C=15 | D=18 | E=3 | F=2 | G=0 | H=47 | I=97
+r24: (blank)
+r25: A=Georgia | B=28 | C=18 | D=28 | E=0 | F=0 | G=0 | H=37 | I=111
+r26: (blank)
+r27: A=Hawaii | B=7 | C=0 | D=0 | E=4 | F=1 | G=0 | H=3 | I=15
+r28: (blank)
+r29: A=Idaho | B=6 | C=7 | D=5 | E=0 | F=0 | G=1 | H=25 | I=44
+r30: (blank)
+r31: A=Illinois | B=3 | C=20 | D=181 | E=5 | F=1 | G=0 | H=52 | I=262
+r32: (blank)
+r33: A=Indiana | B=6 | C=14 | D=111 | E=0 | F=0 | G=0 | H=31 | I=162
+r34: (blank)
+r35: A=Iowa | B=5 | C=0 | D=107 | E=0 | F=0 | G=0 | H=24 | I=136
+r36: (blank)
+r37: A=Kansas | B=5 | C=2 | D=23 | E=0 | F=0 | G=0 | H=44 | I=74
+r38: (blank)
+r39: A=Kentucky | B=1 | C=0 | D=11 | E=0 | F=0 | G=0 | H=13 | I=25
+r40: (blank)
+r41: A=Louisiana | B=1 | C=5 | D=3 | E=0 | F=0 | G=0 | H=9 | I=18
+r42: (blank)
+r43: A=Maine | B=5 | C=1 | D=0 | E=0 | F=0 | G=0 | H=8 | I=14
+r44: (blank)
+r45: A=Maryland | B=8 | C=14 | D=12 | E=0 | F=0 | G=0 | H=13 | I=47
+r46: (blank)
+r47: A=Massachusetts | B=5 | C=11 | D=1 | E=12 | F=1 | G=0 | H=21 | I=51
+r48: (blank)
+r49: A=Michigan | B=17 | C=13 | D=60 | E=0 | F=7 | G=0 | H=69 | I=166
+r50: (blank)
+r51: A=Minnesota | B=1 | C=1 | D=353 | E=0 | F=0 | G=0 | H=30 | I=385
+r52: (blank)
+r53: A=Mississippi | B=5 | C=0 | D=2 | E=0 | F=0 | G=0 | H=33 | I=40
+r54: (blank)
+r55: A=Missouri | B=5 | C=6 | D=87 | E=0 | F=1 | G=0 | H=65 | I=164
+r56: (blank)
+r57: A=Montana | B=4 | C=3 | D=1 | E=0 | F=0 | G=0 | H=29 | I=37
+r58: (blank)
+r59: A=Nebraska | B=3 | C=2 | D=35 | E=0 | F=0 | G=0 | H=18 | I=58
+r60: (blank)
+r61: A=Nevada | B=12 | C=11 | D=16 | E=0 | F=2 | G=0 | H=28 | I=69
+r62: (blank)
+r63: A=New Hampshire | B=11 | C=3 | D=0 | E=8 | F=0 | G=0 | H=11 | I=33
+r64: (blank)
+r65: A=New Jersey | B=1 | C=11 | D=0 | E=0 | F=0 | G=0 | H=10 | I=22
+r66: (blank)
+r67: A=New Mexico | B=7 | C=11 | D=8 | E=0 | F=1 | G=0 | H=49 | I=76
+r68: (blank)
+r69: A=New York | B=5 | C=92 | D=17 | E=1 | F=0 | G=0 | H=30 | I=145
+r70: (blank)
+r71: A=North Carolina | B=66 | C=12 | D=14 | E=0 | F=0 | G=0 | H=44 | I=136
+r72: (blank)
+r73: A=North Dakota | B=0 | C=2 | D=30 | E=0 | F=1 | G=0 | H=13 | I=46
+r74: (blank)
+r75: A=Ohio | B=24 | C=8 | D=64 | E=0 | F=0 | G=0 | H=66 | I=162
+r76: (blank)
+r77: A=Oklahoma | B=6 | C=51 | D=6 | E=0 | F=0 | G=0 | H=64 | I=127
+r78: (blank)
+r79: A=Oregon | B=36 | C=12 | D=8 | E=15 | F=2 | G=0 | H=29 | I=102
+r80: (blank)
+r81: A=Pennsylvania | B=7 | C=25 | D=19 | E=0 | F=0 | G=0 | H=63 | I=114
+r82: (blank)
+r83: A=Rhode Island | B=2 | C=6 | D=0 | E=2 | F=1 | G=0 | H=4 | I=15
+r84: (blank)
+r85: A=South Carolina | B=73 | C=4 | D=72 | E=0 | F=0 | G=0 | H=20 | I=169
+r86: (blank)
+r87: A=South Dakota | B=0 | C=0 | D=78 | E=0 | F=0 | G=0 | H=16 | I=94
+r88: (blank)
+r89: A=Tennessee | B=34 | C=3 | D=25 | E=0 | F=0 | G=0 | H=42 | I=104
+r90: (blank)
+r91: A=Texas | B=52 | C=17 | D=35 | E=1 | F=0 | G=4 | H=484 | I=593
+r92: (blank)
+r93: A=Utah | B=7 | C=60 | D=5 | E=0 | F=1 | G=0 | H=22 | I=95
+r94: (blank)
+r95: A=Vermont | B=2 | C=1 | D=0 | E=2 | F=1 | G=0 | H=5 | I=11
+r96: (blank)
+r97: A=Virginia | B=22 | C=9 | D=6 | E=1 | F=0 | G=0 | H=19 | I=57
+r98: (blank)
+r99: A=Washington | B=41 | C=14 | D=14 | E=2 | F=0 | G=0 | H=52 | I=123
+r100: (blank)
+r101: A=West Virginia | B=1 | C=1 | D=3 | E=0 | F=0 | G=0 | H=5 | I=10
+r102: (blank)
+r103: A=Wisconsin | B=1 | C=18 | D=113 | E=0 | F=0 | G=0 | H=41 | I=173
+r104: (blank)
+r105: A=Wyoming | B=14 | C=8 | D=6 | E=0 | F=0 | G=0 | H=27 | I=55
+r106: (blank)
+r107: A=Total | B=633 | C=771 | D=1699 | E=440 | F=51 | G=38 | H=2110 | I=5742
+
+### Sheet "2007": 107 rows x 9 columns (Excel rows 1..107, columns A..I)
+merged cells: D21:D22, I57:I58, B29:B30, B23:B24, H39:H40, E65:E66, G65:G66, A99:A100, D87:D88, B37:B38, F13:F14, H13:H14, H105:H106, C27:C28, H15:H16, F57:F58, E25:E26, H23:H24, E93:E94, B97:B98, A79:A80, E13:E14, B17:B18, G13:G14, B77:B78, A45:A46, D17:D18, D77:D78, C45:C46, H41:H42, B11:B12, D11:D12, G7:G8, I7:I8, A87:A88, D75:D76, I71:I72, C47:C48, F75:F76, A89:A90
+(whole sheet shown; Excel row numbers)
+r1: A=Station Counts by State and Fuel Type
+r2: A=State | B=Biodiesel | C=CNG | D=E85 | G=LNG | I=Total
+r3: (blank)
+r4: E=Electric | F=Hydrogen | H=Propane
+r5: A=Alabama | B=13 | C=3 | D=3 | E=0 | F=0 | G=0 | H=52 | I=71
+r6: (blank)
+r7: A=Alaska | B=0 | C=1 | D=0 | E=0 | F=0 | G=0 | H=10 | I=11
+r8: (blank)
+r9: A=Arizona | B=10 | C=37 | D=13 | E=12 | F=1 | G=3 | H=58 | I=134
+r10: (blank)
+r11: A=Arkansas | B=3 | C=3 | D=4 | E=0 | F=0 | G=0 | H=41 | I=51
+r12: (blank)
+r13: A=California | B=39 | C=186 | D=6 | E=367 | F=23 | G=29 | H=206 | I=856
+r14: (blank)
+r15: A=Colorado | B=30 | C=21 | D=45 | E=2 | F=0 | G=0 | H=59 | I=157
+r16: (blank)
+r17: A=Connecticut | B=1 | C=10 | D=2 | E=3 | F=0 | G=0 | H=16 | I=32
+r18: (blank)
+r19: A=Delaware | B=3 | C=1 | D=1 | E=0 | F=0 | G=0 | H=3 | I=8
+r20: (blank)
+r21: A=District of Columbia | B=1 | C=1 | D=3 | E=0 | F=1 | G=0 | H=0 | I=6
+r22: (blank)
+r23: A=Florida | B=14 | C=17 | D=11 | E=2 | F=1 | G=0 | H=49 | I=94
+r24: (blank)
+r25: A=Georgia | B=27 | C=19 | D=11 | E=0 | F=0 | G=0 | H=39 | I=96
+r26: (blank)
+r27: A=Hawaii | B=7 | C=0 | D=0 | E=4 | F=1 | G=0 | H=4 | I=16
+r28: (blank)
+r29: A=Idaho | B=34 | C=7 | D=4 | E=0 | F=0 | G=1 | H=27 | I=73
+r30: (blank)
+r31: A=Illinois | B=13 | C=14 | D=159 | E=0 | F=0 | G=0 | H=58 | I=244
+r32: (blank)
+r33: A=Indiana | B=11 | C=15 | D=98 | E=0 | F=0 | G=0 | H=34 | I=158
+r34: (blank)
+r35: A=Iowa | B=13 | C=0 | D=75 | E=0 | F=0 | G=0 | H=24 | I=112
+r36: (blank)
+r37: A=Kansas | B=4 | C=3 | D=20 | E=0 | F=0 | G=0 | H=46 | I=73
+r38: (blank)
+r39: A=Kentucky | B=8 | C=0 | D=8 | E=0 | F=0 | G=0 | H=18 | I=34
+r40: (blank)
+r41: A=Louisiana | B=2 | C=10 | D=1 | E=0 | F=0 | G=0 | H=11 | I=24
+r42: (blank)
+r43: A=Maine | B=2 | C=1 | D=0 | E=0 | F=0 | G=0 | H=8 | I=11
+r44: (blank)
+r45: A=Maryland | B=6 | C=15 | D=8 | E=0 | F=0 | G=0 | H=15 | I=44
+r46: (blank)
+r47: A=Massachusetts | B=7 | C=11 | D=0 | E=18 | F=0 | G=0 | H=23 | I=59
+r48: (blank)
+r49: A=Michigan | B=18 | C=13 | D=51 | E=0 | F=2 | G=0 | H=80 | I=164
+r50: (blank)
+r51: A=Minnesota | B=3 | C=1 | D=313 | E=0 | F=0 | G=0 | H=31 | I=348
+r52: (blank)
+r53: A=Mississippi | B=5 | C=0 | D=1 | E=0 | F=0 | G=0 | H=36 | I=42
+r54: (blank)
+r55: A=Missouri | B=33 | C=7 | D=69 | E=0 | F=0 | G=0 | H=77 | I=186
+r56: (blank)
+r57: A=Montana | B=4 | C=3 | D=2 | E=0 | F=0 | G=0 | H=31 | I=40
+r58: (blank)
+r59: A=Nebraska | B=5 | C=2 | D=27 | E=0 | F=0 | G=0 | H=19 | I=53
+r60: (blank)
+r61: A=Nevada | B=27 | C=11 | D=6 | E=0 | F=1 | G=0 | H=28 | I=73
+r62: (blank)
+r63: A=New Hampshire | B=13 | C=3 | D=0 | E=10 | F=0 | G=0 | H=11 | I=37
+r64: (blank)
+r65: A=New Jersey | B=0 | C=11 | D=0 | E=0 | F=0 | G=0 | H=10 | I=21
+r66: (blank)
+r67: A=New Mexico | B=5 | C=10 | D=6 | E=0 | F=0 | G=0 | H=54 | I=75
+r68: (blank)
+r69: A=New York | B=9 | C=37 | D=8 | E=1 | F=0 | G=0 | H=28 | I=83
+r70: (blank)
+r71: A=North Carolina | B=63 | C=11 | D=12 | E=0 | F=0 | G=0 | H=52 | I=138
+r72: (blank)
+r73: A=North Dakota | B=0 | C=4 | D=23 | E=0 | F=0 | G=0 | H=14 | I=41
+r74: (blank)
+r75: A=Ohio | B=29 | C=11 | D=47 | E=0 | F=0 | G=0 | H=68 | I=155
+r76: (blank)
+r77: A=Oklahoma | B=8 | C=50 | D=4 | E=0 | F=0 | G=0 | H=69 | I=131
+r78: (blank)
+r79: A=Oregon | B=35 | C=13 | D=6 | E=8 | F=0 | G=0 | H=32 | I=94
+r80: (blank)
+r81: A=Pennsylvania | B=36 | C=29 | D=12 | E=0 | F=1 | G=0 | H=72 | I=150
+r82: (blank)
+r83: A=Rhode Island | B=0 | C=7 | D=0 | E=2 | F=0 | G=0 | H=4 | I=13
+r84: (blank)
+r85: A=South Carolina | B=73 | C=3 | D=55 | E=1 | F=0 | G=0 | H=27 | I=159
+r86: (blank)
+r87: A=South Dakota | B=0 | C=0 | D=59 | E=0 | F=0 | G=0 | H=17 | I=76
+r88: (blank)
+r89: A=Tennessee | B=50 | C=4 | D=11 | E=0 | F=0 | G=0 | H=53 | I=118
+r90: (blank)
+r91: A=Texas | B=55 | C=14 | D=33 | E=1 | F=0 | G=2 | H=530 | I=635
+r92: (blank)
+r93: A=Utah | B=6 | C=60 | D=4 | E=0 | F=0 | G=0 | H=23 | I=93
+r94: (blank)
+r95: A=Vermont | B=7 | C=1 | D=0 | E=1 | F=1 | G=0 | H=5 | I=15
+r96: (blank)
+r97: A=Virginia | B=18 | C=9 | D=5 | E=0 | F=1 | G=0 | H=21 | I=54
+r98: (blank)
+r99: A=Washington | B=37 | C=13 | D=7 | E=0 | F=0 | G=0 | H=55 | I=112
+r100: (blank)
+r101: A=West Virginia | B=0 | C=2 | D=3 | E=0 | F=0 | G=0 | H=7 | I=12
+r102: (blank)
+r103: A=Wisconsin | B=4 | C=19 | D=84 | E=0 | F=0 | G=0 | H=45 | I=152
+r104: (blank)
+r105: A=Wyoming | B=14 | C=8 | D=5 | E=0 | F=0 | G=0 | H=31 | I=58
+r106: (blank)
+r107: A=Total | B=805 | C=731 | D=1325 | E=432 | F=33 | G=35 | H=2331 | I=5692

@@ -1,0 +1,923 @@
+FILE wa_ofm_april1_population.xlsx (Excel workbook) with 2 sheet(s): ["Population", "Notations"]
+
+### Sheet "Population": 455 rows x 11 columns (Excel rows 1..455, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=April 1, 2026 Population of Cities, Towns and Counties
+r2: A=Used for Allocation of Selected State Revenues
+r3: A=Office of Financial Management, Forecasting and Research Division
+r4: (blank)
+r5: A=Line | B=Filter | C=County | D=Jurisdiction | E=2020 Population Census | F=2021 Population Estimate¹ | G=2022 Population Estimate | H=2023 Population Estimate | I=2024 Population Estimate | J=2025 Population Estimate | K=2026 Population Estimate
+r6: A=1 | B=1 | C=Adams | D=Adams County | E=20613 | F=20900 | G=21100 | H=21200 | I=21475 | J=21550 | K=22000
+r7: A=2 | B=2 | C=Adams | D=Unincorporated Adams County | E=9472 | F=9575 | G=9575 | H=9585 | I=9628 | J=9640 | K=9730
+r8: A=3 | B=3 | C=Adams | D=Incorporated Adams County | E=11141 | F=11325 | G=11525 | H=11615 | I=11847 | J=11910 | K=12270
+r9: A=4 | B=4 | C=Adams | D=Hatton | E=79 | F=80 | G=80 | H=80 | I=167 | J=165 | K=175
+r10: A=5 | B=4 | C=Adams | D=Lind | E=535 | F=535 | G=535 | H=535 | I=535 | J=535 | K=535
+r11: A=6 | B=4 | C=Adams | D=Othello | E=8549 | F=8725 | G=8920 | H=9005 | I=9145 | J=9210 | K=9560
+r12: A=7 | B=4 | C=Adams | D=Ritzville | E=1767 | F=1775 | G=1780 | H=1785 | I=1790 | J=1790 | K=1790
+r13: A=8 | B=4 | C=Adams | D=Washtucna | E=211 | F=210 | G=210 | H=210 | I=210 | J=210 | K=210
+r14: A=9 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r15: A=10 | B=1 | C=Asotin | D=Asotin County | E=22285 | F=22500 | G=22600 | H=22650 | I=22725 | J=22750 | K=22950
+r16: A=11 | B=2 | C=Asotin | D=Unincorporated Asotin County | E=13920 | F=14070 | G=14165 | H=14205 | I=14260 | J=14285 | K=14375
+r17: A=12 | B=3 | C=Asotin | D=Incorporated Asotin County | E=8365 | F=8430 | G=8435 | H=8445 | I=8465 | J=8465 | K=8575
+r18: A=13 | B=4 | C=Asotin | D=Asotin | E=1204 | F=1215 | G=1220 | H=1225 | I=1225 | J=1225 | K=1225
+r19: A=14 | B=4 | C=Asotin | D=Clarkston | E=7161 | F=7215 | G=7215 | H=7220 | I=7240 | J=7240 | K=7350
+r20: A=15 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r21: A=16 | B=1 | C=Benton | D=Benton County | E=206873 | F=209400 | G=212300 | H=215500 | I=217850 | J=219625 | K=223200
+r22: A=17 | B=2 | C=Benton | D=Unincorporated Benton County | E=36556 | F=36760 | G=37445 | H=37615 | I=37805 | J=37980 | K=38190
+r23: A=18 | B=3 | C=Benton | D=Incorporated Benton County | E=170317 | F=172640 | G=174855 | H=177885 | I=180045 | J=181645 | K=185010
+r24: A=19 | B=4 | C=Benton | D=Benton City | E=3479 | F=3500 | G=3710 | H=3810 | I=3845 | J=3845 | K=3935
+r25: A=20 | B=4 | C=Benton | D=Kennewick | E=83921 | F=84620 | G=85320 | H=86470 | I=87120 | J=87790 | K=89220
+r26: A=21 | B=4 | C=Benton | D=Prosser | E=6062 | F=6130 | G=6195 | H=6445 | I=6610 | J=6650 | K=6745
+r27: A=22 | B=4 | C=Benton | D=Richland | E=60560 | F=61320 | G=62220 | H=63320 | I=64190 | J=64930 | K=66290
+r28: A=23 | B=4 | C=Benton | D=West Richland | E=16295 | F=17070 | G=17410 | H=17840 | I=18280 | J=18430 | K=18820
+r29: A=24 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r30: A=25 | B=1 | C=Chelan | D=Chelan County | E=79141 | F=80000 | G=80650 | H=81500 | I=82300 | J=82900 | K=83525
+r31: A=26 | B=2 | C=Chelan | D=Unincorporated Chelan County | E=32507 | F=33140 | G=33460 | H=33875 | I=34320 | J=34545 | K=34765
+r32: A=27 | B=3 | C=Chelan | D=Incorporated Chelan County | E=46634 | F=46860 | G=47190 | H=47625 | I=47980 | J=48355 | K=48760
+r33: A=28 | B=4 | C=Chelan | D=Cashmere | E=3248 | F=3260 | G=3280 | H=3355 | I=3390 | J=3420 | K=3435
+r34: A=29 | B=4 | C=Chelan | D=Chelan | E=4222 | F=4320 | G=4390 | H=4470 | I=4580 | J=4630 | K=4665
+r35: A=30 | B=4 | C=Chelan | D=Entiat | E=1326 | F=1340 | G=1355 | H=1360 | I=1375 | J=1520 | K=1545
+r36: A=31 | B=4 | C=Chelan | D=Leavenworth | E=2263 | F=2390 | G=2515 | H=2590 | I=2595 | J=2615 | K=2635
+r37: A=32 | B=4 | C=Chelan | D=Wenatchee | E=35575 | F=35550 | G=35650 | H=35850 | I=36040 | J=36170 | K=36480
+r38: A=33 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r39: A=34 | B=1 | C=Clallam | D=Clallam County | E=77155 | F=77750 | G=77625 | H=78075 | I=78550 | J=78650 | K=79250
+r40: A=35 | B=2 | C=Clallam | D=Unincorporated Clallam County | E=45836 | F=46170 | G=45850 | H=46090 | I=46320 | J=46375 | K=46765
+r41: A=36 | B=3 | C=Clallam | D=Incorporated Clallam County | E=31319 | F=31580 | G=31775 | H=31985 | I=32230 | J=32275 | K=32485
+r42: A=37 | B=4 | C=Clallam | D=Forks | E=3335 | F=3335 | G=3360 | H=3395 | I=3415 | J=3425 | K=3510
+r43: A=38 | B=4 | C=Clallam | D=Port Angeles | E=19960 | F=20120 | G=20200 | H=20240 | I=20410 | J=20440 | K=20370
+r44: A=39 | B=4 | C=Clallam | D=Sequim | E=8024 | F=8125 | G=8215 | H=8350 | I=8405 | J=8410 | K=8605
+r45: A=40 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r46: A=41 | B=1 | C=Clark | D=Clark County | E=503311 | F=513100 | G=520900 | H=527400 | I=536300 | J=542400 | K=550000
+r47: A=42 | B=2 | C=Clark | D=Unincorporated Clark County | E=233048 | F=236200 | G=237650 | H=240155 | I=243830 | J=245750 | K=249320
+r48: A=43 | B=3 | C=Clark | D=Incorporated Clark County | E=270263 | F=276900 | G=283250 | H=287245 | I=292470 | J=296650 | K=300680
+r49: A=44 | B=4 | C=Clark | D=Battle Ground | E=20743 | F=21160 | G=21780 | H=21910 | I=22470 | J=22790 | K=23570
+r50: A=45 | B=4 | C=Clark | D=Camas | E=26065 | F=26870 | G=27250 | H=27420 | I=27660 | J=27970 | K=28490
+r51: A=46 | B=4 | C=Clark | D=La Center | E=3424 | F=3605 | G=3835 | H=3890 | I=4045 | J=4270 | K=4440
+r52: A=47 | B=4 | C=Clark | D=Ridgefield | E=10325 | F=11910 | G=13640 | H=15180 | I=15790 | J=16290 | K=16820
+r53: A=48 | B=4 | C=Clark | D=Vancouver | E=190915 | F=194400 | G=197600 | H=199600 | I=202600 | J=205100 | K=207000
+r54: A=49 | B=4 | C=Clark | D=Washougal | E=17039 | F=17200 | G=17390 | H=17490 | I=18150 | J=18360 | K=18490
+r55: A=50 | B=4 | C=Clark | D=Woodland (part) | E=84 | F=85 | G=85 | H=85 | I=85 | J=85 | K=85
+r56: A=51 | B=4 | C=Clark | D=Yacolt | E=1668 | F=1670 | G=1670 | H=1670 | I=1670 | J=1785 | K=1785
+r57: A=52 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r58: A=53 | B=1 | C=Columbia | D=Columbia County | E=3952 | F=3950 | G=3950 | H=3950 | I=3975 | J=3950 | K=3925
+r59: A=54 | B=2 | C=Columbia | D=Unincorporated Columbia County | E=1385 | F=1380 | G=1385 | H=1385 | I=1410 | J=1390 | K=1375
+r60: A=55 | B=3 | C=Columbia | D=Incorporated Columbia County | E=2567 | F=2570 | G=2565 | H=2565 | I=2565 | J=2560 | K=2550
+r61: A=56 | B=4 | C=Columbia | D=Dayton | E=2448 | F=2450 | G=2445 | H=2445 | I=2445 | J=2440 | K=2435
+r62: A=57 | B=4 | C=Columbia | D=Starbuck | E=119 | F=120 | G=120 | H=120 | I=120 | J=120 | K=115
+r63: A=58 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r64: A=59 | B=1 | C=Cowlitz | D=Cowlitz County | E=110730 | F=111500 | G=112350 | H=113000 | I=113900 | J=114500 | K=114900
+r65: A=60 | B=2 | C=Cowlitz | D=Unincorporated Cowlitz County | E=48339 | F=49115 | G=49850 | H=50105 | I=50775 | J=51205 | K=51360
+r66: A=61 | B=3 | C=Cowlitz | D=Incorporated Cowlitz County | E=62391 | F=62385 | G=62500 | H=62895 | I=63125 | J=63295 | K=63540
+r67: A=62 | B=4 | C=Cowlitz | D=Castle Rock | E=2446 | F=2445 | G=2445 | H=2460 | I=2465 | J=2470 | K=2475
+r68: A=63 | B=4 | C=Cowlitz | D=Kalama | E=2960 | F=3010 | G=3065 | H=3070 | I=3160 | J=3165 | K=3170
+r69: A=64 | B=4 | C=Cowlitz | D=Kelso | E=12720 | F=12720 | G=12720 | H=12750 | I=12780 | J=12850 | K=12880
+r70: A=65 | B=4 | C=Cowlitz | D=Longview | E=37818 | F=37750 | G=37780 | H=38130 | I=38230 | J=38310 | K=38450
+r71: A=66 | B=4 | C=Cowlitz | D=Woodland (part) | E=6447 | F=6460 | G=6490 | H=6485 | I=6490 | J=6500 | K=6565
+r72: A=67 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r73: A=68 | B=1 | C=Douglas | D=Douglas County | E=42938 | F=43550 | G=44000 | H=44500 | I=45150 | J=45450 | K=45850
+r74: A=69 | B=2 | C=Douglas | D=Unincorporated Douglas County | E=23700 | F=24290 | G=24590 | H=24890 | I=25345 | J=25565 | K=25925
+r75: A=70 | B=3 | C=Douglas | D=Incorporated Douglas County | E=19238 | F=19260 | G=19410 | H=19610 | I=19805 | J=19885 | K=19925
+r76: A=71 | B=4 | C=Douglas | D=Bridgeport | E=2141 | F=2110 | G=2135 | H=2155 | I=2200 | J=2190 | K=2195
+r77: A=72 | B=4 | C=Douglas | D=Coulee Dam (part) | E=200 | F=200 | G=200 | H=200 | I=200 | J=200 | K=200
+r78: A=73 | B=4 | C=Douglas | D=East Wenatchee | E=14158 | F=14180 | G=14180 | H=14210 | I=14240 | J=14310 | K=14330
+r79: A=74 | B=4 | C=Douglas | D=Mansfield | E=326 | F=330 | G=330 | H=330 | I=335 | J=335 | K=335
+r80: A=75 | B=4 | C=Douglas | D=Rock Island | E=1279 | F=1300 | G=1425 | H=1570 | I=1680 | J=1695 | K=1705
+r81: A=76 | B=4 | C=Douglas | D=Waterville | E=1134 | F=1140 | G=1140 | H=1145 | I=1150 | J=1155 | K=1160
+r82: A=77 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r83: A=78 | B=1 | C=Ferry | D=Ferry County | E=7178 | F=7250 | G=7300 | H=7300 | I=7350 | J=7350 | K=7350
+r84: A=79 | B=2 | C=Ferry | D=Unincorporated Ferry County | E=6186 | F=6250 | G=6300 | H=6300 | I=6345 | J=6350 | K=6350
+r85: A=80 | B=3 | C=Ferry | D=Incorporated Ferry County | E=992 | F=1000 | G=1000 | H=1000 | I=1005 | J=1000 | K=1000
+r86: A=81 | B=4 | C=Ferry | D=Republic | E=992 | F=1000 | G=1000 | H=1000 | I=1005 | J=1000 | K=1000
+r87: A=82 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r88: A=83 | B=1 | C=Franklin | D=Franklin County | E=96749 | F=98350 | G=99750 | H=101100 | I=102300 | J=103250 | K=105900
+r89: A=84 | B=2 | C=Franklin | D=Unincorporated Franklin County | E=13668 | F=13990 | G=14195 | H=14325 | I=14360 | J=14535 | K=14715
+r90: A=85 | B=3 | C=Franklin | D=Incorporated Franklin County | E=83081 | F=84360 | G=85555 | H=86775 | I=87940 | J=88715 | K=91185
+r91: A=86 | B=4 | C=Franklin | D=Connell | E=5441 | F=5125 | G=4840 | H=4960 | I=5175 | J=5180 | K=5075
+r92: A=87 | B=4 | C=Franklin | D=Kahlotus | E=147 | F=145 | G=145 | H=145 | I=145 | J=145 | K=145
+r93: A=88 | B=4 | C=Franklin | D=Mesa | E=385 | F=390 | G=390 | H=390 | I=400 | J=400 | K=405
+r94: A=89 | B=4 | C=Franklin | D=Pasco | E=77108 | F=78700 | G=80180 | H=81280 | I=82220 | J=82990 | K=85560
+r95: A=90 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r96: A=91 | B=1 | C=Garfield | D=Garfield County | E=2286 | F=2300 | G=2300 | H=2300 | I=2325 | J=2300 | K=2300
+r97: A=92 | B=2 | C=Garfield | D=Unincorporated Garfield County | E=897 | F=905 | G=905 | H=905 | I=910 | J=905 | K=905
+r98: A=93 | B=3 | C=Garfield | D=Incorporated Garfield County | E=1389 | F=1395 | G=1395 | H=1395 | I=1415 | J=1395 | K=1395
+r99: A=94 | B=4 | C=Garfield | D=Pomeroy | E=1389 | F=1395 | G=1395 | H=1395 | I=1415 | J=1395 | K=1395
+r100: A=95 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r101: A=96 | B=1 | C=Grant | D=Grant County | E=99123 | F=100800 | G=101800 | H=103300 | I=105300 | J=106250 | K=107500
+r102: A=97 | B=2 | C=Grant | D=Unincorporated Grant County | E=44987 | F=45635 | G=45860 | H=46660 | I=47000 | J=47235 | K=47470
+r103: A=98 | B=3 | C=Grant | D=Incorporated Grant County | E=54136 | F=55165 | G=55940 | H=56640 | I=58300 | J=59015 | K=60030
+r104: A=99 | B=4 | C=Grant | D=Coulee City | E=549 | F=560 | G=560 | H=560 | I=560 | J=560 | K=560
+r105: A=100 | B=4 | C=Grant | D=Coulee Dam (part) | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r106: A=101 | B=4 | C=Grant | D=Electric City | E=956 | F=955 | G=960 | H=965 | I=975 | J=975 | K=970
+r107: A=102 | B=4 | C=Grant | D=Ephrata | E=8477 | F=8575 | G=8620 | H=8690 | I=8810 | J=8915 | K=9025
+r108: A=103 | B=4 | C=Grant | D=George | E=809 | F=815 | G=820 | H=885 | I=900 | J=900 | K=1000
+r109: A=104 | B=4 | C=Grant | D=Grand Coulee | E=972 | F=970 | G=965 | H=960 | I=955 | J=950 | K=955
+r110: A=105 | B=4 | C=Grant | D=Hartline | E=180 | F=180 | G=180 | H=180 | I=180 | J=180 | K=180
+r111: A=106 | B=4 | C=Grant | D=Krupp | E=49 | F=50 | G=50 | H=45 | I=45 | J=45 | K=45
+r112: A=107 | B=4 | C=Grant | D=Mattawa | E=3335 | F=3340 | G=3535 | H=3575 | I=3875 | J=3890 | K=3935
+r113: A=108 | B=4 | C=Grant | D=Moses Lake | E=25146 | F=25760 | G=26040 | H=26210 | I=27070 | J=27530 | K=27960
+r114: A=109 | B=4 | C=Grant | D=Quincy | E=7543 | F=7720 | G=7830 | H=8065 | I=8220 | J=8330 | K=8560
+r115: A=110 | B=4 | C=Grant | D=Royal City | E=1776 | F=1855 | G=1910 | H=1910 | I=1960 | J=1960 | K=1960
+r116: A=111 | B=4 | C=Grant | D=Soap Lake | E=1691 | F=1695 | G=1740 | H=1765 | I=1795 | J=1810 | K=1850
+r117: A=112 | B=4 | C=Grant | D=Warden | E=2449 | F=2485 | G=2525 | H=2625 | I=2750 | J=2765 | K=2825
+r118: A=113 | B=4 | C=Grant | D=Wilson Creek | E=204 | F=205 | G=205 | H=205 | I=205 | J=205 | K=205
+r119: A=114 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r120: A=115 | B=1 | C=Grays Harbor | D=Grays Harbor County | E=75636 | F=76050 | G=76400 | H=77000 | I=77400 | J=77750 | K=78150
+r121: A=116 | B=2 | C=Grays Harbor | D=Unincorporated Grays Harbor County | E=28993 | F=29020 | G=29125 | H=29370 | I=29420 | J=29470 | K=29515
+r122: A=117 | B=3 | C=Grays Harbor | D=Incorporated Grays Harbor County | E=46643 | F=47030 | G=47275 | H=47630 | I=47980 | J=48280 | K=48635
+r123: A=118 | B=4 | C=Grays Harbor | D=Aberdeen | E=17013 | F=17050 | G=17040 | H=17080 | I=17100 | J=17200 | K=17240
+r124: A=119 | B=4 | C=Grays Harbor | D=Cosmopolis | E=1638 | F=1655 | G=1665 | H=1670 | I=1680 | J=1680 | K=1685
+r125: A=120 | B=4 | C=Grays Harbor | D=Elma | E=3438 | F=3450 | G=3460 | H=3480 | I=3505 | J=3535 | K=3540
+r126: A=121 | B=4 | C=Grays Harbor | D=Hoquiam | E=8776 | F=8785 | G=8785 | H=8795 | I=8800 | J=8810 | K=8820
+r127: A=122 | B=4 | C=Grays Harbor | D=McCleary | E=1997 | F=2040 | G=2040 | H=2120 | I=2085 | J=2085 | K=2085
+r128: A=123 | B=4 | C=Grays Harbor | D=Montesano | E=4138 | F=4145 | G=4150 | H=4090 | I=4135 | J=4135 | K=4150
+r129: A=124 | B=4 | C=Grays Harbor | D=Oakville | E=715 | F=710 | G=720 | H=720 | I=720 | J=720 | K=720
+r130: A=125 | B=4 | C=Grays Harbor | D=Ocean Shores | E=6715 | F=6965 | G=7160 | H=7380 | I=7630 | J=7755 | K=7985
+r131: A=126 | B=4 | C=Grays Harbor | D=Westport | E=2213 | F=2230 | G=2255 | H=2295 | I=2325 | J=2360 | K=2410
+r132: A=127 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r133: A=128 | B=1 | C=Island | D=Island County | E=86857 | F=87100 | G=87700 | H=88150 | I=88650 | J=88700 | K=89000
+r134: A=129 | B=2 | C=Island | D=Unincorporated Island County | E=59146 | F=59310 | G=59820 | H=60210 | I=60540 | J=60650 | K=60830
+r135: A=130 | B=3 | C=Island | D=Incorporated Island County | E=27711 | F=27790 | G=27880 | H=27940 | I=28110 | J=28050 | K=28170
+r136: A=131 | B=4 | C=Island | D=Coupeville | E=1942 | F=1950 | G=1965 | H=1995 | I=2020 | J=2030 | K=2035
+r137: A=132 | B=4 | C=Island | D=Langley | E=1147 | F=1150 | G=1155 | H=1165 | I=1190 | J=1200 | K=1205
+r138: A=133 | B=4 | C=Island | D=Oak Harbor | E=24622 | F=24690 | G=24760 | H=24780 | I=24900 | J=24820 | K=24930
+r139: A=134 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r140: A=135 | B=1 | C=Jefferson | D=Jefferson County | E=32977 | F=33100 | G=33350 | H=33425 | I=33700 | J=33825 | K=34100
+r141: A=136 | B=2 | C=Jefferson | D=Unincorporated Jefferson County | E=22829 | F=22880 | G=23060 | H=23095 | I=23170 | J=23245 | K=23320
+r142: A=137 | B=3 | C=Jefferson | D=Incorporated Jefferson County | E=10148 | F=10220 | G=10290 | H=10330 | I=10530 | J=10580 | K=10780
+r143: A=138 | B=4 | C=Jefferson | D=Port Townsend | E=10148 | F=10220 | G=10290 | H=10330 | I=10530 | J=10580 | K=10780
+r144: A=139 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r145: A=140 | B=1 | C=King | D=King County | E=2269675 | F=2287050 | G=2317700 | H=2347800 | I=2378100 | J=2411700 | K=2424700
+r146: A=141 | B=2 | C=King | D=Unincorporated King County | E=246266 | F=247385 | G=248160 | H=249060 | I=249575 | J=250225 | K=250540
+r147: A=142 | B=3 | C=King | D=Incorporated King County | E=2023409 | F=2039665 | G=2069540 | H=2098740 | I=2128525 | J=2161475 | K=2174160
+r148: A=143 | B=4 | C=King | D=Algona | E=3290 | F=3290 | G=3300 | H=3315 | I=3335 | J=3335 | K=3335
+r149: A=144 | B=4 | C=King | D=Auburn (part) | E=77243 | F=78040 | G=78690 | H=78760 | I=78890 | J=80260 | K=80290
+r150: A=145 | B=4 | C=King | D=Beaux Arts Village | E=317 | F=315 | G=315 | H=315 | I=315 | J=310 | K=310
+r151: A=146 | B=4 | C=King | D=Bellevue | E=151854 | F=152600 | G=153900 | H=154600 | I=155000 | J=158000 | K=158300
+r152: A=147 | B=4 | C=King | D=Black Diamond | E=4697 | F=5320 | G=6145 | H=6880 | I=7195 | J=7435 | K=7550
+r153: A=148 | B=4 | C=King | D=Bothell (part) | E=28956 | F=28930 | G=29210 | H=29280 | I=30290 | J=31340 | K=31480
+r154: A=149 | B=4 | C=King | D=Burien | E=52066 | F=52430 | G=52490 | H=52560 | I=53000 | J=53320 | K=53470
+r155: A=150 | B=4 | C=King | D=Carnation | E=2158 | F=2150 | G=2160 | H=2225 | I=2250 | J=2320 | K=2415
+r156: A=151 | B=4 | C=King | D=Clyde Hill | E=3126 | F=3110 | G=3110 | H=3115 | I=3100 | J=3095 | K=3100
+r157: A=152 | B=4 | C=King | D=Covington | E=20777 | F=20890 | G=21200 | H=21600 | I=22000 | J=22160 | K=22200
+r158: A=153 | B=4 | C=King | D=Des Moines | E=32888 | F=33100 | G=33160 | H=33260 | I=33400 | J=33540 | K=33690
+r159: A=154 | B=4 | C=King | D=Duvall | E=8034 | F=8125 | G=8320 | H=8530 | I=8780 | J=8810 | K=8910
+r160: A=155 | B=4 | C=King | D=Enumclaw (part) | E=12543 | F=12830 | G=12910 | H=13090 | I=13350 | J=13400 | K=13440
+r161: A=156 | B=4 | C=King | D=Federal Way | E=101030 | F=101700 | G=101800 | H=102000 | I=102500 | J=102900 | K=103000
+r162: A=157 | B=4 | C=King | D=Hunts Point | E=457 | F=455 | G=460 | H=460 | I=460 | J=455 | K=455
+r163: A=158 | B=4 | C=King | D=Issaquah | E=40051 | F=40640 | G=40950 | H=41290 | I=41500 | J=41560 | K=41590
+r164: A=159 | B=4 | C=King | D=Kenmore | E=23914 | F=24050 | G=24090 | H=24230 | I=24350 | J=24520 | K=24600
+r165: A=160 | B=4 | C=King | D=Kent | E=136588 | F=137700 | G=137900 | H=139100 | I=140400 | J=140100 | K=140400
+r166: A=161 | B=4 | C=King | D=Kirkland | E=92175 | F=92900 | G=93570 | H=96920 | I=96710 | J=97850 | K=98860
+r167: A=162 | B=4 | C=King | D=Lake Forest Park | E=13630 | F=13630 | G=13620 | H=13660 | I=13680 | J=13700 | K=13700
+r168: A=163 | B=4 | C=King | D=Maple Valley | E=28013 | F=28640 | G=28920 | H=29250 | I=29320 | J=29340 | K=29340
+r169: A=164 | B=4 | C=King | D=Medina | E=2915 | F=2920 | G=2915 | H=2925 | I=2920 | J=2915 | K=2915
+r170: A=165 | B=4 | C=King | D=Mercer Island | E=25748 | F=25790 | G=25780 | H=25800 | I=25830 | J=25850 | K=25870
+r171: A=166 | B=4 | C=King | D=Milton (part) | E=1640 | F=1630 | G=1630 | H=1635 | I=1635 | J=1640 | K=1770
+r172: A=167 | B=4 | C=King | D=Newcastle | E=13017 | F=13310 | G=13560 | H=13610 | I=13750 | J=13880 | K=13940
+r173: A=168 | B=4 | C=King | D=Normandy Park | E=6771 | F=6785 | G=6790 | H=6840 | I=6855 | J=6855 | K=6860
+r174: A=169 | B=4 | C=King | D=North Bend | E=7461 | F=7685 | G=7915 | H=8120 | I=8260 | J=8590 | K=8700
+r175: A=170 | B=4 | C=King | D=Pacific (part) | E=7194 | F=7215 | G=7230 | H=7230 | I=7230 | J=7240 | K=7245
+r176: A=171 | B=4 | C=King | D=Redmond | E=73256 | F=73910 | G=75270 | H=77490 | I=80040 | J=82380 | K=83320
+r177: A=172 | B=4 | C=King | D=Renton | E=106785 | F=107100 | G=107500 | H=107900 | I=108800 | J=109700 | K=109800
+r178: A=173 | B=4 | C=King | D=Sammamish | E=67455 | F=67940 | G=68150 | H=68280 | I=68410 | J=68480 | K=68500
+r179: A=174 | B=4 | C=King | D=SeaTac | E=31454 | F=32000 | G=31910 | H=31740 | I=32710 | J=32990 | K=33210
+r180: A=175 | B=4 | C=King | D=Seattle | E=737015 | F=742400 | G=762500 | H=779200 | I=797700 | J=816600 | K=823400
+r181: A=176 | B=4 | C=King | D=Shoreline | E=58608 | F=59260 | G=60320 | H=61120 | I=61910 | J=63740 | K=64710
+r182: A=177 | B=4 | C=King | D=Skykomish | E=161 | F=160 | G=165 | H=165 | I=165 | J=165 | K=165
+r183: A=178 | B=4 | C=King | D=Snoqualmie | E=14121 | F=14490 | G=14490 | H=14500 | I=14520 | J=14550 | K=14550
+r184: A=179 | B=4 | C=King | D=Tukwila | E=21798 | F=22000 | G=22620 | H=22780 | I=22930 | J=22960 | K=23290
+r185: A=180 | B=4 | C=King | D=Woodinville | E=13069 | F=13100 | G=13450 | H=13830 | I=13900 | J=14060 | K=14350
+r186: A=181 | B=4 | C=King | D=Yarrow Point | E=1134 | F=1125 | G=1125 | H=1135 | I=1135 | J=1130 | K=1130
+r187: A=182 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r188: A=183 | B=1 | C=Kitsap | D=Kitsap County | E=275611 | F=277700 | G=280900 | H=283200 | I=286100 | J=288900 | K=291800
+r189: A=184 | B=2 | C=Kitsap | D=Unincorporated Kitsap County | E=179719 | F=180840 | G=182040 | H=183500 | I=184070 | J=185110 | K=185830
+r190: A=185 | B=3 | C=Kitsap | D=Incorporated Kitsap County | E=95892 | F=96860 | G=98860 | H=99700 | I=102030 | J=103790 | K=105970
+r191: A=186 | B=4 | C=Kitsap | D=Bainbridge Island | E=24825 | F=24930 | G=25060 | H=25180 | I=25330 | J=25530 | K=25650
+r192: A=187 | B=4 | C=Kitsap | D=Bremerton | E=43505 | F=43970 | G=45220 | H=44640 | I=45390 | J=45890 | K=46310
+r193: A=188 | B=4 | C=Kitsap | D=Port Orchard | E=15587 | F=15960 | G=16400 | H=17480 | I=18300 | J=19260 | K=20500
+r194: A=189 | B=4 | C=Kitsap | D=Poulsbo | E=11975 | F=12000 | G=12180 | H=12400 | I=13010 | J=13110 | K=13510
+r195: A=190 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r196: A=191 | B=1 | C=Kittitas | D=Kittitas County | E=46468 | F=45225 | G=47200 | H=47300 | I=48600 | J=48950 | K=49250
+r197: A=192 | B=2 | C=Kittitas | D=Unincorporated Kittitas County | E=20567 | F=20530 | G=21045 | H=21180 | I=22385 | J=22405 | K=22445
+r198: A=193 | B=3 | C=Kittitas | D=Incorporated Kittitas County | E=25901 | F=24695 | G=26155 | H=26120 | I=26215 | J=26545 | K=26805
+r199: A=194 | B=4 | C=Kittitas | D=Cle Elum | E=2157 | F=2210 | G=2250 | H=2255 | I=2265 | J=2300 | K=2315
+r200: A=195 | B=4 | C=Kittitas | D=Ellensburg | E=20797 | F=19530 | G=20940 | H=20900 | I=20970 | J=21260 | K=21500
+r201: A=196 | B=4 | C=Kittitas | D=Kittitas | E=1438 | F=1440 | G=1440 | H=1440 | I=1445 | J=1445 | K=1445
+r202: A=197 | B=4 | C=Kittitas | D=Roslyn | E=950 | F=955 | G=960 | H=960 | I=965 | J=965 | K=965
+r203: A=198 | B=4 | C=Kittitas | D=South Cle Elum | E=559 | F=560 | G=565 | H=565 | I=570 | J=575 | K=580
+r204: A=199 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r205: A=200 | B=1 | C=Klickitat | D=Klickitat County | E=22735 | F=23000 | G=23150 | H=23250 | I=23450 | J=23600 | K=23700
+r206: A=201 | B=2 | C=Klickitat | D=Unincorporated Klickitat County | E=16019 | F=16255 | G=16405 | H=16485 | I=16605 | J=16755 | K=16835
+r207: A=202 | B=3 | C=Klickitat | D=Incorporated Klickitat County | E=6716 | F=6745 | G=6745 | H=6765 | I=6845 | J=6845 | K=6865
+r208: A=203 | B=4 | C=Klickitat | D=Bingen | E=778 | F=780 | G=780 | H=780 | I=780 | J=780 | K=795
+r209: A=204 | B=4 | C=Klickitat | D=Goldendale | E=3453 | F=3475 | G=3475 | H=3485 | I=3515 | J=3500 | K=3500
+r210: A=205 | B=4 | C=Klickitat | D=White Salmon | E=2485 | F=2490 | G=2490 | H=2500 | I=2550 | J=2565 | K=2570
+r211: A=206 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r212: A=207 | B=1 | C=Lewis | D=Lewis County | E=82149 | F=82700 | G=83400 | H=84075 | I=84950 | J=85550 | K=86550
+r213: A=208 | B=2 | C=Lewis | D=Unincorporated Lewis County | E=49461 | F=49840 | G=50185 | H=50580 | I=50550 | J=50765 | K=51140
+r214: A=209 | B=3 | C=Lewis | D=Incorporated Lewis County | E=32688 | F=32860 | G=33215 | H=33495 | I=34400 | J=34785 | K=35410
+r215: A=210 | B=4 | C=Lewis | D=Centralia | E=18183 | F=18280 | G=18360 | H=18400 | I=18510 | J=18730 | K=19130
+r216: A=211 | B=4 | C=Lewis | D=Chehalis | E=7439 | F=7350 | G=7365 | H=7400 | I=7480 | J=7515 | K=7590
+r217: A=212 | B=4 | C=Lewis | D=Morton | E=1036 | F=1055 | G=1070 | H=1080 | I=1085 | J=1095 | K=1095
+r218: A=213 | B=4 | C=Lewis | D=Mossyrock | E=768 | F=775 | G=780 | H=785 | I=800 | J=815 | K=820
+r219: A=214 | B=4 | C=Lewis | D=Napavine | E=1888 | F=1895 | G=1955 | H=1995 | I=2040 | J=2050 | K=2055
+r220: A=215 | B=4 | C=Lewis | D=Pe Ell | E=642 | F=640 | G=650 | H=655 | I=655 | J=660 | K=670
+r221: A=216 | B=4 | C=Lewis | D=Toledo | E=631 | F=635 | G=685 | H=695 | I=700 | J=710 | K=715
+r222: A=217 | B=4 | C=Lewis | D=Vader | E=629 | F=645 | G=655 | H=650 | I=665 | J=690 | K=710
+r223: A=218 | B=4 | C=Lewis | D=Winlock | E=1472 | F=1585 | G=1695 | H=1835 | I=2465 | J=2520 | K=2625
+r224: A=219 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r225: A=220 | B=1 | C=Lincoln | D=Lincoln County | E=10876 | F=10900 | G=11050 | H=11125 | I=11300 | J=11250 | K=11300
+r226: A=221 | B=2 | C=Lincoln | D=Unincorporated Lincoln County | E=5290 | F=5320 | G=5440 | H=5490 | I=5640 | J=5655 | K=5685
+r227: A=222 | B=3 | C=Lincoln | D=Incorporated Lincoln County | E=5586 | F=5580 | G=5610 | H=5635 | I=5660 | J=5595 | K=5615
+r228: A=223 | B=4 | C=Lincoln | D=Almira | E=318 | F=315 | G=320 | H=320 | I=320 | J=315 | K=315
+r229: A=224 | B=4 | C=Lincoln | D=Creston | E=213 | F=215 | G=215 | H=220 | I=225 | J=220 | K=225
+r230: A=225 | B=4 | C=Lincoln | D=Davenport | E=1703 | F=1705 | G=1710 | H=1725 | I=1730 | J=1720 | K=1730
+r231: A=226 | B=4 | C=Lincoln | D=Harrington | E=429 | F=425 | G=430 | H=435 | I=435 | J=430 | K=430
+r232: A=227 | B=4 | C=Lincoln | D=Odessa | E=896 | F=890 | G=890 | H=890 | I=895 | J=875 | K=875
+r233: A=228 | B=4 | C=Lincoln | D=Reardan | E=637 | F=640 | G=650 | H=650 | I=655 | J=645 | K=650
+r234: A=229 | B=4 | C=Lincoln | D=Sprague | E=495 | F=495 | G=500 | H=500 | I=500 | J=495 | K=495
+r235: A=230 | B=4 | C=Lincoln | D=Wilbur | E=895 | F=895 | G=895 | H=895 | I=900 | J=895 | K=895
+r236: A=231 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r237: A=232 | B=1 | C=Mason | D=Mason County | E=65726 | F=65750 | G=66200 | H=67000 | I=67475 | J=67800 | K=67950
+r238: A=233 | B=2 | C=Mason | D=Unincorporated Mason County | E=55355 | F=55340 | G=55770 | H=56580 | I=57125 | J=57390 | K=57500
+r239: A=234 | B=3 | C=Mason | D=Incorporated Mason County | E=10371 | F=10410 | G=10430 | H=10420 | I=10350 | J=10410 | K=10450
+r240: A=235 | B=4 | C=Mason | D=Shelton | E=10371 | F=10410 | G=10430 | H=10420 | I=10350 | J=10410 | K=10450
+r241: A=236 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r242: A=237 | B=1 | C=Okanogan | D=Okanogan County | E=42104 | F=42350 | G=42700 | H=43000 | I=43200 | J=43400 | K=43500
+r243: A=238 | B=2 | C=Okanogan | D=Unincorporated Okanogan County | E=25943 | F=26105 | G=26325 | H=26500 | I=26660 | J=26790 | K=26885
+r244: A=239 | B=3 | C=Okanogan | D=Incorporated Okanogan County | E=16161 | F=16245 | G=16375 | H=16500 | I=16540 | J=16610 | K=16615
+r245: A=240 | B=4 | C=Okanogan | D=Brewster | E=1983 | F=1995 | G=1990 | H=1995 | I=1995 | J=2005 | K=2005
+r246: A=241 | B=4 | C=Okanogan | D=Conconully | E=193 | F=190 | G=190 | H=195 | I=195 | J=195 | K=195
+r247: A=242 | B=4 | C=Okanogan | D=Coulee Dam (part) | E=1011 | F=1010 | G=1010 | H=1010 | I=1010 | J=1010 | K=1010
+r248: A=243 | B=4 | C=Okanogan | D=Elmer City | E=239 | F=245 | G=245 | H=245 | I=245 | J=245 | K=245
+r249: A=244 | B=4 | C=Okanogan | D=Nespelem | E=180 | F=180 | G=180 | H=185 | I=185 | J=185 | K=185
+r250: A=245 | B=4 | C=Okanogan | D=Okanogan | E=2379 | F=2395 | G=2415 | H=2420 | I=2420 | J=2425 | K=2400
+r251: A=246 | B=4 | C=Okanogan | D=Omak | E=4860 | F=4870 | G=4950 | H=4980 | I=4980 | J=4985 | K=5000
+r252: A=247 | B=4 | C=Okanogan | D=Oroville | E=1795 | F=1800 | G=1805 | H=1810 | I=1815 | J=1820 | K=1820
+r253: A=248 | B=4 | C=Okanogan | D=Pateros | E=593 | F=590 | G=590 | H=595 | I=600 | J=610 | K=620
+r254: A=249 | B=4 | C=Okanogan | D=Riverside | E=329 | F=325 | G=325 | H=325 | I=325 | J=325 | K=325
+r255: A=250 | B=4 | C=Okanogan | D=Tonasket | E=1103 | F=1095 | G=1085 | H=1085 | I=1085 | J=1090 | K=1085
+r256: A=251 | B=4 | C=Okanogan | D=Twisp | E=992 | F=1015 | G=1035 | H=1075 | I=1095 | J=1110 | K=1100
+r257: A=252 | B=4 | C=Okanogan | D=Winthrop | E=504 | F=535 | G=555 | H=580 | I=590 | J=605 | K=625
+r258: A=253 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r259: A=254 | B=1 | C=Pacific | D=Pacific County | E=23365 | F=23425 | G=23600 | H=23775 | I=23950 | J=23950 | K=23950
+r260: A=255 | B=2 | C=Pacific | D=Unincorporated Pacific County | E=15763 | F=15815 | G=15960 | H=16070 | I=16185 | J=16230 | K=16210
+r261: A=256 | B=3 | C=Pacific | D=Incorporated Pacific County | E=7602 | F=7610 | G=7640 | H=7705 | I=7765 | J=7720 | K=7740
+r262: A=257 | B=4 | C=Pacific | D=Ilwaco | E=1087 | F=1085 | G=1100 | H=1110 | I=1115 | J=1100 | K=1095
+r263: A=258 | B=4 | C=Pacific | D=Long Beach | E=1688 | F=1700 | G=1715 | H=1730 | I=1745 | J=1730 | K=1730
+r264: A=259 | B=4 | C=Pacific | D=Raymond | E=3081 | F=3075 | G=3090 | H=3110 | I=3160 | J=3155 | K=3160
+r265: A=260 | B=4 | C=Pacific | D=South Bend | E=1746 | F=1750 | G=1735 | H=1755 | I=1745 | J=1735 | K=1755
+r266: A=261 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r267: A=262 | B=1 | C=Pend Oreille | D=Pend Oreille County | E=13401 | F=13475 | G=13625 | H=13725 | I=13850 | J=13950 | K=14100
+r268: A=263 | B=2 | C=Pend Oreille | D=Unincorporated Pend Oreille County | E=10272 | F=10345 | G=10480 | H=10575 | I=10680 | J=10750 | K=10875
+r269: A=264 | B=3 | C=Pend Oreille | D=Incorporated Pend Oreille County | E=3129 | F=3130 | G=3145 | H=3150 | I=3170 | J=3200 | K=3225
+r270: A=265 | B=4 | C=Pend Oreille | D=Cusick | E=153 | F=150 | G=155 | H=155 | I=165 | J=180 | K=180
+r271: A=266 | B=4 | C=Pend Oreille | D=Ione | E=428 | F=425 | G=425 | H=425 | I=430 | J=430 | K=430
+r272: A=267 | B=4 | C=Pend Oreille | D=Metaline | E=162 | F=160 | G=160 | H=160 | I=160 | J=160 | K=155
+r273: A=268 | B=4 | C=Pend Oreille | D=Metaline Falls | E=272 | F=275 | G=275 | H=275 | I=275 | J=275 | K=275
+r274: A=269 | B=4 | C=Pend Oreille | D=Newport | E=2114 | F=2120 | G=2130 | H=2135 | I=2140 | J=2155 | K=2185
+r275: A=270 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r276: A=271 | B=1 | C=Pierce | D=Pierce County | E=920393 | F=928200 | G=937400 | H=946300 | I=952600 | J=959900 | K=967000
+r277: A=272 | B=2 | C=Pierce | D=Unincorporated Pierce County | E=430248 | F=435135 | G=440800 | H=446150 | I=447645 | J=450750 | K=453780
+r278: A=273 | B=3 | C=Pierce | D=Incorporated Pierce County | E=490145 | F=493065 | G=496600 | H=500150 | I=504955 | J=509150 | K=513220
+r279: A=274 | B=4 | C=Pierce | D=Auburn (part) | E=10013 | F=10040 | G=10060 | H=10060 | I=10060 | J=10060 | K=10060
+r280: A=275 | B=4 | C=Pierce | D=Bonney Lake | E=21750 | F=23510 | G=22990 | H=23250 | I=23320 | J=23450 | K=23510
+r281: A=276 | B=4 | C=Pierce | D=Buckley | E=5114 | F=5300 | G=5315 | H=5555 | I=5740 | J=5785 | K=5905
+r282: A=277 | B=4 | C=Pierce | D=Carbonado | E=734 | F=740 | G=740 | H=745 | I=755 | J=750 | K=755
+r283: A=278 | B=4 | C=Pierce | D=DuPont | E=10151 | F=10180 | G=10180 | H=10180 | I=10180 | J=10190 | K=10190
+r284: A=279 | B=4 | C=Pierce | D=Eatonville | E=2845 | F=2875 | G=2890 | H=2900 | I=2905 | J=2930 | K=2945
+r285: A=280 | B=4 | C=Pierce | D=Edgewood | E=12327 | F=13110 | G=13520 | H=13590 | I=14080 | J=14120 | K=14160
+r286: A=281 | B=4 | C=Pierce | D=Enumclaw (part) | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r287: A=282 | B=4 | C=Pierce | D=Fife | E=10999 | F=11150 | G=11130 | H=11150 | I=11320 | J=11300 | K=11440
+r288: A=283 | B=4 | C=Pierce | D=Fircrest | E=7156 | F=7195 | G=7215 | H=7235 | I=7230 | J=7240 | K=7250
+r289: A=284 | B=4 | C=Pierce | D=Gig Harbor | E=12029 | F=12200 | G=12540 | H=13060 | I=13090 | J=13110 | K=13140
+r290: A=285 | B=4 | C=Pierce | D=Lakewood | E=63612 | F=63600 | G=63800 | H=64150 | I=64620 | J=64670 | K=64980
+r291: A=286 | B=4 | C=Pierce | D=Milton (part) | E=7057 | F=7065 | G=7065 | H=7080 | I=7120 | J=7155 | K=7195
+r292: A=287 | B=4 | C=Pierce | D=Orting | E=9041 | F=9010 | G=9055 | H=9110 | I=9125 | J=9125 | K=9160
+r293: A=288 | B=4 | C=Pierce | D=Pacific (part) | E=41 | F=40 | G=40 | H=40 | I=40 | J=40 | K=40
+r294: A=289 | B=4 | C=Pierce | D=Puyallup | E=42973 | F=43060 | G=43260 | H=43420 | I=43410 | J=43730 | K=44000
+r295: A=290 | B=4 | C=Pierce | D=Roy | E=816 | F=815 | G=815 | H=815 | I=815 | J=820 | K=820
+r296: A=291 | B=4 | C=Pierce | D=Ruston | E=1055 | F=1060 | G=1060 | H=1065 | I=1065 | J=1075 | K=1080
+r297: A=292 | B=4 | C=Pierce | D=South Prairie | E=373 | F=375 | G=620 | H=645 | I=625 | J=625 | K=630
+r298: A=293 | B=4 | C=Pierce | D=Steilacoom | E=6727 | F=6745 | G=6790 | H=6825 | I=6845 | J=6860 | K=6890
+r299: A=294 | B=4 | C=Pierce | D=Sumner | E=10621 | F=10700 | G=10800 | H=10800 | I=11040 | J=11080 | K=11080
+r300: A=295 | B=4 | C=Pierce | D=Tacoma | E=219346 | F=218700 | G=220800 | H=222400 | I=225100 | J=228400 | K=231000
+r301: A=296 | B=4 | C=Pierce | D=University Place | E=34866 | F=35100 | G=35420 | H=35580 | I=35970 | J=36140 | K=36490
+r302: A=297 | B=4 | C=Pierce | D=Wilkeson | E=499 | F=495 | G=495 | H=495 | I=500 | J=495 | K=500
+r303: A=298 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r304: A=299 | B=1 | C=San Juan | D=San Juan County | E=17788 | F=17850 | G=18150 | H=18350 | I=18475 | J=18550 | K=18650
+r305: A=300 | B=2 | C=San Juan | D=Unincorporated San Juan County | E=15175 | F=15220 | G=15470 | H=15635 | I=15735 | J=15805 | K=15895
+r306: A=301 | B=3 | C=San Juan | D=Incorporated San Juan County | E=2613 | F=2630 | G=2680 | H=2715 | I=2740 | J=2745 | K=2755
+r307: A=302 | B=4 | C=San Juan | D=Friday Harbor | E=2613 | F=2630 | G=2680 | H=2715 | I=2740 | J=2745 | K=2755
+r308: A=303 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r309: A=304 | B=1 | C=Skagit | D=Skagit County | E=129523 | F=130000 | G=131250 | H=132000 | I=133300 | J=134600 | K=135350
+r310: A=305 | B=2 | C=Skagit | D=Unincorporated Skagit County | E=52606 | F=52750 | G=52970 | H=53065 | I=53210 | J=53380 | K=53580
+r311: A=306 | B=3 | C=Skagit | D=Incorporated Skagit County | E=76917 | F=77250 | G=78280 | H=78935 | I=80090 | J=81220 | K=81770
+r312: A=307 | B=4 | C=Skagit | D=Anacortes | E=17637 | F=17750 | G=17880 | H=18020 | I=18270 | J=18350 | K=18410
+r313: A=308 | B=4 | C=Skagit | D=Burlington | E=9152 | F=9290 | G=9800 | H=9905 | I=10410 | J=10910 | K=11200
+r314: A=309 | B=4 | C=Skagit | D=Concrete | E=801 | F=805 | G=810 | H=810 | I=810 | J=815 | K=815
+r315: A=310 | B=4 | C=Skagit | D=Hamilton | E=299 | F=295 | G=295 | H=295 | I=295 | J=295 | K=290
+r316: A=311 | B=4 | C=Skagit | D=La Conner | E=965 | F=970 | G=980 | H=990 | I=995 | J=1000 | K=1000
+r317: A=312 | B=4 | C=Skagit | D=Lyman | E=423 | F=420 | G=425 | H=425 | I=430 | J=440 | K=445
+r318: A=313 | B=4 | C=Skagit | D=Mount Vernon | E=35219 | F=35390 | G=35500 | H=35590 | I=35800 | J=36050 | K=36090
+r319: A=314 | B=4 | C=Skagit | D=Sedro-Woolley | E=12421 | F=12330 | G=12590 | H=12900 | I=13080 | J=13360 | K=13520
+r320: A=315 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r321: A=316 | B=1 | C=Skamania | D=Skamania County | E=11604 | F=11750 | G=11900 | H=12000 | I=12075 | J=12150 | K=12150
+r322: A=317 | B=2 | C=Skamania | D=Unincorporated Skamania County | E=9148 | F=9255 | G=9375 | H=9460 | I=9500 | J=9565 | K=9565
+r323: A=318 | B=3 | C=Skamania | D=Incorporated Skamania County | E=2456 | F=2495 | G=2525 | H=2540 | I=2575 | J=2585 | K=2585
+r324: A=319 | B=4 | C=Skamania | D=North Bonneville | E=965 | F=970 | G=975 | H=975 | I=985 | J=985 | K=985
+r325: A=320 | B=4 | C=Skamania | D=Stevenson | E=1491 | F=1525 | G=1550 | H=1565 | I=1590 | J=1600 | K=1600
+r326: A=321 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r327: A=322 | B=1 | C=Snohomish | D=Snohomish County | E=827957 | F=837800 | G=847300 | H=859800 | I=867100 | J=873800 | K=879700
+r328: A=323 | B=2 | C=Snohomish | D=Unincorporated Snohomish County | E=367716 | F=371300 | G=371915 | H=374435 | I=376700 | J=379255 | K=381290
+r329: A=324 | B=3 | C=Snohomish | D=Incorporated Snohomish County | E=460241 | F=466500 | G=475385 | H=485365 | I=490400 | J=494545 | K=498410
+r330: A=325 | B=4 | C=Snohomish | D=Arlington | E=19868 | F=20690 | G=21260 | H=21740 | I=22980 | J=23080 | K=23390
+r331: A=326 | B=4 | C=Snohomish | D=Bothell (part) | E=19205 | F=19400 | G=19730 | H=20270 | I=20380 | J=20420 | K=20530
+r332: A=327 | B=4 | C=Snohomish | D=Brier | E=6560 | F=6570 | G=6590 | H=6610 | I=6600 | J=6630 | K=6630
+r333: A=328 | B=4 | C=Snohomish | D=Darrington | E=1462 | F=1470 | G=1490 | H=1505 | I=1515 | J=1520 | K=1520
+r334: A=329 | B=4 | C=Snohomish | D=Edmonds | E=42853 | F=42900 | G=42980 | H=43370 | I=43420 | J=43510 | K=43770
+r335: A=330 | B=4 | C=Snohomish | D=Everett | E=110629 | F=112300 | G=113300 | H=114200 | I=114800 | J=114700 | K=114900
+r336: A=331 | B=4 | C=Snohomish | D=Gold Bar | E=2403 | F=2420 | G=2290 | H=2305 | I=2310 | J=2350 | K=2420
+r337: A=332 | B=4 | C=Snohomish | D=Granite Falls | E=4450 | F=4490 | G=4705 | H=4775 | I=4775 | J=4775 | K=4765
+r338: A=333 | B=4 | C=Snohomish | D=Index | E=155 | F=155 | G=155 | H=155 | I=160 | J=170 | K=170
+r339: A=334 | B=4 | C=Snohomish | D=Lake Stevens | E=35630 | F=37000 | G=40700 | H=41260 | I=41540 | J=42180 | K=42590
+r340: A=335 | B=4 | C=Snohomish | D=Lynnwood | E=38568 | F=38650 | G=38740 | H=40790 | I=41500 | J=42540 | K=43070
+r341: A=336 | B=4 | C=Snohomish | D=Marysville | E=70714 | F=71250 | G=72380 | H=73780 | I=74390 | J=75640 | K=76820
+r342: A=337 | B=4 | C=Snohomish | D=Mill Creek | E=20926 | F=20930 | G=21510 | H=21630 | I=21630 | J=21630 | K=21630
+r343: A=338 | B=4 | C=Snohomish | D=Monroe | E=19699 | F=19900 | G=19700 | H=20590 | I=20830 | J=20960 | K=20930
+r344: A=339 | B=4 | C=Snohomish | D=Mountlake Terrace | E=21286 | F=21980 | G=22070 | H=23810 | I=24260 | J=24640 | K=24750
+r345: A=340 | B=4 | C=Snohomish | D=Mukilteo | E=21538 | F=21560 | G=21590 | H=21590 | I=21590 | J=21600 | K=21610
+r346: A=341 | B=4 | C=Snohomish | D=Snohomish | E=10126 | F=10160 | G=10200 | H=10330 | I=10350 | J=10500 | K=10770
+r347: A=342 | B=4 | C=Snohomish | D=Stanwood | E=7705 | F=7980 | G=8405 | H=8585 | I=8865 | J=8950 | K=9325
+r348: A=343 | B=4 | C=Snohomish | D=Sultan | E=5146 | F=5370 | G=6260 | H=6730 | I=7160 | J=7405 | K=7480
+r349: A=344 | B=4 | C=Snohomish | D=Woodway | E=1318 | F=1325 | G=1330 | H=1340 | I=1345 | J=1345 | K=1340
+r350: A=345 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r351: A=346 | B=1 | C=Spokane | D=Spokane County | E=539339 | F=542100 | G=550700 | H=554600 | I=559400 | J=566000 | K=570600
+r352: A=347 | B=2 | C=Spokane | D=Unincorporated Spokane County | E=158524 | F=159560 | G=162715 | H=163390 | I=164850 | J=167915 | K=169635
+r353: A=348 | B=3 | C=Spokane | D=Incorporated Spokane County | E=380815 | F=382540 | G=387985 | H=391210 | I=394550 | J=398085 | K=400965
+r354: A=349 | B=4 | C=Spokane | D=Airway Heights | E=10757 | F=10760 | G=11040 | H=11280 | I=12070 | J=12120 | K=12140
+r355: A=350 | B=4 | C=Spokane | D=Cheney | E=13255 | F=12390 | G=12920 | H=13160 | I=13150 | J=13180 | K=13130
+r356: A=351 | B=4 | C=Spokane | D=Deer Park | E=4383 | F=4520 | G=4670 | H=4925 | I=5100 | J=5135 | K=5565
+r357: A=352 | B=4 | C=Spokane | D=Fairfield | E=589 | F=600 | G=600 | H=600 | I=600 | J=600 | K=600
+r358: A=353 | B=4 | C=Spokane | D=Latah | E=185 | F=185 | G=185 | H=185 | I=185 | J=185 | K=185
+r359: A=354 | B=4 | C=Spokane | D=Liberty Lake | E=12003 | F=12480 | G=12870 | H=13150 | I=13870 | J=14110 | K=14790
+r360: A=355 | B=4 | C=Spokane | D=Medical Lake | E=4874 | F=4870 | G=4840 | H=4915 | I=4835 | J=4900 | K=4890
+r361: A=356 | B=4 | C=Spokane | D=Millwood | E=1881 | F=1915 | G=1915 | H=1925 | I=1925 | J=1925 | K=1925
+r362: A=357 | B=4 | C=Spokane | D=Rockford | E=522 | F=520 | G=545 | H=570 | I=605 | J=620 | K=630
+r363: A=358 | B=4 | C=Spokane | D=Spangle | E=280 | F=280 | G=280 | H=280 | I=285 | J=285 | K=285
+r364: A=359 | B=4 | C=Spokane | D=Spokane | E=228989 | F=229400 | G=230900 | H=232700 | I=233000 | J=234700 | K=235900
+r365: A=360 | B=4 | C=Spokane | D=Spokane Valley | E=102976 | F=104500 | G=107100 | H=107400 | I=108800 | J=110200 | K=110800
+r366: A=361 | B=4 | C=Spokane | D=Waverly | E=121 | F=120 | G=120 | H=120 | I=125 | J=125 | K=125
+r367: A=362 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r368: A=363 | B=1 | C=Stevens | D=Stevens County | E=46445 | F=46725 | G=47050 | H=47350 | I=47650 | J=47800 | K=48025
+r369: A=364 | B=2 | C=Stevens | D=Unincorporated Stevens County | E=36675 | F=36925 | G=37172 | H=37405 | I=37605 | J=37720 | K=37870
+r370: A=365 | B=3 | C=Stevens | D=Incorporated Stevens County | E=9770 | F=9800 | G=9878 | H=9945 | I=10045 | J=10080 | K=10155
+r371: A=366 | B=4 | C=Stevens | D=Chewelah | E=2470 | F=2485 | G=2535 | H=2580 | I=2645 | J=2675 | K=2680
+r372: A=367 | B=4 | C=Stevens | D=Colville | E=4917 | F=4910 | G=4900 | H=4925 | I=4955 | J=4945 | K=5030
+r373: A=368 | B=4 | C=Stevens | D=Kettle Falls | E=1636 | F=1655 | G=1650 | H=1640 | I=1640 | J=1645 | K=1625
+r374: A=369 | B=4 | C=Stevens | D=Marcus | E=216 | F=215 | G=215 | H=215 | I=215 | J=215 | K=220
+r375: A=370 | B=4 | C=Stevens | D=Northport | E=297 | F=295 | G=295 | H=295 | I=295 | J=295 | K=295
+r376: A=371 | B=4 | C=Stevens | D=Springdale | E=234 | F=240 | G=283 | H=290 | I=295 | J=305 | K=305
+r377: A=372 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r378: A=373 | B=1 | C=Thurston | D=Thurston County | E=294793 | F=297800 | G=300500 | H=303400 | I=307000 | J=309100 | K=312400
+r379: A=374 | B=2 | C=Thurston | D=Unincorporated Thurston County | E=144856 | F=145255 | G=143760 | H=143980 | I=145735 | J=146645 | K=147255
+r380: A=375 | B=3 | C=Thurston | D=Incorporated Thurston County | E=149937 | F=152545 | G=156740 | H=159420 | I=161265 | J=162455 | K=165145
+r381: A=376 | B=4 | C=Thurston | D=Bucoda | E=600 | F=595 | G=610 | H=620 | I=620 | J=630 | K=630
+r382: A=377 | B=4 | C=Thurston | D=Lacey | E=53526 | F=54850 | G=58180 | H=59430 | I=60210 | J=60380 | K=60720
+r383: A=378 | B=4 | C=Thurston | D=Olympia | E=55382 | F=55960 | G=56370 | H=56900 | I=57450 | J=57970 | K=58630
+r384: A=379 | B=4 | C=Thurston | D=Rainier | E=2369 | F=2440 | G=2510 | H=2555 | I=2565 | J=2590 | K=2590
+r385: A=380 | B=4 | C=Thurston | D=Tenino | E=1870 | F=2010 | G=2030 | H=2045 | I=2070 | J=2075 | K=2075
+r386: A=381 | B=4 | C=Thurston | D=Tumwater | E=25573 | F=26050 | G=26360 | H=27100 | I=27470 | J=27680 | K=28030
+r387: A=382 | B=4 | C=Thurston | D=Yelm | E=10617 | F=10640 | G=10680 | H=10770 | I=10880 | J=11130 | K=12470
+r388: A=383 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r389: A=384 | B=1 | C=Wahkiakum | D=Wahkiakum County | E=4422 | F=4475 | G=4525 | H=4550 | I=4550 | J=4550 | K=4600
+r390: A=385 | B=2 | C=Wahkiakum | D=Unincorporated Wahkiakum County | E=3862 | F=3915 | G=3965 | H=3975 | I=3970 | J=3970 | K=4015
+r391: A=386 | B=3 | C=Wahkiakum | D=Incorporated Wahkiakum County | E=560 | F=560 | G=560 | H=575 | I=580 | J=580 | K=585
+r392: A=387 | B=4 | C=Wahkiakum | D=Cathlamet | E=560 | F=560 | G=560 | H=575 | I=580 | J=580 | K=585
+r393: A=388 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r394: A=389 | B=1 | C=Walla Walla | D=Walla Walla County | E=62584 | F=62100 | G=62625 | H=63100 | I=63375 | J=63800 | K=64100
+r395: A=390 | B=2 | C=Walla Walla | D=Unincorporated Walla Walla County | E=17084 | F=17110 | G=17200 | H=17340 | I=17290 | J=17325 | K=17345
+r396: A=391 | B=3 | C=Walla Walla | D=Incorporated Walla Walla County | E=45500 | F=44990 | G=45425 | H=45760 | I=46085 | J=46475 | K=46755
+r397: A=392 | B=4 | C=Walla Walla | D=College Place | E=9902 | F=9775 | G=9855 | H=9890 | I=9945 | J=10050 | K=10090
+r398: A=393 | B=4 | C=Walla Walla | D=Prescott | E=372 | F=370 | G=370 | H=375 | I=375 | J=375 | K=370
+r399: A=394 | B=4 | C=Walla Walla | D=Waitsburg | E=1166 | F=1165 | G=1180 | H=1185 | I=1185 | J=1200 | K=1215
+r400: A=395 | B=4 | C=Walla Walla | D=Walla Walla | E=34060 | F=33680 | G=34020 | H=34310 | I=34580 | J=34850 | K=35080
+r401: A=396 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r402: A=397 | B=1 | C=Whatcom | D=Whatcom County | E=226847 | F=226300 | G=231650 | H=235800 | I=238000 | J=240500 | K=242250
+r403: A=398 | B=2 | C=Whatcom | D=Unincorporated Whatcom County | E=92660 | F=92730 | G=93130 | H=94175 | I=94465 | J=94810 | K=94935
+r404: A=399 | B=3 | C=Whatcom | D=Incorporated Whatcom County | E=134187 | F=133570 | G=138520 | H=141625 | I=143535 | J=145690 | K=147315
+r405: A=400 | B=4 | C=Whatcom | D=Bellingham | E=91482 | F=89860 | G=93910 | H=95960 | I=97270 | J=98340 | K=99030
+r406: A=401 | B=4 | C=Whatcom | D=Blaine | E=5884 | F=6020 | G=6130 | H=6310 | I=6480 | J=6585 | K=6775
+r407: A=402 | B=4 | C=Whatcom | D=Everson | E=2888 | F=2935 | G=3060 | H=3135 | I=3140 | J=3245 | K=3320
+r408: A=403 | B=4 | C=Whatcom | D=Ferndale | E=15048 | F=15570 | G=15970 | H=16330 | I=16430 | J=17020 | K=17240
+r409: A=404 | B=4 | C=Whatcom | D=Lynden | E=15749 | F=15930 | G=16150 | H=16520 | I=16710 | J=16840 | K=17220
+r410: A=405 | B=4 | C=Whatcom | D=Nooksack | E=1471 | F=1515 | G=1560 | H=1560 | I=1670 | J=1825 | K=1895
+r411: A=406 | B=4 | C=Whatcom | D=Sumas | E=1665 | F=1740 | G=1740 | H=1810 | I=1835 | J=1835 | K=1835
+r412: A=407 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r413: A=408 | B=1 | C=Whitman | D=Whitman County | E=47973 | F=44600 | G=47800 | H=48100 | I=48750 | J=49450 | K=49000
+r414: A=409 | B=2 | C=Whitman | D=Unincorporated Whitman County | E=5929 | F=5880 | G=5920 | H=5930 | I=5955 | J=5965 | K=6010
+r415: A=410 | B=3 | C=Whitman | D=Incorporated Whitman County | E=42044 | F=38720 | G=41880 | H=42170 | I=42795 | J=43485 | K=42990
+r416: A=411 | B=4 | C=Whitman | D=Albion | E=550 | F=545 | G=545 | H=540 | I=550 | J=545 | K=545
+r417: A=412 | B=4 | C=Whitman | D=Colfax | E=2782 | F=2765 | G=2785 | H=2785 | I=2785 | J=2790 | K=2790
+r418: A=413 | B=4 | C=Whitman | D=Colton | E=401 | F=400 | G=405 | H=410 | I=400 | J=385 | K=390
+r419: A=414 | B=4 | C=Whitman | D=Endicott | E=312 | F=310 | G=310 | H=310 | I=310 | J=310 | K=310
+r420: A=415 | B=4 | C=Whitman | D=Farmington | E=131 | F=135 | G=140 | H=140 | I=135 | J=135 | K=135
+r421: A=416 | B=4 | C=Whitman | D=Garfield | E=562 | F=565 | G=565 | H=565 | I=565 | J=565 | K=565
+r422: A=417 | B=4 | C=Whitman | D=LaCrosse | E=297 | F=300 | G=300 | H=295 | I=295 | J=290 | K=290
+r423: A=418 | B=4 | C=Whitman | D=Lamont | E=79 | F=80 | G=80 | H=85 | I=85 | J=85 | K=85
+r424: A=419 | B=4 | C=Whitman | D=Malden | E=216 | F=110 | G=135 | H=135 | I=125 | J=130 | K=135
+r425: A=420 | B=4 | C=Whitman | D=Oakesdale | E=395 | F=400 | G=400 | H=400 | I=400 | J=400 | K=400
+r426: A=421 | B=4 | C=Whitman | D=Palouse | E=1015 | F=1020 | G=1035 | H=1050 | I=1055 | J=1060 | K=1065
+r427: A=422 | B=4 | C=Whitman | D=Pullman | E=32901 | F=29690 | G=32790 | H=33060 | I=33680 | J=34380 | K=33860
+r428: A=423 | B=4 | C=Whitman | D=Rosalia | E=598 | F=600 | G=590 | H=585 | I=585 | J=585 | K=585
+r429: A=424 | B=4 | C=Whitman | D=St. John | E=599 | F=600 | G=600 | H=605 | I=605 | J=605 | K=605
+r430: A=425 | B=4 | C=Whitman | D=Tekoa | E=817 | F=810 | G=810 | H=805 | I=820 | J=820 | K=825
+r431: A=426 | B=4 | C=Whitman | D=Uniontown | E=389 | F=390 | G=390 | H=400 | I=400 | J=400 | K=405
+r432: A=427 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r433: A=428 | B=1 | C=Yakima | D=Yakima County | E=256728 | F=258100 | G=259950 | H=261200 | I=263200 | J=264650 | K=265775
+r434: A=429 | B=2 | C=Yakima | D=Unincorporated Yakima County | E=88147 | F=88240 | G=88955 | H=89155 | I=89635 | J=89955 | K=90125
+r435: A=430 | B=3 | C=Yakima | D=Incorporated Yakima County | E=168581 | F=169860 | G=170995 | H=172045 | I=173565 | J=174695 | K=175650
+r436: A=431 | B=4 | C=Yakima | D=Grandview | E=10910 | F=10960 | G=11020 | H=11250 | I=11680 | J=11950 | K=12280
+r437: A=432 | B=4 | C=Yakima | D=Granger | E=3624 | F=3690 | G=3740 | H=3775 | I=3815 | J=3775 | K=3805
+r438: A=433 | B=4 | C=Yakima | D=Harrah | E=585 | F=580 | G=580 | H=580 | I=585 | J=590 | K=595
+r439: A=434 | B=4 | C=Yakima | D=Mabton | E=1959 | F=1975 | G=1975 | H=1965 | I=1965 | J=1990 | K=1995
+r440: A=435 | B=4 | C=Yakima | D=Moxee | E=4326 | F=4405 | G=4665 | H=4785 | I=4820 | J=4825 | K=4825
+r441: A=436 | B=4 | C=Yakima | D=Naches | E=1084 | F=1110 | G=1125 | H=1120 | I=1125 | J=1150 | K=1130
+r442: A=437 | B=4 | C=Yakima | D=Selah | E=8153 | F=8235 | G=8365 | H=8450 | I=8620 | J=8655 | K=8680
+r443: A=438 | B=4 | C=Yakima | D=Sunnyside | E=16375 | F=16400 | G=16500 | H=16530 | I=16570 | J=16690 | K=16790
+r444: A=439 | B=4 | C=Yakima | D=Tieton | E=1389 | F=1430 | G=1505 | H=1545 | I=1600 | J=1635 | K=1685
+r445: A=440 | B=4 | C=Yakima | D=Toppenish | E=8854 | F=8870 | G=8870 | H=8900 | I=8915 | J=8925 | K=8945
+r446: A=441 | B=4 | C=Yakima | D=Union Gap | E=6568 | F=6595 | G=6640 | H=6660 | I=6660 | J=6670 | K=6680
+r447: A=442 | B=4 | C=Yakima | D=Wapato | E=4607 | F=4610 | G=4615 | H=4620 | I=4625 | J=4615 | K=4605
+r448: A=443 | B=4 | C=Yakima | D=Yakima | E=96968 | F=97810 | G=98200 | H=98650 | I=99370 | J=100000 | K=100400
+r449: A=444 | B=4 | C=Yakima | D=Zillah | E=3179 | F=3190 | G=3195 | H=3215 | I=3215 | J=3225 | K=3235
+r450: A=445 | B=. | C=. | D=. | E=. | F=. | G=. | H=. | I=. | J=. | K=.
+r451: A=446 | B=100 | C=State | D=State Total | E=7706310 | F=7766975 | G=7864400 | H=7951150 | I=8035700 | J=8115100 | K=8176300
+r452: A=447 | B=200 | C=State | D=Unincorporated State Total | E=2668754 | F=2689740 | G=2708392 | H=2728885 | I=2747208 | J=2764260 | K=2780155
+r453: A=448 | B=300 | C=State | D=Incorporated State Total | E=5037556 | F=5077235 | G=5156008 | H=5222265 | I=5288492 | J=5350840 | K=5396145
+r454: (blank)
+r455: A=1The 2021 estimates in this table were revised November 30, 2021 after the 2020 Census P.L...
+
+### Sheet "Notations": 461 rows x 11 columns (Excel rows 1..461, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=April 1, 2026 Population of Cities, Towns and Counties
+r2: A=Office of Financial Management, Forecasting and Research Division
+r3: (blank)
+r4: A=The following symbols are used denote special circumstances regarding an estimate:
+r5: A=* | B=State-certified special census.
+r6: A=# | B=Informal census. A population count that is considered accurate but does not meet all spec...
+r7: A=+ | B=Informal count. A population count that is considered accurate but does not meet the speci...
+r8: A=$ | B=Census 2020 count adjusted for misallocated group quarters and annexations effective and a...
+r9: A=% | B=This estimate includes significant revisions to prior years' data inputs that may distort ...
+r10: (blank)
+r11: A=Line | B=Filter | C=County | D=Jurisdiction | E=2020\nNotation | F=2021\nNotation¹ | G=2022\nNotation | H=2023\nNotation | I=2024\nNotation | J=2025\nNotation | K=2026\nNotation
+r12: A=1 | B=1 | C=Adams | D=Adams County
+r13: A=2 | B=2 | C=Adams | D=Unincorporated Adams County
+r14: A=3 | B=3 | C=Adams | D=Incorporated Adams County
+r15: A=4 | B=4 | C=Adams | D=Hatton | I=*
+r16: A=5 | B=4 | C=Adams | D=Lind
+r17: A=6 | B=4 | C=Adams | D=Othello
+r18: A=7 | B=4 | C=Adams | D=Ritzville
+r19: A=8 | B=4 | C=Adams | D=Washtucna
+r20: A=9 | B=. | C=. | D=.
+r21: A=10 | B=1 | C=Asotin | D=Asotin County
+r22: A=11 | B=2 | C=Asotin | D=Unincorporated Asotin County
+r23: A=12 | B=3 | C=Asotin | D=Incorporated Asotin County
+r24: A=13 | B=4 | C=Asotin | D=Asotin
+r25: A=14 | B=4 | C=Asotin | D=Clarkston
+r26: A=15 | B=. | C=. | D=.
+r27: A=16 | B=1 | C=Benton | D=Benton County
+r28: A=17 | B=2 | C=Benton | D=Unincorporated Benton County
+r29: A=18 | B=3 | C=Benton | D=Incorporated Benton County
+r30: A=19 | B=4 | C=Benton | D=Benton City
+r31: A=20 | B=4 | C=Benton | D=Kennewick
+r32: A=21 | B=4 | C=Benton | D=Prosser
+r33: A=22 | B=4 | C=Benton | D=Richland
+r34: A=23 | B=4 | C=Benton | D=West Richland
+r35: A=24 | B=. | C=. | D=.
+r36: A=25 | B=1 | C=Chelan | D=Chelan County | E=$
+r37: A=26 | B=2 | C=Chelan | D=Unincorporated Chelan County
+r38: A=27 | B=3 | C=Chelan | D=Incorporated Chelan County | E=$
+r39: A=28 | B=4 | C=Chelan | D=Cashmere
+r40: A=29 | B=4 | C=Chelan | D=Chelan
+r41: A=30 | B=4 | C=Chelan | D=Entiat
+r42: A=31 | B=4 | C=Chelan | D=Leavenworth
+r43: A=32 | B=4 | C=Chelan | D=Wenatchee | E=$
+r44: A=33 | B=. | C=. | D=.
+r45: A=34 | B=1 | C=Clallam | D=Clallam County
+r46: A=35 | B=2 | C=Clallam | D=Unincorporated Clallam County
+r47: A=36 | B=3 | C=Clallam | D=Incorporated Clallam County
+r48: A=37 | B=4 | C=Clallam | D=Forks
+r49: A=38 | B=4 | C=Clallam | D=Port Angeles
+r50: A=39 | B=4 | C=Clallam | D=Sequim
+r51: A=40 | B=. | C=. | D=.
+r52: A=41 | B=1 | C=Clark | D=Clark County
+r53: A=42 | B=2 | C=Clark | D=Unincorporated Clark County | E=$
+r54: A=43 | B=3 | C=Clark | D=Incorporated Clark County | E=$
+r55: A=44 | B=4 | C=Clark | D=Battle Ground
+r56: A=45 | B=4 | C=Clark | D=Camas
+r57: A=46 | B=4 | C=Clark | D=La Center
+r58: A=47 | B=4 | C=Clark | D=Ridgefield | E=$
+r59: A=48 | B=4 | C=Clark | D=Vancouver
+r60: A=49 | B=4 | C=Clark | D=Washougal
+r61: A=50 | B=4 | C=Clark | D=Woodland (part)
+r62: A=51 | B=4 | C=Clark | D=Yacolt
+r63: A=52 | B=. | C=. | D=.
+r64: A=53 | B=1 | C=Columbia | D=Columbia County
+r65: A=54 | B=2 | C=Columbia | D=Unincorporated Columbia County
+r66: A=55 | B=3 | C=Columbia | D=Incorporated Columbia County
+r67: A=56 | B=4 | C=Columbia | D=Dayton
+r68: A=57 | B=4 | C=Columbia | D=Starbuck
+r69: A=58 | B=. | C=. | D=.
+r70: A=59 | B=1 | C=Cowlitz | D=Cowlitz County
+r71: A=60 | B=2 | C=Cowlitz | D=Unincorporated Cowlitz County | E=$
+r72: A=61 | B=3 | C=Cowlitz | D=Incorporated Cowlitz County | E=$
+r73: A=62 | B=4 | C=Cowlitz | D=Castle Rock
+r74: A=63 | B=4 | C=Cowlitz | D=Kalama | E=$
+r75: A=64 | B=4 | C=Cowlitz | D=Kelso
+r76: A=65 | B=4 | C=Cowlitz | D=Longview
+r77: A=66 | B=4 | C=Cowlitz | D=Woodland (part)
+r78: A=67 | B=. | C=. | D=.
+r79: A=68 | B=1 | C=Douglas | D=Douglas County
+r80: A=69 | B=2 | C=Douglas | D=Unincorporated Douglas County
+r81: A=70 | B=3 | C=Douglas | D=Incorporated Douglas County
+r82: A=71 | B=4 | C=Douglas | D=Bridgeport
+r83: A=72 | B=4 | C=Douglas | D=Coulee Dam (part)
+r84: A=73 | B=4 | C=Douglas | D=East Wenatchee
+r85: A=74 | B=4 | C=Douglas | D=Mansfield
+r86: A=75 | B=4 | C=Douglas | D=Rock Island
+r87: A=76 | B=4 | C=Douglas | D=Waterville
+r88: A=77 | B=. | C=. | D=.
+r89: A=78 | B=1 | C=Ferry | D=Ferry County
+r90: A=79 | B=2 | C=Ferry | D=Unincorporated Ferry County
+r91: A=80 | B=3 | C=Ferry | D=Incorporated Ferry County
+r92: A=81 | B=4 | C=Ferry | D=Republic
+r93: A=82 | B=. | C=. | D=.
+r94: A=83 | B=1 | C=Franklin | D=Franklin County
+r95: A=84 | B=2 | C=Franklin | D=Unincorporated Franklin County
+r96: A=85 | B=3 | C=Franklin | D=Incorporated Franklin County
+r97: A=86 | B=4 | C=Franklin | D=Connell
+r98: A=87 | B=4 | C=Franklin | D=Kahlotus
+r99: A=88 | B=4 | C=Franklin | D=Mesa
+r100: A=89 | B=4 | C=Franklin | D=Pasco
+r101: A=90 | B=. | C=. | D=.
+r102: A=91 | B=1 | C=Garfield | D=Garfield County
+r103: A=92 | B=2 | C=Garfield | D=Unincorporated Garfield County
+r104: A=93 | B=3 | C=Garfield | D=Incorporated Garfield County
+r105: A=94 | B=4 | C=Garfield | D=Pomeroy
+r106: A=95 | B=. | C=. | D=.
+r107: A=96 | B=1 | C=Grant | D=Grant County
+r108: A=97 | B=2 | C=Grant | D=Unincorporated Grant County
+r109: A=98 | B=3 | C=Grant | D=Incorporated Grant County
+r110: A=99 | B=4 | C=Grant | D=Coulee City
+r111: A=100 | B=4 | C=Grant | D=Coulee Dam (part)
+r112: A=101 | B=4 | C=Grant | D=Electric City
+r113: A=102 | B=4 | C=Grant | D=Ephrata
+r114: A=103 | B=4 | C=Grant | D=George
+r115: A=104 | B=4 | C=Grant | D=Grand Coulee
+r116: A=105 | B=4 | C=Grant | D=Hartline
+r117: A=106 | B=4 | C=Grant | D=Krupp
+r118: A=107 | B=4 | C=Grant | D=Mattawa
+r119: A=108 | B=4 | C=Grant | D=Moses Lake
+r120: A=109 | B=4 | C=Grant | D=Quincy
+r121: A=110 | B=4 | C=Grant | D=Royal City
+r122: A=111 | B=4 | C=Grant | D=Soap Lake
+r123: A=112 | B=4 | C=Grant | D=Warden
+r124: A=113 | B=4 | C=Grant | D=Wilson Creek
+r125: A=114 | B=. | C=. | D=.
+r126: A=115 | B=1 | C=Grays Harbor | D=Grays Harbor County
+r127: A=116 | B=2 | C=Grays Harbor | D=Unincorporated Grays Harbor County
+r128: A=117 | B=3 | C=Grays Harbor | D=Incorporated Grays Harbor County
+r129: A=118 | B=4 | C=Grays Harbor | D=Aberdeen
+r130: A=119 | B=4 | C=Grays Harbor | D=Cosmopolis
+r131: A=120 | B=4 | C=Grays Harbor | D=Elma
+r132: A=121 | B=4 | C=Grays Harbor | D=Hoquiam
+r133: A=122 | B=4 | C=Grays Harbor | D=McCleary
+r134: A=123 | B=4 | C=Grays Harbor | D=Montesano
+r135: A=124 | B=4 | C=Grays Harbor | D=Oakville
+r136: A=125 | B=4 | C=Grays Harbor | D=Ocean Shores
+r137: A=126 | B=4 | C=Grays Harbor | D=Westport
+r138: A=127 | B=. | C=. | D=.
+r139: A=128 | B=1 | C=Island | D=Island County
+r140: A=129 | B=2 | C=Island | D=Unincorporated Island County
+r141: A=130 | B=3 | C=Island | D=Incorporated Island County
+r142: A=131 | B=4 | C=Island | D=Coupeville
+r143: A=132 | B=4 | C=Island | D=Langley
+r144: A=133 | B=4 | C=Island | D=Oak Harbor
+r145: A=134 | B=. | C=. | D=.
+r146: A=135 | B=1 | C=Jefferson | D=Jefferson County
+r147: A=136 | B=2 | C=Jefferson | D=Unincorporated Jefferson County
+r148: A=137 | B=3 | C=Jefferson | D=Incorporated Jefferson County
+r149: A=138 | B=4 | C=Jefferson | D=Port Townsend
+r150: A=139 | B=. | C=. | D=.
+r151: A=140 | B=1 | C=King | D=King County | K=%
+r152: A=141 | B=2 | C=King | D=Unincorporated King County
+r153: A=142 | B=3 | C=King | D=Incorporated King County | K=%
+r154: A=143 | B=4 | C=King | D=Algona
+r155: A=144 | B=4 | C=King | D=Auburn (part)
+r156: A=145 | B=4 | C=King | D=Beaux Arts Village
+r157: A=146 | B=4 | C=King | D=Bellevue | K=%
+r158: A=147 | B=4 | C=King | D=Black Diamond
+r159: A=148 | B=4 | C=King | D=Bothell (part)
+r160: A=149 | B=4 | C=King | D=Burien
+r161: A=150 | B=4 | C=King | D=Carnation
+r162: A=151 | B=4 | C=King | D=Clyde Hill
+r163: A=152 | B=4 | C=King | D=Covington
+r164: A=153 | B=4 | C=King | D=Des Moines
+r165: A=154 | B=4 | C=King | D=Duvall
+r166: A=155 | B=4 | C=King | D=Enumclaw (part)
+r167: A=156 | B=4 | C=King | D=Federal Way
+r168: A=157 | B=4 | C=King | D=Hunts Point
+r169: A=158 | B=4 | C=King | D=Issaquah
+r170: A=159 | B=4 | C=King | D=Kenmore
+r171: A=160 | B=4 | C=King | D=Kent
+r172: A=161 | B=4 | C=King | D=Kirkland
+r173: A=162 | B=4 | C=King | D=Lake Forest Park
+r174: A=163 | B=4 | C=King | D=Maple Valley
+r175: A=164 | B=4 | C=King | D=Medina
+r176: A=165 | B=4 | C=King | D=Mercer Island
+r177: A=166 | B=4 | C=King | D=Milton (part)
+r178: A=167 | B=4 | C=King | D=Newcastle
+r179: A=168 | B=4 | C=King | D=Normandy Park
+r180: A=169 | B=4 | C=King | D=North Bend
+r181: A=170 | B=4 | C=King | D=Pacific (part)
+r182: A=171 | B=4 | C=King | D=Redmond
+r183: A=172 | B=4 | C=King | D=Renton | K=%
+r184: A=173 | B=4 | C=King | D=Sammamish
+r185: A=174 | B=4 | C=King | D=SeaTac
+r186: A=175 | B=4 | C=King | D=Seattle
+r187: A=176 | B=4 | C=King | D=Shoreline
+r188: A=177 | B=4 | C=King | D=Skykomish
+r189: A=178 | B=4 | C=King | D=Snoqualmie
+r190: A=179 | B=4 | C=King | D=Tukwila
+r191: A=180 | B=4 | C=King | D=Woodinville
+r192: A=181 | B=4 | C=King | D=Yarrow Point
+r193: A=182 | B=. | C=. | D=.
+r194: A=183 | B=1 | C=Kitsap | D=Kitsap County
+r195: A=184 | B=2 | C=Kitsap | D=Unincorporated Kitsap County
+r196: A=185 | B=3 | C=Kitsap | D=Incorporated Kitsap County
+r197: A=186 | B=4 | C=Kitsap | D=Bainbridge Island
+r198: A=187 | B=4 | C=Kitsap | D=Bremerton
+r199: A=188 | B=4 | C=Kitsap | D=Port Orchard
+r200: A=189 | B=4 | C=Kitsap | D=Poulsbo
+r201: A=190 | B=. | C=. | D=.
+r202: A=191 | B=1 | C=Kittitas | D=Kittitas County | E=$
+r203: A=192 | B=2 | C=Kittitas | D=Unincorporated Kittitas County
+r204: A=193 | B=3 | C=Kittitas | D=Incorporated Kittitas County
+r205: A=194 | B=4 | C=Kittitas | D=Cle Elum
+r206: A=195 | B=4 | C=Kittitas | D=Ellensburg | E=$
+r207: A=196 | B=4 | C=Kittitas | D=Kittitas
+r208: A=197 | B=4 | C=Kittitas | D=Roslyn
+r209: A=198 | B=4 | C=Kittitas | D=South Cle Elum
+r210: A=199 | B=. | C=. | D=.
+r211: A=200 | B=1 | C=Klickitat | D=Klickitat County
+r212: A=201 | B=2 | C=Klickitat | D=Unincorporated Klickitat County
+r213: A=202 | B=3 | C=Klickitat | D=Incorporated Klickitat County
+r214: A=203 | B=4 | C=Klickitat | D=Bingen
+r215: A=204 | B=4 | C=Klickitat | D=Goldendale
+r216: A=205 | B=4 | C=Klickitat | D=White Salmon
+r217: A=206 | B=. | C=. | D=.
+r218: A=207 | B=1 | C=Lewis | D=Lewis County
+r219: A=208 | B=2 | C=Lewis | D=Unincorporated Lewis County
+r220: A=209 | B=3 | C=Lewis | D=Incorporated Lewis County
+r221: A=210 | B=4 | C=Lewis | D=Centralia
+r222: A=211 | B=4 | C=Lewis | D=Chehalis
+r223: A=212 | B=4 | C=Lewis | D=Morton
+r224: A=213 | B=4 | C=Lewis | D=Mossyrock
+r225: A=214 | B=4 | C=Lewis | D=Napavine
+r226: A=215 | B=4 | C=Lewis | D=Pe Ell
+r227: A=216 | B=4 | C=Lewis | D=Toledo | G=*
+r228: A=217 | B=4 | C=Lewis | D=Vader
+r229: A=218 | B=4 | C=Lewis | D=Winlock
+r230: A=219 | B=. | C=. | D=.
+r231: A=220 | B=1 | C=Lincoln | D=Lincoln County
+r232: A=221 | B=2 | C=Lincoln | D=Unincorporated Lincoln County
+r233: A=222 | B=3 | C=Lincoln | D=Incorporated Lincoln County
+r234: A=223 | B=4 | C=Lincoln | D=Almira
+r235: A=224 | B=4 | C=Lincoln | D=Creston
+r236: A=225 | B=4 | C=Lincoln | D=Davenport
+r237: A=226 | B=4 | C=Lincoln | D=Harrington
+r238: A=227 | B=4 | C=Lincoln | D=Odessa
+r239: A=228 | B=4 | C=Lincoln | D=Reardan
+r240: A=229 | B=4 | C=Lincoln | D=Sprague
+r241: A=230 | B=4 | C=Lincoln | D=Wilbur
+r242: A=231 | B=. | C=. | D=.
+r243: A=232 | B=1 | C=Mason | D=Mason County
+r244: A=233 | B=2 | C=Mason | D=Unincorporated Mason County
+r245: A=234 | B=3 | C=Mason | D=Incorporated Mason County
+r246: A=235 | B=4 | C=Mason | D=Shelton
+r247: A=236 | B=. | C=. | D=.
+r248: A=237 | B=1 | C=Okanogan | D=Okanogan County
+r249: A=238 | B=2 | C=Okanogan | D=Unincorporated Okanogan County
+r250: A=239 | B=3 | C=Okanogan | D=Incorporated Okanogan County
+r251: A=240 | B=4 | C=Okanogan | D=Brewster
+r252: A=241 | B=4 | C=Okanogan | D=Conconully
+r253: A=242 | B=4 | C=Okanogan | D=Coulee Dam (part)
+r254: A=243 | B=4 | C=Okanogan | D=Elmer City
+r255: A=244 | B=4 | C=Okanogan | D=Nespelem
+r256: A=245 | B=4 | C=Okanogan | D=Okanogan
+r257: A=246 | B=4 | C=Okanogan | D=Omak
+r258: A=247 | B=4 | C=Okanogan | D=Oroville
+r259: A=248 | B=4 | C=Okanogan | D=Pateros
+r260: A=249 | B=4 | C=Okanogan | D=Riverside
+r261: A=250 | B=4 | C=Okanogan | D=Tonasket
+r262: A=251 | B=4 | C=Okanogan | D=Twisp
+r263: A=252 | B=4 | C=Okanogan | D=Winthrop
+r264: A=253 | B=. | C=. | D=.
+r265: A=254 | B=1 | C=Pacific | D=Pacific County
+r266: A=255 | B=2 | C=Pacific | D=Unincorporated Pacific County
+r267: A=256 | B=3 | C=Pacific | D=Incorporated Pacific County
+r268: A=257 | B=4 | C=Pacific | D=Ilwaco
+r269: A=258 | B=4 | C=Pacific | D=Long Beach
+r270: A=259 | B=4 | C=Pacific | D=Raymond
+r271: A=260 | B=4 | C=Pacific | D=South Bend
+r272: A=261 | B=. | C=. | D=.
+r273: A=262 | B=1 | C=Pend Oreille | D=Pend Oreille County
+r274: A=263 | B=2 | C=Pend Oreille | D=Unincorporated Pend Oreille County
+r275: A=264 | B=3 | C=Pend Oreille | D=Incorporated Pend Oreille County
+r276: A=265 | B=4 | C=Pend Oreille | D=Cusick
+r277: A=266 | B=4 | C=Pend Oreille | D=Ione
+r278: A=267 | B=4 | C=Pend Oreille | D=Metaline
+r279: A=268 | B=4 | C=Pend Oreille | D=Metaline Falls
+r280: A=269 | B=4 | C=Pend Oreille | D=Newport
+r281: A=270 | B=. | C=. | D=.
+r282: A=271 | B=1 | C=Pierce | D=Pierce County | E=$ | G=% $ | K=%
+r283: A=272 | B=2 | C=Pierce | D=Unincorporated Pierce County
+r284: A=273 | B=3 | C=Pierce | D=Incorporated Pierce County | E=$ | G=% $ | K=%
+r285: A=274 | B=4 | C=Pierce | D=Auburn (part)
+r286: A=275 | B=4 | C=Pierce | D=Bonney Lake | E=$ | G=$
+r287: A=276 | B=4 | C=Pierce | D=Buckley
+r288: A=277 | B=4 | C=Pierce | D=Carbonado
+r289: A=278 | B=4 | C=Pierce | D=DuPont
+r290: A=279 | B=4 | C=Pierce | D=Eatonville
+r291: A=280 | B=4 | C=Pierce | D=Edgewood
+r292: A=281 | B=4 | C=Pierce | D=Enumclaw (part)
+r293: A=282 | B=4 | C=Pierce | D=Fife
+r294: A=283 | B=4 | C=Pierce | D=Fircrest
+r295: A=284 | B=4 | C=Pierce | D=Gig Harbor
+r296: A=285 | B=4 | C=Pierce | D=Lakewood
+r297: A=286 | B=4 | C=Pierce | D=Milton (part)
+r298: A=287 | B=4 | C=Pierce | D=Orting
+r299: A=288 | B=4 | C=Pierce | D=Pacific (part)
+r300: A=289 | B=4 | C=Pierce | D=Puyallup
+r301: A=290 | B=4 | C=Pierce | D=Roy
+r302: A=291 | B=4 | C=Pierce | D=Ruston
+r303: A=292 | B=4 | C=Pierce | D=South Prairie | G=%
+r304: A=293 | B=4 | C=Pierce | D=Steilacoom
+r305: A=294 | B=4 | C=Pierce | D=Sumner
+r306: A=295 | B=4 | C=Pierce | D=Tacoma
+r307: A=296 | B=4 | C=Pierce | D=University Place | K=%
+r308: A=297 | B=4 | C=Pierce | D=Wilkeson
+r309: A=298 | B=. | C=. | D=.
+r310: A=299 | B=1 | C=San Juan | D=San Juan County
+r311: A=300 | B=2 | C=San Juan | D=Unincorporated San Juan County | E=$
+r312: A=301 | B=3 | C=San Juan | D=Incorporated San Juan County | E=$
+r313: A=302 | B=4 | C=San Juan | D=Friday Harbor | E=$
+r314: A=303 | B=. | C=. | D=.
+r315: A=304 | B=1 | C=Skagit | D=Skagit County
+r316: A=305 | B=2 | C=Skagit | D=Unincorporated Skagit County
+r317: A=306 | B=3 | C=Skagit | D=Incorporated Skagit County
+r318: A=307 | B=4 | C=Skagit | D=Anacortes
+r319: A=308 | B=4 | C=Skagit | D=Burlington
+r320: A=309 | B=4 | C=Skagit | D=Concrete
+r321: A=310 | B=4 | C=Skagit | D=Hamilton
+r322: A=311 | B=4 | C=Skagit | D=La Conner
+r323: A=312 | B=4 | C=Skagit | D=Lyman
+r324: A=313 | B=4 | C=Skagit | D=Mount Vernon
+r325: A=314 | B=4 | C=Skagit | D=Sedro-Woolley
+r326: A=315 | B=. | C=. | D=.
+r327: A=316 | B=1 | C=Skamania | D=Skamania County | E=$
+r328: A=317 | B=2 | C=Skamania | D=Unincorporated Skamania County
+r329: A=318 | B=3 | C=Skamania | D=Incorporated Skamania County | E=$
+r330: A=319 | B=4 | C=Skamania | D=North Bonneville | E=$
+r331: A=320 | B=4 | C=Skamania | D=Stevenson
+r332: A=321 | B=. | C=. | D=.
+r333: A=322 | B=1 | C=Snohomish | D=Snohomish County
+r334: A=323 | B=2 | C=Snohomish | D=Unincorporated Snohomish County
+r335: A=324 | B=3 | C=Snohomish | D=Incorporated Snohomish County
+r336: A=325 | B=4 | C=Snohomish | D=Arlington
+r337: A=326 | B=4 | C=Snohomish | D=Bothell (part)
+r338: A=327 | B=4 | C=Snohomish | D=Brier
+r339: A=328 | B=4 | C=Snohomish | D=Darrington
+r340: A=329 | B=4 | C=Snohomish | D=Edmonds
+r341: A=330 | B=4 | C=Snohomish | D=Everett
+r342: A=331 | B=4 | C=Snohomish | D=Gold Bar
+r343: A=332 | B=4 | C=Snohomish | D=Granite Falls
+r344: A=333 | B=4 | C=Snohomish | D=Index
+r345: A=334 | B=4 | C=Snohomish | D=Lake Stevens
+r346: A=335 | B=4 | C=Snohomish | D=Lynnwood
+r347: A=336 | B=4 | C=Snohomish | D=Marysville
+r348: A=337 | B=4 | C=Snohomish | D=Mill Creek
+r349: A=338 | B=4 | C=Snohomish | D=Monroe
+r350: A=339 | B=4 | C=Snohomish | D=Mountlake Terrace
+r351: A=340 | B=4 | C=Snohomish | D=Mukilteo
+r352: A=341 | B=4 | C=Snohomish | D=Snohomish
+r353: A=342 | B=4 | C=Snohomish | D=Stanwood
+r354: A=343 | B=4 | C=Snohomish | D=Sultan
+r355: A=344 | B=4 | C=Snohomish | D=Woodway
+r356: A=345 | B=. | C=. | D=.
+r357: A=346 | B=1 | C=Spokane | D=Spokane County
+r358: A=347 | B=2 | C=Spokane | D=Unincorporated Spokane County
+r359: A=348 | B=3 | C=Spokane | D=Incorporated Spokane County
+r360: A=349 | B=4 | C=Spokane | D=Airway Heights
+r361: A=350 | B=4 | C=Spokane | D=Cheney
+r362: A=351 | B=4 | C=Spokane | D=Deer Park
+r363: A=352 | B=4 | C=Spokane | D=Fairfield
+r364: A=353 | B=4 | C=Spokane | D=Latah
+r365: A=354 | B=4 | C=Spokane | D=Liberty Lake
+r366: A=355 | B=4 | C=Spokane | D=Medical Lake
+r367: A=356 | B=4 | C=Spokane | D=Millwood
+r368: A=357 | B=4 | C=Spokane | D=Rockford
+r369: A=358 | B=4 | C=Spokane | D=Spangle
+r370: A=359 | B=4 | C=Spokane | D=Spokane
+r371: A=360 | B=4 | C=Spokane | D=Spokane Valley
+r372: A=361 | B=4 | C=Spokane | D=Waverly
+r373: A=362 | B=. | C=. | D=.
+r374: A=363 | B=1 | C=Stevens | D=Stevens County
+r375: A=364 | B=2 | C=Stevens | D=Unincorporated Stevens County
+r376: A=365 | B=3 | C=Stevens | D=Incorporated Stevens County
+r377: A=366 | B=4 | C=Stevens | D=Chewelah
+r378: A=367 | B=4 | C=Stevens | D=Colville
+r379: A=368 | B=4 | C=Stevens | D=Kettle Falls
+r380: A=369 | B=4 | C=Stevens | D=Marcus
+r381: A=370 | B=4 | C=Stevens | D=Northport
+r382: A=371 | B=4 | C=Stevens | D=Springdale | G=*
+r383: A=372 | B=. | C=. | D=.
+r384: A=373 | B=1 | C=Thurston | D=Thurston County | K=%
+r385: A=374 | B=2 | C=Thurston | D=Unincorporated Thurston County
+r386: A=375 | B=3 | C=Thurston | D=Incorporated Thurston County | K=%
+r387: A=376 | B=4 | C=Thurston | D=Bucoda
+r388: A=377 | B=4 | C=Thurston | D=Lacey
+r389: A=378 | B=4 | C=Thurston | D=Olympia | E=$
+r390: A=379 | B=4 | C=Thurston | D=Rainier
+r391: A=380 | B=4 | C=Thurston | D=Tenino
+r392: A=381 | B=4 | C=Thurston | D=Tumwater | E=$
+r393: A=382 | B=4 | C=Thurston | D=Yelm | K=%
+r394: A=383 | B=. | C=. | D=.
+r395: A=384 | B=1 | C=Wahkiakum | D=Wahkiakum County
+r396: A=385 | B=2 | C=Wahkiakum | D=Unincorporated Wahkiakum County
+r397: A=386 | B=3 | C=Wahkiakum | D=Incorporated Wahkiakum County
+r398: A=387 | B=4 | C=Wahkiakum | D=Cathlamet
+r399: A=388 | B=. | C=. | D=.
+r400: A=389 | B=1 | C=Walla Walla | D=Walla Walla County
+r401: A=390 | B=2 | C=Walla Walla | D=Unincorporated Walla Walla County
+r402: A=391 | B=3 | C=Walla Walla | D=Incorporated Walla Walla County
+r403: A=392 | B=4 | C=Walla Walla | D=College Place
+r404: A=393 | B=4 | C=Walla Walla | D=Prescott
+r405: A=394 | B=4 | C=Walla Walla | D=Waitsburg
+r406: A=395 | B=4 | C=Walla Walla | D=Walla Walla
+r407: A=396 | B=. | C=. | D=.
+r408: A=397 | B=1 | C=Whatcom | D=Whatcom County
+r409: A=398 | B=2 | C=Whatcom | D=Unincorporated Whatcom County | E=$
+r410: A=399 | B=3 | C=Whatcom | D=Incorporated Whatcom County | E=$
+r411: A=400 | B=4 | C=Whatcom | D=Bellingham
+r412: A=401 | B=4 | C=Whatcom | D=Blaine
+r413: A=402 | B=4 | C=Whatcom | D=Everson
+r414: A=403 | B=4 | C=Whatcom | D=Ferndale
+r415: A=404 | B=4 | C=Whatcom | D=Lynden
+r416: A=405 | B=4 | C=Whatcom | D=Nooksack
+r417: A=406 | B=4 | C=Whatcom | D=Sumas | E=*
+r418: A=407 | B=. | C=. | D=.
+r419: A=408 | B=1 | C=Whitman | D=Whitman County | K=%
+r420: A=409 | B=2 | C=Whitman | D=Unincorporated Whitman County
+r421: A=410 | B=3 | C=Whitman | D=Incorporated Whitman County | K=%
+r422: A=411 | B=4 | C=Whitman | D=Albion
+r423: A=412 | B=4 | C=Whitman | D=Colfax
+r424: A=413 | B=4 | C=Whitman | D=Colton
+r425: A=414 | B=4 | C=Whitman | D=Endicott
+r426: A=415 | B=4 | C=Whitman | D=Farmington
+r427: A=416 | B=4 | C=Whitman | D=Garfield
+r428: A=417 | B=4 | C=Whitman | D=LaCrosse
+r429: A=418 | B=4 | C=Whitman | D=Lamont
+r430: A=419 | B=4 | C=Whitman | D=Malden
+r431: A=420 | B=4 | C=Whitman | D=Oakesdale
+r432: A=421 | B=4 | C=Whitman | D=Palouse
+r433: A=422 | B=4 | C=Whitman | D=Pullman | K=%
+r434: A=423 | B=4 | C=Whitman | D=Rosalia
+r435: A=424 | B=4 | C=Whitman | D=St. John
+r436: A=425 | B=4 | C=Whitman | D=Tekoa
+r437: A=426 | B=4 | C=Whitman | D=Uniontown
+r438: A=427 | B=. | C=. | D=.
+r439: A=428 | B=1 | C=Yakima | D=Yakima County
+r440: A=429 | B=2 | C=Yakima | D=Unincorporated Yakima County | E=$
+r441: A=430 | B=3 | C=Yakima | D=Incorporated Yakima County | E=$
+r442: A=431 | B=4 | C=Yakima | D=Grandview | E=$
+r443: A=432 | B=4 | C=Yakima | D=Granger
+r444: A=433 | B=4 | C=Yakima | D=Harrah
+r445: A=434 | B=4 | C=Yakima | D=Mabton
+r446: A=435 | B=4 | C=Yakima | D=Moxee
+r447: A=436 | B=4 | C=Yakima | D=Naches
+r448: A=437 | B=4 | C=Yakima | D=Selah
+r449: A=438 | B=4 | C=Yakima | D=Sunnyside
+r450: A=439 | B=4 | C=Yakima | D=Tieton
+r451: A=440 | B=4 | C=Yakima | D=Toppenish
+r452: A=441 | B=4 | C=Yakima | D=Union Gap
+r453: A=442 | B=4 | C=Yakima | D=Wapato
+r454: A=443 | B=4 | C=Yakima | D=Yakima
+r455: A=444 | B=4 | C=Yakima | D=Zillah
+r456: A=445 | B=. | C=. | D=.
+r457: A=446 | B=100 | C=State | D=State Total
+r458: A=447 | B=200 | C=State | D=Unincorporated State Total | E=$
+r459: A=448 | B=300 | C=State | D=Incorporated State Total | E=$ | G=%$ | K=%
+r460: (blank)
+r461: A=1The 2021 estimates in this table were revised November 30, 2021 after the 2020 Census P.L...

@@ -65,7 +65,7 @@ for rec in records():
                     shutil.copyfileobj(fin, fout)
             ext = os.path.splitext(rec["member"])[1].lower()
         else:
-            ext = ".csv" if (rec["kind"] == "socrata" or rec["url"].split("?")[0].lower().endswith(".csv")) else ".xlsx"
+            ext = ".csv" if (rec["kind"] in ("socrata", "csv") or rec["url"].split("?")[0].lower().endswith(".csv")) else ".xlsx"
             src = os.path.join(raw, "download" + ext)
             fetch(rec["url"], src)
         with open(src, "rb") as f:

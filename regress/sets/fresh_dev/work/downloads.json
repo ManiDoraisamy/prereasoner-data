@@ -310,5 +310,167 @@
   "bytes": 16359,
   "sha256": "8afd077c560de2605b06a65af1579f58686d5e9695d63080b07772e8eef97958",
   "retrieved_utc": "2026-11-11T23:41:56Z"
+ },
+ "eia_epa_summary_statistics": {
+  "file": "eia_epa_summary_statistics.xlsx",
+  "bytes": 17139,
+  "sha256": "596998227d11af2480e1168b4bbcef356aaf28e466391bfbf904a2a935498297",
+  "retrieved_utc": "2026-11-29T07:31:14Z"
+ },
+ "eia_epa_retail_sales_by_state_sector": {
+  "file": "eia_epa_retail_sales_by_state_sector.xlsx",
+  "bytes": 16831,
+  "sha256": "626c1079c71035d867175326e2bc7a9dea75c3efc0ef0ee1e15988649483a129",
+  "retrieved_utc": "2026-11-29T07:31:14Z"
+ },
+ "eia_epa_net_generation_by_source": {
+  "file": "eia_epa_net_generation_by_source.xlsx",
+  "bytes": 18211,
+  "sha256": "65bcbd0a41a465c76a119560642f5e02e41ef5558202e1c7e63ece4fb1c9c355",
+  "retrieved_utc": "2026-11-29T07:31:14Z"
+ },
+ "eia_ieo_world_energy_consumption": {
+  "file": "eia_ieo_world_energy_consumption.xlsx",
+  "bytes": 14171,
+  "sha256": "ead509d6359e56a0bd4531b1ed7a87baf3ab5d2dbebf538c58cb934ad712fe91",
+  "retrieved_utc": "2026-11-29T07:31:15Z"
+ },
+ "census_new_residential_construction": {
+  "file": "census_new_residential_construction.xlsx",
+  "bytes": 45056,
+  "sha256": "ad7931e53fa718c2ef7b9a94a49821979649a708d789b293685f10d40908a08b",
+  "retrieved_utc": "2026-11-29T07:31:15Z"
+ },
+ "census_construction_spending_total": {
+  "file": "census_construction_spending_total.xlsx",
+  "bytes": 18794,
+  "sha256": "1e40c763e8936fe2695caea72c27cb28d7ace2c2874c5d97add1485f09e82207",
+  "retrieved_utc": "2026-11-29T07:31:16Z"
+ },
+ "census_monthly_retail_trade_advance": {
+  "file": "census_monthly_retail_trade_advance.xlsx",
+  "bytes": 33413,
+  "sha256": "c15759cccb4bf0feb108921b6dcc583bc4592494311f7e3eca2fe5024901b75f",
+  "retrieved_utc": "2026-11-29T07:31:17Z"
+ },
+ "census_trade_exhibit_history": {
+  "file": "census_trade_exhibit_history.xlsx",
+  "bytes": 272596,
+  "sha256": "443a5b3f13b12c8ce3fd434fbbaaa0ea86902df1d5a10e5ed1f76359a82a04cd",
+  "retrieved_utc": "2026-11-29T07:31:18Z"
+ },
+ "nsf_herd_rd_by_institution": {
+  "file": "nsf_herd_rd_by_institution.xlsx",
+  "bytes": 11763,
+  "sha256": "d264b174c7fa9aa751dcc629c4a3e5505c5d70dd2ab91ea67a398966eba91c48",
+  "retrieved_utc": "2026-11-29T07:31:20Z"
+ },
+ "nsf_herd_rd_by_source": {
+  "file": "nsf_herd_rd_by_source.xlsx",
+  "bytes": 10985,
+  "sha256": "56ef897b5dd8cc973fe65419e6aa590eba47f69ee92c6cd59fa2da511ff9946a",
+  "retrieved_utc": "2026-11-29T07:31:20Z"
+ },
+ "nsf_gss_graduate_enrollment": {
+  "file": "nsf_gss_graduate_enrollment.xlsx",
+  "bytes": 15169,
+  "sha256": "231fd5f28647c255973407641a6341eae3021595f57d5f3d55bf8c0b5b3a301a",
+  "retrieved_utc": "2026-11-29T07:31:21Z"
+ },
+ "doe_afdc_historical_station_counts": {
+  "file": "doe_afdc_historical_station_counts.xlsx",
+  "bytes": 170217,
+  "sha256": "a6f9f00d79bb3f73f241a9942128a145e4b3baed138fa7cd651bac832a4354a8",
+  "retrieved_utc": "2026-11-29T07:31:24Z"
+ },
+ "wa_ofm_april1_population": {
+  "file": "wa_ofm_april1_population.xlsx",
+  "bytes": 72820,
+  "sha256": "563516d2b02c11c30a94d0738755a90db49994c0c086e769053f8a566dcb3524",
+  "retrieved_utc": "2026-11-29T07:31:26Z"
+ },
+ "ca_hcai_top25_msdrg_statewide_benchmark": {
+  "file": "ca_hcai_top25_msdrg_statewide_benchmark.xlsx",
+  "bytes": 895451,
+  "sha256": "7da36f9777b44f56ca78a490ad31324bad4880f874dab19ad4c3461347400620",
+  "retrieved_utc": "2026-11-29T07:31:29Z"
+ },
+ "ca_hcai_hospital_annual_utilization_2025": {
+  "file": "ca_hcai_hospital_annual_utilization_2025.xlsx",
+  "bytes": 587040,
+  "sha256": "a3a8d7465e756f6e02c43fa031d1a2cd948a14ba85de7f79e0bfd7fef90cb78f",
+  "retrieved_utc": "2026-11-29T07:31:31Z"
+ },
+ "noaa_billion_dollar_disasters": {
+  "file": "noaa_billion_dollar_disasters.csv",
+  "bytes": 36490,
+  "sha256": "fbe9bbcba93bd90e8e49aed9ca6f93869c5d136b1903ea00c50f8bc9ef36b976",
+  "retrieved_utc": "2026-11-29T07:31:32Z"
+ },
+ "noaa_national_average_temperature": {
+  "file": "noaa_national_average_temperature.csv",
+  "bytes": 20049,
+  "sha256": "f1d9082f37e8519ef88bbc18792283be46b6c89f0d306aaf0bba98646c6cc81f",
+  "retrieved_utc": "2026-11-29T07:31:33Z"
+ },
+ "treasury_debt_to_the_penny": {
+  "file": "treasury_debt_to_the_penny.csv",
+  "bytes": 832478,
+  "sha256": "7d74f4e8d79cb1225755a102d925a9b51b7ae632eaa601467b8e0af6d5405234",
+  "retrieved_utc": "2026-11-29T07:31:34Z"
+ },
+ "treasury_mts_receipts_outlays_table4": {
+  "file": "treasury_mts_receipts_outlays_table4.csv",
+  "bytes": 1967860,
+  "sha256": "8a0c5096f107794ad5dea68cd337348a45acd0d3f9aac7da5d724e9626e5d9ab",
+  "retrieved_utc": "2026-11-29T07:31:35Z"
+ },
+ "usgs_earthquakes_2023_m5": {
+  "file": "usgs_earthquakes_2023_m5.csv",
+  "bytes": 335333,
+  "sha256": "1fd8ddaff6473b62e317eb4f285472478ab7aefce14938ea50108f241f240a57",
+  "retrieved_utc": "2026-11-29T07:31:37Z"
+ },
+ "tx_state_expenditures_by_county_2024": {
+  "file": "tx_state_expenditures_by_county_2024.csv",
+  "bytes": 4945364,
+  "sha256": "c0133b57920afcc1312f8c354ba99805b3eaefb712f08cd927a0c932443f7cb9",
+  "retrieved_utc": "2026-11-29T07:31:39Z"
+ },
+ "vt_heating_fuel_rack_prices": {
+  "file": "vt_heating_fuel_rack_prices.csv",
+  "bytes": 56582,
+  "sha256": "416ff2273b7f7f8a8c0e267d0f1054c5b839f341ae7cfedb254d5433e8f17e20",
+  "retrieved_utc": "2026-11-29T07:31:40Z"
+ },
+ "vt_executive_branch_fte_by_department": {
+  "file": "vt_executive_branch_fte_by_department.csv",
+  "bytes": 2329,
+  "sha256": "b071bd2f37cef81c5d140729b3091bece16ba4029ed15884e5d1c7698ca0da5f",
+  "retrieved_utc": "2026-11-29T07:31:42Z"
+ },
+ "nydoh_radon_tests_by_county": {
+  "file": "nydoh_radon_tests_by_county.csv",
+  "bytes": 11466,
+  "sha256": "fc47ca8f9f21a0346d7c95656a119488c4506d82e79f57d67d4fdb6b39b29367",
+  "retrieved_utc": "2026-11-29T07:31:43Z"
+ },
+ "nydoh_child_adult_care_food_program": {
+  "file": "nydoh_child_adult_care_food_program.csv",
+  "bytes": 1999902,
+  "sha256": "d5387e14bd5651f814c679ee5707aabe97069d289574c4f60220d9a707cb8b60",
+  "retrieved_utc": "2026-11-29T07:31:55Z"
+ },
+ "nydoh_brfss_health_indicators": {
+  "file": "nydoh_brfss_health_indicators.csv",
+  "bytes": 5285124,
+  "sha256": "1463b469501341d079f40a7b29f8d29807f4762b51847f34324cebf2ba4673d2",
+  "retrieved_utc": "2026-11-29T07:31:59Z"
+ },
+ "cdc_excess_deaths_covid": {
+  "file": "cdc_excess_deaths_covid.csv",
+  "bytes": 8532499,
+  "sha256": "61a3b6e4aa564266ec736a42ef3f7272ca41c740ac57f7f7fbfa1f7391e83e2b",
+  "retrieved_utc": "2026-11-29T07:32:02Z"
  }
 }

@@ -1,0 +1,30 @@
+{
+ "id": "eia_ieo_world_energy_consumption",
+ "answers": [
+  {
+   "id": "eia_ieo_world_energy_consumption#1",
+   "answer": "181.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'region'].index[0]\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ncol_2050 = [i for i, h in enumerate(headers) if '2050' in h and 'percent' not in h.lower()][0]\nchina_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'china'].index[0]\nresult = float(df.iloc[china_row, col_2050])"
+  },
+  {
+   "id": "eia_ieo_world_energy_consumption#2",
+   "answer": "123.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'region'].index[0]\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ncol_2040 = [i for i, h in enumerate(headers) if '2040' in h][0]\n\ntargets = ['Africa', 'Middle East', 'Non-OECD Americas']\ntarget_rows = df[df.iloc[:, 0].astype(str).str.strip().isin(targets)]\nresult = float(pd.to_numeric(target_rows.iloc[:, col_2040]).sum().round(2))"
+  },
+  {
+   "id": "eia_ieo_world_energy_consumption#4",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'region'].index[0]\nchange_col = [i for i, col in enumerate(df.iloc[header_row]) if 'percent change' in str(col).lower()][0]\n\ndata_df = df.iloc[header_row+1:30].copy()\nvals = pd.to_numeric(data_df.iloc[:, change_col], errors='coerce')\nresult = int((vals < 0).sum())"
+  },
+  {
+   "id": "eia_ieo_world_energy_consumption#5",
+   "answer": "Canada",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'region'].index[0]\ncol_2015 = [i for i, h in enumerate(df.iloc[header_row]) if '2015' in str(h) and 'change' not in str(h).lower()][0]\n\ncan_row = df[df.iloc[:, 0].astype(str).str.strip() == 'Canada'].iloc[0]\nmex_row = df[df.iloc[:, 0].astype(str).str.strip() == 'Mexico and Chile'].iloc[0]\n\ncan_val = float(can_row[col_2015])\nmex_val = float(mex_row[col_2015])\nresult = can_row[0].strip() if can_val > mex_val else mex_row[0].strip()"
+  },
+  {
+   "id": "eia_ieo_world_energy_consumption#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'region'].index[0]\ncol_2050 = [i for i, h in enumerate(df.iloc[header_row]) if '2050' in str(h) and 'percent' not in str(h).lower()][0]\nworld_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'total world'].index[0]\nval = float(df.iloc[world_row, col_2050])\nresult = 'yes' if val > 800 else 'no'"
+  }
+ ]
+}

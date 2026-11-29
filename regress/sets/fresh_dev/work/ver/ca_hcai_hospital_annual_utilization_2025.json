@@ -1,0 +1,35 @@
+{
+ "id": "ca_hcai_hospital_annual_utilization_2025",
+ "answers": [
+  {
+   "id": "ca_hcai_hospital_annual_utilization_2025#1",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6')\nalameda = df[df['COUNTY'] == 'Alameda']\nresult = int((alameda['INPATIENT_PALLIATIVE_CARE_PROG_OFFERED'] == 'Yes').sum())"
+  },
+  {
+   "id": "ca_hcai_hospital_annual_utilization_2025#2",
+   "answer": "637",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6')\nbutte = df[df['COUNTY'] == 'Butte']\nresult = int(pd.to_numeric(butte['TOT_LIC_BEDS'], errors='coerce').sum())"
+  },
+  {
+   "id": "ca_hcai_hospital_annual_utilization_2025#3",
+   "answer": "22",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6')\nbutte = df[df['COUNTY'] == 'Butte']\nstations = pd.to_numeric(butte['EMER_MED_TREAT_STATIONS_ON_1231'], errors='coerce').dropna()\nresult = float(stations.mean())"
+  },
+  {
+   "id": "ca_hcai_hospital_annual_utilization_2025#4",
+   "answer": "Mark Fratzke",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6')\nhighland = df[(df['FAC_NAME'] == 'HIGHLAND HOSPITAL') & (df['FAC_CITY'] == 'OAKLAND')]\nresult = str(highland['FAC_ADMIN_NAME'].iloc[0])"
+  },
+  {
+   "id": "ca_hcai_hospital_annual_utilization_2025#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6')\nhighland = df[(df['FAC_NAME'] == 'HIGHLAND HOSPITAL') & (df['FAC_CITY'] == 'OAKLAND')]\nteach = str(highland['TEACH_HOSP'].iloc[0]).strip().lower()\nresult = 'yes' if teach == 'yes' else 'no'"
+  },
+  {
+   "id": "ca_hcai_hospital_annual_utilization_2025#6",
+   "answer": "[\"ENLOE HEALTH\", \"OROVILLE HOSPITAL\", \"ENLOE REHABILITATION CENTER\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_annual_utilization_2025.xlsx', sheet_name='Page 1-6')\nbutte = df[df['COUNTY'] == 'Butte'].copy()\nbutte['TOT_LIC_BEDS'] = pd.to_numeric(butte['TOT_LIC_BEDS'], errors='coerce')\ntop3 = butte.sort_values(by='TOT_LIC_BEDS', ascending=False).head(3)\nresult = top3['FAC_NAME'].tolist()"
+  }
+ ]
+}

@@ -10,6 +10,9 @@ CHHS = ("CHHS Open Data Portal Terms of Use (no open license named)", "https://d
 CENSUS = "https://www2.census.gov/programs-surveys/"
 FHWA = "https://www.fhwa.dot.gov/policyinformation/statistics/2023/"
 ERS = "https://www.ers.usda.gov/"
+EPA_XLS = "https://www.eia.gov/electricity/annual/xls/"
+HERD = "https://ncses.nsf.gov/pubs/nsf25314/assets/data-tables/tables/"
+FISCAL = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/"
 
 
 def soc(domain, view_id):
@@ -166,10 +169,91 @@ SOURCES = [
     ("seattle_fremont_bridge_bicycle_counter", "other", "Seattle Department of Transportation (data.seattle.gov)", "socrata",
      soc("data.seattle.gov", "65db-xm6k"), None, page("data.seattle.gov", "65db-xm6k"),
      "Public Domain (portal metadata)", page("data.seattle.gov", "65db-xm6k")),
+    # ---------------- second round (2026-11-29): other publications than both rounds' sets ----------------
+    ("eia_epa_summary_statistics", "other", "U.S. Energy Information Administration (Electric Power Annual, table 1.1)", "direct",
+     EPA_XLS + "epa_01_01.xlsx", None, "https://www.eia.gov/electricity/annual/", *FED),
+    ("eia_epa_retail_sales_by_state_sector", "other", "U.S. Energy Information Administration (Electric Power Annual, table 2.8)", "direct",
+     EPA_XLS + "epa_02_08.xlsx", None, "https://www.eia.gov/electricity/annual/", *FED),
+    ("eia_epa_net_generation_by_source", "other", "U.S. Energy Information Administration (Electric Power Annual, table 3.1.A)", "direct",
+     EPA_XLS + "epa_03_01_a.xlsx", None, "https://www.eia.gov/electricity/annual/", *FED),
+    ("eia_ieo_world_energy_consumption", "other", "U.S. Energy Information Administration (International Energy Outlook, table 1)", "direct",
+     "https://www.eia.gov/outlooks/ieo/excel/ieotab_1.xlsx", None, "https://www.eia.gov/outlooks/ieo/", *FED),
+    ("census_new_residential_construction", "other", "U.S. Census Bureau (New Residential Construction)", "direct",
+     "https://www.census.gov/construction/nrc/xls/newresconst.xlsx", None, "https://www.census.gov/construction/nrc/", *FED),
+    ("census_construction_spending_total", "other", "U.S. Census Bureau (Construction Spending, C30)", "direct",
+     "https://www.census.gov/construction/c30/xlsx/total.xlsx", None, "https://www.census.gov/construction/c30/", *FED),
+    ("census_monthly_retail_trade_advance", "other", "U.S. Census Bureau (Advance Monthly Retail Trade, MARTS)", "direct",
+     "https://www.census.gov/retail/marts/www/marts_current.xlsx", None, "https://www.census.gov/retail/", *FED),
+    ("census_trade_exhibit_history", "other", "U.S. Census Bureau (U.S. International Trade in Goods and Services, historical exhibits)", "direct",
+     "https://www.census.gov/foreign-trade/statistics/historical/exhibit_history.xlsx", None,
+     "https://www.census.gov/foreign-trade/statistics/historical/", *FED),
+    ("nsf_herd_rd_by_institution", "other", "NSF NCSES (Higher Education Research and Development Survey FY 2024, table 20)", "direct",
+     HERD + "nsf25314-tab020.xlsx", None, "https://ncses.nsf.gov/surveys/higher-education-research-development/2024", *FED),
+    ("nsf_herd_rd_by_source", "other", "NSF NCSES (Higher Education Research and Development Survey FY 2024, table 1)", "direct",
+     HERD + "nsf25314-tab001.xlsx", None, "https://ncses.nsf.gov/surveys/higher-education-research-development/2024", *FED),
+    ("nsf_gss_graduate_enrollment", "other", "NSF NCSES (Survey of Graduate Students and Postdoctorates in Science and Engineering)", "direct",
+     "https://ncses.nsf.gov/pubs/nsf25317/assets/data-tables/tables/nsf25317-tab001-001.xlsx", None,
+     "https://ncses.nsf.gov/surveys/graduate-students-postdoctorates-s-e", *FED),
+    ("doe_afdc_historical_station_counts", "other", "U.S. Department of Energy (Alternative Fuels Data Center)", "direct",
+     "https://afdc.energy.gov/files/docs/historical-station-counts.xlsx", None, "https://afdc.energy.gov/data", *FED),
+    ("wa_ofm_april1_population", "other", "Washington State Office of Financial Management (April 1 official population estimates)", "direct",
+     "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/dataresearch/pop/april1/ofm_april1_population_final.xlsx", None,
+     "https://ofm.wa.gov/washington-data-research/population-demographics/population-estimates/april-1-official-population-estimates",
+     "Washington State government work (no license named)", "https://ofm.wa.gov/"),
+    ("ca_hcai_top25_msdrg_statewide_benchmark", "health", "California HCAI (data.chhs.ca.gov)", "direct",
+     "https://data.chhs.ca.gov/dataset/a0ce8a1f-ae3e-4c42-8fb0-b51b3b8b0d79/resource/008f8580-12da-471c-be9e-b704346ce84e/download/2025-benchmark-msdrg-redesign_08312026.xlsx",
+     None, "https://data.chhs.ca.gov/dataset/top-25-ms-drgs-statewide-benchmark-pivot-profile", *CHHS),
+    ("ca_hcai_hospital_annual_utilization_2025", "health", "California HCAI (data.chhs.ca.gov)", "direct",
+     "https://data.chhs.ca.gov/dataset/1902083c-f16a-434d-b8ac-f7a573a305df/resource/355051b2-a10c-4429-9da6-69edc65b7834/download/hosp25_util_data_final.xlsx",
+     None, "https://data.chhs.ca.gov/dataset/hospital-annual-utilization-report", *CHHS),
+    ("noaa_billion_dollar_disasters", "other", "NOAA NCEI (U.S. Billion-Dollar Weather and Climate Disasters)", "csv",
+     "https://www.ncei.noaa.gov/access/billions/events-US-1980-2024.csv", None, "https://www.ncei.noaa.gov/access/billions/", *FED),
+    ("noaa_national_average_temperature", "other", "NOAA NCEI (Climate at a Glance, national time series)", "csv",
+     "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/national/time-series/110/tavg/12/0/1895-2024.csv", None,
+     "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/", *FED),
+    ("treasury_debt_to_the_penny", "other", "U.S. Treasury Bureau of the Fiscal Service (Debt to the Penny)", "csv",
+     FISCAL + "v2/accounting/od/debt_to_penny?format=csv&page[size]=10000", None,
+     "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/", *FED),
+    ("treasury_mts_receipts_outlays_table4", "other", "U.S. Treasury Bureau of the Fiscal Service (Monthly Treasury Statement, table 4)", "csv",
+     FISCAL + "v1/accounting/mts/mts_table_4?format=csv&page[size]=10000", None,
+     "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/", *FED),
+    ("usgs_earthquakes_2023_m5", "other", "USGS Earthquake Hazards Program (ComCat, 2023, magnitude 5 and above)", "csv",
+     "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2023-01-01&endtime=2023-12-31&minmagnitude=5", None,
+     "https://earthquake.usgs.gov/earthquakes/search/", *FED),
+    ("tx_state_expenditures_by_county_2024", "other", "Texas Comptroller of Public Accounts (data.texas.gov)", "socrata",
+     soc("data.texas.gov", "2zpi-yjjs"), None, page("data.texas.gov", "2zpi-yjjs"),
+     "Public Domain (portal metadata)", page("data.texas.gov", "2zpi-yjjs")),
+    ("vt_heating_fuel_rack_prices", "other", "Vermont Department of Public Service (data.vermont.gov)", "socrata",
+     soc("data.vermont.gov", "ucgh-wzkg"), None, page("data.vermont.gov", "ucgh-wzkg"),
+     "Open Data Commons Open Database License (portal metadata)", "https://opendatacommons.org/licenses/odbl/1-0/"),
+    ("vt_executive_branch_fte_by_department", "other", "Vermont Department of Human Resources (data.vermont.gov)", "socrata",
+     soc("data.vermont.gov", "u3m9-s665"), None, page("data.vermont.gov", "u3m9-s665"),
+     "Vermont Open Data terms (no license field)", page("data.vermont.gov", "u3m9-s665")),
+    ("nydoh_radon_tests_by_county", "health", "New York State Department of Health (health.data.ny.gov)", "socrata",
+     soc("health.data.ny.gov", "8e6u-9695"), None, page("health.data.ny.gov", "8e6u-9695"),
+     "Health Data NY Terms of Use (no license field)", page("health.data.ny.gov", "8e6u-9695")),
+    ("nydoh_child_adult_care_food_program", "health", "New York State Department of Health (health.data.ny.gov)", "socrata",
+     soc("health.data.ny.gov", "dmn7-mpa8"), None, page("health.data.ny.gov", "dmn7-mpa8"),
+     "Health Data NY Terms of Use (no license field)", page("health.data.ny.gov", "dmn7-mpa8")),
+    ("nydoh_brfss_health_indicators", "health", "New York State Department of Health (health.data.ny.gov)", "socrata",
+     soc("health.data.ny.gov", "jsy7-eb4n"), None, page("health.data.ny.gov", "jsy7-eb4n"),
+     "Health Data NY Terms of Use (no license field)", page("health.data.ny.gov", "jsy7-eb4n")),
+    ("cdc_excess_deaths_covid", "health", "CDC NCHS (data.cdc.gov, Excess Deaths Associated with COVID-19)", "socrata",
+     soc("data.cdc.gov", "xkkf-xrst"), None, page("data.cdc.gov", "xkkf-xrst"), *SOC_FED),
 ]
 
 KEYS = ("id", "domain", "publisher", "kind", "url", "member", "landing_page", "license", "license_url")
 
 
+SECOND_ROUND_FROM = "eia_epa_summary_statistics"     # the first source of the second round (2026-11-29)
+
+
 def records():
     return [dict(zip(KEYS, s)) for s in SOURCES]
+
+
+def second_round(sid: str) -> bool:
+    """Whether a source belongs to the second round: its questions cover the forms the first round barely held (a sum,
+    an average and a count among each workbook's candidates), and its generation is budgeted and logged apart."""
+    ids = [s[0] for s in SOURCES]
+    return ids.index(sid) >= ids.index(SECOND_ROUND_FROM)

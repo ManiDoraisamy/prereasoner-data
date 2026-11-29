@@ -1,0 +1,60 @@
+{
+ "id": "nsf_herd_rd_by_source",
+ "file": "nsf_herd_rd_by_source.xlsx",
+ "questions": [
+  {
+   "question": "How many millions of dollars in higher education R&D were funded by businesses in fiscal year 2023?",
+   "sheet": "Table 1",
+   "kind": "lookup",
+   "answer_type": "number",
+   "answer": "6230",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Fiscal year', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 2:].copy()\ndata['year'] = data[0].astype(str).str.extract(r'^(\\d{4})')[0]\nval = data[data['year'] == '2023'][5].values[0]\nresult = int(val)",
+   "qid": "nsf_herd_rd_by_source#1"
+  },
+  {
+   "question": "In how many fiscal years from 2010 through 2023 did federal government funding for higher education R&D exceed 40,000 million dollars?",
+   "sheet": "Table 1",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Fiscal year', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 2:].copy()\ndata['year'] = pd.to_numeric(data[0].astype(str).str.extract(r'^(\\d{4})')[0], errors='coerce')\nsub = data[(data['year'] >= 2010) & (data['year'] <= 2023)]\nresult = int((pd.to_numeric(sub[2]) > 40000).sum())",
+   "qid": "nsf_herd_rd_by_source#2"
+  },
+  {
+   "question": "What was the combined higher education R&D spending funded by state and local governments from fiscal year 2019 through 2023, in millions of dollars?",
+   "sheet": "Table 1",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "24241",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Fiscal year', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 2:].copy()\ndata['year'] = pd.to_numeric(data[0].astype(str).str.extract(r'^(\\d{4})')[0], errors='coerce')\nsub = data[(data['year'] >= 2019) & (data['year'] <= 2023)]\nresult = int(pd.to_numeric(sub[3]).sum())",
+   "qid": "nsf_herd_rd_by_source#3"
+  },
+  {
+   "question": "What was the average annual higher education R&D expenditure funded by institution funds from fiscal year 2018 through 2022, in millions of dollars?",
+   "sheet": "Table 1",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "22074.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Fiscal year', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 2:].copy()\ndata['year'] = pd.to_numeric(data[0].astype(str).str.extract(r'^(\\d{4})')[0], errors='coerce')\nsub = data[(data['year'] >= 2018) & (data['year'] <= 2022)]\nresult = float(pd.to_numeric(sub[4]).mean())",
+   "qid": "nsf_herd_rd_by_source#4"
+  },
+  {
+   "question": "Did federal support make up more than half of all higher education R&D expenditures in fiscal year 2023?",
+   "sheet": "Table 1",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Fiscal year', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 2:].copy()\ndata['year'] = data[0].astype(str).str.extract(r'^(\\d{4})')[0]\nrow_2023 = data[data['year'] == '2023'].iloc[0]\ntotal = float(row_2023[1])\nfed = float(row_2023[2])\nresult = 'yes' if fed > (total / 2) else 'no'",
+   "qid": "nsf_herd_rd_by_source#5"
+  },
+  {
+   "question": "In which fiscal year did total higher education R&D expenditures first exceed 100,000 million dollars?",
+   "sheet": "Table 1",
+   "kind": "date_period",
+   "answer_type": "date",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_herd_rd_by_source.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Fiscal year', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 2:].copy()\ndata['year'] = data[0].astype(str).str.extract(r'^(\\d{4})')[0]\ndata['total'] = pd.to_numeric(data[1], errors='coerce')\ndata = data.dropna(subset=['year', 'total'])\nresult = str(data[data['total'] > 100000].iloc[0]['year'])",
+   "qid": "nsf_herd_rd_by_source#6"
+  }
+ ]
+}

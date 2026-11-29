@@ -1,0 +1,60 @@
+{
+ "id": "eia_ieo_world_energy_consumption",
+ "file": "eia_ieo_world_energy_consumption.xlsx",
+ "questions": [
+  {
+   "question": "According to the projections, what will be China's total primary energy consumption in 2050 in quadrillion Btu?",
+   "sheet": "A1",
+   "kind": "lookup",
+   "answer_type": "number",
+   "answer": "181.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Region').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\ncol_2050 = [c for c in df.columns if str(c).strip().split('.')[0] == '2050'][0]\nchina_row = df[df['Region'].astype(str).str.strip() == 'China']\nresult = float(china_row[col_2050].values[0])",
+   "qid": "eia_ieo_world_energy_consumption#1"
+  },
+  {
+   "question": "What is the combined projected primary energy consumption in 2040 for Africa, the Middle East, and Non-OECD Americas in quadrillion Btu?",
+   "sheet": "A1",
+   "kind": "filtered_sum",
+   "answer_type": "number",
+   "answer": "123.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Region').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\ntargets = ['Africa', 'Middle East', 'Non-OECD Americas']\ncol_2040 = [c for c in df.columns if str(c).strip().split('.')[0] == '2040'][0]\nsub_df = df[df['Region'].astype(str).str.strip().isin(targets)]\nresult = round(float(sub_df[col_2040].astype(float).sum()), 1)",
+   "qid": "eia_ieo_world_energy_consumption#2"
+  },
+  {
+   "question": "What is the average projected primary energy consumption for the United States across all eight projection years from 2015 through 2050 in quadrillion Btu?",
+   "sheet": "A1",
+   "kind": "average",
+   "answer_type": "number",
+   "answer": "101.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Region').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\nus_row = df[df['Region'].astype(str).str.startswith('United States')]\ntarget_years = {'2015', '2020', '2025', '2030', '2035', '2040', '2045', '2050'}\nyear_cols = [c for c in df.columns if str(c).strip().split('.')[0] in target_years]\nresult = round(float(us_row[year_cols].astype(float).values.flatten().mean()), 1)",
+   "qid": "eia_ieo_world_energy_consumption#3"
+  },
+  {
+   "question": "How many regional or country rows in the table have a negative projected average annual percent change from 2015 to 2050?",
+   "sheet": "A1",
+   "kind": "filtered_count",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Region').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\nrate_col = [c for c in df.columns if 'Average annual percent change' in str(c)][0]\nrates = pd.to_numeric(df[rate_col], errors='coerce').dropna()\nresult = int((rates < 0).sum())",
+   "qid": "eia_ieo_world_energy_consumption#4"
+  },
+  {
+   "question": "Between Canada and Mexico and Chile, which entity had higher primary energy consumption in 2015?",
+   "sheet": "A1",
+   "kind": "comparison",
+   "answer_type": "name",
+   "answer": "Canada",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Region').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\ncol_2015 = [c for c in df.columns if str(c).strip().split('.')[0] == '2015'][0]\nc_val = float(df[df['Region'].astype(str).str.strip() == 'Canada'][col_2015].values[0])\nm_val = float(df[df['Region'].astype(str).str.strip() == 'Mexico and Chile'][col_2015].values[0])\nresult = 'Canada' if c_val > m_val else 'Mexico and Chile'",
+   "qid": "eia_ieo_world_energy_consumption#5"
+  },
+  {
+   "question": "Is total world primary energy consumption projected to exceed 800 quadrillion Btu in 2050?",
+   "sheet": "A1",
+   "kind": "yes_no",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_ieo_world_energy_consumption.xlsx', sheet_name='A1', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Region').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\nworld_row = df[df['Region'].astype(str).str.strip() == 'Total World']\ncol_2050 = [c for c in df.columns if str(c).strip().split('.')[0] == '2050'][0]\nval = float(world_row[col_2050].values[0])\nresult = 'yes' if val > 800 else 'no'",
+   "qid": "eia_ieo_world_energy_consumption#6"
+  }
+ ]
+}

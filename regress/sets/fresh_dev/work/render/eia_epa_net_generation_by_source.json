@@ -1,0 +1,12 @@
+{
+ "file": "eia_epa_net_generation_by_source.xlsx",
+ "sheets": [
+  {
+   "name": "epa_03_01_a",
+   "rows": 56,
+   "cols": 16,
+   "shown_whole": true
+  }
+ ],
+ "chars": 8633
+}
