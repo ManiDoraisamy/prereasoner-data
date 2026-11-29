@@ -852,15 +852,15 @@ def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
     held = _ordinary_lines(ORDINARY_SHEETS)
     names = {prop.name for prop in contract.properties.values()}
     generic_names = {contract.properties[item].name for item in generic}
-    assert len({line["text_sha256"] for line in held}) == len(held) == 3204 and len({line["book"] for line in held}) == 899
+    assert len({line["text_sha256"] for line in held}) == len(held) == 4782 and len({line["book"] for line in held}) == 1331
     assert all("text" not in line for line in held), "the fixture names a text by its hash; the dataset holds the text"
     for line in held:
         said = [*line["right"], *line["wrong"], *line["aside"]]
         assert len(set(said)) == len(said) and set(said) <= names - generic_names, (line["book"], line["column"], said)
     assert {key: sum(len(line[key]) for line in held) for key in ("right", "wrong", "aside")} == {
-        "right": 455, "wrong": 1381, "aside": 246}
+        "right": 644, "wrong": 1839, "aside": 325}
     print("  PASS  an ordinary table's text holds what both judges call right, leaves unknown what they set aside, "
-          f"and loses its label when it is no longer that text ({len(held)} texts of 899 tables)")
+          f"and loses its label when it is no longer that text ({len(held)} texts of 1,331 tables)")
 
 
 TESTS = [

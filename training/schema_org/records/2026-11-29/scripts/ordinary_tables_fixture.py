@@ -31,6 +31,8 @@ for spec in sys.argv[split + 1:]:
             continue
         said[judge][pair] = row["verdict"]
 
+if os.environ.get("ALSO_CUT"):          # fires whose only verdicts are on the text as cut: said so in the record
+    cut.update(json.loads(Path(os.environ["ALSO_CUT"]).read_text(encoding="utf-8")))
 
 def settle(pair: str) -> str:
     a, b, c = (said[judge].get(pair) for judge in "abc")
