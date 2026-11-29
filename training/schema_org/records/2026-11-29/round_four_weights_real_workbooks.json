@@ -1,0 +1,350 @@
+{
+ "evaluator": {
+  "repository_commit": "efb44a55ebdde91144977ce4335a449d38f1f7dc",
+  "worktree_clean": true
+ },
+ "caches": {
+  "texts_fp32.npz": "ea5bdbf0ce4b770dd67c134babb19fa92139c6f52adf811d8687ebadecd2ec50"
+ },
+ "heads": {
+  "near_misses_judged_weight_4": [
+   {
+    "folder": "out13/candidate",
+    "corpus": "f3a68345566f",
+    "seed": null,
+    "weights": "b0a1df1c3c0c"
+   }
+  ],
+  "near_misses_judged_weight_2": [
+   {
+    "folder": "heads/weight_2",
+    "corpus": "f3a68345566f",
+    "seed": null,
+    "weights": "3fef28e72972"
+   }
+  ],
+  "near_misses_judged_weight_8": [
+   {
+    "folder": "heads/weight_8",
+    "corpus": "f3a68345566f",
+    "seed": null,
+    "weights": "df8b4b8864f4"
+   }
+  ]
+ },
+ "judged": {
+  "wrong": 1604,
+  "set aside": 300,
+  "right": 202
+ },
+ "texts": 1836,
+ "pairs": 222,
+ "families": {
+  "near_misses_judged_weight_4": {
+   "fits": [
+    {
+     "seed": null,
+     "right": 107,
+     "wrong": 23,
+     "set_aside": 75,
+     "unjudged": 0,
+     "precision": 0.8231,
+     "by_set": {
+      "databench": {
+       "right": 2,
+       "wrong": 1
+      },
+      "demo": {
+       "right": 9,
+       "wrong": 1
+      },
+      "freshdev": {
+       "right": 12,
+       "wrong": 12
+      },
+      "messy": {
+       "right": 5,
+       "wrong": 1
+      },
+      "wtq": {
+       "right": 79,
+       "wrong": 8
+      }
+     }
+    }
+   ],
+   "right": [
+    107,
+    107
+   ],
+   "wrong": [
+    23,
+    23
+   ],
+   "unjudged": [
+    0,
+    0
+   ],
+   "precision": [
+    0.8231,
+    0.8231
+   ],
+   "by_set": {
+    "databench": {
+     "right": [
+      2,
+      2
+     ],
+     "wrong": [
+      1,
+      1
+     ]
+    },
+    "demo": {
+     "right": [
+      9,
+      9
+     ],
+     "wrong": [
+      1,
+      1
+     ]
+    },
+    "freshdev": {
+     "right": [
+      12,
+      12
+     ],
+     "wrong": [
+      12,
+      12
+     ]
+    },
+    "messy": {
+     "right": [
+      5,
+      5
+     ],
+     "wrong": [
+      1,
+      1
+     ]
+    },
+    "wtq": {
+     "right": [
+      79,
+      79
+     ],
+     "wrong": [
+      8,
+      8
+     ]
+    }
+   }
+  },
+  "near_misses_judged_weight_2": {
+   "fits": [
+    {
+     "seed": null,
+     "right": 109,
+     "wrong": 31,
+     "set_aside": 72,
+     "unjudged": 0,
+     "precision": 0.7786,
+     "by_set": {
+      "databench": {
+       "right": 2,
+       "wrong": 1
+      },
+      "demo": {
+       "right": 10,
+       "wrong": 2
+      },
+      "freshdev": {
+       "right": 13,
+       "wrong": 18
+      },
+      "messy": {
+       "right": 5,
+       "wrong": 1
+      },
+      "wtq": {
+       "right": 79,
+       "wrong": 9
+      }
+     }
+    }
+   ],
+   "right": [
+    109,
+    109
+   ],
+   "wrong": [
+    31,
+    31
+   ],
+   "unjudged": [
+    0,
+    0
+   ],
+   "precision": [
+    0.7786,
+    0.7786
+   ],
+   "by_set": {
+    "databench": {
+     "right": [
+      2,
+      2
+     ],
+     "wrong": [
+      1,
+      1
+     ]
+    },
+    "demo": {
+     "right": [
+      10,
+      10
+     ],
+     "wrong": [
+      2,
+      2
+     ]
+    },
+    "freshdev": {
+     "right": [
+      13,
+      13
+     ],
+     "wrong": [
+      18,
+      18
+     ]
+    },
+    "messy": {
+     "right": [
+      5,
+      5
+     ],
+     "wrong": [
+      1,
+      1
+     ]
+    },
+    "wtq": {
+     "right": [
+      79,
+      79
+     ],
+     "wrong": [
+      9,
+      9
+     ]
+    }
+   }
+  },
+  "near_misses_judged_weight_8": {
+   "fits": [
+    {
+     "seed": null,
+     "right": 98,
+     "wrong": 15,
+     "set_aside": 47,
+     "unjudged": 0,
+     "precision": 0.8673,
+     "by_set": {
+      "databench": {
+       "right": 2,
+       "wrong": 1
+      },
+      "demo": {
+       "right": 9,
+       "wrong": 0
+      },
+      "freshdev": {
+       "right": 6,
+       "wrong": 9
+      },
+      "messy": {
+       "right": 4,
+       "wrong": 1
+      },
+      "wtq": {
+       "right": 77,
+       "wrong": 4
+      }
+     }
+    }
+   ],
+   "right": [
+    98,
+    98
+   ],
+   "wrong": [
+    15,
+    15
+   ],
+   "unjudged": [
+    0,
+    0
+   ],
+   "precision": [
+    0.8673,
+    0.8673
+   ],
+   "by_set": {
+    "databench": {
+     "right": [
+      2,
+      2
+     ],
+     "wrong": [
+      1,
+      1
+     ]
+    },
+    "demo": {
+     "right": [
+      9,
+      9
+     ],
+     "wrong": [
+      0,
+      0
+     ]
+    },
+    "freshdev": {
+     "right": [
+      6,
+      6
+     ],
+     "wrong": [
+      9,
+      9
+     ]
+    },
+    "messy": {
+     "right": [
+      4,
+      4
+     ],
+     "wrong": [
+      1,
+      1
+     ]
+    },
+    "wtq": {
+     "right": [
+      77,
+      77
+     ],
+     "wrong": [
+      4,
+      4
+     ]
+    }
+   }
+  }
+ }
+}

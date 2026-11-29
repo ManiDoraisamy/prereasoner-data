@@ -10,6 +10,75 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## The Schema.org property head, third promotion: a property a head nearly fired on a training table was being taught as not held; with those read by the judges the head fires 107 right and 23 wrong on real workbooks (the head promoted before it 91 and 34, the head before the day 98 and 481) (2026-11-30)
+
+The runtime bundle holds the head 4198d249 (corpus f3a68345, 53,583 instances, built clean at 55d3f8f1; the official
+job at 55d3f8f1 on a leased GPU; single-precision embeddings). No served answer moves, as in the entries below.
+
+**The fault.** An ordinary table's text held the properties the judges call right, left unknown the ones they set
+aside, and took every other property as not held: "the judges said so, or no head fired it there". The second half
+was wrong where it mattered. A head that gives a column of countries a score of .7 for addressCountry, under a
+threshold of .92, has not fired; the label then said the column is no addressCountry, at four times a publisher's
+weight. Every table added to the corpus taught the head against the columns it nearly read, which is why the 433
+tables of round two and BIRD's 512 each took right fires away with the wrong ones (the two entries below).
+
+Three blind judges read the 610 specific properties that the promoted head or the one fitted with BIRD's tables
+scores at .3 or more on a training table's text without firing (addressCountry 151, addressLocality 110, startDate
+80, duration 36, countryOfOrigin 34): 290 right, 227 wrong, 93 set aside. The fixture holds 1,102 right (812), 2,382
+wrong (2,155), 463 set aside (370), on the same 6,210 texts of 1,843 tables. What is taken as not held is now what
+no head gave three chances in ten (`training/schema_org/corpus.py` `ordinary_sheet_instances`).
+
+**The four heads, read at single precision:**
+
+| | before the day (cef8a43c) | first (ca66e5f2) | second (07573040) | third (4198d249) |
+|---|---|---|---|---|
+| real workbooks (1,836 texts, 2,106 judged fires): right / wrong | 98 / 481 | 82 / 52 | 91 / 34 | 107 / 23 |
+| precision | .169 | .612 | .728 | .823 |
+| fires the two judges leave undecided | 94 | 56 | 62 | 75 |
+| WikiTableQuestions dev: right / wrong | 61 / 201 | 51 / 15 | 61 / 10 | 79 / 8 |
+| the fresh workbooks | 15 / 234 | 15 / 23 | 12 / 14 | 12 / 12 |
+| the demo datasets | 13 / 14 | 11 / 6 | 11 / 6 | 9 / 1 |
+| messy | 5 / 15 | 4 / 3 | 5 / 2 | 5 / 1 |
+| DataBench | 4 / 17 | 1 / 5 | 2 / 2 | 2 / 1 |
+| this corpus's test split less what the corpus before the day trained on (6,953): recall / precision | .918 / .935 | .976 / .958 | .976 / .954 | .977 / .954 |
+| its publishers (3,099) | .848 / .908 | .987 / .947 | .987 / .939 | .987 / .937 |
+| strata kept out of training (1,759) | .848 / .908 | .987 / .942 | .988 / .934 | .987 / .931 |
+| Wikidata (2,921) | .965 / .967 | .975 / .967 | .974 / .965 | .973 / .965 |
+| ordinary tables no head was fitted on (930 texts of both training sets, 102 held labels) | .43 / .19 | .42 / .57 | .53 / .74 | .78 / .87 |
+| the test split of the corpus before the day, less what the others trained on (4,565): all | .969 / .962 | .975 / .962 | .975 / .959 | .970 / .959 |
+| its publishers (1,641) | .984 / .947 | .974 / .950 | .979 / .941 | .961 / .943 |
+| properties qualified | 56 | 66 | 65 | the same 65 |
+| classes released | 11 | 13 | 13 | the same 13 |
+
+Rates are over the 54 properties all four qualify. The right fires gained are countries and towns (addressCountry 20
+-> 29, addressLocality 10 -> 17) and dates (startDate 5 -> 8).
+
+At other weights of an ordinary table's label, on the same corpus: 109 / 31 at a weight of 2, 98 / 15 at 8. The
+trainer's 4 was not chosen again.
+
+**Gates.** As for the first two: `training.schema_org.promote` accepts the candidate, and on a copy of the runtime
+bundle with the head installed `tests.test_schema_probes` with the encoder loaded, `tests.test_schema_coverage` 26 of
+26, `tests.test_schema_decode` 17 of 17, `tests.test_release` 70 of 70, `tests.test_promotion_gate`,
+`tests.test_provenance` 23 of 23, and on live Postgres `tests.test_route_wired` and `tests.test_datasets`.
+
+**What it cost.** Two points of recall on the publisher rows of the corpus before the day (.979 -> .961; its
+GeoNames rows are one country's), a quarter of a point of precision on this corpus's publishers, and two right fires
+on the demo datasets (11 -> 9) with five wrong ones (6 -> 1).
+
+**What is still wrong.** 23 fires the judges call wrong, and 75 they leave undecided (a column headed Date read as
+startDate 29 times, a column of nations as countryOfOrigin 15, a column of times as duration 12). Of the 23: one
+kind of date read as another (endDate on a column headed Start Date and the like, eight); dissolutionDate on a column
+of years (three); numberOfEmployees on the summary of a table of counts (three); United States states and counties
+read as countries and towns (three); a currency column read as termCode, a priority as a rating, a time of day as a
+duration. Twelve of the 23 are on the fresh workbooks: government statistics, which neither training set holds.
+
+The weight and the level of the check were chosen on the development fires in the entries below, and the near
+misses were looked for because those fires showed right ones going; the corpus's held-out ordinary tables chose
+nothing and read .78 / .87.
+
+Records: `training/schema_org/records/2026-11-29/third_on_its_test.json`, `third_on_released_test.json`,
+`third_real_workbooks.json`, `round_four_weights_real_workbooks.json`, `probes.txt`.
+
 ## BIRD's training tables as ordinary tables of the Schema.org corpus: the head fitted with them fires 81 right and 21 wrong on real workbooks where the promoted one fires 91 and 34; fewer wrong fires and fewer right ones, so it is not promoted (2026-11-29)
 
 The head in the runtime bundle is still 07573040, the second promoted in the entry below. What is on main is the

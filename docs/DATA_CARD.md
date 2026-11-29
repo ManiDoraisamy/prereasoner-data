@@ -11,16 +11,16 @@ but it neither defines Schema.org nor overrides publisher-owned facts.
 
 The authoritative record is `training/schema_org/data/semantic_manifest.json`.
 
-- Corpus SHA-256: `cfe5bcb478885d882044b240ad5f8e80bc04016e2f20d240a425a80134c14cce`
-- Instances: 52,155
-- Derivation groups: 34,775
-- Train: 40,568
-- Validation: 4,920
-- Untouched test: 6,667
+- Corpus SHA-256: `f3a68345566f9a036459173db476ad9eda25c23182cf20c336b1bd5e419a2aef`
+- Instances: 53,583
+- Derivation groups: 34,844
+- Train: 41,525
+- Validation: 5,050
+- Untouched test: 7,008
 - Split salt: `schema-org-corpus:v8`
 - Ontology: Schema.org 30.0, pinned by source and compiled-contract hashes
 - Wikidata observations: 28,884 entity instances plus 2,081 column instances
-- Ordinary tables: 4,782 texts of 1,331 WikiTableQuestions training tables, labelled where a head fired and blind judges agree (644 fires held right, 1,839 wrong, 325 set aside and left unknown)
+- Ordinary tables: 6,210 texts of 1,843 tables of public training sets (bird-train 1,428, wtq-train 4,782), labelled where a head fired or nearly did and blind judges agree (1,102 properties held right, 2,382 wrong, 463 set aside and left unknown)
 
 Publisher observations come from active, release-pinned IANA, Unicode CLDR, Google
 libphonenumber, GeoNames, ECB, European Commission TEDB, Nager.Date, CDC/NCHS, and NIH/NLM CDE

@@ -21,7 +21,7 @@ python -m tests.test_schema_coverage
 python -m tests.test_schema_decode
 ```
 
-The current promoted corpus has 52,155 derivation-group-isolated instances. The model trains 81
+The current promoted corpus has 53,583 derivation-group-isolated instances. The model trains 81
 named properties, validation-qualifies 65, and releases 13 calibrated classes. Machine-readable
 counts and identity live in `data/semantic_manifest.json` and
 `../../engine/data/schema_training_manifest.json`.
