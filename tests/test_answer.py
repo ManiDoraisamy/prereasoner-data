@@ -268,11 +268,18 @@ def test_a_sheet_without_days_or_years_asks_no_period() -> None:
     assert "stated_period" not in record.questions and "stated_year" not in record.questions and not record.periods and not record.years
 
 
+class Skipped(Exception):
+    """A test that cannot run here, said so in the summary: never counted as passed."""
+
+
 def test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form() -> None:
     """The data review of 2026-11-28: the grader read "Sep-23", the sheet's heading for September 2023, as the 23rd of
     September of this year and called a right answer wrong; and six keys have another answer as good as the key's,
     which a committed record (sets/fresh_dev/accepted.json) lists and the loader grades as each item's alternate. The
     key alone stays each item's own grade, and a served record says which of the two an answer met."""
+    import importlib.util
+    if importlib.util.find_spec("pandas") is None:
+        raise Skipped("needs pandas (fresh dev's own normalizers); the evaluation installs it, the engine image does not")
     from regress import eval_sets
     import regress.run_dev_decisions as dev
     agree = eval_sets._dates_agree
@@ -771,12 +778,15 @@ TESTS = [
 
 if __name__ == "__main__":
     print("=== the program path with the Decisions API: records, fusion, the per-answer decision, date typing ===")
-    failed = 0
+    failed = skipped = 0
     for t in TESTS:
         try:
             t()
+        except Skipped as why:
+            skipped += 1
+            print(f"  SKIP  {t.__name__}: {why}")
         except Exception as exc:                                     # noqa: BLE001
             failed += 1
             print(f"  FAIL  {t.__name__}: {type(exc).__name__}: {str(exc)[:600]}")
-    print(f"test_answer: {len(TESTS) - failed} passed, {failed} failed")
+    print(f"test_answer: {len(TESTS) - failed - skipped} passed, {skipped} skipped, {failed} failed")
     sys.exit(1 if failed else 0)
