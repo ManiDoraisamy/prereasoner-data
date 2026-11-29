@@ -124,6 +124,9 @@ Important invariants:
   blind judges both call right; the ones they set aside, and the properties any entity has, are unknown; every other
   property is taken as not held. An unknown label is no part of the loss, of a threshold or of a score, and an
   instance that leaves one unknown states no class and is no part of a class's signature, fit or calibration.
+- A property's threshold holds the precision floor on the ordinary tables among its validation instances as well as
+  on all of them: nine validation instances in ten are a publisher's rows, and a threshold certified on the whole
+  says little of what a person uploads. Promotion checks it.
 - A property label is kept only when its evidence survives tokenization and truncation.
 - Wide tables become bounded related facets.
 - Source release IDs, URLs, content hashes, licenses, mappings, drop reasons, and split counts are

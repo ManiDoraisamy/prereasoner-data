@@ -196,6 +196,12 @@ def gate(candidate: Path) -> list[str]:
             or groups.get("validation", 0) < gates.get("property_min_validation_groups", 1)
         ):
             problems.append(f"qualified property does not satisfy recorded gates: {uri}")
+        ordinary = (row.get("ordinary_tables") or {}).get("validation") or {}
+        if (
+            ordinary.get("tp", 0) + ordinary.get("fp", 0)
+            and ordinary.get("precision", 0) < gates.get("property_min_precision_on_ordinary_tables", 0)
+        ):
+            problems.append(f"qualified property does not hold its precision on ordinary tables: {uri}")
     class_metrics = meta.get("class_metrics") or {}
     release_gates = meta.get("release_gates") or {}
     for row in signatures.get("classes", ()):

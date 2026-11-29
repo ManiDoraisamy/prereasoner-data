@@ -84,11 +84,18 @@ def _training_properties(property_order, property_support, property_groups) -> t
 
 
 def _precision_threshold(scores: np.ndarray, labels: np.ndarray,
-                         min_precision: float, *, margin: bool = True) -> tuple[float, bool]:
+                         min_precision: float, *, margin: bool = True,
+                         apart: np.ndarray | None = None) -> tuple[float, bool]:
     """Choose the highest-recall validation threshold satisfying precision.
 
     Test labels must never be passed here: they are reserved for the final release gate.
     The grouped scan makes ties deterministic and avoids evaluating between score values.
+
+    ``apart`` marks instances whose fires must hold the precision on their own as well: the ordinary tables among a
+    property's validation instances. Nine validation instances in ten are a publisher's rows, on which a property
+    is read at its floor while most of what it fires on a person's sheet is wrong (spider/results/RESULTS.md,
+    2026-11-29); a threshold certified on the whole says little of the tenth that is what a person uploads. Where
+    no instance apart fires, they hold it.
     """
     positives = int(labels.sum())
     if positives == 0:
@@ -96,8 +103,11 @@ def _precision_threshold(scores: np.ndarray, labels: np.ndarray,
     order = np.argsort(-scores, kind="stable")
     sorted_scores = scores[order]
     sorted_labels = labels[order].astype(np.int64)
+    sorted_apart = np.zeros(len(order), dtype=bool) if apart is None else apart[order].astype(bool)
     tp = 0
     fp = 0
+    tp_apart = 0
+    fp_apart = 0
     candidates = []
     start = 0
     while start < len(order):
@@ -107,9 +117,13 @@ def _precision_threshold(scores: np.ndarray, labels: np.ndarray,
         group = sorted_labels[start:end]
         tp += int(group.sum())
         fp += len(group) - int(group.sum())
+        own = sorted_apart[start:end]
+        tp_apart += int(group[own].sum())
+        fp_apart += int(own.sum()) - int(group[own].sum())
         precision = tp / max(tp + fp, 1)
         recall = tp / positives
-        if precision >= min_precision:
+        held_apart = tp_apart + fp_apart == 0 or tp_apart / (tp_apart + fp_apart) >= min_precision
+        if precision >= min_precision and held_apart:
             # `lower` is the next DISTINCT score below this group. Everything strictly between the two
             # separates the identical set of instances, so the whole interval is free margin.
             lower = float(sorted_scores[end]) if end < len(order) else 0.0
@@ -395,9 +409,11 @@ def load_training_set(corpus_path: str | Path, contract) -> dict:
         split: np.array([i for i in rows if instances[int(i)].states_classes], dtype=np.int64)
         for split, rows in split_index.items()
     }
+    # The instances labelled fire by fire are the ordinary tables: what a person uploads (calibrate_properties).
+    ordinary = np.array([not item.states_classes for item in instances], dtype=bool)
     return {"instances": instances, "properties": properties, "prop_index": prop_index, "labels": labels,
-            "known": known, "property_support": property_support, "property_groups": property_groups,
-            "split_index": split_index, "class_index": class_index}
+            "known": known, "ordinary": ordinary, "property_support": property_support,
+            "property_groups": property_groups, "split_index": split_index, "class_index": class_index}
 
 
 # The L2 penalties tried, strongest first: each solve starts from the stronger one's solution, and the search ends
@@ -503,9 +519,12 @@ def fit_head(embeddings: np.ndarray, labels: np.ndarray, split_index: dict, prop
 
 
 def calibrate_properties(probabilities: np.ndarray, labels: np.ndarray, split_index: dict, prop_index: dict,
-                         property_support: dict, property_groups: dict, known: np.ndarray | None = None):
+                         property_support: dict, property_groups: dict, known: np.ndarray | None = None,
+                         ordinary: np.ndarray | None = None):
     """Each property's threshold, from validation alone; whether it qualifies; its metrics. An instance whose label
-    for the property is not known (``known``) is no part of its threshold or of its metrics.
+    for the property is not known (``known``) is no part of its threshold or of its metrics. ``ordinary`` marks the
+    instances that are ordinary tables: a threshold holds the precision floor on those among its validation
+    instances as well as on all of them (_precision_threshold), and their own metrics are kept beside.
 
     -> (thresholds, metrics, the qualified properties)."""
     thresholds, property_metrics, qualified_properties = {}, {}, set()
@@ -514,7 +533,8 @@ def calibrate_properties(probabilities: np.ndarray, labels: np.ndarray, split_in
         validation_scores = probabilities[rows["validation"], index]
         validation_labels = labels[rows["validation"], index]
         threshold, feasible = _precision_threshold(
-            validation_scores, validation_labels, MIN_PROPERTY_PRECISION
+            validation_scores, validation_labels, MIN_PROPERTY_PRECISION,
+            apart=None if ordinary is None else ordinary[rows["validation"]],
         )
         validation_metrics = _metrics(validation_scores, validation_labels, threshold)
         qualified = (
@@ -536,6 +556,12 @@ def calibrate_properties(probabilities: np.ndarray, labels: np.ndarray, split_in
             "validation": validation_metrics,
             "test": _metrics(probabilities[rows["test"], index], labels[rows["test"], index], threshold),
         }
+        if ordinary is not None and ordinary.any():
+            property_metrics[uri]["ordinary_tables"] = {
+                split: _metrics(probabilities[rows[split][ordinary[rows[split]]], index],
+                                labels[rows[split][ordinary[rows[split]]], index], threshold)
+                for split in ("validation", "test")
+            }
     return thresholds, property_metrics, qualified_properties
 
 
@@ -582,7 +608,7 @@ def main() -> None:
     )
     thresholds, property_metrics, qualified_properties = calibrate_properties(
         probabilities, labels, split_index, prop_index,
-        training_set["property_support"], training_set["property_groups"], known,
+        training_set["property_support"], training_set["property_groups"], known, training_set["ordinary"],
     )
 
     signatures = json.loads(signatures_path.read_text(encoding="utf-8"))
@@ -679,6 +705,7 @@ def main() -> None:
         "thresholds": thresholds,
         "calibration_gates": {
             "property_min_precision": MIN_PROPERTY_PRECISION,
+            "property_min_precision_on_ordinary_tables": MIN_PROPERTY_PRECISION,
             "property_min_recall": MIN_PROPERTY_RECALL,
             "property_min_validation_groups": MIN_PROPERTY_VALIDATION_GROUPS,
             "class_min_precision": MIN_CLASS_PRECISION,

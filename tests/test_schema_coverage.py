@@ -732,6 +732,39 @@ def test_an_unknown_label_is_no_part_of_the_fit_or_of_a_score():
     print("  PASS  a label nobody established moves neither the head, nor a threshold, nor a score")
 
 
+def test_a_threshold_holds_its_precision_on_ordinary_tables_too():
+    # Nine validation instances in ten are a publisher's rows. A threshold certified on the whole let a property keep
+    # its floor while most of what it fired on a person's sheet was wrong.
+    from training.schema_org.train_property_head import MIN_PROPERTY_PRECISION, _precision_threshold, calibrate_properties
+
+    a = "https://schema.org/numberOfEmployees"
+    scores = np.zeros((300, 1), dtype=np.float32)
+    labels = np.zeros((300, 1), dtype=np.float32)
+    ordinary = np.zeros(300, dtype=bool)
+    split = {"train": np.arange(0, 100), "validation": np.arange(100, 300), "test": np.arange(0, 0)}
+    held = split["validation"]
+    labels[held[:60], 0] = 1.0                                   # a publisher's column of head counts
+    scores[held[:60], 0] = np.linspace(0.60, 0.95, 60)
+    ordinary[held[150:]] = True                                  # fifty ordinary tables, none of them head counts
+    scores[held[150:152], 0] = (0.62, 0.64)                      # two columns of plain counts read as head counts
+    one = _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION)
+    assert one[1] and one[0] < 0.61, f"on the whole, 60 right and 2 wrong hold the floor at {one[0]:.2f}"
+    two = _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION, apart=ordinary[held])
+    assert two[1] and 0.64 < two[0] < 0.66, f"the threshold stands at {two[0]:.2f}: under what it fires on ordinary tables"
+    support = {name: {a: 60} for name in split}
+    thresholds, metrics, qualified = calibrate_properties(scores, labels, split, {a: 0}, support, {}, None, ordinary)
+    assert thresholds[a] == two[0] and metrics[a]["ordinary_tables"]["validation"]["fp"] == 0
+    assert 0.6 <= metrics[a]["validation"]["recall"] < 1.0 and a in qualified
+    # A property the ordinary tables do hold is read on them: its right fires there carry the floor.
+    labels[held[150:152], 0] = 1.0
+    again = _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION, apart=ordinary[held])
+    assert again[0] < 0.61, again
+    # With no ordinary table among them the threshold is the one it always was.
+    plain = _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION)
+    assert _precision_threshold(scores[held, 0], labels[held, 0], MIN_PROPERTY_PRECISION, apart=np.zeros(200, dtype=bool)) == plain
+    print("  PASS  a property's threshold holds its precision on the ordinary tables among its validation instances")
+
+
 def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
     # Every publisher row is a relation whose columns a mapping names; a head fitted on those alone has never read a
     # column that is no Schema.org property, and fired wrong four times in five on real workbooks.
@@ -820,6 +853,7 @@ TESTS = [
     test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges,
     test_the_head_is_solved_not_searched,
     test_an_unknown_label_is_no_part_of_the_fit_or_of_a_score,
+    test_a_threshold_holds_its_precision_on_ordinary_tables_too,
     test_an_ordinary_sheet_is_labelled_where_it_was_judged,
     test_real_workbook_judgements_are_whole,
     test_a_publishers_mark_for_no_value_is_not_taught_as_a_value,
