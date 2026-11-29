@@ -5,7 +5,7 @@ not a group. In + and - a blank side counts 0, and a line blank on both sides is
 """
 from __future__ import annotations
 
-from dataclasses import replace
+from dataclasses import fields, is_dataclass, replace
 
 from engine.deterministic import AnalysisPlan, lower_calculation, lower_select_query
 from engine.program.catalog import Catalog
@@ -218,6 +218,8 @@ def _agg_query(program: Agg, catalog: Catalog) -> SelectQuery:
     if program.function == LONGEST_RUN:     # every data line stands in line; the conditions keep the run's lines
         run = LongestRun(_where(*map(_condition, program.where)), ColumnRef(sql_table(table), LINE, SQLType.INTEGER))
         return SelectQuery((SelectItem(run, VALUE),), sql_table(table), where=_data_lines(table))
+    if program.cells:
+        return _cells_query(program, addresses_printed(program.where))
     guard = None
     if program.function == COUNT:
         value = Aggregate("COUNT", Star())
@@ -283,22 +285,38 @@ def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
     return _peer_query(program, printed, order)
 
 
-def _peer_query(program: Rank, printed: bool, order: str) -> SelectQuery:
-    table, peers = program.table, peers_table(program.table)
-    name = ColumnRef(peers, PEER_NAME, SQLType.TEXT)
-    position = ColumnRef(peers, POSITION, SQLType.INTEGER)
-    numbers = ColumnRef(peers, PEER_NUMBER, SQLType.REAL)
-    which = [Comparison(position, "=", Literal(at)) for at in program.peers]
+def _peer_cells(table: str, positions, where: tuple[Condition, ...], printed: bool) -> tuple[list, tuple]:
+    """The cells of peer columns on the lines the conditions keep, one row a cell of the table's melted view: its
+    terms, and the join to the table's own lines where a condition reads another column."""
+    peers = peers_table(table)
+    which = [Comparison(ColumnRef(peers, POSITION, SQLType.INTEGER), "=", Literal(at)) for at in positions]
     terms = [BooleanExpr("OR", tuple(which)) if len(which) > 1 else which[0]]
     if not printed:
         terms.append(Comparison(ColumnRef(peers, ROLE, SQLType.TEXT), "=", Literal(RECORD, SQLType.TEXT)))
     joins = ()
-    for condition in program.where:
+    for condition in where:
         if isinstance(condition, (OnLine, InSection)):
             terms.append(_line_condition(condition, peers))
         else:
             terms.append(_condition(condition))
             joins = (Join(sql_table(table), ColumnRef(peers, LINE, SQLType.INTEGER), ColumnRef(sql_table(table), LINE, SQLType.INTEGER)),)
+    return terms, joins
+
+
+def _cells_query(program: Agg, printed: bool) -> SelectQuery:
+    """An average, a lowest or a highest of peer columns cell by cell (Agg.cells): each filled cell one number."""
+    peers = peers_table(program.table)
+    numbers = ColumnRef(peers, PEER_NUMBER, SQLType.REAL)
+    terms, joins = _peer_cells(program.table, [column.position for column in program.measure.columns], program.where, printed)
+    terms.append(_is_null(numbers, negated=True))
+    return SelectQuery((SelectItem(Aggregate(_FUNCTIONS[program.function], numbers), VALUE),), peers, joins=joins, where=_where(*terms))
+
+
+def _peer_query(program: Rank, printed: bool, order: str) -> SelectQuery:
+    peers = peers_table(program.table)
+    name = ColumnRef(peers, PEER_NAME, SQLType.TEXT)
+    numbers = ColumnRef(peers, PEER_NUMBER, SQLType.REAL)
+    terms, joins = _peer_cells(program.table, program.peers, program.where, printed)
     if program.mark is not None:
         terms.append(Comparison(ColumnRef(peers, PEER_FOLD, SQLType.TEXT), "=", Literal(fold_text(program.mark), SQLType.TEXT)))
         value = Aggregate("COUNT", Star())
@@ -405,10 +423,21 @@ def plan_schema(query: SelectQuery, catalog: Catalog, whole_tables: bool = False
         for name in sorted({table for table, _column in seen}):
             for column, kind in table_columns(catalog, name):
                 seen.setdefault((name, column), {"table": name, "name": column, "affinity": _affinity(ColumnRef(name, column, _KIND_TYPES[kind])), "is_date": kind == DATE})
-    if isinstance(query, SelectQuery):
-        for join in query.joins:
-            seen[(join.table, LINE)]["values"] = list(range(len(catalog.table(table_id_of(join.table)).lines)))
+    for join in _joins(query):     # a calculation's sides too: one may read a table's melted view beside its lines
+        seen[(join.table, LINE)]["values"] = list(range(len(catalog.table(table_id_of(join.table)).lines)))
     return [seen[key] for key in sorted(seen)]
+
+
+def _joins(node):
+    """Every join of a query, its subqueries' included, in tree order."""
+    if isinstance(node, Join):
+        yield node
+    elif is_dataclass(node):
+        for field in fields(node):
+            yield from _joins(getattr(node, field.name))
+    elif isinstance(node, (tuple, list)):
+        for item in node:
+            yield from _joins(item)
 
 
 def to_plan(program: Program, catalog: Catalog, slug: str = "program", whole_tables: bool = False) -> AnalysisPlan:

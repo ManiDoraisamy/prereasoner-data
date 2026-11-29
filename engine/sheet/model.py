@@ -38,11 +38,13 @@ class Line:
     section: tuple[str, ...] = ()
     label: str = ""
     scope: tuple[int, int] | None = None     # a printed line's rows, when its formulas say which it reads
+    summed: bool = False                     # its section is the label of the subtotal that adds it up, not a heading printed over it: a condition names it, no answer shows it
 
 
 @dataclass(slots=True)
 class Column:
-    """One column of a table. letter is the sheet's column; name joins the header path, or is the column's letter when nothing names it; header_cells are the addresses the name came from."""
+    """One column of a table. letter is the sheet's column; name joins the header path, or is the column's letter when nothing names it; header_cells are the addresses the name came from.
+    adds: the positions of the figure columns a row total prints the sum (or the mean) of, where its figures show which; empty for a total known only by its formula's shape."""
     position: int
     col: int
     letter: str
@@ -56,6 +58,7 @@ class Column:
     hidden: bool = False
     filled: int = 0
     distinct: int = 0
+    adds: tuple[int, ...] = ()
 
 
 @dataclass(slots=True)

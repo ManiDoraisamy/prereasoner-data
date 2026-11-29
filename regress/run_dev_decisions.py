@@ -105,7 +105,9 @@ SETS = ("messy", "wtq", "databench", "freshdev", "demo")
 # The fields of a record that the reference keeps (its timing and comparison are the run's own)
 KEPT = ("id", "set", "kind", "label", "mass", "listed", "listed_answer", "listed_right", "choose_p", "read_as", "error", "miss", "convert_to", "calls", "level")
 # The fields of a served record that are kept (--served --keep)
-SERVED_KEPT = ("id", "set", "route", "level", "confidence", "first", "first_right", "final", "final_right", "final_route", "retried", "read_as", "why", "calls")
+SERVED_KEPT = ("id", "set", "route", "level", "confidence", "first", "first_right", "first_by_key", "final", "final_right", "final_by_key", "final_route", "retried",
+               "yes_no", "first_rows", "final_rows", "read_as", "why", "calls")
+SERVED_ROWS, SERVED_CELLS, SERVED_CHARS = 5, 6, 80     # the answer's first rows a served record keeps: enough to re-grade it without a replay
 DEMO_AS_OF = "2026-11-18"
 CENT = 0.01                 # run_connected.py: a scalar within one cent, a row's cells to the cent
 
@@ -403,35 +405,57 @@ class ServedEntry:
         return self.first, final
 
 
-def served_outcome(item, response) -> tuple[str, bool]:
-    """What a served response is to the person, and whether it is right: an answer (graded on its rows), a question
-    back ("asked"; "parts" when the engine asks the chat for the question's parts), or an error."""
-    if not isinstance(response, dict):
-        return "error", False
-    if response.get("clarify"):
-        return ("parts" if response.get("decomposition_required") else "asked"), False
+def served_rows(response) -> list:
+    """A served answer's rows, or none: a question back and an error hold none."""
+    if not isinstance(response, dict) or response.get("clarify"):
+        return []
     result = response.get("result")
-    rows = result.get("rows") if isinstance(result, dict) else None
+    return list(result.get("rows") or []) if isinstance(result, dict) else []
+
+
+def served_outcome(item, response) -> tuple[str, bool, bool]:
+    """What a served response is to the person, whether it is right (by the set's key or an answer a review accepts
+    beside it), and whether it is right by the key alone: an answer (graded on its rows), a question back ("asked";
+    "parts" when the engine asks the chat for the question's parts), or an error."""
+    if not isinstance(response, dict):
+        return "error", False, False
+    if response.get("clarify"):
+        return ("parts" if response.get("decomposition_required") else "asked"), False, False
+    rows = served_rows(response)
     if rows:
-        return "answer", graded(item, rows)
-    return "error", False
+        return "answer", graded(item, rows), bool(item.grade(list(rows)))
+    return "error", False, False
+
+
+def kept_rows(rows: list) -> list:
+    """The first rows of an answer as a served record keeps them (SERVED_ROWS of SERVED_CELLS cells, text clipped)."""
+    return [[cell if isinstance(cell, (int, float, bool)) or cell is None else str(cell)[:SERVED_CHARS] for cell in list(row)[:SERVED_CELLS]] for row in rows[:SERVED_ROWS]]
+
+
+def says_yes_or_no(rows: list) -> bool:
+    """The answer is a verdict: one cell saying Yes or No, as the engine answers a yes or no (engine/program/execute.py)."""
+    return len(rows) == 1 and len(rows[0]) == 1 and str(rows[0][0]) in ("Yes", "No")
 
 
 def served_row(item, name: str, first: dict, final: dict) -> dict:
     check = first.get("check") if isinstance(first.get("check"), dict) else {}
-    first_outcome, first_right = served_outcome(item, first)
-    final_outcome, final_right = served_outcome(item, final)
+    first_outcome, first_right, first_by_key = served_outcome(item, first)
+    final_outcome, final_right, final_by_key = served_outcome(item, final)
     why = final.get("reason") if final.get("clarify") else final.get("error")
+    first_rows, final_rows = served_rows(first), served_rows(final)
     return {"id": item.id, "set": name, "route": first.get("model"), "level": check.get("level"), "confidence": check.get("confidence"),
-            "first": first_outcome, "first_right": first_right, "final": final_outcome, "final_right": final_right,
-            "final_route": final.get("model"), "retried": final is not first and (final.get("check") or {}).get("state") == "retried",
+            "first": first_outcome, "first_right": first_right, "first_by_key": first_by_key, "final": final_outcome, "final_right": final_right,
+            "final_by_key": final_by_key, "final_route": final.get("model"), "retried": final is not first and (final.get("check") or {}).get("state") == "retried",
+            "yes_no": says_yes_or_no(final_rows or first_rows), "first_rows": kept_rows(first_rows), "final_rows": kept_rows(final_rows) if final is not first else None,
             "read_as": str(first.get("read_as") or "")[:300], "why": str(why)[:300] if why else None}
 
 
 def served_summary(rows: list[dict], held: dict) -> dict:
     """A served run's counts: what the person gets and how many are right, before the retry (the engine's own answer)
-    and after it; by route and by mark; and, against the reference's always-answering pick on the same questions
-    (pick_right: the selection alone, below the served entry), the questions the served entry loses and gains."""
+    and after it; by route and by mark; by the key alone, without the answers a review accepts beside it; the answers
+    that say yes or no apart from the rest (the word alone does not show the reading was the question's: seven of
+    fourteen right ones were not, reviewed 2026-11-28); and, against the reference's always-answering pick on the same
+    questions (pick_right: the selection alone, below the served entry), the questions the served entry loses and gains."""
     def tally(key: str, right: str) -> dict:
         groups: dict = {}
         for row in rows:
@@ -443,6 +467,8 @@ def served_summary(rows: list[dict], held: dict) -> dict:
     counts = {"n": len(rows), "first_right": sum(row["first_right"] for row in rows), "final_right": sum(row["final_right"] for row in rows),
               "first": tally("first", "first_right"), "final": tally("final", "final_right"), "route": tally("route", "first_right"),
               "level": tally("level", "first_right"), "retried": tally("retried", "final_right"),
+              "by_key_alone": {"first_right": sum(bool(row.get("first_by_key", row["first_right"])) for row in rows), "final_right": sum(bool(row.get("final_by_key", row["final_right"])) for row in rows)},
+              "yes_no": tally("yes_no", "final_right"),
               "reference_pick": 0, "lost": {}, "gained": 0, "lost_ids": [], "gained_ids": []}
     for row in rows:
         theirs = held.get(row["id"])

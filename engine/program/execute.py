@@ -30,8 +30,11 @@ class Result:
 
 
 def needs_peers(program: Program) -> tuple[str, ...]:
+    """The tables whose melted view a program reads: a rank across peer columns, a figure of them cell by cell."""
     if isinstance(program, Calc):
         return needs_peers(program.left) + needs_peers(program.right)
+    if isinstance(program, Agg):
+        return (program.table,) if program.cells else ()
     return (program.table,) if isinstance(program, Rank) and program.entity == ENTITY_PEER else ()
 
 

@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from engine.program.catalog import Catalog, CatalogTable, KIND_FAMILY
 from engine.program.index import index_of
 from engine.program.language import (Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed, answer_type_of, measure_columns)
-from engine.program.names import (A_PERCENT, AFTER, ANY, FIRST, DEVIATION, MEDIAN, SAME, ANYWHERE, EQ, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR, EVERY, IS, NO, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, OVER, PLUS, STARTS, SUM, TIMES)
+from engine.program.names import (CELL_AGGREGATES, A_PERCENT, AFTER, ANY, FIRST, DEVIATION, MEDIAN, SAME, ANYWHERE, EQ, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR, EVERY, IS, NO, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, OVER, PLUS, STARTS, SUM, TIMES)
 from engine.program.scoring import ScoredProgram
 from engine.program.semantics import fold, number_text, share_forms
 from engine.program.store import RequestTables
@@ -172,6 +172,8 @@ def _check_words(program: Check, catalog: Catalog) -> str:
             base = _where_words(catalog, program.right.where)
             extra = _where_words(catalog, tuple(c for c in program.left.where if c not in program.right.where))
             return f"whether every line {place}" + (f" where {base}" if base else "") + f" also has {extra}"
+        if program.left.function != COUNT:     # some, or none, of a figure: its total over the kept lines against zero
+            return f"whether {read_as(program.left, catalog)} is {'above 0' if program.quantifier == ANY else '0'}"
         where = _where_words(catalog, program.left.where)
         return f"whether there is {'any' if program.quantifier == ANY else 'no'} line {place}" + (f" where {where}" if where else "")
     if program.quantifier == SAME:
@@ -258,16 +260,22 @@ def read_as(program: Program, catalog: Catalog) -> str:
             lines = f"the {program.taken.end} {program.taken.count} lines"
             if program.function == COUNT:
                 return f"the number of {lines} {place} where {where}"
-            return f"the {_AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)} of {lines} {place}" + (f" where {where}" if where else "") + _units_added(program, table, catalog)
+            return f"the {_AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)} of {lines} {place}" + (f" where {where}" if where else "") + _lone_figure(program, table) + _units_added(program, table, catalog)
         if program.function in (COUNT, LONGEST_RUN):
             head = f"the {_AGG_WORDS[program.function]} {place}"
         elif program.function == COUNT_DISTINCT:
             head = f"the number of different {_name(catalog, program.measure)} {place}"
+        elif program.cells:     # cell by cell: said apart from the same columns added across each line
+            names = [_name(catalog, column) for column in program.measure.columns]
+            columns = f"{names[0]} to {names[-1]}" if len(names) > 3 else ", ".join(names[:-1]) + f" and {names[-1]}"
+            head = f"the {_AGG_WORDS[program.function]} of the cells in {columns} {place}"
+        elif program.function in CELL_AGGREGATES and isinstance(program.measure, Across):     # each line's sum one number: said so, as cell by cell it is another figure
+            head = f"the {_AGG_WORDS[program.function]} per line of {_measure_words(catalog, program.measure)} {place}"
         else:
             head = f"the {_AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)} {place}"
         if program.magnitude:
             head = f"the size of {head}"
-        return head + (f" where {where}" if where else "") + _units_added(program, table, catalog)
+        return head + (f" where {where}" if where else "") + _lone_figure(program, table) + _units_added(program, table, catalog)
     way = "highest" if program.direction == HIGHEST else "lowest"
     where = _where_words(catalog, program.where)
     tail = f" where {where}" if where else ""
@@ -342,12 +350,30 @@ def _units_added(program: Agg, table: CatalogTable, catalog: Catalog) -> str:
     return f" (all {_name(catalog, Col(table.id, unit))} together)"
 
 
-def kept_lines(program: Program, table: CatalogTable, index) -> list[int]:
-    """The line positions a program's conditions keep, in sheet order: the same lines its query reads."""
+def _kept_mask(program: Program, table: CatalogTable, index) -> int:
+    """The lines a program's conditions keep, as a mask: the lines its query reads, before any are taken by place."""
     every_line = addresses_printed(program.where) or (isinstance(program, Show) and not program.listing) or (isinstance(getattr(program, "measure", None), Col) and program.measure.position in table.printed_only_columns)
     mask = table.all_mask if every_line else table.data_mask
     for condition in program.where:
         mask &= index.mask(condition)
+    return mask
+
+
+def _lone_figure(program: Agg, table: CatalogTable) -> str:
+    """An average, a lowest or a highest over one kept line is that line's own figure: the read-as says so, as the person
+    and the chooser should both see that nothing was averaged or compared ("the average across all 50 states" is not
+    the figure of the one line that totals them). Cell by cell, a line's cells are the numbers read."""
+    if program.function not in CELL_AGGREGATES or program.cells:
+        return ""
+    mask = _kept_mask(program, table, index_of(table))
+    if mask.bit_count() != 1 or _line_value(program.measure, table, mask.bit_length() - 1) is None:
+        return ""
+    return " (one line: its own figure)"
+
+
+def kept_lines(program: Program, table: CatalogTable, index) -> list[int]:
+    """The line positions a program's conditions keep, in sheet order: the same lines its query reads."""
+    mask = _kept_mask(program, table, index)
     kept = [i for i in range(len(table.lines)) if mask >> i & 1]
     if isinstance(program, Agg) and program.taken is not None:     # lines taken by place: those on the taken side of the cut
         cut = table.taken_cut(program.where, program.taken, program.function == COUNT)
@@ -692,7 +718,7 @@ def _agg_formula(program: Agg, table: CatalogTable, tables: RequestTables) -> st
     if isinstance(program.measure, Col) and plain and program.taken is None and (not criteria or function in _IFS):     # no MEDIANIFS: its kept cells are listed
         target = _range(table, program.measure.position)
         body = f"{_IFS[function]}({target},{','.join(criteria)})" if criteria else f"{_SHEET_FUNCTION[function]}({target})"
-    elif isinstance(program.measure, (RowArithmetic, PercentOf, Size, Across, Words)):
+    elif isinstance(program.measure, (RowArithmetic, PercentOf, Size, Across, Words)) and not program.cells:     # cell by cell, the cells are listed
         body = _arithmetic_formula(program, table, tables)
     else:
         cells = compress(cells_used(program, tables, ()))

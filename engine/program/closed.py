@@ -41,6 +41,7 @@ import math
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
+from decimal import Decimal
 from itertools import combinations
 
 from engine.named.backbone import WORD
@@ -49,8 +50,8 @@ from engine.named.reader import NamedReading
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.decoder import table_reach
 from engine.program.index import index_of
-from engine.program.language import PeriodSpan, period_from_name
-from engine.program.names import (BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, LAST, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_NUMBER, SLOT_ORDER, SLOT_PERIOD,
+from engine.program.language import SECTION, Col, PeriodSpan, peers_name, period_from_name
+from engine.program.names import (BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, LAST, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, coordinate)
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
@@ -189,6 +190,8 @@ def _describe(slot: str, rest: str, columns: Mapping[str, dict]) -> str:
     its label and table."""
     if slot in {"measure", "key", "shown", "filter"}:
         column = columns.get(rest)
+        if column and "section" in column:
+            return column["section"]
         return f"column {rest}: {column['header']}" if column else f"column {rest}"
     if slot == "value" and "=" in rest:
         target, value = rest.split("=", 1)
@@ -198,6 +201,21 @@ def _describe(slot: str, rest: str, columns: Mapping[str, dict]) -> str:
         table, label = rest.split("=", 1)
         return f"{slot} {_clipped(label)!r} on {table}"
     return rest
+
+
+def _section_columns(catalog: Catalog) -> dict[str, dict]:
+    """{a table's section as a column id -> how it reads as an option}, for each table whose lines stand under sections.
+    The section behaves as a text column an answer may show or group by (language.SECTION), and no header names it: the
+    option says what it is, with its first headings. Without it the shown and key questions never offered the section,
+    and a coordinate no one scored read above every column the API had answered against ("which state spent more" was
+    answered with the section's heading, 2026-11-28)."""
+    out = {}
+    for table in catalog.tables:
+        seen = list(dict.fromkeys(text for text in table.section_texts if text))
+        if seen:
+            shown = ", ".join(repr(_clipped(text)) for text in seen[:EXAMPLES]) + (", ..." if len(seen) > EXAMPLES else "")
+            out[f"{table.id}.{SECTION}"] = {"section": f"the heading each row of {table.id} stands under ({shown})"}
+    return out
 
 
 def _offered_values(catalog: Catalog) -> list[tuple[str, int]]:
@@ -231,6 +249,9 @@ def _slot_options(named: NamedReading, catalog: Catalog) -> dict[str, dict[str, 
         for slot, values in options.items():
             for value in values:
                 by_slot.setdefault(slot, {}).setdefault(value, OFFERED_SCORE)
+    for rest in _section_columns(catalog):     # a table's section, as a column the answer may show or group by
+        for slot in ("shown", "key"):
+            by_slot.setdefault(slot, {}).setdefault(rest, 0.0)
     held = by_slot.setdefault("line", {})
     for table in catalog.tables:       # each table's printed lines, then its labelled data lines, in sheet order
         printed = [label for label in index_of(table).printed_labels if label]
@@ -299,8 +320,10 @@ DATE_RELATIONS = ("on", "before", "until", "from", "after", "between")
 DAY_NUMBERS_MOST = 4
 # the whole numbers from 1 to 31 the question writes in digits; the word reader drops a number a comma follows ("July 10, 2026")
 DAY_NUMBER = re.compile(r"(?<![\d.,/:-])(\d{1,2})(?![\d/:-]|[.,]\d)")
-YEAR_QUESTION = ("Does the question compare a column of plain year numbers with a year it writes (built after 1940, listed "
-                 "before 1974, since 2010)? Which year? none if it compares no such column with a year.")
+YEAR_QUESTION = ("Does the question compare a column of plain year numbers with a year it writes, as earlier or later than "
+                 "that year (built after 1940, listed before 1974, since 2010)? Which year? none if it only names the "
+                 "year its rows belong to (in 2021, of fiscal year 2024, the 2023 figures), or compares no such column "
+                 "with a year.")
 YEAR_COLUMN_SHARE = 0.8    # a column of year numbers: at least this share of its numbers are whole numbers 1000 to 2999
 YEARS_ASKED_MOST = PERIODS_STATED_MOST + 2
 VALUE_COUNT_QUESTION = ("How many different values shown in the sheet's cells does the question name as the lines to keep, count "
@@ -478,7 +501,7 @@ def reading_record(question: str, named: NamedReading, catalog: Catalog, active_
     options or more, the stock reading's best first (at most OPTIONS_MOST; VALUE_OPTIONS_MOST for the value slot), then the
     added questions. Options are keyed o00, o01, ... in that order. active_sheet: the client's tab in view (sheet_state)."""
     state = sheet_state(catalog, question, active_sheet)
-    columns = {c["id"]: c for t in state["workbook"] for c in t["columns"]}
+    columns = {**{c["id"]: c for t in state["workbook"] for c in t["columns"]}, **_section_columns(catalog)}
     questions: dict[str, dict] = {}
     options: dict[str, dict[str, str]] = {}
     for slot, scored in sorted(_slot_options(named, catalog).items()):
@@ -628,6 +651,65 @@ def counted_value_scores(scores: Mapping[str, float], record: ReadingRecord, fie
     return out
 
 
+def section_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> dict[str, float]:
+    """A table's section on the shown and key slots where the slot was answered without it among the options (a table
+    wider than OPTIONS_MOST): one below every offered option, as api_scores reads any coordinate of an answered slot the
+    record did not offer. No one else scores the section, and unscored it would read above every column answered against."""
+    out = dict(scores)
+    for slot in ("shown", "key"):
+        offered = set((record.options.get(slot) or {}).values())
+        if not fields.get(slot) or not offered:
+            continue
+        floor = min(out.get(name, 0.0) for name in offered) - 1.0
+        for rest in _section_columns(catalog):
+            if f"{slot}:{rest}" not in offered:
+                out[f"{slot}:{rest}"] = floor
+    return out
+
+
+NAMED_PEERS_LEAST = 3      # two named columns are row arithmetic's own; from three they are a set
+NAMED_PEERS_SHARE = 1 / 3  # each column of a named set is read at no less than this share of the likeliest column
+NAMED_PEERS_MASS = 0.5     # and together they hold at least this much of the measure answer
+
+
+def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> dict[str, float]:
+    """Peer sets the measure answer names through its columns, each as a coordinate where the reading does not already
+    hold it higher.
+    The columns a row total adds up (TableIndex.added_sets), at that total's own term, where it is the answer's
+    likeliest column and read above the uniform share: naming a total names what it adds ("the average across all 50
+    states" beside a United States column that totals them).
+    And the columns the question lists one by one ("across ages 1-4, 5-14 and 15-24"), at the sum of their terms: the
+    answer's columns read at NAMED_PEERS_SHARE of its likeliest or more, when they are NAMED_PEERS_LEAST or more number
+    columns of one table's peer set, short of the whole set, and together hold NAMED_PEERS_MASS of the answer. A measure
+    answer spread thin over lookalike columns lists none."""
+    probabilities, mapping = fields.get("measure") or {}, record.options.get("measure") or {}
+    read = {name: probabilities.get(option, 0.0) for option, name in mapping.items()}
+    if not read or max(read.values()) <= 0.0:
+        return dict(scores)
+    best = max(read.values())
+    likeliest = min(name for name, p in read.items() if p == best)
+    listed = {name for name, p in read.items() if p >= NAMED_PEERS_SHARE * best}
+    out = dict(scores)
+
+    def hold(table_id: str, members: tuple[int, ...], term: float) -> None:
+        name = coordinate(SLOT_PEERS, table_id, peers_name(members))
+        if out.get(name, float("-inf")) < term:
+            out[name] = round(term, SCORE_DIGITS)
+
+    for table in catalog.tables:
+        index = index_of(table)
+        names = {position: coordinate(SLOT_MEASURE, Col(table.id, position).name) for position in index.number_columns}
+        for total, members in sorted(index.added_sets.items()):
+            if names.get(total) == likeliest and scores.get(likeliest, 0.0) > 0:
+                hold(table.id, members, scores[likeliest])
+        held = tuple(position for position, name in names.items() if name in listed)
+        if len(held) < max(NAMED_PEERS_LEAST, len(listed)) or sum(read[names[position]] for position in held) < NAMED_PEERS_MASS:
+            continue
+        if any(set(held) < set(peers) for peers in index.peer_sets):
+            hold(table.id, held, sum(scores.get(names[position], 0.0) for position in held))
+    return out
+
+
 def composed_period_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
     """The period the three date questions say together, as a coordinate the reading does not already hold. The named
     periods are the days read as written in words or, with none, the months and quarters the period question read. With
@@ -763,10 +845,13 @@ def said_scores(scores: Mapping[str, float], mapping: Mapping[str, str], fields:
 def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]],
                   set_names: Sequence[str] = (), set_probabilities: Mapping[str, float] | None = None,
                   said_words: Mapping[str, str] | None = None, said_fields: Mapping[str, Mapping[str, float]] | None = None,
-                  linked: frozenset[tuple[str, str]] = frozenset(), order_fields: Mapping[str, Mapping[str, float]] | None = None) -> NamedReading:
+                  linked: frozenset[tuple[str, str]] = frozenset(), order_fields: Mapping[str, Mapping[str, float]] | None = None,
+                  catalog: Catalog | None = None) -> NamedReading:
     """The stock reading with the API's answers in it, applied in order: the slots' terms, the percent operator, the
     stated number, period and year, the value set (a value read as one across the columns a key links), the counted
-    values, the composed period, the question's own two words, the end of the table it takes its lines from; and the
+    values, the composed period, the question's own two words, the end of the table it takes its lines from, a stated
+    number at the magnitude the question writes after it, a section
+    the shown or key question did not offer and the peer sets its measure columns name (both over ``catalog``); and the
     closed heads."""
     scores = api_scores(named.reading.scores, record, fields)
     scores = percent_scores(scores, record.percent, fields.get("row_formula"))
@@ -781,6 +866,10 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
         scores = said_scores(scores, said_words, said_fields)
     if order_fields:
         scores = order_scores(scores, order_fields)
+        scores = magnitude_scores(scores, order_fields.get("number_magnitude"))
+    if catalog is not None:
+        scores = section_scores(scores, record, fields, catalog)
+        scores = peer_set_scores(scores, record, fields, catalog)
     reading = Reading(scores)
     read = replace(named.read, closed=api_closed(record, fields, named.read.closed))
     return replace(named, read=read, reading=reading, reach=table_reach(reading))
@@ -803,18 +892,56 @@ RANGE_QUESTION = ("Does the question keep the rows whose number lies between two
 RANGE_OPTIONS = {"b00": "between two numbers the question states, both ends included"}
 
 
+# A number written under a magnitude: the word reader reads "one million" as nothing and the stated number as 1, and
+# "40k" as 40. The API says which magnitude the question writes; the numbers the reading holds join it at that size.
+MAGNITUDE_QUESTION = ("Does the question write a number with a magnitude after it, as a word or a letter (2 thousand, one "
+                      "million, 3.5 billion, 40k, 2M; in any language), so that the number it means is that many times the "
+                      "digits or the number word alone? none if it writes every number out in full, or states no number.")
+MAGNITUDES = {"g03": 3, "g06": 6, "g09": 9, "g12": 12}       # option -> the power of ten
+MAGNITUDE_OPTIONS = {"g03": "thousands: the number times 1,000", "g06": "millions: the number times 1,000,000",
+                     "g09": "billions: the number times 1,000,000,000", "g12": "trillions: the number times 1,000,000,000,000"}
+MAGNITUDE_UNDER = 1000     # a number of a thousand or more is written out in full: a magnitude scales only smaller ones
+
+
+def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, float] | None) -> dict[str, float]:
+    """A stated number at its size: where the API holds one magnitude likelier than none, each number the reading holds
+    below MAGNITUDE_UNDER (written in digits or as a word) joins the reading again times that magnitude, at its own
+    score: "one million" is 1 and 1,000,000, "40k" is 40 and 40,000. The number as written stays, since a question may
+    state a count beside it ("which three states had over one million"); the decoder builds from both and the choice
+    reads the lines."""
+    out = dict(scores)
+    if not probabilities:
+        return out
+    best = max(sorted(MAGNITUDES), key=lambda option: probabilities.get(option, 0.0))
+    if probabilities.get(best, 0.0) <= max(probabilities.get(NONE, 0.0), P_FLOOR):
+        return out
+    prefix = f"{SLOT_NUMBER}:"
+    for name, score in scores.items():
+        if not name.startswith(prefix) or score <= 0:
+            continue
+        try:
+            number = Decimal(name[len(prefix):])
+        except ArithmeticError:
+            continue
+        if 0 < abs(number) < MAGNITUDE_UNDER:
+            out.setdefault(coordinate(SLOT_NUMBER, number_text(number * Decimal(10) ** MAGNITUDES[best])), score)
+    return out
+
+
 def order_record(question: str) -> tuple[dict, dict]:
     """The order call: closed questions over the question alone (no sheet is needed to read them): whether it takes
     the first or the last lines of a table as the sheet lists them ("the first venue", "the last 3 entries"), or
     neither; whether it counts the most lines in a row ("how many consecutive wins"), or not; whether it asks for
-    a median or a standard deviation, figures the reading call's aggregate question does not offer; and whether it
-    keeps rows whose number lies between two numbers it states, a comparison that question does not offer. It is a call of
+    a median or a standard deviation, figures the reading call's aggregate question does not offer; whether it
+    keeps rows whose number lies between two numbers it states, a comparison that question does not offer; and whether
+    it writes a number under a magnitude ("one million", "40k"), which the word reader reads at its digits. It is a call of
     its own, so the reading call's body is the same whether it is asked or not; the endpoint answers each question of
     a call by itself (a question added here moved no other answer on 40 questions, 2026-11-26)."""
     return {"question": question}, {"line_order": {"instructions": ORDER_QUESTION, "criteria": {**ORDER_OPTIONS, NONE: "neither"}},
                                     "line_run": {"instructions": RUN_QUESTION, "criteria": {**RUN_OPTIONS, NONE: "neither"}},
                                     "series_figure": {"instructions": FIGURE_QUESTION, "criteria": {**FIGURE_OPTIONS, NONE: "neither"}},
-                                    "number_range": {"instructions": RANGE_QUESTION, "criteria": {**RANGE_OPTIONS, NONE: "no"}}}
+                                    "number_range": {"instructions": RANGE_QUESTION, "criteria": {**RANGE_OPTIONS, NONE: "no"}},
+                                    "number_magnitude": {"instructions": MAGNITUDE_QUESTION, "criteria": {**MAGNITUDE_OPTIONS, NONE: "no number is written under a magnitude"}}}
 
 
 def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:

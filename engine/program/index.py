@@ -470,6 +470,18 @@ class TableIndex:
         return tuple(held for held in dict.fromkeys(out) if held not in apart)
 
     @cached_property
+    def added_sets(self) -> dict[int, tuple[int, ...]]:
+        """{a row total's position -> the number columns it adds up}, where the sheet's figures show which (Column.adds)
+        and they are two or more: the peers a question reads across when it names their total."""
+        numbers = set(self.number_columns)
+        out = {}
+        for column in self.table.columns:
+            members = tuple(position for position in column.adds if position in numbers)
+            if column.role == ROW_TOTAL and len(members) >= 2:
+                out[column.position] = members
+        return out
+
+    @cached_property
     def stated_sets(self) -> frozenset[tuple[int, ...]]:
         """The peer sets an axis states, whatever its kind: a tie among peer sets goes to these."""
         return frozenset(tuple(axis.positions) for axis in self.table.table.axes)

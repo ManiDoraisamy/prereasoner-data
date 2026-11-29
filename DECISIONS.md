@@ -5,6 +5,82 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A figure across columns, a total by its figures, a choice named by its own column, a threshold at its size; the data review's accepted answers (2026-11-29)
+
+The data review of 2026-11-28 (`regress/sets/reviews/2026-11-28/`) sorted fresh dev's 26 as-served misses into
+families. These rules take the families a rule can reach on what clients send; each is generic semantics, none a
+word list.
+
+- **A figure of peer columns cell by cell** (`engine/program/language.py` `Agg.cells`, `lowering._cells_query`). An
+  average, a lowest or a highest of peer columns added across is each line's sum, and over one line it is that sum:
+  "the average annual number across the 10 surveyed years" answered the ten years added. Cell by cell each filled
+  cell of those columns on the kept lines is one number, read from the table's melted view as a rank across columns
+  reads it. The decoder offers it only where the reading holds an average, a lowest or a highest. A total is the
+  same either way and has no such twin.
+- **The read-as says which figure it is.** Cell by cell reads "the average of the cells in A to B"; line by line,
+  "the average per line of A to B added across"; and an average, a lowest or a highest over one kept line ends
+  "(one line: its own figure)" (`output._lone_figure`), as a total over several currencies already says so. The
+  line is the person's and the choice's: "across all 50 states, what was the average" was chosen as the average of
+  the one cell that totals them.
+- **Peer sets the measure answer names** (`closed.peer_set_scores`). The stock reading scores a peer set by its
+  members' names in the question; "all 50 states" names none, and "ages 1-4, 5-14 and 15-24" names three of nine.
+  A row total the measure answer holds likeliest names the columns it adds up (`engine/sheet/model.py` `Column.adds`,
+  recorded where the sheet's figures show which: all of its run, or all but the one it leaves out;
+  `TableIndex.added_sets`). Three or more columns of one peer set, each read at a third of the likeliest column or
+  more and together holding half the answer, are a set of their own at the sum of their terms. Two named columns
+  stay row arithmetic's; an answer spread thin over lookalike columns names no set.
+- **A rank among a choice is named by the choice's column** (`decoder._choice_rank`, `language.shows_its_choice`).
+  "Between Florida and Ohio, which state spent more" is answered Florida or Ohio. That reading fills no shown
+  coordinate, so the reading's shown slot (which named the figure's column) neither lifts nor sinks it.
+- **A table's section is an option of the shown and key questions** (`closed._section_columns`). It behaves as a
+  column an answer may show or group by and no header names it, so the two questions never offered it and it read 0
+  beside columns the API had answered against: once subtotals named their lines' sections (2026-11-28), "which state
+  spent more" was answered "Subtotal (states)". The option says what it is, with its first headings; where a
+  question was asked without it (a table wider than the options kept), it reads one below every offered option.
+- **A subtotal's label is a condition, not a heading** (`engine/sheet/model.py` `Line.summed`). Since 2026-11-28 a
+  subtotal's label is the section of the lines it adds up, so that "the states under Central Region--Total" reads
+  them. As a column an answer shows, that label is wrong for every line: offered to the shown question, "which
+  three states" came back with "United States, total" beside each state. Such a line is marked summed: conditions
+  still name its section, and the section column (`CatalogTable.section_texts`) holds only headings printed over
+  lines.
+- **A family and the tabs it merges hold one column** (`engine/program/answer.py` `family_columns`). A workbook of
+  one tab a state is read as each tab and as their family, and the API splits a value the question names between
+  the two tables' copies of a column, as it does between a key and the column it keys into. "Between Hawaii County
+  and Maui County" named both on the family and neither firmly on the Hawaii tab, where the answer was read from one
+  county's line. The value sets read such a pair as one column (`closed.value_set_scores`).
+- **Totals by their figures** (`engine/sheet/line_facts.py`). Half of a line's figures had to tie its block. One
+  figure of 10,000 or more that is to the cent the sum of eight or more cells is a total by itself: a subtotal of
+  cases stands beside a mean cost and a cost per case, which add up to nothing. And a total printed at both ends of
+  its block ("Totals" over the states and again under them) ties the lines between the two; each had kept the other
+  out of its own sum.
+- **A year the rows belong to is no comparison** (`closed.YEAR_QUESTION`). The year question's answer joins the
+  reading as a number any comparison may take. It read "in 2021" as a year compared with a year column, and
+  "exceed 19,000" was built as "above 2021"; four yes-or-no answers compared a figure with the year's number. It now
+  asks for a year compared as earlier or later, and names the other case as none.
+- **A number at the magnitude written after it** (`closed.magnitude_scores`; the order call's `number_magnitude`
+  question). "One million" was read as 1 and "one billion" as nothing. The API says which magnitude the question
+  writes; each number the reading holds below a thousand joins again at that size, the number as written staying.
+- **Any of a figure** (`language.Check`, any and no over a total). "Did Oregon report any cases that week" had no
+  reading: a line for the week exists, holding 0, and no number is stated for a versus. Any (no) of a figure is its
+  total over the kept lines above 0 (at 0). And of "any" and "no" over the same lines or total, which always answer
+  Yes and No between them, the decoder lists the one its reading scores higher (`decoder._one_of_each_twin`): listed
+  together, the answer's word was chosen between two readings that differ in nothing else.
+- **Evaluation** (`regress/eval_sets.py`, `regress/run_dev_decisions.py`). Fresh dev grades by its key and by the
+  answers its review accepts beside the key (`regress/sets/fresh_dev/accepted.json`, six questions; proposed, the
+  owner's verdict overrides); the grader reads a month as a sheet heads it ("Sep-23") and a year as the only number
+  of a text ("FY 2023"). A served record says whether an answer met the key alone, keeps the answer's first rows,
+  and marks an answer that says Yes or No; the served summary reports the key alone and the yes-or-no answers
+  apart, since the word alone does not show the reading was the question's (seven of fourteen were not).
+- **Not built: a sheet's outline.** Four of the 26 misses take a line of one level for a line of another: a Census
+  division among its states, a parent field among its fields, "Appalachia Total" among Appalachia's sub-regions.
+  The sheets say the level by a cell's indent (the National Science Foundation's fields) or its bold face (the
+  Energy Information Administration's states), or not at all. The compiler reads neither as a level, and what
+  clients send carries neither. A sheet-compiler rule for indent and bold would serve the whole sheet only; on the
+  product's path it waits on the same decision as the header lines above: sending the sheet itself.
+- **Not built: which side of a yes-or-no comparison is asked.** "Did the fund end 2008 with a larger balance than
+  2007" was answered by "2007 is above 2008". Both claims are listed, and the choice reads them with their verdicts
+  beside them. Whether the choice should see a verdict at all when it chooses a reading is an open measurement.
+
 ## What a sheet's layout says, read on what clients send: blank lines, three header shapes, a subtotal's lines, a printed row total (2026-11-28)
 
 Every client sends the engine the browser importer's flat CSV of each worksheet, not the sheet

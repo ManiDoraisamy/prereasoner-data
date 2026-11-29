@@ -25,6 +25,7 @@ COUNT = "count"
 COUNT_DISTINCT = "countd"
 AGGREGATES = (SUM, AVG, MIN, MAX, COUNT, COUNT_DISTINCT)
 NUMBER_AGGREGATES = (SUM, AVG, MIN, MAX)
+CELL_AGGREGATES = (AVG, MIN, MAX)     # figures of peer columns that differ cell by cell from line by line (Agg.cells); a total is the same either way
 # The most lines in a row, as the sheet lists them, that the conditions keep ("how many consecutive wins"): a count no
 # reading's aggregate slot names (it is not in AGGREGATES); only the order call's run question offers it (RUN below).
 LONGEST_RUN = "run"

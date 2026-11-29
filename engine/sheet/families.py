@@ -93,11 +93,14 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
             mapping[column.position] = at
             columns[at].filled += column.filled
             columns[at].distinct = max(columns[at].distinct, column.distinct)
+        for column in table.columns:     # what a member's row total adds up, at the family's positions: the first member's stands
+            if column.adds and not columns[mapping[column.position]].adds:
+                columns[mapping[column.position]].adds = tuple(mapping[position] for position in column.adds)
         for source, target in ((table.lines, lines), (table.printed, printed)):
             for line in source:
                 cells = {0: _member_cell(line, member)}
                 cells.update((mapping[p], cell) for p, cell in line.cells.items())
-                target.append(Line(tab=line.tab, row=line.row, role=line.role, cells=cells, signals=line.signals, hidden=line.hidden, section=line.section, label=line.label, scope=line.scope))
+                target.append(Line(tab=line.tab, row=line.row, role=line.role, cells=cells, signals=line.signals, hidden=line.hidden, section=line.section, label=line.label, scope=line.scope, summed=line.summed))
         member_lines.append(Counter(tuple(sorted((mapping[p], str(cell.value)) for p, cell in line.cells.items())) for line in table.lines))
         columns[0].filled += len(table.lines)
         strays.extend(Stray(s.address, s.tab, s.row, mapping[s.position], s.kind, s.raw) for s in table.strays)

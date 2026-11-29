@@ -29,7 +29,7 @@ from dataclasses import dataclass, field
 from engine.llm import decide
 from engine.named.chooser import PRIOR, score_candidates
 from engine.named.units import Target
-from engine.program.catalog import Catalog
+from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.closed import (ANSWERED, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record,
                                    fused_reading, order_record, reading_record, said_record, value_set_question)
 from engine.program.dates import typed_dates
@@ -42,6 +42,7 @@ from engine.program.store import RequestTables
 from engine.program.verifier import verify
 from engine.request_timing import span
 from engine.sheet import compile_workbook
+from engine.sheet.names import TAB_NAME
 from engine.sheet.payload import WorkbookPayload
 
 DECODE_K = 50              # programs the decoder lists and the verifier runs
@@ -102,14 +103,41 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
     return prepare_catalog(catalog, typed)
 
 
+def family_columns(catalog: Catalog) -> frozenset[tuple[str, str]]:
+    """Pairs of "<table>.<position>" column ids, both ways: a family table's column and the column of the same name on
+    a tab the family merges. The two hold the same cells, so the API splits a value the question names between them,
+    as it does between a key and the column it keys into; the value sets read the pair as one column
+    (closed.value_set_scores). "Between Hawaii County and Maui County" named both counties on the family of state
+    tabs and neither firmly on the Hawaii tab, where the answer was then read from one county's line (2026-11-29)."""
+    pairs: set[tuple[str, str]] = set()
+    for family in catalog.tables:
+        if family.kind != KIND_FAMILY:
+            continue
+        tabs = {line.tab for line in family.lines}
+        named: dict[str, int] = {}
+        for position, column in enumerate(family.columns):
+            if column.role != TAB_NAME and column.name:     # the column naming each line's tab is the family's own
+                named.setdefault(column.name.casefold(), position)
+        for table in catalog.tables:
+            if table.kind != KIND_TABLE or table.tab not in tabs:
+                continue
+            for position, column in enumerate(table.columns):
+                at = named.get(column.name.casefold())
+                if at is not None:
+                    a, b = f"{family.id}.{at}", f"{table.id}.{position}"
+                    pairs.update(((a, b), (b, a)))
+    return frozenset(pairs)
+
+
 def prepare_catalog(catalog: Catalog, typed: dict[str, str] | None = None, linked: frozenset[tuple[str, str]] = frozenset()) -> Prepared:
     """A compiled workbook's catalog ready for questions: the decoder warmed and each table's targets listed. typed: the
-    text dates its compile read; linked: the column pairs its keys link (engine/program/connected.py)."""
+    text dates its compile read; linked: the column pairs its keys link (engine/program/connected.py), to which the
+    pairs a family table shares with the tabs it merges are added (family_columns)."""
     with span("program_prepare"):
         decoder = Decoder(catalog)
         decoder.warm()
         targets = workbook_targets(catalog)
-    return Prepared(catalog, decoder, targets, dict(typed or {}), linked)
+    return Prepared(catalog, decoder, targets, dict(typed or {}), linked | family_columns(catalog))
 
 
 def convert_target(question: str, catalog: Catalog, targets: list[str], active_sheet: str | None = None) -> str | None:
@@ -146,7 +174,7 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     tokens = reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens
     with span("program_pool"):
         fused = fused_reading(named, record, reading.fields, set_names, sets.fields["value_set"] if sets else None,
-                              said_words, said.fields if said else None, prepared.linked, order.fields)
+                              said_words, said.fields if said else None, prepared.linked, order.fields, catalog)
         decoded = prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS)
         verified = verify(decoded.programs, tables, fused.expected, top=DECODE_K)
         listed = [candidate for candidate in score_candidates(verified, fused, catalog, PRIOR) if candidate.rows]

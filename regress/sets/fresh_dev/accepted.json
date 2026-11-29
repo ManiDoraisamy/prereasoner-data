@@ -1,0 +1,53 @@
+{
+ "questions_sha256": "e3cecca17046aaa1c1d8560c0d5f16a51c296a2171f298ae2547a82870d2f627",
+ "source": "regress/sets/reviews/2026-11-28/fresh_dev_review.json (its proposals; fresh_dev_review.csv holds the owner's verdict column)",
+ "status": "proposed by the review of 2026-11-28, applied 2026-11-28; the owner's verdict overrides: an id removed here is graded by its key alone again",
+ "also_accept": {
+  "FD-0040": {
+   "answers": [
+    [
+     "California",
+     "Florida",
+     "New York"
+    ]
+   ],
+   "verdict": "Key text wrong",
+   "reason": "The key's \"California5\" is the sheet's cell with its footnote mark 5; the state is California. Accept the name without the mark."
+  },
+  "FD-0058": {
+   "answers": [
+    20
+   ],
+   "verdict": "Accept both",
+   "reason": "21 distinct values of Cause of Death, one of them the line \"All causes\", which is no cause: 20 is as good an answer."
+  },
+  "FD-0077": {
+   "answers": [
+    200928
+   ],
+   "verdict": "Accept both",
+   "reason": "The statewide line prints 200,975; the 117 hospital lines add to 200,928. \"Across all hospitals combined\" allows either."
+  },
+  "FD-0173": {
+   "answers": [
+    0.6973764490543014
+   ],
+   "verdict": "Accept both",
+   "reason": "The cell stores the fraction 0.69738 and shows 70%; the key holds it as 69.738. The same answer at either scale."
+  },
+  "FD-0112": {
+   "answers": [
+    "From state sources [H]"
+   ],
+   "verdict": "Key right; accept the sheet's label",
+   "reason": "The sheet names the column \"From state sources [H]\"; the key writes \"State sources\". An answer in the sheet's own words is right."
+  },
+  "FD-0188": {
+   "answers": [
+    "Sep-23"
+   ],
+   "verdict": "Key right; grader rejects a right form",
+   "reason": "The sheet's column for September 2023 is headed \"Sep-23\"; the grader reads that text as 23 September of this year and rejects it."
+  }
+ }
+}

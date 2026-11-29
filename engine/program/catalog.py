@@ -88,7 +88,10 @@ class CatalogTable:
 
     @cached_property
     def section_texts(self) -> list[str | None]:
-        return [" ".join(line.section[-1].split()) if line.section else None for line in self.lines]
+        """Each line's section as a column an answer shows or groups by: the heading printed over it. A line whose
+        section is the label of the subtotal that adds it up (Line.summed) has none: that label is a condition's
+        (section_paths), not a value of the line."""
+        return [" ".join(line.section[-1].split()) if line.section and not line.summed else None for line in self.lines]
 
     @cached_property
     def section_paths(self) -> list[str | None]:

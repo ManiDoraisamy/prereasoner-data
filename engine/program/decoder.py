@@ -17,8 +17,8 @@ from typing import Callable, Sequence
 from engine.program.catalog import Catalog, CatalogTable
 from engine.program.index import Atom, TableIndex, index_of
 from engine.program.semantics import fold
-from engine.program.language import (Absent, Between, Words, Across, Agg, Taken, addresses_printed, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together)
-from engine.program.names import (BETWEEN, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, ANCHORS, ANYWHERE, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
+from engine.program.language import (Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together)
+from engine.program.names import (BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, ANCHORS, ANYWHERE, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
                                   SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION,
                                   SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, coordinate, slot_of)
 from engine.program.scoring import DEFAULT_WEIGHTS, Reading, ScoredProgram, Weights, score_program
@@ -325,7 +325,7 @@ class Decoder:
         programs, candidates, frames, pops = self.enumerate(reading, k=k, weights=weights)
         scored = [score_program(program, reading, self.catalog, weights) for program in programs]
         order = sorted(range(len(scored)), key=lambda at: (round(-scored[at].score, _ROUND), len(scored[at].contributions), at))
-        return Decoded(tuple(scored[at] for at in order), candidates, frames, pops)
+        return Decoded(_one_of_each_twin(tuple(scored[at] for at in order)), candidates, frames, pops)
 
     def enumerate(self, reading: Reading, *, k: int = 50, weights: Weights = DEFAULT_WEIGHTS) -> tuple[list[Program], int, int, int]:
         """The search alone: programs in the order the frames give them, the size of the kept space, the frames, the tuples popped."""
@@ -335,6 +335,23 @@ class Decoder:
             frames.extend(search.table_frames(table))
         frames.extend(search.cross_table_frames())
         return _best(frames, k, self.policy)
+
+
+def _one_of_each_twin(scored: tuple) -> tuple:
+    """The decoded programs, best first, without the lower of each pair of checks that say one thing in opposite words:
+    "whether there is any line where ..." and "whether there is no line where ..." over the same lines (or the same
+    total) always answer Yes and No between them. Which of the two the question asks is the reading's quantifier, read
+    once; listed together, the answer's word was chosen among readings that differ in nothing else ("did Oregon report
+    any cases" answered Yes by "whether the total is 0", 2026-11-28). An equal score keeps the first."""
+    kept, seen = [], set()
+    for item in scored:
+        program = item.program
+        if isinstance(program, Check) and program.quantifier in (ANY, NO):
+            if program.left in seen:
+                continue
+            seen.add(program.left)
+        kept.append(item)
+    return tuple(kept)
 
 
 def _size(slot) -> int:
@@ -867,7 +884,7 @@ class _Search:
         s = self.s
         # show one line
         form = s(coordinate(SLOT_FORM, SHOW)) + table_score
-        shown = self.shown_options(table, all_positions + ([SECTION] if any(line.section for line in table.lines) else []))
+        shown = self.shown_options(table, all_positions + ([SECTION] if any(table.section_texts) else []))
         frames += self.condition_frames(form, (shown,), lambda options, where: Show(table.id, options[0], where), table, index, atoms, min_conditions=1, any_line=True)
         # the line after or before the one the conditions keep ("who finished after Bo?"): spent only when a reading
         # names a neighbour, as CLEF's can and the small reader's cannot
@@ -902,6 +919,14 @@ class _Search:
         for function in NUMBER_AGGREGATES:     # per currency where the lines name theirs (_per_unit)
             base = agg + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER)
             frames += self.condition_frames(base, (measures,), lambda options, where, f=function: _per_unit(Agg(f, options[0], table.id, where), unit, index), table, index, placed, choices=function == SUM)
+        # an average, a lowest or a highest of peer columns cell by cell ("the average across the ten years" of one line,
+        # a tenth of their sum; Agg.cells): only where the reading holds that figure, over each peer set it offers, and
+        # not where the lines name their currency, whose figures are given per currency
+        cell_sets = [_Option(option.score, Across(tuple(Col(table.id, position) for position in option.payload))) for option in self.peer_options(table, index)] if unit is None else []
+        for function in CELL_AGGREGATES if cell_sets else ():
+            read = s(coordinate(SLOT_AGGREGATE, function))
+            if read > 0:
+                frames += self.condition_frames(agg + read + self.type_score(A_NUMBER), (cell_sets,), lambda options, where, f=function: Agg(f, options[0], table.id, where, cells=True), table, index, placed)
         magnitude = agg + s(coordinate(SLOT_AGGREGATE, SUM)) + self.type_score(A_NUMBER) + s(coordinate(SLOT_SIZE, STATED_BY_SIZE))
         plain = self.column_options(table, index.number_columns, SLOT_MEASURE)
         frames += self.condition_frames(magnitude, (plain,), lambda options, where: Agg(SUM, options[0], table.id, where, magnitude=True), table, index, placed)
@@ -937,11 +962,14 @@ class _Search:
         rank = s(coordinate(SLOT_FORM, RANK)) + table_score
         rank_measures = self.measure_options(table, index, dates=True)
         counts = self.rank_counts()
-        group_keys = self.column_options(table, all_positions + ([SECTION] if any(line.section for line in table.lines) else []), SLOT_KEY, typed=True)
+        group_keys = self.column_options(table, all_positions + ([SECTION] if any(table.section_texts) else []), SLOT_KEY, typed=True)
         for direction in DIRECTIONS:
             turn = rank + s(coordinate(SLOT_DIRECTION, direction))
             line = turn + s(coordinate(SLOT_ENTITY, ENTITY_LINE))
-            frames += self.condition_frames(line, (shown, rank_measures), lambda options, where, d=direction: Rank(ENTITY_LINE, table.id, d, where, options[1], options[0]), table, index, atoms, rank=True, choices=True)
+            frames += self.condition_frames(line, (shown, rank_measures), lambda options, where, d=direction: _line_rank(table.id, d, where, options[1], options[0]), table, index, atoms, rank=True, choices=True)
+            # "between Florida and Ohio, which spent more": among one choice of named values the line is named by the
+            # column the choice is in, whatever the reading's shown slot says (the answer is Florida or Ohio)
+            frames += self.condition_frames(line, (rank_measures,), lambda options, where, d=direction: _choice_rank(table.id, d, where, options[0]), table, index, atoms, min_conditions=1, rank=True, choices=True)
             group = turn + s(coordinate(SLOT_ENTITY, ENTITY_GROUP))
             for function in (SUM, AVG, MIN, MAX):
                 base = group + s(coordinate(SLOT_AGGREGATE, function))
@@ -1041,6 +1069,9 @@ class _Search:
         for quantifier in (ANY, NO):
             head = base + s(coordinate(SLOT_QUANTIFIER, quantifier)) + counted
             frames += self.condition_frames(head, (), lambda options, where, q=quantifier: Check(q, Agg(COUNT, None, table.id, where)), table, index, atoms, min_conditions=1, max_policy=2)
+            # some, or none, of a figure ("did Oregon report any cases that week"): its total over the kept lines against zero
+            some = base + s(coordinate(SLOT_QUANTIFIER, quantifier)) + s(coordinate(SLOT_AGGREGATE, SUM))
+            frames += self.condition_frames(some, (plain,), lambda options, where, q=quantifier: Check(q, Agg(SUM, options[0], table.id, where)), table, index, atoms, min_conditions=1, max_policy=2)
         every = base + s(coordinate(SLOT_QUANTIFIER, EVERY)) + counted
         for at in range(3):          # which kept condition is the one every base line must also meet
             frames += self.condition_frames(every, (), lambda options, where, i=at: _every(table.id, where, i), table, index, atoms, min_conditions=at + 1, max_policy=2)
@@ -1307,6 +1338,19 @@ def _versus_aggregate(table_id, options, where, function, op, said=None):
     if a == b:
         return None
     return Check(VERSUS, Agg(function, a, table_id, where), op=op, right=Agg(function, b, table_id, where), said=said)
+
+
+def _line_rank(table_id, direction, where, measure, shown):
+    """A rank of lines showing what the reading's shown slot names; the one that shows its choice's own column is the
+    choice rank's (_choice_rank), scored without a shown column."""
+    program = Rank(ENTITY_LINE, table_id, direction, where, measure, shown)
+    return None if shows_its_choice(program) else program
+
+
+def _choice_rank(table_id, direction, where, measure):
+    """The line a rank takes among one choice of named values, named by the column the choice is in; None without one."""
+    choices = [condition for condition in where if isinstance(condition, OneOf)]
+    return Rank(ENTITY_LINE, table_id, direction, where, measure, (choices[0].column,)) if len(choices) == 1 else None
 
 
 def _taken(function, measure, table_id, where, taken):

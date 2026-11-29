@@ -77,6 +77,8 @@ def _style_share(grid: Grid, row: int) -> tuple[float, float, float]:
 BLOCK_TIE_CELLS = 3     # a block total sums at least this many nonzero cells: two small figures adding to a third is chance
 ROUNDED_SHARE = 0.001   # a total of published whole numbers may miss its sum by the cells' rounding, never by more than this share of itself
 OVER_TIE_FIGURES = 2    # a total printed over its block ties on at least two figures: one small figure equal to the sum of the lines under it is chance (10 golds over 3, 1, 3 and 3)
+LONG_TIE_CELLS = 8      # one figure that is to the cent the sum of this many nonzero cells or more...
+LONG_TIE_SIZE = 10_000  # ...and at least this large is a total by itself: the line's other figures may be means or rates, which add up to nothing
 
 
 def _block_ties(grid: Grid) -> dict[int, int]:
@@ -86,8 +88,16 @@ def _block_ties(grid: Grid) -> dict[int, int]:
     its block); every summed line since the top once a subtotal has closed a block (the total of a table whose
     subtotals leave lines outside them); and the same two read upward from the bottom, for a total printed over its
     block ("United States" over the states), where at least OVER_TIE_FIGURES figures must tie. A line that ties one way is
-    no part of a sum the other way."""
+    no part of a sum the other way.
+    Half of a line's figures must tie, or one long tie (_long_tie): a subtotal of cases beside a mean cost and a cost
+    per case ties on its cases alone. A total printed at both ends of its block ("Totals" over the states and again
+    under them) ties the lines between the two: each is the other's twin, and both are totals."""
     return _blocks(grid)[0]
+
+
+def _long_tie(total: float, value: float, cells: int) -> bool:
+    """A figure of LONG_TIE_SIZE or more that is, to the cent, the sum of LONG_TIE_CELLS or more nonzero cells."""
+    return cells >= LONG_TIE_CELLS and abs(value) >= LONG_TIE_SIZE and abs(total - value) < 0.005
 
 
 def _blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
@@ -172,17 +182,30 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
         running_cells = {c for c in numbers if (shape := shapes.get((r, c))) is not None and shape.kind != FX_AGG_COLUMN}
         hits = sum(1 for c, v in numbers.items() if v and c not in running_cells and counted.get(c, 0) >= BLOCK_TIE_CELLS
                    and _tied(running.get(c, 0.0), v, counted[c], c not in fractional and float(v).is_integer()))
-        if hits >= fewest and hits * 2 >= len(numbers):
-            ties[r] = hits
+        long = any(v and c not in running_cells and _long_tie(running.get(c, 0.0), v, counted.get(c, 0)) for c, v in numbers.items())
+        if (hits >= fewest and hits * 2 >= len(numbers)) or long:
+            ties[r] = max(hits, 1)
             if spans is not None and block:
                 spans[r] = (min(block), max(block))
             running, counted, fractional, closed, block = {}, {}, set(), True, []
             continue
+        # the block's first line printed again at its end: each ties the lines between them
+        twin = {c: cell.value for c, cell in grid.rows[block[0]].items() if cell.kind == V_NUMBER} if len(block) > BLOCK_TIE_CELLS else None
+        if twin and twin == numbers:
+            hits = sum(1 for c, v in numbers.items() if v and c not in running_cells and counted.get(c, 0) - 1 >= BLOCK_TIE_CELLS
+                       and _tied(running.get(c, 0.0) - v, v, counted[c] - 1, c not in fractional and float(v).is_integer()))
+            if hits >= max(fewest, OVER_TIE_FIGURES) and hits * 2 >= len(numbers):
+                ties[r] = ties[block[0]] = hits
+                if spans is not None:
+                    spans[r] = spans[block[0]] = (min(block[1:]), max(block[1:]))
+                running, counted, fractional, closed, block = {}, {}, set(), True, []
+                continue
         if closed:
             hits = sum(1 for c, v in numbers.items() if v and c not in running_cells and whole_counted.get(c, 0) >= BLOCK_TIE_CELLS
                        and _tied(whole.get(c, 0.0), v, whole_counted[c], c not in whole_fractional and float(v).is_integer()))
-            if hits >= fewest and hits * 2 >= len(numbers):
-                ties[r] = hits
+            long = any(v and c not in running_cells and _long_tie(whole.get(c, 0.0), v, whole_counted.get(c, 0)) for c, v in numbers.items())
+            if (hits >= fewest and hits * 2 >= len(numbers)) or long:
+                ties[r] = max(hits, 1)
                 running, counted, fractional, block = {}, {}, set(), []     # the whole sum runs on: a wider total may follow ("states", "states and territories", "total")
                 continue
         if numbers:

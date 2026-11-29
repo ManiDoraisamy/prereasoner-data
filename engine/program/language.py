@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, fields, is_dataclass
 from typing import TypeAlias
 
-from engine.program.names import (ORDER_ENDS, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
+from engine.program.names import (CELL_AGGREGATES, ORDER_ENDS, SUM, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
                                   MINUS, NE, NUMBER_AGGREGATES, SERIES_AGGREGATES, OVER, PLUS, RANK, RANK_ENTITIES, ROW_OPS, SHOW, SLOT_AGGREGATE, SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE,
                                   SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION, SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, GRAINS, BREAKDOWN_GRAINS, PERCENT_OP, coordinate)
 from engine.program.semantics import fold, number_text
@@ -430,15 +430,19 @@ class Taken:
 class Agg:
     """f of a measure over the data lines the conditions keep. Blanks and text cells are skipped; count takes no measure, a distinct count a column. magnitude states the result by its size.
     A median (MEDIAN) is the middle of the kept numbers, the mean of the two middle ones of an even count; a standard deviation (DEVIATION) is the sample's, as a spreadsheet's STDEV, and of fewer than two numbers there is none.
-    The longest run (LONGEST_RUN) counts too, but only the most data lines in a row, as the sheet lists them, that all the conditions keep: a line they do not keep ends a run ("how many consecutive wins"), and 0 when none does."""
+    The longest run (LONGEST_RUN) counts too, but only the most data lines in a row, as the sheet lists them, that all the conditions keep: a line they do not keep ends a run ("how many consecutive wins"), and 0 when none does.
+    cells: an average, a lowest or a highest of peer columns (an Across measure) read cell by cell, each filled cell of those columns on the kept lines one number ("the average across the ten years" of one line is a tenth of their sum), where without it each kept line is one number, its columns added."""
     function: str
     measure: Measure | None
     table: str
     where: tuple[Condition, ...] = ()
     magnitude: bool = False
     taken: Taken | None = None     # the figure reads lines taken by place (Taken), not every line the conditions keep
+    cells: bool = False
 
     def __post_init__(self):
+        if self.cells and (self.function not in CELL_AGGREGATES or not isinstance(self.measure, Across) or self.magnitude or self.taken is not None):
+            raise ValueError("cell by cell reads an average, a lowest or a highest of peer columns")
         if self.taken is not None and (self.function not in (*NUMBER_AGGREGATES, COUNT) or self.magnitude or addresses_printed(self.where)
                                        or (self.function == COUNT and not self.where)):
             raise ValueError("lines taken by place give a total, an average, a lowest or a highest, or a count of those a condition keeps")
@@ -523,8 +527,9 @@ class Calc:
 @dataclass(frozen=True, slots=True)
 class Check:
     """A yes or no over counts and numbers the other forms compute:
-    any     some line the count keeps exists (left, a count, is above 0);
-    no      no such line exists (left, a count, is 0);
+    any     some line the count keeps exists (left, a count, is above 0); or there is some of a figure (left, a total
+            of a measure over the kept lines, is above 0: "did Oregon report any cases");
+    no      no such line exists (left, a count, is 0); or there is none of a figure (left, a total, is 0);
     every   every line right keeps also meets left's one more condition (two counts of one table, equal);
     versus  one number (left) against a stated number (number) or another program's number (right), by op;
     is      the top line's one shown value, or the top group's key (left, a rank of one), against a stated text (equal
@@ -579,8 +584,9 @@ class Check:
         if self.text is not None:
             raise ValueError("only is compares with a text")
         if self.quantifier in (ANY, NO, EVERY):
-            if not (isinstance(self.left, Agg) and self.left.function == COUNT) or self.op is not None or self.number is not None:
-                raise ValueError("any, no and every read a count and nothing else")
+            total = self.quantifier != EVERY and isinstance(self.left, Agg) and self.left.function == SUM and not self.left.magnitude and self.left.taken is None
+            if not ((isinstance(self.left, Agg) and self.left.function == COUNT) or total) or self.op is not None or self.number is not None:
+                raise ValueError("any and no read a count or a total, every a count, and nothing else")
             if self.quantifier == EVERY:
                 if not (isinstance(self.right, Agg) and self.right.function == COUNT and self.right.table == self.left.table):
                     raise ValueError("every compares two counts of one table")
@@ -744,6 +750,13 @@ def measure_coordinates(measure: Measure) -> list[str]:
     return left + [coordinate(SLOT_ROW_OP, measure.op)] + measure_coordinates(measure.right) + sided
 
 
+def shows_its_choice(program: "Rank") -> bool:
+    """A rank of lines among one choice of named values that shows the one column the choice is in: "between Florida and
+    Ohio, which state spent more" is answered Florida or Ohio, whatever column the question's words seem to show."""
+    choices = [condition for condition in program.where if isinstance(condition, OneOf)]
+    return program.entity == ENTITY_LINE and len(choices) == 1 and program.shown == (choices[0].column,)
+
+
 def shown_together(shown: tuple[Col, ...]) -> list[str]:
     """Several columns shown read as a coordinate of their own: each column's link adds, and most questions ask for one thing."""
     return [coordinate(SLOT_SHOWN, TOGETHER, len(shown))] if len(shown) > 1 else []
@@ -789,7 +802,9 @@ def _body_coordinates(program: Program) -> list[str]:
             names.extend((coordinate(SLOT_AGGREGATE, COUNT), coordinate(SLOT_ORDER, RUN)))
         else:
             names.append(coordinate(SLOT_AGGREGATE, program.function))
-        if program.measure is not None:
+        if program.cells:     # the peers themselves, not their sum on a line: no row operator is read
+            names.append(coordinate(SLOT_PEERS, program.table, peers_name(tuple(column.position for column in program.measure.columns))))
+        elif program.measure is not None:
             names.extend(measure_coordinates(program.measure))
         if program.magnitude:
             names.append(coordinate(SLOT_SIZE, STATED_BY_SIZE))
@@ -810,8 +825,9 @@ def _body_coordinates(program: Program) -> list[str]:
             names.append(coordinate(SLOT_AGGREGATE, program.function))
         if program.measure is not None:
             names.extend(measure_coordinates(program.measure))
-        names.extend(coordinate(SLOT_SHOWN, column.name) for column in program.shown)
-        names.extend(shown_together(program.shown))
+        if not shows_its_choice(program):     # "which of A or B": the choice says what is shown, no shown column is read
+            names.extend(coordinate(SLOT_SHOWN, column.name) for column in program.shown)
+            names.extend(shown_together(program.shown))
         if program.key is not None:
             names.append(coordinate(SLOT_KEY, program.key.name))
         if program.peers:
@@ -876,4 +892,4 @@ def _type_of_column(column: Col, column_kind) -> str:
 
 
 __all__ = ["Absent", "Across", "Agg", "Taken", "Between", "Breakdown", "Calc", "Check", "OneOf", "Col", "Compare", "CompareColumns", "CompareLine", "Condition", "Contains", "DateOf", "Equals", "InPeriod", "InYears", "InSection", "IsBlank", "IsNumber", "LineOrder", "Measure", "NotEquals", "OnLine", "PercentOf", "PeriodSpan", "Program", "Rank", "RowArithmetic", "SECTION", "Show", "Size", "Words",
-           "TOGETHER", "addresses_printed", "answer_type_of", "coordinates", "shown_together", "conditions_of", "form_of", "measure_columns", "tables_of", "peers_name"]
+           "TOGETHER", "addresses_printed", "answer_type_of", "coordinates", "shown_together", "shows_its_choice", "conditions_of", "form_of", "measure_columns", "tables_of", "peers_name"]

@@ -353,7 +353,7 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/knowledge_bridges.py` | The request's links (`request_links`: routes and their bridges, entity columns, keys, money columns and their rates) and their registration per served request (`link_request`) |
 | `engine/sheet/` | The sheet compiler: tabs to tables (headers, sections, printed lines, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`), the wire form a host sends (`payload.py`) |
 | `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision |
-| `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`; `T_ERR` 0.42, `T_FLAG` 0.575, `T_SURE` 0.90: the four levels of an answer's mark) |
+| `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`; `T_ERR` 0.42, `T_FLAG` 0.575, `T_SURE` 0.95: the four levels of an answer's mark) |
 | `engine/program/stock.py` | The stock reading: the word reader plus stock bge-m3 similarity (the shortlist of options) |
 | `engine/program/dates.py` | Text dates typed by one Decisions call when a workbook is prepared |
 | `engine/program/catalog.py`, `language.py`, `decoder.py`, `verifier.py` | The workbook's tables, the program language, the typed k-best decoder (50 programs) and the verifier's named evidence |
@@ -393,8 +393,11 @@ Only the retry (step 8 below) runs a query a model wrote.
    one Decisions call answers it (a second answers the value sets, and a third, beside them, reads which of the
    question's own words name a comparison's two outcomes; a fourth, beside them too, whether the question takes lines
    by where they stand in a table, the first ones or the last, whether it counts the most lines in a row, whether it
-   asks for a median or a standard deviation, and whether it keeps rows whose number lies between two numbers it
-   states: what the reading call's aggregate and comparison questions do not offer). The fused reading feeds the
+   asks for a median or a standard deviation, whether it keeps rows whose number lies between two numbers it
+   states, and whether it writes a number under a magnitude ("one million", "40k"): what the reading call's
+   questions do not offer). The shown and key questions offer a table's section among its columns where its lines
+   stand under sections, and the fused reading names the peer sets the measure answer's columns stand for (the
+   columns a row total adds up; three or more listed one by one). The fused reading feeds the
    decoder's 50 most probable
    programs, each run by the verifier on the request's store tables. Lines taken by where they stand answer with
    their cells (a rank by `LineOrder`) or, where the question states how many and the reading holds a figure, with

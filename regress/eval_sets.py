@@ -392,8 +392,21 @@ def _day(value):
         return None
 
 
+def _month_headed(answer) -> str | None:
+    """A month as a sheet heads its column, "Sep-23" (the month's short name, then the year's last two digits): that
+    month as YYYY-MM. Read as a written date the same text is the 23rd of September of the current year."""
+    import datetime as dt
+    try:
+        month = dt.datetime.strptime(str(answer).strip(), "%b-%y")
+    except ValueError:
+        return None
+    return f"{month.year:04d}-{month.month:02d}"
+
+
 def _dates_agree(answer, gold) -> bool:
-    """At the gold's precision: a gold year takes any day of that year or the year itself, a gold month any day of it."""
+    """At the gold's precision: a gold year takes any day of that year, the year itself, or a text whose only number is
+    that year ("FY 2023"; not "2023-24", not "Q4 2023"); a gold month any day of it, or the month as a sheet heads a
+    column ("Sep-23")."""
     common = _common()
     gold = common.norm_date(gold)
     plain = common.norm_date(answer)
@@ -403,9 +416,13 @@ def _dates_agree(answer, gold) -> bool:
         number = common.to_number(answer)
         if number is not None and number == int(gold):
             return True
+        if re.findall(r"\d+", str(answer)) == [gold]:
+            return True
         day = _day(answer)
         return day is not None and day[:4] == gold
     if re.fullmatch(r"\d{4}-\d{2}", gold):
+        if _month_headed(answer) == gold:
+            return True
         day = _day(answer)
         return day is not None and day[:7] == gold
     want, day = _day(gold), _day(answer)
@@ -486,11 +503,23 @@ def _fresh_loader(name: str, root: Path = FRESH_DEV):
     return load
 
 
+def fresh_dev_accepted() -> dict[str, list]:
+    """{question id: the answers a review accepts beside the key} (sets/fresh_dev/accepted.json): another form of the
+    key's answer, or a second reading as good as the key's. The record names the review it comes from and is made for
+    one questions file, by hash."""
+    record = json.loads((FRESH_DEV / "accepted.json").read_text(encoding="utf-8"))
+    if _sha256(FRESH_DEV / "questions.jsonl") != record["questions_sha256"]:
+        raise RuntimeError("fresh_dev/questions.jsonl is not the file its accepted answers were reviewed for")
+    return {key: held["answers"] for key, held in record["also_accept"].items()}
+
+
 def fresh_dev() -> list[Item]:
     """Our development questions on public US government workbooks (sets/fresh_dev/manifest.json), graded by the frozen
-    set's rules. The workbooks from a publication the frozen set also draws on are left out
-    (work/same_publication_as_frozen.json), so nothing is developed on a layout family the frozen gate meets."""
+    set's rules: by the key, and by any answer a review accepts beside it (fresh_dev_accepted; Item.alternate, so the
+    key alone is still each item's own grade). The workbooks from a publication the frozen set also draws on are left
+    out (work/same_publication_as_frozen.json), so nothing is developed on a layout family the frozen gate meets."""
     left_out = {Path(name).name for name in json.loads((FRESH_DEV / "work" / "same_publication_as_frozen.json").read_text(encoding="utf-8"))["files"]}
+    accepted = fresh_dev_accepted()
     items = []
     with open(FRESH_DEV / "questions.jsonl", encoding="utf-8") as source:
         for line in source:
@@ -498,9 +527,11 @@ def fresh_dev() -> list[Item]:
             if Path(row["workbook_file"]).name in left_out:
                 continue
             answer_type, gold = row["answer_type"], row["gold"]
+            others = accepted.get(row["id"]) or []
+            also = (lambda rows, t=answer_type, others=others: any(fresh_agree(t, fresh_answer(list(rows), t), other) for other in others)) if others else None
             items.append(Item(f"fd/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"]),
-                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), None, []))
+                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), also, []))
     return items
 
 

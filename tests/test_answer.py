@@ -268,6 +268,162 @@ def test_a_sheet_without_days_or_years_asks_no_period() -> None:
     assert "stated_period" not in record.questions and "stated_year" not in record.questions and not record.periods and not record.years
 
 
+def test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form() -> None:
+    """The data review of 2026-11-28: the grader read "Sep-23", the sheet's heading for September 2023, as the 23rd of
+    September of this year and called a right answer wrong; and six keys have another answer as good as the key's,
+    which a committed record (sets/fresh_dev/accepted.json) lists and the loader grades as each item's alternate. The
+    key alone stays each item's own grade, and a served record says which of the two an answer met."""
+    from regress import eval_sets
+    import regress.run_dev_decisions as dev
+    agree = eval_sets._dates_agree
+    assert agree("Sep-23", "2023-09") and agree("2023-09-14", "2023-09") and not agree("Sep-22", "2023-09") and not agree("Oct-23", "2023-09") and not agree("23 Sep", "2023-09")
+    assert agree("FY 2023", "2023") and agree(2023, "2023") and not agree("2023-24", "2023") and not agree("Q4 2023", "2023") and not agree("FY 2022", "2023")
+    accepted = eval_sets.fresh_dev_accepted()
+    items = {item.id: item for item in eval_sets.fresh_dev()}
+    assert {key for key, item in items.items() if item.alternate is not None} == {f"fd/{key}" for key in accepted} and len(accepted) == 6
+    fraction = items["fd/FD-0173"]
+    assert not fraction.grade([[0.6973764490543014]]) and fraction.alternate([[0.6973764490543014]]) and fraction.grade([[69.73764490543014]]), "the key alone is unchanged"
+    assert dev.graded(fraction, [[0.6973764490543014]]) and not dev.graded(fraction, [[0.5]])
+    first = {"result": {"rows": [[0.6973764490543014]]}, "check": {"level": "likely_correct"}, "model": "own", "read_as": "x"}
+    row = dev.served_row(fraction, "freshdev", first, first)
+    assert row["first_right"] and not row["first_by_key"] and row["first_rows"] == [[0.6973764490543014]] and row["final_rows"] is None and not row["yes_no"]
+    said = dev.served_row(fraction, "freshdev", {"result": {"rows": [["Yes"]]}}, {"result": {"rows": [["Yes"]]}})
+    assert said["yes_no"] and not said["first_right"]
+    asked = dev.served_row(fraction, "freshdev", {"clarify": True, "reason": "which one"}, {"clarify": True, "reason": "which one"})
+    assert asked["first"] == "asked" and asked["first_rows"] == [] and not asked["yes_no"]
+    summary = dev.served_summary([row, said, asked], {})
+    assert summary["first_right"] == 1 and summary["by_key_alone"] == {"first_right": 0, "final_right": 0} and summary["yes_no"]["True"] == {"n": 1, "right": 0}
+    assert set(row) - {"calls"} <= set(dev.SERVED_KEPT) and len(dev.kept_rows([[str(at) * 200] * 9 for at in range(9)])) == dev.SERVED_ROWS
+
+
+def test_a_number_under_a_magnitude_is_read_at_its_size() -> None:
+    """Fresh dev as served, 2026-11-28: "more than one billion dollars in dental claims payments in 2024" was read as
+    above 2024, and "reach or exceed one million people" as at least 1. The word reader reads "one million" at its
+    number word. The order call asks which magnitude the question writes after a number; each number the reading holds
+    below a thousand joins it again at that size, the number as written staying beside it."""
+    from engine.program.closed import magnitude_scores, order_record
+    assert "number_magnitude" in order_record("did it exceed one million")[1]
+    number = lambda text: coordinate(SLOT_NUMBER, text)     # noqa: E731
+    held = {number("1"): 4.0, number("2024"): 8.0, number("40"): 0.3, number("7"): -1.0}
+    assert magnitude_scores(held, {"g06": 0.9, NONE: 0.05}) == {**held, number("1000000"): 4.0, number("40000000"): 0.3}, "the numbers it holds above zero, under a thousand"
+    assert magnitude_scores(held, {"g06": 0.2, NONE: 0.7}) == held and magnitude_scores(held, None) == held, "no magnitude likelier than none"
+    assert magnitude_scores({number("3.5"): 2.0}, {"g09": 0.8, NONE: 0.1}) == {number("3.5"): 2.0, number("3500000000"): 2.0}
+    assert magnitude_scores({number("1"): 4.0, number("1000"): 9.0}, {"g03": 0.9, NONE: 0.05})[number("1000")] == 9.0, "a number the reading already holds keeps its score"
+
+
+def test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows() -> None:
+    """Fresh dev as served, 2026-11-28: "in how many months of 2021 did deaths exceed 19,000" was read as deaths above
+    2021: the year question took the year the rows belong to for a year a column is compared with, and its answer
+    joins the reading as a number any comparison may take. It asks for a year compared as earlier or later, and names
+    the other case as none."""
+    from engine.program.closed import YEAR_QUESTION
+    catalog = _catalog()
+    question = "how many were built after 1988 in 2024"
+    record = reading_record(question, _stock_reading(question, catalog), catalog)
+    assert record.questions["stated_year"]["instructions"] == YEAR_QUESTION and record.years
+    assert "earlier or later than that year" in YEAR_QUESTION and "only names the year its rows belong to" in YEAR_QUESTION
+
+
+def test_a_family_and_the_tabs_it_merges_hold_one_column() -> None:
+    """Fresh dev as served, 2026-11-29: "between Hawaii County and Maui County, which had more patients" named both
+    counties on the family of state tabs and neither firmly on the Hawaii tab, whose reading then took one county's
+    line. A family's column and the same column of a tab it merges hold the same cells: the value sets read a value
+    named on either as named on both, as they do across a key and the column it keys into."""
+    from engine.program.answer import family_columns, prepare_catalog
+    from engine.program.closed import value_set_scores
+    head = ["County", "Patients", "Spending"]
+    more = ({"name": "AK", "rows": [head, ["BETHEL", 12, 3], ["NOME", 30, 4], ["SITKA", 50, 6]]}, {"name": "AZ", "rows": [head, ["GILA", 70, 8], ["PIMA", 90, 9], ["YUMA", 40, 2]]})
+    catalog = _catalog([head, ["HAWAII", 4848, 10], ["MAUI", 2444, 20], ["KAUAI", 900, 5]], name="HI", more=more)
+    family = next(table for table in catalog.tables if table.kind == "family")
+    pairs = family_columns(catalog)
+    assert (f"{family.id}.1", "t0.0") in pairs and ("t0.0", f"{family.id}.1") in pairs and (f"{family.id}.2", "t2.1") in pairs
+    assert not [pair for pair in pairs if f"{family.id}.0" in pair], "the column naming each line's tab is the family's own"
+    assert pairs <= prepare_catalog(catalog).linked and not family_columns(_catalog())
+    names = [f"value:{family.id}.1=maui", f"value:{family.id}.1=hawaii", "value:t0.0=maui", "value:t0.0=hawaii"]
+    both = {"sae": 0.9, NONE: 0.05}     # the set of the first two values: both counties, on the family
+    apart = value_set_scores({}, names, both)
+    as_one = value_set_scores({}, names, both, pairs)
+    assert apart["value:t0.0=hawaii"] < 0 < apart[f"value:{family.id}.1=hawaii"], apart
+    assert as_one["value:t0.0=hawaii"] == as_one[f"value:{family.id}.1=hawaii"] > 0 and as_one["value:t0.0=maui"] > 0, as_one
+
+
+def test_a_tables_section_is_offered_as_a_column_the_answer_may_show() -> None:
+    """Fresh dev as served, 2026-11-28: "between Florida and Ohio, which state spent more" was answered "Subtotal
+    (states)". The section behaves as a column an answer may show or group by, and the shown and key questions never
+    offered it, so it read 0 beside columns the API had answered against. It is an option of both questions where a
+    table's lines stand under headings, and reads one below every offered option where a question was asked without
+    it. A line whose section is the label of the subtotal that adds it up has no such heading: a condition names that
+    label ("the states under Central Region--Total"), and no answer shows it for the line ("which three states" was
+    answered with "United States, total" beside each state once the option was offered)."""
+    from engine.program.closed import section_scores
+    from engine.program.language import SECTION, InSection
+    blank = [None, None, None]
+    rows = [["State", "Pilots", "Students"], blank, ["Central", None, None], ["Iowa", 10, 5], ["Kansas", 20, 10], ["Missouri", 30, 15], blank,
+            ["Eastern", None, None], ["Maine", 100, 50], ["Ohio", 200, 100], ["Vermont", 300, 150], blank, ["Western", None, None], ["Utah", 1, 2], ["Idaho", 3, 4], ["Nevada", 5, 6]]
+    catalog = _catalog(rows)
+    table = catalog.tables[0]
+    assert table.section_texts[:4] == ["Central", "Central", "Central", "Eastern"], table.section_texts
+    question = "which state has the most pilots"
+    record = reading_record(question, _stock_reading(question, catalog), catalog)
+    name = f"{table.id}.{SECTION}"
+    for slot in ("shown", "key"):
+        option = next(option for option, held in record.options[slot].items() if held == f"{slot}:{name}")
+        assert record.questions[slot]["criteria"][option] == f"the heading each row of {table.id} stands under ('Central', 'Eastern', 'Western')", record.questions[slot]["criteria"][option]
+    assert f"measure:{name}" not in record.options.get("measure", {}).values() and f"filter:{name}" not in record.options.get("filter", {}).values()
+    without = ReadingRecordWithout(record, name)
+    scores = {held: 1.5 for held in without.options["shown"].values()}
+    floored = section_scores(scores, without, {"shown": {"o00": 1.0}}, catalog)
+    assert floored[f"shown:{name}"] == 0.5 and f"key:{name}" not in floored, "one below every offered option, on the slot that was answered"
+    assert section_scores(scores, record, {"shown": {"o00": 1.0}}, catalog) == scores, "offered: the API's own term stands"
+    summed = _catalog([["Region and state", "Pilots", "Students"], ["Central Region--Total", 60, 30], ["Iowa", 10, 5], ["Kansas", 20, 10], ["Missouri", 30, 15],
+                       ["Eastern Region--Total", 600, 300], ["Maine", 100, 50], ["Ohio", 200, 100], ["Vermont", 300, 150]])
+    under = summed.tables[0]
+    assert not any(under.section_texts) and all(path for path, data in zip(under.section_paths, under.is_data) if data), "a subtotal's label is its lines' condition, not their heading"
+    assert bin(under.condition_mask(InSection(under.id, "central region--total"))).count("1") == 3
+    summed_record = reading_record(question, _stock_reading(question, summed), summed)
+    assert not [held for slot in ("shown", "key") for held in summed_record.options.get(slot, {}).values() if held.endswith(f".{SECTION}")], "no heading, no option"
+
+
+def ReadingRecordWithout(record, name: str):
+    """``record`` as it would be had its shown and key questions been cut before the section's option."""
+    from dataclasses import replace
+    options = {slot: ({option: held for option, held in mapping.items() if not held.endswith(f":{name}")} if slot in ("shown", "key") else mapping) for slot, mapping in record.options.items()}
+    return replace(record, options=options)
+
+
+def test_a_measure_answer_names_the_peer_sets_behind_its_columns() -> None:
+    """Fresh dev as served, 2026-11-28. "Across all 50 states, what was the average collection" names the United
+    States column, which totals the fifty states: naming a total names what it adds. "The average rate across ages
+    1-4, 5-14 and 15-24" lists three of nine age columns one by one: together they are a peer set of their own. A
+    measure answer spread thin over lookalike columns names none."""
+    from engine.program.closed import ReadingRecord, peer_set_scores
+    head = ["Tax", "United States", "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Washington, DC"]
+    body = [["Property", 1, 2, 3, 4, 5, 9], ["Sales", 10, 20, 30, 40, 50, 7], ["Fuel", 3, 1, 4, 1, 5, 2], ["Income", 8, 6, 7, 5, 3, 1]]
+    catalog = _catalog([head] + [[row[0], sum(row[1:6]), *row[1:]] for row in body])
+    t = catalog.tables[0].id
+
+    def read(probabilities: dict[int, float]) -> dict:
+        options = {f"o{at:02d}": f"measure:{t}.{position}" for at, position in enumerate(range(1, 8))}
+        fields = {"measure": {**{option: probabilities.get(int(name.rsplit(".", 1)[1]), 0.0) for option, name in options.items()}, NONE: 0.01}}
+        scores = {name: W * (math.log(max(fields["measure"][option], 1e-4)) - math.log(1 / 8)) for option, name in options.items()}
+        record = ReadingRecord({}, {}, {"measure": options}, {}, {}, {}, {}, False, ())
+        out = peer_set_scores(scores, record, fields, catalog)
+        return {name: round(score, 4) for name, score in out.items() if name.startswith("peers:")}, scores
+
+    states = coordinate("peers", t, "2,3,4,5,6")
+    held, scores = read({1: 0.9})
+    assert held == {states: round(scores[f"measure:{t}.1"], 4)}, f"the total's own term on the columns it adds, Washington, DC not among them: {held}"
+    held, _ = read({2: 0.9, 1: 0.05})
+    assert held == {}, "a state is the measure, not its total"
+    held, scores = read({2: 0.35, 4: 0.3, 5: 0.3})
+    listed = coordinate("peers", t, "2,4,5")
+    assert held == {listed: round(sum(scores[f"measure:{t}.{position}"] for position in (2, 4, 5)), 4)}, held
+    assert read({2: 0.45, 4: 0.45})[0] == {}, "two named columns are row arithmetic's"
+    assert read({2: 0.2, 4: 0.15, 5: 0.1})[0] == {}, "together under half the answer"
+    assert read({2: 0.6, 4: 0.21, 5: 0.15})[0] == {}, "the third is read at under a third of the likeliest: two are named, not three"
+    assert read({1: 0.3, 2: 0.3, 4: 0.3})[0] == {states: round(W * (math.log(0.3) - math.log(1 / 8)), 4)}, "the total among the listed: no set of peers holds it, and the total names what it adds"
+
+
 def test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none() -> None:
     catalog = _catalog()
     question = "total amount for East in 2024"
@@ -375,7 +531,7 @@ def test_answer_reads_decodes_and_chooses_through_its_calls() -> None:
     transport = FakeTransport(rule)
     said = _with_transport(transport, lambda: answer(question, prepared, RequestTables(prepared.catalog)))
     names = [list(body["questions"]) for body in transport.bodies]
-    assert names[-1] == ["reading"] and ["said_above", "said_below"] in names and ["line_order", "line_run", "number_range", "series_figure"] in names and any("value" in called for called in names), names
+    assert names[-1] == ["reading"] and ["said_above", "said_below"] in names and ["line_order", "line_run", "number_magnitude", "number_range", "series_figure"] in names and any("value" in called for called in names), names
     assert len(names) in (4, 5), names
     assert said.listed_rows and said.probabilities is not None and len(said.probabilities) == min(len(said.listed_rows), CHOOSE_K) + 1
     assert said.listed_answers == tuple(answer_key(rows) for rows in said.listed_rows)
@@ -576,7 +732,7 @@ TESTS = [
     test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_a_number_under_a_magnitude_is_read_at_its_size, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_choice_alone,

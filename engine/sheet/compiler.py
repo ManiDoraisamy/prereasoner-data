@@ -579,11 +579,12 @@ def _ties_to_others(member: Column, others: list[Column], records: list[Line]) -
 _ROW_TOTAL_MEMBERS = 4     # a printed row total adds at least this many figure columns beside it
 
 
-def _adds_up(total: Column, others: list[Column], records: list[Line]) -> bool:
-    """``total`` is the sum of ``others`` on most lines where it holds a nonzero figure (_AXIS_TIE_SHARE of at least
-    three): of all of them, or of all but one, the same one on those lines, while at least _ROW_TOTAL_MEMBERS are
-    added. Or it is their mean, of all that hold a figure on the line: a printed average of its line ("Average FY
-    2023" after twelve months) is a summary of the columns beside it as a total is."""
+def _adds_up(total: Column, others: list[Column], records: list[Line]) -> list[Column]:
+    """The columns of ``others`` that ``total`` adds up, none when it is no total of them. It is their sum on most
+    lines where it holds a nonzero figure (_AXIS_TIE_SHARE of at least three): of all of them, or of all but one, the
+    same one on those lines, while at least _ROW_TOTAL_MEMBERS are added. Or it is their mean, of all that hold a
+    figure on the line: a printed average of its line ("Average FY 2023" after twelve months) is a summary of the
+    columns beside it as a total is."""
     nonzero = whole = mean = 0
     without: Counter = Counter()
     for line in records:
@@ -599,10 +600,14 @@ def _adds_up(total: Column, others: list[Column], records: list[Line]) -> bool:
             if value and abs(over - value) < 0.01:
                 without[position] += 1
     if nonzero < 3:
-        return False
+        return []
     if len(others) >= _ROW_TOTAL_MEMBERS and max(whole, mean) >= _AXIS_TIE_SHARE * nonzero:
-        return True
-    return len(others) > _ROW_TOTAL_MEMBERS and bool(without) and max(without.values()) >= _AXIS_TIE_SHARE * nonzero
+        return list(others)
+    if len(others) > _ROW_TOTAL_MEMBERS and without:
+        left_out, lines = min(without.items(), key=lambda item: (-item[1], item[0]))
+        if lines >= _AXIS_TIE_SHARE * nonzero:
+            return [column for column in others if column.position != left_out]
+    return []
 
 
 def _printed_row_totals(columns: list[Column], records: list[Line]) -> None:
@@ -625,8 +630,9 @@ def _printed_row_totals(columns: list[Column], records: list[Line]) -> None:
         if len(run) <= _ROW_TOTAL_MEMBERS:
             continue
         for total, others in ((run[0], run[1:]), (run[-1], run[:-1])):
-            if _adds_up(total, others, records):
-                total.role = ROW_TOTAL
+            added = _adds_up(total, others, records)
+            if added:
+                total.role, total.adds = ROW_TOTAL, tuple(column.position for column in added)
                 break
 
 
@@ -635,7 +641,7 @@ def _true_members(members: list[Column], records: list[Line]) -> list[Column]:
     kept: list[Column] = []
     for column in members:
         if _ties_to_others(column, kept, records):
-            column.role = ROW_TOTAL
+            column.role, column.adds = ROW_TOTAL, tuple(member.position for member in kept)
         else:
             kept.append(column)
     return kept
@@ -686,7 +692,7 @@ def _axes(columns: list[Column], header_grain: dict[int, str | None], sequence_n
         totals = [c for c in between if c.kind == V_NUMBER and c.filled and _ties_to_others(c, since, records)]
         if runs and all(c.role == SPACER or c.position in {x.position for x in runs[-1]} or not c.filled or c in totals for c in between):
             for c in totals:
-                c.role = ROW_TOTAL
+                c.role, c.adds = ROW_TOTAL, tuple(member.position for member in since)
             runs[-1].append(column)
             since = [column] if totals else since + [column]
         else:
@@ -827,7 +833,8 @@ _SUBTOTAL_LINES = 2     # a subtotal names a block of at least this many lines
 def _lines_of_subtotals(records: list[Line], printed: list[Line], grid: Grid) -> None:
     """A subtotal names the lines it adds up, where the sheet gives them no section of their own: its label is their
     section ("Central Region--Total" printed over six states: each state is under it, and "the states of the Central
-    Region" reads them; no band says so, the subtotal does). Which lines it adds: the rows its formulas read
+    Region" reads them; no band says so, the subtotal does). The line is marked summed: a condition names the section,
+    but it is no heading an answer shows for the line ("which state" is not "United States, total"). Which lines it adds: the rows its formulas read
     (Line.scope), else the block its figures tie to (line_facts.block_spans). A label another printed line of the
     table repeats ("Subtotal" under every block) names no block; a line adding other printed lines is a total of
     blocks, and names none."""
@@ -850,7 +857,7 @@ def _lines_of_subtotals(records: list[Line], printed: list[Line], grid: Grid) ->
         members = [by_row[r] for r in range(span[0], span[1] + 1) if r in by_row]
         if len(members) >= _SUBTOTAL_LINES and not any(member.section for member in members):
             for member in members:
-                member.section = (line.label,)
+                member.section, member.summed = (line.label,), True
 
 
 def _stray_key_lines(columns: list[Column], records: list[Line]) -> set[int]:

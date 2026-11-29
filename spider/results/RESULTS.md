@@ -10,6 +10,52 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## A figure across columns, totals by their figures, a choice named by its own column, a threshold at its size: fresh dev's first answers 136 -> 147 of 176 as the Sheets sidebar sends it (13 gained, 2 lost), unwarned wrong 13 -> 8; every other dev set level or up (2026-11-29)
+
+- **The change** (`DECISIONS.md`, 2026-11-29): the families the data review found in fresh dev's as-served misses
+  (`regress/sets/reviews/2026-11-28/`) that a rule can reach on what clients send. An average, a lowest or a highest
+  of peer columns read cell by cell; the read-as saying which figure it is, and that an average of one line is that
+  line's figure; the peer sets a measure answer names (the columns a row total adds up, columns listed one by one); a
+  rank among a choice named by the choice's column; a table's section offered as a column, a subtotal's label kept
+  as its lines' condition; totals by one long exact tie and at both ends of their block; a family and the tabs it
+  merges read as one column by the value sets; the year question no longer taking the year of the rows for a
+  comparison; a number at the magnitude written after it; any (no) of a figure. And the review's evaluation
+  recommendations 1, 2, 4 and 5: fresh dev's six accepted answers (`regress/sets/fresh_dev/accepted.json`), a month
+  as a sheet heads it ("Sep-23") and a year as the only number of a text, the served record saying which answers met
+  the key alone and which say Yes or No, with the answer's first rows.
+- **Selection replays** (`python -X utf8 -m regress.run_dev_decisions --record`, from a checkout frozen at this
+  change; the references are the whole-sheet records, tags `f-1129` and `f-demo-1129`; recorded answers
+  `regress/sets/calls/2026-11-28-{d,e}-*`, `2026-11-29-*`). First answers right, against release 5309cbd9's runs of
+  2026-11-28 (`c-sidebar-1128`, `c-1128`, `c-upload-1128`):
+
+  | Set | before | after | gained | lost | a right answer listed | unwarned wrong |
+  |---|---|---|---|---|---|---|
+  | fresh dev, the Sheets sidebar's payload, 176 | 136 | 147 | 13 | 2 | 146 -> 156 | 13 -> 8 |
+  | fresh dev, the whole sheet, 176 | 140 | 142 | 7 | 5 | 145 -> 153 | 12 -> 8 |
+  | messy, a client's upload, 120 | 98 | 99 | 2 | 1 | 116 -> 116 | 6 -> 5 |
+  | messy, the whole workbook, 120 | 100 | 100 | 2 | 2 | 116 -> 116 | 2 -> 2 |
+  | WikiTableQuestions dev, 300 | 229 | 232 | 4 | 1 | 263 -> 263 | 25 -> 24 |
+  | DataBench dev, 300 | 257 | 258 | 1 | 0 | 281 -> 281 | 17 -> 16 |
+  | the demo set, 91 | 86 | 86 | 0 | 0 | | 1 -> 1 |
+
+- **What is the grader's and what is the engine's.** Of fresh dev's gains on the sidebar payload, two are the
+  grader's: FD-0173 (an accepted form, the fraction where the key holds the percent) and FD-0188 ("Sep-23"). By the
+  key alone and the old grader it is 136 -> 145. On the whole sheet FD-0112 (an accepted form) and FD-0188 are the
+  grader's: 140 -> 140, five lost and five gained. The losses on the sidebar payload are FD-0076 and FD-0190, two
+  yes-or-no answers the review found right by accident (the word matched; the reading compared with the year's
+  number); on the whole sheet also FD-0016 (the same), FD-0109 and FD-0180 (choices re-rolled on changed listings).
+- **Probes on the sidebar payload** (single questions through the one selection): FD-0035, 0043 (its right reading
+  listed, the choice takes "Other foodborne gastroenteritis"), 0060, 0064, 0099, 0107, 0141, 0143, 0163, 0166.
+- **Not reached by a rule here**: four questions need the sheet's outline (a Census division among its states, a
+  parent field among its fields): two of the three sheets mark the level by indent or bold, which the payload does
+  not carry, and the third does not mark it at all. Fresh dev's yes-or-no sides (FD-0018, FD-0199): both claims are
+  listed, the choice takes the wrong one.
+- **Checks.** `tests.test_program` 110, `tests.test_answer` 37, `tests.test_sheet_compile` 84, `tests.test_sql_ast`
+  93, `tests.test_connected` 19, `tests.test_compose` 40, `tests.test_deterministic_emitters` 75,
+  `tests.test_decomposition` 16, `tests.test_messy_benchmark` 5; ruff clean; `regress.run_regression --offline`
+  PASS.
+
+
 ## The evaluation and training data reviewed: fresh dev's keys hold (175 of 176 re-derived, one footnote mark kept in a key); messy dev's keys take one reading where a second is as good on 26 of 120 and two keys accept a wrong answer; one demo expectation is the engine's reach and not the file's; verdicts proposed, nothing changed (2026-11-28)
 
 - **The record**: `regress/sets/reviews/2026-11-28/` (its README; one CSV a set with a proposed verdict a question and

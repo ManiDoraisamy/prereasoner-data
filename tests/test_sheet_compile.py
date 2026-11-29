@@ -614,6 +614,7 @@ def test_a_subtotal_names_the_lines_it_adds_up():
         sections = {line.label: line.section for line in table.lines}
         assert sections == {"Iowa": ("Central Region--Total",), "Kansas": ("Central Region--Total",), "Missouri": ("Central Region--Total",),
                             "Maine": ("Eastern Region--Total",), "Ohio": ("Eastern Region--Total",), "Vermont": ("Eastern Region--Total",)}, (more, sections)
+        assert all(line.summed for line in table.lines), "marked as summed: the label is a condition's, not a heading an answer shows"
     under = [["State", "Pilots", "Students"], ["Iowa", 10, 5], ["Kansas", 20, 10], ["Missouri", 30, 15], ["Subtotal", 60, 30],
              ["Maine", 100, 50], ["Ohio", 200, 100], ["Vermont", 300, 150], ["Subtotal", 600, 300], ["Total", 660, 330]]
     table = _tab(under).tables[0]
@@ -624,6 +625,38 @@ def test_a_subtotal_names_the_lines_it_adds_up():
     assert {line.label: line.section for line in table.lines}["Ohio"] == ("Eastern",) and {line.label: line.section for line in table.lines}["Iowa"] == ("Central",)
 
 
+def test_one_long_tie_is_a_total_among_figures_that_do_not_add():
+    """The Economic Research Service prints, under thirty-one pathogens, a subtotal of their cases beside a mean total
+    cost and a cost per case, which add up to nothing: one figure of three ties. "The three pathogens with the
+    greatest mean total cost" was answered "Total", "Subtotal" and one more (fresh dev as served, 2026-11-28). A
+    figure of LONG_TIE_SIZE or more that is to the cent the sum of LONG_TIE_CELLS or more cells is a total by
+    itself; a short or a small sum still needs half of the line's figures."""
+    pathogens = [[f"Pathogen {at}", 1000 + 37 * at, 10.5 + at, 3.25] for at in range(1, 11)]
+    cases = sum(row[1] for row in pathogens)
+    rows = [["Pathogen", "Cases", "Mean cost", "Cost per case"], *pathogens, ["Subtotal", cases, 44.7, 4.1], ["Other illness", 52000, 30.1, 0.8], ["Total", cases + 52000, 74.8, 1.6]]
+    table = _tab(rows).tables[0]
+    assert [line.label for line in table.printed] == ["Subtotal", "Total"], [line.label for line in table.printed]
+    assert "Subtotal" not in {line.label for line in table.lines} and "Other illness" in {line.label for line in table.lines}
+    short = [["Pathogen", "Cases", "Mean cost", "Cost per case"], *pathogens[:5], ["Subtotal", sum(row[1] for row in pathogens[:5]), 44.7, 4.1]]
+    assert not _tab(short).tables[0].printed, "five cells are too few for one figure to say so alone"
+    small = [["Team", "Wins", "Rating", "Seed"], *[[f"Team {at}", at, 50.5 + at, 3.5] for at in range(1, 11)], ["League", 55, 61.2, 9.5]]
+    assert not _tab(small).tables[0].printed, "a small figure may equal a sum by chance"
+
+
+def test_a_total_printed_at_both_ends_of_its_block():
+    """The Department of Veterans Affairs prints "Totals" over the states and again under them. Each line kept the
+    other out of its own sum, both stayed data lines, and "which three states had the largest veteran populations"
+    was answered "Totals", Texas and California (fresh dev as served, 2026-11-28). The block's first line printed
+    again at its end ties the lines between the two, and both are totals."""
+    states = [["Alabama", 347, 5853], ["Alaska", 68, 1004], ["Arizona", 495, 6746], ["Texas", 1534, 21000], ["Utah", 150, 1700]]
+    totals = ["Totals", sum(row[1] for row in states), sum(row[2] for row in states)]
+    table = _tab([["State", "Veterans", "Spending"], totals, *states, totals]).tables[0]
+    assert [line.label for line in table.printed] == ["Totals", "Totals"] and [line.label for line in table.lines] == [row[0] for row in states]
+    assert not any(line.section for line in table.lines), "a label printed twice names no block"
+    repeated = [["State", "Veterans", "Spending"], states[0], *states[1:], states[0]]
+    assert not _tab(repeated).tables[0].printed, "a line printed twice that adds up nothing is a line"
+
+
 def test_a_column_adding_up_the_columns_beside_it_is_a_row_total():
     """The Census Bureau's state tax collections print "United States (excludes Washington, DC)" before fifty state
     columns and Washington, DC, as values with no formula. "Which state collected the most motor fuel tax" read the
@@ -632,10 +665,15 @@ def test_a_column_adding_up_the_columns_beside_it_is_a_row_total():
     head = ["Tax", "United States", "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Washington, DC"]
     body = [["Property", 1, 2, 3, 4, 5, 9], ["Sales", 10, 20, 30, 40, 50, 7], ["Fuel", 3, 1, 4, 1, 5, 2], ["Income", 8, 6, 7, 5, 3, 1]]
     without = [head] + [[row[0], sum(row[1:6]), *row[1:]] for row in body]
-    roles = {column.name: column.role for column in _tab(without).tables[0].columns}
+    columns = _tab(without).tables[0].columns
+    roles = {column.name: column.role for column in columns}
     assert roles["United States"] == names.ROW_TOTAL and roles["Alabama"] != names.ROW_TOTAL and roles["Washington, DC"] != names.ROW_TOTAL, roles
+    added = {column.name: [columns[position].name for position in column.adds] for column in columns if column.adds}
+    assert added == {"United States": ["Alabama", "Alaska", "Arizona", "Arkansas", "California"]}, f"what it adds up, the one left out not among them: {added}"
     whole = [head] + [[row[0], sum(row[1:]), *row[1:]] for row in body]
-    assert {column.name: column.role for column in _tab(whole).tables[0].columns}["United States"] == names.ROW_TOTAL
+    columns = _tab(whole).tables[0].columns
+    assert {column.name: column.role for column in columns}["United States"] == names.ROW_TOTAL
+    assert [columns[position].name for position in columns[1].adds] == head[2:], "all of its run"
     last = [[*head[:1], *head[2:], "All"]] + [[row[0], *row[1:], sum(row[1:])] for row in body]
     assert {column.name: column.role for column in _tab(last).tables[0].columns}["All"] == names.ROW_TOTAL
     mean = [[*head[:1], *head[2:], "Average"]] + [[row[0], *row[1:], sum(row[1:]) / len(row[1:])] for row in body]
@@ -1140,7 +1178,7 @@ TESTS = [
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
     test_a_closing_total_ends_its_table_when_records_resume, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
-    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
+    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
