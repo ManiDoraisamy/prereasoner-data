@@ -10,7 +10,68 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## The Schema.org corpus experiment reviewed: its two failed gates were mine and do not hold; five seeds of the unchanged corpus qualify 56 to 62 properties and stand more than a point apart on 41 of 54; on the same properties, five seeds a side, the corpus drawn across each source is higher on the publishers' rows beyond each file's head (recall .85-.87 -> .99) and level on the old ones (2026-11-29)
+
+The owner asked whether the experiment in the entry below failed because the thing is not possible or because of my
+mistakes. It was my mistakes. Nothing in `engine/data` changed, and the released head (weights cef8a43c) is unchanged.
+
+**What the entry below got wrong.**
+
+- Its table set one head scored on its 63 qualified properties against the others scored on 56. The fall it shows on
+  the old test split (recall .968 -> .963) is those seven extra properties; on the properties all heads qualify there
+  is none.
+- "No property may lose more than a point" was no gate. Five fits of the UNCHANGED corpus, seeds 17 to 21, on the
+  embeddings the released head was fitted from: 56, 61, 62, 57 and 62 properties qualify; of the 54 every seed
+  qualifies, 41 have a rate ranging over more than a point across the seeds and 18 over more than five (actor's
+  recall by 26 points on 46 labels, telephone's by 24 on 121). Eleven properties qualify under some seeds
+  only. The released head is seed 17, the fewest. One fit of each corpus cannot be compared property by property.
+- The class it counted as gained, GeoCoordinates, comes with the seed on the unchanged corpus: seeds 17 to 21 release
+  11, 12, 13, 12 and 12 classes, GeoCoordinates under every seed but 17 and Event under 19.
+- The old test split it held the candidate to is one country: 999 of the released corpus's 1,000 runs of postal codes
+  are the United Arab Emirates. The loss it reports (addressLocality precision .969 -> .821) is seed 17 on those
+  slices; across the candidate's five seeds that precision ranges .821 to .968.
+- The probe that ended the experiment is drawn from where the released corpus is densest: five of its six diagnosis
+  codes are cells of that corpus, whose ICD rows are 98% chapters A to E (11% in the corpus drawn across the file).
+- The control was fitted on a GPU, whose embeddings are bf16, and could not reproduce the released weights, the first
+  gate of the experiment's own contract; the entry reported equal counts in its place. Fitted here on the released
+  head's CPU embeddings, seed 17 reproduces the head, its metadata and its class signatures byte for byte.
+- No served answer reads this head, and I had not said so. `engine/router.py` grants a route only for a servable class
+  of the place family and none of the 11 released classes is one, so the model route of
+  `engine/knowledge_typing.py` never fires; every world route is exact value membership
+  (`engine/entities.py` `_value_membership_routes`). The head reaches a response's typing record and `/dimension`.
+
+**The two experiments scored again**, five seeds a side on the GPU embeddings they were run on, each measure as the
+range across the seeds, over the 52 properties every fit of both corpora qualifies
+(`python -m training.schema_org.refits`, `python -m training.schema_org.evaluate`):
+
+| held-out instances | released corpus, recall / precision | drawn across each source |
+|---|---|---|
+| the redrawn corpus's test split less what the released corpus trained on, publishers (1,556; 3,011 labels) | .850-.872 / .858-.900 | .986-.989 / .932-.944 |
+| the same, Wikidata (2,921; 10,710 labels) | .965-.975 / .963-.971 | .968-.974 / .968-.969 |
+| the released corpus's test split less what the redrawn corpus trained on, publishers (1,663; 3,312 labels) | .984-.995 / .938-.956 | .987-.990 / .940-.951 |
+
+Beyond the seeds' spread on the first row: postalCode recall .18-.32 -> .97-1.0, addressLocality .18-.26 -> .97-1.0,
+addressCountry .38-.46 -> .91-.98, latitude .79 -> 1.0, termCode .71-.85 -> .94-.96. On the last row one property is
+lower, addressLocality's precision (.975-.981 -> .825-.973), and one higher, postalCode's recall.
+
+**What it does not show.** The redrawn corpus's test rows come from the same countries, locales and chapters as its
+training rows, so the first row says the head reads more rows of what it trained on, not a country it never saw. The
+even stride copied each file's row counts: five countries held 45% of the postal runs, 37 of 64 fewer than five. No
+measure here is on a real sheet's columns.
+
+Records: `training/schema_org/records/2026-11-29/` (the three comparisons, each naming its code commit, the scored
+corpus by hash and every fit's weights). The corpora are rebuilt from 86eb2b73 and the releases its manifest names;
+the fits from them by `refits` with seeds 17 to 21.
+
+**Kept from it.** The trainer's fit and calibration are functions (`fit_head`, `calibrate_properties`), seeded at the
+fit, so a seed sweep runs the trainer's own code (`training/schema_org/refits.py`: five seeds in 90 seconds on cached
+embeddings); `training/schema_org/evaluate.py` compares families of fits on the properties all of them qualify and calls
+two apart only where their ranges across seeds do not touch.
+
 ## The Schema.org corpus drawn across each source: the head types the rows beyond each source's head far better (held-out tail recall .831 -> .968, precision .893 -> .944), keeps every released class once a slice claims only the classes it shows, and fails a serving probe and the per-property gate; not promoted, both generator commits reverted (2026-11-29)
+
+**Read with the entry above, which reviews this one: its table compares heads on different property sets, and its two
+failed gates do not hold.**
 
 Owner's go-ahead (2026-11-28) on a corpus rebuild and retrain, after the data review found the generator drew each publisher
 relation from the head of its key order (`regress/sets/reviews/2026-11-28/training_data_review.json`): postal codes of 2
