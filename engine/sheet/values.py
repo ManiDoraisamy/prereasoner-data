@@ -247,6 +247,22 @@ def year_number(value: float) -> bool:
     return float(value).is_integer() and 1900 <= value <= 2100
 
 
+def digit_period(value: float) -> Period | None:
+    """A whole number that writes a month or a day in digits with no mark between them: 202404 (the year, then the
+    month) is April 2024, 20240115 the day; None for any other number. One such number says nothing (202,404 is a
+    count): a column of them does (compiler._type_column)."""
+    if isinstance(value, bool) or not float(value).is_integer():
+        return None
+    number = int(value)
+    if 180001 <= number <= 210012:
+        year, month = divmod(number, 100)
+        return _span(P_MONTH, year, month, month, month=month) if 1 <= month <= 12 else None
+    if 18000101 <= number <= 21001231:
+        year, rest = divmod(number, 10000)
+        return _day(year, *divmod(rest, 100))
+    return None
+
+
 _DIGIT_GROUP = re.compile(r"\d+")
 
 

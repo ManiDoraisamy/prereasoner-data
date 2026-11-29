@@ -10,6 +10,44 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## A same-top check ranks by two measures sharing no column, and dates written in digits are dates: DataBench dev's first answers 257 -> 260 of 300, fresh dev's 253 -> 258 of 320 as the Sheets sidebar sends it, none lost on any set (2026-11-29)
+
+- **The change** (`DECISIONS.md`, 2026-11-29, the entry above the months'): a check whether one line or group tops
+  two ranks is refused where the two ranks, under one function, rank by measures sharing a column; a number column
+  whose every figure reads as a year and month or as a calendar day, written in digits alone, is typed a period or a
+  date.
+- **Selection replays** (`--record`, a checkout frozen at 5c8de261 with the change, tags `p-1129`, `p-sidebar-1129`,
+  `p-upload-1129`, `p-demo-1129`; against d8944086's, `n-*` and `base-1129`). The references are the whole-sheet
+  records of `p-1129`. First answers right:
+
+  | Set | before | after | gained | lost | a right answer listed | unwarned wrong |
+  |---|---|---|---|---|---|---|
+  | fresh dev, the Sheets sidebar's payload, 320 | 253 | 258 | 5 | 0 | 269 -> 273 | 24 -> 21 |
+  | fresh dev, the whole sheet, 320 | 243 | 248 | 5 | 0 | | 30 -> 27 |
+  | messy, a client's upload, 120 | 103 | 103 | 0 | 0 | | |
+  | messy, the whole workbook, 120 | 104 | 104 | 0 | 0 | | 2 -> 2 |
+  | WikiTableQuestions dev, 300 | 233 | 233 | 0 | 0 | 263 -> 263 | 25 -> 25 |
+  | DataBench dev, 300 | 257 | 260 | 3 | 0 | 281 -> 281 | 16 -> 16 |
+  | the demo set, 91 | 86 | 86 | 0 | 0 | | |
+
+- **What moved.** Fresh dev gained FD-0285, FD-0291, FD-0292, FD-0293 and FD-0295, all on NOAA's two workbooks whose
+  dates are digits (events begun in 2024, the months of a year, the warmest periods answered as dates). DataBench dev
+  gained 055_German's three questions of one borrower topping two ranks; 052_Professional/1 moved from very likely
+  wrong to right at 0.96 with the two professions' ranks read as written. One WikiTableQuestions answer moved from
+  very likely wrong to likely wrong, wrong both times (nt-12998).
+- **A gap this closed in the records.** WikiTableQuestions dev and DataBench dev were not kept again at d8944086,
+  whose added questions changed six and five of their calls' bodies; those answers stood only in a scratch
+  checkout, so a clone replaying at d8944086 would have missed them. This commit's references and recorded answers
+  hold every call (`tests.test_answer` `test_the_dev_replay_runs_from_a_clean_clone`).
+- **Measured and not kept.** A rank's stated count not taken again as a threshold ("the lowest 6 levels" read with
+  "at most 6"): none of six DataBench dev questions gained, their misses being which column an answer shows first
+  (the grader reads each row's first cell, and the engine shows the label before the figure); and the listing of
+  lines by place depends on those candidates being listed (`tests.test_program`
+  `test_lines_taken_by_place_answer_a_question_read_as_a_list`).
+- **Not measured as served or on the public sets yet**: the next served runs and public run carry it.
+- **Checks.** `tests.test_program` 115, `tests.test_sheet_compile` 89, `tests.test_answer` 41; ruff clean.
+
+
 ## The Schema.org head is solved, with no seed: two runs of the trainer on the released corpus write the same bytes, qualify 66 properties where five seeds qualified 56 to 62 and lose none, and keep the eleven released classes; on real workbooks it fires half as often, a quarter fewer right (2026-11-29)
 
 The owner asked which of the two things the Schema.org entry on a fit with no seed and on ordinary sheets left open

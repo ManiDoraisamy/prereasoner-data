@@ -1163,12 +1163,19 @@ def test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates
     assert _answer(tie, tied_tables) == (("False",),)          # p tops A, q tops B (the first of the tied q and r)
     for bad in (lambda: Check(SAME, top(loan), right=top(loan)), lambda: Check(SAME, top(loan)), lambda: Check(SAME, top(loan), op=EQ, right=top(score)),
                 lambda: Check(SAME, top(loan), right=group(SUM, loan)), lambda: Check(SAME, group(SUM, loan), right=Rank(ENTITY_GROUP, table.id, HIGHEST, (), loan, key=name, function=SUM)),
-                lambda: Check(SAME, Rank(ENTITY_LINE, table.id, HIGHEST, (), loan, (name,), count=2), right=top(score))):
+                lambda: Check(SAME, Rank(ENTITY_LINE, table.id, HIGHEST, (), loan, (name,), count=2), right=top(score)),
+                # the two ranks share no column: a column against its own size, its other end, or itself under arithmetic
+                # with the other names one of the two twice (DataBench dev 055_German: "does the oldest borrower also have
+                # the highest loan amount" read the age against its size, then against the amount times the age)
+                lambda: Check(SAME, top(loan), right=top(Size(loan))), lambda: Check(SAME, top(loan), right=top(loan, LOWEST)),
+                lambda: Check(SAME, top(loan), right=top(RowArithmetic(loan, TIMES, months))),
+                lambda: Check(SAME, group(SUM, loan), right=group(SUM, Size(loan)))):
         try:
             bad()
         except ValueError:
             continue
         raise AssertionError("a same-check accepted what it cannot say")
+    assert Check(SAME, group(SUM, loan), right=group(AVG, loan)).quantifier == SAME          # one column under two functions is two ranks
     # One column on two lines ("was a's loan above c's?", WikiTableQuestions' yes/no): two one-line reads against each other.
     two_lines = Check(VERSUS, Show(table.id, (loan,), (Equals(name, "a"),)), op=GT, right=Show(table.id, (loan,), (Equals(name, "c"),)))
     assert _answer(two_lines, tables) == (("False",),)

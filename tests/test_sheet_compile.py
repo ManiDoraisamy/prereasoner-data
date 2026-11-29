@@ -484,6 +484,21 @@ def test_a_lone_year_after_a_gap_opens_a_section():
     assert len(series.lines) == 5 and not any(line.section for line in series.lines)
 
 
+def test_a_column_of_dates_written_in_digits_is_dates():
+    # NOAA's monthly series (fresh dev, 2026-11-29): "Date" holds 189512, 189601, ...: the year, then the month, no mark.
+    # Read as numbers, no condition kept a year's months, and "Date is above 12" was built for "the twelve months".
+    rows = [["Date", "Value"]] + [[str(202300 + month), 50.0 + month] for month in range(1, 13)]
+    table = _tab(rows).tables[0]
+    assert table.columns[0].kind == names.V_PERIOD and table.columns[0].role == names.PERIOD
+    first = table.lines[0].cells[0]
+    assert (first.kind, first.value, first.period.start, first.period.end) == (names.V_PERIOD, "2023-01", "2023-01-01", "2023-01-31")
+    days = _tab([["Day", "Count"]] + [[20240101.0 + day, float(day)] for day in range(10)]).tables[0]
+    assert days.columns[0].kind == names.V_DATE and days.lines[9].cells[0].value == "2024-01-10"
+    # Numbers that only look like it stay numbers: one that names no month (190007), too few of them, a fraction.
+    for column in ([190000.0 + 7 * i for i in range(12)], [202301.0, 202302.0, 202303.0], [202301.5] + [202300.0 + m for m in range(1, 12)]):
+        assert _tab([["Code", "Count"]] + [[value, 1.0] for value in column]).tables[0].columns[0].kind == V_NUMBER
+
+
 def test_a_month_under_its_headings_year_is_that_years_month():
     # EIA's and the Census Bureau's monthly tables (fresh dev, 2026-11-29): a year heads the months under it ("Year 2024"
     # over "January" ...), a heading the flat CSV a client sends keeps as a line of its own, so no condition kept "the
@@ -1261,7 +1276,7 @@ TESTS = [
     test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
-    test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month,
+    test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,
     test_a_label_and_value_the_records_hold_in_their_column_is_no_note, test_a_header_set_apart_from_its_units_line_by_blank_lines_is_one_header, test_a_value_spanning_columns_is_a_record_not_a_header, test_short_last_lines_under_their_records_are_records, test_a_chart_tab_and_empty_tabs_do_not_crash,
     test_origin_shifts_addresses, test_compile_is_deterministic, test_every_fact_traces_to_a_cell, test_header_decision_is_a_sum_over_named_features, test_xlsx_reader_builds_the_wire_payload,
 ]
