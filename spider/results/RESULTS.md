@@ -9,6 +9,33 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release c203923c live (the sheet compiler's rules from fresh dev's third round, the knowledgebase joins by meaning); Chrome gate 77 of 78 existing and 97 of 97 fresh on 23 of 24 datasets, the 24th's upload refused by the account's storage limit (2026-11-30)
+
+- **What shipped.** Engine `prereasoner-api-00391-jaf` (tag `bins`,
+  `engine@sha256:2695ef42792ce8799374861584890531ad07b855bf50b76267a77797bdc95a27`, Cloud Build 7eb6c6de of c203923c:
+  build, regress-offline, runtime smoke, the live product suite), 100% of traffic from 21:47:35 UTC; the release smoke
+  job ok (execution rff8s); both engine jobs on the image; rollback `prereasoner-api-00388-wal` by name. It holds
+  53a4037c (the entry below on the find half's shapes), e6d60116 and f43b941c (a column joins a knowledgebase table by
+  meaning) and c203923c, the regression gate's bundle check repointed at what serving now loads: the first build
+  (e254fc25, of 53a4037c) failed regress-offline on the Schema.org interpreter the joins removed from serving. Hosting
+  and chat unchanged. Not in it: 869240db (the matched cities' vectors encoded in process) and f31604e8 (the keys by a
+  learned head), which landed after the traffic shift.
+- **Chrome gate** (the deployed site, the owner's account, the in-page controller; records in
+  `prereasoner-scratch/gate-53a4037c/`). Existing pass 77 of 78 on the previous gate's 24 conversations, the known miss
+  (customer-orders "in GBP for the whole of Europe?" after an average); every answer equals the previous gate's but the
+  money conversions, moved by the day's ECB rates, and the hospital transfers dataset as the joins said: Toronto General
+  Hospital is now named beside Mayo Clinic as a row the knowledgebase does not hold (the spelling match had taken it for
+  Toronto East General), the totals unchanged, "how many transfers in Canada?" 8 as before, now read by the own-data
+  path and marked likely correct. Fresh pass 97 of 97 on 23 datasets; eval-neartail-ecommerce's orders.csv upload was
+  refused ("conversation storage limit reached": the gate account's 256 MB), so its five turns were not asked. Marks,
+  fresh pass: 34 very likely correct, 18 likely correct, 1 a question back, 44 none. Question box open at every timed
+  turn's end (61 of 61), every marked answer's icon on screen (35 of 35). Asking to the turn's end, fresh pass: median
+  5.0 s, p90 11 s (the previous gate 4.85 s, 11.1 s). The engine's `[timing]` lines on the revision: 205 requests, all
+  200, median 2.5 s, p90 4.4 s, longest 14.2 s. Tag `spelt` removed after the gate.
+- **Not measured on the deployed site.** The 12,165-row childcare file's first question (65.4 s on the previous
+  release): its upload needs the account's storage, which is full; the release in it reads the matched cities' vectors
+  cold (up to 94 s locally), which 869240db removes.
+
 ## The keys between a request's tables by a learned head and the Decisions API: on the held-out halves of Spider's and BIRD's training databases, as they are, 276 -> 303 of Spider's 391 keys (wrong 3 -> 5) and 88 -> 90 of BIRD's 190 (wrong 46 -> 30); with the key values written another way 241 -> 300 and 61 -> 86; with neutral key headers 13 -> 175 and 0 -> 67. Served: the demo gate 92 of 92 before and after; its seven multi-table datasets with their keys written messily 2 -> 8 of 12 (clean 12 of 12 before and after) (2026-11-30)
 
 At the commit after c203923c that lands it; engine/relations.py's key head `engine/data/key_head.json` (sha256
