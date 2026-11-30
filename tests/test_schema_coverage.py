@@ -894,6 +894,7 @@ def test_a_database_table_is_read_as_an_uploaded_sheet():
 
     try:
         from training.schema_org.real_sheets import BIRD_ROWS, bird_training_databases, table_texts
+        import regress.run_dev_decisions  # noqa: F401  what the loader imports when it is called
     except ImportError as missing:
         print(f"  SKIP  a database table is read as an uploaded sheet (the evaluation's dependencies are not installed: {missing.name})")
         return
