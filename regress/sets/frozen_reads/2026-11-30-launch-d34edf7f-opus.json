@@ -1,0 +1,65 @@
+{
+ "commit": "0296d7a4082353f259aa077f6f2e3652f6a4afb8",
+ "date": "2026-11-30",
+ "dirty": false,
+ "questions": 208,
+ "seconds": 293.3,
+ "set": "fresh_unseen",
+ "spend_usd": 19.43,
+ "system": "opus",
+ "tag": "launch-d34edf7f",
+ "totals": {
+  "domain": {
+   "health": {
+    "n": 56,
+    "right": 47
+   },
+   "other": {
+    "n": 152,
+    "right": 134
+   }
+  },
+  "form": {
+   "average": {
+    "n": 24,
+    "right": 22
+   },
+   "comparison": {
+    "n": 23,
+    "right": 20
+   },
+   "count": {
+    "n": 24,
+    "right": 19
+   },
+   "group": {
+    "n": 25,
+    "right": 24
+   },
+   "lookup": {
+    "n": 24,
+    "right": 22
+   },
+   "period": {
+    "n": 28,
+    "right": 25
+   },
+   "sum": {
+    "n": 22,
+    "right": 18
+   },
+   "top_n": {
+    "n": 38,
+    "right": 31
+   }
+  },
+  "n": 208,
+  "outcome": {
+   "right": 181,
+   "unanswerable": 17,
+   "wrong": 10
+  },
+  "right": 181
+ },
+ "upload": "sidebar"
+}

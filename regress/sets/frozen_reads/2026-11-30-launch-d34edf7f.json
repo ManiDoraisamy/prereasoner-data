@@ -1,0 +1,135 @@
+{
+ "calls_batch": "2026-11-30-launch-d34edf7f-freshunseen-29860",
+ "commit": "0296d7a4082353f259aa077f6f2e3652f6a4afb8",
+ "date": "2026-11-30",
+ "dirty": false,
+ "questions": 208,
+ "retry_tokens_sent": [
+  187585,
+  34014
+ ],
+ "seconds": 10389.7,
+ "set": "fresh_unseen",
+ "tag": "launch-d34edf7f",
+ "totals": {
+  "clicked_right": 164,
+  "domain": {
+   "health": {
+    "n": 56,
+    "right": 45
+   },
+   "other": {
+    "n": 152,
+    "right": 109
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 200,
+    "right": 154
+   },
+   "asked": {
+    "n": 7,
+    "right": 0
+   },
+   "parts": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "final_right": 154,
+  "first": {
+   "answer": {
+    "n": 204,
+    "right": 132
+   },
+   "error": {
+    "n": 3,
+    "right": 0
+   },
+   "parts": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "first_right": 132,
+  "form": {
+   "average": {
+    "n": 24,
+    "right": 16
+   },
+   "comparison": {
+    "n": 23,
+    "right": 16
+   },
+   "count": {
+    "n": 24,
+    "right": 19
+   },
+   "group": {
+    "n": 25,
+    "right": 19
+   },
+   "lookup": {
+    "n": 24,
+    "right": 21
+   },
+   "period": {
+    "n": 28,
+    "right": 21
+   },
+   "sum": {
+    "n": 22,
+    "right": 12
+   },
+   "top_n": {
+    "n": 38,
+    "right": 30
+   }
+  },
+  "level": {
+   "None": {
+    "n": 1,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 97,
+    "right": 74
+   },
+   "likely_wrong": {
+    "n": 26,
+    "right": 12
+   },
+   "very_likely_correct": {
+    "n": 47,
+    "right": 44
+   },
+   "very_likely_wrong": {
+    "n": 37,
+    "right": 2
+   }
+  },
+  "n": 208,
+  "retried": {
+   "False": {
+    "n": 174,
+    "right": 130
+   },
+   "True": {
+    "n": 34,
+    "right": 24
+   }
+  },
+  "route": {
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 207,
+    "right": 132
+   },
+   "engine - typed AST decomposition requested": {
+    "n": 1,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}

@@ -10,6 +10,128 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## Release d34edf7f (a figure by its sign, totals over their lines, a header on several lines) live; Chrome gate 77 of 78 existing and 102 of 102 fresh; as served fresh dev 297 of 320 and messy 114 of 120; the public sets 1,151 of 1,450 as served and 1,188 with every likely-wrong answer's Retry clicked, against Gemini 4 Neon's 1,258 and Claude Opus 5.5's 1,245; the unseen set 154 of 208 as served, Neon alone 179 and Opus alone 181 (2026-11-30)
+
+- **The release.** Engine `prereasoner-api-00385-vav` (tag `headers`, `engine@sha256:4ac50f96...`, Cloud Build
+  d82089d5, built from d34edf7f: 0296d7a4's engine and importer with two tests' expectations corrected), 100% of
+  traffic from 04:14:54 UTC; release smoke job ok (execution tvbck); both engine jobs on the image. Hosting from
+  d34edf7f (the importer, the sidebar's script version). Chat unchanged (`prereasoner-chat-00251-rer`). Rollback:
+  `prereasoner-api-00382-bop` by name, Hosting by `firebase hosting:clone` of the previous version. A first build
+  (e66f3393) stopped in the image's product tests on `web/tests/excel_host.test.mjs`, whose expectation the
+  importer's change had moved and which the commit's checks had not run; d34edf7f corrects it, and the whole
+  `npm run test:web` list is run before a commit that touches `web/` from now on.
+- **Chrome gate** (the deployed site, the owner's account, the in-page controller; records in
+  `prereasoner-scratch/gate-0296d7a4/`). Fresh pass 102 of 102, the six uploads among them. Existing pass 77 of 78
+  twice: the gate tab still named an older gate's conversations (5ada49a1's, 2026-11-27), so the pass was run on
+  those and then on the previous gate's 24; both miss only the known one (customer-orders "in GBP for the whole of
+  Europe?" after an average). Every answer of the three passes equals the previous gate's (d6d95bc6); one mark moved
+  (payment-commissions "how much commission came from cards?", right both times: very likely correct -> likely
+  correct). Marks, fresh pass: 42 very likely correct, 17 likely correct, 1 a question back, 42 none (world or
+  composed routes). The question box was open at every timed turn's end (78 of 78 in each pass) and each marked
+  answer's icon was on screen with it (47 of 47). Asking to the turn's end, fresh pass: median 4.5 s, p90 9.5 s,
+  longest 18.5 s (d6d95bc6: 4.35 s, 7.0 s, 19.2 s). The engine's `[timing]` lines on the revision: 279 requests,
+  median 2.4 s, p90 4.8 s, longest 26.2 s. Tag `readings` removed after the gate.
+- **The table of the launch**, every set by the same five columns. Right, of the questions; the percentage and the
+  distance from ninety percent in brackets. The engine's code is 0296d7a4 (the release's), run from a checkout frozen
+  at it. The public total is the two public rows added: DataBench test's 450 questions within the upload limit and
+  the committed sample of 1,000 WikiTableQuestions test questions.
+
+  | Set | Questions | 90% is | Engine alone | Retry very likely wrong (production) | Retry very likely wrong + likely wrong | Gemini 4 Neon alone | Claude Opus 5.5 alone |
+  |---|---|---|---|---|---|---|---|
+  | Fresh dev, round one | 176 | 159 | 159 (90.3%, 0) | 166 (94.3%, +7) | 168 (95.5%, +9) | 169 (96.0%, +10) | 166 (94.3%, +7) |
+  | Fresh dev, round two (new workbooks) | 144 | 130 | 121 (84.0%, -9) | 131 (91.0%, +1) | 131 (91.0%, +1) | 133 (92.4%, +3) | 124 (86.1%, -6) |
+  | **Fresh dev, all** | 320 | 288 | 280 (87.5%, -8) | 297 (92.8%, +9) | 299 (93.4%, +11) | 302 (94.4%, +14) | 290 (90.6%, +2) |
+  | Messy (by its review) | 120 | 108 | 109 (90.8%, +1) | 114 (95.0%, +6) | 112 (93.3%, +4) | 109 (90.8%, +1) | 111 (92.5%, +3) |
+  | **Our dev sets, total** | 440 | 396 | 389 (88.4%, -7) | 411 (93.4%, +15) | 411 (93.4%, +15) | 411 (93.4%, +15) | 401 (91.1%, +5) |
+  | Unseen (read once, at this launch) | 208 | 188 | 132 (63.5%, -56) | 154 (74.0%, -34) | 164 (78.8%, -24) | 179 (86.1%, -9) | 181 (87.0%, -7) |
+  | DataBench test, within the upload limit | 450 | 405 | 345 (76.7%, -60) | 367 (81.6%, -38) | 378 (84.0%, -27) | 399 (88.7%, -6) | 404 (89.8%, -1) |
+  | WikiTableQuestions test sample | 1,000 | 900 | 751 (75.1%, -149) | 784 (78.4%, -116) | 810 (81.0%, -90) | 859 (85.9%, -41) | 841 (84.1%, -59) |
+  | **Public sets, total** | 1,450 | 1,305 | 1,096 (75.6%, -209) | 1,151 (79.4%, -154) | 1,188 (81.9%, -117) | 1,258 (86.8%, -47) | 1,245 (85.9%, -60) |
+
+  With every retry the product is above both models on messy alone. It is level with Neon and above Opus on our dev
+  sets together, 3 behind Neon on fresh dev, and behind both on every set it was not developed on: 15 and 17 on the
+  unseen set, 70 and 57 on the public sets. Ninety percent with every retry holds on our dev sets and on no other
+  row.
+- **As served on what clients send** (`regress.run_dev_decisions --served --sets freshdev --upload sidebar` and
+  `--served --sets messy --upload`; records `regress/sets/dev_decisions/served_upload_sidebar/freshdev.jsonl.gz` and
+  `served_upload_web/messy.jsonl.gz`; recorded answers `regress/sets/calls/` and `regress/sets/retry_calls/`
+  `2026-11-30-served-{sidebar,upload}-0296-*`; the models alone from `regress/sets/public/records/2026-11-29-alone`).
+  Fresh dev at d8944086 was 260 by the engine alone and 283 as served: now 280 and 297 (by the key alone 278 and
+  295). Messy was 108 and 114: now 109 and 114 (by the key as written 103 and 107). By the mark the engine's own
+  answer carried, fresh dev: very likely correct 94, 93 right; likely correct 183, 171 right; likely wrong 17, 14
+  right; very likely wrong 19, 2 right, all 19 right after the retry; 6 refused (a tab over 256 columns) and 1 asked
+  for its parts. Messy: very likely correct 25, all right; likely correct 71, 68 right; likely wrong 18, 16 right;
+  very likely wrong 6, none right, 5 right after the retry. Clicking every likely-wrong answer's Retry costs messy
+  2 answers (16 of the 18 were right already) and gains fresh dev 2.
+- **Not measured: a workbook's first question on a large sheet.** 29 of fresh dev's 314 served questions took over
+  45 s on this machine (the longest 1,385 s), with two engine processes running and under 1 GB of memory free; the
+  served runs before it show the same (33 of 320 at d8944086). The web client gives up at 45 s. Whether production
+  or an idle machine shows it has not been measured, so the fresh dev row says what the engine answers, not what a
+  person waiting on a large workbook's first question sees.
+- **The public benchmark as served** (`regress/run_public.py --run 2026-11-30-launch --system prereasoner`, at
+  0296d7a4; records `regress/sets/public/records/2026-11-30-launch`; spend $0.27, the retries replayed from recorded
+  answers where the request was the same). Against `2026-11-29-months`, right of the questions within the upload
+  limit:
+
+  | Set | the engine's own answer | as served (very likely wrong retried) | with every likely-wrong answer's Retry clicked | Gemini 4 Neon | Claude Opus 5.5 |
+  |---|---|---|---|---|---|
+  | DataBench test, 450 | 342 -> 345 | 363 -> 367 | 375 -> 378 (84.0%) | 399 | 404 |
+  | WikiTableQuestions test, 1,000 | 746 -> 751 | 781 -> 784 | 806 -> 810 (81.0%) | 859 | 841 |
+  | both, 1,450 | 1,088 -> 1,096 (75.6%) | 1,144 -> 1,151 (79.4%) | 1,181 -> 1,188 (81.9%) | 1,258 (86.8%) | 1,245 (85.9%) |
+
+  Answers given unwarned and wrong: DataBench test 47 -> 44, WikiTableQuestions test 131 -> 127. By the mark the
+  engine's own answer carried (Neon's and Opus's answers from `2026-11-22-benchmark` on the same questions):
+
+  | Mark | answers | engine right | as served | with the clicks | Neon right | Opus right | the engine or Neon right |
+  |---|---|---|---|---|---|---|---|
+  | very likely correct | 280 | 262 | 262 | 262 | 264 | 259 | 268 |
+  | likely correct | 864 | 711 | 711 | 711 | 761 | 760 | 794 |
+  | likely wrong | 144 | 79 | 79 | 116 | 122 | 117 | 130 |
+  | very likely wrong | 162 | 44 | 99 | 99 | 111 | 109 | 120 |
+  | all | 1,450 | 1,096 | 1,151 | 1,188 | 1,258 | 1,245 | 1,312 |
+
+  The release's rules were written from real sheets and move the public sets by 7 answers. With every retry the
+  product is 70 answers behind Neon alone and 57 behind Opus alone: 50 of the 70 are answers the engine gives as
+  likely correct (711 right of 864, Neon 761), 18 are in the 306 retried answers (215 against 233), 2 in the very
+  likely correct. Ninety percent of the public sets is 1,305: the engine or Neon is right on 1,312.
+- **The unseen set, read once at this launch** (`python -X utf8 -m regress.run_frozen --set unseen --upload --tag
+  launch-d34edf7f`, then `--system neon` and `--system opus --cap 25`, from the checkout at 0296d7a4, clean;
+  `regress/sets/fresh_unseen`, 208 questions on 52 public U.S. federal workbooks, another session's set, never
+  opened here. Reports, totals only: `regress/sets/frozen_reads/2026-11-30-launch-d34edf7f{,-neon,-opus}.json`;
+  recorded answers `regress/sets/calls/` and `regress/sets/retry_calls/2026-11-30-launch-d34edf7f-freshunseen-29860`,
+  `regress/sets/public/calls/{neon,opus}/2026-11-30-launch-d34edf7f-freshunseen-*`; the models' spend $14.56 and
+  $19.43). The engine's own answer 132 of 208 (63.5%), as served 154 (74.0%), with every likely-wrong answer's Retry
+  clicked 164 (78.8%); Gemini 4 Neon alone on the same payload 179 (86.1%), Claude Opus 5.5 alone 181 (87.0%). At
+  release d6d95bc6 the same read gave 128 and 153: four more first answers and one more as served, where fresh dev
+  gained 23 as served between the same two releases (163 of round one's 176 and 111 of round two's 144, then 297).
+
+  | Form | questions | as served | Neon alone | Opus alone |
+  |---|---|---|---|---|
+  | lookup | 24 | 21 | 21 | 22 |
+  | top-N | 38 | 30 | 31 | 31 |
+  | count | 24 | 19 | 18 | 19 |
+  | group-by | 25 | 19 | 24 | 24 |
+  | date or period | 28 | 21 | 26 | 25 |
+  | comparison | 23 | 16 | 19 | 20 |
+  | average | 24 | 16 | 21 | 22 |
+  | sum | 22 | 12 | 19 | 18 |
+  | all | 208 | 154 | 179 | 181 |
+
+  Health 45 of 56 as served (Neon 47, Opus 47), the rest 109 of 152 (132 and 134). By the mark the engine's own
+  answer carried: very likely correct 47, 44 right; likely correct 97, 74 right; likely wrong 26, 12 right; very
+  likely wrong 37, 2 right; 34 answers retried, 24 right afterwards; 7 questions asked back after the retry, 1 asked
+  for its parts, 3 first answers an error. Neon gave 18 questions as not answerable from the payload and Opus 17, and
+  one Neon answer failed (counted not right).
+- **What it says.** The gap between the sets the rules are written on and a set they are not is the finding of this
+  launch. As served the engine is right on 92.8% of fresh dev and 74.0% of the unseen set, 19 points apart; Neon
+  alone is 94.4% and 86.1%, 8 points apart, so the unseen workbooks are harder for every reader and the engine loses
+  11 points more than a model does. The rules written since the last launch were read off fresh dev's misses and
+  added 23 answers there as served and 1 on the unseen set. "Likely correct" is right on 93% of fresh dev's answers, 82% of the public
+  sets' and 76% of the unseen set's. The forms the unseen set loses most on are sums (12 of 22, Neon 19), averages,
+  group-by and periods: computations over a sheet's layout, where a wrong reading of which lines are totals or which
+  block a line belongs to changes the figure. Lookups, counts and top-N are level with the models.
+
+
 ## A sixth pass of near misses does not pay: the head fitted on it fires 153 right and 27 wrong on real workbooks where the head in place fires 150 and 24; not promoted (2026-11-30)
 
 The head in the runtime bundle is still 3ee0b2ec, the fifth promoted, in the entry below. What is on main is the
