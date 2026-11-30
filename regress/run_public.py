@@ -18,6 +18,8 @@ Sets (regress/eval_sets.py loads them; a sample is a committed list of ids, regr
                    query only: each workbook as a client sends it (fresh dev as the Sheets sidebar reads it, messy as a
                    client's upload), every worksheet one table under its first line, so that the table of accuracy holds
                    each model alone on every row. A workbook the clients refuse is read by no model (outcome refused).
+  wtq-dev, databench-dev
+                   the dev replay's 300 questions of each public dataset, read by the same models only, for diagnosis
 Systems:
   engine       the Decisions path alone (engine/tables.py TableQuery.select_query): the erred answer's likeliest pick
                is its answer, no model writes a query. Its records hold every listed answer's grade (built right) and
@@ -89,6 +91,11 @@ SYSTEMS = ("engine", "prereasoner", *FRONTIER)
 # Our own dev sets, read by the models that write every query (the owner's table, 2026-11-29: each model alone on every row): a
 # workbook as a client sends it, every worksheet one table under its first line (run_dev_decisions.UPLOADS).
 OWN_SETS = {"freshdev": ("fd/", "sidebar"), "messy": ("messy", "grids")}
+# The frozen fresh sets, by their items' id prefix: read only by regress/run_frozen.py, in totals, never by this run's --set.
+FROZEN_UPLOADS = {"fu/": "sidebar", "ff/": "sidebar"}
+# The dev replay's samples of the two public datasets (regress/run_dev_decisions.py: 300 questions each), read by the
+# same models for diagnosis: which questions the engine misses and a model answers, with the query it wrote.
+DEV_SAMPLES = {"wtq-dev": "wtq", "databench-dev": "databench"}
 CLICKED = "prereasoner, likely wrong retried too"     # a summary's line: the served set with every likely-wrong answer's Retry clicked
 NEON_MODEL, OPUS_MODEL, FABLE_MODEL = "gemini-4-neon", "claude-opus-5-5", "claude-fable-5-2"
 # Dollars per million tokens (input; output with thinking) on 2026-11-22: OpenRouter's model list for Gemini 4 Neon, the
@@ -304,6 +311,9 @@ def items_of(name: str, size: int | None, skip: int) -> tuple[list, dict, dict]:
     if name in ("wtq-train", "wtq-train-open"):
         items, sql = eval_sets.wtq_train(size or 600, skip, annotated=name == "wtq-train")
         return items, {}, sql
+    if name in DEV_SAMPLES:
+        import regress.run_dev_decisions as dev
+        return dev.items_of(DEV_SAMPLES[name], None), {}, {}
     if name.startswith("wtq-"):
         return eval_sets.wtq_test(sample(name)["ids"]), {}, {}
     if name in OWN_SETS:
@@ -317,7 +327,7 @@ def raw_tables(item) -> list[dict]:
     or a WikiTableQuestions csv named "table"; a blank header is "column N", a repeated one "name (2)". A workbook of
     our own sets (OWN_SETS): the tables a client sends for it, one per worksheet."""
     import csv
-    own = next((upload for prefix, upload in OWN_SETS.values() if item.id.startswith(prefix)), None)
+    own = next((upload for prefix, upload in (*OWN_SETS.values(), *FROZEN_UPLOADS.items()) if item.id.startswith(prefix)), None)
     if own is not None:     # a workbook of ours: its worksheets as a client sends them, each one table under its first line
         import regress.run_dev_decisions as dev
         return [{"name": table["name"], "columns": table["columns"], "rows": table["rows"]} for table in dev.tables_of(item, own)]
@@ -1081,7 +1091,7 @@ def main() -> int:
         target.write_text("".join(json.dumps(held[key], ensure_ascii=False, default=str) + "\n" for key in held if key in done), encoding="utf-8", newline="\n")
     print(f"{args.run} {args.set} / {args.system}: {len(items)} questions, {len(done)} already done, refused: {limits or 'none'}; "
           f"spend so far ${ledger.total():.2f} of ${args.cap:g}", flush=True)
-    if args.set in OWN_SETS and args.system not in FRONTIER:
+    if (args.set in OWN_SETS or args.set in DEV_SAMPLES) and args.system not in FRONTIER:
         raise SystemExit(f"{args.set} is served by regress/run_dev_decisions.py --served; here only {', '.join(FRONTIER)} read it")
     with open(target, "a", encoding="utf-8", newline="\n") as sink:
         if args.system in ("engine", "prereasoner"):

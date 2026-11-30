@@ -43,7 +43,9 @@ from engine.numeric import canonical_decimal
 from engine.sql_ast import date_span_sql, month_of_date_sql, year_month_of_date_sql, year_of_date_sql
 
 
-def _function(function: str, operand: str) -> str:
+def _function(function: str, operand: str, places: int | None = None) -> str:
+    if function == "ROUND":
+        return f"decimal_round({operand}, {int(places)})"
     if function == "TEXT":
         return f"CAST({operand} AS TEXT)"
     if function == "MONTH":
@@ -228,6 +230,8 @@ class SQLEmitter:
                     sql = f"SELECT {shown or '*'} FROM {relation(view.source)} ORDER BY {order}"
                     if view.limit is not None:
                         sql += f" LIMIT {view.limit}"
+                        if view.offset:
+                            sql += f" OFFSET {view.offset}"
                 if view.shown:
                     available_tables = set()
                     available_values = set(view.shown)
@@ -519,7 +523,7 @@ class SQLEmitter:
 
     def _value(self, value: Value, tables: set[str], values: set[str]) -> str:
         if isinstance(value, FunctionValue):
-            return _function(value.function, self._value(value.operand, tables, values))
+            return _function(value.function, self._value(value.operand, tables, values), value.places)
         if isinstance(value, SpanValue):
             end = None if value.end is None else self._value(value.end, tables, values)
             return date_span_sql(self._value(value.start, tables, values), end, value.unit, value.until)
@@ -550,7 +554,7 @@ class SQLEmitter:
             if isinstance(item, ColumnValue):
                 return resolve(item)
             if isinstance(item, FunctionValue):
-                return _function(item.function, value(item.operand))
+                return _function(item.function, value(item.operand), item.places)
             if isinstance(item, SpanValue):
                 raise TypeError("a span is not a join value")
             if isinstance(item, BinaryValue):

@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 from engine.program.catalog import Catalog, CatalogTable, KIND_FAMILY
 from engine.program.index import index_of
-from engine.program.language import (Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed, answer_type_of, measure_columns)
+from engine.program.language import (Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed, answer_type_of, measure_columns)
 from engine.program.names import (CELL_AGGREGATES, A_PERCENT, AFTER, ANY, FIRST, DEVIATION, MEDIAN, SAME, ANYWHERE, EQ, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR, EVERY, IS, NO, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, OVER, PLUS, STARTS, SUM, TIMES)
 from engine.program.scoring import ScoredProgram
 from engine.program.semantics import fold, number_text, share_forms
@@ -16,10 +16,12 @@ from engine.program.store import RequestTables
 from engine.sheet.formulas import column_letter
 
 _GRAIN_WORDS = {GRAIN_MONTH: "month", GRAIN_YEAR: "year", GRAIN_CALENDAR_MONTH: "calendar month"}
+_ORDINALS = {2: "2nd", 3: "3rd", 4: "4th", 5: "5th"}      # a rank's place below its top (Rank.nth)
 _AGG_WORDS = {SUM: "total", AVG: "average", MIN: "lowest", MAX: "highest", COUNT: "number of lines", COUNT_DISTINCT: "number of different",
               LONGEST_RUN: "most lines in a row", MEDIAN: "median", DEVIATION: "standard deviation"}
 _COMPARE_WORDS = {EQ: "equal to", GE: "at least", GT: "above", LE: "at most", LT: "below", NE: "other than"}
 _OP_WORDS = {PLUS: "plus", MINUS: "minus", TIMES: "times", OVER: "over"}
+_UNIT_WORDS = {9: "billions", 12: "trillions"}     # a stated figure's unit, by its power of ten (language.py STATED_POWERS)
 _VERDICT_WORDS = {GT: "above", GE: "at least", LT: "below", LE: "at most", EQ: "equal to", NE: "different from"}
 _VERDICT_FORMULA = {GT: ">", GE: ">=", LT: "<", LE: "<=", EQ: "=", NE: "<>"}
 _SHEET_FUNCTION = {SUM: "SUM", AVG: "AVERAGE", MIN: "MIN", MAX: "MAX", MEDIAN: "MEDIAN", DEVIATION: "STDEV"}
@@ -231,6 +233,10 @@ def read_as(program: Program, catalog: Catalog) -> str:
     """The program in the sheet's own words."""
     if isinstance(program, Check):
         return _check_words(program, catalog)
+    if isinstance(program, Stated):
+        unit = f", in {_UNIT_WORDS[program.power]}" if program.power else ""
+        rounded = "" if program.places is None else ", rounded to a whole number" if program.places == 0 else f", rounded to {program.places} decimal place{'s' if program.places != 1 else ''}"
+        return f"{read_as(program.figure, catalog)}{unit}{rounded}"
     if isinstance(program, Calc):
         sentence = f"{read_as(program.left, catalog)}, {_OP_WORDS[program.op]} {read_as(program.right, catalog)}"
         return f"the size of ({sentence})" if program.magnitude else sentence
@@ -277,6 +283,8 @@ def read_as(program: Program, catalog: Catalog) -> str:
             head = f"the size of {head}"
         return head + (f" where {where}" if where else "") + _lone_figure(program, table) + _units_added(program, table, catalog)
     way = "highest" if program.direction == HIGHEST else "lowest"
+    if program.nth > 1:     # the place asked: "the 2nd highest", "the 3rd most lines"
+        way = f"{_ORDINALS[program.nth]} {way}"
     where = _where_words(catalog, program.where)
     tail = f" where {where}" if where else ""
     if program.entity == ENTITY_LINE and not program.shown:
@@ -291,7 +299,8 @@ def read_as(program: Program, catalog: Catalog) -> str:
         lines = f"the {program.count} lines" if program.count > 1 else "the line"
         return f"{shown} of {lines} with the {way} {_measure_words(catalog, program.measure)} {place}{tail}"
     if program.entity == ENTITY_GROUP:
-        what = "the most lines" if program.function == COUNT and program.direction == HIGHEST else "the fewest lines" if program.function == COUNT else f"the {way} {_AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)}"
+        nth = f"{_ORDINALS[program.nth]} " if program.nth > 1 else ""
+        what = f"the {nth}most lines" if program.function == COUNT and program.direction == HIGHEST else f"the {nth}fewest lines" if program.function == COUNT else f"the {way} {_AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)}"
         if program.by_size:
             what += " by size"
         keyed = f"{_GRAIN_WORDS[program.grain]} of {_name(catalog, program.key)}" if program.grain is not None else _name(catalog, program.key)
@@ -315,7 +324,7 @@ def _figure_name(program: Agg | Breakdown | Rank, catalog: Catalog) -> str:
 def answer_columns(program: Program, catalog: Catalog) -> tuple[str, ...]:
     """The names of a program's answer columns, in the order its query shows them (engine/program/lowering.py), in the
     sheet's own words: a shown or key column by its header, the figure by what it computes."""
-    if isinstance(program, (Check, Calc)):
+    if isinstance(program, (Check, Calc, Stated)):
         return ("answer",)
     if isinstance(program, Show):
         return _headers(catalog, program.shown)
@@ -409,6 +418,8 @@ def _with_tab(table: CatalogTable, i: int, address: str) -> str:
 
 def cells_used(program: Program, tables: RequestTables, rows: tuple[tuple, ...]) -> tuple[str, ...]:
     """The exact cells behind an answer: the cell a read takes; the measure cells of the kept lines; for a rank, the top line's, the top group's or the top peer column's."""
+    if isinstance(program, Stated):
+        return cells_used(program.figure, tables, ())
     if isinstance(program, Calc):
         return tuple(dict.fromkeys(cells_used(program.left, tables, ()) + cells_used(program.right, tables, ())))
     if isinstance(program, Check):
@@ -622,6 +633,11 @@ def formula(program: Program, tables: RequestTables) -> str:
         if program.said is not None:
             return f'=IF(({left})>{right},"{program.said[0]}",IF(({left})<{right},"{program.said[1]}",""))'
         return f"=({left}){'=' if program.quantifier in (EVERY, SAME) else _VERDICT_FORMULA[program.op]}{right}"
+    if isinstance(program, Stated):
+        body = f"({formula(program.figure, tables).lstrip('=')})"
+        if program.power:
+            body = f"{body}/1{'0' * program.power}"
+        return f"=ROUND({body},{program.places})" if program.places is not None else f"={body}"
     if isinstance(program, Calc):
         left, right = formula(program.left, tables).lstrip("="), formula(program.right, tables).lstrip("=")
         body = f"({left}) {program.op} ({right})"
@@ -785,6 +801,11 @@ def _range_terms(measure: Measure, table: CatalogTable) -> str:
 
 def _rank_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> str:
     way = "MAX" if program.direction == HIGHEST else "MIN"
+    if program.nth > 1:     # the nth largest or smallest of a column finds its line; any other is stated by its read-as and cells
+        if program.entity == ENTITY_LINE and isinstance(program.measure, Col) and program.shown and program.shown[0].position != SECTION and not program.where:
+            shown, measure = _range(table, program.shown[0].position), _range(table, program.measure.position)
+            return f"=INDEX({shown},MATCH({'LARGE' if program.direction == HIGHEST else 'SMALL'}({measure},{program.nth}),{measure},0))"
+        return "=NA()"
     if program.entity == ENTITY_LINE and not program.shown:      # the figures themselves, the top ones first
         return f"=TAKE(SORT({_range_terms(program.measure, table)},1,{-1 if program.direction == HIGHEST else 1}),{program.count})"
     if program.entity == ENTITY_LINE and isinstance(program.measure, LineOrder):     # the first or last lines of the range

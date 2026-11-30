@@ -209,6 +209,14 @@ def decimal_divide(left: Decimal, right: Decimal) -> Decimal:
         return (left / right).quantize(Decimal(1).scaleb(-DIVISION_SCALE), rounding=ROUND_HALF_UP)
 
 
+def decimal_round(value: Decimal, places: int) -> Decimal:
+    """The one rounding of a figure to a stated number of decimal places, halves away from zero as a person rounds a
+    price or a rate. SQLite's decimal_round and the Python emitter's ROUND both round here."""
+    with localcontext() as context:
+        context.prec = DECIMAL_PRECISION
+        return value.quantize(Decimal(1).scaleb(-int(places)), rounding=ROUND_HALF_UP)
+
+
 def decimal_median(values: Iterable[Decimal]) -> Decimal | None:
     """The middle of ``values`` in their order; of an even count, the mean of the two middle ones (decimal_divide);
     None of none. SQLite's decimal_median and the Python emitter's MEDIAN both take it here."""
@@ -272,6 +280,11 @@ def _binary(operator: str, left: Any, right: Any) -> str | None:
 def _absolute(value: Any) -> str | None:
     number = _decimal_arg(value)
     return None if number is None else canonical_decimal(abs(number))
+
+
+def _rounded(value: Any, places: Any) -> str | None:
+    number = _decimal_arg(value)
+    return None if number is None or places is None else canonical_decimal(decimal_round(number, int(places)))
 
 
 def _compare(left: Any, right: Any) -> int | None:
@@ -360,6 +373,7 @@ def register_sqlite_decimal(connection: sqlite3.Connection) -> None:
     connection.create_function("decimal_mul", 2, lambda a, b: _binary("*", a, b), deterministic=True)
     connection.create_function("decimal_div", 2, lambda a, b: _binary("/", a, b), deterministic=True)
     connection.create_function("decimal_abs", 1, _absolute, deterministic=True)
+    connection.create_function("decimal_round", 2, _rounded, deterministic=True)
     connection.create_function("decimal_cmp", 2, _compare, deterministic=True)
     connection.create_aggregate("decimal_sum", 1, _DecimalAggregate)
     connection.create_aggregate("decimal_avg", 1, _DecimalAverage)

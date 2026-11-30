@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from engine.program.execute import Result, run
 from engine.program.index import index_of
-from engine.program.language import Agg, Breakdown, Calc, Check, Col, Contains, Equals, InPeriod, InYears, InSection, OnLine, Program, Rank, Show, addresses_printed, answer_type_of, conditions_of, measure_columns
+from engine.program.language import Agg, Breakdown, Calc, Check, Col, Contains, Equals, InPeriod, InYears, InSection, OnLine, Program, Rank, Stated, Show, addresses_printed, answer_type_of, conditions_of, measure_columns
 from engine.program.names import (A_CODE, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, COUNT, COUNT_DISTINCT, ENTITY_LINE, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN, EV_REPEATED_LINES, EV_ROW_COUNT_FOR_AMOUNT, EV_ROW_DUMP, EV_SHAPE_AGREES,
                                   EV_TOO_LARGE_FOR_SHARE, EV_TYPE_AGREES, EV_WRONG_KIND, SUM, coarse_type)
 from engine.program.scoring import ScoredProgram
@@ -196,6 +196,8 @@ def _repeated_lines(program: Program, tables: RequestTables) -> list[Evidence]:
 
 def adds_across_members(program: Program, catalog) -> bool:
     """Whether a program adds lines across a family whose members repeat each other's lines (Family.adds_twice): the same figures would count twice. A condition on the member's own column reads one member and adds nothing twice."""
+    if isinstance(program, Stated):
+        return adds_across_members(program.figure, catalog)
     if isinstance(program, Calc):
         return adds_across_members(program.left, catalog) or adds_across_members(program.right, catalog)
     if isinstance(program, Check):
@@ -219,11 +221,16 @@ MIN_RUN = 10
 
 
 def _lines_of(program: Program, catalog) -> int:
+    if isinstance(program, Stated):
+        return _lines_of(program.figure, catalog)
     if isinstance(program, Calc):
         return _lines_of(program.left, catalog) + _lines_of(program.right, catalog)
     if isinstance(program, Check):
         return sum(_lines_of(side, catalog) for side in (program.left, program.right) if side is not None)
     return len(catalog.table(program.table).lines)
+
+
+UNIT_FLOOR = 0.001     # a figure stated in a unit holds at least this much of it
 
 
 def verify_one(scored: ScoredProgram, tables: RequestTables, expected: str | None) -> Verified:
@@ -234,6 +241,10 @@ def verify_one(scored: ScoredProgram, tables: RequestTables, expected: str | Non
         return Verified(scored, None, (Evidence(EV_FAILED, True, type(exc).__name__),))
     evidence = [Evidence(EV_RAN, True)]
     rows = result.rows
+    if isinstance(program, Stated) and program.power and rows and (value := _number(rows[0][0])) is not None and abs(value) < UNIT_FLOOR:
+        # a figure restated in billions or trillions that holds no thousandth of one was not asked so: the sheet already
+        # writes it in that unit, and the figure as it stands is the answer
+        return Verified(scored, None, (Evidence(EV_FAILED, True, "below its unit"),))
     evidence.extend(shape_evidence(rows, program, expected))
     if expected is not None and rows:
         have = answer_type_of(program, tables.catalog.column_kind)

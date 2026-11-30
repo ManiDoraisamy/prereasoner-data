@@ -64,6 +64,7 @@ class ScalarSubquery:
 
 
 ARITHMETIC_OPERATORS = frozenset({"+", "-", "*", "/"})
+ROUND_PLACES_MOST = 6      # a figure is rounded to this many decimal places at most (Rounded)
 # A verdict compares two numbers and is 1 (true) or 0 (false): a program's yes or no (engine.program's Check).
 VERDICT_OPERATORS = frozenset({">", ">=", "<", "<=", "=", "<>"})
 
@@ -176,8 +177,17 @@ class LongestRun:
     order: ColumnRef
 
 
+@dataclass(frozen=True)
+class Rounded:
+    """A number rounded to a stated number of decimal places, halves away from zero: "the average price, rounded to two
+    decimal places". It reads the one figure a query computes: an aggregate, an arithmetic expression over figures, a
+    scalar subquery or their size (the sheet programs of engine/program state it last, over the whole figure)."""
+    operand: "Aggregate | BinaryExpr | ScalarSubquery | Abs | ColumnRef"
+    places: int
+
+
 ScalarExpr: TypeAlias = (ColumnRef | Star | Literal | Aggregate | ScalarSubquery | BinaryExpr | DatePart | Lower
-                         | DateSpan | Abs | BlankAsZero | LongestRun)
+                         | DateSpan | Abs | BlankAsZero | LongestRun | Rounded)
 
 
 @dataclass(frozen=True)
@@ -267,6 +277,9 @@ class SelectQuery:
     having: Predicate | None = None
     order_by: tuple[OrderTerm, ...] = ()
     limit: int | None = None
+    # The rows skipped before the kept ones, in the ORDER BY's order ("the second highest": LIMIT 1 OFFSET 1). Only
+    # under an ORDER BY and a LIMIT, never WITH TIES: the order must break its ties itself.
+    offset: int = 0
     distinct: bool = False
     from_alias: str | None = None
     # FETCH FIRST ``limit`` ROWS WITH TIES: the rows that sort equal to the last kept row on every ORDER BY
@@ -396,6 +409,8 @@ def expression_type(expr: ScalarExpr) -> SQLType:
         return SQLType.REAL
     if isinstance(expr, (Abs, BlankAsZero)):
         return expression_type(expr.operand)
+    if isinstance(expr, Rounded):
+        return SQLType.REAL
     if isinstance(expr, Literal):
         return expr.type
     if isinstance(expr, LongestRun):
@@ -432,7 +447,7 @@ def _validate_query(query: Query, outer_scope: frozenset[str]) -> None:
         if _output_arity(query.left) != _output_arity(query.right):
             raise ASTValidationError("set operands must project the same number of columns")
         for operand in (query.left, query.right):
-            if isinstance(operand, SelectQuery) and (operand.order_by or operand.limit is not None):
+            if isinstance(operand, SelectQuery) and (operand.order_by or operand.limit is not None or operand.offset):
                 raise ASTValidationError("ORDER BY/LIMIT belong outside compound-query operands")
         return
 
@@ -442,6 +457,10 @@ def _validate_query(query: Query, outer_scope: frozenset[str]) -> None:
         raise ASTValidationError("LIMIT must be positive")
     if query.with_ties and (not query.order_by or query.limit is None or _has_star_projection(query)):
         raise ASTValidationError("WITH TIES needs ORDER BY, a LIMIT and named projections")
+    if type(query.offset) is not int or query.offset < 0:
+        raise ASTValidationError("OFFSET must be a nonnegative integer")
+    if query.offset and (not query.order_by or query.limit is None or query.with_ties):
+        raise ASTValidationError("OFFSET needs ORDER BY and a LIMIT, without ties")
     if isinstance(query.from_table, SubquerySource) and query.from_alias is not None:
         raise ASTValidationError("derived-table aliases belong on SubquerySource")
 
@@ -476,7 +495,7 @@ def _validate_query(query: Query, outer_scope: frozenset[str]) -> None:
     visible = frozenset(joined) | outer_scope
     if any(isinstance(item.expression, LongestRun) for item in query.select) and (
             len(query.select) != 1 or query.joins or query.group_by or query.having is not None or query.order_by
-            or query.limit is not None or query.distinct or isinstance(query.from_table, SubquerySource)):
+            or query.limit is not None or query.offset or query.distinct or isinstance(query.from_table, SubquerySource)):
         raise ASTValidationError("a longest run is selected alone, over one table's rows")
     for item in query.select:
         _validate_expr(item.expression, visible, allow_star=item.alias is None)
@@ -660,6 +679,8 @@ def _render_rows(query: SelectQuery, dialect: str) -> str:
         )
     if query.limit is not None:
         sql += f" LIMIT {query.limit}"
+        if query.offset:
+            sql += f" OFFSET {query.offset}"
     return sql
 
 
@@ -680,6 +701,13 @@ def _validate_expr(expr: ScalarExpr, visible: frozenset[str], *, allow_star: boo
     if isinstance(expr, Abs):
         if not isinstance(expr.operand, (ColumnRef, BinaryExpr, Aggregate, BlankAsZero)):
             raise ASTValidationError("a size reads a column, a row expression or an aggregate")
+        _validate_expr(expr.operand, visible)
+        return
+    if isinstance(expr, Rounded):
+        if not isinstance(expr.operand, (Aggregate, BinaryExpr, ScalarSubquery, Abs, ColumnRef)):
+            raise ASTValidationError("a rounding reads a figure: an aggregate, arithmetic, a scalar subquery, a size or a column")
+        if isinstance(expr.places, bool) or not isinstance(expr.places, int) or not 0 <= expr.places <= ROUND_PLACES_MOST:
+            raise ASTValidationError(f"a rounding keeps 0 to {ROUND_PLACES_MOST} decimal places")
         _validate_expr(expr.operand, visible)
         return
     if isinstance(expr, BlankAsZero):
@@ -868,6 +896,9 @@ def _render_expr(expr: ScalarExpr, dialect: str = "standard") -> str:
     if isinstance(expr, Abs):
         function = "decimal_abs" if dialect == "sqlite_decimal" else "ABS"
         return f"{function}({_render_expr(expr.operand, dialect)})"
+    if isinstance(expr, Rounded):
+        function = "decimal_round" if dialect == "sqlite_decimal" else "ROUND"
+        return f"{function}({_render_expr(expr.operand, dialect)}, {int(expr.places)})"
     if isinstance(expr, BlankAsZero):
         return f"COALESCE({_render_expr(expr.operand, dialect)}, 0)"
     if isinstance(expr, DateSpan):
@@ -921,6 +952,8 @@ def value_type(expr: ScalarExpr) -> SQLType:
         return value_type(expr.operand)
     if isinstance(expr, (Abs, BlankAsZero)):
         return value_type(expr.operand)
+    if isinstance(expr, Rounded):
+        return SQLType.REAL
     if isinstance(expr, BinaryExpr) and expr.operator in VERDICT_OPERATORS:
         return SQLType.INTEGER
     if isinstance(expr, BinaryExpr) and expr.operator != "/":
@@ -939,7 +972,7 @@ def _decimal_text(expr: ScalarExpr) -> bool:
         return expr.type == SQLType.REAL
     if isinstance(expr, Aggregate):
         return expr.function != "COUNT" and value_type(expr.operand).numeric
-    if isinstance(expr, (BinaryExpr, Abs, BlankAsZero)):
+    if isinstance(expr, (BinaryExpr, Abs, BlankAsZero, Rounded)):
         return True
     if isinstance(expr, ScalarSubquery):
         query = expr.query
@@ -1007,7 +1040,7 @@ def _has_star_projection(query: Query) -> bool:
 def _expr_has_aggregate(expression: ScalarExpr) -> bool:
     if isinstance(expression, BinaryExpr):
         return _expr_has_aggregate(expression.left) or _expr_has_aggregate(expression.right)
-    if isinstance(expression, (Abs, BlankAsZero)):
+    if isinstance(expression, (Abs, BlankAsZero, Rounded)):
         return _expr_has_aggregate(expression.operand)
     return isinstance(expression, Aggregate)
 
@@ -1029,7 +1062,7 @@ def _expr_tables(expr: ScalarExpr) -> set[str]:
         return {expr.table}
     if isinstance(expr, LongestRun):
         return {expr.order.table} | _predicate_tables(expr.predicate)
-    if isinstance(expr, (Aggregate, DatePart, Lower, Abs, BlankAsZero)):
+    if isinstance(expr, (Aggregate, DatePart, Lower, Abs, BlankAsZero, Rounded)):
         return _expr_tables(expr.operand)
     if isinstance(expr, BinaryExpr):
         return _expr_tables(expr.left) | _expr_tables(expr.right)

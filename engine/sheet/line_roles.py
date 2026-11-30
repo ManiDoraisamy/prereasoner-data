@@ -5,7 +5,7 @@ from __future__ import annotations
 from engine.sheet.grid import Grid
 from engine.sheet.line_facts import LABEL_VALUE, LineFacts, line_facts
 from engine.sheet.line_model import final_scores, line_features, load_model
-from engine.sheet.names import (BAND, HEADER, NOTE, RECORD, S_ABOVE_TABLE, S_ALONE_AFTER_GAP, S_ALONE_AFTER_TOTAL, S_ALONE_BEFORE_HEADER, S_ALONE_STYLED, S_ARITHMETIC_TIE, S_AUTOFILTER_TOP, S_BELOW_TABLE, S_FIGURES, S_FORMULA_CLOSES_BLOCK,
+from engine.sheet.names import (BAND, HEADER, NOTE, RECORD, S_ABOVE_TABLE, S_ALONE_AFTER_GAP, S_ALONE_AFTER_TOTAL, S_ALONE_BEFORE_HEADER, S_ALONE_OVER_REPEATS, S_ALONE_STYLED, S_ARITHMETIC_TIE, S_AUTOFILTER_TOP, S_BELOW_TABLE, S_FIGURES, S_FORMULA_CLOSES_BLOCK,
                                 S_FORMULA_COMPUTED, S_FORMULA_TOTAL, S_FROZEN_LAST, S_GROUP_TIE, S_JOINED_ABOVE, S_JOINED_BELOW, S_LABEL_VALUE, S_MERGED_OVER_COLUMNS, S_MODEL, S_NAMES_BODY, S_SPANNED_KEY, S_STYLE_OF_HEADER, S_TEXT_LINE, TITLE, TOTAL,
                                 V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
 from engine.sheet.values import year_number
@@ -242,6 +242,45 @@ def _shares_a_value(grid: Grid, r: int, head: int) -> bool:
     return False
 
 
+REPEATED_LABELS_FEWEST = 2
+
+
+def _over_repeated_labels(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[str]], leftmost: int) -> set[int]:
+    """Lone labels in the first column whose lines of figures carry, in order, the labels of the lines under another
+    lone label: a statistical table's panels ("Doctorate" and "Nondoctorate", each over "All R&D", "Federal R&D",
+    "Nonfederal R&D"), each headed by its name. A host that reads style sees the names set in bold; the flat text a
+    client sends holds only the repetition, and without it every panel's lines read as one list in which "Nonfederal
+    R&D" is five lines. A run is the lines of figures that follow the lone label, each with a text in the first column,
+    up to the next lone label; two or more lone labels over the same run of two or more labels are each a panel's name."""
+    def label(r: int) -> str | None:
+        cell = grid.rows[r].get(leftmost)
+        return " ".join(str(cell.raw).split()).casefold() if cell is not None and cell.kind == V_TEXT else None
+
+    runs: dict[int, tuple[str, ...]] = {}
+    rows = sorted(facts)
+    at = 0
+    while at < len(rows):
+        r = rows[at]
+        f = facts[r]
+        at += 1
+        if r in heads or f.filled != 1 or f.text != 1 or f.first_col != leftmost or f.longest > 60:
+            continue
+        run = []
+        while at < len(rows):
+            x = rows[at]
+            under = facts[x]
+            if x in heads or under.number + under.date == 0 or label(x) is None:
+                break
+            run.append(label(x))
+            at += 1
+        if len(run) >= REPEATED_LABELS_FEWEST:
+            runs[r] = tuple(run)
+    shared: dict[tuple[str, ...], list[int]] = {}
+    for r, run in runs.items():
+        shared.setdefault(run, []).append(r)
+    return {r for found in shared.values() if len(found) >= 2 for r in found}
+
+
 def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[str]], printed: dict[int, list[str]]) -> dict[int, tuple[str, tuple[str, ...]]]:
     """Every line's role given its header and printed lines: bands, notes, titles and records follow from where each line sits."""
     rows = sorted(facts)
@@ -252,6 +291,7 @@ def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[
         if (first_head is None or r > first_head) and r not in heads and r not in printed and facts[r].number + facts[r].date > 0:
             last_figures = r
     leftmost = min(f.first_col for f in facts.values())
+    panels = _over_repeated_labels(grid, facts, heads, leftmost)
     roles: dict[int, tuple[str, tuple[str, ...]]] = {}
     for r in rows:
         f = facts[r]
@@ -300,6 +340,8 @@ def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[
                 roles[r] = (BAND, (S_ALONE_AFTER_GAP,))
             elif f.prev in printed and following is not None and following.number > 0 and following.next not in heads and f.first_col == leftmost:
                 roles[r] = (BAND, (S_ALONE_AFTER_TOTAL,))
+            elif r in panels:
+                roles[r] = (BAND, (S_ALONE_OVER_REPEATS,))
             else:
                 roles[r] = (RECORD, (S_TEXT_LINE,))
             continue

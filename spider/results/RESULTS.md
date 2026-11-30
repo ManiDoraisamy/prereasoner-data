@@ -10,6 +10,101 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## A figure by its sign, totals over their lines, figures stated as asked, a header on several lines, a panel's name, values named together, the place asked of a ranking: fresh dev's first answers 258 -> 279 of 320 as the Sheets sidebar sends it (22 gained, 1 lost), answers unwarned and wrong 21 -> 11; messy 103 -> 104; the public dev samples level (2026-11-30)
+
+- **The change** (`DECISIONS.md`, the two entries of 2026-11-30 and 2026-11-29 above the same-top check's): the order
+  call asks a figure's sign, its rounding and unit, and the place asked of a ranking; a total printed over its block
+  is read by the lines under it; a one-number program may be stated rounded or in billions and trillions; a check of
+  one figure against itself is not built, and a section its program's other conditions hold is listed once; the
+  importer names columns from every line of a header; a lone label over repeated labels is a panel's name; three or
+  four values the question names are one condition; a rank may answer the second to the fifth place.
+- **Selection replays** (`--record`, a checkout frozen at dff90fd0 with the change, tags `y3-1130`, `y3-sidebar-1130`,
+  `y3-upload-1130`, `y3-demo-1130`; against 7634195f's, `p-*`). The references are the whole-sheet records of
+  `y3-1130`. First answers right:
+
+  | Set | before | after | gained | lost | a right answer listed | unwarned wrong |
+  |---|---|---|---|---|---|---|
+  | fresh dev, the Sheets sidebar's payload, 320 | 258 | 279 | 22 | 1 | 273 -> 289 | 21 -> 11 |
+  | fresh dev, the whole sheet, 320 | 248 | 263 | 17 | 2 | 269 -> 280 | 27 -> 19 |
+  | messy, a client's upload, 120 | 103 | 104 | 1 | 0 | 116 -> 117 | 4 -> 4 |
+  | messy, the whole workbook, 120 | 104 | 105 | 1 | 0 | 116 -> 117 | 2 -> 2 |
+  | WikiTableQuestions dev, 300 | 233 | 234 | 1 | 0 | 263 -> 264 | 25 -> 25 |
+  | DataBench dev, 300 | 260 | 260 | 0 | 0 | 281 -> 281 | 16 -> 17 |
+  | the demo set, 91 | 86 | 86 | 0 | 0 | 87 -> 87 | 1 -> 1 |
+
+  Fresh dev as the sidebar sends it, by round: the first (176) 151 -> 159, the second (144) 107 -> 120. By mark after:
+  very likely correct 97 of 98, likely correct 165 of 175, likely wrong 17 of 21, very likely wrong 0 of 20; 6 in a
+  workbook the clients refuse (a worksheet of 354 columns, over the limit of 256).
+- **What moved on fresh dev** (the sidebar's payload), by the rule its reading shows. A figure's sign: FD-0190,
+  FD-0229 (and messy27). Totals read by the lines under them: FD-0174, FD-0267, FD-0268, FD-0269. A figure stated
+  rounded or in trillions: FD-0297, FD-0298, FD-0310, FD-0323. A check of one figure against itself no longer listed:
+  FD-0059, FD-0175, FD-0225, FD-0306. The header's upper lines: FD-0039, FD-0111, FD-0112, FD-0113, FD-0247. A
+  panel's name: FD-0249. Values named together: FD-0211, FD-0314. Lost: FD-0240, right before and now very likely
+  wrong (its workbook's other tabs took new column names, and the choice spread over more readings); as served it is
+  retried. The 11 answers still unwarned and wrong: a group the sheet does not mark (FD-0150, FD-0151, FD-0167), a
+  question about the totals themselves (FD-0155, FD-0266), a check whose comparison or sides the choice took
+  backwards (FD-0018, FD-0351), the first year over a threshold (FD-0250), an average over four named values
+  (FD-0210), a key by its number and name (FD-0317), and FD-0235, which neither model alone answers.
+- **The public dev samples.** WikiTableQuestions dev gained nt-13227 (three council areas named) and lost none; one
+  right answer moved to likely wrong (nt-11542). DataBench dev's first answers are level; one answer wrong before
+  and marked likely wrong is now unwarned (056_Emoji/3: with the checks of one figure against itself gone, the choice
+  holds a wrong check likelier), two right answers moved to likely wrong and one back.
+- **The whole sheet** (not what a client sends; the references): fresh dev 248 -> 263, with FD-0112 lost (the reading
+  chose another tab) and FD-0152 (a check's sides taken the other way round, flagged both times).
+- **FD-0112's key.** The engine now answers "State sources Total 1", the column the header's lines name so, at 0.995:
+  the key is "State sources", and the review of 2026-11-28 accepts the whole sheet's label for the same column
+  ("From state sources [H]") on the rule that an answer in the sheet's own words is right. The client payload's label
+  is added to the accepted answers (`regress/sets/fresh_dev/accepted.json`) on that rule; the owner's verdict
+  overrides. Without it the row reads 278.
+- **Measured on the way and changed**, each a replay or a probe that lost right answers:
+  - a rounding question that offered "a whole number" was chosen for plain counts (WikiTableQuestions dev 233 -> 232):
+    it asks whether the question itself says to round, and a count is never stated;
+  - a sign question that listed "a surplus, a deficit" read "the average monthly trade surplus" as the months above
+    zero (FD-0244): it asks for a test of the sign and names the amount of a figure as none;
+  - a unit question read "the average monthly gross receipt amount" as asked in billions at 0.55 (FD-0304): it asks
+    what the question itself writes;
+  - a section held by a program's other conditions was first refused where conditions are joined: the reading's
+    count of conditions then scored the right "under Year 2023 and the period falls in 2023" below wrong pairs, and
+    three right answers on the whole sheet were lost (FD-0224, FD-0226, FD-0244). Both forms are built, and the list
+    holds the higher of the two;
+  - values named together, built wherever three scored: lost FD-0344, messy46 and nt-8160 to a third value the
+    question did not name, and three WikiTableQuestions answers to times under a threshold named as four values. It
+    is built where the reading's own count says three or more are named, and never on dates or figures. Three
+    WikiTableQuestions gains went with the losses (nt-6848, nt-11337, nt-13508: a class the question means, "are or
+    were journalists", not values it names);
+  - the importer joining a label directly over a name to its own column wrote "Red meat Beef" beside a plain "Veal"
+    (FD-0169 lost, FD-0171 unwarned), and reaching rightward wrote "General Compensatory" and, under centred labels,
+    "Balance Total" over the exports' total. Such a label names nothing unless the header's names repeat in blocks
+    with one label inside each.
+- **Neon alone on the public dev samples** (`python -X utf8 -m regress.run_public --run 2026-11-29-alone --set
+  wtq-dev|databench-dev --system neon`, records `regress/sets/public/records/2026-11-29-alone`): 264 of 300 on
+  WikiTableQuestions dev and 275 of 300 on DataBench dev, where the engine's first answers were 233 and 260. By the
+  engine's own mark the confident answers are level with Neon's on both (likely correct: 168 against 167 of 190, and
+  120 against 119 of 133; very likely correct: 41 and 41 of 44, 129 and 129 of 132), and the difference is in the
+  answers the engine marks likely or very likely wrong (WikiTableQuestions 24 against 56 of 66, DataBench 11 against
+  27 of 35). On the test sets the likely-correct answers are 703 against Neon's 760 of 862: the dev samples no longer
+  show where the test sets lose.
+- **Where the test sets lose**, from the served run of 2026-11-29 (`2026-11-29-months`), the answers given unwarned
+  and wrong that Neon alone had right: 64 on the WikiTableQuestions test sample (42 with no right reading listed) and
+  32 on DataBench test. Read one by one: a figure or a part taken out of a cell's text at query time (a unit, a
+  range, an item of a list) about 22 of the 64; a word many cells hold read as one or two of them, about 8; dates
+  typed wrongly or a year wanted of a date, 5; what a count counts, 4. On DataBench: a cell holding a list or a
+  record 7, a yes/no read the other way 6, the second of a ranking 4, a list of figures answered with each row's
+  label first 4, a stated number in another unit than the column (95 per cent against 0.95) 4 or 5. The place asked
+  of a ranking in this change is written from those four DataBench answers: no dev question asks one, and on
+  questions not read for it 0 of 400 DataBench training questions and 3 of 3,125 WikiTableQuestions training
+  questions do (2 of the 3 right when asked live).
+- **The launch gate's harness** (`regress/run_frozen.py`): the served read's counts now hold the set with every
+  likely-wrong answer's Retry clicked (`clicked_right`), and `--system neon|opus` reads the same set by a model alone,
+  counts only, so a launch fills every cell of the unseen row. Not run here.
+- **Not measured as served, on the public test sets or on the unseen set yet**: the release and its runs carry it.
+- **Checks.** `tests.test_program` 118, `tests.test_answer` 45 (the clean-clone replay among them),
+  `tests.test_sheet_compile` 91, `tests.test_sql_ast` 93, `tests.test_connected` 19, `tests.test_compose` 40,
+  `tests.test_deterministic_emitters` 75, `web/tests/workbook_import.test.js`; `python -m tests.run_all` without the
+  live suites (one suite's database test reads through the local proxy); the offline regression gate (8 passed, the 5 known
+  limitations); ruff and bandit clean.
+
+
 ## The Schema.org property head, fourth promotion: two more passes of the judges over the properties a head nearly fires on a training table; the head fires 131 right and 24 wrong on real workbooks (the head promoted before it 107 and 23, the head before the day 98 and 481) (2026-11-30)
 
 The runtime bundle holds the head 391533c5 (corpus c09a8cda, 53,583 instances, built clean at 62562c7d; the official

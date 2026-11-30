@@ -54,6 +54,7 @@ from engine.sql_ast import (
     Lower,
     Literal,
     LongestRun,
+    Rounded,
     ScalarSubquery,
     SelectItem,
     SelectQuery,
@@ -520,6 +521,7 @@ def lower_select_query(
                 query.limit,
                 len(query.order_by) if query.with_ties else 0,
                 shown_names if ranking_only else (),
+                query.offset,
             )
         )
     try:
@@ -541,6 +543,9 @@ def lower_calculation(
     if len(query.select) != 1:
         raise UnsupportedDeterministicPlan("a calculation has one output")
     expression = query.select[0].expression
+    places = None
+    if isinstance(expression, Rounded):     # a figure stated rounded: the calculation, then its rounding
+        places, expression = expression.places, expression.operand
     magnitude = isinstance(expression, Abs)
     if magnitude:
         expression = expression.operand
@@ -582,6 +587,8 @@ def lower_calculation(
             crossed = views[-1].name
     if magnitude:
         calculation = FunctionValue("ABS", calculation)
+    if places is not None:
+        calculation = FunctionValue("ROUND", calculation, places)
     views.append(CalculatedView(f"{slug}_calculated", crossed, (SelectedValue("calculated", calculation),)))
     views.append(ProjectedView(f"{slug}_result", views[-1].name, (SelectedValue(query.select[0].alias or "value", ViewValue("calculated")),)))
     try:

@@ -182,9 +182,58 @@ def test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed():
     table = _tab(rows).tables[0]
     assert [line.row for line in table.printed] == [2, 6, 9]
     assert {line.label: line.section for line in table.lines} == {"n1": ("North",), "n2": ("North",), "n3": ("North",), "s1": ("South",), "s2": ("South",)}
-    # a foot that does not tie the heads' sum leaves every line a record
+    # each total is read by the lines under it (_heads_over): a foot that ties nothing is a record, the totals stay printed
     rows[-1] = ["Total", 99, 98, 97, 96]
+    table = _tab(rows).tables[0]
+    assert [line.row for line in table.printed] == [2, 6] and 9 in [line.row for line in table.lines]
+
+
+def test_a_total_over_its_block_is_read_by_the_lines_under_it():
+    """The FAA's pilots by region and state (fresh dev FD-0174, 2026-11-29): "Total" and "United States--Total" at the
+    top, each region's total over its states, and at the foot a total of three commands beside loose lines that belong
+    to no block. Read upward, the foot's loose lines entered the first sum and no region tied its states: every line
+    was a record, and "the three states of the Central Region with the most pilots" answered the region's own line.
+    Each line is tried as the total of the lines that follow it: the regions are printed over their states, the total
+    of the regions is printed with no block of its own, and the states stand under their region."""
+    rows = [["Region and state", "A", "B", "C", "D"],
+            ["All regions", 111, 222, 333, 21],
+            ["West--Total", 60, 120, 180, 12], ["w1", 10, 20, 30, 3], ["w2", 20, 40, 60, 4], ["w3", 30, 60, 90, 5],
+            ["East--Total", 51, 102, 153, 9], ["e1", 11, 22, 33, 2], ["e2", 17, 34, 51, 3], ["e3", 23, 46, 69, 4],
+            ["Forces", 6, 9, 12, 15], ["f1", 1, 2, 3, 4], ["f2", 2, 3, 4, 5], ["f3", 3, 4, 5, 6], ["loose", 7, 1, 2, 3], ["other", 900, 5, 8, 1]]
+    table = _tab(rows).tables[0]
+    assert [line.row for line in table.printed] == [2, 3, 7, 11], [line.row for line in table.printed]
+    sections = {line.label: line.section for line in table.lines}
+    assert sections["w2"] == ("West--Total",) and sections["e3"] == ("East--Total",) and sections["f1"] == ("Forces",)
+    assert sections["loose"] == () and sections["other"] == ()
+    # one figure equal to the sum of the lines under it is chance: the line stays a record
+    rows = [["Item", "A", "B", "C"], ["x", 60, 7, 1], ["a", 10, 20, 30], ["b", 20, 40, 60], ["c", 30, 60, 90]]
     assert not _tab(rows).tables[0].printed
+    # so are small counts in a long table: an hourly count, a total beside its two sides, ties the next hours' sums now
+    # and then (Seattle's bridge counter, 60,000 lines: 239 such lines), and every line stays a record
+    hours = [["Hour", "Total", "East", "West"]] + [[f"h{at}", 9 + at % 5, 4 + at % 3, 5 + at % 5 - at % 3] for at in range(400)]
+    hours[11][1:] = [sum(row[1] for row in hours[12:15]), sum(row[2] for row in hours[12:15]), sum(row[3] for row in hours[12:15])]
+    assert not _tab(hours).tables[0].printed
+
+
+def test_a_lone_label_over_repeated_labels_is_a_panels_name():
+    """The NSF's clinical-trials R&D by kind of institution (fresh dev FD-0249, 2026-11-29): "All institutions",
+    "Doctorate", "Nondoctorate", each alone on its line over the same labels. The sheet sets the names in bold, and the
+    flat text a client sends holds no style: every panel's lines read as one list, "Nonfederal R&D" was five lines, and
+    "nonfederal spending by nondoctorate institutions" added lines called "Nondoctorate" or "Nonfederal". A lone label
+    whose lines of figures repeat, in order, the labels under another lone label is its panel's name."""
+    rows = [["Source", "2010", "2011"],
+            ["All institutions", "", ""], ["All R&D", 100, 110], ["Federal R&D", 61, 65], ["Nonfederal R&D", 42, 45],
+            ["Doctorate", "", ""], ["All R&D", 90, 98], ["Federal R&D", 57, 59], ["Nonfederal R&D", 36, 39],
+            ["Nondoctorate", "", ""], ["All R&D", 10, 12], ["Federal R&D", 4, 6], ["Nonfederal R&D", 7, 6]]
+    table = _tab(rows).tables[0]
+    assert [text for _, text in table.bands] == ["All institutions", "Doctorate", "Nondoctorate"], table.bands
+    assert len(table.lines) == 9 and ("Nonfederal R&D", ("Nondoctorate",)) in [(line.label, line.section) for line in table.lines]
+    # lone labels over lines that repeat no other's stay lines of the list, as they were
+    rows = [["Item", "A", "B"], ["First", "", ""], ["x", 1, 2], ["y", 3, 4], ["Second", "", ""], ["z", 5, 6], ["w", 7, 8]]
+    assert not _tab(rows).tables[0].bands
+    # and one lone label is no repetition
+    rows = [["Item", "A", "B"], ["First", "", ""], ["x", 1, 2], ["y", 3, 4], ["x", 5, 6], ["y", 7, 8]]
+    assert not _tab(rows).tables[0].bands
 
 
 def test_a_total_over_subtotals_and_loose_lines_is_printed():
@@ -1265,7 +1314,7 @@ def test_xlsx_reader_builds_the_wire_payload():
 TESTS = [
     test_number_parser, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges,
     test_total_lines_are_printed_and_never_records, test_total_word_inside_a_name_stays_a_record, test_total_word_in_prose_is_no_mark,
-    test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
+    test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
     test_a_closing_total_ends_its_table_when_records_resume, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_axes_cross_spacers_and_totals_and_reach_flag_columns,

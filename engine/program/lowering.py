@@ -9,13 +9,13 @@ from dataclasses import fields, is_dataclass, replace
 
 from engine.deterministic import AnalysisPlan, lower_calculation, lower_select_query
 from engine.program.catalog import Catalog
-from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed)
+from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed)
 from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES
 from engine.program.semantics import fold as fold_text
 from engine.program.store import (DATE, INTEGER, LABEL, LABEL_LENGTH, LINE, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, REAL, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT, TEXT, day_column, fold_column,
                                   number_column, peers_table, sql_table, table_columns, table_id_of, text_column, words_column)
 from engine.sheet.names import RECORD
-from engine.sql_ast import (Abs, Aggregate, BinaryExpr, BlankAsZero, BooleanExpr, ColumnRef, Comparison, DatePart, InPredicate, Join, Literal, LongestRun, OrderTerm, ScalarSubquery, SelectItem, SelectQuery, SQLType, Star, and_predicates, column_refs)
+from engine.sql_ast import (Abs, Aggregate, BinaryExpr, BlankAsZero, BooleanExpr, ColumnRef, Comparison, DatePart, InPredicate, Join, Literal, LongestRun, OrderTerm, Rounded, ScalarSubquery, SelectItem, SelectQuery, SQLType, Star, and_predicates, column_refs)
 
 _FUNCTIONS = {SUM: "SUM", AVG: "AVG", MIN: "MIN", MAX: "MAX", MEDIAN: "MEDIAN", DEVIATION: "STDEV"}
 VALUE = "value"
@@ -266,6 +266,8 @@ def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
         if not isinstance(program.measure, LineOrder):     # where a line stands decides which it is; it is no figure of the answer
             select += (SelectItem(value, VALUE),)
         where = _where(None if printed else _data_lines(table), *map(_condition, program.where), _present(program.measure))
+        if program.nth > 1:        # the one line at that place, the places before it skipped, a tie broken by sheet order
+            return SelectQuery(select, sql_table(table), where=where, order_by=(OrderTerm(value, order), OrderTerm(ColumnRef(sql_table(table), LINE, SQLType.INTEGER))), limit=1, offset=program.nth - 1)
         if program.count > 1:      # exactly that many lines, a tie broken by sheet order
             return SelectQuery(select, sql_table(table), where=where, order_by=(OrderTerm(value, order), OrderTerm(ColumnRef(sql_table(table), LINE, SQLType.INTEGER))), limit=program.count)
         # every tied line, in sheet order: its line number leads the row, so both programs order tied lines by it
@@ -279,6 +281,8 @@ def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
             value, guard = Aggregate(_FUNCTIONS[program.function], _measure(program.measure)), _present(program.measure)
         where = _where(None if printed else _data_lines(table), *map(_condition, program.where), _is_null(key, negated=True), guard)
         ranked = OrderTerm(Abs(value) if program.by_size else value, order)
+        if program.nth > 1:        # the one group at that place, a tie broken by the key
+            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked, OrderTerm(key)), limit=1, offset=program.nth - 1)
         if program.count > 1:      # exactly that many groups, a tie broken by the key
             return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked, OrderTerm(key)), limit=program.count)
         return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked,), limit=1, with_ties=True)
@@ -402,6 +406,13 @@ def _check_query(program: Check, catalog: Catalog) -> SelectQuery:
 
 def to_query(program: Program, catalog: Catalog) -> SelectQuery:
     """The typed query a program means."""
+    if isinstance(program, Stated):     # the figure as a scalar, over its unit, rounded: a calculation of one branch
+        expression = _scalar(program.figure, catalog)
+        if program.power:
+            expression = BinaryExpr(expression, "/", Literal(10 ** program.power, SQLType.INTEGER))
+        if program.places is not None:
+            expression = Rounded(expression, program.places)
+        return SelectQuery((SelectItem(expression, VALUE),), ONE_ROW)
     if isinstance(program, Check):
         return _check_query(program, catalog)
     if isinstance(program, Show):
@@ -455,7 +466,7 @@ def to_plan(program: Program, catalog: Catalog, slug: str = "program", whole_tab
     """The one plan both deterministic emitters read; whole_tables: each table it reads declared whole (plan_schema)."""
     query = to_query(program, catalog)
     schema = plan_schema(query, catalog, whole_tables)
-    plan = lower_calculation(slug, query, schema, ()) if isinstance(program, (Calc, Check)) else lower_select_query(slug, query, schema, ())
+    plan = lower_calculation(slug, query, schema, ()) if isinstance(program, (Calc, Check, Stated)) else lower_select_query(slug, query, schema, ())
     # The store holds a number as the sheet's float: both programs read it as its shortest decimal, one exact reading.
     tables = tuple(replace(table, columns=tuple(replace(column, binary_float=column.type == SQLType.REAL) for column in table.columns)) for table in plan.tables)
     return replace(plan, tables=tables)

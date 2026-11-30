@@ -76,9 +76,11 @@
     // A label merged down over the header's lines ("State" beside "Benefits" over "Total, Federal, State") sits in
     // the merge's first cell, above the line that names the other columns: the header cell under it is blank, and
     // the states' column was named "Column A" (MACPAC's Medicaid spending by state, 2026-11-28). It names its column.
+    // The merge may be wider than its column ("Geographic area" merged over the states' column and an empty one beside
+    // it, down the header's five lines): it names the first of its columns (the Census Bureau's school finances).
     const mergedDown=c=>{
       const at=start+bounds.s.r, column=c+bounds.s.c;
-      const merge=merges.find(m=>m.s.c===column&&m.e.c===column&&m.s.r<at&&m.e.r>=at);
+      const merge=merges.find(m=>m.s.c===column&&m.e.c>=column&&m.s.r<at&&m.e.r>=at);
       return merge?named(rows[merge.s.r-bounds.s.r]?.[c]):'';
     };
     const headers=inferredHeader?rows[start].map((v,c)=>filled(v)?v:(mergedDown(c)||v)):Array(width).fill(null);
@@ -101,17 +103,104 @@
     const keep=Array.from({length:width},(_,c)=>c);
     let columns=keep.map(c=>!shifted&&start>=0&&named(headers[c])?named(headers[c]):'Column '+letter(c));
     if(unnamedPopulated.length&&start>=0&&!shifted)warnings.push('Unnamed columns '+unnamedPopulated.map(letter).join(', ')+' were kept with column-letter names.');
-    if(start>0&&count(rows[start-1])>=2){
-      const parent=rows[start-1], absolute=start-1+bounds.s.r;
+    // A header may stand on several lines: a label over a group of columns ("Federal sources" over "Total" and
+    // "Title I"), a name written down its column ("General" over "formula" over "assistance"), a blank line between
+    // them. Every such line above the header's own names the columns under it, the upper line first. A year printed
+    // over its columns ("2024" merged over "Number of Mines" and "Production") names them as a word does: left out,
+    // the two years' columns were told apart only by their letters (the EIA's coal production by state, 2026-11-28).
+    // Read from the one line directly above, and only where it was merged, three sources of revenue each named
+    // "Total 1" were told apart by their letters and no question could name one (the Census Bureau's school finances,
+    // 2026-11-29). A name line holds short texts and years only. A line whose cells fill the first columns with no
+    // gap and no cell merged across columns is a title, and so is one cell alone unless it is merged across columns
+    // beyond the first: a title and everything above it name nothing. A blank line ends the header too, unless a cell
+    // merged down to the header's own line spans it (the first column's label, merged down five lines, one of them
+    // blank): a page's titles stand over a blank line, and beside them a wide sheet holds the titles and notes of its
+    // other pages, which fill no first columns (the FAA's airmen by year, a hundred columns: "as of December 31"
+    // would have named every year).
+    const upper=[];
+    if(start>0&&!shifted){
+      const mergedAcross=(r,c)=>merges.some(m=>m.s.r<=r+bounds.s.r&&m.e.r>=r+bounds.s.r&&m.s.c<=c+bounds.s.c&&m.e.c>=c+bounds.s.c&&m.e.c>m.s.c);
+      const reach=merges.filter(m=>m.s.r<start+bounds.s.r&&m.e.r>=start+bounds.s.r).map(m=>m.s.r-bounds.s.r);
+      const top=reach.length?Math.min(...reach):start;
+      for(let r=start-1;r>=0&&upper.length<6;r--){
+        const at=rows[r].map((v,c)=>filled(v)?c:-1).filter(c=>c>=0);
+        if(!at.length){if(r<top)break;continue;}
+        const across=at.some(c=>mergedAcross(r,c));
+        const names=rows[r].every(v=>!filled(v)||year(v)||(text(v)&&v.trim().length<=60));
+        const title=at.length===1?at[0]===0||!across:at.every((c,i)=>c===i)&&!across;
+        if(!names||title)break;
+        upper.push(r);
+      }
+    }
+    if(upper.length){
+      const headRow=start+bounds.s.r;
+      // What a name line says over a column: the cell of a merge that covers it there and ends above the header's
+      // line (one that reaches it names its column already, mergedDown); its own cell; or the nearest cell to its
+      // left on that line when that cell is a label over a group: unmerged, over a column the header names, with
+      // nothing directly under it, it reaches to the next cell of its line.
+      const coveredOn=(r,j)=>merges.some(m=>m.s.r<=r+bounds.s.r&&m.e.r>=r+bounds.s.r&&m.s.c<=j+bounds.s.c&&m.e.c>=j+bounds.s.c);
+      // A column the header names with nothing over it from this line down: only the header's own line says what it is.
+      const bare=(r,j)=>{
+        if(j>=width||filled(rows[r][j])||coveredOn(r,j)||!filled(headers[j]))return false;
+        for(let line=r+1;line<start;line++)if(filled(rows[line][j])||coveredOn(line,j))return false;
+        return true;
+      };
+      // Labels directly over names are labels over groups only where the sheet shows it: the header's names repeat
+      // in blocks of one width, the labels stand that width apart, one inside each block, over nothing else ("Balance",
+      // "Exports" and "Imports", each centred over "Total", "Goods", "Services"; a label at its block's first column
+      // reads the same). The blocks are those of the one place the names repeat from; none where two places fit.
+      const grouped=new Map();
+      const blocks=r=>{
+        if(grouped.has(r))return grouped.get(r);
+        const labels=rows[r].map((v,j)=>j).filter(j=>filled(rows[r][j])&&!coveredOn(r,j)&&filled(headers[j])&&filled(rows[r+1]?.[j]));
+        const every=rows[r].filter(filled).length;
+        const span=labels.length>=2?labels[1]-labels[0]:0;
+        const found=[];
+        if(span>=2&&labels.length===every&&labels.every((j,k)=>!k||j-labels[k-1]===span)){
+          for(let from=Math.max(0,labels[0]-span+1);from<=labels[0]&&from+labels.length*span<=width;from++){
+            const names=k=>JSON.stringify(Array.from({length:span},(_,i)=>named(headers[from+k*span+i])));
+            if(labels.every((label,k)=>names(k)===names(0)&&Array.from({length:span},(_,i)=>from+k*span+i).every(j=>j===label||bare(r,j))))found.push(from);
+          }
+        }
+        const held=found.length===1?labels.map((label,k)=>({from:found[0]+k*span,to:found[0]+(k+1)*span-1,label})):[];
+        grouped.set(r,held);
+        return held;
+      };
+      const over=(r,c)=>{
+        const R=r+bounds.s.r, C=c+bounds.s.c;
+        const covering=column=>merges.find(m=>m.s.r<=R&&m.e.r>=R&&m.s.c<=column&&m.e.c>=column);
+        const merge=covering(C);
+        if(merge)return merge.e.r<headRow?named(rows[merge.s.r-bounds.s.r]?.[merge.s.c-bounds.s.c]):'';
+        const block=blocks(r).find(held=>c>=held.from&&c<=held.to);
+        if(block)return named(rows[r][block.label]);
+        if(filled(rows[r][c])){
+          // Its own cell. Directly over a name, with a bare column beside it, it may be a part of its column's name
+          // ("General" over "formula") or a label over that column and its neighbours ("Red meat" over "Beef", beside
+          // "Veal"): nothing on the sheet says which, and it names nothing.
+          const ambiguous=filled(headers[c])&&filled(rows[r+1]?.[c])&&bare(r,c+1);
+          return ambiguous?'':named(rows[r][c]);
+        }
+        for(let left=c-1;left>=0;left--){
+          if(covering(left+bounds.s.c))return '';
+          if(!filled(rows[r][left]))continue;
+          // Nothing directly under a label over a named column: it stands over its group, and reaches to the next cell
+          // of its line. Directly over a name, it reaches no further than its block.
+          return filled(headers[left])&&!filled(rows[r+1]?.[left])?named(rows[r][left]):'';
+        }
+        return '';
+      };
       columns=columns.map((name,i)=>{
         const c=keep[i];
-        const merge=merges.find(m=>m.s.r===absolute&&m.e.r===absolute&&m.s.c<=c+bounds.s.c&&m.e.c>=c+bounds.s.c);
-        // A year printed over its columns ("2024" merged over "Number of Mines" and "Production") names them as a
-        // word does: left out, the two years' columns were told apart only by their letters, and no question
-        // about a year could be read (the EIA's coal production by state, 2026-11-28).
-        const over=merge&&parent[merge.s.c-bounds.s.c];
-        const group=text(over)?over.trim():typeof over==='number'&&Number.isFinite(over)?String(over):'';
-        return group&&group!==name?group+' '+name:name;
+        // A column the header leaves unnamed and no line fills is no column of the table: it keeps its letter.
+        if(!named(headers[c])&&!below(c).length)return name;
+        const parts=[];
+        for(const r of [...upper].reverse()){
+          const part=over(r,c);
+          if(part&&part!==parts[parts.length-1])parts.push(part);
+        }
+        const own=named(headers[c]);
+        if(own&&parts[parts.length-1]===own)parts.pop();
+        return parts.length?parts.join(' ')+(own?' '+own:''):name;
       });
     }
     columns=columns.map(name=>name.replace(/[\uD800-\uDFFF]/gu,'\uFFFD'));

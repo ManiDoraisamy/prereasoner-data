@@ -331,6 +331,106 @@ def test_a_number_under_a_magnitude_is_read_at_its_size() -> None:
     assert magnitude_scores({number("1"): 4.0, number("1000"): 9.0}, {"g03": 0.9, NONE: 0.05})[number("1000")] == 9.0, "a number the reading already holds keeps its score"
 
 
+def test_a_figure_asked_by_its_sign_compares_with_zero() -> None:
+    """Fresh dev's second round, 2026-11-29: "how many rows have a negative projected average annual percent change"
+    counted the lines whose cell is "-0.2", and "did state 2 experience an overall net job loss in 1978" checked the
+    total above 0: neither question states a number, so no comparison with zero was built (FD-0229, FD-0190; both
+    answered with no warning, both right by a written query). The order call asks which side of zero the question asks
+    about; zero joins the reading as its stated number under that comparison, and only where the API holds a sign
+    likelier than neither."""
+    from engine.program.closed import SIGN_QUESTION, order_record, order_scores
+    from engine.program.names import GT, LT, SLOT_COMPARISON
+    asked = order_record("how many rows have a negative change")[1]["figure_sign"]
+    assert asked["instructions"] == SIGN_QUESTION and set(asked["criteria"]) == {"s00", "s01", NONE}
+    zero, below, above = coordinate(SLOT_NUMBER, "0"), coordinate(SLOT_COMPARISON, LT), coordinate(SLOT_COMPARISON, GT)
+    read = order_scores({}, {"figure_sign": {"s00": 0.9, "s01": 0.02, NONE: 0.05}})
+    assert read[zero] > 0 and read[below] == read[zero] and above not in read, read
+    assert order_scores({}, {"figure_sign": {"s00": 0.1, "s01": 0.1, NONE: 0.8}}) == {}, "no sign likelier than neither"
+    assert order_scores({}, {"figure_sign": {"s01": 0.9, NONE: 0.05}})[above] > 0
+    held = order_scores({zero: 99.0, below: -3.0}, {"figure_sign": {"s00": 0.9, NONE: 0.05}})
+    assert held[zero] == 99.0 and held[below] > 0, "a score the reading holds higher stays; a lower one is raised"
+
+
+def test_a_figure_asked_rounded_or_in_a_unit_is_stated_so() -> None:
+    """Fresh dev's second round, 2026-11-29: "the average propane rack price, rounded to two decimal places" was
+    answered 1.63545888594164456233 and "the average daily total public debt, in trillions of dollars rounded to two
+    decimal places" 4241235792784.94: the figures were right and not stated as asked (seven questions ask a rounding;
+    two were right, all seven by a written query). The order call asks how many decimal places and whether billions or
+    trillions; where the API holds one likelier than none the reading scores places:<n> and unit:<power>, and the
+    decoder states its one-number programs so, first."""
+    from engine.program.closed import PLACES_QUESTION, UNIT_QUESTION, order_record, order_scores
+    from engine.program.decoder import Decoder
+    from engine.program.language import Agg, Col, Stated, coordinates
+    from engine.program.names import AVG, SLOT_PLACES, SLOT_UNIT
+    from engine.program.scoring import Reading
+    asked = order_record("the average price, rounded to two decimal places")[1]
+    assert asked["answer_places"]["instructions"] == PLACES_QUESTION and asked["answer_unit"]["instructions"] == UNIT_QUESTION
+    assert set(asked["answer_places"]["criteria"]) == {"p00", "p01", "p02", "p03", "p04", NONE} and set(asked["answer_unit"]["criteria"]) == {"u09", "u12", NONE}
+    read = order_scores({}, {"answer_places": {"p02": 0.9, NONE: 0.05}, "answer_unit": {"u12": 0.8, NONE: 0.1}})
+    assert read[coordinate(SLOT_PLACES, 2)] > 0 and read[coordinate(SLOT_UNIT, 12)] > 0 and len(read) == 2, read
+    assert order_scores({}, {"answer_places": {"p02": 0.1, NONE: 0.8}, "answer_unit": {"u09": 0.1, NONE: 0.8}}) == {}
+    catalog = _catalog()
+    table = catalog.tables[0]
+    measure = next(Col(table.id, at) for at in range(len(table.columns)) if catalog.column_kind(Col(table.id, at)) == "number")
+    average = Agg(AVG, measure, table.id)
+    for gold in (Stated(average, places=2), Stated(average, power=12, places=2), Stated(average, power=9)):
+        names = coordinates(gold, catalog.column_kind)
+        assert (coordinate(SLOT_PLACES, 2) in names) == (gold.places == 2) and (coordinate(SLOT_UNIT, gold.power) in names) == bool(gold.power)
+        decoded = Decoder(catalog).decode(Reading({name: 1.0 for name in names}), k=50)
+        assert decoded.programs[0].program == gold, (gold, [found.program for found in decoded.programs[:3]])
+    # with no such coordinate no program is stated
+    plain = Decoder(catalog).decode(Reading({name: 1.0 for name in coordinates(average, catalog.column_kind)}), k=50)
+    assert plain.programs[0].program == average and not any(isinstance(found.program, Stated) for found in plain.programs)
+
+
+def test_the_count_question_says_when_three_or_more_values_are_named() -> None:
+    """The decoder keeps every named value of a column as one condition only where the reading's count of the values
+    the question names is three or more (named:many). Fresh dev FD-0344, 2026-11-30: the count question read two ("Greene
+    and New York counties") and a third value that scored beside them made a set of three; messy46 ("revenue by sales
+    channel") read none and was kept to three channels. FD-0314 ("across Collin, Dallas and Denton counties") reads
+    three, FD-0211 (five fuel categories) four or more."""
+    from engine.program.closed import named_count_scores
+    from engine.program.names import MANY_NAMED, SLOT_NAMED
+    many = coordinate(SLOT_NAMED, MANY_NAMED)
+    assert named_count_scores({}, {"value_count": {"kc": 0.431, "kd": 0.270, NONE: 0.113, "kb": 0.112, "ka": 0.074}})[many] > 0
+    assert named_count_scores({}, {"value_count": {"kd": 0.485, NONE: 0.227, "kc": 0.118, "kb": 0.098, "ka": 0.072}})[many] > 0
+    for counts in ({"kb": 0.483, "kc": 0.175, NONE: 0.120, "kd": 0.111, "ka": 0.110}, {NONE: 0.954, "kd": 0.028, "ka": 0.011}, {"ka": 0.709, NONE: 0.201}):
+        assert many not in named_count_scores({}, {"value_count": counts}), counts
+    assert named_count_scores({"x": 1.0}, {}) == {"x": 1.0}
+
+
+def test_the_second_of_a_ranking_is_one_line_or_group() -> None:
+    """DataBench test, 2026-11-29: "which country has the second-highest rent" and "the second most popular category"
+    were read as the two highest and answered with two lines (4 of the 32 answers given unwarned and wrong that a
+    written query had right). The order call asks whether the question wants the one item at a place of a ranking
+    below its top; where the API holds a place likelier than none the reading scores nth:<n>, and the decoder builds
+    its ranks of one again, answering that place, first."""
+    from engine.program.closed import NTH_QUESTION, order_record, order_scores
+    from engine.program.decoder import Decoder
+    from engine.program.language import Col, Rank, coordinates
+    from engine.program.names import COUNT, ENTITY_GROUP, ENTITY_LINE, HIGHEST, SLOT_NTH
+    from engine.program.scoring import Reading
+    asked = order_record("which country has the second-highest rent")[1]
+    assert asked["rank_place"]["instructions"] == NTH_QUESTION and set(asked["rank_place"]["criteria"]) == {"n02", "n03", "n04", "n05", NONE}
+    read = order_scores({}, {"rank_place": {"n02": 0.9, NONE: 0.05}})
+    assert read[coordinate(SLOT_NTH, 2)] > 0 and len(read) == 1, read
+    assert order_scores({}, {"rank_place": {"n02": 0.1, NONE: 0.8}}) == {}
+    catalog = _catalog()
+    table = catalog.tables[0]
+    columns = [Col(table.id, at) for at in range(len(table.columns))]
+    measure = next(column for column in columns if catalog.column_kind(column) == "number")
+    name = next(column for column in columns if catalog.column_kind(column) != "number")
+    top = Rank(ENTITY_LINE, table.id, HIGHEST, (), measure, (name,))
+    for gold in (Rank(ENTITY_LINE, table.id, HIGHEST, (), measure, (name,), nth=2), Rank(ENTITY_GROUP, table.id, HIGHEST, (), None, key=name, function=COUNT, nth=3)):
+        names = coordinates(gold, catalog.column_kind)
+        assert coordinate(SLOT_NTH, gold.nth) in names
+        decoded = Decoder(catalog).decode(Reading({held: 1.0 for held in names}), k=50)
+        assert decoded.programs[0].program == gold, (gold, [found.program for found in decoded.programs[:3]])
+    # with no place read, no rank answers one
+    plain = Decoder(catalog).decode(Reading({held: 1.0 for held in coordinates(top, catalog.column_kind)}), k=50)
+    assert plain.programs[0].program == top and not any(isinstance(found.program, Rank) and found.program.nth > 1 for found in plain.programs)
+
+
 def test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows() -> None:
     """Fresh dev as served, 2026-11-28: "in how many months of 2021 did deaths exceed 19,000" was read as deaths above
     2021: the year question took the year the rows belong to for a year a column is compared with, and its answer
@@ -568,7 +668,7 @@ def test_answer_reads_decodes_and_chooses_through_its_calls() -> None:
     transport = FakeTransport(rule)
     said = _with_transport(transport, lambda: answer(question, prepared, RequestTables(prepared.catalog)))
     names = [list(body["questions"]) for body in transport.bodies]
-    assert names[-1] == ["reading"] and ["said_above", "said_below"] in names and ["line_order", "line_run", "number_magnitude", "number_range", "series_figure"] in names and any("value" in called for called in names), names
+    assert names[-1] == ["reading"] and ["said_above", "said_below"] in names and ["answer_places", "answer_unit", "figure_sign", "line_order", "line_run", "number_magnitude", "number_range", "rank_place", "series_figure"] in names and any("value" in called for called in names), names
     assert len(names) in (4, 5), names
     assert said.listed_rows and said.probabilities is not None and len(said.probabilities) == min(len(said.listed_rows), CHOOSE_K) + 1
     assert said.listed_answers == tuple(answer_key(rows) for rows in said.listed_rows)
@@ -818,7 +918,7 @@ TESTS = [
     test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_choice_alone,

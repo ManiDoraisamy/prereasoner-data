@@ -10,7 +10,7 @@ from functools import cmp_to_key
 import re
 from typing import Generic, TypeVar
 
-from engine.numeric import decimal_deviation, decimal_divide, decimal_median, wire_document
+from engine.numeric import decimal_deviation, decimal_divide, decimal_median, decimal_round, wire_document
 from engine.sql_ast import DAYS_PER_UNIT, day_number
 
 T = TypeVar("T")
@@ -142,10 +142,10 @@ class View(Generic[T]):
                 origins.append(origin)
         return View(name, tuple(materialized), self.row_limit, tuple(origins))
 
-    def sort(self, name, keys, descending, limit=None, ties_on=0):
+    def sort(self, name, keys, descending, limit=None, ties_on=0, offset=0):
         """ORDER BY with explicit NULLS LAST; emitters supply deterministic tie keys. With ``ties_on``,
         a row equal to the last kept row on the first ``ties_on`` keys is kept too (FETCH FIRST n ROWS
-        WITH TIES)."""
+        WITH TIES). ``offset`` rows are skipped before the limit's (LIMIT n OFFSET k)."""
 
         def compare(left, right, terms=None):
             pairs = zip(keys(left), keys(right), descending, strict=True)
@@ -162,11 +162,11 @@ class View(Generic[T]):
 
         indices = sorted(range(len(self.rows)), key=cmp_to_key(lambda i, j: compare(self.rows[i], self.rows[j])))
         ordered = [self.rows[i] for i in indices]
-        end = limit
+        end = limit if limit is None else offset + limit
         if limit is not None and ties_on and limit > 0:
             while end < len(ordered) and compare(ordered[end], ordered[limit - 1], ties_on) == 0:
                 end += 1
-        return View(name, tuple(ordered[:end]), self.row_limit, tuple(self.source_rows[i] for i in indices[:end]))
+        return View(name, tuple(ordered[offset:end]), self.row_limit, tuple(self.source_rows[i] for i in indices[offset:end]))
 
     def cross(
         self,
@@ -405,6 +405,11 @@ def TEXT(value):
 def ABS(value):
     """A number's size, its sign dropped."""
     return None if value is None else abs(value)
+
+
+def ROUND(value, places):
+    """A number rounded to a stated number of decimal places, halves away from zero (engine/numeric.py decimal_round)."""
+    return None if value is None else decimal_round(Decimal(value) if not isinstance(value, Decimal) else value, places)
 
 
 def BLANK_ZERO(value):

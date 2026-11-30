@@ -51,7 +51,7 @@ from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.decoder import table_reach
 from engine.program.index import index_of
 from engine.program.language import SECTION, Col, PeriodSpan, peers_name, period_from_name
-from engine.program.names import (BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, LAST, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD,
+from engine.program.names import (BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, coordinate)
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
@@ -673,6 +673,25 @@ def counted_value_scores(scores: Mapping[str, float], record: ReadingRecord, fie
     return out
 
 
+def named_count_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
+    """named:many at W * (log P(three, or four or more) - log of the likeliest of none, one and two) where that is
+    positive: the count question holds that the question names three or more cell values. Only there does the decoder
+    keep every named value of a column as one condition (engine/program/decoder.py one_of_atoms): a third value that
+    scores beside a named pair, and values that are examples of what a question means ("networks that do not air
+    sports", read as three of the other kinds), are no set the question names."""
+    counts = fields.get("value_count")
+    if not counts:
+        return dict(scores)
+    keys = [f"k{chr(97 + at)}" for at in range(len(VALUE_COUNTS))]
+    many = sum(counts.get(option, 0.0) for option in keys[2:])
+    fewer = max(counts.get(option, 0.0) for option in (NONE, *keys[:2]))
+    term = W * (_log(many) - _log(fewer))
+    out = dict(scores)
+    if term > 0:
+        out[coordinate(SLOT_NAMED, MANY_NAMED)] = round(term, SCORE_DIGITS)
+    return out
+
+
 def section_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> dict[str, float]:
     """A table's section on the shown and key slots where the slot was answered without it among the options (a table
     wider than OPTIONS_MOST): one below every offered option, as api_scores reads any coordinate of an answered slot the
@@ -912,6 +931,7 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
     scores = value_set_scores(scores, set_names, set_probabilities, linked)
     if record.counted:
         scores = counted_value_scores(scores, record, fields)
+        scores = named_count_scores(scores, fields)
     scores = composed_period_scores(scores, record, fields)
     if said_words and said_fields:
         scores = said_scores(scores, said_words, said_fields)
@@ -941,6 +961,44 @@ FIGURES_OF = {"f00": MEDIAN, "f01": DEVIATION}
 RANGE_QUESTION = ("Does the question keep the rows whose number lies between two numbers it states, a range with a lower "
                   "and an upper end, rather than above or below one number?")
 RANGE_OPTIONS = {"b00": "between two numbers the question states, both ends included"}
+# A figure asked by its sign: "how many rows have a negative change", "did the state see a net job loss" state no
+# number, so no comparison was built and the count matched a cell that happened to hold a negative figure. The API
+# says which side of zero the question asks about; zero joins the reading as its stated number under that comparison.
+# It asks for a test of the sign, not for a figure's name: "the average monthly trade surplus" asks the amount of a
+# figure called a surplus, and was read as the months above zero under a wording that listed such names.
+SIGN_QUESTION = ("Does the question keep or count rows by the sign of a figure, or ask whether a figure is below zero or "
+                 "above zero, with no number stated to compare it with (how many rows have a negative change; was there a "
+                 "net loss; did it fall)? Choose the side of zero it tests. none if it asks for the amount of a figure, "
+                 "whatever the figure is called (the trade surplus, the deficit, the loss), if it compares with a number "
+                 "it states, or if it does not test a sign.")
+SIGN_OPTIONS = {"s00": "below zero", "s01": "above zero"}
+SIGNS_OF = {"s00": LT, "s01": GT}
+# A figure asked rounded, or in a unit of magnitude: "the average price, rounded to two decimal places" was answered
+# 1.63545888594164456233, and "in trillions of dollars" 4241235792784.94 (fresh dev's second round: seven questions
+# ask a rounding, two were right). The API says how many decimal places and which unit; the decoder states its
+# one-number programs so (engine/program/language.py Stated). A unit is a billion or a trillion only (Stated).
+# The question must say to round: a count is a whole number without being asked rounded, and a wording that offered "a
+# whole number" was chosen for "how many drivers were retired", whose stated twins took the choice's mass from the count.
+PLACES_QUESTION = ("Does the question itself say to round its answer (rounded to two decimal places, to the nearest whole "
+                   "number, to one decimal)? Choose the rounding it states. none if it does not say to round, whatever "
+                   "kind of number its answer is: a count, a year or an amount asked plainly is not asked rounded.")
+PLACES_OPTIONS = {"p00": "rounded to the nearest whole number", "p01": "rounded to 1 decimal place", "p02": "rounded to 2 decimal places",
+                  "p03": "rounded to 3 decimal places", "p04": "rounded to 4 decimal places"}
+PLACES_OF = {"p00": 0, "p01": 1, "p02": 2, "p03": 3, "p04": 4}
+UNIT_QUESTION = ("Does the question itself write that its answer is to be given in billions or in trillions (in billions of "
+                 "dollars, in trillions)? Choose the unit it writes. none if the question does not write the word billions or "
+                 "trillions for its answer, however large the figure it asks for; none if it writes thousands or millions, or "
+                 "writes a billion or a trillion only as a number to compare with.")
+UNIT_OPTIONS = {"u09": "in billions", "u12": "in trillions"}
+UNITS_OF = {"u09": 9, "u12": 12}
+# A place of a ranking below its top. The top one and several from the top ("the two highest") are ranks the reading
+# call's questions read already; "the second highest" was read as the two highest and answered with two lines.
+NTH_QUESTION = ("Does the question ask for the one item that stands second, third, fourth or fifth when the items are ranked "
+                "by a figure or a count it names (the second highest rent, the third largest city, the second most common "
+                "category)? Choose its place. none if it asks for the top one, for several from the top (the two highest, "
+                "the top 3), or names a place with no figure to rank by (who finished second, the third row).")
+NTH_OPTIONS = {"n02": "the second", "n03": "the third", "n04": "the fourth", "n05": "the fifth"}
+NTH_OF = {"n02": 2, "n03": 3, "n04": 4, "n05": 5}
 
 
 # A number written under a magnitude: the word reader reads "one million" as nothing and the stated number as 1, and
@@ -984,15 +1042,22 @@ def order_record(question: str) -> tuple[dict, dict]:
     the first or the last lines of a table as the sheet lists them ("the first venue", "the last 3 entries"), or
     neither; whether it counts the most lines in a row ("how many consecutive wins"), or not; whether it asks for
     a median or a standard deviation, figures the reading call's aggregate question does not offer; whether it
-    keeps rows whose number lies between two numbers it states, a comparison that question does not offer; and whether
-    it writes a number under a magnitude ("one million", "40k"), which the word reader reads at its digits. It is a call of
+    keeps rows whose number lies between two numbers it states, a comparison that question does not offer; whether
+    it writes a number under a magnitude ("one million", "40k"), which the word reader reads at its digits; and whether
+    it asks about figures by their sign ("a negative change", "a net loss"), which states no number; and how it asks
+    its figure stated: rounded to a number of decimal places, in billions or in trillions; and whether it asks for
+    the one item at a place of a ranking below its top ("the second highest"). It is a call of
     its own, so the reading call's body is the same whether it is asked or not; the endpoint answers each question of
     a call by itself (a question added here moved no other answer on 40 questions, 2026-11-26)."""
     return {"question": question}, {"line_order": {"instructions": ORDER_QUESTION, "criteria": {**ORDER_OPTIONS, NONE: "neither"}},
                                     "line_run": {"instructions": RUN_QUESTION, "criteria": {**RUN_OPTIONS, NONE: "neither"}},
                                     "series_figure": {"instructions": FIGURE_QUESTION, "criteria": {**FIGURE_OPTIONS, NONE: "neither"}},
                                     "number_range": {"instructions": RANGE_QUESTION, "criteria": {**RANGE_OPTIONS, NONE: "no"}},
-                                    "number_magnitude": {"instructions": MAGNITUDE_QUESTION, "criteria": {**MAGNITUDE_OPTIONS, NONE: "no number is written under a magnitude"}}}
+                                    "number_magnitude": {"instructions": MAGNITUDE_QUESTION, "criteria": {**MAGNITUDE_OPTIONS, NONE: "no number is written under a magnitude"}},
+                                    "figure_sign": {"instructions": SIGN_QUESTION, "criteria": {**SIGN_OPTIONS, NONE: "neither"}},
+                                    "answer_places": {"instructions": PLACES_QUESTION, "criteria": {**PLACES_OPTIONS, NONE: "no rounding is asked"}},
+                                    "answer_unit": {"instructions": UNIT_QUESTION, "criteria": {**UNIT_OPTIONS, NONE: "neither"}},
+                                    "rank_place": {"instructions": NTH_QUESTION, "criteria": {**NTH_OPTIONS, NONE: "none of these"}}}
 
 
 def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
@@ -1001,10 +1066,15 @@ def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, 
     lines by where they stand, or counts the most in a row, only where one is set (engine/program/decoder.py
     table_frames). A median or a standard deviation it holds likelier than neither joins the same way as
     aggregate:median or aggregate:stdev, and a range between two stated numbers as comparison:between, each of which
-    the decoder offers only where set."""
+    the decoder offers only where set. A sign it holds likelier than neither joins as the number 0 under below or
+    above ("a negative change" keeps the figures below 0, "a net loss" checks a total against 0). A rounding or a unit
+    it holds likelier than none joins as places:<n> or unit:<power of ten>, which state a one-number program, and a
+    place of a ranking it holds likelier than none as nth:<n>, which a rank of one answers."""
     out = dict(scores)
     for field, slot, read in (("line_order", SLOT_ORDER, ORDER_ENDS_OF), ("line_run", SLOT_ORDER, {"r00": RUN}),
-                              ("series_figure", SLOT_AGGREGATE, FIGURES_OF), ("number_range", SLOT_COMPARISON, {"b00": BETWEEN})):
+                              ("series_figure", SLOT_AGGREGATE, FIGURES_OF), ("number_range", SLOT_COMPARISON, {"b00": BETWEEN}),
+                              ("answer_places", SLOT_PLACES, PLACES_OF), ("answer_unit", SLOT_UNIT, UNITS_OF),
+                              ("rank_place", SLOT_NTH, NTH_OF)):
         probabilities = fields.get(field) or {}
         if not probabilities:
             continue
@@ -1013,6 +1083,16 @@ def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, 
             term = W * (_log(probabilities.get(key, 0.0)) - math.log(none))
             if term > 0:
                 out[coordinate(slot, value)] = round(term, SCORE_DIGITS)
+    # a sign the API holds likelier than neither: zero as the stated number, under below or above, each at that term
+    # unless the reading already holds it higher
+    signs = fields.get("figure_sign") or {}
+    if signs:
+        none = max(signs.get(NONE, 0.0), P_FLOOR)
+        for key, op in SIGNS_OF.items():
+            term = round(W * (_log(signs.get(key, 0.0)) - math.log(none)), SCORE_DIGITS)
+            if term > 0:
+                for name in (coordinate(SLOT_NUMBER, number_text(0)), coordinate(SLOT_COMPARISON, op)):
+                    out[name] = max(out.get(name, term), term)
     return out
 
 

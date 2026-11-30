@@ -697,6 +697,7 @@ class PythonEmitter:
                         f"            descending={tuple(item.descending for item in view.order)!r},",
                         f"            limit={view.limit!r},",
                         *([f"            ties_on={view.ties_on!r},"] if view.ties_on else []),
+                        *([f"            offset={view.offset!r},"] if view.offset else []),
                         "        )",
                     ]
                 )
@@ -1234,7 +1235,8 @@ class PythonEmitter:
         values: set[str],
     ) -> str:
         if isinstance(value, FunctionValue):
-            return f"{value.function}({self._python_value(plan, value.operand, row, tables, values)})"
+            places = "" if value.places is None else f", {int(value.places)}"
+            return f"{value.function}({self._python_value(plan, value.operand, row, tables, values)}{places})"
         if isinstance(value, SpanValue):
             end = "None" if value.end is None else self._python_value(plan, value.end, row, tables, values)
             start = self._python_value(plan, value.start, row, tables, values)
@@ -1376,7 +1378,7 @@ def _orm_value(plan, value):
         raise TypeError("a span is not a join value")
     if isinstance(value, FunctionValue):
         operand = _orm_value(plan, value.operand)
-        if value.function in {"MONTH", "YEAR", "YEAR_MONTH", "ABS", "BLANK_ZERO"}:
+        if value.function in {"MONTH", "YEAR", "YEAR_MONTH", "ABS", "BLANK_ZERO", "ROUND"}:
             raise TypeError(f"{value.function} is not a join value")
         return (
             f"cast({operand}, Text)"

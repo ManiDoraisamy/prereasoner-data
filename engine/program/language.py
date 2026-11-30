@@ -10,7 +10,7 @@ from typing import TypeAlias
 
 from engine.program.names import (CELL_AGGREGATES, ORDER_ENDS, SUM, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
                                   MINUS, NE, NUMBER_AGGREGATES, SERIES_AGGREGATES, OVER, PLUS, RANK, RANK_ENTITIES, ROW_OPS, SHOW, SLOT_AGGREGATE, SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE,
-                                  SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION, SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, GRAINS, BREAKDOWN_GRAINS, PERCENT_OP, coordinate)
+                                  SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION, SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, GRAINS, BREAKDOWN_GRAINS, PERCENT_OP, coordinate, SLOT_PLACES, SLOT_UNIT, SLOT_NTH)
 from engine.program.semantics import fold, number_text
 from engine.sheet.names import P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, PERIOD_KINDS
 
@@ -475,6 +475,9 @@ class Rank:
            "which year had the most hires", "which month were the most games played"), the group's cell '2026-08', 2026,
            or the month as the column writes it ("October"; its number where the cells name it in digits alone, 10);
            None groups by the key's values.
+    nth    the place of the ranking the answer stands at: 1, its top with every tied one; above 1, the one line or
+           group that stands there alone ("the second highest rent", "the third most common category"), the places
+           before it skipped, a tie broken by sheet order (a line) or by the key (a group). Up to NTH_MOST.
     """
     entity: str
     table: str
@@ -489,10 +492,15 @@ class Rank:
     mark: str | None = None
     count: int = 1
     grain: str | None = None
+    nth: int = 1
 
     def __post_init__(self):
         if self.grain is not None and (self.grain not in GRAINS or self.entity != ENTITY_GROUP):
             raise ValueError("only a group rank groups a date key by its year-month, year or month of any year")
+        if type(self.nth) is not int or not 1 <= self.nth <= NTH_MOST:
+            raise ValueError("a rank's place is the first to the fifth")
+        if self.nth > 1 and (self.count != 1 or self.entity == ENTITY_PEER or isinstance(self.measure, LineOrder) or self.mark is not None):
+            raise ValueError("the nth of a ranking is one line or one group, ranked by a figure")
         if not isinstance(self.count, int) or self.count < 1 or (self.count > 1 and self.entity == ENTITY_PEER):
             raise ValueError("a rank keeps one or more lines or groups, and one peer column")
         if self.entity not in RANK_ENTITIES:
@@ -562,6 +570,8 @@ class Check:
             for side in (self.left, self.right):
                 if side is not None and (not isinstance(side, (Show, Agg, Calc)) or (isinstance(side, Show) and (side.listing or len(side.shown) != 1))):
                     raise ValueError("versus reads programs of one number each")
+            if _one_figure_twice(self.left, self.right):
+                raise ValueError("versus compares two figures: one function of measures sharing a column, over the same lines, is one figure twice")
             return
         if self.quantifier == SAME:
             a, b = self.left, self.right
@@ -604,6 +614,19 @@ class Check:
         for side in (self.left, self.right):
             if side is not None and (not isinstance(side, (Show, Agg, Calc)) or (isinstance(side, Show) and (side.listing or len(side.shown) != 1))):
                 raise ValueError("versus reads programs of one number each")
+        if _one_figure_twice(self.left, self.right):
+            raise ValueError("versus compares two figures: one function of measures sharing a column, over the same lines, is one figure twice")
+
+
+def _one_figure_twice(left: "Program", right: "Program | None") -> bool:
+    """Two aggregates of one function over the same lines whose measures share a column: a column against its own size, or
+    against itself added across its peers. Whether one is above the other is a fact of the arithmetic, not of the sheet
+    ("did commercial pilots outnumber private ones" was answered No by 28 of 47 listed readings, each the 2025 column's
+    size against the column itself over one set of lines, 2026-11-29). The same column over two sets of lines, or under
+    two functions, is two figures."""
+    return (isinstance(left, Agg) and isinstance(right, Agg) and left.function == right.function and left.table == right.table
+            and set(left.where) == set(right.where) and left.taken == right.taken and left.measure is not None and right.measure is not None
+            and bool(set(measure_columns(left.measure)) & set(measure_columns(right.measure))))
 
 
 @dataclass(frozen=True, slots=True)
@@ -645,7 +668,38 @@ class Breakdown:
         return (*self.keys, *((self.unit,) if self.unit is not None else ()))
 
 
-Program: TypeAlias = Show | Agg | Rank | Calc | Check | Breakdown
+STATED_PLACES_MOST = 6              # a figure is stated rounded to this many decimal places at most
+NTH_MOST = 5                        # a rank answers the place asked, down to the fifth (Rank.nth)
+STATED_POWERS = (9, 12)             # the units a figure is restated in: billions and trillions (Stated)
+
+
+@dataclass(frozen=True, slots=True)
+class Stated:
+    """One number as the question asks it stated: in a unit of magnitude ("in trillions of dollars": divided by ten to
+    ``power``), then rounded to ``places`` decimal places ("rounded to two decimal places"), halves away from zero. The
+    figure is a program of one number: an aggregate, a calc, or a show of one cell. A unit is a billion or a trillion
+    only: a sheet that writes its figures in thousands or millions holds figures of a thousand or a million and more,
+    so nothing in a figure says whether "in millions" is already how it stands; no sheet's own unit leaves a figure
+    of a billion."""
+    figure: "Show | Agg | Calc"
+    power: int = 0
+    places: int | None = None
+
+    def __post_init__(self):
+        figure = self.figure
+        if not isinstance(figure, (Show, Agg, Calc)) or (isinstance(figure, Show) and (figure.listing or len(figure.shown) != 1)):
+            raise ValueError("a stated figure is a program of one number")
+        if isinstance(figure, Calc) and figure.magnitude:
+            raise ValueError("a stated figure reads a calc as it is, not its size")
+        if self.power not in (0, *STATED_POWERS):
+            raise ValueError("a figure is restated in billions or trillions")
+        if self.places is not None and (isinstance(self.places, bool) or not isinstance(self.places, int) or not 0 <= self.places <= STATED_PLACES_MOST):
+            raise ValueError(f"a figure is rounded to 0 to {STATED_PLACES_MOST} decimal places")
+        if not self.power and self.places is None:
+            raise ValueError("a stated figure states a unit, a rounding or both")
+
+
+Program: TypeAlias = Show | Agg | Rank | Calc | Check | Breakdown | Stated
 
 
 def _sides(program: "Check") -> tuple["Program", ...]:
@@ -667,6 +721,8 @@ def _compares_with(condition: Condition, number: float) -> bool:
 
 def is_sound(program: Program) -> bool:
     """A program that says something: a column does not rank or show under a condition fixing that same column to one value, nor group or rank by itself. Conditions are free otherwise: a measure may compare with a number (61.2), a list may hold a word (18.2)."""
+    if isinstance(program, Stated):
+        return is_sound(program.figure)
     if isinstance(program, Calc):
         return is_sound(program.left) and is_sound(program.right)
     if isinstance(program, Check):
@@ -686,7 +742,8 @@ def is_sound(program: Program) -> bool:
     if isinstance(program, Breakdown):      # a group fixed to one value is one figure, an agg; the unit too
         return not fixed & (measured | set(program.groups)) and not measured & set(program.groups)
     if program.entity == ENTITY_LINE:      # "the 5 highest ages" shows the column it ranks; one line's own measure is an agg
-        return not fixed & (measured | set(program.shown)) and (program.count > 1 or not measured & set(program.shown))
+        # the place asked below the top has no agg to be: "the second highest rent" shows the rent it ranks
+        return not fixed & (measured | set(program.shown)) and (program.count > 1 or program.nth > 1 or not measured & set(program.shown))
     if program.entity == ENTITY_GROUP:
         return program.key not in measured and program.key not in fixed and not fixed & measured
     return True
@@ -694,6 +751,8 @@ def is_sound(program: Program) -> bool:
 
 def form_of(program: Program) -> str:
     """The form a program answers in. A figure only its unit splits answers as one figure does: an agg."""
+    if isinstance(program, Stated):
+        return form_of(program.figure)
     if isinstance(program, Breakdown):
         return BREAKDOWN if program.keys else AGG
     return SHOW if isinstance(program, Show) else AGG if isinstance(program, Agg) else RANK if isinstance(program, Rank) else CHECK if isinstance(program, Check) else CALC
@@ -719,6 +778,8 @@ def columns_of(program: Program) -> frozenset[Col]:
 
 
 def tables_of(program: Program) -> tuple[str, ...]:
+    if isinstance(program, Stated):
+        return tables_of(program.figure)
     if isinstance(program, Calc):
         return tuple(dict.fromkeys(tables_of(program.left) + tables_of(program.right)))
     if isinstance(program, Check):
@@ -729,6 +790,8 @@ def tables_of(program: Program) -> tuple[str, ...]:
 
 
 def conditions_of(program: Program) -> tuple[Condition, ...]:
+    if isinstance(program, Stated):
+        return conditions_of(program.figure)
     if isinstance(program, Calc):
         return conditions_of(program.left) + conditions_of(program.right)
     if isinstance(program, Check):
@@ -842,6 +905,8 @@ def _body_coordinates(program: Program) -> list[str]:
             names.append(coordinate(SLOT_VALUE, program.table, fold(program.mark)))
         if program.count > 1:
             names.append(coordinate(SLOT_NUMBER, number_text(program.count)))
+        if program.nth > 1:
+            names.append(coordinate(SLOT_NTH, str(program.nth)))
     for condition in program.where:
         names.extend(condition_coordinates(condition))
     return names
@@ -849,6 +914,9 @@ def _body_coordinates(program: Program) -> list[str]:
 
 def coordinates(program: Program, column_kind=None) -> tuple[str, ...]:
     """Every coordinate a program fills, each once, in a stable order: the form first, then its answer type when column_kind says what its columns hold. In a calc, the coordinates only the left side fills are also named as that side's, since a - b is not b - a."""
+    if isinstance(program, Stated):     # the figure's own coordinates, then how the question asks it stated
+        stated = ([coordinate(SLOT_UNIT, program.power)] if program.power else []) + ([coordinate(SLOT_PLACES, program.places)] if program.places is not None else [])
+        return tuple(dict.fromkeys((*coordinates(program.figure, column_kind), *stated)))
     names = [coordinate(SLOT_FORM, form_of(program))]
     if column_kind is not None:
         names.append(coordinate(SLOT_ANSWER_TYPE, answer_type_of(program, column_kind)))
@@ -862,6 +930,8 @@ def coordinates(program: Program, column_kind=None) -> tuple[str, ...]:
 
 
 def answer_type_of(program: Program, column_kind) -> str:
+    if isinstance(program, Stated):
+        return answer_type_of(program.figure, column_kind)
     """The coarse type a program answers with. column_kind(Col) says a column's value kind; where it is a catalog's own
     (Catalog.column_kind), a rank across columns compared by period answers with a date (Catalog.peers_kind: "which
     surveyed year was highest" is answered 1978, the column's name), any other with the name of a column."""
@@ -898,5 +968,5 @@ def _type_of_column(column: Col, column_kind) -> str:
     return A_NUMBER if kind == "number" else A_DATE if kind in ("date", "period") else A_NAME
 
 
-__all__ = ["Absent", "Across", "Agg", "Taken", "Between", "Breakdown", "Calc", "Check", "OneOf", "Col", "Compare", "CompareColumns", "CompareLine", "Condition", "Contains", "DateOf", "Equals", "InPeriod", "InYears", "InSection", "IsBlank", "IsNumber", "LineOrder", "Measure", "NotEquals", "OnLine", "PercentOf", "PeriodSpan", "Program", "Rank", "RowArithmetic", "SECTION", "Show", "Size", "Words",
+__all__ = ["Absent", "Across", "Agg", "Stated", "STATED_POWERS", "STATED_PLACES_MOST", "Taken", "Between", "Breakdown", "Calc", "Check", "OneOf", "Col", "Compare", "CompareColumns", "CompareLine", "Condition", "Contains", "DateOf", "Equals", "InPeriod", "InYears", "InSection", "IsBlank", "IsNumber", "LineOrder", "Measure", "NotEquals", "OnLine", "PercentOf", "PeriodSpan", "Program", "Rank", "RowArithmetic", "SECTION", "Show", "Size", "Words",
            "TOGETHER", "addresses_printed", "answer_type_of", "coordinates", "shown_together", "shows_its_choice", "conditions_of", "form_of", "measure_columns", "tables_of", "peers_name"]

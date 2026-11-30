@@ -10,8 +10,15 @@ which refuses a workbook of more than eight worksheets. Without it the engine is
 
 Totals only. No question, answer, reading or id is printed, and the report written to
 regress/sets/frozen_reads/<date>-<tag>.json holds counts alone: how many answers are right before the retry (the
-engine's own) and after it, what the person gets (an answer, a question back, a chat reply, an error), and the counts
-by mark, by route, by answer form and by domain. A run's own progress file (regress/results/frozen/<tag>/progress.jsonl:
+engine's own), after it, and with the Retry of every likely-wrong answer clicked too (clicked_right, as
+run_dev_decisions --served counts it), what the person gets (an answer, a question back, a chat reply, an error), and
+the counts by mark, by route, by answer form and by domain.
+
+--system neon|opus reads the same set by a model alone, as regress/run_public.py reads our dev sets by one (the
+retry's own prompt over each workbook as a client sends it, one written query a question, graded by the set's key):
+the row of the accuracy table a launch fills (owner, 2026-11-29). Its report holds counts alone too (right, and what
+each question came to: right, wrong, called unanswerable, failed, refused by the clients' limits), with the run's spend;
+--cap stops it at a dollar amount. A run's own progress file (regress/results/frozen/<tag>/progress.jsonl:
 an id and its outcome per question, for --resume) stays on the machine that ran it and is not for reading.
 
 Needs a live Postgres (KB_PG_*) and the deployment's GOOGLE_API_KEY: the bodies the recorded answers lack are sent to
@@ -20,6 +27,7 @@ read can be replayed. The messy benchmark's frozen split is read by its own owne
 --split frozen), which also reports totals only.
 
 usage: python -X utf8 -m regress.run_frozen --set unseen|frozen --tag NAME [--upload [sidebar|web]] [--threads 4] [--resume]
+       python -X utf8 -m regress.run_frozen --set unseen --tag NAME --system neon|opus [--cap 15] [--resume]
 """
 from __future__ import annotations
 
@@ -35,6 +43,7 @@ import torch
 
 import engine.llm as llm
 import regress.run_dev_decisions as dev
+from engine.tables import LIKELY_WRONG
 from regress import eval_sets
 
 READS = eval_sets.SETS / "frozen_reads"
@@ -53,9 +62,56 @@ def totals(rows: list[dict]) -> dict:
         return dict(sorted(groups.items()))
 
     return {"n": len(rows), "first_right": sum(row["first_right"] for row in rows), "final_right": sum(row["final_right"] for row in rows),
+            "clicked_right": sum(bool(row.get("clicked_right", row["final_right"])) for row in rows),
             "first": tally("first", "first_right"), "final": tally("final", "final_right"), "level": tally("level", "first_right"),
             "route": tally("route", "first_right"), "retried": tally("retried", "final_right"),
             "form": tally("form", "final_right"), "domain": tally("domain", "final_right")}
+
+
+def alone(args, name: str, folder: str, items, commit: str, dirty: bool) -> int:
+    """The set read by a model alone (--system): one written query a question over the workbook as a client sends it,
+    counts only."""
+    import collections
+
+    import regress.run_public as public
+    run = f"frozen-{args.tag}"
+    ledger = public.Ledger(run, args.cap)
+    out = dev.ROOT / "regress" / "results" / "frozen" / args.tag
+    out.mkdir(parents=True, exist_ok=True)
+    progress = out / f"progress-{args.system}.jsonl"
+    held = {}
+    if args.resume and progress.exists():
+        held = {row["id"]: row for row in (json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip())}
+        held = {key: row for key, row in held.items() if row.get("outcome") != "failed"}     # a failed call is asked again
+    started = time.time()
+    with open(progress, "w", encoding="utf-8", newline="\n") as sink:
+        for row in held.values():
+            sink.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+        sink.flush()
+        # the run's own progress lines hold a count, the time and the spend: no question, answer or id
+        public.run_frontier(args.system, items, sink, set(held), ledger, f"{datetime.date.today().isoformat()}-{args.tag}-{name}-{args.system}-{os.getpid()}", args.threads)
+    rows = [json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip()]
+    forms, domains = {item.id: item.form for item in items}, {item.id: item.family for item in items}
+
+    def tally(of: dict) -> dict:
+        groups: dict = {}
+        for row in rows:
+            held = groups.setdefault(str(of.get(row["id"])), {"n": 0, "right": 0})
+            held["n"] += 1
+            held["right"] += bool(row.get("right"))
+        return dict(sorted(groups.items()))
+
+    report = {"set": folder, "questions": len(items), "tag": args.tag, "date": datetime.date.today().isoformat(), "system": args.system,
+              "upload": "sidebar", "commit": commit, "dirty": dirty, "seconds": round(time.time() - started, 1), "spend_usd": round(ledger.total(), 2),
+              "totals": {"n": len(rows), "right": sum(bool(row.get("right")) for row in rows),
+                         "outcome": dict(sorted(collections.Counter(str(row.get("outcome")) for row in rows).items())),
+                         "form": tally(forms), "domain": tally(domains)}}
+    READS.mkdir(parents=True, exist_ok=True)
+    target = READS / f"{report['date']}-{args.tag}-{args.system}.json"
+    target.write_bytes((json.dumps(report, indent=1, sort_keys=True) + "\n").encode("utf-8"))
+    print(json.dumps(report["totals"]), flush=True)
+    print(f"-> {target}", flush=True)
+    return 0
 
 
 def main() -> int:
@@ -66,12 +122,18 @@ def main() -> int:
                         help="send each workbook as a client does: sidebar (default), or web")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--resume", action="store_true", help="skip the questions this tag's progress file already holds")
+    parser.add_argument("--system", choices=("neon", "opus"), help="read the set by this model alone, in place of the served entry")
+    parser.add_argument("--cap", type=float, default=15.0, help="with --system: stop at this many dollars of API spend")
     args = parser.parse_args()
     torch.set_num_threads(args.threads)
     # the code this run reads with is the code loaded now: its commit is read before the first question, not after the last
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip())
     name, folder, load = SETS[args.which]
+    if args.system:
+        with dev.capturing():
+            items = load()
+        return alone(args, name, folder, items, commit, dirty)
     upload = UPLOADS.get(args.upload)
     out = dev.ROOT / "regress" / "results" / "frozen" / args.tag
     out.mkdir(parents=True, exist_ok=True)
@@ -100,10 +162,12 @@ def main() -> int:
                     book, tables = dev.workbook_key(item, upload), dev.tables_of(item, upload)
                 first, final = entry.ask(tables, item.question)
                 row = dev.served_row(item, name, first if isinstance(first, dict) else {}, final if isinstance(final, dict) else {})
+                if row["level"] == LIKELY_WRONG and row["first"] == "answer":     # the Retry a likely-wrong answer offers, clicked
+                    row["clicked_right"] = dev.served_outcome(item, entry.click(tables, item.question, final))[1]
             except Exception as error:     # a request that raises (an upload the importer refuses too) is an error the person sees
                 row = {"id": item.id, "set": name, "route": None, "level": None, "first": "error", "first_right": False, "final": "error",
                        "final_right": False, "retried": False, "why": type(error).__name__}
-            row = {key: row.get(key) for key in ("id", "route", "level", "first", "first_right", "final", "final_right", "retried")}
+            row = {key: row[key] for key in ("id", "route", "level", "first", "first_right", "final", "final_right", "retried", "clicked_right") if key in row}
             row.update(form=item.form, domain=item.family, seconds=round(time.perf_counter() - clock, 1))
             sink.write(json.dumps(row, ensure_ascii=False) + "\n")
             sink.flush()

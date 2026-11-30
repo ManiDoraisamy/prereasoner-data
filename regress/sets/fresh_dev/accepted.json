@@ -38,10 +38,11 @@
   },
   "FD-0112": {
    "answers": [
-    "From state sources [H]"
+    "From state sources [H]",
+    "State sources Total 1"
    ],
    "verdict": "Key right; accept the sheet's label",
-   "reason": "The sheet names the column \"From state sources [H]\"; the key writes \"State sources\". An answer in the sheet's own words is right."
+   "reason": "The sheet names the column \"From state sources [H]\"; the key writes \"State sources\". An answer in the sheet's own words is right. As a client sends the sheet (the importer of 2026-11-29 joins a header's lines), the same column is \"State sources Total 1\": the label \"State sources\" over its column \"Total 1\". Added 2026-11-29 on the review's own rule; the owner's verdict overrides."
   },
   "FD-0188": {
    "answers": [

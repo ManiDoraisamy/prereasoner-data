@@ -5,6 +5,137 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A header on several lines names its columns from every line; a lone label over repeated labels is a panel's name; three or four values named together are one condition; a rank answers the place asked (2026-11-30)
+
+Written from the fresh dev answers still wrong after the entry below, each read against its sheet as a client sends
+it, and from the public test answers given unwarned and wrong (the served run of 2026-11-29); each is generic, none a
+word list.
+
+- **A header on several lines** (`web/public/lib/workbook-import.js` `normalize`, the one importer of every client).
+  The importer took a header from one line, and a label from the line directly above it only where that label was
+  merged across columns. The Census Bureau's school finances print a header on five lines: the first column's label
+  merged down beside an empty column, a label over each group of columns with nothing merged ("Federal sources",
+  "State sources", "Local sources"), a blank line, names written down their columns. Three columns were each named
+  "Total 1" and told apart by their letters, and "which source provided the largest share" was answered "Total 1
+  [column F]" marked very likely correct. Every line of names above the header's own now names the columns under it,
+  the upper line first:
+  - a cell merged across columns names each column of its merge, on any of the lines; a merge that reaches the
+    header's line names its first column even where it is wider than that column;
+  - a label with nothing directly under it, over a column the header names, stands over its group and reaches to the
+    next cell of its line;
+  - a cell directly over a name is its column's ("Long-term debt" over "issued"), unless the column beside it has
+    nothing over it: then it stands on the sheet exactly as a label over both columns would ("Red meat" over "Beef"
+    beside "Veal" is "General" over "formula" beside "Total"), nothing says which, and it names nothing. Two rules that
+    guessed were measured and withdrawn: joining it to its own column wrote "Red meat Beef" beside a plain "Veal",
+    and reaching rightward wrote "General Compensatory";
+  - labels directly over names are labels over groups where the sheet shows it: the header's names repeat in blocks
+    of one width, the labels stand that width apart, one inside each block ("Balance", "Exports", "Imports", each
+    centred over "Total", "Goods", "Services"). The blocks are those of the one place the names repeat from.
+  What ends the header: a line that is not short texts and years; a title (cells filling the first columns with no
+  gap and none merged across columns, or one cell alone that is not merged across columns beyond the first); and a
+  blank line, unless a cell merged down to the header's line spans it. The last rule is the FAA's: its sheet of a
+  hundred columns holds each printed page's titles and notes side by side over a blank line, and "as of December 31"
+  would have named every year.
+- **A panel's name** (`engine/sheet/line_roles.py` `_over_repeated_labels`, signal `S_ALONE_OVER_REPEATS`). The NSF
+  prints clinical-trials R&D by kind of institution: "All institutions", "Doctorate", "Nondoctorate", "Public",
+  "Private", each alone on its line over the same seven labels. The sheet sets the five names in bold; the flat text
+  a client sends holds no style, so each was a line of the list, "Nonfederal clinical trials R&D" was five lines, and
+  the nondoctorate institutions' figure added the lines called "Nondoctorate" or "Nonfederal". A lone label in the
+  first column whose lines of figures carry, in order, the labels under another lone label is a band: two or more
+  such labels over the same run of two or more labels. One lone label, or lone labels over different lines, stay
+  lines of the list.
+- **Three or four values named together** (`engine/program/decoder.py` `one_of_atoms`, `NAMED_VALUES_MOST`;
+  `engine/program/closed.py` `named_count_scores`, the coordinate `named:many`). The reading's set question reads up
+  to four values as named together (`closed.VALUE_SET_MOST`), and the decoder built each pair of the three likeliest
+  only: "the Senate's salaries across Collin, Dallas and Denton counties" and five fuel categories listed by name had
+  no reading in any list. Where the reading holds three or more values of one column named, all of them, up to four,
+  are also one condition; the pairs stay. Three limits, each from a replay that lost right answers without it:
+  - only where the reading's own count says the question names three or more values (the value-count question's
+    "3" and "4 or more" together likelier than none, one or two): a third value that scored beside a named pair made
+    a set of three ("Greene and New York counties" took New York City's region), and kinds a question only means were
+    read as examples ("networks that do not air sports" as three of the other kinds; "revenue by sales channel" kept
+    to three channels). The count opens the set and adds nothing to its score;
+  - not on a column of dates: "April through June of 2024" is a period, and its months named as values took every
+    year's;
+  - not on a column of figures or times: "a finish time under 46:58" is a comparison, and four of the times under it
+    named as values counted four.
+  What it leaves: values a question means and does not name ("how many are or were journalists", four positions that
+  say so; "held in the United States", three cities) are a class, read by what the cells hold and not by this set.
+- **The place asked of a ranking** (`engine/program/language.py` `Rank.nth`; `engine/sql_ast.py` `SelectQuery.offset`;
+  `engine/deterministic/` `SortedView.offset` in the plan, both emitters and `operators.sort`;
+  `engine/program/closed.py` `NTH_QUESTION`, the order call's `rank_place`). "Which country has the second-highest
+  rent" and "the second most popular category" were read as the two highest and answered with two lines: 4 of the 32
+  DataBench test answers given unwarned and wrong that a written query had right. A rank of one line or one group may
+  answer the place asked, the second to the fifth: the places before it are skipped (LIMIT 1 OFFSET n - 1), a tie
+  broken by sheet order for a line and by the key for a group, so the typed SQL and both programs keep the same one;
+  it may show the figure it ranks, since the place below the top has no aggregate to be. It is one operation of the
+  plan, the sort's offset, held to parity by `tests.test_program`. The order call asks whether the question wants the
+  one item at a place of a ranking by a figure or a count it names; several from the top, and a place with no figure
+  to rank by ("who finished second"), are none. The decoder builds each frame again with its ranks of one at that
+  place, only where the reading holds one. Written from the test set's own misses: on questions not read for it the
+  yield is small (0 of 400 DataBench training questions and 3 of 3,125 WikiTableQuestions training questions ask a
+  place).
+
+## A figure asked by its sign, a total read by the lines under it, a figure stated rounded or in billions and trillions; a section the other conditions hold and a figure against itself are not built (2026-11-29)
+
+Written from the fresh dev questions the engine's own answer missed and a model alone answered (the measurement of
+2026-11-29, `spider/results/RESULTS.md`): each is generic semantics, none a word list.
+
+- **A figure asked by its sign** (`engine/program/closed.py` `SIGN_QUESTION`, in the order call). "How many rows have a
+  negative change" and "did the state see a net job loss" state no number, so no comparison with zero was built: the
+  count matched a cell that held "-0.2" and the check asked whether the total was above zero. The order call asks which
+  side of zero the question tests; where the API holds one likelier than neither, zero joins the reading as its stated
+  number under below or above, and the existing comparisons and checks are built from it. The question asks for a test
+  of the sign and names the other case as none: a first wording that listed "a surplus, a deficit" as examples read
+  "the average monthly trade surplus", the amount of a figure, as the months above zero.
+- **A total read by the lines under it** (`engine/sheet/line_facts.py` `_heads_over`, `_no_chance`). The FAA prints each
+  region's total over its states, Washington each county over its unincorporated and incorporated parts and the
+  incorporated part over its cities. The upward reading sums every line since the last total it found, so one group
+  at the table's foot that does not close (a total of three commands beside loose lines) left every total above it
+  untied: all lines were records, and "the three states of the Central Region with the most pilots" answered the
+  region's own line. Each line, from the last up, is now also tried as the total of the lines that follow it, down to
+  the first line where its figures tie under the same counts the other readings ask; a total found under it stands for
+  its block, and a total of totals has no block of its own. A tie the table's length would produce by chance is none:
+  figures of size a and b tie a sum once in a times b lines, and a table holds its length over that product of such
+  ties (an hourly count of cyclists, a total beside its two sidewalks, tied the next three hours on 239 of 60,000
+  lines; a figure that is the sum of the others on its own line counts for nothing). What it leaves: questions about
+  the totals themselves ("how many counties", "which sub-regions") still read the records, since a printed line is
+  ranked and counted by nothing.
+- **A figure stated rounded, or in billions or trillions** (`engine/program/language.py` `Stated`;
+  `engine/sql_ast.py` `Rounded`; `engine/numeric.py` `decimal_round`; `engine/deterministic/` `FunctionValue("ROUND")`
+  in the plan, both emitters and `operators.ROUND`; `closed.py` `PLACES_QUESTION`, `UNIT_QUESTION`). "The average
+  price, rounded to two decimal places" was answered 1.63545888594164456233 and "in trillions of dollars"
+  4241235792784.94: the figure was right and not stated as asked. A one-number program (an aggregate, a calc, a show
+  of one cell) may be stated: divided by ten to the power of its unit, then rounded to a number of decimal places,
+  halves away from zero, one rounding for the SQL and the Python program. It is one operation of the plan, a
+  calculation of one branch, held to parity by `tests.test_program`. The order call asks how many decimal places and
+  whether billions or trillions; the decoder builds each frame again, stated, only where a question reads one. A unit
+  is a billion or a trillion only: a sheet that writes its figures in thousands or millions holds figures above a
+  thousand or a million, so nothing in a figure says whether "in millions" is how it already stands, and the engine
+  does not read a column's unit; no sheet's own unit leaves a figure of a billion. A unit candidate that comes out
+  under a thousandth fails in the verifier (the sheet already writes that unit), and the figure as it stands answers.
+  Both questions ask what the question itself writes: a first wording of the rounding ("a whole number: no decimal
+  place") read a plain count as asked rounded, and a first wording of the unit ("as a number of billions") read "the
+  average monthly gross receipt amount" as asked in billions at 0.55, the size of the figure and not a word of the
+  question. A count is never stated.
+- **A section the other conditions hold is one reading with them** (`engine/program/decoder.py`
+  `_without_held_sections`, `_best`). The totals rule put the Census Bureau's hunting and fishing licences under
+  "License taxes", and every reading that named the line was then listed twice, with and without "under license
+  taxes": the fifty listed held twenty-five readings and the right one fell out. A section that keeps every line a
+  program's other conditions keep says nothing they do not; two programs equal but for such sections are one reading,
+  and the k best list it once, by the higher-scored of the two. Both are still built. A first form refused the set of
+  conditions holding the section, so only the form without it was built: the reading's count of conditions then scored
+  the right "under Year 2023 and the period falls in 2023" below two-condition sets that were wrong, and three right
+  answers on the whole sheet were lost (the replay of 2026-11-30, `spider/results/RESULTS.md`). A section that narrows
+  the other conditions is another reading (a label two blocks hold, the lines of a county under its incorporated
+  part).
+- **A versus compares two figures** (`engine/program/language.py` `_one_figure_twice`). With the FAA's "Commercial--Total"
+  and "Private--Total" read as totals, "did commercial rotorcraft pilots outnumber private ones" listed 28 readings of
+  47 that set the 2025 column's size against the column itself over one set of lines, each answered No, and No was
+  served unwarned. Two aggregates of one function over the same lines, whose measures share a column, are one figure
+  twice and no check; the same column over two sets of lines, or under two functions, is two figures. The rule is the
+  same-top check's (2026-11-29, below), for the comparison of two aggregates.
+
 ## A same-top check ranks by two measures that share no column; a column of dates written in digits is dates (2026-11-29)
 
 Two rules from the dev sets' misses, each generic semantics and neither a word list.

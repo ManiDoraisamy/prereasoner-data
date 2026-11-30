@@ -10,17 +10,17 @@ Pruned on links, for the worst case: a question reads the tables its links reach
 from __future__ import annotations
 
 import heapq
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import combinations
-from typing import Callable, Sequence
+from typing import Callable, Mapping, Sequence
 
 from engine.program.catalog import Catalog, CatalogTable
 from engine.program.index import Atom, TableIndex, index_of
 from engine.program.semantics import fold
-from engine.program.language import (Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together)
+from engine.program.language import (Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together, Stated, STATED_POWERS)
 from engine.program.names import (BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, ANCHORS, ANYWHERE, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
                                   SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION,
-                                  SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, coordinate, slot_of)
+                                  SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED)
 from engine.program.scoring import DEFAULT_WEIGHTS, Reading, ScoredProgram, Weights, score_program
 from engine.sheet.names import PRINTED_ROLES
 
@@ -80,6 +80,7 @@ _PERIOD = f"{SLOT_PERIOD}:"
 RANK_COUNT_MOST = 50           # a rank keeps at most this many when the question states how many
 _ROUND = 9                     # scores compare at this many places, so a float's last bits, which follow the order terms were added in, never break a tie
 _CLOSE = 1e-8
+NAMED_VALUES_MOST = 4          # as many values as the reading's set question reads as named together (closed.VALUE_SET_MOST)
 _LINK_SLOTS = {SLOT_MEASURE: 0, SLOT_KEY: 0, SLOT_SHOWN: 0, SLOT_VALUE: 1, SLOT_CONTAINS: 1, SLOT_LINE: 1, SLOT_SECTION: 1, SLOT_TABLE: 2}
 _ATOM_KINDS = {IsNumber: 0, IsBlank: 1, InSection: 3, OnLine: 4}
 
@@ -337,7 +338,51 @@ class Decoder:
         for table in search.linked_tables():
             frames.extend(search.table_frames(table))
         frames.extend(search.cross_table_frames())
-        return _best(frames, k, self.policy)
+        # a figure the question asks stated in a unit or rounded: each frame again, its one-number programs stated so,
+        # scored by the coordinates that ask it; only where the order call's questions read one
+        plain = list(frames)
+        frames.extend(_Frame(frame.base + score, frame.slots, lambda options, b=frame.build, u=power, p=places: _stated_figure(b(options), u, p))
+                      for power, places, score in search.stated_ways() for frame in plain)
+        # the one line or group at a place of a ranking below its top ("the second highest"): each frame again, its
+        # ranks of one answering that place; only where the order call's question reads a place
+        frames.extend(_Frame(frame.base + score, frame.slots, lambda options, b=frame.build, n=nth: _nth_ranked(b(options), n))
+                      for nth, score in search.nth_ways() for frame in plain)
+        return _best(frames, k, self.policy, lambda program: _without_held_sections(program, self.indexes))
+
+
+def _without_held_sections(program: Program, indexes: Mapping[str, TableIndex]) -> Program:
+    """The program without the sections its other conditions hold already: a section that keeps every line a program's
+    other conditions keep says nothing they do not ("on the line hunting and fishing and under license taxes" keeps the
+    line "on the line hunting and fishing" keeps). Two programs equal but for such sections are one reading, and the
+    k best list it once, by the higher of the two: listed twice, the fifty held twenty-five readings of the Census
+    Bureau's state tax collections and the right one fell out (fresh dev FD-0107, 2026-11-29). Both are still built, so
+    the reading's own count of conditions scores each as it stands (a year's panel and its period, "under Year 2023
+    and the period falls in 2023", is the higher of its pair)."""
+    try:
+        if isinstance(program, Stated):
+            return replace(program, figure=_without_held_sections(program.figure, indexes))
+        if isinstance(program, Calc):
+            return replace(program, left=_without_held_sections(program.left, indexes), right=_without_held_sections(program.right, indexes))
+        if isinstance(program, Check):
+            return replace(program, left=_without_held_sections(program.left, indexes), right=None if program.right is None else _without_held_sections(program.right, indexes))
+        where = program.where
+        if len(where) < 2 or not any(isinstance(condition, InSection) for condition in where):
+            return program
+        index = indexes[program.table]
+        masks = {condition: index.mask(condition) for condition in where}
+        kept = list(where)
+        for condition in where:
+            if not isinstance(condition, InSection) or len(kept) < 2:
+                continue
+            others = -1
+            for other in kept:
+                if other is not condition:
+                    others &= masks[other]
+            if others & masks[condition] == others:
+                kept.remove(condition)
+        return program if len(kept) == len(where) else replace(program, where=tuple(kept))
+    except (ValueError, KeyError):        # a form that cannot stand without the section is its own reading
+        return program
 
 
 def _one_of_each_twin(scored: tuple) -> tuple:
@@ -393,7 +438,9 @@ def _bound(frame: _Frame, indices: tuple[int, ...]) -> float | None:
     return total
 
 
-def _best(frames: list[_Frame], k: int, policy: Policy) -> tuple[list[Program], int, int, int]:
+def _best(frames: list[_Frame], k: int, policy: Policy, reading_of: Callable[[Program], Program] | None = None) -> tuple[list[Program], int, int, int]:
+    """The k best programs of the frames, best first. ``reading_of`` gives the one reading two programs may both state
+    (_without_held_sections): only the first of them is listed."""
     heap: list[tuple[float, int, tuple[int, ...]]] = []
     candidates = 0
     for at, frame in enumerate(frames):
@@ -431,6 +478,11 @@ def _best(frames: list[_Frame], k: int, policy: Policy) -> tuple[list[Program], 
         if program is None or program in seen or not is_sound(program):
             continue
         seen.add(program)
+        if reading_of is not None:
+            reading = reading_of(program)
+            if reading != program and reading in seen:
+                continue
+            seen.add(reading)
         out.append(program)
     return out, candidates, len(frames), pops
 
@@ -466,15 +518,46 @@ class _Search:
     def positive(self, slot: str) -> list[str]:
         return [name for name in self.by_slot.get(slot, ()) if self.reading.score(name) > 0]
 
+    def stated_ways(self) -> list[tuple[int, int | None, float]]:
+        """How the reading asks a figure stated: (power of ten of its unit or 0, decimal places or None, score). The
+        likeliest unit and the likeliest rounding it scores above zero, together and, since a sheet may already hold
+        its figures in the unit asked, the rounding alone."""
+        def best(slot: str) -> tuple[int, float] | None:
+            names = sorted(self.positive(slot), key=lambda name: (round(-self.s(name), _ROUND), name))
+            return (int(names[0].split(":", 1)[1]), self.s(names[0])) if names else None
+        unit, places = best(SLOT_UNIT), best(SLOT_PLACES)
+        ways = []
+        if unit is not None and unit[0] in STATED_POWERS:
+            ways.append((unit[0], places[0] if places else None, unit[1] + (places[1] if places else 0.0)))
+        if places is not None:
+            ways.append((0, places[0], places[1]))
+        return ways
+
+    def nth_ways(self) -> list[tuple[int, float]]:
+        """The place of a ranking the reading asks for, below its top: (place, score) of the likeliest it scores above
+        zero, or nothing."""
+        names = sorted(self.positive(SLOT_NTH), key=lambda name: (round(-self.s(name), _ROUND), name))
+        return [(int(names[0].split(":", 1)[1]), self.s(names[0]))] if names else []
+
     def one_of_atoms(self, table: CatalogTable, index: TableIndex) -> list[Atom]:
         """"Germany or France", "1994 or 2009": a column whose values the reading scores positively, two or more of them,
-        kept as one condition; each pair of its three likeliest values. A value is read as Equals reads it: a number in a
-        number column as a number, any other as its text. A number is chosen among only where the question writes it (a
-        number it states, or a year): "more than 1 existing loan" names no "2 or 3"."""
+        kept as one condition; each pair of its three likeliest values, and, where it holds three or more, all of them
+        together, up to NAMED_VALUES_MOST ("the Senate's salaries across Collin, Dallas and Denton counties", "coal,
+        petroleum liquids, petroleum coke and natural gas": the reading's set question reads up to four values as named
+        together, and pairs alone built no reading of three; fresh dev, 2026-11-29), and only where the reading's count
+        of the values the question names is three or more (named:many, closed.named_count_scores): without it a third
+        value that scored beside a named pair made a set of three ("Greene and New York counties" took New York City's
+        region too), as did kinds a question only means ("networks that do not air sports"). Not in a column of dates or of
+        figures: "April through June of 2024" is a period, and its three months named as values took every year's;
+        "a finish time under 46:58" is a comparison, and four of the times under it named as values counted four
+        (WikiTableQuestions dev nt-8956). A value is read as Equals reads it:
+        a number in a number column as a number, any other as its text. A number is chosen among only where the question
+        writes it (a number it states, or a year): "more than 1 existing loan" names no "2 or 3"."""
         prefix = f"{table.id}."
         written = {float(name.split(":", 1)[1]) for name in self.positive(SLOT_NUMBER)}
         written |= {float(body) for body in (name.split(":", 1)[1] for name in self.positive(SLOT_PERIOD)) if body.isdigit()}
         stated: dict[int, list[str | float]] = {}
+        many = self.s(coordinate(SLOT_NAMED, MANY_NAMED)) > 0
         for name in sorted(self.positive(SLOT_VALUE), key=lambda name: (round(-self.s(name), _ROUND), name)):
             body = name.split(":", 1)[1]
             if not body.startswith(prefix):
@@ -493,11 +576,18 @@ class _Search:
         out = []
         for position, values in sorted(stated.items()):
             for kind in (str, float):
-                top = [value for value in values if isinstance(value, kind)][:3]
+                named = [value for value in values if isinstance(value, kind)]
+                top = named[:3]
                 for i in range(len(top)):
                     for j in range(i + 1, len(top)):
                         pair = tuple(sorted((top[i], top[j]), key=fold if kind is str else None))
                         out.append(index.atom_of(OneOf(Col(table.id, position), pair), position))
+                # not a column of dates or of figures: "April through June" is a period and "under 46:58" a comparison,
+                # each read by its own condition; their values named one by one are examples, four at most
+                # and only where the reading's count of the values the question names is three or more (named:many):
+                # the count opens the set and scores nothing, so the set stands by its values' scores as a pair does
+                if len(named) >= 3 and many and position not in index.date_columns and position not in index.number_columns:
+                    out.append(index.atom_of(OneOf(Col(table.id, position), tuple(sorted(named[:NAMED_VALUES_MOST], key=fold if kind is str else None))), position))
         return out
 
     def said_words(self) -> tuple[tuple[str, str], float] | None:
@@ -1370,7 +1460,10 @@ def _versus_aggregate(table_id, options, where, function, op, said=None):
     a, b = options
     if a == b:
         return None
-    return Check(VERSUS, Agg(function, a, table_id, where), op=op, right=Agg(function, b, table_id, where), said=said)
+    try:
+        return Check(VERSUS, Agg(function, a, table_id, where), op=op, right=Agg(function, b, table_id, where), said=said)
+    except ValueError:        # two measures sharing a column, over the same lines: one figure twice
+        return None
 
 
 def _line_rank(table, index, direction, where, measure, shown):
@@ -1415,6 +1508,27 @@ def _longest_run(table_id, where):
     """The most lines in a row the conditions keep, or None where a longest run cannot read them (a printed line)."""
     try:
         return Agg(LONGEST_RUN, None, table_id, where)
+    except ValueError:
+        return None
+
+
+def _nth_ranked(program, nth: int):
+    """A rank of one line or one group answering the nth place of its ranking; None for any other program."""
+    if not isinstance(program, Rank) or program.count != 1 or program.nth != 1:
+        return None
+    try:
+        return replace(program, nth=nth)
+    except ValueError:
+        return None
+
+
+def _stated_figure(program, power: int, places: int | None):
+    """A one-number program stated in a unit, rounded, or both; None for any other program, and for a count rounded
+    with no unit: it is a whole number as it stands, and its stated twin would answer the same under another line."""
+    if program is None or (not power and isinstance(program, Agg) and program.function in (COUNT, COUNT_DISTINCT, LONGEST_RUN)):
+        return None
+    try:
+        return Stated(program, power, places)
     except ValueError:
         return None
 

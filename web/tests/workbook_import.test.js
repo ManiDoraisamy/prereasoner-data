@@ -27,7 +27,7 @@ grouped['!merges']=[{s:{r:0,c:1},e:{r:0,c:2}}];
 assert.match(WORKBOOK_IMPORT.normalize(grouped,XLSX).csv,/"?ID"?,Amounts Net,Amounts Tax/);
 const yearly=XLSX.utils.aoa_to_sheet([['State',2024,null,2023,null],['Name','Mines','Production','Mines','Production'],['Alabama',18,14382,20,12043]]);
 yearly['!merges']=[{s:{r:0,c:1},e:{r:0,c:2}},{s:{r:0,c:3},e:{r:0,c:4}}];
-assert.equal(WORKBOOK_IMPORT.normalize(yearly,XLSX).csv.split('\n')[0],'Name,2024 Mines,2024 Production,2023 Mines,2023 Production');
+assert.equal(WORKBOOK_IMPORT.normalize(yearly,XLSX).csv.split('\n')[0],'State Name,2024 Mines,2024 Production,2023 Mines,2023 Production');
 const yearsHead=normalize([['Doctorates by field'],[],['Field',1978,1983,1988,1993],['Education',7194,7147,6362,6689],['Humanities',4231,3500,3558,4482]]);
 assert.equal(yearsHead.import.headerRow,3);
 assert.equal(yearsHead.csv.split('\n')[0],'Field,1978,1983,1988,1993');
@@ -39,6 +39,46 @@ const tall=XLSX.utils.aoa_to_sheet([['State','Benefits',null,null,'Administratio
 tall['!merges']=[{s:{r:0,c:0},e:{r:1,c:0}},{s:{r:0,c:1},e:{r:0,c:3}},{s:{r:0,c:4},e:{r:0,c:6}}];
 assert.equal(WORKBOOK_IMPORT.normalize(tall,XLSX).csv.split('\n')[0],
   'State,Benefits Total,Benefits Federal,Benefits State,Administration Total,Administration Federal,Administration State');
+// A header on five lines (the Census Bureau's school finances, 2026-11-29): the first column's label merged down the
+// header beside an empty column, a label over each group of columns with nothing merged, a blank line, names written
+// down their columns. Read from its last line alone, three sources each held a column "Total 1". "General" over
+// "formula" over "assistance", beside a column with nothing over it, names nothing: on the sheet it stands as "Red
+// meat" stands over "Beef" beside "Veal", and nothing says whether it is a part of its column's name or a label over
+// both columns; "Taxes and parent" over "government", beside a column with a line of its own above, is its column's.
+const stacked=XLSX.utils.aoa_to_sheet([['Table 5.','Percentage distribution of revenue'],[],[],
+  ['Geographic area',null,null,'Federal sources',null,'State sources',null,'Local sources',null],[],
+  [null,null,null,null,null,null,'General',null,'Taxes and parent'],[null,null,null,null,null,null,'formula',null,'government'],
+  [null,null,'Total','Total 1','Title I','Total 1','assistance','Total 1','contributions'],[],
+  ['Alabama',null,100,17.3,2.5,51.9,38.7,30.8,14.6],['Alaska',null,100,20.6,2.5,57.9,43.6,21.5,19.5]]);
+stacked['!merges']=[{s:{r:3,c:0},e:{r:7,c:1}}];
+assert.equal(WORKBOOK_IMPORT.normalize(stacked,XLSX).csv.split('\n')[0],
+  'Geographic area,Column B,Total,Federal sources Total 1,Federal sources Title I,State sources Total 1,'
+  +'State sources assistance,Local sources Total 1,Local sources Taxes and parent government contributions');
+// A label merged over two lines of the header names its columns on both, once; a line of names under it joins after it.
+const deep=XLSX.utils.aoa_to_sheet([['State','Total','Basis',null,null,null,'Status',null,null],[null,null,null,null,null,null,'All',null,'Limited'],
+  [null,null,'Child','Adult','Disabled','Aged','Total','65+','Total'],['Alabama',13,6,2,2,1,3,2,1]]);
+deep['!merges']=[{s:{r:0,c:0},e:{r:2,c:0}},{s:{r:0,c:1},e:{r:2,c:1}},{s:{r:0,c:2},e:{r:1,c:5}},{s:{r:0,c:6},e:{r:0,c:8}},{s:{r:1,c:6},e:{r:1,c:7}}];
+assert.equal(WORKBOOK_IMPORT.normalize(deep,XLSX).csv.split('\n')[0],
+  'State,Total,Basis Child,Basis Adult,Basis Disabled,Basis Aged,Status All Total,Status All 65+,Status Limited Total');
+// A label directly over a name, beside columns nothing is written over, is a label over its group only where the sheet
+// shows it: the names under it are the names under another label of its line (the Census Bureau's trade history:
+// "Balance", "Exports", each over "Goods", "Services", "Total"). Where they are not (the USDA's meat availability: "Red
+// meat" over "Beef", "Veal", "Pork"; "Poultry" over "Chicken", "Turkey") it names nothing, not even its own column:
+// "Red meat Beef" beside a plain "Veal" would say what the sheet does not. A name over a blank header cell is its column's.
+assert.equal(normalize([[null,'Balance',null,null,'Exports',null,null],['Period','Goods','Services','Total','Goods','Services','Total'],
+  ['2024',1,2,3,4,5,6],['2025',2,3,5,5,6,11]]).csv.split('\n')[0],
+  'Period,Balance Goods,Balance Services,Balance Total,Exports Goods,Exports Services,Exports Total');
+assert.equal(normalize([['Year',null,'Red meat',null,null,'Poultry',null,'Fish'],[null,'Population','Beef','Veal','Pork','Chicken','Turkey',null],
+  [2019,328,57.9,0.2,48.8,65.2,12.5,16.1],[2020,331,58.4,0.2,48.1,66.0,12.3,15.9]]).csv.split('\n')[0],
+  'Year,Population,Beef,Veal,Pork,Chicken,Turkey,Fish');
+// A title names nothing: its cells fill the first columns with no gap. Nor does one cell alone, or a line of figures.
+assert.equal(normalize([['Sales report','Draft'],['Region','Amount','Units'],['East',1,2]]).csv.split('\n')[0],'Region,Amount,Units');
+assert.equal(normalize([[null,null,'Updated in March'],['Region','Amount','Units'],['East',1,2]]).csv.split('\n')[0],'Region,Amount,Units');
+assert.equal(normalize([['Totals',null,7,9],['Region','Area','Amount','Units'],['East','x',1,2]]).csv.split('\n')[0],'Region,Area,Amount,Units');
+// Nor do a page's titles over a blank line, whatever stands beside them (the FAA's airmen by year: each printed
+// page's titles and notes in its own columns of one sheet).
+assert.equal(normalize([['TABLE 1',null,null,'TABLE 1'],['as of December 31',null,null,'Other'],[],['Category','2025','2024','2023'],['Pilots',1,2,3]])
+  .csv.split('\n')[0],'Category,2025,2024,2023');
 const blocks=normalize([['Year and area','Rate'],[],[1964,null],['Midwest',69.1],['South',64.4],[],[1965,null],['Midwest',68.1],['South',64.9],[],[]]);
 assert.equal(blocks.csv,'Year and area,Rate\n,\n1964,\nMidwest,69.1\nSouth,64.4\n,\n1965,\nMidwest,68.1\nSouth,64.9');
 assert.equal(blocks.import.dataRows,6);

@@ -12,7 +12,7 @@ from engine.deterministic import DeterministicAnalysis, ExecutionMode
 from engine.numeric import canonical_decimal
 from engine.prepared import SharedConnection
 from engine.program.catalog import CatalogTable
-from engine.program.language import Agg, Breakdown, Calc, Check, Col, Program, Rank, Show, tables_of
+from engine.program.language import Agg, Breakdown, Calc, Check, Col, Program, Rank, Show, Stated, tables_of
 from engine.program.lowering import to_plan, to_query
 from engine.program.names import ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, GRAIN_CALENDAR_MONTH, MAX, MIN
 from engine.program.store import RequestTables
@@ -31,6 +31,8 @@ class Result:
 
 def needs_peers(program: Program) -> tuple[str, ...]:
     """The tables whose melted view a program reads: a rank across peer columns, a figure of them cell by cell."""
+    if isinstance(program, Stated):
+        return needs_peers(program.figure)
     if isinstance(program, Calc):
         return needs_peers(program.left) + needs_peers(program.right)
     if isinstance(program, Agg):
@@ -73,7 +75,7 @@ def month_words(table: CatalogTable, position: int) -> dict[int, str]:
 
 def _displayed(program: Program, rows, tables: RequestTables) -> tuple[tuple, ...]:
     """Rows with the sheet's spelling back, and no row at all for a result that says nothing: a sum over no lines is one row of NULL."""
-    if isinstance(program, Rank) and program.entity == ENTITY_LINE and program.count == 1:
+    if isinstance(program, Rank) and program.entity == ENTITY_LINE and program.count == 1 and program.nth == 1:
         rows = [tuple(row[1:]) for row in rows]      # the line number that put tied lines in sheet order (lowering.TIED_LINE)
     if not rows or all(all(cell is None for cell in row) for row in rows):
         return ()

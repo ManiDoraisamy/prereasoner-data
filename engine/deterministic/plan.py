@@ -190,14 +190,20 @@ class BinaryValue:
 @dataclass(frozen=True)
 class FunctionValue:
     """A scalar function of one value: LOWER and TEXT of any value, MONTH and YEAR of a date (integers) and its
-    YEAR_MONTH (the text '2026-08'), ABS of a number, and BLANK_ZERO: a number whose blank counts 0."""
+    YEAR_MONTH (the text '2026-08'), ABS of a number, BLANK_ZERO: a number whose blank counts 0, and ROUND: a number
+    rounded to ``places`` decimal places (0 to 6), which no other function states."""
 
     function: str
     operand: Value
+    places: int | None = None
 
     def __post_init__(self) -> None:
-        if self.function not in {"LOWER", "TEXT", "MONTH", "YEAR", "YEAR_MONTH", "ABS", "BLANK_ZERO"}:
+        if self.function not in {"LOWER", "TEXT", "MONTH", "YEAR", "YEAR_MONTH", "ABS", "BLANK_ZERO", "ROUND"}:
             raise ValueError(f"unsupported scalar function: {self.function}")
+        if (self.function == "ROUND") != (self.places is not None):
+            raise ValueError("only ROUND states decimal places, and always states them")
+        if self.places is not None and (isinstance(self.places, bool) or not isinstance(self.places, int) or not 0 <= self.places <= 6):
+            raise ValueError("ROUND keeps 0 to 6 decimal places")
 
 
 @dataclass(frozen=True)
@@ -383,7 +389,8 @@ class SortedView:
     rows: a row equal to the last kept row on those terms is kept too (FETCH FIRST n ROWS WITH TIES).
     The later terms only order the kept rows, so both programs show them alike. ``shown``, when given,
     names the values the sorted rows keep, in order: a query may rank by a value it does not show ("the
-    customers' names, by total spend"), and the sort drops it in the same step, keeping the row order."""
+    customers' names, by total spend"), and the sort drops it in the same step, keeping the row order.
+    ``offset`` rows are skipped before the limit's ("the second highest": limit 1, offset 1), never with ties."""
 
     name: str
     source: str
@@ -391,6 +398,7 @@ class SortedView:
     limit: int | None = None
     ties_on: int = 0
     shown: tuple[str, ...] = ()
+    offset: int = 0
 
     def __post_init__(self):
         _require_identifier(self.name, "view name")
@@ -404,6 +412,8 @@ class SortedView:
             self.ties_on and self.limit is None
         ):
             raise ValueError("ties rank by leading sort keys under a limit")
+        if type(self.offset) is not int or self.offset < 0 or (self.offset and (self.limit is None or self.ties_on)):
+            raise ValueError("an offset skips rows under a limit, without ties")
         object.__setattr__(self, "shown", tuple(self.shown))
         for shown in self.shown:
             _require_identifier(shown, "shown value name")
@@ -1040,7 +1050,7 @@ class AnalysisPlan:
         if isinstance(value, LiteralValue):
             return type(value.value) in {int, Decimal}
         if isinstance(value, FunctionValue):
-            return value.function in {"MONTH", "YEAR", "ABS", "BLANK_ZERO"}
+            return value.function in {"MONTH", "YEAR", "ABS", "BLANK_ZERO", "ROUND"}
         return isinstance(value, (BinaryValue, SpanValue))
 
     def numeric_values(self) -> dict[str, frozenset[str]]:
