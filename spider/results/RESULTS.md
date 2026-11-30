@@ -9,6 +9,71 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The knowledgebase join on SemTab's Tough Tables (2T, Wikidata, 180 tables): cell entities as served precision .901, recall .514, F1 .654; column types as the head names them AF1 .203 (precision .247, recall .173); the knowledgebase's 23 tables hold the entities of 63.3% of the target cells and 23.9% of the distinct target entities (2026-12-01)
+
+- **What is measured** (`regress/run_semtab.py`; DECISIONS.md, same date). Tough Tables v3.0, Wikidata target
+  (Zenodo 10.5281/zenodo.7419275, CC BY 4.0), both of its splits: 180 tables (36 Valid, 144 Test), 667,244 cell
+  targets (CEA) and 540 column targets (CTA), fetched pinned by sha256 (`python -m regress.eval_sets fetch semtab_2t`).
+  Each table is read as a client's CSV gives it and prepared as serving prepares a request's table
+  (`KnowledgeQuery.prepare_table` through its cache): the knowledgebase-table head names each column's table (the
+  Decisions API where it names none), a column joins when half its cells have a word of that table, and each cell of a
+  joined column takes its word and the knowledgebase rows that word names. A city cell's QID is serving's pick
+  (`_city_pairs`, `city_of`: the name's primary city, then the most populous; no question names a country here), a
+  country or state cell's the QID of its canonical name, any other table's cell its word's QID. A column's CTA
+  annotation is the Wikidata class knowledgebase."types" gives its table (city Q515, country Q6256, state Q3505845,
+  human Q5, athlete Q2066131, ...). Scored as SemTab 2020's own evaluators score (`regress/eval_sets.py`
+  `semtab_cea_score`, `semtab_cta_score`; the archive's CEA_WD_Evaluator.py and CTA_WD_Evaluator.py): a cell is right
+  for any of its ground-truth QIDs, precision over the annotated targets and recall over all of them; a column scores
+  1 for its type, 0.8^d for an ancestor up to five levels up and 0.7^d for a descendant up to three levels down, by
+  SemTab's own hierarchy files.
+- **The run**: this change's code on 869240db (uncommitted when it ran), weight revision 67b224d8 (head 2050774a,
+  word vectors 5f3ebcde), production's knowledgebase read through the proxy in a read-only session,
+  gemini-decision-1, 8 threads on this box. The served preparations took 1,089.6 s over the 180 tables, the
+  ablation 358.5 s; 1,263 Decisions calls (4.58 M input tokens, about $0.46), recorded by request-body hash in
+  `regress/sets/semtab/calls/`, so `python -m regress.run_semtab` replays them and sends none.
+
+  | measure | targets | annotated | right (CTA: score) | precision | recall | F1 |
+  |---|---|---|---|---|---|---|
+  | CEA as served | 667,244 | 380,569 | 342,834 | .901 | .514 | .654 |
+  | CEA given the table (an oracle ablation: the ground truth's type as the table of ours SemTab's hierarchy rates highest, and every such column joins) | 667,244 | 171,362 | 164,146 | .958 | .246 | .391 |
+  | the ablation on the 248,226 targets of its 170 columns | 248,226 | 171,362 | 164,146 | .958 | .661 | .782 |
+  | CEA as served on those 248,226 targets | 248,226 | 209,588 | 186,452 | .890 | .751 | .815 |
+  | CTA as named (the head 299 columns, the Decisions API 79) | 540 | 378 | 93.2 (46 exact) | .247 | .173 | .203 |
+  | CTA of the joined columns only | 540 | 207 | 37.7 (4 exact) | .182 | .070 | .101 |
+
+  The ablation is no perfect table: SemTab's hierarchy rates "administrative territorial entity" highest for 24
+  columns of states and regions, whose entities the state and country tables hold, so as served beats it in recall on
+  its own columns.
+- **Coverage**: 422,102 of the 667,244 target cells (63.3%) are entities our tables hold (city 167,612, country
+  160,776, human 47,647, state 42,213, the rest 3,854), 3,822 of the 15,989 distinct target entities (23.9%): the
+  tables repeat their entities, and the knowledgebase holds 8,520 people and no county, and among companies only
+  banks. As served, 342,834 of the 422,102 (81.2%) are annotated right. One of our tables' classes earns a CTA
+  score for 170 of the 540 columns (66 exactly, 104 in part); the best each can get sums to 137.6, a CTA recall
+  ceiling of .255 for our 23 classes, of which the head's named tables reach 93.2 (67.8%).
+- **By table, CEA as served**: country 160,825 right of 161,045 annotated (99.9%), city 144,360 of 163,350 (88.4%),
+  state 36,551 of 54,853 (66.6%), political party 612 of 825, car model 486 of 496. No column of people joins: 69 columns
+  are named human and 49 athlete, musician or politician (of every column read, targets or not), whose
+  cells' share of matched words is 3% at the median for human and never over 38%.
+- **The wrong cells** (37,735 as served): 17,982 are county or parish cells in columns the head names state, each
+  read as the state it lies in ("Middlesex County, Massachusetts", cosine 0.77 to Massachusetts against the state
+  floor 0.89, is chosen as Massachusetts by the Decisions API; the knowledgebase has no counties); 16,093 are a city
+  name's other city (Birmingham, Alabama read as Birmingham, England: 941 cells; "Plymouth, Massachusetts" is offered
+  to the Decisions API as the one option "Plymouth", whose nearest surface is "Plymouth, England"); 931 are cities
+  reached through another of their names, where the knowledgebase marks the other entity primary for the surface and
+  it is the more populous ("Augusta" reaches London, 170 cells; "Canton" Guangzhou, 128); 220 country cells (a state
+  of India read as India, a language as its country), 213 party cells (a same-name party of another country), 10 car
+  model cells, and 2,286 others (1,966 city cells, 1,265 of them a city the knowledgebase lacks; 320 state cells).
+- **The ground truth's types**: 88 of the 540 columns are typed "intangible entity" (Q7048977 and its redirect
+  Q25400796), among them a column of actors and one of cities (table 00E2H310); they hold 338,122 of the cell targets.
+  Any class of ours scores 0 there; as served their cells are annotated 141,921 times, 129,107 right.
+- **Published figures, for context only** (SemTab 2020's results page, Round 4 2T, Wikidata, on an earlier version
+  of this ground truth: v3.0 is against Wikidata 20220521 with new table ids and noise): CEA F1 .907 (MTab4Wikidata),
+  .863, .810, .587, .412, .400, .374, .323, .198; CTA AF1 .728 (MTab4Wikidata), .718, .686, .624, .606, .516, .474,
+  .363. Those systems link to all of Wikidata; ours to 23 tables.
+- **Reproduce**: `python -m regress.eval_sets fetch semtab_2t`, then `python -m regress.run_semtab --tag <tag>`
+  (a whole run in table order replays the recorded calls; the knowledgebase is read as it stands, so a later sync of
+  its entity tables can move the counts); totals and each table's records in `regress/results/semtab/<tag>/`.
+
 ## The matched cities' vectors encoded in process: the 12,165-row file's table preparation 126.6 -> 45.9 s, its slow statements no longer the cities' vectors; the demo gate 92 of 92, its table preparation 84.5 -> 55.6 s (2026-11-30)
 
 - **The change** (DECISIONS.md, same date): `_city_vectors` encodes the matched city names with bge-small instead of

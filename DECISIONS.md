@@ -5,6 +5,39 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The knowledgebase join has a public number: SemTab's Tough Tables, cells as served F1 .654 at precision .901 (2026-12-01)
+
+Our own sets (messy, fresh dev) hold no question that needs a knowledgebase join, so the join by meaning of
+2026-11-30 moved none of their numbers. SemTab's Tough Tables (2T, Wikidata; 180 tables, 667,244 cell targets, 540
+column targets) measures its two steps on public tables: which table a column joins (column type annotation, CTA) and
+which entity each cell is (cell entity annotation, CEA).
+
+- **The measurement** (`regress/run_semtab.py`; spider/results/RESULTS.md, same date). Each table is prepared as
+  serving prepares an uploaded table and scored by SemTab 2020's own rules (`regress/eval_sets.py`). The ground truth
+  is fetched from Zenodo pinned by sha256 (`regress/sets/sources.json` `semtab_2t`, CC BY 4.0) and the Decisions API's
+  answers are committed (`regress/sets/semtab/calls/`), so a clone replays the run. Serving's city pick became one
+  function (`engine/entities.py` `city_of`) that serving and the measurement both call; no answer changes.
+- **Where a column joins, its cells are mostly right**: precision .901 as served (country 99.9%, city 88.4%), and
+  81.2% of the target cells whose entity our tables hold are annotated right. Recall (.514) is the knowledgebase's
+  reach: its 23 tables hold 23.9% of the distinct target entities, and no column of people joins (the knowledgebase
+  holds 8,520 people; a person column's cells match 3% at the median).
+- **Two defects make 96% of the wrong cells, and both are wrong answers on a person's sheet.** A county column joins
+  the state table and each county is read as its state (17,982 cells: a county is below the state floor, and the
+  Decisions API, asked which state the cell is, names the state it lies in; the knowledgebase has no counties). A city
+  name takes the name's primary city, then the most populous, whatever the sheet says (16,093 cells: Birmingham,
+  Alabama as Birmingham, England; "Plymouth, Massachusetts" is offered to the Decisions API as the one option
+  "Plymouth", all of the name's cities under one canonical name), even where the primary entity is reached through
+  another of its names (931: "Augusta" reaches London, "Canton" Guangzhou). They are the join's next defects; this
+  change measures them and fixes neither.
+- **CTA (AF1 .203) says little about the join.** Our 23 classes can earn at most .255 recall under SemTab's hierarchy
+  (137.6 of 540), the head's tables reach 67.8% of that, and 88 columns, half the cell targets, are typed "intangible
+  entity", columns of actors and of cities among them, where any class of ours scores 0.
+- **Comparable, with care**: SemTab 2020's Round 4 systems on an earlier version of this ground truth, linking to all
+  of Wikidata, scored CEA F1 .907 to .198 and CTA AF1 .728 to .363.
+- **KET-QA** (arXiv 2405.08099; HybridQA tables with Wikidata subgraphs) is downloadable without a sign-in
+  (`ketqa_released.zip` on Google Drive, 663,947,302 bytes, linked from ketqa.github.io), but no licence is stated for
+  it anywhere (its sources: HybridQA MIT, Wikidata CC0), so it is not added to `sources.json`.
+
 ## A long table's totals over their other keys are printed and name the lines they add; published decimals tie within their rounding; a lone label over a breakdown of the whole heads it; a header's years are no figures; a run of bins is one condition (2026-11-30)
 
 Written from fresh dev's third round (the find half, 187 questions on 32 new workbooks, read for diagnosis), each

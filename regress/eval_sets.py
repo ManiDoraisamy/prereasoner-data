@@ -21,6 +21,9 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
   schema_column_verdicts()    two blind judges' verdicts on what a Schema.org property head fires on the development
                               workbooks' tables and columns (sets/schema_columns; training/schema_org/real_sheets.py)
+  semtab_2t()                 SemTab's Tough Tables, Wikidata version (180 tables, cell and column ground truth, the
+                              type hierarchy), scored by semtab_cea_score and semtab_cta_score as SemTab 2020's own
+                              evaluators score them; read by regress/run_semtab.py through the knowledgebase join
 
 Every set is a list of training.named.evaluate.Item: an id, the question, the workbook it reads (``load`` compiles it),
 and ``grade`` over a result's rows (each row's first cell is its answer: the engine shows the answer column first).
@@ -29,7 +32,7 @@ CallStore holds recorded API answers by request-body hash (sets/calls/*.jsonl.gz
 benchmark's frontier systems in sets/public/calls/): a replay reads them, and a run that sends a body none holds keeps
 its answer in a batch of its own, ``pack``ed to .jsonl.gz before it is committed.
 
-usage: python -m regress.eval_sets fetch [wtq squall databench]
+usage: python -m regress.eval_sets fetch [wtq squall databench semtab_2t]
        python -m regress.eval_sets pack [FOLDER]
 """
 from __future__ import annotations
@@ -96,9 +99,19 @@ def _download(url: str, target: Path, sha256: str) -> None:
     os.replace(partial, target)
 
 
-def fetch(names=("wtq", "squall", "databench")) -> None:
+PUBLIC_SETS = ("wtq", "squall", "databench", "semtab_2t")
+
+
+def fetch(names=PUBLIC_SETS) -> None:
     """Download each public dataset from its pinned source and check every file the evaluation reads."""
     root = datasets()
+    if "semtab_2t" in names:
+        source = SOURCES["semtab_2t"]
+        archive = root / source["folder"] / "ToughTables-WD_v3.zip"
+        _download(source["url"], archive, source["sha256"])
+        if not (root / source["folder"] / source["root"] / "Test" / "gt" / "cea_gt.csv").exists():
+            with zipfile.ZipFile(archive) as packed:
+                packed.extractall(root / source["folder"])
     if "wtq" in names:
         source = SOURCES["wtq"]
         archive = root / source["folder"] / Path(source["url"]).name
@@ -687,6 +700,97 @@ def messy() -> list[Item]:
     return load_messy("dev")
 
 
+# ------------------------------------------------------------------------------- SemTab: Tough Tables, Wikidata (2T_WD)
+SEMTAB_SPLITS = ("Valid", "Test")
+WIKIDATA_ENTITY = "http://www.wikidata.org/entity/"
+
+
+def _semtab_qid(uri: str) -> str:
+    return uri[len(WIKIDATA_ENTITY):] if uri.startswith(WIKIDATA_ENTITY) else uri
+
+
+def _semtab_depths(held) -> dict[str, int]:
+    return {_semtab_qid(uri): int(depth) for uri, depth in held.items()} if isinstance(held, dict) else {}
+
+
+def semtab_2t() -> dict:
+    """Tough Tables' Wikidata version as SemTab 2020 laid it out (sets/sources.json semtab_2t), both splits, 180 tables:
+    {"tables": {id: {"split", "header", "rows"}}, "cea": {(table, row, column): (QID, ...)}, "cta": {(table, column):
+    (type QID, ...)}, "ancestors" / "descendants": {type QID: {QID: levels}}}. A target's row counts the header as row
+    0, so a table's data row r is rows[r - 1]; a target with several QIDs is right for any of them; "nil" is a target
+    whose cell names no entity. The type hierarchy is SemTab's own (cta_gt_ancestor.json, cta_gt_descendent.json)."""
+    root = _semtab_root()
+    tables, cea, cta, ancestors, descendants = {}, {}, {}, {}, {}
+    for split in SEMTAB_SPLITS:
+        for path in sorted((root / split / "tables").glob("*.csv")):
+            with open(path, encoding="utf-8", newline="") as source:
+                grid = list(csv.reader(source))
+            tables[path.stem] = {"split": split, "header": grid[0], "rows": grid[1:]}
+        with open(root / split / "gt" / "cea_gt.csv", encoding="utf-8", newline="") as source:
+            for table, row, column, entities in csv.reader(source):
+                cea[(table, int(row), int(column))] = tuple(_semtab_qid(uri) for uri in entities.split())
+        with open(root / split / "gt" / "cta_gt.csv", encoding="utf-8", newline="") as source:
+            for table, column, types in csv.reader(source):
+                cta[(table, int(column))] = tuple(_semtab_qid(uri) for uri in types.split())
+        for name, into in (("cta_gt_ancestor.json", ancestors), ("cta_gt_descendent.json", descendants)):
+            held = json.loads((root / split / "gt" / name).read_text(encoding="utf-8"))
+            into.update({_semtab_qid(uri): _semtab_depths(depths) for uri, depths in held.items()})
+    return {"tables": tables, "cea": cea, "cta": cta, "ancestors": ancestors, "descendants": descendants}
+
+
+def _semtab_root() -> Path:
+    source = SOURCES["semtab_2t"]
+    return _need(datasets() / source["folder"] / source["root"])
+
+
+def _semtab_f1(precision: float, recall: float) -> float:
+    return 2 * precision * recall / (precision + recall) if precision + recall > 0 else 0.0
+
+
+def semtab_cea_score(truth: dict, annotated: dict) -> dict:
+    """SemTab 2020's CEA score, as its CEA_WD_Evaluator.py (shipped in the archive) computes it: an annotated target
+    cell is right when its QID is one of the cell's ground-truth QIDs; precision is right / annotated targets, recall is
+    right / targets. ``annotated``: {(table, row, column): QID}; cells that are no target are ignored, as there."""
+    marked = [cell for cell in annotated if cell in truth]
+    right = sum(1 for cell in marked if annotated[cell].lower() in {qid.lower() for qid in truth[cell]})
+    precision = right / len(marked) if marked else 0.0
+    recall = right / len(truth)
+    return {"targets": len(truth), "annotated": len(marked), "right": right, "precision": precision, "recall": recall,
+            "f1": _semtab_f1(precision, recall)}
+
+
+def semtab_cta_column(types, annotation: str, ancestors: dict, descendants: dict) -> float:
+    """One column's CTA score (SemTab 2020's CTA_WD_Evaluator.py): its best over the column's ground-truth types of 1
+    for the type itself, 0.8 ** d for an ancestor d <= 5 levels up, 0.7 ** d for a descendant d <= 3 levels down, else
+    0. (The published file reads Valid's hierarchy for every split; this reads each type's own split's.)"""
+    best = 0.0
+    for kind in types:
+        if annotation == kind:
+            score = 1.0
+        elif annotation in ancestors.get(kind, {}):
+            depth = ancestors[kind][annotation]
+            score = 0.8 ** depth if depth <= 5 else 0.0
+        elif annotation in descendants.get(kind, {}):
+            depth = descendants[kind][annotation]
+            score = 0.7 ** depth if depth <= 3 else 0.0
+        else:
+            score = 0.0
+        best = max(best, score)
+    return best
+
+
+def semtab_cta_score(truth: dict, annotated: dict, ancestors: dict, descendants: dict) -> dict:
+    """SemTab 2020's CTA score: approximate precision is the columns' summed score (``semtab_cta_column``) over the
+    annotated targets, approximate recall the same sum over every target. ``annotated``: {(table, column): type QID}."""
+    marked = [column for column in annotated if column in truth]
+    total = sum(semtab_cta_column(truth[column], annotated[column], ancestors, descendants) for column in marked)
+    exact = sum(1 for column in marked if annotated[column] in truth[column])
+    precision = total / len(marked) if marked else 0.0
+    recall = total / len(truth)
+    return {"targets": len(truth), "annotated": len(marked), "score": total, "exact": exact, "precision": precision,
+            "recall": recall, "f1": _semtab_f1(precision, recall)}
+
+
 # ------------------------------------------------------------------------------------------------------- call store
 SCHEMA_COLUMNS = SETS / "schema_columns"
 
@@ -758,7 +862,7 @@ def pack(folder: Path = CALLS) -> None:
 
 def main(argv: list[str]) -> int:
     if argv[:1] == ["fetch"]:
-        fetch(tuple(argv[1:]) or ("wtq", "squall", "databench"))
+        fetch(tuple(argv[1:]) or PUBLIC_SETS)
         return 0
     if argv[:1] == ["pack"]:
         pack(Path(argv[1]) if len(argv) > 1 else CALLS)

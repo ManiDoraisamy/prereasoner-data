@@ -1,0 +1,283 @@
+"""SemTab's Tough Tables (2T_WD; Zenodo 7419275; 180 tables, 667,244 cell targets, 540 column targets) through the
+knowledgebase join as served, scored by SemTab 2020's own precision, recall and F1 (regress/eval_sets.py
+``semtab_cea_score``, ``semtab_cta_score``).
+
+Each table is read as a client's CSV gives it (engine/tables.py csv_table, normalize_tables) and prepared as serving
+prepares a request's table (engine/knowledge_query.py KnowledgeQuery.prepare_table): the knowledgebase-table head names
+each column's table (engine/kb_columns.py KbColumns.tables; the Decisions API's choice where it names none,
+decide_tables), the column joins that table when half its cells have a word of it (``share``), and each cell of a
+joined column takes its word (``match``: nearest by meaning, else the Decisions API's choice among its nearest
+entities) and the knowledgebase rows that word names (engine/entities.py _nearest_rows, engine/knowledge_query.py
+_resolve_world_qids).
+
+* CTA, named: a target column's annotation is the Wikidata class (knowledgebase."types") of the table the head, or
+  the Decisions API where the head is silent, names for it.
+* CTA, joined: the same for the columns that join the table they are named (the share gate passed).
+* CEA, served: a target cell's QID is the entity serving joins it to: in a city column the city its word names that
+  serving picks (engine/entities.py _city_pairs, city_of), in a country or state column its canonical name's QID
+  (_name_pairs, _canonical_names), in a column of any other table its word's QID (_resolve_world_qids); a cell of a
+  column that joins nothing has none.
+* CEA, given the table (an oracle ablation, labelled so: it reads the ground truth's types): the head is replaced by
+  the ground truth's type, as the one of our tables SemTab's CTA score rates highest for it, and every such column
+  joins; the cells are then matched and looked up exactly as served. It measures the cell step alone.
+* Coverage: the target cells one of whose QIDs knowledgebase."words" holds as an entity of the head's tables, and the
+  target columns one of those tables' classes earns a CTA score for (the best each column can get).
+
+The knowledgebase is read through a read-only session (PGOPTIONS default_transaction_read_only). The Decisions API's
+answers are replayed by request-body hash from regress/sets/semtab/calls (``--record`` sends a body the store lacks and
+keeps its answer). Which cells a Decisions call asks about depends on the cells asked before in the process (the
+reader's memo), so a replay is a whole run in table order: ``--resume`` and ``--limit`` are for recording only.
+
+usage: python -m regress.eval_sets fetch semtab_2t
+       python -m regress.run_semtab [--tag T] [--record] [--threads 8] [--limit N] [--resume]
+
+Writes regress/results/semtab/<tag>/: progress.jsonl (each table's typing records and annotations), totals.json.
+"""
+from __future__ import annotations
+
+import os
+
+os.environ["PGOPTIONS"] = f"{os.environ.get('PGOPTIONS', '')} -c default_transaction_read_only=on".strip()
+
+import argparse
+import contextlib
+import datetime
+import json
+import subprocess
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+
+import torch
+
+import engine.kb_columns as kb_columns_module
+import engine.llm as llm
+from engine import config
+from engine.entities import WORLD_TABLE_TYPE
+from engine.prepared import TablePreparation
+from engine.relations import request_memo
+from engine.request_state import request_scope
+from engine.tables import csv_table, normalize_tables
+from regress import eval_sets
+from regress.run_dev_decisions import Replay
+
+ROOT = Path(__file__).resolve().parents[1]
+CALLS = eval_sets.SETS / "semtab" / "calls"
+RESULTS = ROOT / "regress" / "results" / "semtab"
+KB_ARTIFACTS = ("kb_table_head.npz", "kb_words/scale.npy", "kb_words/vectors.npy", "kb_words/words.json")
+
+
+def classes(world) -> dict[str, str]:
+    """The head's tables (none aside), each with the Wikidata class knowledgebase."types" names it by."""
+    from engine.kb_columns import NONE, kb_columns
+    return {label: world._type_qid(label) for label in kb_columns().classes if label != NONE}
+
+
+def given_tables(truth: dict, ancestors: dict, descendants: dict, held: dict[str, str]) -> dict:
+    """Each target column's table of ours that SemTab's CTA score rates highest for its ground-truth types, with that
+    score, where one scores above zero: {(table, column): (label, score)}; a tie goes to the label first in order."""
+    out = {}
+    for column, types in truth.items():
+        for label, qid in sorted(held.items()):
+            score = eval_sets.semtab_cta_column(types, qid, ancestors, descendants) if qid else 0.0
+            if score > out.get(column, (None, 0.0))[1]:
+                out[column] = (label, score)
+    return out
+
+
+def coverage(world, data: dict, held: dict[str, str], given: dict) -> dict:
+    """What the knowledgebase's tables hold of the targets at all: the target cells (and distinct target entities) one
+    of whose QIDs knowledgebase."words" holds as an entity of the head's tables, by table; the target columns one of
+    the tables' classes scores for, exactly (1.0) or in part, and the sum of those best scores (CTA recall's ceiling)."""
+    qids = sorted({qid for entities in data["cea"].values() for qid in entities if qid.lower() != "nil"})
+    found: dict[str, set] = {}
+    cursor = world._rconn().cursor()
+    for start in range(0, len(qids), 5000):
+        cursor.execute('SELECT DISTINCT qid, type FROM knowledgebase."words" WHERE qid = ANY(%s) AND type = ANY(%s)',
+                       (qids[start:start + 5000], sorted(held)))
+        for qid, kind in cursor.fetchall():
+            found.setdefault(qid, set()).add(kind)
+    cells, entities, by_table = 0, set(), Counter()
+    for entity in data["cea"].values():
+        kinds = sorted({kind for qid in entity for kind in found.get(qid, ())})
+        if kinds:
+            cells += 1
+            entities.add(entity)
+            by_table[kinds[0] if len(kinds) == 1 else "+".join(kinds)] += 1
+    scores = [score for _label, score in given.values()]
+    return {"cells": cells, "cell_targets": len(data["cea"]), "entities": len(entities),
+            "entity_targets": len(set(data["cea"].values())), "cells_by_table": dict(by_table.most_common()),
+            "columns_exact": sum(1 for score in scores if score == 1.0), "columns_partial": sum(1 for score in scores if 0 < score < 1),
+            "column_targets": len(data["cta"]), "cta_ceiling": sum(scores),
+            "columns_by_table": dict(Counter(label for label, _score in given.values()).most_common())}
+
+
+@contextlib.contextmanager
+def given_head(world, named: dict[str, str]):
+    """The ablation's head: it names ``named`` ({column: table}) and nothing else, nothing is asked of the Decisions
+    API about a column, and every column it names joins (the share is 1)."""
+    reader = kb_columns_module.kb_columns()
+    held = kb_columns_module.decide_tables
+    reader.tables = lambda header_cells: [(named.get(column), 1.0) for column, _cells in header_cells]
+    reader.share = lambda cells, table: 1.0
+    kb_columns_module.decide_tables = lambda table_name, columns, labels: [None] * len(columns)
+    try:
+        yield
+    finally:
+        del reader.tables, reader.share
+        kb_columns_module.decide_tables = held
+
+
+def entities_of(world, table: dict, preparation: TablePreparation) -> dict[str, dict]:
+    """The QID serving joins each cell of each joined column to, read from ``preparation`` by serving's own pairs
+    (_city_pairs, _name_pairs) and its non-geographic matches: {column: {cell: QID}}."""
+    world._prepared = lambda _table: preparation
+    out = {}
+    try:
+        for (_name, column), world_table in sorted(preparation.routes.items()):
+            if WORLD_TABLE_TYPE.get(world_table) == "city":
+                out[column] = dict(world._city_pairs([table], table["name"], column))
+            else:
+                names = preparation.columns.get(column, {}).get("names", {})
+                out[column] = {cell: (names.get(key) or {}).get("qid") for cell, key in world._name_pairs([table], table["name"], column)}
+        for column, held in sorted(preparation.nongeo.items()):
+            out[column] = dict(held["matches"])
+    finally:
+        del world._prepared
+    return {column: {cell: qid for cell, qid in cells.items() if qid} for column, cells in out.items()}
+
+
+def annotate(cells: dict, table: dict, targets: list, found: dict[str, dict]) -> dict[str, str]:
+    """The targets' QIDs: {"row,column": QID} for each target (row counting the header as 0) whose cell has one."""
+    out = {}
+    for row, column in targets:
+        name = table["columns"][column]
+        qid = found.get(name, {}).get(str(cells[row - 1][column]))
+        if qid:
+            out[f"{row},{column}"] = qid
+    return out
+
+
+def measure(world, tid: str, text: str, targets: list, given: dict) -> dict:
+    """One table: its preparation as served and its cells given the ground truth's tables."""
+    table = normalize_tables([csv_table(text, tid)])[0]
+    started = time.time()
+    preparation = world._prepared(table)
+    served = annotate(table["rows"], table, targets, entities_of(world, table, preparation))
+    served_seconds = time.time() - started
+    named = {table["columns"][column]: label for (_t, column), (label, _score) in given.items()}
+    oracle = {}
+    if named:
+        with given_head(world, named):
+            record = world.prepare_table(table)
+        oracle = annotate(table["rows"], table, targets, entities_of(world, table, TablePreparation("given", "given", record)))
+    return {"table": tid, "typing": preparation.typing, "served": served, "given": oracle,
+            "columns": table["columns"], "seconds": round(served_seconds, 2), "given_seconds": round(time.time() - started - served_seconds, 2)}
+
+
+def totals(data: dict, held: dict[str, str], given: dict, measured: list[dict]) -> dict:
+    """SemTab's scores of the measured tables' annotations, over the measured tables' targets."""
+    done = {row["table"] for row in measured}
+    cea = {cell: entity for cell, entity in data["cea"].items() if cell[0] in done}
+    cta = {column: types for column, types in data["cta"].items() if column[0] in done}
+    named, joined, sources, served, oracle = {}, {}, Counter(), {}, {}
+    for row in measured:
+        at = {name: index for index, name in enumerate(row["columns"])}
+        for record in row["typing"]:
+            column = (row["table"], at[record["column"]])
+            if record.get("table_named") and column in cta:
+                named[column] = held[record["table_named"]]
+                sources[record["named_by"]] += 1
+                if record["joined"]:
+                    joined[column] = held[record["table_named"]]
+        for into, kept in ((served, row["served"]), (oracle, row["given"])):
+            for key, qid in kept.items():
+                r, c = map(int, key.split(","))
+                into[(row["table"], r, c)] = qid
+    given_cea = {cell: entity for cell, entity in cea.items() if (cell[0], cell[2]) in given}
+    return {
+        "tables": len(done),
+        "cta_named": eval_sets.semtab_cta_score(cta, named, data["ancestors"], data["descendants"]) | {"named_by": dict(sources)},
+        "cta_joined": eval_sets.semtab_cta_score(cta, joined, data["ancestors"], data["descendants"]),
+        "cea_served": eval_sets.semtab_cea_score(cea, served),
+        "cea_given_table": eval_sets.semtab_cea_score(cea, oracle),
+        "cea_given_table_on_its_columns": eval_sets.semtab_cea_score(given_cea, oracle),
+        "seconds": round(sum(row["seconds"] for row in measured), 1),
+        "given_seconds": round(sum(row["given_seconds"] for row in measured), 1),
+    }
+
+
+def provenance(args, replay: Replay) -> dict:
+    """What the run read: the code, the ground truth, the weights, the knowledgebase (its entity version: the last
+    refresh of a table entity matching reads, knowledgebase."schedule"; and the export the word vectors were built
+    from) and the Decisions API's answers."""
+    from engine.kb_columns import kb_columns
+    from engine.prepared import knowledge
+    manifest = json.loads((ROOT / "engine" / "data" / "weights_manifest.json").read_text(encoding="utf-8"))
+    run = lambda *command: subprocess.run(command, capture_output=True, text=True, cwd=ROOT).stdout.strip()   # noqa: E731
+    words = json.loads((config.DATA_DIR / "kb_words" / "words.json").read_text(encoding="utf-8"))
+    return {"commit": run("git", "rev-parse", "HEAD"), "dirty": bool(run("git", "status", "--porcelain", "--untracked-files=no")),
+            "dataset": eval_sets.SOURCES["semtab_2t"], "weights_revision": manifest["revision"],
+            "knowledgebase_entity_version": knowledge().versions()[1].split("|")[0],
+            "words_export_sha256": words.get("words_export_sha256"), "head_classes": len(kb_columns().classes) - 1,
+            "artifacts": {name: manifest["files"][name] for name in KB_ARTIFACTS},
+            "decisions_model": config.DECISIONS_MODEL, "decisions_calls": len(replay.used),
+            "flags": {"record": args.record, "limit": args.limit, "resume": args.resume, "threads": args.threads}}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tag", default="run")
+    parser.add_argument("--record", action="store_true", help="a body the recorded answers lack is sent to the Decisions API and kept in regress/sets/semtab/calls")
+    parser.add_argument("--threads", type=int, default=8)
+    parser.add_argument("--limit", type=int, help="the first N tables in order (recording only: not a replay)")
+    parser.add_argument("--resume", action="store_true", help="skip the tables already measured under the tag (recording only: not a replay)")
+    args = parser.parse_args()
+    torch.set_num_threads(args.threads)
+    from engine.knowledge_query import KnowledgeQuery
+    out = RESULTS / args.tag
+    out.mkdir(parents=True, exist_ok=True)
+    replay = Replay(eval_sets.CallStore(CALLS, f"{datetime.date.today().isoformat()}-{args.tag}-{os.getpid()}"), out / "misses", args.record)
+    llm.DECISIONS_TRANSPORT = replay
+    data = eval_sets.semtab_2t()
+    world = KnowledgeQuery()
+    held = classes(world)
+    given = given_tables(data["cta"], data["ancestors"], data["descendants"], held)
+    covered = coverage(world, data, held, given)
+    print("coverage", json.dumps(covered), flush=True)
+    targets: dict[str, list] = {}
+    for tid, row, column in sorted(data["cea"]):
+        targets.setdefault(tid, []).append((row, column))
+    progress = out / "progress.jsonl"
+    measured = [json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip()] if args.resume and progress.exists() else []
+    if not args.resume:
+        progress.write_text("", encoding="utf-8")
+    done = {row["table"] for row in measured}
+    order = sorted(data["tables"])[:args.limit] if args.limit else sorted(data["tables"])
+    root = eval_sets._semtab_root()
+    for n, tid in enumerate(order, 1):
+        if tid in done:
+            continue
+        split = data["tables"][tid]["split"]
+        text = (root / split / "tables" / f"{tid}.csv").read_text(encoding="utf-8")
+        own = {column: value for column, value in given.items() if column[0] == tid}
+        with request_scope(), request_memo():
+            world.begin_request()
+            try:
+                row = measure(world, tid, text, targets.get(tid, []), own)
+            finally:
+                world.end_request()
+        measured.append(row)
+        with open(progress, "a", encoding="utf-8", newline="\n") as sink:
+            sink.write(json.dumps(row, ensure_ascii=False) + "\n")
+        print(f"[{n}/{len(order)}] {tid} {split} rows={len(data['tables'][tid]['rows'])} served={len(row['served'])} "
+              f"given={len(row['given'])} {row['seconds']}s+{row['given_seconds']}s calls={len(replay.used)}", flush=True)
+    result = {"coverage": covered, **totals(data, held, given, measured), "provenance": provenance(args, replay)}
+    (out / "totals.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps({key: value for key, value in result.items() if key != "provenance"}, indent=1), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

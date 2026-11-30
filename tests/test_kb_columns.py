@@ -502,7 +502,41 @@ def test_a_column_of_numbers_dates_or_true_false_names_no_entity():
     assert not names_no_entity(["NO", "SE"])             # country codes, not booleans
 
 
+def test_a_city_cell_names_its_names_primary_city_then_the_most_populous():
+    """Serving's pick among the cities a cell's city name names (engine/entities.py city_of, read by _city_pairs and
+    the SemTab measurement): the name's primary city, then the most populous, whatever the cosine."""
+    from engine.entities import city_of
+
+    lexington = [["Q49241", "United States", False, 320_000, 0.99], ["Q1186285", "United States", True, 31_000, 0.91],
+                 ["Q502270", "United States", True, 34_000, 0.80]]
+    assert city_of(lexington) == "Q502270"
+    assert city_of([["Q1", "France", False, 10, 0.9], ["Q2", "France", False, 20, 0.5]]) == "Q2"
+
+
+def test_semtab_scores_as_semtab_publishes_them():
+    """SemTab 2020's scores (regress/eval_sets.py, after its CEA_WD_Evaluator.py and CTA_WD_Evaluator.py): a cell is
+    right for any of its QIDs, precision over the annotated targets and recall over all of them; a column scores 1 for
+    its type, 0.8 ** d for an ancestor up to 5 levels up and 0.7 ** d for a descendant up to 3 levels down."""
+    from regress import eval_sets
+
+    truth = {("T", 1, 0): ("Q65", "Q18697180"), ("T", 2, 0): ("Q65",), ("T", 3, 0): ("Q90",), ("T", 4, 0): ("nil",)}
+    score = eval_sets.semtab_cea_score(truth, {("T", 1, 0): "Q18697180", ("T", 2, 0): "Q84", ("U", 1, 0): "Q1"})
+    assert (score["annotated"], score["right"], score["precision"], score["recall"]) == (2, 1, 0.5, 0.25), score
+    ancestors = {"Q1549591": {"Q515": 1, "Q486972": 6}}
+    descendants = {"Q515": {"Q1549591": 1, "Q200250": 4}, "Q5": {}}
+    column = eval_sets.semtab_cta_column
+    assert column(("Q515", "Q5"), "Q5", ancestors, descendants) == 1.0
+    assert column(("Q1549591",), "Q515", ancestors, descendants) == 0.8
+    assert column(("Q1549591",), "Q486972", ancestors, descendants) == 0.0          # an ancestor past five levels
+    assert abs(column(("Q515",), "Q1549591", ancestors, descendants) - 0.7) < 1e-12
+    assert column(("Q515",), "Q200250", ancestors, descendants) == 0.0              # a descendant past three levels
+    cta = eval_sets.semtab_cta_score({("T", 0): ("Q1549591",), ("T", 1): ("Q5",)}, {("T", 0): "Q515"}, ancestors, descendants)
+    assert (cta["annotated"], cta["score"], cta["exact"], cta["precision"], cta["recall"]) == (1, 0.8, 0, 0.8, 0.4), cta
+
+
 TESTS = [
+    test_a_city_cell_names_its_names_primary_city_then_the_most_populous,
+    test_semtab_scores_as_semtab_publishes_them,
     test_a_cell_reaches_its_nearest_word_by_meaning,
     test_a_floor_is_its_tables_own,
     test_a_cells_nearest_word_is_computed_once,

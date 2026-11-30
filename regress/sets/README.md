@@ -5,13 +5,14 @@ clone reproduces every measurement the repository reports (`spider/results/RESUL
 machines. Public datasets are fetched from their pinned sources and checked against the digests in `sources.json`:
 
 ```
-python -m regress.eval_sets fetch          # WikiTableQuestions 1.0.2, SQUALL, DataBench into PREREASONER_DATASETS
+python -m regress.eval_sets fetch          # WikiTableQuestions 1.0.2, SQUALL, DataBench, SemTab's Tough Tables into PREREASONER_DATASETS
 python -m spider.probe.fetch_data --include-train   # Spider's databases (the calibration split's are train databases)
 python -m engine.fetch_weights             # the runtime weights, pinned by engine/data/weights_manifest.json
 ```
 
 The loaders, graders and the call store are `regress/eval_sets.py`; the dev replay is `regress/run_dev_decisions.py`;
-the public benchmark and the training find set are `regress/run_public.py`.
+the public benchmark and the training find set are `regress/run_public.py`; the knowledgebase join on SemTab's Tough
+Tables is `regress/run_semtab.py`.
 
 | Folder | What it is | Source and license |
 |---|---|---|
@@ -31,6 +32,7 @@ the public benchmark and the training find set are `regress/run_public.py`.
 | `public/records/<run>/<set>/<system>.jsonl.gz` | Every public run's per-question records (engine, served, Gemini 4 Neon, Claude Opus 5.5, Claude Fable 5.2; `judge-<model>-<thinking>`, the judge test's picks over the engine's listings, one file per judge: the test of 2026-11-26, whose harness ran until commit c7d725d3) | Questions quoted from WikiTableQuestions (CC BY-SA 4.0) and DataBench (MIT) |
 | `public/calls/<system>/` | The written queries' answers by request-body hash: the retry's (Gemini 4 Neon at low thinking), and the frontier systems'; `judge/`, the judges' one-key answers to the choice's closed question, recorded while a second judge set the mark (2026-11-26 to 2026-11-27): the served second judge's on a public run, and every judge's of the judge test (both replay at commit c7d725d3) | This project's API spend |
 | `retry_calls/` | The dev replay's retry answers (`--retry`), when recorded | This project's API spend |
+| `semtab/calls/` | The Decisions API's answers to the knowledgebase join's questions on SemTab's Tough Tables (`regress/run_semtab.py`: the tables a silent head leaves, the cells meaning leaves unmatched), by request-body hash; the ground truth itself is fetched, pinned by sha256 (`sources.json` `semtab_2t`, Zenodo 10.5281/zenodo.7419275) | This project's API spend; the questions quote Tough Tables' cells (CC BY 4.0) |
 | `judge_calls/` | The second judge's answers to the dev replay, as recorded while a second judge set the mark (2026-11-26 to 2026-11-27; the references kept then replay at commit c7d725d3) | This project's API spend |
 
 A kept change to the Decisions path re-measures every dev and demo question with

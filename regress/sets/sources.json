@@ -183,5 +183,14 @@
    "data/080_Books/all.parquet": "c19a1f36126e483209716373874cd918dd31d4ee429bec2b2563d3b2efb01a3d",
    "data/080_Books/qa.parquet": "976ad92b59e0b36e87faa248ffe3a5c799e5117b1c36c247fa7981c8972e986b"
   }
+ },
+ "semtab_2t": {
+  "name": "Tough Tables (2T), Wikidata version 3.0, as SemTab 2020 laid it out: 180 tables (36 Valid, 144 Test) with CEA and CTA ground truth, the type hierarchy SemTab's CTA score reads, and SemTab's own evaluators",
+  "license": "CC BY 4.0",
+  "doi": "10.5281/zenodo.7419275",
+  "url": "https://zenodo.org/api/records/7419275/files/ToughTables-WD_v3.zip/content",
+  "sha256": "5b9e8c6c40355dbe8e60dda02514da9b6d4e0b8a80ee5f0eb7740ca7600fc404",
+  "folder": "semtab_2t",
+  "root": "DataSets/ToughTablesR2-WD"
  }
 }

@@ -72,6 +72,13 @@ TYPE_TO_FRIENDLY = {v: k for k, v in WORLD_TABLE_TYPE.items()}   # state -> u_s_
 RCONN_IDLE_CHECK_S = 1.0
 
 
+def city_of(candidates):
+    """The city a cell names, of the cities its city name names (``EntityQuery._city_matches``: [[qid, country name,
+    is_primary, population, cosine], ...]): the name's primary city, then the most populous. Serving's pick when the sheet
+    has no country column (``_city_pairs``), and the SemTab measurement's (regress/run_semtab.py)."""
+    return sorted(candidates, key=lambda c: (c[2], c[3]), reverse=True)[0][0]
+
+
 class EntityQuery(RoutedQuery):
     """RoutedQuery + embedding-NN value resolution (bge-small over the world `words` pgvector index)."""
 
@@ -360,12 +367,7 @@ class EntityQuery(RoutedQuery):
         if not t or route_col not in t["columns"]:
             return []
         matches = self._prepared(t).columns.get(route_col, {}).get("cells", {})
-        pairs = []
-        for cell in self._cells(t, route_col):
-            ranked = sorted(matches.get(cell) or [], key=lambda c: (c[2], c[3]), reverse=True)
-            if ranked:
-                pairs.append((cell, ranked[0][0]))
-        return pairs
+        return [(cell, city_of(matches[cell])) for cell in self._cells(t, route_col) if matches.get(cell)]
 
     def _name_pairs(self, norm, mtab, route_col):
         """Each uploaded cell's entity of the column's world type: [(cell, canonical name)]; a cell matching none
