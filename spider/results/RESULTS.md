@@ -10,6 +10,90 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## The Schema.org property head, fourth promotion: two more passes of the judges over the properties a head nearly fires on a training table; the head fires 131 right and 24 wrong on real workbooks (the head promoted before it 107 and 23, the head before the day 98 and 481) (2026-11-30)
+
+The runtime bundle holds the head 391533c5 (corpus c09a8cda, 53,583 instances, built clean at 62562c7d; the official
+job at 62562c7d on a leased GPU; single-precision embeddings). No served answer moves, as in the entries below.
+
+**Why two more passes.** The third promotion read the 610 properties a head scored at .3 or more on a training
+table's text without firing, and stopped teaching the 290 right ones as not held. The head fitted on those labels
+moved toward the columns it had been taught against, and so nearly fires their neighbours: other columns of
+countries, towns and dates that nobody had read and that were still taken as not held. The same three blind judges
+read them twice more: 199 for the third promoted head (153 right), then 164 for the head fitted on those (120
+right); of the 363, 38 are wrong and 52 set aside. The fixture holds 1,375 right (1,102), 2,420 wrong (2,382), 515
+set aside (463), on the same 6,210 texts of 1,843 tables. Nothing else changed: the trainer, the weight of an
+ordinary table's label (4) and the threshold check are the third promotion's.
+
+**The five heads, read at single precision:**
+
+| | before the day (cef8a43c) | first (ca66e5f2) | second (07573040) | third (4198d249) | fourth (391533c5) |
+|---|---|---|---|---|---|
+| real workbooks (1,836 texts, 2,127 judged fires): right / wrong | 98 / 481 | 82 / 52 | 91 / 34 | 107 / 23 | 131 / 24 |
+| precision | .169 | .612 | .728 | .823 | .845 |
+| fires the two judges leave undecided | 94 | 56 | 62 | 75 | 90 |
+| WikiTableQuestions dev: right / wrong | 61 / 201 | 51 / 15 | 61 / 10 | 79 / 8 | 98 / 8 |
+| the fresh workbooks | 15 / 234 | 15 / 23 | 12 / 14 | 12 / 12 | 11 / 13 |
+| the demo datasets | 13 / 14 | 11 / 6 | 11 / 6 | 9 / 1 | 13 / 1 |
+| messy | 5 / 15 | 4 / 3 | 5 / 2 | 5 / 1 | 7 / 1 |
+| DataBench | 4 / 17 | 1 / 5 | 2 / 2 | 2 / 1 | 2 / 1 |
+| this corpus's test split less what the corpus before the day trained on (6,953): recall / precision | .917 / .935 | .975 / .958 | .975 / .954 | .976 / .954 | .976 / .954 |
+| its publishers (3,099) | .848 / .908 | .987 / .947 | .987 / .939 | .987 / .937 | .985 / .937 |
+| strata kept out of training (1,759) | .848 / .908 | .987 / .942 | .988 / .934 | .987 / .931 | .986 / .931 |
+| Wikidata (2,921) | .965 / .967 | .975 / .967 | .974 / .965 | .973 / .965 | .972 / .965 |
+| ordinary tables no head was fitted on (930 texts of both training sets, 122 held labels) | .36 / .19 | .35 / .57 | .44 / .74 | .66 / .87 | .76 / .90 |
+| the test split of the corpus before the day, less what the others trained on (4,565): all | .969 / .962 | .975 / .962 | .975 / .959 | .970 / .959 | .967 / .960 |
+| its publishers (1,641) | .984 / .947 | .974 / .950 | .979 / .941 | .961 / .943 | .950 / .942 |
+| properties qualified | 56 | 66 | 65 | 65 | 64 |
+| classes released | 11 | 13 | 13 | 13 | the same 13 |
+
+Rates are over the 54 properties all five qualify. The ordinary-tables row is read against this corpus's labels,
+which hold 20 more properties on those 930 texts than the third promotion's did (122, then 102), so its earlier
+columns read lower than in the entry below. The right fires gained are countries (addressCountry 29 -> 42), towns
+(addressLocality 17 -> 22) and dates (startDate 8 -> 11, datePublished 2 -> 4, birthDate 1 -> 2); the four right
+fires the third promotion took off the demo datasets are back (9 -> 13).
+
+**Gates.** As for the first three: `training.schema_org.promote` accepts the candidate, and on a copy of the runtime
+bundle with the head installed `tests.test_schema_probes` with the encoder loaded, `tests.test_schema_coverage` 26 of
+26, `tests.test_schema_decode` 17 of 17, `tests.test_release` 70 of 70, `tests.test_promotion_gate`,
+`tests.test_provenance` 23 of 23, and on live Postgres `tests.test_route_wired` and `tests.test_datasets`.
+
+**What it cost.**
+
+- Towns on the corpus before the day. addressLocality's threshold rose again (.890 at the second promotion, .949 at
+  the third, .969 here), and on that corpus's GeoNames test rows, each a table of one country's towns, its recall is
+  .28 at a precision of 1.0 (156 labels; .90 at the second promotion, .52 at the third). On this corpus's held-out
+  GeoNames rows it is .949 at .954 (195 labels; .974 at the third), on the strata kept out of training .973, and on
+  held-out ordinary tables .52 at 1.0 (23 labels; .48, and .17 at the second). On real workbooks it fires 22 right
+  and 1 wrong. The loss is on one rendering of GeoNames the corpus no longer builds; it is why the publisher rows of
+  the corpus before the day read .950 where the second promotion read .979.
+- `director` is no longer qualified: its threshold rose from .959 to .980 and its validation recall fell from .72
+  to .54, under the gate's .60. It fired on no judged real workbook under the third head.
+- Two wrong fires gained on the fresh workbooks' tables of United States states, read as addressCountry (2 -> 4),
+  against one lost (datePublished 2 -> 1): 24 wrong where the third head has 23.
+- memberOf's recall on this corpus's test split fell from .64 to .56 (25 labels).
+
+**The passes do not run dry.** The head promoted here scores 191 more properties at .3 or more on a training
+table's text that nobody has read (610 before the first pass, then 199, 164, 191). Each fit moves toward the columns
+the last pass called right and nearly fires the next ring of them. The right fires gained per pass fall (107 -> 125
+after the second pass, 125 -> 131 after the third) and the wrong ones do not (23, 24, 24), so a fourth pass over
+these tables is worth less than tables of another kind.
+
+**What is still wrong.** 24 fires the judges call wrong and 90 they leave undecided (a column headed Date read as
+startDate 39 times, a column of nations as countryOfOrigin 20, a column of times as duration 12). Of the 24: one
+kind of date read as another (endDate on a column headed Start Date, startDate on End Date and on Left office,
+dateCreated on a start date; seven); United States states and counties read as countries and towns (five);
+dissolutionDate on a column of years (three); numberOfEmployees on the summary of a table of counts (three); a
+currency column read as termCode, a priority as a rating, a user name as an email, a time of day as a duration, a
+column of roles as producer. Thirteen of the 24 are on the fresh workbooks: government statistics, which neither
+training set holds.
+
+The near misses of the second and third passes were looked for because the development fires showed the first pass
+working; the corpus's held-out ordinary tables chose nothing and read .76 / .90.
+
+Records: `training/schema_org/records/2026-11-29/fourth_on_its_test.json`, `fourth_on_released_test.json`,
+`fourth_real_workbooks.json`, `probes.txt`.
+
+
 ## The Schema.org property head, third promotion: a property a head nearly fired on a training table was being taught as not held; with those read by the judges the head fires 107 right and 23 wrong on real workbooks (the head promoted before it 91 and 34, the head before the day 98 and 481) (2026-11-30)
 
 The runtime bundle holds the head 4198d249 (corpus f3a68345, 53,583 instances, built clean at 55d3f8f1; the official

@@ -15,7 +15,7 @@
   "committed_artifacts": {
     "schema_class_signatures.json": {
       "note": "tracked in git (not fetched); calibrated runtime artifact installed only by training/schema_org/promote.py",
-      "sha256": "3c52b9ae4092ea9a5cd0a4f586154d03b69cf49dd5e67c30ae5af273b1c378fa"
+      "sha256": "67533c0ec024aaaec0c398396b1134e13459e1e630f2ccfe7e72aa397f4098b0"
     },
     "schema_org_v30.json": {
       "note": "tracked in git (not fetched); compiled from the pinned Schema.org source by training/schema_org/compile_contract.py",
@@ -23,11 +23,11 @@
     },
     "schema_property_model.json": {
       "note": "tracked in git (not fetched); calibrated runtime artifact installed only by training/schema_org/promote.py",
-      "sha256": "3e15fd97dc817e1d3644fc3efeb25fe859160e98b88d8441f00175f28476c219"
+      "sha256": "35951a0e4d598b456a8e9f400846ec0c7cc259f25c968ce0aab417befd6a664b"
     },
     "schema_training_manifest.json": {
       "note": "tracked in git; immutable Schema.org training provenance installed only by promotion",
-      "sha256": "5e317d782a78389678af8ae23229984b8ca99610b275199b36b508b1f4d8060b"
+      "sha256": "b580cbd32e7fdba9e79f03618fd3a7dbab76917d19a3fb5ac9e2afbdd81babb2"
     },
     "sheet_line_model.json": {
       "note": "tracked in git (not fetched); the sheet compiler's header decision, installed only by training/sheet/promote.py",
@@ -41,9 +41,9 @@
     "primitives.npz": "2daecaa89b465dafd65a22427ca144a97018d82a9bf192120bfef5e5366d7ebc",
     "qwen_lora/adapter_config.json": "9e9d1bb22602d4cb1a01b48af9d8ecb460a6c3dfe1320f6840727bdfb086e266",
     "qwen_lora/adapter_model.safetensors": "1ef13f8bf69b6e51d6e2a61d7170a82f32bb6cfb393e7542d28b7bb447c51ce4",
-    "schema_property_head.pt": "4198d24944849cabc4e7ef64426dcfa85ffe0d8f22c7b671446080cf7f255224"
+    "schema_property_head.pt": "391533c54367f2b719590a36aba159395c4d8a8c96b8713bc901d49ea6691c21"
   },
   "repository": "prereasoner/prereasoner-weights",
-  "revision": "09580ccd1d6eb6b882b6482a13a397b5ae54b9cf",
+  "revision": "c911e5190bfedc6c78dd917bb29b35098efe180d",
   "version": 1
 }
