@@ -60,3 +60,5 @@ with_bird_tables_weight_4: 1 of 1 fits pass the property probes
 promoted_third_4198d249: 1 of 1 fits pass the property probes
   promoted_fourth_391533c5 seed None: PASS  codeValue on the bare code table 0.944 against 0.719
 promoted_fourth_391533c5: 1 of 1 fits pass the property probes
+  promoted_fifth_3ee0b2ec seed None: PASS  codeValue on the bare code table 0.942 against 0.724
+promoted_fifth_3ee0b2ec: 1 of 1 fits pass the property probes

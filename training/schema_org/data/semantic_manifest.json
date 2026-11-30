@@ -17,9 +17,9 @@
     "wikidata_columns_per_property": 6
   },
   "corpus": {
-    "instances": 53583,
+    "instances": 53944,
     "path": "training/schema_org/data/semantic_instances.jsonl",
-    "sha256": "c09a8cda69c7b9101a8120312818976318da05d93aa217a78b8cc22768add847"
+    "sha256": "4799f11fca17904578ac5e1a1feb5a66012f49fb0341f7c4efa1ed9c83341b64"
   },
   "counts": {
     "class": {
@@ -60,13 +60,13 @@
       "https://schema.org/UnitPriceSpecification": 1099,
       "https://schema.org/WebSite": 2283
     },
-    "group": 34844,
+    "group": 34893,
     "property": {
-      "https://schema.org/about": 1016,
+      "https://schema.org/about": 1017,
       "https://schema.org/actor": 386,
       "https://schema.org/address": 2944,
-      "https://schema.org/addressCountry": 3127,
-      "https://schema.org/addressLocality": 1549,
+      "https://schema.org/addressCountry": 3193,
+      "https://schema.org/addressLocality": 1575,
       "https://schema.org/addressRegion": 1058,
       "https://schema.org/affiliation": 1,
       "https://schema.org/aggregateRating": 803,
@@ -91,27 +91,27 @@
       "https://schema.org/contentLocation": 338,
       "https://schema.org/contributor": 8,
       "https://schema.org/copyrightHolder": 16,
-      "https://schema.org/countryOfOrigin": 4165,
+      "https://schema.org/countryOfOrigin": 4177,
       "https://schema.org/creator": 235,
       "https://schema.org/currency": 814,
       "https://schema.org/currentExchangeRate": 1178,
       "https://schema.org/dateCreated": 2905,
       "https://schema.org/dateModified": 181,
-      "https://schema.org/datePublished": 3389,
+      "https://schema.org/datePublished": 3415,
       "https://schema.org/deathDate": 155,
       "https://schema.org/deathPlace": 20,
       "https://schema.org/depth": 18,
       "https://schema.org/description": 27436,
       "https://schema.org/director": 556,
-      "https://schema.org/dissolutionDate": 1142,
+      "https://schema.org/dissolutionDate": 1143,
       "https://schema.org/distance": 7,
       "https://schema.org/downloadUrl": 37,
       "https://schema.org/duns": 8,
-      "https://schema.org/duration": 1638,
+      "https://schema.org/duration": 1651,
       "https://schema.org/editor": 23,
       "https://schema.org/email": 978,
       "https://schema.org/encodingFormat": 14,
-      "https://schema.org/endDate": 879,
+      "https://schema.org/endDate": 881,
       "https://schema.org/faxNumber": 288,
       "https://schema.org/founder": 63,
       "https://schema.org/foundingLocation": 503,
@@ -119,12 +119,12 @@
       "https://schema.org/geo": 8355,
       "https://schema.org/hasOccupation": 5,
       "https://schema.org/hasPart": 274,
-      "https://schema.org/height": 648,
+      "https://schema.org/height": 650,
       "https://schema.org/homeLocation": 3,
       "https://schema.org/identifier": 3720,
       "https://schema.org/image": 9350,
       "https://schema.org/inCodeSet": 729,
-      "https://schema.org/inLanguage": 3186,
+      "https://schema.org/inLanguage": 3189,
       "https://schema.org/isBasedOn": 649,
       "https://schema.org/isPartOf": 532,
       "https://schema.org/isicV4": 33,
@@ -173,14 +173,14 @@
       "https://schema.org/softwareVersion": 419,
       "https://schema.org/sponsor": 48,
       "https://schema.org/sport": 7,
-      "https://schema.org/startDate": 1992,
+      "https://schema.org/startDate": 2074,
       "https://schema.org/startTime": 19,
       "https://schema.org/subOrganization": 302,
       "https://schema.org/taxonRank": 675,
       "https://schema.org/telephone": 1263,
       "https://schema.org/termCode": 1677,
       "https://schema.org/termsOfService": 1,
-      "https://schema.org/timeRequired": 1487,
+      "https://schema.org/timeRequired": 1488,
       "https://schema.org/translator": 8,
       "https://schema.org/unitText": 141,
       "https://schema.org/uploadDate": 4,
@@ -217,15 +217,15 @@
       "nager_date_columns": 134,
       "nlm_cde": 4674,
       "nlm_cde_columns": 306,
-      "ordinary_sheets": 6210,
+      "ordinary_sheets": 6571,
       "product_templates": 24,
       "wikidata": 28884,
       "wikidata_columns": 2081
     },
     "split": {
-      "test": 7008,
-      "train": 41525,
-      "validation": 5050
+      "test": 7084,
+      "train": 41790,
+      "validation": 5070
     }
   },
   "dropped": {
@@ -246,17 +246,17 @@
       "engine/data/schema_org_v30.json": "daad493bf1971662b58576c14ad2443bd612777bbe3863d89657c41d41b4e8b9",
       "engine/schema_model.py": "74df9466ff0201044b1d7112e6c312f5cf00209c455819df3eaccd67f2a63a1f",
       "training/props/bridge_prop.csv": "232ae6acf72f468bf7e73eec5ed6cc103d396b43b82b39d989920482ad230a4f",
-      "training/schema_org/corpus.py": "6a8e7a326a7654a1e855ca20ad9d1f7c7fec7853ccac7a3ec226499715ec4bd1",
+      "training/schema_org/corpus.py": "b9fa9a6a8f948f2a781cefd1016da39cce3608265a6d9c2266f4e0dc6c9783d5",
       "training/schema_org/fixtures/customers.csv": "6083727a2e0ee35916c84377f70984862f66d0a5b92aa3592113d9eac09cfaf6",
       "training/schema_org/fixtures/orders.csv": "70872346e9eb48b62f3caf9b063c2179be68a64955163cc034b918191cbc909b",
-      "training/schema_org/fixtures/ordinary_sheets.jsonl": "e3a37b16df446e62887aaad8846853055f79efbae70d9878062a5e881dd57ea1",
+      "training/schema_org/fixtures/ordinary_sheets.jsonl": "aa6da5911343a5aaf50e4601413a475adfa1731371895ab6462d499c8c5e0197",
       "training/schema_org/instances.py": "5cf98423890f6bdca56848a055b1c9295b76bd2a60abce166155bbadc8ad5664",
-      "training/schema_org/real_sheets.py": "97a6016eaa2110ff56c1e85d8c8feeae875b6413db2a6d431e39372f5be5bc8d",
+      "training/schema_org/real_sheets.py": "42e8a85732048ef0521e887eeb5b8b4b612659a7ca37837f277934881488d60f",
       "training/schema_org/source_adapters.py": "8b6fa1bce02001c4b780ef43f962367d1cb0663ae40659754cec2dbfdebc1789",
       "training/schema_org/source_catalog.py": "39bef3616f6eca94bc7411b7de5c4e9f1bdf0c86304ee42c13286fa3eeea870c"
     },
-    "input_files_sha256": "f78c6d0fba6ddbfa38bb67a4119bffa056e8c73871df47bcac74bb7b4f003899",
-    "repository_commit": "62562c7d57c7634e99dd188bfca4eaa9b72bde48",
+    "input_files_sha256": "acb34b6e7bf1c04ea6210ae61fac877849f74f38d0008b9ffa49a93bd04f5214",
+    "repository_commit": "5c9f3e7eb7e136b5777dd6869fee7f772a031b7d",
     "worktree_clean": true
   },
   "ontology": {
@@ -267,21 +267,22 @@
     "version": "30.0"
   },
   "ordinary_sheets": {
-    "aside": 515,
-    "fixture_sha256": "e3a37b16df446e62887aaad8846853055f79efbae70d9878062a5e881dd57ea1",
-    "right": 1375,
+    "aside": 622,
+    "fixture_sha256": "aa6da5911343a5aaf50e4601413a475adfa1731371895ab6462d499c8c5e0197",
+    "right": 1610,
     "sets": {
       "bird-train": 1428,
+      "databench-train": 361,
       "wtq-train": 4782
     },
-    "tables": 1843,
-    "texts": 6210,
-    "wrong": 2420
+    "tables": 1892,
+    "texts": 6571,
+    "wrong": 2549
   },
   "property_group_support": {
     "https://schema.org/about": {
       "test": 88,
-      "train": 788,
+      "train": 789,
       "validation": 106
     },
     "https://schema.org/actor": {
@@ -295,14 +296,14 @@
       "validation": 266
     },
     "https://schema.org/addressCountry": {
-      "test": 385,
-      "train": 1890,
-      "validation": 246
+      "test": 386,
+      "train": 1910,
+      "validation": 247
     },
     "https://schema.org/addressLocality": {
-      "test": 165,
-      "train": 832,
-      "validation": 110
+      "test": 168,
+      "train": 844,
+      "validation": 111
     },
     "https://schema.org/addressRegion": {
       "test": 134,
@@ -413,8 +414,8 @@
       "validation": 3
     },
     "https://schema.org/countryOfOrigin": {
-      "test": 402,
-      "train": 3245,
+      "test": 403,
+      "train": 3252,
       "validation": 450
     },
     "https://schema.org/creator": {
@@ -444,8 +445,8 @@
     },
     "https://schema.org/datePublished": {
       "test": 310,
-      "train": 2702,
-      "validation": 332
+      "train": 2721,
+      "validation": 336
     },
     "https://schema.org/deathDate": {
       "test": 16,
@@ -471,7 +472,7 @@
     },
     "https://schema.org/dissolutionDate": {
       "test": 122,
-      "train": 864,
+      "train": 865,
       "validation": 98
     },
     "https://schema.org/distance": {
@@ -488,7 +489,7 @@
     },
     "https://schema.org/duration": {
       "test": 138,
-      "train": 1280,
+      "train": 1285,
       "validation": 159
     },
     "https://schema.org/editor": {
@@ -505,7 +506,7 @@
     },
     "https://schema.org/endDate": {
       "test": 134,
-      "train": 460,
+      "train": 462,
       "validation": 70
     },
     "https://schema.org/faxNumber": {
@@ -542,8 +543,8 @@
       "validation": 24
     },
     "https://schema.org/height": {
-      "test": 71,
-      "train": 503,
+      "test": 72,
+      "train": 504,
       "validation": 57
     },
     "https://schema.org/homeLocation": {
@@ -565,8 +566,8 @@
       "validation": 68
     },
     "https://schema.org/inLanguage": {
-      "test": 353,
-      "train": 2340,
+      "test": 354,
+      "train": 2342,
       "validation": 324
     },
     "https://schema.org/isBasedOn": {
@@ -789,9 +790,9 @@
       "validation": 1
     },
     "https://schema.org/startDate": {
-      "test": 254,
-      "train": 1295,
-      "validation": 174
+      "test": 261,
+      "train": 1344,
+      "validation": 183
     },
     "https://schema.org/startTime": {
       "test": 3,
@@ -823,7 +824,7 @@
     },
     "https://schema.org/timeRequired": {
       "test": 129,
-      "train": 1191,
+      "train": 1192,
       "validation": 153
     },
     "https://schema.org/translator": {

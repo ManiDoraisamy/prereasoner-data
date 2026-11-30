@@ -11,16 +11,16 @@ but it neither defines Schema.org nor overrides publisher-owned facts.
 
 The authoritative record is `training/schema_org/data/semantic_manifest.json`.
 
-- Corpus SHA-256: `c09a8cda69c7b9101a8120312818976318da05d93aa217a78b8cc22768add847`
-- Instances: 53,583
-- Derivation groups: 34,844
-- Train: 41,525
-- Validation: 5,050
-- Untouched test: 7,008
+- Corpus SHA-256: `4799f11fca17904578ac5e1a1feb5a66012f49fb0341f7c4efa1ed9c83341b64`
+- Instances: 53,944
+- Derivation groups: 34,893
+- Train: 41,790
+- Validation: 5,070
+- Untouched test: 7,084
 - Split salt: `schema-org-corpus:v8`
 - Ontology: Schema.org 30.0, pinned by source and compiled-contract hashes
 - Wikidata observations: 28,884 entity instances plus 2,081 column instances
-- Ordinary tables: 6,210 texts of 1,843 tables of public training sets (bird-train 1,428, wtq-train 4,782), labelled where a head fired or nearly did and blind judges agree (1,375 properties held right, 2,420 wrong, 515 set aside and left unknown)
+- Ordinary tables: 6,571 texts of 1,892 tables of public training sets (bird-train 1,428, databench-train 361, wtq-train 4,782), labelled where a head fired or nearly did and blind judges agree (1,610 properties held right, 2,549 wrong, 622 set aside and left unknown)
 
 Publisher observations come from active, release-pinned IANA, Unicode CLDR, Google
 libphonenumber, GeoNames, ECB, European Commission TEDB, Nager.Date, CDC/NCHS, and NIH/NLM CDE
@@ -120,5 +120,5 @@ ignored experiment directories; promotion is the only writer of runtime model fi
 Source terms and attribution are in `THIRD_PARTY.md` and `docs/SOURCE_DATA.md`. Mapping an
 observation into Schema.org does not change its upstream license. Public fixtures contain no
 customer rows. The ordinary tables are WikiTableQuestions tables and the tables of BIRD's training databases
-(both CC BY-SA 4.0), read from the datasets: the repository holds each text's hash and labels, never the tables. Consent-bound evaluation metadata, when an operator has it, belongs under ignored
+(both CC BY-SA 4.0) and DataBench's training datasets (MIT), read from the datasets: the repository holds each text's hash and labels, never the tables. Consent-bound evaluation metadata, when an operator has it, belongs under ignored
 `regress/private/` and must not be published.

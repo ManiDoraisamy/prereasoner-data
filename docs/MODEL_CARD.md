@@ -269,7 +269,7 @@ resolve this source-label ambiguity.
 
 - Head: a linear multi-label classifier over 81 named Schema.org property URIs using the frozen
   shared encoder representation.
-- Corpus: 53,583 semantic instances; 41,525 train, 5,050 validation, and 7,008 untouched test.
+- Corpus: 53,944 semantic instances; 41,790 train, 5,070 validation, and 7,084 untouched test.
 - Property release: 64 of 81 trained properties pass validation qualification. All 1,521 ontology
   properties remain representable; untrained or unqualified properties abstain.
 - Class computation: `sigmoid(bias + sum(property_probability * signed_weight))`. The bias, weights,
@@ -321,8 +321,8 @@ committed Schema.org artifacts. Runtime validation rejects missing or mismatched
 
 The public bundle is
 [`prereasoner/prereasoner-weights`](https://huggingface.co/prereasoner/prereasoner-weights) at
-immutable revision `c911e5190bfedc6c78dd917bb29b35098efe180d`. The promoted property-head SHA-256 is
-`391533c54367f2b719590a36aba159395c4d8a8c96b8713bc901d49ea6691c21`.
+immutable revision `dc1cb360455433bbd9d00bca37abb03a92a83ef7`. The promoted property-head SHA-256 is
+`3ee0b2ec6cff10aade41c3720b8f6e40092c6790d6a07e8887ffa583385108ad`.
 `python -m engine.fetch_weights` downloads that revision without a token and verifies every digest.
 The manifest lists the encoder (`encoder.pt`, `encoder_meta.pt`, `qwen_lora/`), its heads
 (`anchor_assignment.npz`, `primitives.npz`) and `schema_property_head.pt`; the fetcher downloads only

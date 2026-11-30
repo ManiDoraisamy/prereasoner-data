@@ -10,6 +10,133 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## The Schema.org property head, fifth promotion: DataBench's training datasets and two more passes of near misses; the head fires 150 right and 24 wrong on real workbooks (the head promoted before it 131 and 25, the head before 2026-11-29 98 and 478) and reads again the towns the fourth promotion cost (2026-11-30)
+
+The runtime bundle holds the head 3ee0b2ec (corpus 4799f11f, 53,944 instances, built clean at 5c9f3e7e; the official
+job at 5c9f3e7e on a leased GPU; single-precision embeddings). No served answer moves, as at the four promotions before.
+
+**What went in.**
+
+- DataBench's training datasets, the only tables on this machine that are neither Wikipedia's nor a database's: 49
+  datasets of the kind a person uploads (lists of people, listings, trips, orders), the first 500 rows of each as a
+  client sends them (`training/schema_org/real_sheets.py` `databench_training_tables`), 361 texts. Their files need
+  `pandas` and `pyarrow`, so the corpus is now built under the Python that has them; the corpus of the fourth
+  promotion builds byte for byte the same there (c09a8cda).
+- A fourth pass of near misses, on the head promoted fourth: 192 specific properties it scored at .3 or more on a
+  training table's text without firing, and the 106 it fired or nearly fired on DataBench's tables. Three blind
+  judges read the 298: 142 right, 87 wrong, 69 set aside (on DataBench's tables 43 right, mostly towns and
+  countries, and 40 wrong: a listing's true-or-false flags about its host read as an email six times, one date kind
+  as another).
+- A fifth pass, on the head fitted on those: 173 more (startDate 68, addressCountry 48, datePublished 22): 93
+  right, 42 wrong, 38 set aside.
+
+The fixture holds 6,571 texts of 1,892 tables of three training sets: 1,610 right (1,375), 2,549 wrong (2,420), 622
+set aside (515).
+
+**A wrong measurement on the way, and what it had me conclude.** The first fit of this round read 131 right and 24
+wrong, the same as the head in place, and the message of f194a9d7 says so. That fit was on a corpus I had spliced
+from the last one, which kept the old labels of the 6,210 texts already in it: it had DataBench's tables and none of
+the fourth pass's 99 right labels. The clean build named a different corpus (1d213604, not aabc1716), which is how it
+showed. The fit on the clean build reads 145 right and 21 wrong on the same texts. The fourth promotion's entry says a
+further pass over these tables "is worth less than tables of another kind"; the fourth pass gained 14 right fires and lost
+3 wrong ones, more than the third had.
+
+**The measure moved under it.** 0296d7a4 changed how the importer reads 60 of the fresh workbooks' 906 texts (a
+header found where "Column A" stood, figures by their sign). The heads fire 34 specific properties on the new texts
+that nobody had judged: 33 wrong, one undecided, 33 of them fired by the head before 2026-11-29. The figures below
+are on the texts as sent at d8190782; the fourth head reads 131 / 25 there and 131 / 24 in its own entry.
+
+**The six heads, read at single precision:**
+
+| | before 2026-11-29 (cef8a43c) | first (ca66e5f2) | second (07573040) | third (4198d249) | fourth (391533c5) | fifth (3ee0b2ec) |
+|---|---|---|---|---|---|---|
+| real workbooks (1,836 texts, 2,180 judged fires): right / wrong | 98 / 478 | 82 / 56 | 91 / 37 | 107 / 26 | 131 / 25 | 150 / 24 |
+| precision | .170 | .594 | .711 | .805 | .840 | .862 |
+| fires the two judges leave undecided | 94 | 56 | 62 | 75 | 90 | 101 |
+| WikiTableQuestions dev: right / wrong | 61 / 201 | 51 / 15 | 61 / 10 | 79 / 8 | 98 / 8 | 115 / 9 |
+| the fresh workbooks | 15 / 231 | 15 / 27 | 12 / 17 | 12 / 15 | 11 / 14 | 12 / 13 |
+| the demo datasets | 13 / 14 | 11 / 6 | 11 / 6 | 9 / 1 | 13 / 1 | 15 / 0 |
+| messy | 5 / 15 | 4 / 3 | 5 / 2 | 5 / 1 | 7 / 1 | 5 / 1 |
+| DataBench | 4 / 17 | 1 / 5 | 2 / 2 | 2 / 1 | 2 / 1 | 3 / 1 |
+| this corpus's test split less what the corpus before 2026-11-29 trained on (7,029): recall / precision | .916 / .934 | .973 / .957 | .973 / .954 | .975 / .954 | .974 / .954 | .975 / .953 |
+| its publishers (3,099) | .848 / .908 | .987 / .947 | .987 / .939 | .987 / .937 | .985 / .937 | .985 / .935 |
+| strata kept out of training (1,759) | .848 / .908 | .987 / .942 | .988 / .934 | .987 / .931 | .986 / .931 | .986 / .929 |
+| Wikidata (2,921) | .965 / .967 | .975 / .967 | .974 / .965 | .973 / .965 | .972 / .965 | .972 / .965 |
+| ordinary tables no head was fitted on (1,006 texts of the three training sets, 149 held labels) | .32 / .19 | .30 / .58 | .38 / .74 | .56 / .86 | .64 / .90 | .78 / .93 |
+| the test split of the corpus before 2026-11-29, less what the others trained on (4,565): all | .969 / .962 | .975 / .962 | .975 / .959 | .970 / .959 | .967 / .960 | .972 / .959 |
+| its publishers (1,641) | .984 / .947 | .974 / .950 | .979 / .941 | .961 / .943 | .950 / .942 | .975 / .940 |
+| properties qualified | 56 | 66 | 65 | 65 | 64 | the same 64 |
+| classes released | 11 | 13 | 13 | 13 | 13 | the same 13 |
+
+Rates are over the 54 properties all six qualify. The head fitted on the fourth pass alone (56cc7947, corpus
+1d213604, not promoted) reads 145 / 23. The right fires gained are towns (addressLocality 22 -> 32), dates
+(startDate 11 -> 15, datePublished 4 -> 6) and countries (addressCountry 42 -> 45, its wrong fires 3 -> 1: two
+tables of United States states are no longer read as countries).
+
+**The towns come back.** The fourth promotion had addressLocality's threshold at .969 and read .28 of the town
+columns of the earlier corpus's GeoNames test rows. With the right labels of two more passes the threshold is .872
+and it reads .83 of them at a precision of .93 (156 labels), .75 of the town columns of held-out ordinary tables
+at 1.0 (28 labels; .43 under the fourth head), and .990 of this corpus's held-out GeoNames rows at .919 (.949 at
+.954 under the fourth). The publisher rows of the corpus before 2026-11-29 read .975 where the fourth head read
+.950.
+
+**Gates.** As for the first four: `training.schema_org.promote` accepts the candidate, and on a copy of the runtime
+bundle with the head installed `tests.test_schema_probes` with the encoder loaded, `tests.test_schema_coverage` 27 of
+27, `tests.test_schema_decode` 17 of 17, `tests.test_release` 70 of 70, `tests.test_promotion_gate`,
+`tests.test_provenance` 23 of 23, and on live Postgres `tests.test_route_wired` and `tests.test_datasets`.
+
+**What it cost.**
+
+- email. Its threshold fell from .785 to .557, where its validation fires are still 19 right in 20. On this corpus's
+  test split it fires 80 right and 12 wrong where the fourth head fired 77 and 4 (precision .95 -> .87): Wikidata
+  organisations that show a website or a telephone and no email. On real workbooks it fires as before, one right and
+  one wrong.
+- Two right fires on the messy workbooks (7 / 1 -> 5 / 1), both addressCountry, whose threshold rose from .904 to
+  .937: a column of country codes (US; GB; AU; CA) and a suppliers table. Its recall on this corpus's held-out
+  publisher rows fell from .915 to .888.
+- addressLocality's precision on held-out publisher rows, for its recall: .954 -> .919, and .938 -> .879 on the
+  strata kept out of training. A fifth of a point of precision on this corpus's publishers as a whole.
+- One wrong fire gained on WikiTableQuestions dev (startDate on a table of names and terms) and one on the fresh
+  workbooks (a column of counties read as towns, twice now).
+
+**Are the thresholds too high? Reading the publisher rows says no.** A property's threshold is the lowest that
+keeps 19 fires in 20 right on its validation instances, nine in ten of which are a publisher's rows, and a
+publisher's row holds only the properties its mapping names: a GeoNames column of towns headed `name` counts
+against addressLocality, a Wikidata column headed `country of origin` against addressCountry. If many of the head's
+false fires on those rows were true, every threshold would be higher than it need be. Two blind judges read all 475
+specific properties the fourth head fires on a publisher's validation or test row that the corpus calls not held:
+320 wrong, 60 right, 95 undecided. The corpus's labels stand for two in three, and where they do not it is mostly
+one family: a column of countries under either country property (addressCountry 23 right of 37, countryOfOrigin 11
+of 40), then a pair of coordinates not also called `geo` (7 of 28). Most of the rest are the head's own faults on
+publisher text: a table's name read as its missing column (longitude 23 wrong of 25, on GeoNames postal-code rows
+that show no longitude; address 23 of 28), text in a language read as inLanguage (29 of 31). With the validation
+labels as the judges read them and the fourth head's weights, the thresholds of 13 properties fall and on real
+workbooks (the texts before 0296d7a4) the head fires 139 right and 30 wrong, with four fires nobody has judged,
+where it fired 131 and 24: eight right fires for six wrong ones. The publisher rows' labels were left as they are.
+
+**The passes have not run dry.** The head promoted here scores 139 more properties at .3 or more on a training
+table's text that nobody has read (startDate 74, datePublished 29, addressCountry 15, addressLocality 12); the
+counts before each pass were 610, 199, 164, 192 and 173. The right fires gained on real workbooks by each pass: 16,
+18, 6, 14, 5.
+
+**What is still wrong.** 24 fires the judges call wrong and 101 they leave undecided (a column headed Date read as
+startDate 41 times, a column of nations as countryOfOrigin 21, a column of times as duration 13). Of the 24: one
+kind of date read as another (endDate on a column headed Start Date, startDate on End Date and on Left office,
+dateCreated on a start date, either on a period written as text; eleven); dissolutionDate on a column of years
+(three); numberOfEmployees on the summary of a table of counts (three); counties read as towns (two) and a table of
+states as countries (one); a user name read as an email, a priority as a rating, a time of day as a duration, a
+column of roles as producer. On
+four of the five development sets the head fires 138 right and 11 wrong (precision .926); on the fresh workbooks 12
+and 13 (.48). Those are government statistics: a state or a county down the side, a year or a measure across the
+top, totals among the rows. No table of the three training sets looks like them, and none is on this machine
+outside the evaluation sets.
+
+Records: `training/schema_org/records/2026-11-29/fifth_on_its_test.json`, `fifth_on_released_test.json`,
+`fifth_real_workbooks.json` (the head fitted on the fourth pass alone is `pass_four`), `publisher_fires_judged.jsonl`
+(the 475 fires, both judges' verdicts), `thresholds_with_judged_publisher_fires.txt`,
+`ordinary_tables_judgments.jsonl`, `probes.txt`.
+
+
 ## A figure by its sign, totals over their lines, figures stated as asked, a header on several lines, a panel's name, values named together, the place asked of a ranking: fresh dev's first answers 258 -> 279 of 320 as the Sheets sidebar sends it (22 gained, 1 lost), answers unwarned and wrong 21 -> 11; messy 103 -> 104; the public dev samples level (2026-11-30)
 
 - **The change** (`DECISIONS.md`, the two entries of 2026-11-30 and 2026-11-29 above the same-top check's): the order
