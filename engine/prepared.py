@@ -261,6 +261,8 @@ class Knowledge:
         self._labels = OrderedDict()           # (entity version, qid) -> label or None
         self._rates = OrderedDict()            # (world version, columns, dates) -> rows
         self._rates_bytes = 0
+        self._city_names = None                # (entity version, {(first character, length): names})
+        self._city_names_lock = threading.Lock()
         self._identity = None
 
     # ---- versions ----
@@ -297,6 +299,38 @@ class Knowledge:
         with self._lock:
             self._versions = (now, versions)
         return versions
+
+    # ---- the city names a misspelt cell is compared with ----
+    def city_names(self):
+        """The knowledgebase's city names by (first character, length), each shape's names beside their letter
+        counts (engine/program/spelling.py ``letter_counts``, one row a name), read once per entity version
+        through the index that holds the names, at startup or by the first table that needs them: what a misspelt
+        cell is compared with (engine/entities.py ``_city_names_like``)."""
+        _world, entity = self.versions()
+        held = self._city_names
+        if held is not None and held[0] == entity:
+            return held[1]
+        with self._city_names_lock:
+            held = self._city_names
+            if held is None or held[0] != entity:
+                from engine.pg import _pg
+                connection = _pg()
+                try:
+                    cursor = connection.cursor()
+                    with request_timing.span("prepare_city_names"):
+                        cursor.execute("SELECT DISTINCT norm FROM knowledgebase.\"words\" WHERE type='city'")
+                        shapes = {}
+                        for (norm,) in cursor.fetchall():
+                            if norm:
+                                shapes.setdefault((norm[0], len(norm)), []).append(norm)
+                finally:
+                    connection.close()
+                from engine.program.spelling import LETTER_SLOTS, letter_counts
+                held = self._city_names = (entity, {
+                    shape: (names, np.frombuffer(b"".join(letter_counts(name) for name in names), dtype=np.uint8)
+                            .reshape(len(names), LETTER_SLOTS).astype(np.int16))
+                    for shape, names in ((shape, tuple(sorted(names))) for shape, names in shapes.items())})
+        return held[1]
 
     # ---- the base image ----
     def base(self):

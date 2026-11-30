@@ -5,6 +5,38 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A misspelt city cell is found by its spelling, never by a search of every vector (2026-11-30)
+
+Found by asking one real file on the deployed site: a public 12,165-row file of child-care sites
+(`regress/sets/fresh_dev/workbooks/nydoh_child_adult_care_food_program.csv`) was never answered. Each ask ended
+after three minutes with "couldn't answer that right now".
+
+- **The cause** (`engine/entities.py` `_city_matches`, read at a table's preparation). A column routes to cities
+  when four fifths of its cells name one; each cell that names none was then searched for among the vectors of the
+  city names, as a misspelling. That statement sorts by distance and by qid, so the vector index cannot serve it:
+  it reads every word's vector for each cell, 27 s a cell on the production database (213,169 city names; the
+  database keeps 128 MB in memory, so the read is from disk every time). The file's City column holds 455 towns,
+  most of them villages the knowledgebase lacks. Production's own timing line for the request: 243 s, 223 of them
+  in the table's preparation, until the request's deadline cancelled the statement; the chat service had given up
+  at 180 s. The second ask repeated it. The served evaluation showed the same workbook's first question at 1,385 s
+  and I had put it down to a loaded machine.
+- **The decision.** A misspelt cell is compared only with the city names spelled like it: one edit away, two from
+  a long name, the first letter kept. That is the rule a question's misspelt word already reads by
+  (`engine/program/index.py` `spelled_as`), now one shared definition (`engine/program/spelling.py`). The instance holds
+  the city names (`engine/prepared.py` `Knowledge.city_names`: 177,395 names read through the index that holds
+  them, once per knowledgebase version, at startup beside the base image), the cities of the names spelled alike
+  are joined by name through the same index, and each must still stand within `FUZZY_THRESH` of the cell's own
+  vector, nearest first and then by qid, as before. The statement that took 27 s a cell takes 7 ms. A
+  column with more than `FUZZY_CELLS_MOST` (200) unmatched cells holds names the knowledgebase lacks, not
+  misspellings, and none is compared.
+- **What changes for an answer.** A cell that was matched to a city by its vector alone, more than two edits away
+  or with another first letter, is no longer matched: it is left out of a knowledgebase join as a cell that names
+  no city is. Other names for a city (Bombay, Deutschland) are exact names in the knowledgebase and are unaffected.
+- **Not changed, and still slow.** The database's memory is an operator's setting; with 128 MB every vector search
+  reads from disk (an indexed search took 0.6 to 1.2 s a cell when measured, a pass over the city vectors 30 s).
+  The routing that sends a Yes/No column to cities because "No" names one is unchanged. The one membership lookup
+  of a table's distinct cells took 13 s cold for this file's 19,903.
+
 ## A header on several lines names its columns from every line; a lone label over repeated labels is a panel's name; three or four values named together are one condition; a rank answers the place asked (2026-11-30)
 
 Written from the fresh dev answers still wrong after the entry below, each read against its sheet as a client sends

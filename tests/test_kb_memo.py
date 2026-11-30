@@ -193,6 +193,100 @@ def test_a_nearest_name_matches_only_when_its_spelling_agrees():
     assert not matches("Johns Hopkns Hospital", "Johns Hopkins Hospital", 0.80)      # the embedding disagrees
 
 
+def _city_query(calls, names, rows):
+    """(An EntityQuery whose instance holds the city ``names`` and whose knowledgebase answers the misspelling
+    statement with ``rows``, the engine/prepared.py ``knowledge`` it replaced, to put back); every statement and
+    every read of the names is recorded in ``calls``."""
+    import engine.prepared as prepared
+
+    def answer(sql):
+        if "<=>" in sql:
+            return rows
+        return [(name, f"Q{at}", "France", True, 1000) for at, name in enumerate(names) if name in ("paris", "lyon")]
+
+    def city_names():
+        import numpy as np
+
+        from engine.program.spelling import letter_counts
+        calls.append(("the instance's city names", None))
+        shapes = {}
+        for name in names:
+            shapes.setdefault((name[0], len(name)), []).append(name)
+        return {shape: (tuple(sorted(held)), np.array([list(letter_counts(name)) for name in sorted(held)], dtype=np.int16))
+                for shape, held in shapes.items()}
+
+    q = EntityQuery.__new__(EntityQuery)
+    q._rconn = lambda: _Connection(calls, answer)
+    held = prepared.knowledge
+    prepared.knowledge = lambda: type("Knowledge", (), {"city_names": staticmethod(city_names)})()
+    return q, held
+
+
+class _FlatEmbedder:
+    @staticmethod
+    def encode(texts):
+        import numpy as np
+        return np.zeros((len(texts), 4), dtype=np.float32)
+
+
+def test_a_place_column_of_names_the_knowledgebase_lacks_is_prepared_without_a_search():
+    """On the deployed site (2026-11-30) a public 12,165-row file of child-care sites got no answer: its City
+    column holds 455 towns, most of them villages the knowledgebase lacks, and each unmatched cell was searched for
+    among every word's vector, 27 s a cell, until the request's deadline. A cell is now compared only with the city
+    names spelled like it, read through the index that holds the names: no statement orders or scans the words by
+    a vector, a column with more unmatched cells than FUZZY_CELLS_MOST compares none, and a cell spelled like no
+    city is not embedded at all."""
+    import engine.entities as entities
+
+    import engine.prepared as prepared
+
+    calls = []
+    q, knowledge = _city_query(calls, ["paris", "lyon", "berlin"], [])
+    original = entities.Embedder
+    embedded = []
+    entities.Embedder = type("E", (), {"get": staticmethod(lambda: type("X", (), {
+        "encode": staticmethod(lambda texts: embedded.append(list(texts)) or _FlatEmbedder.encode(texts))})())})
+    try:
+        few = q._city_matches(["Paris", "Glenmont", "Zzyzx Springs"])       # spelled like no city held
+        assert sorted(few) == ["Paris"], few
+        assert not any("<=>" in sql for sql, _ in calls) and not embedded, "an unmatched cell is searched for by its vector"
+        calls.clear()
+        villages = [f"Hamlet{at:04d} Corners" for at in range(EntityQuery.FUZZY_CELLS_MOST + 1)]
+        many = q._city_matches(["Paris", "Lyon", *villages])
+        assert sorted(many) == ["Lyon", "Paris"], sorted(many)[:5]
+        assert not any("<=>" in sql for sql, _ in calls), "no vector statement for a column of unmatched names"
+        assert not any(sql == "the instance's city names" for sql, _ in calls), "past the bound no name is compared"
+    finally:
+        entities.Embedder = original
+        prepared.knowledge = knowledge
+
+
+def test_a_misspelt_city_takes_the_cities_of_the_names_spelled_like_it():
+    """A misspelt cell still names its city: the names one edit away (two from a long name, the first letter
+    kept) are joined by name, each city's vector is held to FUZZY_THRESH of the cell's, and the cities come
+    nearest first, then by qid, as the search over every vector returned them."""
+    import engine.entities as entities
+    import engine.prepared as prepared
+
+    calls = []
+    rows = [("Pariss", "Q830149", "United States", False, 25000, 0.09), ("Pariss", "Q90", "France", True, 2100000, 0.07),
+            ("Pariss", "Q167646", "United States", False, 3500, 0.07)]
+    q, knowledge = _city_query(calls, ["paris", "parish", "lyon", "berlin", "qaris"], rows)
+    original = entities.Embedder
+    entities.Embedder = type("E", (), {"get": staticmethod(lambda: _FlatEmbedder())})
+    try:
+        matches = q._city_matches(["Paris", "Pariss", "Lyno"])               # "Lyno" is too short to be a misspelling
+    finally:
+        entities.Embedder = original
+        prepared.knowledge = knowledge
+    assert [candidate[0] for candidate in matches["Pariss"]] == ["Q167646", "Q90", "Q830149"], matches["Pariss"]
+    assert abs(matches["Pariss"][1][4] - 0.93) < 1e-9 and "Lyno" not in matches, matches
+    statement = next(sql for sql, _ in calls if "<=>" in sql)
+    assert "('Pariss', 'paris')" in statement and "('Pariss', 'parish')" in statement, statement[-400:]
+    assert "qaris" not in statement and "lyon" not in statement, "the first letter is kept; a short cell is no misspelling"
+    assert 'w.norm = fn.name' in statement and "ORDER BY" not in statement and "LATERAL" not in statement, statement[-400:]
+
+
 def test_a_shared_name_resolves_the_same_way_every_time():
     """87 hospital names named two QIDs in production (2026-10-02), and the exact lookup took whichever row
     came first: no ORDER BY. Both lookups now break a tie by the name's primary entity, then the lowest
@@ -375,6 +469,8 @@ TESTS = [
     test_value_membership_routing_is_one_lookup_per_table,
     test_an_entity_resolves_to_the_exact_nearest_of_its_type,
     test_a_nearest_name_matches_only_when_its_spelling_agrees,
+    test_a_place_column_of_names_the_knowledgebase_lacks_is_prepared_without_a_search,
+    test_a_misspelt_city_takes_the_cities_of_the_names_spelled_like_it,
     test_a_shared_name_resolves_the_same_way_every_time,
     test_rows_whose_entity_matched_nothing_are_disclosed,
     test_a_request_derives_its_tables_once,

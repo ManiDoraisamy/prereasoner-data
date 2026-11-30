@@ -21,6 +21,7 @@ from __future__ import annotations
 import re
 import time
 
+import numpy as np
 import psycopg2
 
 from engine import request_timing
@@ -28,6 +29,7 @@ from engine.config import DATA_DIR
 from engine.resolve_base import RoutedQuery
 from engine.pg import _pg
 from engine.request_state import RequestLocal
+from engine.program.spelling import edits_allowed, letter_counts, near_spellings
 from engine.knowledge_tables import qident, qlit
 from engine.dataset_semantics import is_synthetic_currency_column
 from engine.embeddings import Embedder, demonym_stems, pgvector_literal, normalize_surface
@@ -79,6 +81,7 @@ class EntityQuery(RoutedQuery):
 
     THRESH = 0.80            # prompt-side fuzzy-fallback floor; exact altLabel match handles conventional aliases
     FUZZY_THRESH = 0.88      # cell-side TYPO floor (tight): aliases come from altLabel DATA, not loose fuzzy
+    FUZZY_CELLS_MOST = 200   # a column with more unmatched cells holds names the knowledgebase lacks, not misspellings
 
     # Per request, as concurrent questions share this object (engine/request_state.py): the request's
     # resolution connection, when _rconn last handed it out (the idle clock for its liveness check), its
@@ -357,11 +360,36 @@ class EntityQuery(RoutedQuery):
         return sorted({str(row[index]) for row in table["rows"]
                        if index < len(row) and row[index] not in (None, "")})
 
+    def _city_names_like(self, norm):
+        """The city names ``norm`` may misspell: one edit away, two from a long name, the first letter kept
+        (engine/program/spelling.py), among the names this instance holds (engine/prepared.py Knowledge.city_names).
+        A name whose letter counts differ from the cell's by more than the edits allow is not compared letter by
+        letter."""
+        most = edits_allowed(norm)
+        if not most:
+            return []
+        from engine.prepared import knowledge
+        shapes = knowledge().city_names()
+        held = np.frombuffer(letter_counts(norm), dtype=np.uint8).astype(np.int16)
+        found = []
+        for length in range(len(norm) - most, len(norm) + most + 1):
+            names, counts = shapes.get((norm[0], length), ((), None))
+            if names:
+                near = [names[at] for at in np.flatnonzero(np.abs(counts - held).sum(axis=1) <= 2 * most)]
+                found.extend(name for _edits, name in near_spellings(norm, near, most))
+        return sorted(found)
+
     def _city_matches(self, cells):
         """Every city each cell can name: {cell: [[qid, country name, is_primary, population, sim], ...]}. A cell
-        whose normalized name is a city's name or altLabel lists those cities (sim 1.0); a typo lists the cities
-        within FUZZY_THRESH of it, nearest first (a nearest-neighbour search over the city names). ``_city_pairs``
-        picks one. Read at preparation."""
+        whose normalized name is a city's name or altLabel lists those cities (sim 1.0); a misspelt cell lists the
+        cities of the names spelled like it (``_city_names_like``) whose vectors stand within FUZZY_THRESH of its
+        own, nearest first. ``_city_pairs`` picks one. Read at preparation.
+
+        The misspelling is found by its spelling and confirmed by its vector, never searched for among the vectors:
+        a nearest-neighbour search read every word's vector for each unmatched cell (27 s a cell on the production
+        database, 2026-11-30), so a table whose place column held towns the knowledgebase lacks was prepared for
+        minutes and its first question was never answered. A column with more than FUZZY_CELLS_MOST unmatched
+        cells holds names the knowledgebase lacks, not misspellings, and none of them is compared."""
         cur = self._rconn().cursor()
         norms = {c: normalize_surface(c) for c in cells}
         uniq = sorted({n for n in norms.values() if n})
@@ -373,22 +401,28 @@ class EntityQuery(RoutedQuery):
             for nm, qid, co, prim, pop in cur.fetchall():
                 exact.setdefault(nm, []).append([qid, co, bool(prim), int(pop or 0), 1.0])
         out = {cell: exact[norms[cell]] for cell in cells if exact.get(norms[cell])}
-        fuzzy = [cell for cell in cells if cell not in out]
-        if fuzzy:                                                 # genuine typos only — tight
+        fuzzy = [cell for cell in cells if cell not in out and norms[cell]]
+        if not fuzzy or len(fuzzy) > self.FUZZY_CELLS_MOST:
+            return out
+        alike = {cell: self._city_names_like(norms[cell]) for cell in fuzzy}
+        fuzzy = [cell for cell in fuzzy if alike[cell]]
+        if fuzzy:                                                 # each misspelt cell against the names spelled like it
             vecs = Embedder.get().encode(fuzzy)
             maxd = 1.0 - self.FUZZY_THRESH
-            for start in range(0, len(fuzzy), 200):
-                part = list(zip(fuzzy[start:start + 200], vecs[start:start + 200]))
-                vlits = ", ".join(f"({qlit(c)}, {qlit(pgvector_literal(v))}::vector)" for c, v in part)
-                cur.execute(
-                    f'SELECT fv.cell, nn.qid, nn.country, nn.is_primary, nn.population, nn.sim '
-                    f'FROM (VALUES {vlits}) AS fv(cell, vec) JOIN LATERAL ('
-                    f"SELECT w.qid, w.canon_country AS country, w.is_primary, (w.props->>'population')::bigint "
-                    f'AS population, 1 - (w.embedding <=> fv.vec) AS sim FROM knowledgebase."words" w '
-                    f"WHERE w.type='city' AND w.qid IS NOT NULL AND (w.embedding <=> fv.vec) <= {maxd} "
-                    f'ORDER BY w.embedding <=> fv.vec, w.qid LIMIT 10) nn ON true')
-                for cell, qid, co, prim, pop, sim in cur.fetchall():
-                    out.setdefault(cell, []).append([qid, co, bool(prim), int(pop or 0), float(sim)])
+            vlits = ", ".join(f"({qlit(c)}, {qlit(pgvector_literal(v))}::vector)" for c, v in zip(fuzzy, vecs))
+            nlits = ", ".join(f"({qlit(cell)}, {qlit(name)})" for cell in fuzzy for name in alike[cell])
+            cur.execute(
+                f"SELECT fv.cell, w.qid, w.canon_country, w.is_primary, (w.props->>'population')::bigint, "
+                f'w.embedding <=> fv.vec FROM (VALUES {vlits}) AS fv(cell, vec) '
+                f'JOIN (VALUES {nlits}) AS fn(cell, name) ON fn.cell = fv.cell '
+                f'JOIN knowledgebase."words" w ON w.norm = fn.name '
+                f"WHERE w.type='city' AND w.qid IS NOT NULL AND (w.embedding <=> fv.vec) <= {maxd}")
+            near = {}
+            for cell, qid, co, prim, pop, distance in cur.fetchall():
+                near.setdefault(cell, []).append((float(distance), qid, co, bool(prim), int(pop or 0)))
+            for cell, found in near.items():                      # nearest first, then by qid; ten a cell
+                nearest = sorted(found, key=lambda row: (row[0], row[1]))[:10]
+                out[cell] = [[qid, co, prim, pop, 1.0 - distance] for distance, qid, co, prim, pop in nearest]
         return out
 
     def _name_matches(self, cells, wtype):
