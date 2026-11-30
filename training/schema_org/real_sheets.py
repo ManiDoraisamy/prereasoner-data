@@ -34,6 +34,7 @@ SETS = ("demo", "messy", "databench", "wtq", "freshdev")       # the development
 # DataBench's training datasets, whose dev datasets are one of SETS.
 TRAINING = ("wtq-train", "bird-train", "databench-train")
 TRAINING_ROWS = 500             # the rows of a database table or of a dataset read as a sheet someone uploads
+MAXVALS = 40                    # the cells of one column the head reads as a one-column table
 
 
 def pair_id(text: str, uri: str) -> str:
@@ -43,7 +44,6 @@ def pair_id(text: str, uri: str) -> str:
 def table_texts(table: dict):
     """(column or '*', kind, text) of what the head reads on one request table."""
     from engine.knowledge_typing import KnowledgeTypingMixin, names_no_entity
-    from engine.router import MAXVALS
     from engine.schema_model import summarize_table
 
     yield "*", "table", summarize_table(table)

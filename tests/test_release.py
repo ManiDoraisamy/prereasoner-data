@@ -252,7 +252,10 @@ def test_public_weight_bundle_is_manifested_and_documented():
     assert re.fullmatch(r"[0-9a-f]{40}", manifest["revision"])
     assert set(manifest["files"]) == {"anchor_assignment.npz", "encoder.pt", "encoder_meta.pt", "primitives.npz",
                                       "qwen_lora/adapter_config.json", "qwen_lora/adapter_model.safetensors",
-                                      "schema_property_head.pt"}, manifest["files"]
+                                      "schema_property_head.pt", "kb_table_head.npz", "kb_words/vectors.npy",
+                                      "kb_words/scale.npy", "kb_words/words.json"}, manifest["files"]
+    # The knowledgebase-table head's classes and thresholds are tracked; training/kb_tables/promote.py writes them.
+    assert "kb_table_head.json" in manifest["committed_artifacts"]
     # The Decisions path's stock reading loads bge-m3 from the image (the Dockerfile bakes exactly these files from
     # the hub at engine/named/backbone.py's revision and checks each hash); the readers' bundle went with them.
     from engine.named.backbone import BACKBONES

@@ -31,7 +31,6 @@ Env contract:
   DEVICE               torch device every serving model loads onto: cpu (default) or cuda (serving_device)
   BASE_MODEL_ID        Hugging Face id of the base encoder LM        (default Qwen/Qwen2.5-0.5B)
   BASE_MODEL_REVISION  Immutable Hugging Face commit for that base model
-  KB_MODEL_ROUTE    "0" disables model-driven column routing (falls back to value membership; default on)
 
   --- External model: Gemini (engine/llm.py) — the own-data closed questions and choice (the Decisions API),
       reference generation, starter questions, and the chat orchestrator. Always on: no switch ---
@@ -204,12 +203,6 @@ def serving_device():
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")       # read when cuBLAS first starts
     torch.use_deterministic_algorithms(True)
     return torch.device("cuda")
-
-
-def kb_model_route_enabled():
-    """Model-driven column routing (the trained router types columns). "0" falls back to pure value
-    membership so the live demo can never hard-break on a model regression."""
-    return os.environ.get("KB_MODEL_ROUTE", "1") != "0"
 
 
 # ---------- External model (Gemini, engine/llm.py) + the MCP layer (docs/MCP.md) ----------

@@ -1,6 +1,6 @@
 """Deterministic column value-typing (M0). Pure, offline, no learned model — this is the
-separate `value_types` owner that must NOT be folded into the learned engine.router.Router
-family contract. It returns evidence tags (currency_code, email, date, gtin, iso_country,
+separate `value_types` owner that must NOT be folded into a learned column typing
+contract. It returns evidence tags (currency_code, email, date, gtin, iso_country,
 lei, ...) for a column, used by eligibility. A tag is necessary, never sufficient, for
 enrichment (the registry predicate + companions/context decide — see select.py)."""
 from __future__ import annotations

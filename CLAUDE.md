@@ -103,7 +103,9 @@ Extend these owners. Do not build parallel replacements.
 | Runtime model bundle | `engine/data/`, pinned by `engine/data/weights_manifest.json` |
 | Property-model training pipeline | `training/props/` |
 | Schema.org ontology contract (compiled vocabulary + inheritance) | `engine/schema_org.py` + `engine/data/schema_org_v30.json` |
-| Schema.org typing cache/evidence and learned family proposals | `engine/knowledge_typing.py` + `engine/schema_decode.py` + `engine/schema_model.py` + `engine/router.py`; source-key authorization stays in `engine/knowledge_query.py` |
+| Which knowledgebase table a request table's column joins, and which knowledgebase word each of its cells is (the knowledgebase-table head on bge-m3, the knowledgebase's word vectors and their calibrated floors, the Decisions API's choice where the head is silent or meaning leaves a cell; both checks, the head and half the column's cells, must pass) | `engine/kb_columns.py`, read at a table's preparation by `engine/knowledge_query.py:_route_table` and the cell resolvers (`engine/entities.py` `_city_matches`, `_name_matches`; `engine/knowledge_query.py` `_resolve_world_qids`); the per-serve typing record `engine/knowledge_typing.py` |
+| The knowledgebase-table head and word vectors: their columns, fit, vectors, floors and promotion | `training/kb_tables/` — `promote.py` the ONE writer of `engine/data/kb_table_head.{npz,json}` and `engine/data/kb_words/` |
+| The Schema.org class readout (`/api/dimension`; no served answer reads it) | `engine/schema_decode.py` + `engine/schema_model.py` + `engine/dimension.py` |
 | Schema.org semantic corpus + named-property-head training | `training/schema_org/` (candidates only, in `training/schema_org/data/experiments/<corpus>/`) |
 | Wikidata type QID -> schema.org class, CORPUS side | `training/schema_org/source_adapters.py:WIKIDATA_MAPPINGS` (the snapshot's populated leaf QIDs) |
 | Wikidata type QID -> schema.org class, ROUTER side | `engine/data/families.json` (canonical QIDs; 17 of its 27 resolve to zero rows in the snapshot) |

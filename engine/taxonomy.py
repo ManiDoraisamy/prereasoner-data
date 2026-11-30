@@ -6,7 +6,7 @@ hand-invented:
 
   taxonomy.csv — qid, category_1..N (REAL labels root->leaf), status, world_tables.
 
-Importing this module needs neither Postgres nor torch — engine.router loads clean off a bare env.
+Importing this module needs neither Postgres nor torch.
 """
 from __future__ import annotations
 import csv

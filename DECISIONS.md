@@ -5,6 +5,58 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A column joins a knowledgebase table by meaning: the table's head and half its cells, each cell its nearest word (2026-11-30)
+
+The owner's order: no exact lookup decides a knowledgebase join ("Inde" is India), a named-dimension model names the
+table, half the column's cells must match that table's words by meaning, and the Decisions API answers where our model
+is silent, measured before it serves.
+
+- **What it replaces, all deleted.** A column routed to a place table when 80% of its cells' normalized text was a name
+  of that type (`engine/entities.py` `_value_membership_routes`), or when the Schema.org router (`engine/router.py`,
+  `engine/knowledge_typing.py` `_schema_model_routes`, the switch `KB_MODEL_ROUTE`) proposed a geo family whose cells
+  were 80% exact names; a non-place column joined the Wikidata type most of its cells named exactly
+  (`_dominant_nongeo_type`). A cell took its entity by exact name, a misspelt city by its spelling and a bge-small
+  vector (`_city_names_like`, `Knowledge.city_names`, `FUZZY_THRESH`, `FUZZY_CELLS_MOST`), any other entity by a
+  pgvector nearest name held to a spelling agreement (`nearest_name_matches`). The router's probe
+  (`spider/probe/typing_probe.py`) and tests (`tests/test_router_evidence.py`) go with it; the Schema.org head stays
+  for `/api/dimension` alone.
+- **The decision** (`engine/kb_columns.py`; docs/ARCHITECTURE.md, "Which knowledgebase table a column joins"). The
+  knowledgebase-table head (23 tables and none, a linear layer on the served bge-m3, fitted on the knowledgebase's own
+  columns, Wikidata's labels in 15 languages and 4,587 judged training-workbook columns; each threshold the lowest
+  keeping 95% of validation fires right; on the 2,511 judged development columns it fires 286 right and 65 wrong)
+  names a column's table; where it names none, one Decisions call for the table's silent columns. The column joins
+  when half its distinct cells have a word of that table, read on 32 cells of a seeded draw and on 128 when those
+  leave it between a fifth and four fifths. A cell's word is its nearest by meaning among the table's words (558,527
+  vectors, int8, 572 MB in memory) when it is the cell's own name or stands at the table's floor; else the Decisions
+  API's choice among its five nearest entities (by canonical name) and none, taken at 0.8.
+- **The floors** (`training/kb_tables/calibrate.py`): per table, the lowest cosine at which what meaning adds beyond a
+  cell's own name is right 95% of the time, on as many names the knowledgebase lacks as names it holds another way
+  (altLabels with their own surface left out, Wikidata labels, one-edit misspellings). Countries 0.90 (25% of the other
+  spellings matched, 2 of 208 lacked names matched wrongly); cities have none (a lacked town finds another town of its
+  name), so by meaning alone a city cell reaches only its own name; hospitals 0.97, people 0.87, taxa 0.92.
+- **The Decisions fallback, measured before it served** (641 cells below their floor in six tables, as served): of 401
+  names the knowledgebase holds another way, 284 right, 6 wrong, 111 left unmatched; of 240 names it lacks, 4 matched
+  wrongly: 95.7% right on the even mix. A call of 30 cells answers in 0.4 to 0.9 s. Offered surfaces, not entities,
+  "Londres" split its probability over five spellings of London and matched none.
+- **Measured served** (spider/results/RESULTS.md, same date): the demo gate 92 of 92 before and after; the demo's place
+  datasets written in six other languages 73 of 120 as served (67 engine alone) before, 117 of 120 after, with no retry; a real
+  12,165-row file's first question 170.8 s before, 164.8 s after.
+- **One writer.** `training/kb_tables/` (columns, head, vectors, calibrate, promote; the GPU steps by `job.sh`) is the
+  one writer of `engine/data/kb_table_head.{npz,json}` and `engine/data/kb_words/`, pinned in `weights_manifest.json`
+  at weight revision 1bd1b502; its inputs are the archive group `kb-tables`. `training.kb_tables.head` on those inputs
+  reproduces the promoted head exactly (the same weights; 0 of 2,511 development choices differ).
+- **The word vectors age with the knowledgebase.** They are built from an export of `knowledgebase."words"`; a word a
+  later sync adds reaches a cell by meaning only at the next build. A word a sync removes is matched and then names no
+  row, which is a cell that names no entity.
+- **Not changed: the keys between a request's own tables** (`engine/relations.py` `discover_fks`). The pairwise key
+  head on bge-m3 (header similarities, value shares exact for numbers and by meaning for text, gradient-boosted trees)
+  was measured against it on databases neither was fitted on, BIRD's 69 training databases (420 declared keys; a key
+  BIRD does not declare counts wrong): clean, the head finds 171 right and 142 wrong where the detector finds 188 and
+  166; with the key values written another way, 180 and 142 against 136 and 162; with neutral key headers, 103 and 191
+  against 1 and 168. On Spider's training databases, whose errors the detector's name rules were written against, the
+  detector finds 276 right and 3 wrong where the head finds 254 and 8. Fewer right keys on clean tables is a loss the
+  join cannot take, so the head does not replace the detector yet.
+
 ## A worksheet's limits read the cells it holds; a cell of text under a date format is its text (2026-11-30)
 
 Found the same way as the entry below: by uploading our own real workbooks to the deployed web app. Of the 95

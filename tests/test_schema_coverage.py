@@ -257,7 +257,7 @@ def test_corpus_carries_column_level_instances():
     column_sources = {name: n for name, n in sources.items() if "column" in name}
     assert column_sources, (
         f"no column-level instances in the corpus (sources: {sorted(sources)}) — the head can only type whole "
-        f"tables, so column typing cannot unify with engine/router.py"
+        f"tables, so it cannot type a column"
     )
     print(f"  PASS  corpus carries column-level instances: {column_sources}")
 

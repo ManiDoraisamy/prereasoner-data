@@ -214,6 +214,26 @@
    "restore": "archive",
    "weights": "all"
   },
+  "kb-tables": {
+   "bytes": 18383407,
+   "exclude": [],
+   "files": 11,
+   "note": "training/kb_tables inputs at the 2026-11-30 promotion: the words export, Wikidata labels in 15 languages, the head's four column files (judged training-workbook and development columns), and the Decisions cell eval with its scripts",
+   "packed": "2026-11-30",
+   "packed_from": [
+    "kb-tables-inputs"
+   ],
+   "parts": [
+    {
+     "bytes": 13820711,
+     "path": "kb-tables/part-0000.tar.zst",
+     "revision": "8e2b8c56e5f4a0944a4b30034ebe722c2a9e0d13",
+     "sha256": "53e369a04e91c6a2bc0517c43a2afb460b14e786b77001a65871ca94b376e01f"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "local-code": {
    "bytes": 18576005,
    "exclude": [],

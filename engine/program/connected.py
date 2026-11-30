@@ -17,7 +17,7 @@ from __future__ import annotations
 import copy
 from dataclasses import dataclass
 
-from engine.entities import VALUE_ROUTE_MIN
+from engine.kb_columns import CELL_SHARE
 from engine.prepared import RequestLinks
 from engine.program.catalog import KIND_TABLE, Catalog, CatalogTable
 from engine.program.semantics import cell_fold, fold
@@ -177,7 +177,7 @@ def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None) -
     with no place column), its money columns read in ``target`` when the question asks for one, and its keys. A
     compiled table is its request table by tab, a column by its place, kept only where the compiled column is the
     request table's column at that place; a place or entity column is linked when its bridge holds at least
-    LINK_MIN_CELLS of its distinct cells, a place column only when production routes on its cells (VALUE_ROUTE_MIN)."""
+    LINK_MIN_CELLS of its distinct cells, a place column only when production routes on its cells (CELL_SHARE)."""
     by_tab = {table.tab: table for table in catalog.tables if table.kind == KIND_TABLE}
 
     def at(tab: str, position: int | None):
@@ -192,7 +192,7 @@ def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None) -
     for place in links.places:
         table = at(place.tab, place.position)
         share = place.matched / place.cells if place.cells else 0.0
-        if (table is not None and place.world_type in WORLDS and place.bridged and share >= VALUE_ROUTE_MIN
+        if (table is not None and place.world_type in WORLDS and place.bridged and share >= CELL_SHARE
                 and place.matched >= LINK_MIN_CELLS):
             out.append(Link(table.id, place.position, place.column, place.world_type, place.bridge))
     placed = {link.table_id for link in out}

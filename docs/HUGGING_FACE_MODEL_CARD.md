@@ -44,6 +44,8 @@ the complete bundle, and only then installs it.
 | `anchor_assignment.npz` | Calibrated named-dimension thresholds |
 | `primitives.npz` | Learned primitive-composition head |
 | `schema_property_head.pt` | Calibrated Schema.org named-property evidence head |
+| `kb_table_head.npz` | Knowledgebase-table head: which knowledgebase table a column holds, on stock bge-m3 |
+| `kb_words/vectors.npy`, `kb_words/scale.npy`, `kb_words/words.json` | bge-m3 vectors (int8) of every distinct knowledgebase word, a block a table, with each table's calibrated floor |
 
 The source repository contains the small ontology, calibration, taxonomy, and manifest artifacts.
 The base Qwen model is downloaded separately from its publisher. `python -m engine.fetch_weights`

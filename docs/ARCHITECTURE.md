@@ -209,8 +209,9 @@ Keep these three layers separate:
 There are currently two learned stages over this contract. The shared encoder uses a historical
 71-property compatibility basis derived primarily from capped Wikidata observations, plus
 structural, intent, and calculation training. The active named-dimension head uses the newer
-multi-source Schema.org corpus and emits calibrated class proposals consumed by `engine/router.py`.
-It can propose a resolver family but cannot authorize a join or change a numeric answer. These are
+multi-source Schema.org corpus and emits calibrated class proposals read by `/api/dimension`
+(`engine/dimension.py`); no served answer reads it, and which knowledgebase table a column joins is the
+knowledgebase-table head's (`engine/kb_columns.py`, World Grounding And Composition). These are
 distinct artifacts, and their corpus and metric claims must remain separate. See
 [TRAINING.md](TRAINING.md) and [MODEL_CARD.md](MODEL_CARD.md).
 
@@ -549,9 +550,8 @@ As written, accepted bindings and operation readings fed the readers' builder
 `engine/program/decoder.py`, now builds every own-data typed AST), typed AST, validation,
 deterministic SQL/Python emitters, request database and `TableQuery.select_query`. A migration must
 replace the current semantic binding callers coherently and leave one promoted bundle and selection
-path. It must inventory the property-head consumers in `engine/dimension.py`,
-`engine/knowledge_typing.py` and `engine/router.py`, preserve their evidence and source-key
-authorization, and recalibrate affected consumers before promotion. No serving migration has
+path. It must inventory the property-head consumers (`engine/dimension.py`), preserve their evidence, and
+recalibrate affected consumers before promotion. No serving migration has
 occurred. An unqualified shared-head feasibility candidate has been fitted; it does not yet provide
 recursive tree decisions or qualified cross-role bindings (see `docs/MODEL_CARD.md`).
 
@@ -755,8 +755,8 @@ and [paper](https://github.com/ManiDoraisamy/prereasoner-css/blob/c4a345509a6176
 World grounding handles facts absent from uploaded data. For example, a table may contain cities while the question
 filters by country. The path is:
 
-1. route a column to a grounded entity type (prepared with the table);
-2. match cell values to candidate QIDs through exact normalized lookup, then embedding fallback (prepared);
+1. name the knowledgebase table a column joins, by meaning (prepared with the table; below);
+2. match each cell to its word of that table, and the word to its QIDs (prepared);
 3. read the required rows from the pinned, offline-built Wikidata projection (prepared);
 4. pick each cell's entity into the request's bridge (a country column in the sheet separates namesakes; a
    question's country only filters);
@@ -774,6 +774,30 @@ a primitive prediction alone cannot seize a self-contained own-data question.
 
 World lookup does not contact Wikidata at request time. Missing rows or ambiguous keys are an explicit
 coverage/abstention outcome; synchronization and release activation are offline operational responsibilities.
+
+### Which knowledgebase table a column joins, and which word each cell is
+
+`engine/kb_columns.py` decides both, by meaning, through the one served multilingual encoder (bge-m3,
+`engine/program/stock.py`); no key, word list or exact lookup decides a join. A column joins knowledgebase table T
+only when two checks pass:
+
+1. **Named dimensions.** The knowledgebase-table head (`engine/data/kb_table_head.npz`, its classes and thresholds in
+   `kb_table_head.json`) is one sigmoid per entity table of the knowledgebase (23 tables) and one for none, a linear
+   layer on bge-m3's vector of the column's header and twelve of its cells. It names T when T's sigmoid is the
+   highest at or over its threshold, each threshold the lowest that kept 95% of validation fires right. Where it
+   names none, the Decisions API (`engine/llm.py` `decide`) is asked once for the table's silent columns, a closed
+   choice among the same tables and none.
+2. **Words.** Half or more of the column's distinct cells (300 at most, a seeded draw) have a word of T.
+
+A cell's word of T is its nearest word by meaning among T's words (`engine/data/kb_words/`: every distinct surface of
+`knowledgebase."words"`, bge-m3 vectors stored int8 with a scale a row, held in memory), taken when it is the cell's
+own name spelled the same once normalized, or when it stands at T's floor (calibrated per table so that what meaning
+adds is right 95% of the time, `training/kb_tables/calibrate.py`). A cell that meaning leaves unmatched is asked of
+the Decisions API: a closed choice among its five nearest entities of T (by canonical name) and none, taken at a
+probability of 0.8 or more (`decide_cells`). The word's own surface then names the knowledgebase rows
+(`engine/entities.py`, `engine/knowledge_query.py`), so "Inde" reaches India and "Pariss" Paris. Each (table, cell)
+is computed once a process. The typing record of every column read (named by the head or by the Decisions API, the
+share of its cells matched, whether it joined) reaches the response's `typing`.
 
 ## Named-Dimension Typing And Its Evidence
 
@@ -795,13 +819,9 @@ The compiled Schema.org 30.0 contract (`engine/schema_org.py`,
 trains 80 property coordinates, validation-qualifies 56, and releases 11 classes after validation-only
 selection and untouched-test checks. Unsupported coordinates and classes explicitly abstain.
 
-`engine/router.py` is the one learned column-routing owner. It maps a released class through ontology
-inheritance to a coarse resolver family. A class proposal is never sufficient for a join:
-`engine/knowledge_query.py` verifies that the values ground to source keys. When the model abstains,
-the inherited exact source-membership route can recover grounded coverage. This matters for geo
-classes that do not yet clear model release gates. The old 71-coordinate family consensus remains in
-the bundle only for shared-encoder compatibility and diagnostics; it is not a competing production
-router.
+The Schema.org head routes no column: `/api/dimension` reads it (`engine/dimension.py`). Which knowledgebase table
+a column joins is the knowledgebase-table head's (`engine/kb_columns.py`). The old 71-coordinate family consensus
+remains in the bundle only for shared-encoder compatibility and diagnostics.
 
 Two corpus invariants are enforced at build time, because a leaking corpus trains cleanly and scores *better*
 for leaking. **Splits are drawn per derivation group, never per instance:** the group is everything left of the
@@ -814,10 +834,9 @@ packs wide relations into facets that each fit the budget. The build additionall
 which identical text spans two splits, or in which the realized split shares drift out of bounds.
 
 Mutable facts stay outside model weights. The model learns that `quote_currency + effective_date + units_per_eur`
-is an exchange-rate shape; the rate for a date still comes from the pinned `ecb.exchange_rate` release. Class
-evidence is captured through the typing buffer in `engine/knowledge_query.py` and attached to the answer by
-`engine/knowledge.py`; a load or decode failure falls back to deterministic grounding and never fabricates a
-classification.
+is an exchange-rate shape; the rate for a date still comes from the pinned `ecb.exchange_rate` release. The
+knowledgebase-table evidence of each column is captured through the typing buffer in `engine/knowledge_query.py`
+and attached to the answer by `engine/knowledge.py`.
 
 ## Deterministic Reference Enrichment
 
@@ -970,8 +989,9 @@ planner implementation modules.
 `engine/config.py` is the owner for runtime environment variables. `.env.example` documents deployable defaults.
 Runtime model artifacts live under `engine/data/` and are validated by a manifest; they are not source files and are
 not duplicated under versioned names. The bundle holds the encoder (`qwen_lora/`, `encoder.pt`,
-`encoder_meta.pt`), its calibrated heads (`anchor_assignment.npz`, `primitives.npz`), and the Schema.org
-property head (`schema_property_head.pt`). It contains no SQL model and no fitted selector. Gemini is an
+`encoder_meta.pt`), its calibrated heads (`anchor_assignment.npz`, `primitives.npz`), the Schema.org
+property head (`schema_property_head.pt`), the knowledgebase-table head (`kb_table_head.npz`) and the knowledgebase's
+word vectors (`kb_words/`), the last two written only by `training/kb_tables/promote.py`. It contains no SQL model and no fitted selector. Gemini is an
 external service configured in `engine/config.py`, not a bundle artifact. Training output becomes
 serving input only through the documented promotion process in [TRAINING.md](TRAINING.md).
 

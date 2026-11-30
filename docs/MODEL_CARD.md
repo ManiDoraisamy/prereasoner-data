@@ -280,10 +280,9 @@ resolve this source-label ambiguity.
   `DefinedTerm`, `Event`, `ExchangeRateSpecification`, `GeoCoordinates`, `MedicalCode`, `Movie`,
   `MusicRecording`, `Periodical`, `PostalAddress`, `Product`, `PropertyValueSpecification`,
   `Taxon`, and `UnitPriceSpecification`. Every other class explicitly abstains.
-- Active serving use: `engine/router.py` maps a calibrated servable class through the pinned ontology
-  to a coarse resolver family. A class can propose a family, but it cannot authorize a join by
-  itself. `engine/knowledge_query.py` requires exact source-key grounding and retains a deterministic
-  membership fallback when the class model abstains.
+- Serving use: `/api/dimension` (`engine/dimension.py`) reports the class decode. No served answer reads it:
+  which knowledgebase table a column joins is the knowledgebase-table head's (`engine/kb_columns.py`,
+  docs/ARCHITECTURE.md, World Grounding And Composition).
 - Boundary: class evidence does not invent SQL, source facts, arithmetic, or joins. Typed planners
   and deterministic guards own those decisions.
 
@@ -321,12 +320,13 @@ committed Schema.org artifacts. Runtime validation rejects missing or mismatched
 
 The public bundle is
 [`prereasoner/prereasoner-weights`](https://huggingface.co/prereasoner/prereasoner-weights) at
-immutable revision `dc1cb360455433bbd9d00bca37abb03a92a83ef7`. The promoted property-head SHA-256 is
+immutable revision `1bd1b502c6fbef737e4d32333eb2b4932e5e6815`. The promoted property-head SHA-256 is
 `3ee0b2ec6cff10aade41c3720b8f6e40092c6790d6a07e8887ffa583385108ad`.
 `python -m engine.fetch_weights` downloads that revision without a token and verifies every digest.
 The manifest lists the encoder (`encoder.pt`, `encoder_meta.pt`, `qwen_lora/`), its heads
-(`anchor_assignment.npz`, `primitives.npz`) and `schema_property_head.pt`; the fetcher downloads only
-those files. That revision also holds the retired own-data readers' files (`readers/`), which the
+(`anchor_assignment.npz`, `primitives.npz`), `schema_property_head.pt`, and the knowledgebase-table head and
+the knowledgebase's word vectors (`kb_table_head.npz`, `kb_words/`: see docs/ARCHITECTURE.md, World Grounding And
+Composition); the fetcher downloads only those files. That revision also holds the retired own-data readers' files (`readers/`), which the
 manifest does not list, the fetcher does not download and no code loads. Stock bge-m3 is pinned
 separately under `base_models` (see [Own-data Decisions path](#own-data-decisions-path)).
 Prereasoner loads no local SQL-writing model; the retry's query is written by an external Gemini model.

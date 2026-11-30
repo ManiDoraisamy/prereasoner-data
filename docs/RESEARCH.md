@@ -9,8 +9,9 @@ source release rather than rely on product language.
 
 > **Current-status boundary.** The taxonomy re-anchor in section 6 is historical lineage, not the
 > active class vocabulary. Production uses a 90-coordinate shared Qwen/LoRA representation plus
-> the promoted URI-indexed Schema.org head. `engine/router.py` consumes calibrated class proposals
-> from that head and `engine/knowledge_query.py` requires exact source-key grounding before a join.
+> the promoted URI-indexed Schema.org head, which `/api/dimension` reads. Which knowledgebase table a
+> column joins is decided by meaning (`engine/kb_columns.py`: a knowledgebase-table head on bge-m3, and half the
+> column's cells matching that table's words).
 > The shared representation retains two historical non-property coordinates for compatibility; they
 > are not part of the active Schema.org class vocabulary.
 
@@ -77,7 +78,7 @@ distinction is the crux.
 |---|---|---|
 | Answers | *What is this cell/column?* | *How do they relate (the joins)?* |
 | Source | **Learned** (anchored named dims) | **Deterministic algorithm** (not learned) |
-| Code | `engine/data/alloc.json`, the relational readout (`engine/dimension.py`, `engine/router.py`) | `engine/fk_edges.py`, `engine/relations.py` |
+| Code | `engine/data/alloc.json`, the relational readout (`engine/dimension.py`) | `engine/fk_edges.py`, `engine/relations.py` |
 | Analogy | learned representations you can read off | a rule engine you can audit |
 | Moat | the novel research contribution | solid engineering, but not the novelty |
 
@@ -276,7 +277,7 @@ There are three model tracks and one historical warm start:
    and promotes the encoder bundle consumed by serving.
 3. **Schema.org named-dimension model** — `python -m training.schema_org.corpus` builds the
    group-disjoint multi-source corpus; `train_property_head.py` trains the URI-indexed head;
-   `promote.py` installs calibrated property and class artifacts used by `engine/router.py`.
+   `promote.py` installs calibrated property and class artifacts read by `/api/dimension` (`engine/dimension.py`).
 4. **Own-data readers (removed 2026-11-20)** — their labels, examples, stage-1 and stage-2 trainers,
    re-scorer, refusal fit and promotion step are in git history before that change. The Decisions
    path that replaced them uses stock bge-m3 and an external closed-choice model, and trains no

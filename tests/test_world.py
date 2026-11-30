@@ -40,22 +40,17 @@ def main():
     ok("type labels in words", cur.fetchone()[0] >= 60)
     cn.close()
 
-    # --- (B) column router types columns ---
-    # Match the serving architecture: one KnowledgeReasoner owns the unified encoder,
-    # Schema.org interpreter/router, and composed planner. Standalone Router and duplicate
-    # ComposedKnowledgeQuery instances can load extra copies and inflate peak memory unnecessarily.
+    # --- (B) the knowledgebase-table head names a column's table (engine/kb_columns.py) ---
+    # One KnowledgeReasoner owns the serving models, as in production.
     wr = KnowledgeReasoner()
     qc = wr.composed
-    r = wr.qw._router()
-    o = r.route(["Mayo Clinic", "Cleveland Clinic", "Mount Sinai", "Johns Hopkins Hospital"], header="hospital")
-    ok("router: hospital emits only a calibrated servable class",
-       o is None or r.decoder.classes[o["class"]]["servable"], f"got={o}")
-    o2 = r.route(["Photoshop", "Microsoft Word", "Blender", "Visual Studio Code"], header="software")
-    ok("router: software emits only a calibrated servable class",
-       o2 is None or r.decoder.classes[o2["class"]]["servable"], f"got={o2}")
-    ok("router: decoded output carries canonical evidence",
-       all(x is None or (x.get("class", "").startswith("https://schema.org/") and x.get("evidence"))
-           for x in (o, o2)))
+    from engine.kb_columns import kb_columns
+    hospitals = ["Mayo Clinic", "Cleveland Clinic", "Mount Sinai Hospital", "Johns Hopkins Hospital"]
+    named = kb_columns().tables([("hospital", hospitals),
+                                 ("software", ["Photoshop", "Microsoft Word", "Blender", "Visual Studio Code"])])
+    ok("head: a column of hospitals is the hospital table", named[0][0] == "hospital", f"got={named[0]}")
+    ok("head: a column of software names no knowledgebase table", named[1][0] is None, f"got={named[1]}")
+    ok("words: most of the hospitals have a nearest hospital word", kb_columns().share(hospitals, "hospital") >= 0.5)
 
     from regress.live_schema import live_schema, served
     sub = live_schema().name

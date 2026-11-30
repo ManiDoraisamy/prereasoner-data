@@ -80,3 +80,9 @@ Thumbs.db
 # Opted-in evaluation metadata stays local; only validators and public fixtures are committed.
 regress/private/
 regress/results/
+
+# The knowledgebase word vectors (engine/kb_columns.py), fetched with the bundle (weights_manifest.json)
+engine/data/kb_words/
+
+# training/kb_tables scratch: its columns, candidate heads and word vectors before promote.py installs them
+training/kb_tables/data/

@@ -1,5 +1,5 @@
-"""THOROUGH join coverage over EVERY independently-routable synced world table. The model (engine.router)
-types the uploaded column to its world table; the planner joins it + filters/aggregates by a WORLD attribute
+"""THOROUGH join coverage over EVERY independently-routable synced world table. The knowledgebase-table head and
+the column's words (engine/kb_columns.py) join the uploaded column to its world table; the planner joins it + filters/aggregates by a WORLD attribute
 the upload never had.
 
 The independently-routed joins, with the world-table name each column routes to (all qid-keyed now; see

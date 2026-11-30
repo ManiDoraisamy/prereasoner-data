@@ -14,14 +14,15 @@ values -> world PK via a per-upload bridge). Everything else — routing, joins,
 the analyze view — is inherited unchanged from the layers below.
 
 Cells are matched to entities once per version of their table (engine/prepared.py): ``_city_matches`` and
-``_name_matches`` read the knowledgebase then, and the sheet alone decides which entity a cell names
-(``_city_pairs``). A question reads its own words through the instance's cached knowledge.
+``_name_matches`` take each cell's knowledgebase word of the column's table (engine/kb_columns.py ``match``: by
+meaning, else the Decisions API's choice among its nearest), and the sheet alone decides which entity a cell names
+(``_city_pairs``). A question reads its own words through the
+instance's cached knowledge.
 """
 from __future__ import annotations
 import re
 import time
 
-import numpy as np
 import psycopg2
 
 from engine import request_timing
@@ -29,10 +30,8 @@ from engine.config import DATA_DIR
 from engine.resolve_base import RoutedQuery
 from engine.pg import _pg
 from engine.request_state import RequestLocal
-from engine.program.spelling import edits_allowed, letter_counts, near_spellings
 from engine.knowledge_tables import qident, qlit
-from engine.dataset_semantics import is_synthetic_currency_column
-from engine.embeddings import Embedder, demonym_stems, pgvector_literal, normalize_surface
+from engine.embeddings import Embedder, demonym_stems, normalize_surface
 from engine.prepared import current_database, knowledge
 
 # filter attr (as named in word_*.json) -> the entity `type` it is matched against in knowledgebase."words"
@@ -58,14 +57,11 @@ STOP = {"in", "the", "of", "a", "an", "for", "to", "by", "on", "at", "with", "an
 # Route value -> the `type` its cells carry in knowledgebase."words" (for cell-side bridge resolution).
 # city/country use the qid-keyed knowledgebase."<type>" tables; u_s_state uses the aggregate qid-keyed
 # knowledgebase."u_s_state" (its cells resolve as type='state'; see db/sync/build_u_s_state.py). element/etc. remain
-# on the friendly name-keyed family (routed by the value-membership fallback). See docs/notes/naming.md.
-# Route values are the logical world-table names emitted by ``resolve_base``.  Keep
-# the element mapping here as well as the geo mappings because the value-membership
-# fallback is the source-grounded path used when the classifier abstains.
+# on the friendly name-keyed family. See docs/notes/naming.md. Route values are the logical world-table names a column
+# joins (engine/knowledge_query.py ``_route_table``).
 WORLD_TABLE_TYPE = {"city": "city", "country": "country", "u_s_state": "state",
                     "Elements in the World": "element"}
 TYPE_TO_FRIENDLY = {v: k for k, v in WORLD_TABLE_TYPE.items()}   # state -> u_s_state; element -> friendly view
-VALUE_ROUTE_MIN = 0.80   # a column routes to a world table when >= this fraction of its cells resolve to that type
 # A request's resolution connection is checked with one round trip before reuse once it has been idle
 # this long. The managed Cloud SQL connection drops idle connections: all five production failures
 # (`world request failed: OperationalError`, 2026-08-30..09-25) came 5-57 s after the connector
@@ -80,8 +76,6 @@ class EntityQuery(RoutedQuery):
     """RoutedQuery + embedding-NN value resolution (bge-small over the world `words` pgvector index)."""
 
     THRESH = 0.80            # prompt-side fuzzy-fallback floor; exact altLabel match handles conventional aliases
-    FUZZY_THRESH = 0.88      # cell-side TYPO floor (tight): aliases come from altLabel DATA, not loose fuzzy
-    FUZZY_CELLS_MOST = 200   # a column with more unmatched cells holds names the knowledgebase lacks, not misspellings
 
     # Per request, as concurrent questions share this object (engine/request_state.py): the request's
     # resolution connection, when _rconn last handed it out (the idle clock for its liveness check), its
@@ -295,61 +289,6 @@ class EntityQuery(RoutedQuery):
             return best[0], best[1]
         return super(RoutedQuery, self)._find_value(low_q, w, exact_only=exact_only)   # skip the alias table -> plain match
 
-    # ---- routing: deterministic VALUE-MEMBERSHIP (header-independent) over the model fallback ----
-    def _value_membership_routes(self, table):
-        """A column routes to the world table whose `type` >= VALUE_ROUTE_MIN of its cell VALUES resolve to in the
-        `words` index (exact normalized membership) — regardless of the header ('Countries' / 'Country code' /
-        'Nation' all route by their values). Column-level aggregation averages out single-value collisions
-        (IN = India vs the state Indiana). -> {(table, col): friendly_world_table}."""
-        base = table["name"]
-        routes = {}
-        columns = []                                              # (col, cells, norms) of every candidate column
-        for ci, col in enumerate(table["columns"]):
-            # A synthesized measure-currency column is ENGINE METADATA, not user data: every cell is
-            # the same ISO code. Value-membership resolution happily matched 'EUR' to a city QID and
-            # built a world join on it, so "total budget in Germany in US dollars" filtered
-            # city.country = Germany against a city in Italy, matched nothing, and returned an empty
-            # SUM presented as an answer (2026-09-08). Internal columns are never world entities.
-            if is_synthetic_currency_column(col):
-                continue
-            cells = [str(r[ci]) for r in table["rows"] if ci < len(r) and r[ci] not in (None, "")]
-            if len(cells) < 3:
-                continue
-            norms = [normalize_surface(c) for c in cells]
-            if any(norms):
-                columns.append((col, cells, norms))
-        # ONE membership lookup for every column's values: it was one round trip per column (seven for the
-        # customer-orders sheet) on every world request, 2026-09-30. A number names no place: dates, amounts
-        # and numeric ids were most of the ~100,000 values an 11,500-row subscriptions tab sent, and the
-        # lookup took 5 s (2026-10-04). Four Wikidata place names are digits (area codes such as "416"); a
-        # column of them is not a column of places.
-        uniq = sorted({n for _col, _cells, norms in columns for n in norms if n and not n.isdigit()})
-        ntypes = {}
-        if uniq:
-            for nm, ty in self._kb_rows(
-                    'SELECT DISTINCT norm, type FROM knowledgebase."words" WHERE norm = ANY(%s) '
-                    "AND type IN ('city','country','state','element','continent')", (uniq,)):
-                ntypes.setdefault(nm, set()).add(ty)
-        for col, cells, norms in columns:
-            counts = {}
-            for n in norms:
-                for ty in ntypes.get(n, ()):                      # a cell may match >1 type (Georgia); count each
-                    counts[ty] = counts.get(ty, 0) + 1
-            if not counts:
-                continue
-            best_ty, best = max(sorted(counts.items()), key=lambda kv: kv[1])   # a tie takes the first type by name
-            friendly = TYPE_TO_FRIENDLY.get(best_ty)
-            if best / len(cells) >= VALUE_ROUTE_MIN and friendly in self.words:
-                routes[(base, col)] = friendly
-        return routes
-
-    def route(self, table):
-        """Deterministic value-membership routing takes priority (data-driven, header-independent); the inherited
-        model routing fills columns whose values aren't in the world index (out-of-world entities the model
-        still recognizes by shape)."""
-        ace = super().route(table)
-        return {**ace, **self._value_membership_routes(table)}
-
     # ---- cell-side bridge (uploaded value -> world PK), the Paris->Paris-FR slice ----
     # Preparation reads the knowledgebase once per table version (engine/prepared.py); a question picks.
 
@@ -360,104 +299,55 @@ class EntityQuery(RoutedQuery):
         return sorted({str(row[index]) for row in table["rows"]
                        if index < len(row) and row[index] not in (None, "")})
 
-    def _city_names_like(self, norm):
-        """The city names ``norm`` may misspell: one edit away, two from a long name, the first letter kept
-        (engine/program/spelling.py), among the names this instance holds (engine/prepared.py Knowledge.city_names).
-        A name whose letter counts differ from the cell's by more than the edits allow is not compared letter by
-        letter."""
-        most = edits_allowed(norm)
-        if not most:
-            return []
-        from engine.prepared import knowledge
-        shapes = knowledge().city_names()
-        held = np.frombuffer(letter_counts(norm), dtype=np.uint8).astype(np.int16)
-        found = []
-        for length in range(len(norm) - most, len(norm) + most + 1):
-            names, counts = shapes.get((norm[0], length), ((), None))
-            if names:
-                near = [names[at] for at in np.flatnonzero(np.abs(counts - held).sum(axis=1) <= 2 * most)]
-                found.extend(name for _edits, name in near_spellings(norm, near, most))
-        return sorted(found)
+    def _nearest_rows(self, cells, wtype, fields):
+        """Each cell's word of ``wtype`` (engine/kb_columns.py ``match``: its nearest by meaning, else the Decisions
+        API's choice among its nearest) and the knowledgebase rows that word's own surface names: ({cell: (surface,
+        cosine)}, {surface: [row, ...]}), each row ``fields`` of knowledgebase."words", in the order of its qid then id.
+        Read at preparation."""
+        from engine.kb_columns import kb_columns
+        matched = kb_columns().match(cells, wtype)
+        surfaces = sorted({surface for surface, _sim in matched.values()})
+        rows = {}
+        if surfaces:
+            cursor = self._rconn().cursor()
+            cursor.execute(f'SELECT surface, {fields} FROM knowledgebase."words" WHERE type=%s AND norm = ANY(%s) '  # nosec B608: callers' constant columns
+                           "AND surface = ANY(%s) ORDER BY surface, qid, id",
+                           (wtype, sorted({normalize_surface(s) for s in surfaces}), surfaces))
+            for surface, *row in cursor.fetchall():
+                rows.setdefault(surface, []).append(row)
+        return matched, rows
 
     def _city_matches(self, cells):
-        """Every city each cell can name: {cell: [[qid, country name, is_primary, population, sim], ...]}. A cell
-        whose normalized name is a city's name or altLabel lists those cities (sim 1.0); a misspelt cell lists the
-        cities of the names spelled like it (``_city_names_like``) whose vectors stand within FUZZY_THRESH of its
-        own, nearest first. ``_city_pairs`` picks one. Read at preparation.
-
-        The misspelling is found by its spelling and confirmed by its vector, never searched for among the vectors:
-        a nearest-neighbour search read every word's vector for each unmatched cell (27 s a cell on the production
-        database, 2026-11-30), so a table whose place column held towns the knowledgebase lacks was prepared for
-        minutes and its first question was never answered. A column with more than FUZZY_CELLS_MOST unmatched
-        cells holds names the knowledgebase lacks, not misspellings, and none of them is compared."""
-        cur = self._rconn().cursor()
-        norms = {c: normalize_surface(c) for c in cells}
-        uniq = sorted({n for n in norms.values() if n})
-        exact = {}                                                # norm -> [(qid, country, is_primary, population)]
-        if uniq:
-            cur.execute("SELECT norm, qid, canon_country, is_primary, (props->>'population')::bigint "
-                        "FROM knowledgebase.\"words\" WHERE type='city' AND qid IS NOT NULL AND norm = ANY(%s) "
-                        "ORDER BY norm, qid, id", (uniq,))
-            for nm, qid, co, prim, pop in cur.fetchall():
-                exact.setdefault(nm, []).append([qid, co, bool(prim), int(pop or 0), 1.0])
-        out = {cell: exact[norms[cell]] for cell in cells if exact.get(norms[cell])}
-        fuzzy = [cell for cell in cells if cell not in out and norms[cell]]
-        if not fuzzy or len(fuzzy) > self.FUZZY_CELLS_MOST:
-            return out
-        alike = {cell: self._city_names_like(norms[cell]) for cell in fuzzy}
-        fuzzy = [cell for cell in fuzzy if alike[cell]]
-        if fuzzy:                                                 # each misspelt cell against the names spelled like it
-            vecs = Embedder.get().encode(fuzzy)
-            maxd = 1.0 - self.FUZZY_THRESH
-            vlits = ", ".join(f"({qlit(c)}, {qlit(pgvector_literal(v))}::vector)" for c, v in zip(fuzzy, vecs))
-            nlits = ", ".join(f"({qlit(cell)}, {qlit(name)})" for cell in fuzzy for name in alike[cell])
-            cur.execute(
-                f"SELECT fv.cell, w.qid, w.canon_country, w.is_primary, (w.props->>'population')::bigint, "
-                f'w.embedding <=> fv.vec FROM (VALUES {vlits}) AS fv(cell, vec) '
-                f'JOIN (VALUES {nlits}) AS fn(cell, name) ON fn.cell = fv.cell '
-                f'JOIN knowledgebase."words" w ON w.norm = fn.name '
-                f"WHERE w.type='city' AND w.qid IS NOT NULL AND (w.embedding <=> fv.vec) <= {maxd}")
-            near = {}
-            for cell, qid, co, prim, pop, distance in cur.fetchall():
-                near.setdefault(cell, []).append((float(distance), qid, co, bool(prim), int(pop or 0)))
-            for cell, found in near.items():                      # nearest first, then by qid; ten a cell
-                nearest = sorted(found, key=lambda row: (row[0], row[1]))[:10]
-                out[cell] = [[qid, co, prim, pop, 1.0 - distance] for distance, qid, co, prim, pop in nearest]
-        return out
+        """Every city each cell can name, and the city names the cells matched: ({cell: [[qid, country name,
+        is_primary, population, cosine], ...]}, [name, ...]). A cell names the cities its city name names (``_nearest_rows``:
+        'Bombay' and 'Mumbaï' reach Mumbai, a misspelling the name it misspells), and ``_city_pairs`` picks one. Read at
+        preparation."""
+        matched, rows = self._nearest_rows(cells, "city", "qid, canon_country, is_primary, (props->>'population')::bigint")
+        out = {}
+        for cell, (surface, sim) in matched.items():
+            seen, found = set(), []
+            for qid, country, primary, population in rows.get(surface, ()):
+                if qid and qid not in seen:
+                    seen.add(qid)
+                    found.append([qid, country, bool(primary), int(population or 0), round(sim, 4)])
+            if found:
+                out[cell] = found
+        return out, sorted({surface for surface, _sim in matched.values()})
 
     def _name_matches(self, cells, wtype):
-        """The entity of ``wtype`` each cell names: {cell: canonical name}. An exact normalized name that names one
-        entity, else the nearest name within THRESH, else none. Read at preparation."""
-        cur = self._rconn().cursor()
-        norms = {c: normalize_surface(c) for c in cells}
-        uniq = sorted({n for n in norms.values() if n})
-        exact = {}
-        if uniq:                                                  # one batch query, NOT per-cell
-            cur.execute('SELECT w.norm, w.canonical FROM knowledgebase."words" w WHERE w.type=%s AND w.norm = ANY(%s)',
-                        (wtype, uniq))
-            tmp = {}
-            for nm, cn_ in cur.fetchall():
-                tmp.setdefault(nm, set()).add(cn_)
-            exact = {nm: next(iter(cs)) for nm, cs in tmp.items() if len(cs) == 1}   # unique exact only
-        out = {cell: exact[norms[cell]] for cell in cells if norms[cell] in exact}
-        fuzzy = [cell for cell in cells if cell not in out]
-        if fuzzy:                                                 # similarity search runs IN POSTGRES (LATERAL <=>)
-            vecs = Embedder.get().encode(fuzzy)
-            maxd = 1.0 - self.THRESH                              # cosine distance <= 1-thresh  <=>  cosine sim >= thresh
-            for start in range(0, len(fuzzy), 200):
-                part = list(zip(fuzzy[start:start + 200], vecs[start:start + 200]))
-                vlits = ", ".join(f"({qlit(c)}, {qlit(pgvector_literal(v))}::vector)" for c, v in part)
-                cur.execute(
-                    f'SELECT fv.cell, nn.canonical FROM (VALUES {vlits}) AS fv(cell, vec) '
-                    f'JOIN LATERAL (SELECT w.canonical FROM knowledgebase."words" w '
-                    f'WHERE w.type={qlit(wtype)} AND (w.embedding <=> fv.vec) <= {maxd} '
-                    f'ORDER BY w.embedding <=> fv.vec LIMIT 1) nn ON true')
-                out.update((cell, canonical) for cell, canonical in cur.fetchall() if canonical)
+        """The entity of ``wtype`` each cell names: {cell: canonical name}, the canonical name of the cell's word of that
+        type (``_nearest_rows``); a word two entities share names the primary one. Read at preparation."""
+        matched, rows = self._nearest_rows(cells, wtype, "canonical, is_primary")
+        out = {}
+        for cell, (surface, _sim) in matched.items():
+            found = [(not primary, canonical) for canonical, primary in rows.get(surface, ()) if canonical]
+            if found:
+                out[cell] = min(found, key=lambda item: item[0])[1]
         return out
 
     def _city_pairs(self, norm, mtab, route_col):
-        """Each uploaded city cell's city: [(cell, qid)]. An exact name (or altLabel: 'Bombay' -> Mumbai) takes the
-        name's primary city, then the most populous; a typo its nearest city. A cell matching no city has no pair
+        """Each uploaded city cell's city: [(cell, qid)]: of the cities its nearest city name names (``_city_matches``),
+        the name's primary city, then the most populous. A cell matching no city has no pair
         (excluded, like a failed join). A sheet with a country column separates its namesakes row by row
         (``_city_disamb_pairs``).
 
@@ -470,9 +360,7 @@ class EntityQuery(RoutedQuery):
         matches = self._prepared(t).columns.get(route_col, {}).get("cells", {})
         pairs = []
         for cell in self._cells(t, route_col):
-            candidates = matches.get(cell) or []
-            exact = [c for c in candidates if c[4] >= 1.0]
-            ranked = sorted(exact, key=lambda c: (c[2], c[3]), reverse=True) if exact else candidates
+            ranked = sorted(matches.get(cell) or [], key=lambda c: (c[2], c[3]), reverse=True)
             if ranked:
                 pairs.append((cell, ranked[0][0]))
         return pairs
@@ -501,9 +389,9 @@ class EntityQuery(RoutedQuery):
         matches = self._prepared(t).columns.get(route_col, {}).get("cells", {})
         pairs = []
         for cell, ctx in rows:                                    # the qid whose country name == this row's country
-            exact = [c for c in (matches.get(cell) or []) if c[4] >= 1.0]
-            if exact:
-                best = sorted(exact, key=lambda c: ((c[1] or "").lower() == ctx.lower(), c[2], c[3]),
+            found = matches.get(cell) or []
+            if found:
+                best = sorted(found, key=lambda c: ((c[1] or "").lower() == ctx.lower(), c[2], c[3]),
                               reverse=True)[0]
                 pairs.append(((cell, ctx), best[0]))
         return pairs

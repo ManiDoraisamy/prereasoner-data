@@ -1,0 +1,130 @@
+"""The bge-m3 vector of every distinct surface of knowledgebase."words" (an export of it, words.jsonl.gz), computed as
+serving computes a cell's (engine/program/stock.py: the served backbone, 32 tokens, mean-pooled, unit length, single
+precision), stored as int8 with one float32 scale a row (a unit vector's largest component / 127).
+
+``encode`` (a GPU pod): one part, the place tables' surfaces (city, country, state, continent, element) or every other
+type's: PART.npz (q, int8 rows; scale) and PART_words.json (surfaces in order, each one's types).
+``assemble``: the parts as engine/kb_columns.py reads them, a block of rows a table (a surface of two tables is a row of
+each): kb_words/vectors.npy (int8), kb_words/scale.npy (float32) and kb_words/words.json (each table's [start, end)
+rows, the surfaces in row order, each row's canonical name in its table (the first by name where the surface names two
+entities), and the words export's hash).
+
+usage: python -m training.kb_tables.vectors encode WORDS.jsonl.gz OUT_DIR places|others
+       python -m training.kb_tables.vectors assemble WORDS.jsonl.gz PARTS_DIR... OUT_DIR"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import sys
+import time
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+PLACES = {"city", "country", "state", "continent", "element"}
+PARTS = ("places", "others")
+TOKENS = 32
+
+
+def surface_types(words_path: Path) -> dict[str, set[str]]:
+    """Every distinct surface of the export and the types of its rows."""
+    types = defaultdict(set)
+    for word in map(json.loads, gzip.open(words_path, "rt", encoding="utf-8")):
+        if word["surface"]:
+            types[word["surface"]].add(word["type"])
+    return types
+
+
+def part_surfaces(types: dict[str, set[str]], part: str) -> list[str]:
+    chosen = (lambda kinds: bool(kinds & PLACES)) if part == "places" else (lambda kinds: not (kinds & PLACES))
+    return sorted(surface for surface, kinds in types.items() if chosen(kinds))
+
+
+def encode(words_path: Path, out: Path, part: str) -> None:
+    import torch
+
+    from engine.named.backbone import load_backbone
+    out.mkdir(parents=True, exist_ok=True)
+    types = surface_types(words_path)
+    backbone = load_backbone("bge-m3").to("cuda")
+    surfaces = part_surfaces(types, part)
+    start = time.time()
+    rows = []
+    with torch.inference_mode():
+        for at in range(0, len(surfaces), 16384):
+            chunk = surfaces[at:at + 16384]
+            distinct, vectors = backbone.encode_texts(chunk, max_tokens=TOKENS, batch=512)
+            vectors = torch.nn.functional.normalize(vectors.float(), dim=-1).cpu().numpy()
+            index = {text: i for i, text in enumerate(distinct)}
+            rows.append(np.stack([vectors[index[text]] for text in chunk]))
+    matrix = np.concatenate(rows).astype(np.float32)
+    scale = np.abs(matrix).max(axis=1) / 127.0
+    q = np.round(matrix / scale[:, None]).astype(np.int8)
+    error = float(np.abs((q.astype(np.float32) * scale[:, None] * matrix).sum(axis=1) - 1.0).max())
+    np.savez(out / f"{part}.npz", q=q, scale=scale.astype(np.float32))
+    (out / f"{part}_words.json").write_text(json.dumps({"surfaces": surfaces, "types": [sorted(types[s]) for s in surfaces]},
+                                                       ensure_ascii=False), encoding="utf-8")
+    print(f"{part}: {len(surfaces)} surfaces in {time.time() - start:.0f} s; int8 cosine error at most {error:.5f}", flush=True)
+
+
+def assemble(words_path: Path, part_dirs: list[Path], out: Path) -> None:
+    """The parts in engine/data's layout, at out/kb_words/."""
+    target = out / "kb_words"
+    target.mkdir(parents=True, exist_ok=True)
+    loaded = []
+    for part in PARTS:
+        folder = next(d for d in part_dirs if (d / f"{part}.npz").is_file())
+        words = json.loads((folder / f"{part}_words.json").read_text(encoding="utf-8"))
+        vectors = np.load(folder / f"{part}.npz", allow_pickle=False)
+        loaded.append((words, vectors["q"], vectors["scale"].astype(np.float32)))
+    expected = surface_types(words_path)
+    canonical = {}
+    for word in map(json.loads, gzip.open(words_path, "rt", encoding="utf-8")):
+        if word["surface"] and word.get("canonical"):
+            key = (word["type"], word["surface"])
+            canonical[key] = min(canonical.get(key, word["canonical"]), word["canonical"])
+    seen = [s for words, _q, _s in loaded for s in words["surfaces"]]
+    if sorted(seen) != sorted(expected):
+        raise SystemExit("the parts do not hold the export's surfaces")
+    by_table = defaultdict(list)
+    for index, (words, _q, _scale) in enumerate(loaded):
+        for at, kinds in enumerate(words["types"]):
+            for kind in kinds:
+                by_table[kind].append((index, at))
+    width = loaded[0][1].shape[1]
+    total = sum(len(rows) for rows in by_table.values())
+    q = np.empty((total, width), dtype=np.int8)
+    scale = np.empty(total, dtype=np.float32)
+    surfaces, canonicals, tables, row = [], [], {}, 0
+    for kind in sorted(by_table):
+        start = row
+        for index, at in by_table[kind]:
+            words, part_q, part_scale = loaded[index]
+            q[row], scale[row] = part_q[at], part_scale[at]
+            surfaces.append(words["surfaces"][at])
+            canonicals.append(canonical.get((kind, words["surfaces"][at]), words["surfaces"][at]))
+            row += 1
+        tables[kind] = [start, row]
+    np.save(target / "vectors.npy", q)
+    np.save(target / "scale.npy", scale)
+    export = hashlib.sha256(words_path.read_bytes()).hexdigest()
+    (target / "words.json").write_text(json.dumps({"tables": tables, "surfaces": surfaces, "canonicals": canonicals,
+                                                   "words_export_sha256": export,
+                                                   "tokens": TOKENS}, ensure_ascii=False), encoding="utf-8")
+    print(f"{total} rows over {len(tables)} tables ({len(expected)} distinct surfaces) at {target}", flush=True)
+
+
+def main(argv: list[str]) -> int:
+    if argv[0] == "encode":
+        encode(Path(argv[1]), Path(argv[2]), argv[3])
+    elif argv[0] == "assemble":
+        assemble(Path(argv[1]), [Path(a) for a in argv[2:-1]], Path(argv[-1]))
+    else:
+        raise SystemExit(__doc__)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

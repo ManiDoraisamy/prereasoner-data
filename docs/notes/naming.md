@@ -49,17 +49,11 @@ inconsistent:
 
 ## How `route()` picks a name
 
-`engine/knowledge_query.py:route()` runs two paths and the model path wins (`setdefault`, never overridden):
-
-1. **Model-driven** (`engine/router.py`): the trained property model DECODES a *family* for the column by
-   schema.org-property consensus (see docs/TRAINING.md — nothing is anchored as a "type"; the family emerges
-   from which distinctive properties fire). A geo family then GROUNDS its cells against the qid-keyed geo types
-   (`city`/`country`/`state`, gated by `_grounds`): a grounded column routes to
-   `TYPE_TO_FRIENDLY.get(wtype)` — `"city"` / `"country"` / `"u_s_state"` — all of which are in `self.words`
-   (via `WORLD_NAMES`). A column whose best family fires below the abstain threshold (a literal — amount/id) is
-   left untyped.
-2. **Value-membership fallback** (`resolve_base.route`): fills columns the model left untyped, using the
-   **friendly names** (`Elements in the World`, …).
+`engine/knowledge_query.py:route()` serves the routes the table's preparation decided (`_route_table`): a column
+joins the knowledgebase table the knowledgebase-table head names (or, where it names none, the Decisions API) when
+half its cells have a word of that table (`engine/kb_columns.py`). A place table's route is its friendly name,
+`TYPE_TO_FRIENDLY.get(type)` — `"city"` / `"country"` / `"u_s_state"` / `"Elements in the World"` — all of which are
+in `self.words` (via `WORLD_NAMES`); any other table joins by its Wikidata type.
 
 **Net result — the current contract:**
 

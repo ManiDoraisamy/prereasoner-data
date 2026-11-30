@@ -25,7 +25,7 @@ A local-only manifest intentionally refuses fresh-clone download. To retrain fro
 
 | File | Size | Purpose | In git? |
 |---|---|---|---|
-| `qwen_lora/` | ~17 MB | LoRA adapter for the Qwen2.5-0.5B unified encoder (the trained metric space). Loaded by `engine.encoder_overlay`, `engine.dimension`, `engine.router`. | no (gitignored) |
+| `qwen_lora/` | ~17 MB | LoRA adapter for the Qwen2.5-0.5B unified encoder (the trained metric space). Loaded by `engine.encoder_overlay`, `engine.dimension`. | no (gitignored) |
 | `encoder.pt` | ~72 MB | State_dict of the trained relational readout (`engine.encoder_model.RelationalModel`). Plain `state_dict` — no pickled classes. | no (gitignored) |
 | `encoder_meta.pt` | 8 KB | `{"alloc": …, "cfg": …}` — the dim allocation (names/families/ids) + the RelationalModel constructor config. Contains tensors and primitive containers only; loaded with `torch.load(..., weights_only=True)`. | no (gitignored, `*.pt`) |
 | `alloc.json` | 10 KB | The dim allocation as JSON (same content as `encoder_meta.pt["alloc"]`). No `engine/` code reads this file; serving reads the allocation from `encoder_meta.pt`. | yes |
@@ -44,7 +44,10 @@ A local-only manifest intentionally refuses fresh-clone download. To retrain fro
 | `sheet_line_model.json` | 6 KB | The sheet compiler's header decision, one step function per named line coordinate (`engine.sheet.line_model`). Hash-pinned under `committed_artifacts`; installed only by `training/sheet/promote.py`. | yes |
 | `schema_org_v30.json` | 3.3 MB | Compiled Schema.org vocabulary and inheritance, read by `engine.schema_org`. Hash-pinned under `committed_artifacts`. | yes |
 | `schema_property_head.pt` | 289 KB | Schema.org named-property head (see below). | no (gitignored, `*.pt`; fetched) |
-| `schema_property_model.json` | 110 KB | Property-head metadata, read by `engine.schema_model` and `engine.router`. | yes |
+| `schema_property_model.json` | 110 KB | Property-head metadata, read by `engine.schema_model`. | yes |
+| `kb_table_head.npz` | 97 KB | The knowledgebase-table head: one sigmoid per knowledgebase entity table and one for none, on bge-m3 (`engine.kb_columns`). Installed only by `training/kb_tables/promote.py`. | no (gitignored, `*.npz`; fetched) |
+| `kb_table_head.json` | 2 KB | The head's classes, thresholds and training provenance. Hash-pinned under `committed_artifacts`. | yes |
+| `kb_words/` | 586 MB | Every distinct surface of `knowledgebase."words"` a table: `vectors.npy` (bge-m3, int8), `scale.npy` (a row's scale), `words.json` (each table's rows, surfaces, canonical names and calibrated floor), read by `engine.kb_columns`. Installed only by `training/kb_tables/promote.py`. | no (gitignored; fetched) |
 | `schema_class_signatures.json` | 424 KB | Class signatures for deterministic class scoring, read by `engine.schema_decode`. | yes |
 | `schema_training_manifest.json` | 63 KB | Training provenance for the Schema.org head. Hash-pinned under `committed_artifacts`; no `engine/` module reads it beyond bundle validation. | yes |
 | `sql_proposer/` | — | Retired 0.5B LoRA "d2" SQL adapter. It may still exist in old local copies (and in the weight repository's history before 2026-10-02), but it is not in `weights_manifest.json`, `engine.fetch_weights` does not download it, and no code reads it. | no (gitignored) |

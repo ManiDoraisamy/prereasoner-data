@@ -1,8 +1,8 @@
 """Compatibility analytics plus the active generalized Schema.org interpretation.
 
-The old relational readout remains available for the per-cell evolution UI. It is not
-the production ontology router. ``schema_org`` is produced by the same URI-indexed,
-calibrated property head used by :mod:`engine.router`.
+The old relational readout remains available for the per-cell evolution UI. ``schema_org`` is produced by the
+URI-indexed, calibrated Schema.org property head; no served answer reads it (which knowledgebase table a column
+joins is engine/kb_columns.py's).
 """
 from __future__ import annotations
 import json

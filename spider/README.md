@@ -23,7 +23,7 @@
 >
 > **Code wins where this doc disagrees.** Every architectural claim here was checked against
 > `engine/compose.py`, `engine/tables.py`, `engine/knowledge_query.py`, `engine/knowledge_compose.py`,
-> `engine/router.py`, `engine/primitive_head.py`, `engine/encoder_overlay.py`, `engine/taxonomy.py`.
+> `engine/kb_columns.py`, `engine/primitive_head.py`, `engine/encoder_overlay.py`, `engine/taxonomy.py`.
 
 ---
 
@@ -120,9 +120,6 @@ All under `spider/probe/`. Data (`dev.json`, `tables.json`, the 20 dev SQLite DB
 - **Probe B — taxonomy / world-knowledge coverage** (`static_probe.py`). How many gold queries require
   world knowledge (structurally **0** for self-contained Spider); how many columns could even type to
   `city`/`country`. Quantifies that the differentiator is inert on Spider.
-- **Probe C — typing-router behaviour** (`typing_probe.py`, model on CPU). Runs `engine.router.Router`
-  over representative Spider columns to test the v1 Phase-4 worry: does the router **abstain** on
-  out-of-taxonomy columns, or **silently mis-fire** (false resolution)?
 - **Probe D+ — full offline system** (`full_eval.py`, model on CPU; **the headline**). Reproduces the
   live own-data path (the compose route and the typed-AST planner), executes the selected
   candidate with SQL or, when lowerable, the shared-plan Python emitter, and compares denotation to the
@@ -252,7 +249,6 @@ python -m spider.probe.full_eval --dbs spider/data/dbs --config whole_db --backe
 
 # Coverage-only and strict selected-SQL/Python parity diagnostics use --backend python or --backend verify.
 
-python -m spider.probe.typing_probe --dbs spider/data/dbs   # Probe C
 ```
 
 Each per-example record carries the selection record, and a question nothing was served for names its

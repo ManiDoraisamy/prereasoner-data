@@ -311,34 +311,39 @@ def test_synthesized_currency_column_is_never_world_routed():
     holds one ISO code per row; value-membership resolution matched 'EUR' to a CITY qid and built a
     world join on it, so "total budget in Germany in US dollars" filtered city.country = Germany
     against a city in Italy, matched no rows, and returned an empty SUM presented as an answer.
-    Engine-internal columns are never world entities — for EITHER routing source."""
-    from engine.entities import EntityQuery
+    Engine-internal columns are never world entities: the knowledgebase-table check never reads one."""
+    import engine.kb_columns as kb_columns
+    from engine.knowledge_query import KnowledgeQuery
 
     synth = synthetic_currency_column("budget")
     table = {"name": "responses",
              "columns": ["country", synth],
              "rows": [["Germany", "EUR"], ["France", "EUR"], ["Italy", "EUR"], ["Austria", "EUR"]]}
 
-    query = EntityQuery.__new__(EntityQuery)          # no model load, no database
-    query.words = {"country": {"key": "qid", "columns": ["qid", "name"]},
-                   "city": {"key": "qid", "columns": ["qid", "name", "country"]}}
-    looked_up = []
+    read = []
 
-    def fake_kb_rows(sql, params=()):
-        # Faithful to the world index that produced the bad answer: 'EUR' really does resolve to a
-        # city (Q3734597, in Italy), and the country names resolve to countries.
-        looked_up.extend(params[0])
-        return [(norm, "city" if norm == "eur" else "country") for norm in params[0]]
-    query._kb_rows = fake_kb_rows
+    class Reader:                                     # names every column it is shown the city table, all cells matching
+        classes = ["city", "country", "none"]
 
-    routes = query._value_membership_routes(table)
-    assert (("responses", synth)) not in routes, (
-        f"the synthesized currency column must never be world-routed, got {routes}")
-    assert "eur" not in looked_up, (
-        f"the synthesized column's cells must not even be resolved against the world index: {looked_up}")
+        def tables(self, columns):
+            read.extend(header for header, _cells in columns)
+            return [("city" if header == synth else "country", 0.99) for header, _cells in columns]
+
+        def share(self, cells, table):
+            return 1.0
+
+    query = KnowledgeQuery.__new__(KnowledgeQuery)    # no model load, no database
+    query.words = {"country": {}, "city": {}}
+    held = kb_columns.kb_columns
+    kb_columns.kb_columns = lambda: Reader()
+    try:
+        routes, _typing, _entities = query._route_table(table)
+    finally:
+        kb_columns.kb_columns = held
+    assert ("responses", synth) not in routes, f"the synthesized currency column must never be world-routed, got {routes}"
+    assert synth not in read, f"the synthesized column must not even be read: {read}"
     # A genuine column in the SAME table still routes, so the guard is narrow, not a blanket skip.
-    assert routes.get(("responses", "country")) == "country", (
-        f"real columns must still route, got {routes}")
+    assert routes.get(("responses", "country")) == "country", f"real columns must still route, got {routes}"
 
 
 def test_synthesized_currency_column_is_never_shown_as_a_world_lookup():

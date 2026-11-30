@@ -98,8 +98,8 @@ numbers are written `genN` in prose (README explains).
 - Hardware provenance: training was done on RunPod (RTX 4090); the pod driver's GPU priority list is
   4090/A5000/L4/A4000/3090/A4500 with the `runpod/pytorch:2.4.0-py3.11-cuda12.4.1` image.
 - `DEVICE` overrides every `torch.device(...)` site; `BASE_MODEL_ID` overrides the Qwen base.
-- **Two Router copies:** `lib/router.py` is the serving router vendored into training because
-  calibrate_route / calibrate_dims / validate_route calibrate against the *served* readout by construction.
-  Keep it reconciled with `engine/router.py` (risk: drift between the two).
+- **The training router:** `lib/router.py` is the router calibrate_route / calibrate_dims / validate_route read the
+  71-dimension readout through. Serving routes no column with it: engine/kb_columns.py decides which knowledgebase
+  table a column joins (training/kb_tables).
 - **Artifact-name coupling:** the `{alloc, cfg}` companion to `encoder.pt` is named `encoder_meta.pt`; if the
   engine loader ever expects a different name, align the engine or rename in `anchor/reanchor.py`.

@@ -110,19 +110,21 @@ ENRICHMENT = None                  # request-local enrichment; registry activati
 
 
 def _start_knowledge_warmup():
-    """Build the knowledgebase's base image and read its city names (engine/prepared.py) before the first question
-    or table needs them, without holding up readiness: a request that arrives first reads them."""
+    """Build the knowledgebase's base image (engine/prepared.py) and load the knowledgebase-table head and the
+    knowledgebase's word vectors (engine/kb_columns.py) before the first question or table needs them, without holding
+    up readiness: a request that arrives first reads them."""
     def warm():
         started = time.monotonic()
         try:
             from engine.prepared import knowledge
             knowledge().base()
             print(f"startup phase ready: knowledge base image seconds={time.monotonic() - started:.1f}", flush=True)
-            knowledge().city_names()
+            from engine.kb_columns import kb_columns
+            kb_columns().warm()
         except Exception as exc:                      # noqa: BLE001
             print(f"knowledge warmup note: {type(exc).__name__}", flush=True)
         else:
-            print(f"startup phase ready: knowledge city names seconds={time.monotonic() - started:.1f}", flush=True)
+            print(f"startup phase ready: knowledge word vectors seconds={time.monotonic() - started:.1f}", flush=True)
 
     worker = threading.Thread(target=warm, name="knowledge-warmup", daemon=True)
     worker.start()

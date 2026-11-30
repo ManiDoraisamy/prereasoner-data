@@ -598,16 +598,6 @@ def main():
        any(v.get("wtable") == "city" and v.get("rows") for v in rslides),
        f"slides={[(v or {}).get('wtable') or 'unconnected' for v in rslides]}")
 
-    # C3 hospital ROUTER typing (the robust, deterministic regression; end-to-end data is pre-synchronized).
-    from engine.router import Router
-    rtr = Router()
-    oh = rtr.route(["Mayo Clinic", "Cleveland Clinic", "Mount Sinai", "Johns Hopkins Hospital"], header="hospital")
-    ok("hospital: router emits only a calibrated servable class",
-       oh is None or rtr.decoder.classes[oh["class"]]["servable"], f"got={oh}")
-    osw = rtr.route(["Photoshop", "Microsoft Word", "Blender", "Visual Studio Code"], header="software")
-    ok("software: router emits only a calibrated servable class",
-       osw is None or rtr.decoder.classes[osw["class"]]["servable"], f"got={osw}")
-
     # C4 composite view-stacks: by-city world composite below. A BARE non-world "top 3 cities" is now a plain
     # projection+order+limit the slot-filler OWNS (compose has no plain projection — it always aggregates — so it is
     # the wrong host for a bare superlative; routing it there was the Spider mis-route). The compose top-N capability

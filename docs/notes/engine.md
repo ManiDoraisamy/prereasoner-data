@@ -26,7 +26,8 @@ the modules, the env-var contract, and the data files the serving path opens.
 | `entities.py` | `EntityQuery` (bge embedding NN entity resolution, pgvector `words`, and cell bridges). |
 | `encoder_overlay.py` | `EncoderQuery`; `load_encoder` — the single loader for `encoder_meta.pt`/`encoder.pt`/`qwen_lora`. |
 | `compose.py` | `ComposeEngine`. |
-| `knowledge_query.py` | `KnowledgeQuery`; model-driven column routing (`KB_MODEL_ROUTE`) and non-geo world joins over pre-synchronized facts. |
+| `knowledge_query.py` | `KnowledgeQuery`; which knowledgebase table each column joins (`_route_table`, through `kb_columns.py`) and non-geo world joins over pre-synchronized facts. |
+| `kb_columns.py` | The knowledgebase-table head, the knowledgebase's word vectors, each cell's word of a table (`KbColumns.match`) and the Decisions API's choices where meaning leaves one. |
 | `knowledge_compose.py` | `ComposedKnowledgeQuery`; also the tone detector (`_human_tone`). |
 | `knowledge.py` | `KnowledgeReasoner` (geo NEARBY wrapper; the shared serving entry point for reason/knowledge; present-tagging). |
 | `dimension.py` | `DimensionModel`. |
@@ -68,9 +69,8 @@ The engine is a proper package run from the repo root (no `sys.path` hacks).
 | `RTDB_URL` | *(unset)* | OPTIONAL. Unset ⇒ trace streaming cleanly no-ops (frontend falls back to full-JSON responses). |
 | `AUTH_TEST_SUB` | *(unset)* | TEST-ONLY auth bypass (also names the per-request test schema). |
 | `PREREASONER_DATA_DIR` | `engine/data` (package-relative) | where the model weights + data files live. |
-| `DEVICE` | `cpu` | torch device for the router/encoder (`cuda` honored only if available). |
+| `DEVICE` | `cpu` | torch device for the encoders (`cuda` honored only if available). |
 | `BASE_MODEL_ID` | `Qwen/Qwen2.5-0.5B` | the Qwen base the LoRA adapter attaches to; matches the training/ package. |
-| `KB_MODEL_ROUTE` | `1` | `0` disables model-driven column routing (value-membership fallback). |
 | `GOOGLE_CLOUD_PROJECT` | *(unset)* | REQUIRED (Gemini is always on; there is no switch). The Vertex AI project for Gemini (ADC credentials, no key): `/api/master/generate`. Factual presentation does not need Gemini. |
 | `GEMINI_MODEL` / `GEMINI_LOCATION` | `gemini-3.8-flash` / `global` | the Vertex AI model and location. |
 | `GOOGLE_API_KEY` | *(unset)* | REQUIRED. The Gemini Developer API key for the own-data closed choices (`engine/llm.py:decide`, the Decisions API); a deployment reads it from Secret Manager. Never logged. |
@@ -121,9 +121,8 @@ layout.
 - **Live-path verification:** the world/reason/dimension paths need Postgres + the
   full dependency set (peft, firebase-admin, spacy) — run `tests/` against the
   docker-compose DB after `pip install -r requirements.txt` and a `db/sync` run.
-- **Two Router copies:** `training/` vendors a copy of the router as `lib/router.py`
-  (calibration needs the served readout). Keep `engine/router.py` and the training
-  copy in sync (flagged in docs/notes/training.md too).
+- **The training router:** `training/lib/router.py` is the router the calibration tools read the 71-dimension
+  readout through; serving routes no column with it (engine/kb_columns.py decides joins).
 - `knowledgebase."Country Aliases"`, `knowledgebase."types"`, `public.settlement`,
   the qid-keyed Wikidata tables, etc. must exist in the DB the engine points at — the
   db/ pipeline owns that schema; drift between db/sync and engine SQL is the main

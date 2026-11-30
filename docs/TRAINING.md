@@ -229,6 +229,8 @@ command for repository training.
 | `engine/data/encoder.pt` | relational readout |
 | `engine/data/encoder_meta.pt` | readout constructor and allocation metadata |
 | `engine/data/schema_property_head.pt` | 80-property linear head |
+| `engine/data/kb_table_head.npz`, `kb_table_head.json` | knowledgebase-table head and its classes and thresholds (`training/kb_tables`) |
+| `engine/data/kb_words/` | the knowledgebase's word vectors and each table's floor (`training/kb_tables`) |
 | `engine/data/schema_property_model.json` | thresholds, metrics, fingerprints, release gates |
 | `engine/data/schema_class_signatures.json` | all 926 class definitions and released class scores |
 | `engine/data/schema_training_manifest.json` | immutable corpus/trainer/runtime/evaluation provenance |
@@ -236,7 +238,7 @@ command for repository training.
 | `engine/data/weights_manifest.json` | public weight revision and every runtime SHA-256; under `base_models`, the hashes of the stock bge-m3 files the image bakes from the hub (not trained here) |
 
 The public bundle is `prereasoner/prereasoner-weights` at immutable revision
-`dc1cb360455433bbd9d00bca37abb03a92a83ef7`. `python -m engine.fetch_weights` downloads and verifies
+`1bd1b502c6fbef737e4d32333eb2b4932e5e6815`. `python -m engine.fetch_weights` downloads and verifies
 it without requiring a token. That revision also holds the retired readers' files (`readers/`); the
 manifest does not list them and the fetcher does not download them.
 

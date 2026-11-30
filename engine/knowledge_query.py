@@ -33,12 +33,12 @@ import numpy as np
 
 from engine.answer_presentation import unmatched_names
 from engine.config import DATA_DIR
-from engine.entities import EntityQuery, PLACE_TYPES, WORLD_TABLE_TYPE
+from engine.entities import EntityQuery, PLACE_TYPES, TYPE_TO_FRIENDLY, WORLD_TABLE_TYPE
 from engine.dataset_semantics import is_synthetic_currency_column
-from engine.embeddings import Embedder, demonym_stems, pgvector_literal, normalize_surface
+from engine.embeddings import Embedder, demonym_stems, normalize_surface
 from engine.prepared import (current_database, decimal_cursor, encode_city_vector, preparations, read_labels,
                              stored_value)
-from engine.tables import qident, qlit
+from engine.tables import qident
 from engine.encoder_overlay import EncoderQuery, load_encoder
 from engine.knowledge_bridges import KnowledgeBridgeMixin
 from engine.knowledge_typing import KnowledgeTypingMixin, names_no_entity
@@ -63,26 +63,6 @@ from engine import request_timing
 _ENTITY_TIE_BREAK = "is_primary IS TRUE DESC, length(qid), qid"
 # How many of the names a non-geo answer could not match it lists.
 UNMATCHED_NAMES_SHOWN = 5
-# A name with no exact match takes its type's nearest name only when both the embedding and the spelling agree.
-_NEAREST_MIN_COSINE = 0.85
-_NEAREST_MIN_SPELLING = 0.9
-
-
-def nearest_name_matches(norm, nearest_norm, cosine):
-    """Whether a name with no exact match is the nearest knowledgebase name of its type: their embeddings are at
-    least _NEAREST_MIN_COSINE alike AND their normalized spellings at least _NEAREST_MIN_SPELLING (difflib's
-    ratio). The embedding alone matched names the knowledgebase does not hold to another entity: in a read-only
-    sample of banks, universities and hospitals (2026-10-09), 557 of 1,200 such names matched a different
-    entity at cosine 0.85. With the spelling check 50 did, and every one of 735 correct typo matches stayed. A
-    shortened name ("Mayo Clinic" for "Mayo Clinic Health System") no longer matches; it is disclosed as
-    unmatched (unmatched_rows) instead of being counted as whatever entity is nearest."""
-    import difflib
-
-    if cosine < _NEAREST_MIN_COSINE or not norm or not nearest_norm:
-        return False
-    return difflib.SequenceMatcher(None, norm, nearest_norm).ratio() >= _NEAREST_MIN_SPELLING
-
-
 def unmatched_rows(table, column, rows, matched, own_filters, entity):
     """The uploaded rows a non-geo world answer leaves out because their entity matched no knowledgebase entity.
 
@@ -376,7 +356,6 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
     def __init__(self, deploy_dir=DATA_DIR):
         EntityQuery.__init__(self, deploy_dir)       # bge + Postgres + world metadata + spaCy
         load_encoder(self, deploy_dir)               # ONE MODEL: the trained encoder (operator+bridge+typing)
-        self._schema_interpreter()                   # Schema.org head: a bundle it cannot load fails here
         # The planner composes a TableQuery (self.q11) for the single-table delegate path. Point it at the SAME
         # models (shared refs — one copy of each in memory) so EVERY path goes through the same weights.
         if getattr(self, "q11", None) is not None:
@@ -408,16 +387,14 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
     def prepare_table(self, table):
         """What ``table`` needs from the knowledgebase, read once per version of the table (engine/prepared.py):
 
-        * its routes and typing evidence (``_route_table``), and the routes source membership alone gives;
-        * every candidate entity of each distinct cell of a routed column (``_city_matches``, ``_name_matches``),
-          with each city's country and each canonical name's country and qid (``_bridge_rows``);
-        * the dominant non-geographic entity type of every other column of three or more cells, and the entity
-          each of its cells names exactly (``_nongeo_plan``; the nearest names of the rest are read when a question
-          needs them, ``_nongeo_matches``);
+        * which knowledgebase table each column joins and the evidence (``_route_table``, engine/kb_columns.py);
+        * every candidate entity of each distinct cell of a routed place column (``_city_matches``,
+          ``_name_matches``), with each city's country and each canonical name's country and qid (``_bridge_rows``);
+        * for a column joining a non-place table, the entity each of its cells names (``_resolve_world_qids``);
         * the knowledgebase rows those entities are, their labels, and the vectors of the city names the cells
-          matched (a question's fuzzy city words, ``_nn``).
+          matched (a question's city words, ``_nn``).
         Reads PostgreSQL and the models."""
-        routes, typing, membership = self._route_table(table)
+        routes, typing, entity_tables = self._route_table(table)
         columns, cities, reached_cities, labels = {}, [], set(), set()
         for (_name, column), world in sorted(routes.items()):
             world_type = WORLD_TABLE_TYPE.get(world)
@@ -425,27 +402,22 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
             if not world_type or not cells:
                 continue
             if world_type == "city":
-                matches = self._city_matches(cells)
+                matches, names = self._city_matches(cells)
                 qids = sorted({candidate[0] for found in matches.values() for candidate in found})
                 columns[column] = {"type": "city", "cells": matches, "countries": self._city_countries(qids)}
                 reached_cities.update(qids)
-                cities.extend(self._city_vectors(cells))
+                cities.extend(self._city_vectors(names))
             else:
                 matches = self._name_matches(cells, world_type)
                 keys = sorted({matches.get(cell) or cell for cell in cells})
                 columns[column] = {"type": world_type, "cells": matches,
                                    "names": self._canonical_names(world_type, keys)}
         nongeo, reached = {}, {}
-        for ci, col in enumerate(table["columns"]):
-            if is_synthetic_currency_column(col):
+        for col, label in sorted(entity_tables.items()):
+            type_qid = self._type_qid(label)
+            if not type_qid:
                 continue
-            cells = [str(rw[ci]) for rw in table["rows"] if ci < len(rw) and rw[ci] not in (None, "")]
-            if len(cells) < 3 or names_no_entity(cells):          # entity names are long but model+grounding gate
-                continue
-            label, type_qid = self._dominant_nongeo_type(cells)   # FINE type = dominant knowledgebase.words type
-            if not (label and type_qid):
-                continue
-            matches = self._resolve_world_qids(sorted(set(cells)), label, nearest=False)
+            matches = self._resolve_world_qids(self._cells(table, col), label)
             nongeo[col] = {"label": label, "qid": type_qid, "matches": matches}
             entities = sorted({qid for qid in matches.values() if qid})
             labels.update(entities)
@@ -458,55 +430,59 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                 reached[table_name] = block
         labels.update(reached_cities)
         return {"routes": [[name, column, world] for (name, column), world in sorted(routes.items())],
-                "membership": [[name, column, world] for (name, column), world in sorted(membership.items())],
                 "typing": typing, "columns": columns, "nongeo": nongeo,
                 "reached": reached, "labels": read_labels(sorted(labels)), "cities": cities}
 
     def _route_table(self, table):
-        """Route columns with calibrated Schema.org evidence plus exact source keys: (routes, typing, the routes
-        source membership alone gives). Read at preparation.
+        """Which knowledgebase table each column of ``table`` joins (engine/kb_columns.py): (the place routes,
+        {(table, column): world table}; the typing evidence, a record a column; the non-place joins, {column: the
+        knowledgebase type}). Read at preparation.
 
-        The model may propose a servable class, but a world join is authorized only by
-        source-key grounding. The inherited exact membership route supplies coverage
-        when the model abstains. Captured evidence is the computation actually used.
-        """
-        routes, typing = {}, []
+        A column of three or more cells that are not all numbers, dates or TRUE/FALSE is read by the knowledgebase-
+        table head; the Decisions API is asked, once for the table, for the columns the head leaves to none; a
+        column joins the table either names only when CELL_SHARE of its distinct cells have a word of that table
+        (engine/kb_columns.py ``share``). A synthesized measure-currency column holds an ISO code the engine wrote,
+        never an entity."""
+        from engine.kb_columns import CELL_SHARE, decide_tables, kb_columns
+        columns = []
+        for ci, col in enumerate(table["columns"]):
+            if is_synthetic_currency_column(col):
+                continue
+            cells = [str(rw[ci]).strip() for rw in table["rows"] if ci < len(rw) and rw[ci] not in (None, "")]
+            cells = [cell for cell in cells if cell]
+            if len(cells) >= 3 and not names_no_entity(cells):
+                columns.append((col, cells))
+        reader = kb_columns()
         with request_timing.span("typing"):
-            model_routes, model_typing = self._schema_model_routes(table)
-        # The learned router types columns too, so it is the OTHER source that could propose a world
-        # join for an engine-internal column. Both sources are filtered by the same predicate; a
-        # synthesized measure-currency column carries an ISO code, never a world entity.
-        routes.update({key: value for key, value in model_routes.items()
-                       if not is_synthetic_currency_column(key[1])})
-        typing.extend(item for item in model_typing
-                      if not is_synthetic_currency_column(item.get("column")))
-        # This is deliberately the exact source-key helper, not ``super().route``:
-        # the latter invokes the historical anchored family path. Production has one
-        # learned class router; its abstentions fall back directly to source evidence.
+            named = reader.tables(columns)
+        silent = [i for i, (found, _score) in enumerate(named) if found is None]
+        if silent:
+            with request_timing.span("typing_decisions"):
+                asked = decide_tables(table["name"], [columns[i] for i in silent], reader.classes)
+        decided = {i: ("head", found, score) for i, (found, score) in enumerate(named) if found is not None}
+        decided.update({i: ("decisions", found, None) for i, found in zip(silent, asked if silent else ()) if found})
+        routes, typing, entity_tables = {}, [], {}
         with request_timing.span("membership"):
-            source_routes = self._value_membership_routes(table)
-        for key, world_table in source_routes.items():
-            routes.setdefault(key, world_table)
-            record = next((item for item in typing
-                           if (item["table"], item["column"]) == key), None)
-            grounding = {
-                "source": "wikidata",
-                "index": "knowledgebase.words",
-                "method": "exact_normalized_membership",
-            }
-            if record is not None:
-                record["grounded_to"] = world_table
-                record["grounding"] = grounding
-            else:
-                typing.append({
-                    "table": key[0], "column": key[1], "kind": "source_grounding",
-                    "family": "place", "frac": None, "geo": True,
-                    "grounded_to": world_table, "grounding": grounding,
-                    "class": None, "class_name": None,
-                    "ontology_version": None, "model_artifact_sha256": None,
-                    "evidence": [],
-                })
-        return routes, typing, source_routes
+            for i, (source, found, score) in sorted(decided.items()):
+                col, cells = columns[i]
+                share = reader.share(cells, found)
+                joined = share >= CELL_SHARE
+                friendly = TYPE_TO_FRIENDLY.get(found)
+                if joined and friendly is not None:
+                    if friendly in self.words:
+                        routes[(table["name"], col)] = friendly
+                elif joined:
+                    entity_tables[col] = found
+                typing.append({"table": table["name"], "column": col, "kind": "knowledgebase_table", "named_by": source,
+                               "table_named": found, "score": None if score is None else round(score, 4),
+                               "cell_share": round(share, 4), "joined": joined,
+                               "grounded_to": friendly if joined and friendly else found if joined else None})
+        return routes, typing, entity_tables
+
+    def _type_qid(self, label):
+        """The Wikidata qid of a knowledgebase type, by its label (knowledgebase."types")."""
+        rows = self._kb_rows('SELECT qid FROM knowledgebase."types" WHERE label=%s LIMIT 1', (label,))
+        return rows[0][0] if rows else None
 
     def _city_countries(self, qids):
         """Each city's country name: its first name row's that has one. Read at preparation."""
@@ -541,9 +517,9 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         return {key: {"country": countries.get(key, key if world_type == "country" else None),
                       "qid": qids.get(key.lower())} for key in keys}
 
-    def _city_vectors(self, cells):
-        """(norm, qid, vector) of the city names ``cells`` match exactly. Read at preparation."""
-        norms = sorted({normalize_surface(cell) for cell in cells} - {""})
+    def _city_vectors(self, names):
+        """(norm, qid, vector) of the city names the cells matched (``_city_matches``). Read at preparation."""
+        norms = sorted({normalize_surface(name) for name in names} - {""})
         if not norms:
             return []
         cursor = self._rconn().cursor()
@@ -568,41 +544,28 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
     # The faithful Wikidata tables (knowledgebase."hospital"/"software"/...) join like the geo ones: resolve the uploaded
     # cell -> the type's qid (knowledgebase.words, type=<leaf>), JOIN knowledgebase."<leaf>" ON qid, filter by a world attribute
     # (country), aggregate the uploaded metric. Missing facts abstain; serving never fetches or writes them.
-    def _resolve_world_qids(self, values, label, nearest=True):
-        """value -> the world qid of type ``label`` (None when none). knowledgebase.words.type stores the EXACT
-        Wikidata label (what the offline syncs insert), NOT the snake routing leaf — so look it up by that exact
-        label, else a multi-word type ('academic journal' vs the routing 'academic_journal') misses the fast path
-        forever. Exact norm match, then (with ``nearest``) bge NN. A miss remains unresolved until an offline
-        source sync supplies it. Every distinct cell at once: exactly at preparation, the nearest names when a
-        question needs them (``_nongeo_matches``)."""
+    def _resolve_world_qids(self, values, label):
+        """value -> the world qid of type ``label`` (None when none): the entity of the value's word of that type
+        (engine/kb_columns.py ``match``: its nearest by meaning, else the Decisions API's choice among its nearest),
+        so a name in another language, script or spelling names it. knowledgebase.words.type stores the exact
+        Wikidata label ('academic journal'). The word is read back by its own surface; a name two entities share
+        picks one the same way every time: the primary entity of the name, then the lowest numeric QID (2026-10-02:
+        87 hospital names named two QIDs, and either could be served). Every distinct value at once, at
+        preparation."""
+        from engine.kb_columns import kb_columns
+        matched = kb_columns().match(list(values), label)
+        out = {value: None for value in values}
+        surfaces = sorted({surface for surface, _sim in matched.values()})
+        if not surfaces:
+            return out
         cursor = self._rconn().cursor()
-        norms = {value: normalize_surface(value) for value in values}
-        # A name two entities share picks one the same way every time: the primary entity of the name, then
-        # the lowest numeric QID (2026-10-02: 87 hospital names named two QIDs, and either could be served).
-        cursor.execute(f'SELECT DISTINCT ON (norm) norm, qid FROM knowledgebase."words" WHERE type=%s '
-                       f'AND norm = ANY(%s) AND qid IS NOT NULL ORDER BY norm, {_ENTITY_TIE_BREAK}',
-                       (label, sorted(set(norms.values()))))
-        exact = dict(cursor.fetchall())
-        out = {value: exact.get(norms[value]) for value in values}
-        missed = [value for value in values if out[value] is None and norms[value]] if nearest else []
-        # The nearest entity of THIS type, exactly: the B-tree on (type, qid) bounds the scan to the type and
-        # the distance is sorted, not served by the HNSW index. The index scan is approximate and the type
-        # filter runs after it, so it can return no row or a farther one, depending on the graph a restore
-        # builds and on whether the planner picks it: on the 2026-10-02 build's fresh seed "Mayo Clinic"
-        # stayed unresolved, and the US hospitals totalled 32 instead of 46.
-        for start in range(0, len(missed), 100):
-            part = missed[start:start + 100]
-            vectors = Embedder.get().encode(part)
-            vlits = ", ".join(f"({qlit(value)}, {qlit(pgvector_literal(vector))}::vector)"
-                              for value, vector in zip(part, vectors))
-            cursor.execute(
-                f'SELECT fv.value, nn.qid, nn.sim, nn.norm FROM (VALUES {vlits}) AS fv(value, vec) '
-                f'JOIN LATERAL (SELECT qid, 1-(embedding <=> fv.vec) AS sim, norm FROM knowledgebase."words" '
-                f'WHERE type=%s AND qid IS NOT NULL AND embedding IS NOT NULL '
-                f'ORDER BY (embedding <=> fv.vec) + 0, {_ENTITY_TIE_BREAK} LIMIT 1) nn ON true', (label,))
-            for value, qid, sim, nearest in cursor.fetchall():
-                if sim is not None and nearest_name_matches(norms[value], nearest, sim):
-                    out[value] = qid
+        cursor.execute(f'SELECT DISTINCT ON (surface) surface, qid FROM knowledgebase."words" WHERE type=%s '  # nosec B608: a constant order
+                       f'AND norm = ANY(%s) AND surface = ANY(%s) AND qid IS NOT NULL ORDER BY surface, {_ENTITY_TIE_BREAK}',
+                       (label, sorted({normalize_surface(s) for s in surfaces}), surfaces))
+        qids = dict(cursor.fetchall())
+        for value, (surface, _sim) in matched.items():
+            if value in out:
+                out[value] = qids.get(surface)
         return out
 
     def _world_type_map(self):
@@ -679,10 +642,10 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                     stem = _re.escape(w[:-1]) + r"(?:y|ies)" if w.endswith("y") else _re.escape(w) + r"(?:s|es)?"
                     return _re.search(r"\b" + stem + r"\b", ql)
                 if not any(_names_type(w) for w in wl.replace("_", " ").split() if len(w) > 3):
-                    if places is None:                           # source-key place routes, read once
+                    if places is None:                           # the tables' place routes, read once
                         places = any(WORLD_TABLE_TYPE.get(world) in PLACE_TYPES
                                      for table in norm
-                                     for _t, _c, world in self._prepared(table).record.get("membership", ()))
+                                     for _t, _c, world in self._prepared(table).record.get("routes", ()))
                     if places:
                         continue
                 if not any(name == "country" for name, _type in self._database().catalog(wl[:63])):
@@ -697,47 +660,12 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         return None
 
     def _nongeo_matches(self, table, column):
-        """{cell: qid or None} for a non-geographic column: its exact matches, prepared with the table, and the
-        nearest names of the rest. Those are an exact scan of the type's names per cell (seconds for a type of
-        tens of thousands of names), so they are read only when a question needs the column, and kept with the
-        preparation in this process; the knowledgebase rows they reach join the request's database."""
+        """{cell: qid or None} for a column joining a non-place knowledgebase table, as its preparation resolved
+        every distinct cell (``_resolve_world_qids``); the knowledgebase rows they reach join the request's
+        database."""
         preparation = self._prepared(table)
         found = preparation.nongeo[column]
-        nearest = preparation.extras.get(("nearest", column))
-        if nearest is None:
-            unmatched = sorted(cell for cell, qid in found["matches"].items() if qid is None)
-            resolved = {cell: qid for cell, qid in self._resolve_world_qids(unmatched, found["label"]).items()
-                        if qid} if unmatched else {}
-            qids = sorted(set(resolved.values()))
-            nearest = (resolved, self._reached_rows(found["label"][:63], qids), read_labels(qids))
-            preparations().keep_extra(preparation, ("nearest", column), nearest, 2048 * (len(resolved) + 1))
-        resolved, block, labels = nearest
-        database = current_database()
-        if database is not None and block:
-            database.add_reached(found["label"][:63], block, labels)
-        return {**found["matches"], **resolved}
-
-    def _dominant_nongeo_type(self, cells):
-        """FINE type of a non-geo entity column = the dominant knowledgebase.words `type` its cells resolve to (exact
-        norm; excludes the geo types). The fine type and QID come from source resolution, independently of the
-        learned class evidence. Returns (exact-Wikidata-label, type-qid) or (None, None). This source-grounded
-        fallback is permitted even when the
-        Schema.org model abstains; it cannot invent a type because every accepted cell matches a stored source key.
-        Read at preparation."""
-        norms = sorted({normalize_surface(str(c)) for c in cells if str(c).strip()})
-        if len(norms) < 2:
-            return None, None
-        rows = self._kb_rows(
-            "SELECT type, COUNT(DISTINCT norm) FROM knowledgebase.\"words\" WHERE norm = ANY(%s) "
-            "AND type NOT IN ('city','country','state','type') GROUP BY type ORDER BY 2 DESC LIMIT 1", (norms,))
-        row = rows[0] if rows else None
-        # >=50% of the DISTINCT cells must resolve to ONE non-geo type. The question must separately name that type,
-        # so this deterministic fallback remains fail-closed when Schema.org classification abstains.
-        if not row or row[1] < max(2, 0.5 * len(norms)):
-            return None, None
-        wl = row[0]
-        q = self._kb_rows('SELECT qid FROM knowledgebase."types" WHERE label=%s LIMIT 1', (wl,))
-        return (wl, q[0][0]) if q else (None, None)
+        return dict(found["matches"])
 
     def _serve_world_type(self, norm, question, sch, plan, schema):
         """Aggregate an uploaded NON-GEO table joined to its faithful Wikidata world table.

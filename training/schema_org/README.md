@@ -4,10 +4,9 @@ This package owns the generalized URI-indexed Schema.org property head, determin
 superposition, semantic corpus, calibration, and promotion. Schema.org 30.0 defines the coordinate
 names. Wikidata and versioned publisher releases provide observations projected into them.
 
-The promoted head is active in serving. `engine/router.py` maps calibrated servable classes to
-coarse resolver families; `engine/knowledge_query.py` still requires deterministic source-key
-grounding before a world join. Unsupported classes abstain, and an inherited exact-membership
-fallback preserves source-backed coverage when the class model has insufficient evidence.
+The promoted head is read by `/api/dimension` (`engine/dimension.py`). No served answer reads it: which
+knowledgebase table a column joins is the knowledgebase-table head's (`engine/kb_columns.py`, `training/kb_tables`).
+Unsupported classes abstain.
 
 ## Pipeline
 
