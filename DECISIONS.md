@@ -5,6 +5,30 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A worksheet's limits read the cells it holds; a cell of text under a date format is its text (2026-11-30)
+
+Found the same way as the entry below: by uploading our own real workbooks to the deployed web app. Of the 95
+Excel files in `regress/sets/fresh_dev/workbooks` (the workbooks of the rounds built so far), the web upload
+refused 27; seven of them for no reason the person could act on.
+
+- **A declared range is not a sheet's size** (`web/public/lib/workbook-import.js` `filledRange`, `convert`). A sheet
+  formatted down a whole column declares all 1,048,576 rows, one formatted across 16,384 columns. The importer held
+  the declared range to the limits, and a 49 KB workbook of 401 rows was refused as "each worksheet may contain at
+  most 50,000 data rows". The limits now read the range from the sheet's first cell to its last row and column
+  with a value or a formula, and the sheet is read over that range, as the add-ins already read a tab trimmed to
+  what it holds. The reader still stops at the row limit: a sheet that holds a value on the last row read holds
+  more than the limit and is refused as before.
+- **A cell of text under a date format** (`normalize`). A header "Oct.3" in a column formatted d-mmm, or "Total
+  Population 1/1/2025" formatted m/d/yy, comes from the reader as a date that is none; written out as a date it
+  threw, and the upload of the whole workbook failed with "Invalid time value" (five workbooks). It is the text the
+  cell holds.
+- **Checked.** Every workbook that imported before imports to the same bytes: 226 of 226 files and host grids
+  (`prereasoner-scratch/importer/snapshot.js`, before and after); only the source range a sheet reports is tighter.
+  Seven refused workbooks now import. The Sheets sidebar loads the importer as version 8.
+- **Not changed.** A workbook of more than eight worksheets is still refused whole by the web upload (18 of the
+  95), where the Sheets sidebar reads eight tabs, the tab in view first, and names the rest. Two sheets that do
+  hold more than 256 columns are refused as before.
+
 ## A misspelt city cell is found by its spelling, never by a search of every vector (2026-11-30)
 
 Found by asking one real file on the deployed site: a public 12,165-row file of child-care sites

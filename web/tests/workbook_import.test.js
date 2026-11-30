@@ -260,4 +260,43 @@ assert.equal(rateGrid.csv,rateFile.sheets[0].csv,'a host grid reads percentages 
   assert.deepEqual(spared.sheets.map(sheet=>sheet.name),['Whole']);
   assert.deepEqual(spared.leftOut,[{name:'More',reason:'the expanded workbook is too large'}]);
 }
+// A worksheet's limits read the cells it holds, not the range it declares: a sheet formatted down a whole column
+// declares 1,048,576 rows and one formatted across 16,384 columns, and a 49 KB workbook of 401 rows was refused as
+// "more than 50,000 data rows" on the deployed site (2026-11-30). A sheet that does hold more is still refused.
+{
+  const file=sheet=>{
+    const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,sheet,'Counts');
+    return WORKBOOK_IMPORT.convert({buffer:Buffer.from(XLSX.write(book,{type:'array',bookType:'xlsx'}))},XLSX,UPLOAD_LIMITS);
+  };
+  const styledDown=XLSX.utils.aoa_to_sheet([['county','sites'],['Albany',12],['Bronx',7]]);
+  styledDown['!ref']='A1:W1048576';
+  const down=file(styledDown);
+  assert.equal(down.ok,true,down.error);
+  assert.equal(down.sheets[0].csv,'county,sites\nAlbany,12\nBronx,7');
+  assert.equal(down.sheets[0].import.sourceRange,'A1:B3');
+  const styledAcross=XLSX.utils.aoa_to_sheet([['county','sites'],['Albany',12]]);
+  styledAcross['!ref']='A1:XFD2';
+  const across=file(styledAcross);
+  assert.equal(across.ok,true,across.error);
+  assert.equal(across.sheets[0].csv,'county,sites\nAlbany,12');
+  const long=file(XLSX.utils.aoa_to_sheet([['n'],...Array.from({length:UPLOAD_LIMITS.rows+1},(_,i)=>[i])]));
+  assert.equal(long.error,'Sheet "Counts": each worksheet may contain at most 50,000 data rows');
+  const wide=file(XLSX.utils.aoa_to_sheet([Array.from({length:UPLOAD_LIMITS.columns+1},(_,i)=>'c'+i),Array.from({length:UPLOAD_LIMITS.columns+1},(_,i)=>i)]));
+  assert.equal(wide.error,'Sheet "Counts": each worksheet may contain at most 256 columns');
+  const full=file(XLSX.utils.aoa_to_sheet([['n'],...Array.from({length:UPLOAD_LIMITS.rows},(_,i)=>[i])]));
+  assert.equal(full.ok,true,full.error);
+  assert.equal(full.sheets[0].import.dataRows,UPLOAD_LIMITS.rows);
+}
+// A cell of text under a date format is the text it holds. The reader hands it over as a date that is none, and the
+// importer threw "Invalid time value" on it: the whole upload of five real government workbooks failed (a header
+// "Oct.3" in a column formatted d-mmm, "Total Population 1/1/2025" formatted m/d/yy; 2026-11-30).
+{
+  const dated=XLSX.utils.aoa_to_sheet([['Kind of business','Oct.3'],['Retail',1],['Food',2]]);
+  dated.B1.z='d-mmm';
+  assert.equal(WORKBOOK_IMPORT.normalize(dated,XLSX).csv,'Kind of business,Oct.3\nRetail,1\nFood,2');
+  const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,dated,'Table 1.');
+  const read=WORKBOOK_IMPORT.convert({buffer:Buffer.from(XLSX.write(book,{type:'array',bookType:'xlsx'}))},XLSX,UPLOAD_LIMITS);
+  assert.equal(read.ok,true,read.error);
+  assert.equal(read.sheets[0].csv,'Kind of business,Oct.3\nRetail,1\nFood,2');
+}
 console.log('workbook layout: checks passed (including source-row lineage, 3 downloaded originals, 3 timezones, 2 date systems and host grids)');

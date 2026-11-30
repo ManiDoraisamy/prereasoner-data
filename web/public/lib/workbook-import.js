@@ -35,6 +35,12 @@
         // is 20%. The stored fraction went in as 0.2, and a "tax percent" column applied 20% as 0.2%
         // (release review, revision 2, 2026-10-07). toPrecision(15) drops the binary error of the * 100.
         row[c]=Number((value*100).toPrecision(15))+'%';
+      }else if(value instanceof Date&&Number.isNaN(value.getTime())){
+        // A cell of text under a date format ("Oct.3" in a column formatted d-mmm, a header "Total Population
+        // 1/1/2025" formatted m/d/yy) comes from the reader as a date that is none. It is the text the cell holds:
+        // turned into a date string it threw, and the whole upload failed with "Invalid time value" (five of the
+        // real government workbooks asked on 2026-11-30).
+        row[c]=typeof cell?.v==='string'?cell.v:cell?.w??null;
       }else if(cell&&cell.t==='n'&&!cell.z&&typeof cell.w==='string'&&cell.w.includes(',')){
         // A workbook whose bytes are CSV text: SheetJS drops every comma of a number it reads there, so
         // "1,50" came through as 150 and "1.234,56" as 1.23456 (release review, 2026-10-07). Keep the text;
@@ -328,6 +334,28 @@
     if(date1904)book.Workbook={WBProps:{date1904:true}};
     return XLSX.write(book,{type:'array',bookType:'xlsx'});
   }
+  // The cells a worksheet holds: from its first cell to the last row and the last column with a value or a
+  // formula, or null when it holds none. A sheet formatted down a whole column declares all 1,048,576 rows though it
+  // holds a few hundred, and one formatted across declares 16,384 columns: its declared range is not its size, and
+  // a 49 KB workbook of 401 rows was refused as "more than 50,000 data rows" (2026-11-30). The add-ins read a tab
+  // trimmed to what it holds; a file's worksheet is read the same.
+  function filledRange(sheet,XLSX){
+    if(!sheet['!ref'])return null;
+    const range=XLSX.utils.decode_range(sheet['!ref']);
+    const holds=cell=>cell!=null&&cell.t!=='z'&&((cell.v!=null&&cell.v!=='')||cell.f!=null);
+    let lastRow=-1,lastColumn=-1;
+    if(sheet['!data'])sheet['!data'].forEach((row,r)=>{if(row)row.forEach((cell,c)=>{
+      if(holds(cell)){if(r>lastRow)lastRow=r;if(c>lastColumn)lastColumn=c;}
+    });});
+    else for(const address of Object.keys(sheet)){
+      if(address[0]==='!'||!holds(sheet[address]))continue;
+      const at=XLSX.utils.decode_cell(address);
+      if(at.r>lastRow)lastRow=at.r;
+      if(at.c>lastColumn)lastColumn=at.c;
+    }
+    if(lastRow<range.s.r||lastColumn<range.s.c)return null;
+    return {s:range.s,e:{r:lastRow,c:lastColumn}};
+  }
   // The whole conversion: file bytes ({buffer}) or live cells ({grids}) -> {ok, sheets} or {ok:false,
   // error}, within the upload limits. The upload worker (lib/xlsx-worker.js) runs it off the page; the
   // Google Sheets add-on's sidebar runs it on its page. One tab past the limits refuses the workbook,
@@ -355,10 +383,13 @@
         // A worksheet's own problem names it: a workbook (or a whole spreadsheet) can have several.
         let normalized;
         try{
-          const ref=sheet['!fullref']||sheet['!ref'], range=ref?XLSX.utils.decode_range(ref):null;
+          // The reader stops at limits.rows+2 rows (sheetRows): a sheet that still holds a value on the last row
+          // read holds more data rows than the limit.
+          const range=filledRange(sheet,XLSX);
           if(range&&range.e.r-range.s.r+1>limits.rows+1)throw new Error('each worksheet may contain at most '+limits.rows.toLocaleString('en-US')+' data rows');
           if(range&&range.e.c-range.s.c+1>limits.columns)throw new Error('each worksheet may contain at most 256 columns');
-          normalized=normalize(sheet,XLSX,{date1904});
+          if(range)sheet['!ref']=XLSX.utils.encode_range(range);
+          normalized=range?normalize(sheet,XLSX,{date1904}):null;
           if(normalized&&normalized.csv.length>limits.tableChars)throw new Error('an expanded worksheet is too large');
         }catch(error){leaving(name,(error&&error.message)||String(error));continue;}
         if(!normalized)continue;
