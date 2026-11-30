@@ -274,6 +274,27 @@ class Skipped(Exception):
     """A test that cannot run here, said so in the summary: never counted as passed."""
 
 
+def test_a_list_of_numbers_is_read_from_each_rows_figure() -> None:
+    """DataBench test, 2026-11-30: "list the three highest rebound totals" was answered "Andre Drummond 1247, Andre
+    Drummond 1232, ..." and "list the entry counts for the attractions and automotive entities" "Attractions 12,
+    Automotive 41", each row its name and then its figure, and the harness read each row's first cell: three right
+    answers of the served run were graded wrong (069_Taxonomy/25, 074_Lift/27, 076_NBA/24). Where a list of numbers is
+    asked, a row whose first cell is no number states its figure in its last number, as the fresh sets' number
+    answers are read. A row that begins with a number reads as before, so a model told to put the answer first does."""
+    import importlib.util
+    if importlib.util.find_spec("pandas") is None:
+        raise Skipped("needs pandas (the DataBench comparison); the evaluation installs it, the engine image does not")
+    from regress import eval_sets
+    answer = eval_sets.databench_answer
+    assert answer([["Andre Drummond", "1247", "1247.0"], ["DeAndre Jordan", "1171", "1171.0"]], "list[number]") == "['1247.0', '1171.0']"
+    assert answer([["Attractions", 12], ["Automotive", 41]], "list[number]") == "[12, 41]"
+    assert answer([[1247, "Andre Drummond"], [1171, "DeAndre Jordan"]], "list[number]") == "[1247, 1171]"
+    assert answer([["Attractions", 12], ["Automotive", 41]], "list[category]") == "['Attractions', 'Automotive']"
+    assert answer([["Attractions", 12]], "number") == "Attractions" and answer([["Bench Press", "none"]], "list[number]") == "['Bench Press']"
+    grade = eval_sets.databench_grader("list[number]", "[12, 41]", official=True)
+    assert grade([["Attractions", 12], ["Automotive", 41]]) and not grade([["Attractions", 13], ["Automotive", 41]])
+
+
 def test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form() -> None:
     """The data review of 2026-11-28: the grader read "Sep-23", the sheet's heading for September 2023, as the 23rd of
     September of this year and called a right answer wrong; and six keys have another answer as good as the key's,
@@ -918,7 +939,7 @@ TESTS = [
     test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_choice_alone,

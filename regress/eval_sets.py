@@ -314,11 +314,33 @@ def databench_same(value, truth, kind: str) -> bool:
 
 
 def databench_answer(rows, kind: str):
-    """The answer a result states: each row's first cell; a list answer every row's, as its Python list text."""
-    firsts = [row[0] for row in rows if row is not None and len(row) and row[0] not in (None, "")]
+    """The answer a result states: each row's first cell; a list answer every row's, as its Python list text. Where a
+    list of numbers is asked, a row whose first cell is no number states its figure in its last number: the engine
+    shows a rank's or a group's row as its name, then its figure ("list the three highest rebound totals" is answered
+    "Andre Drummond 1247, Andre Drummond 1232, ..."), as the fresh sets' number answers are read (fresh_answer). A model
+    that writes its query is told to put the answer first, and its rows read as before."""
+    rows = [row for row in rows if row is not None and len(row)]
+    if kind == "list[number]":
+        firsts = []
+        for row in rows:
+            first = row[0]
+            if first not in (None, "") and _databench_number_or_none(first) is None:
+                figures = [cell for cell in row if cell not in (None, "") and _databench_number_or_none(cell) is not None]
+                first = figures[-1] if figures else first
+            if first not in (None, ""):
+                firsts.append(first)
+    else:
+        firsts = [row[0] for row in rows if row[0] not in (None, "")]
     if not firsts:
         return None
     return str(firsts) if kind.startswith("list") else firsts[0]
+
+
+def _databench_number_or_none(value):
+    try:
+        return _databench_number(value)
+    except (ValueError, TypeError):
+        return None
 
 
 def databench_grader(kind: str, truth, official: bool = False):

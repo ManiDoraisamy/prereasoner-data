@@ -10,6 +10,154 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## Real workbooks asked on the deployed site: a 12,165-row public file was never answered and a 49 KB workbook was refused; both are fixed and live (a misspelt city found by its spelling; a worksheet's limits read by the cells it holds; a text cell under a date format read as its text), Chrome gate 77 of 78 existing and 102 of 102 fresh (2026-11-30)
+
+- **How it was found.** The served evaluation of the release (entry below) showed 29 of fresh dev's 314 questions
+  over 45 s, each the first question on its workbook, and I had put them down to a loaded machine. Production's own
+  timing lines of the last fourteen days hold no such request (3,781 requests, all from the gates' demo datasets,
+  none over 45 s since 2026-11-28), so the workbooks themselves were uploaded to the deployed web app.
+- **A file that was never answered.** `regress/sets/fresh_dev/workbooks/nydoh_child_adult_care_food_program.csv`
+  (2 MB, 12,165 rows, 17 columns), "How many participating sites statewide are certified as breastfeeding-friendly?"
+  On engine `prereasoner-api-00385-vav`: after three minutes the page read "Prereasoner couldn't answer that right
+  now. Please ask again in a moment."; asked again, the same. The engine's timing line of the first ask: 243.4 s,
+  the table's knowledgebase preparation 223.5 s of it (SQL 220.3 s), until the request's deadline; the chat service
+  gave up on the engine at 180.0 s.
+- **The cause** (`DECISIONS.md`, 2026-11-30). Five of the file's columns route to places by their values. A cell of
+  such a column that names no city was searched for among the city names' vectors as a misspelling, by a statement
+  the vector index cannot serve: on the production database it reads the whole 1.2 GB words table for each cell,
+  27 s for one cell measured (the database keeps 128 MB in memory). The City column holds 455 towns, 54 of them
+  absent from the knowledgebase: 24 minutes of search for one column.
+- **The change** (722048ae). A misspelt cell is compared only with the city names spelled like it (one edit, two in
+  a long name, the first letter kept: the rule a question's misspelt word reads by, now one definition in
+  `engine/program/spelling.py`), which the instance holds from startup (177,394 names, read in 1.9 to 3.3 s); the
+  cities of those names are joined by name and held to the same vector similarity as before. The statement takes
+  7 ms on the production database.
+- **The same cities for the same cells.** Twenty cells on the production knowledgebase (a right name, fourteen
+  misspellings, names it lacks, a flag): the released code took 476.5 s and the new code 7.1 s, the read of the
+  names included. Nineteen cells take the same cities in the same order. "Frankfurt am Mian" was matched to
+  Frankfurt by its vector alone, at 0.881, and is no longer: no city name stands within two edits of it. Twelve
+  plain misspellings (Lodnon, Berlni, New Yrok, Amsterdan and others) match no city under either code: the
+  similarity a misspelling must reach, 0.88, was not changed.
+- **After, on the deployed site** (engine `prereasoner-api-00388-wal`, tag `spelt`, `engine@sha256:8e24d02b...`,
+  Cloud Build 82d20c85 from 722048ae, 100% of traffic from 10:44:44 UTC; release smoke job ok, execution 8pr4l;
+  both engine jobs on the image; rollback `prereasoner-api-00385-vav` by name). The same question in the same
+  conversation, whose table had never been prepared: 627, the right answer, in a chat turn of 75.5 s (the engine
+  65.4 s: the connected workbook 25.0 s, the sheet compile 13.2 s, the table's knowledgebase preparation 9.7 s where
+  it was 223.5 s, typing 4.7 s, the reading 5.2 s).
+- **A workbook that was refused.** `ca_cdph_health_care_personnel_flu_vaccination.xlsx` (49 KB, 401 rows): "Upload
+  failed: Sheet "HCP_FLU_BY_HOSP_CNTY": each worksheet may contain at most 50,000 data rows". Its sheet, formatted
+  down a whole column, declares 1,048,576 rows. Run over the 95 Excel files of fresh dev's workbooks (the rounds
+  built so far) as web uploads, the importer refused 27: 18 for holding more than eight worksheets, 5 with "Invalid
+  time value" (a header cell of text under a date format), 2 by a declared range their cells do not fill (one of
+  rows, one of columns) and 2 that do hold more than 256 columns.
+- **The changes** (c808576b and 82aaa526, `web/public/lib/workbook-import.js`, `xlsx-reader.js`, `index.html`;
+  `DECISIONS.md`, 2026-11-30). The limits read the range from a sheet's first cell to its last row and column with
+  a value, as the add-ins read a tab trimmed to what it holds; a text cell the reader hands over as a date that is
+  none is the text it holds; and a worksheet past a limit is left out and named, not the workbook refused: a file
+  is read by its first eight worksheets in its own order, and the worksheets left out are named with the reason in
+  one line under the question box. 94 of the 95 files now import (the other holds only sheets wider than 256
+  columns), each in at most 4 s on this machine. Every one of the 226 files and
+  host grids that imported before imports to the same bytes. Hosting from 82aaa526, live from 11:30:17 UTC; the
+  Sheets sidebar loads the importer as version 9. Of fresh dev's 320 questions, the web upload refused the
+  workbooks of 54 before (41 for more than eight worksheets); 29 of those 41 sit on one of the first eight
+  worksheets, and the other 12 need a way to choose worksheets, which the web page does not have.
+- **After, on the deployed site.** The refused workbook uploads and its first question ("What overall percentage of
+  healthcare personnel were vaccinated against the flu at Alameda Hospital during the 2025-26 season?") is answered
+  81, the right answer, in a chat turn of 38.4 s (the engine 30.8 s, 25.0 s of it the first reading of the sheet:
+  the stock model's vectors of a new workbook).
+- **The other slow first questions, locally** (the served entry, each workbook's first question through
+  `KnowledgeReasoner.serve` as the Sheets sidebar sends it, on this machine through the database proxy; before:
+  the release's served run; after: 722048ae). The 18 measured of the 29: 4,171 s in all before, 1,266 s after,
+  median 135 s -> 60 s, every answer right. 1,385 -> 142 s, 359 -> 54, 337 -> 31, 250 -> 34, 248 -> 32, 220 -> 37,
+  216 -> 113, 147 -> 115, 135 -> 100, 125 -> 94, 108 -> 84, 105 -> 23, 93 -> 103, 93 -> 56, 91 -> 75, 89 -> 54,
+  88 -> 59, 85 -> 60.
+- **Still slow, not changed here.** A new workbook's first question, asked as soon as it is uploaded, waits for
+  its preparation: about 30 s on a 401-row workbook and 65 s on the 12,165-row file in production. By the engine's
+  timing spans: the stock model's vectors of the workbook (bounded at 12,000 tokens, 25 s in production), the
+  sheet compile (about 1 ms a row in production; `read_roles` is four fifths of it), the connected workbook (25 s
+  on the 12,165-row file), the membership lookup of every distinct cell (11.7 s cold for 19,903, through the
+  proxy). The database's 128 MB of memory is an operator's setting and makes every such read a read from disk.
+- **Checks.** `tests.test_kb_memo` 16 (two new; the first fails on the released code because an unmatched cell is
+  searched for by its vector), the hermetic suite 49 suites on a checkout holding only the fix, `tests.test_geo`
+  73 of 73, `tests.test_world` 87 of 87, the world joins 6 of 6 and `tests.test_datasets` on the live
+  knowledgebase; ruff and bandit clean; the build's four stages. `npm run test:web`, with two new import tests that
+  fail on the previous importer ("at most 50,000 data rows", "Invalid time value").
+- **Chrome gate** (the deployed site, the owner's account, the in-page controller; records in
+  `prereasoner-scratch/gate-722048ae/`). Existing pass on the previous gate's 24 conversations 77 of 78, the known
+  miss (customer-orders "in GBP for the whole of Europe?" after an average); every answer and mark equals the
+  previous gate's. Fresh pass 102 of 102, the six uploads among them; every answer equals the previous gate's, one
+  mark moved (payment-commissions "how much commission came from cards?", right both times: likely correct -> very
+  likely correct, the reverse of its move at the previous gate). Marks, fresh pass: 43 very likely correct, 16 likely
+  correct, 1 a question back, 42 none. Asking to the turn's end, fresh pass: median 4.85 s, p90 11.1 s (0296d7a4: 4.5
+  s, 9.5 s); the longest, 59.9 s, came while the gate tab sat in the background and Chrome throttled the driver. The
+  engine's `[timing]` lines on the revision: 215 requests, all 200, median 2.7 s, p90 5.5 s, longest 65.4 s (the
+  12,165-row file's first question). Tag `headers` removed after the gate.
+
+
+## Three readings written from the answers the last release left wrong, measured and not kept; a grader correction that is kept: DataBench dev 260 -> 263 of 300 by the corrected reading of a list of numbers (2026-11-30)
+
+- **The three engine changes** (a checkout at 0296d7a4 with them, tags `z-sidebar-1130` and `z-1130`, against the same
+  checkout without them, `y3-*`; selection replays, `--record`):
+  a word beside others in a cell offered as held by it though another cell is exactly the word
+  (`engine/program/words.py`); an average, a lowest or a highest over three or more values a question names
+  (`engine/program/decoder.py`); a value named in two tabs' columns of one name read as named in each
+  (`engine/program/answer.py`).
+
+  | Set | first answers right | unwarned wrong | moved by the engine changes |
+  |---|---|---|---|
+  | fresh dev, the Sheets sidebar's payload, 320 | 279 -> 277 | 11 -> 12 | lost FD-0265 (a check's direction turned) and FD-0268 (a reading that also holds "benton" took the choice) |
+  | WikiTableQuestions dev, 300 | 234 -> 235 | 25 -> 24 | gained nt-10442 |
+  | DataBench dev, 300 | 260 -> 264 | 17 -> 14 | gained 053_Patents/1; the other three by the grader correction below |
+
+  The two questions the changes were written for did not move on the payload a client sends (FD-0210's average over
+  the four sectors, FD-0240's value on two tabs). Two answers gained and two lost, with one more unwarned wrong
+  answer on real sheets: not kept. The messy and demo replays were stopped once fresh dev had failed the contract.
+- **The grader correction, kept** (`regress/eval_sets.py` `databench_answer`, the harness and not the engine). Where
+  DataBench asks a list of numbers, the engine shows each rank's or group's row as its name and then its figure,
+  and the harness read each row's first cell: right answers were graded wrong. A row whose first cell is no number
+  now states its figure in its last number, as the fresh sets' number answers are read; a row that begins with a
+  number reads as before, so a model's answer, which is told to put the answer first, is graded as it was. On
+  DataBench dev three answers turn right (051_Pokemon/19, 052_Professional/19, 054_Joe/18).
+  On DataBench test (`regress/run_public.py --run 2026-11-30-grader --set databench-test --system prereasoner`,
+  every call replayed, all 450 answers the same as the launch run's; records
+  `regress/sets/public/records/2026-11-30-grader`): the engine's own answer 345 -> 349, as served 367 -> 370, with
+  every likely-wrong answer's Retry clicked 378 -> 381, answers unwarned and wrong 44 -> 41 (069_Taxonomy/25,
+  071_COL/28, 074_Lift/27 and 076_NBA/24 turn right). The recorded answers of Gemini 4 Neon alone and Claude Opus
+  5.5 alone put the figure first and none changes its grade: 399 and 404 as before. The public total is then 1,100
+  by the engine alone, 1,154 as served and 1,191 with every Retry clicked, of 1,450, against 1,258 and 1,245.
+  DataBench dev's reference is kept anew with the three corrected grades
+  (`regress/sets/dev_decisions/reference/databench.jsonl.gz`).
+
+
+## A sentence in the choice's instruction against a stated count used twice: measured and not kept; fresh dev's first answers stay at 279 of 320 with unwarned wrong 11 -> 15, WikiTableQuestions dev 234 -> 231 of 300 (2026-11-30)
+
+- **The family.** A question that says how many to list ("the 3 states with the highest ...") is sometimes served
+  by a reading that keeps the 3 lines and also holds a column against 3 ("... where In-Movers Estimate is above
+  3"). At the release's code such a reading is the first answer on 25 of fresh dev's 320 questions as the Sheets
+  sidebar sends them (18 right, 3 unwarned wrong, 2 flagged wrong, 2 asked) and on 15 of DataBench dev's 300 (12
+  right, 3 wrong); none on WikiTableQuestions dev, messy or the demo set. Refusing to build it was measured on
+  2026-11-27 and not kept (DataBench questions not read for it 115 -> 112).
+- **The hypothesis.** The choice's instruction asks for the reading "keeping every filter, period and grouping it
+  states", which may favour a reading with one filter more. One sentence was added to `CHOICE_INSTRUCTION`
+  (`engine/program/closed.py`): a number that says how many to list is only that count, and a reading that also
+  holds a column against it adds a filter the question does not state.
+- **Measured** (selection replays `--record` from a checkout at 0296d7a4 with the sentence, tags `c-sidebar-1130`
+  and `c-1130`, against the same checkout without it, `y3-*`; the reading calls replayed, the choice calls asked
+  anew). First answers right, and answers given unwarned and wrong:
+
+  | Set | first answers right | unwarned wrong | such readings served |
+  |---|---|---|---|
+  | fresh dev, the Sheets sidebar's payload, 320 | 279 -> 279 (1 gained, 1 lost) | 11 -> 15 | 25 -> 22 |
+  | DataBench dev, 300 | 260 -> 259 (4 gained, 5 lost) | 17 -> 15 | 15 -> 11 |
+  | WikiTableQuestions dev, 300 | 234 -> 231 (4 gained, 7 lost) | 25 -> 28 | 0 -> 0 |
+
+- **Not kept.** The sentence removes 7 of 40 such readings and most of them were right as they stood (the added
+  filter keeps every line that ranks). It moves the labels of some 40 questions in 300 on sets that hold no such
+  reading, 3 first answers down on WikiTableQuestions dev: a change of the instruction's wording shifts the choice
+  everywhere, and three answers is inside that shift. The messy and demo replays were stopped once the three sets
+  above had failed the contract (no set loses first answers, unwarned wrong does not rise).
+
+
 ## Release d34edf7f (a figure by its sign, totals over their lines, a header on several lines) live; Chrome gate 77 of 78 existing and 102 of 102 fresh; as served fresh dev 297 of 320 and messy 114 of 120; the public sets 1,151 of 1,450 as served and 1,188 with every likely-wrong answer's Retry clicked, against Gemini 4 Neon's 1,258 and Claude Opus 5.5's 1,245; the unseen set 154 of 208 as served, Neon alone 179 and Opus alone 181 (2026-11-30)
 
 - **The release.** Engine `prereasoner-api-00385-vav` (tag `headers`, `engine@sha256:4ac50f96...`, Cloud Build

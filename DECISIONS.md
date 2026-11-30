@@ -33,7 +33,8 @@ refused 27; seven of them for no reason the person could act on.
   the sidebar reads a spreadsheet: its first eight worksheets in its own order, a sheet past a limit left out, and
   the worksheets left out named with the reason in one line under the question box ("Worksheets left out: ..."),
   carried as an import warning on the workbook's first table. A workbook none of whose worksheets can be read is
-  refused for the first one's reason. With it 93 of the 95 files import, and 29 of those 41 questions sit on one
+  refused for the first one's reason. With it 94 of the 95 files import (the other holds only sheets wider than 256
+  columns), and 29 of those 41 questions sit on one
   of the first eight worksheets; the other 12 need a way to choose worksheets, which the web page does not have.
   The evaluator's reader (`tests/workbook_fixture.js`) reads a file the same way.
 
