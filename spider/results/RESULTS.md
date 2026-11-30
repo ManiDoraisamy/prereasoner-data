@@ -10,6 +10,33 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## Fresh dev's third round, the baselines at 722048ae: the engine's first answers 103 of the find half's 187 (rounds one and two: 279 of 320), Gemini 4 Neon alone 83 of the 88 it was asked before its spending cap; the judge half, read for totals only, 102 of 186 first, 128 as served and 138 with every Retry clicked; DataBench training's find questions 327 of 400 (2026-11-30)
+
+- **The sets** (a8ca9f91; `regress/sets/README.md`). 64 public workbooks downloaded after the second round's, split
+  by workbook: 32 with 187 questions join fresh dev (FD-0353 to FD-0539, the find half, read for diagnosis), 32 with
+  186 questions form `regress/sets/fresh_judge` (FJ-0001 to FJ-0186), read only through
+  `python -m regress.run_frozen --set judge --upload`, totals only.
+- **The find half, the engine's first answers** (`python -m regress.run_dev_decisions --sets freshdev --upload
+  sidebar --record`, at 722048ae; the recorded calls in `regress/sets/calls/2026-11-30-r3-sidebar-722-freshdev-39004`).
+  103 of 187 right (101 right, 2 flagged right), 16 flagged wrong, 29 very likely wrong (none right: each is retried
+  by Neon as served), 39 unflagged and wrong (35 likely correct, 4 very likely correct). The same run's first 320
+  questions: 279 right, unflagged and wrong 11. Of the 84 the engine misses, 67 have no right answer among the built
+  candidates and 17 have one the choice did not take. The families, read question by question: a total line of a
+  long table counted among its members (about 15), a section of the table named in the question (a region, a tier, a
+  heading over a block; about 15), a bin named in a label against the bins the table splits it into (about 12), and a
+  run of year or age columns to add or average (about 8).
+- **Gemini 4 Neon alone on the find half** (`python -m regress.run_public --run 2026-11-30-r3 --set freshdev --system
+  neon`, records in `regress/sets/public/records/2026-11-30-r3/freshdev/`). 83 of the 88 questions asked before the run
+  reached its cap (126 calls, $12.73), 3 called unanswerable, 2 wrong. The remaining 99 are not yet asked.
+- **The judge half as served** (`regress/sets/frozen_reads/2026-11-30-judge-722048ae.json`, the served entry, the web
+  importer's upload). First answers 102 of 186 (54.8%); with each very likely wrong answer retried, as production
+  does, 128 (68.8%); with every likely-wrong answer's Retry clicked as well, 138 (74.2%). 9 questions got no first
+  answer (6 still none at the end) and 1 was asked back.
+- **DataBench training's find questions** (`--run 2026-11-30-find --set databench-train --system engine`, records in
+  `regress/sets/public/records/2026-11-30-find/`): 327 of 400 (81.8%, 95% interval 77.7 to 85.2), read for the miss
+  families above and DataBench's own (the length of a text, a list in a cell, a value counted twice, a date at
+  midnight).
+
 ## Real workbooks asked on the deployed site: a 12,165-row public file was never answered and a 49 KB workbook was refused; both are fixed and live (a misspelt city found by its spelling; a worksheet's limits read by the cells it holds; a text cell under a date format read as its text), Chrome gate 77 of 78 existing and 102 of 102 fresh (2026-11-30)
 
 - **How it was found.** The served evaluation of the release (entry below) showed 29 of fresh dev's 314 questions
