@@ -8,7 +8,7 @@ without regressing anything. When an execution context requests a shared backend
 bindings use the same SQL/Python emitters as own-data and world plans.
 
 Reuse, not reinvention:
-  * the WORLD lookup (city -> country) comes from the same bridges KnowledgeQuery builds from its tables'
+  * the WORLD lookup (city -> country) comes from the same mappings KnowledgeQuery builds from its tables'
     preparations, in the request's database (engine/prepared.py).
   * the analytical DAG is the deterministic ComposeEngine (filter/time/group/yoy/running/share/divide/having/
     top-N/sort), driven by the LEARNED 10-primitive head on the SAME unified encoder.
@@ -62,7 +62,7 @@ class ComposedKnowledgeQuery:
     # compose owns is lowered through the shared deterministic adapter, so explicit Python/verify requests never
     # fall back to the SQLite candidate executor.
     def __init__(self):
-        self.qw = KnowledgeQuery()                            # resolution + world DB + auth + bridge machinery
+        self.qw = KnowledgeQuery()                            # resolution + world DB + auth + mapping machinery
         self.reader = PrimitiveReader(encoder=self.qw)    # the learned 10-primitive head on the SAME unified encoder
         self.reason = ComposeEngine(reader=self.reader)   # the deterministic composition engine
 
@@ -177,7 +177,7 @@ class ComposedKnowledgeQuery:
             return False
 
     # The analytical attributes of each resolved-entity TYPE: (source table, key column, [(world_col, exposed_name)]).
-    # The bridge gives world_type + world_key (qid for a city, canonical name otherwise); we join the source table by
+    # The mapping gives world_type + world_key (qid for a city, canonical name otherwise); we join the source table by
     # that key to expose the FULL resolved-entity row (population / atomic_number / mass / ...), not just country.
     # Entities that have a country are additionally chained country -> continent + currency (knowledgebase."Countries").
     ENTITY_ATTRS = {
@@ -192,25 +192,20 @@ class ComposedKnowledgeQuery:
     }
 
     def _emit_existing_resolutions(self, norm):
-        """Show the executed bridge without re-resolving or overwriting its context."""
+        """Show the executed mappings without re-resolving or overwriting their context."""
+        from engine.prepared import MAPPING_KNOWLEDGEBASE
         database = self.qw._database()
         index = [0]
         for table in norm:
-            bridge = self.qw._conn_bridge_name(table["name"])
-            if not database.has_table(bridge):
-                continue
-            by_column = {}
-            for column, *row in database.connection.execute(
-                    f'SELECT "column", "value", "world_type", "world_key", "country" FROM main.{qident(bridge)} '
-                    'ORDER BY rowid'):
-                by_column.setdefault(column, []).append(row)
-            for column, rows in by_column.items():
+            for mapping, _table, column, *_target in database.mappings(table["name"], MAPPING_KNOWLEDGEBASE):
+                rows = database.connection.execute(
+                    f'SELECT "value", "world_type", "world_key", "country" FROM main.{qident(mapping)} ORDER BY rowid').fetchall()
                 self._emit_resolve_slide(database, table["name"], column, rows, index)
 
     def _world_lookup(self, norm):
         """An in-memory world table whose first column is the upload's geo value and whose remaining columns are the
         FULL resolved-entity row (same resolution the delegate path uses: route() finds the geo column, the connected-
-        bridge build does keyed disambiguation). The deterministic engine joins on the upload's own value; TEXT
+        mapping build does keyed disambiguation). The deterministic engine joins on the upload's own value; TEXT
         attributes (country/continent/currency/level/...) are filter dimensions, NUMERIC ones (population/atomic_
         number/mass) are measures the primitives can aggregate."""
         database = self.qw._database()
@@ -234,10 +229,10 @@ class ComposedKnowledgeQuery:
                             self.qw._city_bridge_sql(norm, t["name"], col)
                         else:
                             self.qw._cell_bridge_sql(norm, t["name"], col, wtype)
-                        bn = self.qw._conn_bridge_name(t["name"])
+                        mapping = self.qw._mapping(t["name"], col)
                         col_rows = database.connection.execute(
-                            f'SELECT "value", "world_type", "world_key", "country" FROM main.{qident(bn)} '
-                            'WHERE "column" = ? ORDER BY rowid', (col,)).fetchall()
+                            f'SELECT "value", "world_type", "world_key", "country" FROM main.{qident(mapping)} '
+                            'ORDER BY rowid').fetchall() if mapping else []
                         for val, wt, wk, country in col_rows:
                             d = ent.setdefault(val, {})   # first resolution per value wins
                             d.setdefault("_wt", wt); d.setdefault("_wk", wk)
@@ -245,7 +240,7 @@ class ComposedKnowledgeQuery:
                                 d["country"] = country
                         geocol = col
                         # Stream ONE 'Resolving <col>' slide (this column's knowledgebase."<type>" rows) LIVE, ahead of the
-                        # view stack. Reads the persisted bridge, so it fires fresh OR cached; uses the request's emit
+                        # view stack. Reads the persisted mapping, so it fires fresh OR cached; uses the request's emit
                         # CONTEXT (engine.trace.request_stream), so _world_lookup needn't thread `emit` through.
                         self._emit_resolve_slide(database, t["name"], col, col_rows, _ridx)
                     except Exception as e:                # noqa: BLE001 — a column that won't resolve is skipped
@@ -276,7 +271,7 @@ class ComposedKnowledgeQuery:
                         keys["Countries"] = ("name",)
                         bindings.update(continent=("Countries", "continent"), currency=("Countries", "currency"))
                     result["graph"] = {"edges": edges, "keys": keys, "columns": bindings,
-                                       "bridge": self.qw._conn_bridge_name(t["name"])}
+                                       "mapping": self.qw._mapping(t["name"], geocol)}
         return result
 
     def _emit_resolve_slide(self, database, table, column, col_rows, ridx):
@@ -289,8 +284,8 @@ class ComposedKnowledgeQuery:
             world_keys = sorted({r[2] for r in col_rows if r[2]})
             if not wt or not world_keys:
                 return
-            # Bridge world_type values are logical source types.  The physical
-            # table and key depend on the source family: geo bridges carry QIDs,
+            # A mapping's world_type values are logical source types.  The physical
+            # table and key depend on the source family: geo mappings carry QIDs,
             # while the friendly element view carries canonical names.
             table_by_type = {"city": ("city", "qid"), "country": ("country", "qid"),
                              "state": ("u_s_state", "qid"), "element": ("Elements", "name"),
@@ -609,7 +604,7 @@ class ComposedKnowledgeQuery:
         # filtered -> per-row `calculated` views with the exact rate and its publication date) —
         # compose's re-expression cannot show the rate step, so the delegate wins and its views
         # stream like compose's would. The resolution slides stream the same way as on the compose
-        # path: _world_lookup re-walks the bridges the delegate's serve just built (the request's database
+        # path: _world_lookup re-walks the mappings the delegate's serve just built (the request's database
         # reads) and ctx_emits one knowledgebase slide per connected column. Best-effort.
         if (deleg.get("deterministic") or (deleg.get("currency") or {}).get("realization") == "converted") and deleg.get("views"):
             try:

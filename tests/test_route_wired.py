@@ -6,7 +6,7 @@ Asserts, with the production routing stack wired into KnowledgeQuery.route():
       wikipedia exact-label table name ("city"), NOT the older friendly name ("Cities in the World") —
       city/country migrated to the qid-keyed knowledgebase."<type>" schema; see docs/notes/naming.md;
   (2) the world JOIN built on that model-typed column answers the aggregate ("how many customers in France");
-  (3) the persisted connected bridge carries world_qid = the model's table qid (Q515 city);
+  (3) the city column's persisted mapping carries world_qid = the model's table qid (Q515 city);
   (4) the typing record says what named the table, the share of the column's cells that matched, and the join.
 
   Needs a synced world Postgres (docker-compose + db/sync) and KB_PG_* env vars set.
@@ -67,10 +67,10 @@ def main():
         if not (isinstance(got, int) and got >= 2):
             fails.append(f"(2) expected >=2 French customers, got {got!r}")
 
-    # (3) world_qid in the request's bridge = the model's table qid (Q515 city)
-    bn = Q._conn_bridge_name("customers")                     # "customers connected to knowledgebase"
+    # (3) world_qid in the city column's mapping = the model's table qid (Q515 city)
+    bn = database.mapping_of("customers", "city")             # "customers_city-city_qid"
     bridge = database.connection.execute(
-        f'SELECT DISTINCT "world_type","world_qid" FROM main.{qident(bn)} WHERE "column"=?', ("city",)).fetchall()
+        f'SELECT DISTINCT "world_type","world_qid" FROM main.{qident(bn)}').fetchall() if bn else []
     request.__exit__(None, None, None)
     print(f"\nbridge world_type/world_qid for 'city': {bridge}")
     if not any(wt == "city" and wq == "Q515" for wt, wq in bridge):

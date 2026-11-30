@@ -610,15 +610,33 @@ def demo_grade(expected, fx, rows) -> bool:
     return math.isfinite(actual) and abs(actual - expected) <= (abs(expected) * FX_TOLERANCE if fx else CENT)
 
 
-def maps_links(record: dict):
+def maps_links(record: dict, database):
     """A dataset's links as build_maps.py recorded what production connected for it (maps/<dataset>.json): its routes
-    and their bridges, entity columns, keys and money columns (engine/prepared.py RequestLinks)."""
-    from engine.prepared import EntityLink, KeyLink, MoneyLink, PlaceLink, RequestLinks
-    places = tuple(PlaceLink(r["upload"], r["column"], r["column_index"], r["world_type"], r["bridge"], r["bridged"], r["cells"], r["cells_matched"])
-                   for r in record.get("routes", []))
-    entities = tuple(EntityLink(e["upload"], e["column"], e["column_index"], e.get("label") or "", e.get("entity_table", ""), e.get("bridge", ""),
-                                e["routed_as_place"], e["bridged"], e["cells_matched"], e["has_country"]) for e in record.get("entity_columns", []))
+    and their mappings, entity columns, keys and money columns (engine/prepared.py RequestLinks). The snapshot's
+    request database (its .main.sqlite, on ``database``) holds the bridges of its day, every routed column of a table
+    in one "<table> connected to knowledgebase" told apart by a "column" field; each recorded column's rows are held as
+    its mapping (engine/prepared.py replace_mapping), as a request database holds them now."""
+    from engine.knowledge_bridges import KnowledgeBridgeMixin
+    from engine.prepared import MAPPING_COLUMNS, MAPPING_KNOWLEDGEBASE, EntityLink, KeyLink, MoneyLink, PlaceLink, RequestLinks
     normalized = {table["name"]: table for table in record.get("normalized", [])}
+    named = {table["upload"]: name for name, table in normalized.items()}
+
+    def mapping(tab, column, world_type, bridge, entity_table=""):
+        if not bridge or not database.has_table(bridge):
+            return ""
+        fields = ", ".join(f'"{field}"' for field in MAPPING_COLUMNS[MAPPING_KNOWLEDGEBASE])
+        rows = database.connection.execute(f'SELECT {fields} FROM main."{bridge}" WHERE "column" = ?', (column,)).fetchall()
+        target = KnowledgeBridgeMixin.KB_TARGETS.get(world_type, (entity_table or str(world_type)[:63], "qid"))
+        return database.replace_mapping(named[tab], column, *target, MAPPING_KNOWLEDGEBASE, rows)
+
+    places = tuple(PlaceLink(r["upload"], r["column"], r["column_index"], r["world_type"],
+                             mapping(r["upload"], r["column"], r["world_type"], r["bridge"] if r["bridged"] else ""),
+                             r["bridged"], r["cells"], r["cells_matched"])
+                   for r in record.get("routes", []))
+    entities = tuple(EntityLink(e["upload"], e["column"], e["column_index"], e.get("label") or "", e.get("entity_table", ""),
+                                mapping(e["upload"], e["column"], e.get("label") or "", e.get("bridge", "") if e["bridged"] else "",
+                                        e.get("entity_table", "")),
+                                e["routed_as_place"], e["bridged"], e["cells_matched"], e["has_country"]) for e in record.get("entity_columns", []))
     keys = []
     for fk in record.get("links_between_uploads", []):
         source, target = normalized.get(fk.get("from_table")), normalized.get(fk.get("to_table"))
@@ -638,7 +656,7 @@ class DemoRequests:
     over the dataset's tables as the gate sends them. The convert question's currency is recorded per question.
 
     With ``maps`` (the request databases production built for the demo on 2026-11-18, which demo25 read: build_maps.py's
-    maps/<dataset>.json with its .main.sqlite bridges and .kb.sqlite knowledgebase part), each question's database
+    maps/<dataset>.json with its .main.sqlite bridges, read as mappings, and .kb.sqlite knowledgebase part), each question's database
     holds that snapshot and its links are the recorded ones: the same selection, on the measurement's own inputs, so the
     knowledgebase's changes since (a day's exchange rate published after the snapshot) do not enter."""
 
@@ -672,7 +690,7 @@ class DemoRequests:
             with scratch_database() as database:
                 database.connection.deserialize((self.maps / f"{item.book}.main.sqlite").read_bytes())
                 database.connection.deserialize((self.maps / f"{item.book}.kb.sqlite").read_bytes(), name="knowledgebase")
-                database.link_with(lambda _tables: maps_links(record))
+                database.link_with(lambda _tables: maps_links(record, database))
                 return self.world.select_query(item.question, normalize_tables(self.tables[item.book]))
         with request_scope(), request_memo(), request_database():
             self.world.begin_request()

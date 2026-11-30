@@ -7,7 +7,9 @@ the same cells again cost more. Now:
 
 * ``RequestDatabase`` is the request's private SQLite database. ``main`` holds the request's tables as the planner
   types them, the own-data path's tables of the request's workbook (engine/program/store.py, under names no request
-  table takes), the bridges its routes build and the hybrid search's vectors; ``knowledgebase`` holds the part of the
+  table takes), the request's words (input_words: each distinct text cell and its bge-m3 vector once read), each joined
+  column's mapping (one table per column, listed in _mappings: a cell's knowledgebase entity, or its parent cell in
+  another request table) and the hybrid search's vectors; ``knowledgebase`` holds the part of the
   knowledgebase the request can reach. The own-data path's verification of its candidates, the decomposition probe, the
   deterministic plan of every route, the world path's checks, the hybrid search and the resolution slides all read it.
   Nothing else writes it, so no question waits for another.
@@ -78,6 +80,23 @@ NAMES_CACHE_ENTRIES = 200_000
 # Preparations kept per conversation in chat.prepared_table: its sheets, saved references and their versions, and the
 # stock reading's vectors of each sheet (keep_sheet_vectors).
 STORED_PER_CONVERSATION = 64
+# The request database's table of the request's distinct text cells and their bge-m3 vectors (RequestDatabase.hold_words,
+# word_vectors): engine/relations.py reads keys between the request's tables by meaning through it.
+INPUT_WORDS = "input_words"
+# A joined column's mapping: one table per column, "<source table>_<column>-<target table>_<column>" (mapping_name),
+# each listed in the _mappings catalog (RequestDatabase.replace_mapping). A column of the request's tables mapped into
+# the knowledgebase holds each cell's entity (engine/knowledge_bridges.py); a key into another request table holds each
+# cell's parent cell (engine/relations.py key_mapping).
+MAPPINGS = "_mappings"
+MAPPING_KNOWLEDGEBASE, MAPPING_TABLE = "knowledgebase", "table"
+MAPPING_COLUMNS = {MAPPING_KNOWLEDGEBASE: ("value", "world_type", "world_key", "country", "world_qid", "entity_qid", "context"),
+                   MAPPING_TABLE: ("value", "target")}
+
+
+def mapping_name(source_table, source_column, target_table, target_column) -> str:
+    """The mapping of ``source_table``'s ``source_column`` into ``target_table``'s ``target_column``: Orders_Product-Product_Name,
+    Orders_City-city_qid (a name SQL double-quotes)."""
+    return f"{source_table}_{source_column}-{target_table}_{target_column}"
 # The stored form of a table's stock-reading vectors. Raise it whenever what the record holds changes.
 VECTORS_FORMAT = 1
 # How many SQLite VM steps run between two checks of the request's deadline.
@@ -540,13 +559,14 @@ class BaseImage:
 
 @dataclass(frozen=True)
 class PlaceLink:
-    """A request table's column production routes to a place type (city, country, state), and its bridge: ``bridged``
-    when the bridge holds rows for it, ``cells`` its distinct cells and ``matched`` those the bridge holds."""
+    """A request table's column production routes to a place type (city, country, state), and its mapping (the name of
+    its table in main): ``bridged`` when the mapping holds rows, ``cells`` the column's distinct cells and ``matched``
+    those the mapping holds."""
     tab: str
     column: str
     position: int
     world_type: str | None
-    bridge: str
+    mapping: str
     bridged: bool
     cells: int
     matched: int
@@ -555,15 +575,15 @@ class PlaceLink:
 @dataclass(frozen=True)
 class EntityLink:
     """A request table's column of named entities (banks, hospitals), as its preparation types it: ``label`` the type,
-    ``entity_table`` the knowledgebase table of that type, ``placed`` when the column is routed as a place (its bridge is
-    then its place's), ``matched`` its cells the bridge holds, ``has_country`` when the entity table names each
+    ``entity_table`` the knowledgebase table of that type, ``placed`` when the column is routed as a place (its mapping
+    is then its place's), ``matched`` its cells the mapping holds, ``has_country`` when the entity table names each
     entity's country."""
     tab: str
     column: str
     position: int
     label: str
     entity_table: str
-    bridge: str
+    mapping: str
     placed: bool
     bridged: bool
     matched: int
@@ -572,13 +592,15 @@ class EntityLink:
 
 @dataclass(frozen=True)
 class KeyLink:
-    """A key of one request table into another, as production finds it (engine/tables.py ingest)."""
+    """A key of one request table into another, as production finds it (engine/tables.py ingest, engine/relations.py
+    discover_fks), and its mapping: the name of the table in main that holds each of its cells' parent cell."""
     tab: str
     column: str
     position: int
     other_tab: str
     other_column: str
     other_position: int
+    mapping: str = ""
 
 
 @dataclass(frozen=True)
@@ -610,23 +632,30 @@ class RequestLinks:
     money: tuple[MoneyLink, ...] = ()
 
 
-def table_links(norm, fks) -> RequestLinks:
-    """A request's links among its own tables: each table's columns and the single-column keys between them (``fks``,
-    engine/tables.py ingest's relationships, declared and found from the rows), each side named by its tab. The world
+def table_links(norm, fks, database) -> RequestLinks:
+    """A request's links among its own tables: each table's columns and the single-column keys between them, each side
+    named by its tab: ``fks`` (engine/tables.py ingest's relationships, declared and found from the rows, which an
+    equi-join reads) and the keys engine/relations.py discover_fks finds that join only through their mapping
+    (``mapped``). Each key's mapping (engine/relations.py key_mapping) is held on ``database`` (replace_mapping). The world
     layer adds what the tables reach in the knowledgebase (engine/knowledge_bridges.py request_links); a caller with no
     knowledgebase registers these alone (link_tables)."""
+    from engine.relations import discover_fks, key_mapping
     named = {}
     for table in norm:
         named.setdefault(table["name"], table)
     tab = {name: str(table["grid"]["name"]) for name, table in named.items()}
+    keyed = {(fk.get("from_table"), fk.get("from_col")) for fk in fks}
+    mapped = [fk for fk in discover_fks(norm) if fk["mapped"] and (fk["from_table"], fk["from_col"]) not in keyed]
     keys = []
-    for fk in fks:
+    for fk in [*fks, *mapped]:
         source, target = named.get(fk.get("from_table")), named.get(fk.get("to_table"))
         if (source is None or target is None or not isinstance(fk.get("from_col"), str) or not isinstance(fk.get("to_col"), str)
                 or fk["from_col"] not in source["columns"] or fk["to_col"] not in target["columns"]):
             continue
+        mapping = database.replace_mapping(source["name"], fk["from_col"], target["name"], fk["to_col"], MAPPING_TABLE,
+                                           key_mapping(norm, fk))
         keys.append(KeyLink(tab[source["name"]], fk["from_col"], source["columns"].index(fk["from_col"]),
-                            tab[target["name"]], fk["to_col"], target["columns"].index(fk["to_col"])))
+                            tab[target["name"]], fk["to_col"], target["columns"].index(fk["to_col"]), mapping))
     return RequestLinks({tab[table["name"]]: tuple(table["columns"]) for table in norm}, keys=tuple(keys))
 
 
@@ -634,7 +663,7 @@ def link_tables(database, planner, explicit_fks=()) -> None:
     """Register the request's own links (table_links) on ``database`` for a caller with no knowledgebase (the Spider
     evaluator, a hermetic test): its tables connect by their keys as a served request's do, where
     engine/knowledge_bridges.py request_links adds the knowledgebase's places, entities and money."""
-    database.link_with(lambda tables: table_links(*planner.ingest(tables, explicit_fks=explicit_fks or ())))
+    database.link_with(lambda tables: table_links(*planner.ingest(tables, explicit_fks=explicit_fks or ()), database))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -666,6 +695,7 @@ class RequestDatabase:
         self._labels = {}                    # qid -> label from the preparations
         self._rates = (set(), set())         # (days, columns) the exchange_rate table holds
         self._cities = None                  # (qids, unit matrix) of the city names the preparations matched
+        self._words = False                  # input_words exists in main
         self.connection.execute("ATTACH DATABASE ':memory:' AS knowledgebase")
         if base is not None:
             self.connection.deserialize(base.image, name="knowledgebase")
@@ -763,12 +793,61 @@ class RequestDatabase:
         self.world_linked = bool(world)
 
     def links(self, key, tables):
-        """The request's links for the workbook ``key`` of ``tables``, built once per request; None without a linker."""
+        """The request's links for the workbook ``key`` of ``tables``, built once per request; None without a linker. The
+        request's text cells are held in input_words first (``hold_words``)."""
         if self._linker is None:
             return None
         if key not in self._links:
+            self.hold_words(tables)
             self._links[key] = self._linker(tables)
         return self._links[key]
+
+    # ---- the request's words ----
+    def _words_table(self):
+        if not self._words:
+            self.connection.execute(f'CREATE TABLE IF NOT EXISTS main.{_q(INPUT_WORDS)} ("text" TEXT PRIMARY KEY, "vector" BLOB)')
+            self._words = True
+
+    def hold_words(self, tables):
+        """Hold every distinct text cell of ``tables`` (a cell of a column not stored as numbers, trimmed) in input_words,
+        its vector NULL until the request reads it by meaning (``word_vectors``)."""
+        from engine.numeric import stored_as_numbers
+        self._words_table()
+        texts = set()
+        for table in tables:
+            rows = [row if isinstance(row, (list, tuple)) else [row.get(column) for column in table["columns"]] for row in table["rows"]]
+            for position in range(len(table["columns"])):
+                values = [row[position] if position < len(row) else None for row in rows]
+                if not stored_as_numbers(values):
+                    texts.update(text for value in values if value is not None for text in (str(value).strip(),) if text)
+        self.connection.executemany(f'INSERT OR IGNORE INTO main.{_q(INPUT_WORDS)} ("text") VALUES (?)',
+                                    ((text,) for text in sorted(texts)))
+        self.connection.commit()
+
+    def word_vectors(self, texts):
+        """The unit bge-m3 vectors of ``texts`` (float32 rows, in order): those input_words holds, the rest encoded
+        (WORD_ENCODER: the stock reader's) and held there."""
+        self._words_table()
+        texts = [str(text) for text in texts]
+        distinct = list(dict.fromkeys(texts))
+        held = {}
+        for start in range(0, len(distinct), 500):
+            part = distinct[start:start + 500]
+            held.update((text, np.frombuffer(blob, dtype=np.float32)) for text, blob in self.connection.execute(
+                f'SELECT "text", "vector" FROM main.{_q(INPUT_WORDS)} WHERE "vector" IS NOT NULL AND "text" IN ({",".join("?" * len(part))})',
+                part).fetchall())
+        missing = [text for text in distinct if text not in held]
+        if missing:
+            with request_timing.span("input_words"):
+                vectors = WORD_ENCODER(missing)
+            self.connection.executemany(
+                f'INSERT INTO main.{_q(INPUT_WORDS)} ("text", "vector") VALUES (?, ?) ON CONFLICT ("text") DO UPDATE SET "vector" = excluded."vector"',
+                ((text, vector_blob(vector)) for text, vector in zip(missing, vectors)))
+            self.connection.commit()
+            held.update(zip(missing, np.asarray(vectors, dtype=np.float32)))
+        if not texts:
+            return np.zeros((0, 0), np.float32)
+        return np.stack([held[text] for text in texts]).astype(np.float32)
 
     def connected(self, key, target, compute):
         """``compute()``, the workbook ``key`` connected by the request's links with its money columns read in
@@ -899,16 +978,51 @@ class RequestDatabase:
         self._rates = (held_days | set(new_days), held_columns | wanted)
         self.connection.commit()
 
-    # ---- bridges ----
-    def replace_bridge(self, name, column, rows):
-        """Hold ``rows`` as the bridge ``name``'s rows for ``column``: (column, value, world_type, world_key,
-        country, world_qid, entity_qid, context), the cell-to-entity matches a world join reads."""
-        self.connection.execute(
-            f'CREATE TABLE IF NOT EXISTS main.{_q(name)} ("column" TEXT, "value" TEXT, "world_type" TEXT, '
-            '"world_key" TEXT, "country" TEXT, "world_qid" TEXT, "entity_qid" TEXT, "context" TEXT)')
-        self.connection.execute(f'DELETE FROM main.{_q(name)} WHERE "column" = ?', (column,))
-        self.connection.executemany(f"INSERT INTO main.{_q(name)} VALUES (?, ?, ?, ?, ?, ?, ?, ?)", rows)
+    # ---- mappings ----
+    def replace_mapping(self, source_table, source_column, target_table, target_column, kind, rows):
+        """Hold ``rows`` as the mapping of ``source_table``'s ``source_column`` into ``target_table``'s ``target_column``
+        (``kind``: MAPPING_KNOWLEDGEBASE, rows of MAPPING_COLUMNS[kind], or MAPPING_TABLE, rows of (value, target)), in
+        place of the column's mapping before, and list it in the _mappings catalog. Returns the mapping's name
+        (``mapping_name``)."""
+        self._mappings_table()
+        old = self.mapping_of(source_table, source_column)
+        if old is not None:
+            self.connection.execute(f"DROP TABLE IF EXISTS main.{_q(old)}")
+            self.connection.execute(f'DELETE FROM main.{_q(MAPPINGS)} WHERE "name" = ?', (old,))
+        name = base = mapping_name(source_table, source_column, target_table, target_column)
+        taken = 1
+        while self.has_table(name):
+            taken += 1
+            name = f"{base} {taken}"
+        columns = MAPPING_COLUMNS[kind]
+        self.connection.execute(f"CREATE TABLE main.{_q(name)} (" + ", ".join(f"{_q(c)} TEXT" for c in columns) + ")")
+        self.connection.executemany(f"INSERT INTO main.{_q(name)} VALUES ({','.join('?' * len(columns))})", rows)
+        self.connection.execute(f'INSERT INTO main.{_q(MAPPINGS)} VALUES (?, ?, ?, ?, ?, ?, ?)',
+                                (name, source_table, source_column, target_table, target_column, kind,
+                                 len({row[0] for row in rows})))
         self.connection.commit()
+        return name
+
+    def _mappings_table(self):
+        self.connection.execute(
+            f'CREATE TABLE IF NOT EXISTS main.{_q(MAPPINGS)} ("name" TEXT PRIMARY KEY, "source_table" TEXT, '
+            '"source_column" TEXT, "target_table" TEXT, "target_column" TEXT, "kind" TEXT, "cells" INTEGER)')
+
+    def mapping_of(self, source_table, source_column):
+        """The name of the mapping that holds ``source_table``'s ``source_column``, or None."""
+        if not self.has_table(MAPPINGS):
+            return None
+        row = self.connection.execute(f'SELECT "name" FROM main.{_q(MAPPINGS)} WHERE "source_table" = ? AND "source_column" = ?',
+                                      (source_table, source_column)).fetchone()
+        return row[0] if row else None
+
+    def mappings(self, source_table=None, kind=None):
+        """The _mappings catalog's rows (name, source_table, source_column, target_table, target_column, kind, cells), in
+        the order they were written; those of ``source_table`` and of ``kind`` when given."""
+        if not self.has_table(MAPPINGS):
+            return []
+        rows = self.connection.execute(f'SELECT * FROM main.{_q(MAPPINGS)} ORDER BY rowid').fetchall()
+        return [row for row in rows if (source_table is None or row[1] == source_table) and (kind is None or row[5] == kind)]
 
     def has_table(self, name, schema="main"):
         return self.connection.execute(
@@ -957,6 +1071,26 @@ def request_database(active_sheet=None):
 def current_database():
     """The request's database, or None outside a served request."""
     return _DATABASE.get()
+
+
+def encode_words(texts):
+    """The unit bge-m3 vectors of ``texts`` (float32 rows): the stock reader's (engine/program/stock.py)."""
+    from engine.program.stock import stock_reader
+    return stock_reader().encode(list(texts))
+
+
+# What encodes the request's words (input_vectors): the stock reader's bge-m3. The key head's trainer reads its store of
+# bge-m3 vectors through it (training/keys/features.py), and a hermetic test its recorded vectors (tests/recorded.py).
+WORD_ENCODER = encode_words
+
+
+def input_vectors(texts):
+    """The unit bge-m3 vectors of ``texts``, cells and names of the request's tables, as engine/relations.py reads keys:
+    held in the request database's input_words (RequestDatabase.word_vectors), WORD_ENCODER's outside one."""
+    database = _DATABASE.get()
+    if database is not None:
+        return database.word_vectors(texts)
+    return WORD_ENCODER(list(texts))
 
 
 @contextmanager

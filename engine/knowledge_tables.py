@@ -1047,12 +1047,12 @@ class KnowledgeTableQuery:
                         (world_rate["rate_col"], "updated_at", "source_release_id"))
                 shared_plan = lower_world_query(
                     slug=context.slug, schema=sch, uploaded=joined, foreign_keys=selected_fks,
-                    joins=joins, bridge_name=self._conn_bridge_name(mtab) if joins else None,
-                    route_table=mtab, route_column=route_col, meaning_filter=mf,
+                    joins=joins, mapping=self._mapping(mtab, route_col) if joins else None,
+                    route_table=mtab, meaning_filter=mf,
                     own_filters=own_filters, world_rate=world_rate, as_of=as_of,
                     aggregate=projection_aggregate, calculation=calculation_plan, conversion=conversion,
                     reference_columns=reference_schema(self._database(), required, keys), reference_keys=keys,
-                    bridge_key="entity_qid" if not joins or joins[0]["right_col"] == "qid" else "world_key",
+                    mapping_key="entity_qid" if not joins or joins[0]["right_col"] == "qid" else "world_key",
                     disambiguated=disamb[0] if disamb else None, dimension=grouping, order=ranking)
                 release = self._world_version()
                 if world_rate:

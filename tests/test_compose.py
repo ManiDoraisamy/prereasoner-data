@@ -144,21 +144,31 @@ def test_non_unique_parent_is_not_a_spurious_foreign_key():
     assert join_plan([a, b], discover_fks([a, b])) is None
 
 
-def test_no_name_signal_column_is_not_a_foreign_key():
-    # A foreign key needs NAME evidence, not merely value inclusion (adversarial-verification finding). A
-    # REPEATING measure / flag / low-cardinality categorical column whose distinct values coincidentally fall
-    # inside an unrelated UNIQUE key must NOT be faked into an FK — all three below carry zero name signal.
+def test_values_inside_an_unrelated_key_are_no_key_by_inclusion_alone():
+    """A repeating measure, flag or category whose few values fall inside an unrelated unique key (adversarial
+    verification): the key head alone takes none of them as a key (each under its threshold, however fully its values
+    are included), and leaves each to the Decisions API's closed question, which reads the tables (engine/relations.py
+    decide_keys). On tables this small, six rows of 1 to 3 inside ids 1 to 4, neither the head (0.92) nor the API
+    (0.75, recorded) tells the quantity from a warehouse id: the old name rule rejected it, and on Spider's and BIRD's
+    held-out databases it found fewer keys and more wrong ones (DECISIONS.md, 2026-11-30)."""
+    from engine.relations import ASK_FLOOR, VALUE_FLOOR, key_head, key_probabilities
     measure = {"name": "order_items", "columns": ["item_id", "qty"],
                "rows": [[1, 1], [2, 2], [3, 3], [4, 2], [5, 1], [6, 3]]}       # qty (a measure) subset of wh_id 1..4
     warehouse = {"name": "warehouse", "columns": ["wh_id", "location"], "rows": [[1, "n"], [2, "s"], [3, "e"], [4, "w"]]}
-    assert discover_fks([measure, warehouse]) == [], discover_fks([measure, warehouse])
     flag = {"name": "users", "columns": ["user_id", "is_active"], "rows": [[1, 1], [2, 0], [3, 1], [4, 1], [5, 0]]}
     bit = {"name": "bit_lookup", "columns": ["bit_id", "meaning"], "rows": [[0, "off"], [1, "on"]]}   # 0/1 flag ⊆ {0,1}
-    assert discover_fks([flag, bit]) == [], discover_fks([flag, bit])
     cat = {"name": "tickets", "columns": ["ticket_id", "severity"],
            "rows": [["t1", "Low"], ["t2", "High"], ["t3", "High"], ["t4", "Med"]]}                    # categorical ⊆ level
     pri = {"name": "priorities", "columns": ["level", "sla"], "rows": [["Low", 72], ["Med", 24], ["High", 4]]}
-    assert discover_fks([cat, pri]) == [], discover_fks([cat, pri])
+    for tables, pair in (([measure, warehouse], ("order_items", "qty", "warehouse", "wh_id")),
+                         ([flag, bit], ("users", "is_active", "bit_lookup", "bit_id")),
+                         ([cat, pri], ("tickets", "severity", "priorities", "level"))):
+        held = key_probabilities(tables)
+        if pair not in held:                  # not even weighed: no parent holds half its values by format or meaning
+            continue
+        probability, _exact, value = held[pair]
+        assert probability < key_head().threshold, (pair, probability)
+        assert probability < ASK_FLOOR or value >= VALUE_FLOOR, (pair, held[pair])
 
 
 def test_tabs_with_the_same_columns_are_not_foreign_keys_of_each_other():
@@ -199,18 +209,20 @@ def test_foreign_key_names_keep_the_referenced_entity_namespace():
     assert not any(edge["from_table"] == "Students" for edge in edges), edges
     assert not any(edge["from_col"] == "student_enrolment_id" for edge in edges), edges
     assert any(edge["from_col"] == "student_id" and edge["to_table"] == "Students" for edge in edges), edges
-    # The same overlapping integers in another namespace cannot establish a key.
+    # The same overlapping integers in another namespace establish no key by themselves: the head leaves the pair to the
+    # Decisions API (test_values_inside_an_unrelated_key_are_no_key_by_inclusion_alone).
+    from engine.relations import key_head, key_probabilities
     warehouses = {"name": "warehouses", "columns": ["id", "label"], "rows": [[1, "N"], [2, "S"], [3, "E"]]}
     events = {"name": "events", "columns": ["event_id", "unrelated_id"],
               "rows": [[10, 1], [11, 1], [12, 2]]}
-    assert relationships([warehouses, events]) == []
+    assert key_probabilities([warehouses, events])[("events", "unrelated_id", "warehouses", "id")][0] < key_head().threshold
     # Qualifying prefixes and camel case still name the final entity role.
     ships = {"name": "ships", "columns": ["id", "name"], "rows": [[1, "One"], [2, "Two"], [3, "Three"]]}
     for column in ("caused_by_ship_id", "homeShipId", "shipid"):
         events = {"name": "events", "columns": ["event_id", column], "rows": [[10, 1], [11, 1], [12, 2]]}
         edges = relationships([warehouses, ships, events])
         assert any(edge["from_col"] == column and edge["to_table"] == "ships" for edge in edges), edges
-        assert not any(edge["to_table"] == "warehouses" for edge in edges), edges
+        assert not any(edge["from_table"] == "events" and edge["to_table"] == "warehouses" for edge in edges), edges
 
 
 def test_a_declaration_naming_nothing_does_not_hide_the_named_parent_and_a_bridge_key_keeps_its_role():
@@ -253,6 +265,54 @@ def test_a_keys_role_naming_another_table_is_no_reference_to_a_third():
     stores = {"name": "stores", "columns": ["Store_ID", "Manager_ID"], "rows": [[10, 1], [11, 1], [12, 2]]}
     edges = relate([employees, stores])["fks"]
     assert any(edge["from_col"] == "Manager_ID" and edge["to_table"] == "employees" for edge in edges), edges
+
+
+def test_keys_compare_once_their_format_is_set_aside():
+    """engine/relations.py format_key: a number by its value, a day by its date, a text by its letters and digits of
+    any script without case. No word is read. Contrasts: two codes that differ in a digit, two words that differ."""
+    from engine.relations import format_key
+    assert format_key("1,001") == format_key(1001) == format_key("$1001.00") == format_key(Decimal("1001.0")) == "n1001"
+    assert format_key("007") == format_key(7)
+    assert format_key("2024-01-05") == format_key("1/5/2024") == "d2024-01-05"
+    assert format_key("C-001 ") == format_key("c001") == format_key(" C 001")
+    assert format_key("東京") == "t東京" and format_key("Müller") == format_key("MÜLLER")
+    assert format_key("C-001") != format_key("C-002") and format_key("Lyon") != format_key("Lyons")
+    assert format_key("") is None and format_key(None) is None and format_key("  ") is None
+    # A cell that reads as a number with a million digits keys by its text: printing it exhausted memory (a BIRD
+    # training database, 2026-11-30).
+    assert format_key("1e999999") == "t1e999999" and format_key("1E-999999") == "t1e999999"
+
+
+def test_a_keys_mapping_names_each_cells_parent_by_value_format_and_meaning():
+    """engine/relations.py key_mapping: each distinct child cell's parent cell — the one equal to it as the join
+    compares them, else the one of its format, else for text its nearest parent cell by meaning at the middle floor and
+    the margin ahead of the next (engine/prepared.py WORD_ENCODER: here a four-dimensional stand-in for bge-m3). A cell no
+    parent value is near enough maps to nothing."""
+    import numpy as np
+
+    import engine.prepared as prepared
+    from engine.relations import key_mapping
+    customers = {"name": "customers", "columns": ["name", "tier"],
+                 "rows": [["Acme Corp", "Gold"], ["Globex", "Silver"], ["Initech", "Gold"], ["Umbrella", "Bronze"]]}
+    orders = {"name": "orders", "columns": ["customer", "amount"],
+              "rows": [["Acme Corp", 1], ["GLOBEX ", 2], ["Initech", 3], ["ACME Corporation", 4], ["Hooli", 5]]}
+    axes = {"Acme Corp": [1, 0, 0, 0], "ACME Corporation": [0.97, 0.2, 0, 0], "Globex": [0, 1, 0, 0],
+            "Initech": [0, 0, 1, 0], "Umbrella": [0, 0, 0, 1], "Hooli": [0.5, 0.5, 0.5, 0.5]}
+
+    def vectors(texts):
+        rows = np.array([axes[text] for text in texts], dtype=np.float32)
+        return rows / np.linalg.norm(rows, axis=1, keepdims=True)
+    edge = {"from_table": "orders", "from_col": "customer", "to_table": "customers", "to_col": "name"}
+    held, prepared.WORD_ENCODER = prepared.WORD_ENCODER, vectors
+    try:
+        mapping = dict(key_mapping([customers, orders], edge))
+    finally:
+        prepared.WORD_ENCODER = held
+    assert mapping == {"Acme Corp": "Acme Corp", "GLOBEX": "Globex", "Initech": "Initech", "ACME Corporation": "Acme Corp"}, mapping
+    numbers = {"name": "items", "columns": ["product", "qty"], "rows": [["1,001", 1], ["1002", 2], ["77", 3]]}
+    products = {"name": "products", "columns": ["product", "title"], "rows": [[1001, "Pen"], [1002, "Ink"], [1003, "Pad"]]}
+    edge = {"from_table": "items", "from_col": "product", "to_table": "products", "to_col": "product"}
+    assert dict(key_mapping([products, numbers], edge)) == {"1,001": "1001", "1002": "1002"}
 
 
 def test_explicit_relationship_prevents_a_competing_inferred_parent():
@@ -1027,13 +1087,15 @@ TESTS = [
     test_string_column_is_discovered_as_a_foreign_key,
     test_string_fk_joins_uploaded_tables_for_a_world_query,
     test_non_unique_parent_is_not_a_spurious_foreign_key,
-    test_no_name_signal_column_is_not_a_foreign_key,
+    test_values_inside_an_unrelated_key_are_no_key_by_inclusion_alone,
     test_tabs_with_the_same_columns_are_not_foreign_keys_of_each_other,
     test_name_signaled_foreign_keys_still_resolve,
     test_foreign_key_names_keep_the_referenced_entity_namespace,
     test_explicit_relationship_prevents_a_competing_inferred_parent,
     test_a_declaration_naming_nothing_does_not_hide_the_named_parent_and_a_bridge_key_keeps_its_role,
     test_a_keys_role_naming_another_table_is_no_reference_to_a_third,
+    test_keys_compare_once_their_format_is_set_aside,
+    test_a_keys_mapping_names_each_cells_parent_by_value_format_and_meaning,
 ]
 
 

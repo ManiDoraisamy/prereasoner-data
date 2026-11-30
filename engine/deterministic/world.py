@@ -1,6 +1,6 @@
 """Lower the world owner's selected bindings, without reparsing rendered SQL.
 
-Entity resolution precedes this module. A connected bridge pins the resolved QID;
+Entity resolution precedes this module. A column's mapping pins the resolved QID;
 SQLAlchemy secondary relationships expose the actual knowledgebase object directly
 on the uploaded object (Order.city -> City -> Country).
 """
@@ -66,9 +66,8 @@ def lower_world_query(
     uploaded,
     foreign_keys,
     joins,
-    bridge_name,
+    mapping,
     route_table,
-    route_column,
     meaning_filter,
     own_filters,
     world_rate,
@@ -79,7 +78,7 @@ def lower_world_query(
     reference_columns,
     disambiguated=False,
     reference_keys=None,
-    bridge_key="entity_qid",
+    mapping_key="entity_qid",
     projection=None,
     outer=False,
     dimension=None,
@@ -114,7 +113,7 @@ def lower_world_query(
     tables = {table.name: table for table in base.tables}
     names = list(uploaded) + list(reference_columns)
     if joins:
-        names.append(bridge_name)
+        names.append(mapping)
     attributes, classes = _unique_names(names), _unique_class_names(names)
     for name, columns in reference_columns.items():
         attrs = _unique_names(tuple(column[0] for column in columns))
@@ -135,19 +134,15 @@ def lower_world_query(
     views = [replace(base.views[0], outer=outer)]
     if joins:
         # This class is a relationship association, not a flattened replacement for City.
-        columns = ("column", "value", bridge_key) + (
-            ("context",) if disambiguated else ()
-        )
+        columns = ("value", mapping_key) + (("context",) if disambiguated else ())
         attrs = _unique_names(columns)
-        tables[bridge_name] = TableSpec(
-            bridge_name,
-            classes[bridge_name],
-            attributes[bridge_name],
+        tables[mapping] = TableSpec(
+            mapping,
+            classes[mapping],
+            attributes[mapping],
             "conversation",
             tuple(
-                ColumnSpec(
-                    c, attrs[c], SQLType.TEXT, c in {"column", "value", "context"}
-                )
+                ColumnSpec(c, attrs[c], SQLType.TEXT, c in {"value", "context"})
                 for c in columns
             ),
         )
@@ -160,15 +155,14 @@ def lower_world_query(
                 predicates = (
                     _eq(
                         ColumnValue(source_name, local),
-                        ColumnValue(bridge_name, "value"),
+                        ColumnValue(mapping, "value"),
                     ),
-                    _eq(ColumnValue(bridge_name, "column"), LiteralValue(route_column)),
                 )
                 if disambiguated:
                     predicates += (
                         _eq(
                             ColumnValue(source_name, disambiguated),
-                            ColumnValue(bridge_name, "context"),
+                            ColumnValue(mapping, "context"),
                         ),
                     )
                 edge = RelationshipSpec(
@@ -177,9 +171,9 @@ def lower_world_query(
                     (local,),
                     (remote,),
                     condition=JunctionValue("AND", predicates),
-                    secondary=bridge_name,
+                    secondary=mapping,
                     secondary_condition=_eq(
-                        ColumnValue(bridge_name, bridge_key),
+                        ColumnValue(mapping, mapping_key),
                         ColumnValue(target_name, remote),
                     ),
                 )

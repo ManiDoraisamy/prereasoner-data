@@ -613,7 +613,9 @@ def test_join_keys_are_read_as_the_executed_join_compares_them():
     """A release review (2026-10-07). Foreign-key discovery compared keys without case, while the join it planned
     compares them exactly: orders keyed ABC, ABC, DEF were linked to customers keyed abc and def, and "total
     amount by customer name" was served as no rows. Customers keyed ABC and abc, two keys to the join, were no
-    key at all. Discovery now reads a key as the join does."""
+    key at all. Discovery now reads a key as the join does: a key whose values match only once their case is set aside
+    is ``mapped`` (engine/relations.py, 2026-11-30), joined through its mapping by the request's links, and no key of the
+    planner's equi-join."""
     from decimal import Decimal
 
     from engine.relations import discover_fks, join_keys
@@ -624,9 +626,12 @@ def test_join_keys_are_read_as_the_executed_join_compares_them():
     by_name = ("SELECT customers.name, SUM(orders.amount) FROM orders JOIN customers "
                "ON orders.customer_id = customers.customer_id GROUP BY customers.name")
 
+    def equi(tables):
+        return [edge for edge in discover_fks(tables) if not edge["mapped"]]
+
     def joined(tables):
         """The total by customer name over the discovered key, run by the production executor; None unlinked."""
-        if not discover_fks(tables):
+        if not equi(tables):
             return None
         _, fks, sch, tablemap = _request(planner, tables)
         query = import_sql(by_name, SchemaGraph.from_planner(sch, fks))
@@ -636,11 +641,13 @@ def test_join_keys_are_read_as_the_executed_join_compares_them():
         return {"name": "customers", "columns": ["customer_id", "name"], "rows": [list(row) for row in rows]}
 
     def answer(table):
-        edges = [(e["from_table"], e["from_col"], e["to_table"], e["to_col"]) for e in discover_fks([orders, table])]
+        edges = [(e["from_table"], e["from_col"], e["to_table"], e["to_col"]) for e in equi([orders, table])]
         return edges, joined([orders, table])
 
     linked = [("orders", "customer_id", "customers", "customer_id")]
     assert answer(customers(("abc", "Ann"), ("def", "Bo"))) == ([], None)
+    assert [(e["from_table"], e["from_col"], e["to_table"], e["to_col"]) for e in discover_fks([orders, customers(("abc", "Ann"), ("def", "Bo"))])
+            if e["mapped"]] == linked
     assert answer(customers(("ABC", "Ann"), ("DEF", "Bo"))) == (linked, [("Ann", 30), ("Bo", 30)])
     assert answer(customers(("ABC", "Ann"), ("abc", "Cy"), ("DEF", "Bo"))) == (linked, [("Ann", 30), ("Bo", 30)])
     # In a column of numbers a key is its exact magnitude whatever its type, distinct however large or precise.
@@ -655,9 +662,11 @@ def test_join_keys_are_read_as_the_executed_join_compares_them():
     for keys, expected in (("1,Alice\n2,Bob\nABC,Chris", None),
                            ("1.0,Alice\n2.0,Bob\nABC,Chris", [("Alice", 30), ("Bob", 30), ("Chris", 40)])):
         mixed_customers = csv_table("customer_id,name\n" + keys + "\n", "customers")
-        edges = discover_fks([mixed_orders, mixed_customers])
+        edges = equi([mixed_orders, mixed_customers])
         result = joined([mixed_orders, mixed_customers])
         assert bool(edges) == bool(expected) and result == expected, (keys, edges, result)
+        # 1.0 is 1 once its format is set aside: the key the join cannot read is a mapped one.
+        assert expected or [edge["mapped"] for edge in discover_fks([mixed_orders, mixed_customers])] == [True]
 
 
 def test_an_explicit_zero_foreign_key_confidence_stays_zero():

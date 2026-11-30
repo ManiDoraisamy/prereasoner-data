@@ -1,4 +1,10 @@
-"""Connected and semantic bridges, in the request's database (engine/prepared.py)."""
+"""The knowledgebase mappings of the request's columns and the hybrid search, in the request's database (engine/prepared.py).
+
+A column production routes to a place type, or types as a column of named entities, holds each of its cells' entity in
+its mapping (engine/prepared.py replace_mapping: "<table>_<column>-<knowledgebase table>_<column>", listed in _mappings):
+the cell, the entity's type, its key in the knowledgebase table the mapping names (a city's, a country's or an entity's
+qid, a state's or an element's canonical name), its country, its type's qid, its own qid and, for a city told apart by the
+row's country, that country."""
 from __future__ import annotations
 
 import re
@@ -6,7 +12,7 @@ from datetime import date
 
 import numpy as np
 
-from engine.prepared import preparations, vector_blob
+from engine.prepared import MAPPING_KNOWLEDGEBASE, preparations, vector_blob
 from engine.tables import qident, qlit
 
 ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")      # a day a date column names, whose exchange rates a conversion reads
@@ -19,28 +25,32 @@ def _norm_vec(value):
 
 
 class KnowledgeBridgeMixin:
-    """Own the bridge tables a world join reads and the hybrid search over free text."""
+    """Own the knowledgebase mappings a world join reads and the hybrid search over free text."""
 
     TYPE_QID = {
         "city": "Q515", "country": "Q6256", "state": "Q35657",
         "continent": "Q5107", "element": "Q11344",
     }
+    # The knowledgebase table and column whose value a world type's mapping holds as its key (world_key): a city's qid,
+    # a country's, state's and element's canonical name, an entity's qid. A country's mapping holds its qid as entity_qid.
+    KB_TARGETS = {"city": ("city", "qid"), "country": ("country", "name"), "state": ("u_s_state", "name"),
+                  "continent": ("Continents", "name"), "element": ("Elements", "name")}
 
-    def _conn_bridge_name(self, main_table):
-        return f"{main_table} connected to knowledgebase"
+    def _mapping(self, main_table, route_column):
+        """The name of ``main_table``'s ``route_column``'s mapping in the request's database, or None."""
+        return self._database().mapping_of(main_table, route_column)
 
     def _bridge_select(self, main_table, route_column, fields=("value", "world_key"), names=None):
-        """The SELECT of one routed column's bridge rows: the cell and what it names, each ``fields`` column under
+        """The SELECT of one routed column's mapping rows: the cell and what it names, each ``fields`` column under
         its name in ``names`` when given (SQLite names a subquery's columns only by their aliases)."""
         selected = ", ".join(qident(field) + (f" AS {qident(name)}" if name else "")
                              for field, name in zip(fields, names or (None,) * len(fields)))
-        return (f'SELECT {selected} FROM main.{qident(self._conn_bridge_name(main_table))} '
-                f'WHERE "column" = {qlit(route_column)}')
+        return f'SELECT {selected} FROM main.{qident(self._mapping(main_table, route_column))}'
 
     def _bridge_rows(self, table, route_column, world_type, pairs):
-        """The bridge rows for ``pairs`` [(cell or (cell, row country), key)]: (column, value, world_type, world_key,
-        country, world_qid, entity_qid, context). A city's key is its qid; another type's key is its canonical name,
-        whose country and qid its table's preparation holds (engine/prepared.py)."""
+        """The mapping rows for ``pairs`` [(cell or (cell, row country), key)]: (value, world_type, world_key, country,
+        world_qid, entity_qid, context). A city's key is its qid; another type's key is its canonical name, whose
+        country and qid its table's preparation holds (engine/prepared.py)."""
         bridge = self._prepared(table).columns.get(route_column, {})
         type_qid = self.TYPE_QID.get(world_type)
         seen = set()
@@ -59,14 +69,16 @@ class KnowledgeBridgeMixin:
                 entity = named["qid"] if named else None
             if entity is None and re.fullmatch(r"Q\d+", key):
                 entity = key                                 # a city's or a non-geographic entity's key is its qid
-            rows.append((route_column, cell, world_type, key, country, type_qid, entity, context))
+            rows.append((cell, world_type, key, country, type_qid, entity, context))
         return rows
 
     def _persist_connected(self, table, route_column, world_type, pairs):
-        """Hold the bridge rows of ``pairs`` for ``route_column`` of ``table`` in the request's database, stream the
-        matches, and return the SELECT of the cell and its key."""
+        """Hold the mapping rows of ``pairs`` for ``route_column`` of ``table`` in the request's database (the column's
+        mapping into the knowledgebase table its type names, KB_TARGETS; an entity type's own table by its qid), stream
+        the matches, and return the SELECT of the cell and its key."""
         rows = self._bridge_rows(table, route_column, world_type, pairs)
-        self._database().replace_bridge(self._conn_bridge_name(table["name"]), route_column, rows)
+        target, column = self.KB_TARGETS.get(world_type, (str(world_type)[:63], "qid"))
+        self._database().replace_mapping(table["name"], route_column, target, column, MAPPING_KNOWLEDGEBASE, rows)
         self._emit_resolutions(rows)
         return self._bridge_select(table["name"], route_column)
 
@@ -79,7 +91,7 @@ class KnowledgeBridgeMixin:
             unsafe = str.maketrans({".": "_", "$": "_", "#": "_", "[": "_", "]": "_", "/": "_"})
             resolved = {}
             seen = set()
-            for _column, cell, _world_type, key, country, _type_qid, *_entity_qid in rows:
+            for cell, _world_type, key, country, *_rest in rows:
                 text = str(cell)
                 if text in seen:
                     continue
@@ -127,10 +139,11 @@ class KnowledgeBridgeMixin:
 
     def request_links(self, tables, as_of, explicit_fks=()):
         """What production connects for the request's ``tables`` (engine/prepared.py RequestLinks), each table named by
-        its tab: every routed column (its preparation's routes) with its bridge, built here with production's own
+        its tab: every routed column (its preparation's routes) with its mapping, built here with production's own
         pairing (``_city_bridge_sql``, ``_cell_bridge_sql``); every column of named entities its preparation types,
-        not routed as a place, with the bridge of its cells' matches, exact and nearest (``_nongeo_matches``); the
-        single-column keys between the tables (engine/prepared.py table_links over ``ingest``'s relationships); and each table's money columns in its rows' currencies
+        not routed as a place, with the mapping of its cells' matches, exact and nearest (``_nongeo_matches``); the
+        single-column keys between the tables with theirs (engine/prepared.py table_links over ``ingest``'s
+        relationships and the keys that join only through their mapping); and each table's money columns in its rows' currencies
         (engine/currency_intent.py), with the rates of every day its date column names and of ``as_of`` loaded on the
         request's database. Reads the knowledgebase."""
         from engine.currency_intent import is_currency_measure_column, is_currency_source_column
@@ -150,10 +163,10 @@ class KnowledgeBridgeMixin:
             world_type = WORLD_TABLE_TYPE.get(world)
             select = (self._city_bridge_sql(norm, table_name, column) if world_type == "city"
                       else self._cell_bridge_sql(norm, table_name, column, world_type) if world_type else None)
-            bridge = self._conn_bridge_name(table_name)
+            mapping = self._mapping(table_name, column) if select else None
             matched = database.connection.execute(
-                f'SELECT COUNT(DISTINCT "value") FROM main.{qident(bridge)} WHERE "column" = ?', (column,)).fetchone()[0] if select else 0
-            places.append(PlaceLink(tab[table_name], column, table["columns"].index(column), world_type, bridge, bool(select),
+                f'SELECT COUNT(DISTINCT "value") FROM main.{qident(mapping)}').fetchone()[0] if mapping else 0
+            places.append(PlaceLink(tab[table_name], column, table["columns"].index(column), world_type, mapping or "", bool(select),
                                     len(self._cells(table, column)), matched))
         entities = []
         for table in norm:
@@ -161,7 +174,7 @@ class KnowledgeBridgeMixin:
             for column, held in sorted(preparation.nongeo.items()):
                 placed = (table["name"], column) in routes
                 bridged, matched, entity_table, has_country = False, 0, "", False
-                if not placed:     # a routed column's bridge is its place's: one bridge per column
+                if not placed:     # a routed column's mapping is its place's: one mapping per column
                     pairs = [(cell, qid) for cell, qid in sorted(self._nongeo_matches(table, column).items()) if qid]
                     if pairs:
                         self._persist_connected(table, column, held["label"], pairs)
@@ -170,8 +183,8 @@ class KnowledgeBridgeMixin:
                             f"PRAGMA knowledgebase.table_info({qident(entity_table)})").fetchall()}
                         bridged, matched, has_country = True, len(pairs), {"country", "qid"} <= columns
                 entities.append(EntityLink(tab[table["name"]], column, table["columns"].index(column), str(held.get("label") or ""),
-                                           entity_table, self._conn_bridge_name(table["name"]), placed, bridged, matched, has_country))
-        own = table_links(norm, fks)
+                                           entity_table, self._mapping(table["name"], column) or "", placed, bridged, matched, has_country))
+        own = table_links(norm, fks, database)
         sch, _colidx, _tablemap = self.schema(norm, fks)
         rate_columns = tuple(sorted(column for column in self.words.get("exchange_rate", {}).get("columns", [])
                                     if column.startswith("rate_to_")))
@@ -260,7 +273,6 @@ class KnowledgeBridgeMixin:
         table_name = table["name"]
         freetext = plan["freetext"]
         predicate_vector = vector_blob(_norm_vec(self._encode([predicate])[0]))
-        connected = self._conn_bridge_name(table_name)
         route_column = plan["conn"][0][0] if plan["conn"] else None
         text_index = table["columns"].index(freetext)
 
@@ -277,13 +289,13 @@ class KnowledgeBridgeMixin:
                 self._city_bridge_sql(norm, table_name, column)
             elif world_type:
                 self._cell_bridge_sql(norm, table_name, column, world_type)
+        connected = self._mapping(table_name, route_column) if route_column else None
         display = ", ".join(f"m.{qident(column)}" for column in table["columns"])
         conditions = []
-        if country and route_column and database.has_table(connected):
+        if country and connected:
             conditions.append(
                 f"EXISTS (SELECT 1 FROM main.{qident(connected)} c "
-                f"WHERE c.\"column\" = {qlit(route_column)} "
-                f"AND lower(c.\"value\") = lower(m.{qident(route_column)}) "
+                f"WHERE lower(c.\"value\") = lower(m.{qident(route_column)}) "
                 f"AND c.\"country\" = {qlit(country)})"
             )
         conditions += [f"lower(m.{qident(column)}) = lower(?)" for column, _value in filters]
@@ -302,7 +314,7 @@ class KnowledgeBridgeMixin:
         result_rows = [["" if value is None else value for value in row] for row in cursor.fetchall()]
 
         shown = []
-        if country and route_column:
+        if country and connected:
             shown.append(
                 f"EXISTS (SELECT 1 FROM {qident(connected)} c "
                 f"WHERE lower(c.\"value\")=lower(m.{qident(route_column)}) "
@@ -325,7 +337,7 @@ class KnowledgeBridgeMixin:
             "meaning_join": {"country": country, "predicate": predicate,
                              "mentions": [word for word, _forms in mention] if literal else [],
                              "filters": [f"{column} = {value}" for column, value in filters],
-                             "connected_bridge": connected, "unconnected_bridge": unconnected},
+                             "connected_mapping": connected, "unconnected_bridge": unconnected},
             "provenance": None, "warnings": [], "dims": None,
             "model": "engine - unified encoder: world bridge + semantic rank",
         }

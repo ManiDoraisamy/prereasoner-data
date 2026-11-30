@@ -204,16 +204,30 @@ def test_a_tables_identity_ignores_the_columns_a_dataset_op_synthesizes():
     assert table_key(plain) != table_key(dict(plain, rows=[["Paris", 5], ["Lyon", 8]]))
 
 
-def test_a_bridge_replaces_one_columns_rows():
+def test_a_mapping_is_one_table_per_column_listed_in_the_catalog():
+    """A joined column's mapping is its own table, "<source table>_<column>-<target table>_<column>", listed in _mappings;
+    writing a column's mapping again replaces that column's alone. Before (2026-11-30) every routed column of a table
+    shared one "<table> connected to knowledgebase" bridge told apart by a "column" field."""
+    from engine.prepared import MAPPING_KNOWLEDGEBASE, MAPPING_TABLE, MAPPINGS
     database = RequestDatabase()
     try:
-        name = "orders connected to knowledgebase"
-        database.replace_bridge(name, "city", [("city", "Paris", "city", "Q90", "France", "Q515", "Q90", "")])
-        database.replace_bridge(name, "country", [("country", "FR", "country", "France", "France", "Q6256",
-                                                   "Q142", "")])
-        database.replace_bridge(name, "city", [("city", "Lyon", "city", "Q456", "France", "Q515", "Q456", "")])
-        held = database.connection.execute(f'SELECT "column", "value" FROM main."{name}" ORDER BY 1').fetchall()
-        assert held == [("city", "Lyon"), ("country", "FR")], held
+        city = database.replace_mapping("orders", "city", "city", "qid", MAPPING_KNOWLEDGEBASE,
+                                        [("Paris", "city", "Q90", "France", "Q515", "Q90", "")])
+        country = database.replace_mapping("orders", "country", "country", "name", MAPPING_KNOWLEDGEBASE,
+                                           [("FR", "country", "France", "France", "Q6256", "Q142", "")])
+        product = database.replace_mapping("orders", "product", "products", "name", MAPPING_TABLE,
+                                           [("acme widget", "ACME Widget"), ("Gizmo", "Gizmo")])
+        again = database.replace_mapping("orders", "city", "city", "qid", MAPPING_KNOWLEDGEBASE,
+                                         [("Lyon", "city", "Q456", "France", "Q515", "Q456", "")])
+        assert (city, country, product) == ("orders_city-city_qid", "orders_country-country_name", "orders_product-products_name")
+        assert again == city and database.mapping_of("orders", "city") == city
+        assert database.connection.execute(f'SELECT "value", "world_key" FROM main."{city}"').fetchall() == [("Lyon", "Q456")]
+        assert database.connection.execute(f'SELECT "value", "target" FROM main."{product}" ORDER BY 1').fetchall() == [
+            ("Gizmo", "Gizmo"), ("acme widget", "ACME Widget")]
+        catalog = database.connection.execute(f'SELECT "name", "kind", "cells" FROM main."{MAPPINGS}" ORDER BY 1').fetchall()
+        assert catalog == [(city, MAPPING_KNOWLEDGEBASE, 1), (country, MAPPING_KNOWLEDGEBASE, 1), (product, MAPPING_TABLE, 2)], catalog
+        assert [row[0] for row in database.mappings("orders", MAPPING_KNOWLEDGEBASE)] == [country, city]
+        assert database.mapping_of("orders", "amount") is None
     finally:
         database.close()
 
@@ -528,7 +542,7 @@ TESTS = [
     test_a_statement_ends_at_the_requests_deadline,
     test_place_ambiguity_is_one_lookup_for_every_value,
     test_a_tables_identity_ignores_the_columns_a_dataset_op_synthesizes,
-    test_a_bridge_replaces_one_columns_rows,
+    test_a_mapping_is_one_table_per_column_listed_in_the_catalog,
     test_a_preparations_entities_are_held_once_with_every_row,
     test_a_questions_country_never_chooses_a_cells_city,
     test_the_world_paths_check_queries_run_on_the_request_database,

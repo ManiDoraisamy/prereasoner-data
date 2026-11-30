@@ -112,7 +112,7 @@ by name).
 | rows in the qid-keyed tables | one row per entity, qid PK, item-valued props store the related entity's **qid** (FK). Long-tail property columns are all TEXT; `"city"`/`"country"` carry the types `build_qid_world.py` declares (`population bigint`, `updated_at date`), and each rebuild converges a pre-created table to them | offline sync (`build_qid_world.py` from `public.settlement`/`public.country`; per-type syncs for the long tail); serving never inserts rows or `"words"` entries |
 | `c_<32hex>` schema | authorized conversation id | `engine.conversations.resolve_conversation` + `engine.pg._load_user_schema` |
 | `c_<32hex>."<upload-or-selected-reference>"` | typed request table | `engine.pg._load_user_schema` (DROP + CREATE on each serve; INTEGER→BIGINT, REAL→exact NUMERIC(58,20)) |
-| `c_<32hex>."<t> connected to knowledgebase"` | `('column' text, value text, world_type text, world_key text, country text, world_qid text)` | `engine.knowledge_query._persist_connected` |
+| request database `main."<t>_<column>-<target>_<column>"` (SQLite) | a joined column's mapping, one table per column: into the knowledgebase `(value, world_type, world_key, country, world_qid, entity_qid, context)`, into another request table `(value, target)`; each listed in `main."_mappings"` | `engine.prepared.RequestDatabase.replace_mapping` (`engine.knowledge_bridges._persist_connected`, `engine.prepared.table_links`) |
 | `c_<32hex>."<t> unconnected to knowledgebase"` | `(__pk bigint, 'column' text, value text, embedding vector(896))` | `engine.knowledge_query._persist_main_unconn` |
 | `m_<md5(sub)>."<reference>"` | all-text dimension; first column is a primary/unique key | `engine.master.save_master` |
 

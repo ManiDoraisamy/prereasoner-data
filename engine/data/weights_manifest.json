@@ -17,6 +17,10 @@
       "note": "tracked in git; the knowledgebase-table head's classes, thresholds and provenance (training/kb_tables)",
       "sha256": "2bd00213b6d9384f5a5341047709891b9406b78c338d956ac40cfe57ebb34a22"
     },
+    "key_head.json": {
+      "note": "tracked in git; the key head's trees, threshold and provenance (engine/relations.py, training/keys)",
+      "sha256": "eb308f7ddb6a9489c76d46c1fa4068d1983cdc6c089a73ab15461f92c9551c29"
+    },
     "schema_class_signatures.json": {
       "note": "tracked in git (not fetched); calibrated runtime artifact installed only by training/schema_org/promote.py",
       "sha256": "edf685809c4d7d99d3adc5574abb5da2242947f4bf578e9b61354db401c008c4"

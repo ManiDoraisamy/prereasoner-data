@@ -1,11 +1,12 @@
 """The connected catalog of one request: the columns a request table's own columns reach, as columns of that table.
 
 The request's database holds what production connects for its tables (engine/prepared.py RequestLinks, which the world
-layer builds, engine/knowledge_bridges.py request_links): the bridge of each routed place column and of each column of
+layer builds, engine/knowledge_bridges.py request_links): the mapping of each routed place column and of each column of
 named entities (its cells' matches in the knowledgebase, with the knowledgebase rows they reach), the keys between the
-request's tables, and its money columns with the exchange rates of their days. ``links_on`` places them on the compiled
-workbook, keeping a link only where its column is the request table's column at that place; ``reach`` reads each link's
-columns on the request's database, as joins of the table's own columns to the bridge and the knowledgebase tables; and
+request's tables with the mapping of each (its cells' parent cells), and its money columns with the exchange rates of
+their days. ``links_on`` places them on the compiled workbook, keeping a link only where its column is the request table's
+column at that place; ``reach`` reads each link's columns on the request's database, as joins of the table's own columns
+to the mapping and the knowledgebase tables, and each key's mapping; and
 ``connect`` adds them to the table they start from, named by their path ("city → country", "city → country → continent",
 "bank → country", "amount → USD", "customer → tier"). The decoder lists them as it lists any column, so the closed
 questions offer them, and the request's tables (engine/program/store.py RequestTables) hold them as they hold any column.
@@ -47,7 +48,7 @@ class Reach:
 # (city.country -> country.qid, state.country -> country.qid; filter attributes country and continent) and the columns
 # are the ones production lets a question read (engine/knowledge_tables.py WORLD_COL_SYN: country, continent, currency,
 # population). A city or a country can hold two rows for one key, so each join reads one row per key.
-BRIDGE = ('LEFT JOIN (SELECT "value" AS cell, MIN({key}) AS k FROM main.{bridge} WHERE "column" = {column} GROUP BY "value") AS b{r} '
+BRIDGE = ('LEFT JOIN (SELECT "value" AS cell, MIN({key}) AS k FROM main.{mapping} GROUP BY "value") AS b{r} '
           'ON b{r}.cell = u.{cell}')
 COUNTRY_OF = ('LEFT JOIN (SELECT "qid", MIN("name") AS name, MIN("continent") AS continent, MIN("currency") AS currency, MAX("population") AS population '
               'FROM knowledgebase."country" GROUP BY "qid") AS n{r} ON n{r}."qid" = {on}')
@@ -81,7 +82,7 @@ WORLDS = {
 
 
 def entity_world(table: str) -> dict:
-    """A column of named things (banks, hospitals): its bridge holds each cell's entity, the entity's table its
+    """A column of named things (banks, hospitals): its mapping holds each cell's entity, the entity's table its
     country (engine/knowledge_query.py _serve_world_type: entity.country -> country.qid, then the continent)."""
     return {"key": '"world_key"',
             "joins": (BRIDGE,
@@ -93,12 +94,12 @@ def entity_world(table: str) -> dict:
 
 @dataclass(frozen=True)
 class Link:
-    """One routed or entity column of a compiled table and the bridge that holds its cells' matches."""
+    """One routed or entity column of a compiled table and the mapping that holds its cells' matches."""
     table_id: str
     position: int
-    column: str          # the column's name as the bridge holds it
+    column: str          # the column's name in its request table
     world_type: str      # city, country or state; an entity column's type label (bank, hospital)
-    bridge: str          # the bridge table's name in main
+    mapping: str         # the mapping table's name in main
     entity_table: str = ""   # an entity column's knowledgebase table (its type's label), else ""
 
     def world(self) -> dict:
@@ -106,7 +107,7 @@ class Link:
 
     def joins(self, r: int) -> str:
         world = self.world()
-        return " ".join(join.format(r=r, key=world["key"], bridge=qident(self.bridge), column=qlit(self.column), cell=qident(text_column(self.position)))
+        return " ".join(join.format(r=r, key=world["key"], mapping=qident(self.mapping), cell=qident(text_column(self.position)))
                         for join in world["joins"])
 
     @property
@@ -163,20 +164,21 @@ class Conversion:
 
 @dataclass(frozen=True)
 class Upload:
-    """A column that is a key into another request table, as production finds it (engine/tables.py ingest: trusted
-    joins between the request's tables). Every other column of that table is reached through the key, the columns that
-    table itself reaches included ("customer → city → country")."""
+    """A column that is a key into another request table, as production finds it (engine/tables.py ingest, engine/
+    relations.py discover_fks), and its mapping (each of its cells' parent cell). Every other column of that table is
+    reached through the key, the columns that table itself reaches included ("customer → city → country")."""
     table_id: str
     position: int
     other: str                    # the other table's id
     key: int                      # the key column's position in it
+    mapping: str = ""             # the mapping table's name in main
 
 
 def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None) -> list:
     """The request's links placed on the compiled workbook: its routed place columns, its entity columns (on a table
     with no place column), its money columns read in ``target`` when the question asks for one, and its keys. A
     compiled table is its request table by tab, a column by its place, kept only where the compiled column is the
-    request table's column at that place; a place or entity column is linked when its bridge holds at least
+    request table's column at that place; a place or entity column is linked when its mapping holds at least
     LINK_MIN_CELLS of its distinct cells, a place column only when production routes on its cells (CELL_SHARE)."""
     by_tab = {table.tab: table for table in catalog.tables if table.kind == KIND_TABLE}
 
@@ -194,13 +196,13 @@ def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None) -
         share = place.matched / place.cells if place.cells else 0.0
         if (table is not None and place.world_type in WORLDS and place.bridged and share >= CELL_SHARE
                 and place.matched >= LINK_MIN_CELLS):
-            out.append(Link(table.id, place.position, place.column, place.world_type, place.bridge))
+            out.append(Link(table.id, place.position, place.column, place.world_type, place.mapping))
     placed = {link.table_id for link in out}
     for entity in links.entities:
         table = at(entity.tab, entity.position)
         if (table is not None and not entity.placed and entity.bridged and entity.has_country and entity.matched >= LINK_MIN_CELLS
                 and table.id not in placed):
-            out.append(Link(table.id, entity.position, entity.column, entity.label, entity.bridge, entity.entity_table))
+            out.append(Link(table.id, entity.position, entity.column, entity.label, entity.mapping, entity.entity_table))
     if target is not None:
         rate = RATE_PREFIX + target.lower()
         for money in links.money:
@@ -214,7 +216,7 @@ def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None) -
     for key in links.keys:
         table, other = at(key.tab, key.position), at(key.other_tab, key.other_position)
         if table is not None and other is not None:
-            out.append(Upload(table.id, key.position, other.id, key.other_position))
+            out.append(Upload(table.id, key.position, other.id, key.other_position, key.mapping))
     return out
 
 
@@ -236,15 +238,17 @@ def _reach_table(table_id: str) -> str:
 
 
 def reach(catalog: Catalog, links: list, connection) -> tuple:
-    """What each place, entity and money link reaches on the request's database, line for line (None for a key, whose
-    columns are read from the other table's cells): each linked table's own columns are held in a TEMP table for the
-    joins, which read the bridges in main and the knowledgebase rows the request reached."""
+    """What each place, entity and money link reaches on the request's database, line for line, and for a key (whose
+    columns are read from the other table's cells) its mapping's (cell, parent cell) rows: each linked table's own
+    columns are held in a TEMP table for the joins, which read the mappings in main and the knowledgebase rows the
+    request reached."""
     held = []
     try:
         out = []
         for r, link in enumerate(links):
             if isinstance(link, Upload):
-                out.append(None)
+                out.append(tuple(connection.execute(f'SELECT "value", "target" FROM main.{qident(link.mapping)}').fetchall())
+                           if link.mapping else ())
                 continue
             name = _reach_table(link.table_id)
             if name not in held:
@@ -275,8 +279,9 @@ def _cell(kind: str, value):
 def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     """The catalog with every link's reached columns added to the table it starts from. A linked table is copied, so
     the workbook's own catalog is never changed; a key's columns follow the other table's own links, so what that
-    table reaches is reached through the key too. A key whose values repeat in the other table adds nothing (the join
-    would repeat lines), nor does a reached column no line fills."""
+    table reaches is reached through the key too: a line's cell reads the other table's line its mapping names (the cell
+    itself where the mapping names none). A key whose values repeat in the other table adds nothing (the join would
+    repeat lines), nor does a reached column no line fills."""
     copies = {link.table_id: CatalogTable(link.table_id, copy.deepcopy(catalog.table(link.table_id).table), catalog.table(link.table_id).kind,
                                           catalog.table(link.table_id).adds_twice)
               for link in links}
@@ -303,6 +308,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                     keys[key] = j
             if not unique or not keys:
                 continue
+            mapped = {fold(cell): fold(parent) for cell, parent in reached[r] if cell is not None and parent is not None}
             holds[(link.table_id, link.position)] = (link.other, link.key)
             name = table.columns[link.position].name
             for q, column in enumerate(list(other.table.columns)):
@@ -312,6 +318,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 filled, seen = 0, set()
                 for line in held.lines:
                     key = cell_fold(line.cells.get(link.position)) if line.role == RECORD else None
+                    key = mapped.get(key, key)
                     cell = other.lines[keys[key]].cells.get(q) if key in keys else None
                     if cell is not None:
                         line.cells[position] = cell

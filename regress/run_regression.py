@@ -166,17 +166,22 @@ def run_unit_checks():
     else:
         print("  ok   REG fk_string_name_resolves")
     # (2c) the anti-fabrication guard: a repeating MEASURE column whose distinct values coincidentally fall inside
-    # an unrelated unique key is NOT an FK (it carries no name signal). Guards the qty/flag/categorical false
-    # positives found by adversarial verification of the unified detector.
+    # an unrelated unique key is no key by its values alone: the key head leaves it to the Decisions API's closed
+    # question (engine/relations.py decide_keys). On six rows of 1 to 3 inside ids 1 to 4 the API holds it a key at
+    # 0.75; the two wordings measured that reject it found 6 and 7 fewer of BIRD's held-out keys (DECISIONS.md,
+    # 2026-11-30), so the guard is the head's own threshold.
+    from engine.relations import key_head, key_probabilities
+    from engine.tables import normalize_tables
     items = {"name": "order_items", "columns": ["item_id", "qty"],
              "rows": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "2"], ["5", "1"], ["6", "3"]]}
     wh = {"name": "warehouse", "columns": ["wh_id", "location"],
           "rows": [["1", "n"], ["2", "s"], ["3", "e"], ["4", "w"]]}
-    mfks = discover_fks([items, wh])
-    if any(f[1] == "qty" for f in mfks):
-        fails.append(f"REG joins.discover_fks faked an FK from the measure column qty->warehouse (got {mfks})")
+    held = key_probabilities(normalize_tables([items, wh]))
+    measure = held.get(("order_items", "qty", "warehouse", "wh_id"), (0.0,))[0]
+    if measure >= key_head().threshold:
+        fails.append(f"REG the key head took the measure column qty->warehouse as a key by its values alone (p={measure:.3f})")
     else:
-        print("  ok       fk_no_name_signal_measure_rejected")
+        print("  ok       fk_measure_not_taken_by_values_alone")
     if fails:
         for f in fails:
             print(f"  FAIL {f}")

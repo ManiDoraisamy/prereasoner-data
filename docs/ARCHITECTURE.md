@@ -95,7 +95,7 @@ ComposeEngine primitive records have separate lowering adapters under `engine/de
 They feed the same plan, emitters, and runtime; none is another planner. The routing authority still
 requires a necessary world dependency before ComposeEngine owns a world answer, but an explicit
 `python` or `verify` request can lower a selected local composition as well. World ORM relationships
-use the request's cell-to-QID bridges and the knowledgebase rows its tables reach. Composition retains its
+use the request's cell-to-QID mappings and the knowledgebase rows its tables reach. Composition retains its
 SQLite candidate-materialization step for operand binding/routing, then runs the selected typed
 program through the shared runtime. Unsupported shapes still fail closed for explicit Python/verification.
 
@@ -139,8 +139,11 @@ releases before the request database hold nothing a question reads; they are dro
 
 Every question runs on one private SQLite database (`engine/prepared.py:RequestDatabase`), built when the request
 starts and closed when it ends. `main` holds the request's tables as the planner types them (a REAL column as
-canonical decimal text ordered by the `decimal` collation, an INTEGER column as integers), the cell-to-QID bridges its
-world routes build, and the hybrid search's vectors; `knowledgebase` holds the part of the knowledgebase the request
+canonical decimal text ordered by the `decimal` collation, an INTEGER column as integers), the request's words
+(`input_words`: every distinct text cell, its bge-m3 vector once the key head reads it), each joined column's mapping
+(one table per column, `"<source table>_<column>-<target table>_<column>"`, listed in `_mappings`: a column mapped into
+the knowledgebase holds each cell's entity, a key into another request table each cell's parent cell), and the hybrid
+search's vectors; `knowledgebase` holds the part of the knowledgebase the request
 can reach. The own-data path's program tables (`_t0`, ... over the request's workbook: `program_tables`), its
 verification of every candidate, the decomposition probe, the deterministic plan of every route, compose's
 lowering, the world path's freshness, coverage and unmatched-row checks, the hybrid search and the resolution
@@ -281,9 +284,17 @@ replay. The legacy Wikidata schema migration is still pending.
    cells and calls `/chat` and the conversation APIs server to server with the user's Firebase identity. It does not
    implement reasoning and never writes to the spreadsheet.
 4. `engine.master` validates or selects private references. `engine.relations.discover_fks()` is the canonical
-   relationship detector used here and by planning (`relate` merges declared keys with it: a declaration blocks a
-   discovered parent for its column only where its name names its own parent at least as well), and
-   `engine.relations.join_keys` is how it reads a column's keys.
+   relationship detector used here and by planning, a learned key head and no word list: every column of one table
+   is weighed against every column of another whose cells are all filled and distinct and that holds half its values
+   by format (a number by its value, a day by its date, a text by its letters and digits without case) or by meaning
+   (each cell's nearest parent value on bge-m3); gradient-boosted trees (`engine/data/key_head.json`, fitted by
+   `training/keys` on Spider's and BIRD's training databases) read the shares, the shape of both columns and the bge-m3
+   similarities of their names, and decide a key alone at 0.95 or more; for a child column they leave undecided, one
+   closed Decisions question among its candidates holding 90% of its values, taken at 0.65. A key whose values equal
+   the parent's only once their format or meaning is read is `mapped`: the equi-joins (planning, compose, saved
+   references) do not take it, and the request's links join it through its mapping (`key_mapping`). `relate` merges
+   declared keys with it: a discovered parent never stands beside a declaration the head weighs. `engine.relations.join_keys`
+   is how a join compares a column's keys.
    Discovery, the planner's schema and the schema graph are each derived once for equal cells
    (`engine.relations.memoized`), and each process keeps the latest across requests, bounded by cells and by time
    since use.
@@ -351,7 +362,7 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/tables.py` | The request table's grid (`table_grid`, given to every table by `normalize_tables`), the one selection (`select_query`), its run (`_serve_ast`), the response (`serve`), the SQL guard and the one executor (`execute`, `_execute_deterministic`, on the request's database) |
 | `engine/prepared.py` | The workbook's preparation, once per content (`prepared_workbook`), and once per what a request's links reach (`connected_workbook`); the request's links (`RequestLinks`, built by the linker the world layer registers, `RequestDatabase.link_with` and `links`); the request database's program tables (`RequestDatabase.program_tables`), the request's answer to a question, once (`RequestDatabase.answered`) and the tab in view (`RequestDatabase.active_sheet`) |
 | `engine/program/connected.py` | The connected catalog: the request's links placed on the workbook (`links_on`), what each reaches on the request's database (`reach`) and the columns it adds (`connect`) |
-| `engine/knowledge_bridges.py` | The request's links (`request_links`: routes and their bridges, entity columns, keys, money columns and their rates) and their registration per served request (`link_request`) |
+| `engine/knowledge_bridges.py` | The request's links (`request_links`: routes and their mappings, entity columns, keys and their mappings, money columns and their rates) and their registration per served request (`link_request`) |
 | `engine/sheet/` | The sheet compiler: tabs to tables (headers, sections, printed lines, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`), the wire form a host sends (`payload.py`) |
 | `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision |
 | `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`; `T_ERR` 0.42, `T_FLAG` 0.575, `T_SURE` 0.95: the four levels of an answer's mark) |
@@ -374,10 +385,10 @@ Only the retry (step 8 below) runs a query a model wrote.
    reading's vectors its conversation keeps for its tables are held before the reading (`hold_sheet_vectors`).
 3. In a served request the world layer's links connect it (`engine/program/connected.py`). `KnowledgeReasoner._serve`
    registers `link_request` on the request's database; the own-data path's first read of the workbook builds the
-   request's links once (`request_links`): each routed place column's bridge (production's own pairing), each column
-   of named entities its preparation types (on a table with no place column) with the bridge of its cells' matches,
-   the single-column keys between the request's tables, and the money columns in their rows' currencies with the
-   rates of their days and of the as-of day. Each place or entity column whose bridge holds at least three of its
+   request's links once (`request_links`): each routed place column's mapping (production's own pairing), each column
+   of named entities its preparation types (on a table with no place column) with the mapping of its cells' matches,
+   the single-column keys between the request's tables with theirs (each cell's parent cell), and the money columns in
+   their rows' currencies with the rates of their days and of the as-of day. Each place or entity column whose mapping holds at least three of its
    distinct cells (a place column only where most of its cells route) gains the knowledgebase columns it reaches, read
    as joins on the request's database ("city → country", "city → country → continent", "city → population", "bank →
    country"); each key whose values are unique in the other table gains that table's columns ("customer → tier",
@@ -758,12 +769,12 @@ filters by country. The path is:
 1. name the knowledgebase table a column joins, by meaning (prepared with the table; below);
 2. match each cell to its word of that table, and the word to its QIDs (prepared);
 3. read the required rows from the pinned, offline-built Wikidata projection (prepared);
-4. pick each cell's entity into the request's bridge (a country column in the sheet separates namesakes; a
+4. pick each cell's entity into the column's mapping (a country column in the sheet separates namesakes; a
    question's country only filters);
 5. join through QID foreign keys and execute the requested operation.
 
 `engine/knowledge_query.py` owns ordinary world lookup. A non-geographic entity column (a bank, a restaurant, a
-hospital) grounds through the same bridge to its Wikidata table, whose country answers a filter, a grouped or
+hospital) grounds through its mapping to its Wikidata table, whose country answers a filter, a grouped or
 ranked dimension ("which country has the most deposits"), and through `country.continent` a continent filter; an
 uploaded column ranks inside such a filter. A quantity superlative ranks totals of the column it names ("the most
 deposits") or counts the rows it names ("the most banks"), and a count of a noun a numeric column already counts is
@@ -973,7 +984,7 @@ planner implementation modules.
 - Cloud Run sends an engine instance at most two requests at once and runs two to four instances
   (`infra/main.tf`). When none can take a request it answers 429 "no available instance", and the chat's
   engine client asks again with backoff for about a minute (`mcp_server/engine_client.py:_send`).
-- Requests on one conversation run in parallel: each builds its bridges in its own database. Two requests that
+- Requests on one conversation run in parallel: each builds its mappings in its own database. Two requests that
   need one table's preparation share it; the second waits for the first's.
 - Database operations use bounded inputs and explicit transaction ownership.
 - Cross-instance conversation quotas use a per-user PostgreSQL advisory transaction lock.

@@ -43,6 +43,10 @@ ENGINE_SUITES = ["tests.test_world", "tests.test_nongeo", "tests.test_world_join
                  "tests.test_pg_deadline_live"]
 
 
+# The suites that read the live knowledgebase or the live models: every other suite runs hermetic (tests/__init__.py).
+LIVE_SUITES = {*ENGINE_SUITES, "tests.test_orchestrator"}
+
+
 def suite_timeout_seconds(module):
     """Bound every suite while allowing full CPU/model-backed dataset replays."""
     override = os.environ.get("TEST_SUITE_TIMEOUT_SECONDS")
@@ -73,11 +77,15 @@ def main():
             continue
         suite_timeout = suite_timeout_seconds(mod)
         print(f"\n{'='*70}\n# {mod}\n{'='*70}", flush=True)
+        # A hermetic suite reads the bge-m3 vectors and the Decisions answers it needs from their record (tests/recorded.py,
+        # tests/__init__.py): the public CI's job has no model stack and no key. A live suite reads and asks as serving does.
+        env = dict(os.environ) if mod in LIVE_SUITES else {**os.environ, "PREREASONER_HERMETIC": "1"}
         try:
             completed = subprocess.run(
                 [sys.executable, "-m", mod],
                 cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                 timeout=suite_timeout,
+                env=env,
             )
             rc = completed.returncode
         except subprocess.TimeoutExpired:

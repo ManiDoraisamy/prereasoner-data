@@ -205,11 +205,10 @@ def test_integration_spike_enters_discover_fks_path():
         pass
 
 
-def test_renamed_column_edge_is_not_yet_bridged_by_discover_fks():
-    """HONEST BOUNDARY: for a genuinely renamed column ('ccy'), select_datasets emits the correct
-    explicit_edge, but discover_fks (name+value based) does NOT rediscover it — so a consumer that
-    HONORS explicit_edge is required. That consumer is the serving-wiring milestone (roadmap §8),
-    not M0. This test pins the current gap so it can't be silently mistaken for working."""
+def test_a_renamed_column_edge_is_found_by_discover_fks():
+    """For a renamed column ('ccy'), select_datasets emits the explicit_edge, and discover_fks finds the same edge from
+    the column's values and the meaning of its name (the key head, engine/relations.py, 2026-11-30): the name rules it
+    replaced read no 'ccy' as a currency code and left the edge to the explicit one."""
     invoices = _t("invoices", ["id", "ccy"],
                   [[1, "USD"], [2, "EUR"], [3, "USD"], [4, "GBP"], [5, "EUR"], [6, "INR"]])
     sel = _select([invoices])
@@ -217,7 +216,8 @@ def test_renamed_column_edge_is_not_yet_bridged_by_discover_fks():
     tab = to_tabs(sel)[0]
     inv_named = table_from_rows("invoices", ["id", "ccy"], invoices["rows"])
     fks = discover_fks([inv_named, tab])
-    assert not any(e["to_table"] == "currency_iso4217" for e in fks), fks     # discover_fks can't bridge it yet
+    assert any(e["from_col"] == "ccy" and e["to_table"] == "currency_iso4217" and e["to_col"] == "currency_code"
+               and not e["mapped"] for e in fks), fks
 
 
 def test_ineligible_datasets_never_selected():
@@ -919,7 +919,7 @@ TESTS = [
     test_value_typing_is_conservative,
     test_value_typing_uses_complete_synced_country_and_currency_code_sets,
     test_integration_spike_enters_discover_fks_path,
-    test_renamed_column_edge_is_not_yet_bridged_by_discover_fks,
+    test_a_renamed_column_edge_is_found_by_discover_fks,
     test_ineligible_datasets_never_selected,
     test_selection_policy_floors_and_tie_break,
     test_single_key_datasets_only,

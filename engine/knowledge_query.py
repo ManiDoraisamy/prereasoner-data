@@ -3,11 +3,11 @@
 This realizes the unified-encoder objective in production (not just /api/dimension analyze):
   * OPERATOR + OPERAND from the metric space  — inherited EncoderQuery.read_op_all (no MEASURE_NOUNS/table_noun);
     the delegate (aggregate / pure world-join) path is EntityQuery.serve, which calls THIS read_op_all via MRO.
-  * BRIDGE TABLES in the request's database (engine/prepared.py; the thesis: "an interpretable model is a
-    database"):
-      "<t> connected to knowledgebase"   = the bridge of resolved FKs (cell -> world key + country), via bge +
-                                       knowledgebase.words (exact entity resolution; same-space NOT required —
-                                       the join is on a string key).
+  * MAPPING AND BRIDGE TABLES in the request's database (engine/prepared.py; the thesis: "an interpretable model is
+    a database"):
+      "<t>_<column>-<kb table>_<column>" = one routed column's mapping (cell -> world key + country), via bge +
+                                       knowledgebase.words, listed in _mappings (exact entity resolution;
+                                       same-space NOT required — the join is on a string key).
       "<t> unconnected to knowledgebase" = a unified-encoder vector(896) per free-text cell
                                        (remarks, notes, …),
                                        so a free-text MEANING is kept as an embedding.
@@ -734,8 +734,8 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         self._connect({table["name"]: table for table in norm}, sch)
         shared_plan = lower_world_query(
             slug=context.slug, schema=sch, uploaded=[t["name"]], foreign_keys=[],
-            joins=joins, bridge_name=self._conn_bridge_name(t["name"]), route_table=t["name"],
-            route_column=plan["col"], meaning_filter=meaning_filter, own_filters=own_filters,
+            joins=joins, mapping=self._mapping(t["name"], plan["col"]), route_table=t["name"],
+            meaning_filter=meaning_filter, own_filters=own_filters,
             world_rate=None, as_of=None, aggregate=aggregate, calculation=None, conversion=None,
             reference_columns=reference_schema(self._database(), required), dimension=dimension, order=order)
         columns, rows = self.q11._execute_deterministic({t["name"]: t}, shared_plan, self._world_version(),

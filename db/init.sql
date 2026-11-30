@@ -327,9 +327,8 @@ CREATE OR REPLACE VIEW knowledgebase."States in the World"     AS SELECT * FROM 
 -- 7. Conversation and private-reference schemas (created by the engine):
 --    c_<32hex> is ownership-checked before use and contains:
 --      "<conversation>"."<upload-or-selected-reference>" -- typed request rows
---      "<conversation>"."<t> connected to knowledgebase" -- resolved FKs:
---          ("column" text, "value" text, "world_type" text,
---           "world_key" text, "country" text, "world_qid" text)
+--      (a joined column's mapping is held in the request's SQLite database, engine/prepared.py replace_mapping:
+--       one table per column, "<t>_<column>-<target table>_<column>", listed in _mappings)
 --      "<conversation>"."<t> unconnected to knowledgebase" -- free-text vectors:
 --          ("__pk" bigint, "column" text, "value" text,
 --           "embedding" vector(896))                  -- unified-encoder dim

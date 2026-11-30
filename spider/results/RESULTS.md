@@ -9,6 +9,72 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The keys between a request's tables by a learned head and the Decisions API: on the held-out halves of Spider's and BIRD's training databases, as they are, 276 -> 303 of Spider's 391 keys (wrong 3 -> 5) and 88 -> 90 of BIRD's 190 (wrong 46 -> 30); with the key values written another way 241 -> 300 and 61 -> 86; with neutral key headers 13 -> 175 and 0 -> 67. Served: the demo gate 92 of 92 before and after; its seven multi-table datasets with their keys written messily 2 -> 8 of 12 (clean 12 of 12 before and after) (2026-11-30)
+
+At the commit after c203923c that lands it; engine/relations.py's key head `engine/data/key_head.json` (sha256
+eb308f7d..., training/keys, experiment k4, threshold 0.95), the Decisions API (gemini decisions endpoint) at 0.65.
+Inputs: `training/keys/data/inputs/spider_train.json.gz` (sha256 ba65fa35..., 140 training databases, 679 declared
+keys) and `bird_train.json.gz` (6c8709c2..., 69 databases, 424 declared keys), each table's first 2,000 rows; Spider's
+undeclared keys judged by two judges (`inputs/judge/`). Split: a database is held out when its name's sha256 is odd
+(Spider 70 held out, 391 true keys: declared and judged real; BIRD's held-out half 190 declared keys, so a real key BIRD
+does not declare counts wrong: `trip.end_station_id -> station.id`, `cust_order.customer_id -> customer.customer_id`).
+31,096 candidate pairs in the fit's three readings (2,757 keys). Today's detector: engine/relations.py at c203923c, run
+from the main checkout on the same readings (`prereasoner-scratch/keyhead-20261130/baseline_today.py`; the 83 / 51
+reported for BIRD before mapped a column by its normalized name, this maps it by position). The new detector:
+`python -m training.keys.measure k4` (the API's answers recorded by body in `training/keys/data/k4/calls/`, archive
+group `keys`).
+
+| held out (right / wrong / missed of) | today | the head and the Decisions API |
+|---|---|---|
+| Spider, as they are | 276 / 3 / 115 of 391 | 303 / 5 / 88 |
+| Spider, key values written another way | 241 / 3 / 150 | 300 / 3 / 91 |
+| Spider, and neutral key headers | 13 / 9 / 378 | 175 / 15 / 216 |
+| Spider, every table cut to 8 rows | 129 / 13 / 262 | 141 / 7 / 250 |
+| BIRD, as they are | 88 / 46 / 102 of 190 | 90 / 30 / 100 |
+| BIRD, key values written another way | 61 / 43 / 129 | 86 / 30 / 104 |
+| BIRD, and neutral key headers | 0 / 49 / 190 | 67 / 35 / 123 |
+| BIRD, every table cut to 8 rows | 43 / 33 / 147 | 37 / 27 / 153 |
+
+Spider's undecided keys (the judges disagree) are counted apart: 2 today and 2 new as they are.
+
+The head alone (`python -m training.keys.fit k4`, no Decisions API), held-out right / wrong at its threshold: at 0.95
+Spider 158 / 0 and BIRD 20 / 4 as they are; at 0.65 265 / 4 and 65 / 15; at 0.4 276 / 11 and 82 / 28. Without its
+bge-m3 name similarities at 0.65: Spider 263 / 10 (with them 268 / 2, experiment k3).
+
+**Operating points measured** (`training/keys/measure.py`, as they are, Spider / BIRD right / wrong): head 0.65 with the
+API at 0.8, 311 / 6 and 92 / 33 (k3); head 0.9 with the API at 0.8, 303 / 5 and 87 / 26; head 0.9 with the API at 0.65,
+307 / 5 and 90 / 30; head 0.95 with the API at 0.8, 296 / 5 and 84 / 26; **head 0.95 with the API at 0.65, 303 / 5 and
+90 / 30 (kept)**; two closed questions saying a column of amounts, counts, ranks or flags names no row, 296 / 4 and 83 / 31,
+and 299 / 7 and 84 / 31 (not kept). A fourth training reading, every table cut to 8 rows (k5), found fewer held-out keys
+at every threshold (0.65: Spider 259 / 1, BIRD 59 / 20) and left the six-row measure cases as they were (not kept).
+
+**Decisions calls**: a call per child table with undecided candidates; the eight held-out readings of the 105 held-out
+databases send 596 (a body asked before is answered from the process's memo), all recorded, so
+`python -m training.keys.measure k4` replays the table above exactly with no key; in the served gate a request's calls
+take 0.22 to 0.33 s, sent at once.
+
+**Served** (tests/test_datasets.py, live Postgres, `EVAL_EXECUTION_MODES=default`): 92 of 92 before (the gate's
+standing record at c203923c) and 92 of 92 after. The seven multi-table datasets (complex-category-gaps,
+complex-promotions and its xlsx, complex-unsold-products, customers-orders, orders-tiers, payment-commissions; 12 graded
+answers) with each child key column written messily (`prereasoner-scratch/keyhead-20261130/messy_datasets.py`: a text
+key another way, a whole-number id zero-padded to five digits; and with its header neutral too):
+
+| 12 graded answers | today | new |
+|---|---|---|
+| clean | 12 | 12 |
+| key values written another way | 2 | 8 |
+| and neutral key headers | 2 | 8 |
+
+Today every messy dataset fails ("no foreign key relates sheet 'orders' to 'customers'"); the new detector finds each key,
+and the connected workbook reads the other table through its mapping. Still failing: customers-orders' two questions and
+orders-tiers' one are world questions whose SQL plan equi-joins the tables (a mapped key is no equi-join), and
+complex-unsold-products' anti-join compares the raw product names; both need the mapping in the SQL join.
+
+**Latency**: key discovery's own phases in the served gate (`[timing]` key_head, key_decisions, input_words): the head ran
+in 22 of 92 requests (the rest reused the process's derivation), 4.3 s in all, 3.0 s of it the first request of a cold
+encoder; the Decisions fallback in 5 requests, 0.22 to 0.33 s each. A workbook's first question pays 0.2 to 0.5 s, later
+ones nothing. On a 670,000-cell three-table workbook the head's features cost 1.7 s of CPU before any vector; holding a
+250,000-cell table's 8,030 distinct text cells in input_words 0.13 s.
 ## The knowledgebase join on SemTab's Tough Tables (2T, Wikidata, 180 tables): cell entities as served precision .901, recall .514, F1 .654; column types as the head names them AF1 .203 (precision .247, recall .173); the knowledgebase's 23 tables hold the entities of 63.3% of the target cells and 23.9% of the distinct target entities (2026-12-01)
 
 - **What is measured** (`regress/run_semtab.py`; DECISIONS.md, same date). Tough Tables v3.0, Wikidata target

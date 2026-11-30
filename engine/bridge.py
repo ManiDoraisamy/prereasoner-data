@@ -1,6 +1,7 @@
 """The CONNECTED / UNCONNECTED bridge design. Each uploaded string column is split:
 
-  "<csv> connected to knowledgebase"   : PK + FK columns to world tables. A column is CONNECTED when >=80% of its
+  "<csv>_<column>-<kb table>_<column>" : a column's mapping to world tables (engine/prepared.py replace_mapping, one
+                                     table per column). A column is CONNECTED when >=80% of its
                                      VALUES resolve to a world type (value-membership routing). The FK is the
                                      resolved key (city -> settlement qid -> country), so a filter that is
                                      NOT in the upload ("France") is answered by joining the world.

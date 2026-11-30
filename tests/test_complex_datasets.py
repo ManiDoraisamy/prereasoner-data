@@ -331,7 +331,12 @@ def main() -> int:
             print(f"  SKIP {test.__name__}: {why}")
             continue
         try:
-            test()
+            if test in LIVE_BACKED:
+                from tests.recorded import live_decisions
+                with live_decisions():
+                    test()
+            else:
+                test()
             print(f"  ok   {test.__name__}")
         except Exception as exc:  # noqa: BLE001
             failed.append(test.__name__)

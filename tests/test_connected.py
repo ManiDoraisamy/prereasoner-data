@@ -1,6 +1,6 @@
 """The connected catalog (engine/program/connected.py) and the request's links that feed it (engine/prepared.py
 RequestLinks, connected_workbook; engine/tables.py select_query). Hermetic: the request's database is a scratch one whose
-bridge and knowledgebase tables the test writes itself, as production's world layer (engine/knowledge_bridges.py
+mapping and knowledgebase tables the test writes itself, as production's world layer (engine/knowledge_bridges.py
 request_links) holds them; engine.llm.DECISIONS_TRANSPORT is a fake and the stock reader's backbone a hashed fake
 (tests/test_answer.py), so nothing reaches a network, a model file or Postgres.
 
@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import sys
 
-from engine.prepared import (EntityLink, KeyLink, MoneyLink, PlaceLink, RequestLinks, connected_workbook, current_database, prepared_workbook,
-                             scratch_database)
+from engine.prepared import (MAPPING_KNOWLEDGEBASE, EntityLink, KeyLink, MoneyLink, PlaceLink, RequestLinks, connected_workbook, current_database,
+                             mapping_name, prepared_workbook, scratch_database)
 from engine.program.closed import NONE, value_set_scores
 from engine.program.connected import ARROW, LINK_MIN_CELLS, Link, Upload, conversion_targets, linked_columns, links_on
 from engine.program.store import RequestTables, sql_table, text_column
@@ -22,7 +22,7 @@ ORDERS = {"name": "orders", "columns": ["Customer", "City", "Amount", "Currency"
                    ["Di", "Osaka", "3000", "JPY"], ["Ed", "Atlantis", "10", "EUR"]]}
 CUSTOMERS = {"name": "customers", "columns": ["Customer", "Tier"],
              "rows": [["Ann", "Gold"], ["Bob", "Silver"], ["Cy", "Gold"], ["Di", "Bronze"], ["Ed", "Gold"]]}
-BRIDGE = "orders connected to knowledgebase"
+BRIDGE = mapping_name("orders", "City", "city", "qid")     # the City column's mapping into the knowledgebase
 AS_OF = "2026-11-18"
 PLACE = PlaceLink("orders", "City", 1, "city", BRIDGE, True, 5, 4)
 KEY = KeyLink("orders", "Customer", 0, "customers", "Customer", 0)
@@ -35,13 +35,11 @@ def _links(place=PLACE, keys=(KEY,), money=(MONEY,), entities=()):
 
 
 def _knowledgebase(database, tokyo=13_960_000):
-    """The bridge and the knowledgebase rows production's world layer would hold for ORDERS' cities and currencies."""
+    """The mapping and the knowledgebase rows production's world layer would hold for ORDERS' cities and currencies."""
     c = database.connection
-    c.execute(f'CREATE TABLE main."{BRIDGE}" ("column" TEXT, "value" TEXT, "world_type" TEXT, "world_key" TEXT, "country" TEXT, '
-              '"world_qid" TEXT, "entity_qid" TEXT, "context" TEXT)')
-    c.executemany(f'INSERT INTO main."{BRIDGE}" VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-                  [("City", "Paris", "city", "Q90", "France", "Q515", None, ""), ("City", "Lyon", "city", "Q456", "France", "Q515", None, ""),
-                   ("City", "Tokyo", "city", "Q1490", "Japan", "Q515", None, ""), ("City", "Osaka", "city", "Q35765", "Japan", "Q515", None, "")])
+    assert database.replace_mapping("orders", "City", "city", "qid", MAPPING_KNOWLEDGEBASE,
+                                    [("Paris", "city", "Q90", "France", "Q515", None, ""), ("Lyon", "city", "Q456", "France", "Q515", None, ""),
+                                     ("Tokyo", "city", "Q1490", "Japan", "Q515", None, ""), ("Osaka", "city", "Q35765", "Japan", "Q515", None, "")]) == BRIDGE
     c.execute('CREATE TABLE knowledgebase."city" ("qid" TEXT, "country" TEXT, "population" REAL)')
     c.executemany('INSERT INTO knowledgebase."city" VALUES (?, ?, ?)',
                   [("Q90", "Q142", 2_100_000), ("Q456", "Q142", 520_000), ("Q1490", "Q17", tokyo), ("Q35765", "Q17", 2_750_000)])
@@ -91,7 +89,7 @@ def test_a_place_column_reaches_its_country_continent_currency_and_population() 
     countries, _ = _column(connected.catalog, f"City{ARROW}country")
     continents, _ = _column(connected.catalog, f"City{ARROW}country{ARROW}continent")
     _, population = _column(connected.catalog, f"City{ARROW}population")
-    assert countries == ["France", "France", "Japan", "Japan", None], countries     # a cell no bridge row matches reaches nothing
+    assert countries == ["France", "France", "Japan", "Japan", None], countries     # a cell no mapping row matches reaches nothing
     assert continents == ["Europe", "Europe", "Asia", "Asia", None], continents
     assert population[2] == 13_960_000.0
     assert _names(plain.catalog) == ["Customer", "City", "Amount", "Currency"], "the workbook's own catalog is never changed"
@@ -249,7 +247,7 @@ def test_a_place_column_few_cells_match_is_not_linked() -> None:
     assert links_on(plain.catalog, _links(place=few, keys=(), money=())) == []
     assert links_on(plain.catalog, _links(place=share, keys=(), money=())) == [], "production routes only on most of a column's cells"
     assert links_on(plain.catalog, _links(keys=(), money=())) == [Link("t0", 1, "City", "city", BRIDGE)]
-    print("  PASS  a place column whose bridge holds few of its cells is not linked")
+    print("  PASS  a place column whose mapping holds few of its cells is not linked")
 
 
 def test_a_key_whose_values_repeat_adds_nothing() -> None:
@@ -365,9 +363,37 @@ def test_the_spider_evaluator_connects_the_keys_serving_finds() -> None:
         key, _prepared = prepared_workbook(tables)
         links = database.links(key, tables)
     assert links is not None, "the evaluator registers the request's links"
-    assert links.keys == (KEY,), links.keys
+    assert links.keys == (KeyLink("orders", "Customer", 0, "customers", "Customer", 0,
+                                  mapping_name("orders", "Customer", "customers", "Customer")),), links.keys
     assert not (links.places or links.entities or links.money), "Spider has no knowledgebase"
     assert links.columns == {"orders": tuple(ORDERS["columns"]), "customers": tuple(CUSTOMERS["columns"])}
+
+
+def test_a_key_matched_by_its_format_joins_through_its_mapping() -> None:
+    """A key whose cells equal the other table's only once their case and spaces are set aside (" ann", "BOB") is found
+    (engine/relations.py discover_fks: ``mapped``), held as its mapping in the request's database (one table, listed in
+    _mappings), and the connected workbook reads each line's tier through it. Before (2026-11-30) the key was not found
+    and the orders reached no tier."""
+    from engine.prepared import MAPPING_TABLE, link_tables
+
+    orders = {"name": "orders", "columns": ["Customer", "City", "Amount", "Currency"],
+              "rows": [[" ann", "Paris", "100", "EUR"], ["BOB", "Lyon", "50", "EUR"], ["cy ", "Tokyo", "2000", "JPY"],
+                       ["Di", "Osaka", "3000", "JPY"], ["ann", "Paris", "10", "EUR"]]}
+    _use_fake_reader()
+    tables = normalize_tables([orders, CUSTOMERS])
+    with scratch_database() as database:
+        link_tables(database, TableQuery(), None)
+        key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+        links = database.links(key, tables)
+        mapping = mapping_name("orders", "Customer", "customers", "Customer")
+        assert links.keys == (KeyLink("orders", "Customer", 0, "customers", "Customer", 0, mapping),), links.keys
+        assert [row[0] for row in database.mappings("orders", MAPPING_TABLE)] == [mapping]
+        held = dict(database.connection.execute(f'SELECT "value", "target" FROM main."{mapping}"').fetchall())
+        assert held == {"ann": "Ann", "BOB": "Bob", "cy": "Cy", "Di": "Di"}, held
+        _connected_key, connected = connected_workbook(key, plain, links, database.connection, None)
+    tiers, _ = _column(connected.catalog, f"Customer{ARROW}Tier")
+    assert tiers == ["Gold", "Silver", "Gold", "Bronze", "Gold"], tiers
+    print("  PASS  a key matched by its format joins through its mapping")
 
 
 def test_the_retry_reads_what_the_links_reach() -> None:
@@ -461,6 +487,7 @@ def test_a_reading_of_the_uploads_own_columns_takes_nothing_from_the_world() -> 
 TESTS = [
     test_a_reading_of_the_uploads_own_columns_takes_nothing_from_the_world,
     test_the_retry_reads_what_the_links_reach,
+    test_a_key_matched_by_its_format_joins_through_its_mapping,
     test_a_key_and_what_it_reaches_hold_the_other_tables_values,
     test_an_answer_names_a_column_a_key_reaches_by_its_sheets_header,
     test_a_place_column_reaches_its_country_continent_currency_and_population,

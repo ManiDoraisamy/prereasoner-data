@@ -1,11 +1,11 @@
 """Compose's multi-table JOIN base: choose the FACT table and its flatten-safe joins from the discovered
 foreign keys.
 
-FK DISCOVERY itself is NOT reimplemented here — it is owned by `engine.relations.discover_fks`, the one
-deterministic inclusion-dependency detector (a child column references a parent when the parent column is a
-UNIQUE key and the child's values are included in it, boosted by name/type agreement). This module adapts
-that edge list to the (child, child_col, parent, parent_col) tuples `join_plan` needs and builds the
-flattened SQLite view.
+FK DISCOVERY itself is NOT reimplemented here — it is owned by `engine.relations.discover_fks`, the one key
+detector (the key head: a child column references a parent whose cells are all filled and distinct, by the share of
+its values the parent holds, the shape of both columns and their names). This module adapts the keys an equi-join
+reads (not those that join only through their mapping) to the (child, child_col, parent, parent_col) tuples
+`join_plan` needs and builds the flattened SQLite view.
 
 Keeping ONE detector means the compose panel and the AST planner agree on every join — including STRING
 foreign keys (orders.customer -> customers.name), whose key is a name, not a number. A foreign key is a
@@ -20,10 +20,11 @@ from engine.relations import discover_fks as _discover_fk_edges
 def discover_fks(tables):
     """-> [(child_table, child_col, parent_table, parent_col)] many-to-one, one FK per (child, col).
 
-    Thin adapter over the shared inclusion-dependency detector (`engine.relations.discover_fks`), which
-    already returns the single best parent per child column with a name/type-boosted confidence and a strict
-    unique-key requirement on the parent (so a fanned-out or coincidental match is not emitted)."""
-    return [(f["from_table"], f["from_col"], f["to_table"], f["to_col"]) for f in _discover_fk_edges(tables)]
+    Thin adapter over the shared key detector (`engine.relations.discover_fks`), which already returns the single
+    best parent per child column with the key head's probability and a strict unique-key requirement on the parent (so
+    a fanned-out join is not emitted). A key whose values match the parent's only once their format or meaning is read
+    (``mapped``) is no equi-join, so the flattened view does not take it."""
+    return [(f["from_table"], f["from_col"], f["to_table"], f["to_col"]) for f in _discover_fk_edges(tables) if not f["mapped"]]
 
 
 def join_plan(tables, fks):

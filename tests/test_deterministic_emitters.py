@@ -2557,7 +2557,7 @@ def test_composition_lowers_selected_bindings_and_executes_real_reference_relati
             ],
             "keys": {"Cities": ("qid",)},
             "columns": {"country": ("Cities", "country")},
-            "bridge": "resolved cities",
+            "mapping": "resolved cities",
         },
     }
     schema = [
@@ -2576,8 +2576,8 @@ def test_composition_lowers_selected_bindings_and_executes_real_reference_relati
         for statement in (
             "CREATE TABLE conversation.orders(id INTEGER, city TEXT, amount INTEGER)",
             "INSERT INTO conversation.orders VALUES(1,'Paris',100),(2,'Lyon',80),(3,'Chennai',150)",
-            'CREATE TABLE conversation."resolved cities"("column" TEXT, value TEXT, world_key TEXT)',
-            """INSERT INTO conversation."resolved cities" VALUES('city','Paris','Q90'),('city','Lyon','Q456'),('city','Chennai','Q1352')""",
+            'CREATE TABLE conversation."resolved cities"(value TEXT, world_key TEXT)',
+            """INSERT INTO conversation."resolved cities" VALUES('Paris','Q90'),('Lyon','Q456'),('Chennai','Q1352')""",
             'CREATE TABLE knowledgebase."Cities"(qid TEXT, country TEXT)',
             """INSERT INTO knowledgebase."Cities" VALUES('Q90','France'),('Q456','France'),('Q1352','India')""",
         ):
@@ -2644,7 +2644,7 @@ def test_a_world_listing_ends_at_the_filtered_sheet_in_both_emitters():
     slots = dict(
         slug="amount_in_france", schema=schema, uploaded=["orders"], foreign_keys=[],
         joins=[{"left_table": "orders", "left_col": "city", "right_table": "city", "right_col": "qid"}],
-        bridge_name="orders connected to knowledgebase", route_table="orders", route_column="city",
+        mapping="orders_city-city_qid", route_table="orders",
         meaning_filter={"filter_table": "city", "attr": "country", "value": "Q142"}, own_filters=[],
         world_rate=None, as_of=None, aggregate=None, calculation=None, conversion=None,
         reference_columns={"city": [("qid", SQLType.TEXT, False), ("country", SQLType.TEXT, False)]},
@@ -2660,10 +2660,10 @@ def test_a_world_listing_ends_at_the_filtered_sheet_in_both_emitters():
         for statement in (
             "CREATE TABLE conversation.orders(id INTEGER, city TEXT, amount INTEGER)",
             "INSERT INTO conversation.orders VALUES(1,'Paris',100),(2,'Lyon',80),(3,'Chennai',150)",
-            'CREATE TABLE conversation."orders connected to knowledgebase"'
-            '("column" TEXT, value TEXT, entity_qid TEXT)',
-            """INSERT INTO conversation."orders connected to knowledgebase" VALUES"""
-            """('city','Paris','Q90'),('city','Lyon','Q456'),('city','Chennai','Q1352')""",
+            'CREATE TABLE conversation."orders_city-city_qid"'
+            '(value TEXT, entity_qid TEXT)',
+            """INSERT INTO conversation."orders_city-city_qid" VALUES"""
+            """('Paris','Q90'),('Lyon','Q456'),('Chennai','Q1352')""",
             "CREATE TABLE knowledgebase.city(qid TEXT, country TEXT)",
             "INSERT INTO knowledgebase.city VALUES('Q90','Q142'),('Q456','Q142'),('Q1352','Q668')",
         ):
@@ -2699,7 +2699,7 @@ def test_a_one_sheet_trail_starts_at_the_reference_lookup():
                 for index, column in enumerate(("id", "city", "amount"))],
         uploaded=["orders"], foreign_keys=[],
         joins=[{"left_table": "orders", "left_col": "city", "right_table": "city", "right_col": "qid"}],
-        bridge_name="orders connected to knowledgebase", route_table="orders", route_column="city",
+        mapping="orders_city-city_qid", route_table="orders",
         meaning_filter={"filter_table": "city", "attr": "country", "value": "Q142"}, own_filters=[],
         world_rate=None, as_of=None, aggregate=None, calculation=None, conversion=None,
         reference_columns={"city": [("qid", SQLType.TEXT, False), ("country", SQLType.TEXT, False)]},
@@ -2711,10 +2711,10 @@ def test_a_one_sheet_trail_starts_at_the_reference_lookup():
         for statement in (
             "CREATE TABLE conversation.orders(id INTEGER, city TEXT, amount INTEGER)",
             "INSERT INTO conversation.orders VALUES(1,'Paris',100),(2,'Lyon',80),(3,'Chennai',150)",
-            'CREATE TABLE conversation."orders connected to knowledgebase"'
-            '("column" TEXT, value TEXT, entity_qid TEXT)',
-            """INSERT INTO conversation."orders connected to knowledgebase" VALUES"""
-            """('city','Paris','Q90'),('city','Lyon','Q456'),('city','Chennai','Q1352')""",
+            'CREATE TABLE conversation."orders_city-city_qid"'
+            '(value TEXT, entity_qid TEXT)',
+            """INSERT INTO conversation."orders_city-city_qid" VALUES"""
+            """('Paris','Q90'),('Lyon','Q456'),('Chennai','Q1352')""",
             "CREATE TABLE knowledgebase.city(qid TEXT, country TEXT)",
             "INSERT INTO knowledgebase.city VALUES('Q90','Q142'),('Q456','Q142'),('Q1352','Q668')",
         ):
@@ -2786,7 +2786,7 @@ def test_a_world_trail_shows_entity_labels_and_runs_the_stored_qids():
                     for index, column in enumerate(("id", "city", "quarter", "amount"))],
             uploaded=["orders"], foreign_keys=[],
             joins=[{"left_table": "orders", "left_col": "city", "right_table": "city", "right_col": "qid"}],
-            bridge_name="orders connected to knowledgebase", route_table="orders", route_column="city",
+            mapping="orders_city-city_qid", route_table="orders",
             meaning_filter={"filter_table": "city", "attr": "country", "value": "Q142"},
             own_filters=list(own_filters),
             world_rate=None, as_of=None, aggregate=aggregate, calculation=None, conversion=None,
@@ -2800,10 +2800,10 @@ def test_a_world_trail_shows_entity_labels_and_runs_the_stored_qids():
                 "CREATE TABLE conversation.orders(id INTEGER, city TEXT, quarter TEXT, amount INTEGER)",
                 "INSERT INTO conversation.orders VALUES(1,'Paris','Q1',100),(2,'Lyon','Q2',80),"
                 "(3,'Chennai','Q1',150)",
-                'CREATE TABLE conversation."orders connected to knowledgebase"'
-                '("column" TEXT, value TEXT, entity_qid TEXT)',
-                """INSERT INTO conversation."orders connected to knowledgebase" VALUES"""
-                """('city','Paris','Q90'),('city','Lyon','Q456'),('city','Chennai','Q1352')""",
+                'CREATE TABLE conversation."orders_city-city_qid"'
+                '(value TEXT, entity_qid TEXT)',
+                """INSERT INTO conversation."orders_city-city_qid" VALUES"""
+                """('Paris','Q90'),('Lyon','Q456'),('Chennai','Q1352')""",
                 "CREATE TABLE knowledgebase.city(qid TEXT, country TEXT)",
                 "INSERT INTO knowledgebase.city VALUES('Q90','Q142'),('Q456','Q142'),('Q1352','Q668')",
             ):
@@ -2872,7 +2872,7 @@ def test_world_projections_group_the_kept_rows_by_the_named_world_attribute():
                     for index, column in enumerate(("id", "country", "amount"))],
             uploaded=["sales"], foreign_keys=[],
             joins=[{"left_table": "sales", "left_col": "country", "right_table": "country", "right_col": "qid"}],
-            bridge_name="sales connected to knowledgebase", route_table="sales", route_column="country",
+            mapping="sales_country-country_name", route_table="sales",
             meaning_filter=None, own_filters=[], world_rate=None, as_of=None, calculation=None, conversion=None,
             reference_columns={"country": [("qid", SQLType.TEXT, False), ("continent", SQLType.TEXT, False)]},
             **binding,
@@ -2883,15 +2883,15 @@ def test_world_projections_group_the_kept_rows_by_the_named_world_attribute():
                 connection.exec_driver_sql(f"ATTACH DATABASE ':memory:' AS {namespace}")
             connection.exec_driver_sql("CREATE TABLE conversation.sales(id INTEGER, country TEXT, amount INTEGER)")
             connection.exec_driver_sql(
-                'CREATE TABLE conversation."sales connected to knowledgebase"'
-                '("column" TEXT, value TEXT, entity_qid TEXT)')
+                'CREATE TABLE conversation."sales_country-country_name"'
+                '(value TEXT, entity_qid TEXT)')
             connection.exec_driver_sql("CREATE TABLE knowledgebase.country(qid TEXT, continent TEXT)")
             for row in rows:
                 connection.exec_driver_sql("INSERT INTO conversation.sales VALUES (?, ?, ?)", row)
             for country, (qid, continent) in countries.items():
                 connection.exec_driver_sql(
-                    'INSERT INTO conversation."sales connected to knowledgebase" VALUES (?, ?, ?)',
-                    ("country", country, qid))
+                    'INSERT INTO conversation."sales_country-country_name" VALUES (?, ?)',
+                    (country, qid))
                 connection.exec_driver_sql("INSERT INTO knowledgebase.country VALUES (?, ?)", (qid, continent))
             result = DeterministicAnalysis(plan, conversation_schema="conversation", labels=labels).run(
                 connection, mode="verify", estimated_rows=len(rows))
@@ -2967,7 +2967,7 @@ def test_a_converted_total_is_grouped_or_ranked_by_the_column_the_question_names
                     for index, column in enumerate(("id", "city", "currency", "amount"))],
             uploaded=["orders"], foreign_keys=[],
             joins=[{"left_table": "orders", "left_col": "city", "right_table": "city", "right_col": "qid"}],
-            bridge_name="orders connected to knowledgebase", route_table="orders", route_column="city",
+            mapping="orders_city-city_qid", route_table="orders",
             meaning_filter=None, own_filters=[],
             world_rate={"fact": "orders", "ccy_col": "currency", "date_col": None, "rate_col": "rate_to_usd",
                         "target": "USD"},
@@ -2986,8 +2986,8 @@ def test_a_converted_total_is_grouped_or_ranked_by_the_column_the_question_names
             connection.exec_driver_sql(
                 "CREATE TABLE conversation.orders(id INTEGER, city TEXT, currency TEXT, amount INTEGER)")
             connection.exec_driver_sql(
-                'CREATE TABLE conversation."orders connected to knowledgebase"'
-                '("column" TEXT, value TEXT, entity_qid TEXT)')
+                'CREATE TABLE conversation."orders_city-city_qid"'
+                '(value TEXT, entity_qid TEXT)')
             connection.exec_driver_sql("CREATE TABLE knowledgebase.city(qid TEXT, country TEXT)")
             connection.exec_driver_sql(
                 "CREATE TABLE knowledgebase.exchange_rate(currency_code TEXT, date TEXT, rate_to_usd NUMERIC)")
@@ -2995,8 +2995,8 @@ def test_a_converted_total_is_grouped_or_ranked_by_the_column_the_question_names
                 connection.exec_driver_sql("INSERT INTO conversation.orders VALUES (?, ?, ?, ?)", row)
             for city, (qid, country) in cities.items():
                 connection.exec_driver_sql(
-                    'INSERT INTO conversation."orders connected to knowledgebase" VALUES (?, ?, ?)',
-                    ("city", city, qid))
+                    'INSERT INTO conversation."orders_city-city_qid" VALUES (?, ?)',
+                    (city, qid))
                 connection.exec_driver_sql("INSERT INTO knowledgebase.city VALUES (?, ?)", (qid, country))
             for code, rate in rates.items():
                 connection.exec_driver_sql(
@@ -3136,9 +3136,9 @@ def test_a_binary_float_reference_column_is_read_as_numeric_by_both_programs():
                     for index, column in enumerate(("id", "element", "qty"))],
             uploaded=["samples"], foreign_keys=[],
             joins=[{"left_table": "samples", "left_col": "element", "right_table": "elements", "right_col": "name"}],
-            bridge_name="samples connected to knowledgebase", route_table="samples", route_column="element",
+            mapping="samples_element-Elements_name", route_table="samples",
             meaning_filter=None, own_filters=[], world_rate=None, as_of=None, calculation=None, conversion=None,
-            aggregate=aggregate, bridge_key="world_key", reference_keys={"elements": ("name",)},
+            aggregate=aggregate, mapping_key="world_key", reference_keys={"elements": ("name",)},
             reference_columns={"elements": [("name", SQLType.TEXT, False), ("mass", SQLType.REAL, binary_float)]},
         )
         engine = _sqlite_engine()
@@ -3148,10 +3148,10 @@ def test_a_binary_float_reference_column_is_read_as_numeric_by_both_programs():
             for statement in (
                 "CREATE TABLE conversation.samples(id INTEGER, element TEXT, qty INTEGER)",
                 "INSERT INTO conversation.samples VALUES (1,'Hydrogen',2),(2,'Oxygen',1),(3,'Carbon',3)",
-                'CREATE TABLE conversation."samples connected to knowledgebase"'
-                '("column" TEXT, value TEXT, world_key TEXT)',
-                """INSERT INTO conversation."samples connected to knowledgebase" VALUES """
-                """('element','Hydrogen','Hydrogen'),('element','Oxygen','Oxygen'),('element','Carbon','Carbon')""",
+                'CREATE TABLE conversation."samples_element-Elements_name"'
+                '(value TEXT, world_key TEXT)',
+                """INSERT INTO conversation."samples_element-Elements_name" VALUES """
+                """('Hydrogen','Hydrogen'),('Oxygen','Oxygen'),('Carbon','Carbon')""",
                 "CREATE TABLE knowledgebase.elements(name TEXT, mass REAL)",
                 "INSERT INTO knowledgebase.elements VALUES ('Hydrogen',1.008),('Oxygen',15.999),('Carbon',12.011)",
             ):

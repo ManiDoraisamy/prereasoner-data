@@ -1,11 +1,25 @@
-"""DETERMINISTIC multi-table relating (no model). Per-table row DEDUP + foreign-key DISCOVERY.
+"""Multi-table relating: per-table row DEDUP and the keys between tables, read by a learned head and no word list.
 
-FK detection = classic INCLUSION DEPENDENCY: A.x references B.y when
-  - B.y is a candidate KEY (~unique, no nulls),
-  - A.x's non-null values are (mostly) a SUBSET of B.y's values (value inclusion),
-  - it is many-to-one (A has <= as many distinct values as B's key),
-boosted by NAME (`city_id` -> `cities.id`) and TYPE agreement. This is the deterministic graph that drives
-the cross-table relational-attention `fk` edge.
+A key is a column of one table (the child) whose values name the rows of another table, through a column of that table
+whose cells are all filled and all distinct (the parent). Every child column and every parent column of another table
+is a candidate, and the key head (engine/data/key_head.json, gradient-boosted trees fitted by training/keys on the
+declared keys of Spider's and BIRD's training databases, each in three readings) gives each candidate the probability
+that it is a key, from named features of the two columns:
+
+  - values: the share of the child's distinct values the parent holds, exactly as the executed join compares them
+    (``join_keys``) and once their format is set aside (``format_key``: a number by its value, a day by its date, a
+    text by its letters and digits); the share of the parent's values the child names; for two text columns whose
+    formats already agree on MEANING_GATE of a draw of the child's cells, the share whose nearest parent value by
+    meaning (bge-m3, the stock reader's vectors: engine/prepared.py input_vectors) stands at a floor and ahead of the next;
+  - the columns themselves: their distinct counts, whether the child repeats, its blanks, the shape of its values
+    (whole numbers, their range against the parent's, the length of its texts and the digits in them), its place;
+  - names: the character trigrams the child's header shares with the parent's table name, the parent column's header
+    and its own table's name;
+  - rivals: how many other parents hold the child's values, and how far this one is ahead of the next.
+
+Each child column takes its most probable parent when that probability is the head's threshold or more. A key whose
+exact share is ``min_incl`` or more joins as the executed SQL compares it; one the format or meaning matches only is
+``mapped``: its join reads the child cell's parent value (``key_mapping``), never the cell itself.
 
 Table form: {"name": str, "columns": [str], "rows": [[val, ...], ...]} (rows aligned to columns).
 """
@@ -13,10 +27,21 @@ from __future__ import annotations
 
 import contextlib
 import contextvars
+import hashlib
+import json
+import math
+import random
+import re
 import threading
 import time
+from dataclasses import dataclass, field
+from decimal import Decimal
 from math import isfinite
-from engine.numeric import parse_decimal, stored_as_numbers
+
+import numpy as np
+
+from engine.config import DATA_DIR
+from engine.numeric import canonical_decimal, parse_decimal, stored_as_numbers
 
 # One served question derives the same tables up to ten times (the decomposition probe, compose, the
 # delegate and its fallbacks): a 6-tab, 34,500-row subscriptions workbook spent 52 s of a request on FK
@@ -157,145 +182,475 @@ def _unique(keys):
     return len(nn) >= 2 and len(nn) == len(keys) and len(set(nn)) == len(nn)     # unique (exact), no nulls
 
 
-def _entity_words(tables):
-    """The last word of each table's name: what a key's role word names when it names a table."""
-    from engine.sql_schema import canon, name_words
-    return frozenset(words[-1] for table in tables if (words := [canon(word) for word in name_words(table["name"])]))
-
-
-def _name_boost(ax, bname, by, entities):
-    # Import at use time: sql_schema itself uses this module's layout helper. ``entities`` are the tables' names
-    # (_entity_words).
-    from engine.sql_schema import SURROGATE_KEY_WORDS, canon, name_words
-
-    source = tuple(canon(word) for word in name_words(ax))
-    target = tuple(canon(word) for word in name_words(by))
-    entity = tuple(canon(word) for word in name_words(bname))
-    # Lowercase compact keys lack a word boundary. Split one only when its
-    # prefix exactly names the candidate entity, so "shipid" still links to
-    # ships while an ordinary word such as "valid" supplies no "val" role.
-    if (len(source) == 1 and source[0].endswith("id") and entity
-            and canon(source[0][:-2]) == entity[-1]):
-        source = (source[0][:-2], "id")
-    key_words = SURROGATE_KEY_WORDS | {"code"}
-    suffix = bool(source) and (source[-1] in SURROGATE_KEY_WORDS
-                               or len(source) > 1 and source[-1] == "code")
-    role = source[:-1] if suffix else source
-    width = min(len(role), len(entity))
-    # Compare the referenced role's suffix. A student ID cannot name an
-    # enrolment ID merely because both namespaces begin with "student".
-    # Qualifiers such as "home" and "caused by" may precede the actual role.
-    def matches(short, full):
-        return short == full or (len(short) >= 3 and len(short) < len(full) and full.startswith(short))
-
-    role_match = bool(width) and all(matches(short, full)
-                                     for short, full in zip(role[-width:], entity[-width:]))
-    # The referenced field names whose identity it holds: a bridge table's Member_ID is a member, so a branch's key
-    # names no reference to it, however the bridge table is named (shop_membership's membership_register_branch,
-    # holdout2 411, 2026-10-17: Branch_ID -> Member_ID was discovered and changed every branch join).
-    target_suffix = bool(target) and (target[-1] in SURROGATE_KEY_WORDS or len(target) > 1 and target[-1] == "code")
-    target_role = target[:-1] if target_suffix else ()
-    if role_match and target_role and target_role[-1:] != entity[-1:]:
-        target_width = min(len(role), len(target_role))
-        role_match = bool(target_width) and all(matches(short, full) for short, full in
-                                                zip(role[-target_width:], target_role[-target_width:]))
-    # Identically named natural/qualified keys are evidence; bare ID/code are
-    # namespaces shared by unrelated tables, so equality of their cells is not.
-    same_key = source == target and bool(source) and any(word not in key_words for word in source)
-    evidence = 0.35 * role_match + 0.10 * same_key
-    if (not evidence and suffix and target_role and target_role[-1:] == entity[-1:] and role
-            and role[-1] not in entities):
-        # A key named for the role it plays references the entity's own named key: stores.Manager_ID ->
-        # employees.Employee_ID (the shipped regression gate, regress/offline_cases.py). The value inclusion
-        # decides, and only a repeating column may (a unique one needs the stronger evidence of its name). A role
-        # naming another table is that table's: Products.parent_product_id is a product, not a customer
-        # (held-out 546, 2026-10-17: its integers fell inside Customers.customer_id).
-        return 0.15
-    return evidence + (0.15 if evidence and source[-1] in SURROGATE_KEY_WORDS else 0.0)
-
-
 def layout(columns):
     """A table's layout: its column names, ignoring case, spacing and order. Tables with one layout are
     copies of one export kept per product, month or keyword list."""
     return frozenset(" ".join(str(column).lower().split()) for column in columns)
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# The key head
+# ---------------------------------------------------------------------------------------------------------------
+
+KEY_HEAD = DATA_DIR / "key_head.json"
+CHILD_CELLS = 64          # a child column's distinct cells its share by meaning is read on, a draw seeded by its cells
+PARENT_CELLS = 2048       # a parent column's distinct cells they are compared with, a seeded draw past this
+MEANING_GATE = 0.2        # the share of that draw the parent holds by format before the rest are read by meaning
+CANDIDATE_SHARE = 0.5     # the share of the child's values a parent must hold, by format or meaning, to be weighed
+NUMBER_DIGITS = 64        # a number whose magnitude has more digits than this keys by its text ('1e999999' is no key)
+MEANING_FLOORS = (0.85, 0.9, 0.95)
+MEANING_MARGIN = 0.02     # how far a cell's nearest parent value by meaning must stand ahead of the next
+_SQUASH = re.compile(r"[\W_]+", re.UNICODE)
+_DIGIT = re.compile(r"\d")
+ASK_FLOOR = 0.05          # a child with no key at the threshold: its candidates this probable the Decisions API is asked about
+VALUE_FLOOR = 0.9         # ... when the parent holds this share of the child's values, by format or meaning
+DECIDE_FLOOR = 0.65       # the probability the API's choice must reach (training/keys/measure.py: 0.8 found fewer right keys and no fewer wrong)
+ASK_BATCH = 30            # child columns one Decisions call asks about
+STATE_ROWS = 8            # rows of each table the call's state shows
+MEMO_DECISIONS = 4096     # Decisions answers about keys the process keeps, by body
+KEY_QUESTION = ('Do the values of column "{column}" of table "{table}" name the rows of one of these columns of another '
+                "table, as a key (the same thing, identified by that column)? Choose none when they name none of them.")
+_DECIDED: dict = {}
+_DECIDED_LOCK = threading.Lock()
+
+
+def format_key(value) -> str | None:
+    """A cell as two keys compare once their format is set aside: a number by its value ('1,001', '$1001.00', '007' and
+    1001.0 are one number), a day by its ISO date ('2024-01-05', '1/5/2024'), any other text by its letters and digits
+    of any script, without case ('C-001 ' is 'c001'). None for a blank cell."""
+    if value is None or isinstance(value, bool):
+        return None if value is None else "t" + str(value).casefold()
+    text = str(value).strip()
+    if not text:
+        return None
+    from engine.sheet.names import P_DAY
+    from engine.sheet.values import parse_number, parse_period
+    try:
+        number = parse_decimal(value if isinstance(value, (int, float, Decimal)) else text, enforce_input_bounds=False)
+    except (TypeError, ValueError, ArithmeticError):
+        number = None
+    if number is not None and abs(number.adjusted()) <= NUMBER_DIGITS:
+        return "n" + canonical_decimal(number)
+    reading = parse_number(text) if number is None else None
+    if reading is not None and abs(reading.value) < 10.0 ** NUMBER_DIGITS:
+        return "n" + canonical_decimal(Decimal(repr(reading.value)))
+    period = parse_period(text)
+    if period is not None and period.kind == P_DAY and period.start:
+        return "d" + period.start
+    squashed = _SQUASH.sub("", text.casefold())
+    return "t" + (squashed or text.casefold())
+
+
+def _grams(text) -> frozenset:
+    """A name's character trigrams, its letters and digits of any script without case."""
+    squashed = _SQUASH.sub("", str(text).casefold())
+    return frozenset(squashed[i:i + 3] for i in range(len(squashed) - 2)) or (frozenset({squashed}) if squashed else frozenset())
+
+
+def _jaccard(a, b) -> float:
+    return len(a & b) / len(a | b) if a | b else 0.0
+
+
+def _within(a, b) -> float:
+    """The share of ``b``'s trigrams that ``a`` holds."""
+    return len(a & b) / len(b) if b else 0.0
+
+
+def _draw(texts: list[str], most: int) -> list[str]:
+    """At most ``most`` of ``texts`` (sorted, distinct), a draw seeded by the texts themselves, in draw order."""
+    if len(texts) <= most:
+        return list(texts)
+    seed = hashlib.sha256("\n".join(texts[:200]).encode("utf-8")).hexdigest()
+    return random.Random(seed).sample(texts, most)
+
+
+def _vectors(texts: list[str]) -> np.ndarray:
+    """The unit bge-m3 vectors of ``texts``: the request's input_words (engine/prepared.py input_vectors)."""
+    from engine.prepared import input_vectors
+    return np.asarray(input_vectors(list(texts)), dtype=np.float32)
+
+
+@dataclass
+class _Column:
+    """One column of one table as the key head reads it."""
+    table: str
+    position: int
+    name: str
+    rows: int
+    keys: list
+    exact: frozenset
+    unique: bool
+    numeric: bool
+    formats: dict                         # format_key -> the first of its cells' texts, sorted
+    texts: list                           # the distinct texts of its filled cells, sorted
+    filled: int
+    integral: bool = False
+    low: float = math.nan
+    high: float = math.nan
+    length: float = 0.0
+    digits: float = 0.0
+    grams: frozenset = field(default_factory=frozenset)
+
+
+def _profile(table, position) -> _Column:
+    values = cells(table, position)
+    keys = join_keys(values)
+    filled = [value for value in values if value is not None and str(value).strip() != ""]
+    texts = sorted({str(value).strip() for value in filled})
+    formats: dict[str, str] = {}
+    for text in texts:
+        formats.setdefault(format_key(text), text)
+    formats.pop(None, None)
+    numeric = bool(filled) and all(isinstance(key, Decimal) for key in keys if key is not None)
+    column = _Column(table["name"], position, str(table["columns"][position]), len(values), keys,
+                     frozenset(key for key in keys if key is not None), _unique(keys), numeric, formats, texts, len(filled),
+                     grams=_grams(table["columns"][position]))
+    if numeric:
+        numbers = [float(key) for key in column.exact]
+        column.integral = all(key == key.to_integral_value() for key in column.exact)
+        column.low, column.high = (min(numbers), max(numbers)) if numbers else (math.nan, math.nan)
+    if texts:
+        column.length = math.log1p(sum(len(text) for text in texts) / len(texts))
+        column.digits = sum(bool(_DIGIT.search(text)) for text in texts) / len(texts)
+    return column
+
+
+def _signed_log(value: float) -> float:
+    return math.nan if not isfinite(value) else math.copysign(math.log1p(abs(value)), value)
+
+
+def _meaning(child: _Column, parent: _Column) -> tuple[list[float], float, list[tuple[str, str]]]:
+    """The shares of a draw of the child's distinct cells (CHILD_CELLS) whose parent value is theirs at each of
+    MEANING_FLOORS: the parent holds the cell's format, or the cell's nearest of a draw of the parent's cells
+    (PARENT_CELLS) by meaning stands at the floor and MEANING_MARGIN ahead of the next; the mean similarity of the
+    cells it reads by meaning to their nearest (nan when it reads none); and each such cell with its nearest parent
+    cell. A text pair whose draw the parent holds under MEANING_GATE by format reads no cell by meaning: its shares
+    are its share by format."""
+    sample = _draw(child.texts, CHILD_CELLS)
+    if not sample:
+        return [0.0] * len(MEANING_FLOORS), math.nan, []
+    held = [format_key(text) in parent.formats for text in sample]
+    share = sum(held) / len(sample)
+    rest = [text for text, found in zip(sample, held) if not found]
+    if child.numeric or parent.numeric or not rest or share < MEANING_GATE:
+        return [share] * len(MEANING_FLOORS), math.nan, []
+    options = _draw(parent.texts, PARENT_CELLS)
+    vectors = _vectors(rest + options)
+    similarity = vectors[:len(rest)] @ vectors[len(rest):].T
+    order = np.argsort(-similarity, axis=1, kind="stable")
+    best = similarity[np.arange(len(rest)), order[:, 0]]
+    second = similarity[np.arange(len(rest)), order[:, 1]] if similarity.shape[1] > 1 else np.full(len(rest), -1.0)
+    ahead = (best - second) >= MEANING_MARGIN
+    shares = [(sum(held) + int(((best >= floor) & ahead).sum())) / len(sample) for floor in MEANING_FLOORS]
+    pairs = [(text, options[int(order[i, 0])]) for i, text in enumerate(rest)]
+    return shares, float(best.mean()), pairs
+
+
+FEATURES = (
+    "exact_share", "format_share", "exact_cover", "format_cover", "meaning_85", "meaning_90", "meaning_95", "meaning_best",
+    "child_distinct", "parent_distinct", "distinct_ratio", "child_dup", "child_unique", "child_blank",
+    "numeric_pair", "text_pair", "child_integral", "parent_integral", "inside_range", "parent_dense", "child_span",
+    "child_high", "parent_high", "high_ratio", "low_ratio", "child_length", "parent_length", "child_digits", "parent_digits",
+    "child_first", "parent_first", "parent_first_key", "parent_keys",
+    "gram_table", "gram_column", "gram_both", "gram_in_table", "gram_in_column", "same_header", "gram_own", "gram_parent_own",
+    "name_table", "name_column", "name_both", "name_own", "name_parent_own", "name_rank",
+    "rivals", "share_gap", "popularity",
+)
+
+
+def _pair(child: _Column, parent: _Column, own: frozenset, parent_table: frozenset, first_key: bool, keys: int) -> dict:
+    exact = len(child.exact & parent.exact)
+    formats = sum(key in parent.formats for key in child.formats)
+    meaning, best, _pairs = _meaning(child, parent)
+    both = child.numeric and parent.numeric
+    span = math.nan
+    inside = 0.0
+    dense = 0.0
+    if both and isfinite(child.low) and isfinite(parent.low):
+        inside = float(child.low >= parent.low and child.high <= parent.high)
+        width = parent.high - parent.low + 1.0
+        span = (child.high - child.low + 1.0) / width if width > 0 else math.nan
+        dense = float(parent.integral and abs(width - len(parent.exact)) < 0.5)
+    return {
+        "exact_share": exact / len(child.exact) if child.exact else 0.0,
+        "format_share": formats / len(child.formats) if child.formats else 0.0,
+        "exact_cover": exact / len(parent.exact) if parent.exact else 0.0,
+        "format_cover": formats / len(parent.formats) if parent.formats else 0.0,
+        "meaning_85": meaning[0], "meaning_90": meaning[1], "meaning_95": meaning[2], "meaning_best": best,
+        "child_distinct": math.log1p(len(child.formats)), "parent_distinct": math.log1p(len(parent.formats)),
+        "distinct_ratio": math.log1p(len(child.formats)) - math.log1p(len(parent.formats)),
+        "child_dup": len(child.exact) / child.filled if child.filled else 0.0,
+        "child_unique": float(child.unique), "child_blank": 1.0 - child.filled / child.rows if child.rows else 1.0,
+        "numeric_pair": float(both), "text_pair": float(not child.numeric and not parent.numeric),
+        "child_integral": float(child.integral), "parent_integral": float(parent.integral),
+        "inside_range": inside, "parent_dense": dense, "child_span": span,
+        "child_high": _signed_log(child.high), "parent_high": _signed_log(parent.high),
+        "high_ratio": _signed_log(child.high) - _signed_log(parent.high), "low_ratio": _signed_log(child.low) - _signed_log(parent.low),
+        "child_length": child.length, "parent_length": parent.length,
+        "child_digits": child.digits, "parent_digits": parent.digits,
+        "child_first": float(child.position == 0), "parent_first": float(parent.position == 0),
+        "parent_first_key": float(first_key), "parent_keys": float(keys),
+        "gram_table": _jaccard(child.grams, parent_table), "gram_column": _jaccard(child.grams, parent.grams),
+        "gram_both": _jaccard(child.grams, parent_table | parent.grams),
+        "gram_in_table": _within(child.grams, parent_table), "gram_in_column": _within(child.grams, parent.grams),
+        "same_header": float(bool(child.grams) and child.grams == parent.grams), "gram_own": _jaccard(child.grams, own),
+        "gram_parent_own": _jaccard(parent.grams, parent_table),
+    }
+
+
+def key_pairs(tables) -> tuple[list[tuple[_Column, _Column]], np.ndarray]:
+    """Every candidate key of ``tables`` — a child column with two or more distinct values, a parent column of another
+    table whose cells are all filled and all distinct and that holds CANDIDATE_SHARE or more of the child's values by
+    format or meaning, the two tables of different layouts (tabs with one set of columns are copies of one export,
+    never parent and child) — and its features (FEATURES), one row each. The names' similarities are the cosines of
+    their bge-m3 vectors (engine/prepared.py input_vectors): the child's header to the parent's table name, to the parent column's header,
+    to both ("<table> <header>") and to its own table's name; the parent's header to its table's name; and how far the
+    parent's table names the child's header ahead of the best other table, the child's own included."""
+    profiles = [[_profile(table, position) for position in range(len(table["columns"]))] for table in tables]
+    names = [_grams(table["name"]) for table in tables]
+    layouts = [layout(table["columns"]) for table in tables]
+    parents = []
+    for t, columns in enumerate(profiles):
+        keys = [column for column in columns if column.unique]
+        for rank, column in enumerate(keys):
+            parents.append((t, column, rank == 0, len(keys)))
+    pairs, rows, ends = [], [], []
+    for a, columns in enumerate(profiles):
+        for child in columns:
+            if len(child.formats) < 2:
+                continue
+            for b, parent, first_key, keys in parents:
+                if b == a or layouts[a] == layouts[b]:
+                    continue
+                row = _pair(child, parent, names[a], names[b], first_key, keys)
+                if max(row["format_share"], row["meaning_85"]) < CANDIDATE_SHARE:
+                    continue
+                pairs.append((child, parent))
+                rows.append(row)
+                ends.append((a, b))
+    if pairs:
+        titles = [str(table["name"]) for table in tables]
+        texts = list(dict.fromkeys([*titles, *(child.name for child, _ in pairs), *(parent.name for _, parent in pairs),
+                                    *(f"{titles[b]} {parent.name}" for (_, b), (_, parent) in zip(ends, pairs))]))
+        at = {text: i for i, text in enumerate(texts)}
+        vectors = _vectors(texts)
+        similarity = vectors @ vectors.T
+        for row, (child, parent), (a, b) in zip(rows, pairs, ends):
+            header = at[child.name]
+            others = [similarity[header, at[title]] for t, title in enumerate(titles) if t != b]
+            row["name_table"] = float(similarity[header, at[titles[b]]])
+            row["name_column"] = float(similarity[header, at[parent.name]])
+            row["name_both"] = float(similarity[header, at[f"{titles[b]} {parent.name}"]])
+            row["name_own"] = float(similarity[header, at[titles[a]]])
+            row["name_parent_own"] = float(similarity[at[parent.name], at[titles[b]]])
+            row["name_rank"] = row["name_table"] - float(max(others)) if others else math.nan
+    by_child: dict[tuple[str, int], list[int]] = {}
+    by_parent: dict[tuple[str, int], int] = {}
+    for at, (child, parent) in enumerate(pairs):
+        by_child.setdefault((child.table, child.position), []).append(at)
+        if rows[at]["format_share"] >= 0.9:
+            by_parent[(parent.table, parent.position)] = by_parent.get((parent.table, parent.position), 0) + 1
+    for ats in by_child.values():
+        shares = [rows[at]["format_share"] for at in ats]
+        for at, share in zip(ats, shares):
+            others = [other for other_at, other in zip(ats, shares) if other_at != at]
+            rows[at]["rivals"] = float(sum(other >= 0.9 for other in others))
+            rows[at]["share_gap"] = share - max(others) if others else share
+            parent = pairs[at][1]
+            rows[at]["popularity"] = float(by_parent.get((parent.table, parent.position), 0))
+    matrix = np.array([[row[name] for name in FEATURES] for row in rows], dtype=np.float64).reshape(len(rows), len(FEATURES))
+    return pairs, matrix
+
+
+class KeyHead:
+    """The fitted trees (engine/data/key_head.json, written by training/keys/promote.py): each tree's nodes as arrays,
+    a node going left when its feature is at most its threshold (a missing feature goes the side the fit sent it)."""
+
+    def __init__(self, path=KEY_HEAD):
+        held = json.loads(path.read_text(encoding="utf-8"))
+        if tuple(held["features"]) != FEATURES:
+            raise ValueError(f"{path.name} was fitted on other features than engine/relations.py FEATURES")
+        self.threshold = float(held["threshold"])
+        self.baseline = float(held["baseline"])
+        self.trees = [{name: np.asarray(tree[name], dtype=np.float64 if name in ("threshold", "value") else np.int64)
+                       for name in ("feature", "threshold", "left", "right", "value", "missing_left")} for tree in held["trees"]]
+        self.meta = {key: value for key, value in held.items() if key != "trees"}
+
+    def probability(self, matrix: np.ndarray) -> np.ndarray:
+        raw = np.full(len(matrix), self.baseline)
+        rows = np.arange(len(matrix))
+        for tree in self.trees:
+            node = np.zeros(len(matrix), dtype=np.int64)
+            while True:
+                inner = tree["left"][node] >= 0
+                if not inner.any():
+                    break
+                x = matrix[rows, np.maximum(tree["feature"][node], 0)]
+                left = np.where(np.isnan(x), tree["missing_left"][node] == 1, x <= tree["threshold"][node])
+                node = np.where(inner, np.where(left, tree["left"][node], tree["right"][node]), node)
+            raw += tree["value"][node]
+        return 1.0 / (1.0 + np.exp(-raw))
+
+
+_HEAD = None
+_HEAD_LOCK = threading.Lock()
+
+
+def key_head() -> KeyHead:
+    """The process's one key head, loaded on first use."""
+    global _HEAD
+    with _HEAD_LOCK:
+        if _HEAD is None:
+            _HEAD = KeyHead()
+        return _HEAD
+
+
+def key_probabilities(tables) -> dict:
+    """{(child table, child column, parent table, parent column): (the key head's probability, the share of the child's
+    distinct values the parent holds as the join compares them, the share it holds by format or meaning)} of every
+    candidate key of ``tables`` (``key_pairs``), once per content within a request (``memoized``)."""
+    exact, formats, meaning = (FEATURES.index(name) for name in ("exact_share", "format_share", "meaning_90"))
+
+    def compute():
+        from engine import request_timing
+        with request_timing.span("key_head"):
+            pairs, matrix = key_pairs(tables)
+            probabilities = key_head().probability(matrix) if len(pairs) else np.zeros(0)
+        return {(child.table, child.name, parent.table, parent.name): (float(p), float(row[exact]), float(max(row[formats], row[meaning])))
+                for (child, parent), p, row in zip(pairs, probabilities, matrix)}
+    return memoized("key_probabilities", lambda: content_key(tables), compute, table_cells(tables))
+
+
 def discover_fks(tables, min_incl=0.9):
-    """The tables' many-to-one foreign keys (the module's inclusion-dependency rule)."""
+    """The tables' many-to-one keys: each child column's most probable parent at the key head's threshold or more; for a
+    child with none, the parent the Decisions API chooses among its candidates at ASK_FLOOR or more that hold VALUE_FLOOR
+    of its values (``decide_keys``). A key is ``mapped`` when fewer than ``min_incl`` of the child's distinct values equal a
+    parent value as the executed join compares them (its join reads ``key_mapping``)."""
     found = memoized("fks", lambda: (min_incl, content_key(tables)), lambda: _discover_fks(tables, min_incl),
                      table_cells(tables))
     return [dict(fk) for fk in found]
 
 
 def _discover_fks(tables, min_incl):
-    keys = {}                                                  # (table, col) -> set of its join keys
-    column_keys = {}                                           # a column's join keys, read at most once
-
-    def keys_of(table, index):
-        if (id(table), index) not in column_keys:
-            column_keys[(id(table), index)] = join_keys(cells(table, index))
-        return column_keys[(id(table), index)]
-
-    for t in tables:
-        for ci, c in enumerate(t["columns"]):
-            if _unique(keys_of(t, ci)):
-                keys[(t["name"], c)] = {key for key in keys_of(t, ci) if key is not None}
-    types = {}                                                 # a column's coltype, read at most once
-
-    def type_of(table, index):
-        if (id(table), index) not in types:
-            types[(id(table), index)] = coltype(cells(table, index))
-        return types[(id(table), index)]
-
+    threshold = key_head().threshold
+    best, asks = {}, {}
+    held = key_probabilities(tables)
+    for (child_table, child, parent_table, parent), (p, exact, _value) in held.items():
+        slot = (child_table, child)
+        if p >= threshold and (slot not in best or (p, parent_table, parent) > (best[slot][0], best[slot][1], best[slot][2])):
+            best[slot] = (p, parent_table, parent, exact)
+    for (child_table, child, parent_table, parent), (p, _exact, value) in sorted(held.items()):
+        if (child_table, child) not in best and p >= ASK_FLOOR and value >= VALUE_FLOOR:
+            asks.setdefault((child_table, child), []).append((parent_table, parent))
+    for slot, (parent_table, parent, chosen) in decide_keys(tables, asks).items():
+        best[slot] = (chosen, parent_table, parent, held[(*slot, parent_table, parent)][1])
+    order = {(table["name"], column): (t, c) for t, table in enumerate(tables) for c, column in enumerate(table["columns"])}
     fks = []
-    entities = _entity_words(tables)
-    for A in tables:
-        for axi, ax in enumerate(A["columns"]):
-            # The row-free conditions first; every condition below is required, so their order changes
-            # nothing but the cost. Most columns have no candidate parent and never read their cells.
-            candidates = []
-            for (bname, by), bset in keys.items():
-                if bname == A["name"]:
-                    continue                                   # a join FK lives ACROSS tables, never same-table
-                B = next(t for t in tables if t["name"] == bname)
-                if layout(A["columns"]) == layout(B["columns"]):
-                    # Tabs with the same columns are copies of one layout (monthly exports, one tab per keyword
-                    # list), never parent and child: a customer's Checklist "Avg. monthly searches" was linked to
-                    # Inspection's unique values of that measure on the identical name alone (2026-10-02).
-                    continue
-                # A foreign key needs a NAME/key-name signal, not merely value inclusion. Without one, a repeating
-                # measure/flag/low-cardinality-categorical column whose distinct values happen to fall inside an
-                # unrelated unique key (qty -> warehouse.wh_id; a 0/1 flag -> a {0,1} lookup; severity -> priority.level)
-                # is faked into an FK. Require some name evidence in BOTH cases; a UNIQUE (1:1) child needs a STRONGER
-                # signal, since two independent keys overlap by chance more readily than a repeating column does.
-                nb = _name_boost(ax, bname, by, entities)
-                if nb > 0.0:
-                    candidates.append((bname, by, bset, B, nb))
-            if not candidates:
-                continue
-            avals = [key for key in keys_of(A, axi) if key is not None]
-            if not avals:
-                continue
-            aset = set(avals)
-            many_to_one = len(aset) < len(avals)               # the FK column REPEATS (it is not itself unique)
-            best = None
-            for bname, by, bset, B, nb in candidates:
-                if not many_to_one and nb < 0.3:
-                    continue
-                if len(aset) > len(bset):
-                    continue                                   # FK side has <= the key's distinct cardinality
-                incl = len(aset & bset) / len(aset)
-                if incl < min_incl:
-                    continue
-                if type_of(A, axi) != type_of(B, B["columns"].index(by)):
-                    continue
-                conf = min(1.0, incl * 0.6 + nb + (0.2 if many_to_one else 0.0))
-                if best is None or conf > best[2]:
-                    best = (bname, by, conf, incl)
-            if best and best[2] >= 0.6:
-                fks.append({"from_table": A["name"], "from_col": ax, "to_table": best[0], "to_col": best[1],
-                            "conf": round(best[2], 2), "inclusion": round(best[3], 2)})
+    for (child_table, child), (p, parent_table, parent, exact) in sorted(best.items(), key=lambda item: order[item[0]]):
+        fks.append({"from_table": child_table, "from_col": child, "to_table": parent_table, "to_col": parent,
+                    "conf": round(p, 2), "inclusion": round(exact, 2), "mapped": exact < min_incl})
     return fks
+
+
+def decide_keys(tables, asks: dict) -> dict:
+    """The Decisions API's parent for each child column of ``asks`` ({(child table, child column): [(parent table, parent
+    column)]}): one closed question a child, among its candidates and none. A child table's questions go in one call
+    (ASK_BATCH a call), whose state is that table and its children's candidate tables, their first STATE_ROWS rows each, so
+    a call reads the same whatever other tables the request holds (saved references are weighed one by one, master.py);
+    each answer is kept in the process by its body and the transport that answered it (MEMO_DECISIONS), the calls at
+    once. {(child table, child column):
+    (parent table, parent column, probability)} for each child whose chosen parent reaches DECIDE_FLOOR. A call that
+    cannot be answered leaves its children out."""
+    if not asks:
+        return {}
+    from concurrent.futures import ThreadPoolExecutor
+
+    import engine.llm as llm
+    from engine.llm import LLMUnavailable, decide, decision_hash, decisions_payload
+    named = {str(table["name"]): table for table in tables}
+
+    def shown(name):
+        table = named[name]
+        return {"name": name, "columns": [str(column) for column in table["columns"]],
+                "rows": [["" if cell is None else str(cell)[:60] for cell in row] for row in table["rows"][:STATE_ROWS]]}
+
+    calls = []
+    for table in dict.fromkeys(child for child, _column in sorted(asks)):
+        children = [slot for slot in sorted(asks) if slot[0] == table]
+        for at in range(0, len(children), ASK_BATCH):
+            batch = children[at:at + ASK_BATCH]
+            others = sorted({other for slot in batch for other, _parent in asks[slot]}, key=list(named).index)
+            state = {"tables": [shown(table), *(shown(other) for other in others)]}
+            questions = {}
+            for n, (_table, column) in enumerate(batch):
+                criteria = {f"p{i + 1}": f'column "{parent}" of table "{other}"' for i, (other, parent) in enumerate(asks[(table, column)])}
+                criteria["none"] = "none of these columns"
+                questions[f"k{n}"] = {"instructions": KEY_QUESTION.format(column=column, table=table), "criteria": criteria}
+            calls.append((batch, state, questions))
+
+    def ask(call):
+        batch, state, questions = call
+        digest = (id(llm.DECISIONS_TRANSPORT), decision_hash(decisions_payload(state, questions)))
+        with _DECIDED_LOCK:
+            fields = _DECIDED.get(digest)
+        if fields is None:
+            try:
+                fields = decide(state, questions).fields
+            except LLMUnavailable:
+                return {}
+            with _DECIDED_LOCK:
+                _DECIDED[digest] = fields
+                while len(_DECIDED) > MEMO_DECISIONS:
+                    _DECIDED.pop(next(iter(_DECIDED)))
+        out = {}
+        for n, slot in enumerate(batch):
+            probabilities = fields[f"k{n}"]
+            option = max(sorted(probabilities), key=lambda name: probabilities[name])
+            if option != "none" and probabilities[option] >= DECIDE_FLOOR:
+                out[slot] = (*asks[slot][int(option[1:]) - 1], probabilities[option])
+        return out
+
+    from engine import request_timing
+    found = {}
+    with request_timing.span("key_decisions"), ThreadPoolExecutor(max_workers=min(8, len(calls))) as pool:
+        for part in pool.map(ask, calls):
+            found.update(part)
+    return found
+
+
+def key_mapping(tables, edge) -> list[tuple[str, str]]:
+    """(child cell, parent cell) for every distinct filled cell of ``edge``'s child column with a parent value: the parent
+    cell equal to it as the executed join compares them, else the one of its format (``format_key``, the first such
+    parent cell when several share it), else, for text, its nearest parent cell by meaning at MEANING_FLOORS' middle floor
+    and MEANING_MARGIN ahead of the next, over all its cells (CHILD_CELLS at a time). Sorted by the child cell."""
+    named = {table["name"]: table for table in tables}
+    child = _profile(named[edge["from_table"]], named[edge["from_table"]]["columns"].index(edge["from_col"]))
+    parent = _profile(named[edge["to_table"]], named[edge["to_table"]]["columns"].index(edge["to_col"]))
+    exact = {str(key): text for key, text in zip(parent.keys, cells(named[edge["to_table"]], parent.position))
+             if key is not None for text in (str(text).strip(),)}
+    out, rest = {}, []
+    for text in child.texts:
+        match = exact.get(text) if not child.numeric else None
+        if match is None:
+            match = parent.formats.get(format_key(text))
+        if match is not None:
+            out[text] = match
+        else:
+            rest.append(text)
+    if rest and not child.numeric and not parent.numeric:
+        options = _draw(parent.texts, PARENT_CELLS)
+        floor = MEANING_FLOORS[len(MEANING_FLOORS) // 2]
+        held = _vectors(options)
+        for start in range(0, len(rest), CHILD_CELLS):
+            part = rest[start:start + CHILD_CELLS]
+            similarity = _vectors(part) @ held.T
+            order = np.argsort(-similarity, axis=1, kind="stable")
+            for i, text in enumerate(part):
+                best = similarity[i, order[i, 0]]
+                second = similarity[i, order[i, 1]] if similarity.shape[1] > 1 else -1.0
+                if best >= floor and best - second >= MEANING_MARGIN:
+                    out[text] = options[int(order[i, 0])]
+    return sorted(out.items())
 
 
 def _explicit_fk(raw, tables):
@@ -344,32 +699,32 @@ def _fk_signature(edge):
 
 
 def relate(tables, explicit_fks=()):
-    """Preserve source rows and merge validated trusted edges with discovered scalar FKs."""
+    """Preserve source rows and merge validated trusted edges with the discovered keys an equi-join reads (a ``mapped``
+    key joins through its mapping, engine/prepared.py, and is not one of them)."""
     explicit = [_explicit_fk(edge, tables) for edge in explicit_fks]
     merged = list(explicit)
     signatures = {_fk_signature(edge) for edge in explicit}
-    # How strongly each declared local key's name names the parent it is declared to reference.
+    probabilities = key_probabilities(tables) if explicit else {}
+    # How probable the key head holds each declared local key's reference to the parent it is declared to reference
+    # (0 for one it never weighs: a reference within one table, or to a parent whose cells are not all distinct).
     declared_sources = {}
-    entities = _entity_words(tables)
     for edge in explicit:
         for column, target in zip(edge["from_cols"], edge["to_cols"]):
             key = (edge["from_table"], column)
-            declared_sources[key] = max(declared_sources.get(key, 0.0),
-                                        _name_boost(column, edge["to_table"], target, entities))
+            held = probabilities.get((edge["from_table"], column, edge["to_table"], target), (0.0, 0.0))[0]
+            declared_sources[key] = max(declared_sources.get(key, 0.0), held)
     for edge in discover_fks(tables):
-        # A sampled inclusion may suggest another parent for the same local
-        # key. It cannot override a trusted declaration (including a component
-        # of a composite key) or replace the encoder unit's declared referent,
-        # unless the declaration's name names its parent less than the key names
-        # the discovered one: Spider musical declares actor.Musical_ID -> actor.Actor_ID
-        # (held-out 324, 2026-10-17), and the key's own word names musical.Musical_ID.
+        # A discovered key may name another parent for a declared local key (a component of a composite key included).
+        # It never stands beside a trusted declaration the key head weighs, however it weighs the two; it stands beside
+        # one the head cannot weigh: Spider musical declares actor.Musical_ID -> actor.Actor_ID (held-out 324,
+        # 2026-10-17), a reference within one table, and Musical_ID's values are musical.Musical_ID's.
+        if edge["mapped"]:
+            continue
         signature = _fk_signature(edge)
         reverse = signature[2], signature[3], signature[0], signature[1]
         source = (edge["from_table"], edge["from_col"])
-        overridden = (source in declared_sources and
-                      _name_boost(edge["from_col"], edge["to_table"], edge["to_col"], entities)
-                      <= declared_sources[source])
+        overridden = source in declared_sources and declared_sources[source] > 0.0
         if not overridden and signature not in signatures and reverse not in signatures:
-            merged.append(edge)
+            merged.append({key: value for key, value in edge.items() if key != "mapped"})
             signatures.add(signature)
     return {"tables": tables, "fks": merged}

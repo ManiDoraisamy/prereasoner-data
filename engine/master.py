@@ -251,9 +251,10 @@ def _request_rows(stored_name, name, full, named, row_limit):
 def relevant_tables(user_id, source_tables, limit, row_limit):
     """Return saved references that the production FK graph can join to this request.
 
-    Selection delegates relationship inference to ``discover_fks``, which compares keys as the emitted SQL
-    equality join does (case-sensitive for text). A reference the uploads match only when case is ignored
-    is named in a warning, found by the same discovery over case-folded copies of the tables. Discovery
+    Selection delegates relationship inference to ``discover_fks`` and takes the keys the emitted SQL equality join
+    reads (case-sensitive for text: not a key whose values match only once their format or meaning is read, which
+    joins only through its mapping). A reference the uploads match only when case or format is set aside is named in a
+    warning, found by the same discovery over case-folded copies of the tables. Discovery
     reads every saved key; a reference over the ``row_limit`` budget then keeps the rows the request names
     (``_request_rows``) and says what it left out. Store failures are reported as warnings so an answer is
     never silently presented as reference-aware.
@@ -287,7 +288,7 @@ def relevant_tables(user_id, source_tables, limit, row_limit):
         working_names = {table["name"] for table in working}
         added, unjoined = [], []
         for stored_name, candidate in remaining:
-            edges = discover_fks([*working, candidate])
+            edges = [edge for edge in discover_fks([*working, candidate]) if not edge["mapped"]]
             if not _joined(edges, working_names, candidate):
                 unjoined.append((stored_name, candidate))
                 continue

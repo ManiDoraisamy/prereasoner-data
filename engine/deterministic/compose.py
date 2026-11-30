@@ -85,9 +85,8 @@ def lower_composition(slug, tables, schema, bindings, world, database):
         uploaded=uploaded,
         foreign_keys=foreign_keys,
         joins=edges,
-        bridge_name=graph["bridge"] if edges else None,
+        mapping=graph["mapping"] if edges else None,
         route_table=edges[0]["left_table"] if edges else fact,
-        route_column=edges[0]["left_col"] if edges else None,
         meaning_filter=meaning_filter,
         own_filters=own_filters,
         world_rate=None,
@@ -97,7 +96,7 @@ def lower_composition(slug, tables, schema, bindings, world, database):
         conversion=None,
         reference_columns=reference_schema(database, required, keys),
         reference_keys=keys,
-        bridge_key="world_key",
+        mapping_key="world_key",
         outer=True,
         projection=tuple(
             SelectedValue(names[column], source) for column, source in columns.items()

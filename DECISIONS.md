@@ -5,6 +5,101 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The keys between a request's tables are read by a learned head and the Decisions API, not by name rules; a key the values match only by format or meaning joins through its mapping, one table per joined column (2026-11-30)
+
+The owner's order (2026-11-30): joins by meaning, "semantic match, not stupid hard coded lookup", for the request's own
+tables as for the knowledgebase (the knowledgebase half: the entry below).
+
+- **What it replaces, all deleted.** `engine/relations.py` `_name_boost` and `_entity_words`: a candidate key needed a
+  name signal — the key's role word naming the parent table through `engine/sql_schema.py` `canon` (with its synonyms:
+  a nation is a country, a store a shop) and `SURROGATE_KEY_WORDS` (id, key, uid, code ...) — and 90% of its values equal
+  the parent's as the join compares them. `relate` let a discovered parent stand beside a declaration where the
+  declaration's name named its parent less well. Each request table's routed columns shared one
+  `"<table> connected to knowledgebase"` bridge told apart by a `"column"` field (`replace_bridge`, `_conn_bridge_name`).
+- **The decision** (`engine/relations.py`; docs/ARCHITECTURE.md, step 4). A candidate is a column of one table (two or
+  more distinct values) and a column of another table of another layout whose cells are all filled and distinct, holding
+  half the child's distinct values by format (`format_key`: a number by its value, so '1,001', '$1001.00' and 1001 are
+  one; a day by its date; a text by its letters and digits of any script without case) or by meaning (a draw of 64 child
+  cells, each one the format leaves unmatched read against at most 2,048 parent cells by bge-m3, at floors 0.85, 0.9 and
+  0.95 with a 0.02 margin over the next, read only when the format already matches a fifth of the draw). The key head,
+  300 gradient-boosted trees of at most 15 leaves (`engine/data/key_head.json`, run in numpy), reads 51 named features of
+  the pair: the shares exact, by format and by meaning, the share of the parent the child names, both columns' distinct
+  counts, repeats, blanks, whole numbers and their ranges, text lengths and digits, places, character trigrams of the
+  names, the bge-m3 similarities of the child's header to the parent's table, column, both and its own table, and how far
+  the parent's table names it ahead of every other table, and how many other parents hold its values. A child takes its
+  most probable parent at 0.95 or more. For a child left without one, its candidates at 0.05 or more whose parent holds
+  90% of its values are one closed Decisions question (and none), a call per child table whose state is that table and
+  its candidates' tables (8 rows each), its answer kept in the process by its body, taken at 0.65.
+- **Mapped keys.** A key fewer than 90% of whose values equal the parent's as the join compares them is `mapped`: the
+  equi-joins (planning's `relate`, compose's flattened view, saved references) do not take it; the request's links do,
+  through its mapping (`key_mapping`: each child cell's parent cell, equal, else by format, else by meaning), held in
+  the request database and read by the connected catalog (`engine/program/connected.py` `connect`).
+- **Fitted and measured on databases it never saw** (`training/keys`: features, fit, measure, promote; inputs and the
+  recorded API answers in the archive group `keys`). Spider's and BIRD's training databases, each table's first 2,000
+  rows, in three readings: as they are; each declared key's text values written another way (case, a separator, spaces);
+  and with its header neutral too ("Column C"); measured also with every table cut to 8 rows. Fitted on Spider's
+  calibration half and half of BIRD's, by a hash of the database's name; scored on the other halves (Spider: 391 true
+  keys, declared and judged real by both judges; BIRD: 190 declared, so a real key BIRD does not declare counts wrong),
+  right / wrong:
+
+  | held out | today's name rules | the head and the Decisions API |
+  |---|---|---|
+  | Spider, as they are | 276 / 3 | **303 / 5** |
+  | Spider, values written another way | 241 / 3 | **300 / 3** |
+  | Spider, neutral key headers | 13 / 9 | **175 / 15** |
+  | Spider, 8 rows a table | 129 / 13 | **141 / 7** |
+  | BIRD, as they are | 88 / 46 | **90 / 30** |
+  | BIRD, values written another way | 61 / 43 | **86 / 30** |
+  | BIRD, neutral key headers | 0 / 49 | **67 / 35** |
+  | BIRD, 8 rows a table | 43 / 33 | 37 / 27 |
+
+  More right keys on every reading but BIRD's eight-row one (6 fewer, with 6 fewer wrong), fewer wrong on all but
+  Spider as it is (2 more).
+- **Measured served** (spider/results/RESULTS.md, same date): the demo gate 92 of 92 before and after. Its seven
+  multi-table datasets with each child key column written messily (a text key another way, a whole-number id
+  zero-padded): 2 of 12 graded answers before, 8 after, and 2 -> 8 with the key headers neutral too; clean 12 of 12 both.
+  The four still wrong are joined in SQL, not in the connected workbook: the world path's plan equi-joins the tables
+  ("no foreign key relates sheet 'orders' to 'customers'"), and an anti-join compares the raw product names. Key
+  discovery costs a workbook's first question 0.2 to 0.5 s (its names' and cells' vectors and one round of Decisions
+  calls) and later ones nothing; on a 670,000-cell workbook its features take 1.7 s of CPU.
+- **Measured and not kept.** The head alone at 0.65 with the API at 0.8 (Spider 311 / 6, BIRD 92 / 33 as they are; more
+  wrong keys, and on six-row tables the head alone takes quantities as warehouse ids); the head at 0.9 (BIRD 87 / 26 at
+  the API's 0.8: a key fewer than today's); the API at 0.8 (BIRD 84 / 26 under a head at 0.95); a fourth training reading
+  of 8-row tables (fewer held-out keys at every threshold, the six-row cases unchanged); deeper, slower and smaller trees
+  (none ahead on both corpora); the head without its bge-m3 name similarities (Spider 263 / 10 against 268 / 2 at 0.65);
+  two closed questions saying a column of amounts, counts, ranks or flags names no row (BIRD as it is 83 / 31 and
+  84 / 31).
+- **Where it is still wrong.** On six rows of quantities 1 to 3 beside warehouse ids 1 to 4, or a 0/1 flag beside a
+  two-row lookup, the head leaves the pair to the API (0.92 and 0.72) and the API holds it a key (0.75, 0.96): the values
+  cannot tell, and neither can the API on six rows. `tests/test_compose.py` and `regress/run_regression.py` (the release
+  build's gate) now pin that the head alone takes no such key, not the old outcome; a ticket's severity read against a
+  table of priority levels with their service times, which the old rule's test called spurious, is taken as the key it is.
+- **One mapping table per joined column** (`engine/prepared.py` `replace_mapping`): `"<source table>_<column>-<target
+  table>_<column>"`, double-quoted in SQL (`orders_City-city_qid`, `orders_Product-products_name`), each listed in
+  `_mappings` (name, source, target, kind, cells). A column mapped into the knowledgebase holds each cell's entity
+  (value, world_type, world_key, country, world_qid, entity_qid, context; the target is the table and column whose value
+  world_key holds: a city's qid, a country's, state's or element's name, an entity's qid); a key into another request
+  table holds each cell's parent cell (value, target). Every reader of the bridges reads the column's own mapping:
+  `engine/knowledge_bridges.py` (the hybrid search's place filter included), `engine/knowledge_compose.py`,
+  `engine/knowledge_tables.py`, `engine/knowledge_query.py`, `engine/entities.py` (through `_bridge_select`),
+  `engine/deterministic/world.py` and `compose.py` (the plan's association table loses its `"column"` predicate),
+  `engine/program/connected.py` (places, entities and keys), `engine/prepared.py` `PlaceLink`/`EntityLink`/`KeyLink`
+  (`mapping`). The demo replay reads the 2026-11-18 snapshots' bridges as mappings (`regress/run_dev_decisions.py`
+  `maps_links`).
+- **The request's words** (`engine/prepared.py` `input_words`): every distinct text cell of the request's tables, its
+  bge-m3 vector filled when the key head first reads it (`word_vectors`; 0.13 s to hold a 250,000-cell table's 8,030).
+- **Hermetic suites read recorded model outputs** (`tests/recorded.py`): the public CI's job has no model stack and no
+  key, so under `tests/run_all.py` a hermetic suite reads the stock bge-m3 vectors and the Decisions answers the key
+  detector asks for from `tests/data/recorded_*` (recorded with `PREREASONER_RECORD=1`), the served outputs.
+- **A fault found on the way.** A cell reading as a number of a million digits ('1e999999', a BIRD database) made the
+  format key print the number and exhaust memory; such a number now keys by its text.
+- **What is left.** A mapped key joins the connected workbook but not yet a plan that joins in SQL (the world path's
+  multi-table plan, the typed AST's joins, compose's flattened view) or the Decisions path's value sets: those read the
+  key's mapping next.
+- **One writer.** `training/keys/promote.py` writes `engine/data/key_head.json` (tracked, pinned in
+  `weights_manifest.json` `committed_artifacts`); its inputs, features, vector store and the measurement's recorded
+  Decisions answers are the archive group `keys`. Rollback: the previous `engine/relations.py` and the manifest together
+  (git); the head has no earlier version.
 ## The knowledgebase join has a public number: SemTab's Tough Tables, cells as served F1 .654 at precision .901 (2026-12-01)
 
 Our own sets (messy, fresh dev) hold no question that needs a knowledgebase join, so the join by meaning of
