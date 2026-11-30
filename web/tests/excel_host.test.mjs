@@ -128,11 +128,12 @@ assert.match(dupes.tables[0].data, /customer \[column B\],customer \[column C\]/
 const errors = await runWorkbook([sheet('Errors', 'Visible', [['id', 'ratio'], [1, {type: 'error', value: '#DIV/0!'}]])]);
 assert.match(errors.tables[0].data, /#DIV\/0!/);
 
-// Hosts with ExcelApi 1.13 send merged areas: a merged group header prefixes its columns.
+// Hosts with ExcelApi 1.13 send merged areas: a merged group header prefixes its columns, and a name written over
+// two lines ("Order" over "ID") is read whole, as lib/workbook-import.js reads every line of a header (2026-11-30).
 const grouped = await runWorkbook([sheet('Grouped', 'Visible', [
   ['Order', 'Amounts', ''], ['ID', 'Net', 'Tax'], [1, 10, 2]
 ], {merges: [[0, 1, 1, 2]]})], 'Grouped', false, true);
-assert.match(grouped.tables[0].data, /^"?ID"?,Amounts Net,Amounts Tax\n1,10,2$/);
+assert.match(grouped.tables[0].data, /^"?Order ID"?,Amounts Net,Amounts Tax\n1,10,2$/);
 
 // The upload's worksheet limits hold per tab before any cell is read: two 6,000-row tabs are read, as their
 // uploaded .xlsx would be; a tab past 50,000 data rows or 256 columns is refused by name.
