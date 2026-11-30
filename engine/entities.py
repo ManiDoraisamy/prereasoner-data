@@ -319,10 +319,10 @@ class EntityQuery(RoutedQuery):
         return matched, rows
 
     def _city_matches(self, cells):
-        """Every city each cell can name, and the city names the cells matched: ({cell: [[qid, country name,
-        is_primary, population, cosine], ...]}, [name, ...]). A cell names the cities its city name names (``_nearest_rows``:
-        'Bombay' and 'Mumbaï' reach Mumbai, a misspelling the name it misspells), and ``_city_pairs`` picks one. Read at
-        preparation."""
+        """Every city each cell can name, and the city names the cells matched with the cities each names: ({cell:
+        [[qid, country name, is_primary, population, cosine], ...]}, {name: [qid, ...]}). A cell names the cities its
+        city name names (``_nearest_rows``: 'Bombay' and 'Mumbaï' reach Mumbai, a misspelling the name it misspells),
+        and ``_city_pairs`` picks one. Read at preparation."""
         matched, rows = self._nearest_rows(cells, "city", "qid, canon_country, is_primary, (props->>'population')::bigint")
         out = {}
         for cell, (surface, sim) in matched.items():
@@ -333,7 +333,8 @@ class EntityQuery(RoutedQuery):
                     found.append([qid, country, bool(primary), int(population or 0), round(sim, 4)])
             if found:
                 out[cell] = found
-        return out, sorted({surface for surface, _sim in matched.values()})
+        named = {surface: sorted({row[0] for row in rows.get(surface, ()) if row[0]}) for surface, _sim in matched.values()}
+        return out, {surface: qids for surface, qids in sorted(named.items()) if qids}
 
     def _name_matches(self, cells, wtype):
         """The entity of ``wtype`` each cell names: {cell: canonical name}, the canonical name of the cell's word of that

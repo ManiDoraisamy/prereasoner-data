@@ -9,6 +9,25 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The matched cities' vectors encoded in process: the 12,165-row file's table preparation 126.6 -> 45.9 s, its slow statements no longer the cities' vectors; the demo gate 92 of 92, its table preparation 84.5 -> 55.6 s (2026-11-30)
+
+- **The change** (DECISIONS.md, same date): `_city_vectors` encodes the matched city names with bge-small instead of
+  reading the same vectors from knowledgebase."words". Base: c203923c (the semantic join). Measured on this box against
+  production's knowledgebase through the proxy, `real_file_probe.py`, a fresh process each run:
+
+  | run | first question | table preparation | base image (untouched) | six right |
+  |---|---|---|---|---|
+  | b7eb2af1, before the join | 170.8 s | 41.8 s | 5.2 s | 6 |
+  | the join, a warm run | 164.8 s | 54.6 s | 13.9 s | 6 |
+  | the join, a cold run | 276.3 s | 126.6 s | 99.1 s | 6 |
+  | this change | 183.6 s | 45.9 s | 29.5 s | 6 |
+
+  Its slowest statements are now the base image (26 s, a read this change does not touch) and the reached city rows
+  (1.9 s); the decomposition probe (120 s) is most of the first question in every run. Later questions 9.2 to 21.6 s.
+- **Checks**: the demo gate (`tests.test_datasets`, default mode) 92 of 92, its knowledgebase-table preparation 55.6 s
+  over 22 tables (84.5 s with the read, 96.8 s before the join; the slowest 10.5 -> 6.8 s); tests.test_world,
+  test_geo, test_route_wired, test_nongeo and test_world_joins pass; `regress.run_regression --require-world` PASS.
+
 ## A column joins a knowledgebase table by meaning: the demo gate 92 of 92 before and after; the demo place datasets with their places written in six other languages 73 of 120 as served (67 engine alone) -> 117 of 120 (as served and engine alone); the knowledgebase-table preparation 96.8 -> 84.5 s over the gate, its column typing 36.3 -> 13.2 s (2026-11-30)
 
 - **The change** (DECISIONS.md, same date; `engine/kb_columns.py`). A column joins knowledgebase table T when the

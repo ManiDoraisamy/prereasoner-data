@@ -372,16 +372,52 @@ def test_a_city_cell_names_the_cities_of_its_nearest_name():
     try:
         q = EntityQuery.__new__(EntityQuery)
         q._rconn = lambda: connection
-        matches, names = q._city_matches(["Pariss", "Glenmont"])
+        matches, named = q._city_matches(["Pariss", "Glenmont"])
         q._prepared = lambda table: type("P", (), {"columns": {"city": {"cells": matches}}})()
         pairs = q._city_pairs([{"name": "t", "columns": ["city"], "rows": [["Pariss"], ["Glenmont"]]}], "t", "city")
     finally:
         kb.kb_columns = held
-    assert names == ["Paris"] and list(matches) == ["Pariss"], (names, matches)
+    assert named == {"Paris": ["Q830149", "Q90"]} and list(matches) == ["Pariss"], (named, matches)
     assert [candidate[0] for candidate in matches["Pariss"]] == ["Q90", "Q830149"], matches
     assert pairs == [("Pariss", "Q90")], pairs
     sql, params = connection.calls[0]
     assert "surface = ANY" in sql and params[0] == "city" and params[2] == ["Paris"], (sql, params)
+
+
+def test_the_matched_cities_vectors_are_encoded_without_a_database_read():
+    """A table's preparation read the bge-small vectors of the city names its cells matched from knowledgebase."words":
+    a cold read of 94 s for a 455-town column on production's knowledgebase (2026-11-30). They are the names' own
+    bge-small vectors, encoded in process: one entry a name and a city it names, and no statement at all."""
+    import engine.knowledge_query as knowledge_query
+    from engine.prepared import encode_city_vector
+
+    calls = []
+    q = knowledge_query.KnowledgeQuery.__new__(knowledge_query.KnowledgeQuery)
+    q._rconn = lambda: calls.append("connection") or None
+    encoded = []
+
+    class Embedder:
+        @staticmethod
+        def get():
+            return Embedder
+
+        @staticmethod
+        def encode(texts):
+            encoded.append(list(texts))
+            return np.array([[1.0, 0.0, 0.0] if text == "Paris" else [0.0, 1.0, 0.0] for text in texts], dtype=np.float32)
+
+    held = knowledge_query.Embedder
+    knowledge_query.Embedder = Embedder
+    try:
+        entries = q._city_vectors({"Paris": ["Q830149", "Q90"], "Bombay": ["Q1156"]})
+    finally:
+        knowledge_query.Embedder = held
+    assert not calls, "a database was read"
+    assert encoded == [["Bombay", "Paris"]], encoded
+    assert entries == [["bombay", "Q1156", encode_city_vector([0.0, 1.0, 0.0])],
+                       ["paris", "Q830149", encode_city_vector([1.0, 0.0, 0.0])],
+                       ["paris", "Q90", encode_city_vector([1.0, 0.0, 0.0])]], entries
+    assert q._city_vectors({}) == [] and encoded == [["Bombay", "Paris"]], "nothing to encode for no name"
 
 
 def test_a_non_place_cell_resolves_by_its_nearest_word():
@@ -478,6 +514,7 @@ TESTS = [
     test_a_share_the_first_cells_settle_reads_no_more,
     test_a_words_rows_are_read_by_their_stored_key,
     test_a_city_cell_names_the_cities_of_its_nearest_name,
+    test_the_matched_cities_vectors_are_encoded_without_a_database_read,
     test_a_non_place_cell_resolves_by_its_nearest_word,
     test_a_name_cell_takes_the_primary_canonical_name,
     test_the_typing_record_brackets_a_serve,

@@ -66,6 +66,21 @@ and sections each rule moves) before the selection replays.
   234 -> 228, DataBench dev 263 -> 262, messy 105 -> 104: a number naming every value that writes it put conditions
   in many readings that did not mean them.
 
+## The matched cities' vectors are encoded, not read from the knowledgebase (2026-11-30)
+
+A city column's preparation read the bge-small vectors of the city names its cells matched from knowledgebase."words",
+so a question's misspelt city word could be found among the sheet's cities (`engine/entities.py` `_nn`). The semantic
+join (below) joins city columns the exact lookup did not, so the read ran on more and larger columns. For the
+12,165-row file `nydoh_child_adult_care_food_program.csv` it took 94 s on a cold database, and the first question
+276.3 s against 170.8 s before the join.
+
+- **The decision** (`engine/knowledge_query.py` `_city_vectors`). The stored vector is the name's own bge-small vector
+  (db/sync/build_words.py embeds the surface with `engine/embeddings.py` Embedder; a check of 36 stored city vectors
+  found cosine 1.000 against the in-process encoding). Preparation encodes the matched names itself, one entry a name
+  and a city it names, and reads no database for them. The record and `RequestDatabase.nearest_city` are unchanged.
+- **Measured** (spider/results/RESULTS.md, same date): the file's table preparation 45.9 s (41.8 s before the join,
+  54.6 and 126.6 s with the read); no city-vector statement among its slow ones; six of six right.
+
 ## A column joins a knowledgebase table by meaning: the table's head and half its cells, each cell its nearest word (2026-11-30)
 
 The owner's order: no exact lookup decides a knowledgebase join ("Inde" is India), a named-dimension model names the

@@ -25,7 +25,6 @@ Class graph:  KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, EntityQuery)
     - schema / _encode / _layers  resolve to TableQuery, but run on the UNIFIED qwen (overlaid in __init__).
 """
 from __future__ import annotations
-import json
 import os
 import re
 
@@ -402,11 +401,11 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
             if not world_type or not cells:
                 continue
             if world_type == "city":
-                matches, names = self._city_matches(cells)
+                matches, named = self._city_matches(cells)
                 qids = sorted({candidate[0] for found in matches.values() for candidate in found})
                 columns[column] = {"type": "city", "cells": matches, "countries": self._city_countries(qids)}
                 reached_cities.update(qids)
-                cities.extend(self._city_vectors(names))
+                cities.extend(self._city_vectors(named))
             else:
                 matches = self._name_matches(cells, world_type)
                 keys = sorted({matches.get(cell) or cell for cell in cells})
@@ -517,18 +516,17 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         return {key: {"country": countries.get(key, key if world_type == "country" else None),
                       "qid": qids.get(key.lower())} for key in keys}
 
-    def _city_vectors(self, names):
-        """(norm, qid, vector) of the city names the cells matched (``_city_matches``), read by the keys the index
-        stores for them (engine/kb_columns.py ``norms``). Read at preparation."""
-        from engine.kb_columns import kb_columns
-        norms = kb_columns().norms("city", names)
-        if not norms:
+    def _city_vectors(self, named):
+        """(norm, qid, vector) of each city name the cells matched and each city it names (``_city_matches``): the
+        name's bge-small vector (engine/embeddings.py Embedder), encoded here. It is the vector knowledgebase."words"
+        stores for the name (db/sync/build_words.py), which this read from PostgreSQL until 2026-11-30: a cold read of
+        up to 94 s for a 455-town column on production's knowledgebase. Read at preparation; reads no database."""
+        surfaces = sorted(named)
+        if not surfaces:
             return []
-        cursor = self._rconn().cursor()
-        cursor.execute('SELECT norm, qid, embedding::text FROM knowledgebase."words" '
-                       "WHERE type='city' AND qid IS NOT NULL AND embedding IS NOT NULL AND norm = ANY(%s) "
-                       "ORDER BY norm, qid, id", (norms,))
-        return [[norm, qid, encode_city_vector(json.loads(text))] for norm, qid, text in cursor.fetchall()]
+        vectors = Embedder.get().encode(surfaces)
+        return [[normalize_surface(surface), qid, encode_city_vector(vector)]
+                for surface, vector in zip(surfaces, vectors) for qid in named[surface]]
 
     def _reached_rows(self, table, qids):
         """{"columns", "rows"} of the knowledgebase table's rows with ``qids``. Read at preparation."""
