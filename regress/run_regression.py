@@ -5,7 +5,7 @@ Two tiers, run together:
     REAL engine (live routing: compose view-stack vs typed-AST planner) on in-memory SQLite. No Postgres needed.
   * WORLD (iff KB_PG_PASSWORD): the world-model-join golden cases (regress/world_cases.py) against a seeded
     world Postgres — the product's differentiator (city->country resolution, "total amount in France"=270).
-The offline run loads the encoder (Engine) and the Schema.org class interpreter
+The offline run loads the encoder (Engine) and the knowledgebase-column head and word vectors
 (run_bundle_checks) from the image's bundle, so a bundle serving cannot load fails the build.
 
 Exit non-zero if ANY case regresses. Designed to be the test step in cloudbuild.yaml (runs inside the built
@@ -184,33 +184,28 @@ def run_unit_checks():
 
 
 def run_bundle_checks(eng):
-    """The Schema.org class interpreter must load from the bundle baked into THIS image.
+    """The knowledgebase-column head and word vectors must load from the bundle baked into THIS image and read a table.
 
-    Serving loads it when KnowledgeQuery is constructed, which needs Postgres; the build has none, so
-    this runs the same serving loader on the gate's encoder and decodes one table. Every production
-    container failed this load from 2026-09-14 to 2026-09-23 (the head's recorded encoder identity
-    included a README.md that never ships) while serving swallowed the error."""
-    import math
-
-    from engine.knowledge_typing import KnowledgeTypingMixin
-    print("\n=== MODEL BUNDLE (Schema.org class interpreter) ===")
-    table = {"name": "offices", "columns": ["city", "country"],
-             "rows": [["Paris", "France"], ["Berlin", "Germany"], ["Madrid", "Spain"]]}
+    Serving loads them (engine/kb_columns.py kb_columns) when a request's table is prepared, which needs Postgres; the
+    build has none, so this runs the same loader and reads one table: its country column named the country table by
+    the head, and each country cell its own word by meaning (nearest, which never asks the API). Every production
+    container failed the load of its predecessor, the Schema.org class interpreter, from 2026-09-14 to 2026-09-23 (the
+    head's recorded encoder identity included a README.md that never ships) while serving swallowed the error."""
+    from engine.kb_columns import kb_columns
+    print("\n=== MODEL BUNDLE (knowledgebase columns) ===")
+    columns = [("city", ["Paris", "Berlin", "Madrid"]), ("country", ["France", "Germany", "Spain"])]
     try:
-        interpreter = KnowledgeTypingMixin._schema_interpreter(eng.enc)
-        report = interpreter.interpret_table(table)
+        reader = kb_columns()
+        named = reader.tables(columns)
+        words = reader.nearest(columns[1][1], "country")
     except Exception as exc:  # noqa: BLE001 - a load failure is THE failure this gate reports
-        print(f"  FAIL schema_interpreter_loads: {type(exc).__name__}: {exc}")
-        return ["bundle:schema_interpreter_loads"]
-    scores = [prop["score"] for prop in report["properties"]]
-    if len(scores) != len(interpreter.properties) or not all(
-        math.isfinite(score) and 0.0 <= score <= 1.0 for score in scores
-    ):
-        print(f"  FAIL schema_interpreter_decodes: {len(scores)} property scores for "
-              f"{len(interpreter.properties)} trained properties, or a score outside [0, 1]")
-        return ["bundle:schema_interpreter_decodes"]
-    print(f"  ok   schema_interpreter_loads (head {interpreter.identity[:12]}, "
-          f"{len(report['classes'])} class(es) decoded)")
+        print(f"  FAIL kb_columns_loads: {type(exc).__name__}: {exc}")
+        return ["bundle:kb_columns_loads"]
+    if named[1][0] != "country" or set(words) != set(columns[1][1]):
+        print(f"  FAIL kb_columns_reads: the country column named {named[1]!r}, its cells' words {words!r}")
+        return ["bundle:kb_columns_reads"]
+    print(f"  ok   kb_columns_loads ({len(reader.classes)} tables; the city column named {named[0][0]!r}, "
+          f"the country column {named[1][0]!r}, {len(words)} of 3 cells their word)")
     return []
 
 
