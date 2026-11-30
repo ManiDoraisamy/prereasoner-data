@@ -3,9 +3,9 @@ from __future__ import annotations
 
 
 from engine.sheet.grid import Grid
-from engine.sheet.line_facts import LABEL_VALUE, LineFacts, line_facts
+from engine.sheet.line_facts import LABEL_VALUE, OVER_TIE_FIGURES, LineFacts, _no_chance, line_facts, places, sums_to, unit_of
 from engine.sheet.line_model import final_scores, line_features, load_model
-from engine.sheet.names import (BAND, HEADER, NOTE, RECORD, S_ABOVE_TABLE, S_ALONE_AFTER_GAP, S_ALONE_AFTER_TOTAL, S_ALONE_BEFORE_HEADER, S_ALONE_OVER_REPEATS, S_ALONE_STYLED, S_ARITHMETIC_TIE, S_AUTOFILTER_TOP, S_BELOW_TABLE, S_FIGURES, S_FORMULA_CLOSES_BLOCK,
+from engine.sheet.names import (BAND, HEADER, NOTE, RECORD, S_ABOVE_TABLE, S_ALONE_AFTER_GAP, S_ALONE_AFTER_TOTAL, S_ALONE_BEFORE_HEADER, S_ALONE_OVER_PARTS, S_ALONE_OVER_REPEATS, S_ALONE_STYLED, S_ARITHMETIC_TIE, S_AUTOFILTER_TOP, S_BELOW_TABLE, S_FIGURES, S_FORMULA_CLOSES_BLOCK,
                                 S_FORMULA_COMPUTED, S_FORMULA_TOTAL, S_FROZEN_LAST, S_GROUP_TIE, S_JOINED_ABOVE, S_JOINED_BELOW, S_LABEL_VALUE, S_MERGED_OVER_COLUMNS, S_MODEL, S_NAMES_BODY, S_SPANNED_KEY, S_STYLE_OF_HEADER, S_TEXT_LINE, TITLE, TOTAL,
                                 V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
 from engine.sheet.values import year_number
@@ -281,6 +281,58 @@ def _over_repeated_labels(grid: Grid, facts: dict[int, LineFacts], heads: dict[i
     return {r for found in shared.values() if len(found) >= 2 for r in found}
 
 
+PARTS_LEAST = 2     # a lone label heads a breakdown of at least this many lines of figures
+
+
+def _over_parts(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[str]], printed: dict[int, list[str]], leftmost: int) -> set[int]:
+    """Lone labels in the key column over a breakdown of the table's whole: the lines of figures under each, down to the
+    next such label or a header, add up (sums_to) to a printed line of the table, on at least OVER_TIE_FIGURES of its
+    figures and half of them ("Year of construction" over nine periods whose homes add up to "All homes", and again
+    "Number of stories", "Major outside wall construction" over theirs: a survey's table of characteristics, each
+    label naming the lines under it). A printed line among them (a region over its divisions) is no part of the sum,
+    and the tie must be no chance of the table's length (_no_chance). By the arithmetic alone: a record that lacks its
+    figures, a lone name among names, adds up to nothing."""
+    rows = sorted(facts)
+    lone = [r for r in rows if r not in heads and r not in printed and facts[r].filled == 1 and facts[r].text == 1
+            and facts[r].longest <= 60 and facts[r].first_col == leftmost]
+    if not lone or not printed:
+        return set()
+    numbers = {r: {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER} for r in rows}
+    totals = [r for r in printed if numbers.get(r)]
+    figured = sum(1 for r in rows if numbers[r])
+    found: set[int] = set()
+    for at, label in enumerate(lone):
+        end = lone[at + 1] if at + 1 < len(lone) else None
+        parts: list[int] = []
+        for r in rows[rows.index(label) + 1:]:
+            if r == end or r in heads:
+                break
+            if r not in printed and numbers[r]:
+                parts.append(r)
+        if len(parts) < PARTS_LEAST:
+            continue
+        added: dict[int, float] = {}
+        counted: dict[int, int] = {}
+        written: dict[int, int] = {}
+        for r in parts:
+            for c, v in numbers[r].items():
+                added[c] = added.get(c, 0.0) + v
+                if v:
+                    counted[c] = counted.get(c, 0) + 1
+                    written[c] = max(written.get(c, 0), places(v))
+        for total in totals:
+            if parts[0] <= total <= parts[-1]:
+                continue
+            own = {c: v for c, v in numbers[total].items() if v}
+            tied = [c for c, v in own.items() if counted.get(c, 0) >= PARTS_LEAST
+                    and sums_to(added.get(c, 0.0), v, counted[c], unit_of(max(written.get(c, 0), places(v))))]
+            if (len(tied) >= OVER_TIE_FIGURES and len(tied) * 2 >= len(numbers[total])
+                    and _no_chance(figured, [abs(own[c]) / (unit_of(max(written.get(c, 0), places(own[c]))) or 1.0) for c in tied])):
+                found.add(label)
+                break
+    return found
+
+
 def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[str]], printed: dict[int, list[str]]) -> dict[int, tuple[str, tuple[str, ...]]]:
     """Every line's role given its header and printed lines: bands, notes, titles and records follow from where each line sits."""
     rows = sorted(facts)
@@ -292,6 +344,7 @@ def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[
             last_figures = r
     leftmost = min(f.first_col for f in facts.values())
     panels = _over_repeated_labels(grid, facts, heads, leftmost)
+    breakdowns = _over_parts(grid, facts, heads, printed, leftmost)
     roles: dict[int, tuple[str, tuple[str, ...]]] = {}
     for r in rows:
         f = facts[r]
@@ -342,6 +395,8 @@ def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[
                 roles[r] = (BAND, (S_ALONE_AFTER_TOTAL,))
             elif r in panels:
                 roles[r] = (BAND, (S_ALONE_OVER_REPEATS,))
+            elif r in breakdowns:
+                roles[r] = (BAND, (S_ALONE_OVER_PARTS,))
             else:
                 roles[r] = (RECORD, (S_TEXT_LINE,))
             continue

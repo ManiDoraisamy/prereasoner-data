@@ -34,10 +34,11 @@ def words_of(text: str) -> tuple[str, ...]:
 
 @dataclass(frozen=True, slots=True)
 class Atom:
-    """One possible condition. group says which conditions cannot combine: two on one column, or two on a line's label, keep the policy's distinct-column rule."""
+    """One possible condition. group says which conditions cannot combine: two on one column, or two on a line's label, keep the policy's distinct-column rule. run: a run of a column's values read from one the reading names (Decoder run_atoms), scored as that value."""
     condition: Condition
     group: int
     names: tuple[str, ...]
+    run: bool = False
 
 
 class _LazyArrays(dict):

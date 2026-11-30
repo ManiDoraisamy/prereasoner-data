@@ -11,13 +11,15 @@ from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+import numpy as np
+
 from engine.sheet.formulas import column_letter
 from engine.sheet.grid import Grid, clean
-from engine.sheet.line_facts import block_spans
+from engine.sheet.line_facts import block_spans, places, sums_to, unit_of
 from engine.sheet.line_roles import read_roles, repeats_line, spanned_columns
 from engine.sheet.model import Axis, Cell, Column, Context, Line, Note, Stray, TabModel, Table
 from engine.sheet.names import (AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, BLANK, DATE, DERIVED, F_CURRENCY, F_DATE, F_GENERAL, F_NUMBER, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_ROW_ARITH, FX_VOLATILE, HEADER, KEY, LABEL, MEASURE, MIXED, NOTE,
-                                P_DAY, P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
+                                P_DAY, P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_KEY_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
                                 STRAY_ERROR, STRAY_LABEL, STRAY_MARKER, STRAY_NOTE, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TITLE, TOTAL, V_BLANK, V_BOOL, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
 from engine.sheet.payload import TabPayload
 from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, digit_period, figure_share, number_with_word, parse_period, quantity_of, section_year, year_number
@@ -909,7 +911,7 @@ def _printed_kinds(printed: list[Line], last_record_row: int) -> None:
     rows = {line.row for line in printed}
     for at, line in enumerate(printed):
         reads_printed = line.scope is not None and any(line.scope[0] <= r <= line.scope[1] for r in rows if r != line.row)
-        if S_GROUP_TIE in line.signals and not reads_printed:
+        if (S_GROUP_TIE in line.signals or S_KEY_TIE in line.signals) and not reads_printed:
             line.role = SUBTOTAL
         elif reads_printed or (at == len(printed) - 1 and line.row > last_record_row):
             line.role = TOTAL
@@ -948,6 +950,158 @@ def _lines_of_subtotals(records: list[Line], printed: list[Line], grid: Grid) ->
         if len(members) >= _SUBTOTAL_LINES and not any(member.section for member in members):
             for member in members:
                 member.section, member.summed = (line.label,), True
+
+
+_KEY_NUMBERS = 100        # a column of whole numbers holding at most this many distinct values may be a key (a year, a code)
+_KEY_TOTAL_LINES = 3      # a value marks totals on at least this many lines...
+_KEY_TOTAL_SHARE = 0.8    # ...when at least this share of them, among those with a figure and two lines to add, tie
+_KEY_TOTAL_MEMBERS = 2    # a total adds at least this many lines
+
+
+def _key_totals(columns: list[Column], records: list[Line], printed: list[Line]) -> tuple[set[int], dict[int, str]]:
+    """Lines of a long table that add up the lines agreeing with them on every other key: an age group's "Total" over
+    the other age groups of each year, region, race and sex; a county's line over its towns of each year. By the
+    arithmetic alone, whatever the words: a printed subtotal of each group, never a line to add, count or rank with
+    the lines it adds (2026-11-30: "the average deaths per age group", "the top two age brackets" and the sums over a
+    county's towns took the Total among them). Returns the rows of the records that are such totals, and
+    {row: section} for the records a total names (below).
+
+    The keys are those of the text columns, the columns of dates and years and the whole-number columns of at most
+    _KEY_NUMBERS values (codes) that the others need to tell the lines apart, each dropped in turn, the most values
+    first, when the rest tell them apart as well: a column of few whole numbers so dropped is a count (a town's few
+    permits beside its county's code), and a figure only where the table has no other; a column of flags beside each
+    figure tells no line apart and splits no group. For a key column and a value of it on at least _KEY_TOTAL_LINES lines, a line holding the value ties when
+    half of its nonzero figures, and at least one, equal (line_facts.sums_to) the sum over the records that hold
+    another value and the same values in every other key, but those the column fixes (each of its values one value
+    there: an age group's own code). At least _KEY_TOTAL_MEMBERS records are added, and the value marks totals when at
+    least _KEY_TOTAL_SHARE of its lines tie; only the lines that tie are taken. A value on more than half the lines
+    names no total. A line printed already (a subtotal its block's arithmetic found) is tested beside the records and
+    never added.
+
+    Where several text values of one column mark totals (at least _KEY_TOTAL_LINES of them: the county names, not one
+    "Total"), each total names the records it adds: its value is their section, as a subtotal's label names its block
+    (_lines_of_subtotals), and "the towns of Arapahoe County in 2010" reads them."""
+    texts: list[int] = []
+    wholes: list[int] = []
+    others: list[int] = []
+    for column in columns:
+        cells = [line.cells[column.position] for line in records if column.position in line.cells]
+        if not cells:
+            continue
+        if (column.role in (KEY, LABEL) and all(cell.kind == V_TEXT for cell in cells)) or all(cell.kind in (V_DATE, V_PERIOD) for cell in cells):
+            texts.append(column.position)
+        elif all(cell.kind == V_NUMBER for cell in cells):
+            numbers = {cell.value for cell in cells}
+            if all(float(n).is_integer() for n in numbers) and len(numbers) <= _KEY_NUMBERS:
+                (texts if all(year_number(n) for n in numbers) else wholes).append(column.position)
+            else:
+                others.append(column.position)
+    if not texts + wholes or not others + wholes:
+        return set(), {}
+    lines = records + printed
+    adds = np.arange(len(lines)) < len(records)
+    codes = {position: _codes(lines, position) for position in texts + wholes}
+
+    def told_apart(positions: list[int]) -> int:
+        """How many records the positions tell apart."""
+        return np.unique(np.stack([codes[p][0][: len(records)] for p in positions], axis=1), axis=0).shape[0] if positions else 1
+
+    keys = texts + wholes
+    apart = told_apart(keys)
+    for position in sorted(keys, key=lambda p: (-len(np.unique(codes[p][0][: len(records)])), p)):
+        rest = [p for p in keys if p != position]
+        if told_apart(rest) == apart:
+            keys = rest
+    figures = others or [p for p in wholes if p not in keys]
+    if not keys or not figures:
+        return set(), {}
+    taken, named = _key_totals_by(lines, adds, codes, keys, figures)
+    return {lines[i].row for i in taken if adds[i]}, {lines[i].row: name for i, name in named.items()}
+
+
+def _codes(lines: list[Line], position: int) -> tuple[np.ndarray, list]:
+    """A column as integer codes over the lines, a blank cell its own code, and the value of each code."""
+    ids: dict = {}
+    held = np.fromiter((ids.setdefault(None if (cell := line.cells.get(position)) is None else cell.value, len(ids)) for line in lines),
+                       dtype=np.int64, count=len(lines))
+    return held, list(ids)
+
+
+def _key_totals_by(lines: list[Line], adds: np.ndarray, codes: dict[int, tuple[np.ndarray, list]], keys: list[int],
+                   figures: list[int]) -> tuple[set[int], dict[int, str]]:
+    """_key_totals over the lines (adds: the records, which alone are added). The lines a line would add are its
+    group's records (the same values in every other key) less those holding its own value: each group's sums, and
+    each value's sums within it, are counted once for every line (numpy), and a line's members are their difference.
+    Returns the indices of the lines that tie, and {index: section} for the records a total names."""
+    def value(line: Line, position: int):
+        cell = line.cells.get(position)
+        return None if cell is None else cell.value
+
+    numbers = [[v if isinstance(v := value(line, f), (int, float)) else None for f in figures] for line in lines]
+    matrix = np.array([[np.nan if n is None else float(n) for n in row] for row in numbers], dtype=float).reshape(len(lines), len(figures))
+    present = ~np.isnan(matrix)
+    plain = np.where(present, matrix, 0.0)
+    written = np.array([[places(n) if n is not None else 0 for n in row] for row in numbers], dtype=np.int64).reshape(len(lines), len(figures))
+    adding = adds.astype(float)
+    half = len(lines) / 2
+
+    def counted(group: np.ndarray, size: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        """Per code: its records, and per figure their sum and their numbers."""
+        def each(weights: np.ndarray) -> np.ndarray:
+            return np.stack([np.bincount(group, weights=weights[:, i] * adding, minlength=size) for i in range(len(figures))], axis=1)
+        return np.bincount(group, weights=adding, minlength=size), each(plain), each(present.astype(float))
+
+    def combined(columns: list[np.ndarray]) -> np.ndarray:
+        """One code per distinct combination of the columns' codes."""
+        if not columns:
+            return np.zeros(len(lines), dtype=np.int64)
+        return np.unique(np.stack(columns, axis=1), axis=0, return_inverse=True)[1].reshape(-1)
+
+    taken: set[int] = set()
+    named: dict[int, str] = {}
+    for key in keys:
+        held_codes, held_values = codes[key]
+        lines_of = np.bincount(held_codes, minlength=len(held_values))
+        if not any(_KEY_TOTAL_LINES <= lines_of[at] <= half for at, held in enumerate(held_values) if held is not None):
+            continue
+        fixed = {other for other in keys if other != key
+                 and np.unique(held_codes * len(codes[other][1]) + codes[other][0]).size == len(held_values)}
+        group_of = combined([codes[other][0] for other in keys if other != key and other not in fixed])
+        pair_of = combined([group_of, held_codes])
+        groups, pairs = int(group_of.max()) + 1, int(pair_of.max()) + 1
+        group_lines, group_sums, group_numbers = counted(group_of, groups)
+        pair_lines, pair_sums, pair_numbers = counted(pair_of, pairs)
+        members = group_lines[group_of] - pair_lines[pair_of]
+        added = group_sums[group_of] - pair_sums[pair_of]
+        cells = group_numbers[group_of] - pair_numbers[pair_of]
+        most = np.zeros((groups, len(figures)), dtype=np.int64)     # the most decimal places each figure of each group is written with
+        np.maximum.at(most, group_of, written)
+        own = present & (plain != 0)
+        # only a figure within the widest gap sums_to allows can tie; sums_to decides each of those
+        near = own & (cells > 0) & (np.abs(added - plain) <= np.maximum(0.005, (cells + 1) / 2 + 1e-9))
+        hits = np.zeros(len(lines), dtype=np.int64)
+        for at, i in zip(*np.nonzero(near)):
+            hits[at] += bool(sums_to(float(added[at, i]), float(plain[at, i]), int(cells[at, i]), unit_of(int(most[group_of[at], i]))))
+        own_count = own.sum(axis=1)
+        considered = (members >= _KEY_TOTAL_MEMBERS) & (own_count > 0)
+        tie = considered & (hits > 0) & (hits * 2 >= own_count)
+        considered_of = np.bincount(held_codes, weights=considered.astype(float), minlength=len(held_values))
+        tied_of = np.bincount(held_codes, weights=tie.astype(float), minlength=len(held_values))
+        marking = [at for at, held in enumerate(held_values)
+                   if held is not None and _KEY_TOTAL_LINES <= lines_of[at] <= half and considered_of[at] >= _KEY_TOTAL_LINES
+                   and tied_of[at] >= _KEY_TOTAL_SHARE * considered_of[at]]
+        totals = tie & np.isin(held_codes, marking)
+        taken.update(int(i) for i in np.nonzero(totals)[0])
+        names = [at for at in marking if isinstance(held_values[at], str)]
+        if len(names) < _KEY_TOTAL_LINES:
+            continue
+        order = np.argsort(group_of, kind="stable")
+        bounds = np.searchsorted(group_of[order], np.arange(groups + 1))
+        for i in np.nonzero(totals & np.isin(held_codes, names))[0]:
+            for j in order[bounds[group_of[i]]:bounds[group_of[i] + 1]]:
+                if adds[j] and held_codes[j] != held_codes[i]:
+                    named.setdefault(int(j), held_values[held_codes[i]])
+    return taken, named
 
 
 def _stray_key_lines(columns: list[Column], records: list[Line]) -> set[int]:
@@ -1145,6 +1299,16 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
             column.role = SECTION_LABEL
         column.unit = _unit_of(column) or column.unit
     strays.sort(key=lambda s: (s.row, s.position))
+    key_totals, key_names = _key_totals(columns, records, printed)
+    if key_totals:
+        moved = [line for line in records if line.row in key_totals]
+        records = [line for line in records if line.row not in key_totals]
+        for line in moved:
+            line.role, line.signals = SUBTOTAL, (*line.signals, S_KEY_TIE)
+        printed = sorted(printed + moved, key=lambda line: line.row)
+    for line in records:
+        if line.row in key_names and not line.section:
+            line.section, line.summed = (key_names[line.row],), True
     columns = columns + _part_columns(columns, records, printed)
     columns = columns + _section_months(columns, records, printed, grid.typed)
     header_grain: dict[int, str | None] = {}

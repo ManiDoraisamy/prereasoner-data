@@ -1,0 +1,143 @@
+{
+ "calls_batch": "2026-11-30-judge-runs-freshjudge-33756",
+ "commit": "25752e4d1ebc42d814c3e90c879b70c9a327b8cc",
+ "date": "2026-11-30",
+ "dirty": true,
+ "questions": 186,
+ "retry_tokens_sent": [
+  7794,
+  4916
+ ],
+ "seconds": 2513.4,
+ "set": "fresh_judge",
+ "tag": "judge-runs",
+ "totals": {
+  "clicked_right": 142,
+  "domain": {
+   "health": {
+    "n": 40,
+    "right": 30
+   },
+   "other": {
+    "n": 146,
+    "right": 103
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 178,
+    "right": 133
+   },
+   "asked": {
+    "n": 2,
+    "right": 0
+   },
+   "error": {
+    "n": 6,
+    "right": 0
+   }
+  },
+  "final_right": 133,
+  "first": {
+   "answer": {
+    "n": 176,
+    "right": 108
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 9,
+    "right": 0
+   }
+  },
+  "first_right": 108,
+  "form": {
+   "average": {
+    "n": 36,
+    "right": 28
+   },
+   "comparison": {
+    "n": 14,
+    "right": 11
+   },
+   "date_period": {
+    "n": 10,
+    "right": 10
+   },
+   "filtered_count": {
+    "n": 33,
+    "right": 19
+   },
+   "filtered_sum": {
+    "n": 56,
+    "right": 36
+   },
+   "group_by": {
+    "n": 3,
+    "right": 2
+   },
+   "lookup": {
+    "n": 1,
+    "right": 0
+   },
+   "top_n": {
+    "n": 15,
+    "right": 13
+   },
+   "yes_no": {
+    "n": 18,
+    "right": 14
+   }
+  },
+  "level": {
+   "None": {
+    "n": 7,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 91,
+    "right": 61
+   },
+   "likely_wrong": {
+    "n": 21,
+    "right": 7
+   },
+   "very_likely_correct": {
+    "n": 38,
+    "right": 37
+   },
+   "very_likely_wrong": {
+    "n": 29,
+    "right": 3
+   }
+  },
+  "n": 186,
+  "retried": {
+   "False": {
+    "n": 157,
+    "right": 105
+   },
+   "True": {
+    "n": 29,
+    "right": 28
+   }
+  },
+  "route": {
+   "None": {
+    "n": 6,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 179,
+    "right": 108
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}

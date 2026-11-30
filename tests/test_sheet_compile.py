@@ -274,6 +274,69 @@ def test_a_groups_subtotal_is_printed_wherever_it_stands():
     assert not _tab(rows).tables[0].printed
 
 
+def test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed():
+    """A state portal's long table prints each year, region and sex's "Total" age group beside the age groups it adds
+    up (regress/sets/fresh_dev, the opioid deaths of 2026-11-30: "the average deaths per age group" and "the top two age
+    brackets" took the Total among them). Its figure is the sum of the lines agreeing with it on every other key, so it
+    is a printed subtotal by arithmetic, whatever its word, and never a line to add, count or rank."""
+    def rows_of(total_of):
+        rows = [["Year", "Region", "Sex", "Age Group", "Deaths"]]
+        for year in (2001, 2002, 2003):
+            for region in ("NYC", "Rest"):
+                for sex in ("F", "M"):
+                    ages = {"0-24": year % 7 + 2, "25-44": year % 5 + 11, "45-64": year % 3 + 23, "65+": 4 + len(region)}
+                    for age, n in ages.items():
+                        rows.append([year, region, sex, age, n])
+                    rows.append([year, region, sex, "Total", total_of(year, region, sex, ages)])
+        return rows
+    table = _tab(rows_of(lambda year, region, sex, ages: sum(ages.values()))).tables[0]
+    assert len(table.printed) == 12 and all(line.role == SUBTOTAL and names.S_KEY_TIE in line.signals for line in table.printed)
+    assert all(line.cells[3].value != "Total" for line in table.lines) and len(table.lines) == 48
+    # contrastive: the Total adds its age groups in only some of the groups (a published rate in the others): it names
+    # no total, and every line stays a record
+    table = _tab(rows_of(lambda year, region, sex, ages: sum(ages.values()) if year == 2001 and sex == "F" else 9)).tables[0]
+    assert not table.printed and len(table.lines) == 60
+    # negative: the "Total" line holds a rate over all ages, no sum of the lines beside it
+    table = _tab(rows_of(lambda year, region, sex, ages: round(sum(ages.values()) / len(ages), 1))).tables[0]
+    assert not table.printed and len(table.lines) == 60
+    # one word marks every total ("Total"): it names no lines
+    table = _tab(rows_of(lambda year, region, sex, ages: sum(ages.values()))).tables[0]
+    assert not any(line.summed or line.section for line in table.lines)
+
+
+def test_a_long_tables_totals_name_the_lines_they_add():
+    """A state's long table gives each year's county line beside the towns it adds up, the towns' own names saying
+    nothing of their county (regress/sets/fresh_dev, the building permits of 2026-11-30: "the towns of Arapahoe County
+    in 2010" read the county's line itself). Each county's name marks totals, so each names its towns: their section,
+    as a subtotal's label names its block. The town's few permits tell no line apart, so they are a figure, not a key
+    splitting a county from its towns."""
+    counties = {1: ("ADAMS COUNTY", {"Arvada": (3, 2857), "Aurora": (12, 39978), "Unincorp. Area": (9, 8855)}),
+                3: ("ALAMOSA COUNTY", {"Alamosa": (4, 8796), "Hooper": (0, 103), "Unincorp. Area": (3, 6575)}),
+                5: ("ARAPAHOE COUNTY", {"Centennial": (3, 10055), "Foxfield": (1, 689), "Unincorp. Area": (2, 8491)}),
+                7: ("BACA COUNTY", {"Campo": (0, 109), "Vilas": (0, 114), "Unincorp. Area": (1, 1388)})}
+
+    def rows_of(county_of):
+        rows = [["County Code", "Area", "Year", "Permits", "Population"]]
+        for year in (2010, 2011, 2012):
+            lines = []
+            for code, (county, towns) in counties.items():
+                for town, (permits, people) in towns.items():
+                    rows.append([code, town, year, permits + year % 3, people + year - 2010])
+                    lines.append(rows[-1])
+            for code, (county, towns) in counties.items():
+                members = [line for line in lines if line[0] == code]
+                rows.append([code, county, year, *county_of(sum(line[3] for line in members), sum(line[4] for line in members))])
+        return rows
+    table = _tab(rows_of(lambda permits, people: (permits, people))).tables[0]
+    assert len(table.printed) == 12 and all(line.role == SUBTOTAL for line in table.printed)
+    assert len(table.lines) == 36 and all(line.summed for line in table.lines)
+    by_town = {(line.cells[1].value, line.cells[0].value, line.cells[2].value): line.section for line in table.lines}
+    assert by_town[("Aurora", 1, 2011)] == ("ADAMS COUNTY",) and by_town[("Unincorp. Area", 5, 2012)] == ("ARAPAHOE COUNTY",)
+    # contrastive: the county lines are estimates of their own, no sums: they are records, and name nothing
+    table = _tab(rows_of(lambda permits, people: (permits + 7, people * 2 + 1))).tables[0]
+    assert not table.printed and len(table.lines) == 48 and not any(line.section for line in table.lines)
+
+
 def test_published_whole_numbers_tie_within_their_rounding():
     """A published total of rounded whole numbers misses the sum of its lines by their rounding (here by 2 in five
     million). Small counts tie only exactly, and so do figures with fractions."""
@@ -287,6 +350,70 @@ def test_published_whole_numbers_tie_within_their_rounding():
     rows = [["Area", "Rate"], ["a", 1234567.5], ["b", 2345678.25], ["c", 1456789.0], ["d", 345679.0], ["e", 5382715.0]]
     table = _tab(rows).tables[0]
     assert not table.printed and len(table.lines) == 5, "fractions were not rounded to whole numbers: a miss of 1.25 is no tie"
+
+
+def test_published_decimals_tie_within_their_rounding():
+    """A survey publishes its figures rounded to hundredths: a region's homes are the sum of its two divisions' to the
+    hundredth on most columns and a hundredth off on the others (regress/sets/fresh_dev, the EIA housing table of
+    2026-11-30: 3.15 beside 0.99 and 2.15, 5.1 beside 1.1 and 3.99). Each published cell moves the sum by half a unit
+    of its last place, so the region is the subtotal of its divisions; a figure further off than its rounding is not."""
+    def rows_of(northeast):
+        return [["Area", "All", "Detached", "Attached", "Small", "Large", "Mobile"],
+                ["Northeast", *northeast],
+                ["New England", 5.88, 3.34, 0.3, 0.99, 1.1, 0.14],
+                ["Middle Atlantic", 16.04, 7.89, 1.65, 2.15, 3.99, 0.36],
+                ["Midwest", 27.04, 18.58, 1.33, 1.95, 4.2, 0.97],
+                ["East North Central", 18.55, 12.59, 0.91, 1.49, 2.94, 0.63],
+                ["West North Central", 8.5, 5.99, 0.43, 0.47, 1.26, 0.35]]
+    table = _tab(rows_of([21.92, 11.23, 1.95, 3.15, 5.1, 0.5])).tables[0]
+    assert {line.cells[0].value for line in table.printed} == {"Northeast", "Midwest"}
+    assert [line.section for line in table.lines][:2] == [("Northeast",), ("Northeast",)]
+    # contrastive: two figures five hundredths off, more than two cells' rounding can move a sum
+    table = _tab(rows_of([21.92, 11.23, 1.95, 3.19, 5.14, 0.5])).tables[0]
+    assert "Northeast" not in {line.cells[0].value for line in table.printed}
+
+
+def test_a_lone_label_over_a_breakdown_of_the_whole_heads_it():
+    """A survey's table of characteristics breaks one whole down again and again, each time under a label alone on its
+    line, with no style and no gap (regress/sets/fresh_dev, the EIA housing table of 2026-11-30: "Year of construction",
+    "Major outside wall construction"; "how many wall materials", "the top two wall materials" read every line of
+    the table). The lines under each label add up to the whole, a printed line: the label heads them. A lone name in a
+    list of figures (a state with none) adds up to nothing and stays a record."""
+    rows = [["Characteristic", "All", "Detached", "Attached"],
+            ["All homes", 123.53, 77.07, 7.45],
+            ["Year of construction", None, None, None],
+            ["Before 1980", 63.84, 42.17, 3.41], ["1980 to 1999", 33.46, 19.32, 2.6], ["2000 or later", 26.25, 15.56, 1.43],
+            ["Major outside wall construction", None, None, None],
+            ["Siding", 45.44, 31.14, 2.45], ["Brick", 33.37, 17.52, 2.51], ["Wood", 18.8, 12.63, 1.1], ["Other", 25.9, 15.78, 1.39]]
+    table = _tab(rows).tables[0]
+    sections = {line.cells[0].value: line.section for line in table.lines}
+    assert sections["1980 to 1999"] == ("Year of construction",) and sections["Brick"] == ("Major outside wall construction",)
+    assert [line.cells[0].value for line in table.printed] == ["All homes"]
+    # negative: a state without figures among states is no label over a breakdown
+    rows = [["State", "Homes", "Owned"], ["Alabama", 2.2, 1.5], ["Alaska", None, None], ["Arizona", 2.9, 1.9],
+            ["Arkansas", 1.3, 0.9], ["California", 14.0, 7.7], ["Colorado", 2.4, 1.6]]
+    table = _tab(rows).tables[0]
+    assert not any(line.section for line in table.lines) and len(table.lines) == 6
+
+
+def test_a_total_under_a_header_of_years_is_printed():
+    """A state agency's emissions by state and year (regress/sets/fresh_dev, 2026-11-30): a header of the years 1970 to
+    2022 as numbers, fifty-one lines, "Total of states" at the foot beside the changes in percent. The header's years
+    are an axis, never added into a total: read with them, no total under them tied. The published total misses the
+    exact sum of its lines in the early years and its rates of change are no sums; on nine tenths of its figures it
+    is the largest of its column and within its near share of the column's sum, a printed total."""
+    years = list(range(2013, 2023))
+    states = [[f"s{at}", *(10 + at + 3 * k for k in range(len(years)))] for at in range(12)]
+    sums = [sum(line[1 + k] for line in states) for k in range(len(years))]
+    table = _tab([["State", *years], *states, ["Total", *sums]]).tables[0]
+    assert [line.cells[0].value for line in table.printed] == ["Total"] and len(table.lines) == 12
+    rated = [["State", *years, "Change"], *[[*line, 1.5 + at] for at, line in enumerate(states)],
+             ["Total of states", *(round(total * 1.01) for total in sums), 2.5]]
+    table = _tab(rated).tables[0]
+    assert [line.cells[0].value for line in table.printed] == ["Total of states"] and len(table.lines) == 12
+    # negative: the last line is a state like the others, no total of them
+    table = _tab([["State", *years], *states, ["s99", *(30 + k for k in range(len(years)))]]).tables[0]
+    assert not table.printed and len(table.lines) == 13
 
 
 def test_running_balance_is_not_a_total():
@@ -1322,7 +1449,7 @@ TESTS = [
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
-    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_bands_give_sections,
+    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,

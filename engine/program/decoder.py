@@ -81,6 +81,8 @@ RANK_COUNT_MOST = 50           # a rank keeps at most this many when the questio
 _ROUND = 9                     # scores compare at this many places, so a float's last bits, which follow the order terms were added in, never break a tie
 _CLOSE = 1e-8
 NAMED_VALUES_MOST = 4          # as many values as the reading's set question reads as named together (closed.VALUE_SET_MOST)
+RUN_ANCHORS = 3                # a run of a column's values is read from its three likeliest values the reading names
+RUN_PRIOR = -0.1               # a run scores as the value it is read from, just under it: the value alone is listed first
 _LINK_SLOTS = {SLOT_MEASURE: 0, SLOT_KEY: 0, SLOT_SHOWN: 0, SLOT_VALUE: 1, SLOT_CONTAINS: 1, SLOT_LINE: 1, SLOT_SECTION: 1, SLOT_TABLE: 2}
 _ATOM_KINDS = {IsNumber: 0, IsBlank: 1, InSection: 3, OnLine: 4}
 
@@ -266,8 +268,13 @@ class _Conditions:
 
 
 def _without_choices(atoms: list) -> list:
-    """The atoms that are not a choice among named values (OneOf): only a rank's frames take those."""
-    return [option for option in atoms if not isinstance(option.payload.condition, OneOf)]
+    """The atoms that are not a choice among named values (OneOf): only a rank's frames take those. A run of a column's
+    values (Decoder.run_atoms) is no choice: it keeps lines as one value does."""
+    return [option for option in atoms if not isinstance(option.payload.condition, OneOf) or option.payload.run]
+
+
+def _digits(text: str) -> bool:
+    return any(character.isdigit() for character in text)
 
 
 def _is_text(rank: Rank | Show, text: str) -> "Check | None":
@@ -590,6 +597,100 @@ class _Search:
                     out.append(index.atom_of(OneOf(Col(table.id, position), tuple(sorted(named[:NAMED_VALUES_MOST], key=fold if kind is str else None))), position))
         return out
 
+    def run_atoms(self, table: CatalogTable, index: TableIndex) -> list[Atom]:
+        """"30 and older", "500 or more employees", "built before 1970", "aged 30 to 39": lines kept by a run of a
+        column's values, each a bin of numbers ("30-34", "35-39" ... "45+"; "Before 1950", "1950 to 1959" ...), no
+        one of which the question names (regress/sets/fresh_dev, 2026-11-30: each answered one bin). From each of a
+        text column's RUN_ANCHORS likeliest values the reading scores (a value; a number the question states that a
+        column of bins holds as a value, "3" among "1", "2", "3", "4", "5 or more"; a phrase only one value holds, "30" of
+        "30-34"), over the values its section holds in the
+        sheet's order, as far as each beside it holds a digit: the value and every one after it, those after it, the
+        value and every one before it, those before it; and from two such values of one list, both and every one
+        between. Each is one condition (OneOf) scored as the value it is read from, just under it (RUN_PRIOR): which
+        run, if any, the question means is the choice's among the listed answers. By the digits alone: a list of
+        names holds no run."""
+        prefix = f"{table.id}."
+        candidates: list[tuple[float, str, int, str]] = []     # (score, coordinate, column, the value it names)
+
+        def runs_in(position: int) -> bool:
+            return 0 <= position < len(table.columns) and position not in index.date_columns and table.columns[position].kind != "number"
+
+        for name in self.positive(SLOT_VALUE):
+            body = name.split(":", 1)[1]
+            if body.startswith(prefix):
+                position, _, value = body[len(prefix):].partition("=")
+                if runs_in(int(position)):
+                    candidates.append((self.s(name), name, int(position), value))
+        # a number the question states that a column of bins holds as a value ("three or more bedrooms": "3" among
+        # "1", "2", "3", "4", "5 or more") names that value
+        for name in self.positive(SLOT_NUMBER):
+            number = float(name.split(":", 1)[1])
+            if number.is_integer():
+                text = str(int(number))
+                for position in range(len(table.columns)):
+                    if runs_in(position) and any(cell and fold(cell) == text for cell in table.texts[position]):
+                        candidates.append((self.s(name), name, position, text))
+        # a phrase only one of a column's values holds ("30" of "30-34") names that value
+        for name in self.positive(SLOT_CONTAINS):
+            body = name.split(":", 1)[1]
+            if body.startswith(prefix):
+                position, _, rest = body[len(prefix):].partition("=")
+                head, _, tail = rest.rpartition("=")
+                text = fold(head if head and tail in ANCHORS else rest)
+                if runs_in(int(position)):
+                    holding = {fold(cell): cell for cell in table.texts[int(position)] if cell and text in fold(cell)}
+                    if len(holding) == 1:
+                        candidates.append((self.s(name), name, int(position), next(iter(holding.values()))))
+        anchors: dict[int, list[tuple[str, str]]] = {}
+        for _, name, position, value in sorted(candidates, key=lambda item: (round(-item[0], _ROUND), item[1], item[2])):
+            held = anchors.setdefault(position, [])
+            if _digits(value) and len(held) < RUN_ANCHORS and all(fold(other) != fold(value) for other, _ in held):
+                held.append((value, name))
+        out: list[Atom] = []
+        for position, held in sorted(anchors.items()):
+            column = Col(table.id, position)
+            filtered = coordinate(SLOT_FILTER, column.name)
+            runs: dict[tuple[str, ...], tuple[str, ...]] = {}
+            placed: list[tuple[tuple[str, ...], int, str]] = []
+            for value, name in held:
+                for ordered, at in self._run_lists(table, position, value):
+                    placed.append((ordered, at, name))
+                    for run in (ordered[at:], ordered[at + 1:], ordered[:at + 1], ordered[:at]):
+                        if len(run) >= 2:
+                            runs.setdefault(tuple(sorted(run, key=fold)), (filtered, name))
+            for (first, a, name_a), (second, b, name_b) in combinations(placed, 2):
+                if first == second and abs(a - b) >= 2:
+                    run = first[min(a, b):max(a, b) + 1]
+                    runs.setdefault(tuple(sorted(run, key=fold)), (filtered, name_a, name_b))
+            for values, names in runs.items():
+                out.append(Atom(OneOf(column, values), position, names, run=True))
+        return out
+
+    def _run_lists(self, table: CatalogTable, position: int, value: str) -> list[tuple[tuple[str, ...], int]]:
+        """The values of a column around one, as a run reads them, in each section that holds it ("3" among the rooms
+        and among the bedrooms): those the section's lines hold, each once, in the sheet's order, as far on each side
+        as each holds a digit; and where the value stands among them."""
+        texts = table.texts[position]
+        want = fold(value)
+        sections = list(dict.fromkeys(line.section for line, text in zip(table.lines, texts) if text and fold(text) == want))
+        out = []
+        for section in sections:
+            ordered: list[str] = []
+            seen: set[str] = set()
+            for line, text in zip(table.lines, texts):
+                if text and line.section == section and fold(text) not in seen:
+                    seen.add(fold(text))
+                    ordered.append(text)
+            at = next(i for i, text in enumerate(ordered) if fold(text) == want)
+            low, high = at, at
+            while low > 0 and _digits(ordered[low - 1]):
+                low -= 1
+            while high + 1 < len(ordered) and _digits(ordered[high + 1]):
+                high += 1
+            if high > low:
+                out.append((tuple(ordered[low:high + 1]), at - low))
+        return out
+
     def said_words(self) -> tuple[tuple[str, str], float] | None:
         """The question's own two words for a versus's outcomes ("more or less than 2126"): the likeliest word the reading
         scores positively for the left number above the other, and the likeliest different one for it below, with the two
@@ -639,7 +740,7 @@ class _Search:
         return [option for option, _ in held]
 
     def atom_score(self, atom: Atom) -> float:
-        return sum(self.s(name) for name in atom.names)
+        return sum(self.s(name) for name in atom.names) + (RUN_PRIOR if atom.run else 0.0)
 
     def without_shared(self, held: list[_Option]) -> list[_Option]:
         """A column's conditions for the second side of a contrast: the coordinate both sides fill, the column's own, counts once."""
@@ -707,6 +808,7 @@ class _Search:
                 if not_equal:
                     out.append(index.atom_of(NotEquals(Col(table.id, position), value), position))
         out.extend(self.one_of_atoms(table, index))
+        out.extend(self.run_atoms(table, index))
         for name in self.by_slot.get(SLOT_LINE, ()):
             body = name.split(":", 1)[1]
             owner, _, rest = body.partition("=")

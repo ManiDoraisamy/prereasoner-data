@@ -63,6 +63,48 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   next measurement.
 
 
+## The find half's shapes read: a long table's totals over their other keys, published decimals within their rounding, a lone label over a breakdown, a header of years, a run of bins; fresh dev's first answers 382 -> 398 of 507 as the Sheets sidebar sends it (the find half 103 -> 120 of 187), unwarned and wrong 50 -> 41; the four other dev sets at their references or one answer better (WikiTableQuestions dev 234 -> 235 of 300); the judge half 102 -> 108 first answers of 186, 128 -> 133 as served, 138 -> 142 with every Retry clicked (2026-11-30)
+
+- **What changed** (DECISIONS, 2026-11-30, the entry of the same day on long tables' totals). Five rules, each from
+  misses of fresh dev's find half read against their sheets, each generic (arithmetic or digits, no word list), each
+  with a regression test that fails on the code before it.
+- **The sheet's own fingerprints** (every dev workbook as the client sends it, 325: tables, lines, printed lines and
+  sections). The key totals move 4 workbooks (Colorado's building permits, the opioid deaths, a hospital maternity
+  file and a procedure-rate file: their totals printed, none a record wrongly so on inspection); published decimals 2
+  (the EIA housing table, an FHWA traffic table; a first version printed a coefficient of variation and tied a growth
+  rate, and the two percent share removed both); the lone labels with the flags 3 (the two EIA characteristics tables,
+  the Census Bureau's enterprise sizes); the header of years 1 (the EIA state emissions). WikiTableQuestions,
+  DataBench, messy and the demo datasets: no table moves.
+- **Fresh dev, each step** (`python -m regress.run_dev_decisions --sets freshdev --upload sidebar --record`, against
+  `regress/results/dev_decisions/r3-sidebar-722` at 722048ae; first answers right, unwarned and wrong):
+
+  | Step | First answers right of 507 | Gained | Lost | Unwarned wrong |
+  |---|---|---|---|---|
+  | 722048ae | 382 (rounds 1-2: 279 of 320; the find half 103 of 187) | | | 50 |
+  | + key totals and their names | 387 (279; 108) | 5 | 0 | 47 |
+  | + decimals, lone labels, a header of years | 392 (279; 113) | 5 | 0 | 44 |
+  | + a run of bins | 398 (278; 120) | 7 | 1 | 41 |
+  | withdrawn: + what a number or phrase names | 391 (273; 118) | 5 | 12 | 42 |
+
+  The loss of the runs: FD-0244 ("the average of Balance Services in January 2024"), right before and asked after.
+- **The four other dev sets** (`--sets wtq,databench,messy,demo --demo-maps --record` against the committed
+  references): WikiTableQuestions dev 234 -> 235 of 300 (nt-10545 asked -> right; unwarned and wrong 25 -> 29: nt-1344
+  and nt-12998 asked -> wrong, nt-11848 and nt-4381 flagged wrong -> wrong, their marks moved by the candidates the runs
+  add); DataBench dev 263 of 300 both (unwarned and wrong 14 -> 13: 058_US/18 wrong -> asked); messy 105 of 120 and the
+  demo datasets 86 of 91, every label the same. The four references are kept from these records
+  (`regress/results/dev_decisions/runs-parity`), and fresh dev's is kept at this code over all its 507 questions, the
+  workbooks whole (`--sets freshdev --record --keep`: 369 first answers right; it held the first 320 only); the
+  recorded calls of every run of this entry are in
+  `regress/sets/calls/2026-11-30-{kn,kt,near,runs,units,probe-runs,runs-keep}-*`.
+- **The judge half** (`python -m regress.run_frozen --set judge --upload`, totals only; 722048ae: 102 first, 128 as
+  served, 138 with every Retry clicked): 102 -> 108 first answers, 128 -> 133 as served, 138 -> 142 with every
+  Retry clicked, of 186 (`regress/sets/frozen_reads/2026-11-30-judge-runs.json`; 9 questions with no first answer, 6
+  with none at the end, both runs). The judge half's workbooks are none of those the rules were written from.
+- **Still missed in the find half**, by workbook: the IRS's state migration (6: the destination given only as a FIPS
+  code, four "Total Migration" lines nested in one key column), the IRS's historical excise table (6: headings nested
+  three deep), the FHWA's traffic release (5: a press release's pages), the births and fertility rates (rates whose
+  "Total" is no sum), the enterprise sizes' bins beside "<500" (4).
+
 ## Fresh dev's third round, the baselines at 722048ae: the engine's first answers 103 of the find half's 187 (rounds one and two: 279 of 320), Gemini 4 Neon alone 179 of 187; the judge half, read for totals only, 102 of 186 first, 128 as served and 138 with every Retry clicked; DataBench training's find questions 327 of 400 (2026-11-30)
 
 - **The sets** (a8ca9f91; `regress/sets/README.md`). 64 public workbooks downloaded after the second round's, split

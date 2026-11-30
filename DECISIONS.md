@@ -5,6 +5,67 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A long table's totals over their other keys are printed and name the lines they add; published decimals tie within their rounding; a lone label over a breakdown of the whole heads it; a header's years are no figures; a run of bins is one condition (2026-11-30)
+
+Written from fresh dev's third round (the find half, 187 questions on 32 new workbooks, read for diagnosis), each
+miss read against its sheet as the Sheets sidebar sends it; each rule generic, by arithmetic or digits, none a word
+list. Each compile rule was checked by the sheet's own fingerprints over every dev workbook (325: the tables, lines
+and sections each rule moves) before the selection replays.
+
+- **A long table's total over the lines agreeing with it on every other key** (`engine/sheet/compiler.py`
+  `_key_totals`, `_key_totals_by`; `names.py` `S_KEY_TIE`). A state portal's opioid deaths give each year, region,
+  race and sex a "Total" age group beside the age groups it adds; a building-permit file gives each county's line
+  beside its towns, year by year. Nothing printed them: "the average deaths per age group" and "the top two age
+  brackets" took the Total among them, and the sums over a county's towns read the county's own line. The keys are
+  those of the text, date and year columns and the whole-number columns of at most 100 values that the others need
+  to tell the lines apart, each dropped in turn, the most values first, when the rest tell them apart as well: a
+  town's few permits beside its county's code are a count, and a flag beside each figure splits no group (the Census
+  Bureau's enterprise sizes, each industry's "01: Total"). A value of a key column marks totals when, on three lines
+  or more, four fifths of its lines with a figure sum (line_facts.sums_to) the records holding another value and the
+  same values in every other key but those the column fixes; only the lines that tie are printed. Lines printed
+  already are tested beside the records and never added. Where three values of one column or more mark totals (the
+  county names, not one "Total"), each total's value is the section of the records it adds, as a subtotal's label
+  names its block: "the towns of Arapahoe County in 2010" reads them. Four workbooks of the 325 move.
+- **Published decimals tie within their rounding** (`engine/sheet/line_facts.py` `sums_to`, `places`, `unit_of`,
+  `_no_chance`). A survey publishes its figures to hundredths: a region's homes are its two divisions' sum to the
+  hundredth on most columns and a hundredth off on the others (3.15 beside 0.99 and 2.15). A tie allowed the cells'
+  rounding only for whole numbers. Each tie now reads the unit its cells are written in (the most decimal places of
+  the cells and the figure; past six places a figure is computed, not written, and ties to the cent): half a unit a
+  cell, and at most DECIMAL_SHARE, two percent, of the figure. Without that share a coefficient of variation of 2.2,
+  within a tenth's rounding of 1.1 and 1.2, was printed as their total; a growth rate of 0.1 against 0.2 "tied".
+  Whole numbers keep their rule. The chance rule counts a figure in its unit (9.22 is 922 hundredths, not nine). Two
+  workbooks move.
+- **A lone label over a breakdown of the whole** (`engine/sheet/line_roles.py` `_over_parts`, `S_ALONE_OVER_PARTS`).
+  A survey's table of characteristics breaks one whole down again and again under labels alone on their lines, with
+  no style and no gap ("Year of construction", "Major outside wall construction"): each was a record without
+  figures and named nothing, so "how many wall materials" counted every line of the table. A lone label in the key
+  column whose lines of figures, to the next such label, add up to a printed line of the table (on two figures or
+  more and half of its own, no chance of the table's length) heads them. A lone name among names adds up to
+  nothing. Three workbooks move, with the flags of the first rule.
+- **A header's years are no figures** (`line_facts.axis_lines`). A line of three numbers or more, each a year one
+  constant step from the last (1970 ... 2022 over fifty-one states), is a header's axis: the readings that add lines
+  up skip it, where its years entered every column's sum and no total under them tied, not even an exact one. A count
+  1, 2, 3, 4 may be figures and stays one. **A near total's rates** (`_near_ties`, `NEAR_TIE_MOST`): a total at the
+  foot within its near share of the column's sum on nine tenths of its figures, not all of them ("Total of states"
+  beside its own changes in percent). One workbook moves.
+- **A run of bins** (`engine/program/decoder.py` `run_atoms`, `_run_lists`; `engine/program/index.py` `Atom.run`).
+  "30 and older", "500 or more employees", "built before 1970": the lines a question keeps are a run of a column's
+  values, each a bin ("30-34", "35-39" ... "45+"; "Before 1920", "1920 to 1945" ...), none of which it names. From a
+  text column's three likeliest anchors (a value the reading scores; a number it states that the column holds as a
+  value, "3" among "1", "2", "3", "4", "5 or more"; a phrase only one of its values holds, "30" of "30-34"), in each
+  section holding the value, over the values the section holds in the sheet's order as far as each beside it holds a
+  digit: the value and every one after it, those after it, the value and every one before it, those before it, and
+  from two anchors of one list both and every one between. Each is one condition (OneOf) scored as its anchor's value
+  just under it (RUN_PRIOR), offered wherever a value is (a total, a count, an average): which run the question means
+  is the choice's among the listed answers. A list of names, no value holding a digit, holds no run.
+- **Measured and withdrawn.** Scoring each run with the comparison it reads (at least, above, at most, below): the
+  reading's own comparison over a column of mixed bins ("Column A is at least 3", which keeps no "5 or more") was then
+  listed first and chosen. And naming in the fused reading what a stated number or phrase names in the sheet (the
+  values that write the number, the one value a phrase is part of, an amount's thousandth and millionth against a
+  column published in thousands): fresh dev's first answers 398 -> 391 (12 lost, 5 gained), WikiTableQuestions dev
+  234 -> 228, DataBench dev 263 -> 262, messy 105 -> 104: a number naming every value that writes it put conditions
+  in many readings that did not mean them.
+
 ## A column joins a knowledgebase table by meaning: the table's head and half its cells, each cell its nearest word (2026-11-30)
 
 The owner's order: no exact lookup decides a knowledgebase join ("Inde" is India), a named-dimension model names the
