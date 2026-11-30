@@ -39,6 +39,16 @@ Systems:
                answer-format rule was a line this run added to the prompt; it is the retry's own now
                (engine/retry.py ANSWER_FIRST), the request sent is the same text, and an answer recorded before then
                is found by the body it was recorded under (recorded_key).
+  sonnet, haiku
+               Claude Sonnet 5.5 (default effort high) and Claude Haiku 5.5 (default medium), as neon and opus: the frontier's stand-in for
+               progress checks between launches (owner, 2026-11-30), each other model's figure read from its
+               ratio to Sonnet on the same questions; the real models are read at a launch
+  neon-answer, opus-answer, fable-answer, sonnet-answer, haiku-answer
+               the same models as black boxes (owner, 2026-11-30): each question's whole tables in the prompt as
+               CSV (READ_SYSTEM), the answer back as a list of values, no query; a workbook's questions asked one
+               after another so the provider's cache serves its tables. A request estimated past READ_TOKENS is not
+               sent (outcome "too long", counted wrong). Graded as the engine's rows are, each value one row; on the
+               messy set (READ_ROWS_SETS), whose keys grade a label beside its figure, the answer is rows.
 
 Every API answer is kept by its request body's hash: the Decisions API's in regress/sets/calls, each written model's in
 regress/sets/public/calls/<system>/, so a rerun replays it and a clone reproduces the records. New answers go to this
@@ -86,8 +96,9 @@ from regress import eval_sets
 PUBLIC = eval_sets.SETS / "public"
 SAMPLES = PUBLIC / "samples"
 WORK = eval_sets.REPO / "regress" / "results" / "public"
-FRONTIER = ("neon", "opus", "fable")     # the systems in which a model writes the query for every question
-SYSTEMS = ("engine", "prereasoner", *FRONTIER)
+FRONTIER = ("neon", "opus", "fable", "sonnet", "haiku")     # the systems in which a model writes the query for every question
+READERS = ("neon-answer", "opus-answer", "fable-answer", "sonnet-answer", "haiku-answer")     # the systems in which a model reads the whole tables and answers, no query
+SYSTEMS = ("engine", "prereasoner", *FRONTIER, *READERS)
 # Our own dev sets, read by the models that write every query (the owner's table, 2026-11-29: each model alone on every row): a
 # workbook as a client sends it, every worksheet one table under its first line (run_dev_decisions.UPLOADS).
 OWN_SETS = {"freshdev": ("fd/", "sidebar"), "messy": ("messy", "grids")}
@@ -97,11 +108,16 @@ FROZEN_UPLOADS = {"fu/": "sidebar", "ff/": "sidebar"}
 # same models for diagnosis: which questions the engine misses and a model answers, with the query it wrote.
 DEV_SAMPLES = {"wtq-dev": "wtq", "databench-dev": "databench"}
 CLICKED = "prereasoner, likely wrong retried too"     # a summary's line: the served set with every likely-wrong answer's Retry clicked
-NEON_MODEL, OPUS_MODEL, FABLE_MODEL = "gemini-4-neon", "claude-opus-5-5", "claude-fable-5-2"
+NEON_MODEL, OPUS_MODEL, FABLE_MODEL, SONNET_MODEL, HAIKU_MODEL = "gemini-4-neon", "claude-opus-5-5", "claude-fable-5-2", "claude-sonnet-5-5", "claude-haiku-5-5"
 # Dollars per million tokens (input; output with thinking) on 2026-11-22: OpenRouter's model list for Gemini 4 Neon, the
 # Claude API's price table for Opus 5.5, Google's Decisions API page for gemini-decision-1 (no output charge). Fable
 # 5.2: the Claude API's price table on 2026-11-27.
-PRICES = {"decisions": (0.10, 0.0), "retry": (3.0, 15.0), "neon": (3.0, 15.0), "opus": (4.0, 20.0), "fable": (8.0, 40.0)}
+PRICES = {"decisions": (0.10, 0.0), "retry": (3.0, 15.0), "neon": (3.0, 15.0), "opus": (4.0, 20.0), "fable": (8.0, 40.0),
+          "neon-answer": (3.0, 15.0), "opus-answer": (4.0, 20.0), "fable-answer": (8.0, 40.0),
+          # Claude Sonnet 5.5 (the Claude API's price table, 2026-11-30): the frontier's cheap stand-in for progress checks
+          "sonnet": (2.0, 10.0), "sonnet-answer": (2.0, 10.0),
+          # Claude Haiku 5.5: 0.10 / 0.50 up to a 100K-token prompt, 0.50 / 2.50 beyond (a whole table is read at the latter)
+          "haiku": (0.10, 0.50), "haiku-answer": (0.50, 2.50)}
 DATABENCH_TRAIN, DATABENCH_TRAIN_SEED = 400, 20261122
 
 
@@ -273,6 +289,142 @@ def opus_send(payload: bytes) -> dict:
 
 def fable_send(payload: bytes) -> dict:
     return _claude_send(FABLE_MODEL, "Fable", payload)
+
+
+def sonnet_send(payload: bytes) -> dict:
+    return _claude_send(SONNET_MODEL, "Sonnet", payload)
+
+
+def haiku_send(payload: bytes) -> dict:
+    return _claude_send(HAIKU_MODEL, "Haiku", payload)
+
+
+# A model that answers (owner, 2026-11-30: "ask for the answer instead of SQL", the black box beside the interpretable
+# engine): the question's whole tables in the prompt as CSV, the answer back as a list of values, no query. A request
+# estimated past the context the models take (READ_TOKENS, at READ_CHARS_PER_TOKEN) is not sent: outcome "too long".
+READ_SYSTEM = (
+    "You answer a person's question about their spreadsheet. The tables below are the tabs of one workbook, in its "
+    "order, each as CSV under its first line; the first is the tab in view. Read the data and answer the question "
+    "exactly: compute every count, sum, average or ranking over all the rows it concerns. Return the answer only: one "
+    "value for a single answer, one value per item for a list, numbers without units or thousands separators, a "
+    "yes-or-no question as True or False.")
+READ_SCHEMA = {"type": "object", "properties": {"answer": {"type": "array", "items": {"type": "string"},
+                                                           "description": "the answer: one value, or one value per item of a list"}},
+               "required": ["answer"]}
+# Our messy set's keys grade a row's label beside its figure (regress/messy_cases.py: groups, money by currency, pairs):
+# there the answer is a table, one row per item, its label first and its figure after it (READ_ROWS_SYSTEM).
+READ_ROWS_SYSTEM = READ_SYSTEM.replace(
+    "Return the answer only: one value for a single answer, one value per item for a list,",
+    "Return the answer only, as rows: one row holding one value for a single answer, one row per item for a list, and for "
+    "a figure per group (or per currency) one row per group holding its label, then its figure;")
+READ_ROWS_SCHEMA = {"type": "object", "properties": {"rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}},
+                                                              "description": "the answer's rows, each a list of cells"}},
+                    "required": ["rows"]}
+READ_ROWS_SETS = ("messy",)
+READ_TOKENS, READ_CHARS_PER_TOKEN = 900_000, 3.5
+
+
+def read_tables_text(tables: list[dict]) -> str:
+    import csv
+    import io
+    parts = []
+    for table in tables:
+        buffer = io.StringIO()
+        writer = csv.writer(buffer, lineterminator="\n")
+        writer.writerow(table["columns"])
+        writer.writerows([["" if cell is None else cell for cell in row] for row in table["rows"]])
+        parts.append(f"Table \"{table['name']}\" ({len(table['rows'])} rows):\n{buffer.getvalue()}")
+    return "\n".join(parts)
+
+
+def read_payload(question: str, tables_text: str, rows: bool = False) -> bytes:
+    """The body a reading model is sent, as the key its answer is kept under: the instruction, the tables, the question;
+    ``rows``: the answer a table (READ_ROWS_SYSTEM)."""
+    body = {"system": READ_ROWS_SYSTEM if rows else READ_SYSTEM, "tables": tables_text, "question": question}
+    if rows:
+        body["rows"] = True
+    return json.dumps(body, ensure_ascii=False, sort_keys=True).encode("utf-8")
+
+
+def _read_schema(body: dict) -> dict:
+    return READ_ROWS_SCHEMA if body.get("rows") else READ_SCHEMA
+
+
+def _strict(schema):
+    """The schema with every object closed, as Claude's structured outputs take it."""
+    if isinstance(schema, dict):
+        out = {key: _strict(value) for key, value in schema.items()}
+        if out.get("type") == "object":
+            out["additionalProperties"] = False
+        return out
+    return schema
+
+
+def neon_read_send(payload: bytes) -> dict:
+    """Gemini 4 Neon at its default thinking, the tables first (the implicit cache serves a table's later questions)."""
+    body = json.loads(payload.decode("utf-8"))
+    request = {"systemInstruction": {"parts": [{"text": body["system"]}]},
+               "contents": [{"role": "user", "parts": [{"text": body["tables"]}, {"text": "Question: " + body["question"]}]}],
+               "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": _read_schema(body), "maxOutputTokens": 65536}}
+    result = llm._post_developer(llm.QUERY_ENDPOINT.format(model=NEON_MODEL), json.dumps(request, ensure_ascii=False).encode("utf-8"),
+                                 900.0, 4, "Benchmark read")
+    try:
+        parts = result["candidates"][0]["content"]["parts"]
+    except (KeyError, IndexError, TypeError):
+        raise llm.LLMUnavailable(f"Neon gave no answer ({(result.get('candidates') or [{}])[0].get('finishReason')})") from None
+    usage = result.get("usageMetadata") or {}
+    cached = int(usage.get("cachedContentTokenCount") or 0)
+    return {"text": "".join(part.get("text", "") for part in parts if not part.get("thought")),
+            "usage": {"promptTokenCount": int(usage.get("promptTokenCount") or 0) - 0.9 * cached,
+                      "candidatesTokenCount": usage.get("candidatesTokenCount") or 0, "thoughtsTokenCount": usage.get("thoughtsTokenCount") or 0,
+                      "cachedContentTokenCount": cached}}
+
+
+def _claude_read_send(model: str, name: str, payload: bytes) -> dict:
+    """A Claude model at its default effort, the tables a cached block (a table's later questions read it from the
+    cache: written at 1.25 and read at 0.05 of the input price), the answer held to its schema by structured outputs."""
+    import anthropic
+    global _ANTHROPIC
+    with _ANTHROPIC_LOCK:
+        if _ANTHROPIC is None:
+            workspace = os.environ.get("ANTHROPIC_WORKSPACE_ID")
+            _ANTHROPIC = anthropic.Anthropic(max_retries=6, timeout=900.0,
+                                             default_headers={"anthropic-workspace-id": workspace} if workspace else None)
+    body = json.loads(payload.decode("utf-8"))
+    try:
+        response = _ANTHROPIC.messages.create(
+            model=model, max_tokens=16000, system=body["system"],
+            messages=[{"role": "user", "content": [{"type": "text", "text": body["tables"], "cache_control": {"type": "ephemeral"}},
+                                                   {"type": "text", "text": "Question: " + body["question"]}]}],
+            output_config={"format": {"type": "json_schema", "schema": _strict(_read_schema(body))}})
+    except anthropic.BadRequestError as error:
+        if "too long" in str(error).lower() or "context" in str(error).lower():
+            return {"text": "", "too_long": True, "usage": {}}
+        raise llm.LLMUnavailable(f"{name} call failed ({type(error).__name__}: {str(error)[:120]})") from None
+    except anthropic.APIError as error:
+        raise llm.LLMUnavailable(f"{name} call failed ({type(error).__name__}: {str(error)[:120]})") from None
+    if response.stop_reason == "refusal":
+        raise llm.LLMUnavailable(f"{name} declined")
+    usage = response.usage
+    effective = usage.input_tokens + 1.25 * (usage.cache_creation_input_tokens or 0) + 0.05 * (usage.cache_read_input_tokens or 0)
+    return {"text": "".join(block.text for block in response.content if block.type == "text"), "stop_reason": response.stop_reason,
+            "usage": {"promptTokenCount": effective, "candidatesTokenCount": usage.output_tokens}}
+
+
+def opus_read_send(payload: bytes) -> dict:
+    return _claude_read_send(OPUS_MODEL, "Opus", payload)
+
+
+def fable_read_send(payload: bytes) -> dict:
+    return _claude_read_send(FABLE_MODEL, "Fable", payload)
+
+
+def sonnet_read_send(payload: bytes) -> dict:
+    return _claude_read_send(SONNET_MODEL, "Sonnet", payload)
+
+
+def haiku_read_send(payload: bytes) -> dict:
+    return _claude_read_send(HAIKU_MODEL, "Haiku", payload)
 
 
 # ---------------------------------------------------------------------------------------------------------- the sets
@@ -460,7 +612,7 @@ def run_frontier(system: str, items, sink, done, ledger: Ledger, batch: str, thr
     from engine.retry import retry
     from engine.tables import TableQuery
 
-    llm.QUERY_TRANSPORT = Recorded(system, ledger, {"neon": neon_send, "opus": opus_send, "fable": fable_send}[system], batch,
+    llm.QUERY_TRANSPORT = Recorded(system, ledger, {"neon": neon_send, "opus": opus_send, "fable": fable_send, "sonnet": sonnet_send, "haiku": haiku_send}[system], batch,
                                    key=recorded_key)
     guard = TableQuery().guard
     started, count, lock = time.time(), [0], threading.Lock()
@@ -515,6 +667,67 @@ def run_frontier(system: str, items, sink, done, ledger: Ledger, batch: str, thr
             keep(*pending.pop(0))
 
 
+def run_reader(system: str, items, sink, done, ledger: Ledger, batch: str, threads: int, rows: bool = False) -> None:
+    """A model reads each question's whole tables and answers (READERS): a workbook's questions one after another, so its
+    tables are served from the provider's cache, the workbooks in parallel. The answer's values are its rows, graded
+    as the engine's are."""
+    import regress.run_dev_decisions as dev
+
+    transport = Recorded(system, ledger, {"neon-answer": neon_read_send, "opus-answer": opus_read_send, "fable-answer": fable_read_send,
+                                    "sonnet-answer": sonnet_read_send, "haiku-answer": haiku_read_send}[system], batch)
+    started, count, lock = time.time(), [0], threading.Lock()
+
+    def write(row: dict) -> None:
+        with lock:
+            sink.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+            sink.flush()
+            count[0] += 1
+            if count[0] % 25 == 0:
+                print(f"{system} {count[0]} done, {round(time.time() - started)}s, spend ${ledger.total():.2f}", flush=True)
+
+    def group(items_of_book) -> None:
+        try:
+            text = read_tables_text(raw_tables(items_of_book[0]))
+        except Exception as error:     # a workbook the clients refuse: no model reads it
+            for item in items_of_book:
+                write({"id": item.id, "book": item.book, "question": item.question, "outcome": "refused", "right": False,
+                       "error": f"{type(error).__name__}: {str(error)[:200]}"})
+            return
+        estimate = round(len(text) / READ_CHARS_PER_TOKEN)
+        for item in items_of_book:
+            if ledger.stopped:
+                return
+            clock = time.perf_counter()
+            row = {"id": item.id, "book": item.book, "question": item.question, "estimated_tokens": estimate}
+            if estimate > READ_TOKENS:
+                row.update(outcome="too long", right=False)
+            else:
+                try:
+                    answer = transport(read_payload(item.question, text, rows))
+                    if answer.get("too_long"):
+                        row.update(outcome="too long", right=False)
+                    else:
+                        held = json.loads(answer["text"] or "{}")
+                        cells = ([[str(cell) for cell in line] for line in held.get("rows") or []] if rows else
+                                 [[str(value)] for value in held.get("answer") or []])
+                        right = dev.graded(item, cells)
+                        row.update(outcome="right" if right else "wrong", right=right, answer=cells[:20])
+                except BudgetStop:
+                    return
+                except Exception as error:
+                    row.update(outcome="failed", right=False, error=f"{type(error).__name__}: {str(error)[:200]}", infra=_infra(error))
+            row["seconds"] = round(time.perf_counter() - clock, 2)
+            write(row)
+
+    groups: dict[str, list] = {}
+    for item in items:
+        if item.id not in done:
+            groups.setdefault(item.book, []).append(item)
+    with ThreadPoolExecutor(threads) as pool:
+        for future in [pool.submit(group, held) for held in groups.values()]:
+            future.result()
+
+
 def order_read(items, field: str, transport) -> list:
     """The questions whose order call (engine/program/closed.py order_record) holds an option of its question ``field``
     likelier than neither (line_order: the first or the last lines; series_figure: a median or a standard deviation):
@@ -542,7 +755,7 @@ def records(run: str, name: str, system: str) -> dict:
 
 
 def verdict(row: dict, system: str) -> bool:
-    return bool(row["right"] if system in FRONTIER else row["served"] if system == "prereasoner" else row["engine"])
+    return bool(row["right"] if system in FRONTIER or system in READERS else row["served"] if system == "prereasoner" else row["engine"])
 
 
 def wilson(right: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -1091,11 +1304,13 @@ def main() -> int:
         target.write_text("".join(json.dumps(held[key], ensure_ascii=False, default=str) + "\n" for key in held if key in done), encoding="utf-8", newline="\n")
     print(f"{args.run} {args.set} / {args.system}: {len(items)} questions, {len(done)} already done, refused: {limits or 'none'}; "
           f"spend so far ${ledger.total():.2f} of ${args.cap:g}", flush=True)
-    if (args.set in OWN_SETS or args.set in DEV_SAMPLES) and args.system not in FRONTIER:
-        raise SystemExit(f"{args.set} is served by regress/run_dev_decisions.py --served; here only {', '.join(FRONTIER)} read it")
+    if (args.set in OWN_SETS or args.set in DEV_SAMPLES) and args.system not in FRONTIER + READERS:
+        raise SystemExit(f"{args.set} is served by regress/run_dev_decisions.py --served; here only {', '.join(FRONTIER + READERS)} read it")
     with open(target, "a", encoding="utf-8", newline="\n") as sink:
         if args.system in ("engine", "prereasoner"):
             run_engine(args.system, items, limits, sql, sink, done, ledger, batch, args.threads)
+        elif args.system in READERS:
+            run_reader(args.system, items, sink, done, ledger, batch, args.threads, rows=args.set in READ_ROWS_SETS)
         else:
             run_frontier(args.system, items, sink, done, ledger, batch, args.threads)
     print(("STOPPED at the cap; " if ledger.stopped else "") + f"done {args.run} {args.set} {args.system}, spend ${ledger.total():.2f}", flush=True)

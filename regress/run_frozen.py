@@ -17,7 +17,8 @@ run_dev_decisions --served counts it), what the person gets (an answer, a questi
 the counts by mark, by route, by answer form and by domain.
 
 --system neon|opus reads the same set by a model alone, as regress/run_public.py reads our dev sets by one (the
-retry's own prompt over each workbook as a client sends it, one written query a question, graded by the set's key):
+retry's own prompt over each workbook as a client sends it, one written query a question, graded by the set's key;
+neon-answer|opus-answer: the model reads the workbook's whole tables and answers, no query, run_public.run_reader):
 the row of the accuracy table a launch fills (owner, 2026-11-29). Its report holds counts alone too (right, and what
 each question came to: right, wrong, called unanswerable, failed, refused by the clients' limits), with the run's spend;
 --cap stops it at a dollar amount. A run's own progress file (regress/results/frozen/<tag>/progress.jsonl:
@@ -29,7 +30,7 @@ read can be replayed. The messy benchmark's frozen split is read by its own owne
 --split frozen), which also reports totals only.
 
 usage: python -X utf8 -m regress.run_frozen --set unseen|frozen|judge --tag NAME [--upload [sidebar|web]] [--threads 4] [--resume]
-       python -X utf8 -m regress.run_frozen --set unseen|judge --tag NAME --system neon|opus [--cap 15] [--resume]
+       python -X utf8 -m regress.run_frozen --set unseen|judge --tag NAME --system neon|opus|neon-answer|opus-answer [--cap 15] [--resume]
 """
 from __future__ import annotations
 
@@ -92,7 +93,8 @@ def alone(args, name: str, folder: str, items, commit: str, dirty: bool) -> int:
             sink.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
         sink.flush()
         # the run's own progress lines hold a count, the time and the spend: no question, answer or id
-        public.run_frontier(args.system, items, sink, set(held), ledger, f"{datetime.date.today().isoformat()}-{args.tag}-{name}-{args.system}-{os.getpid()}", args.threads)
+        read = public.run_reader if args.system in public.READERS else public.run_frontier
+        read(args.system, items, sink, set(held), ledger, f"{datetime.date.today().isoformat()}-{args.tag}-{name}-{args.system}-{os.getpid()}", args.threads)
     rows = [json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip()]
     forms, domains = {item.id: item.form for item in items}, {item.id: item.family for item in items}
 
@@ -125,7 +127,8 @@ def main() -> int:
                         help="send each workbook as a client does: sidebar (default), or web")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--resume", action="store_true", help="skip the questions this tag's progress file already holds")
-    parser.add_argument("--system", choices=("neon", "opus"), help="read the set by this model alone, in place of the served entry")
+    parser.add_argument("--system", choices=("neon", "opus", "sonnet", "haiku", "neon-answer", "opus-answer", "sonnet-answer", "haiku-answer"),
+                        help="read the set by this model alone, in place of the served entry: writing one query, or answering from the whole tables")
     parser.add_argument("--cap", type=float, default=15.0, help="with --system: stop at this many dollars of API spend")
     args = parser.parse_args()
     torch.set_num_threads(args.threads)
