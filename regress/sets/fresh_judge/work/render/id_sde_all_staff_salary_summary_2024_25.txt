@@ -1,0 +1,383 @@
+FILE id_sde_all_staff_salary_summary_2024_25.xlsx (Excel workbook) with 3 sheet(s): ["Overview", "Certified Assignments", "Non-Certified Assignments"]
+
+### Sheet "Overview": 203 rows x 8 columns (Excel rows 1..203, columns A..H)
+merged cells: A4:H4, A3:H3, A1:H1
+(whole sheet shown; Excel row numbers)
+r1: A=2024-2025 All Staff Salary Summary by Districts and Charters \n(Created 12/30/2024)
+r2: (blank)
+r3: A=The data in this document was provided by school districts and charter schools through the...
+r4: A=Employees are counted by Full-Time-Equivalent (FTE), based on the contract hours for their...
+r5: (blank)
+r6: A=ID | B=Provider Name | F=Employees \nActual | H=Employees\nFTE
+r7: A=1 | B=BOISE INDEPENDENT DISTRICT | F=3124 | H=2696.31
+r8: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | F=5028 | H=3638.9
+r9: A=3 | B=KUNA JOINT DISTRICT | F=670 | H=550.61
+r10: A=11 | B=MEADOWS VALLEY DISTRICT | F=32 | H=24.21
+r11: A=13 | B=COUNCIL DISTRICT | F=46 | H=34.07
+r12: A=21 | B=MARSH VALLEY JOINT DISTRICT | F=171 | H=125.46
+r13: A=25 | B=POCATELLO DISTRICT | F=1473 | H=1180.07
+r14: A=33 | B=BEAR LAKE COUNTY DISTRICT | F=197 | H=138.35
+r15: A=41 | B=ST MARIES JOINT DISTRICT | F=160 | H=122.39
+r16: A=44 | B=PLUMMER-WORLEY JOINT DISTRICT | F=78 | H=66.49
+r17: A=52 | B=SNAKE RIVER DISTRICT | F=306 | H=236.06
+r18: A=55 | B=BLACKFOOT DISTRICT | F=447 | H=357.25
+r19: A=58 | B=ABERDEEN DISTRICT | F=128 | H=89.73
+r20: A=59 | B=FIRTH DISTRICT | F=142 | H=91.37
+r21: A=60 | B=SHELLEY JOINT DISTRICT | F=377 | H=230.81
+r22: A=61 | B=BLAINE COUNTY DISTRICT | F=547 | H=445.82
+r23: A=71 | B=GARDEN VALLEY DISTRICT | F=51 | H=35.5
+r24: A=72 | B=BASIN SCHOOL DISTRICT | F=63 | H=48.7
+r25: A=73 | B=HORSESHOE BEND SCHOOL DISTRICT | F=51 | H=37.13
+r26: A=83 | B=WEST BONNER COUNTY DISTRICT | F=157 | H=108.95
+r27: A=84 | B=LAKE PEND OREILLE SCHOOL DISTRICT | F=592 | H=443.8
+r28: A=91 | B=IDAHO FALLS DISTRICT | F=1337 | H=991.78
+r29: A=92 | B=SWAN VALLEY ELEMENTARY DISTRICT | F=19 | H=9.05
+r30: A=93 | B=BONNEVILLE JOINT DISTRICT | F=1603 | H=1266.81
+r31: A=101 | B=BOUNDARY COUNTY DISTRICT | F=220 | H=169.55
+r32: A=111 | B=BUTTE COUNTY JOINT DISTRICT | F=81 | H=55.22
+r33: A=121 | B=CAMAS COUNTY DISTRICT | F=38 | H=28.66
+r34: A=131 | B=NAMPA SCHOOL DISTRICT | F=1294 | H=1157.31
+r35: A=132 | B=CALDWELL DISTRICT | F=600 | H=515.51
+r36: A=133 | B=WILDER DISTRICT | F=98 | H=74.33
+r37: A=134 | B=MIDDLETON DISTRICT | F=467 | H=391
+r38: A=135 | B=NOTUS DISTRICT | F=70 | H=43.16
+r39: A=136 | B=MELBA JOINT DISTRICT | F=132 | H=85.21
+r40: A=137 | B=PARMA DISTRICT | F=160 | H=120.96
+r41: A=139 | B=VALLIVUE SCHOOL DISTRICT | F=1107 | H=975.97
+r42: A=148 | B=GRACE JOINT DISTRICT | F=73 | H=53.04
+r43: A=149 | B=NORTH GEM DISTRICT | F=46 | H=28.82
+r44: A=150 | B=SODA SPRINGS JOINT DISTRICT | F=130 | H=97.42
+r45: A=151 | B=CASSIA COUNTY JOINT DISTRICT | F=664 | H=514.01
+r46: A=161 | B=CLARK COUNTY DISTRICT | F=41 | H=26.05
+r47: A=171 | B=OROFINO JOINT DISTRICT | F=187 | H=146.08
+r48: A=181 | B=CHALLIS JOINT DISTRICT | F=78 | H=57.22
+r49: A=182 | B=MACKAY JOINT DISTRICT | F=41 | H=27.24
+r50: A=191 | B=PRAIRIE ELEMENTARY DISTRICT | F=6 | H=2.03
+r51: A=192 | B=GLENNS FERRY JOINT DISTRICT | F=84 | H=55.04
+r52: A=193 | B=MOUNTAIN HOME DISTRICT | F=403 | H=339.36
+r53: A=201 | B=PRESTON JOINT DISTRICT | F=294 | H=210.26
+r54: A=202 | B=WEST SIDE JOINT DISTRICT | F=204 | H=87.57
+r55: A=215 | B=FREMONT COUNTY JOINT DISTRICT | F=313 | H=236.61
+r56: A=221 | B=EMMETT INDEPENDENT DISTRICT | F=328 | H=262.61
+r57: A=231 | B=GOODING JOINT DISTRICT | F=166 | H=132.49
+r58: A=232 | B=WENDELL DISTRICT | F=152 | H=116.47
+r59: A=233 | B=HAGERMAN JOINT DISTRICT | F=60 | H=43.47
+r60: A=234 | B=BLISS JOINT DISTRICT | F=33 | H=23.71
+r61: A=242 | B=COTTONWOOD JOINT DISTRICT | F=84 | H=54.92
+r62: A=243 | B=SALMON RIVER JOINT SCHOOL DISTRICT | F=45 | H=32.67
+r63: A=244 | B=MOUNTAIN VIEW SCHOOL DISTRICT | F=183 | H=147.23
+r64: A=251 | B=JEFFERSON COUNTY JOINT DISTRICT | F=795 | H=576.24
+r65: A=252 | B=RIRIE JOINT DISTRICT | F=127 | H=78.7
+r66: A=253 | B=WEST JEFFERSON DISTRICT | F=113 | H=73.65
+r67: A=261 | B=JEROME JOINT DISTRICT | F=518 | H=447.81
+r68: A=262 | B=VALLEY DISTRICT | F=83 | H=61.72
+r69: A=271 | B=COEUR D'ALENE DISTRICT | F=1287 | H=962.39
+r70: A=272 | B=LAKELAND DISTRICT | F=627 | H=511.28
+r71: A=273 | B=POST FALLS DISTRICT | F=736 | H=572.98
+r72: A=274 | B=KOOTENAI DISTRICT | F=50 | H=39.43
+r73: A=281 | B=MOSCOW DISTRICT | F=393 | H=289.09
+r74: A=282 | B=GENESEE JOINT DISTRICT | F=77 | H=42.65
+r75: A=283 | B=KENDRICK JOINT DISTRICT | F=52 | H=40.61
+r76: A=285 | B=POTLATCH DISTRICT | F=106 | H=64.94
+r77: A=287 | B=TROY SCHOOL DISTRICT | F=58 | H=44.16
+r78: A=288 | B=WHITEPINE JOINT SCHOOL DISTRICT | F=52 | H=40.85
+r79: A=291 | B=SALMON DISTRICT | F=112 | H=79.02
+r80: A=292 | B=SOUTH LEMHI DISTRICT | F=33 | H=20.8
+r81: A=302 | B=NEZPERCE JOINT DISTRICT | F=42 | H=29.08
+r82: A=304 | B=KAMIAH JOINT DISTRICT | F=96 | H=58.89
+r83: A=305 | B=HIGHLAND JOINT DISTRICT | F=34 | H=28.41
+r84: A=312 | B=SHOSHONE JOINT DISTRICT | F=84 | H=63.23
+r85: A=314 | B=DIETRICH DISTRICT | F=29 | H=25.17
+r86: A=316 | B=RICHFIELD DISTRICT | F=41 | H=30.77
+r87: A=321 | B=MADISON DISTRICT | F=796 | H=524.92
+r88: A=322 | B=SUGAR-SALEM JOINT DISTRICT | F=282 | H=191.38
+r89: A=331 | B=MINIDOKA COUNTY JOINT DISTRICT | F=499 | H=413.23
+r90: A=340 | B=LEWISTON INDEPENDENT DISTRICT | F=714 | H=567.38
+r91: A=341 | B=LAPWAI DISTRICT | F=108 | H=84.82
+r92: A=342 | B=CULDESAC JOINT DISTRICT | F=34 | H=23.74
+r93: A=351 | B=ONEIDA COUNTY DISTRICT | F=195 | H=108.34
+r94: A=363 | B=MARSING JOINT DISTRICT | F=139 | H=98.24
+r95: A=364 | B=PLEASANT VALLEY ELEMENTARY DISTRICT | F=4 | H=2.2
+r96: A=365 | B=BRUNEAU-GRAND VIEW JOINT SCHOOL DISTRICT | F=66 | H=46.87
+r97: A=370 | B=HOMEDALE JOINT DISTRICT | F=187 | H=138.11
+r98: A=371 | B=PAYETTE JOINT DISTRICT | F=219 | H=158.97
+r99: A=372 | B=NEW PLYMOUTH DISTRICT | F=124 | H=98.72
+r100: A=373 | B=FRUITLAND DISTRICT | F=229 | H=162.45
+r101: A=381 | B=AMERICAN FALLS JOINT DISTRICT | F=286 | H=203.28
+r102: A=382 | B=ROCKLAND DISTRICT | F=35 | H=24.79
+r103: A=383 | B=ARBON ELEMENTARY DISTRICT | F=12 | H=4.93
+r104: A=391 | B=KELLOGG JOINT DISTRICT | F=201 | H=159.15
+r105: A=392 | B=MULLAN DISTRICT | F=34 | H=26.64
+r106: A=393 | B=WALLACE DISTRICT | F=95 | H=75.24
+r107: A=394 | B=AVERY SCHOOL DISTRICT | F=10 | H=5.2
+r108: A=401 | B=TETON COUNTY DISTRICT | F=291 | H=211.79
+r109: A=411 | B=TWIN FALLS DISTRICT | F=1181 | H=915.24
+r110: A=412 | B=BUHL JOINT DISTRICT | F=146 | H=123.01
+r111: A=413 | B=FILER DISTRICT | F=196 | H=160.34
+r112: A=414 | B=KIMBERLY DISTRICT | F=279 | H=208.07
+r113: A=415 | B=HANSEN DISTRICT | F=63 | H=43.77
+r114: A=416 | B=THREE CREEK JOINT ELEMENTARY DISTRICT | F=3 | H=1.54
+r115: A=417 | B=CASTLEFORD DISTRICT | F=48 | H=37.37
+r116: A=418 | B=MURTAUGH JOINT DISTRICT | F=71 | H=53.77
+r117: A=421 | B=MCCALL-DONNELLY JOINT SCHOOL DISTRICT | F=184 | H=153.48
+r118: A=422 | B=CASCADE DISTRICT | F=41 | H=32.66
+r119: A=431 | B=WEISER DISTRICT | F=202 | H=156.1
+r120: A=432 | B=CAMBRIDGE JOINT DISTRICT | F=43 | H=29.03
+r121: A=433 | B=MIDVALE DISTRICT | F=44 | H=25.51
+r122: A=451 | B=VICTORY CHARTER SCHOOL, INC. | F=57 | H=28.48
+r123: A=452 | B=IDAHO VIRTUAL ACADEMY, INC. | F=89 | H=88
+r124: A=453 | B=IDAHO VIRTUAL HIGH SCHOOL, INC. | F=66 | H=61.27
+r125: A=454 | B=ROLLING HILLS PUBLIC CHARTER SCHOOL, INC. | F=35 | H=23.88
+r126: A=455 | B=COMPASS PUBLIC CHARTER SCHOOL, INC. | F=123 | H=93.89
+r127: A=456 | B=FALCON RIDGE PUBLIC CHARTER SCHOOL, INC. | F=45 | H=27.18
+r128: A=457 | B=INSPIRE ACADEMICS, INC. | F=73 | H=66
+r129: A=458 | B=LIBERTY CHARTER SCHOOL, INC. | F=73 | H=32.83
+r130: A=460 | B=THE ACADEMY, INC. | F=109 | H=66.87
+r131: A=461 | B=TAYLOR'S CROSSING PUBLIC CHARTER SCHOOL, INC. | F=62 | H=36.33
+r132: A=462 | B=XAVIER CHARTER SCHOOL, INC. | F=72 | H=60.38
+r133: A=463 | B=VISION CHARTER SCHOOL, INC. | F=65 | H=51.43
+r134: A=464 | B=WHITE PINE CHARTER SCHOOL, INC. | F=81 | H=55.53
+r135: A=465 | B=NORTH VALLEY ACADEMY, INC. | F=40 | H=24.71
+r136: A=466 | B=ISUCCEED VIRTUAL HIGH SCHOOL, INC. | F=95 | H=88
+r137: A=468 | B=IDAHO SCIENCE AND TECHNOLOGY CHARTER SCHOOL, INC. | F=44 | H=33.2
+r138: A=469 | B=IDAHO VIRTUAL EDUCATION PARTNERS, INC. | F=53 | H=44.16
+r139: A=470 | B=THE KOOTENAI BRIDGE ACADEMY, INC. | F=18 | H=11.54
+r140: A=472 | B=PALOUSE PRAIRIE EDUCATIONAL ORGANIZATION, INC. | F=27 | H=20.26
+r141: A=474 | B=MONTICELLO MONTESSORI CHARTER SCHOOL, INC. | F=34 | H=18.6
+r142: A=475 | B=THE SAGE INTERNATIONAL SCHOOL OF BOISE, A PUBLIC CHARTER SCHOOL, INC. | F=107 | H=98.07
+r143: A=477 | B=BLACKFOOT CHARTER COMMUNITY LEARNING CENTER, INC. | F=66 | H=43.63
+r144: A=478 | B=LEGACY PUBLIC CHARTER SCHOOL, INC. | F=42 | H=24.75
+r145: A=479 | B=HERITAGE ACADEMY, INC. | F=37 | H=19.34
+r146: A=480 | B=NORTH IDAHO STEM CHARTER ACADEMY, INC. | F=51 | H=40.32
+r147: A=481 | B=HERITAGE COMMUNITY CHARTER SCHOOL, INC. | F=56 | H=41.83
+r148: A=482 | B=AMERICAN HERITAGE CHARTER SCHOOL, INC. | F=61 | H=46.73
+r149: A=483 | B=CHIEF TAHGEE ELEMENTARY ACADEMY, INC. | F=22 | H=19.95
+r150: A=485 | B=IDAHO STEM ACADEMY, INC. | F=18 | H=13.11
+r151: A=487 | B=SANDPOINT CHARTER SCHOOL, INC. | F=42 | H=32.85
+r152: A=488 | B=SYRINGA MOUNTAIN SCHOOL, INC. | F=17 | H=13.09
+r153: A=489 | B=IDAHO COLLEGE AND CAREER READINESS ACADEMY, INC. | F=18 | H=14.83
+r154: A=491 | B=COEUR D'ALENE CHARTER ACADEMY, INC. | F=53 | H=46.67
+r155: A=492 | B=ANSER OF IDAHO, INC. | F=73 | H=57.43
+r156: A=493 | B=NORTH STAR CHARTER SCHOOL, INC. | F=104 | H=75.52
+r157: A=494 | B=THE POCATELLO COMMUNITY CHARTER SCHOOL, INC. | F=52 | H=34.28
+r158: A=495 | B=ALTURAS INTERNATIONAL ACADEMY, INC. | F=64 | H=44.78
+r159: A=496 | B=GEM PREP: POCATELLO, LLC | F=40 | H=35.25
+r160: A=497 | B=PATHWAYS IN EDUCATION - NAMPA, INC. | F=15 | H=14.7
+r161: A=498 | B=GEM PREP: MERIDIAN, LLC | F=40 | H=33.24
+r162: A=499 | B=FUTURE PUBLIC SCHOOL, INC. | F=50 | H=38.39
+r163: A=508 | B=HAYDEN CANYON CHARTER SCHOOL, INC. | F=57 | H=46.03
+r164: A=511 | B=PEACE VALLEY CHARTER SCHOOL, INC. | F=28 | H=19.06
+r165: A=513 | B=PROJECT IMPACT STEM ACADEMY, INC. | F=27 | H=24.16
+r166: A=523 | B=ELEVATE ACADEMY INC. | F=87 | H=84.89
+r167: A=528 | B=SAGE INTERNATIONAL SCHOOL MIDDLETON, LLC | F=46 | H=42.14
+r168: A=531 | B=FERN-WATERS PUBLIC CHARTER SCHOOL, INC. | F=14 | H=9.13
+r169: A=532 | B=TREASURE VALLEY CLASSICAL ACADEMY, INC. | F=76 | H=62.39
+r170: A=534 | B=GEM PREP: ONLINE LLC | F=55 | H=48.82
+r171: A=536 | B=MCCALL COMMUNITY SCHOOL, INC | F=10 | H=8.32
+r172: A=540 | B=ISLAND PARK CHARTER SCHOOL, INC. | F=6 | H=2.89
+r173: A=544 | B=MOSAICS PUBLIC SCHOOL, INC. | F=53 | H=44.24
+r174: A=549 | B=GEM PREP: MERIDIAN NORTH, LLC | F=42 | H=34.48
+r175: A=550 | B=DORAL ACADEMY OF IDAHO, INC. | F=40 | H=31.25
+r176: A=553 | B=PINECREST ACADEMY OF IDAHO, INC. | F=32 | H=29.23
+r177: A=555 | B=CANYON-OWYHEE SCHOOL SERVICE AGENCY (COSSA) | F=41 | H=22.68
+r178: A=559 | B=THOMAS JEFFERSON CHARTER SCHOOL, INC. | F=42 | H=34.01
+r179: A=560 | B=ALTURAS PREPARATORY ACADEMY, INC | F=51 | H=43.25
+r180: A=562 | B=RISE CHARTER SCHOOL, INC. | F=34 | H=24.38
+r181: A=566 | B=CARDINAL ACADEMY INCORPORATED | F=13 | H=10.56
+r182: A=571 | B=GEM PREP: MERIDIAN SOUTH LLC | F=43 | H=34.51
+r183: A=574 | B=ELEVATE ACADEMY NORTH, LLC | F=38 | H=38.89
+r184: A=575 | B=ELEVATE ACADEMY NAMPA, LLC | F=50 | H=56.73
+r185: A=594 | B=GEM PREP: TWIN FALLS, LLC | F=28 | H=23.96
+r186: A=596 | B=IDAHO BUREAU OF EDUCATIONAL SERVICES FOR THE DEAF AND THE BLIND | F=29 | H=26
+r187: A=597 | B=KOOTENAI CLASSICAL ACADEMY, INC | F=43 | H=36.99
+r188: A=618 | B=PINECREST ACADEMY OF LEWISTON, INC | F=16 | H=14.32
+r189: A=619 | B=PROMISE ACADEMY, INC | F=5 | H=4
+r190: A=633 | B=ELEVATE ACADEMY EAST IDAHO, LLC | F=34 | H=30.23
+r191: A=639 | B=IDAHO NOVUS CLASSICAL ACADEMY, LLC | F=41 | H=34.12
+r192: A=641 | B=KTEC - Kootenai Tech Ed Campus | F=20 | H=17.55
+r193: A=642 | B=PATHWAYS IN EDUCATION - WEST ADA | F=10 | H=10
+r194: A=645 | B=IDAHO HOME LEARNING ACADEMY CHARTER | F=353 | H=268.08
+r195: A=768 | B=MERIDIAN TECHNICAL CHARTER HIGH SCHOOL, INC. | F=21 | H=19.41
+r196: A=771 | B=Idaho Digital Learning Academy | F=474 | H=227.54
+r197: A=785 | B=MERIDIAN MEDICAL ARTS CHARTER HIGH SCHOOL, INC. | F=24 | H=19.22
+r198: A=794 | B=PAYETTE RIVER TECHNICAL ACADEMY, INC. | F=21 | H=18.75
+r199: A=795 | B=IDAHO ARTS CHARTER SCHOOL, INC. | F=147 | H=119.17
+r200: A=796 | B=GEM PREP: NAMPA, LLC | F=41 | H=35.13
+r201: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | F=30 | H=20.59
+r202: (blank)
+r203: B=Total | F=41798 | H=32131.37
+
+### Sheet "Certified Assignments": 4000 rows x 9 columns (Excel rows 1..4000, columns A..I)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=ID | B=Provider Name | C=Activity | D=Employees \nActual | E=Employees\nFTE | F=Total Salaries | G=Base Salaries | H=Extra Pay | I=District \nEmployees
+r2: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Assistant Principal | D=34 | E=32.49 | F=3589390.966 | G=3589322 | H=68.96551724 | I=1840
+r3: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Asst. Superintendent | D=2 | E=2 | F=364072 | G=364072 | I=1840
+r4: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Audiologist | D=1 | E=1 | F=100521 | G=100521 | I=1840
+r5: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Charter Administration | I=1840
+r6: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Counselor | D=81 | E=76.82 | F=6402795 | G=6386941 | H=15854 | I=1840
+r7: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Director | I=1840
+r8: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Education Media Generalist | D=15 | E=13.37 | F=1005675 | G=1003725 | H=1950 | I=1840
+r9: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Head Teacher | I=1840
+r10: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Instructional Coordinator | D=76 | E=74.91 | F=6546707.634 | G=6541692.6 | H=5015.034483 | I=1840
+r11: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Occupational Therapist | D=12 | E=11.4 | F=1010045 | G=1010045 | I=1840
+r12: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Occupational/Physical Therapist | I=1840
+r13: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Physical Therapist | D=4 | E=3.4 | F=293911 | G=293911 | I=1840
+r14: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Principal | D=52 | E=50.16 | F=6202630.06 | G=6201879 | H=751.0601504 | I=1840
+r15: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Psychological Examiner | I=1840
+r16: A=1 | B=BOISE INDEPENDENT DISTRICT | C=School Nurse | D=37 | E=27.11 | F=1903968 | G=1902468 | H=1500 | I=1840
+r17: A=1 | B=BOISE INDEPENDENT DISTRICT | C=School Psychologist | D=25 | E=23.4 | F=2330216.8 | G=2330216.8 | I=1840
+r18: A=1 | B=BOISE INDEPENDENT DISTRICT | C=School Social Worker | D=18 | E=18 | F=1464263 | G=1461613 | H=2650 | I=1840
+r19: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Speech/Language Pathologist | I=1840
+r20: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Speech-Language Pathologist | D=40 | E=36.9 | F=3021307 | G=3021307 | I=1840
+r21: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Superintendent | D=1 | E=1 | F=210978 | G=210978 | I=1840
+r22: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Supervisor/Coordinator | D=20 | E=19.5 | F=2825510 | G=2825510 | I=1840
+r23: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Teacher | D=1455 | E=1410.15 | F=106516830.1 | G=105932744.2 | H=584085.9398 | I=1840
+r24: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Technology Services | I=1840
+r25: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Assistant Principal | D=49 | E=49 | F=5109507.588 | G=5092477 | H=17030.58824 | I=2510
+r26: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Asst. Superintendent | D=1 | E=1 | F=164758 | G=163148 | H=1610 | I=2510
+r27: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Audiologist | I=2510
+r28: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Charter Administration | I=2510
+r29: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Counselor | D=115 | E=107.76 | F=7288839.51 | G=7208246.01 | H=80593.5 | I=2510
+r30: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Director | D=2 | E=2 | F=274023 | G=271923 | H=2100 | I=2510
+r31: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Education Media Generalist | D=19 | E=19 | F=1392642 | G=1375960 | H=16682 | I=2510
+r32: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Head Teacher | I=2510
+r33: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Instructional Coordinator | D=17 | E=16.5 | F=1525074.5 | G=1517541 | H=7533.5 | I=2510
+r34: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Occupational Therapist | D=9 | E=8.6 | F=711627 | G=705540 | H=6087 | I=2510
+r35: A=2 | B=JOINT SCHOOL DISTRICT NO. 2 | C=Occupational/Physical Therapist | I=2510
+... sampled rows:
+r611: A=133 | B=WILDER DISTRICT | C=Assistant Principal | D=3 | E=2.1 | F=182464.9 | G=182464.9 | I=66
+r749: A=148 | B=GRACE JOINT DISTRICT | C=School Social Worker | I=39
+r773: A=149 | B=NORTH GEM DISTRICT | C=Supervisor/Coordinator | I=17
+r972: A=201 | B=PRESTON JOINT DISTRICT | C=School Psychologist | D=1 | E=1 | F=70145 | G=70145 | I=139
+r1261: A=261 | B=JEROME JOINT DISTRICT | C=School Social Worker | D=2 | E=2 | F=133469 | G=122718 | H=10751 | I=271
+r1343: A=273 | B=POST FALLS DISTRICT | C=Psychological Examiner | I=365
+r1376: A=281 | B=MOSCOW DISTRICT | C=Charter Administration | I=178
+r1379: A=281 | B=MOSCOW DISTRICT | C=Education Media Generalist | D=3 | E=3 | F=215367 | G=212391 | H=2976 | I=178
+r1477: A=288 | B=WHITEPINE JOINT SCHOOL DISTRICT | C=Charter Administration | I=23
+r1564: A=304 | B=KAMIAH JOINT DISTRICT | C=Principal | D=2 | E=1.81 | F=162618.868 | G=156765.13 | H=5853.738 | I=36
+r1684: A=322 | B=SUGAR-SALEM JOINT DISTRICT | C=Instructional Coordinator | I=127
+r1870: A=370 | B=HOMEDALE JOINT DISTRICT | C=Occupational/Physical Therapist | I=93
+r1966: A=382 | B=ROCKLAND DISTRICT | C=Asst. Superintendent | I=18
+r2213: A=416 | B=THREE CREEK JOINT ELEMENTARY DISTRICT | C=Asst. Superintendent | I=1
+r2220: A=416 | B=THREE CREEK JOINT ELEMENTARY DISTRICT | C=Instructional Coordinator | I=1
+r2269: A=418 | B=MURTAUGH JOINT DISTRICT | C=Supervisor/Coordinator | I=31
+r2328: A=431 | B=WEISER DISTRICT | C=School Social Worker | I=102
+r2355: A=433 | B=MIDVALE DISTRICT | C=Assistant Principal | I=18
+r2466: A=455 | B=COMPASS PUBLIC CHARTER SCHOOL, INC. | C=Instructional Coordinator | I=79
+r2676: A=466 | B=ISUCCEED VIRTUAL HIGH SCHOOL, INC. | C=School Social Worker | I=83
+r2744: A=472 | B=PALOUSE PRAIRIE EDUCATIONAL ORGANIZATION, INC. | C=Audiologist | I=14
+r2903: A=481 | B=HERITAGE COMMUNITY CHARTER SCHOOL, INC. | C=Teacher | D=25 | E=24 | F=1415276.02 | G=1415276.02 | I=29
+r2976: A=487 | B=SANDPOINT CHARTER SCHOOL, INC. | C=Psychological Examiner | I=29
+r3002: A=488 | B=SYRINGA MOUNTAIN SCHOOL, INC. | C=Supervisor/Coordinator | I=11
+r3015: A=489 | B=IDAHO COLLEGE AND CAREER READINESS ACADEMY, INC. | C=Principal | D=1 | E=0.5 | F=36434.5 | G=36434.5 | I=14
+r3025: A=491 | B=COEUR D'ALENE CHARTER ACADEMY, INC. | C=Assistant Principal | D=1 | E=1 | F=99558 | G=99558 | I=37
+r3336: A=532 | B=TREASURE VALLEY CLASSICAL ACADEMY, INC. | C=Director | I=49
+r3472: A=550 | B=DORAL ACADEMY OF IDAHO, INC. | C=Supervisor/Coordinator | I=22
+r3914: A=785 | B=MERIDIAN MEDICAL ARTS CHARTER HIGH SCHOOL, INC. | C=Superintendent | I=21
+r3930: A=794 | B=PAYETTE RIVER TECHNICAL ACADEMY, INC. | C=School Nurse | I=17
+... last rows:
+r3993: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=School Nurse | I=17
+r3994: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=School Psychologist | D=1 | E=0.17 | F=9104 | G=9104 | I=17
+r3995: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=School Social Worker | I=17
+r3996: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Speech/Language Pathologist | I=17
+r3997: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Superintendent | I=17
+r3998: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Supervisor/Coordinator | I=17
+r3999: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Teacher | D=14 | E=11.6 | F=709690 | G=701789 | H=7901 | I=17
+r4000: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Technology Services | I=17
+... column profiles (data rows below Excel row 1):
+  A [ID]: {"non_empty": 3999, "numeric": 3999, "min": "1", "max": "813", "sum": "1431874", "distinct": 195, "top_values": {"1": 23, "131": 23, "139": 23, "2": 23, "273": 23, "84": 23}}
+  B [Provider Name]: {"non_empty": 3999, "distinct": 195, "top_values": {"BOISE INDEPENDENT DISTRICT": 23, "JOINT SCHOOL DISTRICT NO. 2": 23, "LAKE PEND OREILLE SCHOOL DISTRICT": 23, "NAMPA SCHOOL DISTRICT": 23, "POST FALLS DISTRICT": 23, "VALLIVUE SCHOOL DISTRICT": 23}}
+  C [Activity]: {"non_empty": 3999, "distinct": 23, "value_counts": {"Assistant Principal": 195, "Asst. Superintendent": 195, "Audiologist": 195, "Charter Administration": 195, "Counselor": 195, "Director": 195, "Education Media Generalist": 195, "Head Teacher": 195, "Instructional Coordinator": 195, "Occupational/Physical Therapist": 195, "Principal": 195, "Psychological Examiner": 195, "School Nurse": 195, "School Psychologist": 195, "School Social Worker": 195, "Speech/Language Pathologist": 195, "Superintendent": 195, "Supervisor/Coordinator": 195, "Teacher": 195, "Technology Services": 195, "Speech-Language Pathologist": 71, "Occupational Therapist": 21, "Physical Therapist": 7}}
+  D [Employees \nActual]: {"non_empty": 1214, "numeric": 1214, "min": "1", "max": "2172", "sum": "22525", "distinct": 100, "top_values": {"1": 603, "2": 149, "3": 70, "4": 50, "5": 29, "6": 24}}
+  E [Employees\nFTE]: {"non_empty": 1214, "numeric": 1214, "min": "0", "max": "2071.67", "sum": "21137.83", "distinct": 345, "top_values": {"1": 417, "2": 95, "0.5": 64, "3": 43, "4": 29, "6": 18}}
+  F [Total Salaries]: {"non_empty": 1214, "numeric": 1214, "min": "0", "max": "134184993.7", "sum": "1399305368", "distinct": 1136, "top_values": {"100000": 6, "0": 5, "16068": 5, "85000": 5, "66056": 4, "70000": 4}}
+  G [Base Salaries]: {"non_empty": 1214, "numeric": 1214, "min": "0", "max": "131910693.4", "sum": "1378661177", "distinct": 1123, "top_values": {"100000": 6, "0": 5, "16068": 5, "85000": 5, "130000": 4, "47859": 4}}
+  H [Extra Pay]: {"non_empty": 493, "numeric": 493, "min": "0", "max": "2274300.25", "sum": "20644191", "distinct": 416, "top_values": {"10000": 10, "3000": 8, "5000": 8, "1000": 7, "2500": 5, "6000": 5}}
+  I [District \nEmployees]: {"non_empty": 3999, "numeric": 3999, "min": "1", "max": "2510", "sum": "470322", "distinct": 103, "top_values": {"18": 181, "29": 168, "19": 122, "37": 121, "21": 120, "25": 101}}
+
+### Sheet "Non-Certified Assignments": 11311 rows x 8 columns (Excel rows 1..11311, columns A..H)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=ID | B=Provider Name | C=Activity | D=Employees \nActual | E=Employees\nFTE | F=Total Salaries | G=Base Salaries | H=District \nEmployees
+r2: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Athletic/Physical Education/Coaching Assistant | H=1245
+r3: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Audiologist | H=1245
+r4: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Building/Grounds Maintenance Personnel | D=68 | E=65.36 | F=3959190.4 | G=3959190.4 | H=1245
+r5: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Building/Grounds Maintenance Supervisor | D=4 | E=3.84 | F=399464 | G=399464 | H=1245
+r6: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Business Manager/District Clerk | D=7 | E=5.73 | F=693130.18 | G=693130.18 | H=1245
+r7: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Child Nutrition – Food Preparation and Service | D=111 | E=54.51 | F=2629044.68 | G=2629044.68 | H=1245
+r8: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Child Nutrition – Manager | D=4 | E=3.04 | F=218874.98 | G=218874.98 | H=1245
+r9: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Child Nutrition – Other | H=1245
+r10: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Child Nutrition – Supervisor | D=3 | E=2.64 | F=302897.91 | G=302897.91 | H=1245
+r11: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Classroom Assistant | H=1245
+r12: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Clerk – Board Of Trustees | D=1 | E=0.88 | F=75638.36 | G=75638.36 | H=1245
+r13: A=1 | B=BOISE INDEPENDENT DISTRICT | C=College and Career Ready Advisor | D=2 | E=1.46 | F=86214.4 | G=86214.4 | H=1245
+r14: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Community Resource Worker | D=6 | E=4.41 | F=260535.32 | G=260535.32 | H=1245
+r15: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Computer Technology Technician | D=11 | E=10.38 | F=741701.2 | G=741701.2 | H=1245
+r16: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Custodial Personnel | D=148 | E=139.75 | F=5772071.6 | G=5772071.6 | H=1245
+r17: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Custodian Supervisor | D=66 | E=63.67 | F=3576634.8 | G=3576634.8 | H=1245
+r18: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Drivers’ Education | H=1245
+r19: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Grant Writer – Special Project Personnel | H=1245
+r20: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Health Care Assistant | D=21 | E=11.35 | F=683748.81 | G=683748.81 | H=1245
+r21: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Human Resources | D=11 | E=9.34 | F=614598.86 | G=614598.86 | H=1245
+r22: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Interpreter – Hearing Impaired | D=6 | E=4.02 | F=303096.6 | G=303096.6 | H=1245
+r23: A=1 | B=BOISE INDEPENDENT DISTRICT | C=IT (Technology)/Data Analysis Services | D=20 | E=18.84 | F=1672678.77 | G=1672678.77 | H=1245
+r24: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Library Assistant | D=49 | E=32.2 | F=1528050.79 | G=1528050.79 | H=1245
+r25: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Migrant Family Liaison | H=1245
+r26: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Migrant Graduation Specialist | H=1245
+r27: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Occupational Therapist | H=1245
+r28: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Office Support Personnel – Building | D=109 | E=81.29 | F=4410795.62 | G=4410795.62 | H=1245
+r29: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Office Support Personnel – District | D=43 | E=37.22 | F=2294775.31 | G=2294775.31 | H=1245
+r30: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Other Non-Certified, Specify (Restricted) | H=1245
+r31: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Paraprofessional – ESL/LEP | D=10 | E=5.89 | F=293114.05 | G=293114.05 | H=1245
+r32: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Paraprofessional – General Education | D=23 | E=13.78 | F=662502.2 | G=662502.2 | H=1245
+r33: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Paraprofessional – Migrant | H=1245
+r34: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Paraprofessional – PK General Education | H=1245
+r35: A=1 | B=BOISE INDEPENDENT DISTRICT | C=Paraprofessional – PK Special Education | H=1245
+... sampled rows:
+r2337: A=171 | B=OROFINO JOINT DISTRICT | C=Custodian Supervisor | H=91
+r2555: A=192 | B=GLENNS FERRY JOINT DISTRICT | C=Audiologist | H=45
+r2888: A=221 | B=EMMETT INDEPENDENT DISTRICT | C=Pupil Transportation – School Bus Monitors | H=157
+r2896: A=221 | B=EMMETT INDEPENDENT DISTRICT | C=Safe Environment – Crossing Guard Personnel | H=157
+r2985: A=232 | B=WENDELL DISTRICT | C=Occupational Therapist | H=66
+r3406: A=252 | B=RIRIE JOINT DISTRICT | C=Pupil Transportation – School Bus Assistant | H=73
+r3686: A=272 | B=LAKELAND DISTRICT | C=Paraprofessional – General Education | D=17 | E=10.13 | F=442018.33 | G=442018.33 | H=287
+r3782: A=274 | B=KOOTENAI DISTRICT | C=Clerk – Board Of Trustees | H=28
+r4937: A=342 | B=CULDESAC JOINT DISTRICT | C=Child Nutrition – Food Preparation and Service | D=1 | E=0.28 | F=12355.2 | G=12355.2 | H=13
+r5264: A=370 | B=HOMEDALE JOINT DISTRICT | C=Pupil Transportation – School Bus Drivers | D=11 | E=3.49 | F=173769.76 | G=173769.76 | H=86
+r5396: A=373 | B=FRUITLAND DISTRICT | C=Athletic/Physical Education/Coaching Assistant | D=20 | E=1.53 | F=35001.11 | G=35001.11 | H=120
+r5408: A=373 | B=FRUITLAND DISTRICT | C=Community Resource Worker | H=120
+r5801: A=393 | B=WALLACE DISTRICT | C=Speech/Language Pathologist | H=42
+r6149: A=414 | B=KIMBERLY DISTRICT | C=Speech/Language Pathologist | H=134
+r6601: A=432 | B=CAMBRIDGE JOINT DISTRICT | C=Pupil Transportation Dispatcher/Secretary | H=15
+r6631: A=433 | B=MIDVALE DISTRICT | C=Grant Writer – Special Project Personnel | H=25
+r7372: A=464 | B=WHITE PINE CHARTER SCHOOL, INC. | C=Business Manager/District Clerk | D=1 | E=0.47 | F=53998 | G=53998 | H=39
+r7756: A=472 | B=PALOUSE PRAIRIE EDUCATIONAL ORGANIZATION, INC. | C=Pupil Transportation – School Bus Assistant | H=10
+r8176: A=481 | B=HERITAGE COMMUNITY CHARTER SCHOOL, INC. | C=Safe Environment – Playground/Noon Duty/Hall Personnel | H=24
+r8745: A=494 | B=THE POCATELLO COMMUNITY CHARTER SCHOOL, INC. | C=Pupil Transportation – School Bus Mechanic | H=33
+r8772: A=495 | B=ALTURAS INTERNATIONAL ACADEMY, INC. | C=Community Resource Worker | H=33
+r8908: A=497 | B=PATHWAYS IN EDUCATION - NAMPA, INC. | C=Paraprofessional – PK General Education | H=2
+r8971: A=498 | B=GEM PREP: MERIDIAN, LLC | C=Personal Care Assistant | H=11
+r9205: A=513 | B=PROJECT IMPACT STEM ACADEMY, INC. | C=Public Information | H=8
+r9288: A=528 | B=SAGE INTERNATIONAL SCHOOL MIDDLETON, LLC | C=Child Nutrition – Manager | D=1 | E=0.73 | F=36480 | G=36480 | H=11
+r9314: A=528 | B=SAGE INTERNATIONAL SCHOOL MIDDLETON, LLC | C=Paraprofessional – PK General Education | H=11
+r9758: A=550 | B=DORAL ACADEMY OF IDAHO, INC. | C=Community Resource Worker | H=18
+r10597: A=619 | B=PROMISE ACADEMY, INC | C=Public Information | H=0
+r10869: A=645 | B=IDAHO HOME LEARNING ACADEMY CHARTER | C=IT (Technology)/Data Analysis Services | D=1 | E=0.82 | F=45050 | G=45050 | H=18
+r11252: A=796 | B=GEM PREP: NAMPA, LLC | C=Special Project Personnel (Restricted) | H=12
+... last rows:
+r11304: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Safe Environment – Before/After School Programs Personnel | H=12
+r11305: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Safe Environment – Community Education | H=12
+r11306: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Safe Environment – Crossing Guard Personnel | H=12
+r11307: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Safe Environment - General | H=12
+r11308: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Safe Environment – Playground/Noon Duty/Hall Personnel | H=12
+r11309: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Safe Environment – Security Personnel | H=12
+r11310: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Special Project Personnel (Restricted) | H=12
+r11311: A=813 | B=MOSCOW CHARTER SCHOOL, INC. | C=Speech/Language Pathologist | H=12
+... column profiles (data rows below Excel row 1):
+  A [ID]: {"non_empty": 11310, "numeric": 11310, "min": "1", "max": "813", "sum": "4070034", "distinct": 195, "top_values": {"1": 58, "101": 58, "11": 58, "111": 58, "121": 58, "13": 58}}
+  B [Provider Name]: {"non_empty": 11310, "distinct": 195, "top_values": {"ABERDEEN DISTRICT": 58, "ALTURAS INTERNATIONAL ACADEMY, INC.": 58, "ALTURAS PREPARATORY ACADEMY, INC": 58, "AMERICAN FALLS JOINT DISTRICT": 58, "AMERICAN HERITAGE CHARTER SCHOOL, INC.": 58, "ANSER OF IDAHO, INC.": 58}}
+  C [Activity]: {"non_empty": 11310, "distinct": 58, "top_values": {"Athletic/Physical Education/Coaching Assistant": 195, "Audiologist": 195, "Building/Grounds Maintenance Personnel": 195, "Building/Grounds Maintenance Supervisor": 195, "Business Manager/District Clerk": 195, "Child Nutrition – Food Preparation and Service": 195}}
+  D [Employees \nActual]: {"non_empty": 2814, "numeric": 2814, "min": "1", "max": "522", "sum": "19273", "distinct": 93, "top_values": {"1": 1226, "2": 427, "3": 233, "4": 137, "5": 94, "6": 94}}
+  E [Employees\nFTE]: {"non_empty": 2814, "numeric": 2814, "min": "0.01", "max": "288.69", "sum": "10993.54", "distinct": 801, "top_values": {"1": 244, "2": 60, "0.94": 38, "0.5": 36, "0.96": 33, "0.69": 31}}
+  F [Total Salaries]: {"non_empty": 2814, "numeric": 2814, "min": "104", "max": "10325192.33", "sum": "476216270.4", "distinct": 2707, "top_values": {"4349.73": 5, "50003.2": 5, "22792.32": 4, "31200": 4, "36405.6": 4, "40983.6": 4}}
+  G [Base Salaries]: {"non_empty": 2814, "numeric": 2814, "min": "104", "max": "10325192.33", "sum": "476216270.4", "distinct": 2707, "top_values": {"4349.73": 5, "50003.2": 5, "22792.32": 4, "31200": 4, "36405.6": 4, "40983.6": 4}}
+  H [District \nEmployees]: {"non_empty": 11310, "numeric": 11310, "min": "0", "max": "2212", "sum": "1064242", "distinct": 101, "top_values": {"12": 464, "11": 406, "16": 348, "26": 348, "13": 290, "25": 290}}

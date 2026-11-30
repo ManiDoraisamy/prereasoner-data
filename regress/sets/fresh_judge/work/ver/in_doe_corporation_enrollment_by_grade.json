@@ -1,0 +1,35 @@
+{
+ "id": "in_doe_corporation_enrollment_by_grade",
+ "answers": [
+  {
+   "id": "in_doe_corporation_enrollment_by_grade#1",
+   "answer": "26",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\nresult = int((df['TOTAL ENROLLMENT'] >= 10000).sum())"
+  },
+  {
+   "id": "in_doe_corporation_enrollment_by_grade#2",
+   "answer": "10467",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\nresult = int(df[df['TOTAL ENROLLMENT'] > 15000]['Kindergarten'].sum())"
+  },
+  {
+   "id": "in_doe_corporation_enrollment_by_grade#3",
+   "answer": "1369",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\nresult = float(df[df['TOTAL ENROLLMENT'] > 15000]['Grade 1'].mean())"
+  },
+  {
+   "id": "in_doe_corporation_enrollment_by_grade#4",
+   "answer": "1816",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\nresult = int(df[df['TOTAL ENROLLMENT'] >= 20000]['Pre-K'].sum())"
+  },
+  {
+   "id": "in_doe_corporation_enrollment_by_grade#5",
+   "answer": "[\"Fort Wayne Community Schools\", \"Evansville Vanderburgh School Corp\", \"Hamilton Southeastern Schools\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\nresult = df.nlargest(3, 'TOTAL ENROLLMENT')['Corp Name'].tolist()"
+  },
+  {
+   "id": "in_doe_corporation_enrollment_by_grade#6",
+   "answer": "Hamilton Southeastern Schools",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\nsubset = df[df['Corp Name'].isin(['Carmel Clay Schools', 'Hamilton Southeastern Schools'])]\nresult = subset.loc[subset['TOTAL ENROLLMENT'].idxmax(), 'Corp Name']"
+  }
+ ]
+}

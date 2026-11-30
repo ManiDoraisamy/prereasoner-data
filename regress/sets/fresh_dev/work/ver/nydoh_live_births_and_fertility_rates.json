@@ -1,0 +1,35 @@
+{
+ "id": "nydoh_live_births_and_fertility_rates",
+ "answers": [
+  {
+   "id": "nydoh_live_births_and_fertility_rates#1",
+   "answer": "169.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_live_births_and_fertility_rates.csv')\nage_groups = ['30-34', '35-39', '40-44', '45+']\nsub = df[(df['Year'] == 2023) & (df['County'] == 'Albany') & (df['Measure'] == 'Fertility Rate') & (df[\"Mother's Age Range\"].isin(age_groups))]\nresult = float(round(sub['Birth or Fertility Rate'].sum(), 2))"
+  },
+  {
+   "id": "nydoh_live_births_and_fertility_rates#2",
+   "answer": "36.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_live_births_and_fertility_rates.csv')\nsub = df[(df['Year'] == 2023) & (df['County'] == 'Allegany') & (df['Measure'] == 'Fertility Rate') & (df[\"Mother's Age Range\"] != 'Total')]\nresult = float(round(sub['Birth or Fertility Rate'].mean(), 2))"
+  },
+  {
+   "id": "nydoh_live_births_and_fertility_rates#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_live_births_and_fertility_rates.csv')\nsub = df[(df['Year'] == 2023) & (df['County'] == 'Bronx') & (df['Measure'] == 'Fertility Rate') & (df[\"Mother's Age Range\"] != 'Total') & (df['Birth or Fertility Rate'] >= 20)]\nresult = int(len(sub))"
+  },
+  {
+   "id": "nydoh_live_births_and_fertility_rates#4",
+   "answer": "72.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_live_births_and_fertility_rates.csv')\nage_groups = ['30-34', '35-39']\nsub = df[(df['Year'] == 2023) & (df['County'] == 'Bronx') & (df['Measure'] == 'Fertility Rate') & (df[\"Mother's Age Range\"].isin(age_groups))]\nresult = float(round(sub['Birth or Fertility Rate'].mean(), 2))"
+  },
+  {
+   "id": "nydoh_live_births_and_fertility_rates#5",
+   "answer": "Bronx",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_live_births_and_fertility_rates.csv')\nsub = df[(df['Year'] == 2023) & (df['County'].isin(['Albany', 'Bronx'])) & (df['Measure'] == 'Birth Rate')]\nresult = sub.sort_values(by='Birth or Fertility Rate', ascending=False).iloc[0]['County']"
+  },
+  {
+   "id": "nydoh_live_births_and_fertility_rates#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_live_births_and_fertility_rates.csv')\nsub = df[(df['Year'] == 2023) & (df['County'] == 'Allegany') & (df['Measure'] == 'Fertility Rate')]\nr25_29 = sub[sub[\"Mother's Age Range\"] == '25-29']['Birth or Fertility Rate'].values[0]\nr30_34 = sub[sub[\"Mother's Age Range\"] == '30-34']['Birth or Fertility Rate'].values[0]\nresult = 'yes' if r25_29 > r30_34 else 'no'"
+  }
+ ]
+}

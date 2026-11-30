@@ -1,0 +1,66 @@
+{
+ "id": "nydoh_birth_defect_prevalence",
+ "file": "nydoh_birth_defect_prevalence.csv",
+ "questions": [
+  {
+   "question": "number of registry rows specifically for female infants",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1428",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\nresult = int((df['Sex'] == 'Female').sum())",
+   "qid": "nydoh_birth_defect_prevalence#1"
+  },
+  {
+   "question": "1992 nyc total defect count for trisomies (13, 18, and 21) across all infants",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "210",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\nsub = df[(df['Birth Year'] == 1992) & (df['Residence'] == 'NYC') & (df['Sex'] == 'All') & (df['Birth Defect Name'].str.startswith('Trisomy'))]\nresult = int(sub['Birth Defect Count'].sum())",
+   "qid": "nydoh_birth_defect_prevalence#2"
+  },
+  {
+   "question": "which sex has more entries in the data, male or female",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Male",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\ncounts = df[df['Sex'].isin(['Male', 'Female'])]['Sex'].value_counts()\nresult = str(counts.index[0])",
+   "qid": "nydoh_birth_defect_prevalence#3"
+  },
+  {
+   "question": "In 2022, what was the combined number of birth defect cases recorded for cleft lip (both alone and with cleft palate) among all infants in New York State excluding New York City?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "90",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\nsub = df[(df['Birth Year'] == 2022) & (df['Residence'].str.contains('excluding')) & (df['Sex'] == 'All') & (df['Birth Defect Name'].str.contains('Cleft lip'))]\nresult = int(sub['Birth Defect Count'].sum())",
+   "qid": "nydoh_birth_defect_prevalence#4"
+  },
+  {
+   "question": "For all infants born in New York City in 1992, what was the average prevalence rate per 10,000 live births across the three trisomy conditions (Trisomy 13, Trisomy 18, and Trisomy 21)?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5.32",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\nsub = df[(df['Birth Year'] == 1992) & (df['Residence'] == 'NYC') & (df['Sex'] == 'All') & (df['Birth Defect Name'].str.startswith('Trisomy'))]\nresult = round(float(sub['Prevalence Per 10,000 Live Births'].mean()), 2)",
+   "qid": "nydoh_birth_defect_prevalence#5"
+  },
+  {
+   "question": "Are there more records in the dataset for residents of New York City than for residents of New York State outside New York City?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\nnyc_count = (df['Residence'] == 'NYC').sum()\nrest_count = df['Residence'].str.contains('excluding').sum()\nresult = 'yes' if nyc_count > rest_count else 'no'",
+   "qid": "nydoh_birth_defect_prevalence#6"
+  }
+ ]
+}

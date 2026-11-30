@@ -1,0 +1,90 @@
+{
+ "id": "me_revenue_annual_taxable_sales_by_town",
+ "file": "me_revenue_annual_taxable_sales_by_town.xlsx",
+ "questions": [
+  {
+   "question": "augusta building supply sales total, 2021 to 2025",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "675781456",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', header=None)\nheader_row_idx = None\nfor idx, row in df_raw.iterrows():\n    row_str = ' '.join([str(val) for val in row if pd.notna(val)])\n    if 'Economic Area' in row_str and 'Town' in row_str:\n        header_row_idx = idx\n        break\n\ndf = df_raw.iloc[header_row_idx + 1:].copy()\ndf.columns = [str(val).strip() for val in df_raw.iloc[header_row_idx]]\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['BLDG. SUPPLY'] = pd.to_numeric(df['BLDG. SUPPLY'], errors='coerce')\n\nsubset = df[(df['Town'] == 'Augusta') & (df['Year'] >= 2021) & (df['Year'] <= 2025)]\nresult = int(subset['BLDG. SUPPLY'].sum())",
+   "qid": "me_revenue_annual_taxable_sales_by_town#1",
+   "pass1": true,
+   "result": 675781456,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average annual auto transportation sales in augusta, 2021-2025",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "397463257.6",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', header=None)\nheader_row_idx = None\nfor idx, row in df_raw.iterrows():\n    row_str = ' '.join([str(val) for val in row if pd.notna(val)])\n    if 'Economic Area' in row_str and 'Town' in row_str:\n        header_row_idx = idx\n        break\n\ndf = df_raw.iloc[header_row_idx + 1:].copy()\ndf.columns = [str(val).strip() for val in df_raw.iloc[header_row_idx]]\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['AUTO TRANSPORTATION'] = pd.to_numeric(df['AUTO TRANSPORTATION'], errors='coerce')\n\nsubset = df[(df['Town'] == 'Augusta') & (df['Year'] >= 2021) & (df['Year'] <= 2025)]\nresult = float(subset['AUTO TRANSPORTATION'].mean())",
+   "qid": "me_revenue_annual_taxable_sales_by_town#2",
+   "pass1": true,
+   "result": 397463257.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many years between 2007 and 2025 did the town of Augusta report total taxable sales exceeding one billion dollars?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', header=None)\nheader_row_idx = None\nfor idx, row in df_raw.iterrows():\n    row_str = ' '.join([str(val) for val in row if pd.notna(val)])\n    if 'Economic Area' in row_str and 'Town' in row_str:\n        header_row_idx = idx\n        break\n\ndf = df_raw.iloc[header_row_idx + 1:].copy()\ndf.columns = [str(val).strip() for val in df_raw.iloc[header_row_idx]]\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['TOTAL'] = pd.to_numeric(df['TOTAL'], errors='coerce')\n\nsubset = df[(df['Town'] == 'Augusta') & (df['Year'] >= 2007) & (df['Year'] <= 2025) & (df['TOTAL'] > 1e9)]\nresult = int(len(subset))",
+   "qid": "me_revenue_annual_taxable_sales_by_town#3",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the combined amount of taxable sales for food stores in the town of Augusta from 2017 through 2019?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "187121652",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', header=None)\nheader_row_idx = None\nfor idx, row in df_raw.iterrows():\n    row_str = ' '.join([str(val) for val in row if pd.notna(val)])\n    if 'Economic Area' in row_str and 'Town' in row_str:\n        header_row_idx = idx\n        break\n\ndf = df_raw.iloc[header_row_idx + 1:].copy()\ndf.columns = [str(val).strip() for val in df_raw.iloc[header_row_idx]]\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['FOOD STORE'] = pd.to_numeric(df['FOOD STORE'], errors='coerce')\n\nsubset = df[(df['Town'] == 'Augusta') & (df['Year'] >= 2017) & (df['Year'] <= 2019)]\nresult = int(subset['FOOD STORE'].sum())",
+   "qid": "me_revenue_annual_taxable_sales_by_town#4",
+   "pass1": true,
+   "result": 187121652,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which year did the town of Augusta record its highest taxable lodging sales between 2007 and 2025?",
+   "sheet": "Sheet1",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2024",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', header=None)\nheader_row_idx = None\nfor idx, row in df_raw.iterrows():\n    row_str = ' '.join([str(val) for val in row if pd.notna(val)])\n    if 'Economic Area' in row_str and 'Town' in row_str:\n        header_row_idx = idx\n        break\n\ndf = df_raw.iloc[header_row_idx + 1:].copy()\ndf.columns = [str(val).strip() for val in df_raw.iloc[header_row_idx]]\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['LODGING'] = pd.to_numeric(df['LODGING'], errors='coerce')\n\nsubset = df[(df['Town'] == 'Augusta') & (df['Year'] >= 2007) & (df['Year'] <= 2025)]\nmax_row = subset.loc[subset['LODGING'].idxmax()]\nresult = str(int(max_row['Year']))",
+   "qid": "me_revenue_annual_taxable_sales_by_town#5",
+   "pass1": true,
+   "result": "2024",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did augusta town restaurant taxable sales decline between 2019 and 2020",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', header=None)\nheader_row_idx = None\nfor idx, row in df_raw.iterrows():\n    row_str = ' '.join([str(val) for val in row if pd.notna(val)])\n    if 'Economic Area' in row_str and 'Town' in row_str:\n        header_row_idx = idx\n        break\n\ndf = df_raw.iloc[header_row_idx + 1:].copy()\ndf.columns = [str(val).strip() for val in df_raw.iloc[header_row_idx]]\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['RESTAURANT'] = pd.to_numeric(df['RESTAURANT'], errors='coerce')\n\nsales_2019 = df[(df['Town'] == 'Augusta') & (df['Year'] == 2019)]['RESTAURANT'].values[0]\nsales_2020 = df[(df['Town'] == 'Augusta') & (df['Year'] == 2020)]['RESTAURANT'].values[0]\n\nresult = 'yes' if sales_2020 < sales_2019 else 'no'",
+   "qid": "me_revenue_annual_taxable_sales_by_town#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

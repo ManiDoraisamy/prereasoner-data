@@ -1,0 +1,12 @@
+{
+ "file": "ca_hcai_hospital_encounters_homeless_statewide.xlsx",
+ "sheets": [
+  {
+   "name": "statewide-PEH",
+   "rows": 35,
+   "cols": 6,
+   "shown_whole": true
+  }
+ ],
+ "chars": 2819
+}

@@ -1,0 +1,18 @@
+{
+ "file": "eia_recs_2020_housing_characteristics_hc2_1.xlsx",
+ "sheets": [
+  {
+   "name": "data",
+   "rows": 220,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "rse",
+   "rows": 220,
+   "cols": 7,
+   "shown_whole": true
+  }
+ ],
+ "chars": 29215
+}

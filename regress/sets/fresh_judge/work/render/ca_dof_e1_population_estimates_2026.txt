@@ -1,0 +1,1391 @@
+FILE ca_dof_e1_population_estimates_2026.xlsx (Excel workbook) with 5 sheet(s): ["About the Data", "E-1 CityCounty2026", "E-1 CountyState2026", "E-1H CityCounty2026", "E-1H CountyState2026"]
+
+### Sheet "About the Data": 23 rows x 1 columns (Excel rows 1..23, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=California Department of Finance
+r3: A=Demographic Research Unit
+r4: (blank)
+r5: A=Report E-1 & E-1H
+r6: A=Population and Housing Estimates for Cities, Counties, and the State  \nJanuary 1, 2025 an...
+r7: (blank)
+r8: A=Released: May 1, 2026
+r9: (blank)
+r10: A=Table of Contents (links to internal worksheets)
+r11: A=City and County Population Estimates, January 1, 2025 and 2026
+r12: A=County and State Population Estimates, January 1, 2025 and 2026
+r13: A=City and County Housing Estimates, January 1, 2025 and 2026
+r14: A=County and State Housing Estimates, January 1, 2025 and 2026
+r15: (blank)
+r16: A=For more information:
+r17: A=https://dof.ca.gov/forecasting/demographics/estimates-e1/
+r18: (blank)
+r19: A=Data Prepared by:
+r20: A=Demographic Research Unit
+r21: A=California Department of Finance
+r22: A=email:  ficalpop@dof.ca.gov
+r23: A=phone:  (916) 323-4086
+
+### Sheet "E-1 CityCounty2026": 606 rows x 4 columns (Excel rows 1..606, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=About the Data
+r2: A=E-1: City/County Population Estimates with Annual Percent Change
+r3: A=January 1, 2025 and 2026
+r4: A=State/County/City | B=Total Population\n1/1/2025 | C=Total Population\n1/1/2026 | D=Percent\nChange
+r5: A=California | B=39646907 | C=39592978 | D=-0.1360232
+r6: A=Alameda | B=1667901 | C=1666136 | D=-0.1058216
+r7: A=Alameda | B=80085 | C=80023 | D=-0.0774177
+r8: A=Albany | B=20614 | C=20564 | D=-0.2425536
+r9: A=Berkeley | B=127123 | C=127654 | D=0.4177057
+r10: A=Dublin | B=75014 | C=74769 | D=-0.3266057
+r11: A=Emeryville | B=13555 | C=13612 | D=0.420509
+r12: A=Fremont | B=233428 | C=233974 | D=0.2339051
+r13: A=Hayward | B=162383 | C=161557 | D=-0.508674
+r14: A=Livermore | B=86447 | C=86118 | D=-0.38058
+r15: A=Newark | B=49156 | C=48962 | D=-0.3946619
+r16: A=Oakland | B=429732 | C=429591 | D=-0.0328111
+r17: A=Piedmont | B=10841 | C=10802 | D=-0.3597454
+r18: A=Pleasanton | B=76659 | C=76149 | D=-0.6652839
+r19: A=San Leandro | B=87387 | C=87431 | D=0.0503507
+r20: A=Union City | B=67036 | C=66665 | D=-0.553434
+r21: A=Unincorporated | B=148441 | C=148265 | D=-0.1185656
+r22: A=Alpine | B=1182 | C=1183 | D=0.0846024
+r23: A=Amador | B=40041 | C=39618 | D=-1.056417
+r24: A=Amador | B=184 | C=183 | D=-0.5434783
+r25: A=Ione | B=8975 | C=8632 | D=-3.821727
+r26: A=Jackson | B=4942 | C=4933 | D=-0.1821125
+r27: A=Plymouth | B=1135 | C=1129 | D=-0.5286343
+r28: A=Sutter Creek | B=2588 | C=2575 | D=-0.5023184
+r29: A=Unincorporated | B=22217 | C=22166 | D=-0.229554
+r30: A=Butte | B=208597 | C=208941 | D=0.1649113
+r31: A=Biggs | B=1983 | C=1970 | D=-0.6555724
+r32: A=Chico | B=108026 | C=108113 | D=0.0805362
+r33: A=Gridley | B=7433 | C=7384 | D=-0.6592224
+r34: A=Oroville | B=20744 | C=20664 | D=-0.3856537
+r35: A=Paradise | B=9686 | C=10581 | D=9.240141
+r36: A=Unincorporated | B=60725 | C=60229 | D=-0.816797
+r37: A=Calaveras | B=44733 | C=44678 | D=-0.1229517
+r38: A=Angels City | B=3524 | C=3513 | D=-0.3121453
+r39: A=Unincorporated | B=41209 | C=41165 | D=-0.1067728
+r40: A=Colusa | B=22067 | C=22003 | D=-0.2900258
+r41: A=Colusa | B=6545 | C=6597 | D=0.7944996
+r42: A=Williams | B=5595 | C=5621 | D=0.4647006
+r43: A=Unincorporated | B=9927 | C=9785 | D=-1.430442
+r44: A=Contra Costa | B=1167506 | C=1163891 | D=-0.3096344
+r45: A=Antioch | B=118756 | C=118440 | D=-0.2660918
+r46: A=Brentwood | B=66332 | C=66070 | D=-0.3949828
+r47: A=Clayton | B=10827 | C=10759 | D=-0.6280595
+r48: A=Concord | B=123075 | C=122494 | D=-0.4720699
+r49: A=Danville | B=43250 | C=43190 | D=-0.1387283
+r50: A=El Cerrito | B=26280 | C=26166 | D=-0.4337899
+r51: A=Hercules | B=26413 | C=26323 | D=-0.3407413
+r52: A=Lafayette | B=25380 | C=25321 | D=-0.2324665
+r53: A=Martinez | B=36774 | C=36521 | D=-0.6879861
+r54: A=Moraga | B=16760 | C=16662 | D=-0.5847255
+r55: A=Oakley | B=47100 | C=47039 | D=-0.1295117
+r56: A=Orinda | B=19494 | C=19412 | D=-0.4206423
+r57: A=Pinole | B=18468 | C=18891 | D=2.290448
+r58: A=Pittsburg | B=76922 | C=76484 | D=-0.5694079
+r59: A=Pleasant Hill | B=33646 | C=33853 | D=0.6152291
+r60: A=Richmond | B=114415 | C=113695 | D=-0.6292881
+r61: A=San Pablo | B=31664 | C=31468 | D=-0.6189995
+r62: A=San Ramon | B=84173 | C=84220 | D=0.0558374
+r63: A=Walnut Creek | B=70736 | C=70288 | D=-0.6333409
+r64: A=Unincorporated | B=177041 | C=176595 | D=-0.2519191
+r65: A=Del Norte | B=26526 | C=26339 | D=-0.7049687
+r66: A=Crescent City | B=6035 | C=6407 | D=6.164043
+r67: A=Unincorporated | B=20491 | C=19932 | D=-2.728027
+r68: A=El Dorado | B=190397 | C=189852 | D=-0.286244
+r69: A=Placerville | B=10490 | C=10428 | D=-0.5910391
+r70: A=South Lake Tahoe | B=21537 | C=21472 | D=-0.3018062
+r71: A=Unincorporated | B=158370 | C=157952 | D=-0.2639389
+r72: A=Fresno | B=1041996 | C=1041676 | D=-0.0307103
+r73: A=Clovis | B=129570 | C=129889 | D=0.246199
+r74: A=Coalinga | B=17622 | C=17692 | D=0.3972307
+r75: A=Firebaugh | B=8703 | C=8869 | D=1.907388
+r76: A=Fowler | B=7705 | C=7945 | D=3.114861
+r77: A=Fresno | B=560474 | C=560948 | D=0.0845713
+r78: A=Huron | B=6957 | C=6888 | D=-0.9918069
+r79: A=Kerman | B=17481 | C=17498 | D=0.0972484
+r80: A=Kingsburg | B=13358 | C=13347 | D=-0.0823477
+r81: A=Mendota | B=12829 | C=12805 | D=-0.1870762
+r82: A=Orange Cove | B=9752 | C=9678 | D=-0.7588187
+r83: A=Parlier | B=14726 | C=14658 | D=-0.4617683
+r84: A=Reedley | B=26690 | C=26845 | D=0.5807418
+r85: A=Sanger | B=27130 | C=27403 | D=1.006266
+r86: A=San Joaquin | B=3672 | C=3636 | D=-0.9803922
+r87: A=Selma | B=24593 | C=24484 | D=-0.4432155
+r88: A=Unincorporated | B=160734 | C=159091 | D=-1.022186
+r89: A=Glenn | B=29200 | C=29031 | D=-0.5787671
+r90: A=Orland | B=8658 | C=8632 | D=-0.3003003
+r91: A=Willows | B=6439 | C=6388 | D=-0.7920485
+r92: A=Unincorporated | B=14103 | C=14011 | D=-0.6523435
+r93: A=Humboldt | B=133362 | C=133026 | D=-0.2519458
+r94: A=Arcata | B=19002 | C=19570 | D=2.989159
+r95: A=Blue Lake | B=1158 | C=1149 | D=-0.7772021
+r96: A=Eureka | B=26287 | C=26163 | D=-0.471716
+r97: A=Ferndale | B=1367 | C=1365 | D=-0.1463058
+r98: A=Fortuna | B=12289 | C=12185 | D=-0.8462853
+r99: A=Rio Dell | B=3257 | C=3224 | D=-1.013202
+r100: A=Trinidad | B=294 | C=291 | D=-1.020408
+r101: A=Unincorporated | B=69708 | C=69079 | D=-0.9023355
+r102: A=Imperial | B=186378 | C=185961 | D=-0.2237389
+r103: A=Brawley | B=28937 | C=28810 | D=-0.4388845
+r104: A=Calexico | B=40062 | C=39881 | D=-0.4517997
+r105: A=Calipatria | B=5916 | C=6002 | D=1.453685
+r106: A=El Centro | B=46029 | C=45716 | D=-0.6800061
+r107: A=Holtville | B=5685 | C=5610 | D=-1.319261
+r108: A=Imperial | B=22862 | C=22984 | D=0.5336366
+r109: A=Westmorland | B=2086 | C=2059 | D=-1.294343
+r110: A=Unincorporated | B=34801 | C=34899 | D=0.2816011
+r111: A=Inyo | B=18797 | C=18780 | D=-0.09044
+r112: A=Bishop | B=3849 | C=3852 | D=0.0779423
+r113: A=Unincorporated | B=14948 | C=14928 | D=-0.1337972
+r114: A=Kern | B=926369 | C=927328 | D=0.1035225
+r115: A=Arvin | B=19937 | C=19795 | D=-0.7122436
+r116: A=Bakersfield | B=421377 | C=422853 | D=0.3502802
+r117: A=California City | B=13243 | C=13141 | D=-0.7702183
+r118: A=Delano | B=52376 | C=52384 | D=0.0152742
+r119: A=Maricopa | B=1023 | C=1015 | D=-0.7820137
+r120: A=McFarland | B=14232 | C=14334 | D=0.7166948
+r121: A=Ridgecrest | B=28722 | C=28638 | D=-0.2924587
+r122: A=Shafter | B=23326 | C=24545 | D=5.225928
+r123: A=Taft | B=6922 | C=6896 | D=-0.375614
+r124: A=Tehachapi | B=11489 | C=11800 | D=2.706937
+r125: A=Wasco | B=25993 | C=25806 | D=-0.7194245
+r126: A=Unincorporated | B=307729 | C=306121 | D=-0.5225376
+r127: A=Kings | B=153833 | C=153754 | D=-0.0513544
+r128: A=Avenal | B=13309 | C=13142 | D=-1.25479
+r129: A=Corcoran | B=21585 | C=21504 | D=-0.3752606
+r130: A=Hanford | B=61113 | C=60837 | D=-0.4516224
+r131: A=Lemoore | B=27637 | C=27216 | D=-1.52332
+r132: A=Unincorporated | B=30189 | C=31055 | D=2.868595
+r133: A=Lake | B=67002 | C=66793 | D=-0.311931
+r134: A=Clearlake | B=16701 | C=16642 | D=-0.3532723
+r135: A=Lakeport | B=4942 | C=4923 | D=-0.3844597
+r136: A=Unincorporated | B=45359 | C=45228 | D=-0.2888071
+r137: A=Lassen | B=27848 | C=27318 | D=-1.903189
+r138: A=Susanville | B=12113 | C=12063 | D=-0.4127797
+r139: A=Unincorporated | B=15735 | C=15255 | D=-3.050524
+r140: A=Los Angeles | B=9900914 | C=9837286 | D=-0.6426477
+r141: A=Agoura Hills | B=19682 | C=19565 | D=-0.5944518
+r142: A=Alhambra | B=82728 | C=82544 | D=-0.2224156
+r143: A=Arcadia | B=56329 | C=57095 | D=1.359868
+r144: A=Artesia | B=16252 | C=16205 | D=-0.2891952
+r145: A=Avalon | B=3461 | C=3447 | D=-0.4045074
+r146: A=Azusa | B=48668 | C=48549 | D=-0.2445139
+r147: A=Baldwin Park | B=70800 | C=70729 | D=-0.1002825
+r148: A=Bell | B=33331 | C=33211 | D=-0.3600252
+r149: A=Bellflower | B=76449 | C=76203 | D=-0.3217832
+r150: A=Bell Gardens | B=38679 | C=38484 | D=-0.5041496
+r151: A=Beverly Hills | B=32209 | C=32116 | D=-0.2887392
+r152: A=Bradbury | B=905 | C=901 | D=-0.4419889
+r153: A=Burbank | B=105713 | C=106229 | D=0.488114
+r154: A=Calabasas | B=22882 | C=22763 | D=-0.5200594
+r155: A=Carson | B=92206 | C=91790 | D=-0.4511637
+r156: A=Cerritos | B=47831 | C=47554 | D=-0.5791223
+r157: A=Claremont | B=38372 | C=38262 | D=-0.2866673
+r158: A=Commerce | B=12183 | C=12145 | D=-0.31191
+r159: A=Compton | B=94182 | C=93937 | D=-0.2601346
+r160: A=Covina | B=51066 | C=50918 | D=-0.289821
+r161: A=Cudahy | B=22232 | C=22234 | D=0.008996
+r162: A=Culver City | B=40640 | C=40730 | D=0.2214567
+r163: A=Diamond Bar | B=53796 | C=53538 | D=-0.4795896
+r164: A=Downey | B=112442 | C=112279 | D=-0.1449636
+r165: A=Duarte | B=23637 | C=24841 | D=5.093709
+r166: A=El Monte | B=108315 | C=108192 | D=-0.1135577
+r167: A=El Segundo | B=17000 | C=16950 | D=-0.2941177
+r168: A=Gardena | B=60644 | C=61187 | D=0.8953894
+r169: A=Glendale | B=193810 | C=193286 | D=-0.2703679
+r170: A=Glendora | B=51300 | C=51232 | D=-0.1325536
+r171: A=Hawaiian Gardens | B=13564 | C=13529 | D=-0.258036
+r172: A=Hawthorne | B=85865 | C=85515 | D=-0.4076166
+r173: A=Hermosa Beach | B=19250 | C=19196 | D=-0.2805195
+r174: A=Hidden Hills | B=1741 | C=1738 | D=-0.1723148
+r175: A=Huntington Park | B=53182 | C=52961 | D=-0.4155541
+r176: A=Industry | B=420 | C=420 | D=0
+r177: A=Inglewood | B=106645 | C=105986 | D=-0.617938
+r178: A=Irwindale | B=1511 | C=1502 | D=-0.595632
+r179: A=La Cañada Flintridge | B=20071 | C=19994 | D=-0.3836381
+r180: A=La Habra Heights | B=5529 | C=5493 | D=-0.6511123
+r181: A=Lakewood | B=80718 | C=80585 | D=-0.1647712
+r182: A=La Mirada | B=48234 | C=47998 | D=-0.4892814
+r183: A=Lancaster | B=177170 | C=178159 | D=0.5582209
+r184: A=La Puente | B=37388 | C=37237 | D=-0.4038729
+r185: A=La Verne | B=31555 | C=31466 | D=-0.2820472
+r186: A=Lawndale | B=31072 | C=31130 | D=0.1866632
+r187: A=Lomita | B=20510 | C=20450 | D=-0.2925402
+r188: A=Long Beach | B=462968 | C=462193 | D=-0.1673982
+r189: A=Los Angeles | B=3839536 | C=3806201 | D=-0.8682039
+r190: A=Lynwood | B=66675 | C=66901 | D=0.3389576
+r191: A=Malibu | B=10672 | C=9637 | D=-9.698277
+r192: A=Manhattan Beach | B=34508 | C=34333 | D=-0.5071288
+r193: A=Maywood | B=24585 | C=24448 | D=-0.5572503
+r194: A=Monrovia | B=39177 | C=39094 | D=-0.211859
+r195: A=Montebello | B=62619 | C=62994 | D=0.5988598
+r196: A=Monterey Park | B=59898 | C=59649 | D=-0.4157067
+r197: A=Norwalk | B=101780 | C=101453 | D=-0.3212812
+r198: A=Palmdale | B=166554 | C=166118 | D=-0.261777
+r199: A=Palos Verdes Estates | B=13079 | C=13016 | D=-0.4816882
+r200: A=Paramount | B=52560 | C=52353 | D=-0.3938356
+r201: A=Pasadena | B=141466 | C=141145 | D=-0.2269096
+r202: A=Pico Rivera | B=61219 | C=60966 | D=-0.4132704
+r203: A=Pomona | B=154762 | C=154680 | D=-0.0529846
+r204: A=Rancho Palos Verdes | B=41111 | C=40893 | D=-0.5302717
+r205: A=Redondo Beach | B=68528 | C=68460 | D=-0.0992295
+r206: A=Rolling Hills | B=1681 | C=1677 | D=-0.2379536
+r207: A=Rolling Hills Estates | B=8601 | C=8739 | D=1.604465
+r208: A=Rosemead | B=51233 | C=51295 | D=0.1210157
+r209: A=San Dimas | B=34064 | C=33915 | D=-0.4374119
+r210: A=San Fernando | B=24025 | C=23976 | D=-0.2039542
+r211: A=San Gabriel | B=39393 | C=39838 | D=1.129642
+r212: A=San Marino | B=12503 | C=12513 | D=0.0799808
+r213: A=Santa Clarita | B=232635 | C=232883 | D=0.1066048
+r214: A=Santa Fe Springs | B=18971 | C=19229 | D=1.35997
+r215: A=Santa Monica | B=93876 | C=94237 | D=0.3845499
+r216: A=Sierra Madre | B=10989 | C=10899 | D=-0.8190008
+r217: A=Signal Hill | B=11430 | C=11366 | D=-0.55993
+r218: A=South El Monte | B=19493 | C=19489 | D=-0.0205202
+r219: A=South Gate | B=93411 | C=93467 | D=0.0599501
+r220: A=South Pasadena | B=26492 | C=26380 | D=-0.4227691
+r221: A=Temple City | B=36567 | C=36584 | D=0.04649
+r222: A=Torrance | B=144041 | C=143363 | D=-0.4706993
+r223: A=Vernon | B=205 | C=204 | D=-0.4878049
+r224: A=Walnut | B=28310 | C=28623 | D=1.105616
+r225: A=West Covina | B=109546 | C=108937 | D=-0.5559309
+r226: A=West Hollywood | B=35418 | C=35283 | D=-0.3811621
+r227: A=Westlake Village | B=8219 | C=8167 | D=-0.6326804
+r228: A=Whittier | B=88327 | C=88029 | D=-0.3373827
+r229: A=Unincorporated | B=1007618 | C=983184 | D=-2.424927
+r230: A=Madera | B=165277 | C=166407 | D=0.6837007
+r231: A=Chowchilla | B=18982 | C=19057 | D=0.3951112
+r232: A=Madera | B=68458 | C=67759 | D=-1.021064
+r233: A=Unincorporated | B=77837 | C=79591 | D=2.253427
+r234: A=Marin | B=253171 | C=250823 | D=-0.9274364
+r235: A=Belvedere | B=2073 | C=2058 | D=-0.723589
+r236: A=Corte Madera | B=9991 | C=9910 | D=-0.8107296
+r237: A=Fairfax | B=7463 | C=7414 | D=-0.6565724
+r238: A=Larkspur | B=12772 | C=12650 | D=-0.9552146
+r239: A=Mill Valley | B=13803 | C=13694 | D=-0.7896834
+r240: A=Novato | B=52198 | C=51638 | D=-1.072838
+r241: A=Ross | B=2315 | C=2324 | D=0.3887689
+r242: A=San Anselmo | B=12587 | C=12474 | D=-0.8977516
+r243: A=San Rafael | B=60184 | C=59890 | D=-0.4885019
+r244: A=Sausalito | B=6926 | C=6878 | D=-0.6930407
+r245: A=Tiburon | B=8912 | C=8841 | D=-0.7966787
+r246: A=Unincorporated | B=63947 | C=63052 | D=-1.399596
+r247: A=Mariposa | B=16920 | C=16846 | D=-0.4373522
+r248: A=Mendocino | B=89325 | C=88591 | D=-0.8217185
+r249: A=Fort Bragg | B=7207 | C=7142 | D=-0.9019009
+r250: A=Point Arena | B=455 | C=450 | D=-1.098901
+r251: A=Ukiah | B=16290 | C=16138 | D=-0.9330878
+r252: A=Willits | B=4841 | C=4800 | D=-0.8469325
+r253: A=Unincorporated | B=60532 | C=60061 | D=-0.7781008
+r254: A=Merced | B=294342 | C=294154 | D=-0.0638713
+r255: A=Atwater | B=31993 | C=31806 | D=-0.5845028
+r256: A=Dos Palos | B=5736 | C=5685 | D=-0.8891214
+r257: A=Gustine | B=6005 | C=5955 | D=-0.8326395
+r258: A=Livingston | B=14512 | C=14402 | D=-0.7579934
+r259: A=Los Banos | B=49091 | C=49255 | D=0.3340735
+r260: A=Merced | B=98655 | C=99435 | D=0.790634
+r261: A=Unincorporated | B=88350 | C=87616 | D=-0.8307867
+r262: A=Modoc | B=8490 | C=8467 | D=-0.270907
+r263: A=Alturas | B=2772 | C=2769 | D=-0.1082251
+r264: A=Unincorporated | B=5718 | C=5698 | D=-0.3497727
+r265: A=Mono | B=12548 | C=12482 | D=-0.5259802
+r266: A=Mammoth Lakes | B=7083 | C=7035 | D=-0.6776789
+r267: A=Unincorporated | B=5465 | C=5447 | D=-0.3293687
+r268: A=Monterey | B=437465 | C=436755 | D=-0.1622987
+r269: A=Carmel-by-the-Sea | B=3115 | C=3102 | D=-0.4173355
+r270: A=Del Rey Oaks | B=1546 | C=1539 | D=-0.4527814
+r271: A=Gonzales | B=8423 | C=8398 | D=-0.2968064
+r272: A=Greenfield | B=20552 | C=20918 | D=1.780849
+r273: A=King City | B=14245 | C=14369 | D=0.8704808
+r274: A=Marina | B=22938 | C=23322 | D=1.674078
+r275: A=Monterey | B=27198 | C=27504 | D=1.125083
+r276: A=Pacific Grove | B=14974 | C=14894 | D=-0.5342594
+r277: A=Salinas | B=160784 | C=159866 | D=-0.5709524
+r278: A=Sand City | B=384 | C=381 | D=-0.78125
+r279: A=Seaside | B=31733 | C=31681 | D=-0.1638673
+r280: A=Soledad | B=27378 | C=27065 | D=-1.143254
+r281: A=Unincorporated | B=104195 | C=103716 | D=-0.459715
+r282: A=Napa | B=136620 | C=136374 | D=-0.1800615
+r283: A=American Canyon | B=22588 | C=22619 | D=0.137241
+r284: A=Calistoga | B=5162 | C=5282 | D=2.32468
+r285: A=Napa | B=78045 | C=77803 | D=-0.3100775
+r286: A=St. Helena | B=5339 | C=5317 | D=-0.4120622
+r287: A=Yountville | B=2618 | C=2567 | D=-1.948052
+r288: A=Unincorporated | B=22868 | C=22786 | D=-0.3585797
+r289: A=Nevada | B=100445 | C=99983 | D=-0.4599532
+r290: A=Grass Valley | B=13326 | C=13238 | D=-0.6603632
+r291: A=Nevada City | B=3318 | C=3325 | D=0.2109705
+r292: A=Truckee | B=16895 | C=16891 | D=-0.0236756
+r293: A=Unincorporated | B=66906 | C=66529 | D=-0.5634771
+r294: A=Orange | B=3175509 | C=3163696 | D=-0.3720033
+r295: A=Aliso Viejo | B=50419 | C=49945 | D=-0.9401218
+r296: A=Anaheim | B=340635 | C=340433 | D=-0.059301
+r297: A=Brea | B=48082 | C=47656 | D=-0.8859864
+r298: A=Buena Park | B=83219 | C=82850 | D=-0.4434084
+r299: A=Costa Mesa | B=110313 | C=109436 | D=-0.7950106
+r300: A=Cypress | B=49826 | C=49495 | D=-0.6643118
+r301: A=Dana Point | B=32539 | C=32268 | D=-0.8328468
+r302: A=Fountain Valley | B=56769 | C=56596 | D=-0.3047438
+r303: A=Fullerton | B=140901 | C=140224 | D=-0.4804792
+r304: A=Garden Grove | B=171668 | C=171077 | D=-0.3442692
+r305: A=Huntington Beach | B=192787 | C=191498 | D=-0.6686136
+r306: A=Irvine | B=317652 | C=317744 | D=0.0289625
+r307: A=Laguna Beach | B=22549 | C=22440 | D=-0.4833917
+r308: A=Laguna Hills | B=30547 | C=30275 | D=-0.8904312
+r309: A=Laguna Niguel | B=65167 | C=64590 | D=-0.8854175
+r310: A=Laguna Woods | B=17132 | C=16970 | D=-0.9455989
+r311: A=La Habra | B=61524 | C=61269 | D=-0.4144724
+r312: A=Lake Forest | B=88017 | C=87522 | D=-0.5623913
+r313: A=La Palma | B=15184 | C=15045 | D=-0.9154373
+r314: A=Los Alamitos | B=12030 | C=11951 | D=-0.6566916
+r315: A=Mission Viejo | B=91219 | C=90401 | D=-0.8967431
+r316: A=Newport Beach | B=83041 | C=82306 | D=-0.885105
+r317: A=Orange | B=141825 | C=141063 | D=-0.5372819
+r318: A=Placentia | B=53723 | C=53613 | D=-0.204754
+r319: A=Rancho Santa Margarita | B=46657 | C=46217 | D=-0.9430525
+r320: A=San Clemente | B=63133 | C=62636 | D=-0.787227
+r321: A=San Juan Capistrano | B=35491 | C=35331 | D=-0.4508185
+r322: A=Santa Ana | B=312796 | C=312808 | D=0.0038364
+r323: A=Seal Beach | B=24696 | C=24496 | D=-0.8098478
+r324: A=Stanton | B=40600 | C=41415 | D=2.007389
+r325: A=Tustin | B=79650 | C=79175 | D=-0.5963591
+r326: A=Villa Park | B=5757 | C=5741 | D=-0.2779225
+r327: A=Westminster | B=90625 | C=90490 | D=-0.1489655
+r328: A=Yorba Linda | B=66566 | C=66190 | D=-0.5648529
+r329: A=Unincorporated | B=132770 | C=132530 | D=-0.1807637
+r330: A=Placer | B=428880 | C=434823 | D=1.385702
+r331: A=Auburn | B=13532 | C=13506 | D=-0.1921372
+r332: A=Colfax | B=2031 | C=2020 | D=-0.5416051
+r333: A=Lincoln | B=55431 | C=56494 | D=1.9177
+r334: A=Loomis | B=6824 | C=6822 | D=-0.0293083
+r335: A=Rocklin | B=74483 | C=74842 | D=0.4819892
+r336: A=Roseville | B=161162 | C=165455 | D=2.663779
+r337: A=Unincorporated | B=115417 | C=115684 | D=0.2313351
+r338: A=Plumas | B=18703 | C=18471 | D=-1.240443
+r339: A=Portola | B=2121 | C=2087 | D=-1.603017
+r340: A=Unincorporated | B=16582 | C=16384 | D=-1.194066
+r341: A=Riverside | B=2497829 | C=2506824 | D=0.3601127
+r342: A=Banning | B=31532 | C=32323 | D=2.508563
+r343: A=Beaumont | B=59710 | C=59896 | D=0.3115056
+r344: A=Blythe | B=15740 | C=15878 | D=0.8767472
+r345: A=Calimesa | B=11029 | C=10942 | D=-0.7888294
+r346: A=Canyon Lake | B=10987 | C=10908 | D=-0.7190316
+r347: A=Cathedral City | B=51715 | C=51458 | D=-0.4969545
+r348: A=Coachella | B=44624 | C=45300 | D=1.51488
+r349: A=Corona | B=159873 | C=159309 | D=-0.35278
+r350: A=Desert Hot Springs | B=33432 | C=33629 | D=0.5892558
+r351: A=Eastvale | B=69987 | C=70575 | D=0.8401561
+r352: A=Hemet | B=91839 | C=91479 | D=-0.3919903
+r353: A=Indian Wells | B=4839 | C=4807 | D=-0.6612936
+r354: A=Indio | B=92552 | C=92360 | D=-0.2074509
+r355: A=Jurupa Valley | B=106178 | C=105349 | D=-0.7807643
+r356: A=Lake Elsinore | B=73637 | C=74483 | D=1.148879
+r357: A=La Quinta | B=38934 | C=38815 | D=-0.3056454
+r358: A=Menifee | B=115813 | C=117847 | D=1.75628
+r359: A=Moreno Valley | B=210740 | C=211365 | D=0.296574
+r360: A=Murrieta | B=111951 | C=112315 | D=0.3251422
+r361: A=Norco | B=25050 | C=23276 | D=-7.081837
+r362: A=Palm Desert | B=51662 | C=52326 | D=1.285277
+r363: A=Palm Springs | B=44120 | C=43893 | D=-0.5145059
+r364: A=Perris | B=81100 | C=81027 | D=-0.0900123
+r365: A=Rancho Mirage | B=17137 | C=17318 | D=1.056194
+r366: A=Riverside | B=321263 | C=321884 | D=0.1932996
+r367: A=San Jacinto | B=54815 | C=55900 | D=1.979385
+r368: A=Temecula | B=112662 | C=113618 | D=0.8485559
+r369: A=Wildomar | B=37373 | C=38841 | D=3.927969
+r370: A=Unincorporated | B=417535 | C=419703 | D=0.5192379
+r371: A=Sacramento | B=1619023 | C=1628349 | D=0.5760264
+r372: A=Citrus Heights | B=87239 | C=86487 | D=-0.8619998
+r373: A=Elk Grove | B=184495 | C=188319 | D=2.072685
+r374: A=Folsom | B=93679 | C=95680 | D=2.136018
+r375: A=Galt | B=26692 | C=27133 | D=1.65218
+r376: A=Isleton | B=772 | C=764 | D=-1.036269
+r377: A=Rancho Cordova | B=85789 | C=87312 | D=1.775286
+r378: A=Sacramento | B=532956 | C=539765 | D=1.277591
+r379: A=Unincorporated | B=607401 | C=602889 | D=-0.7428371
+r380: A=San Benito | B=67641 | C=68111 | D=0.6948448
+r381: A=Hollister | B=43985 | C=44233 | D=0.5638286
+r382: A=San Juan Bautista | B=2085 | C=2081 | D=-0.1918465
+r383: A=Unincorporated | B=21571 | C=21797 | D=1.047703
+r384: A=San Bernardino | B=2215490 | C=2216685 | D=0.0539384
+r385: A=Adelanto | B=37298 | C=36652 | D=-1.731996
+r386: A=Apple Valley | B=75640 | C=75236 | D=-0.5341089
+r387: A=Barstow | B=24969 | C=24727 | D=-0.9692018
+r388: A=Big Bear Lake | B=4959 | C=4920 | D=-0.7864489
+r389: A=Chino | B=95655 | C=95946 | D=0.3042183
+r390: A=Chino Hills | B=77626 | C=77191 | D=-0.5603793
+r391: A=Colton | B=53219 | C=52844 | D=-0.7046356
+r392: A=Fontana | B=218460 | C=219774 | D=0.6014831
+r393: A=Grand Terrace | B=12933 | C=12817 | D=-0.8969303
+r394: A=Hesperia | B=102613 | C=103349 | D=0.717258
+r395: A=Highland | B=56997 | C=56655 | D=-0.6000316
+r396: A=Loma Linda | B=25445 | C=25400 | D=-0.176852
+r397: A=Montclair | B=37557 | C=38378 | D=2.186011
+r398: A=Needles | B=4789 | C=4796 | D=0.1461683
+r399: A=Ontario | B=185346 | C=187863 | D=1.358001
+r400: A=Rancho Cucamonga | B=176846 | C=176418 | D=-0.2420185
+r401: A=Redlands | B=74013 | C=73811 | D=-0.272925
+r402: A=Rialto | B=106104 | C=106809 | D=0.6644425
+r403: A=San Bernardino | B=223313 | C=222292 | D=-0.4572058
+r404: A=Twentynine Palms | B=25215 | C=27166 | D=7.737458
+r405: A=Upland | B=78996 | C=78406 | D=-0.7468733
+r406: A=Victorville | B=141098 | C=139680 | D=-1.004975
+r407: A=Yucaipa | B=55008 | C=54711 | D=-0.5399215
+r408: A=Yucca Valley | B=21952 | C=21798 | D=-0.7015306
+r409: A=Unincorporated | B=299439 | C=299046 | D=-0.1312454
+r410: A=San Diego | B=3339392 | C=3344322 | D=0.1476317
+r411: A=Carlsbad | B=116022 | C=115867 | D=-0.1335953
+r412: A=Chula Vista | B=281850 | C=282999 | D=0.4076636
+r413: A=Coronado | B=22687 | C=23796 | D=4.888262
+r414: A=Del Mar | B=3937 | C=3917 | D=-0.508001
+r415: A=El Cajon | B=105449 | C=104932 | D=-0.4902844
+r416: A=Encinitas | B=62392 | C=62193 | D=-0.3189511
+r417: A=Escondido | B=151932 | C=152196 | D=0.1737619
+r418: A=Imperial Beach | B=26362 | C=26066 | D=-1.122828
+r419: A=La Mesa | B=61863 | C=61707 | D=-0.2521701
+r420: A=Lemon Grove | B=28445 | C=28233 | D=-0.7452979
+r421: A=National City | B=58649 | C=58701 | D=0.0886631
+r422: A=Oceanside | B=175193 | C=174027 | D=-0.6655517
+r423: A=Poway | B=50699 | C=50263 | D=-0.8599775
+r424: A=San Diego | B=1409429 | C=1419531 | D=0.7167442
+r425: A=San Marcos | B=97647 | C=97554 | D=-0.095241
+r426: A=Santee | B=60044 | C=59812 | D=-0.3863833
+r427: A=Solana Beach | B=13060 | C=12941 | D=-0.9111792
+r428: A=Vista | B=101934 | C=101365 | D=-0.5582044
+r429: A=Unincorporated | B=511798 | C=508222 | D=-0.6987132
+r430: A=San Francisco | B=844394 | C=845658 | D=0.1496932
+r431: A=San Joaquin | B=814956 | C=820125 | D=0.6342674
+r432: A=Escalon | B=7359 | C=7304 | D=-0.7473842
+r433: A=Lathrop | B=38791 | C=40942 | D=5.545101
+r434: A=Lodi | B=68468 | C=68513 | D=0.0657241
+r435: A=Manteca | B=94951 | C=96511 | D=1.642953
+r436: A=Mountain House | B=29048 | C=30687 | D=5.642385
+r437: A=Ripon | B=15996 | C=15873 | D=-0.7689422
+r438: A=Stockton | B=323077 | C=322436 | D=-0.1984047
+r439: A=Tracy | B=98776 | C=99705 | D=0.9405118
+r440: A=Unincorporated | B=138490 | C=138154 | D=-0.2426168
+r441: A=San Luis Obispo | B=279666 | C=279242 | D=-0.1516094
+r442: A=Arroyo Grande | B=17922 | C=17780 | D=-0.7923223
+r443: A=Atascadero | B=30223 | C=30184 | D=-0.1290408
+r444: A=El Paso de Robles (Paso Robles) | B=31151 | C=31525 | D=1.200603
+r445: A=Grover Beach | B=12541 | C=12502 | D=-0.31098
+r446: A=Morro Bay | B=10379 | C=10307 | D=-0.6937085
+r447: A=Pismo Beach | B=7836 | C=7773 | D=-0.8039816
+r448: A=San Luis Obispo | B=49849 | C=50165 | D=0.6339145
+r449: A=Unincorporated | B=119765 | C=119006 | D=-0.6337411
+r450: A=San Mateo | B=748412 | C=748182 | D=-0.0307317
+r451: A=Atherton | B=7012 | C=7086 | D=1.055334
+r452: A=Belmont | B=28243 | C=28129 | D=-0.4036399
+r453: A=Brisbane | B=4678 | C=4662 | D=-0.3420265
+r454: A=Burlingame | B=31568 | C=32438 | D=2.755955
+r455: A=Colma | B=1410 | C=1405 | D=-0.3546099
+r456: A=Daly City | B=102215 | C=101898 | D=-0.3101306
+r457: A=East Palo Alto | B=29148 | C=29462 | D=1.077261
+r458: A=Foster City | B=32547 | C=32364 | D=-0.5622638
+r459: A=Half Moon Bay | B=11309 | C=11406 | D=0.857724
+r460: A=Hillsborough | B=11301 | C=11249 | D=-0.4601363
+r461: A=Menlo Park | B=33326 | C=33785 | D=1.377303
+r462: A=Millbrae | B=23171 | C=23062 | D=-0.4704156
+r463: A=Pacifica | B=37246 | C=37073 | D=-0.4644794
+r464: A=Portola Valley | B=4328 | C=4325 | D=-0.0693161
+r465: A=Redwood City | B=82109 | C=81809 | D=-0.365368
+r466: A=San Bruno | B=42567 | C=42411 | D=-0.3664811
+r467: A=San Carlos | B=29362 | C=29249 | D=-0.3848512
+r468: A=San Mateo | B=104361 | C=104020 | D=-0.3267504
+r469: A=South San Francisco | B=65431 | C=65239 | D=-0.2934389
+r470: A=Woodside | B=5206 | C=5224 | D=0.3457549
+r471: A=Unincorporated | B=61874 | C=61886 | D=0.0193943
+r472: A=Santa Barbara | B=445292 | C=444974 | D=-0.0714138
+r473: A=Buellton | B=5077 | C=5353 | D=5.436281
+r474: A=Carpinteria | B=12742 | C=12612 | D=-1.020248
+r475: A=Goleta | B=32725 | C=32409 | D=-0.9656226
+r476: A=Guadalupe | B=8721 | C=8649 | D=-0.8255934
+r477: A=Lompoc | B=43302 | C=43073 | D=-0.5288439
+r478: A=Santa Barbara | B=85752 | C=85083 | D=-0.7801567
+r479: A=Santa Maria | B=111356 | C=113041 | D=1.513165
+r480: A=Solvang | B=5680 | C=5621 | D=-1.038732
+r481: A=Unincorporated | B=139937 | C=139133 | D=-0.5745443
+r482: A=Santa Clara | B=1928029 | C=1932468 | D=0.2302351
+r483: A=Campbell | B=43262 | C=43195 | D=-0.1548703
+r484: A=Cupertino | B=59962 | C=59765 | D=-0.3285414
+r485: A=Gilroy | B=62312 | C=62193 | D=-0.1909744
+r486: A=Los Altos | B=31972 | C=31921 | D=-0.1595146
+r487: A=Los Altos Hills | B=8604 | C=8652 | D=0.55788
+r488: A=Los Gatos | B=33440 | C=33293 | D=-0.4395933
+r489: A=Milpitas | B=81821 | C=82107 | D=0.3495435
+r490: A=Monte Sereno | B=3642 | C=3642 | D=0
+r491: A=Morgan Hill | B=46901 | C=47074 | D=0.3688621
+r492: A=Mountain View | B=86944 | C=88533 | D=1.827613
+r493: A=Palo Alto | B=68919 | C=69004 | D=0.1233332
+r494: A=San Jose | B=983264 | C=980434 | D=-0.2878169
+r495: A=Santa Clara | B=134088 | C=138011 | D=2.925691
+r496: A=Saratoga | B=31253 | C=31261 | D=0.0255975
+r497: A=Sunnyvale | B=159955 | C=161884 | D=1.205964
+r498: A=Unincorporated | B=91690 | C=91499 | D=-0.2083106
+r499: A=Santa Cruz | B=262693 | C=261069 | D=-0.6182121
+r500: A=Capitola | B=9697 | C=9669 | D=-0.2887491
+r501: A=Santa Cruz | B=62999 | C=63065 | D=0.1047636
+r502: A=Scotts Valley | B=11699 | C=11578 | D=-1.034276
+r503: A=Watsonville | B=50826 | C=50454 | D=-0.7319089
+r504: A=Unincorporated | B=127472 | C=126303 | D=-0.9170641
+r505: A=Shasta | B=182263 | C=181934 | D=-0.1805084
+r506: A=Anderson | B=11081 | C=11050 | D=-0.2797582
+r507: A=Redding | B=94240 | C=94294 | D=0.0573005
+r508: A=Shasta Lake | B=10238 | C=10195 | D=-0.4200039
+r509: A=Unincorporated | B=66704 | C=66395 | D=-0.4632406
+r510: A=Sierra | B=3167 | C=3153 | D=-0.4420587
+r511: A=Loyalton | B=763 | C=756 | D=-0.9174312
+r512: A=Unincorporated | B=2404 | C=2397 | D=-0.2911814
+r513: A=Siskiyou | B=43300 | C=43153 | D=-0.3394919
+r514: A=Dorris | B=820 | C=816 | D=-0.4878049
+r515: A=Dunsmuir | B=1621 | C=1612 | D=-0.5552129
+r516: A=Etna | B=658 | C=655 | D=-0.455927
+r517: A=Fort Jones | B=663 | C=659 | D=-0.6033183
+r518: A=Montague | B=1179 | C=1173 | D=-0.5089058
+r519: A=Mount Shasta | B=3145 | C=3130 | D=-0.4769475
+r520: A=Tulelake | B=859 | C=854 | D=-0.5820722
+r521: A=Weed | B=2704 | C=2693 | D=-0.4068047
+r522: A=Yreka | B=7767 | C=7709 | D=-0.746749
+r523: A=Unincorporated | B=23884 | C=23852 | D=-0.1339809
+r524: A=Solano | B=453579 | C=452050 | D=-0.3370968
+r525: A=Benicia | B=26315 | C=26074 | D=-0.9158275
+r526: A=Dixon | B=20380 | C=20567 | D=0.9175662
+r527: A=Fairfield | B=122063 | C=121389 | D=-0.5521739
+r528: A=Rio Vista | B=10382 | C=10345 | D=-0.356386
+r529: A=Suisun City | B=29405 | C=29720 | D=1.071246
+r530: A=Vacaville | B=103743 | C=103195 | D=-0.5282284
+r531: A=Vallejo | B=123140 | C=122702 | D=-0.3556927
+r532: A=Unincorporated | B=18151 | C=18058 | D=-0.5123684
+r533: A=Sonoma | B=484764 | C=484022 | D=-0.1530642
+r534: A=Cloverdale | B=8729 | C=8719 | D=-0.1145607
+r535: A=Cotati | B=7325 | C=7264 | D=-0.8327645
+r536: A=Healdsburg | B=11156 | C=11205 | D=0.4392255
+r537: A=Petaluma | B=59395 | C=59160 | D=-0.3956562
+r538: A=Rohnert Park | B=44318 | C=44191 | D=-0.2865653
+r539: A=Santa Rosa | B=178786 | C=179798 | D=0.5660399
+r540: A=Sebastopol | B=7407 | C=7350 | D=-0.7695423
+r541: A=Sonoma | B=10575 | C=10528 | D=-0.4444444
+r542: A=Windsor | B=25650 | C=25498 | D=-0.5925926
+r543: A=Unincorporated | B=131423 | C=130309 | D=-0.8476446
+r544: A=Stanislaus | B=558243 | C=557159 | D=-0.1941807
+r545: A=Ceres | B=49318 | C=49075 | D=-0.4927207
+r546: A=Hughson | B=8046 | C=8255 | D=2.597564
+r547: A=Modesto | B=220526 | C=220048 | D=-0.2167545
+r548: A=Newman | B=12442 | C=12362 | D=-0.6429834
+r549: A=Oakdale | B=23367 | C=23489 | D=0.5221038
+r550: A=Patterson | B=26108 | C=26386 | D=1.064808
+r551: A=Riverbank | B=26200 | C=26594 | D=1.503817
+r552: A=Turlock | B=72727 | C=72592 | D=-0.1856257
+r553: A=Waterford | B=9278 | C=9261 | D=-0.1832291
+r554: A=Unincorporated | B=110231 | C=109097 | D=-1.028749
+r555: A=Sutter | B=101270 | C=101679 | D=0.4038708
+r556: A=Live Oak | B=9745 | C=9755 | D=0.1026167
+r557: A=Yuba City | B=71205 | C=71572 | D=0.5154132
+r558: A=Unincorporated | B=20320 | C=20352 | D=0.1574803
+r559: A=Tehama | B=64945 | C=64764 | D=-0.2786973
+r560: A=Corning | B=8205 | C=8179 | D=-0.31688
+r561: A=Red Bluff | B=14428 | C=14422 | D=-0.0415858
+r562: A=Tehama | B=425 | C=423 | D=-0.4705882
+r563: A=Unincorporated | B=41887 | C=41740 | D=-0.3509442
+r564: A=Trinity | B=15890 | C=15844 | D=-0.2894902
+r565: A=Tulare | B=488798 | C=489610 | D=0.1661218
+r566: A=Dinuba | B=26149 | C=26566 | D=1.594707
+r567: A=Exeter | B=10305 | C=10287 | D=-0.1746725
+r568: A=Farmersville | B=10406 | C=10338 | D=-0.6534691
+r569: A=Lindsay | B=12823 | C=12712 | D=-0.8656321
+r570: A=Porterville | B=63899 | C=63719 | D=-0.2816946
+r571: A=Tulare | B=72495 | C=72936 | D=0.6083179
+r572: A=Visalia | B=147991 | C=148302 | D=0.2101479
+r573: A=Woodlake | B=8038 | C=8168 | D=1.617318
+r574: A=Unincorporated | B=136692 | C=136582 | D=-0.0804729
+r575: A=Tuolumne | B=54370 | C=54233 | D=-0.2519772
+r576: A=Sonora | B=5253 | C=5280 | D=0.513992
+r577: A=Unincorporated | B=49117 | C=48953 | D=-0.3338966
+r578: A=Ventura | B=828983 | C=824306 | D=-0.5641853
+r579: A=Camarillo | B=68973 | C=68764 | D=-0.3030171
+r580: A=Fillmore | B=17125 | C=16992 | D=-0.7766423
+r581: A=Moorpark | B=34573 | C=34161 | D=-1.191681
+r582: A=Ojai | B=7579 | C=7501 | D=-1.02916
+r583: A=Oxnard | B=199319 | C=198557 | D=-0.3823017
+r584: A=Port Hueneme | B=20849 | C=21103 | D=1.218284
+r585: A=San Buenaventura (Ventura) | B=108325 | C=108061 | D=-0.2437111
+r586: A=Santa Paula | B=31738 | C=31976 | D=0.7498897
+r587: A=Simi Valley | B=125093 | C=123842 | D=-1.000056
+r588: A=Thousand Oaks | B=122688 | C=121286 | D=-1.142736
+r589: A=Unincorporated | B=92721 | C=92063 | D=-0.7096558
+r590: A=Yolo | B=225554 | C=225904 | D=0.1551735
+r591: A=Davis | B=65712 | C=66002 | D=0.4413197
+r592: A=West Sacramento | B=55376 | C=55871 | D=0.8938891
+r593: A=Winters | B=8007 | C=8028 | D=0.2622705
+r594: A=Woodland | B=61693 | C=61324 | D=-0.598123
+r595: A=Unincorporated | B=34766 | C=34679 | D=-0.2502445
+r596: A=Yuba | B=86620 | C=87692 | D=1.237589
+r597: A=Marysville | B=12730 | C=12679 | D=-0.4006284
+r598: A=Wheatland | B=4046 | C=4140 | D=2.323282
+r599: A=Unincorporated | B=69844 | C=70873 | D=1.473283
+r600: (blank)
+r601: A=Department of Finance
+r602: A=Demographic Research Unit
+r603: A=Phone: (916) 323-4086
+r604: (blank)
+r605: A=For more information: | B=https://dof.ca.gov/forecasting/demographics/estimates-e1/
+r606: A=Released on May 1, 2026
+
+### Sheet "E-1 CountyState2026": 70 rows x 4 columns (Excel rows 1..70, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=About the Data
+r2: A=E-1: State/County Population Estimates with Annual Percent Change
+r3: A=January 1, 2025 and 2026
+r4: A=State/County | B=Total Population\n1/1/2025 | C=Total Population\n1/1/2026 | D=Percent\nChange
+r5: A=California | B=39646907 | C=39592978 | D=-0.1360232
+r6: A=Alameda | B=1667901 | C=1666136 | D=-0.1058216
+r7: A=Alpine | B=1182 | C=1183 | D=0.0846024
+r8: A=Amador | B=40041 | C=39618 | D=-1.056417
+r9: A=Butte | B=208597 | C=208941 | D=0.1649113
+r10: A=Calaveras | B=44733 | C=44678 | D=-0.1229517
+r11: A=Colusa | B=22067 | C=22003 | D=-0.2900258
+r12: A=Contra Costa | B=1167506 | C=1163891 | D=-0.3096344
+r13: A=Del Norte | B=26526 | C=26339 | D=-0.7049687
+r14: A=El Dorado | B=190397 | C=189852 | D=-0.286244
+r15: A=Fresno | B=1041996 | C=1041676 | D=-0.0307103
+r16: A=Glenn | B=29200 | C=29031 | D=-0.5787671
+r17: A=Humboldt | B=133362 | C=133026 | D=-0.2519458
+r18: A=Imperial | B=186378 | C=185961 | D=-0.2237389
+r19: A=Inyo | B=18797 | C=18780 | D=-0.09044
+r20: A=Kern | B=926369 | C=927328 | D=0.1035225
+r21: A=Kings | B=153833 | C=153754 | D=-0.0513544
+r22: A=Lake | B=67002 | C=66793 | D=-0.311931
+r23: A=Lassen | B=27848 | C=27318 | D=-1.903189
+r24: A=Los Angeles | B=9900914 | C=9837286 | D=-0.6426477
+r25: A=Madera | B=165277 | C=166407 | D=0.6837007
+r26: A=Marin | B=253171 | C=250823 | D=-0.9274364
+r27: A=Mariposa | B=16920 | C=16846 | D=-0.4373522
+r28: A=Mendocino | B=89325 | C=88591 | D=-0.8217185
+r29: A=Merced | B=294342 | C=294154 | D=-0.0638713
+r30: A=Modoc | B=8490 | C=8467 | D=-0.270907
+r31: A=Mono | B=12548 | C=12482 | D=-0.5259802
+r32: A=Monterey | B=437465 | C=436755 | D=-0.1622987
+r33: A=Napa | B=136620 | C=136374 | D=-0.1800615
+r34: A=Nevada | B=100445 | C=99983 | D=-0.4599532
+r35: A=Orange | B=3175509 | C=3163696 | D=-0.3720033
+r36: A=Placer | B=428880 | C=434823 | D=1.385702
+r37: A=Plumas | B=18703 | C=18471 | D=-1.240443
+r38: A=Riverside | B=2497829 | C=2506824 | D=0.3601127
+r39: A=Sacramento | B=1619023 | C=1628349 | D=0.5760264
+r40: A=San Benito | B=67641 | C=68111 | D=0.6948448
+r41: A=San Bernardino | B=2215490 | C=2216685 | D=0.0539384
+r42: A=San Diego | B=3339392 | C=3344322 | D=0.1476317
+r43: A=San Francisco | B=844394 | C=845658 | D=0.1496932
+r44: A=San Joaquin | B=814956 | C=820125 | D=0.6342674
+r45: A=San Luis Obispo | B=279666 | C=279242 | D=-0.1516094
+r46: A=San Mateo | B=748412 | C=748182 | D=-0.0307317
+r47: A=Santa Barbara | B=445292 | C=444974 | D=-0.0714138
+r48: A=Santa Clara | B=1928029 | C=1932468 | D=0.2302351
+r49: A=Santa Cruz | B=262693 | C=261069 | D=-0.6182121
+r50: A=Shasta | B=182263 | C=181934 | D=-0.1805084
+r51: A=Sierra | B=3167 | C=3153 | D=-0.4420587
+r52: A=Siskiyou | B=43300 | C=43153 | D=-0.3394919
+r53: A=Solano | B=453579 | C=452050 | D=-0.3370968
+r54: A=Sonoma | B=484764 | C=484022 | D=-0.1530642
+r55: A=Stanislaus | B=558243 | C=557159 | D=-0.1941807
+r56: A=Sutter | B=101270 | C=101679 | D=0.4038708
+r57: A=Tehama | B=64945 | C=64764 | D=-0.2786973
+r58: A=Trinity | B=15890 | C=15844 | D=-0.2894902
+r59: A=Tulare | B=488798 | C=489610 | D=0.1661218
+r60: A=Tuolumne | B=54370 | C=54233 | D=-0.2519772
+r61: A=Ventura | B=828983 | C=824306 | D=-0.5641853
+r62: A=Yolo | B=225554 | C=225904 | D=0.1551735
+r63: A=Yuba | B=86620 | C=87692 | D=1.237589
+r64: (blank)
+r65: A=Department of Finance
+r66: A=Demographic Research Unit
+r67: A=Phone: (916) 323-4086
+r68: (blank)
+r69: A=For more information: | B=https://dof.ca.gov/forecasting/demographics/estimates-e1/
+r70: A=Released on May 1, 2026
+
+### Sheet "E-1H CityCounty2026": 606 rows x 4 columns (Excel rows 1..606, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=About the Data
+r2: A=E-1H: City/County Housing Estimates with Annual Percent Change
+r3: A=January 1, 2025 and 2026
+r4: A=State/County/City | B=Total Population\n1/1/2025 | C=Total Population\n1/1/2026 | D=Percent\nChange
+r5: A=California | B=14948966 | C=15064131 | D=0.7703878
+r6: A=Alameda | B=652678 | C=656619 | D=0.60382
+r7: A=Alameda | B=35026 | C=35254 | D=0.650945
+r8: A=Albany | B=8068 | C=8084 | D=0.1983143
+r9: A=Berkeley | B=55138 | C=55521 | D=0.6946207
+r10: A=Dublin | B=26521 | C=26744 | D=0.8408431
+r11: A=Emeryville | B=8373 | C=8469 | D=1.146542
+r12: A=Fremont | B=81876 | C=82658 | D=0.9551029
+r13: A=Hayward | B=54439 | C=54549 | D=0.202061
+r14: A=Livermore | B=33515 | C=33626 | D=0.331195
+r15: A=Newark | B=16606 | C=16659 | D=0.3191617
+r16: A=Oakland | B=191411 | C=192719 | D=0.6833463
+r17: A=Piedmont | B=4005 | C=4019 | D=0.3495631
+r18: A=Pleasanton | B=29849 | C=29861 | D=0.0402024
+r19: A=San Leandro | B=33294 | C=33550 | D=0.7689073
+r20: A=Union City | B=21999 | C=22033 | D=0.1545525
+r21: A=Unincorporated | B=52558 | C=52873 | D=0.5993379
+r22: A=Alpine | B=1563 | C=1572 | D=0.5758157
+r23: A=Amador | B=19228 | C=19257 | D=0.1508217
+r24: A=Amador | B=120 | C=120 | D=0
+r25: A=Ione | B=2267 | C=2272 | D=0.2205558
+r26: A=Jackson | B=2425 | C=2425 | D=0
+r27: A=Plymouth | B=535 | C=535 | D=0
+r28: A=Sutter Creek | B=1433 | C=1433 | D=0
+r29: A=Unincorporated | B=12448 | C=12472 | D=0.1928021
+r30: A=Butte | B=96213 | C=97087 | D=0.9084011
+r31: A=Biggs | B=705 | C=705 | D=0
+r32: A=Chico | B=48624 | C=49014 | D=0.8020731
+r33: A=Gridley | B=2703 | C=2703 | D=0
+r34: A=Oroville | B=8303 | C=8305 | D=0.0240877
+r35: A=Paradise | B=5294 | C=5822 | D=9.973555
+r36: A=Unincorporated | B=30584 | C=30538 | D=-0.1504054
+r37: A=Calaveras | B=27925 | C=27983 | D=0.2076992
+r38: A=Angels City | B=1920 | C=1923 | D=0.15625
+r39: A=Unincorporated | B=26005 | C=26060 | D=0.2114978
+r40: A=Colusa | B=8279 | C=8387 | D=1.304505
+r41: A=Colusa | B=2521 | C=2584 | D=2.499008
+r42: A=Williams | B=1787 | C=1825 | D=2.126469
+r43: A=Unincorporated | B=3971 | C=3978 | D=0.176278
+r44: A=Contra Costa | B=435790 | C=437783 | D=0.4573304
+r45: A=Antioch | B=38827 | C=39022 | D=0.5022278
+r46: A=Brentwood | B=22517 | C=22601 | D=0.3730515
+r47: A=Clayton | B=4196 | C=4202 | D=0.1429933
+r48: A=Concord | B=48106 | C=48246 | D=0.291024
+r49: A=Danville | B=16426 | C=16530 | D=0.6331426
+r50: A=El Cerrito | B=11367 | C=11405 | D=0.3343011
+r51: A=Hercules | B=9579 | C=9620 | D=0.4280196
+r52: A=Lafayette | B=10220 | C=10275 | D=0.5381604
+r53: A=Martinez | B=15608 | C=15626 | D=0.1153255
+r54: A=Moraga | B=5978 | C=5985 | D=0.117096
+r55: A=Oakley | B=14994 | C=15090 | D=0.6402561
+r56: A=Orinda | B=7436 | C=7462 | D=0.3496504
+r57: A=Pinole | B=7128 | C=7348 | D=3.08642
+r58: A=Pittsburg | B=25017 | C=25066 | D=0.1958668
+r59: A=Pleasant Hill | B=14604 | C=14809 | D=1.403725
+r60: A=Richmond | B=41058 | C=41117 | D=0.1436992
+r61: A=San Pablo | B=10073 | C=10087 | D=0.1389854
+r62: A=San Ramon | B=29828 | C=30075 | D=0.828081
+r63: A=Walnut Creek | B=35196 | C=35239 | D=0.122173
+r64: A=Unincorporated | B=67632 | C=67978 | D=0.5115921
+r65: A=Del Norte | B=11372 | C=11603 | D=2.031305
+r66: A=Crescent City | B=1915 | C=2101 | D=9.712793
+r67: A=Unincorporated | B=9457 | C=9502 | D=0.475838
+r68: A=El Dorado | B=95899 | C=96501 | D=0.6277438
+r69: A=Placerville | B=4935 | C=4958 | D=0.4660588
+r70: A=South Lake Tahoe | B=16137 | C=16235 | D=0.6073
+r71: A=Unincorporated | B=74827 | C=75308 | D=0.6428161
+r72: A=Fresno | B=352020 | C=355371 | D=0.9519345
+r73: A=Clovis | B=47817 | C=48415 | D=1.250601
+r74: A=Coalinga | B=4658 | C=4659 | D=0.0214684
+r75: A=Firebaugh | B=2421 | C=2492 | D=2.932673
+r76: A=Fowler | B=2472 | C=2575 | D=4.166667
+r77: A=Fresno | B=191543 | C=193578 | D=1.062425
+r78: A=Huron | B=1839 | C=1839 | D=0
+r79: A=Kerman | B=5009 | C=5064 | D=1.098024
+r80: A=Kingsburg | B=4797 | C=4841 | D=0.91724
+r81: A=Mendota | B=2951 | C=2975 | D=0.8132837
+r82: A=Orange Cove | B=2533 | C=2539 | D=0.2368733
+r83: A=Parlier | B=3913 | C=3934 | D=0.5366727
+r84: A=Reedley | B=7809 | C=7934 | D=1.600717
+r85: A=Sanger | B=8006 | C=8168 | D=2.023482
+r86: A=San Joaquin | B=937 | C=937 | D=0
+r87: A=Selma | B=7309 | C=7349 | D=0.5472705
+r88: A=Unincorporated | B=58006 | C=58072 | D=0.1137813
+r89: A=Glenn | B=11225 | C=11247 | D=0.1959911
+r90: A=Orland | B=3132 | C=3146 | D=0.4469987
+r91: A=Willows | B=2534 | C=2537 | D=0.1183899
+r92: A=Unincorporated | B=5559 | C=5564 | D=0.0899442
+r93: A=Humboldt | B=63765 | C=63943 | D=0.27915
+r94: A=Arcata | B=8932 | C=8961 | D=0.3246753
+r95: A=Blue Lake | B=570 | C=572 | D=0.3508772
+r96: A=Eureka | B=12167 | C=12218 | D=0.4191666
+r97: A=Ferndale | B=734 | C=741 | D=0.9536785
+r98: A=Fortuna | B=5371 | C=5383 | D=0.2234221
+r99: A=Rio Dell | B=1443 | C=1444 | D=0.0693001
+r100: A=Trinidad | B=231 | C=231 | D=0
+r101: A=Unincorporated | B=34317 | C=34393 | D=0.2214646
+r102: A=Imperial | B=59169 | C=59626 | D=0.7723639
+r103: A=Brawley | B=9393 | C=9472 | D=0.8410518
+r104: A=Calexico | B=11190 | C=11283 | D=0.8310992
+r105: A=Calipatria | B=1131 | C=1135 | D=0.3536693
+r106: A=El Centro | B=15447 | C=15538 | D=0.5891111
+r107: A=Holtville | B=1843 | C=1842 | D=-0.0542594
+r108: A=Imperial | B=6990 | C=7118 | D=1.831187
+r109: A=Westmorland | B=676 | C=676 | D=0
+r110: A=Unincorporated | B=12499 | C=12562 | D=0.5040404
+r111: A=Inyo | B=9555 | C=9561 | D=0.0627944
+r112: A=Bishop | B=1968 | C=1973 | D=0.254065
+r113: A=Unincorporated | B=7587 | C=7588 | D=0.0131804
+r114: A=Kern | B=313255 | C=316018 | D=0.882029
+r115: A=Arvin | B=5023 | C=5028 | D=0.0995421
+r116: A=Bakersfield | B=140294 | C=141957 | D=1.185368
+r117: A=California City | B=5426 | C=5429 | D=0.0552894
+r118: A=Delano | B=12564 | C=12719 | D=1.233684
+r119: A=Maricopa | B=435 | C=435 | D=0
+r120: A=McFarland | B=3615 | C=3671 | D=1.549101
+r121: A=Ridgecrest | B=12737 | C=12803 | D=0.5181754
+r122: A=Shafter | B=6669 | C=7079 | D=6.147848
+r123: A=Taft | B=2609 | C=2609 | D=0
+r124: A=Tehachapi | B=3869 | C=3892 | D=0.5944688
+r125: A=Wasco | B=6488 | C=6492 | D=0.0616523
+r126: A=Unincorporated | B=113526 | C=113904 | D=0.3329634
+r127: A=Kings | B=48045 | C=48564 | D=1.080237
+r128: A=Avenal | B=2629 | C=2629 | D=0
+r129: A=Corcoran | B=4302 | C=4361 | D=1.371455
+r130: A=Hanford | B=21245 | C=21634 | D=1.831019
+r131: A=Lemoore | B=9774 | C=9837 | D=0.6445673
+r132: A=Unincorporated | B=10095 | C=10103 | D=0.0792472
+r133: A=Lake | B=34734 | C=34779 | D=0.129556
+r134: A=Clearlake | B=7867 | C=7873 | D=0.076268
+r135: A=Lakeport | B=2513 | C=2514 | D=0.0397931
+r136: A=Unincorporated | B=24354 | C=24392 | D=0.1560319
+r137: A=Lassen | B=12255 | C=12269 | D=0.1142391
+r138: A=Susanville | B=4292 | C=4301 | D=0.2096924
+r139: A=Unincorporated | B=7963 | C=7968 | D=0.0627904
+r140: A=Los Angeles | B=3726653 | C=3742631 | D=0.4287494
+r141: A=Agoura Hills | B=7730 | C=7734 | D=0.0517464
+r142: A=Alhambra | B=32354 | C=32492 | D=0.4265315
+r143: A=Arcadia | B=20869 | C=21296 | D=2.046097
+r144: A=Artesia | B=4869 | C=4886 | D=0.3491477
+r145: A=Avalon | B=2201 | C=2206 | D=0.2271695
+r146: A=Azusa | B=15711 | C=15773 | D=0.394628
+r147: A=Baldwin Park | B=18547 | C=18649 | D=0.5499542
+r148: A=Bell | B=9548 | C=9575 | D=0.2827817
+r149: A=Bellflower | B=25431 | C=25502 | D=0.2791868
+r150: A=Bell Gardens | B=10272 | C=10286 | D=0.1362928
+r151: A=Beverly Hills | B=16346 | C=16405 | D=0.3609446
+r152: A=Bradbury | B=364 | C=365 | D=0.2747253
+r153: A=Burbank | B=46743 | C=47279 | D=1.146696
+r154: A=Calabasas | B=9401 | C=9413 | D=0.127646
+r155: A=Carson | B=28060 | C=28114 | D=0.1924448
+r156: A=Cerritos | B=16388 | C=16399 | D=0.0671223
+r157: A=Claremont | B=12893 | C=12931 | D=0.2947336
+r158: A=Commerce | B=3565 | C=3577 | D=0.3366059
+r159: A=Compton | B=24992 | C=25089 | D=0.3881242
+r160: A=Covina | B=17927 | C=17991 | D=0.3570034
+r161: A=Cudahy | B=5898 | C=5937 | D=0.6612411
+r162: A=Culver City | B=18424 | C=18513 | D=0.4830656
+r163: A=Diamond Bar | B=18921 | C=18953 | D=0.1691243
+r164: A=Downey | B=36589 | C=36774 | D=0.5056164
+r165: A=Duarte | B=8667 | C=9214 | D=6.311296
+r166: A=El Monte | B=30563 | C=30727 | D=0.5365965
+r167: A=El Segundo | B=7610 | C=7637 | D=0.3547963
+r168: A=Gardena | B=22908 | C=23267 | D=1.567138
+r169: A=Glendale | B=81502 | C=81810 | D=0.3779048
+r170: A=Glendora | B=18815 | C=18912 | D=0.5155461
+r171: A=Hawaiian Gardens | B=3841 | C=3856 | D=0.3905233
+r172: A=Hawthorne | B=31746 | C=31822 | D=0.2394002
+r173: A=Hermosa Beach | B=10070 | C=10107 | D=0.367428
+r174: A=Hidden Hills | B=661 | C=664 | D=0.4538578
+r175: A=Huntington Park | B=15567 | C=15603 | D=0.2312584
+r176: A=Industry | B=74 | C=74 | D=0
+r177: A=Inglewood | B=39810 | C=39818 | D=0.0200955
+r178: A=Irwindale | B=439 | C=439 | D=0
+r179: A=La Cañada Flintridge | B=7203 | C=7222 | D=0.263779
+r180: A=La Habra Heights | B=2031 | C=2031 | D=0
+r181: A=Lakewood | B=28220 | C=28357 | D=0.4854713
+r182: A=La Mirada | B=15557 | C=15576 | D=0.1221315
+r183: A=Lancaster | B=57373 | C=58127 | D=1.314207
+r184: A=La Puente | B=10143 | C=10168 | D=0.2464754
+r185: A=La Verne | B=12431 | C=12475 | D=0.3539538
+r186: A=Lawndale | B=10330 | C=10417 | D=0.8422072
+r187: A=Lomita | B=8648 | C=8679 | D=0.3584644
+r188: A=Long Beach | B=184499 | C=185425 | D=0.5018997
+r189: A=Los Angeles | B=1586581 | C=1597841 | D=0.7097022
+r190: A=Lynwood | B=16153 | C=16283 | D=0.8048041
+r191: A=Malibu | B=6786 | C=6157 | D=-9.269083
+r192: A=Manhattan Beach | B=14987 | C=15008 | D=0.1401214
+r193: A=Maywood | B=6735 | C=6741 | D=0.0890869
+r194: A=Monrovia | B=16214 | C=16285 | D=0.4378932
+r195: A=Montebello | B=20963 | C=21227 | D=1.259362
+r196: A=Monterey Park | B=21684 | C=21734 | D=0.2305848
+r197: A=Norwalk | B=28786 | C=28865 | D=0.274439
+r198: A=Palmdale | B=50684 | C=50881 | D=0.3886828
+r199: A=Palos Verdes Estates | B=5324 | C=5333 | D=0.1690458
+r200: A=Paramount | B=15006 | C=15044 | D=0.253232
+r201: A=Pasadena | B=63960 | C=64226 | D=0.4158849
+r202: A=Pico Rivera | B=17614 | C=17655 | D=0.2327694
+r203: A=Pomona | B=44966 | C=45249 | D=0.6293644
+r204: A=Rancho Palos Verdes | B=16552 | C=16571 | D=0.1147898
+r205: A=Redondo Beach | B=31133 | C=31305 | D=0.5524684
+r206: A=Rolling Hills | B=706 | C=709 | D=0.4249292
+r207: A=Rolling Hills Estates | B=3401 | C=3479 | D=2.293443
+r208: A=Rosemead | B=15346 | C=15465 | D=0.7754464
+r209: A=San Dimas | B=13151 | C=13178 | D=0.2053076
+r210: A=San Fernando | B=6781 | C=6811 | D=0.4424126
+r211: A=San Gabriel | B=13809 | C=14058 | D=1.803172
+r212: A=San Marino | B=4588 | C=4622 | D=0.7410637
+r213: A=Santa Clarita | B=82437 | C=83064 | D=0.7605808
+r214: A=Santa Fe Springs | B=6247 | C=6375 | D=2.048983
+r215: A=Santa Monica | B=54189 | C=54758 | D=1.050029
+r216: A=Sierra Madre | B=5146 | C=5137 | D=-0.1748931
+r217: A=Signal Hill | B=4780 | C=4784 | D=0.083682
+r218: A=South El Monte | B=5215 | C=5248 | D=0.63279
+r219: A=South Gate | B=26108 | C=26294 | D=0.7124253
+r220: A=South Pasadena | B=11275 | C=11300 | D=0.2217295
+r221: A=Temple City | B=12552 | C=12640 | D=0.7010835
+r222: A=Torrance | B=59195 | C=59298 | D=0.1740012
+r223: A=Vernon | B=78 | C=78 | D=0
+r224: A=Walnut | B=9382 | C=9548 | D=1.769346
+r225: A=West Covina | B=35864 | C=35896 | D=0.089226
+r226: A=West Hollywood | B=26321 | C=26391 | D=0.2659473
+r227: A=Westlake Village | B=3569 | C=3569 | D=0
+r228: A=Whittier | B=30902 | C=30996 | D=0.3041874
+r229: A=Unincorporated | B=318732 | C=313962 | D=-1.496555
+r230: A=Madera | B=53500 | C=54618 | D=2.08972
+r231: A=Chowchilla | B=4569 | C=4606 | D=0.8098052
+r232: A=Madera | B=18944 | C=18972 | D=0.1478041
+r233: A=Unincorporated | B=29987 | C=31040 | D=3.511522
+r234: A=Marin | B=112901 | C=113305 | D=0.3578356
+r235: A=Belvedere | B=1070 | C=1074 | D=0.3738318
+r236: A=Corte Madera | B=4227 | C=4240 | D=0.3075467
+r237: A=Fairfax | B=3528 | C=3544 | D=0.4535148
+r238: A=Larkspur | B=6523 | C=6533 | D=0.1533037
+r239: A=Mill Valley | B=6570 | C=6591 | D=0.3196347
+r240: A=Novato | B=21595 | C=21615 | D=0.092614
+r241: A=Ross | B=901 | C=915 | D=1.553829
+r242: A=San Anselmo | B=5621 | C=5633 | D=0.2134851
+r243: A=San Rafael | B=24784 | C=24940 | D=0.6294383
+r244: A=Sausalito | B=4455 | C=4474 | D=0.4264871
+r245: A=Tiburon | B=4086 | C=4099 | D=0.3181596
+r246: A=Unincorporated | B=29541 | C=29647 | D=0.3588233
+r247: A=Mariposa | B=9863 | C=9887 | D=0.2433337
+r248: A=Mendocino | B=42059 | C=42156 | D=0.2306284
+r249: A=Fort Bragg | B=3459 | C=3462 | D=0.0867303
+r250: A=Point Arena | B=230 | C=230 | D=0
+r251: A=Ukiah | B=7066 | C=7071 | D=0.0707614
+r252: A=Willits | B=2169 | C=2172 | D=0.1383126
+r253: A=Unincorporated | B=29135 | C=29221 | D=0.2951776
+r254: A=Merced | B=92928 | C=93740 | D=0.8737948
+r255: A=Atwater | B=10487 | C=10519 | D=0.3051397
+r256: A=Dos Palos | B=1804 | C=1804 | D=0
+r257: A=Gustine | B=2158 | C=2159 | D=0.0463392
+r258: A=Livingston | B=3887 | C=3892 | D=0.1286339
+r259: A=Los Banos | B=14432 | C=14610 | D=1.23337
+r260: A=Merced | B=32369 | C=32960 | D=1.825821
+r261: A=Unincorporated | B=27791 | C=27796 | D=0.0179914
+r262: A=Modoc | B=4771 | C=4772 | D=0.02096
+r263: A=Alturas | B=1396 | C=1397 | D=0.0716332
+r264: A=Unincorporated | B=3375 | C=3375 | D=0
+r265: A=Mono | B=13809 | C=13937 | D=0.9269317
+r266: A=Mammoth Lakes | B=9549 | C=9676 | D=1.329982
+r267: A=Unincorporated | B=4260 | C=4261 | D=0.0234742
+r268: A=Monterey | B=147790 | C=148588 | D=0.5399554
+r269: A=Carmel-by-the-Sea | B=3459 | C=3472 | D=0.3758312
+r270: A=Del Rey Oaks | B=749 | C=752 | D=0.400534
+r271: A=Gonzales | B=2106 | C=2117 | D=0.5223172
+r272: A=Greenfield | B=4878 | C=5006 | D=2.624026
+r273: A=King City | B=3791 | C=3856 | D=1.714587
+r274: A=Marina | B=8703 | C=8740 | D=0.4251407
+r275: A=Monterey | B=13866 | C=13957 | D=0.6562815
+r276: A=Pacific Grove | B=8252 | C=8274 | D=0.266602
+r277: A=Salinas | B=45260 | C=45361 | D=0.2231551
+r278: A=Sand City | B=197 | C=197 | D=0
+r279: A=Seaside | B=10893 | C=11026 | D=1.220968
+r280: A=Soledad | B=4865 | C=4920 | D=1.130524
+r281: A=Unincorporated | B=40771 | C=40910 | D=0.3409286
+r282: A=Napa | B=56839 | C=57302 | D=0.8145816
+r283: A=American Canyon | B=6957 | C=7035 | D=1.121173
+r284: A=Calistoga | B=2443 | C=2525 | D=3.356529
+r285: A=Napa | B=32265 | C=32475 | D=0.6508601
+r286: A=St. Helena | B=2891 | C=2907 | D=0.5534417
+r287: A=Yountville | B=1361 | C=1372 | D=0.8082292
+r288: A=Unincorporated | B=10922 | C=10988 | D=0.6042849
+r289: A=Nevada | B=54877 | C=55156 | D=0.5084097
+r290: A=Grass Valley | B=6867 | C=6885 | D=0.2621232
+r291: A=Nevada City | B=1706 | C=1712 | D=0.3516999
+r292: A=Truckee | B=14011 | C=14143 | D=0.9421169
+r293: A=Unincorporated | B=32293 | C=32416 | D=0.3808875
+r294: A=Orange | B=1163879 | C=1170029 | D=0.5284055
+r295: A=Aliso Viejo | B=20189 | C=20190 | D=0.0049532
+r296: A=Anaheim | B=113602 | C=114627 | D=0.9022729
+r297: A=Brea | B=18719 | C=18731 | D=0.064106
+r298: A=Buena Park | B=26086 | C=26219 | D=0.5098521
+r299: A=Costa Mesa | B=44610 | C=44673 | D=0.1412239
+r300: A=Cypress | B=17145 | C=17194 | D=0.2857976
+r301: A=Dana Point | B=16557 | C=16576 | D=0.1147551
+r302: A=Fountain Valley | B=20035 | C=20166 | D=0.6538557
+r303: A=Fullerton | B=50791 | C=50998 | D=0.4075525
+r304: A=Garden Grove | B=50273 | C=50580 | D=0.6106657
+r305: A=Huntington Beach | B=83348 | C=83585 | D=0.28435
+r306: A=Irvine | B=128153 | C=129428 | D=0.9949045
+r307: A=Laguna Beach | B=13183 | C=13245 | D=0.4703027
+r308: A=Laguna Hills | B=11439 | C=11445 | D=0.0524521
+r309: A=Laguna Niguel | B=28452 | C=28470 | D=0.0632644
+r310: A=Laguna Woods | B=13414 | C=13414 | D=0
+r311: A=La Habra | B=20981 | C=21095 | D=0.5433487
+r312: A=Lake Forest | B=32173 | C=32299 | D=0.3916327
+r313: A=La Palma | B=5278 | C=5280 | D=0.0378931
+r314: A=Los Alamitos | B=4558 | C=4571 | D=0.2852128
+r315: A=Mission Viejo | B=35367 | C=35384 | D=0.0480674
+r316: A=Newport Beach | B=45132 | C=45161 | D=0.064256
+r317: A=Orange | B=48301 | C=48441 | D=0.2898491
+r318: A=Placentia | B=18674 | C=18815 | D=0.7550605
+r319: A=Rancho Santa Margarita | B=17607 | C=17609 | D=0.0113591
+r320: A=San Clemente | B=26962 | C=27006 | D=0.1631926
+r321: A=San Juan Capistrano | B=12847 | C=12912 | D=0.5059547
+r322: A=Santa Ana | B=84070 | C=84937 | D=1.031283
+r323: A=Seal Beach | B=14677 | C=14691 | D=0.0953873
+r324: A=Stanton | B=12643 | C=13024 | D=3.013525
+r325: A=Tustin | B=28737 | C=28795 | D=0.2018304
+r326: A=Villa Park | B=2040 | C=2054 | D=0.6862745
+r327: A=Westminster | B=28588 | C=28820 | D=0.8115293
+r328: A=Yorba Linda | B=23801 | C=23894 | D=0.3907399
+r329: A=Unincorporated | B=45447 | C=45700 | D=0.5566924
+r330: A=Placer | B=187722 | C=191225 | D=1.866057
+r331: A=Auburn | B=6451 | C=6474 | D=0.3565339
+r332: A=Colfax | B=965 | C=965 | D=0
+r333: A=Lincoln | B=22474 | C=23033 | D=2.487319
+r334: A=Loomis | B=2627 | C=2641 | D=0.5329273
+r335: A=Rocklin | B=28093 | C=28387 | D=1.046524
+r336: A=Roseville | B=64808 | C=66914 | D=3.249599
+r337: A=Unincorporated | B=62304 | C=62811 | D=0.8137519
+r338: A=Plumas | B=14967 | C=15029 | D=0.4142447
+r339: A=Portola | B=1076 | C=1076 | D=0
+r340: A=Unincorporated | B=13891 | C=13953 | D=0.4463322
+r341: A=Riverside | B=893267 | C=904277 | D=1.232554
+r342: A=Banning | B=12605 | C=13051 | D=3.538279
+r343: A=Beaumont | B=19738 | C=19974 | D=1.195663
+r344: A=Blythe | B=5248 | C=5248 | D=0
+r345: A=Calimesa | B=4646 | C=4650 | D=0.0860956
+r346: A=Canyon Lake | B=4606 | C=4613 | D=0.1519757
+r347: A=Cathedral City | B=23170 | C=23257 | D=0.3754855
+r348: A=Coachella | B=10867 | C=11129 | D=2.410969
+r349: A=Corona | B=51256 | C=51523 | D=0.5209146
+r350: A=Desert Hot Springs | B=12128 | C=12307 | D=1.475924
+r351: A=Eastvale | B=18470 | C=18789 | D=1.727125
+r352: A=Hemet | B=37270 | C=37449 | D=0.4802791
+r353: A=Indian Wells | B=5391 | C=5402 | D=0.2040438
+r354: A=Indio | B=36673 | C=36918 | D=0.6680664
+r355: A=Jurupa Valley | B=29526 | C=29551 | D=0.0846711
+r356: A=Lake Elsinore | B=22470 | C=22929 | D=2.042724
+r357: A=La Quinta | B=24700 | C=24841 | D=0.5708502
+r358: A=Menifee | B=42096 | C=43213 | D=2.653459
+r359: A=Moreno Valley | B=59137 | C=59834 | D=1.178619
+r360: A=Murrieta | B=37823 | C=38280 | D=1.20826
+r361: A=Norco | B=7282 | C=7355 | D=1.002472
+r362: A=Palm Desert | B=37279 | C=38093 | D=2.183535
+r363: A=Palm Springs | B=35950 | C=36077 | D=0.3532684
+r364: A=Perris | B=20573 | C=20735 | D=0.7874398
+r365: A=Rancho Mirage | B=15039 | C=15332 | D=1.948268
+r366: A=Riverside | B=102481 | C=103040 | D=0.545467
+r367: A=San Jacinto | B=16534 | C=17011 | D=2.884964
+r368: A=Temecula | B=38654 | C=39325 | D=1.735914
+r369: A=Wildomar | B=12048 | C=12632 | D=4.847278
+r370: A=Unincorporated | B=149607 | C=151719 | D=1.411699
+r371: A=Sacramento | B=612589 | C=622665 | D=1.644822
+r372: A=Citrus Heights | B=36325 | C=36388 | D=0.1734343
+r373: A=Elk Grove | B=60068 | C=61954 | D=3.139775
+r374: A=Folsom | B=34581 | C=35837 | D=3.632052
+r375: A=Galt | B=8882 | C=9125 | D=2.73587
+r376: A=Isleton | B=388 | C=388 | D=0
+r377: A=Rancho Cordova | B=31914 | C=32825 | D=2.854547
+r378: A=Sacramento | B=211028 | C=216076 | D=2.3921
+r379: A=Unincorporated | B=229403 | C=230072 | D=0.2916265
+r380: A=San Benito | B=22261 | C=22465 | D=0.9164009
+r381: A=Hollister | B=13385 | C=13488 | D=0.7695181
+r382: A=San Juan Bautista | B=916 | C=916 | D=0
+r383: A=Unincorporated | B=7960 | C=8061 | D=1.268844
+r384: A=San Bernardino | B=758120 | C=764801 | D=0.8812588
+r385: A=Adelanto | B=9836 | C=9873 | D=0.3761692
+r386: A=Apple Valley | B=27485 | C=27614 | D=0.4693469
+r387: A=Barstow | B=9619 | C=9626 | D=0.0727726
+r388: A=Big Bear Lake | B=9592 | C=9613 | D=0.2189324
+r389: A=Chino | B=29557 | C=29983 | D=1.441283
+r390: A=Chino Hills | B=26235 | C=26352 | D=0.4459691
+r391: A=Colton | B=16813 | C=16863 | D=0.2973889
+r392: A=Fontana | B=59881 | C=60852 | D=1.621549
+r393: A=Grand Terrace | B=4905 | C=4910 | D=0.1019368
+r394: A=Hesperia | B=31666 | C=32216 | D=1.736879
+r395: A=Highland | B=17523 | C=17594 | D=0.4051818
+r396: A=Loma Linda | B=10457 | C=10544 | D=0.8319786
+r397: A=Montclair | B=10904 | C=11258 | D=3.246515
+r398: A=Needles | B=2734 | C=2766 | D=1.170446
+r399: A=Ontario | B=57621 | C=59000 | D=2.393225
+r400: A=Rancho Cucamonga | B=62448 | C=62828 | D=0.6085063
+r401: A=Redlands | B=28318 | C=28516 | D=0.6992019
+r402: A=Rialto | B=28990 | C=29479 | D=1.686789
+r403: A=San Bernardino | B=67420 | C=67771 | D=0.5206171
+r404: A=Twentynine Palms | B=9606 | C=9673 | D=0.6974807
+r405: A=Upland | B=29335 | C=29409 | D=0.2522584
+r406: A=Victorville | B=41410 | C=41563 | D=0.369476
+r407: A=Yucaipa | B=20641 | C=20736 | D=0.460249
+r408: A=Yucca Valley | B=10147 | C=10177 | D=0.2956539
+r409: A=Unincorporated | B=134977 | C=135585 | D=0.4504471
+r410: A=San Diego | B=1280893 | C=1295082 | D=1.107743
+r411: A=Carlsbad | B=48888 | C=49379 | D=1.004336
+r412: A=Chula Vista | B=91485 | C=92878 | D=1.522654
+r413: A=Coronado | B=9646 | C=9666 | D=0.2073398
+r414: A=Del Mar | B=2641 | C=2658 | D=0.6436956
+r415: A=El Cajon | B=37011 | C=37245 | D=0.6322445
+r416: A=Encinitas | B=27118 | C=27339 | D=0.8149569
+r417: A=Escondido | B=50883 | C=51554 | D=1.318712
+r418: A=Imperial Beach | B=10269 | C=10325 | D=0.5453306
+r419: A=La Mesa | B=26851 | C=27088 | D=0.8826487
+r420: A=Lemon Grove | B=9812 | C=9849 | D=0.3770893
+r421: A=National City | B=18298 | C=18524 | D=1.235108
+r422: A=Oceanside | B=69097 | C=69417 | D=0.4631171
+r423: A=Poway | B=17773 | C=17819 | D=0.2588196
+r424: A=San Diego | B=581050 | C=589685 | D=1.486103
+r425: A=San Marcos | B=33157 | C=33455 | D=0.8987544
+r426: A=Santee | B=22458 | C=22614 | D=0.69463
+r427: A=Solana Beach | B=6736 | C=6751 | D=0.2226841
+r428: A=Vista | B=34384 | C=34578 | D=0.564216
+r429: A=Unincorporated | B=183336 | C=184258 | D=0.5029017
+r430: A=San Francisco | B=422007 | C=423517 | D=0.357814
+r431: A=San Joaquin | B=269626 | C=273498 | D=1.436063
+r432: A=Escalon | B=2736 | C=2739 | D=0.1096491
+r433: A=Lathrop | B=11563 | C=12370 | D=6.979158
+r434: A=Lodi | B=26102 | C=26346 | D=0.9347942
+r435: A=Manteca | B=32235 | C=33044 | D=2.509694
+r436: A=Mountain House | B=8968 | C=9618 | D=7.247993
+r437: A=Ripon | B=5778 | C=5783 | D=0.0865351
+r438: A=Stockton | B=105076 | C=105640 | D=0.5367544
+r439: A=Tracy | B=31376 | C=31947 | D=1.819862
+r440: A=Unincorporated | B=45792 | C=46011 | D=0.4782495
+r441: A=San Luis Obispo | B=127921 | C=128942 | D=0.7981489
+r442: A=Arroyo Grande | B=8122 | C=8144 | D=0.2708692
+r443: A=Atascadero | B=12527 | C=12638 | D=0.8860861
+r444: A=El Paso de Robles (Paso Robles) | B=12714 | C=13007 | D=2.304546
+r445: A=Grover Beach | B=5955 | C=6000 | D=0.7556675
+r446: A=Morro Bay | B=6640 | C=6665 | D=0.376506
+r447: A=Pismo Beach | B=5900 | C=5916 | D=0.2711864
+r448: A=San Luis Obispo | B=23804 | C=24218 | D=1.739204
+r449: A=Unincorporated | B=52259 | C=52354 | D=0.1817869
+r450: A=San Mateo | B=292078 | C=293682 | D=0.5491683
+r451: A=Atherton | B=2587 | C=2632 | D=1.739467
+r452: A=Belmont | B=11786 | C=11807 | D=0.1781775
+r453: A=Brisbane | B=2080 | C=2085 | D=0.2403846
+r454: A=Burlingame | B=13991 | C=14467 | D=3.402187
+r455: A=Colma | B=526 | C=527 | D=0.1901141
+r456: A=Daly City | B=34271 | C=34366 | D=0.2772023
+r457: A=East Palo Alto | B=8273 | C=8412 | D=1.680164
+r458: A=Foster City | B=13816 | C=13819 | D=0.021714
+r459: A=Half Moon Bay | B=4889 | C=4960 | D=1.45224
+r460: A=Hillsborough | B=4095 | C=4100 | D=0.1221001
+r461: A=Menlo Park | B=14209 | C=14498 | D=2.033922
+r462: A=Millbrae | B=9065 | C=9075 | D=0.1103144
+r463: A=Pacifica | B=14829 | C=14847 | D=0.1213838
+r464: A=Portola Valley | B=1944 | C=1954 | D=0.5144033
+r465: A=Redwood City | B=33516 | C=33575 | D=0.1760353
+r466: A=San Bruno | B=16933 | C=16970 | D=0.2185082
+r467: A=San Carlos | B=12373 | C=12398 | D=0.2020529
+r468: A=San Mateo | B=43817 | C=43932 | D=0.2624552
+r469: A=South San Francisco | B=23545 | C=23614 | D=0.2930559
+r470: A=Woodside | B=2235 | C=2256 | D=0.9395973
+r471: A=Unincorporated | B=23298 | C=23388 | D=0.3862993
+r472: A=Santa Barbara | B=163361 | C=164939 | D=0.9659588
+r473: A=Buellton | B=2086 | C=2226 | D=6.711409
+r474: A=Carpinteria | B=5742 | C=5752 | D=0.1741553
+r475: A=Goleta | B=13155 | C=13184 | D=0.2204485
+r476: A=Guadalupe | B=2425 | C=2434 | D=0.371134
+r477: A=Lompoc | B=14735 | C=14752 | D=0.1153716
+r478: A=Santa Barbara | B=39051 | C=39208 | D=0.4020384
+r479: A=Santa Maria | B=31860 | C=32737 | D=2.752668
+r480: A=Solvang | B=2666 | C=2670 | D=0.1500375
+r481: A=Unincorporated | B=51641 | C=51976 | D=0.6487094
+r482: A=Santa Clara | B=709914 | C=718680 | D=1.234797
+r483: A=Campbell | B=18575 | C=18667 | D=0.4952894
+r484: A=Cupertino | B=21942 | C=22012 | D=0.3190229
+r485: A=Gilroy | B=19363 | C=19450 | D=0.4493105
+r486: A=Los Altos | B=12056 | C=12115 | D=0.4893829
+r487: A=Los Altos Hills | B=3197 | C=3236 | D=1.219894
+r488: A=Los Gatos | B=14043 | C=14072 | D=0.2065086
+r489: A=Milpitas | B=26008 | C=26259 | D=0.9650877
+r490: A=Monte Sereno | B=1384 | C=1393 | D=0.650289
+r491: A=Morgan Hill | B=16387 | C=16555 | D=1.025203
+r492: A=Mountain View | B=40534 | C=41661 | D=2.780382
+r493: A=Palo Alto | B=29645 | C=29876 | D=0.7792208
+r494: A=San Jose | B=348673 | C=350935 | D=0.6487454
+r495: A=Santa Clara | B=54109 | C=56881 | D=5.122993
+r496: A=Saratoga | B=11504 | C=11582 | D=0.6780251
+r497: A=Sunnyvale | B=64268 | C=65652 | D=2.153482
+r498: A=Unincorporated | B=28226 | C=28334 | D=0.3826259
+r499: A=Santa Cruz | B=108393 | C=108787 | D=0.3634921
+r500: A=Capitola | B=5522 | C=5568 | D=0.8330315
+r501: A=Santa Cruz | B=24873 | C=25066 | D=0.7759418
+r502: A=Scotts Valley | B=5032 | C=5036 | D=0.0794913
+r503: A=Watsonville | B=15022 | C=15079 | D=0.3794435
+r504: A=Unincorporated | B=57944 | C=58038 | D=0.1622256
+r505: A=Shasta | B=81115 | C=81407 | D=0.3599827
+r506: A=Anderson | B=4789 | C=4799 | D=0.2088119
+r507: A=Redding | B=41184 | C=41452 | D=0.6507381
+r508: A=Shasta Lake | B=4426 | C=4429 | D=0.0677813
+r509: A=Unincorporated | B=30716 | C=30727 | D=0.035812
+r510: A=Sierra | B=2142 | C=2154 | D=0.5602241
+r511: A=Loyalton | B=343 | C=343 | D=0
+r512: A=Unincorporated | B=1799 | C=1811 | D=0.6670372
+r513: A=Siskiyou | B=23327 | C=23386 | D=0.2529258
+r514: A=Dorris | B=365 | C=365 | D=0
+r515: A=Dunsmuir | B=1087 | C=1087 | D=0
+r516: A=Etna | B=355 | C=355 | D=0
+r517: A=Fort Jones | B=330 | C=330 | D=0
+r518: A=Montague | B=572 | C=572 | D=0
+r519: A=Mount Shasta | B=1936 | C=1937 | D=0.0516529
+r520: A=Tulelake | B=360 | C=360 | D=0
+r521: A=Weed | B=1233 | C=1234 | D=0.081103
+r522: A=Yreka | B=3827 | C=3829 | D=0.0522603
+r523: A=Unincorporated | B=13262 | C=13317 | D=0.4147187
+r524: A=Solano | B=167815 | C=168679 | D=0.5148527
+r525: A=Benicia | B=11403 | C=11406 | D=0.0263089
+r526: A=Dixon | B=7241 | C=7377 | D=1.878194
+r527: A=Fairfield | B=42685 | C=42876 | D=0.447464
+r528: A=Rio Vista | B=5553 | C=5586 | D=0.5942733
+r529: A=Suisun City | B=9769 | C=9968 | D=2.037056
+r530: A=Vacaville | B=38011 | C=38092 | D=0.2130962
+r531: A=Vallejo | B=45829 | C=46024 | D=0.4254948
+r532: A=Unincorporated | B=7324 | C=7350 | D=0.3549973
+r533: A=Sonoma | B=212457 | C=214186 | D=0.8138117
+r534: A=Cloverdale | B=3573 | C=3600 | D=0.7556675
+r535: A=Cotati | B=3246 | C=3247 | D=0.0308071
+r536: A=Healdsburg | B=5185 | C=5253 | D=1.311475
+r537: A=Petaluma | B=25003 | C=25120 | D=0.4679439
+r538: A=Rohnert Park | B=18705 | C=18814 | D=0.5827319
+r539: A=Santa Rosa | B=73671 | C=74761 | D=1.479551
+r540: A=Sebastopol | B=3671 | C=3674 | D=0.0817216
+r541: A=Sonoma | B=5779 | C=5803 | D=0.4152968
+r542: A=Windsor | B=9905 | C=9932 | D=0.2725896
+r543: A=Unincorporated | B=63719 | C=63982 | D=0.4127497
+r544: A=Stanislaus | B=187534 | C=188510 | D=0.520439
+r545: A=Ceres | B=13880 | C=13880 | D=0
+r546: A=Hughson | B=2699 | C=2790 | D=3.371619
+r547: A=Modesto | B=78229 | C=78627 | D=0.5087628
+r548: A=Newman | B=3811 | C=3815 | D=0.1049593
+r549: A=Oakdale | B=8611 | C=8722 | D=1.289049
+r550: A=Patterson | B=7501 | C=7638 | D=1.826423
+r551: A=Riverbank | B=8013 | C=8196 | D=2.283789
+r552: A=Turlock | B=25646 | C=25786 | D=0.5458941
+r553: A=Waterford | B=2794 | C=2810 | D=0.5726557
+r554: A=Unincorporated | B=36350 | C=36246 | D=-0.2861073
+r555: A=Sutter | B=35052 | C=35169 | D=0.3337898
+r556: A=Live Oak | B=3023 | C=3025 | D=0.0661594
+r557: A=Yuba City | B=24373 | C=24479 | D=0.4349075
+r558: A=Unincorporated | B=7656 | C=7665 | D=0.1175549
+r559: A=Tehama | B=27507 | C=27511 | D=0.0145418
+r560: A=Corning | B=3004 | C=3006 | D=0.0665779
+r561: A=Red Bluff | B=6122 | C=6124 | D=0.0326691
+r562: A=Tehama | B=191 | C=191 | D=0
+r563: A=Unincorporated | B=18190 | C=18190 | D=0
+r564: A=Trinity | B=8097 | C=8099 | D=0.0247005
+r565: A=Tulare | B=158315 | C=160012 | D=1.071914
+r566: A=Dinuba | B=7422 | C=7612 | D=2.559957
+r567: A=Exeter | B=3699 | C=3727 | D=0.7569613
+r568: A=Farmersville | B=2843 | C=2851 | D=0.2813929
+r569: A=Lindsay | B=3649 | C=3651 | D=0.0548095
+r570: A=Porterville | B=19492 | C=19605 | D=0.579725
+r571: A=Tulare | B=23125 | C=23484 | D=1.552432
+r572: A=Visalia | B=51461 | C=52053 | D=1.150386
+r573: A=Woodlake | B=2456 | C=2519 | D=2.565147
+r574: A=Unincorporated | B=44168 | C=44510 | D=0.7743163
+r575: A=Tuolumne | B=31685 | C=31664 | D=-0.0662774
+r576: A=Sonora | B=2528 | C=2530 | D=0.0791139
+r577: A=Unincorporated | B=29157 | C=29134 | D=-0.0788833
+r578: A=Ventura | B=300868 | C=302619 | D=0.5819828
+r579: A=Camarillo | B=28236 | C=28515 | D=0.9881003
+r580: A=Fillmore | B=5161 | C=5187 | D=0.5037783
+r581: A=Moorpark | B=11872 | C=11883 | D=0.092655
+r582: A=Ojai | B=3571 | C=3579 | D=0.2240269
+r583: A=Oxnard | B=58252 | C=58781 | D=0.9081233
+r584: A=Port Hueneme | B=8315 | C=8331 | D=0.1924233
+r585: A=San Buenaventura (Ventura) | B=46071 | C=46526 | D=0.9876061
+r586: A=Santa Paula | B=9903 | C=10107 | D=2.059982
+r587: A=Simi Valley | B=45272 | C=45398 | D=0.2783177
+r588: A=Thousand Oaks | B=48493 | C=48552 | D=0.121667
+r589: A=Unincorporated | B=35722 | C=35760 | D=0.106377
+r590: A=Yolo | B=85068 | C=86085 | D=1.195514
+r591: A=Davis | B=28151 | C=28578 | D=1.51682
+r592: A=West Sacramento | B=21994 | C=22426 | D=1.964172
+r593: A=Winters | B=3016 | C=3056 | D=1.32626
+r594: A=Woodland | B=23176 | C=23282 | D=0.4573697
+r595: A=Unincorporated | B=8731 | C=8743 | D=0.1374413
+r596: A=Yuba | B=32026 | C=32770 | D=2.323112
+r597: A=Marysville | B=5099 | C=5099 | D=0
+r598: A=Wheatland | B=1544 | C=1588 | D=2.849741
+r599: A=Unincorporated | B=25383 | C=26083 | D=2.757751
+r600: (blank)
+r601: A=Department of Finance
+r602: A=Demographic Research Unit
+r603: A=Phone: (916) 323-4086
+r604: (blank)
+r605: A=For more information: | B=https://dof.ca.gov/forecasting/demographics/estimates-e1/
+r606: A=Released on May 1, 2026
+
+### Sheet "E-1H CountyState2026": 70 rows x 4 columns (Excel rows 1..70, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=About the Data
+r2: A=E-1H: State/County Housing Estimates with Annual Percent Change
+r3: A=January 1, 2025 and 2026
+r4: A=State/County | B=Total Population\n1/1/2025 | C=Total Population\n1/1/2026 | D=Percent\nChange
+r5: A=California | B=14948966 | C=15064131 | D=0.7703878
+r6: A=Alameda | B=652678 | C=656619 | D=0.60382
+r7: A=Alpine | B=1563 | C=1572 | D=0.5758157
+r8: A=Amador | B=19228 | C=19257 | D=0.1508217
+r9: A=Butte | B=96213 | C=97087 | D=0.9084011
+r10: A=Calaveras | B=27925 | C=27983 | D=0.2076992
+r11: A=Colusa | B=8279 | C=8387 | D=1.304505
+r12: A=Contra Costa | B=435790 | C=437783 | D=0.4573304
+r13: A=Del Norte | B=11372 | C=11603 | D=2.031305
+r14: A=El Dorado | B=95899 | C=96501 | D=0.6277438
+r15: A=Fresno | B=352020 | C=355371 | D=0.9519345
+r16: A=Glenn | B=11225 | C=11247 | D=0.1959911
+r17: A=Humboldt | B=63765 | C=63943 | D=0.27915
+r18: A=Imperial | B=59169 | C=59626 | D=0.7723639
+r19: A=Inyo | B=9555 | C=9561 | D=0.0627944
+r20: A=Kern | B=313255 | C=316018 | D=0.882029
+r21: A=Kings | B=48045 | C=48564 | D=1.080237
+r22: A=Lake | B=34734 | C=34779 | D=0.129556
+r23: A=Lassen | B=12255 | C=12269 | D=0.1142391
+r24: A=Los Angeles | B=3726653 | C=3742631 | D=0.4287494
+r25: A=Madera | B=53500 | C=54618 | D=2.08972
+r26: A=Marin | B=112901 | C=113305 | D=0.3578356
+r27: A=Mariposa | B=9863 | C=9887 | D=0.2433337
+r28: A=Mendocino | B=42059 | C=42156 | D=0.2306284
+r29: A=Merced | B=92928 | C=93740 | D=0.8737948
+r30: A=Modoc | B=4771 | C=4772 | D=0.02096
+r31: A=Mono | B=13809 | C=13937 | D=0.9269317
+r32: A=Monterey | B=147790 | C=148588 | D=0.5399554
+r33: A=Napa | B=56839 | C=57302 | D=0.8145816
+r34: A=Nevada | B=54877 | C=55156 | D=0.5084097
+r35: A=Orange | B=1163879 | C=1170029 | D=0.5284055
+r36: A=Placer | B=187722 | C=191225 | D=1.866057
+r37: A=Plumas | B=14967 | C=15029 | D=0.4142447
+r38: A=Riverside | B=893267 | C=904277 | D=1.232554
+r39: A=Sacramento | B=612589 | C=622665 | D=1.644822
+r40: A=San Benito | B=22261 | C=22465 | D=0.9164009
+r41: A=San Bernardino | B=758120 | C=764801 | D=0.8812588
+r42: A=San Diego | B=1280893 | C=1295082 | D=1.107743
+r43: A=San Francisco | B=422007 | C=423517 | D=0.357814
+r44: A=San Joaquin | B=269626 | C=273498 | D=1.436063
+r45: A=San Luis Obispo | B=127921 | C=128942 | D=0.7981489
+r46: A=San Mateo | B=292078 | C=293682 | D=0.5491683
+r47: A=Santa Barbara | B=163361 | C=164939 | D=0.9659588
+r48: A=Santa Clara | B=709914 | C=718680 | D=1.234797
+r49: A=Santa Cruz | B=108393 | C=108787 | D=0.3634921
+r50: A=Shasta | B=81115 | C=81407 | D=0.3599827
+r51: A=Sierra | B=2142 | C=2154 | D=0.5602241
+r52: A=Siskiyou | B=23327 | C=23386 | D=0.2529258
+r53: A=Solano | B=167815 | C=168679 | D=0.5148527
+r54: A=Sonoma | B=212457 | C=214186 | D=0.8138117
+r55: A=Stanislaus | B=187534 | C=188510 | D=0.520439
+r56: A=Sutter | B=35052 | C=35169 | D=0.3337898
+r57: A=Tehama | B=27507 | C=27511 | D=0.0145418
+r58: A=Trinity | B=8097 | C=8099 | D=0.0247005
+r59: A=Tulare | B=158315 | C=160012 | D=1.071914
+r60: A=Tuolumne | B=31685 | C=31664 | D=-0.0662774
+r61: A=Ventura | B=300868 | C=302619 | D=0.5819828
+r62: A=Yolo | B=85068 | C=86085 | D=1.195514
+r63: A=Yuba | B=32026 | C=32770 | D=2.323112
+r64: (blank)
+r65: A=Department of Finance
+r66: A=Demographic Research Unit
+r67: A=Phone: (916) 323-4086
+r68: (blank)
+r69: A=For more information: | B=https://dof.ca.gov/forecasting/demographics/estimates-e1/
+r70: A=Released on May 1, 2026

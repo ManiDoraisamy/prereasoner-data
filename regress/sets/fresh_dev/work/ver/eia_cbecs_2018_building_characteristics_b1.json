@@ -1,0 +1,35 @@
+{
+ "id": "eia_cbecs_2018_building_characteristics_b1",
+ "answers": [
+  {
+   "id": "eia_cbecs_2018_building_characteristics_b1#1",
+   "answer": "26543",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\n# Look for rows under 'Year constructed'\n# Categories before 1970: 'Before 1920', '1920 to 1945', '1946 to 1959', '1960 to 1969'\n# Column A is 0, Column C (Total floorspace) is 2\ntargets = ['Before 1920', '1920 to 1945', '1946 to 1959', '1960 to 1969']\nmask = df[0].astype(str).str.strip().isin(targets)\nresult = int(df.loc[mask, 2].astype(float).sum())"
+  },
+  {
+   "id": "eia_cbecs_2018_building_characteristics_b1#2",
+   "answer": "AMBIGUOUS",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\n# Could mean the overall mean operating hours per week for all buildings (62),\n# or the simple average across the 5 climate zones, or the building-weighted average.\nzones = ['Cold or very cold', 'Cool', 'Mixed mild', 'Warm', 'Hot or very hot']\nmask = df[0].astype(str).str.strip().isin(zones)\n# Simple average across climate zones:\nresult = float(df.loc[mask, 6].astype(float).mean())"
+  },
+  {
+   "id": "eia_cbecs_2018_building_characteristics_b1#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\ndivisions = [\n    'New England', 'Middle Atlantic', 'East North Central', 'West North Central',\n    'South Atlantic', 'East South Central', 'West South Central', 'Mountain', 'Pacific'\n]\nmask = df[0].astype(str).str.strip().isin(divisions)\nresult = int((df.loc[mask, 2].astype(float) > 10000).sum())"
+  },
+  {
+   "id": "eia_cbecs_2018_building_characteristics_b1#4",
+   "answer": "52847",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\n# Number of floors categories: '2', '3', '4 to 9', '10 or more'\n# Located under 'Number of floors'\nfloors = ['2', '3', '4 to 9', '10 or more']\nmask = df[0].astype(str).str.strip().isin(floors)\nresult = int(df.loc[mask, 2].astype(float).sum())"
+  },
+  {
+   "id": "eia_cbecs_2018_building_characteristics_b1#5",
+   "answer": "[\"South\", \"Midwest\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\nregions = ['Northeast', 'Midwest', 'South', 'West']\nmask = df[0].astype(str).str.strip().isin(regions)\nregion_df = df.loc[mask, [0, 1]].copy()\nregion_df[1] = region_df[1].astype(float)\ntop2 = region_df.sort_values(by=1, ascending=False).head(2)[0].tolist()\nresult = [r.strip() for r in top2]"
+  },
+  {
+   "id": "eia_cbecs_2018_building_characteristics_b1#6",
+   "answer": "Northeast",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\nregions = ['Northeast', 'Midwest', 'South', 'West']\nmask = df[0].astype(str).str.strip().isin(regions)\nregion_df = df.loc[mask, [0, 4]].copy()  # Column E (index 4) is Mean square feet per building (thousand)\nregion_df[4] = region_df[4].astype(float)\nresult = region_df.sort_values(by=4, ascending=False).iloc[0][0].strip()"
+  }
+ ]
+}

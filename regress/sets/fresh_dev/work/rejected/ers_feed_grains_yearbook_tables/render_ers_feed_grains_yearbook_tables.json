@@ -1,0 +1,222 @@
+{
+ "file": "ers_feed_grains_yearbook_tables.xlsx",
+ "sheets": [
+  {
+   "name": "Contents",
+   "rows": 61,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "FGYearbookTable01",
+   "rows": 601,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "FGYearbookTable02",
+   "rows": 278,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "FGYearbookTable03",
+   "rows": 315,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "FGYearbookTable04",
+   "rows": 315,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "FGYearbookTable05",
+   "rows": 315,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable06",
+   "rows": 316,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable07",
+   "rows": 316,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable08",
+   "rows": 116,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable09",
+   "rows": 386,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable10",
+   "rows": 432,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable11",
+   "rows": 338,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable12",
+   "rows": 538,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable13",
+   "rows": 105,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable14",
+   "rows": 70,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable15",
+   "rows": 416,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable16",
+   "rows": 610,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable17",
+   "rows": 302,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable18",
+   "rows": 129,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable19",
+   "rows": 169,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable20",
+   "rows": 128,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable21",
+   "rows": 169,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable22",
+   "rows": 195,
+   "cols": 39,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable23",
+   "rows": 207,
+   "cols": 39,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable24",
+   "rows": 81,
+   "cols": 39,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable25",
+   "rows": 93,
+   "cols": 39,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable26",
+   "rows": 64,
+   "cols": 23,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable27",
+   "rows": 57,
+   "cols": 70,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable28",
+   "rows": 71,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable29",
+   "rows": 46,
+   "cols": 55,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable30",
+   "rows": 40,
+   "cols": 54,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable31",
+   "rows": 284,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable32",
+   "rows": 110,
+   "cols": 38,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable33",
+   "rows": 42,
+   "cols": 38,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable34",
+   "rows": 87,
+   "cols": 38,
+   "shown_whole": null
+  },
+  {
+   "name": "FGYearbookTable35",
+   "rows": 28,
+   "cols": 38,
+   "shown_whole": null
+  }
+ ],
+ "chars": 194198
+}

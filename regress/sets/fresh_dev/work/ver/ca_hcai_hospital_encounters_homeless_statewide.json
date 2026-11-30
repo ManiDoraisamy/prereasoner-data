@@ -1,0 +1,35 @@
+{
+ "id": "ca_hcai_hospital_encounters_homeless_statewide",
+ "answers": [
+  {
+   "id": "ca_hcai_hospital_encounters_homeless_statewide#1",
+   "answer": "694912",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nsubset = df[(df['EncounterType'] == 'ED') & (df['Demographic'] == 'AGEGROUP') & (df['DemographicValue'].isin(['19 to 39', '40 to 59', '60+']))]\nresult = int(subset['Homeless'].sum())"
+  },
+  {
+   "id": "ca_hcai_hospital_encounters_homeless_statewide#2",
+   "answer": "176542.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nsubset = df[(df['EncounterType'] == 'ED') & (df['Demographic'] == 'AGEGROUP')]\nresult = float(subset['Homeless'].mean())"
+  },
+  {
+   "id": "ca_hcai_hospital_encounters_homeless_statewide#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nsubset = df[(df['EncounterType'] == 'ED') & (df['Demographic'] == 'PAYER') & (df['Homeless'] > 50000)]\nresult = int(len(subset))"
+  },
+  {
+   "id": "ca_hcai_hospital_encounters_homeless_statewide#4",
+   "answer": "92964",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nsubset = df[(df['EncounterType'] == 'IP') & (df['Demographic'] == 'AGEGROUP') & (df['DemographicValue'].isin(['0 to 18', '19 to 39']))]\nresult = int(subset['Homeless'].sum())"
+  },
+  {
+   "id": "ca_hcai_hospital_encounters_homeless_statewide#5",
+   "answer": "[\"White\", \"Hispanic\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nsubset = df[(df['EncounterType'] == 'ED') & (df['Demographic'] == 'RACEGROUP')].sort_values(by='Homeless', ascending=False)\nresult = subset['DemographicValue'].iloc[:2].tolist()"
+  },
+  {
+   "id": "ca_hcai_hospital_encounters_homeless_statewide#6",
+   "answer": "Male",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nsubset = df[(df['EncounterType'] == 'IP') & (df['Demographic'] == 'SEX')]\nresult = str(subset.sort_values(by='Homeless', ascending=False).iloc[0]['DemographicValue'])"
+  }
+ ]
+}

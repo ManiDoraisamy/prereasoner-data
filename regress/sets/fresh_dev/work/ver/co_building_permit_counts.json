@@ -1,0 +1,35 @@
+{
+ "id": "co_building_permit_counts",
+ "answers": [
+  {
+   "id": "co_building_permit_counts#1",
+   "answer": "467689",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nfiltered = df[(df['countyFips'] == 5) & (df['placeFips'] != 0) & (df['year'] == 2010) & (df['totalPopulation'] > 50000)]\nresult = int(filtered['householdPopulation'].sum())"
+  },
+  {
+   "id": "co_building_permit_counts#2",
+   "answer": "5158",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nfiltered = df[(df['countyFips'] == 3) & (df['placeFips'] != 0) & (df['year'] == 2010)]\nresult = float(filtered['totalPopulation'].mean())"
+  },
+  {
+   "id": "co_building_permit_counts#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nfiltered = df[(df['countyFips'] == 5) & (df['placeFips'] != 0) & (df['year'] == 2010) & (df['totalPopulation'] < 1000)]\nresult = int(len(filtered))"
+  },
+  {
+   "id": "co_building_permit_counts#4",
+   "answer": "130",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nfiltered = df[(df['countyFips'] == 1) & (df['placeFips'] != 0) & (df['year'] == 2010) & (df['totalPopulation'] > 30000)]\nresult = int(filtered['cbBuildingPermit'].sum())"
+  },
+  {
+   "id": "co_building_permit_counts#5",
+   "answer": "[\"Thornton (Part)\", \"Commerce City\", \"Aurora (Part)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nfiltered = df[(df['countyFips'] == 1) & (df['placeFips'] != 0) & (df['year'] == 2010)]\nresult = filtered.sort_values(by='cbBuildingPermit', ascending=False)['area'].head(3).tolist()"
+  },
+  {
+   "id": "co_building_permit_counts#6",
+   "answer": "Commerce City",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nsub = df[(df['year'] == 2010) & (df['area'].isin(['Commerce City', 'Federal Heights']))]\nresult = sub.sort_values(by='vacantHousingUnits', ascending=False).iloc[0]['area']"
+  }
+ ]
+}

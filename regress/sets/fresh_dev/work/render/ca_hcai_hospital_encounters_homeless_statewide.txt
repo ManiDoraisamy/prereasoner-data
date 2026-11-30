@@ -1,0 +1,39 @@
+FILE ca_hcai_hospital_encounters_homeless_statewide.xlsx (Excel workbook) with 1 sheet(s): ["statewide-PEH"]
+
+### Sheet "statewide-PEH": 35 rows x 6 columns (Excel rows 1..35, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=EncounterType | B=Demographic | C=DemographicValue | D=Year | E=Homeless | F=All
+r2: A=ED | B=AGEGROUP | C=0 to 18 | D=2023-2024 | E=11257 | F=5470706
+r3: A=ED | B=AGEGROUP | C=19 to 39 | D=2023-2024 | E=259761 | F=7989232
+r4: A=ED | B=AGEGROUP | C=40 to 59 | D=2023-2024 | E=301636 | F=6138032
+r5: A=ED | B=AGEGROUP | C=60+ | D=2023-2024 | E=133515 | F=6453404
+r6: A=ED | B=PAYER | C=All Other Payers | D=2023-2024 | E=3023 | F=298351
+r7: A=ED | B=PAYER | C=Medi-Cal | D=2023-2024 | E=473630 | F=11517675
+r8: A=ED | B=PAYER | C=Medicare | D=2023-2024 | E=110525 | F=5104996
+r9: A=ED | B=PAYER | C=Other Government | D=2023-2024 | E=14198 | F=469942
+r10: A=ED | B=PAYER | C=Private Health Insurance | D=2023-2024 | E=35971 | F=7293096
+r11: A=ED | B=PAYER | C=Self-Pay or Uninsured | D=2023-2024 | E=69458 | F=1363457
+r12: A=ED | B=RACEGROUP | C=Asian/Pacific Islander | D=2023-2024 | E=14728 | F=1793685
+r13: A=ED | B=RACEGROUP | C=Black | D=2023-2024 | E=161869 | F=2499378
+r14: A=ED | B=RACEGROUP | C=Hispanic | D=2023-2024 | E=192761 | F=11684055
+r15: A=ED | B=RACEGROUP | C=Other Race/Ethnicity | D=2023-2024 | E=60177 | F=1859330
+r16: A=ED | B=RACEGROUP | C=White | D=2023-2024 | E=277445 | F=8217443
+r17: A=ED | B=SEX | C=Female | D=2023-2024 | E=213578 | F=14048441
+r18: A=ED | B=SEX | C=Male | D=2023-2024 | E=493048 | F=12000800
+r19: A=IP | B=AGEGROUP | C=0 to 18 | D=2023-2024 | E=3169 | F=1213022
+r20: A=IP | B=AGEGROUP | C=19 to 39 | D=2023-2024 | E=89795 | F=1582278
+r21: A=IP | B=AGEGROUP | C=40 to 59 | D=2023-2024 | E=116470 | F=1344530
+r22: A=IP | B=AGEGROUP | C=60+ | D=2023-2024 | E=67969 | F=3251846
+r23: A=IP | B=PAYER | C=All Other Payers | D=2023-2024 | E=1404 | F=65077
+r24: A=IP | B=PAYER | C=Medi-Cal | D=2023-2024 | E=180366 | F=2324943
+r25: A=IP | B=PAYER | C=Medicare | D=2023-2024 | E=54916 | F=2708730
+r26: A=IP | B=PAYER | C=Other Government | D=2023-2024 | E=19617 | F=214124
+r27: A=IP | B=PAYER | C=Private Health Insurance | D=2023-2024 | E=14667 | F=1972566
+r28: A=IP | B=PAYER | C=Self-Pay or Uninsured | D=2023-2024 | E=6540 | F=104838
+r29: A=IP | B=RACEGROUP | C=Asian/Pacific Islander | D=2023-2024 | E=6892 | F=740036
+r30: A=IP | B=RACEGROUP | C=Black | D=2023-2024 | E=51720 | F=599883
+r31: A=IP | B=RACEGROUP | C=Hispanic | D=2023-2024 | E=82020 | F=2592130
+r32: A=IP | B=RACEGROUP | C=Other Race/Ethnicity | D=2023-2024 | E=25169 | F=550768
+r33: A=IP | B=RACEGROUP | C=White | D=2023-2024 | E=111725 | F=2909251
+r34: A=IP | B=SEX | C=Female | D=2023-2024 | E=81417 | F=4011221
+r35: A=IP | B=SEX | C=Male | D=2023-2024 | E=196047 | F=3379878

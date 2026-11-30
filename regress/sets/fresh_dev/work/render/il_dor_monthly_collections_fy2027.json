@@ -1,0 +1,114 @@
+{
+ "file": "il_dor_monthly_collections_fy2027.xlsx",
+ "sheets": [
+  {
+   "name": "Summary",
+   "rows": 58,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Sales and Use",
+   "rows": 101,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Motor Fuel",
+   "rows": 43,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Cigarette",
+   "rows": 46,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Senior Citizen",
+   "rows": 30,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Liquor",
+   "rows": 33,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Public Utility",
+   "rows": 59,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Hotel",
+   "rows": 41,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Real Estate Transfer",
+   "rows": 35,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Charity Gaming",
+   "rows": 52,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Private Vehicle Use",
+   "rows": 33,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "General Office",
+   "rows": 47,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Business Income",
+   "rows": 113,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Individual Income",
+   "rows": 50,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Automobile Renting",
+   "rows": 34,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Live Adult",
+   "rows": 31,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Cannabis",
+   "rows": 49,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Fund Search",
+   "rows": 32,
+   "cols": 14,
+   "shown_whole": true
+  }
+ ],
+ "chars": 82433
+}

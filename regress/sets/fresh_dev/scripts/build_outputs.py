@@ -1,5 +1,5 @@
-"""Select up to 4 doubly-checked questions per workbook (6 in the second round) and write questions.jsonl,
-manifest.json, verify.html.
+"""Select up to 4 doubly-checked questions per workbook (6 in the second round and in the third) and write
+questions.jsonl, manifest.json, verify.html. A third-round question also carries its "style" (terse or full).
 Questions listed as dropped in work/independent_check.json (a hand recomputation that could not confirm the gold) are
 left out after selection, so the other selections do not move.
 Usage: python -I scripts/build_outputs.py   (prints counts only)"""
@@ -12,11 +12,24 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import ROOT  # noqa: E402
-from sources import SECOND_ROUND_FROM, records, second_round  # noqa: E402
+from sources import SECOND_ROUND_FROM, THIRD_ROUND_FROM, records, second_round, third_round  # noqa: E402
 
 PER_WORKBOOK = 4
 SECOND_ROUND_PER_WORKBOOK = 6   # the second round keeps every candidate that passed both checks: its six kinds
 SECOND_ROUND_DATE = "2026-11-29"
+THIRD_ROUND_PER_WORKBOOK = 6    # the third round too: at most six a workbook
+THIRD_ROUND_DATE = "2026-11-30"
+AGGREGATES = ("filtered_sum", "average", "filtered_count")   # the kinds over a set of lines the third round is weighted to
+UNSEEN_OVERLAP = (
+    "every source differs from both earlier rounds' by publication and passes check_overlap.py against the frozen set. "
+    "The unseen set's folder is not read: each candidate's url and landing page were put to a blind test against its "
+    "work/used_sources.json (collides or clear, nothing else). The verdicts match, on 71 of the 72 candidates and 206 of "
+    "211 federal hosts tried, whether the host is one the first round or the frozen set draws on, and a site the unseen "
+    "set is known to draw on (www.uscourts.gov, work/rejected_downloads.json) tests clear: the file lists the hosts the "
+    "unseen set kept away from, not its own, so a collision marks a host the unseen set did not use and a clear verdict "
+    "does not rule one out. Colliding candidates were therefore kept, and the round draws only on state sites (the "
+    "unseen set is federal workbooks) and on federal hosts the first two rounds draw on (which the unseen set, by its "
+    "README, does not; the second round's were checked by its owner), and on no other federal host")
 PRICE_IN, PRICE_OUT = 1.00, 6.00   # same assumption as gen.py
 MODEL = "gemini-3.8-flash"
 DATE = "2026-11-12"
@@ -81,6 +94,35 @@ def select(cands, per_workbook=PER_WORKBOOK):
     return sorted(chosen, key=lambda q: int(q["qid"].split("#")[1]))
 
 
+def select_third(cands, per_workbook=THIRD_ROUND_PER_WORKBOOK):
+    """The third round keeps every candidate that passed both checks, at most six a workbook. Where more passed (after
+    a top-up round) the round's own shape decides, each workbook alone, so a half of the round selects as the whole
+    did: first one of each aggregate kind, then aggregates up to four, then other kinds up to two, then the rest, a
+    second yes/no last; between equals the style the choice holds less of, then the earlier candidate."""
+    def number(q):
+        return int(q["qid"].split("#")[1])
+
+    pool = sorted(cands, key=number)
+    if len(pool) <= per_workbook:
+        return pool
+    chosen = []
+
+    def rank(q):
+        kinds = [c.get("kind") for c in chosen]
+        aggregates = sum(k in AGGREGATES for k in kinds)
+        if q.get("kind") in AGGREGATES:
+            tier = 0 if q.get("kind") not in kinds else 1 if aggregates < 4 else 3
+        else:
+            tier = 2 if len(kinds) - aggregates < 2 else 3
+        if q["answer_type"] == "yes_no" and any(c["answer_type"] == "yes_no" for c in chosen):
+            tier = 4
+        return tier, [c.get("style") for c in chosen].count(q.get("style")), number(q)
+
+    while len(chosen) < per_workbook:
+        chosen.append(min((q for q in pool if q not in chosen), key=rank))
+    return sorted(chosen, key=number)
+
+
 def main():
     downloads = json.load(open(os.path.join(ROOT, "work", "downloads.json"), encoding="utf-8"))
     rows, stats, src_list = [], {"generated": 0, "pass_program_vs_stated": 0, "pass_independent_check": 0,
@@ -102,7 +144,8 @@ def main():
                 stats["reject_reasons_second"][r2] = stats["reject_reasons_second"].get(r2, 0) + 1
         passed = [q for q in qs if q.get("pass2")]
         stats["pass_independent_check"] += len(passed)
-        chosen = select(passed, SECOND_ROUND_PER_WORKBOOK if second_round(sid) else PER_WORKBOOK)
+        chosen = select_third(passed) if third_round(sid) else \
+            select(passed, SECOND_ROUND_PER_WORKBOOK if second_round(sid) else PER_WORKBOOK)
         for q in chosen:
             rows.append({
                 "workbook_file": "workbooks/" + d["file"], "sheet": q.get("sheet") or None,
@@ -114,6 +157,8 @@ def main():
                 "independent_check_value": clean(q.get("check_result")),
                 "independent_check_stated_answer": q.get("check_stated"),
                 "independent_check_program": q.get("check_program"), "candidate_id": q["qid"]})
+            if third_round(sid):
+                rows[-1]["style"] = q.get("style") or "full"
         src_list.append({"id": sid, "file": "workbooks/" + d["file"], "domain": rec["domain"],
                          "publisher": rec["publisher"], "url": rec["url"], "zip_member": rec["member"],
                          "landing_page": rec["landing_page"], "license": rec["license"],
@@ -143,6 +188,11 @@ def main():
     second_usage = usage_of(os.path.join(ROOT, "work", "usage_second_round.jsonl"))
     second_ids = {s["id"] for s in src_list if second_round(s["id"])}
     second_rows = [r for r in rows if r["candidate_id"].split("#")[0] in second_ids]
+    third_usage = usage_of(os.path.join(ROOT, "work", "usage_third_round.jsonl"))
+    third_ids = {s["id"] for s in src_list if third_round(s["id"])}
+    third_rows = [r for r in rows if r["candidate_id"].split("#")[0] in third_ids]
+    split_path = os.path.join(ROOT, "work", "third_round_split.json")
+    split = json.load(open(split_path, encoding="utf-8")) if os.path.exists(split_path) else None
 
     def count(key, among=None):
         out = {}
@@ -194,6 +244,35 @@ def main():
                        "one of a publication the unseen set holds and two of a site it alone draws on "
                        "(work/rejected_downloads.json)",
         },
+        "third_round": {
+            "date": THIRD_ROUND_DATE,
+            "why": "many more workbook layouts no rule was written for, weighted to the forms the engine misses on new "
+                   "workbooks (sums, averages and counts over a set of lines), and split by workbook: this find half is "
+                   "free to study; the judge half (regress/sets/fresh_judge) is read for totals only, so a fix is "
+                   "judged on sheets it was not written for",
+            "sources": f"from {THIRD_ROUND_FROM} to the end of scripts/sources.py",
+            "workbooks": len(third_ids),
+            "workbooks_by_domain": {d: sum(1 for s in src_list if s["id"] in third_ids and s["domain"] == d)
+                                    for d in sorted({s["domain"] for s in src_list if s["id"] in third_ids})},
+            "candidates": "6 per workbook: at least four aggregates over a set of lines the question describes (a "
+                          "filtered_sum, an average, a filtered_count and one more sum or average), two of other kinds; "
+                          "three of the six worded as typed into a chat box (style terse), the others full (gen.py "
+                          "THIRD_ROUND_KINDS_RULE); top-up rounds of 6 where fewer than 4 passed both checks",
+            "kept_per_workbook_max": THIRD_ROUND_PER_WORKBOOK,
+            "selection": "every candidate that passed both checks; where more than six passed, select_third (the "
+                         "round's shape, each workbook alone)",
+            "dropped": "a workbook whose download or rendering failed, or with fewer than three questions that passed "
+                       "both checks (work/rejected_downloads.json)",
+            "independent_check": "none by hand",
+            "questions": len(third_rows), "first_id": third_rows[0]["id"] if third_rows else None,
+            "questions_by_kind": count("kind", third_rows), "questions_by_answer_type": count("answer_type", third_rows),
+            "questions_by_style": count("style", third_rows), "questions_by_domain": count("domain", third_rows),
+            "gemini_usage": third_usage,
+            "gemini_usage_covers": "this half's calls and those of the workbooks the round dropped; the judge half's "
+                                   "calls are logged in its own folder",
+            "split": split,
+            "overlap": UNSEEN_OVERLAP,
+        },
         "independent_check": {k: check.get(k) for k in ("method", "sample_seed", "checked", "confirmed", "dropped")}
         if check else None,
         "sources": src_list,
@@ -204,7 +283,9 @@ def main():
     with open(os.path.join(ROOT, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=1, ensure_ascii=False)
     write_html(rows)
-    print(json.dumps({"kept": len(rows), "second_round": len(second_rows), "by_domain": count("domain"),
+    print(json.dumps({"kept": len(rows), "second_round": len(second_rows), "third_round": len(third_rows),
+                      "third_round_by_kind": count("kind", third_rows), "third_round_by_style": count("style", third_rows),
+                      "third_round_est_cost": third_usage["estimated_cost_usd"], "by_domain": count("domain"),
                       "by_type": count("answer_type"), "workbooks_by_domain": wb_by_domain,
                       "pipeline": {k: v for k, v in stats.items()}, "est_cost": usage["estimated_cost_usd"],
                       "second_round_est_cost": second_usage["estimated_cost_usd"], "calls": usage["calls"]}, indent=1))
@@ -265,7 +346,7 @@ def write_html(rows):
 <th scope="row"><a class="question-link" href="#question-{r['id']}" title="{esc(r['question'])}">{r['id']}</a></th>
 <td class="answer">{esc(r['gold'])}</td><td><span class="verdict {verdict.lower()}">{verdict}</span></td><td class="comments">{comments}</td></tr>""")
         cards.append(f"""<article class="q" id="question-{r['id']}" data-id="{r['id']}" data-domain="{r['domain']}" data-verdict="{verdict.lower()}">
-<header><span class="qid">{r['id']}</span><span class="tag">{r['domain']}</span><span class="tag">{esc(r['answer_type'])}</span><span class="tag">{esc(r.get('kind') or '')}</span></header>
+<header><span class="qid">{r['id']}</span><span class="tag">{r['domain']}</span><span class="tag">{esc(r['answer_type'])}</span><span class="tag">{esc(r.get('kind') or '')}</span>{('<span class="tag">' + esc(r['style']) + '</span>') if r.get('style') else ''}</header>
 <p class="question">{esc(r['question'])}</p>
 <p class="gold"><b>Gold:</b> <code>{esc(r['gold'])}</code></p>
 <p class="audit"><b>Verdict:</b> <span class="verdict {verdict.lower()}">{verdict}</span><br><b>Comments:</b> {comments}</p>

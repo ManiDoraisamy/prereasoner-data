@@ -1,0 +1,2436 @@
+FILE acf_child_support_fy2024_preliminary_tables.xlsx (Excel workbook) with 107 sheet(s): ["TOC", "P-1", "P-2", "P-3", "P-4", "P-5", "P-6", "P-7", "P-8", "P-9", "P-10", "P-11", "P-12", "P-13", "P-14", "P-15", "P-16", "P-17", "P-18", "P-19", "P-20", "P-21", "P-22", "P-23", "P-24", "P-25", "P-26", "P-27", "P-28", "P-29", "P-30", "P-31", "P-32", "P-33", "P-34", "P-35", "P-36", "P-37", "P-38", "P-39", "P-40", "P-41", "P-42", "P-43", "P-44", "P-45", "P-46", "P-47", "P-48", "P-49", "P-50", "P-51", "P-52", "P-53", "P-54", "P-55", "P-56", "P-57", "P-58", "P-59", "P-60", "P-61", "P-62", "P-63", "P-64", "P-65", "P-66", "P-67", "P-68", "P-69", "P-70", "P-71", "P-72", "P-73", "P-74", "P-75", "P-76", "P-77", "P-78", "P-79", "P-80", "P-81", "P-82", "P-83", "P-84", "P-85", "P-86", "P-87", "P-88", "P-89", "P-90", "P-91", "P-92", "P-93", "P-94", "P-95", "P-96", "P-97", "P-98", "P-99", "P-100", "P-101", "P-102", "P-103", "P-104", "P-105", "P-106"]
+
+### Sheet "TOC": 133 rows x 2 columns (Excel rows 1..133, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Appendix Table of Contents
+r2: (blank)
+r3: A=Appendix Section | B=Table
+r4: A=Program Overview
+r5: B=Table P-1 Financial Overview for Five Consecutive Fiscal Years
+r6: B=Table P-2 Statistical Overview for Five Consecutive Fiscal Years
+r7: B=Table P-3 Program Trends for Three Consecutive Fiscal Years
+r8: A=Program Collections
+r9: B=Table P-4 Total Distributed Collections for Five Consecutive Fiscal Years
+r10: B=Table P-5 Cumulative Total Distributed Collections Fiscal Years 1976 - 2024
+r11: B=Table P-6 Distributed Current Assistance Collections for Five Consecutive Fiscal Years 1/
+r12: B=Table P-7 Distributed Former Assistance Collections for Five Consecutive Fiscal Years 1/
+r13: B=Table P-8 Distributed Medicaid Never Assistance Collections for Five Consecutive Fiscal Ye...
+r14: B=Table P-9 Distributed Never Assistance Collections for Five Consecutive Fiscal Years 1/
+r15: B=Table P-10 Distributed TANF/Foster Care Collections for Five Consecutive Fiscal Years
+r16: B=Table P-11 Distributed TANF Collections for Five Consecutive Fiscal Years
+r17: B=Table P-12 Distributed Foster Care Collections for Five Consecutive Fiscal Years
+r18: B=Table P-13 Distributed Non-TANF Collections for Five Consecutive Fiscal Years
+r19: A=Federal and State Share of Collections
+r20: B=Table P-14 Federal Share of TANF/Foster Care Collections for Five Consecutive Fiscal Years
+r21: B=Table P-15 State Share of TANF/Foster Care Collections for Five Consecutive Fiscal Years
+r22: A=Undistributed Collections (UDC)
+r23: B=Table P-16 Net Undistributed Collections for Five Consecutive Fiscal Years (4th quarter da...
+r24: B=Table P-17 Percent of Undistributed Collections (UDC) for Five Consecutive Fiscal Years (4...
+r25: B=Table P-18 UDC Pending Distribution by Category, FY 2024 1/
+r26: B=Table P-19 UDC Unresolved Distribution by Category, FY 2024 1/
+r27: B=Table P-20 Net UDC by Age, FY 2024 1/
+r28: A=Other Collections
+r29: B=Table P-21 Collections Forwarded to Non-IV-D Cases for Five Consecutive Fiscal Years
+r30: B=Table P-22 Collections Sent to Other States, FY 2024
+r31: B=Table P-23 Current Assistance Collections Sent to Other States for Five Consecutive Fiscal...
+r32: B=Table P-24 Former Assistance Collections Sent to Other States for Five Consecutive Fiscal ...
+r33: B=Table P-25 Medicaid Never Assistance Collections Sent to Other States for Five Consecutive...
+r34: B=Table P-26 Never Assistance Collections Sent to Other States for Five Consecutive Fiscal Y...
+r35: B=Table P-27 Collections Sent to Other Countries for Five Consecutive Fiscal Years
+r36: B=Table P-28 Total Collections Received from Wage Withholding for Five Consecutive Fiscal Ye...
+r37: B=Table P-29 Total Collections Received by Method of Collection, FY 2024
+r38: B=Table P-30 Total Collections Passed Through for Five Consecutive Fiscal Years
+r39: A=Payments to Families
+r40: B=Table P-31 Payments to Families or Foster Care for Five Consecutive Fiscal Years
+r41: B=Table P-32 Current TANF/Foster Care Assistance Payments to Families for Five Consecutive F...
+r42: A=Interstate Activity
+r43: B=Table P-33 Interstate Collections Forwarded to Other States for Five Consecutive Fiscal Ye...
+r44: B=Table P-34 Interstate Cases Sent to Another State for Five Consecutive Fiscal Years
+r45: B=Table P-35 Interstate Cases Received from Another State for Five Consecutive Fiscal Years
+r46: A=Cost-Effectiveness
+r47: B=Table P-36 Cost-Effectiveness Ratio for Five Consecutive Fiscal Years
+r48: A=Incentives
+r49: B=Table P-37 Incentive Estimate Payments for Five Consecutive Fiscal Years
+r50: B=Table P-38 Incentive Payment Actuals for Five Consecutive Fiscal Years
+r51: B=Table P-39 Incentive Performance Measures, FY 2024
+r52: A=Medical Support
+r53: B=Table P-40 Distributed as Medical Support Payments for Five Consecutive Fiscal Years
+r54: B=Table P-41 Health Insurance Provided and Ordered for Two Consecutive Fiscal Years
+r55: B=Table P-42 Percent of Cases with Orders (Minus Arrears Only Cases) in Which Medical Suppor...
+r56: A=Program Expenditures
+r57: B=Table P-43 Total Administrative Expenditures for Five Consecutive Fiscal Years
+r58: B=Table P-44 Federal Share of Administrative Expenditures for Five Consecutive Fiscal Years
+r59: B=Table P-45 State Share of Administrative Expenditures for Five Consecutive Fiscal Years
+r60: B=Table P-46 Administrative Expenditures Using Funds Received as Incentive Payments for Four...
+r61: B=Table P-47 Non-IV-D Costs for Five Consecutive Fiscal Years
+r62: A=Functional Costs
+r63: B=Table P-48 ADP Expenditures for Five Consecutive Fiscal Years
+r64: A=Fees
+r65: B=Table P-49 Fees Charged by OCSS, FY 2024
+r66: B=Table P-50 Fees and Costs Recovered in Excess of Fees for Five Consecutive Fiscal Years
+r67: B=Table P-51 Fees Retained by Other States for Five Consecutive Fiscal Years
+r68: A=Cases and Caseloads
+r69: B=Table P-52 Total Caseload for Five Consecutive Fiscal Years
+r70: B=Table P-53 Cases Open at the End of the Fiscal Year for Five Consecutive Fiscal Years
+r71: B=Table P-54 Cases for Which the State Has No Jurisdiction for Five Consecutive Fiscal Years
+r72: B=Table P-55 Total Caseload by Current Assistance for Five Consecutive Fiscal Years
+r73: B=Table P-56 Total Caseload by Former Assistance for Five Consecutive Fiscal Years
+r74: B=Table P-57 Total Caseload by Never Assistance for Five Consecutive Fiscal Years
+r75: B=Table P-58 Medicaid-Only Cases Open at the End of the Fiscal Year for Five Consecutive Fis...
+r76: B=Table P-59 State-Tribal Cases Initiated in This State Open at the End of the Fiscal Year f...
+r77: B=Table P-60 State-Tribal Cases Received from a Tribal IV-D Program Open at the End of the F...
+r78: B=Table P-61 International Cases Initiated in This State Open at the End of the Fiscal Year ...
+r79: B=Table P-62 International Cases Received from Another Country Open at the End of the Fiscal...
+r80: B=Table P-63 Cases with Medical Coverage Received from Any Source for Five Consecutive Fisca...
+r81: A=Orders Established
+r82: B=Table P-64 Total Cases with Support Orders Established for Five Consecutive Fiscal Years
+r83: B=Table P-65 Cases with Orders Established by Current, Former, and Never Assistance, FY 2024
+r84: B=Table P-66 Medicaid-Only Cases with Orders Established Open at the End of the Fiscal Year ...
+r85: B=Table P-67 State-Tribal IV-D Cases with Support Orders Established Initiated in This State...
+r86: B=Table P-68 State-Tribal IV-D Cases with Support Orders Established Received from a Tribe f...
+r87: B=Table P-69 International Cases with Support Orders Established Initiated in This State for...
+r88: B=Table P-70 International Cases with Support Orders Established Received from Another Count...
+r89: A=Paternities
+r90: B=Table P-71 Total Number of Paternities Established or Acknowledged for Five Consecutive Fi...
+r91: B=Table P-72 Paternity Establishment for Two Consecutive Fiscal Years
+r92: A=Services Provided
+r93: B=Table P-73 TANF Cases Closed Where a Child Support Payment Was Received for Five Consecuti...
+r94: B=Table P-74 Number of Support Orders Established During the Fiscal Year for Five Consecutiv...
+r95: B=Table P-75 Number of Cases in Which a Collection Was Made on an Obligation for Five Consec...
+r96: B=Table P-76 Cases Sent to Another State for Five Consecutive Fiscal Years
+r97: B=Table P-77 Cases Received from Another State for Five Consecutive Fiscal Years
+r98: A=Services Required
+r99: B=Table P-78 Cases Requiring Services to Establish a Support Order for Five Consecutive Fisc...
+r100: B=Table P-79 Children Requiring Paternity Determination Services for Five Consecutive Fiscal...
+r101: A=Staff
+r102: B=Table P-80 Total Full-Time Equivalent Staff for Five Consecutive Fiscal Years 1/
+r103: B=Table P-81 Full-Time Equivalent Staff by State and Local, Cooperative Agreement, and Priva...
+r104: B=Table P-82 Costs and Staff Associated with the Office of Child Support Services for Five C...
+r105: A=Current Support
+r106: B=Table P-83 Amount of Current Support Due for Five Consecutive Fiscal Years
+r107: B=Table P-84 Amount of Support Distributed as Current Support for Five Consecutive Fiscal Ye...
+r108: A=Arrears
+r109: B=Table P-85 Total Amount of Arrearages Due for All Fiscal Years for Five Consecutive Fiscal...
+r110: B=Table P-86 Total Amount of Support Distributed as Arrears for Five Consecutive Fiscal Year...
+r111: B=Table P-87 Cases with Arrears Due for Five Consecutive Fiscal Years
+r112: B=Table P-88 Cases Paying Towards Arrears for Five Consecutive Fiscal Years
+r113: B=Table P-89 Certified Federal Offset Caseload and Arrearage Amount Totals, 2024
+r114: A=Non-Cooperation and Good Cause
+r115: B=Table P-90 Cases Open with a Determination of Non-Cooperation for Five Consecutive Fiscal ...
+r116: B=Table P-91 Cases Open with Good Cause Determinations for Five Consecutive Fiscal Years
+r117: A=Children
+r118: B=Table P-92 Children with Paternity Resolved for Five Consecutive Fiscal Years 1/
+r119: B=Table P-93 Total Number of Children in IV-D Cases for Five Consecutive Fiscal Years
+r120: B=Table P-94 Number of Children Determined Eligible for Medicaid for Five Consecutive Fiscal...
+r121: B=Table P-95 Number of Children Determined Eligible for Medicaid Covered by Private Health I...
+r122: A=Federal Systems
+r123: B=Table P-96 Tax Offset and Administrative Offset Programs (TANF and Non-TANF Combined), 202...
+r124: B=Table P-97 Federal Systems, FY 2024
+r125: B=Table P-98 Federal Systems, 2024 1/
+r126: B=Table P-99 Federal Systems National Directory of New Hires (NDNH), FY 2024
+r127: B=Table P-100 Federal Systems Number of Cases in the FCR, FY 2024
+r128: B=Table P-101 Federal Systems Number of Unique Persons in the FCR by Participant Type, FY 20...
+r129: B=Table P-102 Federal Systems Number of Unique Persons (NCPs and PFs) in the FCR Matched by ...
+r130: B=Table P-103 Federal Systems Net Collections - Federal Offset Program, 2024 1/
+r131: B=Table P-104 Federal Systems Number of Offsets - Federal Offset Program, 2024 1/
+r132: B=Table P-105 Federal Systems Number of Unique Persons with Known and Unknown SSN Located th...
+r133: B=Table P-106 Federal Systems Number of Unique Persons with Unknown SSN 1/ Located through t...
+
+### Sheet "P-1": 50 rows x 6 columns (Excel rows 1..50, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-1 Financial Overview for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=Financial Overview | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=DISTRIBUTED COLLECTIONS | B=31422753145 | C=29521877168 | D=27404108381 | E=26677003008 | F=26653789725
+r5: A=Current Assistance IV-A and IV-E | B=794706970 | C=709139025 | D=615529138 | E=609640708 | F=607637737
+r6: A=Former Assistance IV-A and IV-E | B=9590679936 | C=8775895325 | D=7573577342 | E=7062804195 | F=6832812742
+r7: A=Medicaid Never Assistance | B=9950403623 | C=9653903176 | D=9415178767 | E=9334115983 | F=9534425495
+r8: A=Never Assistance | B=11086962616 | C=10382939642 | D=9799823134 | E=9670442122 | F=9678913751
+r9: A=BY DISTRIBUTION METHOD TOTALS | B=- | C=- | D=- | E=- | F=-
+r10: A=Payments to Families or Foster Care | B=28659834579 | C=27249972068 | D=25513751921 | E=24961439536 | F=24991793931
+r11: A=Total Medical Support | B=803936336 | C=715570961 | D=647770348 | E=635128418 | F=634103894
+r12: A=Total Passed Through | B=98173540 | C=97489465 | D=99618629 | E=114333412 | F=150012580
+r13: A=Total Fees Withheld by State | B=76924273 | C=76787278 | D=72600220 | E=70173222 | F=70033186
+r14: A=Total Assistance Reimbursement 1/ | B=1783884417 | C=1382057396 | D=1070367263 | E=895928420 | F=807846134
+r15: A=State Share | B=673694262 | C=514425345 | D=400466110 | E=352701214 | F=355958744
+r16: A=Federal Share | B=1110190155 | C=867632051 | D=669901153 | E=543227206 | F=451887390
+r17: A=BY ASSISTANCE CLASSIFICATION | B=- | C=- | D=- | E=- | F=-
+r18: A=Current Assistance Collections 2/ | B=794706970 | C=709139025 | D=615529138 | E=609640708 | F=607637737
+r19: A=Passed Through | B=92408264 | C=92819626 | D=95718725 | E=111496258 | F=112313925
+r20: A=Assistance Reimbursement | B=554875240 | C=488696028 | D=403729781 | E=385872013 | F=382483602
+r21: A=Medical Support | B=10584426 | C=10406953 | D=9428017 | E=10102295 | F=11425390
+r22: A=Payment to Families or Foster Care | B=136837796 | C=117215593 | D=106652205 | E=102169672 | F=101414186
+r23: A=Fees Withheld by State (IV-E Cases) | B=1244 | C=825 | D=410 | E=470 | F=634
+r24: A=Former Assistance Collections 3/ | B=9590679936 | C=8775895325 | D=7573577342 | E=7062804195 | F=6832812742
+r25: A=Passed Through | B=5765276 | C=4669839 | D=3899904 | E=2837154 | F=37698655
+r26: A=Assistance Reimbursement | B=1229009177 | C=893361368 | D=666637482 | E=510056407 | F=425362532
+r27: A=Medical Support | B=204699258 | C=180425303 | D=145870023 | E=133184180 | F=125818753
+r28: A=Payment to Families or Foster Care | B=8151167132 | C=7697403022 | D=6757084226 | E=6416694940 | F=6243901408
+r29: A=Fees Withheld by State (IV-E Cases) | B=39093 | C=35793 | D=85707 | E=31514 | F=31394
+r30: A=Medicaid Never Assistance 4/ | B=9950403623 | C=9653903176 | D=9415178767 | E=9334115983 | F=9534425495
+r31: A=Medical Support | B=446991430 | C=390363951 | D=364245403 | E=365687125 | F=369523877
+r32: A=Payment to Families or Foster Care | B=9467031116 | C=9226615291 | D=9016356628 | E=8934800413 | F=9131377024
+r33: A=Fees Withheld by State | B=36381077 | C=36923934 | D=34576736 | E=33628445 | F=33524594
+r34: A=Never Assistance Collections 5/ | B=11086962616 | C=10382939642 | D=9799823134 | E=9670442122 | F=9678913751
+r35: A=Medical Support | B=141661222 | C=134374754 | D=128226905 | E=126154818 | F=127335874
+r36: A=Payment to Families or Foster Care | B=10904798535 | C=10208738162 | D=9633658862 | E=9507774511 | F=9515101313
+r37: A=Fees Withheld by State | B=40502859 | C=39826726 | D=37937367 | E=36512793 | F=36476564
+r38: A=ESTIMATED INCENTIVE PAYMENTS | B=523338574 | C=509310137 | D=526784597 | E=532148353 | F=NA
+r39: A=TOTAL ADMINISTRATIVE EXPENDITURES | B=6004480711 | C=5907783298 | D=6108677125 | E=6442904646 | F=6635215255
+r40: A=Federal Share | B=3621610275 | C=3528768153 | D=3693705519 | E=3899448503 | F=4042734129
+r41: A=State Share | B=2382870436 | C=2379015145 | D=2414971606 | E=2543456143 | F=2592481126
+r42: A=COST EFFECTIVENESS RATIO | B=5.51 | C=5.27 | D=4.73 | E=4.37 | F=4.24
+r43: (blank)
+r44: A=Source: Forms OCSE-34 & OCSE-396.
+r45: A=1/ Total Assistance Reimbursement equals collections that will be divided between the Stat...
+r46: A=2/ Current Assistance Collections are those made on behalf of families currently receiving...
+r47: A=3/ Former Assistance Collections are those made on behalf of families formerly receiving T...
+r48: A=4/ Medicaid Never Assistance Collections are those received and distributed on behalf of c...
+r49: A=5/ Never Assistance Collections reported on form OCSE-34 are those made on behalf of famil...
+r50: A=NA - Not Available.
+
+### Sheet "P-2": 49 rows x 6 columns (Excel rows 1..49, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-2 Statistical Overview for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=Statistical Overview | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=TOTAL IV-D CASELOAD 1/ | B=13203628 | C=12665871 | D=12300110 | E=12054010 | F=11646025
+r5: A=Current Assistance | B=1101490 | C=940451 | D=944762 | E=904690 | F=873207
+r6: A=Former Assistance | B=5346942 | C=5103708 | D=4808157 | E=4626537 | F=4389696
+r7: A=Never Assistance | B=6755196 | C=6621712 | D=6547191 | E=6522783 | F=6383122
+r8: A=CASES OPEN (line 1) | B=13187027 | C=12650473 | D=12286110 | E=12041557 | F=11632286
+r9: A=Current Assistance | B=1095385 | C=935228 | D=939613 | E=900652 | F=868904
+r10: A=Former Assistance | B=5339649 | C=5096751 | D=4802049 | E=4620885 | F=4383741
+r11: A=Never Assistance | B=6751993 | C=6618494 | D=6544448 | E=6520020 | F=6379641
+r12: A=CASES WITH NO JURISDICTION (line 3) | B=16601 | C=15398 | D=14000 | E=12453 | F=13739
+r13: A=Current Assistance | B=6105 | C=5223 | D=5149 | E=4038 | F=4303
+r14: A=Former Assistance | B=7293 | C=6957 | D=6108 | E=5652 | F=5955
+r15: A=Never Assistance | B=3203 | C=3218 | D=2743 | E=2763 | F=3481
+r16: A=NUMBER OF CHILDREN | B=13820764 | C=13202278 | D=12823993 | E=12661135 | F=12213636
+r17: A=TOTAL CASES WITH COLLECTIONS | B=9099871 | C=8440747 | D=7658707 | E=7297497 | F=7027711
+r18: A=Current Assistance | B=454223 | C=383200 | D=337386 | E=307022 | F=286316
+r19: A=Former Assistance | B=3752990 | C=3419916 | D=2935154 | E=2729383 | F=2562330
+r20: A=Never Assistance | B=4892658 | C=4637631 | D=4386167 | E=4261092 | F=4179065
+r21: A=PERCENTAGE OF CASES WITH COLLECTIONS | B=69 | C=66.7 | D=62.3 | E=60.6 | F=60.4
+r22: A=Current Assistance | B=41.5 | C=41 | D=35.9 | E=34.1 | F=33
+r23: A=Former Assistance | B=70.3 | C=67.1 | D=61.1 | E=59.1 | F=58.5
+r24: A=Never Assistance | B=72.5 | C=70.1 | D=67 | E=65.4 | F=65.5
+r25: A=TOTAL CASES WITH ORDERS ESTABLISHED | B=11500090 | C=11081700 | D=10714144 | E=10401951 | F=10065995
+r26: A=Current Assistance | B=709162 | C=629594 | D=618568 | E=574870 | F=540497
+r27: A=Former Assistance | B=4928597 | C=4713200 | D=4448810 | E=4259259 | F=4041559
+r28: A=Never Assistance | B=5862331 | C=5738906 | D=5646766 | E=5567822 | F=5483939
+r29: A=PERCENTAGE OF CASES WITH ORDERS ESTABLISHED | B=87.2 | C=87.6 | D=87.2 | E=86.4 | F=86.5
+r30: A=Current Assistance | B=64.7 | C=67.3 | D=65.8 | E=63.8 | F=62.2
+r31: A=Former Assistance | B=92.3 | C=92.5 | D=92.6 | E=92.2 | F=92.2
+r32: A=Never Assistance | B=86.8 | C=86.7 | D=86.3 | E=85.4 | F=86
+r33: A=PERCENTAGE OF CASES WITH COLLECTIONS TO CASES WITH ORDERS | B=79.1 | C=76.2 | D=71.5 | E=70.2 | F=69.8
+r34: A=Current Assistance | B=64.1 | C=60.9 | D=54.5 | E=53.4 | F=53
+r35: A=Former Assistance | B=76.1 | C=72.6 | D=66 | E=64.1 | F=63.4
+r36: A=Never Assistance | B=83.5 | C=80.8 | D=77.7 | E=76.5 | F=76.2
+r37: A=TOTAL PATERNITIES ESTABLISHED OR ACKNOWLEDGED | B=1223655 | C=1472708 | D=1275657 | E=1275368 | F=1273556
+r38: A=IV-D Paternities Established or Acknowledged 2/ | B=260081 | C=265552 | D=270359 | E=257899 | F=246175
+r39: A=In-Hospital and Other Paternities Acknowledged 3/ | B=963574 | C=1207156 | D=1005298 | E=1017469 | F=1027381
+r40: A=TOTAL SUPPORT ORDERS ESTABLISHED | B=620114 | C=610743 | D=627223 | E=595498 | F=581042
+r41: A=Current Assistance | B=90578 | C=83099 | D=81965 | E=76013 | F=75664
+r42: A=Former Assistance | B=155089 | C=145647 | D=148614 | E=132134 | F=122621
+r43: A=Never Assistance | B=374447 | C=381997 | D=396644 | E=387351 | F=382757
+r44: A=FULL-TIME EQUIVALENT STAFF | B=49078 | C=47806 | D=47519 | E=47601 | F=48192
+r45: (blank)
+r46: A=Source: Form OCSE-157.
+r47: A=1/ Total IV-D Caseload combines lines 1 (cases open) and 3 (cases with no jurisdiction) of...
+r48: A=2/ Paternities Established or Acknowledged for the current year are reported on line 16 of...
+r49: A=3/ In-Hospital and Other Paternities Acknowledged are reported on line 10 of the OCSE-157 ...
+
+### Sheet "P-3": 38 rows x 8 columns (Excel rows 1..38, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-3 Program Trends for Three Consecutive Fiscal Years
+r2: (blank)
+r3: D=Percent Change | F=Percent Change | H=Percent Change
+r4: A=Program Trends | B=2021 | C=2022 | D=2021 - 2022 | E=2023 | F=2022 - 2023 | G=2024 | H=2023 - 2024
+r5: A=DISTRIBUTED COLLECTIONS | B=29521877168 | C=27404108381 | D=-7.2% | E=26677003008 | F=-2.7% | G=26653789725 | H=-0.1%
+r6: A=Current Assistance IV-A and IV-E | B=709139025 | C=615529138 | D=-13.2% | E=609640708 | F=-1.0% | G=607637737 | H=-0.3%
+r7: A=Former Assistance IV-A and IV-E | B=8775895325 | C=7573577342 | D=-13.7% | E=7062804195 | F=-6.7% | G=6832812742 | H=-3.3%
+r8: A=Medicaid Never Assistance 1/ | B=9653903176 | C=9415178767 | D=-2.5% | E=9334115983 | F=-0.9% | G=9534425495 | H=2.1%
+r9: A=Never Assistance 2/ | B=10382939642 | C=9799823134 | D=-5.6% | E=9670442122 | F=-1.3% | G=9678913751 | H=0.1%
+r10: A=TOTAL PAYMENTS TO FAMILIES 3/ | B=28063032494 | C=26261140898 | D=-6.4% | E=25710901366 | F=-2.1% | G=25775910405 | H=0.3%
+r11: A=TOTAL ADMINISTRATIVE EXPENDITURES | B=5907783298 | C=6108677125 | D=3.4% | E=6442904646 | F=5.5% | G=6635215255 | H=3.0%
+r12: A=ADP Expenditures 4/ | B=765704112 | C=814581474 | D=6.4% | E=899392387 | F=10.4% | G=841939350 | H=-6.4%
+r13: A=TOTAL IV-D CASELOAD | B=12665871 | C=12300110 | D=-2.9% | E=12054010 | F=-2.0% | G=11646025 | H=-3.4%
+r14: A=Current Assistance | B=940451 | C=944762 | D=0.5% | E=904690 | F=-4.2% | G=873207 | H=-3.5%
+r15: A=Former Assistance | B=5103708 | C=4808157 | D=-5.8% | E=4626537 | F=-3.8% | G=4389696 | H=-5.1%
+r16: A=Never Assistance | B=6621712 | C=6547191 | D=-1.1% | E=6522783 | F=-0.4% | G=6383122 | H=-2.1%
+r17: A=CASES WITH ORDERS ESTABLISHED | B=11081700 | C=10714144 | D=-3.3% | E=10401951 | F=-2.9% | G=10065995 | H=-3.2%
+r18: A=TOTAL CASES FOR WHICH A COLLECTION WAS MADE | B=8440747 | C=7658707 | D=-9.3% | E=7297497 | F=-4.7% | G=7027711 | H=-3.7%
+r19: A=Current Assistance | B=383200 | C=337386 | D=-12.0% | E=307022 | F=-9.0% | G=286316 | H=-6.7%
+r20: A=Former Assistance | B=3419916 | C=2935154 | D=-14.2% | E=2729383 | F=-7.0% | G=2562330 | H=-6.1%
+r21: A=Never Assistance | B=4637631 | C=4386167 | D=-5.4% | E=4261092 | F=-2.9% | G=4179065 | H=-1.9%
+r22: A=NUMBER OF CHILDREN | B=13202278 | C=12823993 | D=-2.9% | E=12661135 | F=-1.3% | G=12213636 | H=-3.5%
+r23: A=TOTAL PATERNITIES ESTABLISHED OR ACKNOWLEDGED | B=1472708 | C=1275657 | D=-13.4% | E=1275368 | F=0.0% | G=1273556 | H=-0.1%
+r24: A=Paternities Established or Acknowledged 5/ | B=265552 | C=270359 | D=1.8% | E=257899 | F=-4.6% | G=246175 | H=-4.5%
+r25: A=State In-Hospital and Other Paternities Acknowledged 6/ | B=1207156 | C=1005298 | D=-16.7% | E=1017469 | F=1.2% | G=1027381 | H=1.0%
+r26: A=TOTAL SUPPORT ORDERS ESTABLISHED | B=610743 | C=627223 | D=2.7% | E=595498 | F=-5.1% | G=581042 | H=-2.4%
+r27: A=Current Assistance | B=83099 | C=81965 | D=-1.4% | E=76013 | F=-7.3% | G=75664 | H=-0.5%
+r28: A=Former Assistance | B=145647 | C=148614 | D=2.0% | E=132134 | F=-11.1% | G=122621 | H=-7.2%
+r29: A=Never Assistance | B=381997 | C=396644 | D=3.8% | E=387351 | F=-2.3% | G=382757 | H=-1.2%
+r30: A=FULL-TIME EQUIVALENT STAFF | B=47806 | C=47519 | D=-0.6% | E=47601 | F=0.2% | G=48192 | H=1.2%
+r31: (blank)
+r32: A=Source: Financial and Statistical data as reported by the States.
+r33: A=1/ Medicaid Never Assistance collections are those made on behalf of children who are rece...
+r34: A=2/ Never Assistance Collections reported on form OCSE-34 are those made on behalf of famil...
+r35: A=3/ Includes payments to families or foster care, medical support, and pass-through.
+r36: A=4/ ADP - Automated Data Processing.
+r37: A=5/ Paternities Established or Acknowledged for the current year are reported on line 16.
+r38: A=6/ In-Hospital and other Paternity Acknowledgements are reported on line 10 of the OCSE-15...
+
+### Sheet "P-4": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-4 Total Distributed Collections for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=350964148 | C=317698814 | D=307958926 | E=298510626 | F=295180750
+r5: A=ALASKA | B=108915867 | C=92185253 | D=94599568 | E=89240672 | F=86782335
+r6: A=ARIZONA | B=360775062 | C=333527187 | D=287417931 | E=274702912 | F=260013194
+r7: A=ARKANSAS | B=250779089 | C=239549458 | D=248683879 | E=252631272 | F=258518081
+r8: A=CALIFORNIA | B=2724898585 | C=2617456689 | D=2440780108 | E=2420942289 | F=2417666249
+r9: A=COLORADO | B=343679861 | C=326268041 | D=295397108 | E=284412092 | F=288256526
+r10: A=CONNECTICUT | B=269048331 | C=238316608 | D=214698128 | E=207367628 | F=204362183
+r11: A=DELAWARE | B=83551151 | C=76466554 | D=69390511 | E=66842476 | F=65004332
+r12: A=DIST. OF COL. | B=51661968 | C=44551091 | D=41804222 | E=40500723 | F=39402521
+r13: A=FLORIDA | B=1608720580 | C=1554703557 | D=1476609944 | E=1409788420 | F=1417075760
+r14: A=GEORGIA | B=779147917 | C=714822739 | D=663297265 | E=633553580 | F=618091340
+r15: A=GUAM | B=9705078 | C=9536124 | D=8596844 | E=7875335 | F=7882053
+r16: A=HAWAII | B=108257176 | C=98348155 | D=85621380 | E=82750571 | F=79238203
+r17: A=IDAHO | B=170713554 | C=164764124 | D=160971280 | E=156137502 | F=155870774
+r18: A=ILLINOIS | B=819154085 | C=754347332 | D=712364236 | E=670936383 | F=688473145
+r19: A=INDIANA | B=578084546 | C=537935080 | D=497961991 | E=482912855 | F=477591100
+r20: A=IOWA | B=335539366 | C=305794973 | D=298800987 | E=291782030 | F=295343203
+r21: A=KANSAS | B=228483179 | C=204801292 | D=192565938 | E=185233138 | F=183393665
+r22: A=KENTUCKY | B=395795160 | C=350215207 | D=328169668 | E=315203199 | F=309646502
+r23: A=LOUISIANA | B=461633578 | C=418648006 | D=404553485 | E=392207236 | F=406146591
+r24: A=MAINE | B=112618429 | C=101213773 | D=90761537 | E=87024251 | F=85176865
+r25: A=MARYLAND | B=552813218 | C=515222799 | D=498808698 | E=418893360 | F=417406593
+r26: A=MASSACHUSETTS | B=645754902 | C=610353825 | D=561372753 | E=563605311 | F=558979369
+r27: A=MICHIGAN | B=1437241761 | C=1377209198 | D=1169551215 | E=1155179368 | F=1156654033
+r28: A=MINNESOTA | B=578159132 | C=531894630 | D=500030183 | E=495740757 | F=492843734
+r29: A=MISSISSIPPI | B=404750337 | C=358017408 | D=335993077 | E=319598407 | F=326422974
+r30: A=MISSOURI | B=601663443 | C=560817615 | D=515612685 | E=488984700 | F=474441233
+r31: A=MONTANA | B=69258391 | C=63619828 | D=61441559 | E=62786908 | F=62611955
+r32: A=NEBRASKA | B=221271407 | C=207867691 | D=202738838 | E=196700466 | F=193742910
+r33: A=NEVADA | B=215292772 | C=200675411 | D=184325961 | E=174439801 | F=176051276
+r34: A=NEW HAMPSHIRE | B=81162902 | C=75983164 | D=73454712 | E=72855992 | F=74451554
+r35: A=NEW JERSEY | B=1076389041 | C=1026667893 | D=914518558 | E=882033640 | F=870156921
+r36: A=NEW MEXICO | B=137520334 | C=125782364 | D=110375559 | E=104644905 | F=104121313
+r37: A=NEW YORK | B=1874792698 | C=1807980911 | D=1588718531 | E=1553490367 | F=1570516590
+r38: A=NORTH CAROLINA | B=689253367 | C=651258096 | D=622163231 | E=613450879 | F=615016533
+r39: A=NORTH DAKOTA | B=105526914 | C=102057719 | D=101653408 | E=103220719 | F=106403845
+r40: A=OHIO | B=1700628966 | C=1614228878 | D=1482462403 | E=1415605508 | F=1384160089
+r41: A=OKLAHOMA | B=371840747 | C=329234669 | D=301242383 | E=291607941 | F=285101017
+r42: A=OREGON | B=373500258 | C=363870920 | D=318841322 | E=303463750 | F=298837126
+r43: A=PENNSYLVANIA | B=1215460362 | C=1166683224 | D=1082584245 | E=1093352808 | F=1109892188
+r44: A=PUERTO RICO | B=364401286 | C=328710049 | D=290074733 | E=274256571 | F=267697587
+r45: A=RHODE ISLAND | B=82046273 | C=76715596 | D=70133298 | E=71894590 | F=74856105
+r46: A=SOUTH CAROLINA | B=325645328 | C=291587672 | D=272210504 | E=269938864 | F=272611090
+r47: A=SOUTH DAKOTA | B=105093768 | C=98548190 | D=95871147 | E=91569447 | F=91094320
+r48: A=TENNESSEE | B=666139620 | C=601944144 | D=568188369 | E=547091849 | F=538552221
+r49: A=TEXAS | B=4793733362 | C=4510841464 | D=4294136730 | E=4247766892 | F=4285157499
+r50: A=UTAH | B=223743436 | C=209127128 | D=199536275 | E=190746919 | F=186838532
+r51: A=VERMONT | B=42263329 | C=39217083 | D=36932881 | E=36244648 | F=35788174
+r52: A=VIRGIN ISLANDS | B=4496772 | C=5013406 | D=4471883 | E=4120047 | F=4540224
+r53: A=VIRGINIA | B=659209841 | C=604770636 | D=567311878 | E=561167567 | F=556621124
+r54: A=WASHINGTON | B=702832260 | C=678442194 | D=614962356 | E=596137033 | F=598565823
+r55: A=WEST VIRGINIA | B=182391682 | C=158837821 | D=149247379 | E=144329953 | F=139613571
+r56: A=WISCONSIN | B=698185284 | C=662507646 | D=632208560 | E=619390827 | F=622148712
+r57: A=WYOMING | B=68163242 | C=65037839 | D=61928131 | E=62137024 | F=62778118
+r58: A=TOTALS | B=31422753145 | C=29521877168 | D=27404108381 | E=26677003008 | F=26653789725
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 8, column G.
+
+### Sheet "P-5": 55 rows x 5 columns (Excel rows 1..55, columns A..E)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-5 Cumulative Total Distributed Collections Fiscal Years 1976 - 2024
+r2: (blank)
+r3: A=FISCAL YEAR | B=Total Distributed Collections | C=Cumulative Total Distributed Collections | D=Difference Between Years | E=Percent Change
+r4: A=1976 | B=692549785 | C=NA | D=NA | E=NA
+r5: A=1977 | B=863704311 | C=1556254096 | D=171154526 | E=24.7%
+r6: A=1978 | B=1047981403 | C=2604235499 | D=184277092 | E=21.3
+r7: A=1979 | B=1333259009 | C=3937494508 | D=285277606 | E=27.2
+r8: A=1980 | B=1477699706 | C=5415194214 | D=144440697 | E=10.8
+r9: A=1981 | B=1628927417 | C=7044121631 | D=151227711 | E=10.2
+r10: A=1982 | B=1770378096 | C=8814499727 | D=141450679 | E=8.7
+r11: A=1983 | B=2024183962 | C=10838683689 | D=253805866 | E=14.3
+r12: A=1984 | B=2378087644 | C=13216771333 | D=353903682 | E=17.5
+r13: A=1985 | B=2693528089 | C=15910299422 | D=315440445 | E=13.3
+r14: A=1986 | B=3244595476 | C=19154894898 | D=551067387 | E=20.5
+r15: A=1987 | B=3917497904 | C=23072392802 | D=672902428 | E=20.7
+r16: A=1988 | B=4613439769 | C=27685832571 | D=695941865 | E=17.8
+r17: A=1989 | B=5249751330 | C=32935583901 | D=636311561 | E=13.8
+r18: A=1990 | B=6010124882 | C=38945708783 | D=760373552 | E=14.5
+r19: A=1991 | B=6885618975 | C=45831327758 | D=875494093 | E=14.6
+r20: A=1992 | B=7964521800 | C=53795849558 | D=1078902825 | E=15.7
+r21: A=1993 | B=8908123099 | C=62703972657 | D=943601299 | E=11.8
+r22: A=1994 | B=9850200000 | C=72554172657 | D=942076901 | E=10.6
+r23: A=1995 | B=10827167179 | C=83381339836 | D=976967179 | E=9.9
+r24: A=1996 | B=12019789424 | C=95401129260 | D=1192622245 | E=11
+r25: A=1997 | B=13363971702 | C=108765100962 | D=1344182278 | E=11.2
+r26: A=1998 | B=14347706681 | C=123112807643 | D=983734979 | E=7.4
+r27: A=1999 | B=15901201077 | C=139014008720 | D=1553494396 | E=10.8
+r28: A=2000 | B=17854271522 | C=156868280242 | D=1953070445 | E=12.3
+r29: A=2001 | B=18957597108 | C=175825877350 | D=1103325586 | E=6.2
+r30: A=2002 | B=20136867071 | C=195962744421 | D=1179269963 | E=6.2
+r31: A=2003 | B=21176389882 | C=217139134303 | D=1039522811 | E=5.2
+r32: A=2004 | B=21861258876 | C=239000393179 | D=684868994 | E=3.2
+r33: A=2005 | B=23005880131 | C=262006273310 | D=1144621255 | E=5.2
+r34: A=2006 | B=23933384257 | C=285939657567 | D=927504126 | E=4
+r35: A=2007 | B=24854768488 | C=310794426055 | D=921384231 | E=3.8
+r36: A=2008 | B=26560705860 | C=337355131915 | D=1705937372 | E=6.9
+r37: A=2009 | B=26385592827 | C=363740724742 | D=-175113033 | E=-0.7
+r38: A=2010 | B=26555741023 | C=390296465765 | D=170148196 | E=0.6
+r39: A=2011 | B=27296685029 | C=417593150794 | D=740944006 | E=2.8
+r40: A=2012 | B=27719045787 | C=445312196581 | D=422360758 | E=1.5
+r41: A=2013 | B=28006600190 | C=473318796771 | D=287554403 | E=1
+r42: A=2014 | B=28199056113 | C=501517852884 | D=192455923 | E=0.7
+r43: A=2015 | B=28559134175 | C=530076987059 | D=360078062 | E=1.3
+r44: A=2016 | B=28834212099 | C=558911199158 | D=275077924 | E=1
+r45: A=2017 | B=28625294083 | C=587536493241 | D=-208918016 | E=-0.7
+r46: A=2018 | B=28584372594 | C=616120865835 | D=-40921489 | E=-0.1
+r47: A=2019 | B=28767185944 | C=644888051779 | D=182813350 | E=0.6
+r48: A=2020 | B=31422753145 | C=676310804924 | D=2655567201 | E=9.2
+r49: A=2021 | B=29521877168 | C=705832682092 | D=-1900875977 | E=-6
+r50: A=2022 | B=27404108381 | C=733236790473 | D=-2117768787 | E=-7.2
+r51: A=2023 | B=26677003008 | C=759913793481 | D=-727105373 | E=-2.7
+r52: A=2024 | B=26653789725 | C=786567583206 | D=-$23,213,283 | E=-0.1%
+r53: (blank)
+r54: A=Source: Financial Collection Forms.
+r55: A=NA - Not Available.
+
+### Sheet "P-6": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-6 Distributed Current Assistance Collections for Five Consecutive Fiscal Years 1/
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=4672366 | C=3563482 | D=3531942 | E=3046849 | F=2949868
+r5: A=ALASKA | B=4358866 | C=2969268 | D=2993268 | E=2203320 | F=2183831
+r6: A=ARIZONA | B=1331431 | C=1220374 | D=720549 | E=581014 | F=512594
+r7: A=ARKANSAS | B=2114640 | C=1502053 | D=1031696 | E=793635 | F=818978
+r8: A=CALIFORNIA | B=231426119 | C=207704022 | D=194418221 | E=212354166 | F=221405211
+r9: A=COLORADO | B=13517238 | C=14662898 | D=10649411 | E=9487288 | F=9073817
+r10: A=CONNECTICUT | B=15106237 | C=10939680 | D=8758819 | E=9368958 | F=9700421
+r11: A=DELAWARE | B=3727811 | C=2765859 | D=2526219 | E=2391719 | F=1879345
+r12: A=DIST. OF COL. | B=4443262 | C=4086015 | D=4368345 | E=4089372 | F=3827714
+r13: A=FLORIDA | B=23949252 | C=25171647 | D=18542825 | E=15269047 | F=13429619
+r14: A=GEORGIA | B=14792622 | C=12295762 | D=10419391 | E=7963195 | F=6492030
+r15: A=GUAM | B=708370 | C=790792 | D=567471 | E=386560 | F=370588
+r16: A=HAWAII | B=4889846 | C=4634461 | D=3278367 | E=2322921 | F=1903970
+r17: A=IDAHO | B=1821858 | C=1555814 | D=1477800 | E=1334689 | F=1257563
+r18: A=ILLINOIS | B=20211699 | C=16658174 | D=18097793 | E=18958505 | F=20794707
+r19: A=INDIANA | B=3274321 | C=2867489 | D=1335816 | E=1049483 | F=872177
+r20: A=IOWA | B=5666721 | C=4446637 | D=3581355 | E=3280941 | F=2803131
+r21: A=KANSAS | B=3906597 | C=2741278 | D=2154099 | E=1652312 | F=1294317
+r22: A=KENTUCKY | B=20752397 | C=15718726 | D=13616863 | E=12523955 | F=14527746
+r23: A=LOUISIANA | B=4478212 | C=3671015 | D=3762737 | E=3949235 | F=4245797
+r24: A=MAINE | B=5932406 | C=5484916 | D=5097647 | E=5227907 | F=5295318
+r25: A=MARYLAND | B=13367201 | C=15752138 | D=14539830 | E=13491965 | F=13423822
+r26: A=MASSACHUSETTS | B=23015781 | C=20541654 | D=22353573 | E=28333842 | F=28207944
+r27: A=MICHIGAN | B=14142670 | C=11074534 | D=7782791 | E=9495020 | F=11635911
+r28: A=MINNESOTA | B=17931121 | C=17840668 | D=15556468 | E=14558589 | F=14044842
+r29: A=MISSISSIPPI | B=2245368 | C=1330964 | D=1067641 | E=949024 | F=739422
+r30: A=MISSOURI | B=4980783 | C=3996923 | D=3038176 | E=2490797 | F=1889091
+r31: A=MONTANA | B=3056360 | C=1848855 | D=915965 | E=961714 | F=834847
+r32: A=NEBRASKA | B=3634512 | C=2674563 | D=2155416 | E=1878922 | F=1846659
+r33: A=NEVADA | B=4538715 | C=3062692 | D=2920246 | E=2246270 | F=1678523
+r34: A=NEW HAMPSHIRE | B=4671172 | C=4135603 | D=3845160 | E=3577193 | F=3901680
+r35: A=NEW JERSEY | B=13861817 | C=13990748 | D=11359875 | E=10747510 | F=10110774
+r36: A=NEW MEXICO | B=4606963 | C=4823906 | D=3572144 | E=2555326 | F=2516275
+r37: A=NEW YORK | B=58877465 | C=52598672 | D=36858381 | E=36483288 | F=37614048
+r38: A=NORTH CAROLINA | B=9715475 | C=8806807 | D=7664465 | E=6797181 | F=5184046
+r39: A=NORTH DAKOTA | B=1678787 | C=1418032 | D=868874 | E=603672 | F=598915
+r40: A=OHIO | B=46468845 | C=44409660 | D=35332885 | E=30886309 | F=28692422
+r41: A=OKLAHOMA | B=4856729 | C=3830128 | D=2826084 | E=2391928 | F=2079991
+r42: A=OREGON | B=9400444 | C=12493641 | D=10086215 | E=9782752 | F=10084867
+r43: A=PENNSYLVANIA | B=26847331 | C=22298610 | D=19023022 | E=17408818 | F=15284015
+r44: A=PUERTO RICO | B=5443031 | C=4739039 | D=3117821 | E=2317806 | F=2387611
+r45: A=RHODE ISLAND | B=2320067 | C=1493165 | D=1648981 | E=1888213 | F=2381566
+r46: A=SOUTH CAROLINA | B=8594549 | C=5991073 | D=5869071 | E=5530549 | F=5466733
+r47: A=SOUTH DAKOTA | B=3097562 | C=2420669 | D=2354185 | E=1936217 | F=1832555
+r48: A=TENNESSEE | B=34068811 | C=25706584 | D=23177077 | E=22612970 | F=20986963
+r49: A=TEXAS | B=5886978 | C=3900850 | D=2044876 | E=1502735 | F=1398019
+r50: A=UTAH | B=4864189 | C=3028191 | D=2041380 | E=2109550 | F=2050655
+r51: A=VERMONT | B=1776637 | C=1388270 | D=1428084 | E=1345275 | F=1447005
+r52: A=VIRGIN ISLANDS | B=8618 | C=51821 | D=20844 | E=7697 | F=27372
+r53: A=VIRGINIA | B=17783194 | C=16234655 | D=15852743 | E=14348275 | F=11887675
+r54: A=WASHINGTON | B=24539137 | C=26883446 | D=22738849 | E=21002470 | F=20827123
+r55: A=WEST VIRGINIA | B=5438899 | C=4445193 | D=4547587 | E=4248584 | F=3818195
+r56: A=WISCONSIN | B=21019272 | C=19732495 | D=17289854 | E=16289149 | F=16482128
+r57: A=WYOMING | B=886216 | C=744414 | D=699941 | E=626027 | F=637301
+r58: A=TOTALS | B=794706970 | C=709139025 | D=615529138 | E=609640708 | F=607637737
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 8, columns (A+B).
+r61: A=1/ Current Assistance includes collections for families currently receiving IV-A TANF or I...
+
+### Sheet "P-7": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-7 Distributed Former Assistance Collections for Five Consecutive Fiscal Years 1/
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=131181364 | C=114978713 | D=108944611 | E=102282059 | F=96711978
+r5: A=ALASKA | B=42769687 | C=34349443 | D=35115709 | E=32298674 | F=29236447
+r6: A=ARIZONA | B=159151392 | C=143697657 | D=115303733 | E=105019195 | F=95961576
+r7: A=ARKANSAS | B=58329367 | C=50888432 | D=46923129 | E=41235580 | F=38975414
+r8: A=CALIFORNIA | B=1430760422 | C=1370701245 | D=1226217551 | E=1188760515 | F=1178029090
+r9: A=COLORADO | B=104636307 | C=103669083 | D=90542310 | E=83920266 | F=83815968
+r10: A=CONNECTICUT | B=158264637 | C=139076746 | D=121704492 | E=112915018 | F=107800316
+r11: A=DELAWARE | B=20184138 | C=18423809 | D=15966792 | E=15282591 | F=14827611
+r12: A=DIST. OF COL. | B=23545213 | C=19280779 | D=17550087 | E=16892493 | F=15933755
+r13: A=FLORIDA | B=694787568 | C=639365307 | D=566324409 | E=499364068 | F=467284938
+r14: A=GEORGIA | B=281864305 | C=254488754 | D=228358046 | E=208402079 | F=196114516
+r15: A=GUAM | B=1685866 | C=1523678 | D=1271132 | E=1178955 | F=1183635
+r16: A=HAWAII | B=46780881 | C=40309484 | D=33150891 | E=31743000 | F=28803168
+r17: A=IDAHO | B=16825803 | C=15239406 | D=12617920 | E=10418336 | F=9374486
+r18: A=ILLINOIS | B=188351955 | C=175543309 | D=163310301 | E=149985331 | F=174900061
+r19: A=INDIANA | B=156806043 | C=135205522 | D=109786905 | E=94641183 | F=81482734
+r20: A=IOWA | B=124689864 | C=105568785 | D=97509916 | E=89693288 | F=85031510
+r21: A=KANSAS | B=101007378 | C=84521233 | D=74946608 | E=67414030 | F=61722324
+r22: A=KENTUCKY | B=144948011 | C=122497053 | D=108549166 | E=97873660 | F=91572245
+r23: A=LOUISIANA | B=123122313 | C=104499271 | D=91647874 | E=81435434 | F=81461727
+r24: A=MAINE | B=62036671 | C=53620488 | D=45583871 | E=42236416 | F=39747807
+r25: A=MARYLAND | B=101987263 | C=93596547 | D=79903653 | E=69065427 | F=67661514
+r26: A=MASSACHUSETTS | B=222984699 | C=202000019 | D=162902961 | E=161038066 | F=159716097
+r27: A=MICHIGAN | B=439629285 | C=427066502 | D=313948907 | E=298026362 | F=289830020
+r28: A=MINNESOTA | B=214151853 | C=191780496 | D=177167500 | E=174078330 | F=172183952
+r29: A=MISSISSIPPI | B=88817459 | C=74188801 | D=64403902 | E=56069270 | F=54423034
+r30: A=MISSOURI | B=226176065 | C=201258429 | D=174347149 | E=157369250 | F=145615130
+r31: A=MONTANA | B=23318022 | C=20183345 | D=18809596 | E=17705010 | F=16965823
+r32: A=NEBRASKA | B=83860746 | C=75394246 | D=70110052 | E=65287737 | F=62454873
+r33: A=NEVADA | B=62939794 | C=58441156 | D=52200446 | E=48188272 | F=46576120
+r34: A=NEW HAMPSHIRE | B=28638362 | C=26463073 | D=24652379 | E=23718363 | F=22835485
+r35: A=NEW JERSEY | B=255052925 | C=246536244 | D=201524161 | E=191849550 | F=186923269
+r36: A=NEW MEXICO | B=69733897 | C=62691947 | D=54248292 | E=51297031 | F=49714096
+r37: A=NEW YORK | B=437938283 | C=424322062 | D=340202843 | E=328143449 | F=327140846
+r38: A=NORTH CAROLINA | B=194463980 | C=175691488 | D=154435850 | E=140815801 | F=131838477
+r39: A=NORTH DAKOTA | B=23164849 | C=20392851 | D=18758784 | E=16949748 | F=16426429
+r40: A=OHIO | B=443832830 | C=412965717 | D=352449543 | E=319151909 | F=297575410
+r41: A=OKLAHOMA | B=82124310 | C=68225824 | D=58886789 | E=52279729 | F=49265614
+r42: A=OREGON | B=191433385 | C=185527322 | D=155413682 | E=142698629 | F=136987769
+r43: A=PENNSYLVANIA | B=235436062 | C=221904354 | D=185992260 | E=182091547 | F=178297629
+r44: A=PUERTO RICO | B=28850720 | C=25795862 | D=21281891 | E=19681481 | F=18890368
+r45: A=RHODE ISLAND | B=38938529 | C=35846932 | D=30340273 | E=30105468 | F=30505872
+r46: A=SOUTH CAROLINA | B=148286354 | C=126794579 | D=94952665 | E=90565357 | F=87112543
+r47: A=SOUTH DAKOTA | B=49295566 | C=43857431 | D=41054390 | E=39694267 | F=45168152
+r48: A=TENNESSEE | B=320171347 | C=287611872 | D=259782344 | E=241208061 | F=227528263
+r49: A=TEXAS | B=732624025 | C=642558520 | D=538914389 | E=490079514 | F=459789562
+r50: A=UTAH | B=61711590 | C=54615665 | D=50627630 | E=45991009 | F=42954912
+r51: A=VERMONT | B=19950347 | C=18776610 | D=17057518 | E=16199247 | F=15854907
+r52: A=VIRGIN ISLANDS | B=740028 | C=899912 | D=750193 | E=620757 | F=603706
+r53: A=VIRGINIA | B=208805644 | C=181414397 | D=159970352 | E=154466168 | F=152099058
+r54: A=WASHINGTON | B=270596208 | C=254362248 | D=217630482 | E=208094536 | F=207882305
+r55: A=WEST VIRGINIA | B=63225871 | C=52236128 | D=46282892 | E=43086082 | F=40716990
+r56: A=WISCONSIN | B=141215604 | C=127032884 | D=116238730 | E=107392980 | F=104727937
+r57: A=WYOMING | B=8854849 | C=8013665 | D=7009391 | E=6803617 | F=6575274
+r58: A=TOTALS | B=9590679936 | C=8775895325 | D=7573577342 | E=7062804195 | F=6832812742
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 8, columns (C+D).
+r61: A=1/ Former Assistance includes collections for families formerly receiving IV-A TANF or IV-...
+
+### Sheet "P-8": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-8 Distributed Medicaid Never Assistance Collections for Five Consecutive Fiscal Ye...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=943 | C=874 | D=918 | E=905 | F=391
+r5: A=ALASKA | B=253189 | C=11944784 | D=23988871 | E=22802173 | F=22329574
+r6: A=ARIZONA | B=24962252 | C=22804369 | D=19533052 | E=17493654 | F=16534049
+r7: A=ARKANSAS | B=162435852 | C=161555586 | D=176384816 | E=186542880 | F=194484905
+r8: A=CALIFORNIA | B=32560468 | C=27904250 | D=24353563 | E=21901051 | F=21326430
+r9: A=COLORADO | B=549498 | C=9733079 | D=117051335 | E=118328648 | F=123984120
+r10: A=CONNECTICUT | B=48828363 | C=43765630 | D=38805512 | E=35583005 | F=32728069
+r11: A=DELAWARE | B=34559910 | C=32522378 | D=30609573 | E=29866692 | F=29578708
+r12: A=DIST. OF COL. | B=12727113 | C=11545076 | D=10529908 | E=10153106 | F=10329717
+r13: A=FLORIDA | B=672778054 | C=646712810 | D=653772597 | E=651055628 | F=680959136
+r14: A=GEORGIA | B=307639131 | C=287879295 | D=276347981 | E=274587797 | F=271095006
+r15: A=GUAM | B=0 | C=0 | D=0 | E=0 | F=0
+r16: A=HAWAII | B=2319870 | C=1961541 | D=2169500 | E=2090246 | F=1919971
+r17: A=IDAHO | B=62965050 | C=66522720 | D=68104898 | E=67003463 | F=63080424
+r18: A=ILLINOIS | B=222765474 | C=232199720 | D=230040335 | E=241843698 | F=243832449
+r19: A=INDIANA | B=297173696 | C=294147278 | D=288352167 | E=285788706 | F=301915396
+r20: A=IOWA | B=143569085 | C=138557086 | D=141905258 | E=144079833 | F=150563571
+r21: A=KANSAS | B=97546039 | C=92260941 | D=89667518 | E=89587486 | F=94540843
+r22: A=KENTUCKY | B=101968382 | C=94161316 | D=92133483 | E=93981296 | F=96828968
+r23: A=LOUISIANA | B=233841734 | C=228604362 | D=234211999 | E=233941024 | F=227639831
+r24: A=MAINE | B=15994633 | C=14541010 | D=12827903 | E=11636043 | F=10814568
+r25: A=MARYLAND | B=255954113 | C=237103222 | D=156461406 | E=5818373 | F=10485334
+r26: A=MASSACHUSETTS | B=0 | C=11420104 | D=22462585 | E=26149807 | F=26449762
+r27: A=MICHIGAN | B=585507833 | C=566394758 | D=512822118 | E=525140099 | F=542231011
+r28: A=MINNESOTA | B=196911026 | C=188738966 | D=180859765 | E=181083778 | F=180861295
+r29: A=MISSISSIPPI | B=198566617 | C=178007550 | D=165902184 | E=153327842 | F=150352784
+r30: A=MISSOURI | B=181634815 | C=200010268 | D=192304863 | E=188448975 | F=191694602
+r31: A=MONTANA | B=5795494 | C=5081557 | D=4555551 | E=4407417 | F=4056686
+r32: A=NEBRASKA | B=103036829 | C=101478061 | D=103176210 | E=103262476 | F=104177971
+r33: A=NEVADA | B=33165639 | C=29400391 | D=24894832 | E=19797815 | F=18308456
+r34: A=NEW HAMPSHIRE | B=27124058 | C=25968273 | D=26091461 | E=26704789 | F=27486209
+r35: A=NEW JERSEY | B=12184162 | C=11712260 | D=10194185 | E=9762504 | F=9680930
+r36: A=NEW MEXICO | B=19451392 | C=19960165 | D=18869441 | E=19402867 | F=20504497
+r37: A=NEW YORK | B=656991917 | C=649798952 | D=594980016 | E=616851620 | F=635719794
+r38: A=NORTH CAROLINA | B=339177046 | C=330727483 | D=325099751 | E=323910311 | F=322353760
+r39: A=NORTH DAKOTA | B=36092249 | C=37727159 | D=38809303 | E=41357896 | F=43671146
+r40: A=OHIO | B=620384778 | C=603243030 | D=572053810 | E=565341463 | F=570669990
+r41: A=OKLAHOMA | B=235620114 | C=215300309 | D=201822987 | E=201446614 | F=199971833
+r42: A=OREGON | B=104063 | C=324822 | D=159645 | E=54898 | F=16577
+r43: A=PENNSYLVANIA | B=496145102 | C=496979340 | D=480615656 | E=512107651 | F=549001925
+r44: A=PUERTO RICO | B=0 | C=0 | D=0 | E=0 | F=0
+r45: A=RHODE ISLAND | B=20681072 | C=20669593 | D=20206649 | E=21487371 | F=24195745
+r46: A=SOUTH CAROLINA | B=43829427 | C=43764753 | D=56523214 | E=49614131 | F=43174333
+r47: A=SOUTH DAKOTA | B=30665997 | C=33863042 | D=35796744 | E=33682239 | F=27563936
+r48: A=TENNESSEE | B=92295626 | C=80092537 | D=72844832 | E=65878744 | F=60973661
+r49: A=TEXAS | B=2292981143 | C=2190068828 | D=2131530003 | E=2165324332 | F=2225785397
+r50: A=UTAH | B=98358174 | C=96680705 | D=96035991 | E=93498257 | F=92172263
+r51: A=VERMONT | B=1261173 | C=1103252 | D=933982 | E=766714 | F=622441
+r52: A=VIRGIN ISLANDS | B=4685 | C=7802 | D=13119 | E=3590 | F=22076
+r53: A=VIRGINIA | B=243645737 | C=233079265 | D=227346962 | E=232233963 | F=237675347
+r54: A=WASHINGTON | B=185632444 | C=188602680 | D=183939732 | E=189098086 | F=198160473
+r55: A=WEST VIRGINIA | B=53397768 | C=45117622 | D=40077991 | E=36297459 | F=32065849
+r56: A=WISCONSIN | B=393362770 | C=377483543 | D=361543119 | E=358240389 | F=363233235
+r57: A=WYOMING | B=15001624 | C=14668779 | D=25459473 | E=25346179 | F=26600051
+r58: A=TOTALS | B=9950403623 | C=9653903176 | D=9415178767 | E=9334115983 | F=9534425495
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 8, column E.
+r61: A=1/ Medicaid Never Assistance Collections are those received and distributed on behalf of c...
+
+### Sheet "P-9": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-9 Distributed Never Assistance Collections for Five Consecutive Fiscal Years 1/
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=215109475 | C=199155745 | D=195481455 | E=193180813 | F=195518513
+r5: A=ALASKA | B=61534125 | C=42921758 | D=32501720 | E=31936505 | F=33032483
+r6: A=ARIZONA | B=175329987 | C=165804787 | D=151860597 | E=151609049 | F=147004975
+r7: A=ARKANSAS | B=27899230 | C=25603387 | D=24344238 | E=24059177 | F=24238784
+r8: A=CALIFORNIA | B=1030151576 | C=1011147172 | D=995790773 | E=997926557 | F=996905518
+r9: A=COLORADO | B=224976818 | C=198202981 | D=77154052 | E=72675890 | F=71382621
+r10: A=CONNECTICUT | B=46849094 | C=44534552 | D=45429305 | E=49500647 | F=54133377
+r11: A=DELAWARE | B=25079292 | C=22754508 | D=20287927 | E=19301474 | F=18718668
+r12: A=DIST. OF COL. | B=10946380 | C=9639221 | D=9355882 | E=9365752 | F=9311335
+r13: A=FLORIDA | B=217205706 | C=243453793 | D=237970113 | E=244099677 | F=255402067
+r14: A=GEORGIA | B=174851859 | C=160158928 | D=148171847 | E=142600509 | F=144389788
+r15: A=GUAM | B=7310842 | C=7221654 | D=6758241 | E=6309820 | F=6327830
+r16: A=HAWAII | B=54266579 | C=51442669 | D=47022622 | E=46594404 | F=46611094
+r17: A=IDAHO | B=89100843 | C=81446184 | D=78770662 | E=77381014 | F=82158301
+r18: A=ILLINOIS | B=387824957 | C=329946129 | D=300915807 | E=260148849 | F=248945928
+r19: A=INDIANA | B=120830486 | C=105714791 | D=98487103 | E=101433483 | F=93320793
+r20: A=IOWA | B=61613696 | C=57222465 | D=55804458 | E=54727968 | F=56944991
+r21: A=KANSAS | B=26023165 | C=25277840 | D=25797713 | E=26579310 | F=25836181
+r22: A=KENTUCKY | B=128126370 | C=117838112 | D=113870156 | E=110824288 | F=106717543
+r23: A=LOUISIANA | B=100191319 | C=81873358 | D=74930875 | E=72881543 | F=92799236
+r24: A=MAINE | B=28654719 | C=27567359 | D=27252116 | E=27923885 | F=29319172
+r25: A=MARYLAND | B=181504641 | C=168770892 | D=247903809 | E=330517595 | F=325835923
+r26: A=MASSACHUSETTS | B=399754422 | C=376392048 | D=353653634 | E=348083596 | F=344605566
+r27: A=MICHIGAN | B=397961973 | C=372673404 | D=334997399 | E=322517887 | F=312957091
+r28: A=MINNESOTA | B=149165132 | C=133534500 | D=126446450 | E=126020060 | F=125753645
+r29: A=MISSISSIPPI | B=115120893 | C=104490093 | D=104619350 | E=109252271 | F=120907734
+r30: A=MISSOURI | B=188871780 | C=155551995 | D=145922497 | E=140675678 | F=135242410
+r31: A=MONTANA | B=37088515 | C=36506071 | D=37160447 | E=39712767 | F=40754599
+r32: A=NEBRASKA | B=30739320 | C=28320821 | D=27297160 | E=26271331 | F=25263407
+r33: A=NEVADA | B=114648624 | C=109771172 | D=104310437 | E=104207444 | F=109488177
+r34: A=NEW HAMPSHIRE | B=20729310 | C=19416215 | D=18865712 | E=18855647 | F=20228180
+r35: A=NEW JERSEY | B=795290137 | C=754428641 | D=691440337 | E=669674076 | F=663441948
+r36: A=NEW MEXICO | B=43728082 | C=38306346 | D=33685682 | E=31389681 | F=31386445
+r37: A=NEW YORK | B=720985033 | C=681261225 | D=616677291 | E=572012010 | F=570041902
+r38: A=NORTH CAROLINA | B=145896866 | C=136032318 | D=134963165 | E=141927586 | F=155640250
+r39: A=NORTH DAKOTA | B=44591029 | C=42519677 | D=43216447 | E=44309403 | F=45707355
+r40: A=OHIO | B=589942513 | C=553610471 | D=522626165 | E=500225827 | F=487222267
+r41: A=OKLAHOMA | B=49239594 | C=41878408 | D=37706523 | E=35489670 | F=33783579
+r42: A=OREGON | B=172562366 | C=165525135 | D=153181780 | E=150927471 | F=151747913
+r43: A=PENNSYLVANIA | B=457031867 | C=425500920 | D=396953307 | E=381744792 | F=367308619
+r44: A=PUERTO RICO | B=330107535 | C=298175148 | D=265675021 | E=252257284 | F=246419608
+r45: A=RHODE ISLAND | B=20106605 | C=18705906 | D=17937395 | E=18413538 | F=17772922
+r46: A=SOUTH CAROLINA | B=124934998 | C=115037267 | D=114865554 | E=124228827 | F=136857481
+r47: A=SOUTH DAKOTA | B=22034643 | C=18407048 | D=16665828 | E=16256724 | F=16529677
+r48: A=TENNESSEE | B=219603836 | C=208533151 | D=212384116 | E=217392074 | F=229063334
+r49: A=TEXAS | B=1762241216 | C=1674313266 | D=1621647462 | E=1590860311 | F=1598184521
+r50: A=UTAH | B=58809483 | C=54802567 | D=50831274 | E=49148103 | F=49660702
+r51: A=VERMONT | B=19275172 | C=17948951 | D=17513297 | E=17933412 | F=17863821
+r52: A=VIRGIN ISLANDS | B=3743441 | C=4053871 | D=3687727 | E=3488003 | F=3887070
+r53: A=VIRGINIA | B=188975266 | C=174042319 | D=164141821 | E=160119161 | F=154959044
+r54: A=WASHINGTON | B=222064471 | C=208593820 | D=190653293 | E=177941941 | F=171695922
+r55: A=WEST VIRGINIA | B=60329144 | C=57038878 | D=58338909 | E=60697828 | F=63012537
+r56: A=WISCONSIN | B=142587638 | C=138258724 | D=137136857 | E=137468309 | F=137705412
+r57: A=WYOMING | B=43420553 | C=41610981 | D=28759326 | E=29361201 | F=28965492
+r58: A=TOTALS | B=11086962616 | C=10382939642 | D=9799823134 | E=9670442122 | F=9678913751
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 8, column F.
+r61: A=1/ Never Assistance Collections reported on form OCSE-34 are those made on behalf of famil...
+
+### Sheet "P-10": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-10 Distributed TANF/Foster Care Collections for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=21133787 | C=13725378 | D=10021058 | E=7271195 | F=6139932
+r5: A=ALASKA | B=13715492 | C=8946391 | D=9202639 | E=7812962 | F=6913405
+r6: A=ARIZONA | B=20902599 | C=15326351 | D=9413277 | E=7534125 | F=6718046
+r7: A=ARKANSAS | B=8034519 | C=4985705 | D=3214334 | E=1829768 | F=1738559
+r8: A=CALIFORNIA | B=480452552 | C=410378880 | D=362668613 | E=365454008 | F=326892769
+r9: A=COLORADO | B=18238804 | C=23122038 | D=16096511 | E=13091399 | F=12449360
+r10: A=CONNECTICUT | B=55904890 | C=36381330 | D=28487263 | E=24477376 | F=23297195
+r11: A=DELAWARE | B=8556635 | C=6352226 | D=5021351 | E=4226327 | F=3513616
+r12: A=DIST. OF COL. | B=8929781 | C=6748558 | D=6518028 | E=5943757 | F=5412691
+r13: A=FLORIDA | B=36465492 | C=45838334 | D=37193558 | E=27291366 | F=24837459
+r14: A=GEORGIA | B=35974474 | C=25969055 | D=21130343 | E=14899312 | F=11981909
+r15: A=GUAM | B=833676 | C=761154 | D=623194 | E=425015 | F=380624
+r16: A=HAWAII | B=13049621 | C=9906023 | D=6911765 | E=5441852 | F=4685486
+r17: A=IDAHO | B=4626925 | C=3318729 | D=2525830 | E=1903990 | F=1788841
+r18: A=ILLINOIS | B=54623519 | C=39780647 | D=38798334 | E=21316596 | F=23884364
+r19: A=INDIANA | B=25918956 | C=16874708 | D=9836094 | E=6728285 | F=5644417
+r20: A=IOWA | B=27411605 | C=17291208 | D=13649878 | E=10624733 | F=9618967
+r21: A=KANSAS | B=20283386 | C=12729367 | D=8494813 | E=6245834 | F=4829500
+r22: A=KENTUCKY | B=59695058 | C=41142599 | D=31532619 | E=25712465 | F=26468170
+r23: A=LOUISIANA | B=20223339 | C=13833509 | D=10623994 | E=8064545 | F=8388350
+r24: A=MAINE | B=21044327 | C=15862799 | D=13046614 | E=12199521 | F=11391220
+r25: A=MARYLAND | B=29957380 | C=27017349 | D=23043925 | E=19687466 | F=18817158
+r26: A=MASSACHUSETTS | B=50487780 | C=39546448 | D=35221827 | E=40106432 | F=39043148
+r27: A=MICHIGAN | B=49526880 | C=49449371 | D=37208462 | E=31860533 | F=32750995
+r28: A=MINNESOTA | B=34924374 | C=26168459 | D=21608204 | E=18862605 | F=17628101
+r29: A=MISSISSIPPI | B=9705134 | C=5656213 | D=3389664 | E=2264501 | F=1924961
+r30: A=MISSOURI | B=36336230 | C=24847000 | D=16192514 | E=11864542 | F=9936469
+r31: A=MONTANA | B=6343103 | C=3871982 | D=2951699 | E=2653211 | F=2386714
+r32: A=NEBRASKA | B=10038884 | C=6562596 | D=5042214 | E=4075010 | F=3853596
+r33: A=NEVADA | B=17141486 | C=11284781 | D=8734703 | E=7066369 | F=5808535
+r34: A=NEW HAMPSHIRE | B=7619664 | C=6441072 | D=5531338 | E=4986334 | F=5220917
+r35: A=NEW JERSEY | B=50588317 | C=41257326 | D=29020671 | E=24043507 | F=21634401
+r36: A=NEW MEXICO | B=14263216 | C=10881069 | D=7840392 | E=3495512 | F=2609397
+r37: A=NEW YORK | B=142671140 | C=112393225 | D=78085370 | E=71324807 | F=69971505
+r38: A=NORTH CAROLINA | B=24330525 | C=20082767 | D=14647890 | E=11733103 | F=9317584
+r39: A=NORTH DAKOTA | B=5117608 | C=3522901 | D=2507328 | E=1794951 | F=1675521
+r40: A=OHIO | B=120084882 | C=92670812 | D=71591390 | E=55728061 | F=48707246
+r41: A=OKLAHOMA | B=20298376 | C=12566701 | D=9351454 | E=6866635 | F=5915855
+r42: A=OREGON | B=22987759 | C=30099179 | D=24797013 | E=19444302 | F=18669319
+r43: A=PENNSYLVANIA | B=44243801 | C=35744707 | D=28683680 | E=25565974 | F=22736092
+r44: A=PUERTO RICO | B=7724800 | C=6463459 | D=4529306 | E=3457857 | F=3411921
+r45: A=RHODE ISLAND | B=6415940 | C=4186362 | D=3254616 | E=3114429 | F=3724701
+r46: A=SOUTH CAROLINA | B=24195083 | C=16901397 | D=13060659 | E=10854619 | F=10135669
+r47: A=SOUTH DAKOTA | B=6907850 | C=5180512 | D=4818628 | E=3264068 | F=3173125
+r48: A=TENNESSEE | B=73164307 | C=52496828 | D=41807240 | E=35534463 | F=32438866
+r49: A=TEXAS | B=63298538 | C=38797331 | D=23556356 | E=17005100 | F=14197958
+r50: A=UTAH | B=11068148 | C=6546587 | D=5198275 | E=4303940 | F=3994435
+r51: A=VERMONT | B=2112507 | C=1652049 | D=1670949 | E=1567861 | F=1674477
+r52: A=VIRGIN ISLANDS | B=56550 | C=137022 | D=78165 | E=28460 | F=88993
+r53: A=VIRGINIA | B=60217865 | C=44764198 | D=36755927 | E=31759260 | F=28809074
+r54: A=WASHINGTON | B=73108607 | C=62151229 | D=47517919 | E=40196229 | F=39984089
+r55: A=WEST VIRGINIA | B=9459357 | C=7369286 | D=7044412 | E=6507861 | F=5824451
+r56: A=WISCONSIN | B=31481849 | C=24920784 | D=21067816 | E=19079903 | F=19176366
+r57: A=WYOMING | B=1818770 | C=1594402 | D=1346504 | E=1104779 | F=783750
+r58: A=TOTALS | B=2023716147 | C=1602500393 | D=1282166620 | E=1119697115 | F=1033000269
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 8, columns (A+B) + line 7b, columns (C+D).
+
+### Sheet "P-11": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-11 Distributed TANF Collections for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=19447091 | C=12543514 | D=8576634 | E=5968873 | F=4996454
+r5: A=ALASKA | B=11189529 | C=7410201 | D=7681523 | E=6630979 | F=5878717
+r6: A=ARIZONA | B=20864258 | C=15293484 | D=9394376 | E=7513755 | F=6709635
+r7: A=ARKANSAS | B=6694277 | C=4034992 | D=2502012 | E=1417626 | F=1232515
+r8: A=CALIFORNIA | B=456395984 | C=388686143 | D=346052847 | E=352832474 | F=322416144
+r9: A=COLORADO | B=17335834 | C=21678180 | D=15188695 | E=12432060 | F=12259107
+r10: A=CONNECTICUT | B=54703420 | C=35301096 | D=27504365 | E=23609840 | F=22364867
+r11: A=DELAWARE | B=8247398 | C=6154025 | D=4797888 | E=4067332 | F=3376860
+r12: A=DIST. OF COL. | B=8840683 | C=6686833 | D=6456977 | E=5912167 | F=5375394
+r13: A=FLORIDA | B=36449091 | C=45807226 | D=37145860 | E=27260502 | F=24833937
+r14: A=GEORGIA | B=28725431 | C=20584406 | D=16509670 | E=11565347 | F=9276307
+r15: A=GUAM | B=833676 | C=761154 | D=623194 | E=425015 | F=380624
+r16: A=HAWAII | B=11969182 | C=9091523 | D=6335627 | E=5010102 | F=4374161
+r17: A=IDAHO | B=4447398 | C=3131215 | D=2321992 | E=1677582 | F=1537930
+r18: A=ILLINOIS | B=48529843 | C=34602192 | D=34552891 | E=18428159 | F=20667462
+r19: A=INDIANA | B=25435464 | C=16479941 | D=9601074 | E=6583217 | F=5518508
+r20: A=IOWA | B=26491573 | C=16792000 | D=13255719 | E=10332969 | F=9379626
+r21: A=KANSAS | B=19438939 | C=12190859 | D=8011690 | E=5886112 | F=4566797
+r22: A=KENTUCKY | B=56458864 | C=38825086 | D=29791219 | E=24263011 | F=25280551
+r23: A=LOUISIANA | B=18720015 | C=12751606 | D=9689446 | E=7442131 | F=7872304
+r24: A=MAINE | B=20603158 | C=15463342 | D=12664370 | E=11948652 | F=11198883
+r25: A=MARYLAND | B=29170519 | C=26482372 | D=22579723 | E=19262916 | F=18399104
+r26: A=MASSACHUSETTS | B=50436873 | C=39270947 | D=35131649 | E=40052687 | F=38996740
+r27: A=MICHIGAN | B=44097201 | C=43943502 | D=32987610 | E=28181907 | F=29005159
+r28: A=MINNESOTA | B=33642443 | C=25054369 | D=20718245 | E=18279668 | F=17221905
+r29: A=MISSISSIPPI | B=9171351 | C=5307047 | D=3172652 | E=2074677 | F=1819913
+r30: A=MISSOURI | B=31762705 | C=21429618 | D=13908179 | E=10106190 | F=8546713
+r31: A=MONTANA | B=6207564 | C=3796239 | D=2895321 | E=2605344 | F=2358968
+r32: A=NEBRASKA | B=9474941 | C=6095737 | D=4607239 | E=3706380 | F=3522159
+r33: A=NEVADA | B=17096883 | C=11267686 | D=8726782 | E=7028390 | F=5794146
+r34: A=NEW HAMPSHIRE | B=7482263 | C=6346098 | D=5398694 | E=4925429 | F=5163158
+r35: A=NEW JERSEY | B=47321607 | C=38424940 | D=27112503 | E=22620803 | F=20615169
+r36: A=NEW MEXICO | B=14263216 | C=10881069 | D=7840392 | E=3495512 | F=2609397
+r37: A=NEW YORK | B=138629969 | C=108918845 | D=75789788 | E=69287510 | F=67780621
+r38: A=NORTH CAROLINA | B=21668966 | C=17523937 | D=12221468 | E=9552325 | F=7511612
+r39: A=NORTH DAKOTA | B=4144619 | C=2807027 | D=1951840 | E=1341873 | F=1302518
+r40: A=OHIO | B=117410014 | C=90555807 | D=69638344 | E=53983228 | F=47035018
+r41: A=OKLAHOMA | B=15950586 | C=9971078 | D=7438754 | E=5519634 | F=4778115
+r42: A=OREGON | B=22310676 | C=27375140 | D=21641029 | E=18510875 | F=18106029
+r43: A=PENNSYLVANIA | B=36820162 | C=28927252 | D=22561119 | E=20777570 | F=19214873
+r44: A=PUERTO RICO | B=7142043 | C=5920147 | D=4073166 | E=3150577 | F=3079397
+r45: A=RHODE ISLAND | B=6384452 | C=4153628 | D=3243402 | E=3092717 | F=3713912
+r46: A=SOUTH CAROLINA | B=22089870 | C=15165138 | D=11361408 | E=9310307 | F=8920730
+r47: A=SOUTH DAKOTA | B=6425030 | C=4829596 | D=4447367 | E=3028901 | F=2940551
+r48: A=TENNESSEE | B=68397665 | C=48840782 | D=38561625 | E=32534821 | F=29633428
+r49: A=TEXAS | B=61735389 | C=37857845 | D=23016016 | E=16617861 | F=13983863
+r50: A=UTAH | B=9787483 | C=5732050 | D=4604901 | E=3811397 | F=3614697
+r51: A=VERMONT | B=2106712 | C=1647795 | D=1669501 | E=1554456 | F=1666805
+r52: A=VIRGIN ISLANDS | B=56550 | C=134478 | D=78165 | E=28425 | F=88393
+r53: A=VIRGINIA | B=57576585 | C=42828574 | D=35128860 | E=30419609 | F=27501502
+r54: A=WASHINGTON | B=72872974 | C=61968168 | D=47422435 | E=40209249 | F=39983483
+r55: A=WEST VIRGINIA | B=8923725 | C=7023223 | D=6754390 | E=6327766 | F=5704489
+r56: A=WISCONSIN | B=26607157 | C=20628805 | D=17024744 | E=15766663 | F=15940893
+r57: A=WYOMING | B=1486840 | C=1342296 | D=1128048 | E=910100 | F=618807
+r58: A=TOTALS | B=1910476141 | C=1506720253 | D=1203493428 | E=1059283672 | F=986669050
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 8, column A + line 7b, column C.
+
+### Sheet "P-12": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-12 Distributed Foster Care Collections for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=1686696 | C=1181864 | D=1444424 | E=1302322 | F=1143478
+r5: A=ALASKA | B=2525963 | C=1536190 | D=1521116 | E=1181983 | F=1034688
+r6: A=ARIZONA | B=38341 | C=32867 | D=18901 | E=20370 | F=8411
+r7: A=ARKANSAS | B=1340242 | C=950713 | D=712322 | E=412142 | F=506044
+r8: A=CALIFORNIA | B=24056568 | C=21692737 | D=16615766 | E=12621534 | F=4476625
+r9: A=COLORADO | B=902970 | C=1443858 | D=907816 | E=659339 | F=190253
+r10: A=CONNECTICUT | B=1201470 | C=1080234 | D=982898 | E=867536 | F=932328
+r11: A=DELAWARE | B=309237 | C=198201 | D=223463 | E=158995 | F=136756
+r12: A=DIST. OF COL. | B=89098 | C=61725 | D=61051 | E=31590 | F=37297
+r13: A=FLORIDA | B=16401 | C=31108 | D=47698 | E=30864 | F=3522
+r14: A=GEORGIA | B=7249043 | C=5384649 | D=4620673 | E=3333965 | F=2705602
+r15: A=GUAM | B=0 | C=0 | D=0 | E=0 | F=0
+r16: A=HAWAII | B=1080439 | C=814500 | D=576138 | E=431750 | F=311325
+r17: A=IDAHO | B=179527 | C=187514 | D=203838 | E=226408 | F=250911
+r18: A=ILLINOIS | B=6093676 | C=5178455 | D=4245443 | E=2888437 | F=3216902
+r19: A=INDIANA | B=483492 | C=394767 | D=235020 | E=145068 | F=125909
+r20: A=IOWA | B=920032 | C=499208 | D=394159 | E=291764 | F=239341
+r21: A=KANSAS | B=844447 | C=538508 | D=483123 | E=359722 | F=262703
+r22: A=KENTUCKY | B=3236194 | C=2317513 | D=1741400 | E=1449454 | F=1187619
+r23: A=LOUISIANA | B=1503324 | C=1081903 | D=934548 | E=622414 | F=516046
+r24: A=MAINE | B=441169 | C=399457 | D=382244 | E=250869 | F=192337
+r25: A=MARYLAND | B=786861 | C=534977 | D=464202 | E=424550 | F=418054
+r26: A=MASSACHUSETTS | B=50907 | C=275501 | D=90178 | E=53745 | F=46408
+r27: A=MICHIGAN | B=5429679 | C=5505869 | D=4220852 | E=3678626 | F=3745836
+r28: A=MINNESOTA | B=1281931 | C=1114090 | D=889959 | E=582937 | F=406196
+r29: A=MISSISSIPPI | B=533783 | C=349166 | D=217012 | E=189824 | F=105048
+r30: A=MISSOURI | B=4573525 | C=3417382 | D=2284335 | E=1758352 | F=1389756
+r31: A=MONTANA | B=135539 | C=75743 | D=56378 | E=47867 | F=27746
+r32: A=NEBRASKA | B=563943 | C=466859 | D=434975 | E=368630 | F=331437
+r33: A=NEVADA | B=44603 | C=17095 | D=7921 | E=37979 | F=14389
+r34: A=NEW HAMPSHIRE | B=137401 | C=94974 | D=132644 | E=60905 | F=57759
+r35: A=NEW JERSEY | B=3266710 | C=2832386 | D=1908168 | E=1422704 | F=1019232
+r36: A=NEW MEXICO | B=0 | C=0 | D=0 | E=0 | F=0
+r37: A=NEW YORK | B=4041171 | C=3474380 | D=2295582 | E=2037297 | F=2190884
+r38: A=NORTH CAROLINA | B=2661559 | C=2558830 | D=2426422 | E=2180778 | F=1805972
+r39: A=NORTH DAKOTA | B=972989 | C=715874 | D=555488 | E=453078 | F=373003
+r40: A=OHIO | B=2674868 | C=2115005 | D=1953046 | E=1744833 | F=1672228
+r41: A=OKLAHOMA | B=4347790 | C=2595623 | D=1912700 | E=1347001 | F=1137740
+r42: A=OREGON | B=677083 | C=2724039 | D=3155984 | E=933427 | F=563290
+r43: A=PENNSYLVANIA | B=7423639 | C=6817455 | D=6122561 | E=4788404 | F=3521219
+r44: A=PUERTO RICO | B=582757 | C=543312 | D=456140 | E=307280 | F=332524
+r45: A=RHODE ISLAND | B=31488 | C=32734 | D=11214 | E=21712 | F=10789
+r46: A=SOUTH CAROLINA | B=2105213 | C=1736259 | D=1699251 | E=1544312 | F=1214939
+r47: A=SOUTH DAKOTA | B=482820 | C=350916 | D=371261 | E=235167 | F=232574
+r48: A=TENNESSEE | B=4766642 | C=3656046 | D=3245615 | E=2999642 | F=2805438
+r49: A=TEXAS | B=1563149 | C=939486 | D=540340 | E=387239 | F=214095
+r50: A=UTAH | B=1280665 | C=814537 | D=593374 | E=492543 | F=379738
+r51: A=VERMONT | B=5795 | C=4254 | D=1448 | E=13405 | F=7672
+r52: A=VIRGIN ISLANDS | B=0 | C=2544 | D=0 | E=35 | F=600
+r53: A=VIRGINIA | B=2641280 | C=1935624 | D=1627067 | E=1339651 | F=1307572
+r54: A=WASHINGTON | B=235633 | C=183061 | D=95484 | E=-13020 | F=606
+r55: A=WEST VIRGINIA | B=535632 | C=346063 | D=290022 | E=180095 | F=119962
+r56: A=WISCONSIN | B=4874692 | C=4291979 | D=4043072 | E=3313240 | F=3235473
+r57: A=WYOMING | B=331930 | C=252106 | D=218456 | E=194679 | F=164943
+r58: A=TOTALS | B=113240006 | C=95780140 | D=78673192 | E=60413443 | F=46331219
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 8, column B + line 7b, column D.
+
+### Sheet "P-13": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-13 Distributed Non-TANF Collections for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=329830361 | C=303973436 | D=297937868 | E=291239431 | F=289040818
+r5: A=ALASKA | B=95197540 | C=83236762 | D=85393604 | E=81425365 | F=79865710
+r6: A=ARIZONA | B=339872463 | C=318200836 | D=278004654 | E=267168787 | F=253295148
+r7: A=ARKANSAS | B=242744570 | C=234563753 | D=245469545 | E=250801090 | F=256778821
+r8: A=CALIFORNIA | B=2244446033 | C=2207077809 | D=2078111495 | E=2055488281 | F=2055824436
+r9: A=COLORADO | B=325441057 | C=303146003 | D=279300597 | E=271320693 | F=275807166
+r10: A=CONNECTICUT | B=213143441 | C=201935278 | D=186210865 | E=182890252 | F=181064988
+r11: A=DELAWARE | B=74994516 | C=70114328 | D=64369160 | E=62616149 | F=61490716
+r12: A=DIST. OF COL. | B=42732187 | C=37802533 | D=35286194 | E=34556966 | F=33989830
+r13: A=FLORIDA | B=1572255088 | C=1508865223 | D=1439416386 | E=1382497054 | F=1392238301
+r14: A=GEORGIA | B=743173443 | C=688853684 | D=642166922 | E=618654268 | F=606109431
+r15: A=GUAM | B=8871402 | C=8774970 | D=7973650 | E=7450320 | F=7501429
+r16: A=HAWAII | B=95207555 | C=88442132 | D=78709615 | E=77308719 | F=74552717
+r17: A=IDAHO | B=166086629 | C=161445395 | D=158445450 | E=154233512 | F=154081933
+r18: A=ILLINOIS | B=763956941 | C=713892948 | D=672981337 | E=649401378 | F=664588781
+r19: A=INDIANA | B=552165590 | C=521060372 | D=488125897 | E=476184570 | F=471946683
+r20: A=IOWA | B=308127761 | C=288503765 | D=285151109 | E=281157297 | F=285724236
+r21: A=KANSAS | B=208199793 | C=192071925 | D=184071125 | E=178987304 | F=178564165
+r22: A=KENTUCKY | B=336100102 | C=309072608 | D=296637049 | E=289490734 | F=283178332
+r23: A=LOUISIANA | B=441410239 | C=404814497 | D=393929491 | E=384142691 | F=397758241
+r24: A=MAINE | B=91572148 | C=85348259 | D=77713363 | E=74823415 | F=73784426
+r25: A=MARYLAND | B=522855838 | C=488205450 | D=475764773 | E=399205894 | F=398589435
+r26: A=MASSACHUSETTS | B=595260936 | C=570803105 | D=526150925 | E=523498879 | F=519936221
+r27: A=MICHIGAN | B=1387703185 | C=1327752505 | D=1132338445 | E=1123308511 | F=1123883386
+r28: A=MINNESOTA | B=543234758 | C=505726171 | D=478421979 | E=476878152 | F=475215633
+r29: A=MISSISSIPPI | B=395045203 | C=352361195 | D=332603413 | E=317333906 | F=324498013
+r30: A=MISSOURI | B=565327213 | C=535970615 | D=499420171 | E=477120158 | F=464504764
+r31: A=MONTANA | B=62915288 | C=59747846 | D=58489860 | E=60133697 | F=60225241
+r32: A=NEBRASKA | B=211232523 | C=201305095 | D=197696624 | E=192625456 | F=189889314
+r33: A=NEVADA | B=198151286 | C=189390630 | D=175591258 | E=167373432 | F=170242741
+r34: A=NEW HAMPSHIRE | B=73543238 | C=69542092 | D=67923374 | E=67869658 | F=69230637
+r35: A=NEW JERSEY | B=1025800724 | C=985410567 | D=885497887 | E=857990133 | F=848522520
+r36: A=NEW MEXICO | B=123257118 | C=114901295 | D=102535167 | E=100354852 | F=100531097
+r37: A=NEW YORK | B=1732121558 | C=1695587686 | D=1510633161 | E=1482165560 | F=1500545085
+r38: A=NORTH CAROLINA | B=664922842 | C=631175329 | D=607515341 | E=601717776 | F=605698949
+r39: A=NORTH DAKOTA | B=100409306 | C=98534818 | D=99146080 | E=101425768 | F=104728324
+r40: A=OHIO | B=1580544084 | C=1521558066 | D=1410871013 | E=1359877447 | F=1335452843
+r41: A=OKLAHOMA | B=351506113 | C=316634275 | D=291859481 | E=284712551 | F=279157689
+r42: A=OREGON | B=350512499 | C=333771741 | D=294044309 | E=284019448 | F=280167807
+r43: A=PENNSYLVANIA | B=1171216561 | C=1130938517 | D=1053900565 | E=1067786834 | F=1087156096
+r44: A=PUERTO RICO | B=356676486 | C=322246590 | D=285545427 | E=270798714 | F=264285666
+r45: A=RHODE ISLAND | B=75630333 | C=72529234 | D=66878682 | E=68780161 | F=71131404
+r46: A=SOUTH CAROLINA | B=301450245 | C=274686275 | D=259149845 | E=259084245 | F=262475421
+r47: A=SOUTH DAKOTA | B=98185918 | C=93367678 | D=91052519 | E=88305379 | F=87921195
+r48: A=TENNESSEE | B=593472664 | C=549911229 | D=526580905 | E=511915410 | F=506488204
+r49: A=TEXAS | B=4730434824 | C=4472044133 | D=4270580374 | E=4230761792 | F=4270959541
+r50: A=UTAH | B=212675288 | C=202580541 | D=194338000 | E=186442979 | F=182844097
+r51: A=VERMONT | B=40150822 | C=37565034 | D=35261932 | E=34676787 | F=34113697
+r52: A=VIRGIN ISLANDS | B=4440222 | C=4876384 | D=4393718 | E=4091587 | F=4451231
+r53: A=VIRGINIA | B=598991976 | C=560006438 | D=530555951 | E=529408307 | F=527812050
+r54: A=WASHINGTON | B=629723653 | C=616290965 | D=567444437 | E=555940804 | F=558581734
+r55: A=WEST VIRGINIA | B=172932325 | C=151468535 | D=142202967 | E=137822092 | F=133789120
+r56: A=WISCONSIN | B=661034269 | C=633142423 | D=607580564 | E=598140335 | F=600996244
+r57: A=WYOMING | B=66344472 | C=63442170 | D=60581627 | E=61032245 | F=61847700
+r58: A=TOTALS | B=29393232629 | C=27914671143 | D=26117956150 | E=25554437225 | F=25583059407
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 7c, columns (C+D) + line 7d, columns (C+D) + line 8, c...
+r61: A=Note: Non-TANF collections include Former Assistance TANF collections and Foster Care coll...
+
+### Sheet "P-14": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-14 Federal Share of TANF/Foster Care Collections for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=15343908 | C=9846668 | D=6945360 | E=4807802 | F=3699971
+r5: A=ALASKA | B=7280320 | C=4817437 | D=4825259 | E=4014483 | F=3187154
+r6: A=ARIZONA | B=15440071 | C=11320727 | D=6923310 | E=5423063 | F=4295337
+r7: A=ARKANSAS | B=5845983 | C=3600463 | D=2261019 | E=1248328 | F=1072711
+r8: A=CALIFORNIA | B=229985421 | C=197054394 | D=163014739 | E=152769566 | F=120385486
+r9: A=COLORADO | B=7466992 | C=10650349 | D=7212244 | E=5448097 | F=4652936
+r10: A=CONNECTICUT | B=28271910 | C=18176126 | D=14120281 | E=11611280 | F=9841548
+r11: A=DELAWARE | B=4353833 | C=3123123 | D=2366617 | E=1814725 | F=1455275
+r12: A=DIST. OF COL. | B=4492492 | C=2925999 | D=2697849 | E=2287056 | F=1894147
+r13: A=FLORIDA | B=18436457 | C=27342373 | D=22231306 | E=15478101 | F=12587907
+r14: A=GEORGIA | B=23640973 | C=16459835 | D=13301674 | E=8839674 | F=6567739
+r15: A=GUAM | B=345042 | C=260120 | D=196437 | E=118124 | F=89363
+r16: A=HAWAII | B=6829134 | C=5065134 | D=3571912 | E=2938835 | F=2438338
+r17: A=IDAHO | B=3342518 | C=2274257 | D=1547176 | E=1052380 | F=920322
+r18: A=ILLINOIS | B=24569586 | C=16760056 | D=16114459 | E=5696902 | F=5938665
+r19: A=INDIANA | B=18028296 | C=11622790 | D=6854056 | E=4595215 | F=3578647
+r20: A=IOWA | B=17842837 | C=11379634 | D=9007324 | E=6988334 | F=5978446
+r21: A=KANSAS | B=12625445 | C=8038053 | D=5387462 | E=3883838 | F=2816673
+r22: A=KENTUCKY | B=44736943 | C=30939679 | D=23749636 | E=18874708 | F=18199192
+r23: A=LOUISIANA | B=14119081 | C=9742009 | D=7280749 | E=5292039 | F=5134693
+r24: A=MAINE | B=13341620 | C=9877470 | D=8025819 | E=7292246 | F=6182552
+r25: A=MARYLAND | B=13626744 | C=11687163 | D=10497863 | E=8337634 | F=6205587
+r26: A=MASSACHUSETTS | B=25065337 | C=19646007 | D=17270211 | E=19356912 | F=17273765
+r27: A=MICHIGAN | B=28474954 | C=30201267 | D=23516923 | E=17454790 | F=15435622
+r28: A=MINNESOTA | B=15049436 | C=10137343 | D=8228079 | E=6874621 | F=5794810
+r29: A=MISSISSIPPI | B=7409757 | C=4357480 | D=2381873 | E=1456005 | F=1180024
+r30: A=MISSOURI | B=25540799 | C=17324893 | D=11443857 | E=8131520 | F=6332743
+r31: A=MONTANA | B=4190462 | C=2614704 | D=2047557 | E=1795781 | F=1492702
+r32: A=NEBRASKA | B=5278070 | C=3506043 | D=2755658 | E=2147991 | F=1880859
+r33: A=NEVADA | B=11548312 | C=7638361 | D=5768025 | E=4558328 | F=3382302
+r34: A=NEW HAMPSHIRE | B=3941084 | C=3404996 | D=2923974 | E=2582922 | F=2447803
+r35: A=NEW JERSEY | B=26277295 | C=21360431 | D=14417573 | E=11441381 | F=9271272
+r36: A=NEW MEXICO | B=9722196 | C=7024576 | D=5060352 | E=1785845 | F=1049689
+r37: A=NEW YORK | B=66544264 | C=51624980 | D=35520872 | E=31287263 | F=27750802
+r38: A=NORTH CAROLINA | B=16289971 | C=13638523 | D=9752896 | E=7515337 | F=5346638
+r39: A=NORTH DAKOTA | B=2512688 | C=1781853 | D=1296140 | E=915430 | F=794389
+r40: A=OHIO | B=80041988 | C=62090387 | D=47751681 | E=35637715 | F=29157374
+r41: A=OKLAHOMA | B=14042323 | C=8933361 | D=6548068 | E=4664564 | F=3719408
+r42: A=OREGON | B=13463094 | C=18122874 | D=14855300 | E=11094106 | F=9585412
+r43: A=PENNSYLVANIA | B=17240944 | C=13675208 | D=10820355 | E=9321739 | F=8107477
+r44: A=PUERTO RICO | B=4290800 | C=3330698 | D=2237502 | E=1758810 | F=1682716
+r45: A=RHODE ISLAND | B=3433882 | C=2307748 | D=1767902 | E=1578362 | F=1764987
+r46: A=SOUTH CAROLINA | B=15987052 | C=11141390 | D=8090665 | E=6298903 | F=5232244
+r47: A=SOUTH DAKOTA | B=4292631 | C=3278132 | D=3052007 | E=1937047 | F=1678539
+r48: A=TENNESSEE | B=36997474 | C=24982119 | D=18015258 | E=12833047 | F=10430048
+r49: A=TEXAS | B=40997855 | C=25427268 | D=15303601 | E=10682655 | F=8202298
+r50: A=UTAH | B=7564595 | C=4363872 | D=3526486 | E=2739206 | F=2382863
+r51: A=VERMONT | B=967119 | C=756773 | D=764062 | E=711406 | F=715565
+r52: A=VIRGIN ISLANDS | B=37591 | C=97417 | D=56259 | E=15557 | F=61191
+r53: A=VIRGINIA | B=30482566 | C=22109299 | D=17734168 | E=15054380 | F=12857070
+r54: A=WASHINGTON | B=39514521 | C=31888297 | D=23381131 | E=19122500 | F=17468862
+r55: A=WEST VIRGINIA | B=5727465 | C=4387183 | D=4084792 | E=3732719 | F=3105661
+r56: A=WISCONSIN | B=16481363 | C=12745667 | D=10805990 | E=9455915 | F=8900411
+r57: A=WYOMING | B=816661 | C=769042 | D=589385 | E=472019 | F=279155
+r58: A=TOTALS | B=1110190155 | C=867632051 | D=669901153 | E=543227206 | F=451887390
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 10a, column G + line 10b, column G.
+
+### Sheet "P-15": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-15 State Share of TANF/Foster Care Collections for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=4374577 | C=2652276 | D=1894351 | E=1385200 | F=1338663
+r5: A=ALASKA | B=6024460 | C=3754514 | D=3760612 | E=3249545 | F=3125092
+r6: A=ARIZONA | B=4964759 | C=3533918 | D=2161205 | E=1844323 | F=2152216
+r7: A=ARKANSAS | B=1731645 | C=1049497 | D=644429 | E=386577 | F=410819
+r8: A=CALIFORNIA | B=186548054 | C=153576198 | D=127047076 | E=125339694 | F=118579272
+r9: A=COLORADO | B=6026147 | C=8300449 | D=5620933 | E=4421289 | F=4604057
+r10: A=CONNECTICUT | B=22537614 | C=14165736 | D=11004770 | E=9454818 | F=9723622
+r11: A=DELAWARE | B=2496564 | C=1761335 | D=1335848 | E=1034432 | F=969448
+r12: A=DIST. OF COL. | B=2854810 | C=2258889 | D=2081299 | E=1862224 | F=1858168
+r13: A=FLORIDA | B=9330249 | C=12772610 | D=10836232 | E=8295920 | F=9013089
+r14: A=GEORGIA | B=8760450 | C=6017066 | D=4907326 | E=3575547 | F=3349790
+r15: A=GUAM | B=115012 | C=86704 | D=65478 | E=39373 | F=29785
+r16: A=HAWAII | B=4743966 | C=3487948 | D=2397195 | E=1875838 | F=1702877
+r17: A=IDAHO | B=1055479 | C=694359 | D=477660 | E=346929 | F=394044
+r18: A=ILLINOIS | B=19427070 | C=12561247 | D=12013416 | E=4600540 | F=5635267
+r19: A=INDIANA | B=7110396 | C=4513249 | D=2599815 | E=1894673 | F=1848845
+r20: A=IOWA | B=8875276 | C=5367436 | D=4172838 | E=3247069 | F=3300109
+r21: A=KANSAS | B=6827629 | C=4162997 | D=2731079 | E=2094515 | F=1781360
+r22: A=KENTUCKY | B=13055854 | C=8599852 | D=6332234 | E=5538472 | F=7053019
+r23: A=LOUISIANA | B=5321136 | C=3490819 | D=2528937 | E=2016024 | F=2414576
+r24: A=MAINE | B=5909899 | C=4255412 | D=3406971 | E=3368939 | F=3638473
+r25: A=MARYLAND | B=10881709 | C=9108499 | D=8181603 | E=6854262 | F=6120945
+r26: A=MASSACHUSETTS | B=20102447 | C=15311301 | D=13459700 | E=15789391 | F=17047978
+r27: A=MICHIGAN | B=12621347 | C=12771510 | D=9291285 | E=7560048 | F=8212546
+r28: A=MINNESOTA | B=12061367 | C=7900633 | D=6280963 | E=5422325 | F=5391120
+r29: A=MISSISSIPPI | B=1532199 | C=832464 | D=436578 | E=299801 | F=341481
+r30: A=MISSOURI | B=10301998 | C=7021497 | D=4327721 | E=3321354 | F=3205780
+r31: A=MONTANA | B=1777678 | C=1026944 | D=832271 | E=800449 | F=832177
+r32: A=NEBRASKA | B=3478305 | C=2088407 | D=1550057 | E=1262990 | F=1312405
+r33: A=NEVADA | B=5062252 | C=3352087 | D=2616951 | E=2173411 | F=2160929
+r34: A=NEW HAMPSHIRE | B=3186848 | C=2653717 | D=2278829 | E=2111335 | F=2417002
+r35: A=NEW JERSEY | B=21047919 | C=16647450 | D=11236469 | E=9321729 | F=9161619
+r36: A=NEW MEXICO | B=2672865 | C=1793622 | D=1272213 | E=481457 | F=390890
+r37: A=NEW YORK | B=53519579 | C=40234417 | D=27683524 | E=25562600 | F=27368895
+r38: A=NORTH CAROLINA | B=6170489 | C=4892078 | D=3453462 | E=2804070 | F=2723535
+r39: A=NORTH DAKOTA | B=2001135 | C=1258853 | D=871677 | E=699664 | F=673934
+r40: A=OHIO | B=36547992 | C=26826105 | D=20173898 | E=16412662 | F=15966783
+r41: A=OKLAHOMA | B=5552179 | C=3107833 | D=2266853 | E=1764950 | F=1761940
+r42: A=OREGON | B=6882718 | C=8910052 | D=7510404 | E=5864691 | F=6490563
+r43: A=PENNSYLVANIA | B=12740824 | C=9741245 | D=7556604 | E=6982813 | F=6780703
+r44: A=PUERTO RICO | B=1530293 | C=1198214 | D=821859 | E=638791 | F=609140
+r45: A=RHODE ISLAND | B=2429587 | C=1519999 | D=1126502 | E=1095247 | F=1426150
+r46: A=SOUTH CAROLINA | B=4938193 | C=3359962 | D=2423521 | E=2012038 | F=2260006
+r47: A=SOUTH DAKOTA | B=2493155 | C=1805820 | D=1651350 | E=1192217 | F=1358441
+r48: A=TENNESSEE | B=15086608 | C=9571295 | D=6812827 | E=5168329 | F=5478622
+r49: A=TEXAS | B=20554795 | C=11960273 | D=7537594 | E=5746850 | F=5361463
+r50: A=UTAH | B=2697159 | C=1555650 | D=1302331 | E=1115784 | F=1217741
+r51: A=VERMONT | B=673632 | C=488535 | D=455120 | E=456198 | F=538339
+r52: A=VIRGIN ISLANDS | B=11027 | C=32470 | D=18753 | E=5184 | F=20396
+r53: A=VIRGINIA | B=24325466 | C=17231088 | D=13821294 | E=11895338 | F=12108244
+r54: A=WASHINGTON | B=31694518 | C=24852444 | D=18222304 | E=15590900 | F=17259997
+r55: A=WEST VIRGINIA | B=1394215 | C=1016415 | D=965645 | E=975831 | F=1068595
+r56: A=WISCONSIN | B=8973390 | C=6692593 | D=5546900 | E=5061664 | F=5693014
+r57: A=WYOMING | B=659328 | C=599362 | D=459344 | E=384900 | F=274780
+r58: A=TOTALS | B=673694262 | C=514425345 | D=400466110 | E=352701214 | F=355958744
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 7b, column G - (lines 10a, column G + 10b, column G).
+
+### Sheet "P-16": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-16 Net Undistributed Collections for Five Consecutive Fiscal Years (4th quarter da...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=26920895 | C=23141915 | D=21757521 | E=21376587 | F=24339133
+r5: A=ALASKA | B=3949876 | C=2262381 | D=2598858 | E=1487237 | F=1398915
+r6: A=ARIZONA | B=22410345 | C=15237459 | D=15157228 | E=12523674 | F=10372695
+r7: A=ARKANSAS | B=6150832 | C=4123045 | D=2796605 | E=4307637 | F=2438184
+r8: A=CALIFORNIA | B=114555977 | C=85133433 | D=70923781 | E=69556103 | F=64485978
+r9: A=COLORADO | B=9356519 | C=4300407 | D=3374474 | E=2940668 | F=2374777
+r10: A=CONNECTICUT | B=5639276 | C=4795348 | D=3992146 | E=3424202 | F=3495536
+r11: A=DELAWARE | B=5879564 | C=5931756 | D=6058784 | E=6477056 | F=6277123
+r12: A=DIST. OF COL. | B=2123397 | C=2237021 | D=1918357 | E=1756241 | F=1725532
+r13: A=FLORIDA | B=69278017 | C=63760690 | D=52960860 | E=56754337 | F=48009542
+r14: A=GEORGIA | B=16134745 | C=9287378 | D=13596013 | E=14078934 | F=14667430
+r15: A=GUAM | B=6602445 | C=6454539 | D=6336425 | E=6202711 | F=5816196
+r16: A=HAWAII | B=13101719 | C=9431681 | D=10392372 | E=7918809 | F=7650430
+r17: A=IDAHO | B=8713815 | C=5265033 | D=4037239 | E=3269373 | F=3674588
+r18: A=ILLINOIS | B=31961382 | C=26967138 | D=27901564 | E=35881578 | F=27603246
+r19: A=INDIANA | B=25772070 | C=16538289 | D=11919488 | E=11405800 | F=9951786
+r20: A=IOWA | B=10546021 | C=8114619 | D=7353320 | E=6770291 | F=6210137
+r21: A=KANSAS | B=8151794 | C=5084263 | D=3536203 | E=2539432 | F=3025516
+r22: A=KENTUCKY | B=18128075 | C=13595700 | D=12438566 | E=9581638 | F=8311603
+r23: A=LOUISIANA | B=12663775 | C=7479807 | D=4638379 | E=12290497 | F=5092664
+r24: A=MAINE | B=3910160 | C=2715813 | D=2226011 | E=2458644 | F=2757671
+r25: A=MARYLAND | B=19549210 | C=15445678 | D=13276133 | E=21016687 | F=23417749
+r26: A=MASSACHUSETTS | B=19505036 | C=15915413 | D=11028021 | E=9212222 | F=9149833
+r27: A=MICHIGAN | B=48864666 | C=39930257 | D=32203160 | E=33868777 | F=25767532
+r28: A=MINNESOTA | B=14731039 | C=11268503 | D=9684943 | E=8761733 | F=8523532
+r29: A=MISSISSIPPI | B=21691679 | C=19744834 | D=20716607 | E=30788696 | F=28093078
+r30: A=MISSOURI | B=24635953 | C=19473765 | D=15440990 | E=12947605 | F=12897577
+r31: A=MONTANA | B=1877346 | C=1167883 | D=981921 | E=929127 | F=781508
+r32: A=NEBRASKA | B=5912520 | C=4787226 | D=4307548 | E=3702057 | F=3926369
+r33: A=NEVADA | B=4548672 | C=2873631 | D=2146910 | E=2670115 | F=3100360
+r34: A=NEW HAMPSHIRE | B=2265333 | C=1608449 | D=1199559 | E=1231786 | F=1150331
+r35: A=NEW JERSEY | B=36326135 | C=28079204 | D=23894315 | E=20689757 | F=18823551
+r36: A=NEW MEXICO | B=6896896 | C=5888047 | D=5504490 | E=6052856 | F=4817023
+r37: A=NEW YORK | B=82642019 | C=82811542 | D=60244682 | E=56062435 | F=54698654
+r38: A=NORTH CAROLINA | B=31547393 | C=25387542 | D=24688846 | E=24560128 | F=24186853
+r39: A=NORTH DAKOTA | B=7279837 | C=7463767 | D=7986811 | E=8218848 | F=8579295
+r40: A=OHIO | B=50075702 | C=40195234 | D=40249234 | E=40340772 | F=37408392
+r41: A=OKLAHOMA | B=20652995 | C=11837755 | D=8801619 | E=8715685 | F=5813645
+r42: A=OREGON | B=17154012 | C=11593467 | D=7949477 | E=6402827 | F=7076472
+r43: A=PENNSYLVANIA | B=15680240 | C=15108135 | D=8042946 | E=6946242 | F=7928160
+r44: A=PUERTO RICO | B=13267179 | C=11372546 | D=10203057 | E=8553278 | F=10184459
+r45: A=RHODE ISLAND | B=1302064 | C=2892656 | D=2579747 | E=2225894 | F=2113671
+r46: A=SOUTH CAROLINA | B=12736069 | C=7912469 | D=7041722 | E=6682182 | F=6768997
+r47: A=SOUTH DAKOTA | B=3135853 | C=2583052 | D=2404788 | E=2319530 | F=2281236
+r48: A=TENNESSEE | B=29136649 | C=24910404 | D=24440990 | E=24132846 | F=24455772
+r49: A=TEXAS | B=102442338 | C=65732528 | D=44692503 | E=41724351 | F=43393981
+r50: A=UTAH | B=7817555 | C=5894918 | D=5054579 | E=4207446 | F=4157647
+r51: A=VERMONT | B=1964872 | C=1517447 | D=925681 | E=1012750 | F=848834
+r52: A=VIRGIN ISLANDS | B=1107097 | C=1164653 | D=1226745 | E=1304971 | F=1357136
+r53: A=VIRGINIA | B=19451655 | C=13845595 | D=10295123 | E=10919040 | F=9365271
+r54: A=WASHINGTON | B=21472341 | C=12955073 | D=6968756 | E=7710214 | F=6213944
+r55: A=WEST VIRGINIA | B=8112888 | C=6868259 | D=5740459 | E=6064968 | F=7653229
+r56: A=WISCONSIN | B=20226440 | C=13505475 | D=13060995 | E=13251925 | F=11915547
+r57: A=WYOMING | B=2159794 | C=338544 | D=389464 | E=356325 | F=358657
+r58: A=TOTALS | B=1098120176 | C=853931666 | D=719287015 | E=726585524 | F=676886977
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 9b, column G (4th quarter).
+
+### Sheet "P-17": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-17 Percent of Undistributed Collections (UDC) for Five Consecutive Fiscal Years (4...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=7.12% | C=6.78% | D=6.59% | E=6.67% | F=7.60%
+r5: A=ALASKA | B=3.5 | C=2.39 | D=2.67 | E=1.64 | F=1.58
+r6: A=ARIZONA | B=5.83 | C=4.37 | D=5.01 | E=4.36 | F=3.84
+r7: A=ARKANSAS | B=2.39 | C=1.69 | D=1.11 | E=1.68 | F=0.93
+r8: A=CALIFORNIA | B=4.03 | C=3.15 | D=2.82 | E=2.79 | F=2.6
+r9: A=COLORADO | B=2.65 | C=1.3 | D=1.13 | E=1.02 | F=0.82
+r10: A=CONNECTICUT | B=2.05 | C=1.97 | D=1.83 | E=1.62 | F=1.68
+r11: A=DELAWARE | B=6.57 | C=7.2 | D=8.03 | E=8.83 | F=8.81
+r12: A=DIST. OF COL. | B=3.95 | C=4.78 | D=4.39 | E=4.16 | F=4.2
+r13: A=FLORIDA | B=4.13 | C=3.94 | D=3.46 | E=3.87 | F=3.28
+r14: A=GEORGIA | B=2.03 | C=1.28 | D=2.01 | E=2.17 | F=2.32
+r15: A=GUAM | B=40.49 | C=40.36 | D=42.43 | E=44.06 | F=42.46
+r16: A=HAWAII | B=10.8 | C=8.75 | D=10.82 | E=8.73 | F=8.8
+r17: A=IDAHO | B=4.86 | C=3.1 | D=2.45 | E=2.05 | F=2.3
+r18: A=ILLINOIS | B=3.75 | C=3.45 | D=3.76 | E=5.07 | F=3.85
+r19: A=INDIANA | B=4.27 | C=2.98 | D=2.34 | E=2.3 | F=2.04
+r20: A=IOWA | B=3.05 | C=2.59 | D=2.4 | E=2.27 | F=2.06
+r21: A=KANSAS | B=3.44 | C=2.42 | D=1.8 | E=1.35 | F=1.62
+r22: A=KENTUCKY | B=4.38 | C=3.74 | D=3.65 | E=2.95 | F=2.61
+r23: A=LOUISIANA | B=2.67 | C=1.76 | D=1.13 | E=3.04 | F=1.24
+r24: A=MAINE | B=3.36 | C=2.61 | D=2.39 | E=2.75 | F=3.14
+r25: A=MARYLAND | B=3.42 | C=2.91 | D=2.59 | E=4.77 | F=5.31
+r26: A=MASSACHUSETTS | B=2.93 | C=2.54 | D=1.93 | E=1.61 | F=1.61
+r27: A=MICHIGAN | B=3.29 | C=2.82 | D=2.68 | E=2.84 | F=2.18
+r28: A=MINNESOTA | B=2.48 | C=2.07 | D=1.9 | E=1.74 | F=1.7
+r29: A=MISSISSIPPI | B=5.08 | C=5.22 | D=5.72 | E=8.78 | F=7.91
+r30: A=MISSOURI | B=3.93 | C=3.36 | D=2.91 | E=2.58 | F=2.65
+r31: A=MONTANA | B=2.64 | C=1.8 | D=1.57 | E=1.46 | F=1.23
+r32: A=NEBRASKA | B=2.6 | C=2.25 | D=2.08 | E=1.84 | F=1.98
+r33: A=NEVADA | B=2.07 | C=1.41 | D=1.15 | E=1.51 | F=1.73
+r34: A=NEW HAMPSHIRE | B=2.72 | C=2.07 | D=1.61 | E=1.66 | F=1.52
+r35: A=NEW JERSEY | B=3.26 | C=2.66 | D=2.55 | E=2.29 | F=2.12
+r36: A=NEW MEXICO | B=4.78 | C=4.47 | D=4.75 | E=5.47 | F=4.42
+r37: A=NEW YORK | B=4.22 | C=4.38 | D=3.65 | E=3.48 | F=3.37
+r38: A=NORTH CAROLINA | B=4.37 | C=3.75 | D=3.81 | E=3.84 | F=3.78
+r39: A=NORTH DAKOTA | B=6.45 | C=6.81 | D=7.28 | E=7.37 | F=7.46
+r40: A=OHIO | B=2.86 | C=2.43 | D=2.64 | E=2.77 | F=2.63
+r41: A=OKLAHOMA | B=5.26 | C=3.47 | D=2.83 | E=2.9 | F=1.99
+r42: A=OREGON | B=4.39 | C=3.09 | D=2.43 | E=2.07 | F=2.31
+r43: A=PENNSYLVANIA | B=1.27 | C=1.28 | D=0.74 | E=0.63 | F=0.71
+r44: A=PUERTO RICO | B=3.51 | C=3.34 | D=3.4 | E=3.02 | F=3.67
+r45: A=RHODE ISLAND | B=1.56 | C=3.63 | D=3.54 | E=3 | F=2.74
+r46: A=SOUTH CAROLINA | B=3.76 | C=2.64 | D=2.52 | E=2.42 | F=2.42
+r47: A=SOUTH DAKOTA | B=2.9 | C=2.55 | D=2.45 | E=2.47 | F=2.44
+r48: A=TENNESSEE | B=4.19 | C=3.97 | D=4.12 | E=4.22 | F=4.34
+r49: A=TEXAS | B=2.09 | C=1.44 | D=1.03 | E=0.97 | F=1
+r50: A=UTAH | B=3.38 | C=2.74 | D=2.47 | E=2.16 | F=2.18
+r51: A=VERMONT | B=4.44 | C=3.73 | D=2.44 | E=2.72 | F=2.32
+r52: A=VIRGIN ISLANDS | B=19.76 | C=18.85 | D=21.53 | E=24.05 | F=23.01
+r53: A=VIRGINIA | B=2.87 | C=2.24 | D=1.78 | E=1.91 | F=1.65
+r54: A=WASHINGTON | B=2.96 | C=1.87 | D=1.12 | E=1.28 | F=1.03
+r55: A=WEST VIRGINIA | B=4.26 | C=4.14 | D=3.7 | E=4.03 | F=5.2
+r56: A=WISCONSIN | B=2.81 | C=2 | D=2.02 | E=2.09 | F=1.88
+r57: A=WYOMING | B=3.07 | C=0.52 | D=0.62 | E=0.57 | F=0.57
+r58: A=TOTALS | B=3.38% | C=2.81% | D=2.56% | E=2.65% | F=2.48%
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1.
+r61: A=Formula: Net UDC, 4th quarter/(Balance remaining undistributed at end of quarter, Qtr1 + c...
+
+### Sheet "P-18": 68 rows x 7 columns (Excel rows 1..68, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-18 UDC Pending Distribution by Category, FY 2024 1/
+r2: (blank)
+r3: A=STATES | B=Net UDC Collections Totals | C=Collections Received Within the Past Two Business Days | D=Collections from Tax Offsets Being Held for Up to Six Months | E=Collections Received and Being Held for Future Support | F=Collections Being Held Pending the Resolution of Legal Disputes | G=Collections Being Held Pending Transfer to Other States or Federal Agency
+r4: A=ALABAMA | B=24339133 | C=6738634 | D=1541260 | E=5119222 | F=2311723 | G=91803
+r5: A=ALASKA | B=1398915 | C=0 | D=438946 | E=506767 | F=0 | G=0
+r6: A=ARIZONA | B=10372695 | C=0 | D=2164626 | E=999360 | F=900372 | G=0
+r7: A=ARKANSAS | B=2438184 | C=114 | D=1268680 | E=3306 | F=22355 | G=0
+r8: A=CALIFORNIA | B=64485978 | C=8023900 | D=8567827 | E=2649051 | F=219891 | G=29654509
+r9: A=COLORADO | B=2374777 | C=495731 | D=1290824 | E=9903 | F=0 | G=0
+r10: A=CONNECTICUT | B=3495536 | C=0 | D=868121 | E=1720757 | F=256969 | G=0
+r11: A=DELAWARE | B=6277123 | C=0 | D=479679 | E=1623105 | F=139760 | G=10691
+r12: A=DIST. OF COL. | B=1725532 | C=0 | D=183399 | E=5430 | F=32382 | G=0
+r13: A=FLORIDA | B=48009542 | C=5852760 | D=5858742 | E=4274872 | F=10914201 | G=0
+r14: A=GEORGIA | B=14667430 | C=0 | D=2702797 | E=596 | F=0 | G=0
+r15: A=GUAM | B=5816196 | C=0 | D=203702 | E=333633 | F=26203 | G=0
+r16: A=HAWAII | B=7650430 | C=194544 | D=740007 | E=2009432 | F=812853 | G=0
+r17: A=IDAHO | B=3674588 | C=26609 | D=1144233 | E=2369499 | F=0 | G=0
+r18: A=ILLINOIS | B=27603246 | C=1024001 | D=5036382 | E=281778 | F=673701 | G=0
+r19: A=INDIANA | B=9951786 | C=22833 | D=1998438 | E=1544095 | F=814337 | G=99568
+r20: A=IOWA | B=6210137 | C=0 | D=820202 | E=79779 | F=3997244 | G=0
+r21: A=KANSAS | B=3025516 | C=448148 | D=1199121 | E=60989 | F=2453 | G=0
+r22: A=KENTUCKY | B=8311603 | C=7406 | D=2022148 | E=4093378 | F=125977 | G=0
+r23: A=LOUISIANA | B=5092664 | C=0 | D=2876820 | E=65506 | F=1186560 | G=0
+r24: A=MAINE | B=2757671 | C=400 | D=369198 | E=485588 | F=275832 | G=0
+r25: A=MARYLAND | B=23417749 | C=32169 | D=1835207 | E=2728878 | F=0 | G=4788413
+r26: A=MASSACHUSETTS | B=9149833 | C=0 | D=718208 | E=5758878 | F=1571617 | G=1162
+r27: A=MICHIGAN | B=25767532 | C=819554 | D=4897298 | E=13670098 | F=576308 | G=566135
+r28: A=MINNESOTA | B=8523532 | C=20728 | D=1841429 | E=4996922 | F=1270284 | G=32763
+r29: A=MISSISSIPPI | B=28093078 | C=1893931 | D=2565927 | E=12154937 | F=78677 | G=8498
+r30: A=MISSOURI | B=12897577 | C=1123509 | D=2193100 | E=7967481 | F=554898 | G=0
+r31: A=MONTANA | B=781508 | C=29959 | D=372149 | E=247098 | F=14575 | G=0
+r32: A=NEBRASKA | B=3926369 | C=19123 | D=703894 | E=660940 | F=228402 | G=5111
+r33: A=NEVADA | B=3100360 | C=416847 | D=1113512 | E=354415 | F=141404 | G=0
+r34: A=NEW HAMPSHIRE | B=1150331 | C=27 | D=333696 | E=357270 | F=1184 | G=28229
+r35: A=NEW JERSEY | B=18823551 | C=0 | D=2295556 | E=13354448 | F=1033567 | G=54140
+r36: A=NEW MEXICO | B=4817023 | C=0 | D=336616 | E=1297062 | F=921029 | G=0
+r37: A=NEW YORK | B=54698654 | C=9100438 | D=4989089 | E=10661204 | F=1243936 | G=3511937
+r38: A=NORTH CAROLINA | B=24186853 | C=0 | D=1970593 | E=10493486 | F=889773 | G=300255
+r39: A=NORTH DAKOTA | B=8579295 | C=0 | D=260323 | E=2671863 | F=0 | G=114438
+r40: A=OHIO | B=37408392 | C=6954822 | D=4443349 | E=161609 | F=9599115 | G=3124935
+r41: A=OKLAHOMA | B=5813645 | C=0 | D=2735409 | E=1513999 | F=286309 | G=0
+r42: A=OREGON | B=7076472 | C=-740 | D=1438469 | E=2407670 | F=0 | G=88217
+r43: A=PENNSYLVANIA | B=7928160 | C=0 | D=1848144 | E=1698719 | F=1146315 | G=446378
+r44: A=PUERTO RICO | B=10184459 | C=0 | D=1546986 | E=283116 | F=1157097 | G=0
+r45: A=RHODE ISLAND | B=2113671 | C=0 | D=252231 | E=452770 | F=273318 | G=-2017
+r46: A=SOUTH CAROLINA | B=6768997 | C=0 | D=604744 | E=34271 | F=120997 | G=0
+r47: A=SOUTH DAKOTA | B=2281236 | C=1136485 | D=614293 | E=398996 | F=84373 | G=20031
+r48: A=TENNESSEE | B=24455772 | C=0 | D=2409726 | E=494217 | F=0 | G=0
+r49: A=TEXAS | B=43393981 | C=37656 | D=4548160 | E=35825 | F=14187908 | G=1230945
+r50: A=UTAH | B=4157647 | C=283178 | D=1185561 | E=1917034 | F=499942 | G=0
+r51: A=VERMONT | B=848834 | C=112986 | D=126650 | E=353360 | F=7678 | G=745
+r52: A=VIRGIN ISLANDS | B=1357136 | C=0 | D=0 | E=47781 | F=16590 | G=0
+r53: A=VIRGINIA | B=9365271 | C=956938 | D=2386482 | E=4056011 | F=31365 | G=0
+r54: A=WASHINGTON | B=6213944 | C=0 | D=1331195 | E=2682907 | F=0 | G=0
+r55: A=WEST VIRGINIA | B=7653229 | C=0 | D=0 | E=0 | F=7653229 | G=0
+r56: A=WISCONSIN | B=11915547 | C=195839 | D=2414462 | E=7793820 | F=0 | G=0
+r57: A=WYOMING | B=358657 | C=125884 | D=5194 | E=3312 | F=10767 | G=19525
+r58: A=TOTALS | B=676886977 | C=46094413 | D=96092804 | E=139946443 | F=66313470 | G=44196411
+r59: (blank)
+r60: A=Source: Form OCSE-34, Part 1 and Part 2, Line 9b
+r61: A=line 1
+r62: A=line 3
+r63: A=line 4
+r64: A=line 5
+r65: A=line 6
+r66: A=line 7
+r67: A=Formula: OCSE-34, Part 1, Line 9b/OCSE-34, Part 2 by categories & ages
+r68: A=1/ All data are for the 4th quarter.
+
+### Sheet "P-19": 69 rows x 7 columns (Excel rows 1..69, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-19 UDC Unresolved Distribution by Category, FY 2024 1/
+r2: (blank)
+r3: A=STATES | B=Net UDC Collections Totals | C=Unidentified Collections | D=Collections Being Held Pending the Locations of the CP or NCP | E=Collections Disbursed but Uncashed and Stale-Dated | F=Collections with Inaccurate or Missing Information | G=Other Collections Remaining Undistributed
+r4: A=ALABAMA | B=24339133 | C=346827 | D=963017 | E=0 | F=6727462 | G=499185
+r5: A=ALASKA | B=1398915 | C=0 | D=66470 | E=0 | F=175747 | G=210985
+r6: A=ARIZONA | B=10372695 | C=34752 | D=996643 | E=2004220 | F=891808 | G=2380914
+r7: A=ARKANSAS | B=2438184 | C=52061 | D=102633 | E=75664 | F=0 | G=913371
+r8: A=CALIFORNIA | B=64485978 | C=26054 | D=2158475 | E=1303134 | F=688221 | G=11194916
+r9: A=COLORADO | B=2374777 | C=0 | D=54175 | E=9141 | F=0 | G=515003
+r10: A=CONNECTICUT | B=3495536 | C=472054 | D=145715 | E=0 | F=28178 | G=3742
+r11: A=DELAWARE | B=6277123 | C=84347 | D=305248 | E=1095536 | F=1008765 | G=1529992
+r12: A=DIST. OF COL. | B=1725532 | C=54249 | D=736801 | E=351382 | F=38838 | G=323051
+r13: A=FLORIDA | B=48009542 | C=997835 | D=667932 | E=76090 | F=17082971 | G=2284139
+r14: A=GEORGIA | B=14667430 | C=0 | D=16663 | E=29917 | F=0 | G=11917457
+r15: A=GUAM | B=5816196 | C=645314 | D=167398 | E=3674193 | F=422794 | G=342959
+r16: A=HAWAII | B=7650430 | C=167825 | D=1912898 | E=0 | F=1812871 | G=0
+r17: A=IDAHO | B=3674588 | C=4668 | D=6408 | E=0 | F=98498 | G=24673
+r18: A=ILLINOIS | B=27603246 | C=249748 | D=2195041 | E=16863425 | F=375707 | G=903463
+r19: A=INDIANA | B=9951786 | C=12185 | D=701548 | E=50012 | F=4547006 | G=161764
+r20: A=IOWA | B=6210137 | C=39324 | D=396610 | E=0 | F=9384 | G=867594
+r21: A=KANSAS | B=3025516 | C=42249 | D=953071 | E=31456 | F=246181 | G=41848
+r22: A=KENTUCKY | B=8311603 | C=7027 | D=99599 | E=52524 | F=408709 | G=1494835
+r23: A=LOUISIANA | B=5092664 | C=50836 | D=154273 | E=0 | F=671355 | G=87314
+r24: A=MAINE | B=2757671 | C=403391 | D=95031 | E=669993 | F=220702 | G=237536
+r25: A=MARYLAND | B=23417749 | C=804328 | D=326475 | E=2999267 | F=1145831 | G=8757181
+r26: A=MASSACHUSETTS | B=9149833 | C=11288 | D=279766 | E=269 | F=71059 | G=737586
+r27: A=MICHIGAN | B=25767532 | C=129575 | D=2036607 | E=856988 | F=1349501 | G=865468
+r28: A=MINNESOTA | B=8523532 | C=16335 | D=108668 | E=0 | F=209708 | G=26695
+r29: A=MISSISSIPPI | B=28093078 | C=67942 | D=357257 | E=1112254 | F=4899711 | G=4953944
+r30: A=MISSOURI | B=12897577 | C=310445 | D=65891 | E=53179 | F=402883 | G=226191
+r31: A=MONTANA | B=781508 | C=5666 | D=4446 | E=14097 | F=13079 | G=80439
+r32: A=NEBRASKA | B=3926369 | C=0 | D=148082 | E=0 | F=63605 | G=2097212
+r33: A=NEVADA | B=3100360 | C=1590 | D=3801 | E=77382 | F=234279 | G=757130
+r34: A=NEW HAMPSHIRE | B=1150331 | C=39985 | D=15491 | E=168868 | F=205561 | G=20
+r35: A=NEW JERSEY | B=18823551 | C=476533 | D=522831 | E=55621 | F=289504 | G=741351
+r36: A=NEW MEXICO | B=4817023 | C=806822 | D=245651 | E=314712 | F=517287 | G=377844
+r37: A=NEW YORK | B=54698654 | C=18677793 | D=4184111 | E=0 | F=1006437 | G=1323709
+r38: A=NORTH CAROLINA | B=24186853 | C=788382 | D=2473362 | E=0 | F=2584309 | G=4686693
+r39: A=NORTH DAKOTA | B=8579295 | C=1350 | D=190128 | E=0 | F=5295733 | G=45460
+r40: A=OHIO | B=37408392 | C=2915663 | D=3169729 | E=708939 | F=571447 | G=5758784
+r41: A=OKLAHOMA | B=5813645 | C=775 | D=12561 | E=44735 | F=51522 | G=1168335
+r42: A=OREGON | B=7076472 | C=23835 | D=126489 | E=0 | F=78077 | G=2914455
+r43: A=PENNSYLVANIA | B=7928160 | C=401762 | D=346595 | E=1365327 | F=624151 | G=50769
+r44: A=PUERTO RICO | B=10184459 | C=746371 | D=31657 | E=4606374 | F=142397 | G=1670461
+r45: A=RHODE ISLAND | B=2113671 | C=129259 | D=799265 | E=47269 | F=161576 | G=0
+r46: A=SOUTH CAROLINA | B=6768997 | C=240625 | D=194554 | E=1504988 | F=413683 | G=3655135
+r47: A=SOUTH DAKOTA | B=2281236 | C=13962 | D=6969 | E=18 | F=6109 | G=0
+r48: A=TENNESSEE | B=24455772 | C=878284 | D=969569 | E=2593316 | F=475943 | G=16634717
+r49: A=TEXAS | B=43393981 | C=1613573 | D=8138675 | E=0 | F=70614 | G=13530625
+r50: A=UTAH | B=4157647 | C=4055 | D=15505 | E=13017 | F=122621 | G=116734
+r51: A=VERMONT | B=848834 | C=4254 | D=13739 | E=2558 | F=98 | G=226766
+r52: A=VIRGIN ISLANDS | B=1357136 | C=205410 | D=668844 | E=0 | F=15986 | G=402525
+r53: A=VIRGINIA | B=9365271 | C=8747 | D=249349 | E=0 | F=4788 | G=1671591
+r54: A=WASHINGTON | B=6213944 | C=81378 | D=39437 | E=38335 | F=187840 | G=1852852
+r55: A=WEST VIRGINIA | B=7653229 | C=0 | D=0 | E=0 | F=0 | G=0
+r56: A=WISCONSIN | B=11915547 | C=19367 | D=589469 | E=0 | F=70600 | G=831990
+r57: A=WYOMING | B=358657 | C=0 | D=92597 | E=0 | F=24313 | G=77065
+r58: A=TOTALS | B=676886977 | C=33116100 | D=39323219 | E=42864200 | F=56765449 | G=112174468
+r59: (blank)
+r60: A=Source: Form OCSE-34, Part 1 and Part 2, Line 9b
+r61: A=line 1
+r62: A=line 9
+r63: A=line 10
+r64: A=line 11
+r65: A=line 12
+r66: A=line 13
+r67: A=Formula: OCSE-34, Part 1, Line 9b/OCSE-34, Part 2 by categories & ages
+r68: A=1/ All data are for the 4th quarter.
+r69: A=2/ CP - Custodial Parties. NCP - NonCustodial Parents.
+
+### Sheet "P-20": 70 rows x 9 columns (Excel rows 1..70, columns A..I)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-20 Net UDC by Age, FY 2024 1/
+r2: (blank)
+r3: A=STATES | B=Net UDC Collections | C=Up to 2 Business Days of Receipt | D=More Than 2 Days but Not More Than 30 Days | E=More Than 30 Days but Not More Than 6 Months | F=More Than 6 Months but Not More Than 1 Year | G=More Than 1 Year but Not More Than 3 Years | H=More Than 3 Years but Not More Than 5 Years | I=More Than 5 Years
+r4: A=ALABAMA | B=24339133 | C=7396642 | D=2815938 | E=4522527 | F=907593 | G=1365162 | H=1354491 | I=5976780
+r5: A=ALASKA | B=1398915 | C=102820 | D=714048 | E=509832 | F=60398 | G=5038 | H=6779 | I=0
+r6: A=ARIZONA | B=10372695 | C=147220 | D=2325796 | E=5239302 | F=635756 | G=1248767 | H=411746 | I=364108
+r7: A=ARKANSAS | B=2438184 | C=10599 | D=288815 | E=1703898 | F=141163 | G=89595 | H=50095 | I=154019
+r8: A=CALIFORNIA | B=64485978 | C=9225041 | D=31560713 | E=14960229 | F=1918125 | G=2488633 | H=1162768 | I=3170469
+r9: A=COLORADO | B=2374777 | C=461811 | D=181583 | E=1509761 | F=122895 | G=79926 | H=14915 | I=3886
+r10: A=CONNECTICUT | B=3495536 | C=551710 | D=577857 | E=1842753 | F=155221 | G=208311 | H=154318 | I=5366
+r11: A=DELAWARE | B=6277123 | C=85465 | D=1086955 | E=2101209 | F=946235 | G=1147995 | H=551924 | I=357340
+r12: A=DIST. OF COL. | B=1725532 | C=17249 | D=136564 | E=428028 | F=206737 | G=411865 | H=218514 | I=306575
+r13: A=FLORIDA | B=48009542 | C=7404092 | D=9739198 | E=20365207 | F=4705422 | G=2994098 | H=637291 | I=2164234
+r14: A=GEORGIA | B=14667430 | C=72224 | D=739326 | E=13662419 | F=54843 | G=117850 | H=20607 | I=161
+r15: A=GUAM | B=5816196 | C=8446 | D=182868 | E=465966 | F=175638 | G=351955 | H=342955 | I=4288368
+r16: A=HAWAII | B=7650430 | C=194544 | D=1258490 | E=1819323 | F=186832 | G=516602 | H=451189 | I=3223450
+r17: A=IDAHO | B=3674588 | C=474100 | D=2171939 | E=962435 | F=17020 | G=17652 | H=11372 | I=20070
+r18: A=ILLINOIS | B=27603246 | C=1088028 | D=2755141 | E=6013762 | F=362147 | G=8455487 | H=4149903 | I=4778778
+r19: A=INDIANA | B=9951786 | C=799423 | D=4121351 | E=3279824 | F=647542 | G=676503 | H=238208 | I=188935
+r20: A=IOWA | B=6210137 | C=0 | D=547768 | E=830140 | F=146750 | G=341303 | H=518364 | I=3825812
+r21: A=KANSAS | B=3025516 | C=1440659 | D=169999 | E=1289023 | F=60450 | G=59408 | H=1017 | I=4960
+r22: A=KENTUCKY | B=8311603 | C=456711 | D=3227970 | E=3690745 | F=611807 | G=250369 | H=74001 | I=0
+r23: A=LOUISIANA | B=5092664 | C=54575 | D=841102 | E=3108244 | F=420113 | G=589592 | H=57147 | I=21891
+r24: A=MAINE | B=2757671 | C=143126 | D=320589 | E=746056 | F=156933 | G=375261 | H=289777 | I=725929
+r25: A=MARYLAND | B=23417749 | C=2021787 | D=2748469 | E=5499577 | F=4295853 | G=8193582 | H=602817 | I=55664
+r26: A=MASSACHUSETTS | B=9149833 | C=997149 | D=5345459 | E=2224046 | F=209118 | G=319000 | H=6044 | I=49017
+r27: A=MICHIGAN | B=25767532 | C=2834125 | D=13146107 | E=6119017 | F=818954 | G=1009612 | H=750724 | I=1088993
+r28: A=MINNESOTA | B=8523532 | C=1724583 | D=3422147 | E=3104055 | F=118018 | G=127107 | H=21198 | I=6424
+r29: A=MISSISSIPPI | B=28093078 | C=2694518 | D=5019446 | E=7392003 | F=2613987 | G=6786994 | H=3586130 | I=0
+r30: A=MISSOURI | B=12897577 | C=1247965 | D=8568381 | E=2502239 | F=111750 | G=363865 | H=80600 | I=22777
+r31: A=MONTANA | B=781508 | C=50261 | D=174773 | E=500143 | F=38066 | G=12648 | H=2854 | I=2763
+r32: A=NEBRASKA | B=3926369 | C=115327 | D=200423 | E=1172007 | F=363416 | G=1234045 | H=122458 | I=718693
+r33: A=NEVADA | B=3100360 | C=373871 | D=760261 | E=1637066 | F=138145 | G=190782 | H=190 | I=45
+r34: A=NEW HAMPSHIRE | B=1150331 | C=114025 | D=315358 | E=435913 | F=68182 | G=46384 | H=49156 | I=121313
+r35: A=NEW JERSEY | B=18823551 | C=1434359 | D=8997522 | E=7209407 | F=510278 | G=510592 | H=85215 | I=76178
+r36: A=NEW MEXICO | B=4817023 | C=131891 | D=1085559 | E=1477421 | F=441820 | G=815629 | H=384049 | I=480654
+r37: A=NEW YORK | B=54698654 | C=8779753 | D=22926138 | E=3733071 | F=1229894 | G=1802200 | H=823761 | I=15403837
+r38: A=NORTH CAROLINA | B=24186853 | C=1629599 | D=5067884 | E=6719199 | F=3026792 | G=4168134 | H=1887671 | I=1687574
+r39: A=NORTH DAKOTA | B=8579295 | C=4666262 | D=2057684 | E=1180768 | F=153454 | G=225548 | H=62909 | I=232670
+r40: A=OHIO | B=37408392 | C=7642672 | D=4621884 | E=9737608 | F=2615445 | G=3989736 | H=2745638 | I=6055409
+r41: A=OKLAHOMA | B=5813645 | C=353989 | D=2359578 | E=2796109 | F=118009 | G=118772 | H=67188 | I=0
+r42: A=OREGON | B=7076472 | C=128236 | D=2515135 | E=3888413 | F=144791 | G=311000 | H=82076 | I=6821
+r43: A=PENNSYLVANIA | B=7928160 | C=909304 | D=1449487 | E=2742153 | F=333870 | G=1010002 | H=854454 | I=628890
+r44: A=PUERTO RICO | B=10184459 | C=72278 | D=397756 | E=2384694 | F=618216 | G=1613664 | H=1516769 | I=3581082
+r45: A=RHODE ISLAND | B=2113671 | C=141726 | D=535317 | E=508720 | F=129462 | G=342448 | H=112085 | I=343913
+r46: A=SOUTH CAROLINA | B=6768997 | C=83469 | D=335547 | E=1208627 | F=137863 | G=252742 | H=272611 | I=4478138
+r47: A=SOUTH DAKOTA | B=2281236 | C=265257 | D=985142 | E=861154 | F=85002 | G=79565 | H=4585 | I=531
+r48: A=TENNESSEE | B=24455772 | C=53673 | D=556063 | E=3079338 | F=1156222 | G=3328182 | H=3418125 | I=12864169
+r49: A=TEXAS | B=43393981 | C=1913094 | D=11031511 | E=14156103 | F=6681248 | G=6526603 | H=3450173 | I=-364751
+r50: A=UTAH | B=4157647 | C=283178 | D=2081738 | E=1554212 | F=131392 | G=86727 | H=20400 | I=0
+r51: A=VERMONT | B=848834 | C=112986 | D=274653 | E=267174 | F=41385 | G=102617 | H=10224 | I=39795
+r52: A=VIRGIN ISLANDS | B=1357136 | C=0 | D=24287 | E=111394 | F=125769 | G=306211 | H=264015 | I=525460
+r53: A=VIRGINIA | B=9365271 | C=1078827 | D=4277675 | E=3564685 | F=154670 | G=195700 | H=72578 | I=21136
+r54: A=WASHINGTON | B=6213944 | C=1789151 | D=2214749 | E=2049092 | F=130197 | G=30427 | H=52 | I=276
+r55: A=WEST VIRGINIA | B=7653229 | C=0 | D=7653229 | E=0 | F=0 | G=0 | H=0 | I=0
+r56: A=WISCONSIN | B=11915547 | C=2970603 | D=5056575 | E=2910523 | F=455113 | G=428628 | H=93208 | I=897
+r57: A=WYOMING | B=358657 | C=152764 | D=46527 | E=48422 | F=24200 | G=11393 | H=6354 | I=68997
+r58: A=TOTALS | B=676886977 | C=76901167 | D=192016474 | E=191825036 | F=39860201 | G=66331911 | H=32173692 | I=77778496
+r59: (blank)
+r60: A=Source: Form OCSE-34, Part 1 and Part 2, Line 9b
+r61: A=line 1
+r62: A=line 14
+r63: A=line 15
+r64: A=line 16
+r65: A=line 17
+r66: A=line 18
+r67: A=line 19
+r68: A=line 20
+r69: A=Formula: OCSE-34, Part 1, Line 9b/OCSE-34, Part 2 by categories & ages
+r70: A=1/ All data are for the 4th quarter.
+
+### Sheet "P-21": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-21 Collections Forwarded to Non-IV-D Cases for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=141188098 | C=134628322 | D=128502614 | E=122990064 | F=121725026
+r5: A=ALASKA | B=1363572 | C=885092 | D=1444866 | E=1095998 | F=1010496
+r6: A=ARIZONA | B=259382313 | C=220541746 | D=208861160 | E=199513061 | F=198127294
+r7: A=ARKANSAS | B=35597682 | C=31019068 | D=26796750 | E=23625110 | F=21634197
+r8: A=CALIFORNIA | B=166195299 | C=150124780 | D=133971103 | E=121399998 | F=110614008
+r9: A=COLORADO | B=119768200 | C=119682962 | D=118920088 | E=116943851 | F=115866853
+r10: A=CONNECTICUT | B=32025062 | C=28855313 | D=25793847 | E=23128015 | F=21345792
+r11: A=DELAWARE | B=4814604 | C=4395629 | D=3947602 | E=3509621 | F=3261691
+r12: A=DIST. OF COL. | B=2030180 | C=1924820 | D=1698114 | E=1625904 | F=1701659
+r13: A=FLORIDA | B=313003994 | C=287641590 | D=265942008 | E=246504439 | F=231703363
+r14: A=GEORGIA | B=31792688 | C=29551327 | D=26348227 | E=24011841 | F=22324100
+r15: A=GUAM | B=65671 | C=60865 | D=63498 | E=60520 | F=50070
+r16: A=HAWAII | B=8245212 | C=7489105 | D=7297980 | E=6588436 | F=6035966
+r17: A=IDAHO | B=866981 | C=804384 | D=751835 | E=599763 | F=600791
+r18: A=ILLINOIS | B=470630899 | C=430815687 | D=403056944 | E=373502925 | F=354469681
+r19: A=INDIANA | B=183261522 | C=169501258 | D=164531356 | E=162054814 | F=155372071
+r20: A=IOWA | B=65025121 | C=63103658 | D=61825148 | E=59211828 | F=56553653
+r21: A=KANSAS | B=124118760 | C=115167935 | D=109150368 | E=105203470 | F=100992055
+r22: A=KENTUCKY | B=16540752 | C=14410883 | D=12537927 | E=10862336 | F=9581691
+r23: A=LOUISIANA | B=3197615 | C=2589311 | D=2468907 | E=2047918 | F=1729379
+r24: A=MAINE | B=686177 | C=672700 | D=631459 | E=615034 | F=618614
+r25: A=MARYLAND | B=8977412 | C=8444070 | D=10484468 | E=11266192 | F=10228366
+r26: A=MASSACHUSETTS | B=6979038 | C=7458398 | D=7435386 | E=7993515 | F=8229944
+r27: A=MICHIGAN | B=70015070 | C=71325280 | D=70837189 | E=71654232 | F=70498193
+r28: A=MINNESOTA | B=7620135 | C=10470769 | D=9314050 | E=8666875 | F=7599141
+r29: A=MISSISSIPPI | B=2018461 | C=1944166 | D=1836284 | E=1699093 | F=1551061
+r30: A=MISSOURI | B=57552150 | C=52613427 | D=48767901 | E=47164402 | F=44682633
+r31: A=MONTANA | B=233356 | C=174240 | D=133300 | E=116213 | F=80425
+r32: A=NEBRASKA | B=19871158 | C=18000964 | D=16160542 | E=14473138 | F=13544566
+r33: A=NEVADA | B=76108 | C=57823 | D=17749 | E=0 | F=1222
+r34: A=NEW HAMPSHIRE | B=370477 | C=309334 | D=264781 | E=259334 | F=228856
+r35: A=NEW JERSEY | B=121356096 | C=121190557 | D=121335588 | E=121157584 | F=121813053
+r36: A=NEW MEXICO | B=932687 | C=582532 | D=648305 | E=532960 | F=520422
+r37: A=NEW YORK | B=3244950 | C=2811944 | D=3083535 | E=2885025 | F=2366487
+r38: A=NORTH CAROLINA | B=21159701 | C=19470743 | D=18150747 | E=17227611 | F=15766483
+r39: A=NORTH DAKOTA | B=27429982 | C=26884487 | D=26229755 | E=24884522 | F=24172382
+r40: A=OHIO | B=94691038 | C=90605270 | D=88780815 | E=85044684 | F=81406806
+r41: A=OKLAHOMA | B=8876579 | C=7715791 | D=6854758 | E=6300098 | F=5740632
+r42: A=OREGON | B=2750798 | C=2287006 | D=2035066 | E=1711486 | F=1534301
+r43: A=PENNSYLVANIA | B=85445958 | C=78666599 | D=71833707 | E=69106011 | F=67125048
+r44: A=PUERTO RICO | B=4642770 | C=4091131 | D=3469336 | E=2860360 | F=2358598
+r45: A=RHODE ISLAND | B=11719847 | C=10894195 | D=10267004 | E=9471070 | F=9195352
+r46: A=SOUTH CAROLINA | B=40747185 | C=36761985 | D=35749400 | E=35130181 | F=33999863
+r47: A=SOUTH DAKOTA | B=1117607 | C=1009863 | D=1084303 | E=1084601 | F=1096877
+r48: A=TENNESSEE | B=31021332 | C=29159560 | D=28097235 | E=26286761 | F=24619742
+r49: A=TEXAS | B=554922965 | C=531674164 | D=518344090 | E=500521267 | F=481977413
+r50: A=UTAH | B=75129 | C=72731 | D=52958 | E=37878 | F=33921
+r51: A=VERMONT | B=4482383 | C=4653484 | D=4376271 | E=4097031 | F=4230326
+r52: A=VIRGIN ISLANDS | B=95326 | C=74954 | D=81348 | E=71633 | F=57832
+r53: A=VIRGINIA | B=17242824 | C=15478887 | D=13985099 | E=12639448 | F=11089788
+r54: A=WASHINGTON | B=1996178 | C=1676068 | D=819262 | E=521293 | F=503171
+r55: A=WEST VIRGINIA | B=5166069 | C=5645871 | D=6271685 | E=6558327 | F=6921818
+r56: A=WISCONSIN | B=254338114 | C=243075695 | D=232057601 | E=222009324 | F=210785531
+r57: A=WYOMING | B=8174200 | C=7160031 | D=6587520 | E=6152673 | F=5990863
+r58: A=TOTALS | B=3455143485 | C=3226308454 | D=3069988839 | E=2924679768 | F=2805269566
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 4a, column G.
+r61: A=Note: These data are not reflected in distributed collections shown elsewhere in this repo...
+
+### Sheet "P-22": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-22 Collections Sent to Other States, FY 2024
+r2: (blank)
+r3: A=STATES | B=Total | C=Current Assistance | D=Former Assistance | E=Medicaid Never Assistance | F=Never Assistance 1/
+r4: A=ALABAMA | B=27869183 | C=607010 | D=1597098 | E=3583 | F=25661492
+r5: A=ALASKA | B=7616384 | C=323542 | D=2327692 | E=943079 | F=4022071
+r6: A=ARIZONA | B=29296456 | C=3912238 | D=6527308 | E=3884485 | F=14972425
+r7: A=ARKANSAS | B=14529273 | C=1484204 | D=0 | E=4317793 | F=8727276
+r8: A=CALIFORNIA | B=77708743 | C=2839807 | D=13786466 | E=10936856 | F=50145614
+r9: A=COLORADO | B=28148542 | C=2840860 | D=4563801 | E=0 | F=20743881
+r10: A=CONNECTICUT | B=13920121 | C=1706045 | D=4369818 | E=3017403 | F=4826855
+r11: A=DELAWARE | B=6211285 | C=322 | D=317058 | E=408332 | F=5485573
+r12: A=DIST. OF COL. | B=6216606 | C=641968 | D=142290 | E=0 | F=5432348
+r13: A=FLORIDA | B=108397949 | C=6025551 | D=30279553 | E=22908659 | F=49184186
+r14: A=GEORGIA | B=65629154 | C=5089848 | D=15837290 | E=16787479 | F=27914537
+r15: A=GUAM | B=527449 | C=7136 | D=278662 | E=0 | F=241651
+r16: A=HAWAII | B=5623876 | C=348974 | D=658941 | E=1047452 | F=3568509
+r17: A=IDAHO | B=9998535 | C=834345 | D=2446182 | E=464556 | F=6253452
+r18: A=ILLINOIS | B=48615046 | C=5569459 | D=5932684 | E=8689445 | F=28423458
+r19: A=INDIANA | B=30346915 | C=1920 | D=3001247 | E=5719415 | F=21624333
+r20: A=IOWA | B=15207948 | C=1868997 | D=1966284 | E=4987130 | F=6385537
+r21: A=KANSAS | B=13667624 | C=1447092 | D=1695542 | E=9367201 | F=1157789
+r22: A=KENTUCKY | B=18411331 | C=1168839 | D=3126484 | E=4339163 | F=9776845
+r23: A=LOUISIANA | B=24525622 | C=2028499 | D=370220 | E=7221722 | F=14905181
+r24: A=MAINE | B=4708406 | C=222942 | D=17635 | E=936288 | F=3531541
+r25: A=MARYLAND | B=33226849 | C=212277 | D=1271376 | E=283329 | F=31459867
+r26: A=MASSACHUSETTS | B=24683985 | C=51577 | D=3526070 | E=387068 | F=20719270
+r27: A=MICHIGAN | B=24782890 | C=19086 | D=3573012 | E=3539170 | F=17651622
+r28: A=MINNESOTA | B=17183669 | C=601205 | D=4246738 | E=5888762 | F=6446964
+r29: A=MISSISSIPPI | B=15837211 | C=1174261 | D=321163 | E=49199 | F=14292588
+r30: A=MISSOURI | B=26089121 | C=0 | D=12448804 | E=2995182 | F=10645135
+r31: A=MONTANA | B=6824273 | C=173486 | D=526918 | E=116935 | F=6006934
+r32: A=NEBRASKA | B=8792260 | C=81328 | D=1755224 | E=2129309 | F=4826399
+r33: A=NEVADA | B=24016505 | C=1145811 | D=6598175 | E=2663915 | F=13608604
+r34: A=NEW HAMPSHIRE | B=5219856 | C=276600 | D=1229739 | E=639260 | F=3074257
+r35: A=NEW JERSEY | B=44767493 | C=2545 | D=5648424 | E=207646 | F=38908878
+r36: A=NEW MEXICO | B=8672723 | C=260933 | D=0 | E=698989 | F=7712801
+r37: A=NEW YORK | B=97286952 | C=13945748 | D=307374 | E=7172 | F=83026658
+r38: A=NORTH CAROLINA | B=40762495 | C=4023021 | D=60875 | E=6998715 | F=29679884
+r39: A=NORTH DAKOTA | B=8524163 | C=1128596 | D=834575 | E=1510660 | F=5050332
+r40: A=OHIO | B=34194814 | C=4342989 | D=6088839 | E=9773072 | F=13989914
+r41: A=OKLAHOMA | B=18037901 | C=4526204 | D=4091259 | E=2094970 | F=7325468
+r42: A=OREGON | B=22988130 | C=1107638 | D=5273237 | E=2266577 | F=14340678
+r43: A=PENNSYLVANIA | B=43695463 | C=2296813 | D=4840033 | E=4319435 | F=32239182
+r44: A=PUERTO RICO | B=26541516 | C=5503208 | D=1086019 | E=0 | F=19952289
+r45: A=RHODE ISLAND | B=4088889 | C=533631 | D=695459 | E=644123 | F=2215676
+r46: A=SOUTH CAROLINA | B=31086213 | C=874777 | D=5178517 | E=5555987 | F=19476932
+r47: A=SOUTH DAKOTA | B=6263337 | C=626023 | D=2609562 | E=64376 | F=2963376
+r48: A=TENNESSEE | B=35581567 | C=2520 | D=5246289 | E=1361390 | F=28971368
+r49: A=TEXAS | B=107031017 | C=2935817 | D=26337871 | E=21073021 | F=56684308
+r50: A=UTAH | B=11120020 | C=338408 | D=2201850 | E=1255608 | F=7324154
+r51: A=VERMONT | B=2039428 | C=194238 | D=528552 | E=344156 | F=972482
+r52: A=VIRGIN ISLANDS | B=1036175 | C=35483 | D=68324 | E=197003 | F=735365
+r53: A=VIRGINIA | B=40319352 | C=3366740 | D=101502 | E=5741094 | F=31110016
+r54: A=WASHINGTON | B=32062634 | C=3416491 | D=4814434 | E=2477172 | F=21354537
+r55: A=WEST VIRGINIA | B=8645623 | C=348872 | D=921765 | E=1152283 | F=6222703
+r56: A=WISCONSIN | B=17799995 | C=3042268 | D=2179635 | E=6581751 | F=5996341
+r57: A=WYOMING | B=5926542 | C=612319 | D=8578 | E=1304286 | F=4001359
+r58: A=TOTALS | B=1392305509 | C=96170511 | D=213862447 | E=200301656 | F=881970895
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 4b.
+r61: A=1/ Never Assistance Collections reported on form OCSE-34 are those made on behalf of famil...
+
+### Sheet "P-23": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-23 Current Assistance Collections Sent to Other States for Five Consecutive Fiscal...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=841994 | C=765088 | D=691370 | E=701916 | F=607010
+r5: A=ALASKA | B=708676 | C=374263 | D=544639 | E=383336 | F=323542
+r6: A=ARIZONA | B=5693022 | C=5604650 | D=4647982 | E=4179983 | F=3912238
+r7: A=ARKANSAS | B=2094888 | C=1872427 | D=1597696 | E=1577920 | F=1484204
+r8: A=CALIFORNIA | B=4938257 | C=4983334 | D=4086431 | E=3142742 | F=2839807
+r9: A=COLORADO | B=3919901 | C=3797972 | D=3143701 | E=2913127 | F=2840860
+r10: A=CONNECTICUT | B=40005 | C=27295 | D=43685 | E=454032 | F=1706045
+r11: A=DELAWARE | B=158 | C=0 | D=938 | E=684 | F=322
+r12: A=DIST. OF COL. | B=703839 | C=602097 | D=657074 | E=688934 | F=641968
+r13: A=FLORIDA | B=7112682 | C=7085399 | D=6548431 | E=6455402 | F=6025551
+r14: A=GEORGIA | B=5948457 | C=5713213 | D=5212756 | E=5078912 | F=5089848
+r15: A=GUAM | B=2440 | C=10001 | D=3756 | E=3355 | F=7136
+r16: A=HAWAII | B=476968 | C=543907 | D=454004 | E=464939 | F=348974
+r17: A=IDAHO | B=1089189 | C=847809 | D=892488 | E=832520 | F=834345
+r18: A=ILLINOIS | B=8567305 | C=7365840 | D=7292213 | E=6361606 | F=5569459
+r19: A=INDIANA | B=7106 | C=4815 | D=6545 | E=14718 | F=1920
+r20: A=IOWA | B=2294234 | C=2065309 | D=1901595 | E=1880035 | F=1868997
+r21: A=KANSAS | B=2229746 | C=1864494 | D=1778831 | E=1696432 | F=1447092
+r22: A=KENTUCKY | B=1395547 | C=1282408 | D=1298376 | E=1275316 | F=1168839
+r23: A=LOUISIANA | B=2602643 | C=2478880 | D=2267049 | E=2250328 | F=2028499
+r24: A=MAINE | B=290164 | C=274672 | D=224069 | E=221624 | F=222942
+r25: A=MARYLAND | B=1065386 | C=931284 | D=187260 | E=124839 | F=212277
+r26: A=MASSACHUSETTS | B=46880 | C=67101 | D=60111 | E=34803 | F=51577
+r27: A=MICHIGAN | B=21349 | C=10678 | D=22579 | E=14190 | F=19086
+r28: A=MINNESOTA | B=760806 | C=702979 | D=618784 | E=670488 | F=601205
+r29: A=MISSISSIPPI | B=1940972 | C=1791915 | D=1477160 | E=1342303 | F=1174261
+r30: A=MISSOURI | B=0 | C=0 | D=0 | E=0 | F=0
+r31: A=MONTANA | B=251993 | C=236631 | D=224780 | E=166199 | F=173486
+r32: A=NEBRASKA | B=126831 | C=99635 | D=87605 | E=94046 | F=81328
+r33: A=NEVADA | B=6875458 | C=6636070 | D=6052863 | E=1024122 | F=1145811
+r34: A=NEW HAMPSHIRE | B=389910 | C=326762 | D=348033 | E=336073 | F=276600
+r35: A=NEW JERSEY | B=3248 | C=3789 | D=3059 | E=2545 | F=2545
+r36: A=NEW MEXICO | B=-528540 | C=-177214 | D=84799 | E=220628 | F=260933
+r37: A=NEW YORK | B=18053094 | C=19019420 | D=13997906 | E=13581052 | F=13945748
+r38: A=NORTH CAROLINA | B=4586174 | C=4301754 | D=4142296 | E=3959021 | F=4023021
+r39: A=NORTH DAKOTA | B=1370645 | C=1266767 | D=1224237 | E=1197922 | F=1128596
+r40: A=OHIO | B=5320962 | C=5524314 | D=4697304 | E=4563621 | F=4342989
+r41: A=OKLAHOMA | B=6074105 | C=5404799 | D=4817147 | E=4903789 | F=4526204
+r42: A=OREGON | B=1299988 | C=1457410 | D=1177872 | E=1100087 | F=1107638
+r43: A=PENNSYLVANIA | B=2668009 | C=2828377 | D=2291044 | E=2390364 | F=2296813
+r44: A=PUERTO RICO | B=9256618 | C=8550727 | D=6765805 | E=5821460 | F=5503208
+r45: A=RHODE ISLAND | B=675895 | C=675923 | D=544595 | E=517569 | F=533631
+r46: A=SOUTH CAROLINA | B=2230014 | C=1384341 | D=1062404 | E=1005761 | F=874777
+r47: A=SOUTH DAKOTA | B=693906 | C=681502 | D=704427 | E=690292 | F=626023
+r48: A=TENNESSEE | B=1835 | C=746 | D=-320 | E=-216 | F=2520
+r49: A=TEXAS | B=3711157 | C=3055875 | D=2618700 | E=2721918 | F=2935817
+r50: A=UTAH | B=368035 | C=346338 | D=358402 | E=390148 | F=338408
+r51: A=VERMONT | B=180685 | C=202999 | D=170400 | E=164938 | F=194238
+r52: A=VIRGIN ISLANDS | B=48898 | C=64778 | D=36561 | E=38024 | F=35483
+r53: A=VIRGINIA | B=4188673 | C=4093081 | D=3685949 | E=3730404 | F=3366740
+r54: A=WASHINGTON | B=5241905 | C=5107480 | D=4032374 | E=3782886 | F=3416491
+r55: A=WEST VIRGINIA | B=542248 | C=425393 | D=426756 | E=378972 | F=348872
+r56: A=WISCONSIN | B=3470857 | C=3577645 | D=3313529 | E=3094585 | F=3042268
+r57: A=WYOMING | B=678580 | C=647661 | D=669118 | E=565069 | F=612319
+r58: A=TOTALS | B=132573797 | C=126810833 | D=109197168 | E=99205763 | F=96170511
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 4b, columns (A+B).
+
+### Sheet "P-24": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-24 Former Assistance Collections Sent to Other States for Five Consecutive Fiscal ...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=1812067 | C=1772078 | D=1562608 | E=1704730 | F=1597098
+r5: A=ALASKA | B=2968179 | C=2056640 | D=2566454 | E=2559967 | F=2327692
+r6: A=ARIZONA | B=8549131 | C=8981290 | D=7021742 | E=6922144 | F=6527308
+r7: A=ARKANSAS | B=0 | C=0 | D=0 | E=0 | F=0
+r8: A=CALIFORNIA | B=19867226 | C=19956409 | D=17613207 | E=14615178 | F=13786466
+r9: A=COLORADO | B=4652936 | C=4795372 | D=4472111 | E=4469661 | F=4563801
+r10: A=CONNECTICUT | B=2968107 | C=2998219 | D=2866687 | E=3265114 | F=4369818
+r11: A=DELAWARE | B=348210 | C=373546 | D=323980 | E=299767 | F=317058
+r12: A=DIST. OF COL. | B=208449 | C=179144 | D=143005 | E=128447 | F=142290
+r13: A=FLORIDA | B=31944350 | C=33118591 | D=30888722 | E=30404839 | F=30279553
+r14: A=GEORGIA | B=16281259 | C=16965725 | D=16482746 | E=16281482 | F=15837290
+r15: A=GUAM | B=296992 | C=324232 | D=287588 | E=265162 | F=278662
+r16: A=HAWAII | B=946295 | C=811979 | D=806033 | E=832265 | F=658941
+r17: A=IDAHO | B=2645989 | C=2402416 | D=2449776 | E=2430001 | F=2446182
+r18: A=ILLINOIS | B=6955029 | C=6889342 | D=6610811 | E=6512400 | F=5932684
+r19: A=INDIANA | B=4868288 | C=4657555 | D=3981715 | E=3418875 | F=3001247
+r20: A=IOWA | B=2336660 | C=2127186 | D=2096762 | E=1910775 | F=1966284
+r21: A=KANSAS | B=2276046 | C=2145746 | D=1926963 | E=1903745 | F=1695542
+r22: A=KENTUCKY | B=3274764 | C=3149907 | D=3135559 | E=3044402 | F=3126484
+r23: A=LOUISIANA | B=445512 | C=411405 | D=394774 | E=360726 | F=370220
+r24: A=MAINE | B=54214 | C=37426 | D=31098 | E=26482 | F=17635
+r25: A=MARYLAND | B=1557341 | C=1552092 | D=1374724 | E=1285922 | F=1271376
+r26: A=MASSACHUSETTS | B=4754970 | C=4553587 | D=3564295 | E=3712243 | F=3526070
+r27: A=MICHIGAN | B=5677031 | C=6055013 | D=3927029 | E=3718218 | F=3573012
+r28: A=MINNESOTA | B=5095140 | C=4994741 | D=4323932 | E=4393191 | F=4246738
+r29: A=MISSISSIPPI | B=388752 | C=383771 | D=336618 | E=334456 | F=321163
+r30: A=MISSOURI | B=14171083 | C=14111733 | D=13165371 | E=13343122 | F=12448804
+r31: A=MONTANA | B=704959 | C=602568 | D=603984 | E=587946 | F=526918
+r32: A=NEBRASKA | B=2212198 | C=2040790 | D=1975854 | E=1823561 | F=1755224
+r33: A=NEVADA | B=4388013 | C=4578804 | D=4521442 | E=6259781 | F=6598175
+r34: A=NEW HAMPSHIRE | B=975320 | C=1092257 | D=1028856 | E=1067338 | F=1229739
+r35: A=NEW JERSEY | B=6340176 | C=6779799 | D=5913612 | E=5748455 | F=5648424
+r36: A=NEW MEXICO | B=0 | C=0 | D=0 | E=0 | F=0
+r37: A=NEW YORK | B=659246 | C=700907 | D=544537 | E=452109 | F=307374
+r38: A=NORTH CAROLINA | B=130373 | C=110539 | D=86734 | E=75733 | F=60875
+r39: A=NORTH DAKOTA | B=955134 | C=875075 | D=1045706 | E=892294 | F=834575
+r40: A=OHIO | B=6676895 | C=7217614 | D=6357782 | E=6372735 | F=6088839
+r41: A=OKLAHOMA | B=3712174 | C=3851920 | D=3583137 | E=3799473 | F=4091259
+r42: A=OREGON | B=6521233 | C=7080914 | D=5677291 | E=5394391 | F=5273237
+r43: A=PENNSYLVANIA | B=5695079 | C=5919558 | D=4781199 | E=4944631 | F=4840033
+r44: A=PUERTO RICO | B=1534914 | C=1550335 | D=1323241 | E=1128223 | F=1086019
+r45: A=RHODE ISLAND | B=1013269 | C=953820 | D=828622 | E=797446 | F=695459
+r46: A=SOUTH CAROLINA | B=4456237 | C=4533086 | D=4587221 | E=4986230 | F=5178517
+r47: A=SOUTH DAKOTA | B=2804088 | C=2779682 | D=2728855 | E=2599773 | F=2609562
+r48: A=TENNESSEE | B=5745052 | C=5406332 | D=5359951 | E=5003855 | F=5246289
+r49: A=TEXAS | B=33304868 | C=29597260 | D=26224859 | E=24753160 | F=26337871
+r50: A=UTAH | B=2799353 | C=2592174 | D=2427351 | E=2251833 | F=2201850
+r51: A=VERMONT | B=482957 | C=437588 | D=443187 | E=515352 | F=528552
+r52: A=VIRGIN ISLANDS | B=49292 | C=70076 | D=61286 | E=76858 | F=68324
+r53: A=VIRGINIA | B=147260 | C=1956435 | D=110841 | E=163662 | F=101502
+r54: A=WASHINGTON | B=6283444 | C=6699983 | D=5103701 | E=5007764 | F=4814434
+r55: A=WEST VIRGINIA | B=1101002 | C=1045789 | D=1040342 | E=928573 | F=921765
+r56: A=WISCONSIN | B=2095758 | C=2051456 | D=1875648 | E=1945777 | F=2179635
+r57: A=WYOMING | B=12536 | C=8087 | D=7058 | E=7709 | F=8578
+r58: A=TOTALS | B=246144850 | C=246337993 | D=220596607 | E=215727976 | F=213862447
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 4b, columns (C+D).
+
+### Sheet "P-25": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-25 Medicaid Never Assistance Collections Sent to Other States for Five Consecutive...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=5884 | C=5815 | D=6952 | E=3856 | F=3583
+r5: A=ALASKA | B=531348 | C=745163 | D=1051359 | E=1122944 | F=943079
+r6: A=ARIZONA | B=6508216 | C=6307407 | D=5282087 | E=5295591 | F=3884485
+r7: A=ARKANSAS | B=4750269 | C=4590499 | D=4453063 | E=4563670 | F=4317793
+r8: A=CALIFORNIA | B=12755812 | C=13655903 | D=12666750 | E=12643943 | F=10936856
+r9: A=COLORADO | B=0 | C=0 | D=0 | E=0 | F=0
+r10: A=CONNECTICUT | B=1289297 | C=1280507 | D=1107450 | E=1516092 | F=3017403
+r11: A=DELAWARE | B=315431 | C=326353 | D=318919 | E=330190 | F=408332
+r12: A=DIST. OF COL. | B=0 | C=0 | D=0 | E=0 | F=0
+r13: A=FLORIDA | B=21025268 | C=21038121 | D=21848228 | E=22338679 | F=22908659
+r14: A=GEORGIA | B=15257074 | C=16194207 | D=15974943 | E=16548093 | F=16787479
+r15: A=GUAM | B=0 | C=0 | D=0 | E=0 | F=0
+r16: A=HAWAII | B=758872 | C=714251 | D=922018 | E=919389 | F=1047452
+r17: A=IDAHO | B=358496 | C=352948 | D=405202 | E=405365 | F=464556
+r18: A=ILLINOIS | B=9846927 | C=8862299 | D=8721056 | E=8922928 | F=8689445
+r19: A=INDIANA | B=4849613 | C=5204462 | D=4906118 | E=5116840 | F=5719415
+r20: A=IOWA | B=4963274 | C=4801412 | D=4853881 | E=4750805 | F=4987130
+r21: A=KANSAS | B=10664749 | C=10056404 | D=9309196 | E=9658354 | F=9367201
+r22: A=KENTUCKY | B=4252825 | C=4157581 | D=4264755 | E=4294503 | F=4339163
+r23: A=LOUISIANA | B=7155998 | C=7141633 | D=7050806 | E=7221104 | F=7221722
+r24: A=MAINE | B=1072920 | C=1010548 | D=984047 | E=954201 | F=936288
+r25: A=MARYLAND | B=10128153 | C=9821977 | D=6919378 | E=206746 | F=283329
+r26: A=MASSACHUSETTS | B=0 | C=274844 | D=331952 | E=369026 | F=387068
+r27: A=MICHIGAN | B=3991699 | C=4089390 | D=3504954 | E=3503732 | F=3539170
+r28: A=MINNESOTA | B=6459982 | C=6634503 | D=5879921 | E=6006077 | F=5888762
+r29: A=MISSISSIPPI | B=95521 | C=86930 | D=63970 | E=58648 | F=49199
+r30: A=MISSOURI | B=2939199 | C=2978572 | D=2975906 | E=2985683 | F=2995182
+r31: A=MONTANA | B=124573 | C=109301 | D=126940 | E=128189 | F=116935
+r32: A=NEBRASKA | B=2204846 | C=2283507 | D=2369805 | E=2296997 | F=2129309
+r33: A=NEVADA | B=0 | C=0 | D=151811 | E=2636612 | F=2663915
+r34: A=NEW HAMPSHIRE | B=604352 | C=591718 | D=568648 | E=566369 | F=639260
+r35: A=NEW JERSEY | B=224955 | C=251978 | D=222942 | E=222707 | F=207646
+r36: A=NEW MEXICO | B=620381 | C=629053 | D=616893 | E=578765 | F=698989
+r37: A=NEW YORK | B=34063 | C=36020 | D=24900 | E=20318 | F=7172
+r38: A=NORTH CAROLINA | B=6907962 | C=6735670 | D=6748740 | E=6896736 | F=6998715
+r39: A=NORTH DAKOTA | B=949354 | C=935654 | D=1107405 | E=1267556 | F=1510660
+r40: A=OHIO | B=9919942 | C=10180896 | D=9339014 | E=9635052 | F=9773072
+r41: A=OKLAHOMA | B=1842689 | C=1885290 | D=1758659 | E=1929918 | F=2094970
+r42: A=OREGON | B=1863649 | C=2052628 | D=1978665 | E=2171481 | F=2266577
+r43: A=PENNSYLVANIA | B=3531356 | C=3843207 | D=3683596 | E=3888574 | F=4319435
+r44: A=PUERTO RICO | B=0 | C=0 | D=0 | E=0 | F=0
+r45: A=RHODE ISLAND | B=762617 | C=685923 | D=648772 | E=641728 | F=644123
+r46: A=SOUTH CAROLINA | B=6243912 | C=5247670 | D=5471287 | E=5678672 | F=5555987
+r47: A=SOUTH DAKOTA | B=74748 | C=110492 | D=146224 | E=117866 | F=64376
+r48: A=TENNESSEE | B=1691449 | C=1621470 | D=1564868 | E=1436791 | F=1361390
+r49: A=TEXAS | B=23260369 | C=21819577 | D=21179337 | E=21477729 | F=21073021
+r50: A=UTAH | B=1411669 | C=1386911 | D=1440045 | E=1384159 | F=1255608
+r51: A=VERMONT | B=0 | C=0 | D=0 | E=0 | F=344156
+r52: A=VIRGIN ISLANDS | B=234330 | C=225746 | D=221880 | E=226227 | F=197003
+r53: A=VIRGINIA | B=7949878 | C=13973022 | D=6687487 | E=6366103 | F=5741094
+r54: A=WASHINGTON | B=3138969 | C=3111003 | D=2904551 | E=2662633 | F=2477172
+r55: A=WEST VIRGINIA | B=1465889 | C=1334440 | D=1290703 | E=1230559 | F=1152283
+r56: A=WISCONSIN | B=6298514 | C=6303312 | D=6203963 | E=6358601 | F=6581751
+r57: A=WYOMING | B=1238661 | C=1107266 | D=1179855 | E=1306344 | F=1304286
+r58: A=TOTALS | B=212575954 | C=216793483 | D=201439901 | E=200863145 | F=200301656
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 4b, column E.
+
+### Sheet "P-26": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-26 Never Assistance Collections Sent to Other States for Five Consecutive Fiscal Y...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=24414372 | C=23853523 | D=23827736 | E=24709361 | F=25661492
+r5: A=ALASKA | B=7039372 | C=4986282 | D=6059290 | E=4440577 | F=4022071
+r6: A=ARIZONA | B=18129533 | C=18272258 | D=15605202 | E=14966409 | F=14972425
+r7: A=ARKANSAS | B=11266787 | C=10186977 | D=9744285 | E=9449365 | F=8727276
+r8: A=CALIFORNIA | B=59146708 | C=57334382 | D=52892844 | E=52889944 | F=50145614
+r9: A=COLORADO | B=24687214 | C=23790109 | D=21435297 | E=20085278 | F=20743881
+r10: A=CONNECTICUT | B=10217250 | C=9930534 | D=9301297 | E=8473424 | F=4826855
+r11: A=DELAWARE | B=6282528 | C=6167650 | D=5429528 | E=5479914 | F=5485573
+r12: A=DIST. OF COL. | B=5887046 | C=5267802 | D=5111080 | E=5501336 | F=5432348
+r13: A=FLORIDA | B=52689187 | C=53758089 | D=50294394 | E=49329953 | F=49184186
+r14: A=GEORGIA | B=32846475 | C=29755194 | D=27264927 | E=27726275 | F=27914537
+r15: A=GUAM | B=395833 | C=418306 | D=302267 | E=330841 | F=241651
+r16: A=HAWAII | B=4590638 | C=4505851 | D=3635314 | E=3680169 | F=3568509
+r17: A=IDAHO | B=6390264 | C=6000672 | D=6123734 | E=6369209 | F=6253452
+r18: A=ILLINOIS | B=37767859 | C=34262160 | D=32053689 | E=31168148 | F=28423458
+r19: A=INDIANA | B=25543551 | C=25036410 | D=22756775 | E=23001389 | F=21624333
+r20: A=IOWA | B=6644616 | C=6372453 | D=6416155 | E=6274189 | F=6385537
+r21: A=KANSAS | B=1504604 | C=1544438 | D=1359302 | E=1254895 | F=1157789
+r22: A=KENTUCKY | B=10174783 | C=9735943 | D=10094281 | E=9720579 | F=9776845
+r23: A=LOUISIANA | B=16732919 | C=15631136 | D=15040837 | E=15074333 | F=14905181
+r24: A=MAINE | B=4110826 | C=3781010 | D=3416815 | E=3457693 | F=3531541
+r25: A=MARYLAND | B=28737695 | C=26839900 | D=29114571 | E=30803880 | F=31459867
+r26: A=MASSACHUSETTS | B=22278232 | C=21682331 | D=19461256 | E=20146845 | F=20719270
+r27: A=MICHIGAN | B=20400257 | C=21789254 | D=16928299 | E=17282529 | F=17651622
+r28: A=MINNESOTA | B=7149622 | C=6854161 | D=6435930 | E=6372820 | F=6446964
+r29: A=MISSISSIPPI | B=15387753 | C=14952526 | D=14247005 | E=14336751 | F=14292588
+r30: A=MISSOURI | B=12542314 | C=11393910 | D=10681170 | E=11169033 | F=10645135
+r31: A=MONTANA | B=7057506 | C=6669189 | D=6659123 | E=6763846 | F=6006934
+r32: A=NEBRASKA | B=5906439 | C=5528690 | D=5390148 | E=5015822 | F=4826399
+r33: A=NEVADA | B=15916899 | C=15796929 | D=14611227 | E=13771405 | F=13608604
+r34: A=NEW HAMPSHIRE | B=3442168 | C=3179421 | D=3201321 | E=3160352 | F=3074257
+r35: A=NEW JERSEY | B=42083061 | C=43278104 | D=37735731 | E=37888295 | F=38908878
+r36: A=NEW MEXICO | B=9931578 | C=9600043 | D=8002309 | E=7731408 | F=7712801
+r37: A=NEW YORK | B=98482028 | C=103058051 | D=84629572 | E=82693875 | F=83026658
+r38: A=NORTH CAROLINA | B=30699110 | C=30302338 | D=30125367 | E=30292012 | F=29679884
+r39: A=NORTH DAKOTA | B=5402405 | C=5199544 | D=5108945 | E=5205234 | F=5050332
+r40: A=OHIO | B=15939086 | C=16096791 | D=14650399 | E=14505915 | F=13989914
+r41: A=OKLAHOMA | B=10311816 | C=9209926 | D=8080471 | E=7815345 | F=7325468
+r42: A=OREGON | B=16525462 | C=16667160 | D=14936543 | E=14514376 | F=14340678
+r43: A=PENNSYLVANIA | B=35467484 | C=35888855 | D=31813477 | E=31755457 | F=32239182
+r44: A=PUERTO RICO | B=25225294 | C=24806880 | D=21911727 | E=20363523 | F=19952289
+r45: A=RHODE ISLAND | B=2420778 | C=2311215 | D=2091796 | E=2026490 | F=2215676
+r46: A=SOUTH CAROLINA | B=16592215 | C=17179954 | D=18190448 | E=19316710 | F=19476932
+r47: A=SOUTH DAKOTA | B=3365049 | C=3150647 | D=3034310 | E=2962298 | F=2963376
+r48: A=TENNESSEE | B=30960830 | C=29266388 | D=29013801 | E=28875865 | F=28971368
+r49: A=TEXAS | B=69276043 | C=61701332 | D=56360585 | E=54530871 | F=56684308
+r50: A=UTAH | B=7862873 | C=7632766 | D=7580154 | E=7820912 | F=7324154
+r51: A=VERMONT | B=1602959 | C=1527045 | D=1383034 | E=1450143 | F=972482
+r52: A=VIRGIN ISLANDS | B=698257 | C=754035 | D=742838 | E=654896 | F=735365
+r53: A=VIRGINIA | B=37115431 | C=25921831 | D=31809224 | E=31824458 | F=31110016
+r54: A=WASHINGTON | B=24666869 | C=25180809 | D=21948924 | E=21974072 | F=21354537
+r55: A=WEST VIRGINIA | B=6281569 | C=6142435 | D=6184955 | E=6355243 | F=6222703
+r56: A=WISCONSIN | B=7024834 | C=6560585 | D=6069390 | E=5821096 | F=5996341
+r57: A=WYOMING | B=4624331 | C=4030121 | D=3794310 | E=3876938 | F=4001359
+r58: A=TOTALS | B=1007840612 | C=970744345 | D=900093409 | E=892461996 | F=881970895
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 4b, column F.
+r61: A=1/ Never Assistance Collections reported on form OCSE-34 are those made on behalf of famil...
+
+### Sheet "P-27": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-27 Collections Sent to Other Countries for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=215416 | C=310968 | D=216749 | E=101112 | F=22817
+r5: A=ALASKA | B=140372 | C=132654 | D=90925 | E=100782 | F=95871
+r6: A=ARIZONA | B=260206 | C=249229 | D=293460 | E=222108 | F=227049
+r7: A=ARKANSAS | B=129971 | C=123624 | D=117019 | E=148256 | F=101424
+r8: A=CALIFORNIA | B=2289759 | C=2488492 | D=2678435 | E=2087266 | F=2071908
+r9: A=COLORADO | B=475120 | C=330710 | D=383744 | E=390548 | F=303485
+r10: A=CONNECTICUT | B=213686 | C=273806 | D=204749 | E=161022 | F=170993
+r11: A=DELAWARE | B=0 | C=0 | D=0 | E=0 | F=0
+r12: A=DIST. OF COL. | B=17087 | C=8202 | D=13111 | E=9520 | F=19622
+r13: A=FLORIDA | B=2227039 | C=2315764 | D=2522267 | E=2294205 | F=2620575
+r14: A=GEORGIA | B=839120 | C=778375 | D=726040 | E=738342 | F=748935
+r15: A=GUAM | B=0 | C=0 | D=0 | E=0 | F=0
+r16: A=HAWAII | B=58574 | C=80564 | D=40210 | E=23501 | F=31910
+r17: A=IDAHO | B=117715 | C=134317 | D=105135 | E=112450 | F=105425
+r18: A=ILLINOIS | B=1034662 | C=820770 | D=742068 | E=498847 | F=662287
+r19: A=INDIANA | B=0 | C=0 | D=0 | E=192 | F=0
+r20: A=IOWA | B=111398 | C=130580 | D=102035 | E=68681 | F=78308
+r21: A=KANSAS | B=144903 | C=127554 | D=107544 | E=79115 | F=61741
+r22: A=KENTUCKY | B=255154 | C=295153 | D=285279 | E=229263 | F=218555
+r23: A=LOUISIANA | B=249130 | C=188545 | D=195873 | E=189757 | F=142173
+r24: A=MAINE | B=158013 | C=138238 | D=149560 | E=117309 | F=126347
+r25: A=MARYLAND | B=0 | C=0 | D=0 | E=0 | F=44250
+r26: A=MASSACHUSETTS | B=444008 | C=483809 | D=496102 | E=449858 | F=396647
+r27: A=MICHIGAN | B=1075626 | C=1076196 | D=933828 | E=985033 | F=918061
+r28: A=MINNESOTA | B=280882 | C=285501 | D=257783 | E=237866 | F=286746
+r29: A=MISSISSIPPI | B=115528 | C=105288 | D=93276 | E=86505 | F=85238
+r30: A=MISSOURI | B=303815 | C=275811 | D=402097 | E=348787 | F=323562
+r31: A=MONTANA | B=175384 | C=126624 | D=201905 | E=198166 | F=194064
+r32: A=NEBRASKA | B=83435 | C=93762 | D=64070 | E=63622 | F=60617
+r33: A=NEVADA | B=312044 | C=341023 | D=215144 | E=296123 | F=279578
+r34: A=NEW HAMPSHIRE | B=0 | C=0 | D=0 | E=0 | F=74676
+r35: A=NEW JERSEY | B=0 | C=0 | D=0 | E=0 | F=0
+r36: A=NEW MEXICO | B=0 | C=0 | D=0 | E=0 | F=0
+r37: A=NEW YORK | B=1979189 | C=1007138 | D=947461 | E=2099667 | F=2398998
+r38: A=NORTH CAROLINA | B=582829 | C=560925 | D=597577 | E=437569 | F=518978
+r39: A=NORTH DAKOTA | B=77950 | C=92073 | D=89278 | E=74069 | F=81550
+r40: A=OHIO | B=0 | C=0 | D=0 | E=0 | F=0
+r41: A=OKLAHOMA | B=178065 | C=140932 | D=185915 | E=104730 | F=163466
+r42: A=OREGON | B=303009 | C=266060 | D=276595 | E=371511 | F=226255
+r43: A=PENNSYLVANIA | B=674322 | C=843032 | D=345541 | E=362352 | F=185040
+r44: A=PUERTO RICO | B=0 | C=0 | D=0 | E=2964 | F=0
+r45: A=RHODE ISLAND | B=52629 | C=38535 | D=35066 | E=31694 | F=31250
+r46: A=SOUTH CAROLINA | B=357653 | C=284251 | D=218928 | E=222672 | F=197418
+r47: A=SOUTH DAKOTA | B=58626 | C=41367 | D=31428 | E=29077 | F=28005
+r48: A=TENNESSEE | B=300088 | C=328114 | D=350567 | E=313975 | F=396584
+r49: A=TEXAS | B=3272598 | C=2953667 | D=2803972 | E=2636985 | F=2581868
+r50: A=UTAH | B=153358 | C=182160 | D=159847 | E=175974 | F=139509
+r51: A=VERMONT | B=0 | C=0 | D=0 | E=0 | F=0
+r52: A=VIRGIN ISLANDS | B=0 | C=0 | D=0 | E=0 | F=0
+r53: A=VIRGINIA | B=0 | C=0 | D=0 | E=0 | F=0
+r54: A=WASHINGTON | B=1240004 | C=1236745 | D=1254382 | E=1123122 | F=1066387
+r55: A=WEST VIRGINIA | B=57273 | C=43197 | D=30111 | E=77327 | F=35067
+r56: A=WISCONSIN | B=0 | C=0 | D=0 | E=0 | F=0
+r57: A=WYOMING | B=80820 | C=73741 | D=62721 | E=63777 | F=104130
+r58: A=TOTALS | B=21096460 | C=19807496 | D=19027797 | E=18365701 | F=18627369
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 4c, column G.
+
+### Sheet "P-28": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=Table P-28 Total Collections Received from Wage Withholding for Five Consecutive Fiscal Ye...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=380968656 | C=359114776 | D=355236207 | E=354926255 | F=357248960
+r5: A=ALASKA | B=49109290 | C=46964252 | D=48484757 | E=49441628 | F=49917076
+r6: A=ARIZONA | B=465928462 | C=431470575 | D=416372030 | E=402816837 | F=393240583
+r7: A=ARKANSAS | B=203188994 | C=192892829 | D=201057441 | E=209098258 | F=210518799
+r8: A=CALIFORNIA | B=1806398463 | C=1704150297 | D=1743086814 | E=1785709372 | F=1791891479
+r9: A=COLORADO | B=307728804 | C=289125863 | D=287159540 | E=282984875 | F=282046026
+r10: A=CONNECTICUT | B=169907569 | C=154918227 | D=153763340 | E=151125195 | F=150190755
+r11: A=DELAWARE | B=54919786 | C=50807762 | D=49528337 | E=49201004 | F=48278454
+r12: A=DIST. OF COL. | B=37258978 | C=32898559 | D=32059445 | E=32470695 | F=32152888
+r13: A=FLORIDA | B=1303303624 | C=1218835424 | D=1203367840 | E=1186069265 | F=1169963545
+r14: A=GEORGIA | B=490340693 | C=447692894 | D=443915569 | E=444722394 | F=447741248
+r15: A=GUAM | B=5539661 | C=5031178 | D=4913898 | E=4988610 | F=4991547
+r16: A=HAWAII | B=78983419 | C=73359278 | D=71913200 | E=68708356 | F=66975263
+r17: A=IDAHO | B=89677925 | C=89161046 | D=90442819 | E=92955188 | F=96725571
+r18: A=ILLINOIS | B=1041105893 | C=947376964 | D=924821162 | E=903045409 | F=889550906
+r19: A=INDIANA | B=561325366 | C=524261547 | D=533494182 | E=529589649 | F=531473375
+r20: A=IOWA | B=300355830 | C=287958269 | D=290945209 | E=291940135 | F=295294035
+r21: A=KANSAS | B=278614572 | C=262941420 | D=258577984 | E=254183426 | F=250213063
+r22: A=KENTUCKY | B=228729846 | C=213244416 | D=213055322 | E=213254518 | F=212840758
+r23: A=LOUISIANA | B=286773586 | C=259042782 | D=270470862 | E=289701758 | F=301476488
+r24: A=MAINE | B=60827277 | C=56854552 | D=56385282 | E=55922007 | F=56096892
+r25: A=MARYLAND | B=383706346 | C=346966077 | D=370352349 | E=317111361 | F=322497157
+r26: A=MASSACHUSETTS | B=407841228 | C=378054558 | D=380777162 | E=399591552 | F=403646453
+r27: A=MICHIGAN | B=960195450 | C=907686945 | D=918800165 | E=930871781 | F=931013071
+r28: A=MINNESOTA | B=388337602 | C=362100868 | D=368443511 | E=372206316 | F=369894318
+r29: A=MISSISSIPPI | B=270088000 | C=256028146 | D=263161629 | E=271516408 | F=280123481
+r30: A=MISSOURI | B=419352347 | C=394125041 | D=389486773 | E=383626568 | F=377388485
+r31: A=MONTANA | B=46535504 | C=44510131 | D=45183390 | E=45794241 | F=46497442
+r32: A=NEBRASKA | B=163868413 | C=156697508 | D=156725639 | E=154702208 | F=152517106
+r33: A=NEVADA | B=133638316 | C=123587232 | D=127123598 | E=123718014 | F=127597084
+r34: A=NEW HAMPSHIRE | B=55384351 | C=52860734 | D=53298631 | E=54304027 | F=55957832
+r35: A=NEW JERSEY | B=803731262 | C=747834862 | D=735887563 | E=729751597 | F=725202652
+r36: A=NEW MEXICO | B=86057923 | C=78416346 | D=76172086 | E=75521303 | F=75916877
+r37: A=NEW YORK | B=1240324729 | C=1107577260 | D=1177488170 | E=1170392605 | F=1189315934
+r38: A=NORTH CAROLINA | B=468043400 | C=439790357 | D=441678174 | E=453003214 | F=461538747
+r39: A=NORTH DAKOTA | B=91890539 | C=90145793 | D=92020893 | E=92598708 | F=94416912
+r40: A=OHIO | B=1263600847 | C=1192034880 | D=1183723433 | E=1167798177 | F=1148817601
+r41: A=OKLAHOMA | B=241335314 | C=218678968 | D=220194458 | E=222253769 | F=220571785
+r42: A=OREGON | B=244937383 | C=226634361 | D=224564105 | E=222981667 | F=216370095
+r43: A=PENNSYLVANIA | B=941878853 | C=873636190 | D=880553574 | E=900040726 | F=916888235
+r44: A=PUERTO RICO | B=170375383 | C=159310210 | D=153850458 | E=151144639 | F=149948405
+r45: A=RHODE ISLAND | B=59612842 | C=56468781 | D=55912297 | E=56164246 | F=57479449
+r46: A=SOUTH CAROLINA | B=248792464 | C=228944966 | D=234256694 | E=239504060 | F=241835504
+r47: A=SOUTH DAKOTA | B=64735430 | C=62664132 | D=62403277 | E=61054938 | F=61598223
+r48: A=TENNESSEE | B=404405397 | C=379793492 | D=384909917 | E=386778032 | F=389936669
+r49: A=TEXAS | B=3529071769 | C=3360582492 | D=3460835313 | E=3472190816 | F=3467569803
+r50: A=UTAH | B=158341282 | C=148817613 | D=144925387 | E=141762037 | F=139011016
+r51: A=VERMONT | B=31152194 | C=29992797 | D=29977769 | E=29866817 | F=29422416
+r52: A=VIRGIN ISLANDS | B=3048491 | C=2781597 | D=2727727 | E=2844621 | F=2985328
+r53: A=VIRGINIA | B=416742085 | C=385850761 | D=379995092 | E=382222214 | F=372549975
+r54: A=WASHINGTON | B=425780201 | C=407467850 | D=412407727 | E=416199984 | F=419681474
+r55: A=WEST VIRGINIA | B=118921831 | C=110892744 | D=113086144 | E=114274816 | F=113610862
+r56: A=WISCONSIN | B=656264287 | C=624948090 | D=621321370 | E=620533775 | F=616960946
+r57: A=WYOMING | B=46555325 | C=43926516 | D=44559865 | E=45024794 | F=46618895
+r58: A=TOTALS | B=23145533482 | C=21647911208 | D=21855855580 | E=21860204865 | F=21864207943
+r59: (blank)
+r60: A=Source: Form OCSE-34 - Part 1, line 2e.
+r61: A=1/ Income Withholding includes collections received from IV-D and non-IV-D child support c...
+
+### Sheet "P-29": 70 rows x 9 columns (Excel rows 1..70, columns A..I)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-29 Total Collections Received by Method of Collection, FY 2024
+r2: (blank)
+r3: A=STATES | B=Offset of Federal Tax Refund | C=Offset of State Tax Refunds | D=Offset of Unemployment Compensation Payments | E=AEI and Other Sources 1/ | F=Income Withholdings 2/ | G=Other States or Tribes | H=Other Countries | I=Total Collections Received
+r4: A=ALABAMA | B=21176626 | C=1386148 | D=190321 | E=51777138 | F=357248960 | G=16602426 | H=73018 | I=448454637
+
+### Sheet "P-30": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-30 Total Collections Passed Through for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=0 | C=0 | D=0 | E=0 | F=0
+
+### Sheet "P-31": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-31 Payments to Families or Foster Care for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=328671790 | C=302862552 | D=296908819 | E=290214201 | F=288055528
+
+### Sheet "P-32": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-32 Current TANF/Foster Care Assistance Payments to Families for Five Consecutive F...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=1412141 | C=1225200 | D=1180341 | E=1077365 | F=1100632
+
+### Sheet "P-33": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-33 Interstate Collections Forwarded to Other States for Five Consecutive Fiscal Ye...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=27074317 | C=26396504 | D=26088666 | E=27119863 | F=27869183
+
+### Sheet "P-34": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-34 Interstate Cases Sent to Another State for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=16896 | C=16246 | D=15741 | E=15376 | F=15048
+
+### Sheet "P-35": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-35 Interstate Cases Received from Another State for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=19392 | C=18887 | D=18715 | E=18282 | F=17948
+
+### Sheet "P-36": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-36 Cost-Effectiveness Ratio for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=5.82 | C=5.41 | D=4.98 | E=4.39 | F=4.04
+
+### Sheet "P-37": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-37 Incentive Estimate Payments for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=3500000 | C=3000000 | D=4000000 | E=4000000 | F=0
+
+### Sheet "P-38": 62 rows x 6 columns (Excel rows 1..62, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-38 Incentive Payment Actuals for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=5539213 | C=5371971 | D=5834039 | E=NA | F=NA
+
+### Sheet "P-39": 63 rows x 7 columns (Excel rows 1..63, columns A..G)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-39 Incentive Performance Measures, FY 2024
+r2: (blank)
+r3: A=STATES | B=IV-D PEP | C=Statewide PEP | D=Percent of Cases with Orders | E=Percent of Current Collections | F=Percent of Arrearage Cases | G=Cost Effectiveness Ratio
+r4: A=ALABAMA | B=96.67 | C=NA | D=90.23% | E=54.55% | F=58.55% | G=4.04
+
+### Sheet "P-40": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-40 Distributed as Medical Support Payments for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=490926 | C=428596 | D=388438 | E=316796 | F=328450
+
+### Sheet "P-41": 62 rows x 7 columns (Excel rows 1..62, columns A..G)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-41 Health Insurance Provided and Ordered for Two Consecutive Fiscal Years
+r2: (blank)
+r3: B=Cases in Which Health Insurance is Ordered | D=Cases in Which Health Insurance is Provided and Ordered | F=Percent of Health Insurance Provided and Ordered
+r4: A=STATES | B=2023 | C=2024 | D=2023 | E=2024 | F=2023 | G=2024
+
+### Sheet "P-42": 67 rows x 13 columns (Excel rows 1..67, columns A..M)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-42 Percent of Cases with Orders (Minus Arrears Only Cases) in Which Medical Suppor...
+r2: (blank)
+r3: A=STATES | B=Cases Open in Which Medical Support Ordered in 2023 | C=Cases Open in Which Medical Support Ordered in 2024 | D=Cases Open in Which Medical Support Ordered and Provided in 2023 | E=Cases Open in Which Medical Support Ordered and Provided in 2024 | F=Cases Open with Support Orders Established in 2023 | G=Cases Open with Support Orders Established in 2024 | H=Arrears-Only IV-D Cases with Orders Established 1/ in 2023 | I=Arrears-Only IV-D Cases with Orders Established 1/ in 2024 | J=% of Cases in Which Medical Support Ordered in 2023 | K=% of Cases in Which Medical Support Ordered in 2024 | L=% of Cases in Which Medical Support Ordered and Provided in 2023 | M=% of Cases in Which Medical Support Ordered and Provided in 2024
+r4: A=ALABAMA | B=89739 | C=87188 | D=65907 | E=63635 | F=164675 | G=161859 | H=70680 | I=70827 | J=95.5% | K=95.8% | L=70.1% | M=69.9%
+
+### Sheet "P-43": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-43 Total Administrative Expenditures for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=66181732 | C=64312633 | D=67761769 | E=74544472 | F=80649844
+
+### Sheet "P-44": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-44 Federal Share of Administrative Expenditures for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=41204943 | C=38832144 | D=42082768 | E=46559351 | F=50588898
+
+### Sheet "P-45": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-45 State Share of Administrative Expenditures for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=24976789 | C=25480489 | D=25679001 | E=27985121 | F=30060946
+
+### Sheet "P-46": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-46 Administrative Expenditures Using Funds Received as Incentive Payments for Four...
+r2: (blank)
+r3: A=STATES | B=Total | C=First Quarter | D=Second Quarter | E=Third Quarter | F=Fourth Quarter
+r4: A=ALABAMA | B=4000000 | C=1000000 | D=1000000 | E=1000000 | F=1000000
+
+### Sheet "P-47": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-47 Non-IV-D Costs for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=1203126 | C=690240 | D=697240 | E=377623 | F=696762
+
+### Sheet "P-48": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-48 ADP Expenditures for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=11301870 | C=10986670 | D=12554867 | E=14330911 | F=14144695
+
+### Sheet "P-49": 63 rows x 4 columns (Excel rows 1..63, columns A..D)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-49 Fees Charged by OCSS, FY 2024
+r2: (blank)
+r3: A=STATES | B=FPLS Fees | C=CSENet Fees | D=Pre-Offset Notices Fees
+r4: A=ALABAMA | B=153716 | C=114908 | D=0
+
+### Sheet "P-50": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-50 Fees and Costs Recovered in Excess of Fees for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=2571327 | C=2245277 | D=2088502 | E=2250138 | F=1115288
+
+### Sheet "P-51": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-51 Fees Retained by Other States for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=9672 | C=7606 | D=8939 | E=7933 | F=8784
+
+### Sheet "P-52": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-52 Total Caseload for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=196185 | C=189781 | D=185903 | E=182253 | F=179393
+
+### Sheet "P-53": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-53 Cases Open at the End of the Fiscal Year for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=196185 | C=189781 | D=185903 | E=182253 | F=179393
+
+### Sheet "P-54": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-54 Cases for Which the State Has No Jurisdiction for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=0 | C=0 | D=0 | E=0 | F=0
+
+### Sheet "P-55": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-55 Total Caseload by Current Assistance for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=11306 | C=9688 | D=9811 | E=9300 | F=9480
+
+### Sheet "P-56": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-56 Total Caseload by Former Assistance for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=88614 | C=85143 | D=82168 | E=79646 | F=76741
+
+### Sheet "P-57": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-57 Total Caseload by Never Assistance for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=96265 | C=94950 | D=93924 | E=93307 | F=93172
+
+### Sheet "P-58": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-58 Medicaid-Only Cases Open at the End of the Fiscal Year for Five Consecutive Fis...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=33141 | C=38616 | D=38850 | E=37918 | F=33439
+
+### Sheet "P-59": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-59 State-Tribal Cases Initiated in This State Open at the End of the Fiscal Year f...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=0 | C=0 | D=0 | E=0 | F=0
+
+### Sheet "P-60": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-60 State-Tribal Cases Received from a Tribal IV-D Program Open at the End of the F...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=0 | C=0 | D=0 | E=0 | F=0
+
+### Sheet "P-61": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-61 International Cases Initiated in This State Open at the End of the Fiscal Year ...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=20 | C=1 | D=5 | E=5 | F=5
+
+### Sheet "P-62": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-62 International Cases Received from Another Country Open at the End of the Fiscal...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=101 | C=1 | D=9 | E=5 | F=4
+
+### Sheet "P-63": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-63 Cases with Medical Coverage Received from Any Source for Five Consecutive Fisca...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=208338 | C=210036 | D=206665 | E=201628 | F=182385
+
+### Sheet "P-64": 62 rows x 6 columns (Excel rows 1..62, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-64 Total Cases with Support Orders Established for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=175371 | C=171057 | D=167823 | E=164675 | F=161859
+
+### Sheet "P-65": 60 rows x 5 columns (Excel rows 1..60, columns A..E)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-65 Cases with Orders Established by Current, Former, and Never Assistance, FY 2024
+r2: (blank)
+r3: A=STATES | B=Total | C=Current Assistance | D=Former Assistance | E=Never Assistance
+r4: A=ALABAMA | B=161859 | C=4444 | D=72800 | E=84615
+
+### Sheet "P-66": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-66 Medicaid-Only Cases with Orders Established Open at the End of the Fiscal Year ...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=29624 | C=33185 | D=33766 | E=33560 | F=28662
+
+### Sheet "P-67": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-67 State-Tribal IV-D Cases with Support Orders Established Initiated in This State...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=0 | C=0 | D=0 | E=0 | F=0
+
+### Sheet "P-68": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-68 State-Tribal IV-D Cases with Support Orders Established Received from a Tribe f...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=0 | C=0 | D=0 | E=0 | F=0
+
+### Sheet "P-69": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-69 International Cases with Support Orders Established Initiated in This State for...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=14 | C=0 | D=3 | E=2 | F=3
+
+### Sheet "P-70": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-70 International Cases with Support Orders Established Received from Another Count...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=90 | C=1 | D=9 | E=5 | F=3
+
+### Sheet "P-71": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-71 Total Number of Paternities Established or Acknowledged for Five Consecutive Fi...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=2926 | C=3092 | D=3192 | E=3169 | F=3137
+
+### Sheet "P-72": 65 rows x 9 columns (Excel rows 1..65, columns A..I)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-72 Paternity Establishment for Two Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=IV-D PEP Children in IV-D Cases Open as of the End of the Preceding Fiscal Year Who Were B... | C=IV-D PEP Children in IV-D Cases Open as of the End of the Preceding Fiscal Year Who Were B... | D=IV-D PEP Children in IV-D Cases Open During or at the End of the Fiscal Year with Paternit... | E=IV-D PEP Children in IV-D Cases Open During or at the End of the Fiscal Year with Paternit... | F=Statewide PEP Children in the State Born Out-of-Wedlock During the Preceding Fiscal Year I... | G=Statewide PEP Children in the State Born Out-of-Wedlock During the Preceding Fiscal Year I... | H=Statewide PEP Children in the State with Paternity Established or Acknowledged During the ... | I=Statewide PEP Children in the State with Paternity Established or Acknowledged During the ...
+r4: A=ALABAMA | B=105259 | C=102708 | D=101494 | E=99288 | F=25152 | G=24954 | H=0 | I=0
+
+### Sheet "P-73": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-73 TANF Cases Closed Where a Child Support Payment Was Received for Five Consecuti...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=529 | C=432 | D=446 | E=439 | F=407
+
+### Sheet "P-74": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-74 Number of Support Orders Established During the Fiscal Year for Five Consecutiv...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=9803 | C=10596 | D=10078 | E=10100 | F=9829
+
+### Sheet "P-75": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-75 Number of Cases in Which a Collection Was Made on an Obligation for Five Consec...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=139062 | C=126477 | D=119433 | E=115242 | F=111593
+
+### Sheet "P-76": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-76 Cases Sent to Another State for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=1299 | C=1280 | D=1220 | E=1180 | F=1167
+
+### Sheet "P-77": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-77 Cases Received from Another State for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=2013 | C=2207 | D=2269 | E=2109 | F=2098
+
+### Sheet "P-78": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-78 Cases Requiring Services to Establish a Support Order for Five Consecutive Fisc...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=20337 | C=18348 | D=17842 | E=17311 | F=17073
+
+### Sheet "P-79": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-79 Children Requiring Paternity Determination Services for Five Consecutive Fiscal...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=7176 | C=6637 | D=6837 | E=6755 | F=6620
+
+### Sheet "P-80": 62 rows x 6 columns (Excel rows 1..62, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-80 Total Full-Time Equivalent Staff for Five Consecutive Fiscal Years 1/
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=649 | C=639 | D=618 | E=605 | F=615
+
+### Sheet "P-81": 61 rows x 9 columns (Excel rows 1..61, columns A..I)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-81 Full-Time Equivalent Staff by State and Local, Cooperative Agreement, and Priva...
+r2: (blank)
+r3: A=STATES | B=Total Full-Time Equivalent Staff In 2023 | C=Total Full-Time Equivalent Staff In 2024 | D=State and Local IV-D Offices In 2023 | E=State and Local IV-D Offices In 2024 | F=Under Contract, Interagency, or Cooperative Agreement In 2023 | G=Under Contract, Interagency, or Cooperative Agreement In 2024 | H=Privatized IV-D Offices In 2023 | I=Privatized IV-D Offices In 2024
+r4: A=ALABAMA | B=605 | C=615 | D=407 | E=422 | F=175 | G=170 | H=23 | I=23
+
+### Sheet "P-82": 25 rows x 6 columns (Excel rows 1..25, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-82 Costs and Staff Associated with the Office of Child Support Services for Five C...
+r2: (blank)
+r3: A=EXPENSES
+r4: B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+
+### Sheet "P-83": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-83 Amount of Current Support Due for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=442071254 | C=427779653 | D=419372296 | E=413183024 | F=410148940
+
+### Sheet "P-84": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-84 Amount of Support Distributed as Current Support for Five Consecutive Fiscal Ye...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=232142256 | C=222493707 | D=222051949 | E=223050504 | F=223738306
+
+### Sheet "P-85": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-85 Total Amount of Arrearages Due for All Fiscal Years for Five Consecutive Fiscal...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=3674368105 | C=3728190987 | D=3795107179 | E=3868223112 | F=3939121389
+
+### Sheet "P-86": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-86 Total Amount of Support Distributed as Arrears for Five Consecutive Fiscal Year...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=166402838 | C=139722384 | D=127849533 | E=117146044 | F=111067058
+
+### Sheet "P-87": 62 rows x 6 columns (Excel rows 1..62, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-87 Cases with Arrears Due for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=176126 | C=169584 | D=165285 | E=161815 | F=159114
+
+### Sheet "P-88": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-88 Cases Paying Towards Arrears for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=116312 | C=104902 | D=99324 | E=95930 | F=93160
+
+### Sheet "P-89": 60 rows x 7 columns (Excel rows 1..60, columns A..G)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-89 Certified Federal Offset Caseload and Arrearage Amount Totals, 2024
+r2: (blank)
+r3: A=STATES | B=TANF Cases | C=TANF Arrearage | D=Non-TANF Cases | E=Non-TANF Arrearage | F=Total Cases | G=Total Arrearage
+r4: A=ALABAMA | B=28597 | C=335284669 | D=89785 | E=3486261504 | F=118382 | G=3821546173
+
+### Sheet "P-90": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-90 Cases Open with a Determination of Non-Cooperation for Five Consecutive Fiscal ...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=1364 | C=1180 | D=1191 | E=1239 | F=1213
+
+### Sheet "P-91": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-91 Cases Open with Good Cause Determinations for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=20 | C=20 | D=19 | E=21 | F=19
+
+### Sheet "P-92": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-92 Children with Paternity Resolved for Five Consecutive Fiscal Years 1/
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=166071 | C=157545 | D=151771 | E=146727 | F=142680
+
+### Sheet "P-93": 60 rows x 6 columns (Excel rows 1..60, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-93 Total Number of Children in IV-D Cases for Five Consecutive Fiscal Years
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=168019 | C=160145 | D=154927 | E=149973 | F=145808
+
+### Sheet "P-94": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-94 Number of Children Determined Eligible for Medicaid for Five Consecutive Fiscal...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=91986 | C=0 | D=NA | E=NA | F=NA
+
+### Sheet "P-95": 61 rows x 6 columns (Excel rows 1..61, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-95 Number of Children Determined Eligible for Medicaid Covered by Private Health I...
+r2: (blank)
+r3: A=STATES | B=2020 | C=2021 | D=2022 | E=2023 | F=2024
+r4: A=ALABAMA | B=18902 | C=0 | D=NA | E=NA | F=NA
+
+### Sheet "P-96": 62 rows x 5 columns (Excel rows 1..62, columns A..E)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-96 Tax Offset and Administrative Offset Programs (TANF and Non-TANF Combined), 202...
+r2: (blank)
+r3: B=Tax Offset Program | D=Administrative Offset Program
+r4: A=STATES | B=Offsets | C=Amounts | D=Offsets | E=Amounts
+
+### Sheet "P-97": 34 rows x 2 columns (Excel rows 1..34, columns A..B)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-97 Federal Systems, FY 2024
+r2: (blank)
+r3: A=NATIONAL FEDERAL SYSTEMS STATISTICS - National Directory of New Hires (NDNH) | B=10/1/2023 - 9/30/2024
+r4: A=Total Number of Records Posted by Data Type 1/ | B=733206830
+
+### Sheet "P-98": 29 rows x 3 columns (Excel rows 1..29, columns A..C)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-98 Federal Systems, 2024 1/
+r2: (blank)
+r3: A=NATIONAL FEDERAL SYSTEMS STATISTICS - FEDERAL OFFSET PROGRAM
+r4: A=Category | B=Amount | C=Percent
+
+### Sheet "P-99": 63 rows x 5 columns (Excel rows 1..63, columns A..E)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-99 Federal Systems National Directory of New Hires (NDNH), FY 2024
+r2: (blank)
+r3: A=Number of Records Posted by Data Type
+r4: A=STATES | B=Total | C=New Hire | D=Quarterly Wage | E=Unemployment Insurance
+
+### Sheet "P-100": 61 rows x 4 columns (Excel rows 1..61, columns A..D)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-100 Federal Systems Number of Cases in the FCR, FY 2024
+r2: (blank)
+r3: A=Reporting Period (as of 9/30/2024)
+r4: A=STATES | B=Total | C=IV-D Cases | D=NON-IV-D Cases
+
+### Sheet "P-101": 63 rows x 6 columns (Excel rows 1..63, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-101 Federal Systems Number of Unique Persons in the FCR by Participant Type, FY 20...
+r2: (blank)
+r3: A=Reporting Period (as of 9/30/2024)
+r4: A=STATES | B=Total Unique Persons 1/ | C=Noncustodial Parents | D=Putative Fathers 2/ | E=Custodial Parties | F=Children
+
+### Sheet "P-102": 63 rows x 5 columns (Excel rows 1..63, columns A..E)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-102 Federal Systems Number of Unique Persons (NCPs and PFs) in the FCR Matched by ...
+r2: (blank)
+r3: A=Reporting Period (10/1/2023 - 9/30/2024)
+r4: A=STATES | B=Unique NCPs and PFs Matched 1/ | C=New Hire | D=Quarterly Wage | E=Unemployment Insurance
+
+### Sheet "P-103": 64 rows x 6 columns (Excel rows 1..64, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-103 Federal Systems Net Collections - Federal Offset Program, 2024 1/
+r2: (blank)
+r3: A=Reporting Period (1/1/2024 - 12/31/2024)
+r4: A=STATES | B=Total | C=Tax Offsets 2/ | D=Administrative Offsets 2/ | E=TANF 3/ | F=Non-TANF 3/
+
+### Sheet "P-104": 64 rows x 6 columns (Excel rows 1..64, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-104 Federal Systems Number of Offsets - Federal Offset Program, 2024 1/
+r2: (blank)
+r3: A=Reporting Period (1/1/2024 - 12/31/2024)
+r4: A=STATES | B=Total | C=Tax Offsets 2/ | D=Administrative Offsets 2/ | E=TANF 3/ | F=Non-TANF 3/
+
+### Sheet "P-105": 64 rows x 2 columns (Excel rows 1..64, columns A..B)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-105 Federal Systems Number of Unique Persons with Known and Unknown SSN Located th...
+r2: (blank)
+r3: A=Reporting Period (10/1/2023 - 9/30/2024)
+r4: A=STATES | B=Unique NCPs and PFs Matched 2/
+
+### Sheet "P-106": 65 rows x 2 columns (Excel rows 1..65, columns A..B)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Table P-106 Federal Systems Number of Unique Persons with Unknown SSN 1/ Located through t...
+r2: (blank)
+r3: A=Reporting Period (10/1/2023 - 9/30/2024)
+r4: A=STATES | B=Unique NCPs and PFs Matched 3/

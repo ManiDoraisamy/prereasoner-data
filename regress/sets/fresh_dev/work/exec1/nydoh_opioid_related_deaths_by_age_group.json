@@ -1,0 +1,93 @@
+{
+ "id": "nydoh_opioid_related_deaths_by_age_group",
+ "file": "nydoh_opioid_related_deaths_by_age_group.csv",
+ "questions": [
+  {
+   "question": "total opioid overdose deaths for nyc black non-hispanic females in 2003",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "29",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nfiltered = df[\n    (df['Year'] == 2003)\n    & (df['Region'] == 'NYC')\n    & (df['Race or Ethnicity'] == 'Black Non Hispanic')\n    & (df['Sex'] == 'F')\n    & (df['Age Group'] != 'Total')\n]\nresult = int(filtered['Opioid Poisoning Deaths'].sum())",
+   "qid": "nydoh_opioid_related_deaths_by_age_group#1",
+   "pass1": true,
+   "result": 29,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among Black Non-Hispanic women in New York City in 2003, what was the average number of opioid overdose deaths per age group for those age brackets that had at least one death?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5.8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nfiltered = df[\n    (df['Year'] == 2003)\n    & (df['Region'] == 'NYC')\n    & (df['Race or Ethnicity'] == 'Black Non Hispanic')\n    & (df['Sex'] == 'F')\n    & (df['Age Group'] != 'Total')\n    & (df['Opioid Poisoning Deaths'] > 0)\n]\nresult = round(float(filtered['Opioid Poisoning Deaths'].mean()), 1)",
+   "qid": "nydoh_opioid_related_deaths_by_age_group#2",
+   "pass1": true,
+   "result": 5.8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many age groups had zero opioid deaths among black non-hispanic females in nyc in 2003",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nfiltered = df[\n    (df['Year'] == 2003)\n    & (df['Region'] == 'NYC')\n    & (df['Race or Ethnicity'] == 'Black Non Hispanic')\n    & (df['Sex'] == 'F')\n    & (df['Age Group'] != 'Total')\n    & (df['Opioid Poisoning Deaths'] == 0)\n]\nresult = int(len(filtered))",
+   "qid": "nydoh_opioid_related_deaths_by_age_group#3",
+   "pass1": true,
+   "result": 6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In 2003, how many opioid poisoning deaths in total were recorded among Black Non-Hispanic residents of New York City across all age brackets?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "101",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nfiltered = df[\n    (df['Year'] == 2003)\n    & (df['Region'] == 'NYC')\n    & (df['Race or Ethnicity'] == 'Black Non Hispanic')\n    & (df['Age Group'] != 'Total')\n]\nresult = int(filtered['Opioid Poisoning Deaths'].sum())",
+   "qid": "nydoh_opioid_related_deaths_by_age_group#4",
+   "pass1": true,
+   "result": 101,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 2 age brackets for opioid deaths among nyc black non-hispanic men in 2003",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"45-54\", \"35-44\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nfiltered = df[\n    (df['Year'] == 2003)\n    & (df['Region'] == 'NYC')\n    & (df['Race or Ethnicity'] == 'Black Non Hispanic')\n    & (df['Sex'] == 'M')\n    & (df['Age Group'] != 'Total')\n]\nresult = filtered.sort_values(by='Opioid Poisoning Deaths', ascending=False).iloc[:2]['Age Group'].tolist()",
+   "qid": "nydoh_opioid_related_deaths_by_age_group#5",
+   "pass1": true,
+   "result": [
+    "45-54",
+    "35-44"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Were there any opioid poisoning deaths reported among Black Non-Hispanic children under 10 years of age in New York City in 2003?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nfiltered = df[\n    (df['Year'] == 2003)\n    & (df['Region'] == 'NYC')\n    & (df['Race or Ethnicity'] == 'Black Non Hispanic')\n    & (df['Age Group'].isin(['<1', '1-9']))\n]\nresult = 'yes' if filtered['Opioid Poisoning Deaths'].sum() > 0 else 'no'",
+   "qid": "nydoh_opioid_related_deaths_by_age_group#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

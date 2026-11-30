@@ -1,0 +1,35 @@
+{
+ "id": "epa_egrid_2023_summary_tables",
+ "answers": [
+  {
+   "id": "epa_egrid_2023_summary_tables#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 4', header=None)\n\nwind_col = None\nfor col in df.columns:\n    if str(df.iloc[2, col]).strip().lower() == 'wind':\n        wind_col = col\n        break\n\ndata = df.iloc[3:].copy()\ndata = data[data[1].notna()]\ndata = data[~data[1].astype(str).str.contains('U\\.S\\.|percentages|Created', case=False, regex=True)]\n\nresult = int((pd.to_numeric(data[wind_col], errors='coerce') > 0.35).sum())"
+  },
+  {
+   "id": "epa_egrid_2023_summary_tables#2",
+   "answer": "1355.90625",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 3', header=None)\n\ndata = df.iloc[4:].copy()\ndata = data[data[1].notna()]\ndata = data[~data[1].astype(str).str.contains('U\\.S\\.|Created', case=False, regex=True)]\n\nso2_col = 8\nco2e_col = 5\ndata['so2'] = pd.to_numeric(data[so2_col], errors='coerce')\ndata['co2e'] = pd.to_numeric(data[co2e_col], errors='coerce')\nfiltered = data[data['so2'] > 2.0]\nresult = float(filtered['co2e'].mean())"
+  },
+  {
+   "id": "epa_egrid_2023_summary_tables#3",
+   "answer": "WI",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 3', header=None)\n\ndata = df.iloc[4:].copy()\ndata = data[data[1].isin(['MI', 'WI'])].copy()\nco2_col = 2\ndata['co2'] = pd.to_numeric(data[co2_col], errors='coerce')\nresult = str(data.loc[data['co2'].idxmax(), 1])"
+  },
+  {
+   "id": "epa_egrid_2023_summary_tables#4",
+   "answer": "81458.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 4', header=None)\n\ndata = df.iloc[3:].copy()\ndata = data[data[1].notna()]\ndata = data[~data[1].astype(str).str.contains('U\\.S\\.|percentages|Created', case=False, regex=True)]\n\ncap_col = 2\ncoal_col = 4\ndata['cap'] = pd.to_numeric(data[cap_col], errors='coerce')\ndata['coal'] = pd.to_numeric(data[coal_col], errors='coerce')\nfiltered = data[data['coal'] >= 0.5]\nresult = float(filtered['cap'].sum())"
+  },
+  {
+   "id": "epa_egrid_2023_summary_tables#5",
+   "answer": "496999.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 2', header=None)\n\ndata = df.iloc[3:].copy()\ndata = data[data[1].notna()]\ndata = data[~data[1].astype(str).str.contains('U\\.S\\.|percentages|Created', case=False, regex=True)]\n\ncap_col = 3\nsolar_col = 13\ndata['cap'] = pd.to_numeric(data[cap_col], errors='coerce')\ndata['solar'] = pd.to_numeric(data[solar_col], errors='coerce')\nfiltered = data[data['solar'] >= 0.05]\nresult = float(filtered['cap'].sum())"
+  },
+  {
+   "id": "epa_egrid_2023_summary_tables#6",
+   "answer": "[\"WV\", \"WY\", \"KY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 3', header=None)\n\ndata = df.iloc[4:].copy()\ndata = data[data[1].notna()]\ndata = data[~data[1].astype(str).str.contains('U\\.S\\.|Created', case=False, regex=True)]\n\nco2_col = 2\ndata['co2'] = pd.to_numeric(data[co2_col], errors='coerce')\ntop3 = data.sort_values(by='co2', ascending=False).head(3)\nresult = top3[1].tolist()"
+  }
+ ]
+}

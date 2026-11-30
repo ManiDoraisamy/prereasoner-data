@@ -1,0 +1,35 @@
+{
+ "id": "wa_dor_tax_statistics_2024_table_16",
+ "answers": [
+  {
+   "id": "wa_dor_tax_statistics_2024_table_16#1",
+   "answer": "23",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16C', header=None)\n# Header row 4 contains column names, row 6 starts data, total is around row 46\nheader_idx = df[df.iloc[:, 2].astype(str).str.contains('Em. Communications', case=False, na=False)].index[0]\ncol_idx = 2\n\ndata_df = df.iloc[header_idx + 2:].copy()\ntotal_idx = data_df[data_df.iloc[:, 0].astype(str).str.strip().str.upper() == 'TOTAL'].index[0]\ndata_df = data_df.loc[:total_idx - 1]\n\nresult = int(pd.to_numeric(data_df.iloc[:, col_idx], errors='coerce').dropna().gt(0).sum())"
+  },
+  {
+   "id": "wa_dor_tax_statistics_2024_table_16#2",
+   "answer": "69424948.42",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16B', header=None)\nheader_idx = df[df.iloc[:, 2].astype(str).str.contains('Juvenile Correction', case=False, na=False)].index[0]\ncol_idx = 2\n\ndata_df = df.iloc[header_idx + 2:].copy()\ntotal_idx = data_df[data_df.iloc[:, 0].astype(str).str.strip().str.upper() == 'TOTAL'].index[0]\ndata_df = data_df.loc[:total_idx - 1]\n\nvals = pd.to_numeric(data_df.iloc[:, col_idx], errors='coerce').dropna()\nresult = float(vals[vals >= 5000000].sum())"
+  },
+  {
+   "id": "wa_dor_tax_statistics_2024_table_16#3",
+   "answer": "1000000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16E', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.contains('LIFT', case=False, na=False)].index[0]\ncol_idx = 1\n\ndata_df = df.iloc[header_idx + 2:].copy()\ntotal_idx = data_df[data_df.iloc[:, 0].astype(str).str.strip().str.upper() == 'TOTAL'].index[0]\ndata_df = data_df.loc[:total_idx - 1]\n\nvals = pd.to_numeric(data_df.iloc[:, col_idx], errors='coerce').dropna()\nresult = float(vals[vals > 0].mean())"
+  },
+  {
+   "id": "wa_dor_tax_statistics_2024_table_16#4",
+   "answer": "1473062820.14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16A', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.contains('Basic and Optional', case=False, na=False)].index[0]\n\ndata_df = df.iloc[header_idx + 2:].copy()\ntotal_idx = data_df[data_df.iloc[:, 0].astype(str).str.strip().str.upper() == 'TOTAL'].index[0]\ndata_df = data_df.loc[:total_idx - 1]\n\nbasic_opt = pd.to_numeric(data_df.iloc[:, 1], errors='coerce')\nmunicipal_transit = pd.to_numeric(data_df.iloc[:, 2], errors='coerce').fillna(0)\n\nresult = float(municipal_transit[basic_opt > 100000000].sum())"
+  },
+  {
+   "id": "wa_dor_tax_statistics_2024_table_16#5",
+   "answer": "Pierce",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16F', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.contains('Cultural Access', case=False, na=False)].index[0]\n\ndata_df = df.iloc[header_idx + 2:].copy()\ntotal_idx = data_df[data_df.iloc[:, 0].astype(str).str.strip().str.upper() == 'TOTAL'].index[0]\ndata_df = data_df.loc[:total_idx - 1]\n\ncounties = data_df[data_df.iloc[:, 0].astype(str).str.strip().isin(['King', 'Pierce'])]\nvals = pd.to_numeric(counties.iloc[:, 1], errors='coerce')\nresult = str(counties.iloc[vals.argmax(), 0]).strip()"
+  },
+  {
+   "id": "wa_dor_tax_statistics_2024_table_16#6",
+   "answer": "[\"King\", \"Pierce\", \"Snohomish\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16B', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.contains('Criminal Justice', case=False, na=False)].index[0]\ncol_idx = 1\n\ndata_df = df.iloc[header_idx + 2:].copy()\ntotal_idx = data_df[data_df.iloc[:, 0].astype(str).str.strip().str.upper() == 'TOTAL'].index[0]\ndata_df = data_df.loc[:total_idx - 1]\n\ndata_df['val'] = pd.to_numeric(data_df.iloc[:, col_idx], errors='coerce')\ntop3 = data_df.sort_values(by='val', ascending=False).head(3)\nresult = [str(x).strip() for x in top3.iloc[:, 0]]"
+  }
+ ]
+}

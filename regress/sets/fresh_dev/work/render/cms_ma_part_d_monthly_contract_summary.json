@@ -1,0 +1,18 @@
+{
+ "file": "cms_ma_part_d_monthly_contract_summary.xlsx",
+ "sheets": [
+  {
+   "name": "Monthly Summary Report",
+   "rows": 26,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet2",
+   "rows": 10,
+   "cols": 8,
+   "shown_whole": true
+  }
+ ],
+ "chars": 3849
+}

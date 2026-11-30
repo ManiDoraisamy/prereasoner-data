@@ -1,0 +1,42 @@
+{
+ "file": "eia_seds_consumption_by_sector.xlsx",
+ "sheets": [
+  {
+   "name": "Contents",
+   "rows": 19,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Residential sector",
+   "rows": 55,
+   "cols": 66,
+   "shown_whole": true
+  },
+  {
+   "name": "Commercial sector",
+   "rows": 55,
+   "cols": 66,
+   "shown_whole": true
+  },
+  {
+   "name": "Industrial sector",
+   "rows": 55,
+   "cols": 66,
+   "shown_whole": true
+  },
+  {
+   "name": "Transportation sector",
+   "rows": 55,
+   "cols": 66,
+   "shown_whole": true
+  },
+  {
+   "name": "Total consumption",
+   "rows": 55,
+   "cols": 66,
+   "shown_whole": null
+  }
+ ],
+ "chars": 163453
+}

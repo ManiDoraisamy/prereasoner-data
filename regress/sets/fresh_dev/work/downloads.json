@@ -472,5 +472,197 @@
   "bytes": 8532499,
   "sha256": "61a3b6e4aa564266ec736a42ef3f7272ca41c740ac57f7f7fbfa1f7391e83e2b",
   "retrieved_utc": "2026-11-29T07:32:02Z"
+ },
+ "census_susb_enterprise_employment_size_2022": {
+  "file": "census_susb_enterprise_employment_size_2022.xlsx",
+  "bytes": 31871,
+  "sha256": "2a736445c5c978e510e6977c7db4f028c0637b3eac3fa256a71b38f87c2e71f1",
+  "retrieved_utc": "2026-11-30T09:08:52Z"
+ },
+ "cms_ma_part_d_monthly_enrollment_by_state": {
+  "file": "cms_ma_part_d_monthly_enrollment_by_state.csv",
+  "bytes": 3057,
+  "sha256": "1243a585808b86ffed421ce27d494334e789c0382e12c79cbed238c2e1a0d42f",
+  "retrieved_utc": "2026-11-30T09:08:56Z"
+ },
+ "cdc_motor_vehicle_occupant_death_rate": {
+  "file": "cdc_motor_vehicle_occupant_death_rate.csv",
+  "bytes": 5390,
+  "sha256": "05eeb9d587b6c28c2d1ada59ba5e45a0cfac3e2bb8a405272309e6e87f1c842e",
+  "retrieved_utc": "2026-11-30T09:09:03Z"
+ },
+ "eia_recs_2020_housing_characteristics_hc2_1": {
+  "file": "eia_recs_2020_housing_characteristics_hc2_1.xlsx",
+  "bytes": 35686,
+  "sha256": "e3375d09831990faf6e4a7fa2a30d08593b8c138223f5f82c59515a1dccb42bc",
+  "retrieved_utc": "2026-11-30T09:09:04Z"
+ },
+ "eia_cbecs_2018_building_characteristics_b1": {
+  "file": "eia_cbecs_2018_building_characteristics_b1.xlsx",
+  "bytes": 52616,
+  "sha256": "5a13da299bf37ede1f9e81d8958632e6cb53b0f8a67ddf90f662d6bbdd83686f",
+  "retrieved_utc": "2026-11-30T09:09:05Z"
+ },
+ "eia_mer_primary_energy_overview": {
+  "file": "eia_mer_primary_energy_overview.xlsx",
+  "bytes": 77398,
+  "sha256": "7a4106aaec6c7e9869ae81a19c6256e0d97385a03314896b6dd315fa12613ecb",
+  "retrieved_utc": "2026-11-30T09:09:07Z"
+ },
+ "eia_state_energy_co2_emissions": {
+  "file": "eia_state_energy_co2_emissions.xlsx",
+  "bytes": 45622,
+  "sha256": "c30ee7611b7f760ea2c4aa6c1e4e8d843aab740f8e17824a021053b91fb0195a",
+  "retrieved_utc": "2026-11-30T09:09:08Z"
+ },
+ "epa_egrid_2023_summary_tables": {
+  "file": "epa_egrid_2023_summary_tables.xlsx",
+  "bytes": 985651,
+  "sha256": "3c8c429110f08ccdc9b32707eb0784e3528a3ecd2706637168dc11457c5f1a47",
+  "retrieved_utc": "2026-11-30T09:09:10Z"
+ },
+ "epa_national_emissions_trends_tier1": {
+  "file": "epa_national_emissions_trends_tier1.xlsx",
+  "bytes": 148762,
+  "sha256": "c8087d34625941649550dfe70a8167c0eb802da7bfcd980ccd7426c0980f8113",
+  "retrieved_utc": "2026-11-30T09:09:11Z"
+ },
+ "epa_automotive_trends_my2024": {
+  "file": "epa_automotive_trends_my2024.csv",
+  "bytes": 1870791,
+  "sha256": "7064184ae464d2ff6b1bfdaa27a1c95b40ce9eaf7bfcb07e92a866e74a68cf10",
+  "retrieved_utc": "2026-11-30T09:09:16Z"
+ },
+ "irs_soi_state_migration_inflow_2021_2022": {
+  "file": "irs_soi_state_migration_inflow_2021_2022.csv",
+  "bytes": 100808,
+  "sha256": "4f3924b115ad605b6b91eef2b394ad7ebfed23bc441b13fef9d167113e1c7e42",
+  "retrieved_utc": "2026-11-30T09:09:16Z"
+ },
+ "irs_soi_historical_table_20": {
+  "file": "irs_soi_historical_table_20.xlsx",
+  "bytes": 83954,
+  "sha256": "2e200e3f6773d6cf25df72c54cb1fdb84c67b9eb18bf7c4a0f756bac2dc76967",
+  "retrieved_utc": "2026-11-30T09:09:17Z"
+ },
+ "fhwa_traffic_volume_trends_2025_09": {
+  "file": "fhwa_traffic_volume_trends_2025_09.xlsx",
+  "bytes": 290242,
+  "sha256": "e6dbb3dffc9a3aa3cc85e562aa1ff9dfd37f3a5ac5ab0d5a044e2a669daf4cf3",
+  "retrieved_utc": "2026-11-30T09:09:24Z"
+ },
+ "ers_dairy_milk_production": {
+  "file": "ers_dairy_milk_production.xlsx",
+  "bytes": 61267,
+  "sha256": "f3700355232e6fc095e8966510abe2a8357cb7b674f3670534cc38c0f3c7c4ad",
+  "retrieved_utc": "2026-11-30T09:09:29Z"
+ },
+ "ers_sugar_fiscal_year_supply_and_use": {
+  "file": "ers_sugar_fiscal_year_supply_and_use.xlsx",
+  "bytes": 49539,
+  "sha256": "ffe237077ab9071e08d8492cca17d748eb395d263023bcdae08b1fd47f0f92d8",
+  "retrieved_utc": "2026-11-30T09:09:30Z"
+ },
+ "nsf_ncses_nsf25326_table_2": {
+  "file": "nsf_ncses_nsf25326_table_2.xlsx",
+  "bytes": 38259,
+  "sha256": "0f9758894abf2ce25f3c4d8ecda8c92e26a0aabfbfd2c78689303e91583a6e6a",
+  "retrieved_utc": "2026-11-30T09:09:34Z"
+ },
+ "fhwa_national_highway_construction_cost_index": {
+  "file": "fhwa_national_highway_construction_cost_index.csv",
+  "bytes": 57533,
+  "sha256": "fbacf8302ffdac2d54e73d1afaa0426723b18a0ba2bb30966007eed4410d1007",
+  "retrieved_utc": "2026-11-30T09:09:37Z"
+ },
+ "wa_dor_tax_statistics_2024_table_2": {
+  "file": "wa_dor_tax_statistics_2024_table_2.xlsx",
+  "bytes": 99321,
+  "sha256": "fda13d7347326d82605edfecc7b3f10289d524346ff5952302f9e63b011b9aca",
+  "retrieved_utc": "2026-11-30T09:09:37Z"
+ },
+ "wa_dor_tax_statistics_2024_table_16": {
+  "file": "wa_dor_tax_statistics_2024_table_16.xlsx",
+  "bytes": 32506,
+  "sha256": "a7e894bb344e528e6b954ba1df989167d1945eaf2f4f28e65e96f990ad698527",
+  "retrieved_utc": "2026-11-30T09:09:38Z"
+ },
+ "fl_edr_population_estimates_2026": {
+  "file": "fl_edr_population_estimates_2026.xlsx",
+  "bytes": 51663,
+  "sha256": "ca4ead5ff7f59ce5ef0ada42ca2b3519dd194c8fb83a1cf5a44508a5b9054df7",
+  "retrieved_utc": "2026-11-30T09:09:39Z"
+ },
+ "ut_usbe_fall_enrollment_2026": {
+  "file": "ut_usbe_fall_enrollment_2026.xlsx",
+  "bytes": 231631,
+  "sha256": "b8342023021c38876aae4ca4b2be4dc1b5ff64f7b7c501e9d592740b2d9cb98b",
+  "retrieved_utc": "2026-11-30T09:09:44Z"
+ },
+ "il_dor_monthly_collections_fy2027": {
+  "file": "il_dor_monthly_collections_fy2027.xlsx",
+  "bytes": 130175,
+  "sha256": "fd4ee5fbe45643d7bb8b013d6f4149c56af24e4a2b5ff1c16f567aa39a5646b2",
+  "retrieved_utc": "2026-11-30T09:09:54Z"
+ },
+ "la_doe_nonpublic_enrollment_by_grade_and_race": {
+  "file": "la_doe_nonpublic_enrollment_by_grade_and_race.xlsx",
+  "bytes": 1585508,
+  "sha256": "6bf8cc477f3edf5b470a990ec5c4319a9284fb1ddbad5e25045e841df5532cb1",
+  "retrieved_utc": "2026-11-30T09:09:55Z"
+ },
+ "ca_hcai_hospital_encounters_homeless_statewide": {
+  "file": "ca_hcai_hospital_encounters_homeless_statewide.xlsx",
+  "bytes": 10824,
+  "sha256": "eead2d25547dc922721e4a1d23d557c8796fcef7b7eac2a6fd5decfd2f677eec",
+  "retrieved_utc": "2026-11-30T09:10:03Z"
+ },
+ "co_building_permit_counts": {
+  "file": "co_building_permit_counts.csv",
+  "bytes": 330103,
+  "sha256": "f29e98ecb81883c9a053c7fada879d1293959dc36311d7a84b9e6a2a73561330",
+  "retrieved_utc": "2026-11-30T09:10:13Z"
+ },
+ "nydoh_opioid_related_deaths_by_age_group": {
+  "file": "nydoh_opioid_related_deaths_by_age_group.csv",
+  "bytes": 154902,
+  "sha256": "c521774f2481a10e916d972d30d0c6c9e97c610bce05f10d810f434e19e54973",
+  "retrieved_utc": "2026-11-30T09:10:16Z"
+ },
+ "nydoh_live_births_and_fertility_rates": {
+  "file": "nydoh_live_births_and_fertility_rates.csv",
+  "bytes": 753753,
+  "sha256": "83e3a06b3fd6fa95c2133bb35ad82d688bca820f0cd6921abc33b6e08904d042",
+  "retrieved_utc": "2026-11-30T09:10:42Z"
+ },
+ "wa_ground_ambulance_locally_set_rates": {
+  "file": "wa_ground_ambulance_locally_set_rates.csv",
+  "bytes": 97214,
+  "sha256": "f6e20c7a8f2b4a5ddabe6bcc72cd8b0dfd49977e14273091b130ebb44b002433",
+  "retrieved_utc": "2026-11-30T09:10:55Z"
+ },
+ "pa_influenza_rsv_case_counts_by_county": {
+  "file": "pa_influenza_rsv_case_counts_by_county.csv",
+  "bytes": 2779,
+  "sha256": "d7700d2d359f06b649acbe9df7caa9a95d7aeacb0dad175e2fbcf4ccffdcf77e",
+  "retrieved_utc": "2026-11-30T09:10:56Z"
+ },
+ "cms_ma_part_d_monthly_contract_summary": {
+  "file": "cms_ma_part_d_monthly_contract_summary.xlsx",
+  "bytes": 15744,
+  "sha256": "e7109e108c756c361bb80108dd8a670041704c8d1fdc6b1b09937c2816c5a1e8",
+  "retrieved_utc": "2026-11-30T09:10:58Z"
+ },
+ "ca_hcai_nursing_workforce_modeling_data": {
+  "file": "ca_hcai_nursing_workforce_modeling_data.xlsx",
+  "bytes": 379423,
+  "sha256": "8b6d871761f79c4494d4a18f1736c12f6b0cca9d9a4770d4c60c66b0764b4e9c",
+  "retrieved_utc": "2026-11-30T09:11:02Z"
+ },
+ "va_vetpop2023_national_table_1l": {
+  "file": "va_vetpop2023_national_table_1l.xlsx",
+  "bytes": 41525,
+  "sha256": "2aa6655068748101e85b15f15c06dc936c3f370fee350f93c76875ecab172ac2",
+  "retrieved_utc": "2026-11-30T09:11:46Z"
  }
 }

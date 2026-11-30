@@ -1,0 +1,57 @@
+FILE cms_ma_part_d_monthly_enrollment_by_state.csv (CSV). pandas.read_csv gives 53 data rows x 8 columns.
+Columns and pandas dtypes: STATENAME (str); STCD (str); SSAST (int64); FIPSST (int64); Eligible (str); MA Enrolled (str); Other Enrolled (str); PDP Enrolled (str)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=STATENAME | B=STCD | C=SSAST | D=FIPSST | E=Eligible | F=MA Enrolled | G=Other Enrolled | H=PDP Enrolled
+r2: A=Alabama | B=AL | C=1 | D=1 | E=1,150,476 | F=704,801 | G=2,382 | H=354,860
+r3: A=American Samoa | B=AS | C=64 | D=60 | E=4,958 | F=73 | G=* | H=115
+r4: A=Arizona | B=AZ | C=3 | D=4 | E=1,569,690 | F=808,228 | G=612 | H=515,246
+r5: A=Arkansas | B=AR | C=4 | D=5 | E=696,635 | F=328,296 | G=673 | H=252,659
+r6: A=California | B=CA | C=5 | D=6 | E=7,301,183 | F=3,732,804 | G=24,939 | H=2,526,378
+r7: A=Colorado | B=CO | C=6 | D=8 | E=1,098,270 | F=565,382 | G=5,299 | H=354,727
+r8: A=Delaware | B=DE | C=8 | D=10 | E=260,862 | F=84,574 | G=382 | H=140,598
+r9: A=Florida | B=FL | C=10 | D=12 | E=5,376,986 | F=3,075,481 | G=4,736 | H=1,574,796
+r10: A=Georgia | B=GA | C=11 | D=13 | E=2,047,036 | F=1,149,604 | G=121 | H=580,763
+r11: A=Guam | B=GU | C=65 | D=66 | E=21,590 | F=40 | G=* | H=2,915
+r12: A=Hawaii | B=HI | C=12 | D=15 | E=318,145 | F=169,386 | G=* | H=77,558
+r13: A=Idaho | B=ID | C=13 | D=16 | E=420,240 | F=192,137 | G=41 | H=156,762
+r14: A=Illinois | B=IL | C=14 | D=17 | E=2,505,334 | F=1,091,990 | G=7,624 | H=1,064,769
+r15: A=Indiana | B=IN | C=15 | D=18 | E=1,435,672 | F=729,144 | G=2,922 | H=562,955
+r16: A=Iowa | B=IA | C=16 | D=19 | E=713,920 | F=252,608 | G=15,486 | H=374,043
+r17: A=Kansas | B=KS | C=17 | D=20 | E=613,533 | F=203,451 | G=1,301 | H=308,608
+r18: A=Kentucky | B=KY | C=18 | D=21 | E=1,016,063 | F=558,217 | G=4,654 | H=362,709
+r19: A=Louisiana | B=LA | C=19 | D=22 | E=979,487 | F=562,037 | G=501 | H=292,036
+r20: A=Maine | B=ME | C=20 | D=23 | E=393,040 | F=231,003 | G=* | H=110,522
+r21: A=Maryland | B=MD | C=21 | D=24 | E=1,209,085 | F=298,128 | G=419 | H=614,579
+r22: A=Massachusetts | B=MA | C=22 | D=25 | E=1,527,562 | F=536,106 | G=5,703 | H=768,360
+r23: A=Michigan | B=MI | C=23 | D=26 | E=2,339,304 | F=1,477,869 | G=6,301 | H=945,190
+r24: A=Minnesota | B=MN | C=24 | D=27 | E=1,214,683 | F=606,413 | G=86,589 | H=435,326
+r25: A=Mississippi | B=MS | C=25 | D=28 | E=663,373 | F=299,394 | G=22 | H=249,438
+r26: A=Missouri | B=MO | C=26 | D=29 | E=1,381,155 | F=752,528 | G=398 | H=477,797
+r27: A=Montana | B=MT | C=27 | D=30 | E=274,432 | F=80,897 | G=67 | H=135,197
+r28: A=Nebraska | B=NE | C=28 | D=31 | E=401,520 | F=132,641 | G=3,903 | H=199,969
+r29: A=Nevada | B=NV | C=29 | D=32 | E=634,856 | F=329,937 | G=23 | H=177,363
+r30: A=New Hampshire | B=NH | C=30 | D=33 | E=363,841 | F=111,605 | G=* | H=180,097
+r31: A=New Jersey | B=NJ | C=31 | D=34 | E=1,857,376 | F=765,915 | G=1,723 | H=941,018
+r32: A=New Mexico | B=NM | C=32 | D=35 | E=479,534 | F=242,393 | G=520 | H=150,346
+r33: A=New York | B=NY | C=33 | D=36 | E=4,084,861 | F=2,176,103 | G=11,046 | H=1,389,991
+r34: A=North Carolina | B=NC | C=34 | D=37 | E=2,342,852 | F=1,352,206 | G=2,603 | H=831,546
+r35: A=North Dakota | B=ND | C=35 | D=38 | E=155,405 | F=32,821 | G=21,832 | H=89,926
+r36: A=Ohio | B=OH | C=36 | D=39 | E=2,647,377 | F=1,495,871 | G=4,137 | H=998,571
+r37: A=Oklahoma | B=OK | C=37 | D=40 | E=835,109 | F=353,285 | G=854 | H=312,229
+r38: A=Oregon | B=OR | C=38 | D=41 | E=977,770 | F=523,417 | G=1,848 | H=307,929
+r39: A=Pennsylvania | B=PA | C=39 | D=42 | E=3,056,975 | F=1,650,779 | G=12,650 | H=1,097,358
+r40: A=Puerto Rico | B=PR | C=40 | D=72 | E=802,858 | F=683,565 | G=* | H=11,570
+r41: A=Rhode Island | B=RI | C=41 | D=44 | E=254,747 | F=151,181 | G=491 | H=67,126
+r42: A=South Carolina | B=SC | C=42 | D=45 | E=1,297,493 | F=605,131 | G=923 | H=492,229
+r43: A=South Dakota | B=SD | C=43 | D=46 | E=208,654 | F=48,395 | G=24,718 | H=114,215
+r44: A=Tennessee | B=TN | C=44 | D=47 | E=1,539,671 | F=823,702 | G=734 | H=483,373
+r45: A=Texas | B=TX | C=45 | D=48 | E=5,063,557 | F=2,773,960 | G=1,622 | H=1,745,115
+r46: A=Utah | B=UT | C=46 | D=49 | E=494,318 | F=271,842 | G=729 | H=142,019
+r47: A=Vermont | B=VT | C=47 | D=50 | E=171,554 | F=20,783 | G=* | H=120,060
+r48: A=Virgin Islands | B=VI | C=48 | D=78 | E=21,580 | F=5,747 | G=* | H=10,955
+r49: A=Virginia | B=VA | C=49 | D=51 | E=1,769,503 | F=695,412 | G=4,183 | H=695,778
+r50: A=Washington | B=WA | C=50 | D=53 | E=1,593,638 | F=788,041 | G=1,933 | H=506,969
+r51: A=Washington D.C. | B=DC | C=9 | D=11 | E=99,019 | F=33,853 | G=50 | H=40,684
+r52: A=West Virginia | B=WV | C=51 | D=54 | E=459,251 | F=245,457 | G=14,195 | H=181,966
+r53: A=Wisconsin | B=WI | C=52 | D=55 | E=1,384,470 | F=748,068 | G=44,015 | H=468,319
+r54: A=Wyoming | B=WY | C=53 | D=56 | E=134,038 | F=19,679 | G=123 | H=80,468

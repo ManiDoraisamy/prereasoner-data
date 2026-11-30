@@ -1,0 +1,25 @@
+{
+ "id": "census_p60_288_table_a1",
+ "answers": [
+  {
+   "id": "census_p60_288_table_a1#1",
+   "answer": "211190",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_p60_288_table_a1.xlsx', sheet_name='Table A1-2024', header=None)\n# Find first 'Region' header (2024 section)\nregion_idx = df[df[1].astype(str).str.strip() == 'Region'].index[0]\nregions_df = df.iloc[region_idx + 1:region_idx + 5]\n\n# Col 1: Name, Col 2: Total Pop, Col 9: Uninsured %\npop = pd.to_numeric(regions_df[2])\nuninsured = pd.to_numeric(regions_df[9])\n\nresult = float(pop[uninsured > 7.0].sum())"
+  },
+  {
+   "id": "census_p60_288_table_a1#2",
+   "answer": "66.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_p60_288_table_a1.xlsx', sheet_name='Table A1-2024', header=None)\nregion_idx = df[df[1].astype(str).str.strip() == 'Region'].index[0]\nregions_df = df.iloc[region_idx + 1:region_idx + 5]\n\n# Col 5: Private health insurance Percent\nprivate_pct = pd.to_numeric(regions_df[5])\nresult = float(private_pct.mean())"
+  },
+  {
+   "id": "census_p60_288_table_a1#3",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_p60_288_table_a1.xlsx', sheet_name='Table A1-2024', header=None)\nregion_idx = df[df[1].astype(str).str.strip() == 'Region'].index[0]\nregions_df = df.iloc[region_idx + 1:region_idx + 5]\n\n# Col 9: Uninsured Percent\nuninsured = pd.to_numeric(regions_df[9])\nresult = int((uninsured >= 7.0).sum())"
+  },
+  {
+   "id": "census_p60_288_table_a1#5",
+   "answer": "South",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_p60_288_table_a1.xlsx', sheet_name='Table A1-2024', header=None)\nregion_idx = df[df[1].astype(str).str.strip() == 'Region'].index[0]\nregions_df = df.iloc[region_idx + 1:region_idx + 5]\n\n# Col 1: Region Name, Col 9: Uninsured Percent\nuninsured = pd.to_numeric(regions_df[9])\nmax_idx = uninsured.idxmax()\nresult = str(df.loc[max_idx, 1]).strip()"
+  }
+ ]
+}

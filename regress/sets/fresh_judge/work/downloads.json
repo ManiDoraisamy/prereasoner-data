@@ -1,0 +1,194 @@
+{
+ "ak_dol_population_by_borough_census_area": {
+  "file": "ak_dol_population_by_borough_census_area.xlsx",
+  "bytes": 16586,
+  "sha256": "2e605c3aa82d5d1ee913f36c8294eccdfd32925dd4b9dae8a5ede40fa300b77c",
+  "retrieved_utc": "2026-11-30T09:09:52Z"
+ },
+ "id_sde_all_staff_salary_summary_2024_25": {
+  "file": "id_sde_all_staff_salary_summary_2024_25.xlsx",
+  "bytes": 477424,
+  "sha256": "108246b86f8d35783bb45b655ad065644a18499587438b59f1076cb95fea8843",
+  "retrieved_utc": "2026-11-30T09:09:55Z"
+ },
+ "ak_dol_population_components_of_change": {
+  "file": "ak_dol_population_components_of_change.xlsx",
+  "bytes": 22373,
+  "sha256": "7ebcb4a6232c2f368ff1084ce0ed13ae09c7a15bfe9b6f5fffdb4515f79759ed",
+  "retrieved_utc": "2026-11-30T09:09:51Z"
+ },
+ "md_births_and_birth_rates": {
+  "file": "md_births_and_birth_rates.csv",
+  "bytes": 1873,
+  "sha256": "b4cb2c6a42c2afcd65315ab8f76b2ae0ab7008bbf2c5200b8f8e627a719b1296",
+  "retrieved_utc": "2026-11-30T09:11:42Z"
+ },
+ "in_doe_corporation_enrollment_by_grade": {
+  "file": "in_doe_corporation_enrollment_by_grade.xlsx",
+  "bytes": 832526,
+  "sha256": "868ce5a680b53e0b71b1f572ebeffb8bfbc3df71d6e44d75e421d69879c1e04b",
+  "retrieved_utc": "2026-11-30T09:09:46Z"
+ },
+ "va_doe_superintendents_annual_report_table_1": {
+  "file": "va_doe_superintendents_annual_report_table_1.xlsx",
+  "bytes": 18782,
+  "sha256": "32e14f1ae5488872a60ebf2f67290e2ab6ab5207485844ca1967400a1e1a40c8",
+  "retrieved_utc": "2026-11-30T09:10:01Z"
+ },
+ "de_influenza_vaccinations": {
+  "file": "de_influenza_vaccinations.csv",
+  "bytes": 4820713,
+  "sha256": "e2f4ecb586b8228b297d54ed7ce2c9a7a158ea0610b2078af93b5e2446dc63c4",
+  "retrieved_utc": "2026-11-30T09:11:41Z"
+ },
+ "nydoh_birth_defect_prevalence": {
+  "file": "nydoh_birth_defect_prevalence.csv",
+  "bytes": 421543,
+  "sha256": "ce62e3f8f8e186221de1930781e58a42006a5b6d7e218593d3913a1916c981f4",
+  "retrieved_utc": "2026-11-30T09:11:08Z"
+ },
+ "sd_doe_fall_enrollment_public_districts_2025": {
+  "file": "sd_doe_fall_enrollment_public_districts_2025.xlsx",
+  "bytes": 44650,
+  "sha256": "b1d98c9c9fa421e799d3aec5859614a93abd578cc9cd482189bb5ca99d373351",
+  "retrieved_utc": "2026-11-30T09:09:50Z"
+ },
+ "ne_revenue_annual_sales_tax_summary": {
+  "file": "ne_revenue_annual_sales_tax_summary.xlsx",
+  "bytes": 32447,
+  "sha256": "5280c0ec7f0ec46e8b27b80d8f1385d9c0fbdc9222111644cbbc40c0990644a9",
+  "retrieved_utc": "2026-11-30T09:09:49Z"
+ },
+ "ny_dcjs_adult_arrests_by_county": {
+  "file": "ny_dcjs_adult_arrests_by_county.csv",
+  "bytes": 197211,
+  "sha256": "57edaa2d1e6af4ffc8406ad432b2e35ae13bf2548ed96d987cc0d5e3ed774a7e",
+  "retrieved_utc": "2026-11-30T09:10:57Z"
+ },
+ "hud_picture_of_subsidized_households_state_2024": {
+  "file": "hud_picture_of_subsidized_households_state_2024.xlsx",
+  "bytes": 159474,
+  "sha256": "b05ba438cdcc8dc3c36d9673431ca09ca8a033e86e4b3651b3eeb711426ab786",
+  "retrieved_utc": "2026-11-30T09:09:22Z"
+ },
+ "census_state_local_government_finances_2022": {
+  "file": "census_state_local_government_finances_2022.xlsx",
+  "bytes": 225524,
+  "sha256": "4dd123c5ad520e33d9692f622d389a020e2d3a7e6e782763663854dd84643b9b",
+  "retrieved_utc": "2026-11-30T09:08:51Z"
+ },
+ "census_p60_288_table_a1": {
+  "file": "census_p60_288_table_a1.xlsx",
+  "bytes": 24947,
+  "sha256": "f044772aa93bedcb6b584360075685cbcc6ed85ea33abfcf0df26a0c41c7a7dd",
+  "retrieved_utc": "2026-11-30T09:08:53Z"
+ },
+ "va_vetpop2023_state_table_6l": {
+  "file": "va_vetpop2023_state_table_6l.xlsx",
+  "bytes": 706162,
+  "sha256": "5e690444ccf4756f4a995d0f14271f49f635fc78c81867777478f4a40942ccba",
+  "retrieved_utc": "2026-11-30T09:09:21Z"
+ },
+ "cms_nhe_projections_health_insurance_enrollment": {
+  "file": "cms_nhe_projections_health_insurance_enrollment.xlsx",
+  "bytes": 20178,
+  "sha256": "2960b8f1096386c6b5c3cdffe10d11ad645688a4828ae89e417e6f4a17fca04b",
+  "retrieved_utc": "2026-11-30T09:10:59Z"
+ },
+ "ne_nde_student_absences_by_district_2025_26": {
+  "file": "ne_nde_student_absences_by_district_2025_26.xlsx",
+  "bytes": 295213,
+  "sha256": "41bcf576e9b1e460015598d8f8099f7d0d324e4be05352ee92ca8158f4c7b1f8",
+  "retrieved_utc": "2026-11-30T09:09:48Z"
+ },
+ "va_doe_superintendents_annual_report_table_19": {
+  "file": "va_doe_superintendents_annual_report_table_19.xlsx",
+  "bytes": 64178,
+  "sha256": "56435fe5cc6f98cc2daf6767743d1f1aee8f2dd0629d36118ddf538f7def44bf",
+  "retrieved_utc": "2026-11-30T09:09:59Z"
+ },
+ "census_state_wealth_tables_2023": {
+  "file": "census_state_wealth_tables_2023.xlsx",
+  "bytes": 61225,
+  "sha256": "057db02bb27e091d61a6c509f6a8d7bf56edadf58e6648e2a5a755ce7a9d72df",
+  "retrieved_utc": "2026-11-30T09:11:43Z"
+ },
+ "fhwa_nbi_bridge_condition_by_functional_class_2024": {
+  "file": "fhwa_nbi_bridge_condition_by_functional_class_2024.xlsx",
+  "bytes": 408638,
+  "sha256": "ec52338621dd7cb88e70d66d4a4a0b0d550dfd187af2e36af9a935430bd06220",
+  "retrieved_utc": "2026-11-30T09:09:26Z"
+ },
+ "census_cps_educational_attainment_2024_table_3": {
+  "file": "census_cps_educational_attainment_2024_table_3.xlsx",
+  "bytes": 17312,
+  "sha256": "88ee5269267e5a84e7cf6f006895e94d2853fd4c428e82e79b5bf786944df9e2",
+  "retrieved_utc": "2026-11-30T09:11:44Z"
+ },
+ "treasury_average_interest_rates": {
+  "file": "treasury_average_interest_rates.csv",
+  "bytes": 507744,
+  "sha256": "03a71c3244e2de95adcee1350e170158fabe9f49275f6dcd25ca78f416cc6dc5",
+  "retrieved_utc": "2026-11-30T09:09:35Z"
+ },
+ "faa_aerospace_forecast_carriers_2026": {
+  "file": "faa_aerospace_forecast_carriers_2026.xlsx",
+  "bytes": 222251,
+  "sha256": "93b594354fe52dd95b8625b3f064f665333914211b40062d5ca6a67dfe888aac",
+  "retrieved_utc": "2026-11-30T09:09:27Z"
+ },
+ "ct_mill_rates": {
+  "file": "ct_mill_rates.csv",
+  "bytes": 312708,
+  "sha256": "1c7debee2c4189a7d61c19924eb0472de15674fb3b486ae1c413bba9832b105f",
+  "retrieved_utc": "2026-11-30T09:10:06Z"
+ },
+ "census_annual_retail_trade_sales_2022": {
+  "file": "census_annual_retail_trade_sales_2022.xlsx",
+  "bytes": 62038,
+  "sha256": "cdca409ede190b3ac915cbb3cdf4a15b6cfb26d6981fc1615a4ce0d0edb1a02f",
+  "retrieved_utc": "2026-11-30T09:08:55Z"
+ },
+ "census_quarterly_state_tax_revenue_2025_q2": {
+  "file": "census_quarterly_state_tax_revenue_2025_q2.xlsx",
+  "bytes": 32704,
+  "sha256": "a5f7a055e7241f0bbbc9f6263e01db1b40bc2dcfd48a979743c8d84e9efacfc7",
+  "retrieved_utc": "2026-11-30T09:08:54Z"
+ },
+ "ne_nde_county_membership_by_grade_2025_26": {
+  "file": "ne_nde_county_membership_by_grade_2025_26.csv",
+  "bytes": 190696,
+  "sha256": "2d07ad752a263d06337c6c00cb264cac89b72a7b83e3c4a4fe13842c1ce51836",
+  "retrieved_utc": "2026-11-30T09:09:47Z"
+ },
+ "me_revenue_annual_taxable_sales_by_town": {
+  "file": "me_revenue_annual_taxable_sales_by_town.xlsx",
+  "bytes": 695376,
+  "sha256": "3127584e7dcdbfa4ddc06ea188d234b1d9a9f12acdcc64c3a82281536b9bebf7",
+  "retrieved_utc": "2026-11-30T09:09:40Z"
+ },
+ "ca_dof_e1_population_estimates_2026": {
+  "file": "ca_dof_e1_population_estimates_2026.xlsx",
+  "bytes": 84351,
+  "sha256": "fb34cdd51ff42e43b98af6089d3e2bfc214b1f25b6e52764482ef6f55b7f81e3",
+  "retrieved_utc": "2026-11-30T09:09:43Z"
+ },
+ "cdc_household_pulse_anxiety_depression": {
+  "file": "cdc_household_pulse_anxiety_depression.csv",
+  "bytes": 2694651,
+  "sha256": "78c2e7e55e688409a2c7b89addc676f9f4dc7e81b9ba79b7c670e29fc093c084",
+  "retrieved_utc": "2026-11-30T09:11:04Z"
+ },
+ "nsf_federal_funds_rd_table_a4": {
+  "file": "nsf_federal_funds_rd_table_a4.xlsx",
+  "bytes": 8824,
+  "sha256": "46ecb8b596ea69a47b69ce5e6f78ff20563be335c96372d2e56b39732d7d5cd9",
+  "retrieved_utc": "2026-11-30T09:09:34Z"
+ },
+ "de_medicaid_enrollment": {
+  "file": "de_medicaid_enrollment.csv",
+  "bytes": 6181,
+  "sha256": "8b079fa2c89ee1395ec5590cc9b54e5dcee5951eece9e50caf184150189a7fb0",
+  "retrieved_utc": "2026-11-30T09:10:08Z"
+ }
+}

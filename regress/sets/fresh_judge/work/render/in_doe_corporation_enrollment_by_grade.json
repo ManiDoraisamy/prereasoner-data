@@ -1,0 +1,132 @@
+{
+ "file": "in_doe_corporation_enrollment_by_grade.xlsx",
+ "sheets": [
+  {
+   "name": "2026",
+   "rows": 431,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "2025",
+   "rows": 428,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "2024",
+   "rows": 419,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2023",
+   "rows": 415,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2022",
+   "rows": 414,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2021",
+   "rows": 407,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2020",
+   "rows": 400,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2019",
+   "rows": 402,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2018",
+   "rows": 398,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2017",
+   "rows": 392,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2016",
+   "rows": 387,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2015",
+   "rows": 295,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2014",
+   "rows": 295,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2013",
+   "rows": 367,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2012",
+   "rows": 361,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2011",
+   "rows": 358,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2010",
+   "rows": 357,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2009",
+   "rows": 351,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2008",
+   "rows": 343,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2007",
+   "rows": 340,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2006",
+   "rows": 331,
+   "cols": 18,
+   "shown_whole": null
+  }
+ ],
+ "chars": 155583
+}

@@ -1,0 +1,35 @@
+{
+ "id": "ny_dcjs_adult_arrests_by_county",
+ "answers": [
+  {
+   "id": "ny_dcjs_adult_arrests_by_county#1",
+   "answer": "1140",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nfiltered = df[(df['County'].str.lower() == 'yates') & (df['Year'] >= 2020) & (df['Year'] <= 2024)]\nresult = int(filtered['Total'].sum())"
+  },
+  {
+   "id": "ny_dcjs_adult_arrests_by_county#2",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nfiltered = df[(df['County'].str.lower() == 'yates') & (df['Year'] >= 2020) & (df['Year'] <= 2023)]\nresult = filtered['Drug Felony'].mean()"
+  },
+  {
+   "id": "ny_dcjs_adult_arrests_by_county#3",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nfiltered = df[(df['County'].str.lower() == 'albany') & (df['Year'] >= 1970) & (df['Year'] <= 1979)]\nresult = int((filtered['Total'] > 3000).sum())"
+  },
+  {
+   "id": "ny_dcjs_adult_arrests_by_county#4",
+   "answer": "1554",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nfiltered = df[(df['County'].str.lower() == 'albany') & (df['Year'] >= 1970) & (df['Year'] <= 1974)]\nresult = int(filtered['DWI Misdemeanor'].sum())"
+  },
+  {
+   "id": "ny_dcjs_adult_arrests_by_county#5",
+   "answer": "2021",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nfiltered = df[(df['County'].str.lower() == 'yates') & (df['Year'] >= 2020) & (df['Year'] <= 2025)]\nmax_row = filtered.loc[filtered['Felony Total'].idxmax()]\nresult = str(int(max_row['Year']))"
+  },
+  {
+   "id": "ny_dcjs_adult_arrests_by_county#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nrow = df[(df['County'].str.lower() == 'albany') & (df['Year'] == 1971)].iloc[0]\nresult = 'yes' if row['Misdemeanor Total'] > row['Felony Total'] else 'no'"
+  }
+ ]
+}

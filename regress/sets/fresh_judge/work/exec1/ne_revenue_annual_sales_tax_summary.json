@@ -1,0 +1,90 @@
+{
+ "id": "ne_revenue_annual_sales_tax_summary",
+ "file": "ne_revenue_annual_sales_tax_summary.xlsx",
+ "questions": [
+  {
+   "question": "number of years between 2010 and 2019 where combined state net taxable sales topped 30 billion",
+   "sheet": "Annual Summary",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\ncount = 0\nfor idx in range(4, 64):\n    val = str(df.iloc[idx, 0]).strip()\n    if len(val) >= 4 and val[:4].isdigit():\n        yr = int(val[:4])\n        if 2010 <= yr <= 2019:\n            sales = float(df.iloc[idx, 5])\n            if sales > 30000000000:\n                count += 1\nresult = count",
+   "qid": "ne_revenue_annual_sales_tax_summary#1",
+   "pass1": true,
+   "result": 7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average annual motor vehicle net taxable sales from 2021 to 2025",
+   "sheet": "Annual Summary",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6157969452.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\nvals = []\nfor idx in range(4, 64):\n    val = str(df.iloc[idx, 0]).strip()\n    if len(val) >= 4 and val[:4].isdigit():\n        yr = int(val[:4])\n        if 2021 <= yr <= 2025:\n            vals.append(float(df.iloc[idx, 3]))\nresult = sum(vals) / len(vals)",
+   "qid": "ne_revenue_annual_sales_tax_summary#2",
+   "pass1": true,
+   "result": 6157969452.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total net taxable sales for non-motor vehicles from 2021 through 2023",
+   "sheet": "Annual Summary",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "127131167782",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\nvals = []\nfor idx in range(4, 64):\n    val = str(df.iloc[idx, 0]).strip()\n    if len(val) >= 4 and val[:4].isdigit():\n        yr = int(val[:4])\n        if 2021 <= yr <= 2023:\n            vals.append(int(df.iloc[idx, 1]))\nresult = sum(vals)",
+   "qid": "ne_revenue_annual_sales_tax_summary#3",
+   "pass1": true,
+   "result": 127131167782,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total combined state net taxable sales across Nebraska from 2022 through 2024?",
+   "sheet": "Annual Summary",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "150375928576",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\nvals = []\nfor idx in range(4, 64):\n    val = str(df.iloc[idx, 0]).strip()\n    if len(val) >= 4 and val[:4].isdigit():\n        yr = int(val[:4])\n        if 2022 <= yr <= 2024:\n            vals.append(int(df.iloc[idx, 5]))\nresult = sum(vals)",
+   "qid": "ne_revenue_annual_sales_tax_summary#4",
+   "pass1": true,
+   "result": 150375928576,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which year recorded the highest net taxable sales for motor vehicles?",
+   "sheet": "Annual Summary",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\nmax_sales = -1\nbest_year = None\nfor idx in range(4, 64):\n    val = str(df.iloc[idx, 0]).strip()\n    if len(val) >= 4 and val[:4].isdigit():\n        yr = val[:4]\n        try:\n            sales = float(df.iloc[idx, 3])\n            if sales > max_sales:\n                max_sales = sales\n                best_year = yr\n        except (ValueError, TypeError):\n            continue\nresult = best_year",
+   "qid": "ne_revenue_annual_sales_tax_summary#5",
+   "pass1": true,
+   "result": "2023",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did combined state net taxable sales exceed 50 billion dollars in 2022?",
+   "sheet": "Annual Summary",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\nval_2022 = None\nfor idx in range(4, 64):\n    val = str(df.iloc[idx, 0]).strip()\n    if val.startswith('2022'):\n        val_2022 = float(df.iloc[idx, 5])\n        break\nresult = 'yes' if val_2022 > 50000000000 else 'no'",
+   "qid": "ne_revenue_annual_sales_tax_summary#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

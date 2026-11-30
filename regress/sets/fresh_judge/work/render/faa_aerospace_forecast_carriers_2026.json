@@ -1,0 +1,120 @@
+{
+ "file": "faa_aerospace_forecast_carriers_2026.xlsx",
+ "sheets": [
+  {
+   "name": "Comm Pax 5",
+   "rows": 60,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Comm Capacity 6",
+   "rows": 60,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Comm Intl Pax 7",
+   "rows": 60,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Pax Foreign 8",
+   "rows": 59,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Comm Seats TL 9",
+   "rows": 60,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Pax 10",
+   "rows": 59,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Capacity 11",
+   "rows": 59,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Intl Pax 12",
+   "rows": 59,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Intl Cap 13",
+   "rows": 59,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Seats 14",
+   "rows": 59,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Trip Length 15",
+   "rows": 59,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Yield 16",
+   "rows": 59,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Intl Yield 17",
+   "rows": 59,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Jet fuel 18",
+   "rows": 59,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Comm Cargo Rev 19",
+   "rows": 63,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Comm Cargo Miles 20",
+   "rows": 61,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Jet Aircraft 21",
+   "rows": 59,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Main Cargo Aircraft 22",
+   "rows": 59,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Fuel 23",
+   "rows": 61,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 108164
+}

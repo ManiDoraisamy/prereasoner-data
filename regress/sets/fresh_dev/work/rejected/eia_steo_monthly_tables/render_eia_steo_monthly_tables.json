@@ -1,0 +1,174 @@
+{
+ "file": "eia_steo_monthly_tables.xlsx",
+ "sheets": [
+  {
+   "name": "Dates",
+   "rows": 13,
+   "cols": 74,
+   "shown_whole": true
+  },
+  {
+   "name": "Contents",
+   "rows": 33,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "1tab",
+   "rows": 86,
+   "cols": 74,
+   "shown_whole": true
+  },
+  {
+   "name": "2tab",
+   "rows": 55,
+   "cols": 74,
+   "shown_whole": true
+  },
+  {
+   "name": "3atab",
+   "rows": 55,
+   "cols": 74,
+   "shown_whole": true
+  },
+  {
+   "name": "3btab",
+   "rows": 54,
+   "cols": 74,
+   "shown_whole": true
+  },
+  {
+   "name": "3ctab",
+   "rows": 48,
+   "cols": 74,
+   "shown_whole": true
+  },
+  {
+   "name": "3dtab",
+   "rows": 61,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "3etab",
+   "rows": 41,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "4atab",
+   "rows": 83,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "4btab",
+   "rows": 68,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "4ctab",
+   "rows": 37,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "4dtab",
+   "rows": 75,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "5atab",
+   "rows": 60,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "5btab",
+   "rows": 53,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "6tab",
+   "rows": 54,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "7atab",
+   "rows": 71,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "7btab",
+   "rows": 62,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "7ctab",
+   "rows": 62,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "7d(1)tab",
+   "rows": 83,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "7d(2)tab",
+   "rows": 77,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "7etab",
+   "rows": 53,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "8tab",
+   "rows": 60,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "9atab",
+   "rows": 76,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "9btab",
+   "rows": 64,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "9ctab",
+   "rows": 62,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "10atab",
+   "rows": 102,
+   "cols": 74,
+   "shown_whole": null
+  },
+  {
+   "name": "10btab",
+   "rows": 35,
+   "cols": 74,
+   "shown_whole": null
+  }
+ ],
+ "chars": 180828
+}

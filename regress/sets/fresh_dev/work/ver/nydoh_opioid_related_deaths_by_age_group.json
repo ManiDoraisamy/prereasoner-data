@@ -1,0 +1,35 @@
+{
+ "id": "nydoh_opioid_related_deaths_by_age_group",
+ "answers": [
+  {
+   "id": "nydoh_opioid_related_deaths_by_age_group#1",
+   "answer": "29",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nsub = df[(df['Year'] == 2003) & (df['Region'] == 'NYC') & (df['Race or Ethnicity'] == 'Black Non Hispanic') & (df['Sex'] == 'F') & (df['Age Group'] == 'Total')]\nresult = int(sub['Opioid Poisoning Deaths'].iloc[0])"
+  },
+  {
+   "id": "nydoh_opioid_related_deaths_by_age_group#2",
+   "answer": "5.8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nsub = df[(df['Year'] == 2003) & (df['Region'] == 'NYC') & (df['Race or Ethnicity'] == 'Black Non Hispanic') & (df['Sex'] == 'F') & (df['Age Group'] != 'Total')]\nnon_zero = sub[sub['Opioid Poisoning Deaths'] >= 1]\nresult = float(non_zero['Opioid Poisoning Deaths'].mean())"
+  },
+  {
+   "id": "nydoh_opioid_related_deaths_by_age_group#3",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nsub = df[(df['Year'] == 2003) & (df['Region'] == 'NYC') & (df['Race or Ethnicity'] == 'Black Non Hispanic') & (df['Sex'] == 'F') & (df['Age Group'] != 'Total')]\nresult = int((sub['Opioid Poisoning Deaths'] == 0).sum())"
+  },
+  {
+   "id": "nydoh_opioid_related_deaths_by_age_group#4",
+   "answer": "101",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nsub = df[(df['Year'] == 2003) & (df['Region'] == 'NYC') & (df['Race or Ethnicity'] == 'Black Non Hispanic') & (df['Age Group'] == 'Total')]\nresult = int(sub['Opioid Poisoning Deaths'].sum())"
+  },
+  {
+   "id": "nydoh_opioid_related_deaths_by_age_group#5",
+   "answer": "[\"45-54\", \"35-44\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nsub = df[(df['Year'] == 2003) & (df['Region'] == 'NYC') & (df['Race or Ethnicity'] == 'Black Non Hispanic') & (df['Sex'] == 'M') & (df['Age Group'] != 'Total')]\ntop2 = sub.sort_values(by='Opioid Poisoning Deaths', ascending=False).head(2)\nresult = top2['Age Group'].tolist()"
+  },
+  {
+   "id": "nydoh_opioid_related_deaths_by_age_group#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_opioid_related_deaths_by_age_group.csv')\nsub = df[(df['Year'] == 2003) & (df['Region'] == 'NYC') & (df['Race or Ethnicity'] == 'Black Non Hispanic') & (df['Age Group'].isin(['<1', '1-9']))]\nresult = 'yes' if sub['Opioid Poisoning Deaths'].sum() > 0 else 'no'"
+  }
+ ]
+}

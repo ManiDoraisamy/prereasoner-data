@@ -1,0 +1,18 @@
+{
+ "file": "census_susb_enterprise_employment_size_2022.xlsx",
+ "sheets": [
+  {
+   "name": "US large employment sizes",
+   "rows": 225,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Flag Definitions",
+   "rows": 4,
+   "cols": 2,
+   "shown_whole": true
+  }
+ ],
+ "chars": 33192
+}

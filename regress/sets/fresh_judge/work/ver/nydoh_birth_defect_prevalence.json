@@ -1,0 +1,35 @@
+{
+ "id": "nydoh_birth_defect_prevalence",
+ "answers": [
+  {
+   "id": "nydoh_birth_defect_prevalence#1",
+   "answer": "1428",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\nresult = int((df['Sex'] == 'Female').sum())"
+  },
+  {
+   "id": "nydoh_birth_defect_prevalence#2",
+   "answer": "210",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\nsubset = df[\n    (df['Birth Year'] == 1992) &\n    (df['Residence'] == 'NYC') &\n    (df['Sex'] == 'All') &\n    (df['Birth Defect Name'].str.contains('Trisomy', case=False, na=False))\n]\nresult = int(subset['Birth Defect Count'].sum())"
+  },
+  {
+   "id": "nydoh_birth_defect_prevalence#3",
+   "answer": "Male",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\ncounts = df[df['Sex'].isin(['Male', 'Female'])]['Sex'].value_counts()\nresult = counts.idxmax()"
+  },
+  {
+   "id": "nydoh_birth_defect_prevalence#4",
+   "answer": "90",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\nsubset = df[\n    (df['Birth Year'] == 2022) &\n    (df['Sex'] == 'All') &\n    (df['Residence'].str.contains('excluding', case=False, na=False)) &\n    (df['Birth Defect Name'].isin(['Cleft lip alone', 'Cleft lip with cleft palate']))\n]\nresult = int(subset['Birth Defect Count'].sum())"
+  },
+  {
+   "id": "nydoh_birth_defect_prevalence#5",
+   "answer": "5.32",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\nsubset = df[\n    (df['Birth Year'] == 1992) &\n    (df['Residence'] == 'NYC') &\n    (df['Sex'] == 'All') &\n    (df['Birth Defect Name'].str.contains('Trisomy', case=False, na=False))\n]\nresult = round(float(subset['Prevalence Per 10,000 Live Births'].mean()), 2)"
+  },
+  {
+   "id": "nydoh_birth_defect_prevalence#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nydoh_birth_defect_prevalence.csv')\nnyc_count = (df['Residence'] == 'NYC').sum()\nnys_excl_count = df['Residence'].str.contains('excluding', case=False, na=False).sum()\nresult = 'yes' if nyc_count > nys_excl_count else 'no'"
+  }
+ ]
+}

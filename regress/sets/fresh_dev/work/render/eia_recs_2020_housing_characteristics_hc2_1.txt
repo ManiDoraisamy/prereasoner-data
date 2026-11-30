@@ -1,0 +1,449 @@
+FILE eia_recs_2020_housing_characteristics_hc2_1.xlsx (Excel workbook) with 2 sheet(s): ["data", "rse"]
+
+### Sheet "data": 220 rows x 7 columns (Excel rows 1..220, columns A..G)
+merged cells: B3:G3, C4:G4, A220:G220, A2:G2, A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Preliminary data release date: March 2022\nFinal data release date: March 2023
+r2: A=Table HC2.1  Structural and geographic characteristics of U.S. homes, by housing unit type...
+r3: B=Number of housing units (million)
+r4: C=Housing unit type
+r5: B=Total U.S.a | C=Single-family detached | D=Single-family attached | E=Apartments \n(2–4 unit building) | F=Apartments\n(5 or more unit building) | G=Mobile home
+r6: A=All homes | B=123.53 | C=77.07 | D=7.45 | E=9.34 | F=22.84 | G=6.83
+r7: A=Census region and division
+r8: A=Northeast | B=21.92 | C=11.23 | D=1.95 | E=3.15 | F=5.1 | G=0.5
+r9: A=New England | B=5.88 | C=3.34 | D=0.3 | E=0.99 | F=1.1 | G=0.14
+r10: A=Middle Atlantic | B=16.04 | C=7.89 | D=1.65 | E=2.15 | F=3.99 | G=0.36
+r11: A=Midwest | B=27.04 | C=18.58 | D=1.33 | E=1.95 | F=4.2 | G=0.97
+r12: A=East North Central | B=18.55 | C=12.59 | D=0.91 | E=1.49 | F=2.94 | G=0.63
+r13: A=West North Central | B=8.5 | C=5.99 | D=0.43 | E=0.47 | F=1.26 | G=0.35
+r14: A=South | B=46.84 | C=30.29 | D=2.48 | E=2.36 | F=7.83 | G=3.89
+r15: A=South Atlantic | B=24.84 | C=15.25 | D=1.92 | E=1.17 | F=4.51 | G=2
+r16: A=East South Central | B=7.38 | C=5.17 | D=0.19 | E=0.41 | F=0.84 | G=0.77
+r17: A=West South Central | B=14.62 | C=9.87 | D=0.36 | E=0.78 | F=2.48 | G=1.12
+r18: A=West | B=27.72 | C=16.97 | D=1.69 | E=1.89 | F=5.7 | G=1.47
+r19: A=Mountain | B=9.22 | C=6.06 | D=0.5 | E=0.52 | F=1.47 | G=0.67
+r20: A=Mountain North | B=4.62 | C=3.1 | D=0.29 | E=0.26 | F=0.73 | G=0.24
+r21: A=Mountain South | B=4.6 | C=2.96 | D=0.21 | E=0.26 | F=0.74 | G=0.43
+r22: A=Pacific | B=18.51 | C=10.91 | D=1.19 | E=1.36 | F=4.24 | G=0.8
+r23: A=Census urban-rural classificationb
+r24: A=Urban | B=100.44 | C=58.8 | D=7.04 | E=9.02 | F=22.27 | G=3.31
+r25: A=Urbanized area | B=89.24 | C=50.99 | D=6.57 | E=7.95 | F=21.2 | G=2.53
+r26: A=Urban cluster | B=11.2 | C=7.82 | D=0.47 | E=1.07 | F=1.07 | G=0.77
+r27: A=Rural | B=23.09 | C=18.27 | D=0.41 | E=0.32 | F=0.57 | G=3.52
+r28: A=Climate regionc
+r29: A=Very cold/Cold | B=42.5 | C=28.04 | D=2.43 | E=3.78 | F=6.74 | G=1.52
+r30: A=Mixed-humid | B=36.79 | C=21.89 | D=2.8 | E=2.72 | F=7.03 | G=2.35
+r31: A=Mixed-dry/Hot-dry | B=15.06 | C=9.07 | D=0.9 | E=1.12 | F=3.12 | G=0.83
+r32: A=Hot-humid | B=22.31 | C=13.98 | D=0.92 | E=1.25 | F=4.37 | G=1.8
+r33: A=Marine | B=6.87 | C=4.09 | D=0.4 | E=0.48 | F=1.57 | G=0.34
+r34: A=Year of construction
+r35: A=Before 1950 | B=20.26 | C=13.58 | D=1.14 | E=2.36 | F=3.08 | G=0.09
+r36: A=1950 to 1959 | B=12.48 | C=9.9 | D=0.4 | E=0.77 | F=1.25 | G=0.16
+r37: A=1960 to 1969 | B=12.76 | C=8.23 | D=0.63 | E=1.12 | F=2.41 | G=0.37
+r38: A=1970 to 1979 | B=18.34 | C=10.46 | D=0.97 | E=1.56 | F=4.01 | G=1.34
+r39: A=1980 to 1989 | B=16.3 | C=8.67 | D=1.26 | E=1.43 | F=3.6 | G=1.33
+r40: A=1990 to 1999 | B=17.16 | C=10.65 | D=1.08 | E=0.95 | F=2.55 | G=1.92
+r41: A=2000 to 2009 | B=16.16 | C=9.98 | D=1.31 | E=0.72 | F=3.17 | G=0.98
+r42: A=2010 to 2015 | B=5.53 | C=3.05 | D=0.37 | E=0.26 | F=1.52 | G=0.32
+r43: A=2016 to 2020 | B=4.56 | C=2.53 | D=0.29 | E=0.18 | F=1.26 | G=0.31
+r44: A=Number of stories
+r45: A=1 story | B=47.15 | C=44.59 | D=2.57 | E=N | F=N | G=N
+r46: A=2 stories | B=32.47 | C=28.53 | D=3.94 | E=N | F=N | G=N
+r47: A=3 or more stories | B=2.61 | C=1.76 | D=0.85 | E=N | F=N | G=N
+r48: A=Split-level | B=2.28 | C=2.19 | D=0.09 | E=N | F=N | G=N
+r49: A=Not asked (apartments and mobile homes) | B=39.01 | C=N | D=N | E=9.34 | F=22.84 | G=6.83
+r50: A=Major outside wall construction
+r51: A=Siding (aluminum, fiber cement, vinyl, or steel) | B=45.44 | C=31.14 | D=2.83 | E=2.23 | F=3.79 | G=5.45
+r52: A=Brick | B=33.37 | C=17.52 | D=2.01 | E=3.79 | F=9.8 | G=0.24
+r53: A=Wood | B=18.8 | C=12.63 | D=0.92 | E=1.55 | F=2.86 | G=0.84
+r54: A=Stucco | B=15.65 | C=10.54 | D=1.07 | E=0.89 | F=3.08 | G=0.08
+r55: A=Concrete block | B=6.42 | C=2.89 | D=0.41 | E=0.5 | F=2.56 | G=Q
+r56: A=Shingle (composition) | B=1.89 | C=1.16 | D=0.11 | E=0.21 | F=0.3 | G=0.11
+r57: A=Stone | B=1.46 | C=0.94 | D=0.08 | E=0.14 | F=0.31 | G=N
+r58: A=Some other material | B=0.5 | C=0.26 | D=Q | E=Q | F=0.14 | G=Q
+r59: A=Major roofing material
+r60: A=Shingles (composition or asphalt) | B=76.03 | C=61.56 | D=5.49 | E=5.89 | F=N | G=3.09
+r61: A=Metal | B=9.69 | C=5.87 | D=0.28 | E=0.46 | F=N | G=3.08
+r62: A=Wood shingles or shakes | B=5.19 | C=3.06 | D=0.55 | E=1.23 | F=N | G=0.35
+r63: A=Ceramic or clay tiles | B=4.89 | C=3.6 | D=0.59 | E=0.66 | F=N | G=Q
+r64: A=Concrete tiles | B=2.14 | C=1.58 | D=0.11 | E=0.43 | F=N | G=Q
+r65: A=Slate or synthetic slate | B=1.49 | C=0.73 | D=0.18 | E=0.51 | F=N | G=0.08
+r66: A=Some other material | B=1.26 | C=0.67 | D=0.27 | E=0.15 | F=N | G=0.18
+r67: A=Not asked (apartments in buildings with 5 or more units) | B=22.84 | C=N | D=N | E=N | F=22.84 | G=N
+r68: A=Total number of rooms (excluding bathrooms)
+r69: A=1 or 2 | B=4.59 | C=0.09 | D=0.05 | E=0.77 | F=3.56 | G=0.11
+r70: A=3 | B=8.73 | C=0.65 | D=0.3 | E=1.71 | F=5.86 | G=0.21
+r71: A=4 | B=15.95 | C=3.3 | D=1.46 | E=3.04 | F=6.98 | G=1.17
+r72: A=5 | B=19.54 | C=9.77 | D=1.81 | E=2.17 | F=4.13 | G=1.65
+r73: A=6 | B=22.1 | C=15.86 | D=1.66 | E=0.97 | F=1.68 | G=1.94
+r74: A=7 | B=18.86 | C=16.23 | D=1.1 | E=0.27 | F=0.38 | G=0.87
+r75: A=8 | B=13.87 | C=12.42 | D=0.56 | E=0.16 | F=0.15 | G=0.58
+r76: A=9 or more | B=19.9 | C=18.73 | D=0.51 | E=0.25 | F=0.11 | G=0.3
+r77: A=Number of bedrooms
+r78: A=0 | B=1.82 | C=0.1 | D=Q | E=0.32 | F=1.36 | G=Q
+r79: A=1 | B=14.52 | C=1.25 | D=0.49 | E=2.61 | F=9.78 | G=0.4
+r80: A=2 | B=30.67 | C=10.56 | D=3.19 | E=4.57 | F=9.99 | G=2.36
+r81: A=3 | B=48.27 | C=38.87 | D=2.94 | E=1.48 | F=1.51 | G=3.49
+r82: A=4 | B=22.08 | C=20.61 | D=0.58 | E=0.23 | F=0.15 | G=0.51
+r83: A=5 or more | B=6.16 | C=5.69 | D=0.21 | E=0.13 | F=Q | G=0.07
+r84: A=Number of other rooms (excluding bathrooms)
+r85: A=1 | B=8.41 | C=1.43 | D=0.31 | E=1.55 | F=4.84 | G=0.28
+r86: A=2 | B=27.88 | C=9.65 | D=2.13 | E=3.9 | F=10.07 | G=2.13
+r87: A=3 | B=32.82 | C=19.91 | D=2.39 | E=2.55 | F=5.6 | G=2.36
+r88: A=4 | B=26.77 | C=21.33 | D=1.5 | E=0.82 | F=1.86 | G=1.26
+r89: A=5 or more | B=27.64 | C=24.75 | D=1.11 | E=0.51 | F=0.47 | G=0.79
+r90: A=Number of full bathrooms
+r91: A=0 | B=0.15 | C=0.07 | D=Q | E=Q | F=Q | G=Q
+r92: A=1 | B=50.32 | C=21.7 | D=3.03 | E=7.24 | F=16.26 | G=2.1
+r93: A=2 | B=56.85 | C=40.42 | D=3.7 | E=1.86 | F=6.36 | G=4.51
+r94: A=3 or more | B=16.21 | C=14.89 | D=0.72 | E=0.23 | F=0.15 | G=0.22
+r95: A=Number of half bathrooms
+r96: A=0 | B=86.83 | C=47.8 | D=4.06 | E=8.21 | F=20.77 | G=5.98
+r97: A=1 | B=33.79 | C=26.87 | D=3.21 | E=1.03 | F=1.94 | G=0.75
+r98: A=2 or more | B=2.91 | C=2.39 | D=0.18 | E=0.11 | F=0.13 | G=0.1
+r99: A=Basement
+r100: A=Yes | B=36.83 | C=33.86 | D=2.98 | E=N | F=N | G=N
+r101: A=Finished basement | B=21.71 | C=19.85 | D=1.87 | E=N | F=N | G=N
+r102: A=Unfinished basement | B=15.12 | C=14.01 | D=1.11 | E=N | F=N | G=N
+r103: A=No | B=47.68 | C=43.21 | D=4.47 | E=N | F=N | G=N
+r104: A=Not asked (apartments and mobile homes) | B=39.01 | C=N | D=N | E=9.34 | F=22.84 | G=6.83
+r105: A=Attic
+r106: A=Yes | B=56.5 | C=52.99 | D=3.52 | E=N | F=N | G=N
+r107: A=Finished attic | B=7.68 | C=7.1 | D=0.57 | E=N | F=N | G=N
+r108: A=Unfinished attic | B=48.83 | C=45.88 | D=2.94 | E=N | F=N | G=N
+r109: A=No | B=28.01 | C=24.08 | D=3.94 | E=N | F=N | G=N
+r110: A=Not asked (apartments and mobile homes) | B=39.01 | C=N | D=N | E=9.34 | F=22.84 | G=6.83
+r111: A=Attached garage
+r112: A=Yes | B=51.79 | C=48.19 | D=3.6 | E=N | F=N | G=N
+r113: A=1-car garage | B=11.27 | C=9.64 | D=1.64 | E=N | F=N | G=N
+r114: A=2-car garage | B=34.18 | C=32.27 | D=1.91 | E=N | F=N | G=N
+r115: A=3 or more car garage | B=6.34 | C=6.28 | D=0.06 | E=N | F=N | G=N
+r116: A=No | B=32.72 | C=28.88 | D=3.85 | E=N | F=N | G=N
+r117: A=Not asked (apartments and mobile homes) | B=39.01 | C=N | D=N | E=9.34 | F=22.84 | G=6.83
+r118: A=Adequacy of insulation
+r119: A=Well insulated | B=34.34 | C=24.33 | D=1.8 | E=1.59 | F=5.22 | G=1.39
+r120: A=Adequately insulated | B=64.27 | C=40.37 | D=3.98 | E=4.41 | F=12.22 | G=3.28
+r121: A=Poorly insulated | B=21.29 | C=11.11 | D=1.45 | E=2.7 | F=4.15 | G=1.87
+r122: A=Not insulated | B=3.63 | C=1.25 | D=0.21 | E=0.64 | F=1.24 | G=0.29
+r123: A=Home is too drafty during the winter
+r124: A=Never | B=55.37 | C=37.02 | D=2.91 | E=2.9 | F=10.13 | G=2.41
+r125: A=Some of the time | B=52.63 | C=32.53 | D=3.35 | E=4.22 | F=9.35 | G=3.19
+r126: A=Most of the time | B=10.39 | C=5.3 | D=0.76 | E=1.43 | F=2.15 | G=0.75
+r127: A=All of the time | B=5.14 | C=2.22 | D=0.44 | E=0.8 | F=1.2 | G=0.48
+r128: A=Any ceilings higher than 8 feet
+r129: A=Yes | B=55.18 | C=39.22 | D=3.72 | E=3.49 | F=8.75 | G=N
+r130: A=No | B=61.52 | C=37.85 | D=3.73 | E=5.85 | F=14.08 | G=N
+r131: A=Not asked (mobile homes) | B=6.83 | C=N | D=N | E=N | F=N | G=6.83
+r132: A=Number of windows
+r133: A=1 to 2 | B=6.95 | C=0.1 | D=0.22 | E=0.77 | F=5.85 | G=Q
+r134: A=3 to 5 | B=18.15 | C=1.72 | D=1.79 | E=3.81 | F=10.54 | G=0.29
+r135: A=6 to 9 | B=29.35 | C=16.16 | D=2.6 | E=2.86 | F=5.09 | G=2.66
+r136: A=10 to 15 | B=38.42 | C=30.76 | D=1.97 | E=1.42 | F=1.04 | G=3.23
+r137: A=16 to 19 | B=13.61 | C=12.28 | D=0.43 | E=0.25 | F=0.14 | G=0.51
+r138: A=20 to 29 | B=12.43 | C=11.7 | D=0.35 | E=0.14 | F=Q | G=0.13
+r139: A=30 or more | B=4.62 | C=4.35 | D=0.1 | E=0.09 | F=Q | G=Q
+r140: A=Type of glass in windows
+r141: A=Single-pane glass | B=43.51 | C=21.45 | D=2.81 | E=4.94 | F=10.84 | G=3.46
+r142: A=Double-pane glass | B=77.95 | C=54.09 | D=4.52 | E=4.33 | F=11.72 | G=3.29
+r143: A=Triple-pane glass | B=2.07 | C=1.53 | D=0.12 | E=0.07 | F=0.27 | G=Q
+r144: A=Window frame material
+r145: A=Metal (aluminum) | B=47.4 | C=23.3 | D=2.89 | E=4.23 | F=13.02 | G=3.94
+r146: A=Wood | B=40.31 | C=27.87 | D=2.26 | E=3.23 | F=5.52 | G=1.43
+r147: A=Vinyl | B=31.85 | C=23.39 | D=1.95 | E=1.54 | F=3.66 | G=1.3
+r148: A=Fiberglass | B=1.72 | C=0.94 | D=0.15 | E=0.19 | F=0.34 | G=0.1
+r149: A=Composite | B=2.25 | C=1.56 | D=0.19 | E=0.15 | F=0.3 | G=Q
+r150: A=Number of sliding glass or French doors
+r151: A=0 | B=60.38 | C=33.83 | D=3.24 | E=6.19 | F=12.3 | G=4.8
+r152: A=1 | B=39.81 | C=25.64 | D=2.57 | E=2.27 | F=8.06 | G=1.27
+r153: A=2 | B=15.19 | C=10.85 | D=1.26 | E=0.67 | F=1.84 | G=0.56
+r154: A=3 or more | B=8.16 | C=6.75 | D=0.38 | E=0.2 | F=0.64 | G=0.19
+r155: A=Electricity meter is a smart meter
+r156: A=Yes | B=34.3 | C=25.3 | D=1.83 | E=1.97 | F=3.38 | G=1.82
+r157: A=No | B=36.81 | C=22.8 | D=2.2 | E=2.74 | F=6.71 | G=2.35
+r158: A=Don't know | B=52.42 | C=28.96 | D=3.43 | E=4.62 | F=12.74 | G=2.66
+r159: A=Park a car within 20 feet of electrical outlet
+r160: A=Yes | B=67.83 | C=58.09 | D=4.22 | E=2.11 | F=N | G=3.41
+r161: A=No | B=32.87 | C=18.97 | D=3.24 | E=7.23 | F=N | G=3.42
+r162: A=Not asked (apartments in buildings with 5 or more units) | B=22.84 | C=N | D=N | E=N | F=22.84 | G=N
+r163: A=Own or lease an all-electric or plug-in hybrid electric vehicle
+r164: A=Yes | B=1.82 | C=1.46 | D=0.11 | E=Q | F=0.17 | G=Q
+r165: A=Charge at home | B=1.39 | C=1.22 | D=0.09 | E=Q | F=Q | G=Q
+r166: A=No | B=121.71 | C=75.61 | D=7.34 | E=9.29 | F=22.67 | G=6.79
+r167: A=Natural gas available in neighborhood
+r168: A=Yes | B=89.6 | C=56.36 | D=5.95 | E=7.57 | F=16.46 | G=3.26
+r169: A=Uses natural gas | B=75.31 | C=49.85 | D=5.27 | E=5.99 | F=11.9 | G=2.3
+r170: A=Does not use natural gas | B=14.29 | C=6.51 | D=0.68 | E=1.58 | F=4.56 | G=0.97
+r171: A=No | B=33.93 | C=20.71 | D=1.5 | E=1.77 | F=6.38 | G=3.57
+r172: A=Distributed solar generation
+r173: A=Yes | B=3.65 | C=3.44 | D=0.11 | E=N | F=N | G=0.1
+r174: A=No | B=87.7 | C=73.63 | D=7.34 | E=N | F=N | G=6.73
+r175: A=Not asked (apartments) | B=32.18 | C=N | D=N | E=9.34 | F=22.84 | G=N
+r176: A=Experienced power outage lasting more than 24 hours
+r177: A=Yes | B=22.72 | C=15.11 | D=1.05 | E=1.42 | F=3.64 | G=1.5
+r178: A=Natural disaster or weather      event | B=19 | C=13.08 | D=0.83 | E=1.08 | F=2.68 | G=1.32
+r179: A=Unable to pay electric bill | B=0.25 | C=0.15 | D=Q | E=Q | F=Q | G=Q
+r180: A=Utility had planned or unplanned blackout | B=3.08 | C=1.71 | D=0.18 | E=0.29 | F=0.76 | G=0.14
+r181: A=Other | B=0.39 | C=0.16 | D=Q | E=Q | F=0.18 | G=Q
+r182: A=No | B=100.81 | C=61.96 | D=6.4 | E=7.92 | F=19.19 | G=5.33
+r183: A=Back-up generator in home
+r184: A=Yes | B=17.66 | C=13.93 | D=0.34 | E=0.22 | F=2.15 | G=1.02
+r185: A=No | B=105.87 | C=63.14 | D=7.11 | E=9.12 | F=20.69 | G=5.82
+r186: A=Swimming pool
+r187: A=Yes | B=8.52 | C=8.09 | D=0.2 | E=N | F=N | G=0.23
+r188: A=No | B=82.83 | C=68.98 | D=7.25 | E=N | F=N | G=6.6
+r189: A=Not asked (apartments) | B=32.18 | C=N | D=N | E=9.34 | F=22.84 | G=N
+r190: A=Months swimming pool is used
+r191: A=0 to 3 | B=1.9 | C=1.77 | D=0.06 | E=N | F=N | G=Q
+r192: A=4 to 7 | B=5.08 | C=4.84 | D=0.1 | E=N | F=N | G=0.14
+r193: A=8 to 12 | B=1.54 | C=1.48 | D=Q | E=N | F=N | G=Q
+r194: A=No swimming pool | B=82.83 | C=68.98 | D=7.25 | E=N | F=N | G=6.6
+r195: A=Not asked (apartments) | B=32.18 | C=N | D=N | E=9.34 | F=22.84 | G=N
+r196: A=Heated swimming pool and fuel
+r197: A=Heated swimming pool | B=2.88 | C=2.81 | D=0.05 | E=N | F=N | G=Q
+r198: A=Electricity | B=0.85 | C=0.82 | D=Q | E=N | F=N | G=Q
+r199: A=Natural gas | B=1.32 | C=1.29 | D=Q | E=N | F=N | G=Q
+r200: A=Propane | B=0.29 | C=0.28 | D=Q | E=N | F=N | G=N
+r201: A=Some other fuel | B=0.42 | C=0.42 | D=Q | E=N | F=N | G=N
+r202: A=Unheated swimming pool | B=5.64 | C=5.28 | D=0.15 | E=N | F=N | G=0.22
+r203: A=No swimming pool | B=82.83 | C=68.98 | D=7.25 | E=N | F=N | G=6.6
+r204: A=Not asked (apartments) | B=32.18 | C=N | D=N | E=9.34 | F=22.84 | G=N
+r205: A=Hot tub
+r206: A=Yes | B=8.84 | C=7.33 | D=0.28 | E=0.22 | F=0.73 | G=0.29
+r207: A=No | B=114.69 | C=69.74 | D=7.18 | E=9.12 | F=22.11 | G=6.55
+r208: A=Months hot tub is used
+r209: A=0 to 3 | B=4.22 | C=3.3 | D=0.17 | E=0.14 | F=0.44 | G=0.16
+r210: A=4 to 7 | B=1.27 | C=1.13 | D=Q | E=Q | F=Q | G=Q
+r211: A=8 to 12 | B=3.35 | C=2.9 | D=0.08 | E=Q | F=0.21 | G=0.1
+r212: A=No hot tub | B=114.69 | C=69.74 | D=7.18 | E=9.12 | F=22.11 | G=6.55
+r213: A=Hot tub heating fuel
+r214: A=Electricity | B=4.41 | C=3.8 | D=0.1 | E=Q | F=0.24 | G=0.17
+r215: A=Natural gas | B=1.47 | C=1.23 | D=0.04 | E=Q | F=0.11 | G=Q
+r216: A=Some other fuel | B=0.36 | C=0.32 | D=Q | E=N | F=Q | G=N
+r217: A=Hot tub used 0 months | B=2.6 | C=1.98 | D=0.12 | E=Q | F=0.34 | G=0.09
+r218: A=No hot tub | B=114.69 | C=69.74 | D=7.18 | E=9.12 | F=22.11 | G=6.55
+r219: (blank)
+r220: A=Data source: U.S. Energy Information Administration, Office of Energy Demand and Integrate...
+
+### Sheet "rse": 220 rows x 7 columns (Excel rows 1..220, columns A..G)
+merged cells: B3:G3, C4:G4, A220:G220, A2:G2, A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Preliminary data release date: March 2022\nFinal data release date: March 2023
+r2: A=Relative standard errors (RSEs) for Table HC2.1  Structural and geographic characteristics...
+r3: B=RSEs for number of housing units
+r4: C=Housing unit type
+r5: B=Total U.S.a | C=Single-family detached | D=Single-family attached | E=Apartments \n(2–4 unit building) | F=Apartments\n(5 or more unit building) | G=Mobile home
+r6: A=All homes | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r7: A=Census region and division
+r8: A=Northeast | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r9: A=New England | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r10: A=Middle Atlantic | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r11: A=Midwest | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r12: A=East North Central | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r13: A=West North Central | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r14: A=South | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r15: A=South Atlantic | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r16: A=East South Central | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r17: A=West South Central | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r18: A=West | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r19: A=Mountain | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r20: A=Mountain North | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r21: A=Mountain South | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r22: A=Pacific | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r23: A=Census urban-rural classificationb
+r24: A=Urban | B=0.28 | C=0.46 | D=0.75 | E=0.58 | F=0.35 | G=3.66
+r25: A=Urbanized area | B=0.42 | C=0.68 | D=1.01 | E=1.44 | F=0.58 | G=5.05
+r26: A=Urban cluster | B=2.74 | C=3.41 | D=9.69 | E=9.47 | F=9.07 | G=9.73
+r27: A=Rural | B=1.23 | C=1.47 | D=12.79 | E=16.48 | F=13.83 | G=3.44
+r28: A=Climate regionc
+r29: A=Very cold/Cold | B=0.54 | C=0.63 | D=3.22 | E=2.67 | F=1.58 | G=3.24
+r30: A=Mixed-humid | B=0.77 | C=1.2 | D=3.64 | E=3.84 | F=2.14 | G=4.24
+r31: A=Mixed-dry/Hot-dry | B=1.23 | C=1.93 | D=5.04 | E=6 | F=3.53 | G=6.05
+r32: A=Hot-humid | B=0.69 | C=1.32 | D=6.78 | E=5.59 | F=2.68 | G=5.01
+r33: A=Marine | B=2.39 | C=3.37 | D=10.49 | E=11.49 | F=6.71 | G=11.57
+r34: A=Year of construction
+r35: A=Before 1950 | B=0 | C=1.61 | D=9.37 | E=5.51 | F=5.22 | G=36.55
+r36: A=1950 to 1959 | B=0 | C=1.78 | D=14.72 | E=11.47 | F=10.56 | G=24.48
+r37: A=1960 to 1969 | B=0 | C=2.13 | D=8.12 | E=9.03 | F=5.45 | G=15.91
+r38: A=1970 to 1979 | B=0 | C=1.62 | D=8.76 | E=8.32 | F=4.03 | G=6.65
+r39: A=1980 to 1989 | B=0 | C=1.96 | D=6.65 | E=7.86 | F=4.45 | G=6.79
+r40: A=1990 to 1999 | B=0 | C=2.24 | D=13.94 | E=12.86 | F=6.83 | G=5.51
+r41: A=2000 to 2009 | B=0 | C=1.85 | D=11.69 | E=10.93 | F=5.36 | G=7.71
+r42: A=2010 to 2015 | B=2.84 | C=4.44 | D=19.11 | E=20.1 | F=6.87 | G=12.8
+r43: A=2016 to 2020 | B=3.44 | C=4.42 | D=20.19 | E=28.25 | F=7.33 | G=16.12
+r44: A=Number of stories
+r45: A=1 story | B=0.71 | C=0.74 | D=3.46 | E=0 | F=0 | G=0
+r46: A=2 stories | B=0.92 | C=1.09 | D=2.22 | E=0 | F=0 | G=0
+r47: A=3 or more stories | B=5.12 | C=6.37 | D=7.23 | E=0 | F=0 | G=0
+r48: A=Split-level | B=5.35 | C=5.51 | D=22.29 | E=0 | F=0 | G=0
+r49: A=Not asked (apartments and mobile homes) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r50: A=Major outside wall construction
+r51: A=Siding (aluminum, fiber cement, vinyl, or steel) | B=1 | C=1.13 | D=3.02 | E=6.49 | F=4.45 | G=2.09
+r52: A=Brick | B=1.25 | C=1.61 | D=4.27 | E=4.2 | F=2.56 | G=18.08
+r53: A=Wood | B=1.71 | C=2.2 | D=6.19 | E=7.76 | F=5.84 | G=10.37
+r54: A=Stucco | B=1.69 | C=2.34 | D=6.5 | E=9.57 | F=5.49 | G=31.36
+r55: A=Concrete block | B=4.22 | C=5.08 | D=12.32 | E=13.96 | F=7.03 | G=42.98
+r56: A=Shingle (composition) | B=7.23 | C=8.2 | D=17.19 | E=24.63 | F=19.05 | G=27.1
+r57: A=Stone | B=7.06 | C=8.97 | D=28.12 | E=37.87 | F=18.59 | G=0
+r58: A=Some other material | B=13.54 | C=17.62 | D=46.44 | E=71.68 | F=32.59 | G=40.01
+r59: A=Major roofing material
+r60: A=Shingles (composition or asphalt) | B=0.47 | C=0.43 | D=1.61 | E=2.85 | F=0 | G=4.12
+r61: A=Metal | B=2.36 | C=3.48 | D=12.74 | E=15.8 | F=0 | G=4.07
+r62: A=Wood shingles or shakes | B=4.4 | C=4.78 | D=10.22 | E=10.5 | F=0 | G=14.49
+r63: A=Ceramic or clay tiles | B=3.55 | C=4.09 | D=10.93 | E=12.37 | F=0 | G=65.08
+r64: A=Concrete tiles | B=6.39 | C=6.57 | D=29.66 | E=17.34 | F=0 | G=57.83
+r65: A=Slate or synthetic slate | B=7.6 | C=10.03 | D=19.38 | E=12.94 | F=0 | G=32.84
+r66: A=Some other material | B=7.69 | C=9.37 | D=15.8 | E=24.62 | F=0 | G=21.23
+r67: A=Not asked (apartments in buildings with 5 or more units) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r68: A=Total number of rooms (excluding bathrooms)
+r69: A=1 or 2 | B=4.95 | C=25.57 | D=31.8 | E=11.94 | F=5.37 | G=30.16
+r70: A=3 | B=2.52 | C=11.07 | D=13.74 | E=7.18 | F=3.57 | G=21.23
+r71: A=4 | B=2.05 | C=5.02 | D=5.68 | E=4.82 | F=3.91 | G=6.69
+r72: A=5 | B=1.99 | C=2.87 | D=5.52 | E=4.98 | F=5.39 | G=5.89
+r73: A=6 | B=1.8 | C=1.71 | D=6.09 | E=10.29 | F=7.76 | G=5.87
+r74: A=7 | B=1.81 | C=2.09 | D=6.31 | E=23.19 | F=19.03 | G=8.07
+r75: A=8 | B=2.06 | C=2.28 | D=10.06 | E=27.17 | F=25.75 | G=11.74
+r76: A=9 or more | B=1.53 | C=1.64 | D=10.49 | E=19.5 | F=28.18 | G=18.49
+r77: A=Number of bedrooms
+r78: A=0 | B=8.69 | C=26.38 | D=40.68 | E=18.47 | F=10.73 | G=100.51
+r79: A=1 | B=1.88 | C=7.61 | D=12.13 | E=4.98 | F=2.55 | G=13.41
+r80: A=2 | B=1.21 | C=2.52 | D=3.42 | E=3.08 | F=2.41 | G=3.92
+r81: A=3 | B=1.16 | C=1.22 | D=3.63 | E=7.97 | F=8.46 | G=3.23
+r82: A=4 | B=1.86 | C=1.88 | D=9.97 | E=20.55 | F=25.61 | G=13.2
+r83: A=5 or more | B=2.93 | C=3.01 | D=15.52 | E=27.21 | F=54.2 | G=33.16
+r84: A=Number of other rooms (excluding bathrooms)
+r85: A=1 | B=3.23 | C=8.2 | D=14.14 | E=7.65 | F=4.48 | G=18.03
+r86: A=2 | B=1.53 | C=3.2 | D=5.11 | E=3.88 | F=2.37 | G=5.09
+r87: A=3 | B=1.28 | C=1.66 | D=4.11 | E=5.79 | F=4.32 | G=4.78
+r88: A=4 | B=1.51 | C=1.83 | D=6.39 | E=12.55 | F=7.67 | G=6.89
+r89: A=5 or more | B=1.32 | C=1.37 | D=6.67 | E=15.31 | F=14.26 | G=11.68
+r90: A=Number of full bathrooms
+r91: A=0 | B=26.23 | C=33.86 | D=101.19 | E=66.38 | F=40 | G=101.66
+r92: A=1 | B=0.88 | C=1.64 | D=3.85 | E=1.94 | F=1.36 | G=4.92
+r93: A=2 | B=0.79 | C=0.97 | D=3.01 | E=7.52 | F=3.33 | G=2.4
+r94: A=3 or more | B=1.67 | C=1.8 | D=9.03 | E=18.44 | F=26.01 | G=18.38
+r95: A=Number of half bathrooms
+r96: A=0 | B=0.58 | C=0.87 | D=3.21 | E=1.48 | F=0.74 | G=1.52
+r97: A=1 | B=1.57 | C=1.69 | D=3.72 | E=11.19 | F=7.81 | G=11.35
+r98: A=2 or more | B=5.06 | C=6.12 | D=17.92 | E=29.96 | F=27.26 | G=30.04
+r99: A=Basement
+r100: A=Yes | B=0.64 | C=0.68 | D=2.94 | E=0 | F=0 | G=0
+r101: A=Finished basement | B=1.13 | C=1.19 | D=4.73 | E=0 | F=0 | G=0
+r102: A=Unfinished basement | B=1.5 | C=1.64 | D=5.72 | E=0 | F=0 | G=0
+r103: A=No | B=0.49 | C=0.53 | D=1.96 | E=0 | F=0 | G=0
+r104: A=Not asked (apartments and mobile homes) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r105: A=Attic
+r106: A=Yes | B=0.65 | C=0.65 | D=2.32 | E=0 | F=0 | G=0
+r107: A=Finished attic | B=3.1 | C=3.08 | D=8.59 | E=0 | F=0 | G=0
+r108: A=Unfinished attic | B=0.75 | C=0.77 | D=2.6 | E=0 | F=0 | G=0
+r109: A=No | B=1.31 | C=1.43 | D=2.08 | E=0 | F=0 | G=0
+r110: A=Not asked (apartments and mobile homes) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r111: A=Attached garage
+r112: A=Yes | B=0.74 | C=0.82 | D=3.27 | E=0 | F=0 | G=0
+r113: A=1-car garage | B=2.46 | C=2.79 | D=5.29 | E=0 | F=0 | G=0
+r114: A=2-car garage | B=1.22 | C=1.26 | D=5.04 | E=0 | F=0 | G=0
+r115: A=3 or more car garage | B=3.67 | C=3.69 | D=23.66 | E=0 | F=0 | G=0
+r116: A=No | B=1.17 | C=1.37 | D=3.06 | E=0 | F=0 | G=0
+r117: A=Not asked (apartments and mobile homes) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r118: A=Adequacy of insulation
+r119: A=Well insulated | B=1.43 | C=1.69 | D=6.51 | E=7.16 | F=4.17 | G=6.9
+r120: A=Adequately insulated | B=0.76 | C=1 | D=2.44 | E=3.8 | F=2.12 | G=3.56
+r121: A=Poorly insulated | B=1.85 | C=2.96 | D=6.01 | E=5.62 | F=5.54 | G=5.88
+r122: A=Not insulated | B=5.49 | C=9.03 | D=17.9 | E=15.49 | F=11.5 | G=18.46
+r123: A=Home is too drafty during the winter
+r124: A=Never | B=0.88 | C=1.21 | D=3.82 | E=5.39 | F=2.19 | G=4.17
+r125: A=Some of the time | B=0.87 | C=1.19 | D=3.42 | E=4.15 | F=2.42 | G=3.02
+r126: A=Most of the time | B=2.99 | C=3.89 | D=7.62 | E=9.84 | F=7.81 | G=10.58
+r127: A=All of the time | B=4.4 | C=6.4 | D=10.54 | E=12.97 | F=8.96 | G=14.63
+r128: A=Any ceilings higher than 8 feet
+r129: A=Yes | B=0.84 | C=0.91 | D=3.08 | E=5.32 | F=2.8 | G=0
+r130: A=No | B=0.76 | C=0.94 | D=3.07 | E=3.17 | F=1.74 | G=0
+r131: A=Not asked (mobile homes) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r132: A=Number of windows
+r133: A=1 to 2 | B=3.87 | C=27.71 | D=19.72 | E=12.54 | F=4.38 | G=71.06
+r134: A=3 to 5 | B=1.88 | C=7.71 | D=5.68 | E=4.3 | F=2.44 | G=16.71
+r135: A=6 to 9 | B=1.54 | C=2.11 | D=4.01 | E=5.28 | F=3.69 | G=4.07
+r136: A=10 to 15 | B=0.97 | C=1.16 | D=4.92 | E=7.39 | F=10.77 | G=3.53
+r137: A=16 to 19 | B=2.24 | C=2.34 | D=9.84 | E=23.93 | F=26.5 | G=13.07
+r138: A=20 to 29 | B=2.05 | C=1.91 | D=11.51 | E=27.71 | F=34.02 | G=22.17
+r139: A=30 or more | B=3.72 | C=3.76 | D=26.02 | E=34.01 | F=35.79 | G=100.51
+r140: A=Type of glass in windows
+r141: A=Single-pane glass | B=1.08 | C=1.55 | D=3.69 | E=3.56 | F=2.37 | G=3.64
+r142: A=Double-pane glass | B=0.61 | C=0.62 | D=2.18 | E=4.08 | F=2.19 | G=3.84
+r143: A=Triple-pane glass | B=6.23 | C=6.59 | D=20.56 | E=35.67 | F=21.09 | G=33.4
+r144: A=Window frame material
+r145: A=Metal (aluminum) | B=0.9 | C=1.39 | D=3.13 | E=4.28 | F=1.95 | G=2.85
+r146: A=Wood | B=1.09 | C=1.05 | D=5.69 | E=5.63 | F=4.2 | G=6.84
+r147: A=Vinyl | B=1.32 | C=1.39 | D=5.17 | E=8.86 | F=5.08 | G=7.15
+r148: A=Fiberglass | B=7.57 | C=9.39 | D=19.68 | E=23.02 | F=19.37 | G=29.02
+r149: A=Composite | B=5.39 | C=6.16 | D=16.24 | E=28.36 | F=17.06 | G=43.14
+r150: A=Number of sliding glass or French doors
+r151: A=0 | B=0.92 | C=1.17 | D=3.25 | E=2.45 | F=2.18 | G=2.51
+r152: A=1 | B=1.35 | C=1.5 | D=3.97 | E=6.12 | F=2.85 | G=7.83
+r153: A=2 | B=2.38 | C=2.68 | D=5.95 | E=11.99 | F=9.12 | G=12.81
+r154: A=3 or more | B=2.64 | C=2.82 | D=10.93 | E=21.43 | F=13.43 | G=23.47
+r155: A=Electricity meter is a smart meter
+r156: A=Yes | B=1.41 | C=1.37 | D=4.6 | E=7.77 | F=5.48 | G=6.02
+r157: A=No | B=1.05 | C=1.32 | D=4.75 | E=5.38 | F=3.47 | G=4.33
+r158: A=Don't know | B=0.87 | C=1.27 | D=3.07 | E=4 | F=2.08 | G=5.07
+r159: A=Park a car within 20 feet of electrical outlet
+r160: A=Yes | B=0.57 | C=0.6 | D=2.34 | E=7.73 | F=0 | G=3.58
+r161: A=No | B=1.17 | C=1.82 | D=3.04 | E=2.26 | F=0 | G=3.57
+r162: A=Not asked (apartments in buildings with 5 or more units) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r163: A=Own or lease an all-electric or plug-in hybrid electric vehicle
+r164: A=Yes | B=5.29 | C=5.77 | D=22.67 | E=44.05 | F=23.74 | G=41.16
+r165: A=Charge at home | B=6.49 | C=6.93 | D=23.32 | E=72.23 | F=100.38 | G=48.25
+r166: A=No | B=0.08 | C=0.11 | D=0.33 | E=0.23 | F=0.17 | G=0.26
+r167: A=Natural gas available in neighborhood
+r168: A=Yes | B=0.41 | C=0.46 | D=1.36 | E=1.56 | F=1.07 | G=3.65
+r169: A=Uses natural gas | B=0.57 | C=0.61 | D=1.62 | E=2.63 | F=1.82 | G=5.17
+r170: A=Does not use natural gas | B=2.51 | C=3.73 | D=8.64 | E=8.85 | F=4.09 | G=8.73
+r171: A=No | B=1.08 | C=1.24 | D=5.39 | E=6.65 | F=2.75 | G=3.34
+r172: A=Distributed solar generation
+r173: A=Yes | B=3.96 | C=4.28 | D=19.8 | E=0 | F=0 | G=26.3
+r174: A=No | B=0.16 | C=0.2 | D=0.3 | E=0 | F=0 | G=0.4
+r175: A=Not asked (apartments) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r176: A=Experienced power outage lasting more than 24 hours
+r177: A=Yes | B=1.76 | C=2.13 | D=7.64 | E=7.34 | F=5.97 | G=5.54
+r178: A=Natural disaster or weather      event | B=2.16 | C=2.38 | D=8.37 | E=8.27 | F=7.57 | G=5.71
+r179: A=Unable to pay electric bill | B=21.61 | C=27.73 | D=47.53 | E=62.24 | F=57.75 | G=56.27
+r180: A=Utility had planned or unplanned blackout | B=5.22 | C=6.97 | D=17.21 | E=18.96 | F=12.47 | G=26.44
+r181: A=Other | B=17.58 | C=21.22 | D=60.35 | E=72.57 | F=29.54 | G=81.04
+r182: A=No | B=0.4 | C=0.52 | D=1.25 | E=1.31 | F=1.13 | G=1.56
+r183: A=Back-up generator in home
+r184: A=Yes | B=1.83 | C=1.8 | D=11.74 | E=27.61 | F=7.16 | G=8.65
+r185: A=No | B=0.31 | C=0.4 | D=0.56 | E=0.66 | F=0.74 | G=1.51
+r186: A=Swimming pool
+r187: A=Yes | B=2.84 | C=3.01 | D=16.29 | E=0 | F=0 | G=18
+r188: A=No | B=0.29 | C=0.35 | D=0.45 | E=0 | F=0 | G=0.64
+r189: A=Not asked (apartments) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r190: A=Months swimming pool is used
+r191: A=0 to 3 | B=5.86 | C=6.36 | D=26.98 | E=0 | F=0 | G=38.52
+r192: A=4 to 7 | B=4.7 | C=4.88 | D=27.47 | E=0 | F=0 | G=23.01
+r193: A=8 to 12 | B=7.88 | C=7.85 | D=50.46 | E=0 | F=0 | G=61.08
+r194: A=No swimming pool | B=0.29 | C=0.35 | D=0.45 | E=0 | F=0 | G=0.64
+r195: A=Not asked (apartments) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r196: A=Heated swimming pool and fuel
+r197: A=Heated swimming pool | B=5.05 | C=5.11 | D=33.07 | E=0 | F=0 | G=76.69
+r198: A=Electricity | B=10.05 | C=10.39 | D=62 | E=0 | F=0 | G=72.51
+r199: A=Natural gas | B=9.08 | C=9.26 | D=50.99 | E=0 | F=0 | G=101.35
+r200: A=Propane | B=14.72 | C=15.33 | D=83.16 | E=0 | F=0 | G=0
+r201: A=Some other fuel | B=12.8 | C=12.64 | D=99.89 | E=0 | F=0 | G=0
+r202: A=Unheated swimming pool | B=3.57 | C=3.73 | D=18.84 | E=0 | F=0 | G=19.39
+r203: A=No swimming pool | B=0.29 | C=0.35 | D=0.45 | E=0 | F=0 | G=0.64
+r204: A=Not asked (apartments) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r205: A=Hot tub
+r206: A=Yes | B=2.5 | C=2.52 | D=12.22 | E=19.67 | F=14.77 | G=17.79
+r207: A=No | B=0.19 | C=0.27 | D=0.47 | E=0.48 | F=0.48 | G=0.78
+r208: A=Months hot tub is used
+r209: A=0 to 3 | B=4.05 | C=4.63 | D=16.64 | E=25.93 | F=17.3 | G=25.78
+r210: A=4 to 7 | B=7.56 | C=8.7 | D=47.87 | E=69.9 | F=42.9 | G=59.03
+r211: A=8 to 12 | B=4.76 | C=4.71 | D=24.92 | E=41.69 | F=25.15 | G=30.43
+r212: A=No hot tub | B=0.19 | C=0.27 | D=0.47 | E=0.48 | F=0.48 | G=0.78
+r213: A=Hot tub heating fuel
+r214: A=Electricity | B=4.25 | C=4.25 | D=23.7 | E=32.4 | F=22.62 | G=22.84
+r215: A=Natural gas | B=6.82 | C=7.6 | D=35.63 | E=42.16 | F=30.2 | G=47.44
+r216: A=Some other fuel | B=14.27 | C=14.31 | D=72.13 | E=0 | F=73.08 | G=0
+r217: A=Hot tub used 0 months | B=5.39 | C=6.32 | D=19.11 | E=38.61 | F=20.9 | G=34.81
+r218: A=No hot tub | B=0.19 | C=0.27 | D=0.47 | E=0.48 | F=0.48 | G=0.78
+r219: (blank)
+r220: A=Data source: U.S. Energy Information Administration, Office of Energy Demand and Integrate...

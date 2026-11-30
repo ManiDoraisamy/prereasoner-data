@@ -1,0 +1,66 @@
+{
+ "id": "cdc_household_pulse_anxiety_depression",
+ "file": "cdc_household_pulse_anxiety_depression.csv",
+ "questions": [
+  {
+   "question": "In the April 23 \u2013 May 5, 2020 collection period, how many age categories had a depressive symptom rate of at least 20% nationally?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nsubset = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Age')\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n]\nresult = int((subset['Value'] >= 20.0).sum())",
+   "qid": "cdc_household_pulse_anxiety_depression#1"
+  },
+  {
+   "question": "Across the five reported racial and ethnic groups, what was the average depressive symptom percentage during the April 23 \u2013 May 5, 2020 survey?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "25.66",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nsubset = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Race/Hispanic ethnicity')\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n]\nresult = round(float(subset['Value'].mean()), 2)",
+   "qid": "cdc_household_pulse_anxiety_depression#2"
+  },
+  {
+   "question": "total depressive symptom rate for age groups 60 and older, apr 23 - may 5 2020",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "46.4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nolder_ages = ['60 - 69 years', '70 - 79 years', '80 years and above']\nsubset = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Age')\n    & (df['Subgroup'].isin(older_ages))\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n]\nresult = round(float(subset['Value'].sum()), 1)",
+   "qid": "cdc_household_pulse_anxiety_depression#3"
+  },
+  {
+   "question": "average depressive symptom rate for age groups under 60, apr 23 - may 5 2020",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "26.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nyounger_ages = ['18 - 29 years', '30 - 39 years', '40 - 49 years', '50 - 59 years']\nsubset = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Age')\n    & (df['Subgroup'].isin(younger_ages))\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n]\nresult = round(float(subset['Value'].mean()), 1)",
+   "qid": "cdc_household_pulse_anxiety_depression#4"
+  },
+  {
+   "question": "Nationally, did males or females report a higher percentage of depressive symptoms during the April 23 \u2013 May 5, 2020 collection period?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Female",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nsubset = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Sex')\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n]\nresult = str(subset.loc[subset['Value'].idxmax(), 'Subgroup'])",
+   "qid": "cdc_household_pulse_anxiety_depression#5"
+  },
+  {
+   "question": "top 2 racial or ethnic groups by depression rate, apr 23 - may 5 2020",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Hispanic or Latino\", \"Non-Hispanic, other races and multiple races\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nsubset = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Race/Hispanic ethnicity')\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n]\nresult = subset.nlargest(2, 'Value')['Subgroup'].tolist()",
+   "qid": "cdc_household_pulse_anxiety_depression#6"
+  }
+ ]
+}

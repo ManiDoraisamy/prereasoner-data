@@ -1,0 +1,42 @@
+{
+ "file": "ne_nde_student_absences_by_district_2025_26.xlsx",
+ "sheets": [
+  {
+   "name": "SUMMARY",
+   "rows": 61,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "DEMOGRAPHICS BY GRADE",
+   "rows": 184,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "COUNTY TOTAL",
+   "rows": 100,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "DISTRICT TOTAL",
+   "rows": 251,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "SCHOOL TOTAL",
+   "rows": 949,
+   "cols": 10,
+   "shown_whole": false
+  },
+  {
+   "name": "BY GRADE",
+   "rows": 3180,
+   "cols": 9,
+   "shown_whole": false
+  }
+ ],
+ "chars": 82873
+}

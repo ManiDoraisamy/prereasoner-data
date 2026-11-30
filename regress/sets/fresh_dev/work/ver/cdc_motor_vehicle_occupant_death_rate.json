@@ -1,0 +1,35 @@
+{
+ "id": "cdc_motor_vehicle_occupant_death_rate",
+ "answers": [
+  {
+   "id": "cdc_motor_vehicle_occupant_death_rate#1",
+   "answer": "[\"Wyoming\", \"Mississippi\", \"Montana\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\ndf = df[df['State'].notna() & (df['State'] != 'United States')]\nresult = df.nlargest(3, 'All Ages, 2014')['State'].tolist()"
+  },
+  {
+   "id": "cdc_motor_vehicle_occupant_death_rate#2",
+   "answer": "Texas",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\nca_tx = df[df['State'].isin(['California', 'Texas'])]\nresult = str(ca_tx.loc[ca_tx['Female, 2014'].idxmax(), 'State'])"
+  },
+  {
+   "id": "cdc_motor_vehicle_occupant_death_rate#3",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\ndf = df[df['State'].notna() & (df['State'] != 'United States')]\nresult = int((df['All Ages, 2014'] >= 10).sum())"
+  },
+  {
+   "id": "cdc_motor_vehicle_occupant_death_rate#4",
+   "answer": "14.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\ndf = df[df['State'].notna() & (df['State'] != 'United States')]\nresult = float(df[df['All Ages, 2014'] >= 12]['All Ages, 2014'].mean())"
+  },
+  {
+   "id": "cdc_motor_vehicle_occupant_death_rate#5",
+   "answer": "66.8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\ndf = df[df['State'].notna() & (df['State'] != 'United States')]\nresult = float(df[df['All Ages, 2012'] >= 15]['All Ages, 2014'].sum())"
+  },
+  {
+   "id": "cdc_motor_vehicle_occupant_death_rate#6",
+   "answer": "3.375",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\ndf = df[df['State'].notna() & (df['State'] != 'United States')]\nresult = float(df[df['All Ages, 2012'] < 4.0]['All Ages, 2012'].mean())"
+  }
+ ]
+}

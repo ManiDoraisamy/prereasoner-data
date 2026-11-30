@@ -1,0 +1,66 @@
+{
+ "id": "census_susb_enterprise_employment_size_2022",
+ "file": "census_susb_enterprise_employment_size_2022.xlsx",
+ "questions": [
+  {
+   "question": "retail trade establishments across enterprise sizes with 500 or more employees",
+   "sheet": "US large employment sizes",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "326945",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'NAICS'].index[0]\ndf.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\ndf_retail = df[\n    (df['NAICS Description'].str.strip() == 'Retail Trade') &\n    (~df['Enterprise Size'].str.contains('Total|<500', na=False))\n]\nresult = int(pd.to_numeric(df_retail['Establishments']).sum())",
+   "qid": "census_susb_enterprise_employment_size_2022#1"
+  },
+  {
+   "question": "In the Construction industry, how many people were employed by enterprises with 500 or more workers in 2022?",
+   "sheet": "US large employment sizes",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1419254",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'NAICS'].index[0]\ndf.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\ndf_const = df[\n    (df['NAICS Description'].str.strip() == 'Construction') &\n    (~df['Enterprise Size'].str.contains('Total|<500', na=False))\n]\nresult = int(pd.to_numeric(df_const['Employment']).sum())",
+   "qid": "census_susb_enterprise_employment_size_2022#2"
+  },
+  {
+   "question": "average number of firms across the three enterprise size tiers with 5,000 or more employees in accommodation and food services",
+   "sheet": "US large employment sizes",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "78",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'NAICS'].index[0]\ndf.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\ntarget_sizes = ['09: 5,000-9,999 employees', '10: 10,000-19,999 employees', '11: 20,000+ employees']\ndf_acc = df[\n    (df['NAICS Description'].str.strip() == 'Accommodation and Food Services') &\n    (df['Enterprise Size'].str.strip().isin(target_sizes))\n]\nresult = int(pd.to_numeric(df_acc['Firms']).mean())",
+   "qid": "census_susb_enterprise_employment_size_2022#3"
+  },
+  {
+   "question": "number of industry sectors where enterprises with 20,000 or more workers employed over one million people",
+   "sheet": "US large employment sizes",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'NAICS'].index[0]\ndf.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\ndf_large = df[\n    (df['Enterprise Size'].str.contains('20,000\\\\+', na=False)) &\n    (df['NAICS'].str.strip() != '--')\n]\nresult = int((pd.to_numeric(df_large['Employment']) > 1000000).sum())",
+   "qid": "census_susb_enterprise_employment_size_2022#4"
+  },
+  {
+   "question": "Which three industry sectors had the highest total annual payroll in 2022?",
+   "sheet": "US large employment sizes",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Health Care and Social Assistance\", \"Professional, Scientific, and Technical Services\", \"Manufacturing\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'NAICS'].index[0]\nheaders = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndf.columns = headers\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\npayroll_col = [c for c in df.columns if 'Annual Payroll' in c and 'Flag' not in c][0]\ndf_totals = df[\n    (df['Enterprise Size'].str.contains('01: Total', na=False)) &\n    (df['NAICS'].str.strip() != '--')\n].copy()\ndf_totals['payroll_num'] = pd.to_numeric(df_totals[payroll_col])\ntop3 = df_totals.sort_values(by='payroll_num', ascending=False).head(3)\nresult = top3['NAICS Description'].str.strip().tolist()",
+   "qid": "census_susb_enterprise_employment_size_2022#5"
+  },
+  {
+   "question": "Between Manufacturing and Retail Trade, which sector reported a higher overall number of employees in 2022?",
+   "sheet": "US large employment sizes",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Retail Trade",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'NAICS'].index[0]\nheaders = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndf.columns = headers\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\n\ndf_totals = df[\n    (df['Enterprise Size'].str.contains('01: Total', na=False)) &\n    (df['NAICS Description'].str.strip().isin(['Manufacturing', 'Retail Trade']))\n].copy()\ndf_totals['emp_num'] = pd.to_numeric(df_totals['Employment'])\nresult = df_totals.sort_values(by='emp_num', ascending=False).iloc[0]['NAICS Description'].strip()",
+   "qid": "census_susb_enterprise_employment_size_2022#6"
+  }
+ ]
+}

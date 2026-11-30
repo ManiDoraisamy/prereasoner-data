@@ -1,4 +1,4 @@
-"""The source list of the development twin: one entry per workbook. Imported by download.py and build_outputs.py.
+"""The source list of the development twin: one entry per workbook. Imported by download.py, gen.py and build_outputs.py.
 Every source differs from the frozen set's manifest (no shared url or sha256, no other edition of a frozen table)."""
 
 FED = ("Public domain: U.S. Government work (17 U.S.C. 105)", "https://www.usa.gov/government-works")
@@ -240,12 +240,122 @@ SOURCES = [
      "Health Data NY Terms of Use (no license field)", page("health.data.ny.gov", "jsy7-eb4n")),
     ("cdc_excess_deaths_covid", "health", "CDC NCHS (data.cdc.gov, Excess Deaths Associated with COVID-19)", "socrata",
      soc("data.cdc.gov", "xkkf-xrst"), None, page("data.cdc.gov", "xkkf-xrst"), *SOC_FED),
+    # ---------------- third round (2026-11-30): publications neither earlier round nor the frozen set holds; the find half of a split by workbook (regress/sets/fresh_judge holds the other half) ----------------
+    ("census_susb_enterprise_employment_size_2022", "other", "U.S. Census Bureau (Statistics of U.S. Businesses 2022)", "direct",
+     CENSUS + "susb/tables/2022/us_naicssector_large_emplsize_2022.xlsx", None,
+     "https://www.census.gov/programs-surveys/susb.html", *FED),
+    ("cms_ma_part_d_monthly_enrollment_by_state", "health", "CMS (Medicare Advantage/Part D Contract and Enrollment Data, monthly enrollment by state)", "zip",
+     "https://www.cms.gov/files/zip/monthly-enrollment-state-october-2026.zip", "Monthly_Report_by_State_2026_10/Monthly_Report_By_State_2026_10.csv",
+     "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantagepart-d-contract-and-enrollment-data/monthly-enrollment-state", *FED),
+    ("cdc_motor_vehicle_occupant_death_rate", "health", "CDC (data.cdc.gov)", "socrata",
+     soc("data.cdc.gov", "rqg5-mkef"), None,
+     page("data.cdc.gov", "rqg5-mkef"),
+     "Public Domain (portal metadata)", "https://www.usa.gov/government-works"),
+    ("eia_recs_2020_housing_characteristics_hc2_1", "other", "U.S. Energy Information Administration (2020 Residential Energy Consumption Survey, table HC2.1)", "direct",
+     "https://www.eia.gov/consumption/residential/data/2020/hc/xls/HC%202.1.xlsx", None,
+     "https://www.eia.gov/consumption/residential/data/2020/", *FED),
+    ("eia_cbecs_2018_building_characteristics_b1", "other", "U.S. Energy Information Administration (2018 Commercial Buildings Energy Consumption Survey, table B1)", "direct",
+     "https://www.eia.gov/consumption/commercial/data/2018/bc/xls/b1.xlsx", None,
+     "https://www.eia.gov/consumption/commercial/data/2018/", *FED),
+    ("eia_mer_primary_energy_overview", "other", "U.S. Energy Information Administration (Monthly Energy Review, table 1.1)", "direct",
+     "https://www.eia.gov/totalenergy/data/browser/xls.php?tbl=T01.01", None,
+     "https://www.eia.gov/totalenergy/data/monthly/", *FED),
+    ("eia_state_energy_co2_emissions", "other", "U.S. Energy Information Administration (Energy-Related CO2 Emission Data Tables, table 1)", "direct",
+     "https://www.eia.gov/environment/emissions/state/excel/table1.xlsx", None,
+     "https://www.eia.gov/environment/emissions/state/", *FED),
+    ("epa_egrid_2023_summary_tables", "other", "U.S. EPA (eGRID 2023 summary tables)", "direct",
+     "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.xlsx", None,
+     "https://www.epa.gov/egrid/summary-data", *FED),
+    ("epa_national_emissions_trends_tier1", "other", "U.S. EPA (Air Pollutant Emissions Trends Data, national tier 1)", "direct",
+     "https://www.epa.gov/system/files/other-files/2026-09/national_tier1_caps_04sep2026.xlsx", None,
+     "https://www.epa.gov/air-emissions-inventories/air-pollutant-emissions-trends-data", *FED),
+    ("epa_automotive_trends_my2024", "other", "U.S. EPA (Automotive Trends Report data)", "csv",
+     "https://www.epa.gov/system/files/other-files/2026-05/model-year-2024-fuel-economy-and-technology-data.csv", None,
+     "https://www.epa.gov/automotive-trends/explore-automotive-trends-data", *FED),
+    ("irs_soi_state_migration_inflow_2021_2022", "other", "IRS Statistics of Income (U.S. Population Migration Data 2021-2022)", "csv",
+     "https://www.irs.gov/pub/irs-soi/stateinflow2122.csv", None,
+     "https://www.irs.gov/statistics/soi-tax-stats-migration-data-2021-2022", *FED),
+    ("irs_soi_historical_table_20", "other", "IRS Statistics of Income (SOI Bulletin historical table 20)", "direct",
+     "https://www.irs.gov/pub/irs-soi/histab20.xlsx", None,
+     "https://www.irs.gov/statistics/soi-tax-stats-historical-table-20", *FED),
+    ("fhwa_traffic_volume_trends_2025_09", "other", "FHWA (Traffic Volume Trends, September 2025)", "direct",
+     "https://www.fhwa.dot.gov/policyinformation/travel_monitoring/25septvt/25septvt.xlsx", None,
+     "https://www.fhwa.dot.gov/policyinformation/travel_monitoring/tvt.cfm", *FED),
+    ("ers_dairy_milk_production", "other", "USDA Economic Research Service (Dairy Data)", "direct",
+     ERS + "media/5502/us-milk-production-and-related-data-quarterly-and-annual.xlsx?v=25709", None,
+     ERS + "data-products/dairy-data", *FED),
+    ("ers_sugar_fiscal_year_supply_and_use", "other", "USDA Economic Research Service (Sugar and Sweeteners Yearbook Tables)", "direct",
+     ERS + "media/5165/us-and-mexico-fiscal-year-sugar-supply-and-use.xlsx?v=60508", None,
+     ERS + "data-products/sugar-and-sweeteners-yearbook-tables", *FED),
+    ("nsf_ncses_nsf25326_table_2", "other", "NSF NCSES (publication NSF 25-326, table 2)", "direct",
+     "https://ncses.nsf.gov/pubs/nsf25326/assets/data-tables/tables/nsf25326-tab002.xlsx", None,
+     "https://ncses.nsf.gov/pubs/nsf25326", *FED),
+    ("fhwa_national_highway_construction_cost_index", "other", "FHWA (data.transportation.gov)", "socrata",
+     soc("data.transportation.gov", "r94d-n4f9"), None,
+     page("data.transportation.gov", "r94d-n4f9"), *SOC_FED),
+    ("wa_dor_tax_statistics_2024_table_2", "other", "Washington State Department of Revenue (Tax Statistics 2024, table 2)", "direct",
+     "https://dor.wa.gov/sites/default/files/2025-10/Table2_2024.xlsx", None,
+     "https://dor.wa.gov/about/statistics-reports/business-and-sales-taxes/tax-statistics/tax-statistics-2024",
+     "Washington State government work (no license named)", "https://dor.wa.gov/"),
+    ("wa_dor_tax_statistics_2024_table_16", "other", "Washington State Department of Revenue (Tax Statistics 2024, table 16)", "direct",
+     "https://dor.wa.gov/sites/default/files/2025-10/Table16_2024.xlsx", None,
+     "https://dor.wa.gov/about/statistics-reports/business-and-sales-taxes/tax-statistics/tax-statistics-2024",
+     "Washington State government work (no license named)", "https://dor.wa.gov/"),
+    ("fl_edr_population_estimates_2026", "other", "Florida Legislature Office of Economic and Demographic Research (Florida population estimates)", "direct",
+     "https://edr.state.fl.us/Content/population-demographics/data/2026_Pop_Estimates.xlsx", None,
+     "https://edr.state.fl.us/Content/population-demographics/data/index-floridaproducts.cfm",
+     "State of Florida government work (no license named)", "https://edr.state.fl.us/"),
+    ("ut_usbe_fall_enrollment_2026", "other", "Utah State Board of Education (fall enrollment by grade level and demographics)", "direct",
+     "https://www.schools.utah.gov/datastatistics/_datastatisticsfiles_/_reports_/_enrollmentmembership_/2026FallEnrollmentGradeLevelDemographics.xlsx", None,
+     "https://www.schools.utah.gov/datastatistics/reports",
+     "State of Utah government work (no license named)", "https://www.schools.utah.gov/"),
+    ("il_dor_monthly_collections_fy2027", "other", "Illinois Department of Revenue (tax statistics, monthly collections)", "direct",
+     "https://tax.illinois.gov/content/dam/soi/en/web/tax/research/taxstats/collections-monthly/collections-remitted-to-state-comptroller-fy2027.xlsx", None,
+     "https://tax.illinois.gov/research/taxstats.html",
+     "State of Illinois government work (no license named)", "https://tax.illinois.gov/"),
+    ("la_doe_nonpublic_enrollment_by_grade_and_race", "other", "Louisiana Department of Education (student attributes)", "direct",
+     "https://doe.louisiana.gov/docs/default-source/nonpublic-schools/nonpublic-enrollment-by-grade-and-race-2005-2025.xlsx?sfvrsn=fea96e18_11", None,
+     "https://www.louisianabelieves.com/resources/library/student-attributes",
+     "State of Louisiana government work (no license named)", "https://doe.louisiana.gov/"),
+    ("ca_hcai_hospital_encounters_homeless_statewide", "health", "California HCAI (data.chhs.ca.gov)", "direct",
+     "https://data.chhs.ca.gov/dataset/b0397867-b5c2-413e-8337-63582ab5ffd5/resource/e05f7835-dc55-494b-be19-bdfa3473ade1/download/2023-2024-peh_ip_ed_statewide.xlsx", None,
+     "https://data.chhs.ca.gov/dataset/hospital-encounters-for-homeless-patients", *CHHS),
+    ("co_building_permit_counts", "other", "Colorado State Demography Office (data.colorado.gov)", "socrata",
+     soc("data.colorado.gov", "v4as-sthd"), None,
+     page("data.colorado.gov", "v4as-sthd"),
+     "Public Domain (portal metadata)", page("data.colorado.gov", "v4as-sthd")),
+    ("nydoh_opioid_related_deaths_by_age_group", "health", "New York State Department of Health (health.data.ny.gov)", "socrata",
+     soc("health.data.ny.gov", "qabx-2sqw"), None,
+     page("health.data.ny.gov", "qabx-2sqw"),
+     "health.data.ny.gov terms of use (no license field)", page("health.data.ny.gov", "qabx-2sqw")),
+    ("nydoh_live_births_and_fertility_rates", "health", "New York State Department of Health (health.data.ny.gov)", "socrata",
+     soc("health.data.ny.gov", "c2tx-jecb"), None,
+     page("health.data.ny.gov", "c2tx-jecb"),
+     "See Terms of Use (portal metadata)", page("health.data.ny.gov", "c2tx-jecb")),
+    ("wa_ground_ambulance_locally_set_rates", "health", "WA Office of the Insurance Commissioner (data.wa.gov)", "socrata",
+     soc("data.wa.gov", "r9b2-b8ff"), None,
+     page("data.wa.gov", "r9b2-b8ff"),
+     "data.wa.gov terms of use (no license field)", page("data.wa.gov", "r9b2-b8ff")),
+    ("pa_influenza_rsv_case_counts_by_county", "health", "Pennsylvania Department of Health (data.pa.gov)", "socrata",
+     soc("data.pa.gov", "mrpb-ugjv"), None,
+     page("data.pa.gov", "mrpb-ugjv"),
+     "Public Domain U.S. Government (portal metadata)", page("data.pa.gov", "mrpb-ugjv")),
+    ("cms_ma_part_d_monthly_contract_summary", "health", "CMS (Medicare Advantage/Part D Contract and Enrollment Data, monthly contract and enrollment summary report)", "zip",
+     "https://www.cms.gov/files/zip/monthly-contract-summary-report-october-2026.zip", "Monthly_Summary_Report_2026_10/Monthly_Summary_Report_2026_10.xlsx",
+     "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantagepart-d-contract-and-enrollment-data/monthly-contract-and-enrollment-summary-report", *FED),
+    ("ca_hcai_nursing_workforce_modeling_data", "health", "California HCAI (data.chhs.ca.gov)", "direct",
+     "https://data.chhs.ca.gov/dataset/2c3fd561-a428-444f-8a77-d7987d66bdf4/resource/6cbb8a31-8629-4269-821b-81334ceecde0/download/modeling-data-for-californias-nursing-workforce.xlsx", None,
+     "https://data.chhs.ca.gov/dataset/modeling-data-for-california-s-nursing-workforce", *CHHS),
+    ("va_vetpop2023_national_table_1l", "other", "U.S. Department of Veterans Affairs (NCVAS, Veteran Population Projection Model 2023, table 1L)", "direct",
+     "https://www.va.gov/vetdata/docs/Demographics/New_Vetpop_Model/1L_VetPop2023_National_NCVAS.xlsx", None,
+     "https://www.va.gov/vetdata/veteran_population.asp", *FED),
 ]
 
 KEYS = ("id", "domain", "publisher", "kind", "url", "member", "landing_page", "license", "license_url")
 
 
 SECOND_ROUND_FROM = "eia_epa_summary_statistics"     # the first source of the second round (2026-11-29)
+THIRD_ROUND_FROM = "census_susb_enterprise_employment_size_2022"     # the first source of the third round (2026-11-30)
 
 
 def records():
@@ -256,4 +366,13 @@ def second_round(sid: str) -> bool:
     """Whether a source belongs to the second round: its questions cover the forms the first round barely held (a sum,
     an average and a count among each workbook's candidates), and its generation is budgeted and logged apart."""
     ids = [s[0] for s in SOURCES]
-    return ids.index(sid) >= ids.index(SECOND_ROUND_FROM)
+    return ids.index(SECOND_ROUND_FROM) <= ids.index(sid) < ids.index(THIRD_ROUND_FROM)
+
+
+def third_round(sid: str) -> bool:
+    """Whether a source belongs to the third round: six candidates a workbook, at least four of them a sum, an average
+    or a count over a set of lines the question describes, three worded as typed into a chat box (each question's
+    "style"); budgeted and logged apart. The round was split by workbook: this list holds its find half, and the judge
+    half is the set regress/sets/fresh_judge (work/third_round_split.json)."""
+    ids = [s[0] for s in SOURCES]
+    return ids.index(sid) >= ids.index(THIRD_ROUND_FROM)

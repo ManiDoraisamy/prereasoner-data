@@ -1,0 +1,66 @@
+{
+ "id": "id_sde_all_staff_salary_summary_2024_25",
+ "file": "id_sde_all_staff_salary_summary_2024_25.xlsx",
+ "questions": [
+  {
+   "question": "top 3 districts or charters by actual employee headcount in 2024-25",
+   "sheet": "Overview",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"JOINT SCHOOL DISTRICT NO. 2\", \"BOISE INDEPENDENT DISTRICT\", \"BONNEVILLE JOINT DISTRICT\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Provider Name').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['ID'].notna() & pd.to_numeric(data['ID'], errors='coerce').notna()]\nactual_col = [c for c in data.columns if 'Actual' in str(c)][0]\nname_col = [c for c in data.columns if 'Provider Name' in str(c)][0]\ndata[actual_col] = pd.to_numeric(data[actual_col])\ntop3 = data.sort_values(by=actual_col, ascending=False).head(3)\nresult = top3[name_col].tolist()",
+   "qid": "id_sde_all_staff_salary_summary_2024_25#1"
+  },
+  {
+   "question": "number of school districts or charters with at least 1,000 actual employees in 2024-25",
+   "sheet": "Overview",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Provider Name').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['ID'].notna() & pd.to_numeric(data['ID'], errors='coerce').notna()]\nactual_col = [c for c in data.columns if 'Actual' in str(c)][0]\ndata[actual_col] = pd.to_numeric(data[actual_col])\nresult = int((data[actual_col] >= 1000).sum())",
+   "qid": "id_sde_all_staff_salary_summary_2024_25#2"
+  },
+  {
+   "question": "total actual employee count in 2024-25 across districts with 1,000 or more fte staff",
+   "sheet": "Overview",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "12522",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Provider Name').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['ID'].notna() & pd.to_numeric(data['ID'], errors='coerce').notna()]\nactual_col = [c for c in data.columns if 'Actual' in str(c)][0]\nfte_col = [c for c in data.columns if 'FTE' in str(c)][0]\ndata[actual_col] = pd.to_numeric(data[actual_col])\ndata[fte_col] = pd.to_numeric(data[fte_col])\nfiltered = data[data[fte_col] >= 1000]\nresult = int(filtered[actual_col].sum())",
+   "qid": "id_sde_all_staff_salary_summary_2024_25#3"
+  },
+  {
+   "question": "For the 2024\u20132025 school year, what is the average full-time equivalent staffing level among educational providers that have fewer than 10 actual employees?",
+   "sheet": "Overview",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2.532",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Provider Name').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['ID'].notna() & pd.to_numeric(data['ID'], errors='coerce').notna()]\nactual_col = [c for c in data.columns if 'Actual' in str(c)][0]\nfte_col = [c for c in data.columns if 'FTE' in str(c)][0]\ndata[actual_col] = pd.to_numeric(data[actual_col])\ndata[fte_col] = pd.to_numeric(data[fte_col])\nsubset = data[data[actual_col] < 10]\nresult = float(subset[fte_col].mean())",
+   "qid": "id_sde_all_staff_salary_summary_2024_25#4"
+  },
+  {
+   "question": "What is the combined full-time equivalent staffing across all Idaho school districts and charters that have fewer than 10 actual employees in 2024\u20132025?",
+   "sheet": "Overview",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "12.66",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Provider Name').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['ID'].notna() & pd.to_numeric(data['ID'], errors='coerce').notna()]\nactual_col = [c for c in data.columns if 'Actual' in str(c)][0]\nfte_col = [c for c in data.columns if 'FTE' in str(c)][0]\ndata[actual_col] = pd.to_numeric(data[actual_col])\ndata[fte_col] = pd.to_numeric(data[fte_col])\nsubset = data[data[actual_col] < 10]\nresult = round(float(subset[fte_col].sum()), 2)",
+   "qid": "id_sde_all_staff_salary_summary_2024_25#5"
+  },
+  {
+   "question": "In the 2024\u20132025 school year, did any individual Idaho school district or charter school report 4,000 or more full-time equivalent employees?",
+   "sheet": "Overview",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Provider Name').any():\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['ID'].notna() & pd.to_numeric(data['ID'], errors='coerce').notna()]\nfte_col = [c for c in data.columns if 'FTE' in str(c)][0]\ndata[fte_col] = pd.to_numeric(data[fte_col])\nresult = 'yes' if (data[fte_col] >= 4000).any() else 'no'",
+   "qid": "id_sde_all_staff_salary_summary_2024_25#6"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "file": "epa_egrid_2023_summary_tables.xlsx",
+ "sheets": [
+  {
+   "name": "Contents",
+   "rows": 45,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 1",
+   "rows": 33,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2",
+   "rows": 33,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 3",
+   "rows": 58,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 4",
+   "rows": 58,
+   "cols": 15,
+   "shown_whole": true
+  }
+ ],
+ "chars": 24529
+}

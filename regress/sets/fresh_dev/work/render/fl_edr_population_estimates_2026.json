@@ -1,0 +1,18 @@
+{
+ "file": "fl_edr_population_estimates_2026.xlsx",
+ "sheets": [
+  {
+   "name": "County and Municipality",
+   "rows": 629,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "County",
+   "rows": 78,
+   "cols": 6,
+   "shown_whole": true
+  }
+ ],
+ "chars": 42713
+}

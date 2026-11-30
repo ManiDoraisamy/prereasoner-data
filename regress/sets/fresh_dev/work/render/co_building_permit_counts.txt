@@ -1,0 +1,91 @@
+FILE co_building_permit_counts.csv (CSV). pandas.read_csv gives 5759 data rows x 12 columns.
+Columns and pandas dtypes: countyFips (int64); placeFips (int64); area (str); year (int64); cbBuildingPermit (int64); sdoBuildingPermit (int64); totalPopulation (int64); householdPopulation (int64); personsPerHousehold (float64); totalHousingUnits (int64); occupiedHousingUnits (float64); vacantHousingUnits (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=countyFips | B=placeFips | C=area | D=year | E=cbBuildingPermit | F=sdoBuildingPermit | G=totalPopulation | H=householdPopulation | I=personsPerHousehold | J=totalHousingUnits | K=occupiedHousingUnits | L=vacantHousingUnits
+r2: A=0 | B=0 | C=COLORADO STATE | D=2010 | E=2339 | F=0 | G=5050332 | H=4933380 | I=2.49 | J=2205618 | K=1980922 | L=224696
+r3: A=1 | B=0 | C=ADAMS COUNTY | D=2010 | E=131 | F=0 | G=443711 | H=439684 | I=2.85 | J=163435 | K=154505 | L=8930
+r4: A=1 | B=3455 | C=Arvada (Part) | D=2010 | E=1 | F=0 | G=2857 | H=2851 | I=2.57 | J=1151 | K=1111 | L=40
+r5: A=1 | B=4000 | C=Aurora (Part) | D=2010 | E=12 | F=1 | G=39978 | H=39074 | I=3.07 | J=14132 | K=12707 | L=1425
+r6: A=1 | B=6090 | C=Bennett (Part) | D=2010 | E=0 | F=0 | G=1961 | H=1961 | I=2.74 | J=772 | K=716 | L=56
+r7: A=1 | B=8675 | C=Brighton (Part) | D=2010 | E=9 | F=0 | G=33102 | H=31556 | I=2.95 | J=11270 | K=10709 | L=561
+r8: A=1 | B=16495 | C=Commerce City | D=2010 | E=33 | F=0 | G=46142 | H=45791 | I=3.15 | J=15484 | K=14552 | L=932
+r9: A=1 | B=26270 | C=Federal Heights | D=2010 | E=1 | F=2 | G=11506 | H=11506 | I=2.59 | J=4878 | K=4451 | L=427
+r10: A=1 | B=45530 | C=Lochbuie (Part) | D=2010 | E=0 | F=0 | G=2 | H=2 | I=2 | J=1 | K=1 | L=0
+r11: A=1 | B=54330 | C=Northglenn (Part) | D=2010 | E=0 | F=0 | G=35883 | H=35754 | I=2.64 | J=14263 | K=13524 | L=739
+r12: A=1 | B=77290 | C=Thornton (Part) | D=2010 | E=60 | F=239 | G=119753 | H=119291 | I=2.86 | J=43460 | K=41702 | L=1758
+r13: A=1 | B=83835 | C=Westminster (Part) | D=2010 | E=7 | F=39 | G=63974 | H=63653 | I=2.49 | J=26765 | K=25515 | L=1250
+r14: A=1 | B=99990 | C=Unincorp. Area | D=2010 | E=9 | F=0 | G=88553 | H=88245 | I=2.99 | J=31259 | K=29517 | L=1742
+r15: A=3 | B=0 | C=ALAMOSA COUNTY | D=2010 | E=8 | F=0 | G=15474 | H=14734 | I=2.45 | J=6561 | K=6007 | L=554
+r16: A=3 | B=1090 | C=Alamosa | D=2010 | E=4 | F=0 | G=8796 | H=8124 | I=2.37 | J=3675 | K=3433 | L=242
+r17: A=3 | B=37380 | C=Hooper | D=2010 | E=0 | F=0 | G=103 | H=103 | I=2.34 | J=62 | K=44 | L=18
+r18: A=3 | B=99990 | C=Unincorp. Area | D=2010 | E=3 | F=0 | G=6575 | H=6507 | I=2.57 | J=2824 | K=2530 | L=294
+r19: A=5 | B=0 | C=ARAPAHOE COUNTY | D=2010 | E=278 | F=0 | G=574819 | H=569899 | I=2.53 | J=239171 | K=225108 | L=14063
+r20: A=5 | B=4000 | C=Aurora (Part) | D=2010 | E=95 | F=363 | G=286285 | H=284633 | I=2.6 | J=117205 | K=109648 | L=7557
+r21: A=5 | B=6090 | C=Bennett (Part) | D=2010 | E=0 | F=0 | G=353 | H=353 | I=2.94 | J=126 | K=120 | L=6
+r22: A=5 | B=8070 | C=Bow Mar (Part) | D=2010 | E=0 | F=0 | G=590 | H=590 | I=2.96 | J=204 | K=199 | L=5
+r23: A=5 | B=12815 | C=Centennial | D=2010 | E=3 | F=23 | G=100555 | H=98854 | I=2.63 | J=38801 | K=37517 | L=1284
+r24: A=5 | B=13845 | C=Cherry Hills Village | D=2010 | E=2 | F=10 | G=6019 | H=6019 | I=2.97 | J=2160 | K=2028 | L=132
+r25: A=5 | B=16385 | C=Columbine Valley | D=2010 | E=0 | F=0 | G=1258 | H=1258 | I=2.56 | J=530 | K=492 | L=38
+r26: A=5 | B=19630 | C=Deer Trail | D=2010 | E=0 | F=0 | G=547 | H=547 | I=2.38 | J=274 | K=230 | L=44
+r27: A=5 | B=24785 | C=Englewood | D=2010 | E=2 | F=0 | G=30292 | H=30001 | I=2.08 | J=15478 | K=14393 | L=1085
+r28: A=5 | B=28105 | C=Foxfield | D=2010 | E=1 | F=0 | G=689 | H=674 | I=2.77 | J=254 | K=243 | L=11
+r29: A=5 | B=30340 | C=Glendale | D=2010 | E=0 | F=0 | G=4189 | H=4189 | I=1.77 | J=2649 | K=2373 | L=276
+r30: A=5 | B=33035 | C=Greenwood Village | D=2010 | E=4 | F=0 | G=13942 | H=13889 | I=2.4 | J=6301 | K=5776 | L=525
+r31: A=5 | B=45255 | C=Littleton (Part) | D=2010 | E=67 | F=361 | G=39510 | H=39019 | I=2.22 | J=18679 | K=17597 | L=1082
+r32: A=5 | B=69645 | C=Sheridan | D=2010 | E=0 | F=0 | G=5671 | H=5671 | I=2.54 | J=2455 | K=2232 | L=223
+r33: A=5 | B=99990 | C=Unincorp. Area | D=2010 | E=102 | F=442 | G=84919 | H=84202 | I=2.61 | J=34055 | K=32260 | L=1795
+r34: A=7 | B=0 | C=ARCHULETA COUNTY | D=2010 | E=10 | F=0 | G=12060 | H=11931 | I=2.27 | J=8762 | K=5257 | L=3505
+r35: A=7 | B=56860 | C=Pagosa Springs | D=2010 | E=0 | F=0 | G=1724 | H=1658 | I=2.32 | J=945 | K=715 | L=230
+... sampled rows:
+r1186: A=91 | B=56420 | C=Ouray | D=2012 | E=2 | F=2 | G=974 | H=974 | I=2.18 | J=787 | K=448 | L=339
+r1295: A=123 | B=54330 | C=Northglenn (Part) | D=2012 | E=0 | F=0 | G=15 | H=15 | I=1.83 | J=10 | K=8 | L=2
+r1462: A=39 | B=40790 | C=Kiowa | D=2013 | E=0 | F=0 | G=710 | H=675 | I=2.44 | J=316 | K=277 | L=39
+r1466: A=41 | B=11260 | C=Calhan | D=2013 | E=0 | F=0 | G=792 | H=792 | I=2.52 | J=343 | K=314 | L=29
+r1510: A=51 | B=99990 | C=Unincorp. Area | D=2013 | E=27 | F=0 | G=6879 | H=6788 | I=2.32 | J=5931 | K=2932 | L=2999
+r1721: A=123 | B=25280 | C=Evans | D=2013 | E=20 | F=20 | G=19894 | H=19890 | I=2.92 | J=7132 | K=6817 | L=315
+r1861: A=25 | B=0 | C=CROWLEY COUNTY | D=2014 | E=3 | F=0 | G=5843 | H=3097 | I=2.37 | J=1488 | K=1307 | L=181
+r1909: A=41 | B=11260 | C=Calhan | D=2014 | E=0 | F=0 | G=782 | H=782 | I=2.53 | J=341 | K=310 | L=31
+r2486: A=81 | B=0 | C=MOFFAT COUNTY | D=2015 | E=9 | F=0 | G=13038 | H=12928 | I=2.48 | J=6008 | K=5206 | L=802
+r2650: A=999 | B=32650 | C=Green Mtn Falls (Total) | D=2015 | E=0 | F=0 | G=757 | H=733 | I=2 | J=558 | K=366 | L=192
+r2716: A=13 | B=75640 | C=Superior (Part) | D=2016 | E=71 | F=71 | G=12964 | H=12964 | I=2.75 | J=4796 | K=4713 | L=83
+r2722: A=15 | B=10105 | C=Buena Vista | D=2016 | E=12 | F=12 | G=2745 | H=2745 | I=2.21 | J=1484 | K=1241 | L=243
+r2918: A=75 | B=99990 | C=Unincorp. Area | D=2016 | E=21 | F=0 | G=6442 | H=6350 | I=2.47 | J=2751 | K=2567 | L=184
+r3092: A=63 | B=69040 | C=Seibert | D=2017 | E=0 | F=0 | G=169 | H=169 | I=2.14 | J=100 | K=79 | L=21
+r3318: A=63 | B=74485 | C=Stratton | D=2017 | E=0 | F=0 | G=663 | H=632 | I=2.4 | J=315 | K=264 | L=51
+r3333: A=69 | B=39855 | C=Johnstown (Part) | D=2017 | E=94 | F=93 | G=3604 | H=3604 | I=2.41 | J=1636 | K=1496 | L=140
+r3704: A=45 | B=57400 | C=Parachute | D=2018 | E=0 | F=1 | G=1316 | H=1316 | I=2.79 | J=539 | K=472 | L=67
+r3896: A=111 | B=0 | C=SAN JUAN COUNTY | D=2018 | E=7 | F=0 | G=703 | H=703 | I=1.93 | J=768 | K=363 | L=405
+r4106: A=35 | B=45955 | C=Lone Tree | D=2019 | E=79 | F=23 | G=13253 | H=13253 | I=2.33 | J=6108 | K=5683 | L=425
+r4390: A=123 | B=40185 | C=Keenesburg | D=2019 | E=4 | F=3 | G=1237 | H=1228 | I=2.58 | J=508 | K=476 | L=32
+r4404: A=123 | B=77510 | C=Timnath (Part) | D=2019 | E=5 | F=0 | G=8 | H=8 | I=2.63 | J=3 | K=3 | L=0
+r4472: A=9 | B=81030 | C=Vilas | D=2020 | E=0 | F=0 | G=97 | H=97 | J=37
+r4503: A=19 | B=24620 | C=Empire | D=2020 | E=1 | F=0 | G=343 | H=343 | J=208
+r4620: A=57 | B=82130 | C=Walden | D=2020 | E=1 | F=0 | G=605 | H=603 | J=352
+r4662: A=69 | B=46465 | C=Loveland | D=2020 | E=297 | F=378 | G=76384 | H=75643 | J=33966
+r4675: A=73 | B=0 | C=LINCOLN COUNTY | D=2020 | E=14 | F=0 | G=5662 | H=4678 | J=2360
+r4897: A=5 | B=13845 | C=Cherry Hills Village | D=2021 | E=15 | F=4 | G=6352 | H=6352 | J=2181
+r5316: A=999 | B=83835 | C=Westminster (Total) | D=2021 | E=690 | F=0 | G=115716 | H=115017 | J=49554
+r5452: A=41 | B=0 | C=EL PASO COUNTY | D=2022 | E=9186 | F=0 | G=740552 | H=720084 | J=304114
+r5644: A=101 | B=99990 | C=Unincorp. Area | D=2022 | E=236 | F=619 | G=56589 | H=56336 | J=24147
+... last rows:
+r5753: A=999 | B=45530 | C=Lochbuie (Total) | D=2022 | E=43 | F=43 | G=8119 | H=8119 | J=2643
+r5754: A=999 | B=45970 | C=Longmont (Total) | D=2022 | E=621 | F=621 | G=99779 | H=98932 | J=43448
+r5755: A=999 | B=54330 | C=Northglenn (Total) | D=2022 | E=460 | F=576 | G=38434 | H=38181 | J=15179
+r5756: A=999 | B=75640 | C=Superior (Total) | D=2022 | E=164 | F=165 | G=12240 | H=12240 | J=4853
+r5757: A=999 | B=77290 | C=Thornton (Total) | D=2022 | E=1148 | F=1111 | G=143708 | H=142919 | J=52935
+r5758: A=999 | B=77510 | C=Timnath (Total) | D=2022 | E=555 | F=0 | G=7917 | H=7917 | J=3242
+r5759: A=999 | B=83835 | C=Westminster (Total) | D=2022 | E=459 | F=459 | G=115177 | H=114490 | J=50006
+r5760: A=999 | B=85485 | C=Windsor (Total) | D=2022 | E=1121 | F=1354 | G=38283 | H=37993 | J=15410
+... column profiles (data rows below Excel row 1):
+  A [countyFips]: {"non_empty": 5759, "numeric": 5759, "min": "0", "max": "999", "sum": "622232", "distinct": 66, "top_values": {"123": 442, "999": 273, "5": 195, "59": 182, "1": 156, "13": 156}}
+  B [placeFips]: {"non_empty": 5759, "numeric": 5759, "min": "0", "max": "99990", "sum": "247691444", "distinct": 274, "top_values": {"0": 845, "99990": 806, "4000": 52, "45255": 52, "12855": 39, "12910": 39}}
+  C [area]: {"non_empty": 5759, "distinct": 359, "top_values": {"Unincorp. Area": 806, "Aurora (Part)": 39, "Littleton (Part)": 39, "Arvada (Part)": 26, "Basalt (Part)": 26, "Bennett (Part)": 26}}
+  D [year]: {"non_empty": 5759, "numeric": 5759, "min": "2010", "max": "2022", "sum": "11610144", "distinct": 13, "value_counts": {"2010": 443, "2011": 443, "2012": 443, "2013": 443, "2014": 443, "2015": 443, "2016": 443, "2017": 443, "2018": 443, "2019": 443, "2020": 443, "2021": 443, "2022": 443}}
+  E [cbBuildingPermit]: {"non_empty": 5759, "numeric": 5759, "min": "0", "max": "56524", "sum": "1260356", "distinct": 684, "top_values": {"0": 1721, "1": 501, "2": 284, "3": 192, "4": 169, "5": 116}}
+  F [sdoBuildingPermit]: {"non_empty": 5759, "numeric": 5759, "min": "0", "max": "11065", "sum": "472326", "distinct": 542, "top_values": {"0": 3661, "1": 190, "2": 119, "3": 89, "4": 64, "6": 42}}
+  G [totalPopulation]: {"non_empty": 5759, "numeric": 5759, "min": "0", "max": "5838736", "sum": "227864443", "distinct": 4140, "top_values": {"0": 52, "111": 10, "126": 9, "131": 9, "206": 9, "72": 9}}
+  H [householdPopulation]: {"non_empty": 5759, "numeric": 5759, "min": "0", "max": "5715606", "sum": "222986262", "distinct": 4083, "top_values": {"0": 52, "111": 10, "131": 9, "269": 9, "72": 9, "126": 8}}
+  I [personsPerHousehold]: {"non_empty": 4429, "numeric": 4429, "min": "0", "max": "3.65", "sum": "10617.34", "distinct": 196, "top_values": {"2.42": 86, "2.47": 78, "2.23": 77, "2.43": 73, "2.24": 72, "2.22": 70}}
+  J [totalHousingUnits]: {"non_empty": 5759, "numeric": 5759, "min": "0", "max": "2598686", "sum": "97548978", "distinct": 3369, "top_values": {"0": 52, "65": 27, "37": 25, "55": 22, "100": 21, "331": 19}}
+  K [occupiedHousingUnits]: {"non_empty": 4430, "numeric": 4430, "min": "0", "max": "2242111", "sum": "67238772", "distinct": 2707, "top_values": {"0": 40, "32": 11, "44": 11, "54": 11, "77": 11, "1": 10}}
+  L [vacantHousingUnits]: {"non_empty": 4430, "numeric": 4430, "min": "0", "max": "224696", "sum": "6029131", "distinct": 1548, "top_values": {"0": 70, "7": 46, "9": 41, "11": 40, "10": 39, "12": 38}}

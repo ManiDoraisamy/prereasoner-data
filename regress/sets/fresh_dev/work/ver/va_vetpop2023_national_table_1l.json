@@ -1,0 +1,35 @@
+{
+ "id": "va_vetpop2023_national_table_1l",
+ "answers": [
+  {
+   "id": "va_vetpop2023_national_table_1l#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_national_table_1l.xlsx', sheet_name='Table 1L', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'date'].index[0]\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\ntotal_col = [c for c in headers if 'grand total' in c.lower()][0]\ntotals = pd.to_numeric(data[total_col], errors='coerce').dropna()\nresult = int((totals < 12000000).sum())"
+  },
+  {
+   "id": "va_vetpop2023_national_table_1l#2",
+   "answer": "1247922.4166",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_national_table_1l.xlsx', sheet_name='Table 1L', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'date'].index[0]\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\ndata['Year'] = pd.to_datetime(data['Date']).dt.year\nfiltered = data[(data['Year'] >= 2023) & (data['Year'] <= 2027)]\nresult = float(pd.to_numeric(filtered['85+']).mean())"
+  },
+  {
+   "id": "va_vetpop2023_national_table_1l#3",
+   "answer": "6596006.586",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_national_table_1l.xlsx', sheet_name='Table 1L', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'date'].index[0]\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nrow_2023 = data[data['Date'].astype(str).str.startswith('2023')].iloc[0]\nsenior_cols = ['70-74', '75-79', '80-84', '85+']\nresult = float(pd.to_numeric(row_2023[senior_cols]).sum())"
+  },
+  {
+   "id": "va_vetpop2023_national_table_1l#4",
+   "answer": "4778775.1461",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_national_table_1l.xlsx', sheet_name='Table 1L', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'date'].index[0]\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nrow_2053 = data[data['Date'].astype(str).str.startswith('2053')].iloc[0]\ncols_65_plus = ['65-69', '70-74', '75-79', '80-84', '85+']\nresult = float(pd.to_numeric(row_2053[cols_65_plus]).sum())"
+  },
+  {
+   "id": "va_vetpop2023_national_table_1l#5",
+   "answer": "2034-09-30",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_national_table_1l.xlsx', sheet_name='Table 1L', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'date'].index[0]\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\ndata['85+'] = pd.to_numeric(data['85+'], errors='coerce')\npeak_row = data.loc[data['85+'].idxmax()]\nresult = pd.to_datetime(peak_row['Date']).strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "va_vetpop2023_national_table_1l#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_national_table_1l.xlsx', sheet_name='Table 1L', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'date'].index[0]\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\ntotal_col = [c for c in headers if 'grand total' in c.lower()][0]\ntotals = pd.to_numeric(data[total_col], errors='coerce').dropna()\nresult = 'yes' if (totals > 11000000).all() else 'no'"
+  }
+ ]
+}

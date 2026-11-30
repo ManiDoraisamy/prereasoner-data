@@ -1,0 +1,35 @@
+{
+ "id": "de_medicaid_enrollment",
+ "answers": [
+  {
+   "id": "de_medicaid_enrollment#1",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_medicaid_enrollment.csv')\nresult = int((df['TOTAL'] > 300000).sum())"
+  },
+  {
+   "id": "de_medicaid_enrollment#2",
+   "answer": "426672",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_medicaid_enrollment.csv')\nresult = int(df[df['State Fiscal Year'] == 2018]['FFS (Fee for Service)'].sum())"
+  },
+  {
+   "id": "de_medicaid_enrollment#3",
+   "answer": "186530",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_medicaid_enrollment.csv')\nresult = float(df[df['State Fiscal Year'] == 2019]['MCO (Managed Care Organization)'].mean())"
+  },
+  {
+   "id": "de_medicaid_enrollment#4",
+   "answer": "173267",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_medicaid_enrollment.csv')\nresult = int(df[df['State Fiscal Year'] == 2021]['MCO-Plus (Managed Care Organization Plus)'].sum())"
+  },
+  {
+   "id": "de_medicaid_enrollment#5",
+   "answer": "2023-05",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_medicaid_enrollment.csv')\nmax_row = df.loc[df['TOTAL'].idxmax()]\nresult = pd.to_datetime(max_row['Date']).strftime('%Y-%m')"
+  },
+  {
+   "id": "de_medicaid_enrollment#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_medicaid_enrollment.csv')\nsfy2022 = df[df['State Fiscal Year'] == 2022]\nresult = 'yes' if (sfy2022['MCO (Managed Care Organization)'] >= 250000).any() else 'no'"
+  }
+ ]
+}

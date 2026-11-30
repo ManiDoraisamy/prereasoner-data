@@ -1,0 +1,66 @@
+{
+ "id": "cms_ma_part_d_monthly_contract_summary",
+ "file": "cms_ma_part_d_monthly_contract_summary.xlsx",
+ "questions": [
+  {
+   "question": "how many plan types have special needs plan enrollees?",
+   "sheet": "Sheet2",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd; df = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2'); df.columns = df.columns.astype(str).str.strip(); result = int((df['SNP'] > 0).sum())",
+   "qid": "cms_ma_part_d_monthly_contract_summary#1"
+  },
+  {
+   "question": "total contracts for plan types with over 100k drug plan enrollees",
+   "sheet": "Sheet2",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "744",
+   "program": "import pandas as pd; df = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2'); df.columns = df.columns.astype(str).str.strip(); result = int(df[df['Drug Plan'] > 100000]['Count'].sum())",
+   "qid": "cms_ma_part_d_monthly_contract_summary#2"
+  },
+  {
+   "question": "What is the average Special Needs Plan enrollment among the plan types that have any SNP enrollees?",
+   "sheet": "Sheet2",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4241997",
+   "program": "import pandas as pd; df = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2'); df.columns = df.columns.astype(str).str.strip(); result = int(df[df['SNP'] > 0]['SNP'].mean())",
+   "qid": "cms_ma_part_d_monthly_contract_summary#3"
+  },
+  {
+   "question": "What is the total number of medical-only enrollees across plan types with fewer than 10 contracts?",
+   "sheet": "Sheet2",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "216122",
+   "program": "import pandas as pd; df = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2'); df.columns = df.columns.astype(str).str.strip(); result = int(df[df['Count'] < 10]['MA Only'].sum())",
+   "qid": "cms_ma_part_d_monthly_contract_summary#4"
+  },
+  {
+   "question": "top 3 plan types by number of contracts",
+   "sheet": "Sheet2",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Local CCP\", \"National PACE\", \"Medicare Prescription Drug Plan\"]",
+   "program": "import pandas as pd; df = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2'); df.columns = df.columns.astype(str).str.strip(); result = df.sort_values(by='Count', ascending=False).head(3)['Type'].str.strip().tolist()",
+   "qid": "cms_ma_part_d_monthly_contract_summary#5"
+  },
+  {
+   "question": "Which plan type accounts for the largest number of employer group plan enrollees?",
+   "sheet": "Sheet2",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Medicare Prescription Drug Plan",
+   "program": "import pandas as pd; df = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2'); df.columns = df.columns.astype(str).str.strip(); result = str(df.loc[df['EGHP'].idxmax(), 'Type']).strip()",
+   "qid": "cms_ma_part_d_monthly_contract_summary#6"
+  }
+ ]
+}

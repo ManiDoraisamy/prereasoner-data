@@ -1,0 +1,156 @@
+{
+ "file": "fhwa_nbi_bridge_condition_by_functional_class_2024.xlsx",
+ "sheets": [
+  {
+   "name": "2024",
+   "rows": 62,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2023",
+   "rows": 62,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2022",
+   "rows": 62,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2021",
+   "rows": 62,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2020",
+   "rows": 62,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2019",
+   "rows": 62,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2018",
+   "rows": 61,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2017",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2016",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2015",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2014",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2013",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2012",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2011",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2010",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2009",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2008",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2007",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2006",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2005",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2004",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2003",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2002",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2001",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2000",
+   "rows": 60,
+   "cols": 19,
+   "shown_whole": null
+  }
+ ],
+ "chars": 149806
+}

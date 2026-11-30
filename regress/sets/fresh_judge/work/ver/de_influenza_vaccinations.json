@@ -1,0 +1,45 @@
+{
+ "id": "de_influenza_vaccinations",
+ "answers": [
+  {
+   "id": "de_influenza_vaccinations#1",
+   "answer": "16383",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_influenza_vaccinations.csv')\nresult = int((df['county'] == 'New Castle County').sum())"
+  },
+  {
+   "id": "de_influenza_vaccinations#2",
+   "answer": "167664452",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_influenza_vaccinations.csv')\nresult = df[df['unit'] == 'people']['value'].sum()"
+  },
+  {
+   "id": "de_influenza_vaccinations#5",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_influenza_vaccinations.csv')\nresult = 'yes' if df['age_adjusted'].any() else 'no'"
+  },
+  {
+   "id": "de_influenza_vaccinations#7",
+   "answer": "6300",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_influenza_vaccinations.csv')\nresult = int((df['county'] == 'Sussex County').sum())"
+  },
+  {
+   "id": "de_influenza_vaccinations#9",
+   "answer": "18.53",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_influenza_vaccinations.csv')\n# Filter for Delaware, indicator 'Percentage Vaccinated', and weeks ending in November 2025\ndf['end_date_dt'] = pd.to_datetime(df['end_date'])\nnov_2025 = df[\n    (df['location'] == 'Delaware') &\n    (df['indicator'] == 'Percentage Vaccinated') &\n    (df['end_date_dt'].dt.year == 2025) &\n    (df['end_date_dt'].dt.month == 11)\n]\nresult = float(round(nov_2025['value'].mean(), 2))"
+  },
+  {
+   "id": "de_influenza_vaccinations#10",
+   "answer": "28.62",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_influenza_vaccinations.csv')\ncamden = df[\n    (df['location'] == 'Camden') &\n    (df['indicator'] == 'Percentage Vaccinated')\n].copy()\ncamden['start_date_dt'] = pd.to_datetime(camden['start_date'])\nseason_22_23 = camden[\n    (camden['start_date_dt'] >= '2022-08-01') &\n    (camden['start_date_dt'] <= '2023-04-30')\n]\nresult = round(float(season_22_23['value'].mean()), 2)"
+  },
+  {
+   "id": "de_influenza_vaccinations#11",
+   "answer": "New Castle County",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_influenza_vaccinations.csv')\nresult = str(df['county'].value_counts().index[0])"
+  },
+  {
+   "id": "de_influenza_vaccinations#12",
+   "answer": "[\"Delaware\", \"Sussex County\", \"New Castle County\", \"Zip Code 19702\", \"Kent County\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('de_influenza_vaccinations.csv')\nresult = list(df['location'].value_counts().head(5).index)"
+  }
+ ]
+}

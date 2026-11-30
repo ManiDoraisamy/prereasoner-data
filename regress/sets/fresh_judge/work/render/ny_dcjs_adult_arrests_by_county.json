@@ -1,0 +1,13 @@
+{
+ "file": "ny_dcjs_adult_arrests_by_county.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 3472,
+   "cols": 13,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 11597
+}

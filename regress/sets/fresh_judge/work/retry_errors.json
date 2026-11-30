@@ -1,0 +1,12 @@
+{
+ "ca_dof_e1_population_estimates_2026#3": "1/1/2026\" at position 0",
+ "ca_dof_e1_population_estimates_2026#5": "Change\" at position 0",
+ "ca_dof_e1_population_estimates_2026#6": "1/1/2026\" at position 0",
+ "id_sde_all_staff_salary_summary_2024_25#1": "TypeError: argument of type 'float' is not a container or iterable",
+ "id_sde_all_staff_salary_summary_2024_25#2": "TypeError: argument of type 'float' is not a container or iterable",
+ "id_sde_all_staff_salary_summary_2024_25#3": "TypeError: argument of type 'float' is not a container or iterable",
+ "id_sde_all_staff_salary_summary_2024_25#4": "TypeError: argument of type 'float' is not a container or iterable",
+ "id_sde_all_staff_salary_summary_2024_25#5": "TypeError: argument of type 'float' is not a container or iterable",
+ "id_sde_all_staff_salary_summary_2024_25#6": "TypeError: argument of type 'float' is not a container or iterable",
+ "census_cps_educational_attainment_2024_table_3#6": "IndexError: index 0 is out of bounds for axis 0 with size 0"
+}

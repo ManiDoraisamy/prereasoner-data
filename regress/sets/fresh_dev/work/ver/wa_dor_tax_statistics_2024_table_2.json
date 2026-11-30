@@ -1,0 +1,35 @@
+{
+ "id": "wa_dor_tax_statistics_2024_table_2",
+ "answers": [
+  {
+   "id": "wa_dor_tax_statistics_2024_table_2#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_2.xlsx', sheet_name='Table 2', header=None)\nstart_idx = df[df[0] == 'General & Selective Sales Taxes'].index[0] + 1\nend_idx = df[df[0] == 'Gross Receipts Taxes'].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[sub_df[1].notna()]\nresult = int((pd.to_numeric(sub_df[6]) > 100000).sum())"
+  },
+  {
+   "id": "wa_dor_tax_statistics_2024_table_2#2",
+   "answer": "2520925.2575",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_2.xlsx', sheet_name='Table 2', header=None)\nstart_idx = df[df[0] == 'Other State Taxes'].index[0] + 1\nend_idx = df[df[0] == 'ALL STATE TAXES'].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[sub_df[1].notna()]\nvals = pd.to_numeric(sub_df[6])\nresult = float(vals[vals > 100000].sum())"
+  },
+  {
+   "id": "wa_dor_tax_statistics_2024_table_2#3",
+   "answer": "[\"Real Estate Excise\", \"Estate\", \"Capital Gains\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_2.xlsx', sheet_name='Table 2', header=None)\nstart_idx = df[df[0] == 'Other State Taxes'].index[0] + 1\nend_idx = df[df[0] == 'ALL STATE TAXES'].index[0]\nsub_df = df.iloc[start_idx:end_idx].copy()\nsub_df = sub_df[sub_df[1].notna()]\nsub_df['val'] = pd.to_numeric(sub_df[6])\ntop3 = sub_df.sort_values(by='val', ascending=False).head(3)\nresult = top3[1].tolist()"
+  },
+  {
+   "id": "wa_dor_tax_statistics_2024_table_2#4",
+   "answer": "490409.18838",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_2.xlsx', sheet_name='Table 2', header=None)\nrow = df[df[1] == 'Cannabis Excise'].iloc[0]\nvals = pd.to_numeric(row[2:7])\nresult = float(vals.mean())"
+  },
+  {
+   "id": "wa_dor_tax_statistics_2024_table_2#5",
+   "answer": "22686.47619",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_2.xlsx', sheet_name='Table 2', header=None)\nstart_idx = df[df[0] == 'Other State Taxes'].index[0] + 1\nend_idx = df[df[0] == 'ALL STATE TAXES'].index[0]\nsub_df = df.iloc[start_idx:end_idx].copy()\nsub_df = sub_df[sub_df[1].notna()]\nvals = pd.to_numeric(sub_df[6])\nresult = float(vals[vals < 10000].sum())"
+  },
+  {
+   "id": "wa_dor_tax_statistics_2024_table_2#6",
+   "answer": "Gross Receipts Taxes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_2.xlsx', sheet_name='Table 2', header=None)\ncat1 = 'Gross Receipts Taxes'\ncat2 = 'Property & In-lieu Excise Taxes'\nval1 = float(df[df[0] == cat1][6].iloc[0])\nval2 = float(df[df[0] == cat2][6].iloc[0])\nresult = cat1 if val1 > val2 else cat2"
+  }
+ ]
+}

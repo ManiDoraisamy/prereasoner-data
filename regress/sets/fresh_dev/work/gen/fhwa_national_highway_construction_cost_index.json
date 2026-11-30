@@ -1,0 +1,66 @@
+{
+ "id": "fhwa_national_highway_construction_cost_index",
+ "file": "fhwa_national_highway_construction_cost_index.csv",
+ "questions": [
+  {
+   "question": "number of quarters where unadjusted nhcci exceeded 3.0",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nresult = int((df['NHCCI'] > 3.0).sum())",
+   "qid": "fhwa_national_highway_construction_cost_index#1"
+  },
+  {
+   "question": "average seasonally adjusted nhcci across all quarters in 2020",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1.9258558685",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nresult = float(df[df['quarter'].str.startswith('2020')]['NHCCI-Seasonally-Adjusted'].mean())",
+   "qid": "fhwa_national_highway_construction_cost_index#2"
+  },
+  {
+   "question": "What is the total sum of quarterly percent changes in asphalt costs for the 9-group breakdown during calendar year 2021?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.613296747",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nresult = float(df[df['quarter'].str.startswith('2021')]['grp9-pct-change-Asphalt'].sum())",
+   "qid": "fhwa_national_highway_construction_cost_index#3"
+  },
+  {
+   "question": "Across all four quarters of 2022, what was the combined total quarterly percentage change in bridge costs under the 9-item grouping?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.407998845",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nresult = float(df[df['quarter'].str.startswith('2022')]['grp9-pct-change-Bridge'].sum())",
+   "qid": "fhwa_national_highway_construction_cost_index#4"
+  },
+  {
+   "question": "Which three quarters had the highest unadjusted National Highway Construction Cost Index values?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"2024 Q3\", \"2025 Q3\", \"2024 Q4\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nresult = df.nlargest(3, 'NHCCI')['quarter'].tolist()",
+   "qid": "fhwa_national_highway_construction_cost_index#5"
+  },
+  {
+   "question": "did seasonally adjusted nhcci increase every quarter in 2021",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nq_2021 = df[df['quarter'].str.startswith('2021')]['NHCCI-Seasonally-Adjusted'].tolist()\nprev = df[df['quarter'] == '2020 Q4']['NHCCI-Seasonally-Adjusted'].values[0]\nvals = [prev] + q_2021\nresult = 'yes' if all(vals[i] < vals[i+1] for i in range(len(vals)-1)) else 'no'",
+   "qid": "fhwa_national_highway_construction_cost_index#6"
+  }
+ ]
+}

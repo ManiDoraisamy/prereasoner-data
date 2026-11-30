@@ -1,0 +1,35 @@
+{
+ "id": "ca_hcai_nursing_workforce_modeling_data",
+ "answers": [
+  {
+   "id": "ca_hcai_nursing_workforce_modeling_data#1",
+   "answer": "828",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_nursing_workforce_modeling_data.xlsx', sheet_name='supply_demand')\nsubset = df[\n    (df['Region Type'] == 'CCC Region') &\n    (df['County'] == 'Alameda') &\n    (df['Role'] == 'Nurse Anesthetist') &\n    (df['Year'] >= 2022) &\n    (df['Year'] <= 2033)\n]\nresult = subset['Supply'].sum()"
+  },
+  {
+   "id": "ca_hcai_nursing_workforce_modeling_data#2",
+   "answer": "69",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_nursing_workforce_modeling_data.xlsx', sheet_name='supply_demand')\nsubset = df[\n    (df['Region Type'] == 'CCC Region') &\n    (df['County'] == 'Alameda') &\n    (df['Role'] == 'Nurse Anesthetist') &\n    (df['Year'] >= 2022) &\n    (df['Year'] <= 2033)\n]\nresult = subset['Supply'].mean()"
+  },
+  {
+   "id": "ca_hcai_nursing_workforce_modeling_data#3",
+   "answer": "696",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_nursing_workforce_modeling_data.xlsx', sheet_name='supply_demand')\nresult = int((df['Year'] == 2025).sum())"
+  },
+  {
+   "id": "ca_hcai_nursing_workforce_modeling_data#4",
+   "answer": "195",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_nursing_workforce_modeling_data.xlsx', sheet_name='supply_demand')\nsubset = df[\n    (df['Region Type'] == 'CHIS Region') &\n    (df['County'] == 'Alameda') &\n    (df['Role'] == 'Nurse Anesthetist') &\n    (df['Year'].isin([2022, 2023, 2024]))\n]\nresult = subset['Supply'].sum()"
+  },
+  {
+   "id": "ca_hcai_nursing_workforce_modeling_data#5",
+   "answer": "[\"Nurse Anesthetist\", \"Registered Nurse\", \"Vocational Nurse\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_nursing_workforce_modeling_data.xlsx', sheet_name='supply_demand')\nresult = sorted(df['Role'].dropna().unique().tolist())"
+  },
+  {
+   "id": "ca_hcai_nursing_workforce_modeling_data#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_nursing_workforce_modeling_data.xlsx', sheet_name='supply_demand')\nrow = df[\n    (df['Region Type'] == 'CCC Region') &\n    (df['County'] == 'Alameda') &\n    (df['Role'] == 'Nurse Anesthetist') &\n    (df['Year'] == 2022)\n].iloc[0]\nresult = 'yes' if row['Demand'] > row['Supply'] else 'no'"
+  }
+ ]
+}

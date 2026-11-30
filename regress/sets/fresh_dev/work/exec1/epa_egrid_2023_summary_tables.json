@@ -1,0 +1,94 @@
+{
+ "id": "epa_egrid_2023_summary_tables",
+ "file": "epa_egrid_2023_summary_tables.xlsx",
+ "questions": [
+  {
+   "question": "number of states with over 35% wind generation in 2023",
+   "sheet": "Table 4",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 4', header=None)\nheader_row = df[df.iloc[:, 1] == 'State'].index[0]\nsub_header = header_row + 1\nwind_col = [c for c in range(df.shape[1]) if 'wind' in str(df.iloc[sub_header, c]).lower()][0]\n\ndata_rows = []\nfor r in range(sub_header + 1, len(df)):\n    st = str(df.iloc[r, 1]).strip()\n    if st in ['U.S.', 'nan', '']:\n        break\n    data_rows.append(r)\n\nsub_df = df.iloc[data_rows]\nwind = pd.to_numeric(sub_df.iloc[:, wind_col], errors='coerce')\nresult = int((wind > 0.35).sum())",
+   "qid": "epa_egrid_2023_summary_tables#1",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average co2e emission rate (lb/mwh) for states and territories with so2 rate over 2.0 lb/mwh in 2023",
+   "sheet": "Table 3",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1355.90625",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 3', header=None)\nheader_row = df[df.iloc[:, 1] == 'State'].index[0]\nrates_row = header_row + 2\nco2e_col = [c for c in range(df.shape[1]) if any(k in str(df.iloc[rates_row, c]).lower() for k in ['co\u2082e', 'co2e'])][0]\nso2_col = [c for c in range(df.shape[1]) if any(k in str(df.iloc[rates_row, c]).lower() for k in ['so\u2082', 'so2'])][0]\n\ndata_rows = []\nfor r in range(rates_row + 1, len(df)):\n    st = str(df.iloc[r, 1]).strip()\n    if st in ['U.S.', 'nan', '']:\n        break\n    data_rows.append(r)\n\nsub_df = df.iloc[data_rows]\nso2 = pd.to_numeric(sub_df.iloc[:, so2_col], errors='coerce')\nco2e = pd.to_numeric(sub_df.iloc[:, co2e_col], errors='coerce')\nresult = float(co2e[so2 > 2.0].mean())",
+   "qid": "epa_egrid_2023_summary_tables#2",
+   "pass1": true,
+   "result": 1355.90625,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "higher co2 output emission rate in 2023, MI or WI",
+   "sheet": "Table 3",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "WI",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 3', header=None)\nheader_row = df[df.iloc[:, 1] == 'State'].index[0]\nrates_row = header_row + 2\nco2_col = [c for c in range(df.shape[1]) if str(df.iloc[rates_row, c]).strip() in ['CO\u2082', 'CO2']][0]\n\ndata_rows = []\nfor r in range(rates_row + 1, len(df)):\n    st = str(df.iloc[r, 1]).strip()\n    if st in ['U.S.', 'nan', '']:\n        break\n    data_rows.append(r)\n\nsub_df = df.iloc[data_rows].copy()\nsub_df['state'] = sub_df.iloc[:, 1].astype(str).str.strip()\nsub_df['co2'] = pd.to_numeric(sub_df.iloc[:, co2_col], errors='coerce')\nmi_val = sub_df.loc[sub_df['state'] == 'MI', 'co2'].values[0]\nwi_val = sub_df.loc[sub_df['state'] == 'WI', 'co2'].values[0]\nresult = 'MI' if mi_val > wi_val else 'WI'",
+   "qid": "epa_egrid_2023_summary_tables#3",
+   "pass1": true,
+   "result": "WI",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total nameplate capacity in megawatts across all states where coal accounted for at least 50% of electricity generation in 2023?",
+   "sheet": "Table 4",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "81458.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 4', header=None)\nheader_row = df[df.iloc[:, 1] == 'State'].index[0]\nsub_header = header_row + 1\ncap_col = 2\ncoal_col = [c for c in range(df.shape[1]) if 'coal' in str(df.iloc[sub_header, c]).lower()][0]\n\ndata_rows = []\nfor r in range(sub_header + 1, len(df)):\n    st = str(df.iloc[r, 1]).strip()\n    if st in ['U.S.', 'nan', '']:\n        break\n    data_rows.append(r)\n\nsub_df = df.iloc[data_rows]\ncap = pd.to_numeric(sub_df.iloc[:, cap_col], errors='coerce')\ncoal = pd.to_numeric(sub_df.iloc[:, coal_col], errors='coerce')\nresult = round(float(cap[coal >= 0.5].sum()), 1)",
+   "qid": "epa_egrid_2023_summary_tables#4",
+   "pass1": true,
+   "result": 81458.8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total nameplate capacity in megawatts across all eGRID subregions where solar energy provided at least 5% of the electricity generation mix in 2023?",
+   "sheet": "Table 2",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "496999.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 2', header=None)\nheader_row = df[df.iloc[:, 1].astype(str).str.contains('acronym', case=False, na=False)].index[0]\nsub_header = header_row + 1\ncap_col = 3\nsolar_col = [c for c in range(df.shape[1]) if 'solar' in str(df.iloc[sub_header, c]).lower()][0]\n\ndata_rows = []\nfor r in range(sub_header + 1, len(df)):\n    st = str(df.iloc[r, 1]).strip()\n    if st in ['U.S.', 'nan', '']:\n        break\n    data_rows.append(r)\n\nsub_df = df.iloc[data_rows]\ncap = pd.to_numeric(sub_df.iloc[:, cap_col], errors='coerce')\nsolar = pd.to_numeric(sub_df.iloc[:, solar_col], errors='coerce')\nresult = round(float(cap[solar >= 0.05].sum()), 1)",
+   "qid": "epa_egrid_2023_summary_tables#5",
+   "pass1": true,
+   "result": 496999.8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three states had the highest CO2 total output emission rates in 2023?",
+   "sheet": "Table 3",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"WV\", \"WY\", \"KY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_egrid_2023_summary_tables.xlsx', sheet_name='Table 3', header=None)\nheader_row = df[df.iloc[:, 1] == 'State'].index[0]\nrates_row = header_row + 2\nco2_col = [c for c in range(df.shape[1]) if str(df.iloc[rates_row, c]).strip() in ['CO\u2082', 'CO2']][0]\n\ndata_rows = []\nfor r in range(rates_row + 1, len(df)):\n    st = str(df.iloc[r, 1]).strip()\n    if st in ['U.S.', 'nan', '']:\n        break\n    data_rows.append(r)\n\nsub_df = df.iloc[data_rows].copy()\nsub_df['state'] = sub_df.iloc[:, 1].astype(str).str.strip()\nsub_df['co2'] = pd.to_numeric(sub_df.iloc[:, co2_col], errors='coerce')\ntop3 = sub_df.sort_values(by='co2', ascending=False).head(3)\nresult = top3['state'].tolist()",
+   "qid": "epa_egrid_2023_summary_tables#6",
+   "pass1": true,
+   "result": [
+    "WV",
+    "WY",
+    "KY"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

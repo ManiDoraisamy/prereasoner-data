@@ -1,0 +1,50 @@
+{
+ "id": "census_cps_educational_attainment_2024_table_3",
+ "answers": [
+  {
+   "id": "census_cps_educational_attainment_2024_table_3#1",
+   "answer": "5930",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_educational_attainment_2024_table_3.xlsx', sheet_name='attain03_2024', header=None)\nged_rows = df[df[0].astype(str).str.contains('GED', na=False) & df[1].notna() & (df[1] != 'Number')]\nresult = int(pd.to_numeric(ged_rows[1], errors='coerce').sum())"
+  },
+  {
+   "id": "census_cps_educational_attainment_2024_table_3#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_educational_attainment_2024_table_3.xlsx', sheet_name='attain03_2024', header=None)\ndata_rows = df.iloc[6:50].copy()\ndata_rows[1] = pd.to_numeric(data_rows[1], errors='coerce')\ndetailed = data_rows[data_rows[1].notna()]\nresult = int((detailed[1] >= 10000).sum())"
+  },
+  {
+   "id": "census_cps_educational_attainment_2024_table_3#4",
+   "answer": "6302000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_educational_attainment_2024_table_3.xlsx', sheet_name='attain03_2024', header=None)\nage_col = [col for col in df.columns if str(df.iloc[3, col]).strip() == '25 to 34 years old'][0]\ncollege_rows = df[df[0].astype(str).str.contains('college, no degree', case=False, na=False)]\nresult = int(pd.to_numeric(college_rows[age_col], errors='coerce').sum() * 1000)"
+  },
+  {
+   "id": "census_cps_educational_attainment_2024_table_3#6",
+   "answer": "35 to 54 years old",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_educational_attainment_2024_table_3.xlsx', sheet_name='attain03_2024', header=None)\n\n# Find row index for header containing age groups\nheader_row_idx = None\nfor r in range(10):\n    row_vals = df.iloc[r].dropna().astype(str).tolist()\n    if any('years old' in v for v in row_vals):\n        header_row_idx = r\n        break\n\n# Age group columns are those with 'years' in the header\nage_cols = [c for c in range(df.shape[1]) if 'years' in str(df.iloc[header_row_idx, c]).lower()]\n\n# Find row for \"Bachelor's degree\"\ntarget_row_idx = df[df[0].astype(str).str.strip() == \"Bachelor's degree\"].index[0]\n\n# Find the age group column with the maximum count\nbest_col = max(age_cols, key=lambda c: pd.to_numeric(df.iloc[target_row_idx, c], errors='coerce'))\nresult = str(df.iloc[header_row_idx, best_col]).strip()"
+  },
+  {
+   "id": "census_cps_educational_attainment_2024_table_3#8",
+   "answer": "1217.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_educational_attainment_2024_table_3.xlsx', sheet_name='attain03_2024', header=None)\n# Row 4 (index 3) contains headers: Male is col index 3 (D)\n# Academic associate degree completion levels are rows 40 to 44 (index 39 to 43)\nrows = df.iloc[39:44, 3].astype(float)\nresult = float(rows.mean())"
+  },
+  {
+   "id": "census_cps_educational_attainment_2024_table_3#9",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_educational_attainment_2024_table_3.xlsx', sheet_name='attain03_2024', header=None)\n# Asian counts are in col 19 (column T). 1 million = 1,000 (thousands).\n# Detailed attainment rows are the specific data rows excluding Total and category headers.\n# Non-detailed/category header rows have NaN across data columns.\ndata_rows = df.iloc[7:50].dropna(subset=[19])\n# Exclude any header-like rows where column 19 is not numeric\nasian_counts = pd.to_numeric(data_rows[19], errors='coerce').dropna()\nresult = int((asian_counts > 1000).sum())"
+  },
+  {
+   "id": "census_cps_educational_attainment_2024_table_3#10",
+   "answer": "1346",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_educational_attainment_2024_table_3.xlsx', sheet_name='attain03_2024', header=None)\n# Vocational associate degree rows: rows 34 to 38 (index 33 to 37)\n# Black adults number is in column 17 (R)\nvals = pd.to_numeric(df.iloc[33:38, 17], errors='coerce')\nresult = int(vals.sum())"
+  },
+  {
+   "id": "census_cps_educational_attainment_2024_table_3#11",
+   "answer": "Asian",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_educational_attainment_2024_table_3.xlsx', sheet_name='attain03_2024', header=None)\n# Row for Doctorate degree is row 49 (index 48)\n# Non-Hispanic White % is col 16 (Q), Asian % is col 20 (U)\nnh_white_pct = float(df.iloc[48, 16])\nasian_pct = float(df.iloc[48, 20])\nresult = 'Asian' if asian_pct > nh_white_pct else 'Non-Hispanic White'"
+  },
+  {
+   "id": "census_cps_educational_attainment_2024_table_3#12",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_educational_attainment_2024_table_3.xlsx', sheet_name='attain03_2024', header=None)\n# Row 26 (index 25) is 'High school diploma'\n# '35 to 54 years old' number is col 9 (J)\n# '55 years and older' number is col 11 (L)\nage_35_54 = float(df.iloc[25, 9])\nage_55_plus = float(df.iloc[25, 11])\nresult = 'yes' if age_55_plus > age_35_54 else 'no'"
+  }
+ ]
+}

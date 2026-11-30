@@ -1,0 +1,861 @@
+FILE la_doe_nonpublic_enrollment_by_grade_and_race.xlsx (Excel workbook) with 21 sheet(s): ["2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"]
+
+### Sheet "2005": 368 rows x 29 columns (Excel rows 1..368, columns A..AC)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=2005-06 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | N=Grade
+r5: A=Site Code | B=Site | C=District | D=Classification | E=Brumfield v. Dodd | F=Total Enrolled | G=Male | H=Female | I=American Indian or Alaskan | J=Asian | K=Black or African American | L=Hispanic / Latino | M=White | N=PK4 | O=K | P=01 | Q=02 | R=03 | S=04 | T=05 | U=06 | V=07 | W=08 | X=09 | Y=10 | Z=11 | AA=12 | AB=SpEd 3-5 | AC=SpEd 6-21
+r6: A=500003 | B=Loyola College Preparatory School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=287 | G=152 | H=135 | I=2 | J=6 | K=27 | L=5 | M=247 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=96 | Z=97 | AA=94 | AB=0 | AC=0
+r7: A=500004 | B=Loyola College Preparatory Jr. High School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=101 | G=53 | H=48 | I=0 | J=0 | K=12 | L=1 | M=88 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=101 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r8: A=500005 | B=Jesus Good Shepherd School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=308 | G=164 | H=144 | I=0 | J=5 | K=0 | L=4 | M=299 | N=40 | O=30 | P=47 | Q=44 | R=34 | S=37 | T=37 | U=39 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r9: A=500007 | B=Our Lady of the Blessed Sacrament Academy (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=205 | G=99 | H=106 | I=0 | J=0 | K=205 | L=0 | M=0 | N=106 | O=18 | P=10 | Q=9 | R=4 | S=9 | T=12 | U=13 | V=11 | W=13 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r10: A=500008 | B=Our Lady of Fatima School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=154 | G=62 | H=92 | I=2 | J=10 | K=60 | L=2 | M=80 | N=72 | O=13 | P=8 | Q=12 | R=11 | S=13 | T=14 | U=11 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r11: A=500010 | B=St. Frederick High School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=275 | G=133 | H=142 | I=0 | J=4 | K=30 | L=3 | M=238 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=47 | W=42 | X=38 | Y=41 | Z=38 | AA=69 | AB=0 | AC=0
+r12: A=500011 | B=The Cathedral School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=225 | G=115 | H=110 | I=1 | J=12 | K=35 | L=20 | M=157 | N=29 | O=20 | P=25 | Q=21 | R=23 | S=22 | T=23 | U=20 | V=18 | W=24 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r13: A=500020 | B=St. Joseph School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=493 | G=246 | H=247 | I=2 | J=16 | K=3 | L=13 | M=459 | N=76 | O=49 | P=45 | Q=45 | R=37 | S=54 | T=47 | U=35 | V=53 | W=52 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r14: A=501003 | B=Holy Savior Menard Central High School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=538 | G=300 | H=238 | I=0 | J=3 | K=17 | L=9 | M=509 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=78 | W=84 | X=98 | Y=88 | Z=101 | AA=89 | AB=0 | AC=0
+r15: A=501011 | B=Our Lady of Prompt Succor School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=533 | G=250 | H=283 | I=0 | J=3 | K=2 | L=6 | M=522 | N=51 | O=80 | P=71 | Q=65 | R=59 | S=70 | T=67 | U=70 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r16: A=501013 | B=Sacred Heart School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=277 | G=144 | H=133 | I=0 | J=0 | K=5 | L=0 | M=272 | N=30 | O=30 | P=28 | Q=27 | R=26 | S=25 | T=29 | U=31 | V=27 | W=24 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r17: A=501014 | B=St. Anthony of Padua School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=242 | G=121 | H=121 | I=0 | J=0 | K=3 | L=0 | M=239 | N=28 | O=26 | P=28 | Q=24 | R=29 | S=24 | T=18 | U=25 | V=24 | W=16 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r18: A=501016 | B=St. Frances Cabrini School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=196 | G=81 | H=115 | I=4 | J=0 | K=39 | L=3 | M=150 | N=14 | O=17 | P=25 | Q=24 | R=23 | S=24 | T=25 | U=17 | V=16 | W=11 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r19: A=501022 | B=St. Mary's Elementary & High School (C) | C=NATCHITOCHES | D=APPROVED | E=1976-08-26 | F=421 | G=222 | H=199 | I=2 | J=5 | K=15 | L=12 | M=387 | N=14 | O=30 | P=33 | Q=37 | R=25 | S=26 | T=30 | U=38 | V=29 | W=36 | X=29 | Y=21 | Z=32 | AA=41 | AB=0 | AC=0
+r20: A=501023 | B=St. Mary's Assumption School, Cottonport (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=215 | G=106 | H=109 | I=0 | J=0 | K=2 | L=0 | M=213 | N=23 | O=20 | P=25 | Q=17 | R=21 | S=16 | T=22 | U=30 | V=24 | W=17 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r21: A=501027 | B=St. Rita School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=246 | G=122 | H=124 | I=3 | J=8 | K=30 | L=4 | M=201 | N=19 | O=35 | P=44 | Q=22 | R=25 | S=25 | T=25 | U=19 | V=19 | W=13 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r22: A=501034 | B=St. Joseph Elementary & High School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=317 | G=144 | H=173 | I=2 | J=2 | K=11 | L=0 | M=302 | N=16 | O=19 | P=23 | Q=21 | R=19 | S=20 | T=27 | U=20 | V=33 | W=40 | X=24 | Y=15 | Z=18 | AA=22 | AB=0 | AC=0
+r23: A=502001 | B=Ascension Diocesan Regional School (C) | C=ASCENSION | D=APPROVED | E=1976-08-26 | F=601 | G=283 | H=318 | I=0 | J=0 | K=119 | L=0 | M=482 | N=32 | O=40 | P=43 | Q=36 | R=34 | S=46 | T=40 | U=54 | V=49 | W=39 | X=52 | Y=32 | Z=39 | AA=65 | AB=0 | AC=0
+r24: A=502002 | B=Catholic High School (Boys) (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=638 | G=638 | H=0 | I=1 | J=7 | K=35 | L=3 | M=592 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=221 | Z=210 | AA=207 | AB=0 | AC=0
+r25: A=502003 | B=Catholic High of Pointe Coupee (C) | C=POINTE COUPEE | D=APPROVED | E=1976-08-26 | F=327 | G=168 | H=159 | I=0 | J=1 | K=57 | L=0 | M=269 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=48 | W=59 | X=65 | Y=64 | Z=51 | AA=40 | AB=0 | AC=0
+r26: A=502004 | B=St. Peter Chanel Interparochial School | C=ST. JAMES | D=APPROVED | E=1976-08-26 | F=268 | G=143 | H=125 | I=0 | J=1 | K=41 | L=0 | M=226 | N=25 | O=34 | P=24 | Q=30 | R=38 | S=33 | T=30 | U=28 | V=22 | W=4 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r27: A=502005 | B=Holy Family School (C) | C=WEST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=468 | G=203 | H=265 | I=1 | J=1 | K=21 | L=0 | M=445 | N=0 | O=57 | P=53 | Q=54 | R=54 | S=53 | T=58 | U=48 | V=49 | W=42 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r28: A=502006 | B=Holy Ghost School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=788 | G=390 | H=398 | I=0 | J=8 | K=16 | L=4 | M=760 | N=65 | O=87 | P=80 | Q=83 | R=85 | S=83 | T=81 | U=78 | V=77 | W=69 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r29: A=502007 | B=Mater Dolorosa School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=163 | G=80 | H=83 | I=0 | J=3 | K=10 | L=0 | M=150 | N=17 | O=18 | P=21 | Q=14 | R=21 | S=19 | T=13 | U=14 | V=15 | W=11 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r30: A=502008 | B=Most Blessed Sacrament School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=555 | G=281 | H=274 | I=0 | J=5 | K=1 | L=9 | M=540 | N=0 | O=60 | P=64 | Q=63 | R=64 | S=58 | T=65 | U=57 | V=66 | W=58 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r31: A=502009 | B=Our Lady of Mercy School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=852 | G=414 | H=438 | I=0 | J=27 | K=67 | L=6 | M=752 | N=58 | O=93 | P=96 | Q=87 | R=86 | S=89 | T=93 | U=77 | V=91 | W=82 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r32: A=502012 | B=Redemptorist Diocesan Regional High School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=520 | G=267 | H=253 | I=0 | J=8 | K=121 | L=1 | M=390 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=133 | Z=162 | AA=195 | AB=0 | AC=30
+r33: A=502013 | B=Sacred Heart Elementary School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=511 | G=246 | H=265 | I=0 | J=12 | K=134 | L=3 | M=362 | N=30 | O=50 | P=54 | Q=56 | R=54 | S=53 | T=56 | U=52 | V=54 | W=52 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r34: A=502015 | B=St. Aloysius School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=1046 | G=528 | H=518 | I=0 | J=6 | K=9 | L=12 | M=1019 | N=76 | O=129 | P=125 | Q=119 | R=122 | S=107 | T=99 | U=99 | V=87 | W=83 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r35: A=502016 | B=St. Alphonsus School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=598 | G=297 | H=301 | I=2 | J=3 | K=7 | L=3 | M=583 | N=0 | O=62 | P=58 | Q=64 | R=59 | S=79 | T=77 | U=57 | V=73 | W=69 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+... sampled rows:
+r69: A=504001 | B=Academy of the Sacred Heart (Girls) (C) | C=ST. LANDRY | D=APPROVED | E=1976-08-26 | F=352 | G=0 | H=352 | I=0 | J=3 | K=30 | L=16 | M=303 | N=15 | O=18 | P=30 | Q=17 | R=25 | S=23 | T=26 | U=21 | V=21 | W=36 | X=31 | Y=33 | Z=29 | AA=27 | AB=0 | AC=0
+r73: A=504007 | B=Holy Family Catholic School (C) | C=LAFAYETTE | D=APPROVED | E=1976-08-26 | F=144 | G=79 | H=65 | I=0 | J=1 | K=143 | L=0 | M=0 | N=40 | O=17 | P=22 | Q=19 | R=15 | S=13 | T=8 | U=10 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r107: A=505005 | B=Our Lady Queen of Heaven School (C) | C=CALCASIEU | D=APPROVED | E=1976-08-26 | F=703 | G=349 | H=354 | I=0 | J=4 | K=27 | L=5 | M=667 | N=49 | O=63 | P=64 | Q=61 | R=63 | S=63 | T=72 | U=88 | V=74 | W=92 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=14
+r114: A=506002 | B=Annunciation (C) | C=CITY OF BOGALUSA | D=APPROVED | E=1976-08-26 | F=225 | G=108 | H=117 | I=0 | J=3 | K=15 | L=2 | M=205 | N=21 | O=27 | P=28 | Q=25 | R=25 | S=27 | T=23 | U=21 | V=20 | W=8 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r119: A=506007 | B=Ascension of Our Lord School (C) | C=ST. JOHN | D=APPROVED | E=1981-07-22 | F=418 | G=197 | H=221 | I=1 | J=15 | K=129 | L=14 | M=259 | N=0 | O=50 | P=57 | Q=37 | R=50 | S=42 | T=52 | U=49 | V=39 | W=42 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r125: A=506015 | B=Corpus Christi School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=207 | G=96 | H=111 | I=0 | J=0 | K=207 | L=0 | M=0 | N=59 | O=31 | P=20 | Q=26 | R=22 | S=29 | T=20 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r128: A=506020 | B=Holy Ghost Elementary School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=255 | G=111 | H=144 | I=0 | J=0 | K=255 | L=0 | M=0 | N=49 | O=17 | P=21 | Q=22 | R=24 | S=33 | T=23 | U=34 | V=18 | W=14 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r141: A=506042 | B=Our Lady of Perpetual Help School (C) | C=PLAQUEMINES | D=APPROVED | E=1976-08-26 | F=298 | G=132 | H=166 | I=3 | J=0 | K=4 | L=4 | M=287 | N=26 | O=23 | P=35 | Q=35 | R=26 | S=32 | T=33 | U=33 | V=34 | W=21 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r150: A=506055 | B=St. Alphonsus School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=115 | G=54 | H=61 | I=0 | J=0 | K=112 | L=3 | M=0 | N=94 | O=21 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r153: A=506058 | B=St. Ann School (C) | C=JEFFERSON | D=APPROVED | E=1978-12-14 | F=872 | G=416 | H=456 | I=0 | J=18 | K=1 | L=67 | M=786 | N=81 | O=97 | P=92 | Q=108 | R=95 | S=111 | T=92 | U=92 | V=104 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r171: A=506087 | B=St. Leo the Great School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=239 | G=121 | H=118 | I=0 | J=0 | K=239 | L=0 | M=0 | N=56 | O=25 | P=26 | Q=25 | R=27 | S=45 | T=35 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r189: A=506110 | B=St. Raymond School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=321 | G=149 | H=172 | I=0 | J=0 | K=321 | L=0 | M=0 | N=100 | O=27 | P=24 | Q=26 | R=24 | S=25 | T=26 | U=26 | V=23 | W=20 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r192: A=506114 | B=St. Rosalie School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=970 | G=463 | H=507 | I=8 | J=66 | K=134 | L=27 | M=735 | N=94 | O=103 | P=108 | Q=113 | R=101 | S=101 | T=103 | U=99 | V=98 | W=50 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r199: A=506124 | B=St. Elizabeth Ann Seton School (C) | C=JEFFERSON | D=APPROVED | E=1984-03-22 | F=478 | G=243 | H=235 | I=0 | J=8 | K=12 | L=36 | M=422 | N=41 | O=49 | P=50 | Q=52 | R=52 | S=62 | T=51 | U=62 | V=59 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r203: A=506129 | B=St. Augustine Jr. High School (Boys) (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=376 | G=376 | H=0 | I=0 | J=0 | K=376 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=80 | W=80 | X=216 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r216: A=506156 | B=Henriette Delille Middle School (C) | C=ORLEANS | D=APPROVED | E=2000-11-02 | F=60 | G=0 | H=60 | I=0 | J=0 | K=60 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=15 | U=15 | V=15 | W=15 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r227: A=529001 | B=Claiborne Academy | C=CLAIBORNE | D=PROV. APPROVED | E=1999-10-28 | F=266 | G=148 | H=118 | I=0 | J=0 | K=1 | L=0 | M=265 | N=41 | O=22 | P=12 | Q=16 | R=17 | S=15 | T=10 | U=19 | V=18 | W=12 | X=13 | Y=22 | Z=22 | AA=27 | AB=0 | AC=0
+r241: A=547001 | B=Trinity Episcopal School | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=238 | G=121 | H=117 | I=0 | J=6 | K=10 | L=0 | M=222 | N=44 | O=34 | P=38 | Q=35 | R=32 | S=29 | T=26 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r242: A=548001 | B=Briarfield Academy | C=EAST CARROLL | D=APPROVED | E=1981-05-28 | F=181 | G=95 | H=86 | I=0 | J=15 | K=4 | L=8 | M=154 | N=0 | O=16 | P=17 | Q=8 | R=14 | S=12 | T=12 | U=14 | V=15 | W=10 | X=9 | Y=18 | Z=22 | AA=14 | AB=0 | AC=0
+r265: A=595001 | B=Prairie View Academy | C=MOREHOUSE | D=APPROVED | E=2002-10-17 | F=357 | G=188 | H=169 | I=0 | J=0 | K=2 | L=0 | M=355 | N=0 | O=36 | P=17 | Q=21 | R=15 | S=12 | T=18 | U=19 | V=40 | W=35 | X=29 | Y=37 | Z=39 | AA=39 | AB=0 | AC=0
+r277: A=635001 | B=Grace Episcopal School | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=376 | G=178 | H=198 | I=0 | J=8 | K=35 | L=2 | M=331 | N=62 | O=37 | P=42 | Q=42 | R=29 | S=27 | T=31 | U=23 | V=38 | W=45 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r282: A=652001 | B=Riverside Academy | C=ST. JOHN | D=APPROVED | E=1999-08-26 | F=698 | G=346 | H=352 | I=0 | J=8 | K=17 | L=4 | M=669 | N=0 | O=48 | P=43 | Q=30 | R=37 | S=48 | T=42 | U=55 | V=58 | W=61 | X=73 | Y=62 | Z=76 | AA=65 | AB=0 | AC=0
+r290: A=679001 | B=The Bowling Green School | C=WASHINGTON | D=APPROVED | E=2001-12-06 | F=462 | G=241 | H=221 | I=0 | J=1 | K=3 | L=0 | M=458 | N=25 | O=43 | P=34 | Q=25 | R=24 | S=28 | T=27 | U=26 | V=35 | W=43 | X=32 | Y=54 | Z=41 | AA=25 | AB=0 | AC=0
+r308: A=742001 | B=Assembly Christian School (AG) | C=IBERIA | D=APPROVED | E=1985-03-28 | F=246 | G=121 | H=125 | I=1 | J=5 | K=56 | L=5 | M=179 | N=0 | O=18 | P=18 | Q=19 | R=23 | S=23 | T=26 | U=17 | V=21 | W=21 | X=18 | Y=15 | Z=12 | AA=15 | AB=0 | AC=0
+r309: A=746001 | B=Christ Episcopal School | C=ST. TAMMANY | D=APPROVED | E=1985-03-28 | F=480 | G=246 | H=234 | I=0 | J=4 | K=6 | L=3 | M=467 | N=52 | O=48 | P=53 | Q=52 | R=44 | S=52 | T=52 | U=48 | V=56 | W=23 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r313: A=773001 | B=Trafton Academy | C=TANGIPAHOA | D=APPROVED | E=1987-02-26 | F=211 | G=107 | H=104 | I=2 | J=6 | K=12 | L=5 | M=186 | N=18 | O=18 | P=21 | Q=21 | R=21 | S=23 | T=23 | U=24 | V=20 | W=22 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r315: A=785001 | B=Westminster Christian Academy | C=ST. LANDRY | D=APPROVED | E=1997-12-04 | F=514 | G=263 | H=251 | I=0 | J=7 | K=86 | L=8 | M=413 | N=0 | O=0 | P=25 | Q=25 | R=37 | S=24 | T=25 | U=22 | V=54 | W=64 | X=61 | Y=65 | Z=60 | AA=52 | AB=0 | AC=0
+r322: A=855001 | B=Mt. Olive Christian School (B) | C=CLAIBORNE | D=APPROVED | E=1999-08-26 | F=132 | G=63 | H=69 | I=2 | J=2 | K=2 | L=0 | M=126 | N=11 | O=6 | P=9 | Q=10 | R=8 | S=8 | T=8 | U=11 | V=4 | W=20 | X=11 | Y=11 | Z=7 | AA=8 | AB=0 | AC=0
+r325: A=876001 | B=Torah Academy (J) | C=JEFFERSON | D=APPROVED | E=1997-07-24 | F=23 | G=13 | H=10 | I=0 | J=0 | K=0 | L=2 | M=21 | N=5 | O=1 | P=6 | Q=0 | R=1 | S=1 | T=1 | U=2 | V=2 | W=4 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r339: A=913001 | B=Houma Christian High School | C=TERREBONNE | D=APPROVED | E=2000-04-27 | F=110 | G=55 | H=55 | I=2 | J=0 | K=0 | L=0 | M=108 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=28 | Y=29 | Z=26 | AA=27 | AB=0 | AC=0
+... last rows:
+r361: A=995001 | B=Excel Academy | C=ORLEANS | D=APPROVED | F=2 | G=0 | H=2 | I=0 | J=0 | K=2 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=2 | AB=0 | AC=0
+r362: A=P26001 | B=Faith Academy | C=JEFFERSON | D=APPROVED | E=2004-10-20 | F=208 | G=106 | H=102 | I=0 | J=0 | K=208 | L=0 | M=0 | N=64 | O=29 | P=25 | Q=18 | R=24 | S=20 | T=12 | U=16 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r363: A=R38001 | B=Felicianas Alternative School | C=EAST FELICIANA | D=APPROVED | E=1994-06-23 | F=30 | G=30 | H=0 | I=0 | J=0 | K=25 | L=0 | M=5 | N=0 | O=0 | P=0 | Q=0 | R=1 | S=0 | T=0 | U=6 | V=11 | W=7 | X=2 | Y=3 | Z=0 | AA=0 | AB=0 | AC=0
+r364: A=R46001 | B=Youth Challenge Program-Camp Beauregard | C=RAPIDES | D=APPROVED | E=1997-04-24 | F=220 | G=180 | H=40 | I=4 | J=3 | K=83 | L=7 | M=123 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=220 | AA=0 | AB=0 | AC=0
+r365: A=R46002 | B=Youth Challenge Program-Gillis Long | C=IBERVILLE | D=APPROVED | E=2001-08-21 | F=150 | G=118 | H=32 | I=4 | J=1 | K=51 | L=3 | M=91 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=150 | AA=0 | AB=0 | AC=0
+r366: A=R46003 | B=Youth Challenge Program-Camp Minden | C=WEBSTER | D=APPROVED | E=2005-01-20 | F=146 | G=116 | H=30 | I=4 | J=0 | K=60 | L=3 | M=79 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=146 | AA=0 | AB=0 | AC=0
+r367: A=R47001 | B=Hope Haven Center | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=87 | G=27 | H=60 | I=0 | J=0 | K=75 | L=0 | M=12 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=87
+r368: A=R65001 | B=Red River Academy | C=RAPIDES | D=APPROVED | F=4 | G=2 | H=2 | I=0 | J=0 | K=0 | L=0 | M=4 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=1 | Z=2 | AA=1 | AB=0 | AC=0
+... column profiles (data rows below Excel row 5):
+  A [Site Code]: {"non_empty": 363, "distinct": 363, "top_values": {"500003": 1, "500004": 1, "500005": 1, "500007": 1, "500008": 1, "500010": 1}}
+  B [Site]: {"non_empty": 363, "distinct": 341, "top_values": {"Our Lady of Prompt Succor School (C)": 3, "St. Joseph School (C)": 3, "St. Peter School (C)": 3, "St. Rita School (C)": 3, "Academy of the Sacred Heart (Girls) (C)": 2, "Faith Academy": 2}}
+  C [District]: {"non_empty": 363, "distinct": 52, "top_values": {"ORLEANS": 65, "JEFFERSON": 52, "EAST BATON ROUGE": 48, "LAFAYETTE": 18, "ST. TAMMANY": 16, "CADDO": 14}}
+  D [Classification]: {"non_empty": 363, "distinct": 3, "value_counts": {"APPROVED": 352, "PROV. APPROVED": 7, "NOPRIORYRCLASS": 4}}
+  E [Brumfield v. Dodd]: {"non_empty": 342, "date_min": "1976-08-26", "date_max": "2006-04-20", "distinct": 83, "top_values": {"1976-08-26": 209, "1999-08-26": 6, "1999-10-28": 5, "1981-07-22": 4, "1983-09-22": 4, "1984-03-22": 4}}
+  F [Total Enrolled]: {"non_empty": 363, "distinct": 281, "top_values": {"181": 5, "480": 4, "110": 3, "115": 3, "19": 3, "196": 3}}
+  G [Male]: {"non_empty": 363, "distinct": 237, "top_values": {"0": 18, "121": 5, "95": 5, "128": 4, "197": 4, "246": 4}}
+  H [Female]: {"non_empty": 363, "distinct": 229, "top_values": {"0": 19, "137": 5, "145": 5, "60": 5, "2": 4, "55": 4}}
+  I [American Indian or Alaskan]: {"non_empty": 363, "distinct": 12, "value_counts": {"0": 259, "1": 42, "2": 29, "3": 14, "4": 7, "5": 3, "8": 3, "6": 2, "17": 1, "7": 1, "86": 1, "9": 1}}
+  J [Asian]: {"non_empty": 363, "distinct": 45, "top_values": {"0": 113, "3": 34, "1": 32, "2": 27, "5": 25, "4": 16}}
+  K [Black or African American]: {"non_empty": 363, "distinct": 127, "top_values": {"0": 19, "1": 18, "2": 17, "3": 16, "4": 11, "16": 9}}
+  L [Hispanic / Latino]: {"non_empty": 363, "distinct": 39, "top_values": {"0": 116, "1": 34, "2": 28, "3": 25, "4": 23, "5": 18}}
+  M [White]: {"non_empty": 363, "distinct": 256, "top_values": {"0": 47, "150": 5, "269": 4, "1": 3, "154": 3, "170": 3}}
+  N [PK4]: {"non_empty": 363, "distinct": 79, "top_values": {"0": 154, "30": 12, "19": 9, "20": 8, "16": 7, "39": 7}}
+  O [K]: {"non_empty": 363, "distinct": 86, "top_values": {"0": 104, "22": 9, "26": 8, "16": 7, "17": 7, "18": 7}}
+  P [01]: {"non_empty": 363, "distinct": 85, "top_values": {"0": 108, "21": 14, "25": 10, "28": 7, "8": 7, "17": 6}}
+  Q [02]: {"non_empty": 363, "distinct": 84, "top_values": {"0": 106, "21": 10, "25": 10, "22": 9, "10": 7, "17": 7}}
+  R [03]: {"non_empty": 363, "distinct": 84, "top_values": {"0": 104, "24": 12, "25": 11, "22": 9, "15": 8, "21": 8}}
+  S [04]: {"non_empty": 363, "distinct": 86, "top_values": {"0": 108, "24": 12, "13": 11, "16": 8, "18": 8, "20": 8}}
+  T [05]: {"non_empty": 363, "distinct": 82, "top_values": {"0": 101, "23": 12, "12": 9, "20": 9, "25": 9, "34": 9}}
+  U [06]: {"non_empty": 363, "distinct": 85, "top_values": {"0": 105, "22": 9, "24": 8, "26": 8, "17": 7, "21": 7}}
+  V [07]: {"non_empty": 363, "distinct": 88, "top_values": {"0": 107, "24": 9, "25": 9, "12": 8, "18": 8, "15": 7}}
+  W [08]: {"non_empty": 363, "distinct": 87, "top_values": {"0": 109, "13": 9, "14": 9, "11": 8, "4": 8, "12": 7}}
+  X [09]: {"non_empty": 363, "distinct": 89, "top_values": {"0": 228, "29": 6, "13": 4, "18": 4, "28": 4, "30": 4}}
+  Y [10]: {"non_empty": 363, "distinct": 86, "top_values": {"0": 229, "15": 4, "2": 4, "20": 4, "11": 3, "17": 3}}
+  Z [11]: {"non_empty": 363, "distinct": 93, "top_values": {"0": 231, "15": 5, "22": 3, "39": 3, "7": 3, "9": 3}}
+  AA [12]: {"non_empty": 363, "distinct": 75, "top_values": {"0": 233, "14": 5, "3": 5, "111": 4, "34": 4, "1": 3}}
+  AB [SpEd 3-5]: {"non_empty": 363, "distinct": 2, "value_counts": {"0": 362, "2": 1}}
+  AC [SpEd 6-21]: {"non_empty": 363, "distinct": 13, "value_counts": {"0": 349, "18": 2, "6": 2, "1": 1, "10": 1, "119": 1, "12": 1, "13": 1, "14": 1, "23": 1, "30": 1, "87": 1, "9": 1}}
+
+### Sheet "2006": 382 rows x 29 columns (Excel rows 1..382, columns A..AC)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=2006-07 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | N=Grade
+r5: A=Site Code | B=Site | C=District | D=Classification | E=Brumfield v. Dodd | F=Total Enrolled | G=Male | H=Female | I=American Indian or Alaskan | J=Asian | K=Black or African American | L=Hispanic / Latino | M=White | N=PK4 | O=K | P=01 | Q=02 | R=03 | S=04 | T=05 | U=06 | V=07 | W=08 | X=09 | Y=10 | Z=11 | AA=12 | AB=SpEd 3-5 | AC=SpEd 6-21
+r6: A=500003 | B=Loyola College Preparatory School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=274 | G=143 | H=131 | I=1 | J=3 | K=26 | L=3 | M=241 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=98 | Z=84 | AA=92 | AB=0 | AC=0
+r7: A=500004 | B=Loyola College Preparatory Jr. High School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=116 | G=62 | H=54 | I=0 | J=0 | K=9 | L=1 | M=106 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=116 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r8: A=500005 | B=Jesus Good Shepherd School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=313 | G=179 | H=134 | I=0 | J=6 | K=2 | L=3 | M=302 | N=56 | O=46 | P=32 | Q=38 | R=41 | S=35 | T=30 | U=35 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r9: A=500007 | B=Our Lady of the Blessed Sacrament Academy (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=132 | G=61 | H=71 | I=0 | J=0 | K=132 | L=0 | M=0 | N=93 | O=6 | P=13 | Q=6 | R=6 | S=4 | T=4 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r10: A=500008 | B=Our Lady of Fatima School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=188 | G=84 | H=104 | I=0 | J=11 | K=87 | L=0 | M=90 | N=95 | O=16 | P=16 | Q=9 | R=12 | S=13 | T=11 | U=16 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r11: A=500010 | B=St. Frederick High School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=253 | G=120 | H=133 | I=0 | J=6 | K=29 | L=2 | M=216 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=49 | W=43 | X=48 | Y=36 | Z=41 | AA=36 | AB=0 | AC=0
+r12: A=500011 | B=St. John Berchmans Cathedral School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=216 | G=115 | H=101 | I=0 | J=20 | K=35 | L=19 | M=142 | N=23 | O=18 | P=20 | Q=26 | R=18 | S=20 | T=21 | U=24 | V=25 | W=21 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r13: A=500020 | B=St. Joseph School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=438 | G=220 | H=218 | I=2 | J=15 | K=5 | L=21 | M=395 | N=57 | O=51 | P=36 | Q=40 | R=52 | S=33 | T=50 | U=38 | V=29 | W=52 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r14: A=501003 | B=Holy Savior Menard Central High School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=529 | G=285 | H=244 | I=0 | J=2 | K=13 | L=7 | M=507 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=86 | W=79 | X=98 | Y=83 | Z=88 | AA=95 | AB=0 | AC=0
+r15: A=501011 | B=Our Lady of Prompt Succor School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=504 | G=236 | H=268 | I=1 | J=3 | K=7 | L=3 | M=490 | N=56 | O=62 | P=70 | Q=69 | R=58 | S=53 | T=68 | U=68 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r16: A=501013 | B=Sacred Heart School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=276 | G=143 | H=133 | I=0 | J=0 | K=5 | L=0 | M=271 | N=24 | O=35 | P=29 | Q=31 | R=25 | S=28 | T=24 | U=29 | V=30 | W=21 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r17: A=501014 | B=St. Anthony of Padua School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=244 | G=111 | H=133 | I=0 | J=0 | K=4 | L=3 | M=237 | N=24 | O=23 | P=27 | Q=30 | R=23 | S=26 | T=27 | U=15 | V=27 | W=22 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r18: A=501016 | B=St. Frances Cabrini School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=180 | G=81 | H=99 | I=4 | J=1 | K=30 | L=4 | M=141 | N=15 | O=13 | P=16 | Q=21 | R=22 | S=25 | T=27 | U=23 | V=0 | W=18 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r19: A=501022 | B=St. Mary's Elementary & High School (C) | C=NATCHITOCHES | D=APPROVED | E=1976-08-26 | F=386 | G=197 | H=189 | I=4 | J=9 | K=13 | L=14 | M=346 | N=13 | O=20 | P=26 | Q=29 | R=37 | S=22 | T=25 | U=28 | V=38 | W=28 | X=36 | Y=32 | Z=21 | AA=31 | AB=0 | AC=0
+r20: A=501023 | B=St. Mary's Assumption School, Cottonport (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=215 | G=114 | H=101 | I=0 | J=0 | K=5 | L=0 | M=210 | N=12 | O=25 | P=20 | Q=24 | R=20 | S=23 | T=22 | U=23 | V=30 | W=16 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r21: A=501027 | B=St. Rita School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=229 | G=115 | H=114 | I=3 | J=6 | K=17 | L=2 | M=201 | N=25 | O=20 | P=36 | Q=37 | R=18 | S=25 | T=29 | U=17 | V=8 | W=14 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r22: A=501034 | B=St. Joseph Elementary & High School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=362 | G=165 | H=197 | I=2 | J=1 | K=15 | L=0 | M=344 | N=15 | O=17 | P=28 | Q=26 | R=23 | S=25 | T=26 | U=34 | V=35 | W=31 | X=50 | Y=21 | Z=14 | AA=17 | AB=0 | AC=0
+r23: A=502001 | B=Ascension Diocesan Regional School (C) | C=ASCENSION | D=APPROVED | E=1976-08-26 | F=550 | G=267 | H=283 | I=0 | J=0 | K=91 | L=0 | M=459 | N=29 | O=40 | P=36 | Q=36 | R=39 | S=31 | T=43 | U=43 | V=49 | W=48 | X=44 | Y=44 | Z=30 | AA=38 | AB=0 | AC=0
+r24: A=502002 | B=Catholic High School (Boys) (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=643 | G=643 | H=0 | I=0 | J=5 | K=42 | L=2 | M=594 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=224 | Z=213 | AA=206 | AB=0 | AC=0
+r25: A=502003 | B=Catholic High of Pointe Coupee (C) | C=POINTE COUPEE | D=APPROVED | E=1976-08-26 | F=327 | G=179 | H=148 | I=0 | J=1 | K=49 | L=0 | M=277 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=49 | W=48 | X=54 | Y=64 | Z=60 | AA=52 | AB=0 | AC=0
+r26: A=502004 | B=St. Peter Chanel Interparochial School | C=ST. JAMES | D=APPROVED | E=1976-08-26 | F=272 | G=128 | H=144 | I=0 | J=1 | K=44 | L=0 | M=227 | N=24 | O=30 | P=34 | Q=28 | R=29 | S=39 | T=29 | U=20 | V=17 | W=22 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r27: A=502005 | B=Holy Family School (C) | C=WEST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=461 | G=208 | H=253 | I=1 | J=1 | K=28 | L=0 | M=431 | N=0 | O=49 | P=58 | Q=50 | R=51 | S=50 | T=53 | U=58 | V=45 | W=47 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r28: A=502006 | B=Holy Ghost School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=777 | G=402 | H=375 | I=0 | J=8 | K=11 | L=12 | M=746 | N=60 | O=72 | P=85 | Q=80 | R=80 | S=81 | T=81 | U=80 | V=80 | W=78 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r29: A=502007 | B=Mater Dolorosa School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=171 | G=89 | H=82 | I=0 | J=1 | K=14 | L=0 | M=156 | N=23 | O=18 | P=20 | Q=19 | R=19 | S=19 | T=20 | U=13 | V=8 | W=12 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r30: A=502008 | B=Most Blessed Sacrament School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=552 | G=275 | H=277 | I=0 | J=3 | K=2 | L=12 | M=535 | N=0 | O=60 | P=64 | Q=64 | R=61 | S=61 | T=59 | U=64 | V=56 | W=63 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r31: A=502009 | B=Our Lady of Mercy School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=838 | G=421 | H=417 | I=0 | J=20 | K=74 | L=6 | M=738 | N=69 | O=90 | P=82 | Q=90 | R=84 | S=85 | T=88 | U=89 | V=79 | W=82 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r32: A=502012 | B=Redemptorist Diocesan Regional High School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=450 | G=220 | H=230 | I=1 | J=8 | K=101 | L=2 | M=338 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=132 | Z=121 | AA=159 | AB=0 | AC=38
+r33: A=502013 | B=Sacred Heart Elementary School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=515 | G=247 | H=268 | I=0 | J=11 | K=124 | L=3 | M=377 | N=40 | O=60 | P=43 | Q=54 | R=58 | S=54 | T=49 | U=55 | V=51 | W=51 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r34: A=502015 | B=St. Aloysius School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=1057 | G=533 | H=524 | I=0 | J=8 | K=8 | L=13 | M=1028 | N=76 | O=119 | P=128 | Q=123 | R=118 | S=114 | T=103 | U=97 | V=94 | W=85 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r35: A=502016 | B=St. Alphonsus School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=534 | G=275 | H=259 | I=0 | J=3 | K=6 | L=3 | M=522 | N=0 | O=41 | P=57 | Q=58 | R=63 | S=55 | T=71 | U=77 | V=52 | W=60 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+... sampled rows:
+r69: A=504001 | B=Academy of the Sacred Heart (Girls) (C) | C=ST. LANDRY | D=APPROVED | E=1976-08-26 | F=356 | G=0 | H=356 | I=0 | J=3 | K=31 | L=9 | M=313 | N=10 | O=26 | P=26 | Q=32 | R=21 | S=26 | T=26 | U=28 | V=22 | W=22 | X=30 | Y=30 | Z=29 | AA=28 | AB=0 | AC=0
+r73: A=504007 | B=Holy Family Catholic School (C) | C=LAFAYETTE | D=APPROVED | E=1976-08-26 | F=166 | G=85 | H=81 | I=0 | J=0 | K=166 | L=0 | M=0 | N=37 | O=24 | P=20 | Q=23 | R=20 | S=18 | T=15 | U=9 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r107: A=505004 | B=Our Lady Immaculate School (C) | C=JEFFERSON DAVIS | D=APPROVED | E=1976-08-26 | F=287 | G=147 | H=140 | I=2 | J=1 | K=10 | L=3 | M=271 | N=31 | O=28 | P=30 | Q=28 | R=31 | S=29 | T=22 | U=25 | V=33 | W=30 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r114: A=505012 | B=St. Louis Catholic Freshman HS (C) | C=CALCASIEU | D=APPROVED | E=1976-08-26 | F=167 | G=81 | H=86 | I=0 | J=3 | K=24 | L=2 | M=138 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=167 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r119: A=506006 | B=Archbishop Shaw Sr. High School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=380 | G=380 | H=0 | I=1 | J=31 | K=60 | L=14 | M=274 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=130 | Z=140 | AA=110 | AB=0 | AC=0
+r125: A=506014 | B=Holy Rosary Academy  (C) | C=ORLEANS | D=APPROVED | E=1981-07-22 | F=169 | G=135 | H=34 | I=2 | J=1 | K=40 | L=7 | M=119 | N=2 | O=5 | P=8 | Q=15 | R=9 | S=29 | T=31 | U=16 | V=28 | W=26 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r128: A=506020 | B=Holy Ghost Elementary School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=300 | G=139 | H=161 | I=0 | J=0 | K=300 | L=0 | M=0 | N=45 | O=27 | P=25 | Q=29 | R=26 | S=30 | T=28 | U=30 | V=35 | W=25 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r141: A=506043 | B=Our Lady of Prompt Succor School (C) | C=ST. BERNARD | D=APPROVED | E=1976-08-26 | F=313 | G=157 | H=156 | I=4 | J=24 | K=4 | L=6 | M=275 | N=25 | O=27 | P=27 | Q=32 | R=46 | S=32 | T=36 | U=37 | V=28 | W=23 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r150: A=506057 | B=St. Angela Merici School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=446 | G=203 | H=243 | I=0 | J=11 | K=3 | L=13 | M=419 | N=38 | O=47 | P=58 | Q=40 | R=45 | S=49 | T=44 | U=55 | V=58 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=12
+r153: A=506060 | B=St. Anthony of Padua School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=252 | G=114 | H=138 | I=2 | J=5 | K=200 | L=17 | M=28 | N=31 | O=23 | P=27 | Q=31 | R=27 | S=25 | T=23 | U=28 | V=25 | W=12 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r171: A=506095 | B=St. Mary's Academy (Girls) (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=641 | G=138 | H=503 | I=0 | J=3 | K=635 | L=2 | M=1 | N=80 | O=22 | P=21 | Q=30 | R=25 | S=31 | T=24 | U=41 | V=56 | W=65 | X=64 | Y=62 | Z=61 | AA=59 | AB=0 | AC=0
+r189: A=506123 | B=De La Salle Senior High School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=356 | G=203 | H=153 | I=0 | J=3 | K=102 | L=14 | M=237 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=109 | Z=110 | AA=117 | AB=0 | AC=20
+r199: A=506138 | B=St. Scholastica Academy | C=ST. TAMMANY | D=APPROVED | E=1976-08-26 | F=753 | G=0 | H=753 | I=1 | J=7 | K=6 | L=20 | M=719 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=158 | X=172 | Y=147 | Z=153 | AA=123 | AB=0 | AC=0
+r203: A=506159 | B=St. Benedict the Moor (C) | C=ORLEANS | D=APPROVED | E=1998-10-29 | F=72 | G=43 | H=29 | I=0 | J=0 | K=72 | L=0 | M=0 | N=12 | O=12 | P=14 | Q=14 | R=11 | S=9 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r216: A=531001 | B=Central School Corporation | C=DE SOTO | D=APPROVED | E=2000-03-23 | F=181 | G=75 | H=106 | I=0 | J=2 | K=2 | L=0 | M=177 | N=0 | O=18 | P=20 | Q=14 | R=12 | S=10 | T=12 | U=18 | V=15 | W=10 | X=15 | Y=10 | Z=11 | AA=16 | AB=0 | AC=0
+r227: A=547001 | B=Trinity Episcopal School | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=149 | G=84 | H=65 | I=0 | J=3 | K=5 | L=0 | M=141 | N=22 | O=40 | P=19 | Q=19 | R=18 | S=15 | T=16 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r241: A=572001 | B=Ridgewood Preparatory School | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=290 | G=165 | H=125 | I=0 | J=19 | K=18 | L=18 | M=235 | N=0 | O=11 | P=14 | Q=8 | R=14 | S=14 | T=13 | U=17 | V=15 | W=18 | X=19 | Y=53 | Z=35 | AA=59 | AB=0 | AC=0
+r242: A=574001 | B=St. Martin's Episcopal School (E) | C=JEFFERSON | D=APPROVED | E=1977-09-22 | F=636 | G=358 | H=278 | I=0 | J=54 | K=17 | L=23 | M=542 | N=18 | O=38 | P=35 | Q=37 | R=42 | S=40 | T=47 | U=43 | V=57 | W=46 | X=65 | Y=56 | Z=67 | AA=45 | AB=0 | AC=0
+r265: A=628001 | B=St. Paul's Episcopal School (E) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=121 | G=63 | H=58 | I=0 | J=7 | K=6 | L=7 | M=101 | N=2 | O=7 | P=15 | Q=15 | R=13 | S=12 | T=16 | U=9 | V=20 | W=12 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r277: A=658001 | B=Episcopal School of Acadiana/Alternative | C=ST. MARTIN | D=APPROVED | E=1981-06-24 | F=495 | G=236 | H=259 | I=5 | J=12 | K=22 | L=8 | M=448 | N=40 | O=17 | P=25 | Q=18 | R=16 | S=12 | T=12 | U=43 | V=41 | W=51 | X=50 | Y=60 | Z=56 | AA=54 | AB=0 | AC=0
+r290: A=705001 | B=Lake Sherwood School | C=EAST BATON ROUGE | D=APPROVED | E=1983-04-28 | F=53 | G=36 | H=17 | I=0 | J=0 | K=9 | L=0 | M=44 | N=0 | O=0 | P=4 | Q=1 | R=0 | S=4 | T=0 | U=4 | V=1 | W=10 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=29
+r308: A=773001 | B=Trafton Academy | C=TANGIPAHOA | D=APPROVED | E=1987-02-26 | F=209 | G=102 | H=107 | I=2 | J=5 | K=15 | L=4 | M=183 | N=18 | O=19 | P=21 | Q=19 | R=22 | S=22 | T=22 | U=22 | V=22 | W=22 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r309: A=776001 | B=Country Day School of Baton Rouge | C=EAST BATON ROUGE | D=APPROVED | E=1997-08-28 | F=71 | G=44 | H=27 | I=0 | J=0 | K=9 | L=0 | M=62 | N=0 | O=13 | P=13 | Q=12 | R=14 | S=11 | T=8 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r313: A=813001 | B=Comite Christian Academy (B) | C=EAST BATON ROUGE | D=APPROVED | F=176 | G=92 | H=84 | I=0 | J=1 | K=62 | L=3 | M=110 | N=0 | O=31 | P=22 | Q=18 | R=21 | S=13 | T=14 | U=19 | V=17 | W=21 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r315: A=828001 | B=Seven Words Christian Academy (B) | C=EAST BATON ROUGE | D=APPROVED | F=20 | G=12 | H=8 | I=0 | J=0 | K=20 | L=0 | M=0 | N=0 | O=2 | P=0 | Q=2 | R=1 | S=0 | T=4 | U=4 | V=0 | W=0 | X=3 | Y=0 | Z=0 | AA=4 | AB=0 | AC=0
+r322: A=874001 | B=Northeast Baptist School | C=OUACHITA | D=APPROVED | E=2000-04-27 | F=174 | G=96 | H=78 | I=0 | J=1 | K=13 | L=1 | M=159 | N=0 | O=38 | P=16 | Q=16 | R=17 | S=9 | T=11 | U=12 | V=5 | W=14 | X=9 | Y=14 | Z=6 | AA=7 | AB=0 | AC=0
+r325: A=882001 | B=Grace Christian School (P) | C=RAPIDES | D=APPROVED | E=1999-08-26 | F=246 | G=126 | H=120 | I=4 | J=3 | K=11 | L=7 | M=221 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=31 | U=40 | V=26 | W=37 | X=35 | Y=24 | Z=20 | AA=33 | AB=0 | AC=0
+r339: A=912001 | B=Northside Christian School (AG) | C=ACADIA | D=APPROVED | E=1999-08-26 | F=100 | G=40 | H=60 | I=0 | J=1 | K=2 | L=0 | M=97 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=24 | X=22 | Y=13 | Z=18 | AA=23 | AB=0 | AC=0
+r366: A=980001 | B=Desire Street Academy | C=EAST BATON ROUGE | D=APPROVED | E=2003-06-19 | F=97 | G=97 | H=0 | I=0 | J=0 | K=97 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=10 | X=29 | Y=18 | Z=25 | AA=15 | AB=0 | AC=0
+r374: A=997001 | B=Happy Kids Preschool and Kindergarten | C=ORLEANS | D=APPROVED | E=2004-06-17 | F=40 | G=22 | H=18 | I=0 | J=0 | K=38 | L=2 | M=0 | N=20 | O=20 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+... last rows:
+r375: A=L08001 | B=Shiloh Baptist Early Learning Academy | C=EAST BATON ROUGE | D=APPROVED | E=2002-10-17 | F=35 | G=19 | H=16 | I=0 | J=1 | K=34 | L=0 | M=0 | N=19 | O=8 | P=8 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r376: A=P26001 | B=Faith Academy | C=JEFFERSON | D=APPROVED | E=2004-10-20 | F=225 | G=115 | H=110 | I=0 | J=0 | K=225 | L=0 | M=0 | N=66 | O=31 | P=33 | Q=25 | R=20 | S=19 | T=22 | U=9 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r377: A=R38001 | B=Felicianas Alternative School | C=EAST FELICIANA | D=APPROVED | E=1994-06-23 | F=31 | G=31 | H=0 | I=0 | J=1 | K=21 | L=0 | M=9 | N=0 | O=0 | P=0 | Q=0 | R=1 | S=1 | T=1 | U=2 | V=7 | W=10 | X=4 | Y=5 | Z=0 | AA=0 | AB=0 | AC=0
+r378: A=R46001 | B=Youth Challenge Program-Camp Beauregard | C=RAPIDES | D=APPROVED | E=1997-04-24 | F=235 | G=199 | H=36 | I=4 | J=1 | K=89 | L=3 | M=138 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=235 | AA=0 | AB=0 | AC=0
+r379: A=R46002 | B=Youth Challenge Program-Gillis Long | C=IBERVILLE | D=APPROVED | E=2001-08-21 | F=183 | G=150 | H=33 | I=1 | J=1 | K=53 | L=7 | M=121 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=183 | AA=0 | AB=0 | AC=0
+r380: A=R46003 | B=Youth Challenge Program-Camp Minden | C=WEBSTER | D=APPROVED | E=2005-01-20 | F=133 | G=111 | H=22 | I=1 | J=1 | K=45 | L=7 | M=79 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=133 | AA=0 | AB=0 | AC=0
+r381: A=R47001 | B=Hope Haven Center | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=56 | G=21 | H=35 | I=0 | J=0 | K=34 | L=0 | M=22 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=56
+r382: A=R65001 | B=Red River Academy | C=RAPIDES | D=APPROVED | F=48 | G=28 | H=20 | I=0 | J=2 | K=2 | L=8 | M=36 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=3 | W=4 | X=15 | Y=11 | Z=6 | AA=9 | AB=0 | AC=0
+... column profiles (data rows below Excel row 5):
+  A [Site Code]: {"non_empty": 377, "distinct": 377, "top_values": {"500003": 1, "500004": 1, "500005": 1, "500007": 1, "500008": 1, "500010": 1}}
+  B [Site]: {"non_empty": 377, "distinct": 355, "top_values": {"Our Lady of Prompt Succor School (C)": 3, "St. Joseph School (C)": 3, "St. Peter School (C)": 3, "St. Rita School (C)": 3, "Academy of the Sacred Heart (Girls) (C)": 2, "Faith Academy": 2}}
+  C [District]: {"non_empty": 377, "distinct": 54, "top_values": {"EAST BATON ROUGE": 58, "JEFFERSON": 57, "ORLEANS": 55, "ST. TAMMANY": 20, "LAFAYETTE": 16, "CADDO": 15}}
+  D [Classification]: {"non_empty": 377, "distinct": 5, "value_counts": {"APPROVED": 362, "PROV. APPROVED": 8, "PROB. APPROVED": 3, "NOPRIORYRCLASS": 2, "UNAPPROVED": 2}}
+  E [Brumfield v. Dodd]: {"non_empty": 346, "date_min": "1976-08-26", "date_max": "2007-02-15", "distinct": 92, "top_values": {"1976-08-26": 200, "1999-08-26": 6, "1999-10-28": 5, "1981-07-22": 4, "1983-09-22": 4, "1984-03-22": 4}}
+  F [Total Enrolled]: {"non_empty": 377, "distinct": 304, "top_values": {"313": 5, "20": 4, "104": 3, "180": 3, "190": 3, "23": 3}}
+  G [Male]: {"non_empty": 377, "distinct": 239, "top_values": {"0": 15, "128": 5, "32": 5, "114": 4, "115": 4, "175": 4}}
+  H [Female]: {"non_empty": 377, "distinct": 240, "top_values": {"0": 20, "74": 6, "12": 5, "144": 5, "106": 4, "133": 4}}
+  I [American Indian or Alaskan]: {"non_empty": 377, "distinct": 13, "value_counts": {"0": 262, "1": 41, "2": 29, "3": 17, "4": 11, "5": 4, "6": 4, "8": 4, "11": 1, "14": 1, "17": 1, "7": 1, "97": 1}}
+  J [Asian]: {"non_empty": 377, "distinct": 48, "top_values": {"0": 94, "1": 48, "3": 35, "2": 34, "7": 19, "5": 18}}
+  K [Black or African American]: {"non_empty": 377, "distinct": 124, "top_values": {"0": 19, "1": 19, "2": 17, "5": 16, "4": 14, "9": 12}}
+  L [Hispanic / Latino]: {"non_empty": 377, "distinct": 46, "top_values": {"0": 105, "1": 33, "2": 33, "3": 33, "4": 18, "5": 18}}
+  M [White]: {"non_empty": 377, "distinct": 272, "top_values": {"0": 33, "1": 6, "2": 5, "271": 5, "237": 4, "107": 3}}
+  N [PK4]: {"non_empty": 377, "distinct": 85, "top_values": {"0": 157, "40": 17, "20": 11, "24": 9, "10": 7, "25": 7}}
+  O [K]: {"non_empty": 377, "distinct": 86, "top_values": {"0": 105, "22": 10, "23": 9, "25": 9, "28": 9, "18": 8}}
+  P [01]: {"non_empty": 377, "distinct": 91, "top_values": {"0": 109, "20": 9, "27": 9, "13": 7, "16": 7, "21": 7}}
+  Q [02]: {"non_empty": 377, "distinct": 84, "top_values": {"0": 114, "21": 11, "28": 10, "29": 9, "14": 8, "30": 7}}
+  R [03]: {"non_empty": 377, "distinct": 84, "top_values": {"0": 112, "30": 11, "25": 10, "20": 9, "22": 9, "11": 8}}
+  S [04]: {"non_empty": 377, "distinct": 84, "top_values": {"0": 112, "25": 10, "19": 9, "27": 9, "22": 8, "26": 8}}
+  T [05]: {"non_empty": 377, "distinct": 82, "top_values": {"0": 105, "22": 10, "11": 9, "25": 9, "27": 9, "28": 9}}
+  U [06]: {"non_empty": 377, "distinct": 82, "top_values": {"0": 112, "9": 12, "16": 9, "28": 9, "25": 8, "30": 8}}
+  V [07]: {"non_empty": 377, "distinct": 88, "top_values": {"0": 114, "22": 11, "28": 10, "25": 8, "30": 8, "11": 7}}
+  W [08]: {"non_empty": 377, "distinct": 91, "top_values": {"0": 118, "8": 10, "16": 9, "17": 9, "22": 9, "21": 8}}
+  X [09]: {"non_empty": 377, "distinct": 88, "top_values": {"0": 236, "10": 7, "19": 5, "15": 4, "17": 4, "29": 4}}
+  Y [10]: {"non_empty": 377, "distinct": 86, "top_values": {"0": 238, "13": 4, "14": 4, "2": 4, "27": 4, "5": 4}}
+  Z [11]: {"non_empty": 377, "distinct": 87, "top_values": {"0": 241, "18": 5, "14": 4, "10": 3, "12": 3, "2": 3}}
+  AA [12]: {"non_empty": 377, "distinct": 84, "top_values": {"0": 247, "10": 4, "16": 4, "4": 4, "7": 4, "11": 3}}
+  AB [SpEd 3-5]: {"non_empty": 377, "distinct": 3, "value_counts": {"0": 375, "3": 1, "4": 1}}
+  AC [SpEd 6-21]: {"non_empty": 377, "distinct": 16, "value_counts": {"0": 362, "10": 1, "11": 1, "12": 1, "13": 1, "136": 1, "17": 1, "19": 1, "2": 1, "20": 1, "24": 1, "29": 1, "38": 1, "56": 1, "6": 1, "9": 1}}
+
+### Sheet "2007": 397 rows x 29 columns (Excel rows 1..397, columns A..AC)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=2007-08 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | N=Grade
+r5: A=Site Code | B=Site | C=District | D=Classification | E=Brumfield v. Dodd | F=Total Enrolled | G=Male | H=Female | I=American Indian or Alaskan | J=Asian | K=Black or African American | L=Hispanic / Latino | M=White | N=PK4 | O=K | P=01 | Q=02 | R=03 | S=04 | T=05 | U=06 | V=07 | W=08 | X=09 | Y=10 | Z=11 | AA=12 | AB=SpEd 3-5 | AC=SpEd 6-21
+r6: A=500003 | B=Loyola College Preparatory School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=268 | G=142 | H=126 | I=1 | J=0 | K=25 | L=2 | M=240 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=101 | Z=85 | AA=82 | AB=0 | AC=0
+r7: A=500004 | B=Loyola College Preparatory Jr. High School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=114 | G=50 | H=64 | I=0 | J=2 | K=7 | L=0 | M=105 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=114 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r8: A=500005 | B=Jesus Good Shepherd School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=319 | G=161 | H=158 | I=0 | J=5 | K=2 | L=6 | M=306 | N=56 | O=39 | P=42 | Q=33 | R=41 | S=41 | T=37 | U=30 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r9: A=500007 | B=Our Lady of the Blessed Sacrament Academy (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=115 | G=50 | H=65 | I=0 | J=0 | K=115 | L=0 | M=0 | N=75 | O=8 | P=9 | Q=10 | R=5 | S=3 | T=2 | U=3 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r10: A=500008 | B=Our Lady of Fatima School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=162 | G=73 | H=89 | I=0 | J=8 | K=82 | L=0 | M=72 | N=93 | O=10 | P=10 | Q=10 | R=10 | S=11 | T=8 | U=10 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r11: A=500010 | B=St. Frederick High School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=266 | G=138 | H=128 | I=0 | J=9 | K=37 | L=3 | M=217 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=49 | W=57 | X=44 | Y=47 | Z=33 | AA=36 | AB=0 | AC=0
+r12: A=500011 | B=St. John Berchmans Cathedral School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=218 | G=110 | H=108 | I=1 | J=22 | K=34 | L=18 | M=143 | N=21 | O=18 | P=22 | Q=21 | R=23 | S=20 | T=20 | U=21 | V=28 | W=24 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r13: A=500020 | B=St. Joseph School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=383 | G=182 | H=201 | I=3 | J=12 | K=5 | L=14 | M=349 | N=36 | O=36 | P=48 | Q=32 | R=42 | S=47 | T=33 | U=40 | V=35 | W=34 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r14: A=501003 | B=Holy Savior Menard Central High School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=536 | G=280 | H=256 | I=0 | J=6 | K=17 | L=7 | M=506 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=86 | W=93 | X=98 | Y=100 | Z=72 | AA=87 | AB=0 | AC=0
+r15: A=501011 | B=Our Lady of Prompt Succor School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=519 | G=250 | H=269 | I=1 | J=5 | K=8 | L=5 | M=500 | N=74 | O=68 | P=58 | Q=70 | R=74 | S=55 | T=56 | U=64 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r16: A=501013 | B=Sacred Heart School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=310 | G=159 | H=151 | I=0 | J=0 | K=3 | L=0 | M=307 | N=46 | O=30 | P=34 | Q=30 | R=29 | S=28 | T=30 | U=25 | V=30 | W=28 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r17: A=501014 | B=St. Anthony of Padua School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=256 | G=118 | H=138 | I=1 | J=0 | K=2 | L=3 | M=250 | N=29 | O=27 | P=19 | Q=29 | R=31 | S=24 | T=25 | U=29 | V=18 | W=25 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r18: A=501016 | B=St. Frances Cabrini School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=127 | G=69 | H=58 | I=3 | J=3 | K=26 | L=3 | M=92 | N=7 | O=17 | P=9 | Q=11 | R=17 | S=21 | T=20 | U=19 | V=6 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r19: A=501022 | B=St. Mary's Elementary & High School (C) | C=NATCHITOCHES | D=APPROVED | E=1976-08-26 | F=398 | G=210 | H=188 | I=3 | J=7 | K=12 | L=16 | M=360 | N=18 | O=18 | P=17 | Q=26 | R=31 | S=41 | T=22 | U=25 | V=31 | W=35 | X=44 | Y=34 | Z=34 | AA=22 | AB=0 | AC=0
+r20: A=501023 | B=St. Mary's Assumption School, Cottonport (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=228 | G=116 | H=112 | I=0 | J=1 | K=7 | L=0 | M=220 | N=20 | O=18 | P=20 | Q=23 | R=25 | S=24 | T=25 | U=20 | V=28 | W=25 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r21: A=501027 | B=St. Rita School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=218 | G=100 | H=118 | I=4 | J=5 | K=17 | L=2 | M=190 | N=28 | O=23 | P=16 | Q=30 | R=34 | S=18 | T=24 | U=25 | V=11 | W=9 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r22: A=501034 | B=St. Joseph Elementary & High School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=285 | G=133 | H=152 | I=1 | J=2 | K=8 | L=0 | M=274 | N=18 | O=14 | P=17 | Q=20 | R=24 | S=19 | T=23 | U=25 | V=31 | W=23 | X=18 | Y=22 | Z=17 | AA=14 | AB=0 | AC=0
+r23: A=502001 | B=Ascension Diocesan Regional School (C) | C=ASCENSION | D=APPROVED | E=1976-08-26 | F=546 | G=251 | H=295 | I=0 | J=0 | K=90 | L=0 | M=456 | N=27 | O=40 | P=40 | Q=39 | R=38 | S=42 | T=30 | U=42 | V=40 | W=44 | X=55 | Y=37 | Z=42 | AA=30 | AB=0 | AC=0
+r24: A=502002 | B=Catholic High School (Boys) (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=684 | G=684 | H=0 | I=1 | J=8 | K=34 | L=5 | M=636 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=266 | Z=207 | AA=211 | AB=0 | AC=0
+r25: A=502003 | B=Catholic High of Pointe Coupee (C) | C=POINTE COUPEE | D=APPROVED | E=1976-08-26 | F=341 | G=186 | H=155 | I=0 | J=0 | K=46 | L=0 | M=295 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=57 | W=53 | X=51 | Y=53 | Z=65 | AA=62 | AB=0 | AC=0
+r26: A=502004 | B=St. Peter Chanel Interparochial School | C=ST. JAMES | D=APPROVED | E=1976-08-26 | F=232 | G=98 | H=134 | I=0 | J=1 | K=27 | L=0 | M=204 | N=22 | O=21 | P=25 | Q=28 | R=28 | S=28 | T=34 | U=25 | V=11 | W=10 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r27: A=502005 | B=Holy Family School (C) | C=WEST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=447 | G=208 | H=239 | I=1 | J=0 | K=40 | L=0 | M=406 | N=0 | O=46 | P=42 | Q=57 | R=49 | S=48 | T=52 | U=52 | V=56 | W=45 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r28: A=502006 | B=Holy Ghost School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=767 | G=391 | H=376 | I=0 | J=10 | K=6 | L=11 | M=740 | N=66 | O=76 | P=73 | Q=82 | R=75 | S=81 | T=80 | U=82 | V=81 | W=71 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r29: A=502007 | B=Mater Dolorosa School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=174 | G=92 | H=82 | I=0 | J=0 | K=14 | L=0 | M=160 | N=15 | O=22 | P=20 | Q=18 | R=19 | S=22 | T=18 | U=16 | V=14 | W=10 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r30: A=502008 | B=Most Blessed Sacrament School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=542 | G=279 | H=263 | I=1 | J=5 | K=2 | L=9 | M=525 | N=0 | O=60 | P=61 | Q=65 | R=63 | S=62 | T=60 | U=58 | V=62 | W=51 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r31: A=502009 | B=Our Lady of Mercy School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=833 | G=425 | H=408 | I=0 | J=22 | K=71 | L=11 | M=729 | N=69 | O=95 | P=83 | Q=80 | R=88 | S=83 | T=85 | U=86 | V=90 | W=74 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r32: A=502012 | B=Redemptorist Diocesan Regional High School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=377 | G=192 | H=185 | I=1 | J=5 | K=95 | L=3 | M=273 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=108 | Z=121 | AA=112 | AB=0 | AC=36
+r33: A=502013 | B=Sacred Heart Elementary School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=510 | G=244 | H=266 | I=0 | J=15 | K=134 | L=5 | M=356 | N=45 | O=51 | P=60 | Q=45 | R=52 | S=57 | T=50 | U=49 | V=56 | W=45 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r34: A=502015 | B=St. Aloysius School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=1083 | G=527 | H=556 | I=0 | J=10 | K=17 | L=14 | M=1042 | N=80 | O=123 | P=118 | Q=122 | R=122 | S=117 | T=112 | U=100 | V=97 | W=92 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r35: A=502016 | B=St. Alphonsus School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=509 | G=271 | H=238 | I=0 | J=3 | K=8 | L=3 | M=495 | N=25 | O=40 | P=36 | Q=53 | R=54 | S=58 | T=53 | U=70 | V=69 | W=51 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+... sampled rows:
+r69: A=504002 | B=Carencro Catholic Elementary School(C) | C=LAFAYETTE | D=APPROVED | E=1976-08-26 | F=501 | G=259 | H=242 | I=0 | J=3 | K=28 | L=2 | M=468 | N=53 | O=56 | P=52 | Q=45 | R=44 | S=49 | T=51 | U=48 | V=52 | W=51 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r107: A=505004 | B=Our Lady Immaculate School (C) | C=JEFFERSON DAVIS | D=APPROVED | E=1976-08-26 | F=272 | G=139 | H=133 | I=3 | J=1 | K=10 | L=3 | M=255 | N=27 | O=30 | P=27 | Q=32 | R=28 | S=28 | T=29 | U=19 | V=21 | W=31 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r114: A=505012 | B=St. Louis Catholic Freshman HS (C) | C=CALCASIEU | D=APPROVED | E=1976-08-26 | F=174 | G=91 | H=83 | I=0 | J=3 | K=27 | L=5 | M=139 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=174 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r119: A=506007 | B=Ascension of Our Lord School (C) | C=ST. JOHN | D=APPROVED | E=1981-07-22 | F=357 | G=167 | H=190 | I=5 | J=12 | K=109 | L=13 | M=218 | N=0 | O=45 | P=35 | Q=42 | R=44 | S=35 | T=46 | U=36 | V=42 | W=32 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r125: A=506016 | B=De LaSalle Junior High School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=145 | G=94 | H=51 | I=1 | J=6 | K=28 | L=14 | M=96 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=40 | X=101 | Y=0 | Z=0 | AA=0 | AB=0 | AC=4
+r128: A=506021 | B=Holy Name of Jesus School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=505 | G=294 | H=211 | I=1 | J=8 | K=84 | L=22 | M=390 | N=60 | O=46 | P=81 | Q=65 | R=58 | S=67 | T=43 | U=45 | V=40 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r141: A=506044 | B=Our Lady of Prompt Succor School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=316 | G=163 | H=153 | I=4 | J=28 | K=68 | L=12 | M=204 | N=23 | O=28 | P=34 | Q=35 | R=23 | S=28 | T=32 | U=44 | V=41 | W=28 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r150: A=506058 | B=St. Ann School (C) | C=JEFFERSON | D=APPROVED | E=1978-12-14 | F=840 | G=406 | H=434 | I=0 | J=23 | K=6 | L=76 | M=735 | N=84 | O=101 | P=90 | Q=106 | R=84 | S=103 | T=90 | U=95 | V=87 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r153: A=506061 | B=St. Augustine Senior High School (C) | C=ORLEANS | D=APPROVED | E=1991-10-01 | F=383 | G=383 | H=0 | I=0 | J=0 | K=383 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=121 | Z=137 | AA=125 | AB=0 | AC=0
+r171: A=506095 | B=St. Mary's Academy (Girls) (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=699 | G=135 | H=564 | I=0 | J=3 | K=696 | L=0 | M=0 | N=63 | O=43 | P=33 | Q=26 | R=26 | S=29 | T=39 | U=31 | V=61 | W=72 | X=81 | Y=65 | Z=65 | AA=65 | AB=0 | AC=0
+r189: A=506123 | B=De La Salle Senior High School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=323 | G=184 | H=139 | I=1 | J=3 | K=96 | L=15 | M=208 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=110 | Z=98 | AA=104 | AB=0 | AC=11
+r199: A=506138 | B=St. Scholastica Academy | C=ST. TAMMANY | D=APPROVED | E=1976-08-26 | F=776 | G=0 | H=776 | I=2 | J=9 | K=6 | L=20 | M=739 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=137 | X=161 | Y=177 | Z=146 | AA=155 | AB=0 | AC=0
+r203: A=506159 | B=St. Benedict the Moor (C) | C=ORLEANS | D=APPROVED | E=1998-10-29 | F=82 | G=49 | H=33 | I=0 | J=0 | K=82 | L=0 | M=0 | N=14 | O=15 | P=14 | Q=12 | R=16 | S=11 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r216: A=530001 | B=Huntington School | C=CONCORDIA | D=APPROVED | E=2000-09-28 | F=182 | G=106 | H=76 | I=0 | J=3 | K=12 | L=0 | M=167 | N=15 | O=13 | P=8 | Q=4 | R=7 | S=6 | T=9 | U=17 | V=12 | W=18 | X=17 | Y=13 | Z=27 | AA=16 | AB=0 | AC=0
+r227: A=545001 | B=St. Luke's Episcopal School | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=299 | G=167 | H=132 | I=0 | J=9 | K=15 | L=6 | M=269 | N=32 | O=47 | P=34 | Q=41 | R=32 | S=29 | T=26 | U=19 | V=27 | W=12 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r241: A=571001 | B=Lighthouse Christian High School | C=VERMILION | D=APPROVED | E=2006-01-19 | F=30 | G=15 | H=15 | I=0 | J=0 | K=29 | L=0 | M=1 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=10 | Y=8 | Z=8 | AA=4 | AB=0 | AC=0
+r242: A=572001 | B=Ridgewood Preparatory School | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=245 | G=137 | H=108 | I=0 | J=24 | K=17 | L=16 | M=188 | N=0 | O=10 | P=7 | Q=9 | R=10 | S=15 | T=13 | U=13 | V=18 | W=18 | X=27 | Y=23 | Z=55 | AA=27 | AB=0 | AC=0
+r265: A=626001 | B=St. John Lutheran School | C=ORLEANS | D=APPROVED | E=1981-05-28 | F=23 | G=14 | H=9 | I=0 | J=0 | K=19 | L=0 | M=4 | N=11 | O=7 | P=2 | Q=3 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r277: A=647001 | B=Riverdale Academy | C=RED RIVER | D=APPROVED | E=2003-06-19 | F=307 | G=147 | H=160 | I=0 | J=0 | K=5 | L=1 | M=301 | N=22 | O=24 | P=23 | Q=25 | R=21 | S=19 | T=28 | U=19 | V=20 | W=21 | X=18 | Y=24 | Z=24 | AA=19 | AB=0 | AC=0
+r290: A=681001 | B=Glenbrook School | C=WEBSTER | D=APPROVED | E=1983-09-22 | F=332 | G=168 | H=164 | I=0 | J=4 | K=3 | L=8 | M=317 | N=0 | O=22 | P=28 | Q=26 | R=21 | S=28 | T=25 | U=30 | V=26 | W=19 | X=35 | Y=25 | Z=30 | AA=17 | AB=0 | AC=0
+r308: A=737001 | B=Community Christian Academy | C=LIVINGSTON | D=APPROVED | E=1984-09-27 | F=106 | G=44 | H=62 | I=1 | J=0 | K=19 | L=1 | M=85 | N=29 | O=10 | P=7 | Q=6 | R=6 | S=7 | T=3 | U=8 | V=3 | W=9 | X=12 | Y=2 | Z=3 | AA=1 | AB=0 | AC=0
+r309: A=742001 | B=Assembly Christian School (AG) | C=IBERIA | D=APPROVED | E=1985-03-28 | F=255 | G=130 | H=125 | I=2 | J=7 | K=58 | L=0 | M=188 | N=0 | O=22 | P=11 | Q=20 | R=19 | S=19 | T=24 | U=19 | V=24 | W=18 | X=22 | Y=26 | Z=19 | AA=12 | AB=0 | AC=0
+r313: A=772001 | B=Calvary Baptist Academy | C=CADDO | D=APPROVED | E=2004-05-20 | F=1090 | G=582 | H=508 | I=0 | J=0 | K=120 | L=20 | M=950 | N=0 | O=110 | P=88 | Q=89 | R=91 | S=82 | T=76 | U=92 | V=90 | W=91 | X=86 | Y=67 | Z=59 | AA=69 | AB=0 | AC=0
+r315: A=776001 | B=Country Day School of Baton Rouge | C=EAST BATON ROUGE | D=APPROVED | E=1997-08-28 | F=75 | G=50 | H=25 | I=0 | J=0 | K=10 | L=1 | M=64 | N=0 | O=14 | P=12 | Q=13 | R=10 | S=15 | T=11 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r322: A=834001 | B=Acadiana Preparatory School | C=ST. LANDRY | D=APPROVED | E=1994-08-25 | F=207 | G=108 | H=99 | I=0 | J=0 | K=118 | L=0 | M=89 | N=40 | O=25 | P=21 | Q=15 | R=6 | S=8 | T=12 | U=14 | V=9 | W=10 | X=16 | Y=11 | Z=6 | AA=14 | AB=0 | AC=0
+r325: A=855001 | B=Mt. Olive Christian School (B) | C=CLAIBORNE | D=APPROVED | E=1999-08-26 | F=100 | G=48 | H=52 | I=5 | J=4 | K=0 | L=0 | M=91 | N=6 | O=5 | P=10 | Q=6 | R=8 | S=9 | T=6 | U=9 | V=5 | W=7 | X=3 | Y=9 | Z=8 | AA=9 | AB=0 | AC=0
+r339: A=893001 | B=Believer's Life Christian Academy (AG) | C=JEFFERSON | D=APPROVED | E=1998-08-27 | F=352 | G=172 | H=180 | I=0 | J=6 | K=194 | L=40 | M=112 | N=0 | O=17 | P=21 | Q=26 | R=25 | S=23 | T=25 | U=25 | V=23 | W=26 | X=46 | Y=37 | Z=39 | AA=19 | AB=0 | AC=0
+r366: A=956001 | B=Montessori Educational Center | C=RAPIDES | D=APPROVED | E=1982-04-22 | F=136 | G=60 | H=76 | I=0 | J=3 | K=23 | L=4 | M=106 | N=49 | O=17 | P=17 | Q=17 | R=10 | S=11 | T=7 | U=8 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r374: A=966001 | B=New Orleans Montessori School | C=ORLEANS | D=APPROVED | F=1 | G=0 | H=1 | I=0 | J=0 | K=1 | L=0 | M=0 | N=0 | O=1 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r386: A=993001 | B=Knights Academy and High School | C=JEFFERSON | D=APPROVED | E=2004-05-20 | F=48 | G=24 | H=24 | I=0 | J=0 | K=19 | L=2 | M=27 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=24 | Y=8 | Z=1 | AA=15 | AB=0 | AC=0
+... last rows:
+r390: A=L08001 | B=Shiloh Baptist Early Learning Academy | C=EAST BATON ROUGE | D=APPROVED | E=2002-10-17 | F=37 | G=21 | H=16 | I=0 | J=0 | K=36 | L=1 | M=0 | N=20 | O=17 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r391: A=P26001 | B=Faith Academy | C=JEFFERSON | D=APPROVED | E=2004-10-20 | F=214 | G=106 | H=108 | I=0 | J=0 | K=214 | L=0 | M=0 | N=59 | O=30 | P=25 | Q=21 | R=18 | S=17 | T=16 | U=20 | V=8 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r392: A=R38001 | B=Felicianas Alternative School | C=EAST FELICIANA | D=APPROVED | E=1994-06-23 | F=26 | G=26 | H=0 | I=0 | J=0 | K=14 | L=0 | M=12 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=5 | V=5 | W=10 | X=2 | Y=4 | Z=0 | AA=0 | AB=0 | AC=0
+r393: A=R46001 | B=Youth Challenge Program-Camp Beauregard | C=RAPIDES | D=APPROVED | E=1997-04-24 | F=240 | G=202 | H=38 | I=2 | J=3 | K=78 | L=4 | M=153 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=240 | AA=0 | AB=0 | AC=0
+r394: A=R46002 | B=Youth Challenge Program-Gillis Long | C=IBERVILLE | D=APPROVED | E=2001-08-21 | F=243 | G=196 | H=47 | I=5 | J=0 | K=85 | L=4 | M=149 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=243 | AA=0 | AB=0 | AC=0
+r395: A=R46003 | B=Youth Challenge Program-Camp Minden | C=WEBSTER | D=APPROVED | E=2005-01-20 | F=137 | G=110 | H=27 | I=1 | J=0 | K=41 | L=3 | M=92 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=137 | AA=0 | AB=0 | AC=0
+r396: A=R47001 | B=Hope Haven Center | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=71 | G=29 | H=42 | I=0 | J=1 | K=42 | L=1 | M=27 | N=0 | O=0 | P=2 | Q=1 | R=1 | S=4 | T=2 | U=10 | V=19 | W=21 | X=5 | Y=4 | Z=2 | AA=0 | AB=0 | AC=0
+r397: A=R65001 | B=Red River Academy | C=RAPIDES | D=APPROVED | E=2007-08-16 | F=133 | G=86 | H=47 | I=1 | J=7 | K=5 | L=9 | M=111 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=10 | W=10 | X=29 | Y=41 | Z=21 | AA=22 | AB=0 | AC=0
+... column profiles (data rows below Excel row 5):
+  A [Site Code]: {"non_empty": 392, "distinct": 392, "top_values": {"500003": 1, "500004": 1, "500005": 1, "500007": 1, "500008": 1, "500010": 1}}
+  B [Site]: {"non_empty": 392, "distinct": 370, "top_values": {"Our Lady of Prompt Succor School (C)": 3, "St. Joseph School (C)": 3, "St. Peter School (C)": 3, "St. Rita School (C)": 3, "Academy of the Sacred Heart (Girls) (C)": 2, "Faith Academy": 2}}
+  C [District]: {"non_empty": 392, "distinct": 55, "top_values": {"ORLEANS": 63, "EAST BATON ROUGE": 57, "JEFFERSON": 57, "ST. TAMMANY": 20, "LAFAYETTE": 19, "CADDO": 15}}
+  D [Classification]: {"non_empty": 392, "distinct": 4, "value_counts": {"APPROVED": 380, "PROV. APPROVED": 7, "UNAPPROVED": 4, "PROB. APPROVED": 1}}
+  E [Brumfield v. Dodd]: {"non_empty": 354, "date_min": "1976-08-26", "date_max": "2008-08-21", "distinct": 96, "top_values": {"1976-08-26": 203, "1999-08-26": 6, "1999-10-28": 5, "1981-07-22": 4, "1983-09-22": 4, "1984-03-22": 4}}
+  F [Total Enrolled]: {"non_empty": 392, "distinct": 307, "top_values": {"181": 4, "71": 4, "113": 3, "168": 3, "174": 3, "188": 3}}
+  G [Male]: {"non_empty": 392, "distinct": 247, "top_values": {"0": 16, "23": 5, "24": 5, "29": 5, "103": 4, "108": 4}}
+  H [Female]: {"non_empty": 392, "distinct": 241, "top_values": {"0": 23, "108": 5, "10": 4, "11": 4, "127": 4, "14": 4}}
+  I [American Indian or Alaskan]: {"non_empty": 392, "distinct": 18, "value_counts": {"0": 264, "1": 58, "2": 22, "3": 14, "4": 8, "5": 7, "6": 6, "7": 3, "11": 1, "12": 1, "16": 1, "18": 1, "20": 1, "35": 1, "467": 1, "8": 1, "9": 1, "91": 1}}
+  J [Asian]: {"non_empty": 392, "distinct": 50, "top_values": {"0": 112, "2": 37, "1": 34, "3": 34, "5": 23, "7": 22}}
+  K [Black or African American]: {"non_empty": 392, "distinct": 131, "top_values": {"0": 21, "2": 18, "3": 17, "8": 16, "6": 14, "10": 11}}
+  L [Hispanic / Latino]: {"non_empty": 392, "distinct": 43, "top_values": {"0": 109, "1": 39, "2": 32, "3": 25, "5": 23, "4": 16}}
+  M [White]: {"non_empty": 392, "distinct": 274, "top_values": {"0": 42, "1": 4, "2": 4, "240": 4, "255": 4, "4": 4}}
+  N [PK4]: {"non_empty": 392, "distinct": 83, "top_values": {"0": 161, "20": 12, "40": 11, "13": 6, "27": 6, "29": 6}}
+  O [K]: {"non_empty": 392, "distinct": 88, "top_values": {"0": 107, "14": 12, "21": 11, "34": 10, "22": 9, "1": 8}}
+  P [01]: {"non_empty": 392, "distinct": 84, "top_values": {"0": 109, "21": 13, "25": 11, "17": 9, "19": 8, "27": 8}}
+  Q [02]: {"non_empty": 392, "distinct": 87, "top_values": {"0": 114, "22": 11, "26": 9, "30": 9, "1": 8, "14": 8}}
+  R [03]: {"non_empty": 392, "distinct": 85, "top_values": {"0": 115, "16": 11, "18": 11, "2": 11, "35": 8, "10": 7}}
+  S [04]: {"non_empty": 392, "distinct": 86, "top_values": {"0": 112, "28": 11, "11": 9, "24": 9, "29": 9, "12": 7}}
+  T [05]: {"non_empty": 392, "distinct": 81, "top_values": {"0": 111, "3": 11, "27": 10, "12": 9, "13": 9, "5": 9}}
+  U [06]: {"non_empty": 392, "distinct": 90, "top_values": {"0": 118, "25": 13, "15": 8, "49": 8, "1": 7, "10": 7}}
+  V [07]: {"non_empty": 392, "distinct": 89, "top_values": {"0": 120, "3": 11, "26": 9, "13": 8, "20": 8, "23": 8}}
+  W [08]: {"non_empty": 392, "distinct": 92, "top_values": {"0": 133, "10": 10, "13": 10, "15": 9, "21": 8, "16": 7}}
+  X [09]: {"non_empty": 392, "distinct": 88, "top_values": {"0": 248, "27": 5, "9": 5, "10": 4, "16": 4, "18": 4}}
+  Y [10]: {"non_empty": 392, "distinct": 88, "top_values": {"0": 250, "10": 5, "2": 5, "11": 4, "26": 4, "4": 4}}
+  Z [11]: {"non_empty": 392, "distinct": 85, "top_values": {"0": 249, "8": 7, "10": 6, "3": 6, "11": 3, "15": 3}}
+  AA [12]: {"non_empty": 392, "distinct": 84, "top_values": {"0": 259, "19": 5, "4": 5, "9": 4, "1": 3, "10": 3}}
+  AB [SpEd 3-5]: {"non_empty": 392, "distinct": 5, "value_counts": {"0": 387, "2": 2, "1": 1, "3": 1, "7": 1}}
+  AC [SpEd 6-21]: {"non_empty": 392, "distinct": 16, "value_counts": {"0": 374, "6": 3, "10": 2, "11": 1, "12": 1, "132": 1, "18": 1, "24": 1, "28": 1, "36": 1, "39": 1, "4": 1, "5": 1, "7": 1, "8": 1, "9": 1}}
+
+### Sheet "2008": 406 rows x 29 columns (Excel rows 1..406, columns A..AC)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=2008-09 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | N=Grade
+r5: A=Site Code | B=Site | C=District | D=Classification | E=Brumfield v. Dodd | F=Total Enrolled | G=Male | H=Female | I=American Indian or Alaskan | J=Asian | K=Black or African American | L=Hispanic / Latino | M=White | N=PK4 | O=K | P=01 | Q=02 | R=03 | S=04 | T=05 | U=06 | V=07 | W=08 | X=09 | Y=10 | Z=11 | AA=12 | AB=SpEd 3-5 | AC=SpEd 6-21
+r6: A=500003 | B=Loyola College Preparatory School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=289 | G=151 | H=138 | I=0 | J=0 | K=19 | L=1 | M=269 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=105 | Z=102 | AA=82 | AB=0 | AC=0
+r7: A=500004 | B=Loyola College Preparatory Jr. High School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=114 | G=53 | H=61 | I=0 | J=0 | K=12 | L=3 | M=99 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=114 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r8: A=500005 | B=Jesus Good Shepherd School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=315 | G=170 | H=145 | I=0 | J=10 | K=2 | L=7 | M=296 | N=69 | O=36 | P=34 | Q=36 | R=33 | S=35 | T=38 | U=34 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r9: A=500007 | B=Our Lady of the Blessed Sacrament Academy (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=85 | G=42 | H=43 | I=0 | J=0 | K=84 | L=1 | M=0 | N=76 | O=9 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r10: A=500008 | B=Our Lady of Fatima School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=178 | G=85 | H=93 | I=0 | J=10 | K=101 | L=1 | M=66 | N=93 | O=15 | P=11 | Q=11 | R=13 | S=15 | T=13 | U=7 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r11: A=500010 | B=St. Frederick High School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=242 | G=123 | H=119 | I=1 | J=5 | K=22 | L=2 | M=212 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=36 | W=48 | X=46 | Y=39 | Z=43 | AA=30 | AB=0 | AC=0
+r12: A=500011 | B=St. John Berchmans Cathedral School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=226 | G=116 | H=110 | I=3 | J=25 | K=31 | L=12 | M=155 | N=34 | O=19 | P=20 | Q=25 | R=21 | S=22 | T=20 | U=18 | V=22 | W=25 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r13: A=500020 | B=St. Joseph School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=415 | G=196 | H=219 | I=4 | J=13 | K=11 | L=16 | M=371 | N=43 | O=47 | P=35 | Q=52 | R=38 | S=40 | T=46 | U=35 | V=36 | W=43 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r14: A=501003 | B=Holy Savior Menard Central High School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=498 | G=247 | H=251 | I=2 | J=4 | K=18 | L=9 | M=465 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=82 | W=94 | X=83 | Y=87 | Z=88 | AA=64 | AB=0 | AC=0
+r15: A=501011 | B=Our Lady of Prompt Succor School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=504 | G=246 | H=258 | I=1 | J=3 | K=12 | L=6 | M=482 | N=78 | O=57 | P=60 | Q=49 | R=70 | S=72 | T=61 | U=57 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r16: A=501013 | B=Sacred Heart School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=316 | G=158 | H=158 | I=0 | J=1 | K=2 | L=3 | M=310 | N=42 | O=49 | P=29 | Q=32 | R=30 | S=28 | T=27 | U=28 | V=26 | W=25 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r17: A=501014 | B=St. Anthony of Padua School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=236 | G=108 | H=128 | I=1 | J=4 | K=5 | L=3 | M=223 | N=26 | O=26 | P=24 | Q=22 | R=30 | S=29 | T=24 | U=21 | V=24 | W=10 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r18: A=501016 | B=St. Frances Cabrini School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=131 | G=68 | H=63 | I=3 | J=7 | K=26 | L=3 | M=92 | N=9 | O=7 | P=15 | Q=12 | R=11 | S=21 | T=19 | U=17 | V=7 | W=13 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r19: A=501022 | B=St. Mary's Elementary & High School (C) | C=NATCHITOCHES | D=APPROVED | E=1976-08-26 | F=429 | G=228 | H=201 | I=4 | J=5 | K=8 | L=14 | M=398 | N=26 | O=35 | P=20 | Q=22 | R=29 | S=29 | T=38 | U=25 | V=26 | W=37 | X=36 | Y=39 | Z=35 | AA=32 | AB=0 | AC=0
+r20: A=501023 | B=St. Mary's Assumption School, Cottonport (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=248 | G=124 | H=124 | I=0 | J=1 | K=10 | L=1 | M=236 | N=32 | O=24 | P=19 | Q=23 | R=25 | S=25 | T=25 | U=27 | V=29 | W=19 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r21: A=501027 | B=St. Rita School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=170 | G=84 | H=86 | I=3 | J=3 | K=11 | L=5 | M=148 | N=18 | O=22 | P=18 | Q=13 | R=21 | S=25 | T=14 | U=23 | V=13 | W=3 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r22: A=501034 | B=St. Joseph Elementary & High School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=221 | G=104 | H=117 | I=1 | J=0 | K=6 | L=0 | M=214 | N=13 | O=13 | P=8 | Q=17 | R=15 | S=19 | T=16 | U=18 | V=26 | W=15 | X=19 | Y=14 | Z=20 | AA=8 | AB=0 | AC=0
+r23: A=502001 | B=Ascension Diocesan Regional School (C) | C=ASCENSION | D=APPROVED | E=1976-08-26 | F=549 | G=246 | H=303 | I=0 | J=0 | K=78 | L=0 | M=471 | N=43 | O=28 | P=38 | Q=38 | R=40 | S=37 | T=40 | U=30 | V=42 | W=38 | X=45 | Y=52 | Z=37 | AA=41 | AB=0 | AC=0
+r24: A=502002 | B=Catholic High School (Boys) (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=715 | G=715 | H=0 | I=1 | J=6 | K=34 | L=6 | M=668 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=266 | Z=252 | AA=197 | AB=0 | AC=0
+r25: A=502003 | B=Catholic High of Pointe Coupee (C) | C=POINTE COUPEE | D=APPROVED | E=1976-08-26 | F=318 | G=177 | H=141 | I=0 | J=0 | K=43 | L=0 | M=275 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=51 | W=56 | X=50 | Y=49 | Z=52 | AA=60 | AB=0 | AC=0
+r26: A=502004 | B=St. Peter Chanel Interparochial School | C=ST. JAMES | D=APPROVED | E=1976-08-26 | F=244 | G=105 | H=139 | I=0 | J=3 | K=21 | L=0 | M=220 | N=34 | O=25 | P=19 | Q=27 | R=30 | S=27 | T=28 | U=25 | V=22 | W=7 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r27: A=502005 | B=Holy Family School (C) | C=WEST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=414 | G=194 | H=220 | I=1 | J=0 | K=35 | L=0 | M=378 | N=0 | O=36 | P=49 | Q=40 | R=52 | S=52 | T=50 | U=50 | V=36 | W=49 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r28: A=502006 | B=Holy Ghost School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=768 | G=387 | H=381 | I=0 | J=11 | K=8 | L=8 | M=741 | N=66 | O=78 | P=81 | Q=71 | R=80 | S=76 | T=77 | U=82 | V=79 | W=78 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r29: A=502007 | B=Mater Dolorosa School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=174 | G=90 | H=84 | I=0 | J=0 | K=16 | L=0 | M=158 | N=21 | O=22 | P=19 | Q=14 | R=16 | S=19 | T=20 | U=14 | V=16 | W=13 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r30: A=502008 | B=Most Blessed Sacrament School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=556 | G=277 | H=279 | I=1 | J=4 | K=2 | L=10 | M=539 | N=0 | O=60 | P=62 | Q=64 | R=61 | S=64 | T=62 | U=64 | V=57 | W=62 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r31: A=502009 | B=Our Lady of Mercy School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=837 | G=427 | H=410 | I=0 | J=20 | K=84 | L=12 | M=721 | N=68 | O=99 | P=87 | Q=80 | R=76 | S=91 | T=83 | U=79 | V=87 | W=87 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r32: A=502012 | B=Redemptorist Diocesan Regional High School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=371 | G=191 | H=180 | I=1 | J=6 | K=117 | L=6 | M=241 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=116 | Z=97 | AA=120 | AB=0 | AC=38
+r33: A=502013 | B=Sacred Heart Elementary School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=484 | G=228 | H=256 | I=0 | J=21 | K=144 | L=6 | M=313 | N=42 | O=53 | P=46 | Q=59 | R=45 | S=50 | T=50 | U=50 | V=43 | W=46 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r34: A=502015 | B=St. Aloysius School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=1135 | G=560 | H=575 | I=0 | J=11 | K=20 | L=16 | M=1088 | N=78 | O=125 | P=124 | Q=125 | R=119 | S=124 | T=119 | U=120 | V=104 | W=97 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r35: A=502016 | B=St. Alphonsus School (C) | C=CENTRAL COMMUNITY | D=APPROVED | E=1976-08-26 | F=459 | G=244 | H=215 | I=0 | J=5 | K=8 | L=6 | M=440 | N=21 | O=40 | P=42 | Q=32 | R=55 | S=51 | T=48 | U=50 | V=62 | W=58 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+... sampled rows:
+r107: A=505004 | B=Our Lady Immaculate School (C) | C=JEFFERSON DAVIS | D=APPROVED | E=1976-08-26 | F=270 | G=141 | H=129 | I=4 | J=0 | K=7 | L=0 | M=259 | N=26 | O=32 | P=32 | Q=26 | R=34 | S=30 | T=26 | U=26 | V=18 | W=20 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r114: A=505012 | B=St. Louis Catholic Freshman HS (C) | C=CALCASIEU | D=APPROVED | E=1976-08-26 | F=191 | G=98 | H=93 | I=0 | J=1 | K=24 | L=2 | M=164 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=191 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r119: A=506007 | B=Ascension of Our Lord School (C) | C=ST. JOHN | D=APPROVED | E=1981-07-22 | F=358 | G=178 | H=180 | I=0 | J=18 | K=111 | L=9 | M=220 | N=0 | O=43 | P=40 | Q=40 | R=40 | S=43 | T=36 | U=43 | V=34 | W=39 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r125: A=506016 | B=De LaSalle Junior High School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=154 | G=86 | H=68 | I=0 | J=7 | K=34 | L=8 | M=105 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=52 | X=93 | Y=0 | Z=0 | AA=0 | AB=0 | AC=9
+r128: A=506021 | B=Holy Name of Jesus School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=495 | G=287 | H=208 | I=1 | J=11 | K=73 | L=22 | M=388 | N=48 | O=64 | P=49 | Q=78 | R=67 | S=60 | T=52 | U=37 | V=40 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r141: A=506044 | B=Our Lady of Prompt Succor School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=269 | G=135 | H=134 | I=3 | J=35 | K=87 | L=11 | M=133 | N=37 | O=23 | P=19 | Q=24 | R=28 | S=27 | T=16 | U=41 | V=35 | W=19 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r150: A=506058 | B=St. Ann School (C) | C=JEFFERSON | D=APPROVED | E=1978-12-14 | F=830 | G=398 | H=432 | I=0 | J=22 | K=3 | L=72 | M=733 | N=82 | O=99 | P=100 | Q=88 | R=101 | S=84 | T=98 | U=84 | V=94 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r153: A=506061 | B=St. Augustine Senior High School (C) | C=ORLEANS | D=APPROVED | E=1991-10-01 | F=387 | G=387 | H=0 | I=0 | J=0 | K=387 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=154 | Z=111 | AA=122 | AB=0 | AC=0
+r171: A=506095 | B=St. Mary's Academy (Girls) (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=648 | G=133 | H=515 | I=0 | J=4 | K=644 | L=0 | M=0 | N=88 | O=36 | P=37 | Q=23 | R=23 | S=33 | T=33 | U=33 | V=29 | W=66 | X=71 | Y=59 | Z=61 | AA=56 | AB=0 | AC=0
+r189: A=506123 | B=De La Salle Senior High School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=303 | G=176 | H=127 | I=0 | J=7 | K=84 | L=21 | M=191 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=103 | Z=101 | AA=93 | AB=0 | AC=6
+r199: A=506138 | B=St. Scholastica Academy | C=ST. TAMMANY | D=APPROVED | E=1976-08-26 | F=779 | G=0 | H=779 | I=1 | J=13 | K=7 | L=16 | M=742 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=149 | X=159 | Y=156 | Z=172 | AA=143 | AB=0 | AC=0
+r203: A=506157 | B=Good Shepherd Nativity Mission School (C) | C=ORLEANS | D=APPROVED | E=2002-12-12 | F=83 | G=34 | H=49 | I=0 | J=0 | K=83 | L=0 | M=0 | N=0 | O=17 | P=0 | Q=0 | R=15 | S=15 | T=15 | U=13 | V=8 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r216: A=527001 | B=Bishop Noland Episcopal Day School | C=CALCASIEU | D=APPROVED | E=1976-08-26 | F=312 | G=162 | H=150 | I=0 | J=29 | K=22 | L=3 | M=258 | N=42 | O=31 | P=34 | Q=36 | R=22 | S=34 | T=30 | U=23 | V=34 | W=26 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r227: A=540001 | B=Gables Academy | C=EAST BATON ROUGE | D=APPROVED | E=1979-12-13 | F=82 | G=55 | H=27 | I=0 | J=0 | K=25 | L=1 | M=56 | N=0 | O=0 | P=0 | Q=3 | R=0 | S=1 | T=4 | U=6 | V=6 | W=4 | X=18 | Y=17 | Z=11 | AA=12 | AB=0 | AC=0
+r241: A=561001 | B=Faith Lutheran School | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=86 | G=47 | H=39 | I=0 | J=0 | K=2 | L=0 | M=84 | N=6 | O=11 | P=3 | Q=11 | R=7 | S=7 | T=4 | U=9 | V=17 | W=11 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r242: A=562001 | B=Heritage Academy | C=JEFFERSON | D=APPROVED | E=1990-03-22 | F=90 | G=56 | H=34 | I=0 | J=0 | K=50 | L=19 | M=21 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=7 | W=11 | X=24 | Y=16 | Z=11 | AA=21 | AB=0 | AC=0
+r265: A=618001 | B=The Louise S. McGehee School (GIRLS) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=448 | G=0 | H=448 | I=0 | J=8 | K=62 | L=3 | M=375 | N=40 | O=53 | P=34 | Q=25 | R=31 | S=36 | T=29 | U=26 | V=26 | W=30 | X=27 | Y=31 | Z=28 | AA=32 | AB=0 | AC=0
+r277: A=634001 | B=River Oaks School | C=OUACHITA | D=APPROVED | E=1983-03-24 | F=362 | G=192 | H=170 | I=0 | J=21 | K=8 | L=0 | M=333 | N=0 | O=24 | P=32 | Q=25 | R=25 | S=21 | T=24 | U=22 | V=31 | W=23 | X=34 | Y=41 | Z=30 | AA=30 | AB=0 | AC=0
+r290: A=656001 | B=Old Bethel Christian Academy | C=CALDWELL | D=APPROVED | F=74 | G=38 | H=36 | I=0 | J=0 | K=0 | L=0 | M=74 | N=10 | O=9 | P=4 | Q=6 | R=7 | S=9 | T=13 | U=13 | V=3 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r308: A=694001 | B=Brighton School | C=EAST BATON ROUGE | D=APPROVED | E=2006-01-09 | F=189 | G=128 | H=61 | I=0 | J=0 | K=21 | L=3 | M=165 | N=0 | O=4 | P=4 | Q=13 | R=24 | S=22 | T=10 | U=12 | V=25 | W=20 | X=16 | Y=10 | Z=11 | AA=18 | AB=0 | AC=0
+r309: A=702001 | B=Hosanna Christian Academy (AG) | C=EAST BATON ROUGE | D=APPROVED | E=1983-02-24 | F=412 | G=174 | H=238 | I=0 | J=8 | K=230 | L=7 | M=167 | N=0 | O=0 | P=32 | Q=36 | R=34 | S=39 | T=25 | U=19 | V=31 | W=33 | X=49 | Y=40 | Z=40 | AA=34 | AB=0 | AC=0
+r313: A=717001 | B=Acadia Christian Academy (CC) | C=IBERIA | D=NOPRIORYRCLASS | F=17 | G=17 | H=0 | I=17 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=1 | T=0 | U=3 | V=0 | W=0 | X=5 | Y=2 | Z=3 | AA=3 | AB=0 | AC=0
+r315: A=722001 | B=Jehovah-Jireh Christian Academy | C=EAST BATON ROUGE | D=APPROVED | E=1984-04-26 | F=209 | G=118 | H=91 | I=0 | J=0 | K=209 | L=0 | M=0 | N=21 | O=14 | P=16 | Q=11 | R=15 | S=8 | T=13 | U=15 | V=9 | W=14 | X=20 | Y=17 | Z=19 | AA=17 | AB=0 | AC=0
+r322: A=737001 | B=Community Christian Academy | C=LIVINGSTON | D=APPROVED | E=1984-09-27 | F=117 | G=53 | H=64 | I=1 | J=0 | K=21 | L=3 | M=92 | N=37 | O=11 | P=8 | Q=8 | R=6 | S=9 | T=5 | U=3 | V=9 | W=4 | X=6 | Y=8 | Z=1 | AA=2 | AB=0 | AC=0
+r325: A=753001 | B=American Child Day Care Center | C=CADDO | D=APPROVED | E=1986-06-26 | F=58 | G=25 | H=33 | I=0 | J=0 | K=30 | L=0 | M=28 | N=46 | O=12 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r339: A=845001 | B=Bethany Christian School | C=CITY OF BAKER | D=APPROVED | E=1995-06-22 | F=415 | G=159 | H=256 | I=0 | J=0 | K=201 | L=9 | M=205 | N=0 | O=15 | P=30 | Q=18 | R=29 | S=33 | T=36 | U=38 | V=23 | W=35 | X=37 | Y=44 | Z=42 | AA=35 | AB=0 | AC=0
+r366: A=933001 | B=Faith Academy | C=ASCENSION | D=APPROVED | E=2001-06-28 | F=365 | G=182 | H=183 | I=1 | J=7 | K=79 | L=16 | M=262 | N=38 | O=41 | P=33 | Q=45 | R=43 | S=37 | T=37 | U=25 | V=42 | W=24 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r374: A=953001 | B=Good Shepherd Montessori School | C=ST. LANDRY | D=APPROVED | E=2000-11-02 | F=23 | G=7 | H=16 | I=0 | J=0 | K=1 | L=0 | M=22 | N=5 | O=18 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r386: A=967001 | B=Stepping Stones Montessori School | C=JEFFERSON | D=APPROVED | F=48 | G=27 | H=21 | I=0 | J=4 | K=8 | L=7 | M=29 | N=32 | O=16 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r394: A=990001 | B=Trinity Christian Academy | C=ZACHARY COMMUNITY | D=APPROVED | E=2008-10-16 | F=20 | G=13 | H=7 | I=0 | J=0 | K=19 | L=0 | M=1 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=4 | X=3 | Y=7 | Z=4 | AA=0 | AB=0 | AC=0
+... last rows:
+r399: A=997001 | B=Happy Kids Preschool and Kindergarten | C=ORLEANS | D=APPROVED | E=2004-06-17 | F=30 | G=14 | H=16 | I=0 | J=0 | K=30 | L=0 | M=0 | N=20 | O=10 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r400: A=L08001 | B=Shiloh Baptist Early Learning Academy | C=EAST BATON ROUGE | D=APPROVED | E=2002-10-17 | F=33 | G=16 | H=17 | I=0 | J=0 | K=33 | L=0 | M=0 | N=18 | O=8 | P=7 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r401: A=P26001 | B=Faith Academy | C=JEFFERSON | D=APPROVED | E=2004-10-20 | F=181 | G=86 | H=95 | I=0 | J=0 | K=178 | L=2 | M=1 | N=52 | O=30 | P=25 | Q=23 | R=16 | S=14 | T=15 | U=6 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r402: A=R38001 | B=Felicianas Alternative School | C=EAST FELICIANA | D=APPROVED | E=1994-06-23 | F=30 | G=30 | H=0 | I=0 | J=0 | K=22 | L=0 | M=8 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=3 | T=1 | U=6 | V=8 | W=6 | X=4 | Y=2 | Z=0 | AA=0 | AB=0 | AC=0
+r403: A=R46001 | B=Youth Challenge Program-Camp Beauregard | C=RAPIDES | D=APPROVED | E=1997-04-24 | F=249 | G=203 | H=46 | I=10 | J=4 | K=84 | L=7 | M=144 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=249 | AA=0 | AB=0 | AC=0
+r404: A=R46002 | B=Youth Challenge Program-Gillis Long | C=IBERVILLE | D=APPROVED | E=2001-08-21 | F=258 | G=204 | H=54 | I=1 | J=0 | K=110 | L=4 | M=143 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=258 | AA=0 | AB=0 | AC=0
+r405: A=R46003 | B=Youth Challenge Program-Camp Minden | C=WEBSTER | D=APPROVED | E=2005-01-20 | F=137 | G=109 | H=28 | I=3 | J=0 | K=38 | L=3 | M=93 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=137 | AA=0 | AB=0 | AC=0
+r406: A=R65001 | B=Red River Academy | C=RAPIDES | D=APPROVED | E=2007-08-16 | F=114 | G=61 | H=53 | I=1 | J=11 | K=8 | L=18 | M=76 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=2 | W=9 | X=25 | Y=27 | Z=24 | AA=27 | AB=0 | AC=0
+... column profiles (data rows below Excel row 5):
+  A [Site Code]: {"non_empty": 401, "distinct": 401, "top_values": {"500003": 1, "500004": 1, "500005": 1, "500007": 1, "500008": 1, "500010": 1}}
+  B [Site]: {"non_empty": 401, "distinct": 379, "top_values": {"Our Lady of Prompt Succor School (C)": 3, "St. Joseph School (C)": 3, "St. Peter School (C)": 3, "St. Rita School (C)": 3, "Academy of the Sacred Heart (Girls) (C)": 2, "Faith Academy": 2}}
+  C [District]: {"non_empty": 401, "distinct": 57, "top_values": {"ORLEANS": 64, "JEFFERSON": 56, "EAST BATON ROUGE": 55, "LAFAYETTE": 22, "ST. TAMMANY": 20, "CADDO": 16}}
+  D [Classification]: {"non_empty": 401, "distinct": 6, "value_counts": {"APPROVED": 386, "PROV. APPROVED": 9, "NOPRIORYRCLASS": 3, "NOT APPLICABLE": 1, "PROB. APPROVED": 1, "UNAPPROVED": 1}}
+  E [Brumfield v. Dodd]: {"non_empty": 366, "date_min": "1976-08-26", "date_max": "2009-05-21", "distinct": 102, "top_values": {"1976-08-26": 201, "1999-08-26": 6, "2009-01-15": 6, "1981-07-22": 4, "1983-09-22": 4, "1984-03-22": 4}}
+  F [Total Enrolled]: {"non_empty": 401, "distinct": 301, "top_values": {"85": 5, "166": 4, "125": 3, "15": 3, "174": 3, "185": 3}}
+  G [Male]: {"non_empty": 401, "distinct": 238, "top_values": {"0": 18, "86": 6, "14": 5, "47": 5, "88": 5, "91": 5}}
+  H [Female]: {"non_empty": 401, "distinct": 234, "top_values": {"0": 24, "11": 5, "39": 5, "100": 4, "138": 4, "21": 4}}
+  I [American Indian or Alaskan]: {"non_empty": 401, "distinct": 17, "value_counts": {"0": 265, "1": 59, "2": 25, "3": 20, "6": 8, "4": 5, "5": 5, "8": 5, "10": 1, "15": 1, "16": 1, "17": 1, "20": 1, "22": 1, "221": 1, "7": 1, "83": 1}}
+  J [Asian]: {"non_empty": 401, "distinct": 48, "top_values": {"0": 109, "1": 44, "3": 32, "2": 29, "4": 26, "5": 19}}
+  K [Black or African American]: {"non_empty": 401, "distinct": 128, "top_values": {"1": 19, "8": 18, "0": 16, "2": 16, "5": 13, "7": 12}}
+  L [Hispanic / Latino]: {"non_empty": 401, "distinct": 44, "top_values": {"0": 107, "1": 41, "2": 41, "3": 27, "4": 17, "6": 17}}
+  M [White]: {"non_empty": 401, "distinct": 284, "top_values": {"0": 42, "1": 7, "3": 6, "91": 4, "142": 3, "16": 3}}
+  N [PK4]: {"non_empty": 401, "distinct": 85, "top_values": {"0": 165, "40": 11, "21": 8, "37": 8, "19": 7, "32": 7}}
+  O [K]: {"non_empty": 401, "distinct": 86, "top_values": {"0": 111, "11": 10, "15": 9, "17": 9, "18": 9, "24": 8}}
+  P [01]: {"non_empty": 401, "distinct": 85, "top_values": {"0": 114, "19": 11, "22": 11, "18": 10, "20": 10, "23": 9}}
+  Q [02]: {"non_empty": 401, "distinct": 81, "top_values": {"0": 119, "11": 11, "24": 10, "25": 10, "10": 8, "23": 8}}
+  R [03]: {"non_empty": 401, "distinct": 86, "top_values": {"0": 123, "15": 11, "25": 10, "13": 8, "34": 8, "17": 7}}
+  S [04]: {"non_empty": 401, "distinct": 85, "top_values": {"0": 121, "24": 10, "29": 9, "9": 9, "1": 8, "15": 8}}
+  T [05]: {"non_empty": 401, "distinct": 87, "top_values": {"0": 119, "13": 10, "5": 9, "24": 8, "12": 7, "19": 7}}
+  U [06]: {"non_empty": 401, "distinct": 88, "top_values": {"0": 123, "22": 11, "25": 10, "12": 9, "13": 9, "14": 9}}
+  V [07]: {"non_empty": 401, "distinct": 87, "top_values": {"0": 130, "19": 13, "26": 9, "13": 8, "24": 8, "7": 8}}
+  W [08]: {"non_empty": 401, "distinct": 91, "top_values": {"0": 136, "14": 9, "22": 9, "23": 9, "7": 9, "10": 8}}
+  X [09]: {"non_empty": 401, "distinct": 88, "top_values": {"0": 254, "15": 5, "20": 5, "11": 4, "13": 4, "25": 4}}
+  Y [10]: {"non_empty": 401, "distinct": 83, "top_values": {"0": 255, "2": 7, "14": 6, "11": 5, "1": 4, "13": 4}}
+  Z [11]: {"non_empty": 401, "distinct": 89, "top_values": {"0": 256, "11": 5, "19": 5, "6": 5, "7": 5, "2": 4}}
+  AA [12]: {"non_empty": 401, "distinct": 84, "top_values": {"0": 262, "8": 7, "14": 5, "2": 5, "30": 5, "49": 4}}
+  AB [SpEd 3-5]: {"non_empty": 401, "distinct": 3, "value_counts": {"0": 399, "37": 1, "4": 1}}
+  AC [SpEd 6-21]: {"non_empty": 401, "distinct": 13, "value_counts": {"0": 385, "9": 3, "6": 2, "7": 2, "11": 1, "133": 1, "14": 1, "15": 1, "18": 1, "2": 1, "21": 1, "38": 1, "4": 1}}
+
+### Sheet "2009": 403 rows x 29 columns (Excel rows 1..403, columns A..AC)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=2009-10 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | N=Grade
+r5: A=Site Code | B=Site | C=District | D=Classification | E=Brumfield v. Dodd | F=Total Enrolled | G=Male | H=Female | I=American Indian or Alaskan | J=Asian | K=Black or African American | L=Hispanic / Latino | M=White | N=PK4 | O=K | P=01 | Q=02 | R=03 | S=04 | T=05 | U=06 | V=07 | W=08 | X=09 | Y=10 | Z=11 | AA=12 | AB=SpEd 3-5 | AC=SpEd 6-21
+r6: A=500003 | B=Loyola College Preparatory School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=313 | G=167 | H=146 | I=0 | J=1 | K=24 | L=3 | M=285 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=108 | Z=106 | AA=99 | AB=0 | AC=0
+r7: A=500004 | B=Loyola College Preparatory Jr. High School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=118 | G=57 | H=61 | I=0 | J=2 | K=8 | L=2 | M=106 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=118 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r8: A=500005 | B=Jesus Good Shepherd School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=306 | G=154 | H=152 | I=0 | J=8 | K=6 | L=6 | M=286 | N=69 | O=38 | P=36 | Q=31 | R=35 | S=29 | T=31 | U=37 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r9: A=500007 | B=Our Lady of the Blessed Sacrament Academy (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=122 | G=43 | H=79 | I=0 | J=0 | K=121 | L=0 | M=1 | N=105 | O=17 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r10: A=500008 | B=Our Lady of Fatima School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=178 | G=71 | H=107 | I=0 | J=6 | K=101 | L=0 | M=71 | N=91 | O=16 | P=9 | Q=8 | R=13 | S=13 | T=12 | U=16 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r11: A=500010 | B=St. Frederick High School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=228 | G=126 | H=102 | I=0 | J=9 | K=21 | L=1 | M=197 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=39 | W=36 | X=32 | Y=38 | Z=40 | AA=43 | AB=0 | AC=0
+r12: A=500011 | B=St. John Berchmans Cathedral School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=235 | G=117 | H=118 | I=5 | J=28 | K=26 | L=11 | M=165 | N=34 | O=23 | P=21 | Q=24 | R=24 | S=20 | T=24 | U=26 | V=17 | W=22 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r13: A=500020 | B=St. Joseph School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=487 | G=234 | H=253 | I=4 | J=16 | K=16 | L=16 | M=435 | N=81 | O=48 | P=44 | Q=36 | R=56 | S=41 | T=47 | U=54 | V=40 | W=40 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r14: A=501003 | B=Holy Savior Menard Central High School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=488 | G=241 | H=247 | I=2 | J=5 | K=27 | L=6 | M=448 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=75 | W=90 | X=76 | Y=76 | Z=80 | AA=91 | AB=0 | AC=0
+r15: A=501011 | B=Our Lady of Prompt Succor School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=579 | G=274 | H=305 | I=3 | J=2 | K=16 | L=9 | M=549 | N=85 | O=64 | P=69 | Q=65 | R=56 | S=85 | T=85 | U=70 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r16: A=501013 | B=Sacred Heart School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=327 | G=165 | H=162 | I=0 | J=1 | K=2 | L=5 | M=319 | N=50 | O=43 | P=46 | Q=27 | R=29 | S=29 | T=29 | U=25 | V=27 | W=22 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r17: A=501014 | B=St. Anthony of Padua School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=227 | G=106 | H=121 | I=0 | J=0 | K=6 | L=0 | M=221 | N=19 | O=28 | P=23 | Q=22 | R=19 | S=28 | T=27 | U=25 | V=21 | W=15 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r18: A=501016 | B=St. Frances Cabrini School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=134 | G=73 | H=61 | I=2 | J=5 | K=31 | L=4 | M=92 | N=10 | O=11 | P=10 | Q=16 | R=10 | S=12 | T=21 | U=21 | V=16 | W=7 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r19: A=501022 | B=St. Mary's Elementary & High School (C) | C=NATCHITOCHES | D=APPROVED | E=1976-08-26 | F=412 | G=215 | H=197 | I=9 | J=2 | K=9 | L=10 | M=382 | N=19 | O=36 | P=29 | Q=20 | R=22 | S=33 | T=27 | U=36 | V=30 | W=24 | X=40 | Y=33 | Z=35 | AA=28 | AB=0 | AC=0
+r20: A=501023 | B=St. Mary's Assumption School, Cottonport (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=243 | G=122 | H=121 | I=0 | J=1 | K=9 | L=1 | M=232 | N=33 | O=25 | P=24 | Q=18 | R=21 | S=23 | T=25 | U=26 | V=27 | W=21 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r21: A=501034 | B=St. Joseph Elementary & High School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=234 | G=103 | H=131 | I=1 | J=1 | K=7 | L=0 | M=225 | N=13 | O=11 | P=12 | Q=9 | R=18 | S=20 | T=22 | U=19 | V=19 | W=20 | X=19 | Y=16 | Z=14 | AA=22 | AB=0 | AC=0
+r22: A=502001 | B=Ascension Diocesan Regional School (C) | C=ASCENSION | D=APPROVED | E=1976-08-26 | F=516 | G=244 | H=272 | I=0 | J=0 | K=67 | L=0 | M=449 | N=45 | O=23 | P=28 | Q=33 | R=37 | S=41 | T=33 | U=38 | V=31 | W=41 | X=33 | Y=44 | Z=51 | AA=38 | AB=0 | AC=0
+r23: A=502002 | B=Catholic High School (Boys) (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=749 | G=749 | H=0 | I=2 | J=9 | K=36 | L=6 | M=696 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=250 | Z=254 | AA=245 | AB=0 | AC=0
+r24: A=502003 | B=Catholic High of Pointe Coupee (C) | C=POINTE COUPEE | D=APPROVED | E=1976-08-26 | F=318 | G=159 | H=159 | I=0 | J=5 | K=42 | L=0 | M=271 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=46 | W=61 | X=60 | Y=50 | Z=49 | AA=52 | AB=0 | AC=0
+r25: A=502004 | B=St. Peter Chanel Interparochial School | C=ST. JAMES | D=APPROVED | E=1976-08-26 | F=250 | G=107 | H=143 | I=0 | J=4 | K=18 | L=0 | M=228 | N=35 | O=35 | P=25 | Q=20 | R=25 | S=31 | T=22 | U=27 | V=14 | W=16 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r26: A=502005 | B=Holy Family School (C) | C=WEST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=426 | G=201 | H=225 | I=0 | J=0 | K=25 | L=0 | M=401 | N=30 | O=49 | P=38 | Q=42 | R=41 | S=53 | T=53 | U=43 | V=45 | W=32 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r27: A=502006 | B=Holy Ghost School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=773 | G=383 | H=390 | I=1 | J=10 | K=15 | L=10 | M=737 | N=85 | O=72 | P=76 | Q=76 | R=69 | S=81 | T=77 | U=79 | V=81 | W=77 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r28: A=502007 | B=Mater Dolorosa School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=172 | G=85 | H=87 | I=0 | J=0 | K=13 | L=2 | M=157 | N=17 | O=19 | P=18 | Q=17 | R=13 | S=14 | T=20 | U=21 | V=14 | W=19 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r29: A=502008 | B=Most Blessed Sacrament School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=553 | G=278 | H=275 | I=1 | J=6 | K=2 | L=11 | M=533 | N=0 | O=60 | P=60 | Q=62 | R=61 | S=62 | T=66 | U=63 | V=62 | W=57 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r30: A=502009 | B=Our Lady of Mercy School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=807 | G=412 | H=395 | I=0 | J=26 | K=78 | L=11 | M=692 | N=57 | O=80 | P=90 | Q=87 | R=78 | S=76 | T=90 | U=87 | V=79 | W=83 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r31: A=502012 | B=Redemptorist Diocesan Regional High School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=322 | G=181 | H=141 | I=0 | J=7 | K=122 | L=4 | M=189 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=84 | Z=103 | AA=91 | AB=0 | AC=44
+r32: A=502013 | B=Sacred Heart of Jesus School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=495 | G=245 | H=250 | I=0 | J=24 | K=165 | L=5 | M=301 | N=47 | O=55 | P=51 | Q=43 | R=55 | S=43 | T=55 | U=55 | V=54 | W=37 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r33: A=502015 | B=St. Aloysius School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=1158 | G=580 | H=578 | I=0 | J=11 | K=25 | L=18 | M=1104 | N=73 | O=126 | P=130 | Q=119 | R=121 | S=120 | T=125 | U=121 | V=119 | W=104 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r34: A=502016 | B=St. Alphonsus School (C) | C=CENTRAL COMMUNITY | D=APPROVED | E=1976-08-26 | F=427 | G=217 | H=210 | I=0 | J=6 | K=8 | L=1 | M=412 | N=28 | O=37 | P=40 | Q=42 | R=36 | S=53 | T=51 | U=44 | V=44 | W=52 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r35: A=502018 | B=St. Elizabeth School (C) | C=ASSUMPTION | D=APPROVED | E=1976-08-26 | F=224 | G=108 | H=116 | I=0 | J=1 | K=38 | L=0 | M=185 | N=21 | O=21 | P=23 | Q=24 | R=29 | S=25 | T=30 | U=19 | V=14 | W=18 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+... sampled rows:
+r107: A=505004 | B=Our Lady Immaculate School (C) | C=JEFFERSON DAVIS | D=APPROVED | E=1976-08-26 | F=259 | G=135 | H=124 | I=4 | J=2 | K=8 | L=0 | M=245 | N=24 | O=26 | P=29 | Q=32 | R=28 | S=33 | T=28 | U=26 | V=18 | W=15 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r114: A=505012 | B=St. Louis Catholic Freshman HS (C) | C=CALCASIEU | D=APPROVED | E=1976-08-26 | F=161 | G=89 | H=72 | I=0 | J=1 | K=29 | L=0 | M=131 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=161 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r119: A=506007 | B=Ascension of Our Lord School (C) | C=ST. JOHN | D=APPROVED | E=1981-07-22 | F=318 | G=159 | H=159 | I=0 | J=19 | K=94 | L=21 | M=184 | N=16 | O=31 | P=36 | Q=38 | R=29 | S=35 | T=37 | U=33 | V=38 | W=25 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r125: A=506016 | B=De LaSalle Junior High School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=143 | G=77 | H=66 | I=0 | J=6 | K=28 | L=7 | M=102 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=47 | X=96 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r128: A=506021 | B=Holy Name of Jesus School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=508 | G=294 | H=214 | I=1 | J=15 | K=67 | L=23 | M=402 | N=60 | O=52 | P=67 | Q=48 | R=78 | S=63 | T=56 | U=48 | V=36 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r141: A=506046 | B=Pope John Paul II High School (C) | C=ST. TAMMANY | D=APPROVED | E=1981-07-22 | F=373 | G=182 | H=191 | I=1 | J=7 | K=16 | L=12 | M=337 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=90 | Y=103 | Z=88 | AA=92 | AB=0 | AC=0
+r150: A=506059 | B=St. Anthony School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=211 | G=96 | H=115 | I=3 | J=3 | K=125 | L=13 | M=67 | N=35 | O=14 | P=24 | Q=17 | R=22 | S=22 | T=18 | U=23 | V=21 | W=15 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r153: A=506062 | B=St. Benilde School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=294 | G=133 | H=161 | I=1 | J=8 | K=11 | L=14 | M=260 | N=69 | O=31 | P=29 | Q=25 | R=26 | S=31 | T=20 | U=28 | V=35 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r171: A=506096 | B=St. Mary's Dominican High School (Girls) (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=919 | G=0 | H=919 | I=0 | J=36 | K=107 | L=30 | M=746 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=152 | X=215 | Y=181 | Z=180 | AA=191 | AB=0 | AC=0
+r189: A=506124 | B=St. Elizabeth Ann Seton School (C) | C=JEFFERSON | D=APPROVED | E=1984-03-22 | F=485 | G=243 | H=242 | I=0 | J=10 | K=33 | L=83 | M=359 | N=73 | O=48 | P=46 | Q=62 | R=47 | S=54 | T=44 | U=53 | V=58 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r199: A=506147 | B=Archbishop Hannan Junior High School (C) | C=ST. TAMMANY | D=APPROVED | E=1991-02-28 | F=146 | G=61 | H=85 | I=0 | J=0 | K=0 | L=3 | M=143 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=76 | X=70 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r203: A=506159 | B=St. Benedict the Moor (C) | C=ORLEANS | D=APPROVED | E=1998-10-29 | F=84 | G=42 | H=42 | I=0 | J=0 | K=82 | L=2 | M=0 | N=17 | O=15 | P=13 | Q=14 | R=12 | S=13 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r216: A=528001 | B=Maranatha Montessori | C=EAST BATON ROUGE | D=APPROVED | E=2008-10-16 | F=8 | G=3 | H=5 | I=0 | J=1 | K=2 | L=0 | M=5 | N=6 | O=2 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r227: A=543002 | B=Runnels School | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=789 | G=374 | H=415 | I=0 | J=49 | K=20 | L=9 | M=711 | N=0 | O=51 | P=50 | Q=51 | R=51 | S=57 | T=59 | U=65 | V=66 | W=68 | X=65 | Y=71 | Z=73 | AA=62 | AB=0 | AC=0
+r241: A=560001 | B=Ecole Classique | C=JEFFERSON | D=APPROVED | E=1981-11-19 | F=304 | G=181 | H=123 | I=0 | J=7 | K=20 | L=18 | M=259 | N=32 | O=9 | P=14 | Q=15 | R=8 | S=17 | T=13 | U=12 | V=21 | W=27 | X=32 | Y=43 | Z=32 | AA=29 | AB=0 | AC=0
+r242: A=561001 | B=Faith Lutheran School | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=90 | G=47 | H=43 | I=0 | J=0 | K=1 | L=2 | M=87 | N=9 | O=7 | P=13 | Q=4 | R=14 | S=9 | T=5 | U=9 | V=5 | W=15 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r265: A=618001 | B=The Louise S. McGehee School (GIRLS) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=473 | G=0 | H=473 | I=0 | J=14 | K=61 | L=8 | M=390 | N=38 | O=48 | P=48 | Q=34 | R=26 | S=27 | T=38 | U=32 | V=27 | W=25 | X=39 | Y=29 | Z=34 | AA=28 | AB=0 | AC=0
+r277: A=632001 | B=Ouachita Christian School (CC) | C=OUACHITA | D=APPROVED | E=1976-08-26 | F=728 | G=386 | H=342 | I=1 | J=16 | K=30 | L=2 | M=679 | N=81 | O=43 | P=51 | Q=44 | R=44 | S=52 | T=55 | U=50 | V=54 | W=51 | X=54 | Y=50 | Z=53 | AA=46 | AB=0 | AC=0
+r290: A=652001 | B=Riverside Academy | C=ST. JOHN | D=APPROVED | E=1999-08-26 | F=741 | G=388 | H=353 | I=0 | J=12 | K=80 | L=12 | M=637 | N=0 | O=33 | P=35 | Q=46 | R=37 | S=55 | T=53 | U=50 | V=43 | W=71 | X=74 | Y=83 | Z=85 | AA=76 | AB=0 | AC=0
+r308: A=688001 | B=Christian Life Academy | C=EAST BATON ROUGE | D=APPROVED | E=1982-04-22 | F=532 | G=290 | H=242 | I=7 | J=31 | K=182 | L=12 | M=300 | N=0 | O=39 | P=33 | Q=25 | R=32 | S=36 | T=41 | U=26 | V=40 | W=41 | X=53 | Y=51 | Z=42 | AA=73 | AB=0 | AC=0
+r309: A=692003 | B=The Dunham School | C=EAST BATON ROUGE | D=APPROVED | E=1984-03-22 | F=795 | G=395 | H=400 | I=4 | J=10 | K=37 | L=5 | M=739 | N=32 | O=59 | P=68 | Q=50 | R=44 | S=58 | T=59 | U=42 | V=55 | W=69 | X=55 | Y=62 | Z=62 | AA=80 | AB=0 | AC=0
+r313: A=705001 | B=Greater Baton Rouge Hope Academy | C=EAST BATON ROUGE | D=APPROVED | E=2009-06-18 | F=70 | G=25 | H=45 | I=0 | J=0 | K=11 | L=0 | M=59 | N=0 | O=0 | P=0 | Q=0 | R=3 | S=0 | T=1 | U=1 | V=3 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=62
+r315: A=716001 | B=Epiphany Day School (E) | C=IBERIA | D=APPROVED | E=1982-05-27 | F=192 | G=98 | H=94 | I=1 | J=2 | K=35 | L=1 | M=153 | N=35 | O=26 | P=22 | Q=29 | R=23 | S=26 | T=31 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r322: A=735001 | B=Northlake Christian High School | C=ST. TAMMANY | D=APPROVED | E=1983-09-22 | F=382 | G=193 | H=189 | I=2 | J=1 | K=6 | L=9 | M=364 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=59 | W=59 | X=66 | Y=62 | Z=78 | AA=58 | AB=0 | AC=0
+r325: A=742001 | B=Assembly Christian School (AG) | C=IBERIA | D=APPROVED | E=1985-03-28 | F=257 | G=122 | H=135 | I=1 | J=9 | K=69 | L=7 | M=171 | N=7 | O=23 | P=12 | Q=16 | R=16 | S=17 | T=14 | U=16 | V=32 | W=18 | X=25 | Y=17 | Z=21 | AA=23 | AB=0 | AC=0
+r339: A=845001 | B=Bethany Christian School | C=CITY OF BAKER | D=APPROVED | E=1995-06-22 | F=369 | G=144 | H=225 | I=0 | J=2 | K=172 | L=8 | M=187 | N=0 | O=13 | P=16 | Q=26 | R=20 | S=24 | T=33 | U=39 | V=36 | W=20 | X=33 | Y=30 | Z=38 | AA=41 | AB=0 | AC=0
+r366: A=936001 | B=First Baptist Christian School | C=ST. TAMMANY | D=APPROVED | E=2004-05-20 | F=266 | G=134 | H=132 | I=0 | J=2 | K=37 | L=8 | M=219 | N=0 | O=0 | P=28 | Q=23 | R=23 | S=21 | T=20 | U=34 | V=22 | W=17 | X=25 | Y=18 | Z=28 | AA=7 | AB=0 | AC=0
+r374: A=956001 | B=Montessori Educational Center | C=RAPIDES | D=APPROVED | E=1982-04-22 | F=124 | G=56 | H=68 | I=0 | J=5 | K=24 | L=4 | M=91 | N=44 | O=21 | P=12 | Q=12 | R=9 | S=9 | T=10 | U=7 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r386: A=973001 | B=Northminster Montessori Preschool (P) | C=ST. TAMMANY | D=PROB. APPROVED | F=17 | G=6 | H=11 | I=0 | J=0 | K=0 | L=0 | M=17 | N=15 | O=2 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r394: A=994001 | B=Ecole Bilingue de la Nouvelle-Orleans | C=ORLEANS | D=APPROVED | E=2006-04-20 | F=98 | G=40 | H=58 | I=0 | J=5 | K=20 | L=6 | M=67 | N=25 | O=27 | P=16 | Q=9 | R=9 | S=9 | T=3 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+... last rows:
+r396: A=997001 | B=Happy Kids Preschool and Kindergarten | C=ORLEANS | D=APPROVED | E=2004-06-17 | F=30 | G=14 | H=16 | I=0 | J=0 | K=30 | L=0 | M=0 | N=20 | O=10 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r397: A=L08001 | B=Shiloh Baptist Early Learning Academy | C=EAST BATON ROUGE | D=APPROVED | E=2002-10-17 | F=22 | G=10 | H=12 | I=0 | J=0 | K=22 | L=0 | M=0 | N=8 | O=9 | P=5 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r398: A=P26001 | B=Faith Academy | C=JEFFERSON | D=APPROVED | E=2004-10-20 | F=156 | G=83 | H=73 | I=0 | J=0 | K=156 | L=0 | M=0 | N=52 | O=20 | P=21 | Q=14 | R=13 | S=15 | T=10 | U=11 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0
+r399: A=R38001 | B=Felicianas Alternative School | C=EAST FELICIANA | D=PROV. APPROVED | E=1994-06-23 | F=24 | G=24 | H=0 | I=0 | J=0 | K=20 | L=0 | M=4 | N=0 | O=0 | P=0 | Q=0 | R=2 | S=5 | T=3 | U=3 | V=5 | W=1 | X=3 | Y=2 | Z=0 | AA=0 | AB=0 | AC=0
+r400: A=R46001 | B=Youth Challenge Program-Camp Beauregard | C=RAPIDES | D=APPROVED | E=1997-04-24 | F=224 | G=186 | H=38 | I=3 | J=6 | K=84 | L=5 | M=126 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=224 | AA=0 | AB=0 | AC=0
+r401: A=R46002 | B=Youth Challenge Program-Gillis Long | C=IBERVILLE | D=APPROVED | E=2001-08-21 | F=257 | G=211 | H=46 | I=2 | J=1 | K=99 | L=5 | M=150 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=257 | AA=0 | AB=0 | AC=0
+r402: A=R46003 | B=Youth Challenge Program-Camp Minden | C=WEBSTER | D=APPROVED | E=2005-01-20 | F=142 | G=115 | H=27 | I=1 | J=0 | K=55 | L=7 | M=79 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=142 | AA=0 | AB=0 | AC=0
+r403: A=R65001 | B=Red River Academy | C=RAPIDES | D=APPROVED | E=2007-08-16 | F=82 | G=44 | H=38 | I=0 | J=6 | K=8 | L=6 | M=62 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=5 | W=7 | X=12 | Y=22 | Z=18 | AA=18 | AB=0 | AC=0
+... column profiles (data rows below Excel row 5):
+  A [Site Code]: {"non_empty": 398, "distinct": 398, "top_values": {"500003": 1, "500004": 1, "500005": 1, "500007": 1, "500008": 1, "500010": 1}}
+  B [Site]: {"non_empty": 398, "distinct": 376, "top_values": {"Our Lady of Prompt Succor School (C)": 3, "St. Joseph School (C)": 3, "St. Peter School (C)": 3, "Academy of the Sacred Heart (Girls) (C)": 2, "Faith Academy": 2, "First Baptist Christian School": 2}}
+  C [District]: {"non_empty": 398, "distinct": 57, "top_values": {"ORLEANS": 65, "JEFFERSON": 57, "EAST BATON ROUGE": 52, "LAFAYETTE": 22, "ST. TAMMANY": 20, "CADDO": 16}}
+  D [Classification]: {"non_empty": 398, "distinct": 4, "value_counts": {"APPROVED": 359, "PROV. APPROVED": 28, "NOT APPLICABLE": 8, "PROB. APPROVED": 3}}
+  E [Brumfield v. Dodd]: {"non_empty": 368, "date_min": "1976-08-26", "date_max": "2010-01-21", "distinct": 105, "top_values": {"1976-08-26": 200, "1999-08-26": 6, "2009-01-15": 6, "1981-07-22": 4, "1983-09-22": 4, "1984-03-22": 4}}
+  F [Total Enrolled]: {"non_empty": 398, "distinct": 313, "top_values": {"8": 4, "124": 3, "135": 3, "182": 3, "22": 3, "227": 3}}
+  G [Male]: {"non_empty": 398, "distinct": 247, "top_values": {"0": 16, "81": 6, "25": 5, "110": 4, "124": 4, "37": 4}}
+  H [Female]: {"non_empty": 398, "distinct": 238, "top_values": {"0": 25, "159": 6, "12": 4, "138": 4, "24": 4, "26": 4}}
+  I [American Indian or Alaskan]: {"non_empty": 398, "distinct": 16, "value_counts": {"0": 268, "1": 55, "2": 28, "3": 13, "4": 12, "5": 6, "6": 5, "7": 2, "9": 2, "10": 1, "13": 1, "15": 1, "209": 1, "22": 1, "8": 1, "91": 1}}
+  J [Asian]: {"non_empty": 398, "distinct": 50, "top_values": {"0": 98, "2": 44, "1": 42, "3": 27, "4": 25, "6": 21}}
+  K [Black or African American]: {"non_empty": 398, "distinct": 129, "top_values": {"0": 16, "1": 15, "2": 14, "7": 14, "4": 13, "8": 13}}
+  L [Hispanic / Latino]: {"non_empty": 398, "distinct": 44, "top_values": {"0": 114, "1": 37, "2": 33, "4": 22, "6": 19, "5": 18}}
+  M [White]: {"non_empty": 398, "distinct": 270, "top_values": {"0": 38, "1": 8, "2": 5, "7": 5, "3": 4, "353": 4}}
+  N [PK4]: {"non_empty": 398, "distinct": 82, "top_values": {"0": 158, "20": 11, "19": 9, "15": 8, "40": 8, "28": 6}}
+  O [K]: {"non_empty": 398, "distinct": 83, "top_values": {"0": 107, "13": 11, "9": 10, "24": 9, "17": 8, "22": 8}}
+  P [01]: {"non_empty": 398, "distinct": 86, "top_values": {"0": 111, "10": 10, "11": 10, "24": 10, "23": 9, "13": 8}}
+  Q [02]: {"non_empty": 398, "distinct": 87, "top_values": {"0": 114, "16": 12, "20": 11, "18": 9, "8": 9, "19": 8}}
+  R [03]: {"non_empty": 398, "distinct": 84, "top_values": {"0": 114, "26": 11, "15": 10, "23": 10, "25": 9, "9": 9}}
+  S [04]: {"non_empty": 398, "distinct": 84, "top_values": {"0": 113, "17": 10, "8": 9, "2": 8, "23": 8, "31": 8}}
+  T [05]: {"non_empty": 398, "distinct": 81, "top_values": {"0": 113, "16": 11, "10": 8, "14": 8, "2": 8, "27": 8}}
+  U [06]: {"non_empty": 398, "distinct": 88, "top_values": {"0": 119, "15": 11, "3": 10, "16": 9, "19": 8, "20": 8}}
+  V [07]: {"non_empty": 398, "distinct": 85, "top_values": {"0": 129, "13": 8, "15": 8, "22": 8, "27": 8, "10": 7}}
+  W [08]: {"non_empty": 398, "distinct": 89, "top_values": {"0": 146, "22": 10, "10": 9, "15": 9, "7": 9, "18": 8}}
+  X [09]: {"non_empty": 398, "distinct": 89, "top_values": {"0": 251, "13": 5, "16": 5, "19": 5, "3": 5, "9": 5}}
+  Y [10]: {"non_empty": 398, "distinct": 87, "top_values": {"0": 255, "1": 6, "12": 6, "8": 5, "17": 4, "22": 4}}
+  Z [11]: {"non_empty": 398, "distinct": 93, "top_values": {"0": 257, "8": 8, "1": 4, "22": 4, "24": 4, "5": 4}}
+  AA [12]: {"non_empty": 398, "distinct": 82, "top_values": {"0": 261, "7": 5, "9": 5, "1": 4, "16": 4, "2": 4}}
+  AB [SpEd 3-5]: {"non_empty": 398, "distinct": 3, "value_counts": {"0": 396, "17": 1, "2": 1}}
+  AC [SpEd 6-21]: {"non_empty": 398, "distinct": 12, "value_counts": {"0": 384, "10": 2, "11": 2, "9": 2, "135": 1, "18": 1, "2": 1, "3": 1, "44": 1, "6": 1, "62": 1, "7": 1}}
+
+### Sheet "2010": 392 rows x 32 columns (Excel rows 1..392, columns A..AF)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=2010-11 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | P=Grade
+r5: A=Site Code | B=Site | C=District | D=Classification | E=Brumfield v. Dodd | F=Total Enrolled | G=Male | H=Female | I=American Indian or Alaskan | J=Asian | K=Black or African American | L=Hispanic /   Latino | M=Native Hawaiian or Pacific Islander | N=Two or more races | O=White | P=PK3 | Q=PK4 | R=K | S=01 | T=02 | U=03 | V=04 | W=05 | X=06 | Y=07 | Z=08 | AA=09 | AB=10 | AC=11 | AD=12 | AE=SpEd 3-5 | AF=SpEd 6-21
+r6: A=500003 | B=Loyola College Preparatory School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=438 | G=228 | H=210 | I=0 | J=6 | K=36 | L=5 | M=4 | N=2 | O=385 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=125 | AB=114 | AC=100 | AD=99 | AE=0 | AF=0
+r7: A=500005 | B=Jesus Good Shepherd School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=309 | G=149 | H=160 | I=0 | J=11 | K=7 | L=6 | M=0 | N=0 | O=285 | P=0 | Q=78 | R=32 | S=34 | T=40 | U=29 | V=35 | W=30 | X=31 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r8: A=500007 | B=Our Lady of the Blessed Sacrament Academy (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=151 | G=77 | H=74 | I=0 | J=0 | K=149 | L=0 | M=0 | N=2 | O=0 | P=0 | Q=126 | R=25 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r9: A=500008 | B=Our Lady of Fatima School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=170 | G=76 | H=94 | I=0 | J=9 | K=97 | L=2 | M=0 | N=6 | O=56 | P=0 | Q=98 | R=9 | S=9 | T=12 | U=5 | V=13 | W=14 | X=10 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r10: A=500010 | B=St. Frederick High School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=235 | G=137 | H=98 | I=0 | J=5 | K=26 | L=1 | M=5 | N=0 | O=198 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=45 | Z=44 | AA=36 | AB=32 | AC=39 | AD=39 | AE=0 | AF=0
+r11: A=500011 | B=St. John Berchmans Cathedral School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=242 | G=120 | H=122 | I=21 | J=16 | K=8 | L=5 | M=0 | N=14 | O=178 | P=0 | Q=30 | R=24 | S=24 | T=21 | U=24 | V=23 | W=18 | X=28 | Y=28 | Z=22 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r12: A=500020 | B=St. Joseph School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=431 | G=211 | H=220 | I=2 | J=10 | K=5 | L=16 | M=1 | N=10 | O=387 | P=0 | Q=41 | R=45 | S=48 | T=40 | U=36 | V=44 | W=39 | X=48 | Y=51 | Z=39 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r13: A=501003 | B=Holy Savior Menard Central High School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=466 | G=217 | H=249 | I=3 | J=3 | K=28 | L=9 | M=0 | N=3 | O=420 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=71 | Z=87 | AA=86 | AB=70 | AC=72 | AD=80 | AE=0 | AF=0
+r14: A=501011 | B=Our Lady of Prompt Succor School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=548 | G=256 | H=292 | I=3 | J=2 | K=13 | L=9 | M=0 | N=0 | O=521 | P=26 | Q=57 | R=60 | S=57 | T=63 | U=64 | V=55 | W=80 | X=86 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r15: A=501013 | B=Sacred Heart School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=322 | G=159 | H=163 | I=0 | J=2 | K=2 | L=4 | M=0 | N=1 | O=313 | P=0 | Q=38 | R=47 | S=43 | T=45 | U=23 | V=30 | W=30 | X=29 | Y=16 | Z=21 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r16: A=501014 | B=St. Anthony of Padua School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=221 | G=106 | H=115 | I=0 | J=0 | K=0 | L=0 | M=4 | N=2 | O=215 | P=0 | Q=24 | R=18 | S=29 | T=23 | U=20 | V=16 | W=24 | X=24 | Y=23 | Z=20 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r17: A=501016 | B=St. Frances Cabrini School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=106 | G=51 | H=55 | I=1 | J=4 | K=18 | L=3 | M=1 | N=0 | O=79 | P=4 | Q=15 | R=11 | S=12 | T=11 | U=11 | V=10 | W=16 | X=16 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r18: A=501022 | B=St. Mary's Elementary & High School (C) | C=NATCHITOCHES | D=APPROVED | E=1976-08-26 | F=406 | G=222 | H=184 | I=8 | J=1 | K=7 | L=10 | M=0 | N=0 | O=380 | P=7 | Q=15 | R=25 | S=35 | T=27 | U=19 | V=27 | W=34 | X=26 | Y=31 | Z=28 | AA=28 | AB=37 | AC=35 | AD=32 | AE=0 | AF=0
+r19: A=501023 | B=St. Mary's Assumption School, Cottonport (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=213 | G=116 | H=97 | I=0 | J=0 | K=2 | L=1 | M=0 | N=3 | O=207 | P=13 | Q=18 | R=18 | S=24 | T=23 | U=18 | V=16 | W=25 | X=24 | Y=17 | Z=17 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r20: A=501034 | B=St. Joseph Elementary & High School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=250 | G=113 | H=137 | I=0 | J=1 | K=11 | L=2 | M=0 | N=3 | O=233 | P=0 | Q=13 | R=13 | S=11 | T=15 | U=11 | V=20 | W=21 | X=20 | Y=23 | Z=15 | AA=31 | AB=24 | AC=18 | AD=15 | AE=0 | AF=0
+r21: A=502001 | B=Ascension Diocesan Regional School (C) | C=ASCENSION | D=APPROVED | E=1976-08-26 | F=511 | G=228 | H=283 | I=0 | J=2 | K=83 | L=0 | M=0 | N=0 | O=426 | P=0 | Q=39 | R=30 | S=26 | T=28 | U=38 | V=37 | W=42 | X=31 | Y=39 | Z=34 | AA=45 | AB=33 | AC=39 | AD=50 | AE=0 | AF=0
+r22: A=502002 | B=Catholic High School (Boys) (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=738 | G=738 | H=0 | I=6 | J=4 | K=47 | L=1 | M=0 | N=0 | O=680 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=255 | AC=240 | AD=243 | AE=0 | AF=0
+r23: A=502003 | B=Catholic High of Pointe Coupee (C) | C=POINTE COUPEE | D=APPROVED | E=1976-08-26 | F=322 | G=157 | H=165 | I=0 | J=2 | K=39 | L=0 | M=2 | N=0 | O=279 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=61 | Z=52 | AA=59 | AB=53 | AC=50 | AD=47 | AE=0 | AF=0
+r24: A=502004 | B=St. Peter Chanel Interparochial School | C=ST. JAMES | D=APPROVED | E=1976-08-26 | F=241 | G=103 | H=138 | I=4 | J=12 | K=0 | L=0 | M=0 | N=0 | O=225 | P=0 | Q=26 | R=36 | S=35 | T=22 | U=21 | V=26 | W=30 | X=20 | Y=16 | Z=9 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r25: A=502005 | B=Holy Family School (C) | C=WEST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=412 | G=201 | H=211 | I=1 | J=1 | K=19 | L=0 | M=0 | N=0 | O=391 | P=0 | Q=35 | R=39 | S=47 | T=32 | U=40 | V=39 | W=48 | X=51 | Y=43 | Z=38 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r26: A=502006 | B=Holy Ghost School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=780 | G=383 | H=397 | I=0 | J=7 | K=16 | L=17 | M=0 | N=2 | O=738 | P=0 | Q=81 | R=99 | S=73 | T=75 | U=75 | V=69 | W=81 | X=80 | Y=76 | Z=71 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r27: A=502007 | B=Mater Dolorosa School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=161 | G=84 | H=77 | I=0 | J=0 | K=11 | L=0 | M=0 | N=0 | O=150 | P=0 | Q=18 | R=18 | S=17 | T=15 | U=19 | V=13 | W=16 | X=15 | Y=19 | Z=11 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r28: A=502008 | B=Most Blessed Sacrament School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=544 | G=277 | H=267 | I=1 | J=6 | K=0 | L=7 | M=2 | N=2 | O=526 | P=0 | Q=0 | R=60 | S=59 | T=61 | U=61 | V=58 | W=62 | X=62 | Y=61 | Z=60 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r29: A=502009 | B=Our Lady of Mercy School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=826 | G=437 | H=389 | I=0 | J=29 | K=84 | L=10 | M=0 | N=0 | O=703 | P=0 | Q=75 | R=78 | S=77 | T=91 | U=88 | V=84 | W=78 | X=95 | Y=88 | Z=72 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r30: A=502012 | B=Redemptorist Diocesan Regional High School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=262 | G=139 | H=123 | I=0 | J=8 | K=101 | L=2 | M=0 | N=6 | O=145 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=85 | AC=78 | AD=99 | AE=0 | AF=0
+r31: A=502013 | B=Sacred Heart of Jesus School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=499 | G=252 | H=247 | I=1 | J=18 | K=168 | L=8 | M=0 | N=6 | O=298 | P=0 | Q=48 | R=56 | S=54 | T=46 | U=49 | V=52 | W=41 | X=54 | Y=55 | Z=44 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r32: A=502015 | B=St. Aloysius School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=1171 | G=586 | H=585 | I=0 | J=6 | K=26 | L=21 | M=0 | N=5 | O=1113 | P=0 | Q=74 | R=124 | S=126 | T=128 | U=119 | V=120 | W=123 | X=125 | Y=118 | Z=114 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r33: A=502016 | B=St. Alphonsus School (C) | C=CENTRAL COMMUNITY | D=APPROVED | E=1976-08-26 | F=402 | G=203 | H=199 | I=0 | J=5 | K=9 | L=3 | M=0 | N=2 | O=383 | P=0 | Q=32 | R=38 | S=32 | T=39 | U=42 | V=42 | W=49 | X=43 | Y=43 | Z=42 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r34: A=502018 | B=St. Elizabeth School (C) | C=ASSUMPTION | D=APPROVED | E=1976-08-26 | F=221 | G=103 | H=118 | I=0 | J=1 | K=32 | L=0 | M=0 | N=0 | O=188 | P=0 | Q=22 | R=23 | S=20 | T=24 | U=25 | V=28 | W=26 | X=27 | Y=15 | Z=11 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r35: A=502019 | B=St. Francis Xavier School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=120 | G=61 | H=59 | I=0 | J=0 | K=120 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=12 | S=15 | T=11 | U=12 | V=14 | W=20 | X=11 | Y=6 | Z=19 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+... sampled rows:
+r69: A=504006 | B=Hanson Memorial School (C) | C=ST. MARY | D=APPROVED | E=1976-08-26 | F=277 | G=128 | H=149 | I=11 | J=1 | K=8 | L=2 | M=0 | N=1 | O=254 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=40 | Y=36 | Z=41 | AA=53 | AB=28 | AC=38 | AD=41 | AE=0 | AF=0
+r73: A=504012 | B=Mt. Carmel School (C) | C=VERMILION | D=APPROVED | E=1976-08-26 | F=401 | G=194 | H=207 | I=0 | J=18 | K=5 | L=3 | M=0 | N=0 | O=375 | P=0 | Q=0 | R=28 | S=44 | T=49 | U=47 | V=45 | W=50 | X=47 | Y=51 | Z=40 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r107: A=505009 | B=St. Louis Catholic High School (C) | C=CALCASIEU | D=APPROVED | E=1976-08-26 | F=647 | G=335 | H=312 | I=0 | J=11 | K=91 | L=9 | M=0 | N=0 | O=536 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=166 | AB=149 | AC=180 | AD=152 | AE=0 | AF=0
+r114: A=506007 | B=Ascension of Our Lord School (C) | C=ST. JOHN | D=APPROVED | E=1981-07-22 | F=276 | G=144 | H=132 | I=13 | J=75 | K=8 | L=0 | M=0 | N=18 | O=162 | P=0 | Q=29 | R=18 | S=31 | T=28 | U=32 | V=24 | W=31 | X=29 | Y=30 | Z=24 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r119: A=506014 | B=Holy Rosary Academy  (C) | C=ORLEANS | D=APPROVED | E=1981-07-22 | F=95 | G=72 | H=23 | I=2 | J=1 | K=47 | L=0 | M=0 | N=1 | O=44 | P=0 | Q=1 | R=8 | S=6 | T=10 | U=10 | V=13 | W=17 | X=17 | Y=13 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r125: A=506026 | B=Immaculate Conception School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=747 | G=330 | H=417 | I=9 | J=68 | K=163 | L=60 | M=0 | N=22 | O=425 | P=32 | Q=65 | R=71 | S=83 | T=58 | U=59 | V=79 | W=81 | X=76 | Y=87 | Z=56 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r128: A=506034 | B=Our Lady of the Lake School (C) | C=ST. TAMMANY | D=APPROVED | E=1976-08-26 | F=801 | G=361 | H=440 | I=0 | J=3 | K=4 | L=5 | M=0 | N=10 | O=779 | P=48 | Q=79 | R=88 | S=78 | T=89 | U=76 | V=70 | W=84 | X=80 | Y=79 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=30
+r141: A=506055 | B=St. Alphonsus School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=212 | G=100 | H=112 | I=0 | J=0 | K=208 | L=3 | M=0 | N=0 | O=1 | P=0 | Q=59 | R=40 | S=48 | T=23 | U=21 | V=21 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r150: A=506065 | B=St. Charles Borromeo School (C) | C=ST. CHARLES | D=APPROVED | E=1976-08-26 | F=395 | G=179 | H=216 | I=0 | J=3 | K=31 | L=8 | M=0 | N=2 | O=351 | P=0 | Q=0 | R=50 | S=42 | T=44 | U=49 | V=43 | W=51 | X=45 | Y=39 | Z=32 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r153: A=506068 | B=St. Clement of Rome School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=521 | G=271 | H=250 | I=1 | J=27 | K=14 | L=4 | M=0 | N=1 | O=474 | P=0 | Q=51 | R=57 | S=53 | T=61 | U=65 | V=60 | W=61 | X=66 | Y=47 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r171: A=506104 | B=St. Peter School (C) | C=ST. JOHN | D=APPROVED | E=1976-08-26 | F=141 | G=69 | H=72 | I=0 | J=1 | K=10 | L=0 | M=0 | N=0 | O=130 | P=0 | Q=21 | R=16 | S=14 | T=15 | U=14 | V=12 | W=8 | X=11 | Y=14 | Z=16 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r189: A=506130 | B=Brother Martin Sr. High School (Boys) (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=704 | G=704 | H=0 | I=0 | J=21 | K=70 | L=32 | M=0 | N=4 | O=577 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=232 | AC=238 | AD=234 | AE=0 | AF=0
+r199: A=506160 | B=Stuart Hall School for Boys (C) | C=ORLEANS | D=APPROVED | E=1985-05-23 | F=326 | G=326 | H=0 | I=0 | J=6 | K=24 | L=8 | M=0 | N=2 | O=286 | P=28 | Q=36 | R=36 | S=30 | T=34 | U=34 | V=36 | W=36 | X=25 | Y=31 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r203: A=522001 | B=Conquering Word Christian Academy | C=JEFFERSON | D=APPROVED | E=2004-08-19 | F=213 | G=110 | H=103 | I=0 | J=0 | K=204 | L=1 | M=2 | N=3 | O=3 | P=0 | Q=40 | R=8 | S=10 | T=11 | U=10 | V=9 | W=14 | X=11 | Y=8 | Z=10 | AA=32 | AB=21 | AC=23 | AD=6 | AE=0 | AF=0
+r216: A=536001 | B=Central Private School | C=CENTRAL COMMUNITY | D=APPROVED | E=1999-10-28 | F=291 | G=167 | H=124 | I=0 | J=3 | K=2 | L=2 | M=2 | N=0 | O=282 | P=0 | Q=0 | R=15 | S=21 | T=25 | U=16 | V=20 | W=24 | X=21 | Y=22 | Z=19 | AA=24 | AB=25 | AC=34 | AD=25 | AE=0 | AF=0
+r227: A=550001 | B=Franklin Academy | C=FRANKLIN | D=PROV. APPROVED | E=1985-10-24 | F=168 | G=91 | H=77 | I=0 | J=4 | K=3 | L=2 | M=1 | N=6 | O=152 | P=0 | Q=0 | R=10 | S=8 | T=9 | U=17 | V=8 | W=10 | X=9 | Y=14 | Z=17 | AA=21 | AB=19 | AC=14 | AD=12 | AE=0 | AF=0
+r241: A=575001 | B=Salem Lutheran School | C=JEFFERSON | D=APPROVED | E=1979-06-22 | F=241 | G=112 | H=129 | I=1 | J=4 | K=45 | L=11 | M=0 | N=0 | O=180 | P=0 | Q=22 | R=26 | S=25 | T=21 | U=29 | V=22 | W=18 | X=28 | Y=28 | Z=22 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r242: A=577001 | B=Berean Adventist Christian Academy | C=EAST BATON ROUGE | D=PROV. APPROVED | E=1976-08-26 | F=7 | G=4 | H=3 | I=0 | J=0 | K=7 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=3 | V=0 | W=0 | X=2 | Y=0 | Z=2 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r265: A=628001 | B=St. Paul's Episcopal School (E) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=189 | G=110 | H=79 | I=0 | J=5 | K=38 | L=9 | M=0 | N=1 | O=136 | P=0 | Q=19 | R=23 | S=24 | T=23 | U=22 | V=20 | W=23 | X=10 | Y=17 | Z=8 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r277: A=647001 | B=Riverdale Academy | C=RED RIVER | D=APPROVED | E=2003-06-19 | F=316 | G=155 | H=161 | I=0 | J=0 | K=2 | L=4 | M=0 | N=0 | O=310 | P=0 | Q=19 | R=24 | S=25 | T=24 | U=25 | V=21 | W=20 | X=25 | Y=15 | Z=30 | AA=26 | AB=27 | AC=18 | AD=17 | AE=0 | AF=0
+r290: A=674001 | B=Angles Academy | C=EAST BATON ROUGE | D=APPROVED | E=2009-09-17 | F=11 | G=6 | H=5 | I=0 | J=0 | K=11 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=2 | Z=3 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=5
+r308: A=719001 | B=Evangel Christian Academy (AG) | C=CADDO | D=APPROVED | E=1984-04-26 | F=751 | G=421 | H=330 | I=1 | J=39 | K=236 | L=14 | M=2 | N=9 | O=450 | P=0 | Q=0 | R=27 | S=36 | T=33 | U=30 | V=30 | W=41 | X=51 | Y=47 | Z=71 | AA=102 | AB=92 | AC=84 | AD=107 | AE=0 | AF=0
+r309: A=722001 | B=Jehovah-Jireh Christian Academy | C=EAST BATON ROUGE | D=PROV. APPROVED | E=1984-04-26 | F=111 | G=69 | H=42 | I=0 | J=0 | K=111 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=14 | R=9 | S=6 | T=2 | U=9 | V=4 | W=13 | X=3 | Y=3 | Z=9 | AA=8 | AB=10 | AC=8 | AD=13 | AE=0 | AF=0
+r313: A=734001 | B=Parkview Baptist School | C=EAST BATON ROUGE | D=APPROVED | E=1982-02-25 | F=1409 | G=755 | H=654 | I=0 | J=20 | K=64 | L=11 | M=0 | N=12 | O=1302 | P=0 | Q=0 | R=97 | S=83 | T=103 | U=82 | V=84 | W=104 | X=100 | Y=111 | Z=115 | AA=128 | AB=134 | AC=133 | AD=135 | AE=0 | AF=0
+r315: A=735002 | B=Northlake Christian Elementary School | C=ST. TAMMANY | D=APPROVED | E=1983-09-22 | F=269 | G=139 | H=130 | I=0 | J=2 | K=8 | L=10 | M=0 | N=0 | O=249 | P=0 | Q=0 | R=28 | S=29 | T=43 | U=35 | V=42 | W=46 | X=46 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r322: A=772001 | B=Calvary Baptist Academy | C=CADDO | D=APPROVED | E=2004-05-20 | F=1068 | G=574 | H=494 | I=7 | J=9 | K=119 | L=14 | M=9 | N=0 | O=910 | P=0 | Q=0 | R=101 | S=86 | T=98 | U=80 | V=85 | W=79 | X=79 | Y=80 | Z=103 | AA=64 | AB=80 | AC=65 | AD=68 | AE=0 | AF=0
+r325: A=785001 | B=Westminster Christian Academy | C=ST. LANDRY | D=APPROVED | E=1997-12-04 | F=567 | G=299 | H=268 | I=2 | J=8 | K=98 | L=8 | M=0 | N=0 | O=451 | P=0 | Q=0 | R=0 | S=32 | T=38 | U=38 | V=26 | W=34 | X=27 | Y=74 | Z=72 | AA=61 | AB=58 | AC=58 | AD=49 | AE=0 | AF=0
+r339: A=888001 | B=Volunteers of America Juvenile Day Prog-Lafayette | C=LAFAYETTE | D=APPROVED | E=1997-04-24 | F=41 | G=26 | H=15 | I=0 | J=0 | K=36 | L=1 | M=0 | N=0 | O=4 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=2 | X=4 | Y=11 | Z=10 | AA=12 | AB=2 | AC=0 | AD=0 | AE=0 | AF=0
+r366: A=956001 | B=Montessori Educational Center | C=RAPIDES | D=APPROVED | E=1982-04-22 | F=118 | G=58 | H=60 | I=0 | J=5 | K=27 | L=1 | M=0 | N=0 | O=85 | P=25 | Q=18 | R=17 | S=16 | T=10 | U=10 | V=7 | W=7 | X=8 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r374: A=966001 | B=New Orleans Montessori School | C=ORLEANS | D=PROB. APPROVED | F=22 | G=10 | H=12 | I=0 | J=0 | K=4 | L=2 | M=0 | N=0 | O=16 | P=0 | Q=13 | R=9 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+... last rows:
+r385: A=996001 | B=Islamic School of Greater New Orleans | C=JEFFERSON | D=APPROVED | E=2011-02-17 | F=109 | G=51 | H=58 | I=0 | J=45 | K=9 | L=0 | M=0 | N=13 | O=42 | P=0 | Q=26 | R=16 | S=17 | T=15 | U=13 | V=12 | W=5 | X=5 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r386: A=L08001 | B=Shiloh Baptist Early Learning Academy | C=EAST BATON ROUGE | D=APPROVED | E=2002-10-17 | F=20 | G=7 | H=13 | I=0 | J=0 | K=20 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=10 | R=6 | S=4 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r387: A=P26001 | B=Faith Christian Academy | C=JEFFERSON | D=APPROVED | E=2004-10-20 | F=136 | G=79 | H=57 | I=0 | J=0 | K=136 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=40 | R=17 | S=21 | T=18 | U=9 | V=14 | W=11 | X=6 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r388: A=R05001 | B=Odyssey House Academy | C=ORLEANS | D=APPROVED | F=38 | G=27 | H=11 | I=1 | J=0 | K=15 | L=1 | M=0 | N=2 | O=19 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=2 | Y=1 | Z=15 | AA=7 | AB=4 | AC=5 | AD=4 | AE=0 | AF=0
+r389: A=R46001 | B=Youth Challenge Program-Camp Beauregard | C=RAPIDES | D=APPROVED | E=1997-04-24 | F=275 | G=242 | H=33 | I=2 | J=2 | K=118 | L=6 | M=0 | N=2 | O=145 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=275 | AD=0 | AE=0 | AF=0
+r390: A=R46002 | B=Youth Challenge Program-Gillis Long | C=IBERVILLE | D=APPROVED | E=2001-08-21 | F=323 | G=262 | H=61 | I=2 | J=0 | K=134 | L=3 | M=0 | N=0 | O=184 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=323 | AD=0 | AE=0 | AF=0
+r391: A=R46003 | B=Youth Challenge Program-Camp Minden | C=WEBSTER | D=APPROVED | E=2005-01-20 | F=220 | G=180 | H=40 | I=4 | J=0 | K=91 | L=3 | M=0 | N=11 | O=111 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=220 | AD=0 | AE=0 | AF=0
+r392: A=R65001 | B=Red River Academy | C=RAPIDES | D=APPROVED | E=2007-08-16 | F=93 | G=54 | H=39 | I=0 | J=0 | K=9 | L=12 | M=5 | N=0 | O=67 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=2 | Z=6 | AA=26 | AB=28 | AC=18 | AD=13 | AE=0 | AF=0
+... column profiles (data rows below Excel row 5):
+  A [Site Code]: {"non_empty": 387, "distinct": 387, "top_values": {"500003": 1, "500005": 1, "500007": 1, "500008": 1, "500010": 1, "500011": 1}}
+  B [Site]: {"non_empty": 387, "distinct": 367, "top_values": {"Our Lady of Prompt Succor School (C)": 3, "St. Joseph School (C)": 3, "St. Peter School (C)": 3, "Academy of the Sacred Heart (Girls) (C)": 2, "First Baptist Christian School": 2, "Our Lady of Fatima School (C)": 2}}
+  C [District]: {"non_empty": 387, "distinct": 56, "top_values": {"ORLEANS": 63, "JEFFERSON": 54, "EAST BATON ROUGE": 50, "LAFAYETTE": 21, "ST. TAMMANY": 21, "CADDO": 16}}
+  D [Classification]: {"non_empty": 387, "distinct": 5, "value_counts": {"APPROVED": 353, "PROV. APPROVED": 22, "NOT APPLICABLE": 6, "PROB. APPROVED": 5, "NOPRIORYRCLASS": 1}}
+  E [Brumfield v. Dodd]: {"non_empty": 364, "date_min": "1976-08-26", "date_max": "2011-02-17", "distinct": 107, "top_values": {"1976-08-26": 193, "2009-01-15": 6, "1999-08-26": 5, "1981-07-22": 4, "1983-09-22": 4, "1984-03-22": 4}}
+  F [Total Enrolled]: {"non_empty": 387, "distinct": 297, "top_values": {"34": 4, "95": 4, "10": 3, "151": 3, "184": 3, "193": 3}}
+  G [Male]: {"non_empty": 387, "distinct": 242, "top_values": {"0": 15, "30": 6, "43": 6, "6": 5, "110": 4, "112": 4}}
+  H [Female]: {"non_empty": 387, "distinct": 237, "top_values": {"0": 22, "12": 5, "30": 5, "10": 4, "127": 4, "13": 4}}
+  I [American Indian or Alaskan]: {"non_empty": 387, "distinct": 19, "value_counts": {"0": 257, "1": 48, "2": 28, "3": 15, "4": 11, "6": 6, "12": 4, "5": 4, "11": 2, "14": 2, "7": 2, "104": 1, "13": 1, "19": 1, "21": 1, "22": 1, "43": 1, "8": 1, "9": 1}}
+  J [Asian]: {"non_empty": 387, "distinct": 50, "top_values": {"0": 114, "1": 35, "2": 28, "4": 27, "3": 23, "5": 21}}
+  K [Black or African American]: {"non_empty": 387, "distinct": 122, "top_values": {"0": 26, "2": 15, "11": 13, "5": 13, "8": 13, "3": 12}}
+  L [Hispanic /   Latino]: {"non_empty": 387, "distinct": 44, "top_values": {"0": 98, "1": 44, "2": 39, "3": 25, "4": 23, "6": 13}}
+  M [Native Hawaiian or Pacific Islander]: {"non_empty": 387, "distinct": 6, "value_counts": {"0": 348, "1": 18, "2": 15, "4": 3, "5": 2, "9": 1}}
+  N [Two or more races]: {"non_empty": 387, "distinct": 21, "value_counts": {"0": 217, "1": 37, "3": 30, "2": 29, "4": 11, "5": 11, "6": 11, "7": 8, "10": 6, "12": 5, "9": 5, "11": 4, "8": 4, "22": 2, "13": 1, "14": 1, "18": 1, "19": 1, "21": 1, "27": 1, "347": 1}}
+  O [White]: {"non_empty": 387, "distinct": 270, "top_values": {"0": 36, "1": 6, "13": 5, "2": 5, "192": 4, "3": 4}}
+  P [PK3]: {"non_empty": 387, "distinct": 24, "value_counts": {"0": 354, "14": 5, "21": 3, "11": 2, "26": 2, "4": 2, "42": 2, "13": 1, "19": 1, "20": 1, "23": 1, "25": 1, "27": 1, "28": 1, "3": 1, "32": 1, "40": 1, "43": 1, "48": 1, "5": 1, "50": 1, "6": 1, "62": 1, "7": 1}}
+  Q [PK4]: {"non_empty": 387, "distinct": 84, "top_values": {"0": 146, "39": 12, "41": 11, "18": 10, "40": 9, "20": 8}}
+  R [K]: {"non_empty": 387, "distinct": 82, "top_values": {"0": 97, "15": 10, "17": 10, "16": 9, "23": 9, "10": 8}}
+  S [01]: {"non_empty": 387, "distinct": 79, "top_values": {"0": 105, "17": 11, "21": 10, "12": 9, "24": 8, "31": 8}}
+  T [02]: {"non_empty": 387, "distinct": 81, "top_values": {"0": 104, "18": 12, "10": 10, "23": 10, "9": 9, "25": 8}}
+  U [03]: {"non_empty": 387, "distinct": 85, "top_values": {"0": 107, "18": 10, "19": 9, "5": 9, "14": 8, "24": 8}}
+  V [04]: {"non_empty": 387, "distinct": 82, "top_values": {"0": 108, "13": 10, "15": 10, "27": 10, "20": 9, "26": 8}}
+  W [05]: {"non_empty": 387, "distinct": 86, "top_values": {"0": 105, "29": 9, "7": 9, "13": 8, "20": 8, "30": 8}}
+  X [06]: {"non_empty": 387, "distinct": 85, "top_values": {"0": 114, "11": 10, "10": 8, "13": 8, "17": 8, "23": 8}}
+  Y [07]: {"non_empty": 387, "distinct": 89, "top_values": {"0": 119, "15": 10, "22": 9, "6": 9, "14": 8, "1": 7}}
+  Z [08]: {"non_empty": 387, "distinct": 90, "top_values": {"0": 141, "10": 8, "11": 8, "21": 8, "8": 8, "19": 7}}
+  AA [09]: {"non_empty": 387, "distinct": 80, "top_values": {"0": 245, "6": 7, "32": 6, "10": 5, "8": 5, "12": 4}}
+  AB [10]: {"non_empty": 387, "distinct": 82, "top_values": {"0": 244, "10": 9, "4": 5, "11": 4, "2": 4, "28": 4}}
+  AC [11]: {"non_empty": 387, "distinct": 85, "top_values": {"0": 246, "8": 6, "18": 5, "13": 4, "16": 4, "5": 4}}
+  AD [12]: {"non_empty": 387, "distinct": 84, "top_values": {"0": 252, "11": 5, "21": 5, "19": 4, "4": 4, "1": 3}}
+  AE [SpEd 3-5]: {"non_empty": 387, "distinct": 6, "value_counts": {"0": 382, "1": 1, "19": 1, "2": 1, "3": 1, "6": 1}}
+  AF [SpEd 6-21]: {"non_empty": 387, "distinct": 9, "value_counts": {"0": 379, "12": 1, "134": 1, "14": 1, "20": 1, "30": 1, "5": 1, "60": 1, "8": 1}}
+
+### Sheet "2011": 384 rows x 32 columns (Excel rows 1..384, columns A..AF)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=2011-12 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | P=Grade
+r5: A=Site Code | B=Site | C=District | D=Classification | E=Brumfield v. Dodd | F=Total Enrolled | G=Male | H=Female | I=American Indian or Alaskan | J=Asian | K=Black or African American | L=Hispanic /   Latino | M=Native Hawaiian or Pacific Islander | N=Two or more races | O=White | P=PK3 | Q=PK4 | R=K | S=01 | T=02 | U=03 | V=04 | W=05 | X=06 | Y=07 | Z=08 | AA=09 | AB=10 | AC=11 | AD=12 | AE=SpEd 3-5 | AF=SpEd 6-21
+r6: A=500003 | B=Loyola College Preparatory School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=446 | G=213 | H=233 | I=1 | J=10 | K=36 | L=10 | M=0 | N=6 | O=383 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=127 | AB=116 | AC=100 | AD=103 | AE=0 | AF=0
+r7: A=500005 | B=Jesus Good Shepherd School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=334 | G=159 | H=175 | I=0 | J=12 | K=11 | L=6 | M=3 | N=0 | O=302 | P=49 | Q=47 | R=39 | S=29 | T=33 | U=36 | V=29 | W=36 | X=36 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r8: A=500008 | B=Our Lady of Fatima School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=146 | G=70 | H=76 | I=0 | J=6 | K=89 | L=1 | M=0 | N=3 | O=47 | P=0 | Q=81 | R=8 | S=9 | T=5 | U=11 | V=6 | W=11 | X=15 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r9: A=500010 | B=St. Frederick High School (C) | C=CITY OF MONROE | D=APPROVED | E=1976-08-26 | F=234 | G=122 | H=112 | I=0 | J=10 | K=29 | L=2 | M=0 | N=0 | O=193 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=48 | Z=44 | AA=35 | AB=33 | AC=34 | AD=40 | AE=0 | AF=0
+r10: A=500011 | B=St. John Berchmans Cathedral School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=263 | G=124 | H=139 | I=3 | J=19 | K=25 | L=7 | M=0 | N=14 | O=195 | P=0 | Q=37 | R=22 | S=27 | T=24 | U=23 | V=25 | W=29 | X=25 | Y=26 | Z=25 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r11: A=500020 | B=St. Joseph School (C) | C=CADDO | D=APPROVED | E=1976-08-26 | F=497 | G=241 | H=256 | I=2 | J=10 | K=10 | L=22 | M=1 | N=16 | O=436 | P=40 | Q=43 | R=46 | S=41 | T=49 | U=48 | V=38 | W=46 | X=50 | Y=45 | Z=51 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r12: A=501003 | B=Holy Savior Menard Central High School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=481 | G=234 | H=247 | I=2 | J=4 | K=28 | L=10 | M=0 | N=4 | O=433 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=105 | Z=77 | AA=89 | AB=81 | AC=64 | AD=65 | AE=0 | AF=0
+r13: A=501011 | B=Our Lady of Prompt Succor School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=510 | G=244 | H=266 | I=2 | J=3 | K=16 | L=8 | M=0 | N=0 | O=481 | P=28 | Q=58 | R=68 | S=59 | T=49 | U=62 | V=59 | W=54 | X=73 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r14: A=501013 | B=Sacred Heart School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=376 | G=186 | H=190 | I=0 | J=4 | K=5 | L=4 | M=0 | N=2 | O=361 | P=0 | Q=47 | R=52 | S=49 | T=43 | U=52 | V=27 | W=31 | X=30 | Y=30 | Z=15 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r15: A=501014 | B=St. Anthony of Padua School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=210 | G=107 | H=103 | I=0 | J=0 | K=2 | L=0 | M=0 | N=2 | O=206 | P=0 | Q=23 | R=24 | S=18 | T=28 | U=22 | V=22 | W=15 | X=19 | Y=20 | Z=19 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r16: A=501016 | B=St. Frances Cabrini School (C) | C=RAPIDES | D=APPROVED | E=1976-08-26 | F=89 | G=47 | H=42 | I=0 | J=5 | K=21 | L=3 | M=0 | N=0 | O=60 | P=9 | Q=8 | R=9 | S=5 | T=11 | U=9 | V=9 | W=16 | X=13 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r17: A=501022 | B=St. Mary's Elementary & High School (C) | C=NATCHITOCHES | D=APPROVED | E=1976-08-26 | F=397 | G=211 | H=186 | I=8 | J=1 | K=5 | L=15 | M=0 | N=0 | O=368 | P=11 | Q=14 | R=27 | S=21 | T=33 | U=28 | V=21 | W=29 | X=32 | Y=28 | Z=37 | AA=30 | AB=25 | AC=34 | AD=27 | AE=0 | AF=0
+r18: A=501023 | B=St. Mary's Assumption School, Cottonport (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=196 | G=104 | H=92 | I=0 | J=0 | K=4 | L=0 | M=0 | N=0 | O=192 | P=9 | Q=21 | R=20 | S=20 | T=25 | U=20 | V=18 | W=19 | X=24 | Y=9 | Z=11 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r19: A=501034 | B=St. Joseph Elementary & High School (C) | C=AVOYELLES | D=APPROVED | E=1976-08-26 | F=246 | G=109 | H=137 | I=0 | J=2 | K=5 | L=0 | M=0 | N=3 | O=236 | P=0 | Q=10 | R=12 | S=14 | T=7 | U=15 | V=17 | W=19 | X=20 | Y=21 | Z=20 | AA=25 | AB=24 | AC=23 | AD=19 | AE=0 | AF=0
+r20: A=502001 | B=Ascension Diocesan Regional School (C) | C=ASCENSION | D=APPROVED | E=1976-08-26 | F=487 | G=245 | H=242 | I=0 | J=3 | K=74 | L=0 | M=0 | N=0 | O=410 | P=0 | Q=46 | R=36 | S=30 | T=23 | U=28 | V=34 | W=37 | X=39 | Y=31 | Z=36 | AA=37 | AB=43 | AC=28 | AD=39 | AE=0 | AF=0
+r21: A=502002 | B=Catholic High School (Boys) (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=716 | G=716 | H=0 | I=0 | J=10 | K=47 | L=8 | M=1 | N=0 | O=650 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=242 | AC=243 | AD=231 | AE=0 | AF=0
+r22: A=502003 | B=Catholic High of Pointe Coupee (C) | C=POINTE COUPEE | D=APPROVED | E=1976-08-26 | F=315 | G=148 | H=167 | I=0 | J=2 | K=43 | L=2 | M=0 | N=0 | O=268 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=47 | Z=60 | AA=51 | AB=58 | AC=50 | AD=49 | AE=0 | AF=0
+r23: A=502004 | B=St. Peter Chanel Interparochial School | C=ST. JAMES | D=APPROVED | E=1976-08-26 | F=245 | G=117 | H=128 | I=0 | J=4 | K=12 | L=1 | M=0 | N=0 | O=228 | P=20 | Q=29 | R=23 | S=35 | T=30 | U=20 | V=20 | W=23 | X=28 | Y=7 | Z=10 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r24: A=502005 | B=Holy Family School (C) | C=WEST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=390 | G=192 | H=198 | I=1 | J=1 | K=10 | L=0 | M=0 | N=2 | O=376 | P=0 | Q=40 | R=44 | S=39 | T=40 | U=30 | V=36 | W=37 | X=37 | Y=48 | Z=39 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r25: A=502006 | B=Holy Ghost School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=769 | G=393 | H=376 | I=0 | J=7 | K=20 | L=21 | M=0 | N=3 | O=718 | P=0 | Q=60 | R=87 | S=102 | T=75 | U=75 | V=71 | W=70 | X=81 | Y=76 | Z=72 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r26: A=502007 | B=Mater Dolorosa School (C) | C=TANGIPAHOA | D=APPROVED | E=1976-08-26 | F=170 | G=91 | H=79 | I=0 | J=0 | K=14 | L=0 | M=0 | N=0 | O=156 | P=0 | Q=19 | R=24 | S=18 | T=16 | U=16 | V=18 | W=10 | X=14 | Y=17 | Z=18 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r27: A=502008 | B=Most Blessed Sacrament School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=530 | G=275 | H=255 | I=1 | J=8 | K=0 | L=5 | M=2 | N=5 | O=509 | P=0 | Q=0 | R=61 | S=61 | T=58 | U=61 | V=59 | W=54 | X=58 | Y=62 | Z=56 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r28: A=502009 | B=Our Lady of Mercy School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=810 | G=420 | H=390 | I=0 | J=30 | K=70 | L=12 | M=0 | N=0 | O=698 | P=0 | Q=69 | R=86 | S=69 | T=83 | U=91 | V=88 | W=77 | X=77 | Y=95 | Z=75 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r29: A=502012 | B=Redemptorist Diocesan Regional High School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=216 | G=115 | H=101 | I=0 | J=9 | K=94 | L=0 | M=0 | N=5 | O=108 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=65 | AC=76 | AD=75 | AE=0 | AF=0
+r30: A=502013 | B=Sacred Heart of Jesus School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=498 | G=250 | H=248 | I=0 | J=19 | K=178 | L=6 | M=0 | N=7 | O=288 | P=0 | Q=36 | R=65 | S=52 | T=57 | U=48 | V=45 | W=54 | X=41 | Y=49 | Z=51 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r31: A=502015 | B=St. Aloysius School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=1170 | G=600 | H=570 | I=0 | J=8 | K=27 | L=19 | M=0 | N=6 | O=1110 | P=0 | Q=72 | R=123 | S=121 | T=124 | U=126 | V=122 | W=119 | X=125 | Y=123 | Z=115 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r32: A=502016 | B=St. Alphonsus School (C) | C=CENTRAL COMMUNITY | D=APPROVED | E=1976-08-26 | F=428 | G=209 | H=219 | I=0 | J=6 | K=6 | L=2 | M=0 | N=4 | O=410 | P=18 | Q=39 | R=52 | S=39 | T=30 | U=40 | V=36 | W=43 | X=46 | Y=43 | Z=42 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r33: A=502018 | B=St. Elizabeth School (C) | C=ASSUMPTION | D=APPROVED | E=1976-08-26 | F=246 | G=119 | H=127 | I=0 | J=1 | K=33 | L=0 | M=0 | N=0 | O=212 | P=8 | Q=30 | R=23 | S=22 | T=20 | U=25 | V=27 | W=22 | X=25 | Y=27 | Z=17 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r34: A=502019 | B=St. Francis Xavier School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=87 | G=49 | H=38 | I=0 | J=0 | K=87 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6 | S=8 | T=10 | U=8 | V=10 | W=18 | X=17 | Y=8 | Z=2 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r35: A=502020 | B=St. George School (C) | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=1080 | G=543 | H=537 | I=5 | J=33 | K=15 | L=24 | M=0 | N=13 | O=990 | P=0 | Q=0 | R=140 | S=117 | T=122 | U=120 | V=121 | W=120 | X=117 | Y=112 | Z=111 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+... sampled rows:
+r69: A=504007 | B=Holy Family Catholic School (C) | C=LAFAYETTE | D=APPROVED | E=1976-08-26 | F=173 | G=105 | H=68 | I=0 | J=0 | K=173 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=36 | R=18 | S=17 | T=15 | U=20 | V=20 | W=16 | X=15 | Y=16 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r73: A=504014 | B=Notre Dame High School (C) | C=ACADIA | D=APPROVED | E=1976-08-26 | F=423 | G=209 | H=214 | I=2 | J=3 | K=8 | L=1 | M=0 | N=0 | O=409 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=107 | AB=124 | AC=94 | AD=98 | AE=0 | AF=0
+r107: A=506002 | B=Annunciation School (C) | C=CITY OF BOGALUSA | D=APPROVED | E=1976-08-26 | F=152 | G=71 | H=81 | I=0 | J=5 | K=6 | L=3 | M=0 | N=0 | O=138 | P=15 | Q=18 | R=19 | S=10 | T=18 | U=17 | V=12 | W=14 | X=10 | Y=14 | Z=5 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r114: A=506012 | B=Christ the King School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=371 | G=185 | H=186 | I=0 | J=58 | K=38 | L=60 | M=0 | N=3 | O=212 | P=0 | Q=54 | R=37 | S=30 | T=39 | U=38 | V=45 | W=32 | X=36 | Y=37 | Z=23 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r119: A=506020 | B=Holy Ghost Elementary School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=280 | G=129 | H=151 | I=0 | J=0 | K=280 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=46 | R=26 | S=31 | T=33 | U=19 | V=29 | W=25 | X=27 | Y=20 | Z=24 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r125: A=506034 | B=Our Lady of the Lake School (C) | C=ST. TAMMANY | D=APPROVED | E=1976-08-26 | F=779 | G=362 | H=417 | I=0 | J=9 | K=3 | L=4 | M=0 | N=10 | O=753 | P=43 | Q=77 | R=69 | S=83 | T=80 | U=89 | V=87 | W=70 | X=85 | Y=76 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=20
+r128: A=506039 | B=Our Lady of Lourdes School (C) | C=ST. TAMMANY | D=APPROVED | E=1976-08-26 | F=495 | G=224 | H=271 | I=3 | J=18 | K=26 | L=6 | M=0 | N=4 | O=438 | P=0 | Q=45 | R=45 | S=49 | T=57 | U=62 | V=52 | W=48 | X=43 | Y=52 | Z=42 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r141: A=506058 | B=St. Ann School (C) | C=JEFFERSON | D=APPROVED | E=1978-12-14 | F=818 | G=404 | H=414 | I=0 | J=41 | K=11 | L=83 | M=0 | N=0 | O=683 | P=53 | Q=90 | R=99 | S=104 | T=90 | U=81 | V=95 | W=78 | X=71 | Y=57 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r150: A=506068 | B=St. Clement of Rome School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=536 | G=272 | H=264 | I=0 | J=32 | K=11 | L=7 | M=1 | N=0 | O=485 | P=27 | Q=53 | R=59 | S=62 | T=49 | U=59 | V=57 | W=49 | X=61 | Y=60 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r153: A=506072 | B=St. Edward the Confessor School (C) | C=JEFFERSON | D=APPROVED | E=1976-08-26 | F=491 | G=237 | H=254 | I=0 | J=23 | K=5 | L=58 | M=3 | N=0 | O=402 | P=0 | Q=60 | R=53 | S=38 | T=40 | U=59 | V=50 | W=54 | X=70 | Y=47 | Z=20 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r171: A=506108 | B=St. Pius X School (C) | C=ORLEANS | D=APPROVED | E=1976-08-26 | F=370 | G=180 | H=190 | I=0 | J=4 | K=59 | L=14 | M=0 | N=21 | O=272 | P=22 | Q=50 | R=43 | S=45 | T=40 | U=42 | V=40 | W=25 | X=27 | Y=36 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r189: A=506134 | B=Archbishop Hannan High School(C) | C=ST. TAMMANY | D=APPROVED | E=1991-02-28 | F=155 | G=67 | H=88 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=153 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=56 | AC=58 | AD=41 | AE=0 | AF=0
+r199: A=519001 | B=Auntie B. Preschool and Kindergarten | C=ORLEANS | D=APPROVED | E=2004-06-17 | F=34 | G=17 | H=17 | I=0 | J=0 | K=19 | L=15 | M=0 | N=0 | O=0 | P=16 | Q=11 | R=7 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r203: A=524001 | B=Gordon-Richardson Christian Academy | C=TANGIPAHOA | D=APPROVED | E=2004-08-19 | F=35 | G=20 | H=15 | I=0 | J=0 | K=32 | L=0 | M=0 | N=2 | O=1 | P=0 | Q=6 | R=3 | S=5 | T=4 | U=3 | V=1 | W=10 | X=2 | Y=1 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r216: A=543002 | B=Runnels School | C=EAST BATON ROUGE | D=APPROVED | E=1976-08-26 | F=764 | G=362 | H=402 | I=0 | J=60 | K=19 | L=7 | M=2 | N=8 | O=668 | P=0 | Q=0 | R=47 | S=50 | T=52 | U=43 | V=53 | W=57 | X=68 | Y=71 | Z=69 | AA=65 | AB=55 | AC=61 | AD=73 | AE=0 | AF=0
+r227: A=559001 | B=Evangel House Christian Academy | C=ST. MARTIN | D=APPROVED | E=2011-02-17 | F=11 | G=0 | H=11 | I=0 | J=0 | K=2 | L=1 | M=0 | N=0 | O=8 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=2 | Z=1 | AA=2 | AB=3 | AC=0 | AD=3 | AE=0 | AF=0
+r241: A=588001 | B=Bethel Christian School | C=LINCOLN | D=APPROVED | E=1998-05-28 | F=127 | G=71 | H=56 | I=0 | J=0 | K=19 | L=1 | M=0 | N=5 | O=102 | P=9 | Q=7 | R=10 | S=8 | T=12 | U=11 | V=7 | W=8 | X=10 | Y=4 | Z=7 | AA=13 | AB=12 | AC=4 | AD=5 | AE=0 | AF=0
+r242: A=589001 | B=Cedar Creek School | C=LINCOLN | D=APPROVED | E=1979-04-26 | F=574 | G=304 | H=270 | I=3 | J=14 | K=10 | L=1 | M=0 | N=7 | O=539 | P=0 | Q=0 | R=38 | S=42 | T=31 | U=44 | V=39 | W=54 | X=52 | Y=37 | Z=46 | AA=55 | AB=33 | AC=45 | AD=58 | AE=0 | AF=0
+r265: A=636001 | B=Faith Training Christian Academy Elementary | C=VERNON | D=NOT APPLICABLE | F=285 | G=137 | H=148 | I=1 | J=16 | K=34 | L=11 | M=1 | N=7 | O=215 | P=0 | Q=61 | R=47 | S=47 | T=34 | U=33 | V=30 | W=33 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r277: A=663001 | B=Kehoe-France Northshore | C=ST. TAMMANY | D=APPROVED | E=1996-09-26 | F=274 | G=134 | H=140 | I=0 | J=1 | K=1 | L=0 | M=0 | N=0 | O=272 | P=19 | Q=29 | R=25 | S=29 | T=32 | U=36 | V=33 | W=23 | X=23 | Y=25 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r290: A=692003 | B=The Dunham School | C=EAST BATON ROUGE | D=APPROVED | E=1984-03-22 | F=802 | G=423 | H=379 | I=2 | J=25 | K=61 | L=7 | M=0 | N=2 | O=705 | P=0 | Q=45 | R=57 | S=57 | T=52 | U=59 | V=40 | W=50 | X=74 | Y=57 | Z=53 | AA=65 | AB=71 | AC=58 | AD=64 | AE=0 | AF=0
+r308: A=722001 | B=Jehovah-Jireh Christian Academy | C=EAST BATON ROUGE | D=PROV. APPROVED | E=1984-04-26 | F=78 | G=47 | H=31 | I=0 | J=0 | K=78 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=4 | R=7 | S=4 | T=6 | U=1 | V=7 | W=6 | X=8 | Y=2 | Z=1 | AA=11 | AB=3 | AC=10 | AD=8 | AE=0 | AF=0
+r309: A=723001 | B=Family Christian Academy | C=EAST BATON ROUGE | D=APPROVED | E=1996-04-25 | F=215 | G=112 | H=103 | I=0 | J=4 | K=115 | L=16 | M=0 | N=2 | O=78 | P=0 | Q=0 | R=13 | S=13 | T=22 | U=15 | V=13 | W=17 | X=17 | Y=11 | Z=13 | AA=30 | AB=14 | AC=26 | AD=11 | AE=0 | AF=0
+r313: A=734001 | B=Parkview Baptist School | C=EAST BATON ROUGE | D=APPROVED | E=1982-02-25 | F=1399 | G=752 | H=647 | I=0 | J=18 | K=67 | L=18 | M=0 | N=17 | O=1279 | P=0 | Q=26 | R=93 | S=82 | T=77 | U=96 | V=82 | W=81 | X=107 | Y=114 | Z=115 | AA=119 | AB=133 | AC=142 | AD=132 | AE=0 | AF=0
+r315: A=735002 | B=Northlake Christian Elementary School | C=ST. TAMMANY | D=APPROVED | E=1983-09-22 | F=260 | G=134 | H=126 | I=0 | J=4 | K=7 | L=5 | M=0 | N=0 | O=244 | P=0 | Q=0 | R=33 | S=32 | T=24 | U=40 | V=34 | W=44 | X=53 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r322: A=773001 | B=Trafton Academy | C=TANGIPAHOA | D=APPROVED | E=1987-02-26 | F=220 | G=98 | H=122 | I=0 | J=1 | K=10 | L=6 | M=0 | N=0 | O=203 | P=0 | Q=20 | R=20 | S=21 | T=22 | U=21 | V=23 | W=23 | X=24 | Y=23 | Z=23 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r325: A=786001 | B=First Baptist Christian School | C=LAFAYETTE | D=APPROVED | E=1993-06-24 | F=221 | G=113 | H=108 | I=0 | J=6 | K=20 | L=6 | M=0 | N=0 | O=189 | P=12 | Q=35 | R=24 | S=27 | T=27 | U=20 | V=22 | W=14 | X=10 | Y=13 | Z=17 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r339: A=898001 | B=Louisiana New School Academy | C=EAST BATON ROUGE | D=APPROVED | E=1998-10-29 | F=51 | G=32 | H=19 | I=0 | J=0 | K=51 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=1 | X=1 | Y=2 | Z=8 | AA=12 | AB=7 | AC=10 | AD=10 | AE=0 | AF=0
+r366: A=963001 | B=Oaks Montessori School | C=TANGIPAHOA | D=APPROVED | E=2010-12-09 | F=58 | G=29 | H=29 | I=0 | J=2 | K=0 | L=3 | M=0 | N=0 | O=53 | P=12 | Q=10 | R=7 | S=9 | T=9 | U=1 | V=5 | W=2 | X=3 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r374: A=992001 | B=Union Christian Academy | C=UNION | D=APPROVED | E=2008-05-15 | F=249 | G=127 | H=122 | I=0 | J=1 | K=5 | L=0 | M=0 | N=4 | O=239 | P=0 | Q=24 | R=10 | S=17 | T=8 | U=25 | V=24 | W=15 | X=12 | Y=23 | Z=22 | AA=20 | AB=18 | AC=14 | AD=17 | AE=0 | AF=0
+... last rows:
+r377: A=996001 | B=Islamic School of Greater New Orleans | C=JEFFERSON | D=APPROVED | E=2011-02-17 | F=141 | G=66 | H=75 | I=0 | J=57 | K=9 | L=1 | M=0 | N=10 | O=64 | P=0 | Q=23 | R=25 | S=20 | T=19 | U=16 | V=14 | W=11 | X=7 | Y=6 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r378: A=L08001 | B=Shiloh Baptist Early Learning Academy | C=EAST BATON ROUGE | D=APPROVED | E=2002-10-17 | F=4 | G=0 | H=4 | I=0 | J=0 | K=4 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3 | S=1 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r379: A=P26001 | B=Faith Christian Academy | C=JEFFERSON | D=APPROVED | E=2004-10-20 | F=106 | G=53 | H=53 | I=0 | J=0 | K=106 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=44 | R=13 | S=9 | T=8 | U=8 | V=6 | W=12 | X=6 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0 | AF=0
+r380: A=R05001 | B=Odyssey House Academy | C=ORLEANS | D=PROV. APPROVED | F=50 | G=44 | H=6 | I=0 | J=0 | K=19 | L=0 | M=4 | N=0 | O=27 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=4 | Z=8 | AA=13 | AB=13 | AC=10 | AD=2 | AE=0 | AF=0
+r381: A=R46001 | B=Youth Challenge Program-Camp Beauregard | C=RAPIDES | D=APPROVED | E=1997-04-24 | F=292 | G=244 | H=48 | I=5 | J=0 | K=135 | L=6 | M=0 | N=5 | O=141 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=292 | AD=0 | AE=0 | AF=0
+r382: A=R46002 | B=Youth Challenge Program-Gillis Long | C=IBERVILLE | D=APPROVED | E=2001-08-21 | F=279 | G=218 | H=61 | I=1 | J=0 | K=126 | L=6 | M=0 | N=0 | O=146 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=279 | AD=0 | AE=0 | AF=0
+r383: A=R46003 | B=Youth Challenge Program-Camp Minden | C=WEBSTER | D=APPROVED | E=2005-01-20 | F=191 | G=152 | H=39 | I=1 | J=0 | K=87 | L=5 | M=0 | N=8 | O=90 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=191 | AD=0 | AE=0 | AF=0
+r384: A=R65001 | B=Red River Academy | C=RAPIDES | D=APPROVED | E=2007-08-16 | F=71 | G=40 | H=31 | I=0 | J=6 | K=6 | L=8 | M=0 | N=0 | O=51 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=3 | Z=5 | AA=21 | AB=22 | AC=16 | AD=4 | AE=0 | AF=0
+... column profiles (data rows below Excel row 5):
+  A [Site Code]: {"non_empty": 379, "distinct": 379, "top_values": {"500003": 1, "500005": 1, "500008": 1, "500010": 1, "500011": 1, "500020": 1}}
+  B [Site]: {"non_empty": 379, "distinct": 360, "top_values": {"Our Lady of Prompt Succor School (C)": 3, "St. Peter School (C)": 3, "Academy of the Sacred Heart (Girls) (C)": 2, "First Baptist Christian School": 2, "Our Lady of Fatima School (C)": 2, "Our Lady of Perpetual Help School (C)": 2}}
+  C [District]: {"non_empty": 379, "distinct": 56, "top_values": {"ORLEANS": 63, "JEFFERSON": 53, "EAST BATON ROUGE": 49, "ST. TAMMANY": 23, "LAFAYETTE": 17, "CADDO": 14}}
+  D [Classification]: {"non_empty": 379, "distinct": 4, "value_counts": {"APPROVED": 347, "PROV. APPROVED": 19, "PROB. APPROVED": 7, "NOT APPLICABLE": 6}}
+  E [Brumfield v. Dodd]: {"non_empty": 356, "date_min": "1976-08-26", "date_max": "2012-03-09", "distinct": 108, "top_values": {"1976-08-26": 190, "1999-08-26": 5, "2009-01-15": 5, "1981-07-22": 4, "1983-09-22": 4, "1984-03-22": 4}}
+  F [Total Enrolled]: {"non_empty": 379, "distinct": 296, "top_values": {"154": 4, "50": 4, "114": 3, "122": 3, "246": 3, "274": 3}}
+  G [Male]: {"non_empty": 379, "distinct": 234, "top_values": {"0": 16, "67": 6, "78": 5, "211": 4, "27": 4, "75": 4}}
+  H [Female]: {"non_empty": 379, "distinct": 233, "top_values": {"0": 20, "68": 5, "96": 5, "25": 4, "4": 4, "9": 4}}
+  I [American Indian or Alaskan]: {"non_empty": 379, "distinct": 14, "value_counts": {"0": 260, "1": 45, "2": 27, "3": 19, "5": 9, "4": 4, "6": 4, "11": 3, "12": 2, "18": 2, "122": 1, "16": 1, "7": 1, "8": 1}}
+  J [Asian]: {"non_empty": 379, "distinct": 52, "top_values": {"0": 100, "2": 43, "1": 31, "4": 26, "3": 21, "6": 21}}
+  K [Black or African American]: {"non_empty": 379, "distinct": 124, "top_values": {"0": 20, "6": 15, "3": 14, "5": 14, "2": 13, "1": 12}}
+  L [Hispanic /   Latino]: {"non_empty": 379, "distinct": 46, "top_values": {"0": 98, "1": 37, "2": 37, "4": 20, "6": 19, "8": 17}}
+  M [Native Hawaiian or Pacific Islander]: {"non_empty": 379, "distinct": 8, "value_counts": {"0": 332, "1": 25, "2": 12, "3": 4, "4": 2, "6": 2, "12": 1, "9": 1}}
+  N [Two or more races]: {"non_empty": 379, "distinct": 23, "value_counts": {"0": 192, "2": 33, "1": 30, "3": 21, "5": 16, "7": 13, "4": 12, "8": 11, "6": 7, "12": 6, "13": 6, "9": 6, "10": 5, "11": 4, "17": 4, "14": 3, "16": 3, "19": 2, "15": 1, "21": 1, "25": 1, "38": 1, "844": 1}}
+  O [White]: {"non_empty": 379, "distinct": 264, "top_values": {"0": 39, "1": 6, "141": 3, "156": 3, "172": 3, "195": 3}}
+  P [PK3]: {"non_empty": 379, "distinct": 38, "top_values": {"0": 298, "12": 11, "9": 5, "13": 4, "17": 4, "18": 4}}
+  Q [PK4]: {"non_empty": 379, "distinct": 75, "top_values": {"0": 135, "20": 12, "16": 9, "7": 9, "43": 8, "14": 7}}
+  R [K]: {"non_empty": 379, "distinct": 85, "top_values": {"0": 96, "24": 10, "13": 9, "7": 9, "10": 8, "11": 8}}
+  S [01]: {"non_empty": 379, "distinct": 79, "top_values": {"0": 100, "27": 10, "13": 9, "11": 8, "18": 8, "19": 8}}
+  T [02]: {"non_empty": 379, "distinct": 80, "top_values": {"0": 101, "10": 9, "24": 9, "7": 9, "11": 8, "19": 8}}
+  U [03]: {"non_empty": 379, "distinct": 82, "top_values": {"0": 98, "20": 12, "19": 10, "22": 10, "11": 9, "14": 8}}
+  V [04]: {"non_empty": 379, "distinct": 82, "top_values": {"0": 102, "7": 10, "20": 9, "9": 9, "18": 8, "8": 8}}
+  W [05]: {"non_empty": 379, "distinct": 78, "top_values": {"0": 99, "11": 10, "12": 8, "20": 8, "33": 8, "6": 8}}
+  X [06]: {"non_empty": 379, "distinct": 89, "top_values": {"0": 106, "10": 9, "16": 9, "8": 9, "30": 8, "24": 7}}
+  Y [07]: {"non_empty": 379, "distinct": 86, "top_values": {"0": 114, "11": 9, "4": 9, "6": 9, "12": 7, "14": 7}}
+  Z [08]: {"non_empty": 379, "distinct": 89, "top_values": {"0": 130, "5": 9, "13": 8, "24": 8, "3": 8, "6": 8}}
+  AA [09]: {"non_empty": 379, "distinct": 87, "top_values": {"0": 238, "25": 6, "12": 5, "32": 5, "10": 4, "11": 4}}
+  AB [10]: {"non_empty": 379, "distinct": 84, "top_values": {"0": 241, "7": 8, "25": 6, "1": 4, "16": 4, "10": 3}}
+  AC [11]: {"non_empty": 379, "distinct": 86, "top_values": {"0": 239, "14": 6, "13": 5, "27": 5, "10": 4, "11": 4}}
+  AD [12]: {"non_empty": 379, "distinct": 79, "top_values": {"0": 245, "8": 7, "14": 5, "19": 4, "10": 3, "11": 3}}
+  AE [SpEd 3-5]: {"non_empty": 379, "distinct": 4, "value_counts": {"0": 375, "1": 2, "2": 1, "5": 1}}
+  AF [SpEd 6-21]: {"non_empty": 379, "distinct": 11, "value_counts": {"0": 367, "17": 2, "20": 2, "11": 1, "12": 1, "13": 1, "130": 1, "19": 1, "37": 1, "8": 1, "9": 1}}
+
+### Sheet "2012": 383 rows x 32 columns (Excel rows 1..383, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2012-13 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2013": 380 rows x 32 columns (Excel rows 1..380, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2013-14 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2014": 377 rows x 32 columns (Excel rows 1..377, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2014-15 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2015": 369 rows x 32 columns (Excel rows 1..369, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2015-16 Nonpublic School Enrollment
+r3: A=Run Date: 12/8/2022
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2016": 361 rows x 32 columns (Excel rows 1..361, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2016-17 Nonpublic School Enrollment
+r3: A=Run Date: 12/14/2017
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2017": 367 rows x 32 columns (Excel rows 1..367, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2017-18 Nonpublic School Enrollment
+r3: A=Run Date: 1/3/2018
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2018": 354 rows x 32 columns (Excel rows 1..354, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2018-19 Nonpublic School Enrollment
+r3: A=Run Date: 12/10/2019
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2019": 352 rows x 32 columns (Excel rows 1..352, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2019-20 Nonpublic School Enrollment
+r3: A=Run Date: 12/16/2019
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2020": 344 rows x 32 columns (Excel rows 1..344, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2020-21 Nonpublic School Enrollment
+r3: A=Run Date: 7/8/2021
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2021": 342 rows x 32 columns (Excel rows 1..342, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2021-22 Nonpublic School Enrollment
+r3: A=Run Date: 3/15/2023
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2022": 341 rows x 32 columns (Excel rows 1..341, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2022-23 Nonpublic School Enrollment
+r3: A=Run Date: 4/2/2024
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2023": 345 rows x 32 columns (Excel rows 1..345, columns A..AF)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2023-24 Nonpublic School Enrollment
+r3: A=Run Date: 1/25/2024
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2024": 338 rows x 33 columns (Excel rows 1..338, columns A..AG)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2024-25 Nonpublic School Enrollment
+r3: A=Run Date: 2/20/2025
+r4: G=Gender | I=Race | P=Grade
+
+### Sheet "2025": 353 rows x 33 columns (Excel rows 1..353, columns A..AG)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: A=2025-26 Nonpublic School Enrollment
+r3: A=Run Date: 03/13/2026
+r4: G=Gender | I=Race | P=Grade

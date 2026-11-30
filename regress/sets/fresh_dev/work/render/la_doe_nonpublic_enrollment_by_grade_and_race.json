@@ -1,0 +1,132 @@
+{
+ "file": "la_doe_nonpublic_enrollment_by_grade_and_race.xlsx",
+ "sheets": [
+  {
+   "name": "2005",
+   "rows": 368,
+   "cols": 29,
+   "shown_whole": false
+  },
+  {
+   "name": "2006",
+   "rows": 382,
+   "cols": 29,
+   "shown_whole": false
+  },
+  {
+   "name": "2007",
+   "rows": 397,
+   "cols": 29,
+   "shown_whole": false
+  },
+  {
+   "name": "2008",
+   "rows": 406,
+   "cols": 29,
+   "shown_whole": false
+  },
+  {
+   "name": "2009",
+   "rows": 403,
+   "cols": 29,
+   "shown_whole": false
+  },
+  {
+   "name": "2010",
+   "rows": 392,
+   "cols": 32,
+   "shown_whole": false
+  },
+  {
+   "name": "2011",
+   "rows": 384,
+   "cols": 32,
+   "shown_whole": false
+  },
+  {
+   "name": "2012",
+   "rows": 383,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2013",
+   "rows": 380,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2014",
+   "rows": 377,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2015",
+   "rows": 369,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2016",
+   "rows": 361,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2017",
+   "rows": 367,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2018",
+   "rows": 354,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2019",
+   "rows": 352,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2020",
+   "rows": 344,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2021",
+   "rows": 342,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2022",
+   "rows": 341,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2023",
+   "rows": 345,
+   "cols": 32,
+   "shown_whole": null
+  },
+  {
+   "name": "2024",
+   "rows": 338,
+   "cols": 33,
+   "shown_whole": null
+  },
+  {
+   "name": "2025",
+   "rows": 353,
+   "cols": 33,
+   "shown_whole": null
+  }
+ ],
+ "chars": 162650
+}

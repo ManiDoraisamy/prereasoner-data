@@ -1,0 +1,35 @@
+{
+ "id": "census_annual_retail_trade_sales_2022",
+ "answers": [
+  {
+   "id": "census_annual_retail_trade_sales_2022#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = df[df[1].astype(str).str.contains('Kind of Business', case=False, na=False)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\n\ndata['NAICS Code'] = data['NAICS Code'].astype(str).str.strip()\ncol_2022 = [c for c in data.columns if '2022' in str(c)][0]\ndata[col_2022] = pd.to_numeric(data[col_2022], errors='coerce')\n\nsubsectors = data[data['NAICS Code'].str.match(r'^\\d{3}$')]\nresult = int((subsectors[col_2022] > 500000).sum())"
+  },
+  {
+   "id": "census_annual_retail_trade_sales_2022#2",
+   "answer": "510664",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = df[df[1].astype(str).str.contains('Kind of Business', case=False, na=False)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\n\ndata['NAICS Code'] = data['NAICS Code'].astype(str).str.strip()\ncol_2022 = [c for c in data.columns if '2022' in str(c)][0]\ndata[col_2022] = pd.to_numeric(data[col_2022], errors='coerce')\n\nsubsectors = data[data['NAICS Code'].str.match(r'^\\d{3}$')]\nresult = int(subsectors[subsectors[col_2022] < 200000][col_2022].sum())"
+  },
+  {
+   "id": "census_annual_retail_trade_sales_2022#3",
+   "answer": "8134",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = df[df[1].astype(str).str.contains('Kind of Business', case=False, na=False)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\n\nrow = data[data['Kind of Business'].astype(str).str.contains('Vending machine operators', case=False, na=False)].iloc[0]\nyears = ['2018', '2019', '2020', '2021', '2022']\ncols = [c for yr in years for c in data.columns if yr in str(c)]\nvals = [pd.to_numeric(row[c]) for c in cols]\nresult = float(sum(vals) / len(vals))"
+  },
+  {
+   "id": "census_annual_retail_trade_sales_2022#4",
+   "answer": "189583",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = df[df[1].astype(str).str.contains('Kind of Business', case=False, na=False)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\n\ndata['NAICS Code'] = data['NAICS Code'].astype(str).str.strip()\ncol_2022 = [c for c in data.columns if '2022' in str(c)][0]\ndata[col_2022] = pd.to_numeric(data[col_2022], errors='coerce')\n\ncategories = data[data['NAICS Code'].str.match(r'^4481\\d$')]\nresult = int(categories[col_2022].sum())"
+  },
+  {
+   "id": "census_annual_retail_trade_sales_2022#5",
+   "answer": "2000",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = df[df[1].astype(str).str.contains('Kind of Business', case=False, na=False)].index[0]\nheaders = df.iloc[header_row].tolist()\ndata = df.iloc[header_row + 1:].copy()\n\ndept_row = data[data[0].astype(str).str.strip() == '4521'].iloc[0]\n\nyear_cols = {}\nfor idx, h in enumerate(headers):\n    m = re.search(r'\\b(19\\d\\d|20\\d\\d)\\b', str(h))\n    if m:\n        val = pd.to_numeric(dept_row[idx], errors='coerce')\n        if pd.notna(val):\n            year_cols[m.group(1)] = val\n\nresult = max(year_cols, key=year_cols.get)"
+  },
+  {
+   "id": "census_annual_retail_trade_sales_2022#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = df[df[1].astype(str).str.contains('Kind of Business', case=False, na=False)].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\n\ncol_2022 = [c for c in data.columns if '2022' in str(c)][0]\ne_shopping = pd.to_numeric(data[data['NAICS Code'].astype(str).str.strip() == '4541'][col_2022].values[0])\nauto_dealers = pd.to_numeric(data[data['NAICS Code'].astype(str).str.strip() == '4411'][col_2022].values[0])\n\nresult = 'yes' if e_shopping > auto_dealers else 'no'"
+  }
+ ]
+}

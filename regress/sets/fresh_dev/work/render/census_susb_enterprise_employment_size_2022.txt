@@ -1,0 +1,237 @@
+FILE census_susb_enterprise_employment_size_2022.xlsx (Excel workbook) with 2 sheet(s): ["US large employment sizes", "Flag Definitions"]
+
+### Sheet "US large employment sizes": 225 rows x 11 columns (Excel rows 1..225, columns A..K)
+merged cells: A2:K2, J1:K1, A1:I1
+(whole sheet shown; Excel row numbers)
+r1: A=The Number of Firms and Establishments, Employment, Annual Payroll, and Receipts by Indust... | J=Release Date: 4/10/2025
+r2: A=SOURCE: 2022 County Business Patterns and Economic Census.  For information on confidentia...
+r3: A=NAICS | B=NAICS Description | C=Enterprise Size | D=Firms | E=Establishments | F=Employment | G=Employment Noise Flag | H=Annual Payroll\n($1,000) | I=Annual Payroll Noise Flag | J=Receipts\n($1,000) | K=Receipts\nNoise Flag
+r4: A=-- | B=Total | C=01: Total | D=6395635 | E=8298562 | F=135748407 | G=G | H=8965035263 | I=G | J=50848996830 | K=G
+r5: A=-- | B=Total | C=02: <500 employees | D=6374594 | E=6912462 | F=62250556 | G=G | H=3465049519 | I=G | J=17779171396 | K=G
+r6: A=-- | B=Total | C=03: 500-749 employees | D=6974 | E=85574 | F=4237717 | G=G | H=292346233 | I=G | J=1501071521 | K=G
+r7: A=-- | B=Total | C=04: 750-999 employees | D=3426 | E=58890 | F=2963606 | G=G | H=208305002 | I=G | J=1072172242 | K=G
+r8: A=-- | B=Total | C=05: 1,000-1,499 employees | D=3412 | E=83203 | F=4151589 | G=G | H=305347201 | I=G | J=1565015935 | K=G
+r9: A=-- | B=Total | C=06: 1,500-1,999 employees | D=1777 | E=59680 | F=3069744 | G=G | H=237645761 | I=G | J=1290049114 | K=G
+r10: A=-- | B=Total | C=07: 2,000-2,499 employees | D=1091 | E=47693 | F=2443736 | G=G | H=184454799 | I=G | J=1018573212 | K=G
+r11: A=-- | B=Total | C=08: 2,500-4,999 employees | D=2099 | E=137331 | F=7321331 | G=G | H=582438093 | I=G | J=3468793545 | K=G
+r12: A=-- | B=Total | C=09: 5,000-9,999 employees | D=1124 | E=152478 | F=7786231 | G=G | H=627102744 | I=G | J=4149000100 | K=G
+r13: A=-- | B=Total | C=10: 10,000-19,999 employees | D=592 | E=165549 | F=8139580 | G=G | H=675128539 | I=G | J=4960291954 | K=G
+r14: A=-- | B=Total | C=11: 20,000+ employees | D=546 | E=595702 | F=33384317 | G=G | H=2387217372 | I=G | J=14044857811 | K=G
+r15: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=01: Total | D=22599 | E=23332 | F=168634 | G=G | H=8921632 | I=G | J=50498772 | K=G
+r16: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=02: <500 employees | D=22498 | E=22967 | F=140234 | G=G | H=7436525 | I=G | J=41683415 | K=G
+r17: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=03: 500-749 employees | D=28 | E=78 | F=6329 | G=G | H=295269 | I=G | J=1130665 | K=G
+r18: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=04: 750-999 employees | D=8 | E=11 | F=2246 | G=H | H=153084 | I=G | J=700299 | K=G
+r19: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=05: 1,000-1,499 employees | D=12 | E=37 | F=6310 | G=G | H=271039 | I=G | J=1044520 | K=G
+r20: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=06: 1,500-1,999 employees | D=7 | E=15 | F=2327 | G=H | H=125994 | I=H | J=1194037 | K=H
+r21: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=07: 2,000-2,499 employees | D=5 | E=14 | F=292 | G=H | H=19458 | I=H | J=137484 | K=H
+r22: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=08: 2,500-4,999 employees | D=13 | E=17 | F=4118 | G=H | H=96512 | I=G | J=516445 | K=H
+r23: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=09: 5,000-9,999 employees | D=10 | E=39 | F=483 | G=G | H=41270 | I=G | J=363078 | K=H
+r24: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=10: 10,000-19,999 employees | D=11 | E=129 | F=5972 | G=J | H=443218 | I=J | J=3583932 | K=J
+r25: A=11 | B=Agriculture, Forestry, Fishing and Hunting | C=11: 20,000+ employees | D=7 | E=25 | F=323 | G=H | H=39263 | I=H | J=144897 | K=H
+r26: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=01: Total | D=17341 | E=23180 | F=508023 | G=G | H=55559266 | I=G | J=718948420 | K=G
+r27: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=02: <500 employees | D=17003 | E=18813 | F=240609 | G=G | H=23122517 | I=G | J=169146840 | K=G
+r28: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=03: 500-749 employees | D=78 | E=398 | F=29550 | G=G | H=3928859 | I=G | J=69047074 | K=G
+r29: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=04: 750-999 employees | D=47 | E=340 | F=18149 | G=G | H=2224503 | I=G | J=33518866 | K=G
+r30: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=05: 1,000-1,499 employees | D=49 | E=546 | F=28727 | G=G | H=3686479 | I=G | J=68522777 | K=H
+r31: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=06: 1,500-1,999 employees | D=27 | E=302 | F=20982 | G=G | H=2535686 | I=H | J=23879100 | K=G
+r32: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=07: 2,000-2,499 employees | D=14 | E=57 | F=10652 | G=H | H=1405780 | I=H | J=34060137 | K=G
+r33: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=08: 2,500-4,999 employees | D=56 | E=722 | F=45975 | G=G | H=5291228 | I=G | J=67030722 | K=H
+r34: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=09: 5,000-9,999 employees | D=24 | E=929 | F=42533 | G=G | H=4772839 | I=G | J=100269085 | K=G
+r35: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=10: 10,000-19,999 employees | D=24 | E=755 | F=42349 | G=G | H=5079536 | I=H | J=59574555 | K=H
+r36: A=21 | B=Mining, Quarrying, and Oil and Gas Extraction | C=11: 20,000+ employees | D=19 | E=318 | F=28497 | G=H | H=3511839 | I=H | J=93899264 | K=G
+r37: A=22 | B=Utilities | C=01: Total | D=6772 | E=20425 | F=645214 | G=G | H=78714666 | I=G | J=733463209 | K=G
+r38: A=22 | B=Utilities | C=02: <500 employees | D=6566 | E=8426 | F=121595 | G=G | H=11754474 | I=G | J=146323783 | K=G
+r39: A=22 | B=Utilities | C=03: 500-749 employees | D=44 | E=407 | F=18068 | G=G | H=2235124 | I=G | J=40440894 | K=J
+r40: A=22 | B=Utilities | C=04: 750-999 employees | D=18 | E=135 | F=9840 | G=H | H=1340840 | I=H | J=13439349 | K=H
+r41: A=22 | B=Utilities | C=05: 1,000-1,499 employees | D=28 | E=553 | F=17304 | G=H | H=2021022 | I=H | J=22564610 | K=H
+r42: A=22 | B=Utilities | C=06: 1,500-1,999 employees | D=17 | E=461 | F=14020 | G=G | H=1640294 | I=G | J=15464313 | K=G
+r43: A=22 | B=Utilities | C=07: 2,000-2,499 employees | D=10 | E=393 | F=9987 | G=H | H=1397275 | I=H | J=18845510 | K=H
+r44: A=22 | B=Utilities | C=08: 2,500-4,999 employees | D=30 | E=869 | F=49057 | G=G | H=5711598 | I=G | J=51766413 | K=G
+r45: A=22 | B=Utilities | C=09: 5,000-9,999 employees | D=24 | E=2564 | F=100532 | G=G | H=12195227 | I=G | J=112403371 | K=G
+r46: A=22 | B=Utilities | C=10: 10,000-19,999 employees | D=20 | E=3534 | F=162073 | G=G | H=21474321 | I=G | J=168999171 | K=G
+r47: A=22 | B=Utilities | C=11: 20,000+ employees | D=15 | E=3083 | F=142738 | G=H | H=18944491 | I=H | J=143215795 | K=H
+r48: A=23 | B=Construction | C=01: Total | D=782487 | E=800651 | F=7361847 | G=G | H=534390375 | I=G | J=2918247676 | K=G
+r49: A=23 | B=Construction | C=02: <500 employees | D=781192 | E=788395 | F=5942593 | G=G | H=404308917 | I=G | J=2141825204 | K=G
+r50: A=23 | B=Construction | C=03: 500-749 employees | D=420 | E=1460 | F=200485 | G=G | H=17590032 | I=G | J=101079656 | K=G
+r51: A=23 | B=Construction | C=04: 750-999 employees | D=202 | E=962 | F=126274 | G=G | H=10930224 | I=G | J=56340882 | K=G
+r52: A=23 | B=Construction | C=05: 1,000-1,499 employees | D=188 | E=1214 | F=146478 | G=G | H=13429860 | I=G | J=92165383 | K=G
+r53: A=23 | B=Construction | C=06: 1,500-1,999 employees | D=106 | E=1192 | F=115765 | G=G | H=11281261 | I=G | J=84052650 | K=G
+r54: A=23 | B=Construction | C=07: 2,000-2,499 employees | D=68 | E=523 | F=76459 | G=G | H=7338571 | I=G | J=39130050 | K=G
+r55: A=23 | B=Construction | C=08: 2,500-4,999 employees | D=134 | E=1872 | F=206876 | G=G | H=19462179 | I=G | J=125067501 | K=G
+r56: A=23 | B=Construction | C=09: 5,000-9,999 employees | D=82 | E=1738 | F=217190 | G=G | H=20571014 | I=G | J=136640684 | K=G
+r57: A=23 | B=Construction | C=10: 10,000-19,999 employees | D=46 | E=1968 | F=122230 | G=G | H=11230689 | I=G | J=73173843 | K=H
+r58: A=23 | B=Construction | C=11: 20,000+ employees | D=49 | E=1327 | F=207497 | G=G | H=18247628 | I=G | J=68771823 | K=G
+r59: A=31-33 | B=Manufacturing | C=01: Total | D=239265 | E=285500 | F=12188330 | G=G | H=851307959 | I=G | J=7072148824 | K=G
+r60: A=31-33 | B=Manufacturing | C=02: <500 employees | D=235088 | E=250133 | F=4984670 | G=G | H=296374328 | I=G | J=1677120227 | K=G
+r61: A=31-33 | B=Manufacturing | C=03: 500-749 employees | D=1165 | E=3770 | F=538442 | G=G | H=36018047 | I=G | J=280610851 | K=G
+r62: A=31-33 | B=Manufacturing | C=04: 750-999 employees | D=650 | E=2619 | F=400418 | G=G | H=27642473 | I=G | J=205607804 | K=G
+r63: A=31-33 | B=Manufacturing | C=05: 1,000-1,499 employees | D=655 | E=3705 | F=539627 | G=G | H=37525125 | I=G | J=303397702 | K=G
+r64: A=31-33 | B=Manufacturing | C=06: 1,500-1,999 employees | D=349 | E=2610 | F=383009 | G=G | H=27003784 | I=G | J=206358779 | K=G
+r65: A=31-33 | B=Manufacturing | C=07: 2,000-2,499 employees | D=212 | E=1568 | F=295581 | G=G | H=21854966 | I=G | J=171610584 | K=G
+r66: A=31-33 | B=Manufacturing | C=08: 2,500-4,999 employees | D=510 | E=5895 | F=1020706 | G=G | H=76036313 | I=G | J=779453132 | K=G
+r67: A=31-33 | B=Manufacturing | C=09: 5,000-9,999 employees | D=302 | E=5849 | F=1114627 | G=G | H=85264859 | I=G | J=838560405 | K=G
+r68: A=31-33 | B=Manufacturing | C=10: 10,000-19,999 employees | D=181 | E=3756 | F=923450 | G=H | H=71514659 | I=G | J=920318901 | K=G
+r69: A=31-33 | B=Manufacturing | C=11: 20,000+ employees | D=153 | E=5595 | F=1987800 | G=G | H=172073405 | I=G | J=1689110439 | K=G
+r70: A=42 | B=Wholesale Trade | C=01: Total | D=277932 | E=388706 | F=6143230 | G=G | H=535195540 | I=G | J=11637328473 | K=G
+r71: A=42 | B=Wholesale Trade | C=02: <500 employees | D=274629 | E=312167 | F=3213593 | G=G | H=244037194 | I=G | J=3902185860 | K=G
+r72: A=42 | B=Wholesale Trade | C=03: 500-749 employees | D=800 | E=6695 | F=233815 | G=G | H=20304925 | I=G | J=329984010 | K=G
+r73: A=42 | B=Wholesale Trade | C=04: 750-999 employees | D=440 | E=3964 | F=152293 | G=G | H=13946300 | I=G | J=256327060 | K=G
+r74: A=42 | B=Wholesale Trade | C=05: 1,000-1,499 employees | D=495 | E=5740 | F=201276 | G=G | H=18216141 | I=G | J=266877152 | K=G
+r75: A=42 | B=Wholesale Trade | C=06: 1,500-1,999 employees | D=281 | E=4095 | F=143228 | G=G | H=13130559 | I=G | J=273147161 | K=G
+r76: A=42 | B=Wholesale Trade | C=07: 2,000-2,499 employees | D=170 | E=3327 | F=107800 | G=G | H=10952484 | I=G | J=249579279 | K=H
+r77: A=42 | B=Wholesale Trade | C=08: 2,500-4,999 employees | D=449 | E=9950 | F=350699 | G=G | H=38942004 | I=G | J=841324683 | K=G
+r78: A=42 | B=Wholesale Trade | C=09: 5,000-9,999 employees | D=311 | E=11735 | F=422088 | G=G | H=43834764 | I=G | J=1057568440 | K=G
+r79: A=42 | B=Wholesale Trade | C=10: 10,000-19,999 employees | D=190 | E=14797 | F=447979 | G=G | H=47643857 | I=G | J=1762707334 | K=G
+r80: A=42 | B=Wholesale Trade | C=11: 20,000+ employees | D=167 | E=16236 | F=870459 | G=G | H=84187312 | I=G | J=2697627494 | K=G
+r81: A=44-45 | B=Retail Trade | C=01: Total | D=645404 | E=1045890 | F=15922438 | G=G | H=584116408 | I=G | J=6850896411 | K=G
+r82: A=44-45 | B=Retail Trade | C=02: <500 employees | D=643115 | E=718945 | F=5452297 | G=G | H=241029490 | I=G | J=2523596753 | K=G
+r83: A=44-45 | B=Retail Trade | C=03: 500-749 employees | D=598 | E=10678 | F=211586 | G=G | H=10324708 | I=G | J=106777866 | K=G
+r84: A=44-45 | B=Retail Trade | C=04: 750-999 employees | D=310 | E=8180 | F=144790 | G=G | H=7199888 | I=G | J=77640008 | K=G
+r85: A=44-45 | B=Retail Trade | C=05: 1,000-1,499 employees | D=314 | E=12093 | F=200378 | G=G | H=9296851 | I=G | J=104659027 | K=G
+r86: A=44-45 | B=Retail Trade | C=06: 1,500-1,999 employees | D=180 | E=7183 | F=162472 | G=G | H=7925811 | I=G | J=83805152 | K=G
+r87: A=44-45 | B=Retail Trade | C=07: 2,000-2,499 employees | D=108 | E=6034 | F=128734 | G=G | H=5645526 | I=G | J=67988380 | K=G
+r88: A=44-45 | B=Retail Trade | C=08: 2,500-4,999 employees | D=249 | E=18870 | F=371302 | G=G | H=14138214 | I=G | J=151884909 | K=G
+r89: A=44-45 | B=Retail Trade | C=09: 5,000-9,999 employees | D=187 | E=31497 | F=520443 | G=G | H=18432586 | I=G | J=189960965 | K=G
+r90: A=44-45 | B=Retail Trade | C=10: 10,000-19,999 employees | D=149 | E=40466 | F=837870 | G=G | H=27558526 | I=G | J=309072567 | K=G
+r91: A=44-45 | B=Retail Trade | C=11: 20,000+ employees | D=194 | E=191944 | F=7892566 | G=G | H=242564808 | I=G | J=3235510784 | K=H
+r92: A=48-49 | B=Transportation and Warehousing | C=01: Total | D=237527 | E=294354 | F=6108121 | G=G | H=345454903 | I=G | J=1354011174 | K=G
+r93: A=48-49 | B=Transportation and Warehousing | C=02: <500 employees | D=235163 | E=246772 | F=2027829 | G=G | H=106795695 | I=G | J=507307167 | K=G
+r94: A=48-49 | B=Transportation and Warehousing | C=03: 500-749 employees | D=488 | E=2384 | F=129512 | G=G | H=8106631 | I=G | J=34149781 | K=G
+r95: A=48-49 | B=Transportation and Warehousing | C=04: 750-999 employees | D=276 | E=1767 | F=92741 | G=G | H=5836527 | I=G | J=23879404 | K=G
+r96: A=48-49 | B=Transportation and Warehousing | C=05: 1,000-1,499 employees | D=321 | E=2222 | F=123988 | G=G | H=8207467 | I=G | J=53437299 | K=H
+r97: A=48-49 | B=Transportation and Warehousing | C=06: 1,500-1,999 employees | D=194 | E=1848 | F=97961 | G=G | H=6290773 | I=G | J=31466672 | K=G
+r98: A=48-49 | B=Transportation and Warehousing | C=07: 2,000-2,499 employees | D=93 | E=822 | F=56315 | G=G | H=3885113 | I=G | J=13254263 | K=G
+r99: A=48-49 | B=Transportation and Warehousing | C=08: 2,500-4,999 employees | D=325 | E=4079 | F=261687 | G=G | H=17812815 | I=G | J=81804077 | K=G
+r100: A=48-49 | B=Transportation and Warehousing | C=09: 5,000-9,999 employees | D=264 | E=6262 | F=349814 | G=G | H=24674822 | I=G | J=95084059 | K=G
+r101: A=48-49 | B=Transportation and Warehousing | C=10: 10,000-19,999 employees | D=187 | E=7207 | F=355483 | G=G | H=22224111 | I=G | J=103944856 | K=H
+r102: A=48-49 | B=Transportation and Warehousing | C=11: 20,000+ employees | D=216 | E=20991 | F=2612791 | G=G | H=141620949 | I=G | J=409683596 | K=H
+r103: A=51 | B=Information | C=01: Total | D=89332 | E=160946 | F=3634012 | G=G | H=515680526 | I=G | J=2139449301 | K=G
+r104: A=51 | B=Information | C=02: <500 employees | D=87987 | E=96323 | F=973434 | G=G | H=94453848 | I=G | J=304019324 | K=G
+r105: A=51 | B=Information | C=03: 500-749 employees | D=288 | E=2164 | F=130514 | G=G | H=17064338 | I=G | J=52891475 | K=G
+r106: A=51 | B=Information | C=04: 750-999 employees | D=149 | E=1526 | F=87216 | G=G | H=11984763 | I=G | J=38698921 | K=G
+r107: A=51 | B=Information | C=05: 1,000-1,499 employees | D=183 | E=1955 | F=123284 | G=G | H=18340374 | I=G | J=56949907 | K=G
+r108: A=51 | B=Information | C=06: 1,500-1,999 employees | D=102 | E=1392 | F=99442 | G=G | H=15483725 | I=H | J=55831460 | K=H
+r109: A=51 | B=Information | C=07: 2,000-2,499 employees | D=70 | E=2305 | F=75104 | G=G | H=13579435 | I=G | J=43807327 | K=G
+r110: A=51 | B=Information | C=08: 2,500-4,999 employees | D=194 | E=6717 | F=285362 | G=G | H=42457608 | I=G | J=149429956 | K=G
+r111: A=51 | B=Information | C=09: 5,000-9,999 employees | D=129 | E=7960 | F=253349 | G=G | H=38453015 | I=G | J=162022266 | K=G
+r112: A=51 | B=Information | C=10: 10,000-19,999 employees | D=92 | E=6606 | F=280661 | G=G | H=35319302 | I=G | J=143781847 | K=G
+r113: A=51 | B=Information | C=11: 20,000+ employees | D=138 | E=33998 | F=1325646 | G=G | H=228544118 | I=G | J=1132016818 | K=G
+r114: A=52 | B=Finance and Insurance | C=01: Total | D=244536 | E=480546 | F=6831897 | G=G | H=845136982 | I=G | J=5753290858 | K=G
+r115: A=52 | B=Finance and Insurance | C=02: <500 employees | D=242710 | E=294136 | F=1881621 | G=G | H=199268376 | I=G | J=797155692 | K=G
+r116: A=52 | B=Finance and Insurance | C=03: 500-749 employees | D=403 | E=8099 | F=196520 | G=G | H=22455383 | I=G | J=110012653 | K=G
+r117: A=52 | B=Finance and Insurance | C=04: 750-999 employees | D=248 | E=7399 | F=159799 | G=G | H=19820133 | I=G | J=97228428 | K=G
+r118: A=52 | B=Finance and Insurance | C=05: 1,000-1,499 employees | D=231 | E=9216 | F=205182 | G=G | H=29389273 | I=G | J=183352870 | K=G
+r119: A=52 | B=Finance and Insurance | C=06: 1,500-1,999 employees | D=155 | E=7523 | F=194301 | G=G | H=29021881 | I=G | J=205677033 | K=G
+r120: A=52 | B=Finance and Insurance | C=07: 2,000-2,499 employees | D=104 | E=8065 | F=153315 | G=G | H=22385161 | I=G | J=143140929 | K=G
+r121: A=52 | B=Finance and Insurance | C=08: 2,500-4,999 employees | D=235 | E=22178 | F=492193 | G=G | H=66776803 | I=G | J=535270741 | K=G
+r122: A=52 | B=Finance and Insurance | C=09: 5,000-9,999 employees | D=166 | E=18205 | F=579778 | G=G | H=82500313 | I=G | J=771263094 | K=G
+r123: A=52 | B=Finance and Insurance | C=10: 10,000-19,999 employees | D=126 | E=20556 | F=635141 | G=G | H=88780794 | I=G | J=654634695 | K=G
+r124: A=52 | B=Finance and Insurance | C=11: 20,000+ employees | D=158 | E=85169 | F=2334047 | G=H | H=284738865 | I=G | J=2255554723 | K=G
+r125: A=53 | B=Real Estate and Rental and Leasing | C=01: Total | D=366557 | E=466656 | F=2333125 | G=G | H=162142568 | I=G | J=930977535 | K=G
+r126: A=53 | B=Real Estate and Rental and Leasing | C=02: <500 employees | D=365322 | E=397563 | F=1552396 | G=G | H=99254602 | I=G | J=548944858 | K=G
+r127: A=53 | B=Real Estate and Rental and Leasing | C=03: 500-749 employees | D=283 | E=5916 | F=83157 | G=G | H=6339145 | I=G | J=41024689 | K=G
+r128: A=53 | B=Real Estate and Rental and Leasing | C=04: 750-999 employees | D=150 | E=3155 | F=45507 | G=G | H=3067691 | I=G | J=17403501 | K=G
+r129: A=53 | B=Real Estate and Rental and Leasing | C=05: 1,000-1,499 employees | D=188 | E=4218 | F=64614 | G=G | H=5715804 | I=G | J=37023681 | K=G
+r130: A=53 | B=Real Estate and Rental and Leasing | C=06: 1,500-1,999 employees | D=87 | E=3431 | F=45546 | G=G | H=3621009 | I=H | J=32077460 | K=G
+r131: A=53 | B=Real Estate and Rental and Leasing | C=07: 2,000-2,499 employees | D=60 | E=2095 | F=25616 | G=H | H=2147680 | I=G | J=12937827 | K=G
+r132: A=53 | B=Real Estate and Rental and Leasing | C=08: 2,500-4,999 employees | D=165 | E=11052 | F=106258 | G=G | H=9772284 | I=G | J=58447541 | K=G
+r133: A=53 | B=Real Estate and Rental and Leasing | C=09: 5,000-9,999 employees | D=112 | E=9754 | F=94548 | G=G | H=8692717 | I=H | J=43617260 | K=G
+r134: A=53 | B=Real Estate and Rental and Leasing | C=10: 10,000-19,999 employees | D=79 | E=11609 | F=119044 | G=J | H=9906205 | I=H | J=47046413 | K=H
+r135: A=53 | B=Real Estate and Rental and Leasing | C=11: 20,000+ employees | D=111 | E=17863 | F=196439 | G=H | H=13625431 | I=G | J=92454305 | K=H
+r136: A=54 | B=Professional, Scientific, and Technical Services | C=01: Total | D=872305 | E=974303 | F=10152104 | G=G | H=1067844288 | I=G | J=2718840975 | K=G
+r137: A=54 | B=Professional, Scientific, and Technical Services | C=02: <500 employees | D=868529 | E=902276 | F=5622799 | G=G | H=509441735 | I=G | J=1400151168 | K=G
+r138: A=54 | B=Professional, Scientific, and Technical Services | C=03: 500-749 employees | D=879 | E=4485 | F=352027 | G=G | H=40532107 | I=G | J=102548459 | K=G
+r139: A=54 | B=Professional, Scientific, and Technical Services | C=04: 750-999 employees | D=449 | E=2914 | F=230028 | G=G | H=28399646 | I=G | J=73907439 | K=G
+r140: A=54 | B=Professional, Scientific, and Technical Services | C=05: 1,000-1,499 employees | D=547 | E=5315 | F=342262 | G=G | H=45282838 | I=G | J=115335650 | K=G
+r141: A=54 | B=Professional, Scientific, and Technical Services | C=06: 1,500-1,999 employees | D=312 | E=3355 | F=247417 | G=G | H=34229210 | I=G | J=86592926 | K=G
+r142: A=54 | B=Professional, Scientific, and Technical Services | C=07: 2,000-2,499 employees | D=211 | E=3162 | F=169707 | G=G | H=18990898 | I=G | J=51291740 | K=G
+r143: A=54 | B=Professional, Scientific, and Technical Services | C=08: 2,500-4,999 employees | D=492 | E=6091 | F=467068 | G=G | H=57167522 | I=G | J=148814252 | K=G
+r144: A=54 | B=Professional, Scientific, and Technical Services | C=09: 5,000-9,999 employees | D=361 | E=11735 | F=508065 | G=G | H=58639232 | I=G | J=131037783 | K=G
+r145: A=54 | B=Professional, Scientific, and Technical Services | C=10: 10,000-19,999 employees | D=231 | E=6506 | F=497111 | G=G | H=71921049 | I=G | J=168570014 | K=G
+r146: A=54 | B=Professional, Scientific, and Technical Services | C=11: 20,000+ employees | D=294 | E=28464 | F=1715620 | G=G | H=203240051 | I=G | J=440591544 | K=G
+r147: A=55 | B=Management of Companies and Enterprises | C=01: Total | D=25413 | E=51218 | F=3661977 | G=G | H=464501361 | I=G | J=231466043 | K=G
+r148: A=55 | B=Management of Companies and Enterprises | C=02: <500 employees | D=18040 | E=19060 | F=376887 | G=G | H=36243697 | I=G | J=42594358 | K=G
+r149: A=55 | B=Management of Companies and Enterprises | C=03: 500-749 employees | D=1570 | E=1899 | F=122229 | G=G | H=13500175 | I=G | J=4113595 | K=G
+r150: A=55 | B=Management of Companies and Enterprises | C=04: 750-999 employees | D=930 | E=1291 | F=93316 | G=G | H=10166652 | I=G | J=4103051 | K=G
+r151: A=55 | B=Management of Companies and Enterprises | C=05: 1,000-1,499 employees | D=1153 | E=1772 | F=155808 | G=G | H=18852997 | I=G | J=6080402 | K=G
+r152: A=55 | B=Management of Companies and Enterprises | C=06: 1,500-1,999 employees | D=666 | E=1105 | F=118824 | G=G | H=13862852 | I=G | J=7080900 | K=G
+r153: A=55 | B=Management of Companies and Enterprises | C=07: 2,000-2,499 employees | D=445 | E=800 | F=112945 | G=G | H=12431076 | I=G | J=7080783 | K=H
+r154: A=55 | B=Management of Companies and Enterprises | C=08: 2,500-4,999 employees | D=1077 | E=2617 | F=341496 | G=G | H=43545543 | I=G | J=14521599 | K=G
+r155: A=55 | B=Management of Companies and Enterprises | C=09: 5,000-9,999 employees | D=670 | E=3022 | F=391168 | G=G | H=53023186 | I=G | J=28056561 | K=G
+r156: A=55 | B=Management of Companies and Enterprises | C=10: 10,000-19,999 employees | D=419 | E=3179 | F=507101 | G=G | H=66792379 | I=G | J=38608041 | K=G
+r157: A=55 | B=Management of Companies and Enterprises | C=11: 20,000+ employees | D=443 | E=16473 | F=1442203 | G=G | H=196082804 | I=G | J=79226753 | K=H
+r158: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=01: Total | D=376192 | E=450481 | F=13578709 | G=G | H=764277276 | I=G | J=1385420918 | K=G
+r159: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=02: <500 employees | D=371990 | E=383064 | F=3891512 | G=G | H=190593373 | I=G | J=541348590 | K=G
+r160: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=03: 500-749 employees | D=1065 | E=3222 | F=461616 | G=G | H=22099221 | I=G | J=45467219 | K=G
+r161: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=04: 750-999 employees | D=549 | E=2046 | F=312438 | G=G | H=15330297 | I=G | J=31265129 | K=G
+r162: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=05: 1,000-1,499 employees | D=652 | E=3637 | F=496696 | G=G | H=22864703 | I=G | J=46052207 | K=G
+r163: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=06: 1,500-1,999 employees | D=333 | E=3264 | F=323280 | G=G | H=16675579 | I=G | J=34269154 | K=G
+r164: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=07: 2,000-2,499 employees | D=257 | E=2135 | F=316449 | G=G | H=15252314 | I=G | J=27788409 | K=G
+r165: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=08: 2,500-4,999 employees | D=520 | E=5436 | F=926957 | G=G | H=51046734 | I=G | J=94479470 | K=G
+r166: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=09: 5,000-9,999 employees | D=338 | E=6104 | F=924367 | G=G | H=45165155 | I=G | J=88468942 | K=G
+r167: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=10: 10,000-19,999 employees | D=209 | E=9823 | F=934582 | G=G | H=55620215 | I=G | J=107842648 | K=G
+r168: A=56 | B=Administrative and Support and Waste Management and Remediation Services | C=11: 20,000+ employees | D=279 | E=31750 | F=4990812 | G=G | H=329629685 | I=G | J=368439150 | K=G
+r169: A=61 | B=Educational Services | C=01: Total | D=103287 | E=114806 | F=3743840 | G=G | H=180428011 | I=G | J=541276105 | K=G
+r170: A=61 | B=Educational Services | C=02: <500 employees | D=102016 | E=107441 | F=1772483 | G=G | H=72473147 | I=G | J=187498953 | K=G
+r171: A=61 | B=Educational Services | C=03: 500-749 employees | D=356 | E=1298 | F=180776 | G=G | H=7284944 | I=G | J=22562520 | K=G
+r172: A=61 | B=Educational Services | C=04: 750-999 employees | D=199 | E=923 | F=137887 | G=G | H=5643838 | I=G | J=19010957 | K=G
+r173: A=61 | B=Educational Services | C=05: 1,000-1,499 employees | D=224 | E=1139 | F=222068 | G=G | H=9325601 | I=G | J=29303516 | K=G
+r174: A=61 | B=Educational Services | C=06: 1,500-1,999 employees | D=122 | E=573 | F=171849 | G=G | H=6921825 | I=G | J=21114357 | K=G
+r175: A=61 | B=Educational Services | C=07: 2,000-2,499 employees | D=81 | E=428 | F=134943 | G=G | H=6184183 | I=G | J=21371713 | K=G
+r176: A=61 | B=Educational Services | C=08: 2,500-4,999 employees | D=106 | E=1086 | F=225617 | G=G | H=10596421 | I=G | J=33515776 | K=G
+r177: A=61 | B=Educational Services | C=09: 5,000-9,999 employees | D=73 | E=909 | F=241051 | G=G | H=12395717 | I=G | J=40070796 | K=G
+r178: A=61 | B=Educational Services | C=10: 10,000-19,999 employees | D=35 | E=376 | F=158549 | G=G | H=9894431 | I=G | J=31001981 | K=G
+r179: A=61 | B=Educational Services | C=11: 20,000+ employees | D=75 | E=633 | F=498617 | G=G | H=39707904 | I=G | J=135825536 | K=G
+r180: A=62 | B=Health Care and Social Assistance | C=01: Total | D=693801 | E=976418 | F=21171232 | G=G | H=1279490192 | I=G | J=3328957116 | K=G
+r181: A=62 | B=Health Care and Social Assistance | C=02: <500 employees | D=689442 | E=790644 | F=9260938 | G=G | H=458406878 | I=G | J=1153451413 | K=G
+r182: A=62 | B=Health Care and Social Assistance | C=03: 500-749 employees | D=1375 | E=16434 | F=749084 | G=G | H=39424545 | I=G | J=87278093 | K=G
+r183: A=62 | B=Health Care and Social Assistance | C=04: 750-999 employees | D=699 | E=11019 | F=536666 | G=G | H=28359609 | I=G | J=69006606 | K=G
+r184: A=62 | B=Health Care and Social Assistance | C=05: 1,000-1,499 employees | D=670 | E=13760 | F=704816 | G=G | H=39876533 | I=G | J=97361878 | K=G
+r185: A=62 | B=Health Care and Social Assistance | C=06: 1,500-1,999 employees | D=379 | E=8896 | F=570190 | G=G | H=36680122 | I=G | J=85461695 | K=G
+r186: A=62 | B=Health Care and Social Assistance | C=07: 2,000-2,499 employees | D=250 | E=7008 | F=480903 | G=G | H=31483573 | I=G | J=81012310 | K=G
+r187: A=62 | B=Health Care and Social Assistance | C=08: 2,500-4,999 employees | D=460 | E=19484 | F=1441799 | G=G | H=99309923 | I=G | J=251003254 | K=G
+r188: A=62 | B=Health Care and Social Assistance | C=09: 5,000-9,999 employees | D=234 | E=15623 | F=1379756 | G=G | H=96430869 | I=G | J=260587294 | K=G
+r189: A=62 | B=Health Care and Social Assistance | C=10: 10,000-19,999 employees | D=139 | E=13587 | F=1429918 | G=G | H=108808750 | I=G | J=295412647 | K=G
+r190: A=62 | B=Health Care and Social Assistance | C=11: 20,000+ employees | D=153 | E=79963 | F=4617162 | G=G | H=340709390 | I=G | J=948381926 | K=G
+r191: A=71 | B=Arts, Entertainment, and Recreation | C=01: Total | D=148290 | E=162960 | F=2318357 | G=G | H=110036008 | I=G | J=347071394 | K=G
+r192: A=71 | B=Arts, Entertainment, and Recreation | C=02: <500 employees | D=147542 | E=153216 | F=1476416 | G=G | H=67265046 | I=G | J=204921131 | K=G
+r193: A=71 | B=Arts, Entertainment, and Recreation | C=03: 500-749 employees | D=232 | E=1163 | F=103911 | G=G | H=9566805 | I=G | J=19369437 | K=G
+r194: A=71 | B=Arts, Entertainment, and Recreation | C=04: 750-999 employees | D=111 | E=654 | F=57962 | G=G | H=5392530 | I=G | J=14042425 | K=G
+r195: A=71 | B=Arts, Entertainment, and Recreation | C=05: 1,000-1,499 employees | D=127 | E=1406 | F=96467 | G=G | H=7479933 | I=G | J=20420742 | K=G
+r196: A=71 | B=Arts, Entertainment, and Recreation | C=06: 1,500-1,999 employees | D=50 | E=923 | F=45145 | G=G | H=1956621 | I=G | J=6336242 | K=G
+r197: A=71 | B=Arts, Entertainment, and Recreation | C=07: 2,000-2,499 employees | D=34 | E=467 | F=38649 | G=G | H=1915622 | I=G | J=7831132 | K=H
+r198: A=71 | B=Arts, Entertainment, and Recreation | C=08: 2,500-4,999 employees | D=71 | E=1258 | F=80277 | G=G | H=3359657 | I=G | J=13783708 | K=G
+r199: A=71 | B=Arts, Entertainment, and Recreation | C=09: 5,000-9,999 employees | D=46 | E=1266 | F=65942 | G=G | H=3447177 | I=G | J=22993581 | K=G
+r200: A=71 | B=Arts, Entertainment, and Recreation | C=10: 10,000-19,999 employees | D=30 | E=920 | F=101342 | G=G | H=2965204 | I=G | J=10717202 | K=G
+r201: A=71 | B=Arts, Entertainment, and Recreation | C=11: 20,000+ employees | D=47 | E=1687 | F=252246 | G=G | H=6687413 | I=G | J=26655794 | K=G
+r202: A=72 | B=Accommodation and Food Services | C=01: Total | D=574723 | E=771856 | F=13793478 | G=G | H=353090402 | I=G | J=1200765893 | K=G
+r203: A=72 | B=Accommodation and Food Services | C=02: <500 employees | D=572464 | E=633139 | F=8657489 | G=G | H=218910546 | I=G | J=719019921 | K=G
+r204: A=72 | B=Accommodation and Food Services | C=03: 500-749 employees | D=720 | E=10787 | F=386437 | G=G | H=9705839 | I=G | J=33555782 | K=G
+r205: A=72 | B=Accommodation and Food Services | C=04: 750-999 employees | D=399 | E=8213 | F=291071 | G=G | H=7247514 | I=G | J=26348981 | K=G
+r206: A=72 | B=Accommodation and Food Services | C=05: 1,000-1,499 employees | D=388 | E=11043 | F=390812 | G=G | H=10209435 | I=G | J=35509980 | K=G
+r207: A=72 | B=Accommodation and Food Services | C=06: 1,500-1,999 employees | D=184 | E=7025 | F=248484 | G=G | H=6274392 | I=G | J=23228267 | K=G
+r208: A=72 | B=Accommodation and Food Services | C=07: 2,000-2,499 employees | D=116 | E=6135 | F=192778 | G=G | H=5065195 | I=G | J=20054027 | K=G
+r209: A=72 | B=Accommodation and Food Services | C=08: 2,500-4,999 employees | D=218 | E=15508 | F=541964 | G=G | H=14847616 | I=G | J=51960057 | K=G
+r210: A=72 | B=Accommodation and Food Services | C=09: 5,000-9,999 employees | D=113 | E=12716 | F=464795 | G=G | H=12512448 | I=G | J=47758311 | K=G
+r211: A=72 | B=Accommodation and Food Services | C=10: 10,000-19,999 employees | D=63 | E=13301 | F=481806 | G=G | H=13301382 | I=G | J=45081777 | K=G
+r212: A=72 | B=Accommodation and Food Services | C=11: 20,000+ employees | D=58 | E=53989 | F=2137842 | G=H | H=55016035 | I=G | J=198248790 | K=G
+r213: A=81 | B=Other Services (except Public Administration) | C=01: Total | D=729236 | E=797836 | F=5471987 | G=G | H=228192073 | I=G | J=932389150 | K=G
+r214: A=81 | B=Other Services (except Public Administration) | C=02: <500 employees | D=727836 | E=760484 | F=4649309 | G=G | H=183324304 | I=G | J=767328156 | K=G
+r215: A=81 | B=Other Services (except Public Administration) | C=03: 500-749 employees | D=315 | E=4237 | F=103659 | G=G | H=5570136 | I=G | J=19026802 | K=G
+r216: A=81 | B=Other Services (except Public Administration) | C=04: 750-999 employees | D=184 | E=1772 | F=64965 | G=G | H=3618490 | I=G | J=13703132 | K=G
+r217: A=81 | B=Other Services (except Public Administration) | C=05: 1,000-1,499 employees | D=193 | E=3632 | F=85492 | G=G | H=5355726 | I=G | J=24956632 | K=H
+r218: A=81 | B=Other Services (except Public Administration) | C=06: 1,500-1,999 employees | D=105 | E=4487 | F=65502 | G=H | H=2984383 | I=G | J=13011756 | K=G
+r219: A=81 | B=Other Services (except Public Administration) | C=07: 2,000-2,499 employees | D=85 | E=2355 | F=57507 | G=G | H=2520489 | I=G | J=7651328 | K=G
+r220: A=81 | B=Other Services (except Public Administration) | C=08: 2,500-4,999 employees | D=169 | E=3630 | F=101920 | G=G | H=6067119 | I=G | J=18719309 | K=G
+r221: A=81 | B=Other Services (except Public Administration) | C=09: 5,000-9,999 employees | D=133 | E=4571 | F=115702 | G=G | H=6055534 | I=G | J=22274125 | K=G
+r222: A=81 | B=Other Services (except Public Administration) | C=10: 10,000-19,999 employees | D=97 | E=6474 | F=96919 | G=H | H=4649911 | I=H | J=16219530 | K=H
+r223: A=81 | B=Other Services (except Public Administration) | C=11: 20,000+ employees | D=119 | E=6194 | F=131012 | G=G | H=8045981 | I=G | J=29498380 | K=G
+r224: A=99 | B=Industries not classified | C=01: Total | D=8498 | E=8498 | F=11852 | G=H | H=554827 | I=G | J=3548583 | K=G
+r225: A=99 | B=Industries not classified | C=02: <500 employees | D=8498 | E=8498 | F=11852 | G=H | H=554827 | I=G | J=3548583 | K=G
+
+### Sheet "Flag Definitions": 4 rows x 2 columns (Excel rows 1..4, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Flag | B=Description
+r2: A=G | B=Low noise applied to cell value (less than 2%).
+r3: A=H | B=Medium noise applied to cell value (2% or more but less than 5%).
+r4: A=J | B=High noise applied to cell value (5% or more).

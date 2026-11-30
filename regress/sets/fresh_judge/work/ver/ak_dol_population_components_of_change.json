@@ -1,0 +1,35 @@
+{
+ "id": "ak_dol_population_components_of_change",
+ "answers": [
+  {
+   "id": "ak_dol_population_components_of_change#1",
+   "answer": "28673",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\nyears = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25']\nsub = df[df[0].isin(years)]\nresult = int(pd.to_numeric(sub[5]).sum())"
+  },
+  {
+   "id": "ak_dol_population_components_of_change#2",
+   "answer": "13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\n# Find data rows\ndata = df[df[0].astype(str).str.match(r'^\\d{4}-\\d{2}$')].copy()\ndata[9] = pd.to_numeric(data[9], errors='coerce')\n# Filter period from 2010-11 to 2024-25\nyears = [f'{y}-{str(y+1)[-2:]}' for y in range(2010, 2025)]\nsub = data[data[0].isin(years)]\nresult = int((sub[9] < 0).sum())"
+  },
+  {
+   "id": "ak_dol_population_components_of_change#3",
+   "answer": "10629",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\nyears = [f'{y:04d}-{str(y+1)[-2:]}' for y in range(2000, 2010)]\nsub = df[df[0].isin(years)]\nbirths = pd.to_numeric(sub[4])\nresult = float(births.mean()) if births.mean() % 1 != 0 else int(births.mean())"
+  },
+  {
+   "id": "ak_dol_population_components_of_change#4",
+   "answer": "29377",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\nyears = ['2015-16', '2016-17', '2017-18', '2018-19', '2019-20']\nsub = df[df[0].isin(years)]\nresult = int(pd.to_numeric(sub[6]).sum())"
+  },
+  {
+   "id": "ak_dol_population_components_of_change#5",
+   "answer": "1982-83",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\nyears = [f'{y:04d}-{str(y+1)[-2:]}' for y in range(1980, 1990)]\nsub = df[df[0].isin(years)].copy()\nsub[9] = pd.to_numeric(sub[9])\nresult = str(sub.loc[sub[9].idxmax(), 0])"
+  },
+  {
+   "id": "ak_dol_population_components_of_change#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\nrow = df[df[0] == '2015-16']\npop = pd.to_numeric(row[1]).values[0]\nresult = 'yes' if pop > 740000 else 'no'"
+  }
+ ]
+}

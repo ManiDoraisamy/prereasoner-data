@@ -1,0 +1,18 @@
+{
+ "file": "ne_revenue_annual_sales_tax_summary.xlsx",
+ "sheets": [
+  {
+   "name": "Annual Summary",
+   "rows": 68,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Charts",
+   "rows": 23,
+   "cols": 5,
+   "shown_whole": true
+  }
+ ],
+ "chars": 9972
+}

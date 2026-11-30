@@ -1,0 +1,35 @@
+{
+ "id": "ut_usbe_fall_enrollment_2026",
+ "answers": [
+  {
+   "id": "ut_usbe_fall_enrollment_2026#1",
+   "answer": "9077",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ut_usbe_fall_enrollment_2026.xlsx', sheet_name='By County')\nresult = int(df.loc[df['Total K-12'] < 2000, 'Total K-12'].sum())"
+  },
+  {
+   "id": "ut_usbe_fall_enrollment_2026#2",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ut_usbe_fall_enrollment_2026.xlsx', sheet_name='State Total Time Series')\npeak_row = df.loc[df['Total K-12'].idxmax()]\nresult = str(int(peak_row['School Year']))"
+  },
+  {
+   "id": "ut_usbe_fall_enrollment_2026#3",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ut_usbe_fall_enrollment_2026.xlsx', sheet_name='By LEA')\ndistricts = df[(df['LEA TYPE'] == 'District') & (df['Total K-12'] > 20000)]\nresult = int(len(districts))"
+  },
+  {
+   "id": "ut_usbe_fall_enrollment_2026#4",
+   "answer": "58753.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ut_usbe_fall_enrollment_2026.xlsx', sheet_name='State Total Time Series')\nsubset = df[(df['School Year'] >= 2022) & (df['School Year'] <= 2026)]\nresult = float(subset['English Learner'].mean())"
+  },
+  {
+   "id": "ut_usbe_fall_enrollment_2026#5",
+   "answer": "4646",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ut_usbe_fall_enrollment_2026.xlsx', sheet_name='By LEA')\ndistricts = df[(df['LEA TYPE'] == 'District') & (df['Total K-12'] > 40000)]\nresult = int(districts['Homeless'].sum())"
+  },
+  {
+   "id": "ut_usbe_fall_enrollment_2026#6",
+   "answer": "[\"Alpine District\", \"Davis District\", \"Jordan District\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ut_usbe_fall_enrollment_2026.xlsx', sheet_name='By LEA')\ndistricts = df[df['LEA TYPE'] == 'District'].sort_values('Total K-12', ascending=False)\nresult = districts.head(3)['LEA Name'].tolist()"
+  }
+ ]
+}

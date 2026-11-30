@@ -1,0 +1,12 @@
+{
+ "file": "census_cps_educational_attainment_2024_table_3.xlsx",
+ "sheets": [
+  {
+   "name": "attain03_2024",
+   "rows": 55,
+   "cols": 23,
+   "shown_whole": true
+  }
+ ],
+ "chars": 9840
+}

@@ -1,0 +1,94 @@
+{
+ "id": "ers_sugar_fiscal_year_supply_and_use",
+ "file": "ers_sugar_fiscal_year_supply_and_use.xlsx",
+ "questions": [
+  {
+   "question": "Between 2015/16 and 2021/22, how many fiscal years did Mexico's sugar production exceed 6,000 thousand metric tons in actual weight?",
+   "sheet": "Table56a",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table56a', header=None)\nheader_row = df.iloc[1].astype(str).str.strip().tolist()\nprod_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower().eq('production')].iloc[0].tolist()\n\nyears = ['2015/16', '2016/17', '2017/18', '2018/19', '2019/20', '2020/21', '2021/22']\ncount = 0\nfor yr in years:\n    val = float(prod_row[header_row.index(yr)])\n    if val > 6000:\n        count += 1\nresult = count",
+   "qid": "ers_sugar_fiscal_year_supply_and_use#1",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "sum of cane sugar production in 2015/16 among states and territories with output over 150 thousand short tons",
+   "sheet": "Table24a",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3753.348",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table24a', header=None)\nheader_row = df.iloc[1].astype(str).str.strip().tolist()\ncol_idx = header_row.index('2015/16')\n\nmask = df.iloc[:, 0].astype(str).str.strip().str.startswith('Production: cane sugar:')\nsub_df = df[mask]\nvals = [float(v) for v in sub_df.iloc[:, col_idx] if float(v) > 150]\nresult = round(sum(vals), 3)",
+   "qid": "ers_sugar_fiscal_year_supply_and_use#2",
+   "pass1": true,
+   "result": 3753.348,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average annual us beet sugar production from 2016/17 through 2020/21 in thousand short tons",
+   "sheet": "Table24a",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4952.718",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table24a', header=None)\nheader_row = df.iloc[1].astype(str).str.strip().tolist()\nrow = df[df.iloc[:, 0].astype(str).str.strip().str.lower().eq('production: beet sugar')].iloc[0].tolist()\n\nyears = ['2016/17', '2017/18', '2018/19', '2019/20', '2020/21']\nvals = [float(row[header_row.index(yr)]) for yr in years]\nresult = round(sum(vals) / len(vals), 3)",
+   "qid": "ers_sugar_fiscal_year_supply_and_use#3",
+   "pass1": true,
+   "result": 4952.718,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average annual volume of U.S. tariff-rate quota sugar imports from fiscal year 2017/18 through 2021/22, in thousand short tons?",
+   "sheet": "Table24a",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1736.768",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table24a', header=None)\nheader_row = df.iloc[1].astype(str).str.strip().tolist()\nrow = df[df.iloc[:, 0].astype(str).str.strip().str.lower().eq('program imports: tariff-rate quota')].iloc[0].tolist()\n\nyears = ['2017/18', '2018/19', '2019/20', '2020/21', '2021/22']\nvals = [float(row[header_row.index(yr)]) for yr in years]\nresult = round(sum(vals) / len(vals), 3)",
+   "qid": "ers_sugar_fiscal_year_supply_and_use#4",
+   "pass1": true,
+   "result": 1736.768,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did us beet sugar production exceed cane sugar production in 2021/22",
+   "sheet": "Table24a",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table24a', header=None)\nheader_row = df.iloc[1].astype(str).str.strip().tolist()\ncol_idx = header_row.index('2021/22')\n\nbeet_val = float(df[df.iloc[:, 0].astype(str).str.strip().str.lower().eq('production: beet sugar')].iloc[0, col_idx])\ncane_val = float(df[df.iloc[:, 0].astype(str).str.strip().str.lower().eq('production: cane sugar')].iloc[0, col_idx])\n\nresult = 'yes' if beet_val > cane_val else 'no'",
+   "qid": "ers_sugar_fiscal_year_supply_and_use#5",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three fiscal years between 2016/17 and 2021/22 recorded the highest total Mexican sugar exports?",
+   "sheet": "Table56a",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"2018/19\", \"2017/18\", \"2019/20\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table56a', header=None)\nheader_row = df.iloc[1].astype(str).str.strip().tolist()\nrow = df[df.iloc[:, 0].astype(str).str.strip().str.lower().eq('exports: total')].iloc[0].tolist()\n\nyears = ['2016/17', '2017/18', '2018/19', '2019/20', '2020/21', '2021/22']\nyear_vals = [(yr, float(row[header_row.index(yr)])) for yr in years]\nyear_vals.sort(key=lambda x: x[1], reverse=True)\nresult = [y[0] for y in year_vals[:3]]",
+   "qid": "ers_sugar_fiscal_year_supply_and_use#6",
+   "pass1": false,
+   "result": [
+    "2018/19",
+    "2021/22",
+    "2016/17"
+   ],
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  }
+ ]
+}

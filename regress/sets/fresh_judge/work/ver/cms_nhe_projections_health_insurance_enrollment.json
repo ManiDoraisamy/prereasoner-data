@@ -1,0 +1,35 @@
+{
+ "id": "cms_nhe_projections_health_insurance_enrollment",
+ "answers": [
+  {
+   "id": "cms_nhe_projections_health_insurance_enrollment#1",
+   "answer": "241.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_nhe_projections_health_insurance_enrollment.xlsx', sheet_name='Table 17', header=None)\nyears = df.iloc[2, 1:].astype(int)\n# CHIP spending is in row 6 (index 6, Excel row 7)\nchip_spending = pd.to_numeric(df.iloc[6, 1:], errors='coerce')\nchip_spending.index = years\n\nresult = float(chip_spending.loc[2025:2030].sum())"
+  },
+  {
+   "id": "cms_nhe_projections_health_insurance_enrollment#2",
+   "answer": "30.45",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_nhe_projections_health_insurance_enrollment.xlsx', sheet_name='Table 17', header=None)\nyears = df.iloc[2, 1:].astype(int)\n# Uninsured enrollment is row 20 (index 20, Excel row 21)\nuninsured = pd.to_numeric(df.iloc[20, 1:], errors='coerce')\nuninsured.index = years\n\nresult = float(uninsured.loc[2015:2020].mean())"
+  },
+  {
+   "id": "cms_nhe_projections_health_insurance_enrollment#3",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_nhe_projections_health_insurance_enrollment.xlsx', sheet_name='Table 17', header=None)\nyears = df.iloc[2, 1:].astype(int)\n# Spending per Enrollee Medicare is row 23 (index 23, Excel row 24)\nmedicare_per_enrollee = pd.to_numeric(df.iloc[23, 1:], errors='coerce')\nmedicare_per_enrollee.index = years\n\nsubset = medicare_per_enrollee.loc[2025:2034]\nresult = int((subset > 20000).sum())"
+  },
+  {
+   "id": "cms_nhe_projections_health_insurance_enrollment#4",
+   "answer": "4836.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_nhe_projections_health_insurance_enrollment.xlsx', sheet_name='Table 17', header=None)\nyears = df.iloc[2, 1:].astype(int)\n# Employer-sponsored Insurance spending is row 9 (index 9, Excel row 10)\nesi_spending = pd.to_numeric(df.iloc[9, 1:], errors='coerce')\nesi_spending.index = years\n\nresult = round(float(esi_spending.loc[2015:2019].sum()), 4)"
+  },
+  {
+   "id": "cms_nhe_projections_health_insurance_enrollment#5",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_nhe_projections_health_insurance_enrollment.xlsx', sheet_name='Table 17', header=None)\nyears = df.iloc[2, 1:].astype(int)\n# Medicaid enrollment is row 14 (index 14, Excel row 15)\nmedicaid_enrollment = pd.to_numeric(df.iloc[14, 1:], errors='coerce')\nmedicaid_enrollment.index = years\n\nresult = str(medicaid_enrollment.idxmax())"
+  },
+  {
+   "id": "cms_nhe_projections_health_insurance_enrollment#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_nhe_projections_health_insurance_enrollment.xlsx', sheet_name='Table 17', header=None)\nyears = df.iloc[2, 1:].astype(int)\ncol_2020 = df.columns[1:][years.values == 2020][0]\nmedicare_2020 = float(df.iloc[13, col_2020])\nmedicaid_2020 = float(df.iloc[14, col_2020])\n\nresult = \"yes\" if medicaid_2020 > medicare_2020 else \"no\""
+  }
+ ]
+}

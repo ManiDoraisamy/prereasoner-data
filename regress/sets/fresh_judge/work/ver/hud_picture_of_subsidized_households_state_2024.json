@@ -1,0 +1,35 @@
+{
+ "id": "hud_picture_of_subsidized_households_state_2024",
+ "answers": [
+  {
+   "id": "hud_picture_of_subsidized_households_state_2024#1",
+   "answer": "13637",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nak_df = df[(df['State'] == 'AK') & (df['program_label'] != 'Summary of All HUD Programs')]\nresult = int(ak_df[ak_df['total_units'] > 1000]['people_total'].sum())"
+  },
+  {
+   "id": "hud_picture_of_subsidized_households_state_2024#2",
+   "answer": "591",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nal_df = df[(df['State'] == 'AL') & (df['program_label'] != 'Summary of All HUD Programs')]\nresult = float(al_df['spending_per_month'].mean())"
+  },
+  {
+   "id": "hud_picture_of_subsidized_households_state_2024#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nak_df = df[(df['State'] == 'AK') & (df['program_label'] != 'Summary of All HUD Programs')]\nresult = int((ak_df['rent_per_month'] >= 500).sum())"
+  },
+  {
+   "id": "hud_picture_of_subsidized_households_state_2024#4",
+   "answer": "40435",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nar_df = df[(df['State'] == 'AR') & (df['program_label'] != 'Summary of All HUD Programs')]\nresult = int(ar_df[ar_df['hh_income'] < 15000]['total_units'].sum())"
+  },
+  {
+   "id": "hud_picture_of_subsidized_households_state_2024#5",
+   "answer": "[\"Housing Choice Vouchers\", \"Public Housing\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nak_df = df[(df['State'] == 'AK') & (df['program_label'] != 'Summary of All HUD Programs')]\nresult = ak_df.sort_values(by='total_units', ascending=False)['program_label'].head(2).tolist()"
+  },
+  {
+   "id": "hud_picture_of_subsidized_households_state_2024#6",
+   "answer": "Public Housing",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nak_df = df[(df['State'] == 'AK') & (df['program_label'].isin(['Public Housing', 'Project Based Section 8']))]\nresult = str(ak_df.sort_values(by='people_total', ascending=False).iloc[0]['program_label'])"
+  }
+ ]
+}

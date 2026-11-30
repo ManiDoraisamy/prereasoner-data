@@ -1,0 +1,66 @@
+{
+ "id": "ak_dol_population_by_borough_census_area",
+ "file": "ak_dol_population_by_borough_census_area.xlsx",
+ "questions": [
+  {
+   "question": "boroughs and census areas with positive net migration 2020-2025",
+   "sheet": "TotalPopBCAv2025",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nregions = ['Anchorage / Mat-Su Region', 'Gulf Coast Region', 'Interior Region', 'Northern Region', 'Southeast Region', 'Southwest Region']\ndata_rows = df.iloc[7:51].dropna(subset=[0])\nbca = data_rows[~data_rows[0].isin(['Alaska'] + regions)]\nresult = int((pd.to_numeric(bca[9]) > 0).sum())",
+   "qid": "ak_dol_population_by_borough_census_area#1"
+  },
+  {
+   "question": "total natural increase 2020-2025 for boroughs and census areas with more deaths than births",
+   "sheet": "TotalPopBCAv2025",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "-191",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nregions = ['Anchorage / Mat-Su Region', 'Gulf Coast Region', 'Interior Region', 'Northern Region', 'Southeast Region', 'Southwest Region']\ndata_rows = df.iloc[7:51].dropna(subset=[0])\nbca = data_rows[~data_rows[0].isin(['Alaska'] + regions)].copy()\nbca[7] = pd.to_numeric(bca[7])\nresult = int(bca[bca[7] < 0][7].sum())",
+   "qid": "ak_dol_population_by_borough_census_area#2"
+  },
+  {
+   "question": "What was the average July 2025 population estimate among the boroughs and census areas in the Northern region?",
+   "sheet": "TotalPopBCAv2025",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9128",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nstart_idx = df[df[0] == 'Northern Region'].index[0] + 1\nend_idx = df[df[0] == 'Southeast Region'].index[0]\nnorthern_bca = df.iloc[start_idx:end_idx].dropna(subset=[0])\nnorthern_bca = northern_bca[northern_bca[0].str.strip() != '']\nmean_val = float(pd.to_numeric(northern_bca[6]).mean())\nresult = int(mean_val) if mean_val.is_integer() else round(mean_val, 2)",
+   "qid": "ak_dol_population_by_borough_census_area#3"
+  },
+  {
+   "question": "Across all boroughs and census areas that experienced overall population growth between 2020 and 2025, what was their combined July 2025 estimated population?",
+   "sheet": "TotalPopBCAv2025",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "295347",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nregions = ['Anchorage / Mat-Su Region', 'Gulf Coast Region', 'Interior Region', 'Northern Region', 'Southeast Region', 'Southwest Region']\ndata_rows = df.iloc[7:51].dropna(subset=[0])\nbca = data_rows[~data_rows[0].isin(['Alaska'] + regions)].copy()\nbca[11] = pd.to_numeric(bca[11])\nbca[6] = pd.to_numeric(bca[6])\nresult = int(bca[bca[11] > 0][6].sum())",
+   "qid": "ak_dol_population_by_borough_census_area#4"
+  },
+  {
+   "question": "Which three boroughs or census areas recorded the highest net migration from 2020 to 2025?",
+   "sheet": "TotalPopBCAv2025",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Matanuska-Susitna Borough\", \"Kenai Peninsula Borough\", \"Haines Borough\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nregions = ['Anchorage / Mat-Su Region', 'Gulf Coast Region', 'Interior Region', 'Northern Region', 'Southeast Region', 'Southwest Region']\ndata_rows = df.iloc[7:51].dropna(subset=[0])\nbca = data_rows[~data_rows[0].isin(['Alaska'] + regions)].copy()\nbca[9] = pd.to_numeric(bca[9])\nresult = bca.sort_values(by=9, ascending=False).head(3)[0].tolist()",
+   "qid": "ak_dol_population_by_borough_census_area#5"
+  },
+  {
+   "question": "economic region with highest net migration 2020-2025",
+   "sheet": "TotalPopBCAv2025",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Gulf Coast Region",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nregions = ['Anchorage / Mat-Su Region', 'Gulf Coast Region', 'Interior Region', 'Northern Region', 'Southeast Region', 'Southwest Region']\nreg_df = df[df[0].isin(regions)].copy()\nreg_df[9] = pd.to_numeric(reg_df[9])\nresult = str(reg_df.sort_values(by=9, ascending=False).iloc[0][0])",
+   "qid": "ak_dol_population_by_borough_census_area#6"
+  }
+ ]
+}

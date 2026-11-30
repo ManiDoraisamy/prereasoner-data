@@ -1,0 +1,35 @@
+{
+ "id": "va_vetpop2023_state_table_6l",
+ "answers": [
+  {
+   "id": "va_vetpop2023_state_table_6l#1",
+   "answer": "[\"Texas\", \"California\", \"Florida\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['State'].astype(str).str.strip().isin(['Grand Total', 'Island Areas & Foreign', 'nan'])].dropna(subset=['State'])\ndata['Grand Total'] = pd.to_numeric(data['Grand Total'])\ntop3 = data.sort_values(by='Grand Total', ascending=False).head(3)\nresult = top3['State'].tolist()"
+  },
+  {
+   "id": "va_vetpop2023_state_table_6l#2",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['State'].astype(str).str.strip() != 'Grand Total'].dropna(subset=['State'])\ndata['Grand Total'] = pd.to_numeric(data['Grand Total'])\nresult = int((data['Grand Total'] > 500000).sum())"
+  },
+  {
+   "id": "va_vetpop2023_state_table_6l#3",
+   "answer": "327132.84105",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['State'].astype(str).str.strip() != 'Grand Total'].dropna(subset=['State'])\ndata['Grand Total'] = pd.to_numeric(data['Grand Total'])\ndata['85+'] = pd.to_numeric(data['85+'])\nresult = float(data[data['Grand Total'] > 1000000]['85+'].sum())"
+  },
+  {
+   "id": "va_vetpop2023_state_table_6l#4",
+   "answer": "3800.8153698113207",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['State'].astype(str).str.strip() != 'Grand Total'].dropna(subset=['State'])\ndata['20-24'] = pd.to_numeric(data['20-24'])\nresult = float(data['20-24'].mean())"
+  },
+  {
+   "id": "va_vetpop2023_state_table_6l#5",
+   "answer": "72099.63082",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['State'].astype(str).str.strip() != 'Grand Total'].dropna(subset=['State'])\ndata['Grand Total'] = pd.to_numeric(data['Grand Total'])\ndata['70-74'] = pd.to_numeric(data['70-74'])\nresult = float(data[data['Grand Total'] < 100000]['70-74'].sum())"
+  },
+  {
+   "id": "va_vetpop2023_state_table_6l#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata['State'] = data['State'].astype(str).str.strip()\ndata['85+'] = pd.to_numeric(data['85+'])\nca_val = data[data['State'] == 'California']['85+'].values[0]\ntx_val = data[data['State'] == 'Texas']['85+'].values[0]\nresult = 'yes' if ca_val > tx_val else 'no'"
+  }
+ ]
+}

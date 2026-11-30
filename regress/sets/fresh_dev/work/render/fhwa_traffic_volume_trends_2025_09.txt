@@ -1,0 +1,1644 @@
+FILE fhwa_traffic_volume_trends_2025_09.xlsx (Excel workbook) with 13 sheet(s): ["Page1", "Page 2", "Page 3", "Page 4", "Page 5", "Page 6", "Page 7", "Page 8", "Figure 1", "Figure 2", "Figure 3", "Data", "SAVMT"]
+
+### Sheet "Page1": 77 rows x 12 columns (Excel rows 1..77, columns A..L)
+merged cells: E25:J25, E7:J8, E10:J11, F16:G16, B70:E70, A32:K32, F70:G70, E4:J5, A31:K31
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: A=U. S. Department | E=TRAFFIC VOLUME
+r5: A=of Transportation
+r6: (blank)
+r7: A=Federal Highway | E=TRENDS
+r8: A=Administration
+r9: (blank)
+r10: A=Office of Highway | E=September 2025
+r11: A=Policy Information
+r12: (blank)
+r13: (blank)
+r14: E=Travel on all roads and streets changed by
+r15: E=2.0% | F=( | G=5.4 | H=billion vehicle miles) for September 2025 as compared  with
+r16: E=2024-09-01 | F=2024-09-01
+r17: E=Travel for the month is estimated to be 278.3
+r18: E=billion vehicle miles.
+r19: (blank)
+r20: E=The seasonally adjusted vehicle miles traveled for September 2025 is
+r21: E=277.1 | F=billion miles, a | I=1.9% | J=( | K=5.0 | L=billion vehicle miles)
+r22: E=change over September 2024. | H=It also represents a | K=0.2% | L=change (0.6
+r23: E=billion vehicle miles) compared with August 2025.
+r24: (blank)
+r25: E=Cumulative Travel for 2025 changed by | K=1.0%
+r26: F=( | G=25.1 | H=billion vehicle miles )
+r27: E=The cumulative estimate for the year is 2492.0
+r28: E=billion vehicle miles of travel.
+r29: (blank)
+r30: (blank)
+r31: A=Estimated Vehicle-Miles of Travel by Region - September 2025 - (in Billions)
+r32: A=Change in Traffic as compared to same month last year.
+r33: (blank)
+r34: (blank)
+r35: (blank)
+r36: (blank)
+r37: (blank)
+r38: (blank)
+r39: (blank)
+r40: (blank)
+r41: (blank)
+r42: (blank)
+r43: (blank)
+r44: (blank)
+r45: (blank)
+r46: (blank)
+r47: (blank)
+r48: (blank)
+r49: (blank)
+r50: (blank)
+r51: (blank)
+r52: (blank)
+r53: (blank)
+r54: (blank)
+r55: (blank)
+r56: (blank)
+r57: (blank)
+r58: (blank)
+r59: (blank)
+r60: D=WEST | G=NORTH CENTRAL | J=NORTHEAST
+r61: D=59.2 | G=62.7 | J=37.8
+r62: D=0.9% | G=1.8% | J=1.1%
+r63: (blank)
+r64: G=SOUTH GULF | J=SOUTH ATLANTIC
+r65: G=58.6 | J=60.0
+r66: G=2.8% | J=3.1%
+r67: (blank)
+r68: A=Note: | B=All data for this month are preliminary. Revised values for the previous month are shown i...
+r69: B=All vehicle-miles of travel computed with Highway Statistics 2023 Table VM-2 as a base.
+r70: B=Compiled with data on hand as of | F=October 28,2025
+r71: B=Some historical data were revised based on HPMS and amended TVT data as of December 2023.
+r72: B=For information on total licensed drivers in the U.S. visit http://www.fhwa.dot.gov/policy...
+r73: B=Select the year of interest then Section 6 (Driver Licensing).
+r74: B=For information on total registered motor vehicles in the U.S., visit http://www.fhwa.dot....
+r75: B=Select the year of interest and Section 7 (Motor Vehicles).
+r76: B=To facilitate historic analysis, the VMT values for the seasonally adjusted series have be...
+r77: B=the current month and in all other months, held at the value from last month’s release.
+
+### Sheet "Page 2": 61 rows x 9 columns (Excel rows 1..61, columns A..I)
+merged cells: F29:G29, F25:G25, F34:G34, F40:G40, A1:K1, F24:G24, F30:G30, A7:K7, F33:G33, F45:G45, F36:G36, F42:G42, F32:G32, F50:G50, F26:G26, F41:G41, F35:G35, F47:G47, F38:G38, F31:G31, F46:G46, F28:G28, F27:G27, F43:G43, A22:K22, F37:G37, F39:G39, F48:G48, A20:K20, A2:K4, F49:G49, A61:L61, A16:K17, F44:G44
+(whole sheet shown; Excel row numbers)
+r1: A=Traffic Volume Trends - September 2025
+r2: A=Based on preliminary reports from the State Highway Agencies, travel during September 2025...
+r3: (blank)
+r4: (blank)
+r5: A=in the nation changed by | E=2.0% | F=( | G=5.4 | H=billion vehicle miles ) resulting in estimated travel for the month at 278.3** billion veh...
+r6: (blank)
+r7: A=This total includes 87.7 billion vehicle-miles on rural roads and 190.6 billion vehicle-mi...
+r8: (blank)
+r9: A=Cumulative Travel changed by | E=1.0% | F=( | G=25.1 | H=billion vehicle miles).
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: A=The larger changes to rural and urban travel are primarily because of the expansion in urb...
+r15: A=Travel estimates for 2014 and beyond will also reflect this adjustment.
+r16: A=Travel for the current month, the cumulative yearly total, as well as the moving 12-month ...
+r17: (blank)
+r18: A=on all roads and streets is shown below. Similar totals for each year since 2000 are also ...
+r19: (blank)
+r20: A=Travel in Millions of Vehicle Miles
+r21: (blank)
+r22: A=All Roads and Streets
+r23: (blank)
+r24: E=Year | F=September | H=Year to Date | I=Moving 12-Month
+r25: E=2000 | F=227899 | H=2069225 | I=2746178
+r26: E=2001 | F=226312 | H=2094466 | I=2772166
+r27: E=2002 | F=233625 | H=2145045 | I=2846190
+r28: E=2003 | F=237451 | H=2163938 | I=2874402
+r29: E=2004 | F=243515 | H=2225468 | I=2951752
+r30: E=2005 | F=242240 | H=2249168 | I=2988489
+r31: E=2006 | F=245605 | H=2262644 | I=3002906
+r32: E=2007 | F=245965 | H=2282330 | I=3033802
+r33: E=2008 | F=239607 | H=2239454 | I=2986946
+r34: E=2009 | F=241970 | H=2227698 | I=2961753
+r35: E=2010 | F=244682 | H=2230491 | I=2959557
+r36: E=2011 | F=242062 | H=2215151 | I=2951926
+r37: E=2012 | F=238867 | H=2235925 | I=2971175
+r38: E=2013 | F=242536 | H=2248241 | I=2980885
+r39: E=2014 | F=247688 | H=2266938 | I=3006978
+r40: E=2015 | F=255090 | H=2318636 | I=3077503
+r41: E=2016 | F=262039 | H=2378866 | I=3155602
+r42: E=2017 | F=265212 | H=2407342 | I=3202884
+r43: E=2018 | F=267434 | H=2428101 | I=3233107
+r44: E=2019 | F=273319 | H=2455727 | I=3267953
+r45: E=2020 | F=257531 | H=2157274 | I=2963318
+r46: E=2021 | F=270461 | H=2340750 | I=3087097
+r47: E=2022 | F=275638 | H=2398760 | I=3198098
+r48: E=2023 | F=273125 | H=2447296 | I=3244727
+r49: E=2024 | F=272882 | H=2466898 | I=3266419
+r50: E=2025 | F=278301 | H=2491969 | I=3304207
+r51: (blank)
+r52: (blank)
+r53: B=Traffic Volume Trends is a monthly report based on hourly traffic count data. These data, ...
+r54: B=over 5,000 continouous traffic counting locations nationwide, are used to determine the
+r55: B=percent change in traffic for the current month compared to the same month in the previous...
+r56: B=percent change is applied to the travel for the same month of the previous year to obtain ...
+r57: B=travel for the current month. Because of the limited sample sizes, caution should be used ...
+r58: B=The Highway Performance Monitoring System provides more accurate information on an annual ...
+r59: (blank)
+r60: (blank)
+r61: A=** System entries may not add to give "All Systems" total due to rounding for Page 2 to 8.
+
+### Sheet "Page 3": 57 rows x 16 columns (Excel rows 1..57, columns A..P)
+merged cells: A25:C25, D2:O2, A37:C37, A46:C46, A56:C56, A27:C27, A18:C18, B1:P1, A55:C55, A12:C12, A50:C50, A26:C26, A54:C54, A31:C32, A42:C42, A47:C47, A23:C23, A14:C14, A8:C8, A22:C22, A17:C17, A53:C53, A35:C35, A43:C43, A38:C38, A20:C20, B30:P30, A52:C52, A10:C10, A28:C28, A19:C19, A44:C44, A40:C40, A9:C9, A39:C39, A34:C34, A15:C15, A48:C48, A24:C24, A51:C51
+(whole sheet shown; Excel row numbers)
+r1: B=Table - 1. Estimated Individual Monthly Motor Vehicle Travel in the United States**
+r2: A=System | D=Month
+r3: D=JAN | E=FEB | F=MAR | G=APR | H=MAY | I=JUN | J=JUL | K=AUG | L=SEP | M=OCT | N=NOV | O=DEC
+r4: D=2024 Individual Monthly Vehicle-Miles of Travel in Billions
+r5: D=JAN | E=FEB | F=MAR | G=APR | H=MAY | I=JUN | J=JUL | K=AUG | L=SEP | M=OCT | N=NOV | O=DEC | P=INDEX
+r6: A=Rural Interstate | D=19.1 | E=18.7 | F=22.6 | G=22.1 | H=24.1 | I=24.2 | J=25.0 | K=24.5 | L=22.4 | M=23.9 | N=22.0 | O=22.3 | P=1
+r7: A=Rural Other Arterial | D=28.6 | E=28.4 | F=32.6 | G=33.2 | H=35.7 | I=35.3 | J=36.5 | K=36.4 | L=33.7 | M=35.5 | N=31.7 | O=31.5 | P=2
+r8: A=Other Rural | D=24.8 | E=24.6 | F=28.3 | G=29.0 | H=31.9 | I=30.8 | J=31.7 | K=31.9 | L=29.8 | M=31.0 | N=27.4 | O=27.2 | P=3
+r9: A=Urban Interstate | D=44.7 | E=43.2 | F=49.4 | G=49.1 | H=51.1 | I=49.7 | J=51.3 | K=51.8 | L=47.7 | M=50.0 | N=45.8 | O=46.4 | P=4
+r10: A=Urban Other Arterial | D=87.6 | E=85.2 | F=95.5 | G=96.1 | H=101.4 | I=97.7 | J=100.2 | K=99.7 | L=94.6 | M=100.3 | N=90.8 | O=91.0 | P=5
+r11: A=Other Urban | D=41.7 | E=40.8 | F=46.1 | G=43.7 | H=48.4 | I=45.5 | J=46.5 | K=47.8 | L=44.7 | M=47.5 | N=43.3 | O=44.6 | P=6
+r12: A=All Systems | D=246.4 | E=241.0 | F=274.6 | G=273.2 | H=292.5 | I=283.1 | J=291.1 | K=292.1 | L=272.9 | M=288.2 | N=261.1 | O=263.0 | P=7
+r13: D=2025 Individual Monthly Vehicle-Miles of Travel in Billions
+r14: A=Rural Interstate | D=19.6 | E=18.4 | F=22.7 | G=22.5 | H=24.3 | I=24.3 | J=25.3 | K=24.9 | L=22.7 | P=8
+r15: A=Rural Other Arterial | D=29.3 | E=27.8 | F=33.0 | G=33.8 | H=36.1 | I=35.7 | J=37.3 | K=36.9 | L=34.6 | P=9
+r16: A=Other Rural | D=25.4 | E=24.1 | F=28.7 | G=29.5 | H=32.1 | I=31.0 | J=32.3 | K=32.2 | L=30.5 | P=10
+r17: A=Urban Interstate | D=45.4 | E=42.8 | F=50.0 | G=49.7 | H=51.3 | I=50.1 | J=52.0 | K=52.4 | L=48.6 | P=11
+r18: A=Urban Other Arterial | D=88.8 | E=84.2 | F=96.6 | G=97.5 | H=101.7 | I=98.7 | J=101.8 | K=100.1 | L=96.3 | P=12
+r19: A=Other Urban | D=42.5 | E=40.3 | F=46.6 | G=44.3 | H=48.5 | I=45.9 | J=47.2 | K=48.2 | L=45.7 | P=13
+r20: A=All Systems | D=251.1 | E=237.5 | F=277.6 | G=277.3 | H=293.9 | I=285.6 | J=295.9 | K=294.6 | L=278.3 | P=14
+r21: D=* Percent Change In Individual Monthly Travel 2024 vs. 2025
+r22: A=Rural Interstate | D=3.0 | E=-1.8 | F=0.4 | G=1.6 | H=0.8 | I=0.5 | J=1.1 | K=1.7 | L=1.3 | P=15
+r23: A=Rural Other Arterial | D=2.5 | E=-2.3 | F=1.1 | G=1.8 | H=1.1 | I=1.2 | J=2.2 | K=1.2 | L=2.4 | P=16
+r24: A=Other Rural | D=2.4 | E=-2.2 | F=1.3 | G=1.8 | H=0.6 | I=1.0 | J=1.8 | K=0.9 | L=2.4 | P=17
+r25: A=Urban Interstate | D=1.7 | E=-1.0 | F=1.3 | G=1.3 | H=0.4 | I=0.7 | J=1.5 | K=1.1 | L=1.9 | P=18
+r26: A=Urban Other Arterial | D=1.4 | E=-1.3 | F=1.2 | G=1.5 | H=0.3 | I=1.0 | J=1.6 | K=0.4 | L=1.8 | P=19
+r27: A=Other Urban | D=2.0 | E=-1.2 | F=1.0 | G=1.4 | H=0.2 | I=0.8 | J=1.7 | K=0.8 | L=2.2 | P=20
+r28: A=All Systems | D=1.9 | E=-1.5 | F=1.1 | G=1.5 | H=0.5 | I=0.9 | J=1.7 | K=0.9 | L=2.0 | P=21
+r29: (blank)
+r30: B=Table - 2. Estimated Cumulative Monthly Motor Vehicle Travel in the United States**
+r31: A=System | D=Month
+r32: D=JAN | E=FEB | F=MAR | G=APR | H=MAY | I=JUN | J=JUL | K=AUG | L=SEP | M=OCT | N=NOV | O=DEC
+r33: D=2024 Cumulative Monthly Vehicle-Miles of Travel in Billions
+r34: A=Rural Interstate | D=19.1 | E=37.8 | F=60.4 | G=82.5 | H=106.6 | I=130.8 | J=155.8 | K=180.3 | L=202.7 | M=226.6 | N=248.6 | O=270.9 | P=22
+r35: A=Rural Other Arterial | D=28.6 | E=57.1 | F=89.7 | G=123.0 | H=158.6 | I=193.9 | J=230.4 | K=266.8 | L=300.6 | M=336.0 | N=367.7 | O=399.2 | P=23
+r36: A=Other Rural | D=24.8 | E=49.4 | F=77.7 | G=106.7 | H=138.6 | I=169.4 | J=201.1 | K=232.9 | L=262.7 | M=293.8 | N=321.2 | O=348.3 | P=24
+r37: A=Urban Interstate | D=44.7 | E=87.9 | F=137.3 | G=186.4 | H=237.5 | I=287.2 | J=338.4 | K=390.2 | L=437.9 | M=487.9 | N=533.7 | O=580.1 | P=25
+r38: A=Urban Other Arterial | D=87.6 | E=172.8 | F=268.4 | G=364.4 | H=465.8 | I=563.5 | J=663.6 | K=763.3 | L=857.9 | M=958.2 | N=1049.1 | O=1140.1 | P=26
+r39: A=Other Urban | D=41.7 | E=82.5 | F=128.6 | G=172.3 | H=220.7 | I=266.2 | J=312.6 | K=360.4 | L=405.1 | M=452.6 | N=495.9 | O=540.5 | P=27
+r40: A=All Systems | D=246.4 | E=487.4 | F=762.0 | G=1035.3 | H=1327.8 | I=1610.8 | J=1901.9 | K=2194.0 | L=2466.9 | M=2755.1 | N=3016.2 | O=3279.1 | P=28
+r41: D=2025 Cumulative Monthly Vehicle-Miles of Travel in Billions
+r42: A=Rural Interstate | D=19.6 | E=38.0 | F=60.7 | G=83.2 | H=107.5 | I=131.8 | J=157.1 | K=182.0 | L=204.7 | P=29
+r43: A=Rural Other Arterial | D=29.3 | E=57.1 | F=90.1 | G=124.0 | H=160.0 | I=195.7 | J=233.0 | K=269.9 | L=304.5 | P=30
+r44: A=Other Rural | D=25.4 | E=49.5 | F=78.1 | G=107.7 | H=139.8 | I=170.8 | J=203.1 | K=235.2 | L=265.7 | P=31
+r45: A=Urban Interstate | D=45.4 | E=88.2 | F=138.2 | G=187.9 | H=239.2 | I=289.3 | J=341.3 | K=393.7 | L=442.2 | P=32
+r46: A=Urban Other Arterial | D=88.8 | E=173.0 | F=269.6 | G=367.1 | H=468.8 | I=567.5 | J=669.3 | K=769.4 | L=865.7 | P=33
+r47: A=Other Urban | D=42.5 | E=82.8 | F=129.4 | G=173.7 | H=222.2 | I=268.0 | J=315.3 | K=363.5 | L=409.2 | P=34
+r48: A=All Systems | D=251.1 | E=488.6 | F=766.2 | G=1043.6 | H=1337.5 | I=1623.1 | J=1919.0 | K=2213.7 | L=2492.0 | P=35
+r49: D=* Percent Change In Cumulative Monthly Travel 2024 vs. 2025
+r50: A=Rural Interstate | D=3.0 | E=0.7 | F=0.6 | G=0.8 | H=0.8 | I=0.8 | J=0.8 | K=0.9 | L=1.0 | P=36
+r51: A=Rural Other Arterial | D=2.5 | E=0.1 | F=0.5 | G=0.8 | H=0.9 | I=0.9 | J=1.1 | K=1.2 | L=1.3 | P=37
+r52: A=Other Rural | D=2.4 | E=0.1 | F=0.5 | G=0.9 | H=0.8 | I=0.8 | J=1.0 | K=1.0 | L=1.1 | P=38
+r53: A=Urban Interstate | D=1.7 | E=0.3 | F=0.7 | G=0.8 | H=0.7 | I=0.7 | J=0.9 | K=0.9 | L=1.0 | P=39
+r54: A=Urban Other Arterial | D=1.4 | E=0.1 | F=0.5 | G=0.7 | H=0.6 | I=0.7 | J=0.9 | K=0.8 | L=0.9 | P=40
+r55: A=Other Urban | D=2.0 | E=0.4 | F=0.6 | G=0.8 | H=0.7 | I=0.7 | J=0.9 | K=0.8 | L=1.0 | P=41
+r56: A=All Systems | D=1.9 | E=0.2 | F=0.6 | G=0.8 | H=0.7 | I=0.8 | J=0.9 | K=0.9 | L=1.0 | P=42
+r57: A=* Percent change is based on vehicle travel in millions of miles.
+
+### Sheet "Page 4": 70 rows x 23 columns (Excel rows 1..70, columns A..W)
+merged cells: A25:C25, A41:C41, A66:C66, D3:G3, A46:C46, A37:C37, H3:K3, A56:C56, A18:C18, A27:C27, A21:C21, A55:C55, A12:C12, A50:C50, A3:C5, A57:C57, A26:C26, A42:C42, E4:F4, A33:C33, A47:C47, A23:C23, A32:C32, D4:D5, A7:K7, A14:C14, A22:C22, A17:C17, A62:C62, A53:C53, A35:C35, A29:C29, A43:C43, A38:C38, A20:C20, A52:C52, A10:C10, A28:C28, A68:C68, A63:C63
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Table - 3. Changes on Rural Arterial Roads by Region and State**
+r3: A=Region And State | D=September | H=2024-08-01
+r4: D=Number of Stations | E=Vehicle-Miles (Millions) | G=Percent Change | H=Number of Stations | I=Vehicle-Miles (Millions) | K=Percent Change
+r5: E=2025   (Preliminary) | F=2024 | I=2025   (Revised) | J=2024
+r6: (blank)
+r7: A=Northeast
+r8: D=STATIONS | E=CMILES | F=PMILES | G=CCHANGE | H=PSTATIONS | I=PCMILES | J=PPMILES | K=PCHANGE | L=INDEX
+r9: A=Connecticut | D=5 | E=139 | F=136 | G=2.1 | H=4 | I=164 | J=158 | K=3.5 | L=1
+r10: A=Maine | D=71 | E=536 | F=529 | G=1.2 | H=74 | I=620 | J=613 | K=1.1 | L=2
+r11: A=Massachusetts | D=13 | E=143 | F=142 | G=0.1 | H=13 | I=159 | J=157 | K=0.8 | L=3
+r12: A=New Hampshire | D=37 | E=300 | F=298 | G=0.6 | H=44 | I=342 | J=333 | K=2.7 | L=4
+r13: A=New Jersey | D=5 | E=248 | F=244 | G=1.5 | H=3 | I=254 | J=256 | K=-1 | L=5
+r14: A=New York | D=43 | E=1232 | F=1259 | G=-2.1 | H=41 | I=1431 | J=1440 | K=-0.6 | L=6
+r15: A=Pennsylvania | D=32 | E=1949 | F=1919 | G=1.5 | H=34 | I=2166 | J=2126 | K=1.8 | L=7
+r16: A=Rhode Island | D=3 | E=64 | F=63 | G=1.7 | H=4 | I=74 | J=71 | K=4.4 | L=8
+r17: A=Vermont | D=12 | E=260 | F=262 | G=-0.8 | H=8 | I=284 | J=286 | K=-0.6 | L=9
+r18: A=Subtotal | E=4871 | F=4852 | G=0.3915910965 | I=5494 | J=5440 | K=0.9926470588
+r19: A=South Atlantic
+r20: A=Delaware | D=11 | E=115 | F=118 | G=-2 | H=12 | I=139 | J=143 | K=-2.9 | L=10
+r21: A=District of Columbia | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=11
+r22: A=Florida | D=90 | E=2373 | F=2279 | G=4.1 | H=92 | I=2536 | J=2468 | K=2.8 | L=12
+r23: A=Georgia | D=51 | E=1736 | F=1658 | G=4.7 | H=51 | I=1787 | J=1758 | K=1.6 | L=13
+r24: A=Maryland | D=5 | E=571 | F=570 | G=0.1 | H=7 | I=704 | J=697 | K=0.9 | L=14
+r25: A=North Carolina | D=53 | E=2720 | F=2625 | G=3.6 | H=57 | I=2994 | J=2939 | K=1.9 | L=15
+r26: A=South Carolina | D=64 | E=1301 | F=1263 | G=3.1 | H=64 | I=1366 | J=1334 | K=2.4 | L=16
+r27: A=Virginia | D=323 | E=1687 | F=1635 | G=3.2 | H=316 | I=1837 | J=1792 | K=2.5 | L=17
+r28: A=West Virginia | D=18 | E=432 | F=415 | G=4.1 | H=16 | I=459 | J=443 | K=3.6 | L=18
+r29: A=Subtotal | E=10935 | F=10563 | G=3.521726782 | I=11822 | J=11574 | K=2.142733713
+r30: A=North Central
+r31: A=Illinois | D=19 | E=1520 | F=1441 | G=5.5 | H=14 | I=1619 | J=1574 | K=2.8 | L=19
+r32: A=Indiana | D=20 | E=1575 | F=1521 | G=3.5 | H=23 | I=1663 | J=1633 | K=1.9 | L=20
+r33: A=Iowa | D=73 | E=1261 | F=1248 | G=1 | H=65 | I=1353 | J=1354 | K=0 | L=21
+r34: A=Kansas | D=61 | E=940 | F=928 | G=1.3 | H=61 | I=963 | J=959 | K=0.4 | L=22
+r35: A=Michigan | D=57 | E=1855 | F=1835 | G=1.1 | H=57 | I=2095 | J=2065 | K=1.4 | L=23
+r36: A=Minnesota | D=28 | E=1320 | F=1323 | G=-0.3 | H=37 | I=1490 | J=1508 | K=-1.2 | L=24
+r37: A=Missouri | D=91 | E=1762 | F=1745 | G=1 | H=91 | I=1861 | J=1850 | K=0.6 | L=25
+r38: A=Nebraska | D=32 | E=799 | F=793 | G=0.8 | H=31 | I=848 | J=851 | K=-0.4 | L=26
+r39: A=North Dakota | D=42 | E=399 | F=398 | G=0.2 | H=47 | I=422 | J=427 | K=-1.2 | L=27
+r40: A=Ohio | D=44 | E=1740 | F=1693 | G=2.8 | H=46 | I=1880 | J=1843 | K=2 | L=28
+r41: A=South Dakota | D=32 | E=495 | F=490 | G=1 | H=33 | I=559 | J=544 | K=2.6 | L=29
+r42: A=Wisconsin | D=127 | E=1742 | F=1713 | G=1.6 | H=116 | I=1926 | J=1897 | K=1.6 | L=30
+r43: A=Subtotal | E=15408 | F=15128 | G=1.850872554 | I=16679 | J=16505 | K=1.054225992
+r44: A=South Gulf
+r45: A=Alabama | D=82 | E=1480 | F=1413 | G=4.8 | H=75 | I=1518 | J=1500 | K=1.2 | L=31
+r46: A=Arkansas | D=7 | E=982 | F=968 | G=1.5 | H=6 | I=1067 | J=1057 | K=0.9 | L=32
+r47: A=Kentucky | D=32 | E=1500 | F=1462 | G=2.6 | H=18 | I=1601 | J=1590 | K=0.6 | L=33
+r48: A=Louisiana | D=21 | E=1074 | F=1026 | G=4.7 | H=21 | I=1111 | J=1098 | K=1.2 | L=34
+r49: A=Mississippi | D=45 | E=1205 | F=1163 | G=3.6 | H=47 | I=1268 | J=1248 | K=1.6 | L=35
+r50: A=Oklahoma | D=36 | E=1290 | F=1260 | G=2.4 | H=35 | I=1341 | J=1318 | K=1.8 | L=36
+r51: A=Tennessee | D=37 | E=1659 | F=1626 | G=2 | H=36 | I=1758 | J=1760 | K=-0.1 | L=37
+r52: A=Texas | D=100 | E=4907 | F=4817 | G=1.9 | H=108 | I=5193 | J=5148 | K=0.9 | L=38
+r53: A=Subtotal | E=14097 | F=13735 | G=2.635602475 | I=14857 | J=14719 | K=0.9375636932
+r54: A=West
+r55: A=Alaska | D=37 | E=110 | F=108 | G=1.6 | H=36 | I=130 | J=126 | K=2.6 | L=39
+r56: A=Arizona | D=79 | E=1145 | F=1135 | G=0.9 | H=78 | I=1196 | J=1180 | K=1.4 | L=40
+r57: A=California | D=35 | E=3625 | F=3607 | G=0.5 | H=52 | I=3951 | J=3812 | K=3.6 | L=41
+r58: A=Colorado | D=69 | E=1134 | F=1137 | G=-0.3 | H=68 | I=1214 | J=1212 | K=0.2 | L=42
+r59: A=Hawaii | D=12 | E=77 | F=76 | G=1.5 | H=11 | I=77 | J=76 | K=1.6 | L=43 | Q=CMILES | R=PMILES | S=CCHANGE | T=PCMILES | U=PPMILES | V=PCHANGE | W=INDEX
+r60: A=Idaho | D=101 | E=678 | F=659 | G=2.9 | H=116 | I=738 | J=722 | K=2.2 | L=44 | Q=57253 | R=56133 | S=2 | T=61801 | U=60958 | V=1.4 | W=1
+r61: A=Montana | D=62 | E=668 | F=669 | G=-0.1 | H=59 | I=753 | J=758 | K=-0.6 | L=45
+r62: A=Nevada | D=39 | E=438 | F=423 | G=3.5 | H=40 | I=467 | J=458 | K=1.9 | L=46
+r63: A=New Mexico | D=11 | E=926 | F=907 | G=2 | H=14 | I=969 | J=955 | K=1.4 | L=47
+r64: A=Oregon | D=98 | E=962 | F=960 | G=0.2 | H=99 | I=1074 | J=1056 | K=1.7 | L=48
+r65: A=Utah | D=0 | E=654 | F=647 | G=1 | H=0 | I=681 | J=673 | K=1.2 | L=49
+r66: A=Washington | D=70 | E=1010 | F=1016 | G=-0.6 | H=67 | I=1141 | J=1133 | K=0.7 | L=50
+r67: A=Wyoming | D=67 | E=515 | F=508 | G=1.5 | H=71 | I=559 | J=555 | K=0.8 | L=51
+r68: A=Subtotal | E=11942 | F=11852 | G=0.7593655079 | I=12950 | J=12716 | K=1.840201321
+r69: A=TOTALS | D=2502 | E=57253 | F=56133 | G=2 | H=2518 | I=61801 | J=60958 | K=1.4
+r70: A=Note: Where Number of Stations are shown as dashes, the values for the Vehicle-Miles and P...
+
+### Sheet "Page 5": 70 rows x 23 columns (Excel rows 1..70, columns A..W)
+merged cells: A25:C25, A41:C41, A66:C66, D3:G3, A46:C46, A37:C37, H3:K3, A56:C56, A27:C27, A18:C18, A21:C21, A55:C55, A12:C12, A50:C50, A3:C5, A57:C57, A26:C26, A42:C42, E4:F4, A33:C33, A47:C47, A23:C23, A32:C32, A14:C14, A7:K7, D4:D5, A22:C22, A17:C17, A62:C62, A53:C53, A35:C35, A29:C29, A43:C43, A38:C38, A20:C20, A52:C52, A10:C10, A28:C28, A68:C68, A63:C63
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Table - 4. Changes on Urban Arterial Roads by Region and State**
+r3: A=Region And State | D=September | H=2024-08-01
+r4: D=Number of Stations | E=Vehicle-Miles (Millions) | G=Percent Change | H=Number of Stations | I=Vehicle-Miles (Millions) | K=Percent Change
+r5: E=2025   (Preliminary) | F=2024 | I=2025   (Revised) | J=2024
+r6: (blank)
+r7: A=Northeast
+r8: D=STATIONS | E=CMILES | F=PMILES | G=CCHANGE | H=PSTATIONS | I=PCMILES | J=PPMILES | K=PCHANGE | L=INDEX
+r9: A=Connecticut | D=29 | E=1956 | F=1925 | G=1.6 | H=22 | I=2022 | J=1988 | K=1.7 | L=1
+r10: A=Maine | D=27 | E=266 | F=266 | G=0.2 | H=28 | I=292 | J=289 | K=0.8 | L=2
+r11: A=Massachusetts | D=197 | E=3960 | F=3908 | G=1.3 | H=188 | I=4229 | J=4209 | K=0.5 | L=3
+r12: A=New Hampshire | D=50 | E=567 | F=561 | G=1.1 | H=50 | I=631 | J=626 | K=0.8 | L=4
+r13: A=New Jersey | D=59 | E=4808 | F=4734 | G=1.5 | H=55 | I=5017 | J=4945 | K=1.4 | L=5
+r14: A=New York | D=66 | E=6357 | F=6344 | G=0.2 | H=65 | I=6972 | J=6935 | K=0.5 | L=6
+r15: A=Pennsylvania | D=37 | E=4590 | F=4487 | G=2.3 | H=38 | I=4668 | J=4616 | K=1.1 | L=7
+r16: A=Rhode Island | D=52 | E=496 | F=486 | G=2 | H=68 | I=528 | J=520 | K=1.5 | L=8
+r17: A=Vermont | D=15 | E=131 | F=131 | G=0.3 | H=11 | I=140 | J=139 | K=0.6 | L=9
+r18: A=Subtotal | E=23131 | F=22842 | G=1.265213204 | I=24499 | J=24267 | K=0.9560308238
+r19: A=South Atlantic
+r20: A=Delaware | D=42 | E=419 | F=437 | G=-4 | H=47 | I=433 | J=460 | K=-5.9 | L=10
+r21: A=District of Columbia | D=1 | E=177 | F=183 | G=-3 | H=1 | I=202 | J=204 | K=-1.1 | L=11
+r22: A=Florida | D=143 | E=10603 | F=10280 | G=3.1 | H=141 | I=11025 | J=10978 | K=0.4 | L=12
+r23: A=Georgia | D=110 | E=5569 | F=5327 | G=4.6 | H=112 | I=5697 | J=5686 | K=0.2 | L=13
+r24: A=Maryland | D=35 | E=3246 | F=3206 | G=1.2 | H=34 | I=3421 | J=3381 | K=1.2 | L=14
+r25: A=North Carolina | D=55 | E=4022 | F=3921 | G=2.6 | H=59 | I=4441 | J=4364 | K=1.8 | L=15
+r26: A=South Carolina | D=59 | E=2517 | F=2398 | G=4.9 | H=60 | I=2593 | J=2498 | K=3.8 | L=16
+r27: A=Virginia | D=347 | E=4106 | F=3985 | G=3 | H=349 | I=4348 | J=4253 | K=2.2 | L=17
+r28: A=West Virginia | D=4 | E=546 | F=538 | G=1.5 | H=6 | I=583 | J=588 | K=-0.9 | L=18
+r29: A=Subtotal | E=31205 | F=30275 | G=3.071841453 | I=32743 | J=32412 | K=1.021226706
+r30: A=North Central
+r31: A=Illinois | D=44 | E=4850 | F=4797 | G=1.1 | H=40 | I=5159 | J=5134 | K=0.5 | L=19
+r32: A=Indiana | D=33 | E=2843 | F=2762 | G=2.9 | H=32 | I=2977 | J=2962 | K=0.5 | L=20
+r33: A=Iowa | D=28 | E=904 | F=892 | G=1.4 | H=26 | I=924 | J=933 | K=-0.9 | L=21
+r34: A=Kansas | D=13 | E=1039 | F=1029 | G=1 | H=14 | I=1072 | J=1072 | K=0 | L=22
+r35: A=Michigan | D=43 | E=4597 | F=4533 | G=1.4 | H=44 | I=4939 | J=4903 | K=0.7 | L=23
+r36: A=Minnesota | D=4 | E=2285 | F=2335 | G=-2.2 | H=33 | I=2460 | J=2494 | K=-1.3 | L=24
+r37: A=Missouri | D=61 | E=2855 | F=2751 | G=3.8 | H=62 | I=2918 | J=2884 | K=1.2 | L=25
+r38: A=Nebraska | D=21 | E=660 | F=671 | G=-1.6 | H=21 | I=675 | J=691 | K=-2.3 | L=26
+r39: A=North Dakota | D=6 | E=174 | F=176 | G=-1.2 | H=6 | I=176 | J=180 | K=-2.2 | L=27
+r40: A=Ohio | D=83 | E=5379 | F=5248 | G=2.5 | H=83 | I=4982 | J=4926 | K=1.1 | L=28
+r41: A=South Dakota | D=0 | E=221 | F=220 | G=0.8 | H=1 | I=241 | J=235 | K=2.3 | L=29
+r42: A=Wisconsin | D=137 | E=2384 | F=2323 | G=2.6 | H=133 | I=2493 | J=2457 | K=1.4 | L=30
+r43: A=Subtotal | E=28191 | F=27737 | G=1.636802827 | I=29016 | J=28871 | K=0.5022340757
+r44: A=South Gulf
+r45: A=Alabama | D=175 | E=2300 | F=2199 | G=4.6 | H=173 | I=2359 | J=2355 | K=0.2 | L=31
+r46: A=Arkansas | D=1 | E=1297 | F=1282 | G=1.2 | H=1 | I=1432 | J=1426 | K=0.4 | L=32
+r47: A=Kentucky | D=21 | E=1505 | F=1443 | G=4.3 | H=14 | I=1549 | J=1541 | K=0.5 | L=33
+r48: A=Louisiana | D=17 | E=2159 | F=2096 | G=3 | H=18 | I=2237 | J=2275 | K=-1.7 | L=34
+r49: A=Mississippi | D=26 | E=1067 | F=1011 | G=5.5 | H=26 | I=1090 | J=1074 | K=1.5 | L=35
+r50: A=Oklahoma | D=24 | E=1749 | F=1674 | G=4.5 | H=25 | I=1753 | J=1732 | K=1.2 | L=36
+r51: A=Tennessee | D=37 | E=3341 | F=3298 | G=1.3 | H=45 | I=3511 | J=3553 | K=-1.2 | L=37
+r52: A=Texas | D=82 | E=14975 | F=14759 | G=1.5 | H=78 | I=15728 | J=15641 | K=0.6 | L=38
+r53: A=Subtotal | E=28393 | F=27762 | G=2.272891002 | I=29659 | J=29597 | K=0.2094806906
+r54: A=West
+r55: A=Alaska | D=45 | E=193 | F=189 | G=2.2 | H=47 | I=209 | J=208 | K=0.6 | L=39
+r56: A=Arizona | D=76 | E=3280 | F=3266 | G=0.5 | H=86 | I=3622 | J=3631 | K=-0.2 | L=40
+r57: A=California | D=58 | E=18341 | F=18195 | G=0.8 | H=68 | I=19774 | J=19623 | K=0.8 | L=41
+r58: A=Colorado | D=42 | E=2638 | F=2613 | G=1 | H=42 | I=2791 | J=2777 | K=0.5 | L=42
+r59: A=Hawaii | D=54 | E=430 | F=424 | G=1.3 | H=53 | I=454 | J=449 | K=1.1 | L=43 | Q=CMILES | R=PMILES | S=CCHANGE | T=PCMILES | U=PPMILES | V=PCHANGE | W=INDEX
+r60: A=Idaho | D=72 | E=559 | F=552 | G=1.2 | H=72 | I=583 | J=583 | K=0 | L=44 | Q=144878 | R=142274 | S=1.8 | T=152465 | U=151493 | V=0.6 | W=1
+r61: A=Montana | D=13 | E=217 | F=212 | G=2.1 | H=14 | I=225 | J=226 | K=-0.6 | L=45
+r62: A=Nevada | D=33 | E=1299 | F=1270 | G=2.2 | H=34 | I=1342 | J=1338 | K=0.3 | L=46
+r63: A=New Mexico | D=23 | E=740 | F=719 | G=3 | H=25 | I=781 | J=781 | K=0 | L=47
+r64: A=Oregon | D=46 | E=1500 | F=1478 | G=1.5 | H=42 | I=1611 | J=1585 | K=1.6 | L=48
+r65: A=Utah | D=0 | E=1576 | F=1555 | G=1.4 | H=0 | I=1637 | J=1628 | K=0.5 | L=49
+r66: A=Washington | D=87 | E=3018 | F=3017 | G=0 | H=92 | I=3350 | J=3338 | K=0.4 | L=50
+r67: A=Wyoming | D=21 | E=164 | F=167 | G=-1.6 | H=22 | I=171 | J=177 | K=-3.2 | L=51
+r68: A=Subtotal | E=33955 | F=33657 | G=0.8854027394 | I=36550 | J=36344 | K=0.5668060753
+r69: A=TOTALS | D=2754 | E=144878 | F=142274 | G=1.8 | H=2806 | I=152465 | J=151493 | K=0.6
+r70: A=Note: Where Number of Stations are shown as dashes, the values for the Vehicle-Miles and P...
+
+### Sheet "Page 6": 73 rows x 23 columns (Excel rows 1..73, columns A..W)
+merged cells: A71:K72, A25:C25, A41:C41, D3:G3, A66:C66, A46:C46, A37:C37, H3:K3, A56:C56, A27:C27, A18:C18, A21:C21, A55:C55, A12:C12, A50:C50, A3:C5, A57:C57, A26:C26, A42:C42, E4:F4, A33:C33, A47:C47, A23:C23, A32:C32, D4:D5, A7:K7, A14:C14, A22:C22, A17:C17, A62:C62, A53:C53, A35:C35, A29:C29, A43:C43, A38:C38, A20:C20, A52:C52, A10:C10, A28:C28, A68:C68
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Table - 5. Changes on ALL* Estimated Roads by Region and State**
+r3: A=Region And State | D=September | H=2024-08-01
+r4: D=Number of Stations | E=Vehicle-Miles (Millions) | G=Percent Change | H=Number of Stations | I=Vehicle-Miles (Millions) | K=Percent Change
+r5: E=2025   (Preliminary) | F=2024 | I=2025   (Revised) | J=2024
+r6: (blank)
+r7: A=Northeast
+r8: D=STATIONS | E=CMILES | F=PMILES | G=CCHANGE | H=PSTATIONS | I=PCMILES | J=PPMILES | K=PCHANGE | L=INDEX
+r9: A=Connecticut | D=41 | E=2651 | F=2615 | G=1.4 | H=33 | I=2804 | J=2759 | K=1.6 | L=1
+r10: A=Maine | D=126 | E=1371 | F=1359 | G=0.9 | H=130 | I=1509 | J=1498 | K=0.7 | L=2
+r11: A=Massachusetts | D=223 | E=5332 | F=5254 | G=1.5 | H=214 | I=5616 | J=5576 | K=0.7 | L=3
+r12: A=New Hampshire | D=115 | E=1198 | F=1184 | G=1.1 | H=122 | I=1330 | J=1314 | K=1.3 | L=4
+r13: A=New Jersey | D=66 | E=6624 | F=6531 | G=1.4 | H=62 | I=7097 | J=7028 | K=1 | L=5
+r14: A=New York | D=126 | E=10551 | F=10559 | G=-0.1 | H=121 | I=11619 | J=11513 | K=0.9 | L=6
+r15: A=Pennsylvania | D=79 | E=8787 | F=8595 | G=2.2 | H=84 | I=9105 | J=8979 | K=1.4 | L=7
+r16: A=Rhode Island | D=55 | E=668 | F=655 | G=2 | H=72 | I=715 | J=702 | K=1.8 | L=8
+r17: A=Vermont | D=37 | E=631 | F=634 | G=-0.4 | H=23 | I=683 | J=681 | K=0.2 | L=9
+r18: A=Subtotal | E=37813 | F=37386 | G=1.142138769 | I=40478 | J=40050 | K=1.06866417
+r19: A=South Atlantic
+r20: A=Delaware | D=59 | E=772 | F=800 | G=-3.5 | H=65 | I=826 | J=868 | K=-4.9 | L=10
+r21: A=District of Columbia | D=1 | E=252 | F=260 | G=-3 | H=1 | I=286 | J=289 | K=-1.1 | L=11
+r22: A=Florida | D=239 | E=19026 | F=18510 | G=2.8 | H=240 | I=19758 | J=19623 | K=0.7 | L=12
+r23: A=Georgia | D=186 | E=10721 | F=10247 | G=4.6 | H=191 | I=11007 | J=10960 | K=0.4 | L=13
+r24: A=Maryland | D=48 | E=4862 | F=4807 | G=1.1 | H=49 | I=5218 | J=5158 | K=1.2 | L=14
+r25: A=North Carolina | D=123 | E=10294 | F=10007 | G=2.9 | H=133 | I=11223 | J=10985 | K=2.2 | L=15
+r26: A=South Carolina | D=142 | E=5216 | F=5003 | G=4.3 | H=144 | I=5403 | J=5260 | K=2.7 | L=16
+r27: A=Virginia | D=683 | E=7467 | F=7219 | G=3.4 | H=678 | I=7946 | J=7763 | K=2.4 | L=17
+r28: A=West Virginia | D=26 | E=1388 | F=1354 | G=2.5 | H=27 | I=1468 | J=1462 | K=0.4 | L=18
+r29: A=Subtotal | E=59998 | F=58207 | G=3.076949508 | I=63135 | J=62368 | K=1.229797332
+r30: A=North Central
+r31: A=Illinois | D=66 | E=8857 | F=8649 | G=2.4 | H=56 | I=9342 | J=9279 | K=0.7 | L=19
+r32: A=Indiana | D=60 | E=7539 | F=7325 | G=2.9 | H=62 | I=7900 | J=7853 | K=0.6 | L=20
+r33: A=Iowa | D=123 | E=2899 | F=2842 | G=2 | H=110 | I=3053 | J=3049 | K=0.1 | L=21
+r34: A=Kansas | D=81 | E=2774 | F=2763 | G=0.4 | H=82 | I=2840 | J=2857 | K=-0.6 | L=22
+r35: A=Michigan | D=100 | E=8693 | F=8581 | G=1.3 | H=101 | I=9375 | J=9287 | K=1 | L=23
+r36: A=Minnesota | D=32 | E=4979 | F=5052 | G=-1.4 | H=71 | I=5403 | J=5558 | K=-2.8 | L=24
+r37: A=Missouri | D=165 | E=7053 | F=6894 | G=2.3 | H=166 | I=7445 | J=7316 | K=1.8 | L=25
+r38: A=Nebraska | D=62 | E=1905 | F=1911 | G=-0.3 | H=60 | I=2003 | J=2022 | K=-0.9 | L=26
+r39: A=North Dakota | D=52 | E=859 | F=866 | G=-0.8 | H=56 | I=887 | J=903 | K=-1.7 | L=27
+r40: A=Ohio | D=137 | E=10245 | F=9925 | G=3.2 | H=141 | I=9992 | J=9914 | K=0.8 | L=28
+r41: A=South Dakota | D=35 | E=915 | F=909 | G=0.7 | H=36 | I=1021 | J=994 | K=2.8 | L=29
+r42: A=Wisconsin | D=276 | E=5988 | F=5911 | G=1.3 | H=259 | I=6453 | J=6410 | K=0.7 | L=30
+r43: A=Subtotal | E=62706 | F=61628 | G=1.749204907 | I=65714 | J=65442 | K=0.415635219
+r44: A=South Gulf
+r45: A=Alabama | D=272 | E=6152 | F=5879 | G=4.7 | H=261 | I=6273 | J=6274 | K=0 | L=31
+r46: A=Arkansas | D=10 | E=3280 | F=3223 | G=1.8 | H=11 | I=3547 | J=3523 | K=0.7 | L=32
+r47: A=Kentucky | D=75 | E=4193 | F=4062 | G=3.2 | H=42 | I=4392 | J=4354 | K=0.9 | L=33
+r48: A=Louisiana | D=42 | E=4575 | F=4424 | G=3.4 | H=43 | I=4747 | J=4789 | K=-0.9 | L=34
+r49: A=Mississippi | D=85 | E=3537 | F=3367 | G=5 | H=87 | I=3717 | J=3640 | K=2.1 | L=35
+r50: A=Oklahoma | D=68 | E=4064 | F=3915 | G=3.8 | H=69 | I=4121 | J=4054 | K=1.7 | L=36
+r51: A=Tennessee | D=80 | E=7047 | F=6911 | G=2 | H=91 | I=7424 | J=7466 | K=-0.6 | L=37
+r52: A=Texas | D=199 | E=25774 | F=25236 | G=2.1 | H=202 | I=27278 | J=26973 | K=1.1 | L=38
+r53: A=Subtotal | E=58622 | F=57017 | G=2.814949927 | I=61499 | J=61073 | K=0.6975259116
+r54: A=West
+r55: A=Alaska | D=95 | E=487 | F=483 | G=0.7 | H=97 | I=549 | J=544 | K=1 | L=39
+r56: A=Arizona | D=176 | E=6041 | F=5988 | G=0.9 | H=186 | I=6504 | J=6473 | K=0.5 | L=40
+r57: A=California | D=94 | E=26566 | F=26393 | G=0.7 | H=121 | I=28645 | J=28277 | K=1.3 | L=41
+r58: A=Colorado | D=114 | E=4762 | F=4734 | G=0.6 | H=113 | I=5070 | J=5042 | K=0.6 | L=42
+r59: A=Hawaii | D=74 | E=853 | F=843 | G=1.3 | H=72 | I=896 | J=885 | K=1.2 | L=43 | Q=CMILES | R=PMILES | S=CCHANGE | T=PCMILES | U=PPMILES | V=PCHANGE | W=INDEX
+r60: A=Idaho | D=181 | E=1821 | F=1776 | G=2.5 | H=199 | I=1951 | J=1929 | K=1.2 | L=44 | Q=278301 | R=272882 | S=2 | T=294633 | U=292116 | V=0.9 | W=1
+r61: A=Montana | D=84 | E=1283 | F=1258 | G=2 | H=81 | I=1379 | J=1378 | K=0 | L=45
+r62: A=Nevada | D=85 | E=2464 | F=2395 | G=2.9 | H=87 | I=2568 | J=2539 | K=1.2 | L=46
+r63: A=New Mexico | D=38 | E=2397 | F=2352 | G=1.9 | H=44 | I=2536 | J=2520 | K=0.6 | L=47
+r64: A=Oregon | D=151 | E=3245 | F=3223 | G=0.7 | H=148 | I=3585 | J=3523 | K=1.8 | L=48
+r65: A=Utah | D=0 | E=3061 | F=3017 | G=1.4 | H=0 | I=3175 | J=3147 | K=0.9 | L=49
+r66: A=Washington | D=161 | E=5263 | F=5274 | G=-0.2 | H=163 | I=5965 | J=5942 | K=0.4 | L=50
+r67: A=Wyoming | D=104 | E=914 | F=910 | G=0.4 | H=111 | I=987 | J=989 | K=-0.3 | L=51
+r68: A=Subtotal | E=59157 | F=58646 | G=0.871329673 | I=63810 | J=63188 | K=0.9843641198
+r69: D=STATIONS | E=CMILES | F=PMILES | G=CCHANGE | H=PSTATIONS | I=PCMILES | J=PPMILES | K=PCHANGE | L=INDEX
+r70: A=TOTALS | D=5752 | E=278301 | F=272882 | G=2 | H=5817 | I=294633 | J=292116 | K=0.9 | L=1
+r71: A=Note: Where Number of Stations are shown as dashes, the values for the Vehicle-Miles and P...
+r72: (blank)
+r73: A=* All Estimated roads include travel from Table 3 and 4 plus remaining roads.
+
+### Sheet "Page 7": 63 rows x 20 columns (Excel rows 1..63, columns A..T)
+merged cells: E35:F35, I35:J35, A2:B2, M35:N35, Q3:R3, I3:J3, M3:N3, A3:B3, Q35:R35, E3:F3, A35:B35
+(whole sheet shown; Excel row numbers)
+r1: E=Table - 6. Estimated Rural Vehicle Miles (Millions) and Percent Change from Same Period Pr...
+r2: A=Year-2024
+r3: A=Rural Interstate | C=% | E=Rural Other Arterial | G=% | I=Other Rural | K=% | M=Total Rural | O=% | Q=All Systems | S=%
+r4: (blank)
+r5: B=F | C=P | D=INDEX | F=F | G=P | H=INDEX | J=F | K=P | L=INDEX | N=F | O=P | P=INDEX | R=F | S=P | T=INDEX
+r6: A=Jan | B=19058 | C=-3 | D=1 | E=Jan | F=28618 | G=-1.6 | H=1 | I=Jan | J=24754 | K=-1.8 | L=1 | M=Jan | N=72431 | O=-2 | P=1 | Q=Jan | R=246434 | S=-0.9 | T=1
+r7: A=Feb | B=18722 | C=1.8 | D=2 | E=Feb | F=28447 | G=2.8 | H=2 | I=Feb | J=24641 | K=2.7 | L=2 | M=Feb | N=71810 | O=2.5 | P=2 | Q=Feb | R=241013 | S=2.1 | T=2
+r8: A=Mar | B=22600 | C=1.9 | D=3 | E=Mar | F=32646 | G=1.4 | H=3 | I=Mar | J=28314 | K=1.1 | L=3 | M=Mar | N=83559 | O=1.4 | P=3 | Q=Mar | R=274585 | S=0.7 | T=3
+r9: A=Q1 | B=60381 | C=0.3 | D=4 | E=Q1 | F=89710 | G=0.9 | H=4 | I=Q1 | J=77709 | K=0.6 | L=4 | M=Q1 | N=227800 | O=0.6 | P=4 | Q=Q1 | R=762032 | S=0.6 | T=4
+r10: (blank)
+r11: (blank)
+r12: A=Apr | B=22115 | C=0.8 | D=5 | E=Apr | F=33246 | G=2.2 | H=5 | I=Apr | J=29012 | K=2.5 | L=5 | M=Apr | N=84373 | O=2 | P=5 | Q=Apr | R=273220 | S=2.2 | T=5
+r13: A=May | B=24084 | C=2 | D=6 | E=May | F=35678 | G=1.3 | H=6 | I=May | J=31896 | K=0.9 | L=6 | M=May | N=91657 | O=1.3 | P=6 | Q=May | R=292498 | S=1.3 | T=6
+r14: A=Jun | B=24196 | C=-0.3 | D=7 | E=Jun | F=35251 | G=-0.5 | H=7 | I=Jun | J=30751 | K=-0.3 | L=7 | M=Jun | N=90198 | O=-0.4 | P=7 | Q=Jun | R=283072 | S=-0.4 | T=7
+r15: A=Q2 | B=70396 | C=0.8 | D=8 | E=Q2 | F=104174 | G=1 | H=8 | I=Q2 | J=91658 | K=1 | L=8 | M=Q2 | N=266228 | O=0.9 | P=8 | Q=Q2 | R=848790 | S=1 | T=8
+r16: A=1st Half | B=130776 | C=0.6 | D=9 | E=1st Half | F=193885 | G=0.9 | H=9 | I=1st Half | J=169367 | K=0.8 | L=9 | M=1st Half | N=494028 | O=0.8 | P=9 | Q=1st Half | R=1610822 | S=0.8 | T=9
+r17: (blank)
+r18: (blank)
+r19: A=Jul | B=25021 | C=-0.1 | D=10 | E=Jul | F=36495 | G=0.8 | H=10 | I=Jul | J=31689 | K=1 | L=10 | M=Jul | N=93205 | O=0.6 | P=10 | Q=Jul | R=291078 | S=1.2 | T=10
+r20: A=Aug | B=24513 | C=2.1 | D=11 | E=Aug | F=36445 | G=1.7 | H=11 | I=Aug | J=31880 | K=1.8 | L=11 | M=Aug | N=92838 | O=1.8 | P=11 | Q=Aug | R=292116 | S=1.1 | T=11
+r21: A=Sep | B=22397 | C=-0.6 | D=12 | E=Sep | F=33736 | G=-0.5 | H=12 | I=Sep | J=29782 | K=-0.4 | L=12 | M=Sep | N=85914 | O=-0.5 | P=12 | Q=Sep | R=272882 | S=-0.1 | T=12
+r22: A=Q3 | B=71930 | C=0.5 | D=13 | E=Q3 | F=106676 | G=0.7 | H=13 | I=Q3 | J=93351 | K=0.8 | L=13 | M=Q3 | N=271957 | O=0.7 | P=13 | Q=Q3 | R=856076 | S=0.8 | T=13
+r23: (blank)
+r24: (blank)
+r25: A=Oct | B=23870 | C=2.4 | D=14 | E=Oct | F=35463 | G=3.1 | H=14 | I=Oct | J=31036 | K=3.1 | L=14 | M=Oct | N=90369 | O=2.9 | P=14 | Q=Oct | R=288163 | S=2.7 | T=14
+r26: A=Nov | B=22019 | C=-0.6 | D=15 | E=Nov | F=31708 | G=0.1 | H=15 | I=Nov | J=27399 | K=0.4 | L=15 | M=Nov | N=81126 | O=0 | P=15 | Q=Nov | R=261100 | S=0.3 | T=15
+r27: A=Dec | B=22307 | C=3.1 | D=16 | E=Dec | F=31466 | G=1.7 | H=16 | I=Dec | J=27189 | K=1.4 | L=16 | M=Dec | N=80961 | O=2 | P=16 | Q=Dec | R=262976 | S=1.7 | T=16
+r28: A=Q4 | B=68196 | C=1.7 | D=17 | E=Q4 | F=98637 | G=1.7 | H=17 | I=Q4 | J=85624 | K=1.7 | L=17 | M=Q4 | N=252457 | O=1.7 | P=17 | Q=Q4 | R=812238 | S=1.6 | T=17
+r29: A=2nd Half | B=140126 | C=1 | D=18 | E=2nd Half | F=205313 | G=1.2 | H=18 | I=2nd Half | J=178975 | K=1.2 | L=18 | M=2nd Half | N=524414 | O=1.2 | P=18 | Q=2nd Half | R=1668314 | S=1.2 | T=18
+r30: (blank)
+r31: (blank)
+r32: A=Year | B=270902 | C=0.8 | D=19 | E=Year | F=399198 | G=1 | H=19 | I=Year | J=348342 | K=1 | L=19 | M=Year | N=1018442 | O=1 | P=19 | Q=Year | R=3279136 | S=1 | T=19
+r33: (blank)
+r34: A=Year-2025
+r35: A=Rural Interstate | C=% | E=Rural Other Arterial | G=% | I=Other Rural | K=% | M=Total Rural | O=% | Q=All Systems | S=%
+r36: (blank)
+r37: A=Jan | B=19634 | C=3 | D=20 | E=Jan | F=29339 | G=2.5 | H=20 | I=Jan | J=25352 | K=2.4 | L=20 | M=Jan | N=74325 | O=2.6 | P=20 | Q=Jan | R=251140 | S=1.9 | T=20
+r38: A=Feb | B=18395 | C=-1.8 | D=21 | E=Feb | F=27795 | G=-2.3 | H=21 | I=Feb | J=24100 | K=-2.2 | L=21 | M=Feb | N=70290 | O=-2.1 | P=21 | Q=Feb | R=237493 | S=-1.5 | T=21
+r39: A=Mar | B=22692 | C=0.4 | D=22 | E=Mar | F=33005 | G=1.1 | H=22 | I=Mar | J=28683 | K=1.3 | L=22 | M=Mar | N=84380 | O=1 | P=22 | Q=Mar | R=277598 | S=1.1 | T=22
+r40: A=Q1 | B=60721 | C=0.6 | D=23 | E=Q1 | F=90139 | G=0.5 | H=23 | I=Q1 | J=78135 | K=0.5 | L=23 | M=Q1 | N=228995 | O=0.5 | P=23 | Q=Q1 | R=766231 | S=0.6 | T=23
+r41: (blank)
+r42: (blank)
+r43: A=Apr | B=22462 | C=1.6 | D=24 | E=Apr | F=33843 | G=1.8 | H=24 | I=Apr | J=29538 | K=1.8 | L=24 | M=Apr | N=85844 | O=1.7 | P=24 | Q=Apr | R=277336 | S=1.5 | T=24
+r44: A=May | B=24271 | C=0.8 | D=25 | E=May | F=36053 | G=1.1 | H=25 | I=May | J=32088 | K=0.6 | L=25 | M=May | N=92412 | O=0.8 | P=25 | Q=May | R=293895 | S=0.5 | T=25
+r45: A=Jun | B=24317 | C=0.5 | D=26 | E=Jun | F=35675 | G=1.2 | H=26 | I=Jun | J=31044 | K=1 | L=26 | M=Jun | N=91036 | O=0.9 | P=26 | Q=Jun | R=285625 | S=0.9 | T=26
+r46: A=Q2 | B=71050 | C=0.9 | D=27 | E=Q2 | F=105571 | G=1.3 | H=27 | I=Q2 | J=92670 | K=1.1 | L=27 | M=Q2 | N=269292 | O=1.2 | P=27 | Q=Q2 | R=856856 | S=1 | T=27
+r47: A=1st Half | B=131771 | C=0.8 | D=28 | E=1st Half | F=195710 | G=0.9 | H=28 | I=1st Half | J=170805 | K=0.8 | L=28 | M=1st Half | N=498286 | O=0.9 | P=28 | Q=1st Half | R=1623087 | S=0.8 | T=28
+r48: (blank)
+r49: (blank)
+r50: A=Jul | B=25287 | C=1.1 | D=29 | E=Jul | F=37306 | G=2.2 | H=29 | I=Jul | J=32265 | K=1.8 | L=29 | M=Jul | N=94858 | O=1.8 | P=29 | Q=Jul | R=295947 | S=1.7 | T=29
+r51: A=Aug | B=24923 | C=1.7 | D=30 | E=Aug | F=36879 | G=1.2 | H=30 | I=Aug | J=32178 | K=0.9 | L=30 | M=Aug | N=93980 | O=1.2 | P=30 | Q=Aug | R=294633 | S=0.9 | T=30
+r52: A=Sep | B=22692 | C=1.3 | D=31 | E=Sep | F=34561 | G=2.4 | H=31 | I=Sep | J=30483 | K=2.4 | L=31 | M=Sep | N=87736 | O=2.1 | P=31 | Q=Sep | R=278301 | S=2 | T=31
+r53: A=Q3 | B=72902 | C=1.4 | D=32 | E=Q3 | F=108746 | G=1.9 | H=32 | I=Q3 | J=94926 | K=1.7 | L=32 | M=Q3 | N=276574 | O=1.7 | P=32 | Q=Q3 | R=868882 | S=1.5 | T=32
+r54: (blank)
+r55: (blank)
+r56: A=Oct | D=33 | E=Oct | H=33 | I=Oct | L=33 | M=Oct | P=33 | Q=Oct | T=33
+r57: A=Nov | D=34 | E=Nov | H=34 | I=Nov | L=34 | M=Nov | P=34 | Q=Nov | T=34
+r58: A=Dec | D=35 | E=Dec | H=35 | I=Dec | L=35 | M=Dec | P=35 | Q=Dec | T=35
+r59: A=Q4 | B=0 | D=36 | E=Q4 | F=0 | H=36 | I=Q4 | J=0 | L=36 | M=Q4 | N=0 | P=36 | Q=Q4 | R=0 | T=36
+r60: A=2nd Half | B=72902 | C=1.4 | D=37 | E=2nd Half | F=108746 | G=1.9 | H=37 | I=2nd Half | J=94926 | K=1.7 | L=37 | M=2nd Half | N=276574 | O=1.7 | P=37 | Q=2nd Half | R=868882 | S=1.5 | T=37
+r61: (blank)
+r62: (blank)
+r63: A=Year | B=204674 | C=1 | D=38 | E=Year | F=304456 | G=1.3 | H=38 | I=Year | J=265732 | K=1.1 | L=38 | M=Year | N=774861 | O=1.2 | P=38 | Q=Year | R=2491969 | S=1 | T=38
+
+### Sheet "Page 8": 63 rows x 20 columns (Excel rows 1..63, columns A..T)
+merged cells: Q3:R3, I3:J3, M3:N3, A3:B3, A2:S2, E3:F3, A35:B35
+(whole sheet shown; Excel row numbers)
+r1: E=Table - 7. Estimated Urban Vehicle Miles (Millions) and Percent Change from Same Period Pr...
+r2: A=Year-2024
+r3: A=Urban Interstate | C=% | E=Urban Other Arterial | G=% | I=Other Urban | K=% | M=Total Urban | O=% | Q=All Systems | S=%
+r4: (blank)
+r5: B=F | C=P | D=INDEX | F=F | G=P | H=INDEX | J=F | K=P | L=INDEX | N=F | O=P | P=INDEX | R=F | S=P | T=INDEX
+r6: A=Jan | B=44704 | C=-0.6 | D=1 | E=Jan | F=87612 | G=-0.1 | H=1 | I=Jan | J=41687 | K=-1.1 | L=1 | M=Jan | N=174003 | O=-0.5 | P=1 | Q=Jan | R=246434 | S=-0.9 | T=1
+r7: A=Feb | B=43201 | C=1.6 | D=2 | E=Feb | F=85221 | G=2 | H=2 | I=Feb | J=40781 | K=1.9 | L=2 | M=Feb | N=169203 | O=1.9 | P=2 | Q=Feb | R=241013 | S=2.1 | T=2
+r8: A=Mar | B=49385 | C=0.8 | D=3 | E=Mar | F=95531 | G=0.1 | H=3 | I=Mar | J=46110 | K=0.3 | L=3 | M=Mar | N=191026 | O=0.3 | P=3 | Q=Mar | R=274585 | S=0.7 | T=3
+r9: A=Q1 | B=137290 | C=0.6 | D=4 | E=Q1 | F=268364 | G=0.6 | H=4 | I=Q1 | J=128578 | K=0.4 | L=4 | M=Q1 | N=534232 | O=0.6 | P=4 | Q=Q1 | R=762032 | S=0.6 | T=4
+r10: (blank)
+r11: (blank)
+r12: A=Apr | B=49078 | C=2.3 | D=5 | E=Apr | F=96052 | G=2.4 | H=5 | I=Apr | J=43717 | K=2.2 | L=5 | M=Apr | N=188847 | O=2.3 | P=5 | Q=Apr | R=273220 | S=2.2 | T=5
+r13: A=May | B=51084 | C=1.3 | D=6 | E=May | F=101383 | G=1.4 | H=6 | I=May | J=48374 | K=1.2 | L=6 | M=May | N=200841 | O=1.3 | P=6 | Q=May | R=292498 | S=1.3 | T=6
+r14: A=Jun | B=49710 | C=0 | D=7 | E=Jun | F=97660 | G=-0.6 | H=7 | I=Jun | J=45503 | K=-0.3 | L=7 | M=Jun | N=192874 | O=-0.4 | P=7 | Q=Jun | R=283072 | S=-0.4 | T=7
+r15: A=Q2 | B=149873 | C=1.2 | D=8 | E=Q2 | F=295095 | G=1.1 | H=8 | I=Q2 | J=137594 | K=1 | L=8 | M=Q2 | N=582562 | O=1.1 | P=8 | Q=Q2 | R=848790 | S=1 | T=8
+r16: A=1st Half | B=287163 | C=0.9 | D=9 | E=1st Half | F=563459 | G=0.9 | H=9 | I=1st Half | J=266172 | K=0.7 | L=9 | M=1st Half | N=1116794 | O=0.8 | P=9 | Q=1st Half | R=1610822 | S=0.8 | T=9
+r17: (blank)
+r18: (blank)
+r19: A=Jul | B=51254 | C=1.3 | D=10 | E=Jul | F=100160 | G=1.5 | H=10 | I=Jul | J=46459 | K=1.8 | L=10 | M=Jul | N=197873 | O=1.5 | P=10 | Q=Jul | R=291078 | S=1.2 | T=10
+r20: A=Aug | B=51779 | C=1.1 | D=11 | E=Aug | F=99714 | G=0.5 | H=11 | I=Aug | J=47785 | K=1.2 | L=11 | M=Aug | N=199278 | O=0.8 | P=11 | Q=Aug | R=292116 | S=1.1 | T=11
+r21: A=Sep | B=47668 | C=0.1 | D=12 | E=Sep | F=94607 | G=0.1 | H=12 | I=Sep | J=44693 | K=0 | L=12 | M=Sep | N=186967 | O=0.1 | P=12 | Q=Sep | R=272882 | S=-0.1 | T=12
+r22: A=Q3 | B=150701 | C=0.8 | D=13 | E=Q3 | F=294481 | G=0.7 | H=13 | I=Q3 | J=138937 | K=1 | L=13 | M=Q3 | N=584119 | O=0.8 | P=13 | Q=Q3 | R=856076 | S=0.8 | T=13
+r23: (blank)
+r24: (blank)
+r25: A=Oct | B=50000 | C=2.7 | D=14 | E=Oct | F=100297 | G=2.5 | H=14 | I=Oct | J=47497 | K=2.8 | L=14 | M=Oct | N=197794 | O=2.6 | P=14 | Q=Oct | R=288163 | S=2.7 | T=14
+r26: A=Nov | B=45809 | C=0.5 | D=15 | E=Nov | F=90838 | G=0.3 | H=15 | I=Nov | J=43326 | K=0.7 | L=15 | M=Nov | N=179974 | O=0.4 | P=15 | Q=Nov | R=261100 | S=0.3 | T=15
+r27: A=Dec | B=46385 | C=1.9 | D=16 | E=Dec | F=91037 | G=1 | H=16 | I=Dec | J=44591 | K=2.2 | L=16 | M=Dec | N=182014 | O=1.5 | P=16 | Q=Dec | R=262976 | S=1.7 | T=16
+r28: A=Q4 | B=142195 | C=1.7 | D=17 | E=Q4 | F=282172 | G=1.3 | H=17 | I=Q4 | J=135415 | K=1.9 | L=17 | M=Q4 | N=559782 | O=1.5 | P=17 | Q=Q4 | R=812238 | S=1.6 | T=17
+r29: A=2nd Half | B=292896 | C=1.3 | D=18 | E=2nd Half | F=576653 | G=1 | H=18 | I=2nd Half | J=274352 | K=1.5 | L=18 | M=2nd Half | N=1143900 | O=1.2 | P=18 | Q=2nd Half | R=1668314 | S=1.2 | T=18
+r30: (blank)
+r31: (blank)
+r32: A=Year | B=580059 | C=1.1 | D=19 | E=Year | F=1140111 | G=0.9 | H=19 | I=Year | J=540524 | K=1.1 | L=19 | M=Year | N=2260694 | O=1 | P=19 | Q=Year | R=3279136 | S=1 | T=19
+r33: (blank)
+r34: A=Year-2025
+r35: A=Urban Interstate | C=% | E=Urban Other Arterial | G=% | I=Other Urban | K=% | M=Total Urban | O=% | Q=All Systems | S=%
+r36: (blank)
+r37: A=Jan | B=45447 | C=1.7 | D=20 | E=Jan | F=88840 | G=1.4 | H=20 | I=Jan | J=42528 | K=2 | L=20 | M=Jan | N=176814 | O=1.6 | P=20 | Q=Jan | R=251140 | S=1.9 | T=20
+r38: A=Feb | B=42752 | C=-1 | D=21 | E=Feb | F=84150 | G=-1.3 | H=21 | I=Feb | J=40301 | K=-1.2 | L=21 | M=Feb | N=167203 | O=-1.2 | P=21 | Q=Feb | R=237493 | S=-1.5 | T=21
+r39: A=Mar | B=50027 | C=1.3 | D=22 | E=Mar | F=96642 | G=1.2 | H=22 | I=Mar | J=46550 | K=1 | L=22 | M=Mar | N=193219 | O=1.1 | P=22 | Q=Mar | R=277598 | S=1.1 | T=22
+r40: A=Q1 | B=138225 | C=0.7 | D=23 | E=Q1 | F=269632 | G=0.5 | H=23 | I=Q1 | J=129379 | K=0.6 | L=23 | M=Q1 | N=537237 | O=0.6 | P=23 | Q=Q1 | R=766231 | S=0.6 | T=23
+r41: (blank)
+r42: (blank)
+r43: A=Apr | B=49701 | C=1.3 | D=24 | E=Apr | F=97480 | G=1.5 | H=24 | I=Apr | J=44311 | K=1.4 | L=24 | M=Apr | N=191492 | O=1.4 | P=24 | Q=Apr | R=277336 | S=1.5 | T=24
+r44: A=May | B=51296 | C=0.4 | D=25 | E=May | F=101703 | G=0.3 | H=25 | I=May | J=48484 | K=0.2 | L=25 | M=May | N=201483 | O=0.3 | P=25 | Q=May | R=293895 | S=0.5 | T=25
+r45: A=Jun | B=50053 | C=0.7 | D=26 | E=Jun | F=98664 | G=1 | H=26 | I=Jun | J=45872 | K=0.8 | L=26 | M=Jun | N=194589 | O=0.9 | P=26 | Q=Jun | R=285625 | S=0.9 | T=26
+r46: A=Q2 | B=151050 | C=0.8 | D=27 | E=Q2 | F=297847 | G=0.9 | H=27 | I=Q2 | J=138667 | K=0.8 | L=27 | M=Q2 | N=587564 | O=0.9 | P=27 | Q=Q2 | R=856856 | S=1 | T=27
+r47: A=1st Half | B=289275 | C=0.7 | D=28 | E=1st Half | F=567479 | G=0.7 | H=28 | I=1st Half | J=268047 | K=0.7 | L=28 | M=1st Half | N=1124801 | O=0.7 | P=28 | Q=1st Half | R=1623087 | S=0.8 | T=28
+r48: (blank)
+r49: (blank)
+r50: A=Jul | B=52036 | C=1.5 | D=29 | E=Jul | F=101811 | G=1.6 | H=29 | I=Jul | J=47242 | K=1.7 | L=29 | M=Jul | N=201089 | O=1.6 | P=29 | Q=Jul | R=295947 | S=1.7 | T=29
+r51: A=Aug | B=52358 | C=1.1 | D=30 | E=Aug | F=100107 | G=0.4 | H=30 | I=Aug | J=48189 | K=0.8 | L=30 | M=Aug | N=200654 | O=0.7 | P=30 | Q=Aug | R=294633 | S=0.9 | T=30
+r52: A=Sep | B=48565 | C=1.9 | D=31 | E=Sep | F=96313 | G=1.8 | H=31 | I=Sep | J=45687 | K=2.2 | L=31 | M=Sep | N=190565 | O=1.9 | P=31 | Q=Sep | R=278301 | S=2 | T=31
+r53: A=Q3 | B=152958 | C=1.5 | D=32 | E=Q3 | F=298231 | G=1.3 | H=32 | I=Q3 | J=141118 | K=1.6 | L=32 | M=Q3 | N=592307 | O=1.4 | P=32 | Q=Q3 | R=868882 | S=1.5 | T=32
+r54: (blank)
+r55: (blank)
+r56: A=Oct | D=33 | E=Oct | H=33 | I=Oct | L=33 | M=Oct | P=33 | Q=Oct | T=33
+r57: A=Nov | D=34 | E=Nov | H=34 | I=Nov | L=34 | M=Nov | P=34 | Q=Nov | T=34
+r58: A=Dec | D=35 | E=Dec | H=35 | I=Dec | L=35 | M=Dec | P=35 | Q=Dec | T=35
+r59: A=Q4 | B=0 | D=36 | E=Q4 | F=0 | H=36 | I=Q4 | J=0 | L=36 | M=Q4 | N=0 | P=36 | Q=Q4 | R=0 | T=36
+r60: A=2nd Half | B=152958 | C=1.5 | D=37 | E=2nd Half | F=298231 | G=1.3 | H=37 | I=2nd Half | J=141118 | K=1.6 | L=37 | M=2nd Half | N=592307 | O=1.4 | P=37 | Q=2nd Half | R=868882 | S=1.5 | T=37
+r61: (blank)
+r62: (blank)
+r63: A=Year | B=442233 | C=1 | D=38 | E=Year | F=865711 | G=0.9 | H=38 | I=Year | J=409165 | K=1 | L=38 | M=Year | N=1717108 | O=1 | P=38 | Q=Year | R=2491969 | S=1 | T=38
+
+### Sheet "Figure 1": 319 rows x 14 columns (Excel rows 1..319, columns A..N)
+(whole sheet shown; Excel row numbers)
+r1: L=Year | M=Date | N=Annual Vehicle-Distance Traveled (Billion Miles)
+r2: L=2001-01-01 | M=2001-01-01 | N=2753
+r3: L=2001-02-01 | M=2001-02-01 | N=2755
+r4: L=2001-03-01 | M=2001-03-01 | N=2756
+r5: L=2001-04-01 | M=2001-04-01 | N=2761
+r6: L=2001-05-01 | M=2001-05-01 | N=2763
+r7: L=2001-06-01 | M=2001-06-01 | N=2763
+r8: L=2001-07-01 | M=2001-07-01 | N=2768
+r9: L=2001-08-01 | M=2001-08-01 | N=2773
+r10: L=2001-09-01 | M=2001-09-01 | N=2771
+r11: L=2001-10-01 | M=2001-10-01 | N=2776
+r12: L=2001-11-01 | M=2001-11-01 | N=2784
+r13: L=2001-12-01 | M=2001-12-01 | N=2796
+r14: L=2002-01-01 | M=2002-01-01 | N=2801
+r15: L=2002-02-01 | M=2002-02-01 | N=2808
+r16: L=2002-03-01 | M=2002-03-01 | N=2811
+r17: L=2002-04-01 | M=2002-04-01 | N=2815
+r18: L=2002-05-01 | M=2002-05-01 | N=2822
+r19: L=2002-06-01 | M=2002-06-01 | N=2827
+r20: L=2002-07-01 | M=2002-07-01 | N=2833
+r21: L=2002-08-01 | M=2002-08-01 | N=2839
+r22: L=2002-09-01 | M=2002-09-01 | N=2847
+r23: L=2002-10-01 | M=2002-10-01 | N=2852
+r24: L=2002-11-01 | M=2002-11-01 | N=2852
+r25: L=2002-12-01 | M=2002-12-01 | N=2856
+r26: L=2003-01-01 | M=2003-01-01 | N=2860
+r27: L=2003-02-01 | M=2003-02-01 | N=2856
+r28: L=2003-03-01 | M=2003-03-01 | N=2857
+r29: L=2003-04-01 | M=2003-04-01 | N=2859
+r30: L=2003-05-01 | M=2003-05-01 | N=2860
+r31: L=2003-06-01 | M=2003-06-01 | N=2864
+r32: L=2003-07-01 | M=2003-07-01 | N=2870
+r33: L=2003-08-01 | M=2003-08-01 | N=2872
+r34: L=2003-09-01 | M=2003-09-01 | N=2875
+r35: L=2003-10-01 | M=2003-10-01 | N=2883
+r36: L=2003-11-01 | M=2003-11-01 | N=2886
+r37: L=2003-12-01 | M=2003-12-01 | N=2891
+r38: L=2004-01-01 | M=2004-01-01 | N=2894
+r39: L=2004-02-01 | M=2004-02-01 | N=2904
+r40: L=2004-03-01 | M=2004-03-01 | N=2918
+r41: L=2004-04-01 | M=2004-04-01 | N=2930
+r42: L=2004-05-01 | M=2004-05-01 | N=2934
+r43: L=2004-06-01 | M=2004-06-01 | N=2939
+r44: L=2004-07-01 | M=2004-07-01 | N=2943
+r45: L=2004-08-01 | M=2004-08-01 | N=2945
+r46: L=2004-09-01 | M=2004-09-01 | N=2952
+r47: L=2004-10-01 | M=2004-10-01 | N=2952
+r48: L=2004-11-01 | M=2004-11-01 | N=2958
+r49: L=2004-12-01 | M=2004-12-01 | N=2964
+r50: L=2005-01-01 | M=2005-01-01 | N=2966
+r51: L=2005-02-01 | M=2005-02-01 | N=2972
+r52: L=2005-03-01 | M=2005-03-01 | N=2974
+r53: L=2005-04-01 | M=2005-04-01 | N=2974
+r54: L=2005-05-01 | M=2005-05-01 | N=2980
+r55: L=2005-06-01 | M=2005-06-01 | N=2987
+r56: L=2005-07-01 | M=2005-07-01 | N=2988
+r57: L=2005-08-01 | M=2005-08-01 | N=2990
+r58: L=2005-09-01 | M=2005-09-01 | N=2988
+r59: L=2005-10-01 | M=2005-10-01 | N=2985
+r60: L=2005-11-01 | M=2005-11-01 | N=2988
+r61: L=2005-12-01 | M=2005-12-01 | N=2989
+r62: L=2006-01-01 | M=2006-01-01 | N=2998
+r63: L=2006-02-01 | M=2006-02-01 | N=2999
+r64: L=2006-03-01 | M=2006-03-01 | N=3003
+r65: L=2006-04-01 | M=2006-04-01 | N=3003
+r66: L=2006-05-01 | M=2006-05-01 | N=3003
+r67: L=2006-06-01 | M=2006-06-01 | N=3003
+r68: L=2006-07-01 | M=2006-07-01 | N=2999
+r69: L=2006-08-01 | M=2006-08-01 | N=2999
+r70: L=2006-09-01 | M=2006-09-01 | N=3003
+r71: L=2006-10-01 | M=2006-10-01 | N=3010
+r72: L=2006-11-01 | M=2006-11-01 | N=3012
+r73: L=2006-12-01 | M=2006-12-01 | N=3014
+r74: L=2007-01-01 | M=2007-01-01 | N=3015
+r75: L=2007-02-01 | M=2007-02-01 | N=3013
+r76: L=2007-03-01 | M=2007-03-01 | N=3016
+r77: L=2007-04-01 | M=2007-04-01 | N=3018
+r78: L=2007-05-01 | M=2007-05-01 | N=3023
+r79: L=2007-06-01 | M=2007-06-01 | N=3024
+r80: L=2007-07-01 | M=2007-07-01 | N=3028
+r81: L=2007-08-01 | M=2007-08-01 | N=3034
+r82: L=2007-09-01 | M=2007-09-01 | N=3034
+r83: L=2007-10-01 | M=2007-10-01 | N=3037
+r84: L=2007-11-01 | M=2007-11-01 | N=3038
+r85: L=2007-12-01 | M=2007-12-01 | N=3030
+r86: L=2008-01-01 | M=2008-01-01 | N=3029
+r87: L=2008-02-01 | M=2008-02-01 | N=3031
+r88: L=2008-03-01 | M=2008-03-01 | N=3023
+r89: L=2008-04-01 | M=2008-04-01 | N=3022
+r90: L=2008-05-01 | M=2008-05-01 | N=3015
+r91: L=2008-06-01 | M=2008-06-01 | N=3007
+r92: L=2008-07-01 | M=2008-07-01 | N=3002
+r93: L=2008-08-01 | M=2008-08-01 | N=2992
+r94: L=2008-09-01 | M=2008-09-01 | N=2986
+r95: L=2008-10-01 | M=2008-10-01 | N=2981
+r96: L=2008-11-01 | M=2008-11-01 | N=2971
+r97: L=2008-12-01 | M=2008-12-01 | N=2973
+r98: L=2009-01-01 | M=2009-01-01 | N=2966
+r99: L=2009-02-01 | M=2009-02-01 | N=2963
+r100: L=2009-03-01 | M=2009-03-01 | N=2961
+r101: L=2009-04-01 | M=2009-04-01 | N=2960
+r102: L=2009-05-01 | M=2009-05-01 | N=2957
+r103: L=2009-06-01 | M=2009-06-01 | N=2958
+r104: L=2009-07-01 | M=2009-07-01 | N=2960
+r105: L=2009-08-01 | M=2009-08-01 | N=2959
+r106: L=2009-09-01 | M=2009-09-01 | N=2961
+r107: L=2009-10-01 | M=2009-10-01 | N=2957
+r108: L=2009-11-01 | M=2009-11-01 | N=2958
+r109: L=2009-12-01 | M=2009-12-01 | N=2956
+r110: L=2010-01-01 | M=2010-01-01 | N=2951
+r111: L=2010-02-01 | M=2010-02-01 | N=2944
+r112: L=2010-03-01 | M=2010-03-01 | N=2948
+r113: L=2010-04-01 | M=2010-04-01 | N=2951
+r114: L=2010-05-01 | M=2010-05-01 | N=2950
+r115: L=2010-06-01 | M=2010-06-01 | N=2952
+r116: L=2010-07-01 | M=2010-07-01 | N=2953
+r117: L=2010-08-01 | M=2010-08-01 | N=2957
+r118: L=2010-09-01 | M=2010-09-01 | N=2960
+r119: L=2010-10-01 | M=2010-10-01 | N=2964
+r120: L=2010-11-01 | M=2010-11-01 | N=2967
+r121: L=2010-12-01 | M=2010-12-01 | N=2968
+r122: L=2011-01-01 | M=2011-01-01 | N=2971
+r123: L=2011-02-01 | M=2011-02-01 | N=2973
+r124: L=2011-03-01 | M=2011-03-01 | N=2972
+r125: L=2011-04-01 | M=2011-04-01 | N=2968
+r126: L=2011-05-01 | M=2011-05-01 | N=2965
+r127: L=2011-06-01 | M=2011-06-01 | N=2963
+r128: L=2011-07-01 | M=2011-07-01 | N=2958
+r129: L=2011-08-01 | M=2011-08-01 | N=2955
+r130: L=2011-09-01 | M=2011-09-01 | N=2952
+r131: L=2011-10-01 | M=2011-10-01 | N=2948
+r132: L=2011-11-01 | M=2011-11-01 | N=2947
+r133: L=2011-12-01 | M=2011-12-01 | N=2951
+r134: L=2012-01-01 | M=2012-01-01 | N=2955
+r135: L=2012-02-01 | M=2012-02-01 | N=2960
+r136: L=2012-03-01 | M=2012-03-01 | N=2963
+r137: L=2012-04-01 | M=2012-04-01 | N=2962
+r138: L=2012-05-01 | M=2012-05-01 | N=2969
+r139: L=2012-06-01 | M=2012-06-01 | N=2971
+r140: L=2012-07-01 | M=2012-07-01 | N=2971
+r141: L=2012-08-01 | M=2012-08-01 | N=2974
+r142: L=2012-09-01 | M=2012-09-01 | N=2971
+r143: L=2012-10-01 | M=2012-10-01 | N=2973
+r144: L=2012-11-01 | M=2012-11-01 | N=2974
+r145: L=2012-12-01 | M=2012-12-01 | N=2968
+r146: L=2013-01-01 | M=2013-01-01 | N=2969
+r147: L=2013-02-01 | M=2013-02-01 | N=2967
+r148: L=2013-03-01 | M=2013-03-01 | N=2964
+r149: L=2013-04-01 | M=2013-04-01 | N=2967
+r150: L=2013-05-01 | M=2013-05-01 | N=2969
+r151: L=2013-06-01 | M=2013-06-01 | N=2969
+r152: L=2013-07-01 | M=2013-07-01 | N=2973
+r153: L=2013-08-01 | M=2013-08-01 | N=2977
+r154: L=2013-09-01 | M=2013-09-01 | N=2981
+r155: L=2013-10-01 | M=2013-10-01 | N=2986
+r156: L=2013-11-01 | M=2013-11-01 | N=2986
+r157: L=2013-12-01 | M=2013-12-01 | N=2988
+r158: L=2014-01-01 | M=2014-01-01 | N=2985
+r159: L=2014-02-01 | M=2014-02-01 | N=2983
+r160: L=2014-03-01 | M=2014-03-01 | N=2983
+r161: L=2014-04-01 | M=2014-04-01 | N=2988
+r162: L=2014-05-01 | M=2014-05-01 | N=2991
+r163: L=2014-06-01 | M=2014-06-01 | N=2994
+r164: L=2014-07-01 | M=2014-07-01 | N=3000
+r165: L=2014-08-01 | M=2014-08-01 | N=3001
+r166: L=2014-09-01 | M=2014-09-01 | N=3006
+r167: L=2014-10-01 | M=2014-10-01 | N=3012
+r168: L=2014-11-01 | M=2014-11-01 | N=3013
+r169: L=2014-12-01 | M=2014-12-01 | N=3024
+r170: L=2015-01-01 | M=2015-01-01 | N=3031
+r171: L=2015-02-01 | M=2015-02-01 | N=3034
+r172: L=2015-03-01 | M=2015-03-01 | N=3039
+r173: L=2015-04-01 | M=2015-04-01 | N=3045
+r174: L=2015-05-01 | M=2015-05-01 | N=3050
+r175: L=2015-06-01 | M=2015-06-01 | N=3058
+r176: L=2015-07-01 | M=2015-07-01 | N=3066
+r177: L=2015-08-01 | M=2015-08-01 | N=3069
+r178: L=2015-09-01 | M=2015-09-01 | N=3076
+r179: L=2015-10-01 | M=2015-10-01 | N=3079
+r180: L=2015-11-01 | M=2015-11-01 | N=3087
+r181: L=2015-12-01 | M=2015-12-01 | N=3094
+r182: L=2016-01-01 | M=2016-01-01 | N=3101
+r183: L=2016-02-01 | M=2016-02-01 | N=3107
+r184: L=2016-03-01 | M=2016-03-01 | N=3114
+r185: L=2016-04-01 | M=2016-04-01 | N=3121
+r186: L=2016-05-01 | M=2016-05-01 | N=3128
+r187: L=2016-06-01 | M=2016-06-01 | N=3134
+r188: L=2016-07-01 | M=2016-07-01 | N=3141
+r189: L=2016-08-01 | M=2016-08-01 | N=3148
+r190: L=2016-09-01 | M=2016-09-01 | N=3155
+r191: L=2016-10-01 | M=2016-10-01 | N=3163
+r192: L=2016-11-01 | M=2016-11-01 | N=3169
+r193: L=2016-12-01 | M=2016-12-01 | N=3175
+r194: L=2017-01-01 | M=2017-01-01 | N=3178
+r195: L=2017-02-01 | M=2017-02-01 | N=3181
+r196: L=2017-03-01 | M=2017-03-01 | N=3184
+r197: L=2017-04-01 | M=2017-04-01 | N=3187
+r198: L=2017-05-01 | M=2017-05-01 | N=3190
+r199: L=2017-06-01 | M=2017-06-01 | N=3193
+r200: L=2017-07-01 | M=2017-07-01 | N=3197
+r201: L=2017-08-01 | M=2017-08-01 | N=3201
+r202: L=2017-09-01 | M=2017-09-01 | N=3204
+r203: L=2017-10-01 | M=2017-10-01 | N=3207
+r204: L=2017-11-01 | M=2017-11-01 | N=3210
+r205: L=2017-12-01 | M=2017-12-01 | N=3213
+r206: L=2018-01-01 | M=2018-01-01 | N=3215
+r207: L=2018-02-01 | M=2018-02-01 | N=3217
+r208: L=2018-03-01 | M=2018-03-01 | N=3220
+r209: L=2018-04-01 | M=2018-04-01 | N=3222
+r210: L=2018-05-01 | M=2018-05-01 | N=3225
+r211: L=2018-06-01 | M=2018-06-01 | N=3228
+r212: L=2018-07-01 | M=2018-07-01 | N=3230
+r213: L=2018-08-01 | M=2018-08-01 | N=3232
+r214: L=2018-09-01 | M=2018-09-01 | N=3234
+r215: L=2018-10-01 | M=2018-10-01 | N=3236
+r216: L=2018-11-01 | M=2018-11-01 | N=3238
+r217: L=2018-12-01 | M=2018-12-01 | N=3240
+r218: L=2019-01-01 | M=2019-01-01 | N=3244
+r219: L=2019-02-01 | M=2019-02-01 | N=3248
+r220: L=2019-03-01 | M=2019-03-01 | N=3249
+r221: L=2019-04-01 | M=2019-04-01 | N=3247
+r222: L=2019-05-01 | M=2019-05-01 | N=3253
+r223: L=2019-06-01 | M=2019-06-01 | N=3251
+r224: L=2019-07-01 | M=2019-07-01 | N=3252
+r225: L=2019-08-01 | M=2019-08-01 | N=3260
+r226: L=2019-09-01 | M=2019-09-01 | N=3266
+r227: L=2019-10-01 | M=2019-10-01 | N=3269
+r228: L=2019-11-01 | M=2019-11-01 | N=3269
+r229: L=2019-12-01 | M=2019-12-01 | N=3261
+r230: L=2020-01-01 | M=2020-01-01 | N=3273
+r231: L=2020-02-01 | M=2020-02-01 | N=3284
+r232: L=2020-03-01 | M=2020-03-01 | N=3239
+r233: L=2020-04-01 | M=2020-04-01 | N=3134
+r234: L=2020-05-01 | M=2020-05-01 | N=3065
+r235: L=2020-06-01 | M=2020-06-01 | N=3034
+r236: L=2020-07-01 | M=2020-07-01 | N=3008
+r237: L=2020-08-01 | M=2020-08-01 | N=2980
+r238: L=2020-09-01 | M=2020-09-01 | N=2965
+r239: L=2020-10-01 | M=2020-10-01 | N=2948
+r240: L=2020-11-01 | M=2020-11-01 | N=2926
+r241: L=2020-12-01 | M=2020-12-01 | N=2905
+r242: L=2021-01-01 | M=2021-01-01 | N=2869
+r243: L=2021-02-01 | M=2021-02-01 | N=2833
+r244: L=2021-03-01 | M=2021-03-01 | N=2868
+r245: L=2021-04-01 | M=2021-04-01 | N=2952
+r246: L=2021-05-01 | M=2021-05-01 | N=3008
+r247: L=2021-06-01 | M=2021-06-01 | N=3037
+r248: L=2021-07-01 | M=2021-07-01 | N=3059
+r249: L=2021-08-01 | M=2021-08-01 | N=3074
+r250: L=2021-09-01 | M=2021-09-01 | N=3086
+r251: L=2021-10-01 | M=2021-10-01 | N=3097
+r252: L=2021-11-01 | M=2021-11-01 | N=3119
+r253: L=2021-12-01 | M=2021-12-01 | N=3139
+r254: L=2022-01-01 | M=2022-01-01 | N=3150
+r255: L=2022-02-01 | M=2022-02-01 | N=3174
+r256: L=2022-03-01 | M=2022-03-01 | N=3184
+r257: L=2022-04-01 | M=2022-04-01 | N=3190
+r258: L=2022-05-01 | M=2022-05-01 | N=3196
+r259: L=2022-06-01 | M=2022-06-01 | N=3194
+r260: L=2022-07-01 | M=2022-07-01 | N=3188
+r261: L=2022-08-01 | M=2022-08-01 | N=3192
+r262: L=2022-09-01 | M=2022-09-01 | N=3198
+r263: L=2022-10-01 | M=2022-10-01 | N=3201
+r264: L=2022-11-01 | M=2022-11-01 | N=3200
+r265: L=2022-12-01 | M=2022-12-01 | N=3197
+r266: L=2023-01-01 | M=2023-01-01 | N=3210
+r267: L=2023-02-01 | M=2023-02-01 | N=3215
+r268: L=2023-03-01 | M=2023-03-01 | N=3216
+r269: L=2023-04-01 | M=2023-04-01 | N=3225
+r270: L=2023-05-01 | M=2023-05-01 | N=3231
+r271: L=2023-06-01 | M=2023-06-01 | N=3238
+r272: L=2023-07-01 | M=2023-07-01 | N=3244
+r273: L=2023-08-01 | M=2023-08-01 | N=3249
+r274: L=2023-09-01 | M=2023-09-01 | N=3246
+r275: L=2023-10-01 | M=2023-10-01 | N=3246
+r276: L=2023-11-01 | M=2023-11-01 | N=3247
+r277: L=2023-12-01 | M=2023-12-01 | N=3248
+r278: L=2024-01-01 | M=2024-01-01 | N=3245
+r279: L=2024-02-01 | M=2024-02-01 | N=3250
+r280: L=2024-03-01 | M=2024-03-01 | N=3252
+r281: L=2024-04-01 | M=2024-04-01 | N=3258
+r282: L=2024-05-01 | M=2024-05-01 | N=3261
+r283: L=2024-06-01 | M=2024-06-01 | N=3260
+r284: L=2024-07-01 | M=2024-07-01 | N=3263
+r285: L=2024-08-01 | M=2024-08-01 | N=3266
+r286: L=2024-09-01 | M=2024-09-01 | N=3266
+r287: L=2024-10-01 | M=2024-10-01 | N=3273
+r288: L=2024-11-01 | M=2024-11-01 | N=3274
+r289: L=2024-12-01 | M=2024-12-01 | N=3278
+r290: L=2025-01-01 | M=2025-01-01 | N=3283
+r291: L=2025-02-01 | M=2025-02-01 | N=3279
+r292: L=2025-03-01 | M=2025-03-01 | N=3282
+r293: L=2025-04-01 | M=2025-04-01 | N=3286
+r294: L=2025-05-01 | M=2025-05-01 | N=3288
+r295: L=2025-06-01 | M=2025-06-01 | N=3291
+r296: L=2025-07-01 | M=2025-07-01 | N=3296
+r297: L=2025-08-01 | M=2025-08-01 | N=3299
+r298: L=2025-09-01 | M=2025-09-01 | N=3304
+r299: N=#N/A
+r300: N=#N/A
+r301: N=#N/A
+r302: N=#N/A
+r303: N=#N/A
+r304: N=#N/A
+r305: N=#N/A
+r306: N=#N/A
+r307: N=#N/A
+r308: N=#N/A
+r309: N=#N/A
+r310: N=#N/A
+r311: N=#N/A
+r312: N=#N/A
+r313: N=#N/A
+r314: N=#N/A
+r315: N=#N/A
+r316: N=#N/A
+r317: N=#N/A
+r318: N=#N/A
+r319: N=#N/A
+
+### Sheet "Figure 2": 33 rows x 16 columns (Excel rows 1..33, columns A..P)
+merged cells: A1:K1, M19:P20, M1:P2
+(whole sheet shown; Excel row numbers)
+r1: A=Figure 2 - Travel on U.S. Highways by Month | M=Urban Highways- Average Daily Vehicle-Distance Traveled(Billion Miles)
+r2: (blank)
+r3: (blank)
+r4: N=2023 | O=2024 | P=2025
+r5: M=Jan | N=5.64 | O=5.61 | P=5.7
+r6: M=Feb | N=5.93 | O=5.83 | P=5.97
+r7: M=Mar | N=6.14 | O=6.16 | P=6.23
+r8: M=Apr | N=6.15 | O=6.29 | P=6.38
+r9: M=May | N=6.39 | O=6.48 | P=6.5
+r10: M=Jun | N=6.45 | O=6.43 | P=6.49
+r11: M=Jul | N=6.29 | O=6.38 | P=6.49
+r12: M=Aug | N=6.38 | O=6.43 | P=6.47
+r13: M=Sep | N=6.23 | O=6.23 | P=6.35
+r14: M=Oct | N=6.22 | O=6.38 | P=#N/A
+r15: M=Nov | N=5.97 | O=6 | P=#N/A
+r16: M=Dec | N=5.78 | O=5.87 | P=#N/A
+r17: (blank)
+r18: (blank)
+r19: M=Rural Highways- Average Daily Vehicle-Distance Traveled(Billion Miles)
+r20: (blank)
+r21: N=2023 | O=2024 | P=2025
+r22: M=Jan | N=2.38 | O=2.34 | P=2.4
+r23: M=Feb | N=2.5 | O=2.48 | P=2.51
+r24: M=Mar | N=2.66 | O=2.7 | P=2.72
+r25: M=Apr | N=2.76 | O=2.81 | P=2.86
+r26: M=May | N=2.92 | O=2.96 | P=2.98
+r27: M=Jun | N=3.02 | O=3.01 | P=3.03
+r28: M=Jul | N=2.99 | O=3.01 | P=3.06
+r29: M=Aug | N=2.94 | O=2.99 | P=3.03
+r30: M=Sep | N=2.88 | O=2.86 | P=2.92
+r31: M=Oct | N=2.83 | O=2.92 | P=#N/A
+r32: M=Nov | N=2.7 | O=2.7 | P=#N/A
+r33: M=Dec | N=2.56 | O=2.61 | P=#N/A
+
+### Sheet "Figure 3": 38 rows x 1 columns (Excel rows 1..38, columns A..A)
+merged cells: A1:K1, A38:K38
+(whole sheet shown; Excel row numbers)
+r1: A=Figure 3 - Seasonally Adjusted Vehicle Miles Traveled By Month
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: (blank)
+r19: (blank)
+r20: (blank)
+r21: (blank)
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: (blank)
+r26: (blank)
+r27: (blank)
+r28: (blank)
+r29: (blank)
+r30: (blank)
+r31: (blank)
+r32: (blank)
+r33: (blank)
+r34: (blank)
+r35: (blank)
+r36: (blank)
+r37: (blank)
+r38: A=Seasonally adjusted data are modeled by the Bureau of Transportation Statistics, Office of...
+
+### Sheet "Data": 359 rows x 36 columns (Excel rows 1..359, columns A..AJ)
+merged cells: AD10:AH10
+(whole sheet shown; Excel row numbers)
+r1: G=Page 1
+r2: A=YEAR_RECORD | B=CURRENTMONTH | C=WE_TRAVEL | D=NC_TRAVEL | E=SG_TRAVEL | G=NE_TRAVEL | H=SA_TRAVEL | I=RTOTAL | J=UTOTAL | K=TOTALTRAVEL | L=WE_CHANGE | M=NC_CHANGE | N=SG_CHANGE | O=NE_CHANGE | P=SA_CHANGE | Q=TOTAL_CHANGE | R=CUMULATIVE | S=CUMULATIVEPERCHANGE | T=BASE_EOY | U=CURRENTDATE | V=CURRCUMULATIVE | W=LAST_YEAR | X=PUBLISH_DATE | Y=TOTAL_CHANGE_NUM | Z=CUMULATIVE_NUM | AA=HPMS_Year | AB=Adjusted_CurrentYear | AC=Adjusted_PreviousYear | AD=Adjusted_PreviousMonth | AE=Adjusted_Change_From_PreviousYear | AF=Adjusted_Change_From_PreviousMonth | AG=Adjused_ChangePercentage_FromPreviousYear | AH=Adjusted_ChangePercentage_FromPreiousMonth | AI=PREVIOUSMONTH | AJ=Year_OfPreviousMonth
+r3: (blank)
+r4: A=2025 | B=September | C=59.2 | D=62.7 | E=58.6 | G=37.8 | H=60.0 | I=87.7 | J=190.6 | K=278.3 | L=0.9 | M=1.8 | N=2.8 | O=1.1 | P=3.1 | Q=2.0 | R=-1.9 | S=1.0 | T=2023 | U=October28,2025 | V=2492.0 | W=August 2024 | X=October 28,2025 | Y=5.4 | Z=25.1 | AA=2023 | AB=277.1 | AC=272.1 | AD=276.5 | AE=5.0 | AF=0.6 | AG=1.9 | AH=0.2 | AI=August | AJ=2025
+r5: (blank)
+r6: A=2024-09-01 | B=2024-08-01
+r7: G=Page 2 - table
+r8: A=year_record | B=tmonth | C=yearToDate | D=moving
+r9: A=2000 | B=227899.000000 | C=2069225.000000 | D=2746178.000000
+r10: A=2001 | B=226312.000000 | C=2094466.000000 | D=2772166.000000
+r11: A=2002 | B=233625.000000 | C=2145045.000000 | D=2846190.000000
+r12: A=2003 | B=237451.000000 | C=2163938.000000 | D=2874402.000000
+r13: A=2004 | B=243515.000000 | C=2225468.000000 | D=2951752.000000
+r14: A=2005 | B=242240.000000 | C=2249168.000000 | D=2988489.000000
+r15: A=2006 | B=245605.000000 | C=2262644.000000 | D=3002906.000000
+r16: A=2007 | B=245965.000000 | C=2282330.000000 | D=3033802.000000
+r17: A=2008 | B=239607.000000 | C=2239454.000000 | D=2986946.000000
+r18: A=2009 | B=241970.000000 | C=2227698.000000 | D=2961753.000000
+r19: A=2010 | B=244682.000000 | C=2230491.000000 | D=2959557.000000
+r20: A=2011 | B=242062.000000 | C=2215151.000000 | D=2951926.000000
+r21: A=2012 | B=238867.000000 | C=2235925.000000 | D=2971175.000000
+r22: A=2013 | B=242536.000000 | C=2248241.000000 | D=2980885.000000
+r23: A=2014 | B=247688.000000 | C=2266938.000000 | D=3006978.000000
+r24: A=2015 | B=255090.000000 | C=2318636.000000 | D=3077503.000000
+r25: A=2016 | B=262039.000000 | C=2378866.000000 | D=3155602.000000
+r26: A=2017 | B=265212.000000 | C=2407342.000000 | D=3202884.000000
+r27: A=2018 | B=267434.000000 | C=2428101.000000 | D=3233107.000000
+r28: A=2019 | B=273319.000000 | C=2455727.000000 | D=3267953.000000
+r29: A=2020 | B=257531.000000 | C=2157274.000000 | D=2963318.000000
+r30: A=2021 | B=270461.000000 | C=2340750.000000 | D=3087097.000000
+r31: A=2022 | B=275638.000000 | C=2398760.000000 | D=3198098.000000
+r32: A=2023 | B=273125.000000 | C=2447296.000000 | D=3244727.000000
+r33: A=2024 | B=272882.000000 | C=2466898.000000 | D=3266419.000000
+r34: A=2025 | B=278301.000000 | C=2491969.000000 | D=3304207.000000
+r35: (blank)
+r36: (blank)
+r37: (blank)
+r38: (blank)
+r39: (blank)
+r40: H=Figure 1 | S=Figure 2
+r41: A=YEAR_RECORD | B=MONTH_RECORD | C=MONTHNAME | D=VDT | E=RVDT | F=INDEX | L=YEAR_RECORD | M=NUMBER_MONTH | N=MONTH_RECORD | O=RVDT | P=UVDT | Q=INDEX | T=Rural Table | Y=Urban
+r42: A=2001 | B=1 | C=January | E=2753 | F=1 | G=2001 | H=2001-01-01 | I=2753 | J=2001-01-01 | L=2023 | M=1 | N=January | O=2.38 | P=5.64 | Q=1 | S=2023 | T=2024 | U=2025 | X=0 | Y=0 | Z=0
+r43: A=2001 | B=2 | C=February | E=2755 | F=2 | G=2001 | H=2001-02-01 | I=2755 | J=2001-02-01 | L=2023 | M=2 | N=February | O=2.5 | P=5.93 | Q=2 | R=January | S=2.38 | T=2.34 | U=2.4 | W=January | X=5.64 | Y=5.61 | Z=5.7
+r44: A=2001 | B=3 | C=March | E=2756 | F=3 | G=2001 | H=2001-03-01 | I=2756 | J=2001-03-01 | L=2023 | M=3 | N=March | O=2.66 | P=6.14 | Q=3 | R=February | S=2.5 | T=2.48 | U=2.51 | W=February | X=5.93 | Y=5.83 | Z=5.97
+r45: A=2001 | B=4 | C=April | E=2761 | F=4 | G=2001 | H=2001-04-01 | I=2761 | J=2001-04-01 | L=2023 | M=4 | N=April | O=2.76 | P=6.15 | Q=4 | R=March | S=2.66 | T=2.7 | U=2.72 | W=March | X=6.14 | Y=6.16 | Z=6.23
+r46: A=2001 | B=5 | C=May | E=2763 | F=5 | G=2001 | H=2001-05-01 | I=2763 | J=2001-05-01 | L=2023 | M=5 | N=May | O=2.92 | P=6.39 | Q=5 | R=April | S=2.76 | T=2.81 | U=2.86 | W=April | X=6.15 | Y=6.29 | Z=6.38
+r47: A=2001 | B=6 | C=June | E=2763 | F=6 | G=2001 | H=2001-06-01 | I=2763 | J=2001-06-01 | L=2023 | M=6 | N=June | O=3.02 | P=6.45 | Q=6 | R=May | S=2.92 | T=2.96 | U=2.98 | W=May | X=6.39 | Y=6.48 | Z=6.5
+r48: A=2001 | B=7 | C=July | E=2768 | F=7 | G=2001 | H=2001-07-01 | I=2768 | J=2001-07-01 | L=2023 | M=7 | N=July | O=2.99 | P=6.29 | Q=7 | R=June | S=3.02 | T=3.01 | U=3.03 | W=June | X=6.45 | Y=6.43 | Z=6.49
+r49: A=2001 | B=8 | C=August | E=2773 | F=8 | G=2001 | H=2001-08-01 | I=2773 | J=2001-08-01 | L=2023 | M=8 | N=August | O=2.94 | P=6.38 | Q=8 | R=July | S=2.99 | T=3.01 | U=3.06 | W=July | X=6.29 | Y=6.38 | Z=6.49
+r50: A=2001 | B=9 | C=September | E=2771 | F=9 | G=2001 | H=2001-09-01 | I=2771 | J=2001-09-01 | L=2023 | M=9 | N=September | O=2.88 | P=6.23 | Q=9 | R=August | S=2.94 | T=2.99 | U=3.03 | W=August | X=6.38 | Y=6.43 | Z=6.47
+r51: A=2001 | B=10 | C=October | E=2776 | F=10 | G=2001 | H=2001-10-01 | I=2776 | J=2001-10-01 | L=2023 | M=10 | N=October | O=2.83 | P=6.22 | Q=10 | R=September | S=2.88 | T=2.86 | U=2.92 | W=September | X=6.23 | Y=6.23 | Z=6.35
+r52: A=2001 | B=11 | C=November | E=2784 | F=11 | G=2001 | H=2001-11-01 | I=2784 | J=2001-11-01 | L=2023 | M=11 | N=November | O=2.7 | P=5.97 | Q=11 | R=October | S=2.83 | T=2.92 | U=#N/A | W=October | X=6.22 | Y=6.38 | Z=#N/A
+r53: A=2001 | B=12 | C=December | E=2796 | F=12 | G=2001 | H=2001-12-01 | I=2796 | J=2001-12-01 | L=2023 | M=12 | N=December | O=2.56 | P=5.78 | Q=12 | R=November | S=2.7 | T=2.7 | U=#N/A | W=November | X=5.97 | Y=6 | Z=#N/A
+r54: A=2002 | B=1 | C=January | E=2801 | F=13 | G=2002 | H=2002-01-01 | I=2801 | J=2002-01-01 | L=2024 | M=1 | N=January | O=2.34 | P=5.61 | Q=13 | R=December | S=2.56 | T=2.61 | U=#N/A | W=December | X=5.78 | Y=5.87 | Z=#N/A
+r55: A=2002 | B=2 | C=February | E=2808 | F=14 | G=2002 | H=2002-02-01 | I=2808 | J=2002-02-01 | L=2024 | M=2 | N=February | O=2.48 | P=5.83 | Q=14
+r56: A=2002 | B=3 | C=March | E=2811 | F=15 | G=2002 | H=2002-03-01 | I=2811 | J=2002-03-01 | L=2024 | M=3 | N=March | O=2.7 | P=6.16 | Q=15
+r57: A=2002 | B=4 | C=April | E=2815 | F=16 | G=2002 | H=2002-04-01 | I=2815 | J=2002-04-01 | L=2024 | M=4 | N=April | O=2.81 | P=6.29 | Q=16
+r58: A=2002 | B=5 | C=May | E=2822 | F=17 | G=2002 | H=2002-05-01 | I=2822 | J=2002-05-01 | L=2024 | M=5 | N=May | O=2.96 | P=6.48 | Q=17
+r59: A=2002 | B=6 | C=June | E=2827 | F=18 | G=2002 | H=2002-06-01 | I=2827 | J=2002-06-01 | L=2024 | M=6 | N=June | O=3.01 | P=6.43 | Q=18
+r60: A=2002 | B=7 | C=July | E=2833 | F=19 | G=2002 | H=2002-07-01 | I=2833 | J=2002-07-01 | L=2024 | M=7 | N=July | O=3.01 | P=6.38 | Q=19
+r61: A=2002 | B=8 | C=August | E=2839 | F=20 | G=2002 | H=2002-08-01 | I=2839 | J=2002-08-01 | L=2024 | M=8 | N=August | O=2.99 | P=6.43 | Q=20
+r62: A=2002 | B=9 | C=September | E=2847 | F=21 | G=2002 | H=2002-09-01 | I=2847 | J=2002-09-01 | L=2024 | M=9 | N=September | O=2.86 | P=6.23 | Q=21
+r63: A=2002 | B=10 | C=October | E=2852 | F=22 | G=2002 | H=2002-10-01 | I=2852 | J=2002-10-01 | L=2024 | M=10 | N=October | O=2.92 | P=6.38 | Q=22
+r64: A=2002 | B=11 | C=November | E=2852 | F=23 | G=2002 | H=2002-11-01 | I=2852 | J=2002-11-01 | L=2024 | M=11 | N=November | O=2.7 | P=6 | Q=23
+r65: A=2002 | B=12 | C=December | E=2856 | F=24 | G=2002 | H=2002-12-01 | I=2856 | J=2002-12-01 | L=2024 | M=12 | N=December | O=2.61 | P=5.87 | Q=24
+r66: A=2003 | B=1 | C=January | E=2860 | F=25 | G=2003 | H=2003-01-01 | I=2860 | J=2003-01-01 | L=2025 | M=1 | N=January | O=2.4 | P=5.7 | Q=25
+r67: A=2003 | B=2 | C=February | E=2856 | F=26 | G=2003 | H=2003-02-01 | I=2856 | J=2003-02-01 | L=2025 | M=2 | N=February | O=2.51 | P=5.97 | Q=26
+r68: A=2003 | B=3 | C=March | E=2857 | F=27 | G=2003 | H=2003-03-01 | I=2857 | J=2003-03-01 | L=2025 | M=3 | N=March | O=2.72 | P=6.23 | Q=27
+r69: A=2003 | B=4 | C=April | E=2859 | F=28 | G=2003 | H=2003-04-01 | I=2859 | J=2003-04-01 | L=2025 | M=4 | N=April | O=2.86 | P=6.38 | Q=28
+r70: A=2003 | B=5 | C=May | E=2860 | F=29 | G=2003 | H=2003-05-01 | I=2860 | J=2003-05-01 | L=2025 | M=5 | N=May | O=2.98 | P=6.5 | Q=29
+r71: A=2003 | B=6 | C=June | E=2864 | F=30 | G=2003 | H=2003-06-01 | I=2864 | J=2003-06-01 | L=2025 | M=6 | N=June | O=3.03 | P=6.49 | Q=30
+r72: A=2003 | B=7 | C=July | E=2870 | F=31 | G=2003 | H=2003-07-01 | I=2870 | J=2003-07-01 | L=2025 | M=7 | N=July | O=3.06 | P=6.49 | Q=31
+r73: A=2003 | B=8 | C=August | E=2872 | F=32 | G=2003 | H=2003-08-01 | I=2872 | J=2003-08-01 | L=2025 | M=8 | N=August | O=3.03 | P=6.47 | Q=32
+r74: A=2003 | B=9 | C=September | E=2875 | F=33 | G=2003 | H=2003-09-01 | I=2875 | J=2003-09-01 | L=2025 | M=9 | N=September | O=2.92 | P=6.35 | Q=33
+r75: A=2003 | B=10 | C=October | E=2883 | F=34 | G=2003 | H=2003-10-01 | I=2883 | J=2003-10-01 | Q=34
+r76: A=2003 | B=11 | C=November | E=2886 | F=35 | G=2003 | H=2003-11-01 | I=2886 | J=2003-11-01 | Q=35
+r77: A=2003 | B=12 | C=December | E=2891 | F=36 | G=2003 | H=2003-12-01 | I=2891 | J=2003-12-01 | Q=36
+r78: A=2004 | B=1 | C=January | E=2894 | F=37 | G=2004 | H=2004-01-01 | I=2894 | J=2004-01-01
+r79: A=2004 | B=2 | C=February | E=2904 | F=38 | G=2004 | H=2004-02-01 | I=2904 | J=2004-02-01
+r80: A=2004 | B=3 | C=March | E=2918 | F=39 | G=2004 | H=2004-03-01 | I=2918 | J=2004-03-01
+r81: A=2004 | B=4 | C=April | E=2930 | F=40 | G=2004 | H=2004-04-01 | I=2930 | J=2004-04-01
+r82: A=2004 | B=5 | C=May | E=2934 | F=41 | G=2004 | H=2004-05-01 | I=2934 | J=2004-05-01
+r83: A=2004 | B=6 | C=June | E=2939 | F=42 | G=2004 | H=2004-06-01 | I=2939 | J=2004-06-01
+r84: A=2004 | B=7 | C=July | E=2943 | F=43 | G=2004 | H=2004-07-01 | I=2943 | J=2004-07-01
+r85: A=2004 | B=8 | C=August | E=2945 | F=44 | G=2004 | H=2004-08-01 | I=2945 | J=2004-08-01
+r86: A=2004 | B=9 | C=September | E=2952 | F=45 | G=2004 | H=2004-09-01 | I=2952 | J=2004-09-01
+r87: A=2004 | B=10 | C=October | E=2952 | F=46 | G=2004 | H=2004-10-01 | I=2952 | J=2004-10-01
+r88: A=2004 | B=11 | C=November | E=2958 | F=47 | G=2004 | H=2004-11-01 | I=2958 | J=2004-11-01
+r89: A=2004 | B=12 | C=December | E=2964 | F=48 | G=2004 | H=2004-12-01 | I=2964 | J=2004-12-01
+r90: A=2005 | B=1 | C=January | E=2966 | F=49 | G=2005 | H=2005-01-01 | I=2966 | J=2005-01-01
+r91: A=2005 | B=2 | C=February | E=2972 | F=50 | G=2005 | H=2005-02-01 | I=2972 | J=2005-02-01
+r92: A=2005 | B=3 | C=March | E=2974 | F=51 | G=2005 | H=2005-03-01 | I=2974 | J=2005-03-01
+r93: A=2005 | B=4 | C=April | E=2974 | F=52 | G=2005 | H=2005-04-01 | I=2974 | J=2005-04-01
+r94: A=2005 | B=5 | C=May | E=2980 | F=53 | G=2005 | H=2005-05-01 | I=2980 | J=2005-05-01
+r95: A=2005 | B=6 | C=June | E=2987 | F=54 | G=2005 | H=2005-06-01 | I=2987 | J=2005-06-01
+r96: A=2005 | B=7 | C=July | E=2988 | F=55 | G=2005 | H=2005-07-01 | I=2988 | J=2005-07-01
+r97: A=2005 | B=8 | C=August | E=2990 | F=56 | G=2005 | H=2005-08-01 | I=2990 | J=2005-08-01
+r98: A=2005 | B=9 | C=September | E=2988 | F=57 | G=2005 | H=2005-09-01 | I=2988 | J=2005-09-01
+r99: A=2005 | B=10 | C=October | E=2985 | F=58 | G=2005 | H=2005-10-01 | I=2985 | J=2005-10-01
+r100: A=2005 | B=11 | C=November | E=2988 | F=59 | G=2005 | H=2005-11-01 | I=2988 | J=2005-11-01
+r101: A=2005 | B=12 | C=December | E=2989 | F=60 | G=2005 | H=2005-12-01 | I=2989 | J=2005-12-01
+r102: A=2006 | B=1 | C=January | E=2998 | F=61 | G=2006 | H=2006-01-01 | I=2998 | J=2006-01-01
+r103: A=2006 | B=2 | C=February | E=2999 | F=62 | G=2006 | H=2006-02-01 | I=2999 | J=2006-02-01
+r104: A=2006 | B=3 | C=March | E=3003 | F=63 | G=2006 | H=2006-03-01 | I=3003 | J=2006-03-01
+r105: A=2006 | B=4 | C=April | E=3003 | F=64 | G=2006 | H=2006-04-01 | I=3003 | J=2006-04-01
+r106: A=2006 | B=5 | C=May | E=3003 | F=65 | G=2006 | H=2006-05-01 | I=3003 | J=2006-05-01
+r107: A=2006 | B=6 | C=June | E=3003 | F=66 | G=2006 | H=2006-06-01 | I=3003 | J=2006-06-01
+r108: A=2006 | B=7 | C=July | E=2999 | F=67 | G=2006 | H=2006-07-01 | I=2999 | J=2006-07-01
+r109: A=2006 | B=8 | C=August | E=2999 | F=68 | G=2006 | H=2006-08-01 | I=2999 | J=2006-08-01
+r110: A=2006 | B=9 | C=September | E=3003 | F=69 | G=2006 | H=2006-09-01 | I=3003 | J=2006-09-01
+r111: A=2006 | B=10 | C=October | E=3010 | F=70 | G=2006 | H=2006-10-01 | I=3010 | J=2006-10-01
+r112: A=2006 | B=11 | C=November | E=3012 | F=71 | G=2006 | H=2006-11-01 | I=3012 | J=2006-11-01
+r113: A=2006 | B=12 | C=December | E=3014 | F=72 | G=2006 | H=2006-12-01 | I=3014 | J=2006-12-01
+r114: A=2007 | B=1 | C=January | E=3015 | F=73 | G=2007 | H=2007-01-01 | I=3015 | J=2007-01-01
+r115: A=2007 | B=2 | C=February | E=3013 | F=74 | G=2007 | H=2007-02-01 | I=3013 | J=2007-02-01
+r116: A=2007 | B=3 | C=March | E=3016 | F=75 | G=2007 | H=2007-03-01 | I=3016 | J=2007-03-01
+r117: A=2007 | B=4 | C=April | E=3018 | F=76 | G=2007 | H=2007-04-01 | I=3018 | J=2007-04-01
+r118: A=2007 | B=5 | C=May | E=3023 | F=77 | G=2007 | H=2007-05-01 | I=3023 | J=2007-05-01
+r119: A=2007 | B=6 | C=June | E=3024 | F=78 | G=2007 | H=2007-06-01 | I=3024 | J=2007-06-01
+r120: A=2007 | B=7 | C=July | E=3028 | F=79 | G=2007 | H=2007-07-01 | I=3028 | J=2007-07-01
+r121: A=2007 | B=8 | C=August | E=3034 | F=80 | G=2007 | H=2007-08-01 | I=3034 | J=2007-08-01
+r122: A=2007 | B=9 | C=September | E=3034 | F=81 | G=2007 | H=2007-09-01 | I=3034 | J=2007-09-01
+r123: A=2007 | B=10 | C=October | E=3037 | F=82 | G=2007 | H=2007-10-01 | I=3037 | J=2007-10-01
+r124: A=2007 | B=11 | C=November | E=3038 | F=83 | G=2007 | H=2007-11-01 | I=3038 | J=2007-11-01
+r125: A=2007 | B=12 | C=December | E=3030 | F=84 | G=2007 | H=2007-12-01 | I=3030 | J=2007-12-01
+r126: A=2008 | B=1 | C=January | E=3029 | F=85 | G=2008 | H=2008-01-01 | I=3029 | J=2008-01-01
+r127: A=2008 | B=2 | C=February | E=3031 | F=86 | G=2008 | H=2008-02-01 | I=3031 | J=2008-02-01
+r128: A=2008 | B=3 | C=March | E=3023 | F=87 | G=2008 | H=2008-03-01 | I=3023 | J=2008-03-01
+r129: A=2008 | B=4 | C=April | E=3022 | F=88 | G=2008 | H=2008-04-01 | I=3022 | J=2008-04-01
+r130: A=2008 | B=5 | C=May | E=3015 | F=89 | G=2008 | H=2008-05-01 | I=3015 | J=2008-05-01
+r131: A=2008 | B=6 | C=June | E=3007 | F=90 | G=2008 | H=2008-06-01 | I=3007 | J=2008-06-01
+r132: A=2008 | B=7 | C=July | E=3002 | F=91 | G=2008 | H=2008-07-01 | I=3002 | J=2008-07-01
+r133: A=2008 | B=8 | C=August | E=2992 | F=92 | G=2008 | H=2008-08-01 | I=2992 | J=2008-08-01
+r134: A=2008 | B=9 | C=September | E=2986 | F=93 | G=2008 | H=2008-09-01 | I=2986 | J=2008-09-01
+r135: A=2008 | B=10 | C=October | E=2981 | F=94 | G=2008 | H=2008-10-01 | I=2981 | J=2008-10-01
+r136: A=2008 | B=11 | C=November | E=2971 | F=95 | G=2008 | H=2008-11-01 | I=2971 | J=2008-11-01
+r137: A=2008 | B=12 | C=December | E=2973 | F=96 | G=2008 | H=2008-12-01 | I=2973 | J=2008-12-01
+r138: A=2009 | B=1 | C=January | E=2966 | F=97 | G=2009 | H=2009-01-01 | I=2966 | J=2009-01-01
+r139: A=2009 | B=2 | C=February | E=2963 | F=98 | G=2009 | H=2009-02-01 | I=2963 | J=2009-02-01
+r140: A=2009 | B=3 | C=March | E=2961 | F=99 | G=2009 | H=2009-03-01 | I=2961 | J=2009-03-01
+r141: A=2009 | B=4 | C=April | E=2960 | F=100 | G=2009 | H=2009-04-01 | I=2960 | J=2009-04-01
+r142: A=2009 | B=5 | C=May | E=2957 | F=101 | G=2009 | H=2009-05-01 | I=2957 | J=2009-05-01
+r143: A=2009 | B=6 | C=June | E=2958 | F=102 | G=2009 | H=2009-06-01 | I=2958 | J=2009-06-01
+r144: A=2009 | B=7 | C=July | E=2960 | F=103 | G=2009 | H=2009-07-01 | I=2960 | J=2009-07-01
+r145: A=2009 | B=8 | C=August | E=2959 | F=104 | G=2009 | H=2009-08-01 | I=2959 | J=2009-08-01
+r146: A=2009 | B=9 | C=September | E=2961 | F=105 | G=2009 | H=2009-09-01 | I=2961 | J=2009-09-01
+r147: A=2009 | B=10 | C=October | E=2957 | F=106 | G=2009 | H=2009-10-01 | I=2957 | J=2009-10-01
+r148: A=2009 | B=11 | C=November | E=2958 | F=107 | G=2009 | H=2009-11-01 | I=2958 | J=2009-11-01
+r149: A=2009 | B=12 | C=December | E=2956 | F=108 | G=2009 | H=2009-12-01 | I=2956 | J=2009-12-01
+r150: A=2010 | B=1 | C=January | E=2951 | F=109 | G=2010 | H=2010-01-01 | I=2951 | J=2010-01-01
+r151: A=2010 | B=2 | C=February | E=2944 | F=110 | G=2010 | H=2010-02-01 | I=2944 | J=2010-02-01
+r152: A=2010 | B=3 | C=March | E=2948 | F=111 | G=2010 | H=2010-03-01 | I=2948 | J=2010-03-01
+r153: A=2010 | B=4 | C=April | E=2951 | F=112 | G=2010 | H=2010-04-01 | I=2951 | J=2010-04-01
+r154: A=2010 | B=5 | C=May | E=2950 | F=113 | G=2010 | H=2010-05-01 | I=2950 | J=2010-05-01
+r155: A=2010 | B=6 | C=June | E=2952 | F=114 | G=2010 | H=2010-06-01 | I=2952 | J=2010-06-01
+r156: A=2010 | B=7 | C=July | E=2953 | F=115 | G=2010 | H=2010-07-01 | I=2953 | J=2010-07-01
+r157: A=2010 | B=8 | C=August | E=2957 | F=116 | G=2010 | H=2010-08-01 | I=2957 | J=2010-08-01
+r158: A=2010 | B=9 | C=September | E=2960 | F=117 | G=2010 | H=2010-09-01 | I=2960 | J=2010-09-01
+r159: A=2010 | B=10 | C=October | E=2964 | F=118 | G=2010 | H=2010-10-01 | I=2964 | J=2010-10-01
+r160: A=2010 | B=11 | C=November | E=2967 | F=119 | G=2010 | H=2010-11-01 | I=2967 | J=2010-11-01
+r161: A=2010 | B=12 | C=December | E=2968 | F=120 | G=2010 | H=2010-12-01 | I=2968 | J=2010-12-01
+r162: A=2011 | B=1 | C=January | E=2971 | F=121 | G=2011 | H=2011-01-01 | I=2971 | J=2011-01-01
+r163: A=2011 | B=2 | C=February | E=2973 | F=122 | G=2011 | H=2011-02-01 | I=2973 | J=2011-02-01
+r164: A=2011 | B=3 | C=March | E=2972 | F=123 | G=2011 | H=2011-03-01 | I=2972 | J=2011-03-01
+r165: A=2011 | B=4 | C=April | E=2968 | F=124 | G=2011 | H=2011-04-01 | I=2968 | J=2011-04-01
+r166: A=2011 | B=5 | C=May | E=2965 | F=125 | G=2011 | H=2011-05-01 | I=2965 | J=2011-05-01
+r167: A=2011 | B=6 | C=June | E=2963 | F=126 | G=2011 | H=2011-06-01 | I=2963 | J=2011-06-01
+r168: A=2011 | B=7 | C=July | E=2958 | F=127 | G=2011 | H=2011-07-01 | I=2958 | J=2011-07-01
+r169: A=2011 | B=8 | C=August | E=2955 | F=128 | G=2011 | H=2011-08-01 | I=2955 | J=2011-08-01
+r170: A=2011 | B=9 | C=September | E=2952 | F=129 | G=2011 | H=2011-09-01 | I=2952 | J=2011-09-01
+r171: A=2011 | B=10 | C=October | E=2948 | F=130 | G=2011 | H=2011-10-01 | I=2948 | J=2011-10-01
+r172: A=2011 | B=11 | C=November | E=2947 | F=131 | G=2011 | H=2011-11-01 | I=2947 | J=2011-11-01
+r173: A=2011 | B=12 | C=December | E=2951 | F=132 | G=2011 | H=2011-12-01 | I=2951 | J=2011-12-01
+r174: A=2012 | B=1 | C=January | E=2955 | F=133 | G=2012 | H=2012-01-01 | I=2955 | J=2012-01-01
+r175: A=2012 | B=2 | C=February | E=2960 | F=134 | G=2012 | H=2012-02-01 | I=2960 | J=2012-02-01
+r176: A=2012 | B=3 | C=March | E=2963 | F=135 | G=2012 | H=2012-03-01 | I=2963 | J=2012-03-01
+r177: A=2012 | B=4 | C=April | E=2962 | F=136 | G=2012 | H=2012-04-01 | I=2962 | J=2012-04-01
+r178: A=2012 | B=5 | C=May | E=2969 | F=137 | G=2012 | H=2012-05-01 | I=2969 | J=2012-05-01
+r179: A=2012 | B=6 | C=June | E=2971 | F=138 | G=2012 | H=2012-06-01 | I=2971 | J=2012-06-01
+r180: A=2012 | B=7 | C=July | E=2971 | F=139 | G=2012 | H=2012-07-01 | I=2971 | J=2012-07-01
+r181: A=2012 | B=8 | C=August | E=2974 | F=140 | G=2012 | H=2012-08-01 | I=2974 | J=2012-08-01
+r182: A=2012 | B=9 | C=September | E=2971 | F=141 | G=2012 | H=2012-09-01 | I=2971 | J=2012-09-01
+r183: A=2012 | B=10 | C=October | E=2973 | F=142 | G=2012 | H=2012-10-01 | I=2973 | J=2012-10-01
+r184: A=2012 | B=11 | C=November | E=2974 | F=143 | G=2012 | H=2012-11-01 | I=2974 | J=2012-11-01
+r185: A=2012 | B=12 | C=December | E=2968 | F=144 | G=2012 | H=2012-12-01 | I=2968 | J=2012-12-01
+r186: A=2013 | B=1 | C=January | E=2969 | F=145 | G=2013 | H=2013-01-01 | I=2969 | J=2013-01-01
+r187: A=2013 | B=2 | C=February | E=2967 | F=146 | G=2013 | H=2013-02-01 | I=2967 | J=2013-02-01
+r188: A=2013 | B=3 | C=March | E=2964 | F=147 | G=2013 | H=2013-03-01 | I=2964 | J=2013-03-01
+r189: A=2013 | B=4 | C=April | E=2967 | F=148 | G=2013 | H=2013-04-01 | I=2967 | J=2013-04-01
+r190: A=2013 | B=5 | C=May | E=2969 | F=149 | G=2013 | H=2013-05-01 | I=2969 | J=2013-05-01
+r191: A=2013 | B=6 | C=June | E=2969 | F=150 | G=2013 | H=2013-06-01 | I=2969 | J=2013-06-01
+r192: A=2013 | B=7 | C=July | E=2973 | F=151 | G=2013 | H=2013-07-01 | I=2973 | J=2013-07-01
+r193: A=2013 | B=8 | C=August | E=2977 | F=152 | G=2013 | H=2013-08-01 | I=2977 | J=2013-08-01
+r194: A=2013 | B=9 | C=September | E=2981 | F=153 | G=2013 | H=2013-09-01 | I=2981 | J=2013-09-01
+r195: A=2013 | B=10 | C=October | E=2986 | F=154 | G=2013 | H=2013-10-01 | I=2986 | J=2013-10-01
+r196: A=2013 | B=11 | C=November | E=2986 | F=155 | G=2013 | H=2013-11-01 | I=2986 | J=2013-11-01
+r197: A=2013 | B=12 | C=December | E=2988 | F=156 | G=2013 | H=2013-12-01 | I=2988 | J=2013-12-01
+r198: A=2014 | B=1 | C=January | E=2985 | F=157 | G=2014 | H=2014-01-01 | I=2985 | J=2014-01-01
+r199: A=2014 | B=2 | C=February | E=2983 | F=158 | G=2014 | H=2014-02-01 | I=2983 | J=2014-02-01
+r200: A=2014 | B=3 | C=March | E=2983 | F=159 | G=2014 | H=2014-03-01 | I=2983 | J=2014-03-01
+r201: A=2014 | B=4 | C=April | E=2988 | F=160 | G=2014 | H=2014-04-01 | I=2988 | J=2014-04-01
+r202: A=2014 | B=5 | C=May | E=2991 | F=161 | G=2014 | H=2014-05-01 | I=2991 | J=2014-05-01
+r203: A=2014 | B=6 | C=June | E=2994 | F=162 | G=2014 | H=2014-06-01 | I=2994 | J=2014-06-01
+r204: A=2014 | B=7 | C=July | E=3000 | F=163 | G=2014 | H=2014-07-01 | I=3000 | J=2014-07-01
+r205: A=2014 | B=8 | C=August | E=3001 | F=164 | G=2014 | H=2014-08-01 | I=3001 | J=2014-08-01
+r206: A=2014 | B=9 | C=September | E=3006 | F=165 | G=2014 | H=2014-09-01 | I=3006 | J=2014-09-01
+r207: A=2014 | B=10 | C=October | E=3012 | F=166 | G=2014 | H=2014-10-01 | I=3012 | J=2014-10-01
+r208: A=2014 | B=11 | C=November | E=3013 | F=167 | G=2014 | H=2014-11-01 | I=3013 | J=2014-11-01
+r209: A=2014 | B=12 | C=December | E=3024 | F=168 | G=2014 | H=2014-12-01 | I=3024 | J=2014-12-01
+r210: A=2015 | B=1 | C=January | E=3031 | F=169 | G=2015 | H=2015-01-01 | I=3031 | J=2015-01-01
+r211: A=2015 | B=2 | C=February | E=3034 | F=170 | G=2015 | H=2015-02-01 | I=3034 | J=2015-02-01
+r212: A=2015 | B=3 | C=March | E=3039 | F=171 | G=2015 | H=2015-03-01 | I=3039 | J=2015-03-01
+r213: A=2015 | B=4 | C=April | E=3045 | F=172 | G=2015 | H=2015-04-01 | I=3045 | J=2015-04-01
+r214: A=2015 | B=5 | C=May | E=3050 | F=173 | G=2015 | H=2015-05-01 | I=3050 | J=2015-05-01
+r215: A=2015 | B=6 | C=June | E=3058 | F=174 | G=2015 | H=2015-06-01 | I=3058 | J=2015-06-01
+r216: A=2015 | B=7 | C=July | E=3066 | F=175 | G=2015 | H=2015-07-01 | I=3066 | J=2015-07-01
+r217: A=2015 | B=8 | C=August | E=3069 | F=176 | G=2015 | H=2015-08-01 | I=3069 | J=2015-08-01
+r218: A=2015 | B=9 | C=September | E=3076 | F=177 | G=2015 | H=2015-09-01 | I=3076 | J=2015-09-01
+r219: A=2015 | B=10 | C=October | E=3079 | F=178 | G=2015 | H=2015-10-01 | I=3079 | J=2015-10-01
+r220: A=2015 | B=11 | C=November | E=3087 | F=179 | G=2015 | H=2015-11-01 | I=3087 | J=2015-11-01
+r221: A=2015 | B=12 | C=December | E=3094 | F=180 | G=2015 | H=2015-12-01 | I=3094 | J=2015-12-01
+r222: A=2016 | B=1 | C=January | E=3101 | F=181 | G=2016 | H=2016-01-01 | I=3101 | J=2016-01-01
+r223: A=2016 | B=2 | C=February | E=3107 | F=182 | G=2016 | H=2016-02-01 | I=3107 | J=2016-02-01
+r224: A=2016 | B=3 | C=March | E=3114 | F=183 | G=2016 | H=2016-03-01 | I=3114 | J=2016-03-01
+r225: A=2016 | B=4 | C=April | E=3121 | F=184 | G=2016 | H=2016-04-01 | I=3121 | J=2016-04-01
+r226: A=2016 | B=5 | C=May | E=3128 | F=185 | G=2016 | H=2016-05-01 | I=3128 | J=2016-05-01
+r227: A=2016 | B=6 | C=June | E=3134 | F=186 | G=2016 | H=2016-06-01 | I=3134 | J=2016-06-01
+r228: A=2016 | B=7 | C=July | E=3141 | F=187 | G=2016 | H=2016-07-01 | I=3141 | J=2016-07-01
+r229: A=2016 | B=8 | C=August | E=3148 | F=188 | G=2016 | H=2016-08-01 | I=3148 | J=2016-08-01
+r230: A=2016 | B=9 | C=September | E=3155 | F=189 | G=2016 | H=2016-09-01 | I=3155 | J=2016-09-01
+r231: A=2016 | B=10 | C=October | E=3163 | F=190 | G=2016 | H=2016-10-01 | I=3163 | J=2016-10-01
+r232: A=2016 | B=11 | C=November | E=3169 | F=191 | G=2016 | H=2016-11-01 | I=3169 | J=2016-11-01
+r233: A=2016 | B=12 | C=December | E=3175 | F=192 | G=2016 | H=2016-12-01 | I=3175 | J=2016-12-01
+r234: A=2017 | B=1 | C=January | E=3178 | F=193 | G=2017 | H=2017-01-01 | I=3178 | J=2017-01-01
+r235: A=2017 | B=2 | C=February | E=3181 | F=194 | G=2017 | H=2017-02-01 | I=3181 | J=2017-02-01
+r236: A=2017 | B=3 | C=March | E=3184 | F=195 | G=2017 | H=2017-03-01 | I=3184 | J=2017-03-01
+r237: A=2017 | B=4 | C=April | E=3187 | F=196 | G=2017 | H=2017-04-01 | I=3187 | J=2017-04-01
+r238: A=2017 | B=5 | C=May | E=3190 | F=197 | G=2017 | H=2017-05-01 | I=3190 | J=2017-05-01
+r239: A=2017 | B=6 | C=June | E=3193 | F=198 | G=2017 | H=2017-06-01 | I=3193 | J=2017-06-01
+r240: A=2017 | B=7 | C=July | E=3197 | F=199 | G=2017 | H=2017-07-01 | I=3197 | J=2017-07-01
+r241: A=2017 | B=8 | C=August | E=3201 | F=200 | G=2017 | H=2017-08-01 | I=3201 | J=2017-08-01
+r242: A=2017 | B=9 | C=September | E=3204 | F=201 | G=2017 | H=2017-09-01 | I=3204 | J=2017-09-01
+r243: A=2017 | B=10 | C=October | E=3207 | F=202 | G=2017 | H=2017-10-01 | I=3207 | J=2017-10-01
+r244: A=2017 | B=11 | C=November | E=3210 | F=203 | G=2017 | H=2017-11-01 | I=3210 | J=2017-11-01
+r245: A=2017 | B=12 | C=December | E=3213 | F=204 | G=2017 | H=2017-12-01 | I=3213 | J=2017-12-01
+r246: A=2018 | B=1 | C=January | E=3215 | F=205 | G=2018 | H=2018-01-01 | I=3215 | J=2018-01-01
+r247: A=2018 | B=2 | C=February | E=3217 | F=206 | G=2018 | H=2018-02-01 | I=3217 | J=2018-02-01
+r248: A=2018 | B=3 | C=March | E=3220 | F=207 | G=2018 | H=2018-03-01 | I=3220 | J=2018-03-01
+r249: A=2018 | B=4 | C=April | E=3222 | F=208 | G=2018 | H=2018-04-01 | I=3222 | J=2018-04-01
+r250: A=2018 | B=5 | C=May | E=3225 | F=209 | G=2018 | H=2018-05-01 | I=3225 | J=2018-05-01
+r251: A=2018 | B=6 | C=June | E=3228 | F=210 | G=2018 | H=2018-06-01 | I=3228 | J=2018-06-01
+r252: A=2018 | B=7 | C=July | E=3230 | F=211 | G=2018 | H=2018-07-01 | I=3230 | J=2018-07-01
+r253: A=2018 | B=8 | C=August | E=3232 | F=212 | G=2018 | H=2018-08-01 | I=3232 | J=2018-08-01
+r254: A=2018 | B=9 | C=September | E=3234 | F=213 | G=2018 | H=2018-09-01 | I=3234 | J=2018-09-01
+r255: A=2018 | B=10 | C=October | E=3236 | F=214 | G=2018 | H=2018-10-01 | I=3236 | J=2018-10-01
+r256: A=2018 | B=11 | C=November | E=3238 | F=215 | G=2018 | H=2018-11-01 | I=3238 | J=2018-11-01
+r257: A=2018 | B=12 | C=December | E=3240 | F=216 | G=2018 | H=2018-12-01 | I=3240 | J=2018-12-01
+r258: A=2019 | B=1 | C=January | E=3244 | F=217 | G=2019 | H=2019-01-01 | I=3244 | J=2019-01-01
+r259: A=2019 | B=2 | C=February | E=3248 | F=218 | G=2019 | H=2019-02-01 | I=3248 | J=2019-02-01
+r260: A=2019 | B=3 | C=March | E=3249 | F=219 | G=2019 | H=2019-03-01 | I=3249 | J=2019-03-01
+r261: A=2019 | B=4 | C=April | E=3247 | F=220 | G=2019 | H=2019-04-01 | I=3247 | J=2019-04-01
+r262: A=2019 | B=5 | C=May | E=3253 | F=221 | G=2019 | H=2019-05-01 | I=3253 | J=2019-05-01
+r263: A=2019 | B=6 | C=June | E=3251 | F=222 | G=2019 | H=2019-06-01 | I=3251 | J=2019-06-01
+r264: A=2019 | B=7 | C=July | E=3252 | F=223 | G=2019 | H=2019-07-01 | I=3252 | J=2019-07-01
+r265: A=2019 | B=8 | C=August | E=3260 | F=224 | G=2019 | H=2019-08-01 | I=3260 | J=2019-08-01
+r266: A=2019 | B=9 | C=September | E=3266 | F=225 | G=2019 | H=2019-09-01 | I=3266 | J=2019-09-01
+r267: A=2019 | B=10 | C=October | E=3269 | F=226 | G=2019 | H=2019-10-01 | I=3269 | J=2019-10-01
+r268: A=2019 | B=11 | C=November | E=3269 | F=227 | G=2019 | H=2019-11-01 | I=3269 | J=2019-11-01
+r269: A=2019 | B=12 | C=December | E=3261 | F=228 | G=2019 | H=2019-12-01 | I=3261 | J=2019-12-01
+r270: A=2020 | B=1 | C=January | E=3273 | F=229 | G=2020 | H=2020-01-01 | I=3273 | J=2020-01-01
+r271: A=2020 | B=2 | C=February | E=3284 | F=230 | G=2020 | H=2020-02-01 | I=3284 | J=2020-02-01
+r272: A=2020 | B=3 | C=March | E=3239 | F=231 | G=2020 | H=2020-03-01 | I=3239 | J=2020-03-01
+r273: A=2020 | B=4 | C=April | E=3134 | F=232 | G=2020 | H=2020-04-01 | I=3134 | J=2020-04-01
+r274: A=2020 | B=5 | C=May | E=3065 | F=233 | G=2020 | H=2020-05-01 | I=3065 | J=2020-05-01
+r275: A=2020 | B=6 | C=June | E=3034 | F=234 | G=2020 | H=2020-06-01 | I=3034 | J=2020-06-01
+r276: A=2020 | B=7 | C=July | E=3008 | F=235 | G=2020 | H=2020-07-01 | I=3008 | J=2020-07-01
+r277: A=2020 | B=8 | C=August | E=2980 | F=236 | G=2020 | H=2020-08-01 | I=2980 | J=2020-08-01
+r278: A=2020 | B=9 | C=September | E=2965 | F=237 | G=2020 | H=2020-09-01 | I=2965 | J=2020-09-01
+r279: A=2020 | B=10 | C=October | E=2948 | F=238 | G=2020 | H=2020-10-01 | I=2948 | J=2020-10-01
+r280: A=2020 | B=11 | C=November | E=2926 | F=239 | G=2020 | H=2020-11-01 | I=2926 | J=2020-11-01
+r281: A=2020 | B=12 | C=December | E=2905 | F=240 | G=2020 | H=2020-12-01 | I=2905 | J=2020-12-01
+r282: A=2021 | B=1 | C=January | E=2869 | F=241 | G=2021 | H=2021-01-01 | I=2869 | J=2021-01-01
+r283: A=2021 | B=2 | C=February | E=2833 | F=242 | G=2021 | H=2021-02-01 | I=2833 | J=2021-02-01
+r284: A=2021 | B=3 | C=March | E=2868 | F=243 | G=2021 | H=2021-03-01 | I=2868 | J=2021-03-01
+r285: A=2021 | B=4 | C=April | E=2952 | F=244 | G=2021 | H=2021-04-01 | I=2952 | J=2021-04-01
+r286: A=2021 | B=5 | C=May | E=3008 | F=245 | G=2021 | H=2021-05-01 | I=3008 | J=2021-05-01
+r287: A=2021 | B=6 | C=June | E=3037 | F=246 | G=2021 | H=2021-06-01 | I=3037 | J=2021-06-01
+r288: A=2021 | B=7 | C=July | E=3059 | F=247 | G=2021 | H=2021-07-01 | I=3059 | J=2021-07-01
+r289: A=2021 | B=8 | C=August | E=3074 | F=248 | G=2021 | H=2021-08-01 | I=3074 | J=2021-08-01
+r290: A=2021 | B=9 | C=September | E=3086 | F=249 | G=2021 | H=2021-09-01 | I=3086 | J=2021-09-01
+r291: A=2021 | B=10 | C=October | E=3097 | F=250 | G=2021 | H=2021-10-01 | I=3097 | J=2021-10-01
+r292: A=2021 | B=11 | C=November | E=3119 | F=251 | G=2021 | H=2021-11-01 | I=3119 | J=2021-11-01
+r293: A=2021 | B=12 | C=December | E=3139 | F=252 | G=2021 | H=2021-12-01 | I=3139 | J=2021-12-01
+r294: A=2022 | B=1 | C=January | E=3150 | F=253 | G=2022 | H=2022-01-01 | I=3150 | J=2022-01-01
+r295: A=2022 | B=2 | C=February | E=3174 | F=254 | G=2022 | H=2022-02-01 | I=3174 | J=2022-02-01
+r296: A=2022 | B=3 | C=March | E=3184 | F=255 | G=2022 | H=2022-03-01 | I=3184 | J=2022-03-01
+r297: A=2022 | B=4 | C=April | E=3190 | F=256 | G=2022 | H=2022-04-01 | I=3190 | J=2022-04-01
+r298: A=2022 | B=5 | C=May | E=3196 | F=257 | G=2022 | H=2022-05-01 | I=3196 | J=2022-05-01
+r299: A=2022 | B=6 | C=June | E=3194 | F=258 | G=2022 | H=2022-06-01 | I=3194 | J=2022-06-01
+r300: A=2022 | B=7 | C=July | E=3188 | F=259 | G=2022 | H=2022-07-01 | I=3188 | J=2022-07-01
+r301: A=2022 | B=8 | C=August | E=3192 | F=260 | G=2022 | H=2022-08-01 | I=3192 | J=2022-08-01
+r302: A=2022 | B=9 | C=September | E=3198 | F=261 | G=2022 | H=2022-09-01 | I=3198 | J=2022-09-01
+r303: A=2022 | B=10 | C=October | E=3201 | F=262 | G=2022 | H=2022-10-01 | I=3201 | J=2022-10-01
+r304: A=2022 | B=11 | C=November | E=3200 | F=263 | G=2022 | H=2022-11-01 | I=3200 | J=2022-11-01
+r305: A=2022 | B=12 | C=December | E=3197 | F=264 | G=2022 | H=2022-12-01 | I=3197 | J=2022-12-01
+r306: A=2023 | B=1 | C=January | E=3210 | F=265 | G=2023 | H=2023-01-01 | I=3210 | J=2023-01-01
+r307: A=2023 | B=2 | C=February | E=3215 | F=266 | G=2023 | H=2023-02-01 | I=3215 | J=2023-02-01
+r308: A=2023 | B=3 | C=March | E=3216 | F=267 | G=2023 | H=2023-03-01 | I=3216 | J=2023-03-01
+r309: A=2023 | B=4 | C=April | E=3225 | F=268 | G=2023 | H=2023-04-01 | I=3225 | J=2023-04-01
+r310: A=2023 | B=5 | C=May | E=3231 | F=269 | G=2023 | H=2023-05-01 | I=3231 | J=2023-05-01
+r311: A=2023 | B=6 | C=June | E=3238 | F=270 | G=2023 | H=2023-06-01 | I=3238 | J=2023-06-01
+r312: A=2023 | B=7 | C=July | E=3244 | F=271 | G=2023 | H=2023-07-01 | I=3244 | J=2023-07-01
+r313: A=2023 | B=8 | C=August | E=3249 | F=272 | G=2023 | H=2023-08-01 | I=3249 | J=2023-08-01
+r314: A=2023 | B=9 | C=September | E=3246 | F=273 | G=2023 | H=2023-09-01 | I=3246 | J=2023-09-01
+r315: A=2023 | B=10 | C=October | E=3246 | F=274 | G=2023 | H=2023-10-01 | I=3246 | J=2023-10-01
+r316: A=2023 | B=11 | C=November | E=3247 | F=275 | G=2023 | H=2023-11-01 | I=3247 | J=2023-11-01
+r317: A=2023 | B=12 | C=December | E=3248 | F=276 | G=2023 | H=2023-12-01 | I=3248 | J=2023-12-01
+r318: A=2024 | B=1 | C=January | E=3245 | F=277 | G=2024 | H=2024-01-01 | I=3245 | J=2024-01-01
+r319: A=2024 | B=2 | C=February | E=3250 | F=278 | G=2024 | H=2024-02-01 | I=3250 | J=2024-02-01
+r320: A=2024 | B=3 | C=March | E=3252 | F=279 | G=2024 | H=2024-03-01 | I=3252 | J=2024-03-01
+r321: A=2024 | B=4 | C=April | E=3258 | F=280 | G=2024 | H=2024-04-01 | I=3258 | J=2024-04-01
+r322: A=2024 | B=5 | C=May | E=3261 | F=281 | G=2024 | H=2024-05-01 | I=3261 | J=2024-05-01
+r323: A=2024 | B=6 | C=June | E=3260 | F=282 | G=2024 | H=2024-06-01 | I=3260 | J=2024-06-01
+r324: A=2024 | B=7 | C=July | E=3263 | F=283 | G=2024 | H=2024-07-01 | I=3263 | J=2024-07-01
+r325: A=2024 | B=8 | C=August | E=3266 | F=284 | G=2024 | H=2024-08-01 | I=3266 | J=2024-08-01
+r326: A=2024 | B=9 | C=September | E=3266 | F=285 | G=2024 | H=2024-09-01 | I=3266 | J=2024-09-01
+r327: A=2024 | B=10 | C=October | E=3273 | F=286 | G=2024 | H=2024-10-01 | I=3273 | J=2024-10-01
+r328: A=2024 | B=11 | C=November | E=3274 | F=287 | G=2024 | H=2024-11-01 | I=3274 | J=2024-11-01
+r329: A=2024 | B=12 | C=December | E=3278 | F=288 | G=2024 | H=2024-12-01 | I=3278 | J=2024-12-01
+r330: A=2025 | B=1 | C=January | E=3283 | F=289 | G=2025 | H=2025-01-01 | I=3283 | J=2025-01-01
+r331: A=2025 | B=2 | C=February | E=3279 | F=290 | G=2025 | H=2025-02-01 | I=3279 | J=2025-02-01
+r332: A=2025 | B=3 | C=March | E=3282 | F=291 | G=2025 | H=2025-03-01 | I=3282 | J=2025-03-01
+r333: A=2025 | B=4 | C=April | E=3286 | F=292 | G=2025 | H=2025-04-01 | I=3286 | J=2025-04-01
+r334: A=2025 | B=5 | C=May | E=3288 | F=293 | G=2025 | H=2025-05-01 | I=3288 | J=2025-05-01
+r335: A=2025 | B=6 | C=June | E=3291 | F=294 | G=2025 | H=2025-06-01 | I=3291 | J=2025-06-01
+r336: A=2025 | B=7 | C=July | E=3296 | F=295 | G=2025 | H=2025-07-01 | I=3296 | J=2025-07-01
+r337: A=2025 | B=8 | C=August | E=3299 | F=296 | G=2025 | H=2025-08-01 | I=3299 | J=2025-08-01
+r338: A=2025 | B=9 | C=September | E=3304 | F=297 | G=2025 | H=2025-09-01 | I=3304 | J=2025-09-01
+r339: F=298 | G=0 | I=#N/A | J=#NUM!
+r340: F=299 | G=0 | I=#N/A | J=#NUM!
+r341: F=300 | G=0 | I=#N/A | J=#NUM!
+r342: F=301 | G=0 | I=#N/A | J=#NUM!
+r343: F=302 | G=0 | I=#N/A | J=#NUM!
+r344: F=303 | G=0 | I=#N/A | J=#NUM!
+r345: F=304 | G=0 | I=#N/A | J=#NUM!
+r346: F=305 | G=0 | I=#N/A | J=#NUM!
+r347: F=306 | G=0 | I=#N/A | J=#NUM!
+r348: F=307 | G=0 | I=#N/A | J=#NUM!
+r349: F=308 | G=0 | I=#N/A | J=#NUM!
+r350: F=309 | G=0 | I=#N/A | J=#NUM!
+r351: F=310 | G=0 | I=#N/A | J=#NUM!
+r352: F=311 | G=0 | I=#N/A | J=#NUM!
+r353: F=312 | G=0 | I=#N/A | J=#NUM!
+r354: F=313 | G=0 | I=#N/A | J=#NUM!
+r355: F=314 | G=0 | I=#N/A | J=#NUM!
+r356: F=315 | G=0 | I=#N/A | J=#NUM!
+r357: F=316 | G=0 | I=#N/A | J=#NUM!
+r358: F=317 | G=0 | I=#N/A | J=#NUM!
+r359: F=318 | G=0 | I=#N/A | J=#NUM!
+
+### Sheet "SAVMT": 310 rows x 3 columns (Excel rows 1..310, columns A..C)
+(whole sheet shown; Excel row numbers)
+r1: A=OBS_DATE | B=VMT | C=VMT_D11
+r2: A=2000-01-01 | B=203442 | C=227235
+r3: A=2000-02-01 | B=199261 | C=228727
+r4: A=2000-03-01 | B=232490 | C=230237
+r5: A=2000-04-01 | B=227698 | C=229068
+r6: A=2000-05-01 | B=242501 | C=229651
+r7: A=2000-06-01 | B=242963 | C=230024
+r8: A=2000-07-01 | B=245140 | C=228840
+r9: A=2000-08-01 | B=247832 | C=229339
+r10: A=2000-09-01 | B=227899 | C=231166
+r11: A=2000-10-01 | B=236491 | C=230372
+r12: A=2000-11-01 | B=222819 | C=229865
+r13: A=2000-12-01 | B=218390 | C=224132
+r14: A=2001-01-01 | B=209685 | C=231442
+r15: A=2001-02-01 | B=200876 | C=230672
+r16: A=2001-03-01 | B=232587 | C=231165
+r17: A=2001-04-01 | B=232513 | C=232994
+r18: A=2001-05-01 | B=245357 | C=232201
+r19: A=2001-06-01 | B=243498 | C=231645
+r20: A=2001-07-01 | B=250363 | C=232941
+r21: A=2001-08-01 | B=253274 | C=233413
+r22: A=2001-09-01 | B=226312 | C=232276
+r23: A=2001-10-01 | B=241050 | C=233772
+r24: A=2001-11-01 | B=230511 | C=236644
+r25: A=2001-12-01 | B=229584 | C=236694
+r26: A=2002-01-01 | B=215215 | C=236712
+r27: A=2002-02-01 | B=208237 | C=238125
+r28: A=2002-03-01 | B=236070 | C=235504
+r29: A=2002-04-01 | B=237226 | C=236391
+r30: A=2002-05-01 | B=251746 | C=237506
+r31: A=2002-06-01 | B=247868 | C=238073
+r32: A=2002-07-01 | B=256392 | C=237780
+r33: A=2002-08-01 | B=258666 | C=239615
+r34: A=2002-09-01 | B=233625 | C=239653
+r35: A=2002-10-01 | B=245556 | C=237938
+r36: A=2002-11-01 | B=230648 | C=238385
+r37: A=2002-12-01 | B=234260 | C=239969
+r38: A=2003-01-01 | B=218534 | C=239077
+r39: A=2003-02-01 | B=203677 | C=233578
+r40: A=2003-03-01 | B=236679 | C=236830
+r41: A=2003-04-01 | B=239415 | C=238036
+r42: A=2003-05-01 | B=253244 | C=239910
+r43: A=2003-06-01 | B=252145 | C=241491
+r44: A=2003-07-01 | B=262105 | C=243389
+r45: A=2003-08-01 | B=260687 | C=242803
+r46: A=2003-09-01 | B=237451 | C=243182
+r47: A=2003-10-01 | B=254048 | C=245423
+r48: A=2003-11-01 | B=233698 | C=243497
+r49: A=2003-12-01 | B=238538 | C=243315
+r50: A=2004-01-01 | B=222450 | C=243817
+r51: A=2004-02-01 | B=213709 | C=244576
+r52: A=2004-03-01 | B=251403 | C=248689
+r53: A=2004-04-01 | B=250968 | C=248376
+r54: A=2004-05-01 | B=257235 | C=246159
+r55: A=2004-06-01 | B=257383 | C=245171
+r56: A=2004-07-01 | B=265969 | C=247686
+r57: A=2004-08-01 | B=262836 | C=247344
+r58: A=2004-09-01 | B=243515 | C=247916
+r59: A=2004-10-01 | B=254496 | C=247883
+r60: A=2004-11-01 | B=239796 | C=247656
+r61: A=2004-12-01 | B=245029 | C=248685
+r62: A=2005-01-01 | B=224072 | C=247614
+r63: A=2005-02-01 | B=219970 | C=250015
+r64: A=2005-03-01 | B=253182 | C=249174
+r65: A=2005-04-01 | B=250860 | C=249024
+r66: A=2005-05-01 | B=262678 | C=250452
+r67: A=2005-06-01 | B=263816 | C=251531
+r68: A=2005-07-01 | B=267025 | C=250663
+r69: A=2005-08-01 | B=265323 | C=249458
+r70: A=2005-09-01 | B=242240 | C=245820
+r71: A=2005-10-01 | B=251419 | C=245957
+r72: A=2005-11-01 | B=243056 | C=250704
+r73: A=2005-12-01 | B=245787 | C=250380
+r74: A=2006-01-01 | B=233282 | C=255482
+r75: A=2006-02-01 | B=220711 | C=250785
+r76: A=2006-03-01 | B=256623 | C=250866
+r77: A=2006-04-01 | B=250644 | C=250631
+r78: A=2006-05-01 | B=263370 | C=250030
+r79: A=2006-06-01 | B=263782 | C=250453
+r80: A=2006-07-01 | B=263421 | C=249092
+r81: A=2006-08-01 | B=265206 | C=249501
+r82: A=2006-09-01 | B=245605 | C=250388
+r83: A=2006-10-01 | B=257939 | C=251413
+r84: A=2006-11-01 | B=245346 | C=252836
+r85: A=2006-12-01 | B=248187 | C=253944
+r86: A=2007-01-01 | B=233621 | C=254533
+r87: A=2007-02-01 | B=219232 | C=249391
+r88: A=2007-03-01 | B=259638 | C=254292
+r89: A=2007-04-01 | B=252595 | C=251375
+r90: A=2007-05-01 | B=267574 | C=254131
+r91: A=2007-06-01 | B=265374 | C=253200
+r92: A=2007-07-01 | B=267106 | C=252333
+r93: A=2007-08-01 | B=271225 | C=254221
+r94: A=2007-09-01 | B=245965 | C=253290
+r95: A=2007-10-01 | B=261423 | C=253767
+r96: A=2007-11-01 | B=245787 | C=252121
+r97: A=2007-12-01 | B=240281 | C=247460
+r98: A=2008-01-01 | B=232920 | C=253376
+r99: A=2008-02-01 | B=221336 | C=250551
+r100: A=2008-03-01 | B=252343 | C=248981
+r101: A=2008-04-01 | B=252088 | C=249101
+r102: A=2008-05-01 | B=261466 | C=248415
+r103: A=2008-06-01 | B=257484 | C=246701
+r104: A=2008-07-01 | B=261600 | C=245645
+r105: A=2008-08-01 | B=260609 | C=244681
+r106: A=2008-09-01 | B=239607 | C=245948
+r107: A=2008-10-01 | B=255848 | C=246795
+r108: A=2008-11-01 | B=236465 | C=246244
+r109: A=2008-12-01 | B=241742 | C=246829
+r110: A=2009-01-01 | B=225529 | C=245974
+r111: A=2009-02-01 | B=217643 | C=248466
+r112: A=2009-03-01 | B=249741 | C=244904
+r113: A=2009-04-01 | B=251374 | C=247873
+r114: A=2009-05-01 | B=258276 | C=246794
+r115: A=2009-06-01 | B=258395 | C=246498
+r116: A=2009-07-01 | B=264472 | C=247534
+r117: A=2009-08-01 | B=260297 | C=246986
+r118: A=2009-09-01 | B=241970 | C=246455
+r119: A=2009-10-01 | B=252209 | C=244074
+r120: A=2009-11-01 | B=237264 | C=246232
+r121: A=2009-12-01 | B=239593 | C=244784
+r122: A=2010-01-01 | B=220839 | C=242519
+r123: A=2010-02-01 | B=210635 | C=241803
+r124: A=2010-03-01 | B=254238 | C=248076
+r125: A=2010-04-01 | B=253936 | C=249112
+r126: A=2010-05-01 | B=256927 | C=247042
+r127: A=2010-06-01 | B=260083 | C=247723
+r128: A=2010-07-01 | B=265315 | C=249293
+r129: A=2010-08-01 | B=263837 | C=249208
+r130: A=2010-09-01 | B=244682 | C=249084
+r131: A=2010-10-01 | B=256395 | C=249386
+r132: A=2010-11-01 | B=239579 | C=247614
+r133: A=2010-12-01 | B=240800 | C=245054
+r134: A=2011-01-01 | B=223790 | C=246965
+r135: A=2011-02-01 | B=213463 | C=245208
+r136: A=2011-03-01 | B=253124 | C=246519
+r137: A=2011-04-01 | B=249578 | C=245553
+r138: A=2011-05-01 | B=254083 | C=243131
+r139: A=2011-06-01 | B=258350 | C=245757
+r140: A=2011-07-01 | B=260175 | C=245196
+r141: A=2011-08-01 | B=260526 | C=244641
+r142: A=2011-09-01 | B=242062 | C=245393
+r143: A=2011-10-01 | B=251906 | C=245952
+r144: A=2011-11-01 | B=238535 | C=246579
+r145: A=2011-12-01 | B=244810 | C=249896
+r146: A=2012-01-01 | B=227527 | C=249790
+r147: A=2012-02-01 | B=218196 | C=250746
+r148: A=2012-03-01 | B=256166 | C=249737
+r149: A=2012-04-01 | B=249394 | C=246547
+r150: A=2012-05-01 | B=260774 | C=248096
+r151: A=2012-06-01 | B=260376 | C=247577
+r152: A=2012-07-01 | B=260244 | C=245308
+r153: A=2012-08-01 | B=264379 | C=246538
+r154: A=2012-09-01 | B=238867 | C=245805
+r155: A=2012-10-01 | B=253574 | C=245176
+r156: A=2012-11-01 | B=240361 | C=247779
+r157: A=2012-12-01 | B=238709 | C=245651
+r158: A=2013-01-01 | B=229419 | C=250411
+r159: A=2013-02-01 | B=215803 | C=249845
+r160: A=2013-03-01 | B=253026 | C=248349
+r161: A=2013-04-01 | B=252064 | C=247844
+r162: A=2013-05-01 | B=263406 | C=249071
+r163: A=2013-06-01 | B=259980 | C=249233
+r164: A=2013-07-01 | B=263946 | C=247384
+r165: A=2013-08-01 | B=268061 | C=250869
+r166: A=2013-09-01 | B=242536 | C=249145
+r167: A=2013-10-01 | B=258748 | C=249407
+r168: A=2013-11-01 | B=240055 | C=249394
+r169: A=2013-12-01 | B=241237 | C=245957
+r170: A=2014-01-01 | B=226413 | C=246531
+r171: A=2014-02-01 | B=213949 | C=249499
+r172: A=2014-03-01 | B=253424 | C=251120
+r173: A=2014-04-01 | B=256736 | C=251959
+r174: A=2014-05-01 | B=266237 | C=252289
+r175: A=2014-06-01 | B=263459 | C=252054
+r176: A=2014-07-01 | B=270053 | C=252111
+r177: A=2014-08-01 | B=268831 | C=252472
+r178: A=2014-09-01 | B=247688 | C=253485
+r179: A=2014-10-01 | B=265144 | C=254117
+r180: A=2014-11-01 | B=241451 | C=253099
+r181: A=2014-12-01 | B=252271 | C=255291
+r182: A=2015-01-01 | B=233498 | C=254967
+r183: A=2015-02-01 | B=217220 | C=254414
+r184: A=2015-03-01 | B=258017 | C=255735
+r185: A=2015-04-01 | B=262817 | C=257796
+r186: A=2015-05-01 | B=270839 | C=257531
+r187: A=2015-06-01 | B=270574 | C=258177
+r188: A=2015-07-01 | B=278372 | C=258012
+r189: A=2015-08-01 | B=272209 | C=259020
+r190: A=2015-09-01 | B=255090 | C=258671
+r191: A=2015-10-01 | B=268469 | C=257672
+r192: A=2015-11-01 | B=248843 | C=260006
+r193: A=2015-12-01 | B=259424 | C=261788
+r194: A=2016-01-01 | B=239679 | C=262611
+r195: A=2016-02-01 | B=223011 | C=261752
+r196: A=2016-03-01 | B=265147 | C=262392
+r197: A=2016-04-01 | B=269653 | C=264735
+r198: A=2016-05-01 | B=277972 | C=264565
+r199: A=2016-06-01 | B=276991 | C=264364
+r200: A=2016-07-01 | B=285160 | C=265645
+r201: A=2016-08-01 | B=279213 | C=264145
+r202: A=2016-09-01 | B=262039 | C=263573
+r203: A=2016-10-01 | B=275610 | C=266664
+r204: A=2016-11-01 | B=255154 | C=265314
+r205: A=2016-12-01 | B=264778 | C=267135
+r206: A=2017-01-01 | B=242600 | C=266509
+r207: A=2017-02-01 | B=225644 | C=265234
+r208: A=2017-03-01 | B=268343 | C=265123
+r209: A=2017-04-01 | B=272864 | C=270670
+r210: A=2017-05-01 | B=281264 | C=266153
+r211: A=2017-06-01 | B=280290 | C=266376
+r212: A=2017-07-01 | B=288566 | C=269548
+r213: A=2017-08-01 | B=282558 | C=267211
+r214: A=2017-09-01 | B=265212 | C=266506
+r215: A=2017-10-01 | B=278888 | C=268718
+r216: A=2017-11-01 | B=258159 | C=268212
+r217: A=2017-12-01 | B=267958 | C=272319
+r218: A=2018-01-01 | B=244736 | C=268361
+r219: A=2018-02-01 | B=227759 | C=267857
+r220: A=2018-03-01 | B=270705 | C=268556
+r221: A=2018-04-01 | B=275127 | C=273320
+r222: A=2018-05-01 | B=283713 | C=267556
+r223: A=2018-06-01 | B=282648 | C=269325
+r224: A=2018-07-01 | B=290989 | C=270452
+r225: A=2018-08-01 | B=284989 | C=267900
+r226: A=2018-09-01 | B=267434 | C=269877
+r227: A=2018-10-01 | B=281382 | C=270155
+r228: A=2018-11-01 | B=260473 | C=269052
+r229: A=2018-12-01 | B=270370 | C=277525
+r230: A=2019-01-01 | B=248927 | C=273421
+r231: A=2019-02-01 | B=231791 | C=272141
+r232: A=2019-03-01 | B=272379 | C=270920
+r233: A=2019-04-01 | B=273413 | C=271928
+r234: A=2019-05-01 | B=289711 | C=271676
+r235: A=2019-06-01 | B=281359 | C=269353
+r236: A=2019-07-01 | B=291520 | C=269606
+r237: A=2019-08-01 | B=293308 | C=276508
+r238: A=2019-09-01 | B=273319 | C=274195
+r239: A=2019-10-01 | B=283961 | C=272669
+r240: A=2019-11-01 | B=260326 | C=269800
+r241: A=2019-12-01 | B=261757 | C=269023
+r242: A=2020-01-01 | B=260847 | C=285452
+r243: A=2020-02-01 | B=242695 | C=284040
+r244: A=2020-03-01 | B=226638 | C=224870
+r245: A=2020-04-01 | B=167617 | C=167174
+r246: A=2020-05-01 | B=221006 | C=204304
+r247: A=2020-06-01 | B=250330 | C=235771
+r248: A=2020-07-01 | B=265550 | C=242159
+r249: A=2020-08-01 | B=265060 | C=251358
+r250: A=2020-09-01 | B=257531 | C=254995
+r251: A=2020-10-01 | B=266596 | C=255505
+r252: A=2020-11-01 | B=238300 | C=248198
+r253: A=2020-12-01 | B=241451 | C=249061
+r254: A=2021-01-01 | B=224959 | C=252702
+r255: A=2021-02-01 | B=207160 | C=245840
+r256: A=2021-03-01 | B=262065 | C=258686
+r257: A=2021-04-01 | B=252218 | C=256647
+r258: A=2021-05-01 | B=276639 | C=261366
+r259: A=2021-06-01 | B=279209 | C=265907
+r260: A=2021-07-01 | B=288443 | C=268899
+r261: A=2021-08-01 | B=279596 | C=263810
+r262: A=2021-09-01 | B=270461 | C=265052
+r263: A=2021-10-01 | B=277877 | C=265589
+r264: A=2021-11-01 | B=260433 | C=267303
+r265: A=2021-12-01 | B=261028 | C=266539
+r266: A=2022-01-01 | B=236055 | C=262682
+r267: A=2022-02-01 | B=231137 | C=267848
+r268: A=2022-03-01 | B=271869 | C=268103
+r269: A=2022-04-01 | B=258001 | C=266100
+r270: A=2022-05-01 | B=282678 | C=265748
+r271: A=2022-06-01 | B=277059 | C=263849
+r272: A=2022-07-01 | B=281976 | C=263304
+r273: A=2022-08-01 | B=284347 | C=267354
+r274: A=2022-09-01 | B=275638 | C=269221
+r275: A=2022-10-01 | B=280673 | C=270175
+r276: A=2022-11-01 | B=258728 | C=267155
+r277: A=2022-12-01 | B=258030 | C=265697
+r278: A=2023-01-01 | B=248718 | C=275775
+r279: A=2023-02-01 | B=236170 | C=270918
+r280: A=2023-03-01 | B=272758 | C=268528
+r281: A=2023-04-01 | B=267308 | C=270814
+r282: A=2023-05-01 | B=288661 | C=270548
+r283: A=2023-06-01 | B=284123 | C=270301
+r284: A=2023-07-01 | B=287583 | C=270863
+r285: A=2023-08-01 | B=288849 | C=271249
+r286: A=2023-09-01 | B=273125 | C=269771
+r287: A=2023-10-01 | B=280549 | C=268783
+r288: A=2023-11-01 | B=260292 | C=270657
+r289: A=2023-12-01 | B=258680 | C=270471
+r290: A=2024-01-01 | B=246434 | C=271864
+r291: A=2024-02-01 | B=241014 | C=274374
+r292: A=2024-03-01 | B=274585 | C=272046
+r293: A=2024-04-01 | B=273208 | C=273397
+r294: A=2024-05-01 | B=292503 | C=273297
+r295: A=2024-06-01 | B=283075 | C=272998
+r296: A=2024-07-01 | B=291078 | C=272208
+r297: A=2024-08-01 | B=292116 | C=273149
+r298: A=2024-09-01 | B=272882 | C=272077
+r299: A=2024-10-01 | B=288163 | C=274727
+r300: A=2024-11-01 | B=261100 | C=272752
+r301: A=2024-12-01 | B=262976 | C=274439
+r302: A=2025-01-01 | B=251140 | C=274980
+r303: A=2025-02-01 | B=237493 | C=273101
+r304: A=2025-03-01 | B=277598 | C=276147
+r305: A=2025-04-01 | B=277336 | C=276885
+r306: A=2025-05-01 | B=293895 | C=275380
+r307: A=2025-06-01 | B=285625 | C=275175
+r308: A=2025-07-01 | B=295947 | C=276651
+r309: A=2025-08-01 | B=294633 | C=276482
+r310: A=2025-09-01 | B=278301 | C=277121

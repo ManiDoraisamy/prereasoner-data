@@ -1,0 +1,13 @@
+{
+ "file": "fhwa_national_highway_construction_cost_index.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 93,
+   "cols": 50,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 80847
+}

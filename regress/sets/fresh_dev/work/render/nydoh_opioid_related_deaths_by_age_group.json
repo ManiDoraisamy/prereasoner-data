@@ -1,0 +1,13 @@
+{
+ "file": "nydoh_opioid_related_deaths_by_age_group.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 4540,
+   "cols": 6,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 6335
+}

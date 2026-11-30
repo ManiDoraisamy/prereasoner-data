@@ -1,0 +1,35 @@
+{
+ "id": "la_doe_nonpublic_enrollment_by_grade_and_race",
+ "answers": [
+  {
+   "id": "la_doe_nonpublic_enrollment_by_grade_and_race#1",
+   "answer": "104",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('la_doe_nonpublic_enrollment_by_grade_and_race.xlsx', sheet_name='2005', header=None)\nheader_row = 4\nheader = df.iloc[header_row].astype(str).str.strip()\ncol_idx = header[header == 'American Indian or Alaskan'].index[0]\ndata = df.iloc[header_row + 1:, col_idx].dropna().astype(int)\nresult = int((data > 0).sum())"
+  },
+  {
+   "id": "la_doe_nonpublic_enrollment_by_grade_and_race#2",
+   "answer": "72",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('la_doe_nonpublic_enrollment_by_grade_and_race.xlsx', sheet_name='2010', header=None)\nheader_row = 4\nheader = df.iloc[header_row].astype(str).str.strip()\ncol_idx = header[header.str.contains('Native Hawaiian', case=False, na=False)].index[0]\ndata = df.iloc[header_row + 1:, col_idx].dropna().astype(int)\nresult = int(data.sum())"
+  },
+  {
+   "id": "la_doe_nonpublic_enrollment_by_grade_and_race#3",
+   "answer": "172",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('la_doe_nonpublic_enrollment_by_grade_and_race.xlsx', sheet_name='2005', header=None)\nheader_row = 4\nheader = df.iloc[header_row].astype(str).str.strip()\nsite_col = header[header == 'Site'].index[0]\ntotal_col = header[header == 'Total Enrolled'].index[0]\n\ndata = df.iloc[header_row + 1:].copy()\nycp_data = data[data[site_col].astype(str).str.contains('Youth Challenge Program', case=False, na=False)]\nresult = float(ycp_data[total_col].astype(float).mean())"
+  },
+  {
+   "id": "la_doe_nonpublic_enrollment_by_grade_and_race#4",
+   "answer": "341",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('la_doe_nonpublic_enrollment_by_grade_and_race.xlsx', sheet_name='2005', header=None)\nheader_row = 4\nheader = df.iloc[header_row].astype(str).str.strip()\ncol_idx = header[header == 'SpEd 6-21'].index[0]\ndata = df.iloc[header_row + 1:, col_idx].dropna().astype(int)\nresult = int(data.sum())"
+  },
+  {
+   "id": "la_doe_nonpublic_enrollment_by_grade_and_race#5",
+   "answer": "[\"ORLEANS\", \"JEFFERSON\", \"EAST BATON ROUGE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('la_doe_nonpublic_enrollment_by_grade_and_race.xlsx', sheet_name='2005', header=None)\nheader_row = 4\nheader = df.iloc[header_row].astype(str).str.strip()\ndist_col = header[header == 'District'].index[0]\ndistricts = df.iloc[header_row + 1:, dist_col].dropna().astype(str).str.strip()\ntop3 = districts.value_counts().head(3).index.tolist()\nresult = top3"
+  },
+  {
+   "id": "la_doe_nonpublic_enrollment_by_grade_and_race#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('la_doe_nonpublic_enrollment_by_grade_and_race.xlsx', sheet_name='2005', header=None)\nheader_row = 4\nheader = df.iloc[header_row].astype(str).str.strip()\nsite_col = header[header == 'Site'].index[0]\ndist_col = header[header == 'District'].index[0]\nfem_col = header[header == 'Female'].index[0]\n\ndata = df.iloc[header_row + 1:].copy()\nschool = data[(data[site_col].astype(str).str.contains('Catholic High School', case=False, na=False)) &\n              (data[dist_col].astype(str).str.strip() == 'EAST BATON ROUGE')]\nfemale_enrolled = school[fem_col].astype(int).sum()\nresult = 'yes' if female_enrolled > 0 else 'no'"
+  }
+ ]
+}

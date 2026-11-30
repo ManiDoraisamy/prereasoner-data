@@ -1,0 +1,13 @@
+{
+ "file": "de_medicaid_enrollment.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 147,
+   "cols": 7,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 10473
+}

@@ -1,0 +1,35 @@
+{
+ "id": "il_dor_monthly_collections_fy2027",
+ "answers": [
+  {
+   "id": "il_dor_monthly_collections_fy2027#1",
+   "answer": "39848709.87",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('il_dor_monthly_collections_fy2027.xlsx', sheet_name='Motor Fuel', header=None)\n# Look for rows in column B starting with IFTA\n# Voucher types: IFTA Application, IFTA Return, IFTA Transmittals\nifta_rows = df[df[1].astype(str).str.contains('IFTA', case=False, na=False)]\n# Total column is column R (index 17)\nresult = float(ifta_rows[17].sum())"
+  },
+  {
+   "id": "il_dor_monthly_collections_fy2027#2",
+   "answer": "2036745",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('il_dor_monthly_collections_fy2027.xlsx', sheet_name='Real Estate Transfer', header=None)\nrow = df[df[1].astype(str).str.contains('Rental Housing Surcharge', case=False, na=False)].iloc[0]\n# Months with data: 2026-07-31, 2026-08-31, 2026-09-30, 2026-10-31 (columns F to I, indices 5 to 8)\nmonthly_vals = row.iloc[5:9].astype(float)\nresult = float(monthly_vals.mean())"
+  },
+  {
+   "id": "il_dor_monthly_collections_fy2027#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('il_dor_monthly_collections_fy2027.xlsx', sheet_name='Summary', header=None)\n# Rows 9 to 24 (index 8 to 23) represent Collections by tax type\ntax_types = df.iloc[8:24]\ntotals = tax_types[17].astype(float)\nresult = int((totals > 1_000_000_000).sum())"
+  },
+  {
+   "id": "il_dor_monthly_collections_fy2027#4",
+   "answer": "7782821361.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('il_dor_monthly_collections_fy2027.xlsx', sheet_name='Individual Income', header=None)\n# Voucher types: 501 Withholding, 941 Withholding\nwithholding_rows = df[df[1].astype(str).str.contains('Withholding', case=False, na=False)]\nresult = float(withholding_rows[17].sum())"
+  },
+  {
+   "id": "il_dor_monthly_collections_fy2027#5",
+   "answer": "2026-09",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('il_dor_monthly_collections_fy2027.xlsx', sheet_name='Summary', header=None)\n# Row 25 (index 24) is the total collections across all revenue sources\n# Columns F to I are indices 5 to 8\ntotals_row = df.iloc[24, 5:9].astype(float)\nmax_col = totals_row.idxmax()\ndate_val = pd.to_datetime(df.iloc[5, max_col])\nresult = date_val.strftime('%Y-%m')"
+  },
+  {
+   "id": "il_dor_monthly_collections_fy2027#6",
+   "answer": "[\"Individual Income\", \"Sales and Use\", \"Business Income\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('il_dor_monthly_collections_fy2027.xlsx', sheet_name='Summary', header=None)\ntax_types = df.iloc[8:24].copy()\ntax_types['Total'] = tax_types[17].astype(float)\ntop3 = tax_types.sort_values(by='Total', ascending=False).head(3)\nresult = top3[1].tolist()"
+  }
+ ]
+}

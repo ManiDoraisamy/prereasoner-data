@@ -1,0 +1,94 @@
+{
+ "id": "va_vetpop2023_state_table_6l",
+ "file": "va_vetpop2023_state_table_6l.xlsx",
+ "questions": [
+  {
+   "question": "Which three states had the largest total veteran populations as of September 2023?",
+   "sheet": "Table 6L",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Texas\", \"California\", \"Florida\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_row = df[df.iloc[:, 0] == 'State'].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_row].tolist()]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\ndata = data[data['State'] != 'Grand Total'].dropna(subset=['State'])\ndata['Grand Total'] = pd.to_numeric(data['Grand Total'])\ntop3 = data.sort_values(by='Grand Total', ascending=False).head(3)\nresult = top3['State'].tolist()",
+   "qid": "va_vetpop2023_state_table_6l#1",
+   "pass1": true,
+   "result": [
+    "Texas",
+    "California",
+    "Florida"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of states or territories with over 500,000 total living veterans",
+   "sheet": "Table 6L",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_row = df[df.iloc[:, 0] == 'State'].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_row].tolist()]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\ndata = data[data['State'] != 'Grand Total'].dropna(subset=['State'])\ndata['Grand Total'] = pd.to_numeric(data['Grand Total'])\nresult = int((data['Grand Total'] > 500000).sum())",
+   "qid": "va_vetpop2023_state_table_6l#2",
+   "pass1": true,
+   "result": 11,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all states with more than 1,000,000 total veterans, what is the combined number of veterans who are 85 years of age or older?",
+   "sheet": "Table 6L",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "327132.84105",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_row = df[df.iloc[:, 0] == 'State'].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_row].tolist()]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\ndata = data[data['State'] != 'Grand Total'].dropna(subset=['State'])\ndata['Grand Total'] = pd.to_numeric(data['Grand Total'])\ndata['85+'] = pd.to_numeric(data['85+'])\nresult = float(data[data['Grand Total'] > 1000000]['85+'].sum())",
+   "qid": "va_vetpop2023_state_table_6l#3",
+   "pass1": true,
+   "result": 327132.8409835,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average number of 20-24 year old veterans across all listed states and territories",
+   "sheet": "Table 6L",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3800.8153698113206",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_row = df[df.iloc[:, 0] == 'State'].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_row].tolist()]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\ndata = data[data['State'] != 'Grand Total'].dropna(subset=['State'])\nresult = float(pd.to_numeric(data['20-24']).mean())",
+   "qid": "va_vetpop2023_state_table_6l#4",
+   "pass1": true,
+   "result": 3800.815368998529,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total veterans aged 70-74 in states and territories with under 100k veterans",
+   "sheet": "Table 6L",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "72099.63082",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_row = df[df.iloc[:, 0] == 'State'].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_row].tolist()]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\ndata = data[data['State'] != 'Grand Total'].dropna(subset=['State'])\ndata['Grand Total'] = pd.to_numeric(data['Grand Total'])\ndata['70-74'] = pd.to_numeric(data['70-74'])\nresult = float(data[data['Grand Total'] < 100000]['70-74'].sum())",
+   "qid": "va_vetpop2023_state_table_6l#5",
+   "pass1": true,
+   "result": 72099.63082266001,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did California have a larger population of veterans aged 85 and older than Texas as of September 2023?",
+   "sheet": "Table 6L",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_vetpop2023_state_table_6l.xlsx', sheet_name='Table 6L', header=None)\nheader_row = df[df.iloc[:, 0] == 'State'].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_row].tolist()]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\ndata = data[data['State'] != 'Grand Total'].dropna(subset=['State'])\nca_85 = float(data.loc[data['State'] == 'California', '85+'].iloc[0])\ntx_85 = float(data.loc[data['State'] == 'Texas', '85+'].iloc[0])\nresult = \"yes\" if ca_85 > tx_85 else \"no\"",
+   "qid": "va_vetpop2023_state_table_6l#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

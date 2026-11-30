@@ -1,0 +1,716 @@
+FILE fl_edr_population_estimates_2026.xlsx (Excel workbook) with 2 sheet(s): ["County and Municipality", "County"]
+
+### Sheet "County and Municipality": 629 rows x 6 columns (Excel rows 1..629, columns A..F)
+merged cells: A629:F629, A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=Florida Population Estimates by County and Municipality\nApril 1, 2026
+r2: (blank)
+r3: A=Area | B=April 1, 2026 Population Estimate | C=April 1, 2020\nto April 1, 2026\nTotal Change | D=April 1, 2020 Census Count1 | E=April 1, 2026 Inmates | F=April 1, 2026\nLess Inmates
+r4: (blank)
+r5: A=Alachua County | B=300720 | C=22252 | D=278468 | E=1065 | F=299655
+r6: A=Alachua | B=11912 | C=1338 | D=10574 | E=0 | F=11912
+r7: A=Archer | B=1138 | C=-2 | D=1140 | E=0 | F=1138
+r8: A=Gainesville | B=151586 | C=10501 | D=141085 | E=580 | F=151006
+r9: A=Hawthorne | B=1571 | C=93 | D=1478 | E=0 | F=1571
+r10: A=High Springs | B=7380 | C=1165 | D=6215 | E=0 | F=7380
+r11: A=La Crosse | B=329 | C=13 | D=316 | E=0 | F=329
+r12: A=Micanopy | B=676 | C=28 | D=648 | E=0 | F=676
+r13: A=Newberry | B=10022 | C=2680 | D=7342 | E=0 | F=10022
+r14: A=Waldo | B=858 | C=12 | D=846 | E=0 | F=858
+r15: A=UNINCORPORATED | B=115248 | C=6424 | D=108824 | E=485 | F=114763
+r16: (blank)
+r17: A=Baker County | B=29745 | C=1486 | D=28259 | E=1326 | F=28419
+r18: A=Glen St. Mary | B=496 | C=33 | D=463 | E=0 | F=496
+r19: A=Macclenny | B=8240 | C=936 | D=7304 | E=0 | F=8240
+r20: A=UNINCORPORATED | B=21009 | C=517 | D=20492 | E=1326 | F=19683
+r21: (blank)
+r22: A=Bay County | B=206008 | C=30792 | D=175216 | E=1136 | F=204872
+r23: A=Callaway | B=15312 | C=2267 | D=13045 | E=0 | F=15312
+r24: A=Lynn Haven | B=22255 | C=3560 | D=18695 | E=0 | F=22255
+r25: A=Mexico Beach | B=1428 | C=512 | D=916 | E=0 | F=1428
+r26: A=Panama City | B=39163 | C=6224 | D=32939 | E=171 | F=38992
+r27: A=Panama City Beach | B=19597 | C=1503 | D=18094 | E=0 | F=19597
+r28: A=Parker | B=4678 | C=668 | D=4010 | E=0 | F=4678
+r29: A=Springfield | B=9453 | C=1378 | D=8075 | E=0 | F=9453
+r30: A=UNINCORPORATED | B=94122 | C=14680 | D=79442 | E=965 | F=93157
+r31: (blank)
+r32: A=Bradford County | B=28934 | C=631 | D=28303 | E=3120 | F=25814
+r33: A=Brooker | B=329 | C=7 | D=322 | E=0 | F=329
+r34: A=Hampton | B=502 | C=51 | D=451 | E=0 | F=502
+r35: A=Lawtey | B=657 | C=21 | D=636 | E=0 | F=657
+r36: A=Starke | B=6314 | C=518 | D=5796 | E=11 | F=6303
+r37: A=UNINCORPORATED | B=21132 | C=34 | D=21098 | E=3109 | F=18023
+r38: (blank)
+r39: A=Brevard County | B=674642 | C=68030 | D=606612 | E=160 | F=674482
+r40: A=Cape Canaveral | B=9979 | C=7 | D=9972 | E=0 | F=9979
+r41: A=Cocoa | B=21540 | C=2499 | D=19041 | E=0 | F=21540
+r42: A=Cocoa Beach | B=11375 | C=21 | D=11354 | E=0 | F=11375
+r43: A=Grant-Valkaria | B=6030 | C=1521 | D=4509 | E=0 | F=6030
+r44: A=Indialantic | B=3012 | C=2 | D=3010 | E=0 | F=3012
+r45: A=Indian Harbour Beach | B=8961 | C=-58 | D=9019 | E=0 | F=8961
+r46: A=Malabar | B=3155 | C=206 | D=2949 | E=0 | F=3155
+r47: A=Melbourne | B=88551 | C=3873 | D=84678 | E=0 | F=88551
+r48: A=Melbourne Beach | B=3253 | C=22 | D=3231 | E=0 | F=3253
+r49: A=Melbourne Village | B=685 | C=4 | D=681 | E=0 | F=685
+r50: A=Palm Bay | B=150918 | C=31158 | D=119760 | E=0 | F=150918
+r51: A=Palm Shores | B=1179 | C=-21 | D=1200 | E=0 | F=1179
+r52: A=Rockledge | B=31344 | C=3666 | D=27678 | E=0 | F=31344
+r53: A=Satellite Beach | B=11527 | C=301 | D=11226 | E=0 | F=11527
+r54: A=Titusville | B=51530 | C=2741 | D=48789 | E=80 | F=51450
+r55: A=West Melbourne | B=32476 | C=6552 | D=25924 | E=0 | F=32476
+r56: A=UNINCORPORATED | B=239127 | C=15536 | D=223591 | E=80 | F=239047
+r57: (blank)
+r58: A=Broward County | B=1998611 | C=54236 | D=1944375 | E=885 | F=1997726
+r59: A=Coconut Creek | B=57888 | C=55 | D=57833 | E=0 | F=57888
+r60: A=Cooper City | B=34901 | C=500 | D=34401 | E=5 | F=34896
+r61: A=Coral Springs | B=136646 | C=2252 | D=134394 | E=0 | F=136646
+r62: A=Dania Beach | B=34041 | C=2318 | D=31723 | E=0 | F=34041
+r63: A=Davie | B=108040 | C=2349 | D=105691 | E=41 | F=107999
+r64: A=Deerfield Beach | B=87499 | C=640 | D=86859 | E=0 | F=87499
+r65: A=Fort Lauderdale | B=193549 | C=10789 | D=182760 | E=59 | F=193490
+r66: A=Hallandale Beach | B=42447 | C=1230 | D=41217 | E=0 | F=42447
+r67: A=Hillsboro Beach | B=1966 | C=-21 | D=1987 | E=0 | F=1966
+r68: A=Hollywood | B=157046 | C=3979 | D=153067 | E=0 | F=157046
+r69: A=Lauderdale-By-The-Sea | B=6192 | C=-6 | D=6198 | E=0 | F=6192
+r70: A=Lauderdale Lakes | B=36614 | C=660 | D=35954 | E=0 | F=36614
+r71: A=Lauderhill | B=74710 | C=228 | D=74482 | E=0 | F=74710
+r72: A=Lazy Lake | B=31 | C=-2 | D=33 | E=0 | F=31
+r73: A=Lighthouse Point | B=10463 | C=-23 | D=10486 | E=0 | F=10463
+r74: A=Margate | B=58599 | C=-113 | D=58712 | E=0 | F=58599
+r75: A=Miramar | B=141778 | C=7057 | D=134721 | E=0 | F=141778
+r76: A=North Lauderdale | B=44910 | C=116 | D=44794 | E=0 | F=44910
+r77: A=Oakland Park | B=46499 | C=2270 | D=44229 | E=0 | F=46499
+r78: A=Parkland | B=38437 | C=3767 | D=34670 | E=0 | F=38437
+r79: A=Pembroke Park | B=6092 | C=-168 | D=6260 | E=0 | F=6092
+r80: A=Pembroke Pines | B=172256 | C=1078 | D=171178 | E=597 | F=171659
+r81: A=Plantation | B=98221 | C=6471 | D=91750 | E=0 | F=98221
+r82: A=Pompano Beach | B=117488 | C=5442 | D=112046 | E=138 | F=117350
+r83: A=Sea Ranch Lakes | B=539 | C=-1 | D=540 | E=0 | F=539
+r84: A=Southwest Ranches | B=7779 | C=172 | D=7607 | E=0 | F=7779
+r85: A=Sunrise | B=98081 | C=746 | D=97335 | E=0 | F=98081
+r86: A=Tamarac | B=73382 | C=1485 | D=71897 | E=0 | F=73382
+r87: A=Weston | B=68316 | C=209 | D=68107 | E=0 | F=68316
+r88: A=West Park | B=15257 | C=127 | D=15130 | E=0 | F=15257
+r89: A=Wilton Manors | B=11450 | C=24 | D=11426 | E=0 | F=11450
+r90: A=UNINCORPORATED | B=17494 | C=606 | D=16888 | E=45 | F=17449
+r91: (blank)
+r92: A=Calhoun County | B=13575 | C=-73 | D=13648 | E=1162 | F=12413
+r93: A=Altha | B=486 | C=-10 | D=496 | E=0 | F=486
+r94: A=Blountstown | B=2196 | C=-70 | D=2266 | E=0 | F=2196
+r95: A=UNINCORPORATED | B=10893 | C=7 | D=10886 | E=1162 | F=9731
+r96: (blank)
+r97: A=Charlotte County | B=225873 | C=39026 | D=186847 | E=1273 | F=224600
+r98: A=Punta Gorda | B=20716 | C=1245 | D=19471 | E=0 | F=20716
+r99: A=UNINCORPORATED | B=205157 | C=37781 | D=167376 | E=1273 | F=203884
+r100: (blank)
+r101: A=Citrus County | B=170847 | C=17004 | D=153843 | E=142 | F=170705
+r102: A=Crystal River | B=3342 | C=-54 | D=3396 | E=0 | F=3342
+r103: A=Inverness | B=8036 | C=493 | D=7543 | E=0 | F=8036
+r104: A=UNINCORPORATED | B=159469 | C=16565 | D=142904 | E=142 | F=159327
+r105: (blank)
+r106: A=Clay County | B=240811 | C=22566 | D=218245 | E=0 | F=240811
+r107: A=Green Cove Springs | B=10546 | C=760 | D=9786 | E=0 | F=10546
+r108: A=Keystone Heights | B=1561 | C=115 | D=1446 | E=0 | F=1561
+r109: A=Orange Park | B=9163 | C=74 | D=9089 | E=0 | F=9163
+r110: A=Penney Farms | B=853 | C=32 | D=821 | E=0 | F=853
+r111: A=UNINCORPORATED | B=218688 | C=21585 | D=197103 | E=0 | F=218688
+r112: (blank)
+r113: A=Collier County | B=415341 | C=39589 | D=375752 | E=16 | F=415325
+r114: A=Everglades | B=384 | C=32 | D=352 | E=0 | F=384
+r115: A=Marco Island | B=16292 | C=532 | D=15760 | E=0 | F=16292
+r116: A=Naples | B=19216 | C=101 | D=19115 | E=0 | F=19216
+r117: A=UNINCORPORATED | B=379449 | C=38924 | D=340525 | E=16 | F=379433
+r118: (blank)
+r119: A=Columbia County | B=72800 | C=3102 | D=69698 | E=3628 | F=69172
+r120: A=Fort White | B=751 | C=133 | D=618 | E=0 | F=751
+r121: A=Lake City | B=12617 | C=288 | D=12329 | E=300 | F=12317
+r122: A=UNINCORPORATED | B=59432 | C=2681 | D=56751 | E=3328 | F=56104
+r123: (blank)
+r124: A=DeSoto County | B=36174 | C=2198 | D=33976 | E=2427 | F=33747
+r125: A=Arcadia | B=8181 | C=761 | D=7420 | E=0 | F=8181
+r126: A=UNINCORPORATED | B=27993 | C=1437 | D=26556 | E=2427 | F=25566
+r127: (blank)
+r128: A=Dixie County | B=17547 | C=788 | D=16759 | E=1645 | F=15902
+r129: A=Cross City | B=1767 | C=78 | D=1689 | E=0 | F=1767
+r130: A=Horseshoe Beach | B=128 | C=-37 | D=165 | E=0 | F=128
+r131: A=UNINCORPORATED | B=15652 | C=747 | D=14905 | E=1645 | F=14007
+r132: (blank)
+r133: A=Duval County | B=1087940 | C=92373 | D=995567 | E=454 | F=1087486
+r134: A=Atlantic Beach | B=13511 | C=-2 | D=13513 | E=0 | F=13511
+r135: A=Baldwin | B=1448 | C=52 | D=1396 | E=0 | F=1448
+r136: A=Jacksonville | B=1041487 | C=91876 | D=949611 | E=454 | F=1041033
+r137: A=Jacksonville Beach | B=24255 | C=425 | D=23830 | E=0 | F=24255
+r138: A=Neptune Beach | B=7239 | C=22 | D=7217 | E=0 | F=7239
+r139: (blank)
+r140: A=Escambia County | B=342852 | C=20947 | D=321905 | E=1923 | F=340929
+r141: A=Century | B=1558 | C=-155 | D=1713 | E=0 | F=1558
+r142: A=Pensacola | B=55621 | C=1309 | D=54312 | E=63 | F=55558
+r143: A=UNINCORPORATED | B=285673 | C=19793 | D=265880 | E=1860 | F=283813
+r144: (blank)
+r145: A=Flagler County | B=145506 | C=30128 | D=115378 | E=0 | F=145506
+r146: A=Beverly Beach | B=502 | C=28 | D=474 | E=0 | F=502
+r147: A=Bunnell | B=4351 | C=1075 | D=3276 | E=0 | F=4351
+r148: A=Flagler Beach (part) | B=5766 | C=678 | D=5088 | E=0 | F=5766
+r149: A=Marineland (part) | B=14 | C=2 | D=12 | E=0 | F=14
+r150: A=Palm Coast | B=114739 | C=25481 | D=89258 | E=0 | F=114739
+r151: A=UNINCORPORATED | B=20134 | C=2864 | D=17270 | E=0 | F=20134
+r152: (blank)
+r153: A=Franklin County | B=13700 | C=1249 | D=12451 | E=1153 | F=12547
+r154: A=Apalachicola | B=2498 | C=157 | D=2341 | E=0 | F=2498
+r155: A=Carrabelle | B=3152 | C=546 | D=2606 | E=1153 | F=1999
+r156: A=UNINCORPORATED | B=8050 | C=546 | D=7504 | E=0 | F=8050
+r157: (blank)
+r158: A=Gadsden County | B=45483 | C=1657 | D=43826 | E=3527 | F=41956
+r159: A=Chattahoochee | B=3117 | C=162 | D=2955 | E=1437 | F=1680
+r160: A=Greensboro | B=449 | C=-12 | D=461 | E=0 | F=449
+r161: A=Gretna | B=1434 | C=77 | D=1357 | E=0 | F=1434
+r162: A=Havana | B=1790 | C=37 | D=1753 | E=0 | F=1790
+r163: A=Midway | B=3692 | C=155 | D=3537 | E=0 | F=3692
+r164: A=Quincy | B=8467 | C=497 | D=7970 | E=409 | F=8058
+r165: A=UNINCORPORATED | B=26534 | C=741 | D=25793 | E=1681 | F=24853
+r166: (blank)
+r167: A=Gilchrist County | B=20004 | C=2140 | D=17864 | E=811 | F=19193
+r168: A=Bell | B=611 | C=93 | D=518 | E=0 | F=611
+r169: A=Fanning Springs (part) | B=632 | C=154 | D=478 | E=0 | F=632
+r170: A=Trenton | B=2248 | C=233 | D=2015 | E=0 | F=2248
+r171: A=UNINCORPORATED | B=16513 | C=1660 | D=14853 | E=811 | F=15702
+r172: (blank)
+r173: A=Glades County | B=12823 | C=697 | D=12126 | E=976 | F=11847
+r174: A=Moore Haven | B=1601 | C=35 | D=1566 | E=0 | F=1601
+r175: A=UNINCORPORATED | B=11222 | C=662 | D=10560 | E=976 | F=10246
+r176: (blank)
+r177: A=Gulf County | B=17514 | C=3322 | D=14192 | E=1897 | F=15617
+r178: A=Port St. Joe | B=4354 | C=997 | D=3357 | E=0 | F=4354
+r179: A=Wewahitchka | B=2233 | C=159 | D=2074 | E=0 | F=2233
+r180: A=UNINCORPORATED | B=10927 | C=2166 | D=8761 | E=1897 | F=9030
+r181: (blank)
+r182: A=Hamilton County | B=14292 | C=288 | D=14004 | E=2189 | F=12103
+r183: A=Jasper | B=3927 | C=306 | D=3621 | E=1404 | F=2523
+r184: A=Jennings | B=691 | C=-58 | D=749 | E=0 | F=691
+r185: A=White Springs | B=712 | C=-28 | D=740 | E=0 | F=712
+r186: A=UNINCORPORATED | B=8962 | C=68 | D=8894 | E=785 | F=8177
+r187: (blank)
+r188: A=Hardee County | B=29714 | C=4387 | D=25327 | E=1739 | F=27975
+r189: A=Bowling Green | B=2581 | C=176 | D=2405 | E=0 | F=2581
+r190: A=Wauchula | B=5003 | C=103 | D=4900 | E=0 | F=5003
+r191: A=Zolfo Springs | B=1788 | C=51 | D=1737 | E=0 | F=1788
+r192: A=UNINCORPORATED | B=20342 | C=4057 | D=16285 | E=1739 | F=18603
+r193: (blank)
+r194: A=Hendry County | B=48635 | C=9016 | D=39619 | E=0 | F=48635
+r195: A=Clewiston | B=7370 | C=43 | D=7327 | E=0 | F=7370
+r196: A=LaBelle | B=5678 | C=712 | D=4966 | E=0 | F=5678
+r197: A=UNINCORPORATED | B=35587 | C=8261 | D=27326 | E=0 | F=35587
+r198: (blank)
+r199: A=Hernando County | B=219469 | C=24954 | D=194515 | E=454 | F=219015
+r200: A=Brooksville | B=10259 | C=1369 | D=8890 | E=0 | F=10259
+r201: A=Weeki Wachee2 | B=0 | C=-16 | D=16 | E=0 | F=0
+r202: A=UNINCORPORATED | B=209210 | C=23601 | D=185609 | E=454 | F=208756
+r203: (blank)
+r204: A=Highlands County | B=109074 | C=7839 | D=101235 | E=21 | F=109053
+r205: A=Avon Park | B=9935 | C=277 | D=9658 | E=0 | F=9935
+r206: A=Lake Placid | B=2431 | C=71 | D=2360 | E=0 | F=2431
+r207: A=Sebring | B=11983 | C=1254 | D=10729 | E=0 | F=11983
+r208: A=UNINCORPORATED | B=84725 | C=6237 | D=78488 | E=21 | F=84704
+r209: (blank)
+r210: A=Hillsborough County | B=1590203 | C=130441 | D=1459762 | E=706 | F=1589497
+r211: A=Plant City | B=46317 | C=6553 | D=39764 | E=0 | F=46317
+r212: A=Tampa | B=418178 | C=33219 | D=384959 | E=513 | F=417665
+r213: A=Temple Terrace | B=27676 | C=986 | D=26690 | E=0 | F=27676
+r214: A=UNINCORPORATED | B=1098032 | C=89683 | D=1008349 | E=193 | F=1097839
+r215: (blank)
+r216: A=Holmes County | B=20514 | C=861 | D=19653 | E=1577 | F=18937
+r217: A=Bonifay | B=2888 | C=129 | D=2759 | E=0 | F=2888
+r218: A=Esto | B=390 | C=49 | D=341 | E=0 | F=390
+r219: A=Noma | B=243 | C=35 | D=208 | E=0 | F=243
+r220: A=Ponce de Leon | B=506 | C=2 | D=504 | E=0 | F=506
+r221: A=Westville | B=344 | C=83 | D=261 | E=0 | F=344
+r222: A=UNINCORPORATED | B=16143 | C=563 | D=15580 | E=1577 | F=14566
+r223: (blank)
+r224: A=Indian River County | B=174452 | C=14664 | D=159788 | E=0 | F=174452
+r225: A=Fellsmere | B=5013 | C=179 | D=4834 | E=0 | F=5013
+r226: A=Indian River Shores | B=4477 | C=236 | D=4241 | E=0 | F=4477
+r227: A=Orchid | B=558 | C=42 | D=516 | E=0 | F=558
+r228: A=Sebastian | B=27618 | C=2564 | D=25054 | E=0 | F=27618
+r229: A=Vero Beach | B=16831 | C=477 | D=16354 | E=0 | F=16831
+r230: A=UNINCORPORATED | B=119955 | C=11166 | D=108789 | E=0 | F=119955
+r231: (blank)
+r232: A=Jackson County | B=50393 | C=3074 | D=47319 | E=6399 | F=43994
+r233: A=Alford | B=502 | C=18 | D=484 | E=0 | F=502
+r234: A=Bascom | B=85 | C=-2 | D=87 | E=0 | F=85
+r235: A=Campbellton | B=198 | C=7 | D=191 | E=0 | F=198
+r236: A=Cottondale | B=866 | C=18 | D=848 | E=0 | F=866
+r237: A=Graceville | B=2145 | C=-8 | D=2153 | E=0 | F=2145
+r238: A=Grand Ridge | B=1008 | C=126 | D=882 | E=0 | F=1008
+r239: A=Greenwood | B=548 | C=9 | D=539 | E=0 | F=548
+r240: A=Jacob City | B=235 | C=18 | D=217 | E=0 | F=235
+r241: A=Malone | B=1980 | C=21 | D=1959 | E=1333 | F=647
+r242: A=Marianna | B=7222 | C=977 | D=6245 | E=1085 | F=6137
+r243: A=Sneads | B=1773 | C=74 | D=1699 | E=0 | F=1773
+r244: A=UNINCORPORATED | B=33831 | C=1816 | D=32015 | E=3981 | F=29850
+r245: (blank)
+r246: A=Jefferson County | B=15894 | C=1384 | D=14510 | E=1260 | F=14634
+r247: A=Monticello | B=2902 | C=313 | D=2589 | E=0 | F=2902
+r248: A=UNINCORPORATED | B=12992 | C=1071 | D=11921 | E=1260 | F=11732
+r249: (blank)
+r250: A=Lafayette County | B=8679 | C=453 | D=8226 | E=1274 | F=7405
+r251: A=Mayo | B=1107 | C=52 | D=1055 | E=0 | F=1107
+r252: A=UNINCORPORATED | B=7572 | C=401 | D=7171 | E=1274 | F=6298
+r253: (blank)
+r254: A=Lake County | B=461232 | C=77276 | D=383956 | E=508 | F=460724
+r255: A=Astatula | B=2361 | C=472 | D=1889 | E=0 | F=2361
+r256: A=Clermont | B=53585 | C=10564 | D=43021 | E=0 | F=53585
+r257: A=Eustis | B=24734 | C=1545 | D=23189 | E=0 | F=24734
+r258: A=Fruitland Park | B=9004 | C=679 | D=8325 | E=0 | F=9004
+r259: A=Groveland | B=25606 | C=7101 | D=18505 | E=0 | F=25606
+r260: A=Howey-in-the-Hills | B=2174 | C=531 | D=1643 | E=0 | F=2174
+r261: A=Lady Lake | B=17199 | C=1229 | D=15970 | E=0 | F=17199
+r262: A=Leesburg | B=38046 | C=11046 | D=27000 | E=0 | F=38046
+r263: A=Mascotte | B=10968 | C=4359 | D=6609 | E=0 | F=10968
+r264: A=Minneola | B=22741 | C=8898 | D=13843 | E=0 | F=22741
+r265: A=Montverde | B=2429 | C=774 | D=1655 | E=0 | F=2429
+r266: A=Mount Dora | B=20282 | C=3941 | D=16341 | E=0 | F=20282
+r267: A=Tavares | B=22476 | C=3473 | D=19003 | E=0 | F=22476
+r268: A=Umatilla | B=4227 | C=542 | D=3685 | E=0 | F=4227
+r269: A=UNINCORPORATED | B=205400 | C=22122 | D=183278 | E=508 | F=204892
+r270: (blank)
+r271: A=Lee County | B=874890 | C=114068 | D=760822 | E=197 | F=874693
+r272: A=Bonita Springs | B=56577 | C=2933 | D=53644 | E=5 | F=56572
+r273: A=Cape Coral | B=242786 | C=48770 | D=194016 | E=30 | F=242756
+r274: A=Estero | B=38174 | C=1235 | D=36939 | E=0 | F=38174
+r275: A=Fort Myers | B=104891 | C=18496 | D=86395 | E=62 | F=104829
+r276: A=Fort Myers Beach | B=4594 | C=-988 | D=5582 | E=0 | F=4594
+r277: A=Sanibel | B=6036 | C=-346 | D=6382 | E=0 | F=6036
+r278: A=UNINCORPORATED | B=421832 | C=43968 | D=377864 | E=100 | F=421732
+r279: (blank)
+r280: A=Leon County | B=306539 | C=14341 | D=292198 | E=1495 | F=305044
+r281: A=Tallahassee | B=206691 | C=10522 | D=196169 | E=1477 | F=205214
+r282: A=UNINCORPORATED | B=99848 | C=3819 | D=96029 | E=18 | F=99830
+r283: (blank)
+r284: A=Levy County | B=47095 | C=4180 | D=42915 | E=0 | F=47095
+r285: A=Bronson | B=1168 | C=28 | D=1140 | E=0 | F=1168
+r286: A=Cedar Key | B=618 | C=-69 | D=687 | E=0 | F=618
+r287: A=Chiefland | B=2340 | C=24 | D=2316 | E=0 | F=2340
+r288: A=Fanning Springs (part) | B=732 | C=28 | D=704 | E=0 | F=732
+r289: A=Inglis | B=1531 | C=55 | D=1476 | E=0 | F=1531
+r290: A=Otter Creek | B=113 | C=5 | D=108 | E=0 | F=113
+r291: A=Williston | B=3344 | C=368 | D=2976 | E=0 | F=3344
+r292: A=Yankeetown | B=531 | C=-57 | D=588 | E=0 | F=531
+r293: A=UNINCORPORATED | B=36718 | C=3798 | D=32920 | E=0 | F=36718
+r294: (blank)
+r295: A=Liberty County | B=8396 | C=422 | D=7974 | E=1860 | F=6536
+r296: A=Bristol | B=971 | C=53 | D=918 | E=0 | F=971
+r297: A=UNINCORPORATED | B=7425 | C=369 | D=7056 | E=1860 | F=5565
+r298: (blank)
+r299: A=Madison County | B=18604 | C=636 | D=17968 | E=1513 | F=17091
+r300: A=Greenville | B=676 | C=-70 | D=746 | E=0 | F=676
+r301: A=Lee | B=386 | C=11 | D=375 | E=0 | F=386
+r302: A=Madison | B=2825 | C=-87 | D=2912 | E=0 | F=2825
+r303: A=UNINCORPORATED | B=14717 | C=782 | D=13935 | E=1513 | F=13204
+r304: (blank)
+r305: A=Manatee County | B=480016 | C=80306 | D=399710 | E=116 | F=479900
+r306: A=Anna Maria | B=910 | C=-58 | D=968 | E=0 | F=910
+r307: A=Bradenton | B=58230 | C=2532 | D=55698 | E=45 | F=58185
+r308: A=Bradenton Beach | B=791 | C=-117 | D=908 | E=0 | F=791
+r309: A=Holmes Beach | B=2895 | C=-115 | D=3010 | E=0 | F=2895
+r310: A=Longboat Key (part) | B=2652 | C=-94 | D=2746 | E=0 | F=2652
+r311: A=Palmetto | B=13803 | C=480 | D=13323 | E=0 | F=13803
+r312: A=UNINCORPORATED | B=400735 | C=77678 | D=323057 | E=71 | F=400664
+r313: (blank)
+r314: A=Marion County | B=447170 | C=71262 | D=375908 | E=5498 | F=441672
+r315: A=Belleview | B=6358 | C=945 | D=5413 | E=5 | F=6353
+r316: A=Dunnellon | B=2020 | C=92 | D=1928 | E=0 | F=2020
+r317: A=McIntosh | B=445 | C=-18 | D=463 | E=0 | F=445
+r318: A=Ocala | B=72621 | C=9030 | D=63591 | E=253 | F=72368
+r319: A=Reddick | B=465 | C=16 | D=449 | E=0 | F=465
+r320: A=UNINCORPORATED | B=365261 | C=61197 | D=304064 | E=5240 | F=360021
+r321: (blank)
+r322: A=Martin County | B=167329 | C=8898 | D=158431 | E=2132 | F=165197
+r323: A=Indiantown | B=7074 | C=514 | D=6560 | E=0 | F=7074
+r324: A=Jupiter Island | B=791 | C=-13 | D=804 | E=0 | F=791
+r325: A=Ocean Breeze | B=608 | C=307 | D=301 | E=0 | F=608
+r326: A=Sewall's Point | B=2078 | C=87 | D=1991 | E=0 | F=2078
+r327: A=Stuart | B=20638 | C=3213 | D=17425 | E=21 | F=20617
+r328: A=UNINCORPORATED | B=136140 | C=4790 | D=131350 | E=2111 | F=134029
+r329: (blank)
+r330: A=Miami-Dade County | B=2844680 | C=142913 | D=2701767 | E=9567 | F=2835113
+r331: A=Aventura | B=40364 | C=122 | D=40242 | E=0 | F=40364
+r332: A=Bal Harbour | B=3019 | C=-74 | D=3093 | E=0 | F=3019
+r333: A=Bay Harbor Islands | B=6031 | C=109 | D=5922 | E=0 | F=6031
+r334: A=Biscayne Park | B=3037 | C=-80 | D=3117 | E=0 | F=3037
+r335: A=Coral Gables | B=51027 | C=1779 | D=49248 | E=0 | F=51027
+r336: A=Cutler Bay | B=45358 | C=-67 | D=45425 | E=0 | F=45358
+r337: A=Doral | B=83735 | C=7861 | D=75874 | E=0 | F=83735
+r338: A=El Portal | B=2258 | C=272 | D=1986 | E=0 | F=2258
+r339: A=Florida City | B=18452 | C=5367 | D=13085 | E=0 | F=18452
+r340: A=Golden Beach | B=947 | C=-14 | D=961 | E=0 | F=947
+r341: A=Hialeah | B=233220 | C=10111 | D=223109 | E=0 | F=233220
+r342: A=Hialeah Gardens | B=23178 | C=110 | D=23068 | E=0 | F=23178
+r343: A=Homestead | B=91095 | C=10358 | D=80737 | E=17 | F=91078
+r344: A=Indian Creek | B=90 | C=6 | D=84 | E=0 | F=90
+r345: A=Key Biscayne | B=14757 | C=-52 | D=14809 | E=0 | F=14757
+r346: A=Medley | B=1050 | C=-6 | D=1056 | E=0 | F=1050
+r347: A=Miami | B=496549 | C=54308 | D=442241 | E=2664 | F=493885
+r348: A=Miami Beach | B=83514 | C=624 | D=82890 | E=0 | F=83514
+r349: A=Miami Gardens | B=115166 | C=3526 | D=111640 | E=0 | F=115166
+r350: A=Miami Lakes | B=31244 | C=777 | D=30467 | E=0 | F=31244
+r351: A=Miami Shores | B=11495 | C=-72 | D=11567 | E=0 | F=11495
+r352: A=Miami Springs | B=13903 | C=44 | D=13859 | E=0 | F=13903
+r353: A=North Bay Village | B=7979 | C=-180 | D=8159 | E=0 | F=7979
+r354: A=North Miami | B=61263 | C=1072 | D=60191 | E=0 | F=61263
+r355: A=North Miami Beach | B=44858 | C=1182 | D=43676 | E=0 | F=44858
+r356: A=Opa-locka | B=16625 | C=162 | D=16463 | E=0 | F=16625
+r357: A=Palmetto Bay | B=25144 | C=705 | D=24439 | E=0 | F=25144
+r358: A=Pinecrest | B=18459 | C=71 | D=18388 | E=0 | F=18459
+r359: A=South Miami | B=13183 | C=1157 | D=12026 | E=0 | F=13183
+r360: A=Sunny Isles Beach | B=22757 | C=415 | D=22342 | E=0 | F=22757
+r361: A=Surfside | B=5387 | C=-302 | D=5689 | E=0 | F=5387
+r362: A=Sweetwater | B=22400 | C=3037 | D=19363 | E=0 | F=22400
+r363: A=Virginia Gardens | B=2359 | C=-5 | D=2364 | E=0 | F=2359
+r364: A=West Miami | B=7240 | C=7 | D=7233 | E=0 | F=7240
+r365: A=UNINCORPORATED | B=1227537 | C=40583 | D=1186954 | E=6886 | F=1220651
+r366: (blank)
+r367: A=Monroe County | B=84154 | C=1280 | D=82874 | E=2 | F=84152
+r368: A=Islamorada, Village of Islands | B=7409 | C=302 | D=7107 | E=0 | F=7409
+r369: A=Key Colony Beach | B=800 | C=10 | D=790 | E=0 | F=800
+r370: A=Key West | B=26722 | C=278 | D=26444 | E=2 | F=26720
+r371: A=Layton | B=223 | C=13 | D=210 | E=0 | F=223
+r372: A=Marathon | B=10199 | C=510 | D=9689 | E=0 | F=10199
+r373: A=UNINCORPORATED | B=38801 | C=167 | D=38634 | E=0 | F=38801
+r374: (blank)
+r375: A=Nassau County | B=109289 | C=18937 | D=90352 | E=65 | F=109224
+r376: A=Callahan | B=1754 | C=228 | D=1526 | E=0 | F=1754
+r377: A=Fernandina Beach | B=14102 | C=1050 | D=13052 | E=0 | F=14102
+r378: A=Hilliard | B=3223 | C=256 | D=2967 | E=0 | F=3223
+r379: A=UNINCORPORATED | B=90210 | C=17403 | D=72807 | E=65 | F=90145
+r380: (blank)
+r381: A=Okaloosa County | B=228882 | C=17214 | D=211668 | E=1397 | F=227485
+r382: A=Cinco Bayou | B=451 | C=-6 | D=457 | E=0 | F=451
+r383: A=Crestview | B=31961 | C=4827 | D=27134 | E=0 | F=31961
+r384: A=Destin | B=14535 | C=604 | D=13931 | E=0 | F=14535
+r385: A=Fort Walton Beach | B=21466 | C=544 | D=20922 | E=0 | F=21466
+r386: A=Laurel Hill | B=753 | C=169 | D=584 | E=0 | F=753
+r387: A=Mary Esther | B=4459 | C=477 | D=3982 | E=0 | F=4459
+r388: A=Niceville | B=17624 | C=1852 | D=15772 | E=0 | F=17624
+r389: A=Shalimar | B=730 | C=-7 | D=737 | E=0 | F=730
+r390: A=Valparaiso | B=5133 | C=381 | D=4752 | E=0 | F=5133
+r391: A=UNINCORPORATED | B=131770 | C=8373 | D=123397 | E=1397 | F=130373
+r392: (blank)
+r393: A=Okeechobee County | B=40894 | C=1250 | D=39644 | E=2117 | F=38777
+r394: A=Okeechobee | B=5615 | C=361 | D=5254 | E=0 | F=5615
+r395: A=UNINCORPORATED | B=35279 | C=889 | D=34390 | E=2117 | F=33162
+r396: (blank)
+r397: A=Orange County | B=1567273 | C=137365 | D=1429908 | E=2893 | F=1564380
+r398: A=Apopka | B=69070 | C=14197 | D=54873 | E=0 | F=69070
+r399: A=Bay Lake | B=14 | C=-15 | D=29 | E=0 | F=14
+r400: A=Belle Isle | B=7229 | C=197 | D=7032 | E=0 | F=7229
+r401: A=Eatonville | B=4207 | C=1858 | D=2349 | E=0 | F=4207
+r402: A=Edgewood | B=2990 | C=305 | D=2685 | E=0 | F=2990
+r403: A=Lake Buena Vista | B=21 | C=-3 | D=24 | E=0 | F=21
+r404: A=Maitland | B=20094 | C=551 | D=19543 | E=0 | F=20094
+r405: A=Oakland | B=5807 | C=2291 | D=3516 | E=0 | F=5807
+r406: A=Ocoee | B=52935 | C=5640 | D=47295 | E=0 | F=52935
+r407: A=Orlando | B=349131 | C=41558 | D=307573 | E=657 | F=348474
+r408: A=Windermere | B=3194 | C=164 | D=3030 | E=0 | F=3194
+r409: A=Winter Garden | B=52581 | C=5617 | D=46964 | E=0 | F=52581
+r410: A=Winter Park | B=30745 | C=950 | D=29795 | E=0 | F=30745
+r411: A=UNINCORPORATED | B=969255 | C=64055 | D=905200 | E=2236 | F=967019
+r412: (blank)
+r413: A=Osceola County | B=504401 | C=115745 | D=388656 | E=292 | F=504109
+r414: A=Kissimmee | B=88591 | C=9365 | D=79226 | E=125 | F=88466
+r415: A=St. Cloud | B=83973 | C=25009 | D=58964 | E=0 | F=83973
+r416: A=UNINCORPORATED | B=331837 | C=81371 | D=250466 | E=167 | F=331670
+r417: (blank)
+r418: A=Palm Beach County | B=1563556 | C=71365 | D=1492191 | E=2722 | F=1560834
+r419: A=Atlantis | B=2134 | C=-8 | D=2142 | E=0 | F=2134
+r420: A=Belle Glade | B=17461 | C=763 | D=16698 | E=0 | F=17461
+r421: A=Boca Raton | B=100482 | C=3060 | D=97422 | E=0 | F=100482
+r422: A=Boynton Beach | B=82506 | C=2126 | D=80380 | E=0 | F=82506
+r423: A=Briny Breezes | B=491 | C=-11 | D=502 | E=0 | F=491
+r424: A=Cloud Lake | B=139 | C=5 | D=134 | E=0 | F=139
+r425: A=Delray Beach | B=69032 | C=2186 | D=66846 | E=0 | F=69032
+r426: A=Glen Ridge | B=216 | C=-1 | D=217 | E=0 | F=216
+r427: A=Golf | B=288 | C=33 | D=255 | E=0 | F=288
+r428: A=Greenacres | B=45369 | C=1379 | D=43990 | E=0 | F=45369
+r429: A=Gulf Stream | B=960 | C=6 | D=954 | E=0 | F=960
+r430: A=Haverhill | B=2317 | C=130 | D=2187 | E=0 | F=2317
+r431: A=Highland Beach | B=4297 | C=2 | D=4295 | E=0 | F=4297
+r432: A=Hypoluxo | B=2680 | C=-7 | D=2687 | E=0 | F=2680
+r433: A=Juno Beach | B=3928 | C=70 | D=3858 | E=0 | F=3928
+r434: A=Jupiter | B=61765 | C=718 | D=61047 | E=0 | F=61765
+r435: A=Jupiter Inlet Colony | B=409 | C=4 | D=405 | E=0 | F=409
+r436: A=Lake Clarke Shores | B=3560 | C=-4 | D=3564 | E=0 | F=3560
+r437: A=Lake Park | B=9511 | C=464 | D=9047 | E=0 | F=9511
+r438: A=Lake Worth Beach | B=43625 | C=1406 | D=42219 | E=0 | F=43625
+r439: A=Lantana | B=12182 | C=678 | D=11504 | E=22 | F=12160
+r440: A=Loxahatchee Groves | B=3368 | C=13 | D=3355 | E=0 | F=3368
+r441: A=Manalapan | B=426 | C=7 | D=419 | E=0 | F=426
+r442: A=Mangonia Park | B=2502 | C=360 | D=2142 | E=0 | F=2502
+r443: A=North Palm Beach | B=13184 | C=22 | D=13162 | E=0 | F=13184
+r444: A=Ocean Ridge | B=1827 | C=-3 | D=1830 | E=0 | F=1827
+r445: A=Pahokee | B=5604 | C=80 | D=5524 | E=362 | F=5242
+r446: A=Palm Beach | B=9207 | C=-38 | D=9245 | E=0 | F=9207
+r447: A=Palm Beach Gardens | B=65447 | C=6265 | D=59182 | E=0 | F=65447
+r448: A=Palm Beach Shores | B=1309 | C=-21 | D=1330 | E=0 | F=1309
+r449: A=Palm Springs | B=27944 | C=1054 | D=26890 | E=0 | F=27944
+r450: A=Riviera Beach | B=39528 | C=1924 | D=37604 | E=0 | F=39528
+r451: A=Royal Palm Beach | B=42194 | C=3262 | D=38932 | E=0 | F=42194
+r452: A=South Bay | B=4917 | C=57 | D=4860 | E=1934 | F=2983
+r453: A=South Palm Beach | B=1469 | C=-2 | D=1471 | E=0 | F=1469
+r454: A=Tequesta | B=6165 | C=7 | D=6158 | E=0 | F=6165
+r455: A=Wellington | B=61855 | C=218 | D=61637 | E=0 | F=61855
+r456: A=Westlake | B=8439 | C=7533 | D=906 | E=0 | F=8439
+r457: A=West Palm Beach | B=128185 | C=10770 | D=117415 | E=76 | F=128109
+r458: A=UNINCORPORATED | B=676634 | C=26858 | D=649776 | E=328 | F=676306
+r459: (blank)
+r460: A=Pasco County | B=660858 | C=98967 | D=561891 | E=664 | F=660194
+r461: A=Dade City | B=10686 | C=3411 | D=7275 | E=0 | F=10686
+r462: A=New Port Richey | B=17064 | C=336 | D=16728 | E=0 | F=17064
+r463: A=Port Richey | B=3057 | C=5 | D=3052 | E=0 | F=3057
+r464: A=St. Leo | B=2295 | C=-67 | D=2362 | E=0 | F=2295
+r465: A=San Antonio | B=1548 | C=251 | D=1297 | E=0 | F=1548
+r466: A=Zephyrhills | B=20044 | C=2850 | D=17194 | E=0 | F=20044
+r467: A=UNINCORPORATED | B=606164 | C=92181 | D=513983 | E=664 | F=605500
+r468: (blank)
+r469: A=Pinellas County | B=967183 | C=8076 | D=959107 | E=911 | F=966272
+r470: A=Belleair | B=4272 | C=-1 | D=4273 | E=0 | F=4272
+r471: A=Belleair Beach | B=1533 | C=-100 | D=1633 | E=0 | F=1533
+r472: A=Belleair Bluffs | B=2273 | C=-38 | D=2311 | E=0 | F=2273
+r473: A=Belleair Shore | B=66 | C=-7 | D=73 | E=0 | F=66
+r474: A=Clearwater | B=118049 | C=757 | D=117292 | E=0 | F=118049
+r475: A=Dunedin | B=35593 | C=-475 | D=36068 | E=6 | F=35587
+r476: A=Gulfport | B=11282 | C=-501 | D=11783 | E=0 | F=11282
+r477: A=Indian Rocks Beach | B=3468 | C=-205 | D=3673 | E=0 | F=3468
+r478: A=Indian Shores | B=1170 | C=-20 | D=1190 | E=0 | F=1170
+r479: A=Kenneth City | B=4882 | C=-165 | D=5047 | E=0 | F=4882
+r480: A=Largo | B=83826 | C=1341 | D=82485 | E=0 | F=83826
+r481: A=Madeira Beach | B=3614 | C=-281 | D=3895 | E=0 | F=3614
+r482: A=North Redington Beach | B=1347 | C=-148 | D=1495 | E=0 | F=1347
+r483: A=Oldsmar | B=14843 | C=-55 | D=14898 | E=0 | F=14843
+r484: A=Pinellas Park | B=54900 | C=1807 | D=53093 | E=0 | F=54900
+r485: A=Redington Beach | B=1246 | C=-130 | D=1376 | E=0 | F=1246
+r486: A=Redington Shores | B=2020 | C=-156 | D=2176 | E=0 | F=2020
+r487: A=Safety Harbor | B=16708 | C=-364 | D=17072 | E=0 | F=16708
+r488: A=St. Pete Beach | B=8524 | C=-355 | D=8879 | E=0 | F=8524
+r489: A=St. Petersburg | B=266995 | C=8687 | D=258308 | E=411 | F=266584
+r490: A=Seminole | B=19302 | C=-62 | D=19364 | E=0 | F=19302
+r491: A=South Pasadena | B=5234 | C=-119 | D=5353 | E=0 | F=5234
+r492: A=Tarpon Springs | B=25727 | C=610 | D=25117 | E=0 | F=25727
+r493: A=Treasure Island | B=6251 | C=-333 | D=6584 | E=0 | F=6251
+r494: A=UNINCORPORATED | B=274058 | C=-1611 | D=275669 | E=494 | F=273564
+r495: (blank)
+r496: A=Polk County | B=865952 | C=140906 | D=725046 | E=3284 | F=862668
+r497: A=Auburndale | B=21759 | C=6143 | D=15616 | E=0 | F=21759
+r498: A=Bartow | B=24121 | C=4812 | D=19309 | E=168 | F=23953
+r499: A=Davenport | B=16427 | C=7384 | D=9043 | E=0 | F=16427
+r500: A=Dundee | B=6490 | C=1255 | D=5235 | E=0 | F=6490
+r501: A=Eagle Lake | B=6599 | C=3591 | D=3008 | E=0 | F=6599
+r502: A=Fort Meade | B=5249 | C=149 | D=5100 | E=0 | F=5249
+r503: A=Frostproof | B=3133 | C=256 | D=2877 | E=0 | F=3133
+r504: A=Haines City | B=46983 | C=20314 | D=26669 | E=0 | F=46983
+r505: A=Highland Park | B=246 | C=-5 | D=251 | E=0 | F=246
+r506: A=Hillcrest Heights | B=269 | C=26 | D=243 | E=0 | F=269
+r507: A=Lake Alfred | B=10097 | C=3723 | D=6374 | E=0 | F=10097
+r508: A=Lake Hamilton | B=3791 | C=2254 | D=1537 | E=0 | F=3791
+r509: A=Lakeland | B=125267 | C=12626 | D=112641 | E=0 | F=125267
+r510: A=Lake Wales | B=18532 | C=2171 | D=16361 | E=0 | F=18532
+r511: A=Mulberry | B=4626 | C=674 | D=3952 | E=0 | F=4626
+r512: A=Polk City | B=3085 | C=372 | D=2713 | E=0 | F=3085
+r513: A=Winter Haven | B=62548 | C=13329 | D=49219 | E=0 | F=62548
+r514: A=UNINCORPORATED | B=506730 | C=61832 | D=444898 | E=3116 | F=503614
+r515: (blank)
+r516: A=Putnam County | B=77097 | C=3776 | D=73321 | E=500 | F=76597
+r517: A=Crescent City | B=1719 | C=65 | D=1654 | E=0 | F=1719
+r518: A=Interlachen | B=1707 | C=266 | D=1441 | E=0 | F=1707
+r519: A=Palatka | B=10845 | C=399 | D=10446 | E=0 | F=10845
+r520: A=Pomona Park | B=827 | C=43 | D=784 | E=0 | F=827
+r521: A=Welaka | B=842 | C=128 | D=714 | E=0 | F=842
+r522: A=UNINCORPORATED | B=61157 | C=2875 | D=58282 | E=500 | F=60657
+r523: (blank)
+r524: A=St. Johns County | B=357851 | C=84426 | D=273425 | E=199 | F=357652
+r525: A=Marineland (part) | B=3 | C=0 | D=3 | E=0 | F=3
+r526: A=St. Augustine | B=16693 | C=2364 | D=14329 | E=0 | F=16693
+r527: A=St. Augustine Beach | B=7014 | C=211 | D=6803 | E=0 | F=7014
+r528: A=UNINCORPORATED | B=334141 | C=81851 | D=252290 | E=199 | F=333942
+r529: (blank)
+r530: A=St. Lucie County | B=406094 | C=76868 | D=329226 | E=129 | F=405965
+r531: A=Fort Pierce | B=52677 | C=5380 | D=47297 | E=120 | F=52557
+r532: A=Port St. Lucie | B=271267 | C=66416 | D=204851 | E=5 | F=271262
+r533: A=St. Lucie Village | B=625 | C=12 | D=613 | E=0 | F=625
+r534: A=UNINCORPORATED | B=81525 | C=5060 | D=76465 | E=4 | F=81521
+r535: (blank)
+r536: A=Santa Rosa County | B=217328 | C=29328 | D=188000 | E=4523 | F=212805
+r537: A=Gulf Breeze | B=6388 | C=86 | D=6302 | E=0 | F=6388
+r538: A=Jay | B=592 | C=68 | D=524 | E=0 | F=592
+r539: A=Milton | B=10476 | C=279 | D=10197 | E=0 | F=10476
+r540: A=UNINCORPORATED | B=199872 | C=28895 | D=170977 | E=4523 | F=195349
+r541: (blank)
+r542: A=Sarasota County | B=496989 | C=62983 | D=434006 | E=5 | F=496984
+r543: A=Longboat Key (part) | B=4731 | C=-28 | D=4759 | E=0 | F=4731
+r544: A=North Port | B=100652 | C=25859 | D=74793 | E=0 | F=100652
+r545: A=Sarasota | B=59089 | C=4247 | D=54842 | E=0 | F=59089
+r546: A=Venice | B=30887 | C=5424 | D=25463 | E=0 | F=30887
+r547: A=UNINCORPORATED | B=301630 | C=27481 | D=274149 | E=5 | F=301625
+r548: (blank)
+r549: A=Seminole County | B=498234 | C=27378 | D=470856 | E=134 | F=498100
+r550: A=Altamonte Springs | B=48052 | C=1821 | D=46231 | E=0 | F=48052
+r551: A=Casselberry | B=30035 | C=1241 | D=28794 | E=5 | F=30030
+r552: A=Lake Mary | B=17475 | C=677 | D=16798 | E=0 | F=17475
+r553: A=Longwood | B=17389 | C=2302 | D=15087 | E=0 | F=17389
+r554: A=Oviedo | B=42591 | C=2532 | D=40059 | E=0 | F=42591
+r555: A=Sanford | B=69548 | C=8497 | D=61051 | E=17 | F=69531
+r556: A=Winter Springs | B=39303 | C=961 | D=38342 | E=0 | F=39303
+r557: A=UNINCORPORATED | B=233841 | C=9347 | D=224494 | E=112 | F=233729
+r558: (blank)
+r559: A=Sumter County | B=168177 | C=38425 | D=129752 | E=7764 | F=160413
+r560: A=Bushnell | B=4269 | C=1222 | D=3047 | E=0 | F=4269
+r561: A=Center Hill | B=888 | C=42 | D=846 | E=0 | F=888
+r562: A=Coleman | B=654 | C=12 | D=642 | E=0 | F=654
+r563: A=Webster | B=972 | C=194 | D=778 | E=0 | F=972
+r564: A=Wildwood | B=41859 | C=26129 | D=15730 | E=0 | F=41859
+r565: A=UNINCORPORATED | B=119535 | C=10826 | D=108709 | E=7764 | F=111771
+r566: (blank)
+r567: A=Suwannee County | B=47758 | C=4284 | D=43474 | E=2646 | F=45112
+r568: A=Branford | B=761 | C=50 | D=711 | E=0 | F=761
+r569: A=Live Oak | B=7105 | C=370 | D=6735 | E=0 | F=7105
+r570: A=UNINCORPORATED | B=39892 | C=3864 | D=36028 | E=2646 | F=37246
+r571: (blank)
+r572: A=Taylor County | B=22114 | C=318 | D=21796 | E=1687 | F=20427
+r573: A=Perry | B=7318 | C=420 | D=6898 | E=0 | F=7318
+r574: A=UNINCORPORATED | B=14796 | C=-102 | D=14898 | E=1687 | F=13109
+r575: (blank)
+r576: A=Union County | B=16410 | C=263 | D=16147 | E=4375 | F=12035
+r577: A=Lake Butler | B=1968 | C=-18 | D=1986 | E=0 | F=1968
+r578: A=Raiford | B=229 | C=5 | D=224 | E=0 | F=229
+r579: A=Worthington Springs | B=488 | C=110 | D=378 | E=0 | F=488
+r580: A=UNINCORPORATED | B=13725 | C=166 | D=13559 | E=4375 | F=9350
+r581: (blank)
+r582: A=Volusia County | B=609656 | C=56113 | D=553543 | E=1730 | F=607926
+r583: A=Daytona Beach | B=91200 | C=19712 | D=71488 | E=25 | F=91175
+r584: A=Daytona Beach Shores | B=5247 | C=68 | D=5179 | E=0 | F=5247
+r585: A=DeBary | B=25000 | C=2740 | D=22260 | E=0 | F=25000
+r586: A=DeLand | B=45425 | C=8074 | D=37351 | E=0 | F=45425
+r587: A=Deltona | B=98799 | C=5107 | D=93692 | E=0 | F=98799
+r588: A=Edgewater | B=26086 | C=2989 | D=23097 | E=0 | F=26086
+r589: A=Flagler Beach (part) | B=72 | C=0 | D=72 | E=0 | F=72
+r590: A=Holly Hill | B=13143 | C=185 | D=12958 | E=0 | F=13143
+r591: A=Lake Helen | B=3075 | C=233 | D=2842 | E=0 | F=3075
+r592: A=New Smyrna Beach | B=33434 | C=3292 | D=30142 | E=0 | F=33434
+r593: A=Oak Hill | B=2149 | C=163 | D=1986 | E=0 | F=2149
+r594: A=Orange City | B=15385 | C=2753 | D=12632 | E=0 | F=15385
+r595: A=Ormond Beach | B=45887 | C=2807 | D=43080 | E=5 | F=45882
+r596: A=Pierson | B=1593 | C=51 | D=1542 | E=0 | F=1593
+r597: A=Ponce Inlet | B=3431 | C=67 | D=3364 | E=0 | F=3431
+r598: A=Port Orange | B=65907 | C=3311 | D=62596 | E=0 | F=65907
+r599: A=South Daytona | B=13548 | C=683 | D=12865 | E=0 | F=13548
+r600: A=UNINCORPORATED | B=120275 | C=3878 | D=116397 | E=1700 | F=118575
+r601: (blank)
+r602: A=Wakulla County | B=38859 | C=5095 | D=33764 | E=2359 | F=36500
+r603: A=St. Marks | B=307 | C=33 | D=274 | E=0 | F=307
+r604: A=Sopchoppy | B=479 | C=53 | D=426 | E=0 | F=479
+r605: A=UNINCORPORATED | B=38073 | C=5009 | D=33064 | E=2359 | F=35714
+r606: (blank)
+r607: A=Walton County | B=94975 | C=19670 | D=75305 | E=1470 | F=93505
+r608: A=DeFuniak Springs | B=6208 | C=289 | D=5919 | E=32 | F=6176
+r609: A=Freeport | B=12560 | C=6699 | D=5861 | E=0 | F=12560
+r610: A=Paxton | B=584 | C=28 | D=556 | E=0 | F=584
+r611: A=UNINCORPORATED | B=75623 | C=12654 | D=62969 | E=1438 | F=74185
+r612: (blank)
+r613: A=Washington County | B=27376 | C=2058 | D=25318 | E=2260 | F=25116
+r614: A=Caryville | B=290 | C=-11 | D=301 | E=0 | F=290
+r615: A=Chipley | B=3638 | C=-22 | D=3660 | E=0 | F=3638
+r616: A=Ebro | B=263 | C=26 | D=237 | E=0 | F=263
+r617: A=Vernon | B=750 | C=18 | D=732 | E=0 | F=750
+r618: A=Wausau | B=385 | C=14 | D=371 | E=0 | F=385
+r619: A=UNINCORPORATED | B=22050 | C=2033 | D=20017 | E=2260 | F=19790
+r620: (blank)
+r621: A=FLORIDA | B=23726080 | C=2187893 | D=21538187 | E=111359 | F=23614721
+r622: A=INCORPORATED | B=11882325 | C=1050552 | D=10831773 | E=18384 | F=11863941
+r623: A=UNINCORPORATED | B=11843755 | C=1137341 | D=10706414 | E=92975 | F=11750780
+r624: (blank)
+r625: A=Notes:
+r626: A=1 Includes Census Count Question Resolution revisions for the City of Hampton and Bradford...
+r627: A=2 The City of Weeki Wachee was disincorporated on June 9, 2020.
+r628: (blank)
+r629: A=Sources: US Census Bureau (2020 Census) and University of Florida, Bureau of Economic and ...
+
+### Sheet "County": 78 rows x 6 columns (Excel rows 1..78, columns A..F)
+merged cells: A78:F78, A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=Florida Population Estimates by County\nApril 1, 2026
+r2: (blank)
+r3: A=Area | B=April 1, 2026 Population Estimate | C=April 1, 2020\nto April 1, 2026\nTotal Change | D=April 1, 2020\nCensus Count1 | E=April 1, 2026\nInmates | F=April 1, 2026\nLess Inmates
+r4: (blank)
+r5: A=FLORIDA | B=23726080 | C=2187893 | D=21538187 | E=111359 | F=23614721
+r6: (blank)
+r7: A=Alachua County | B=300720 | C=22252 | D=278468 | E=1065 | F=299655
+r8: A=Baker County | B=29745 | C=1486 | D=28259 | E=1326 | F=28419
+r9: A=Bay County | B=206008 | C=30792 | D=175216 | E=1136 | F=204872
+r10: A=Bradford County | B=28934 | C=631 | D=28303 | E=3120 | F=25814
+r11: A=Brevard County | B=674642 | C=68030 | D=606612 | E=160 | F=674482
+r12: A=Broward County | B=1998611 | C=54236 | D=1944375 | E=885 | F=1997726
+r13: A=Calhoun County | B=13575 | C=-73 | D=13648 | E=1162 | F=12413
+r14: A=Charlotte County | B=225873 | C=39026 | D=186847 | E=1273 | F=224600
+r15: A=Citrus County | B=170847 | C=17004 | D=153843 | E=142 | F=170705
+r16: A=Clay County | B=240811 | C=22566 | D=218245 | E=0 | F=240811
+r17: A=Collier County | B=415341 | C=39589 | D=375752 | E=16 | F=415325
+r18: A=Columbia County | B=72800 | C=3102 | D=69698 | E=3628 | F=69172
+r19: A=DeSoto County | B=36174 | C=2198 | D=33976 | E=2427 | F=33747
+r20: A=Dixie County | B=17547 | C=788 | D=16759 | E=1645 | F=15902
+r21: A=Duval County | B=1087940 | C=92373 | D=995567 | E=454 | F=1087486
+r22: A=Escambia County | B=342852 | C=20947 | D=321905 | E=1923 | F=340929
+r23: A=Flagler County | B=145506 | C=30128 | D=115378 | E=0 | F=145506
+r24: A=Franklin County | B=13700 | C=1249 | D=12451 | E=1153 | F=12547
+r25: A=Gadsden County | B=45483 | C=1657 | D=43826 | E=3527 | F=41956
+r26: A=Gilchrist County | B=20004 | C=2140 | D=17864 | E=811 | F=19193
+r27: A=Glades County | B=12823 | C=697 | D=12126 | E=976 | F=11847
+r28: A=Gulf County | B=17514 | C=3322 | D=14192 | E=1897 | F=15617
+r29: A=Hamilton County | B=14292 | C=288 | D=14004 | E=2189 | F=12103
+r30: A=Hardee County | B=29714 | C=4387 | D=25327 | E=1739 | F=27975
+r31: A=Hendry County | B=48635 | C=9016 | D=39619 | E=0 | F=48635
+r32: A=Hernando County | B=219469 | C=24954 | D=194515 | E=454 | F=219015
+r33: A=Highlands County | B=109074 | C=7839 | D=101235 | E=21 | F=109053
+r34: A=Hillsborough County | B=1590203 | C=130441 | D=1459762 | E=706 | F=1589497
+r35: A=Holmes County | B=20514 | C=861 | D=19653 | E=1577 | F=18937
+r36: A=Indian River County | B=174452 | C=14664 | D=159788 | E=0 | F=174452
+r37: A=Jackson County | B=50393 | C=3074 | D=47319 | E=6399 | F=43994
+r38: A=Jefferson County | B=15894 | C=1384 | D=14510 | E=1260 | F=14634
+r39: A=Lafayette County | B=8679 | C=453 | D=8226 | E=1274 | F=7405
+r40: A=Lake County | B=461232 | C=77276 | D=383956 | E=508 | F=460724
+r41: A=Lee County | B=874890 | C=114068 | D=760822 | E=197 | F=874693
+r42: A=Leon County | B=306539 | C=14341 | D=292198 | E=1495 | F=305044
+r43: A=Levy County | B=47095 | C=4180 | D=42915 | E=0 | F=47095
+r44: A=Liberty County | B=8396 | C=422 | D=7974 | E=1860 | F=6536
+r45: A=Madison County | B=18604 | C=636 | D=17968 | E=1513 | F=17091
+r46: A=Manatee County | B=480016 | C=80306 | D=399710 | E=116 | F=479900
+r47: A=Marion County | B=447170 | C=71262 | D=375908 | E=5498 | F=441672
+r48: A=Martin County | B=167329 | C=8898 | D=158431 | E=2132 | F=165197
+r49: A=Miami-Dade County | B=2844680 | C=142913 | D=2701767 | E=9567 | F=2835113
+r50: A=Monroe County | B=84154 | C=1280 | D=82874 | E=2 | F=84152
+r51: A=Nassau County | B=109289 | C=18937 | D=90352 | E=65 | F=109224
+r52: A=Okaloosa County | B=228882 | C=17214 | D=211668 | E=1397 | F=227485
+r53: A=Okeechobee County | B=40894 | C=1250 | D=39644 | E=2117 | F=38777
+r54: A=Orange County | B=1567273 | C=137365 | D=1429908 | E=2893 | F=1564380
+r55: A=Osceola County | B=504401 | C=115745 | D=388656 | E=292 | F=504109
+r56: A=Palm Beach County | B=1563556 | C=71365 | D=1492191 | E=2722 | F=1560834
+r57: A=Pasco County | B=660858 | C=98967 | D=561891 | E=664 | F=660194
+r58: A=Pinellas County | B=967183 | C=8076 | D=959107 | E=911 | F=966272
+r59: A=Polk County | B=865952 | C=140906 | D=725046 | E=3284 | F=862668
+r60: A=Putnam County | B=77097 | C=3776 | D=73321 | E=500 | F=76597
+r61: A=St. Johns County | B=357851 | C=84426 | D=273425 | E=199 | F=357652
+r62: A=St. Lucie County | B=406094 | C=76868 | D=329226 | E=129 | F=405965
+r63: A=Santa Rosa County | B=217328 | C=29328 | D=188000 | E=4523 | F=212805
+r64: A=Sarasota County | B=496989 | C=62983 | D=434006 | E=5 | F=496984
+r65: A=Seminole County | B=498234 | C=27378 | D=470856 | E=134 | F=498100
+r66: A=Sumter County | B=168177 | C=38425 | D=129752 | E=7764 | F=160413
+r67: A=Suwannee County | B=47758 | C=4284 | D=43474 | E=2646 | F=45112
+r68: A=Taylor County | B=22114 | C=318 | D=21796 | E=1687 | F=20427
+r69: A=Union County | B=16410 | C=263 | D=16147 | E=4375 | F=12035
+r70: A=Volusia County | B=609656 | C=56113 | D=553543 | E=1730 | F=607926
+r71: A=Wakulla County | B=38859 | C=5095 | D=33764 | E=2359 | F=36500
+r72: A=Walton County | B=94975 | C=19670 | D=75305 | E=1470 | F=93505
+r73: A=Washington County | B=27376 | C=2058 | D=25318 | E=2260 | F=25116
+r74: (blank)
+r75: A=Notes:
+r76: A=1 Includes Census Count Question Resolution revisions for the City of Hampton and Bradford...
+r77: (blank)
+r78: A=Sources: US Census Bureau (2020 Census) and University of Florida, Bureau of Economic and ...

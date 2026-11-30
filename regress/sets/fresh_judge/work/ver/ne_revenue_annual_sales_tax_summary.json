@@ -1,0 +1,35 @@
+{
+ "id": "ne_revenue_annual_sales_tax_summary",
+ "answers": [
+  {
+   "id": "ne_revenue_annual_sales_tax_summary#1",
+   "answer": "7",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\n# Row 4 onwards contains data\ndata = df.iloc[4:63, [0, 5]].dropna()\ndata.columns = ['Year', 'Combined_Net_Taxable_Sales']\ndata['Year'] = data['Year'].astype(str).str.extract(r'(\\d{4})')[0].astype(int)\ndata['Combined_Net_Taxable_Sales'] = pd.to_numeric(data['Combined_Net_Taxable_Sales'])\nsubset = data[(data['Year'] >= 2010) & (data['Year'] <= 2019)]\nresult = int((subset['Combined_Net_Taxable_Sales'] > 30_000_000_000).sum())"
+  },
+  {
+   "id": "ne_revenue_annual_sales_tax_summary#2",
+   "answer": "6157969452.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\ndata = df.iloc[4:63, [0, 3]].dropna()\ndata.columns = ['Year', 'Motor_Vehicles_Sales']\ndata['Year'] = data['Year'].astype(str).str.extract(r'(\\d{4})')[0].astype(int)\ndata['Motor_Vehicles_Sales'] = pd.to_numeric(data['Motor_Vehicles_Sales'])\nsubset = data[(data['Year'] >= 2021) & (data['Year'] <= 2025)]\nresult = float(subset['Motor_Vehicles_Sales'].mean())"
+  },
+  {
+   "id": "ne_revenue_annual_sales_tax_summary#3",
+   "answer": "127131167782",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\ndata = df.iloc[4:63, [0, 1]].dropna()\ndata.columns = ['Year', 'Other_Than_MV']\ndata['Year'] = data['Year'].astype(str).str.extract(r'(\\d{4})')[0].astype(int)\ndata['Other_Than_MV'] = pd.to_numeric(data['Other_Than_MV'])\nsubset = data[(data['Year'] >= 2021) & (data['Year'] <= 2023)]\nresult = int(subset['Other_Than_MV'].sum())"
+  },
+  {
+   "id": "ne_revenue_annual_sales_tax_summary#4",
+   "answer": "150375928576",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\ndata = df.iloc[4:63, [0, 5]].dropna()\ndata.columns = ['Year', 'Combined_Net_Taxable_Sales']\ndata['Year'] = data['Year'].astype(str).str.extract(r'(\\d{4})')[0].astype(int)\ndata['Combined_Net_Taxable_Sales'] = pd.to_numeric(data['Combined_Net_Taxable_Sales'])\nsubset = data[(data['Year'] >= 2022) & (data['Year'] <= 2024)]\nresult = int(subset['Combined_Net_Taxable_Sales'].sum())"
+  },
+  {
+   "id": "ne_revenue_annual_sales_tax_summary#5",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\ndata = df.iloc[4:63, [0, 3]].dropna()\ndata.columns = ['Year', 'Motor_Vehicles_Sales']\ndata['Year'] = data['Year'].astype(str).str.extract(r'(\\d{4})')[0]\ndata['Motor_Vehicles_Sales'] = pd.to_numeric(data['Motor_Vehicles_Sales'], errors='coerce')\nmax_row = data.loc[data['Motor_Vehicles_Sales'].idxmax()]\nresult = str(max_row['Year'])"
+  },
+  {
+   "id": "ne_revenue_annual_sales_tax_summary#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ne_revenue_annual_sales_tax_summary.xlsx', sheet_name='Annual Summary', header=None)\ndata = df.iloc[4:63, [0, 5]].dropna()\ndata.columns = ['Year', 'Combined_Net_Taxable_Sales']\ndata['Year'] = data['Year'].astype(str).str.extract(r'(\\d{4})')[0].astype(int)\ndata['Combined_Net_Taxable_Sales'] = pd.to_numeric(data['Combined_Net_Taxable_Sales'])\nval_2022 = data[data['Year'] == 2022]['Combined_Net_Taxable_Sales'].values[0]\nresult = \"yes\" if val_2022 > 50_000_000_000 else \"no\""
+  }
+ ]
+}

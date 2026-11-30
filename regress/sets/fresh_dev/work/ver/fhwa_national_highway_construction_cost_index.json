@@ -1,0 +1,35 @@
+{
+ "id": "fhwa_national_highway_construction_cost_index",
+ "answers": [
+  {
+   "id": "fhwa_national_highway_construction_cost_index#1",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nresult = int((df['NHCCI'] > 3.0).sum())"
+  },
+  {
+   "id": "fhwa_national_highway_construction_cost_index#2",
+   "answer": "1.9258558685",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nresult = float(df[df['quarter'].str.startswith('2020')]['NHCCI-Seasonally-Adjusted'].mean())"
+  },
+  {
+   "id": "fhwa_national_highway_construction_cost_index#3",
+   "answer": "3.613296747",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nresult = float(df[df['quarter'].str.startswith('2021')]['grp9-pct-change-Asphalt'].sum())"
+  },
+  {
+   "id": "fhwa_national_highway_construction_cost_index#4",
+   "answer": "3.407998845",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nresult = float(df[df['quarter'].str.startswith('2022')]['grp9-pct-change-Bridge'].sum())"
+  },
+  {
+   "id": "fhwa_national_highway_construction_cost_index#5",
+   "answer": "[\"2024 Q3\", \"2025 Q3\", \"2024 Q4\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nresult = df.nlargest(3, 'NHCCI')['quarter'].tolist()"
+  },
+  {
+   "id": "fhwa_national_highway_construction_cost_index#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('fhwa_national_highway_construction_cost_index.csv')\nvals = df[df['quarter'].str.startswith('2021')]['NHCCI-Seasonally-Adjusted'].values\nresult = 'yes' if all(vals[i] < vals[i+1] for i in range(len(vals)-1)) else 'no'"
+  }
+ ]
+}

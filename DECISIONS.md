@@ -8,8 +8,9 @@ don't have to reverse-engineer the reasoning.
 ## A worksheet's limits read the cells it holds; a cell of text under a date format is its text (2026-11-30)
 
 Found the same way as the entry below: by uploading our own real workbooks to the deployed web app. Of the 95
-Excel files in `regress/sets/fresh_dev/workbooks` (the workbooks of the rounds built so far), the web upload
-refused 27; seven of them for no reason the person could act on.
+Excel files then in `regress/sets/fresh_dev/workbooks` (the first two rounds' and the third round's downloads, both of
+its halves before the split), the web upload refused 27; seven of them for no reason the person could act on. The
+counts below are of those files; the questions counted are the first two rounds' 320.
 
 - **A declared range is not a sheet's size** (`web/public/lib/workbook-import.js` `filledRange`, `convert`). A sheet
   formatted down a whole column declares all 1,048,576 rows, one formatted across 16,384 columns. The importer held

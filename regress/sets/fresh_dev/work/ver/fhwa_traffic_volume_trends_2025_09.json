@@ -1,0 +1,35 @@
+{
+ "id": "fhwa_traffic_volume_trends_2025_09",
+ "answers": [
+  {
+   "id": "fhwa_traffic_volume_trends_2025_09#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_traffic_volume_trends_2025_09.xlsx', sheet_name='Page 4', header=None)\nstart_idx = df[df[0] == 'South Atlantic'].index[0]\nend_idx = df[df[0] == 'North Central'].index[0]\nsub_df = df.iloc[start_idx+1:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[11], errors='coerce').notna()]\nresult = int((pd.to_numeric(sub_df[4], errors='coerce') > 1000).sum())"
+  },
+  {
+   "id": "fhwa_traffic_volume_trends_2025_09#2",
+   "answer": "45",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_traffic_volume_trends_2025_09.xlsx', sheet_name='Page 4', header=None)\nstart_idx = df[df[0] == 'South Gulf'].index[0]\nend_idx = df[df[0] == 'West'].index[0]\nsub_df = df.iloc[start_idx+1:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[11], errors='coerce').notna()]\nstations = pd.to_numeric(sub_df[3], errors='coerce')\nresult = float(stations.mean())"
+  },
+  {
+   "id": "fhwa_traffic_volume_trends_2025_09#3",
+   "answer": "[\"California\", \"Arizona\", \"Colorado\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_traffic_volume_trends_2025_09.xlsx', sheet_name='Page 4', header=None)\nstart_idx = df[df[0] == 'West'].index[0]\nend_idx = df[df[0] == 'TOTALS'].index[0]\nsub_df = df.iloc[start_idx+1:end_idx].copy()\nsub_df = sub_df[pd.to_numeric(sub_df[11], errors='coerce').notna()]\nsub_df['miles'] = pd.to_numeric(sub_df[4], errors='coerce')\nsub_df = sub_df.sort_values(by='miles', ascending=False)\nresult = sub_df[0].head(3).tolist()"
+  },
+  {
+   "id": "fhwa_traffic_volume_trends_2025_09#4",
+   "answer": "25212",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_traffic_volume_trends_2025_09.xlsx', sheet_name='Page 6', header=None)\nvalid_rows = df[pd.to_numeric(df[11], errors='coerce').notna()].copy()\nvalid_rows['cmiles'] = pd.to_numeric(valid_rows[4], errors='coerce')\nvalid_rows['change'] = pd.to_numeric(valid_rows[6], errors='coerce')\ndeclined = valid_rows[valid_rows['change'] < 0]\nresult = int(declined['cmiles'].sum())"
+  },
+  {
+   "id": "fhwa_traffic_volume_trends_2025_09#5",
+   "answer": "26817",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_traffic_volume_trends_2025_09.xlsx', sheet_name='Page 5', header=None)\nstart_idx = df[df[0] == 'South Atlantic'].index[0]\nend_idx = df[df[0] == 'North Central'].index[0]\nsub_df = df.iloc[start_idx+1:end_idx].copy()\nsub_df = sub_df[pd.to_numeric(sub_df[11], errors='coerce').notna()]\nsub_df['stations'] = pd.to_numeric(sub_df[3], errors='coerce')\nsub_df['cmiles'] = pd.to_numeric(sub_df[4], errors='coerce')\nresult = int(sub_df[sub_df['stations'] >= 50]['cmiles'].sum())"
+  },
+  {
+   "id": "fhwa_traffic_volume_trends_2025_09#6",
+   "answer": "Texas",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_traffic_volume_trends_2025_09.xlsx', sheet_name='Page 4', header=None)\nvalid_rows = df[pd.to_numeric(df[11], errors='coerce').notna()].copy()\nvalid_rows['cmiles'] = pd.to_numeric(valid_rows[4], errors='coerce')\ncal_miles = valid_rows[valid_rows[0] == 'California']['cmiles'].values[0]\ntex_miles = valid_rows[valid_rows[0] == 'Texas']['cmiles'].values[0]\nresult = 'California' if cal_miles > tex_miles else 'Texas'"
+  }
+ ]
+}

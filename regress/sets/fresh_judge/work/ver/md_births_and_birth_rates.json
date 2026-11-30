@@ -1,0 +1,35 @@
+{
+ "id": "md_births_and_birth_rates",
+ "answers": [
+  {
+   "id": "md_births_and_birth_rates#1",
+   "answer": "752627",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = int(df[(df['Year'] >= 2000) & (df['Year'] <= 2009)]['Number of Births'].sum())"
+  },
+  {
+   "id": "md_births_and_birth_rates#2",
+   "answer": "14.88",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = round(float(df[(df['Year'] >= 1990) & (df['Year'] <= 1999)]['Birth Rate'].mean()), 2)"
+  },
+  {
+   "id": "md_births_and_birth_rates#3",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = int((df['Birth Rate'] >= 25.0).sum())"
+  },
+  {
+   "id": "md_births_and_birth_rates#4",
+   "answer": "511597",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = int(df[(df['Year'] >= 2010) & (df['Year'] <= 2016)]['Number of Births'].sum())"
+  },
+  {
+   "id": "md_births_and_birth_rates#5",
+   "answer": "1990",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nmax_year = df.loc[df['Number of Births'].idxmax(), 'Year']\nresult = str(int(max_year))"
+  },
+  {
+   "id": "md_births_and_birth_rates#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = 'yes' if (df['Birth Rate'] < 12.0).any() else 'no'"
+  }
+ ]
+}

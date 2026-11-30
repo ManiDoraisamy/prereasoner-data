@@ -1,0 +1,12 @@
+{
+ "file": "irs_soi_historical_table_20.xlsx",
+ "sheets": [
+  {
+   "name": "FY2024",
+   "rows": 189,
+   "cols": 43,
+   "shown_whole": true
+  }
+ ],
+ "chars": 63384
+}

@@ -1,0 +1,94 @@
+{
+ "id": "irs_soi_historical_table_20",
+ "file": "irs_soi_historical_table_20.xlsx",
+ "questions": [
+  {
+   "question": "fy 2023 total air transportation taxes (persons, international travel, property) in thousands",
+   "sheet": "FY2024",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "19165405",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\ncol_2023 = None\nfor c in range(df.shape[1]):\n    if '2023' in str(df.iloc[2, c]):\n        col_2023 = c\n        break\n\ntarget_prefixes = [\n    'Transportation of persons by air',\n    'Use of international air travel facilities',\n    'Transportation of property by air'\n]\ntotal = 0\nfor r in range(df.shape[0]):\n    label = str(df.iloc[r, 0]).strip()\n    if any(label.startswith(p) for p in target_prefixes):\n        total += float(df.iloc[r, col_2023])\nresult = int(total)",
+   "qid": "irs_soi_historical_table_20#1",
+   "pass1": true,
+   "result": 19165405,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average annual firearms and ammunition tax liability from fy 2020 to fy 2024 in thousands",
+   "sheet": "FY2024",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "951121",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\nyears = ['2020', '2021', '2022', '2023', '2024']\nyear_cols = []\nfor yr in years:\n    for c in range(df.shape[1]):\n        if yr in str(df.iloc[2, c]):\n            year_cols.append(c)\n            break\n\nfor r in range(df.shape[0]):\n    if 'Firearms and ammunition' in str(df.iloc[r, 0]):\n        vals = [float(df.iloc[r, c]) for c in year_cols]\n        result = sum(vals) / len(vals)\n        break",
+   "qid": "irs_soi_historical_table_20#2",
+   "pass1": true,
+   "result": 951121.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many of the six domestic and imported categories for distilled spirits, wine, and beer reported tax liabilities exceeding 500 million dollars (500,000 thousand dollars) in fiscal year 2022?",
+   "sheet": "FY2024",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\ncol_2022 = None\nfor c in range(df.shape[1]):\n    if '2022' in str(df.iloc[2, c]):\n        col_2022 = c\n        break\n\n# Excel rows 144, 145 (distilled spirits), 147, 148 (wine), 150, 151 (beer)\ntarget_rows = [143, 144, 146, 147, 149, 150]\ncount = sum(1 for r in target_rows if float(df.iloc[r, col_2022]) > 500000)\nresult = count",
+   "qid": "irs_soi_historical_table_20#3",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total excise tax collected across all four underground and surface coal mining categories in fiscal year 2024, in thousands of dollars?",
+   "sheet": "FY2024",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "256658",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\ncol_2024 = None\nfor c in range(df.shape[1]):\n    if '2024' in str(df.iloc[2, c]):\n        col_2024 = c\n        break\n\n# Excel rows 80, 81, 83, 84 correspond to the four specific coal rate lines\ncoal_rows = [79, 80, 82, 83]\nresult = int(sum(float(df.iloc[r, col_2024]) for r in coal_rows))",
+   "qid": "irs_soi_historical_table_20#4",
+   "pass1": true,
+   "result": 256658,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "fiscal year with highest total irs excise tax collections between 2015 and 2020",
+   "sheet": "FY2024",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2018",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\nyears = ['2015', '2016', '2017', '2018', '2019', '2020']\nyear_cols = {}\nfor yr in years:\n    for c in range(df.shape[1]):\n        if yr in str(df.iloc[2, c]):\n            year_cols[yr] = c\n            break\n\nirs_total_row = 9  # Excel row 10\nbest_yr = max(year_cols, key=lambda yr: float(df.iloc[irs_total_row, year_cols[yr]]))\nresult = str(best_yr)",
+   "qid": "irs_soi_historical_table_20#5",
+   "pass1": true,
+   "result": "2018",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three taxes on facilities and services generated the highest excise collections in fiscal year 2023?",
+   "sheet": "FY2024",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Transportation of persons by air\", \"Use of international air travel facilities\", \"Transportation of property by air\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\ncol_2023 = None\nfor c in range(df.shape[1]):\n    if '2023' in str(df.iloc[2, c]):\n        col_2023 = c\n        break\n\n# Facilities and services lines: Excel rows 93 to 97 (indices 92 to 96)\nservice_rows = list(range(92, 97))\nitems = []\nfor r in service_rows:\n    name = str(df.iloc[r, 0]).strip()\n    val = float(df.iloc[r, col_2023])\n    items.append((name, val))\n\nitems.sort(key=lambda x: x[1], reverse=True)\nresult = [x[0] for x in items[:3]]",
+   "qid": "irs_soi_historical_table_20#6",
+   "pass1": true,
+   "result": [
+    "Transportation of persons by air",
+    "Use of international air travel facilities",
+    "Transportation of property by air"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

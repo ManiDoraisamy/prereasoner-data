@@ -1,0 +1,36 @@
+{
+ "file": "ca_dof_e1_population_estimates_2026.xlsx",
+ "sheets": [
+  {
+   "name": "About the Data",
+   "rows": 23,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "E-1 CityCounty2026",
+   "rows": 606,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "E-1 CountyState2026",
+   "rows": 70,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "E-1H CityCounty2026",
+   "rows": 606,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "E-1H CountyState2026",
+   "rows": 70,
+   "cols": 4,
+   "shown_whole": true
+  }
+ ],
+ "chars": 71083
+}

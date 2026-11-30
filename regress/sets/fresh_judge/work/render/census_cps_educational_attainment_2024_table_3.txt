@@ -1,0 +1,60 @@
+FILE census_cps_educational_attainment_2024_table_3.xlsx (Excel workbook) with 1 sheet(s): ["attain03_2024"]
+
+### Sheet "attain03_2024": 55 rows x 23 columns (Excel rows 1..55, columns A..W)
+merged cells: F4:G4, P4:Q4, A39:W39, H4:I4, A51:W51, R4:S4, T4:U4, V4:W4, A45:W45, A1:W1, A16:W16, A54:W54, A7:W7, A25:W25, J4:K4, L4:M4, A27:W27, A4:A5, A50:W50, A3:W3, A55:W55, D4:E4, A2:W2, A33:W33, A53:W53, A52:W52, B4:C4, N4:O4
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 4 through 5
+r2: A=Table 3. Detailed Years of School Completed by People 25 Years and Over by Sex, Age Groups...
+r3: A=(Numbers in thousands. Civilian noninstitutionalized population.1)
+r4: A=Detailed years of school | B=All people | D=Male | F=Female | H=25 to 34 years old | J=35 to 54 years old | L=55 years and older | N=White | P=Non-Hispanic White | R=Black | T=Asian | V=Hispanic (of any race)
+r5: B=Number | C=Percent | D=Number | E=Percent | F=Number | G=Percent | H=Number | I=Percent | J=Number | K=Percent | L=Number | M=Percent | N=Number | O=Percent | P=Number | Q=Percent | R=Number | S=Percent | T=Number | U=Percent | V=Number | W=Percent
+r6: A=Total | B=229800 | C=100 | D=111700 | E=100 | F=118100 | G=100 | H=44880 | I=100 | J=84430 | K=100 | L=100500 | M=100 | N=177100 | O=100 | P=142700 | Q=100 | R=29300 | S=100 | T=15660 | U=100 | V=38930 | W=100
+r7: A=Elementary or High school, no diploma
+r8: A=Less than 1 year, no diploma | B=718 | C=0.3 | D=279 | E=0.3 | F=439 | G=0.4 | H=65 | I=0.1 | J=228 | K=0.3 | L=425 | M=0.4 | N=455 | O=0.3 | P=145 | Q=0.1 | R=106 | S=0.4 | T=125 | U=0.8 | V=355 | W=0.9
+r9: A=1st-4th grade, no diploma | B=1407 | C=0.6 | D=665 | E=0.6 | F=742 | G=0.6 | H=86 | I=0.2 | J=419 | K=0.5 | L=902 | M=0.9 | N=1169 | O=0.7 | P=148 | Q=0.1 | R=79 | S=0.3 | T=70 | U=0.4 | V=1148 | W=2.9
+r10: A=5th-6th grade, no diploma | B=2826 | C=1.2 | D=1481 | E=1.3 | F=1344 | G=1.1 | H=223 | I=0.5 | J=1120 | K=1.3 | L=1483 | M=1.5 | N=2285 | O=1.3 | P=216 | Q=0.2 | R=175 | S=0.6 | T=224 | U=1.4 | V=2300 | W=5.9
+r11: A=7th-8th grade, no diploma | B=3092 | C=1.3 | D=1592 | E=1.4 | F=1500 | G=1.3 | H=313 | I=0.7 | J=1097 | K=1.3 | L=1682 | M=1.7 | N=2378 | O=1.3 | P=1083 | Q=0.8 | R=291 | S=1 | T=235 | U=1.5 | V=1502 | W=3.9
+r12: A=9th grade, no diploma | B=2836 | C=1.2 | D=1518 | E=1.4 | F=1317 | G=1.1 | H=380 | I=0.8 | J=1153 | K=1.4 | L=1302 | M=1.3 | N=2244 | O=1.3 | P=883 | Q=0.6 | R=317 | S=1.1 | T=170 | U=1.1 | V=1474 | W=3.8
+r13: A=10th grade, no diploma | B=2844 | C=1.2 | D=1521 | E=1.4 | F=1323 | G=1.1 | H=371 | I=0.8 | J=977 | K=1.2 | L=1496 | M=1.5 | N=2160 | O=1.2 | P=1362 | Q=1 | R=425 | S=1.5 | T=141 | U=0.9 | V=848 | W=2.2
+r14: A=11th grade, no diploma | B=3167 | C=1.4 | D=1600 | E=1.4 | F=1567 | G=1.3 | H=523 | I=1.2 | J=1128 | K=1.3 | L=1517 | M=1.5 | N=2243 | O=1.3 | P=1509 | Q=1.1 | R=708 | S=2.4 | T=85 | U=0.5 | V=858 | W=2.2
+r15: A=12th grade, no diploma | B=2756 | C=1.2 | D=1528 | E=1.4 | F=1229 | G=1 | H=494 | I=1.1 | J=1037 | K=1.2 | L=1226 | M=1.2 | N=1936 | O=1.1 | P=1008 | Q=0.7 | R=544 | S=1.9 | T=161 | U=1 | V=1026 | W=2.6
+r16: A=Elementary or High school, GED
+r17: A=Less than 1 year, GED | B=35 | C=Z | D=23 | E=Z | F=12 | G=Z | H=1 | I=Z | J=15 | K=Z | L=19 | M=Z | N=20 | O=Z | P=19 | Q=Z | R=9 | S=Z | T=7 | U=Z | V=1 | W=Z
+r18: A=1st-4th grade, GED | B=120 | C=0.1 | D=68 | E=0.1 | F=52 | G=Z | H=25 | I=0.1 | J=49 | K=0.1 | L=46 | M=Z | N=90 | O=0.1 | P=76 | Q=0.1 | R=12 | S=Z | T=10 | U=0.1 | V=16 | W=Z
+r19: A=5th-6th grade, GED | B=54 | C=Z | D=35 | E=Z | F=18 | G=Z | H=6 | I=Z | J=18 | K=Z | L=30 | M=Z | N=44 | O=Z | P=31 | Q=Z | R=4 | S=Z | T=5 | U=Z | V=13 | W=Z
+r20: A=7th-8th grade, GED | B=263 | C=0.1 | D=147 | E=0.1 | F=116 | G=0.1 | H=36 | I=0.1 | J=77 | K=0.1 | L=151 | M=0.1 | N=223 | O=0.1 | P=181 | Q=0.1 | R=18 | S=0.1 | T=7 | U=Z | V=49 | W=0.1
+r21: A=9th grade, GED | B=569 | C=0.2 | D=304 | E=0.3 | F=265 | G=0.2 | H=105 | I=0.2 | J=219 | K=0.3 | L=246 | M=0.2 | N=430 | O=0.2 | P=352 | Q=0.2 | R=90 | S=0.3 | T=8 | U=Z | V=101 | W=0.3
+r22: A=10th grade, GED | B=1192 | C=0.5 | D=657 | E=0.6 | F=534 | G=0.5 | H=216 | I=0.5 | J=441 | K=0.5 | L=535 | M=0.5 | N=982 | O=0.6 | P=819 | Q=0.6 | R=127 | S=0.4 | T=18 | U=0.1 | V=186 | W=0.5
+r23: A=11th grade, GED | B=1854 | C=0.8 | D=1037 | E=0.9 | F=818 | G=0.7 | H=325 | I=0.7 | J=685 | K=0.8 | L=844 | M=0.8 | N=1463 | O=0.8 | P=1229 | Q=0.9 | R=269 | S=0.9 | T=17 | U=0.1 | V=272 | W=0.7
+r24: A=12th grade, GED | B=1843 | C=0.8 | D=1054 | E=0.9 | F=790 | G=0.7 | H=347 | I=0.8 | J=762 | K=0.9 | L=734 | M=0.7 | N=1375 | O=0.8 | P=971 | Q=0.7 | R=294 | S=1 | T=99 | U=0.6 | V=459 | W=1.2
+r25: A=High school diploma
+r26: A=High school diploma | B=58080 | C=25.3 | D=29760 | E=26.6 | F=28310 | G=24 | H=11410 | I=25.4 | J=19090 | K=22.6 | L=27580 | M=27.4 | N=44420 | O=25.1 | P=34120 | Q=23.9 | R=8996 | S=30.7 | T=2566 | U=16.4 | V=11660 | W=29.9
+r27: A=College, no degree
+r28: A=Less than 1 year college, no degree | B=4363 | C=1.9 | D=2091 | E=1.9 | F=2272 | G=1.9 | H=909 | I=2 | J=1317 | K=1.6 | L=2137 | M=2.1 | N=3482 | O=2 | P=2974 | Q=2.1 | R=586 | S=2 | T=116 | U=0.7 | V=571 | W=1.5
+r29: A=One year of college, no degree | B=10070 | C=4.4 | D=4651 | E=4.2 | F=5417 | G=4.6 | H=2026 | I=4.5 | J=3282 | K=3.9 | L=4760 | M=4.7 | N=7939 | O=4.5 | P=6748 | Q=4.7 | R=1490 | S=5.1 | T=250 | U=1.6 | V=1390 | W=3.6
+r30: A=Two years of college, no degree | B=12870 | C=5.6 | D=6202 | E=5.6 | F=6667 | G=5.6 | H=2305 | I=5.1 | J=4531 | K=5.4 | L=6033 | M=6 | N=9903 | O=5.6 | P=8198 | Q=5.7 | R=1987 | S=6.8 | T=464 | U=3 | V=1922 | W=4.9
+r31: A=Three years of college, no degree | B=3261 | C=1.4 | D=1729 | E=1.5 | F=1533 | G=1.3 | H=715 | I=1.6 | J=1192 | K=1.4 | L=1355 | M=1.3 | N=2433 | O=1.4 | P=1967 | Q=1.4 | R=600 | S=2 | T=125 | U=0.8 | V=509 | W=1.3
+r32: A=Four or more years of college, no degree | B=1604 | C=0.7 | D=893 | E=0.8 | F=711 | G=0.6 | H=347 | I=0.8 | J=600 | K=0.7 | L=657 | M=0.7 | N=1221 | O=0.7 | P=944 | Q=0.7 | R=189 | S=0.6 | T=100 | U=0.6 | V=306 | W=0.8
+r33: A=Associate's degree, vocational
+r34: A=Less than 1 year college, vocational/associate's | B=449 | C=0.2 | D=219 | E=0.2 | F=230 | G=0.2 | H=109 | I=0.2 | J=184 | K=0.2 | L=156 | M=0.2 | N=360 | O=0.2 | P=292 | Q=0.2 | R=58 | S=0.2 | T=13 | U=0.1 | V=78 | W=0.2
+r35: A=One year of college, vocational/associate's | B=1400 | C=0.6 | D=602 | E=0.5 | F=798 | G=0.7 | H=235 | I=0.5 | J=489 | K=0.6 | L=675 | M=0.7 | N=1126 | O=0.6 | P=954 | Q=0.7 | R=181 | S=0.6 | T=41 | U=0.3 | V=205 | W=0.5
+r36: A=Two years of college, vocational/associate's | B=6971 | C=3 | D=3462 | E=3.1 | F=3509 | G=3 | H=1239 | I=2.8 | J=2458 | K=2.9 | L=3275 | M=3.3 | N=5591 | O=3.2 | P=4872 | Q=3.4 | R=866 | S=3 | T=307 | U=2 | V=814 | W=2.1
+r37: A=Three years of college, vocational/associate's | B=1005 | C=0.4 | D=473 | E=0.4 | F=532 | G=0.5 | H=213 | I=0.5 | J=420 | K=0.5 | L=372 | M=0.4 | N=764 | O=0.4 | P=631 | Q=0.4 | R=113 | S=0.4 | T=68 | U=0.4 | V=155 | W=0.4
+r38: A=Four or more years of college, vocational/associate's | B=1014 | C=0.4 | D=522 | E=0.5 | F=492 | G=0.4 | H=211 | I=0.5 | J=364 | K=0.4 | L=439 | M=0.4 | N=787 | O=0.4 | P=652 | Q=0.5 | R=128 | S=0.4 | T=57 | U=0.4 | V=157 | W=0.4
+r39: A=Associate's degree, academic
+r40: A=Less than 1 year college, academic/associate's | B=155 | C=0.1 | D=81 | E=0.1 | F=74 | G=0.1 | H=27 | I=0.1 | J=62 | K=0.1 | L=66 | M=0.1 | N=111 | O=0.1 | P=78 | Q=0.1 | R=27 | S=0.1 | T=13 | U=0.1 | V=37 | W=0.1
+r41: A=One year of college, academic/associate's | B=895 | C=0.4 | D=391 | E=0.3 | F=505 | G=0.4 | H=203 | I=0.5 | J=349 | K=0.4 | L=343 | M=0.3 | N=684 | O=0.4 | P=601 | Q=0.4 | R=150 | S=0.5 | T=35 | U=0.2 | V=101 | W=0.3
+r42: A=Two years of college, academic/associate's | B=9756 | C=4.2 | D=4060 | E=3.6 | F=5696 | G=4.8 | H=1710 | I=3.8 | J=3578 | K=4.2 | L=4467 | M=4.4 | N=7747 | O=4.4 | P=6688 | Q=4.7 | R=1301 | S=4.4 | T=410 | U=2.6 | V=1188 | W=3.1
+r43: A=Three years of college, academic/associate's | B=1693 | C=0.7 | D=751 | E=0.7 | F=942 | G=0.8 | H=423 | I=0.9 | J=728 | K=0.9 | L=542 | M=0.5 | N=1326 | O=0.7 | P=1104 | Q=0.8 | R=204 | S=0.7 | T=77 | U=0.5 | V=241 | W=0.6
+r44: A=Four or more years of college, academic/associate's | B=1722 | C=0.7 | D=806 | E=0.7 | F=916 | G=0.8 | H=416 | I=0.9 | J=666 | K=0.8 | L=640 | M=0.6 | N=1245 | O=0.7 | P=951 | Q=0.7 | R=284 | S=1 | T=80 | U=0.5 | V=355 | W=0.9
+r45: A=Bachelor's degree or higher
+r46: A=Bachelor's degree | B=54560 | C=23.7 | D=25730 | E=23 | F=28820 | G=24.4 | H=13120 | I=29.2 | J=21320 | K=25.3 | L=20110 | M=20 | N=42500 | O=24 | P=37200 | Q=26.1 | R=5378 | S=18.4 | T=5221 | U=33.3 | V=6069 | W=15.6
+r47: A=Master's degree2 | B=26010 | C=11.3 | D=11250 | E=10.1 | F=14760 | G=12.5 | H=4499 | I=10 | J=10950 | K=13 | L=10560 | M=10.5 | N=19560 | O=11 | P=17850 | Q=12.5 | R=2622 | S=8.9 | T=3206 | U=20.5 | V=1968 | W=5.1
+r48: A=Professional degree | B=3211 | C=1.4 | D=1707 | E=1.5 | F=1504 | G=1.3 | H=427 | I=1 | J=1229 | K=1.5 | L=1555 | M=1.5 | N=2596 | O=1.5 | P=2383 | Q=1.7 | R=214 | S=0.7 | T=351 | U=2.2 | V=251 | W=0.6
+r49: A=Doctorate degree | B=5113 | C=2.2 | D=2800 | E=2.5 | F=2313 | G=2 | H=818 | I=1.8 | J=2192 | K=2.6 | L=2103 | M=2.1 | N=3781 | O=2.1 | P=3479 | Q=2.4 | R=461 | S=1.6 | T=775 | U=4.9 | V=349 | W=0.9
+r50: A="Z" represents rounds to zero. 0 represents true zero.
+r51: A=1 Plus armed forces living off post or with their families on post.
+r52: A=2 Detail on graduate school attendance and length of master's degree program, available in...
+r53: A=Details may not sum to totals due to rounding.
+r54: A=Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Sup...
+r55: A=Information on confidentiality protection, sampling error, nonsampling error, and definiti...

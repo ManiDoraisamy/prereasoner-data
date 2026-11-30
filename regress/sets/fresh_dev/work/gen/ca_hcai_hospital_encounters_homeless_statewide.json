@@ -1,0 +1,66 @@
+{
+ "id": "ca_hcai_hospital_encounters_homeless_statewide",
+ "file": "ca_hcai_hospital_encounters_homeless_statewide.xlsx",
+ "questions": [
+  {
+   "question": "homeless ed visits for patients aged 19 and older in 2023-2024",
+   "sheet": "statewide-PEH",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "694912",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nfiltered = df[(df['EncounterType'] == 'ED') & (df['Demographic'] == 'AGEGROUP') & (df['DemographicValue'] != '0 to 18')]\nresult = int(filtered['Homeless'].sum())",
+   "qid": "ca_hcai_hospital_encounters_homeless_statewide#1"
+  },
+  {
+   "question": "average homeless ed encounters per age group in 2023-2024",
+   "sheet": "statewide-PEH",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "176542.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nfiltered = df[(df['EncounterType'] == 'ED') & (df['Demographic'] == 'AGEGROUP')]\nresult = float(filtered['Homeless'].mean())",
+   "qid": "ca_hcai_hospital_encounters_homeless_statewide#2"
+  },
+  {
+   "question": "how many payer categories had over 50,000 homeless ed visits in 2023-2024",
+   "sheet": "statewide-PEH",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nfiltered = df[(df['EncounterType'] == 'ED') & (df['Demographic'] == 'PAYER') & (df['Homeless'] > 50000)]\nresult = int(len(filtered))",
+   "qid": "ca_hcai_hospital_encounters_homeless_statewide#3"
+  },
+  {
+   "question": "Among homeless individuals admitted to inpatient care during 2023-2024, what was the combined number of encounters for patients under 40 years of age?",
+   "sheet": "statewide-PEH",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "92964",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nfiltered = df[(df['EncounterType'] == 'IP') & (df['Demographic'] == 'AGEGROUP') & (df['DemographicValue'].isin(['0 to 18', '19 to 39']))]\nresult = int(filtered['Homeless'].sum())",
+   "qid": "ca_hcai_hospital_encounters_homeless_statewide#4"
+  },
+  {
+   "question": "Which two racial or ethnic groups had the largest numbers of homeless emergency department encounters during 2023-2024?",
+   "sheet": "statewide-PEH",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"White\", \"Hispanic\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nfiltered = df[(df['EncounterType'] == 'ED') & (df['Demographic'] == 'RACEGROUP')]\ntop2 = filtered.sort_values(by='Homeless', ascending=False).head(2)\nresult = top2['DemographicValue'].tolist()",
+   "qid": "ca_hcai_hospital_encounters_homeless_statewide#5"
+  },
+  {
+   "question": "Between male and female patients experiencing homelessness, which sex had a higher number of inpatient encounters in 2023-2024?",
+   "sheet": "statewide-PEH",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Male",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_hcai_hospital_encounters_homeless_statewide.xlsx', sheet_name='statewide-PEH')\nfiltered = df[(df['EncounterType'] == 'IP') & (df['Demographic'] == 'SEX')]\ntop = filtered.sort_values(by='Homeless', ascending=False).iloc[0]\nresult = str(top['DemographicValue'])",
+   "qid": "ca_hcai_hospital_encounters_homeless_statewide#6"
+  }
+ ]
+}

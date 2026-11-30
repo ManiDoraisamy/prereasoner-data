@@ -1,0 +1,35 @@
+{
+ "id": "fl_edr_population_estimates_2026",
+ "answers": [
+  {
+   "id": "fl_edr_population_estimates_2026#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fl_edr_population_estimates_2026.xlsx', sheet_name='County', header=None)\n# Header is at row index 2 (Excel row 3)\n# Data rows are from index 6 to 72 (Excel rows 7 to 73)\ncounties_df = df.iloc[6:73].copy()\npop_col = counties_df[1].astype(float)\nresult = int((pop_col >= 1_000_000).sum())"
+  },
+  {
+   "id": "fl_edr_population_estimates_2026#2",
+   "answer": "628693",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fl_edr_population_estimates_2026.xlsx', sheet_name='County', header=None)\ncounties_df = df.iloc[6:73].copy()\ncounties_df[1] = counties_df[1].astype(float)\ncounties_df[2] = counties_df[2].astype(float)\nover_1m = counties_df[counties_df[1] >= 1_000_000]\nresult = int(over_1m[2].sum())"
+  },
+  {
+   "id": "fl_edr_population_estimates_2026#3",
+   "answer": "354121",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fl_edr_population_estimates_2026.xlsx', sheet_name='County', header=None)\ncounties_df = df.iloc[6:73].copy()\npop_col = counties_df[1].astype(float)\nresult = int(round(pop_col.mean()))"
+  },
+  {
+   "id": "fl_edr_population_estimates_2026#4",
+   "answer": "29228",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fl_edr_population_estimates_2026.xlsx', sheet_name='County', header=None)\ncounties_df = df.iloc[6:73].copy()\ninmates_col = counties_df[4].astype(float)\nresult = int(inmates_col[inmates_col > 5000].sum())"
+  },
+  {
+   "id": "fl_edr_population_estimates_2026#5",
+   "answer": "[\"Miami-Dade County\", \"Broward County\", \"Hillsborough County\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fl_edr_population_estimates_2026.xlsx', sheet_name='County', header=None)\ncounties_df = df.iloc[6:73].copy()\ncounties_df[1] = counties_df[1].astype(float)\ntop3 = counties_df.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "fl_edr_population_estimates_2026#6",
+   "answer": "Orange County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fl_edr_population_estimates_2026.xlsx', sheet_name='County', header=None)\ncounties_df = df.iloc[6:73].copy()\ntwo_counties = counties_df[counties_df[0].isin(['Orange County', 'Hillsborough County'])].copy()\ntwo_counties[2] = two_counties[2].astype(float)\nresult = two_counties.sort_values(by=2, ascending=False).iloc[0][0]"
+  }
+ ]
+}

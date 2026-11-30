@@ -12,8 +12,11 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
   wtq_test_sample(n, seed, exclude)  a seeded sample of the test ids, leaving out the ids already sampled
   databench(split)            DataBench train 001-049, dev 050-065 (graded as the dev measurement graded), test 066-080
                               (graded by databench_eval's own default_compare: regress/databench_compare.py)
-  fresh_dev()                 our 320 questions on 71 public US government workbooks (sets/fresh_dev; its second
-                              round, FD-0209 on: 144 on 27 workbooks of other publications, 2026-11-29)
+  fresh_dev()                 our 507 questions on 103 public US government workbooks (sets/fresh_dev; its second
+                              round, FD-0209 on: 144 on 27 workbooks of other publications, 2026-11-29; its third,
+                              FD-0353 on: 187 on 32 workbooks, the find half of 2026-11-30)
+  fresh_judge()               the third round's judge half: 186 questions on 32 workbooks, read for totals only by
+                              regress/run_frozen.py --set judge, never for development
   fresh_frozen(), fresh_unseen()  the frozen sets on other such workbooks, read only by regress/run_frozen.py
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
   schema_column_verdicts()    two blind judges' verdicts on what a Schema.org property head fires on the development
@@ -417,7 +420,8 @@ def databench(split: str = "dev", max_rows: int | None = None) -> list[Item]:
 FRESH_DEV = SETS / "fresh_dev"
 FRESH_FROZEN = SETS / "fresh_frozen"
 FRESH_UNSEEN = SETS / "fresh_unseen"
-FRESH_ROOTS = {"fd": FRESH_DEV, "ff": FRESH_FROZEN, "fu": FRESH_UNSEEN}     # a fresh item's id prefix -> its set's folder
+FRESH_JUDGE = SETS / "fresh_judge"
+FRESH_ROOTS = {"fd": FRESH_DEV, "ff": FRESH_FROZEN, "fu": FRESH_UNSEEN, "fj": FRESH_JUDGE}     # a fresh item's id prefix -> its set's folder
 RELATIVE = 1e-4
 SERIAL_FIRST, SERIAL_LAST = 1, 2958465     # Excel's serial days (1900-01-01 .. 9999-12-31)
 _fresh_common = None
@@ -634,6 +638,22 @@ def fresh_frozen() -> list[Item]:
             answer_type, gold = row["answer_type"], row["gold"]
             items.append(Item(f"ff/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_FROZEN),
+                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), None, []))
+    return items
+
+
+def fresh_judge() -> list[Item]:
+    """The judge half of fresh dev's third round (sets/fresh_judge, 2026-11-30): questions on 32 public US government
+    workbooks built as the find half was (fresh_dev, FD-0353 on) and split from it by workbook, so that a change written
+    from the find half is judged on workbooks it was not written for. Graded by the fresh sets' rules, by the key alone.
+    Read for totals only (regress/run_frozen.py --set judge) and never for development: nothing else loads it."""
+    items = []
+    with open(FRESH_JUDGE / "questions.jsonl", encoding="utf-8") as source:
+        for line in source:
+            row = json.loads(line)
+            answer_type, gold = row["answer_type"], row["gold"]
+            items.append(Item(f"fj/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
+                              _fresh_loader(row["workbook_file"], FRESH_JUDGE),
                               lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), None, []))
     return items
 

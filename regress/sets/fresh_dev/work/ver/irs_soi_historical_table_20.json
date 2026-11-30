@@ -1,0 +1,35 @@
+{
+ "id": "irs_soi_historical_table_20",
+ "answers": [
+  {
+   "id": "irs_soi_historical_table_20#1",
+   "answer": "19165405",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\n\n# Find row 3 where years are located\nyear_row = df.iloc[2]\ncol_2023 = year_row[year_row.astype(str).str.contains('2023')].index[0]\n\ntarget_labels = [\n    'Transportation of persons by air',\n    'Use of international air travel facilities',\n    'Transportation of property by air'\n]\n\nmask = df[0].astype(str).str.strip().isin(target_labels)\nresult = int(df.loc[mask, col_2023].sum())\n"
+  },
+  {
+   "id": "irs_soi_historical_table_20#2",
+   "answer": "951121",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\nyear_row = df.iloc[2]\n\nyears = [str(y) for y in range(2020, 2025)]\ncols = [year_row[year_row.astype(str).str.startswith(y)].index[0] for y in years]\n\nrow_mask = df[0].astype(str).str.strip().str.startswith('Firearms and ammunition')\nvalues = df.loc[row_mask, cols].values.flatten().astype(float)\nresult = float(values.mean())\nif result.is_integer():\n    result = int(result)\n"
+  },
+  {
+   "id": "irs_soi_historical_table_20#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\nyear_row = df.iloc[2]\ncol_2022 = year_row[year_row.astype(str).str.contains('2022')].index[0]\n\n# Rows 144, 145, 147, 148, 150, 151 (0-indexed: 143, 144, 146, 147, 149, 150)\n# These correspond to domestic and imported distilled spirits, wine, and beer\ncategories_indices = [143, 144, 146, 147, 149, 150]\nvalues = pd.to_numeric(df.iloc[categories_indices, col_2022], errors='coerce')\nresult = int((values > 500000).sum())\n"
+  },
+  {
+   "id": "irs_soi_historical_table_20#4",
+   "answer": "256658",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\nyear_row = df.iloc[2]\ncol_2024 = year_row[year_row.astype(str).str.contains('2024')].index[0]\n\n# Coal categories are rows 80, 81, 83, 84 (0-indexed 79, 80, 82, 83)\ncoal_indices = [79, 80, 82, 83]\nvalues = pd.to_numeric(df.iloc[coal_indices, col_2024], errors='coerce')\nresult = int(values.sum())\n"
+  },
+  {
+   "id": "irs_soi_historical_table_20#5",
+   "answer": "2018",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\nyear_row = df.iloc[2]\n\nyears = [str(y) for y in range(2015, 2021)]\ncols = {y: year_row[year_row.astype(str).str.startswith(y)].index[0] for y in years}\n\n# Total IRS excise tax collections is in row index 9\nirs_total_row = df.iloc[9]\ncollections = {y: float(irs_total_row[c]) for y, c in cols.items()}\nresult = max(collections, key=collections.get)\n"
+  },
+  {
+   "id": "irs_soi_historical_table_20#6",
+   "answer": "[\"Transportation of persons by air\", \"Use of international air travel facilities\", \"Transportation of property by air\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_historical_table_20.xlsx', sheet_name='FY2024', header=None)\nyear_row = df.iloc[2]\ncol_2023 = year_row[year_row.astype(str).str.contains('2023')].index[0]\n\n# Facilities and services taxes are in rows 93 to 97 (0-indexed: 92 to 96)\nfacilities_df = df.iloc[92:97][[0, col_2023]].copy()\nfacilities_df[col_2023] = pd.to_numeric(facilities_df[col_2023], errors='coerce')\ntop3 = facilities_df.sort_values(by=col_2023, ascending=False).head(3)\nresult = top3[0].str.strip().tolist()\n"
+  }
+ ]
+}

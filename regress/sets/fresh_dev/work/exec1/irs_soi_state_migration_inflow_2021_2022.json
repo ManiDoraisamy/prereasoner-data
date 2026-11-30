@@ -1,0 +1,94 @@
+{
+ "id": "irs_soi_state_migration_inflow_2021_2022",
+ "file": "irs_soi_state_migration_inflow_2021_2022.csv",
+ "questions": [
+  {
+   "question": "Which three states were the largest origin sources of tax filers moving into Alabama between 2021 and 2022?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Georgia\", \"Florida\", \"Tennessee\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nal_states = df[(df['y2_statefips'] == 1) & (df['y1_statefips'] <= 56) & (df['y1_statefips'] != 1)]\ntop3 = al_states.sort_values(by='n1', ascending=False).head(3)\nresult = top3['y1_state_name'].tolist()",
+   "qid": "irs_soi_state_migration_inflow_2021_2022#1",
+   "pass1": true,
+   "result": [
+    "Georgia",
+    "Florida",
+    "Tennessee"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Texas and California, which state was the source of more individuals moving into Alabama from 2021 to 2022?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Texas",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nal_inflow = df[(df['y2_statefips'] == 1) & (df['y1_state_name'].isin(['Texas', 'California']))]\nresult = str(al_inflow.loc[al_inflow['n2'].idxmax(), 'y1_state_name'])",
+   "qid": "irs_soi_state_migration_inflow_2021_2022#2",
+   "pass1": true,
+   "result": "Texas",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of states sending at least 3,000 tax filers to alabama, 2021-2022",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nal_states = df[(df['y2_statefips'] == 1) & (df['y1_statefips'] <= 56) & (df['y1_statefips'] != 1)]\nresult = int((al_states['n1'] >= 3000).sum())",
+   "qid": "irs_soi_state_migration_inflow_2021_2022#3",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total agi in thousands for states sending at least 4,000 returns to alabama in 2021-2022",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1485345",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nal_states = df[(df['y2_statefips'] == 1) & (df['y1_statefips'] <= 56) & (df['y1_statefips'] != 1)]\nresult = int(al_states[al_states['n1'] >= 4000]['AGI'].sum())",
+   "qid": "irs_soi_state_migration_inflow_2021_2022#4",
+   "pass1": true,
+   "result": 1485345,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among the states that contributed at least 3,000 tax returns to Alabama between 2021 and 2022, what was the average number of individuals who moved?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10937",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nal_states = df[(df['y2_statefips'] == 1) & (df['y1_statefips'] <= 56) & (df['y1_statefips'] != 1)]\nresult = round(float(al_states[al_states['n1'] >= 3000]['n2'].mean()), 2)",
+   "qid": "irs_soi_state_migration_inflow_2021_2022#5",
+   "pass1": true,
+   "result": 10937.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total tax returns for states sending 3,000 or more filers to alabama, 2021-2022",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "28712",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nal_states = df[(df['y2_statefips'] == 1) & (df['y1_statefips'] <= 56) & (df['y1_statefips'] != 1)]\nresult = int(al_states[al_states['n1'] >= 3000]['n1'].sum())",
+   "qid": "irs_soi_state_migration_inflow_2021_2022#6",
+   "pass1": true,
+   "result": 28712,
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

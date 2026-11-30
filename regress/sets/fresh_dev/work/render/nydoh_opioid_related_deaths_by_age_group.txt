@@ -1,0 +1,85 @@
+FILE nydoh_opioid_related_deaths_by_age_group.csv (CSV). pandas.read_csv gives 4540 data rows x 6 columns.
+Columns and pandas dtypes: Year (int64); Region (str); Race or Ethnicity (str); Sex (str); Age Group (str); Opioid Poisoning Deaths (int64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Year | B=Region | C=Race or Ethnicity | D=Sex | E=Age Group | F=Opioid Poisoning Deaths
+r2: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=1-9 | F=0
+r3: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=10-19 | F=0
+r4: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=65-74 | F=0
+r5: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=75-84 | F=0
+r6: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=85+ | F=0
+r7: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=<1 | F=0
+r8: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=20-24 | F=1
+r9: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=25-34 | F=3
+r10: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=55-64 | F=3
+r11: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=35-44 | F=10
+r12: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=45-54 | F=12
+r13: A=2003 | B=NYC | C=Black Non Hispanic | D=F | E=Total | F=29
+r14: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=1-9 | F=0
+r15: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=10-19 | F=0
+r16: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=20-24 | F=0
+r17: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=75-84 | F=0
+r18: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=85+ | F=0
+r19: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=<1 | F=0
+r20: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=65-74 | F=4
+r21: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=55-64 | F=6
+r22: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=25-34 | F=7
+r23: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=35-44 | F=20
+r24: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=45-54 | F=35
+r25: A=2003 | B=NYC | C=Black Non Hispanic | D=M | E=Total | F=72
+r26: A=2003 | B=NYC | C=Hispanic | D=F | E=1-9 | F=0
+r27: A=2003 | B=NYC | C=Hispanic | D=F | E=65-74 | F=0
+r28: A=2003 | B=NYC | C=Hispanic | D=F | E=85+ | F=0
+r29: A=2003 | B=NYC | C=Hispanic | D=F | E=<1 | F=0
+r30: A=2003 | B=NYC | C=Hispanic | D=F | E=10-19 | F=1
+r31: A=2003 | B=NYC | C=Hispanic | D=F | E=20-24 | F=1
+r32: A=2003 | B=NYC | C=Hispanic | D=F | E=55-64 | F=1
+r33: A=2003 | B=NYC | C=Hispanic | D=F | E=75-84 | F=1
+r34: A=2003 | B=NYC | C=Hispanic | D=F | E=25-34 | F=4
+r35: A=2003 | B=NYC | C=Hispanic | D=F | E=35-44 | F=14
+... sampled rows:
+r578: A=2005 | B=NYC | C=White Non Hispanic | D=F | E=65-74 | F=1
+r628: A=2005 | B=ROS | C=Hispanic | D=F | E=55-64 | F=0
+r1186: A=2007 | B=ROS | C=White Non Hispanic | D=M | E=45-54 | F=85
+r1295: A=2008 | B=NYC | C=White Non Hispanic | D=M | E=1-9 | F=0
+r1365: A=2008 | B=ROS | C=Not Stated | D=F | E=Total | F=1
+r1462: A=2009 | B=NYC | C=Hispanic | D=M | E=10-19 | F=0
+r1466: A=2009 | B=NYC | C=Hispanic | D=M | E=65-74 | F=2
+r1510: A=2009 | B=NYC | C=Other Non Hispanic | D=M | E=35-44 | F=0
+r1721: A=2010 | B=NYC | C=Not Stated | D=F | E=Total | F=1
+r1726: A=2010 | B=NYC | C=Not Stated | D=M | E=55-64 | F=0
+r1861: A=2010 | B=ROS | C=Other Non Hispanic | D=F | E=25-34 | F=1
+r1909: A=2011 | B=NYC | C=Black Non Hispanic | D=F | E=55-64 | F=12
+r2203: A=2012 | B=NYC | C=Not Stated | D=M | E=65-74 | F=0
+r2486: A=2013 | B=NYC | C=White Non Hispanic | D=M | E=<1 | F=0
+r2547: A=2013 | B=ROS | C=Not Stated | D=F | E=10-19 | F=0
+r2650: A=2014 | B=NYC | C=Hispanic | D=F | E=35-44 | F=9
+r2716: A=2014 | B=NYC | C=White Non Hispanic | D=F | E=10-19 | F=2
+r2722: A=2014 | B=NYC | C=White Non Hispanic | D=F | E=45-54 | F=24
+r2918: A=2015 | B=NYC | C=Not Stated | D=M | E=75-84 | F=0
+r3092: A=2015 | B=ROS | C=White Non Hispanic | D=M | E=Total | F=912
+r3318: A=2016 | B=ROS | C=White Non Hispanic | D=F | E=25-34 | F=145
+r3333: A=2017 | B=NYC | C=Black Non Hispanic | D=F | E=10-19 | F=0
+r3704: A=2018 | B=ROS | C=Black Non Hispanic | D=M | E=75-84 | F=0
+r3896: A=2019 | B=NYC | C=Other Non Hispanic | D=F | E=25-34 | F=3
+r3985: A=2019 | B=ROS | C=Not Stated | D=F | E=10-19 | F=0
+r4106: A=2020 | B=NYC | C=Not Stated | D=F | E=10-19 | F=0
+r4390: A=2021 | B=NYC | C=Other Non Hispanic | D=M | E=<1 | F=0
+r4404: A=2021 | B=NYC | C=White Non Hispanic | D=F | E=35-44 | F=31
+r4472: A=2021 | B=ROS | C=Not Stated | D=F | E=55-64 | F=0
+r4503: A=2021 | B=ROS | C=Other Non Hispanic | D=F | E=Total | F=11
+... last rows:
+r4534: A=2021 | B=ROS | C=White Non Hispanic | D=M | E=10-19 | F=13
+r4535: A=2021 | B=ROS | C=White Non Hispanic | D=M | E=65-74 | F=48
+r4536: A=2021 | B=ROS | C=White Non Hispanic | D=M | E=20-24 | F=74
+r4537: A=2021 | B=ROS | C=White Non Hispanic | D=M | E=55-64 | F=209
+r4538: A=2021 | B=ROS | C=White Non Hispanic | D=M | E=45-54 | F=295
+r4539: A=2021 | B=ROS | C=White Non Hispanic | D=M | E=25-34 | F=398
+r4540: A=2021 | B=ROS | C=White Non Hispanic | D=M | E=35-44 | F=435
+r4541: A=2021 | B=ROS | C=White Non Hispanic | D=M | E=Total | F=1478
+... column profiles (data rows below Excel row 1):
+  A [Year]: {"non_empty": 4540, "numeric": 4540, "min": "2003", "max": "2021", "sum": "9134676", "distinct": 19, "value_counts": {"2020": 246, "2019": 245, "2021": 242, "2003": 240, "2018": 240, "2004": 239, "2012": 239, "2015": 239, "2016": 239, "2017": 239, "2011": 238, "2013": 238, "2014": 238, "2009": 237, "2010": 237, "2005": 236, "2006": 236, "2007": 236, "2008": 236}}
+  B [Region]: {"non_empty": 4540, "distinct": 2, "value_counts": {"NYC": 2277, "ROS": 2263}}
+  C [Race or Ethnicity]: {"non_empty": 4540, "distinct": 5, "value_counts": {"White Non Hispanic": 919, "Hispanic": 914, "Black Non Hispanic": 912, "Other Non Hispanic": 912, "Not Stated": 883}}
+  D [Sex]: {"non_empty": 4540, "distinct": 2, "value_counts": {"M": 2281, "F": 2259}}
+  E [Age Group]: {"non_empty": 4540, "distinct": 13, "value_counts": {"45-54": 380, "55-64": 380, "65-74": 380, "75-84": 380, "85+": 380, "<1": 380, "Total": 380, "25-34": 379, "35-44": 379, "10-19": 374, "20-24": 371, "1-9": 362, "Unknown": 15}}
+  F [Opioid Poisoning Deaths]: {"non_empty": 4540, "numeric": 4540, "min": "0", "max": "1478", "sum": "73810", "distinct": 225, "top_values": {"0": 2286, "1": 484, "2": 235, "3": 157, "4": 118, "5": 94}}

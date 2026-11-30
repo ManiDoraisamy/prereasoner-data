@@ -1,0 +1,35 @@
+{
+ "id": "ct_mill_rates",
+ "answers": [
+  {
+   "id": "ct_mill_rates#1",
+   "answer": "502",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ct_mill_rates.csv')\nresult = int(len(df[df['Grand List Year'] == 2023]))"
+  },
+  {
+   "id": "ct_mill_rates#2",
+   "answer": "11.07",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ct_mill_rates.csv')\nberlin_2023 = df[(df['Grand List Year'] == 2023) & (df['Municipality/District'].str.startswith('Berlin'))]\nresult = float(berlin_2023['Mill Rate - Real & Personal Property'].mean())"
+  },
+  {
+   "id": "ct_mill_rates#3",
+   "answer": "42.34",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ct_mill_rates.csv')\nbloomfield_2023 = df[(df['Grand List Year'] == 2023) & (df['Municipality/District'].str.startswith('Bloomfield'))]\nresult = float(bloomfield_2023['Mill Rate - Real & Personal Property'].sum())"
+  },
+  {
+   "id": "ct_mill_rates#4",
+   "answer": "25.65",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ct_mill_rates.csv')\nbethlehem_2023 = df[(df['Grand List Year'] == 2023) & (df['Municipality/District'].str.startswith('Bethlehem'))]\nresult = float(bethlehem_2023['Mill Rate - Real & Personal Property'].sum())"
+  },
+  {
+   "id": "ct_mill_rates#5",
+   "answer": "2013",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ct_mill_rates.csv')\nresult = str(df['Grand List Year'].value_counts().idxmin())"
+  },
+  {
+   "id": "ct_mill_rates#6",
+   "answer": "Ansonia",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ct_mill_rates.csv')\nsubset = df[(df['Grand List Year'] == 2023) & (df['Municipality/District'].isin(['Andover', 'Ansonia']))]\nresult = str(subset.loc[subset['Mill Rate - Motor Vehicle'].idxmax()]['Municipality/District'])"
+  }
+ ]
+}

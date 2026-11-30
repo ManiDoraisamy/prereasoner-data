@@ -1,0 +1,35 @@
+{
+ "id": "ak_dol_population_by_borough_census_area",
+ "answers": [
+  {
+   "id": "ak_dol_population_by_borough_census_area#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nalaska_idx = df[df[0] == 'Alaska'].index[0]\ndata_df = df.iloc[alaska_idx + 1:].copy()\ndata_df = data_df[data_df[0].notna() & data_df[1].notna()]\nbca_df = data_df[~data_df[0].astype(str).str.contains('Region')].copy()\nnet_mig = pd.to_numeric(bca_df[9])\nresult = int((net_mig > 0).sum())"
+  },
+  {
+   "id": "ak_dol_population_by_borough_census_area#2",
+   "answer": "-191",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nalaska_idx = df[df[0] == 'Alaska'].index[0]\ndata_df = df.iloc[alaska_idx + 1:].copy()\ndata_df = data_df[data_df[0].notna() & data_df[1].notna()]\nbca_df = data_df[~data_df[0].astype(str).str.contains('Region')].copy()\nnat_inc = pd.to_numeric(bca_df[7])\nresult = int(nat_inc[nat_inc < 0].sum())"
+  },
+  {
+   "id": "ak_dol_population_by_borough_census_area#3",
+   "answer": "9128",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nidx_nr = df[df[0] == 'Northern Region'].index[0]\nidx_sr = df[df[0] == 'Southeast Region'].index[0]\nnr_bca = df.iloc[idx_nr + 1:idx_sr]\nnr_bca = nr_bca[nr_bca[0].notna() & nr_bca[1].notna()]\nresult = float(pd.to_numeric(nr_bca[6]).mean())"
+  },
+  {
+   "id": "ak_dol_population_by_borough_census_area#4",
+   "answer": "295347",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nalaska_idx = df[df[0] == 'Alaska'].index[0]\ndata_df = df.iloc[alaska_idx + 1:].copy()\ndata_df = data_df[data_df[0].notna() & data_df[1].notna()]\nbca_df = data_df[~data_df[0].astype(str).str.contains('Region')].copy()\npop_change = pd.to_numeric(bca_df[11])\npop_2025 = pd.to_numeric(bca_df[6])\nresult = int(pop_2025[pop_change > 0].sum())"
+  },
+  {
+   "id": "ak_dol_population_by_borough_census_area#5",
+   "answer": "[\"Matanuska-Susitna Borough\", \"Kenai Peninsula Borough\", \"Haines Borough\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nalaska_idx = df[df[0] == 'Alaska'].index[0]\ndata_df = df.iloc[alaska_idx + 1:].copy()\ndata_df = data_df[data_df[0].notna() & data_df[1].notna()]\nbca_df = data_df[~data_df[0].astype(str).str.contains('Region')].copy()\nbca_df['net_mig'] = pd.to_numeric(bca_df[9])\ntop3 = bca_df.sort_values(by='net_mig', ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "ak_dol_population_by_borough_census_area#6",
+   "answer": "Gulf Coast Region",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_by_borough_census_area.xlsx', sheet_name='TotalPopBCAv2025', header=None)\nalaska_idx = df[df[0] == 'Alaska'].index[0]\ndata_df = df.iloc[alaska_idx + 1:].copy()\ndata_df = data_df[data_df[0].notna() & data_df[1].notna()]\nregion_df = data_df[data_df[0].astype(str).str.contains('Region')].copy()\nhighest_idx = pd.to_numeric(region_df[9]).idxmax()\nresult = str(region_df.loc[highest_idx, 0])"
+  }
+ ]
+}

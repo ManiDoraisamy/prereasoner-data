@@ -1,0 +1,999 @@
+FILE in_doe_corporation_enrollment_by_grade.xlsx (Excel workbook) with 21 sheet(s): ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011", "2010", "2009", "2008", "2007", "2006"]
+
+### Sheet "2026": 431 rows x 18 columns (Excel rows 1..431, columns A..R)
+(whole sheet shown; Excel row numbers)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=64 | D=81 | E=89 | F=74 | G=99 | H=92 | I=91 | J=95 | K=104 | L=115 | M=104 | N=99 | O=111 | P=96 | Q=1 | R=1315
+r3: A=0025 | B=North Adams Community Schools | C=82 | D=86 | E=87 | F=115 | G=90 | H=99 | I=99 | J=97 | K=93 | L=88 | M=148 | N=152 | O=155 | P=151 | Q=1 | R=1543
+r4: A=0035 | B=South Adams Schools | C=39 | D=114 | E=114 | F=106 | G=115 | H=105 | I=93 | J=106 | K=101 | L=89 | M=80 | N=96 | O=89 | P=66 | Q=4 | R=1317
+r5: A=0125 | B=MSD Southwest Allen County Schls | C=133 | D=480 | E=466 | F=472 | G=507 | H=528 | I=564 | J=568 | K=608 | L=627 | M=635 | N=597 | O=612 | P=592 | Q=0 | R=7389
+r6: A=0225 | B=Northwest Allen County Schools | C=30 | D=524 | E=568 | F=617 | G=613 | H=642 | I=650 | J=686 | K=661 | L=709 | M=667 | N=665 | O=631 | P=618 | Q=0 | R=8281
+r7: A=0235 | B=Fort Wayne Community Schools | C=1120 | D=2040 | E=2128 | F=2204 | G=2204 | H=2053 | I=2109 | J=2034 | K=1935 | L=1974 | M=2138 | N=2132 | O=2085 | P=2044 | Q=0 | R=28200
+r8: A=0255 | B=East Allen County Schools | C=113 | D=701 | E=676 | F=716 | G=716 | H=717 | I=705 | J=797 | K=731 | L=751 | M=876 | N=905 | O=854 | P=786 | Q=17 | R=10061
+r9: A=0365 | B=Bartholomew Con School Corp | C=307 | D=763 | E=796 | F=835 | G=823 | H=854 | I=820 | J=832 | K=852 | L=853 | M=942 | N=925 | O=976 | P=881 | Q=0 | R=11459
+r10: A=0370 | B=Flat Rock-Hawcreek School Corp | C=35 | D=75 | E=72 | F=83 | G=70 | H=91 | I=66 | J=84 | K=85 | L=82 | M=67 | N=68 | O=70 | P=66 | Q=0 | R=1014
+r11: A=0395 | B=Benton Community School Corp | C=13 | D=112 | E=111 | F=95 | G=118 | H=119 | I=105 | J=120 | K=119 | L=136 | M=130 | N=134 | O=135 | P=122 | Q=0 | R=1569
+r12: A=0515 | B=Blackford County Schools | C=0 | D=108 | E=105 | F=112 | G=107 | H=114 | I=109 | J=80 | K=124 | L=104 | M=105 | N=101 | O=112 | P=103 | Q=0 | R=1384
+r13: A=0615 | B=Western Boone Co Com Sch Dist | C=72 | D=105 | E=93 | F=89 | G=97 | H=117 | I=133 | J=112 | K=132 | L=115 | M=120 | N=144 | O=120 | P=129 | Q=0 | R=1578
+r14: A=0630 | B=Zionsville Community Schools | C=259 | D=506 | E=561 | F=559 | G=583 | H=670 | I=635 | J=656 | K=633 | L=614 | M=580 | N=568 | O=597 | P=569 | Q=13 | R=8003
+r15: A=0665 | B=Lebanon Community School Corp | C=67 | D=304 | E=281 | F=272 | G=303 | H=291 | I=292 | J=288 | K=284 | L=304 | M=286 | N=270 | O=261 | P=250 | Q=1 | R=3754
+r16: A=0670 | B=Brown County School Corporation | C=91 | D=82 | E=89 | F=83 | G=117 | H=96 | I=116 | J=101 | K=118 | L=128 | M=136 | N=107 | O=112 | P=109 | Q=1 | R=1486
+r17: A=0750 | B=Carroll Consolidated School Corp | C=15 | D=63 | E=76 | F=74 | G=76 | H=67 | I=70 | J=82 | K=88 | L=69 | M=78 | N=70 | O=69 | P=72 | Q=0 | R=969
+r18: A=0755 | B=Delphi Community School Corp | C=46 | D=86 | E=80 | F=90 | G=104 | H=84 | I=99 | J=104 | K=97 | L=99 | M=99 | N=93 | O=101 | P=101 | Q=0 | R=1283
+r19: A=0775 | B=Pioneer Regional School Corp | C=31 | D=53 | E=60 | F=62 | G=60 | H=59 | I=66 | J=62 | K=84 | L=69 | M=61 | N=80 | O=65 | P=64 | Q=1 | R=877
+r20: A=0815 | B=Lewis Cass Schools | C=15 | D=92 | E=83 | F=82 | G=107 | H=94 | I=105 | J=80 | K=123 | L=110 | M=104 | N=105 | O=96 | P=83 | Q=0 | R=1279
+r21: A=0875 | B=Logansport Community Sch Corp | C=142 | D=317 | E=348 | F=325 | G=339 | H=308 | I=332 | J=328 | K=326 | L=330 | M=336 | N=334 | O=352 | P=350 | Q=0 | R=4467
+r22: A=0935 | B=Borden-Henryville School Corporation | C=63 | D=117 | E=128 | F=113 | G=138 | H=115 | I=124 | J=140 | K=152 | L=150 | M=139 | N=120 | O=134 | P=129 | Q=4 | R=1766
+r23: A=0945 | B=Silver Creek School Corporation | C=46 | D=232 | E=213 | F=240 | G=234 | H=244 | I=253 | J=246 | K=235 | L=235 | M=276 | N=258 | O=250 | P=225 | Q=2 | R=3189
+r24: A=1000 | B=Clarksville Community School Corp | C=36 | D=338 | E=391 | F=352 | G=413 | H=283 | I=417 | J=465 | K=565 | L=630 | M=623 | N=861 | O=918 | P=1013 | Q=0 | R=7305
+r25: A=1010 | B=Greater Clark County Schools | C=309 | D=762 | E=781 | F=819 | G=830 | H=790 | I=770 | J=789 | K=779 | L=763 | M=817 | N=827 | O=802 | P=789 | Q=0 | R=10627
+r26: A=1125 | B=Clay Community Schools | C=88 | D=303 | E=292 | F=326 | G=336 | H=313 | I=295 | J=299 | K=312 | L=298 | M=294 | N=285 | O=267 | P=268 | Q=0 | R=3976
+r27: A=1150 | B=Clinton Central School Corporation | C=58 | D=69 | E=64 | F=74 | G=82 | H=76 | I=70 | J=55 | K=63 | L=62 | M=59 | N=62 | O=48 | P=70 | Q=0 | R=912
+r28: A=1160 | B=Clinton Prairie School Corporation | C=56 | D=87 | E=82 | F=81 | G=92 | H=83 | I=97 | J=89 | K=94 | L=92 | M=75 | N=86 | O=84 | P=79 | Q=0 | R=1177
+r29: A=1170 | B=Community Schools of Frankfort | C=112 | D=230 | E=211 | F=210 | G=208 | H=190 | I=220 | J=214 | K=217 | L=200 | M=223 | N=218 | O=249 | P=206 | Q=0 | R=2908
+r30: A=1180 | B=Rossville Con School District | C=25 | D=64 | E=58 | F=64 | G=70 | H=66 | I=90 | J=74 | K=88 | L=67 | M=66 | N=85 | O=60 | P=78 | Q=0 | R=955
+r31: A=1300 | B=Crawford County Community Sch Corp | C=9 | D=109 | E=68 | F=102 | G=89 | H=91 | I=90 | J=90 | K=81 | L=103 | M=82 | N=95 | O=99 | P=108 | Q=0 | R=1216
+r32: A=1315 | B=Barr-Reeve Community Schools Inc | C=0 | D=89 | E=85 | F=69 | G=76 | H=82 | I=84 | J=95 | K=98 | L=68 | M=75 | N=64 | O=80 | P=63 | Q=0 | R=1028
+r33: A=1375 | B=North Daviess Com Schools | C=19 | D=84 | E=87 | F=75 | G=92 | H=88 | I=91 | J=89 | K=75 | L=70 | M=79 | N=70 | O=57 | P=74 | Q=0 | R=1050
+r34: A=1405 | B=Washington Community Schools | C=24 | D=193 | E=188 | F=210 | G=203 | H=199 | I=183 | J=172 | K=180 | L=168 | M=198 | N=191 | O=207 | P=196 | Q=2 | R=2514
+r35: A=1560 | B=Sunman-Dearborn Com Sch Corp | C=26 | D=234 | E=248 | F=255 | G=270 | H=311 | I=282 | J=291 | K=237 | L=285 | M=300 | N=307 | O=293 | P=314 | Q=6 | R=3659
+r36: A=1600 | B=South Dearborn Community Sch Corp | C=36 | D=131 | E=120 | F=125 | G=146 | H=110 | I=131 | J=131 | K=131 | L=147 | M=151 | N=148 | O=165 | P=149 | Q=1 | R=1822
+r37: A=1620 | B=Lawrenceburg Community School Corp | C=96 | D=177 | E=146 | F=145 | G=136 | H=164 | I=144 | J=140 | K=149 | L=153 | M=157 | N=169 | O=181 | P=190 | Q=1 | R=2148
+r38: A=1655 | B=Decatur County Community Schools | C=51 | D=132 | E=133 | F=114 | G=149 | H=139 | I=143 | J=145 | K=122 | L=121 | M=128 | N=117 | O=145 | P=136 | Q=1 | R=1776
+r39: A=1730 | B=Greensburg Community Schools | C=82 | D=123 | E=116 | F=151 | G=159 | H=148 | I=134 | J=163 | K=130 | L=147 | M=158 | N=175 | O=184 | P=141 | Q=0 | R=2011
+r40: A=1805 | B=DeKalb Co Eastern Com Sch Dist | C=0 | D=92 | E=103 | F=97 | G=111 | H=104 | I=94 | J=92 | K=91 | L=97 | M=82 | N=91 | O=97 | P=90 | Q=0 | R=1241
+r41: A=1820 | B=Garrett-Keyser-Butler Com Sch Corp | C=0 | D=119 | E=111 | F=102 | G=133 | H=127 | I=124 | J=106 | K=122 | L=129 | M=138 | N=128 | O=133 | P=141 | Q=0 | R=1613
+r42: A=1835 | B=DeKalb Co Ctl United Sch Dist | C=155 | D=239 | E=228 | F=260 | G=243 | H=271 | I=266 | J=270 | K=226 | L=264 | M=251 | N=242 | O=252 | P=232 | Q=5 | R=3404
+r43: A=1875 | B=Delaware Community School Corp | C=14 | D=169 | E=160 | F=187 | G=194 | H=201 | I=183 | J=225 | K=192 | L=212 | M=197 | N=215 | O=215 | P=199 | Q=1 | R=2564
+r44: A=1885 | B=Wes-Del Community Schools | C=38 | D=72 | E=61 | F=72 | G=67 | H=69 | I=61 | J=61 | K=78 | L=70 | M=68 | N=68 | O=50 | P=60 | Q=0 | R=895
+r45: A=1895 | B=Liberty-Perry Community Sch Corp | C=37 | D=70 | E=75 | F=77 | G=88 | H=93 | I=91 | J=101 | K=93 | L=87 | M=89 | N=88 | O=76 | P=80 | Q=0 | R=1145
+r46: A=1900 | B=Cowan Community School Corp | C=0 | D=59 | E=59 | F=59 | G=60 | H=61 | I=58 | J=53 | K=74 | L=55 | M=56 | N=50 | O=53 | P=47 | Q=0 | R=744
+r47: A=1910 | B=Yorktown Community Schools | C=0 | D=174 | E=208 | F=219 | G=198 | H=214 | I=215 | J=221 | K=219 | L=231 | M=212 | N=239 | O=198 | P=191 | Q=3 | R=2742
+r48: A=1940 | B=Daleville Community Schools | C=0 | D=73 | E=80 | F=70 | G=85 | H=87 | I=84 | J=76 | K=79 | L=80 | M=78 | N=70 | O=71 | P=68 | Q=0 | R=1001
+r49: A=1970 | B=Muncie Community Schools | C=250 | D=449 | E=387 | F=408 | G=429 | H=387 | I=380 | J=363 | K=387 | L=357 | M=364 | N=339 | O=304 | P=285 | Q=13 | R=5102
+r50: A=2040 | B=Northeast Dubois Co Sch Corp | C=75 | D=53 | E=50 | F=39 | G=61 | H=75 | I=47 | J=47 | K=65 | L=52 | M=64 | N=59 | O=63 | P=54 | Q=0 | R=804
+r51: A=2100 | B=Southeast Dubois Co Sch Corp | C=48 | D=93 | E=93 | F=78 | G=94 | H=103 | I=98 | J=88 | K=104 | L=110 | M=86 | N=80 | O=84 | P=84 | Q=0 | R=1243
+r52: A=2110 | B=Southwest Dubois Co Sch Corp | C=76 | D=150 | E=150 | F=152 | G=180 | H=155 | I=165 | J=166 | K=141 | L=133 | M=129 | N=145 | O=153 | P=132 | Q=0 | R=2027
+r53: A=2120 | B=Greater Jasper Consolidated Schs | C=97 | D=234 | E=245 | F=236 | G=245 | H=240 | I=288 | J=257 | K=251 | L=244 | M=251 | N=276 | O=284 | P=248 | Q=3 | R=3399
+r54: A=2155 | B=Fairfield Community Schools | C=0 | D=147 | E=188 | F=152 | G=183 | H=174 | I=179 | J=190 | K=192 | L=165 | M=159 | N=158 | O=148 | P=154 | Q=0 | R=2189
+r55: A=2260 | B=Baugo Community Schools | C=0 | D=133 | E=155 | F=127 | G=135 | H=154 | I=140 | J=165 | K=132 | L=178 | M=136 | N=133 | O=126 | P=107 | Q=1 | R=1822
+r56: A=2270 | B=Concord Community Schools | C=0 | D=372 | E=377 | F=376 | G=388 | H=366 | I=372 | J=411 | K=360 | L=417 | M=442 | N=423 | O=389 | P=434 | Q=2 | R=5129
+r57: A=2275 | B=Middlebury Community Schools | C=0 | D=258 | E=267 | F=283 | G=285 | H=318 | I=300 | J=290 | K=349 | L=307 | M=292 | N=312 | O=314 | P=321 | Q=6 | R=3902
+r58: A=2285 | B=Wa-Nee Community Schools | C=0 | D=210 | E=195 | F=210 | G=237 | H=222 | I=230 | J=230 | K=214 | L=206 | M=219 | N=217 | O=207 | P=212 | Q=4 | R=2813
+r59: A=2305 | B=Elkhart Community Schools | C=147 | D=733 | E=744 | F=853 | G=861 | H=737 | I=769 | J=783 | K=735 | L=756 | M=771 | N=772 | O=772 | P=780 | Q=24 | R=10237
+r60: A=2315 | B=Goshen Community Schools | C=89 | D=429 | E=443 | F=396 | G=461 | H=456 | I=391 | J=417 | K=443 | L=486 | M=469 | N=490 | O=516 | P=461 | Q=61 | R=6008
+r61: A=2395 | B=Fayette County School Corporation | C=236 | D=224 | E=208 | F=246 | G=222 | H=199 | I=196 | J=220 | K=219 | L=215 | M=203 | N=231 | O=210 | P=222 | Q=0 | R=3051
+r62: A=2400 | B=New Albany-Floyd Co Con Sch | C=327 | D=749 | E=789 | F=751 | G=854 | H=878 | I=812 | J=869 | K=825 | L=857 | M=882 | N=912 | O=855 | P=858 | Q=0 | R=11218
+r63: A=2435 | B=Attica Consolidated School Corp | C=15 | D=41 | E=38 | F=43 | G=30 | H=38 | I=42 | J=42 | K=47 | L=37 | M=44 | N=42 | O=43 | P=37 | Q=0 | R=539
+r64: A=2440 | B=Covington Community School Corp | C=47 | D=51 | E=62 | F=58 | G=51 | H=65 | I=63 | J=77 | K=52 | L=67 | M=55 | N=67 | O=65 | P=58 | Q=3 | R=841
+r65: A=2455 | B=Southeast Fountain School Corp | C=26 | D=91 | E=74 | F=84 | G=77 | H=87 | I=88 | J=75 | K=83 | L=61 | M=92 | N=76 | O=83 | P=68 | Q=0 | R=1065
+r66: A=2475 | B=Franklin County Community Sch Corp | C=33 | D=142 | E=118 | F=170 | G=157 | H=134 | I=123 | J=134 | K=142 | L=155 | M=159 | N=137 | O=140 | P=146 | Q=0 | R=1890
+r67: A=2645 | B=Rochester Community School Corp | C=67 | D=106 | E=106 | F=127 | G=97 | H=112 | I=132 | J=124 | K=109 | L=113 | M=118 | N=110 | O=115 | P=109 | Q=0 | R=1545
+r68: A=2650 | B=Caston School Corporation | C=27 | D=72 | E=50 | F=65 | G=56 | H=85 | I=61 | J=67 | K=66 | L=56 | M=57 | N=77 | O=67 | P=54 | Q=0 | R=860
+r69: A=2725 | B=East Gibson School Corporation | C=15 | D=36 | E=48 | F=49 | G=42 | H=53 | I=54 | J=46 | K=48 | L=60 | M=49 | N=64 | O=50 | P=51 | Q=0 | R=665
+r70: A=2735 | B=North Gibson School Corporation | C=55 | D=121 | E=105 | F=120 | G=129 | H=137 | I=131 | J=162 | K=142 | L=139 | M=132 | N=136 | O=142 | P=148 | Q=0 | R=1799
+r71: A=2765 | B=South Gibson School Corporation | C=0 | D=119 | E=131 | F=130 | G=142 | H=166 | I=133 | J=172 | K=191 | L=188 | M=206 | N=186 | O=188 | P=196 | Q=0 | R=2148
+r72: A=2815 | B=Eastbrook Community Sch Corp | C=40 | D=98 | E=88 | F=130 | G=125 | H=93 | I=109 | J=111 | K=109 | L=122 | M=113 | N=151 | O=127 | P=111 | Q=4 | R=1531
+r73: A=2825 | B=Madison-Grant United School Corp | C=50 | D=90 | E=93 | F=118 | G=119 | H=105 | I=114 | J=140 | K=154 | L=182 | M=208 | N=252 | O=250 | P=235 | Q=0 | R=2110
+r74: A=2855 | B=Mississinewa Community School Corp | C=134 | D=131 | E=167 | F=178 | G=159 | H=165 | I=137 | J=200 | K=159 | L=159 | M=181 | N=158 | O=168 | P=178 | Q=9 | R=2283
+r75: A=2865 | B=Marion Community Schools | C=244 | D=270 | E=308 | F=281 | G=293 | H=255 | I=245 | J=229 | K=256 | L=204 | M=252 | N=245 | O=255 | P=241 | Q=11 | R=3589
+r76: A=2920 | B=Bloomfield School District | C=24 | D=55 | E=63 | F=52 | G=64 | H=56 | I=72 | J=61 | K=80 | L=78 | M=68 | N=43 | O=43 | P=45 | Q=1 | R=805
+r77: A=2940 | B=Eastern Greene Schools | C=0 | D=73 | E=72 | F=89 | G=70 | H=80 | I=84 | J=81 | K=87 | L=87 | M=92 | N=105 | O=78 | P=75 | Q=0 | R=1073
+r78: A=2950 | B=Linton-Stockton School Corporation | C=82 | D=94 | E=104 | F=103 | G=112 | H=99 | I=103 | J=97 | K=98 | L=105 | M=90 | N=90 | O=97 | P=87 | Q=0 | R=1361
+r79: A=2960 | B=MSD Shakamak Schools | C=48 | D=47 | E=50 | F=51 | G=50 | H=60 | I=37 | J=41 | K=53 | L=46 | M=40 | N=52 | O=55 | P=45 | Q=0 | R=675
+r80: A=2980 | B=White River Valley School District | C=31 | D=33 | E=48 | F=35 | G=55 | H=48 | I=58 | J=49 | K=45 | L=40 | M=55 | N=52 | O=57 | P=47 | Q=0 | R=653
+r81: A=3005 | B=Hamilton Southeastern Schools | C=359 | D=1190 | E=1191 | F=1370 | G=1425 | H=1574 | I=1577 | J=1603 | K=1656 | L=1641 | M=1742 | N=1707 | O=1817 | P=1730 | Q=51 | R=20633
+r82: A=3025 | B=Hamilton Heights School Corp | C=77 | D=137 | E=134 | F=139 | G=175 | H=195 | I=159 | J=194 | K=196 | L=139 | M=216 | N=180 | O=168 | P=170 | Q=1 | R=2280
+r83: A=3030 | B=Westfield-Washington Schools | C=87 | D=773 | E=726 | F=848 | G=793 | H=845 | I=822 | J=832 | K=753 | L=836 | M=777 | N=780 | O=790 | P=716 | Q=18 | R=10396
+r84: A=3055 | B=Sheridan Community Schools | C=10 | D=95 | E=90 | F=101 | G=96 | H=95 | I=95 | J=87 | K=82 | L=95 | M=95 | N=83 | O=85 | P=78 | Q=4 | R=1191
+r85: A=3060 | B=Carmel Clay Schools | C=116 | D=974 | E=1002 | F=1113 | G=1177 | H=1191 | I=1235 | J=1295 | K=1260 | L=1347 | M=1289 | N=1315 | O=1292 | P=1307 | Q=0 | R=15913
+r86: A=3070 | B=Noblesville Schools | C=207 | D=668 | E=731 | F=708 | G=782 | H=797 | I=810 | J=842 | K=822 | L=769 | M=794 | N=844 | O=783 | P=766 | Q=25 | R=10348
+r87: A=3115 | B=New Palestine Community Schools | C=99 | D=251 | E=260 | F=248 | G=287 | H=298 | I=304 | J=321 | K=290 | L=313 | M=309 | N=313 | O=300 | P=280 | Q=11 | R=3884
+r88: A=3125 | B=Greenfield-Central Com Schools | C=189 | D=232 | E=278 | F=306 | G=315 | H=285 | I=311 | J=308 | K=331 | L=355 | M=361 | N=340 | O=359 | P=370 | Q=0 | R=4340
+r89: A=3135 | B=Mt Vernon Community School Corp | C=59 | D=333 | E=377 | F=357 | G=380 | H=408 | I=376 | J=451 | K=421 | L=408 | M=432 | N=397 | O=359 | P=351 | Q=0 | R=5109
+r90: A=3145 | B=Eastern Hancock Co Com Sch Corp | C=14 | D=73 | E=92 | F=86 | G=81 | H=86 | I=97 | J=93 | K=95 | L=101 | M=105 | N=100 | O=77 | P=95 | Q=1 | R=1196
+r91: A=3160 | B=Lanesville Community School Corp | C=0 | D=39 | E=38 | F=55 | G=61 | H=63 | I=76 | J=58 | K=61 | L=73 | M=50 | N=52 | O=40 | P=61 | Q=0 | R=727
+r92: A=3180 | B=North Harrison Com School Corp | C=42 | D=141 | E=150 | F=147 | G=189 | H=159 | I=155 | J=158 | K=155 | L=168 | M=133 | N=146 | O=163 | P=146 | Q=0 | R=2052
+r93: A=3190 | B=South Harrison Com Schools | C=80 | D=199 | E=238 | F=222 | G=247 | H=239 | I=268 | J=225 | K=241 | L=218 | M=227 | N=229 | O=220 | P=222 | Q=0 | R=3075
+r94: A=3295 | B=North West Hendricks Schools | C=63 | D=114 | E=111 | F=144 | G=143 | H=167 | I=150 | J=163 | K=140 | L=165 | M=135 | N=146 | O=159 | P=123 | Q=0 | R=1923
+r95: A=3305 | B=Brownsburg Community School Corp | C=261 | D=637 | E=660 | F=720 | G=773 | H=778 | I=753 | J=867 | K=848 | L=856 | M=885 | N=869 | O=876 | P=830 | Q=14 | R=10627
+r96: A=3315 | B=Avon Community School Corp | C=220 | D=677 | E=666 | F=765 | G=780 | H=771 | I=803 | J=859 | K=793 | L=867 | M=908 | N=874 | O=890 | P=848 | Q=14 | R=10735
+r97: A=3325 | B=Danville Community School Corp | C=39 | D=212 | E=208 | F=236 | G=221 | H=211 | I=239 | J=228 | K=245 | L=201 | M=251 | N=218 | O=226 | P=208 | Q=3 | R=2946
+r98: A=3330 | B=Plainfield Community School Corp | C=179 | D=336 | E=388 | F=392 | G=403 | H=435 | I=426 | J=409 | K=453 | L=473 | M=461 | N=448 | O=471 | P=412 | Q=12 | R=5698
+r99: A=3335 | B=Mill Creek Community Sch Corp | C=54 | D=110 | E=111 | F=130 | G=126 | H=143 | I=109 | J=113 | K=110 | L=127 | M=122 | N=115 | O=135 | P=132 | Q=7 | R=1644
+r100: A=3405 | B=Blue River Valley Schools | C=34 | D=59 | E=50 | F=47 | G=45 | H=37 | I=42 | J=47 | K=35 | L=43 | M=40 | N=37 | O=64 | P=38 | Q=0 | R=618
+r101: A=3415 | B=South Henry School Corp | C=0 | D=49 | E=64 | F=56 | G=60 | H=52 | I=61 | J=59 | K=64 | L=67 | M=61 | N=56 | O=53 | P=80 | Q=0 | R=782
+r102: A=3435 | B=Shenandoah School Corporation | C=47 | D=108 | E=123 | F=106 | G=111 | H=114 | I=102 | J=102 | K=122 | L=146 | M=136 | N=170 | O=198 | P=181 | Q=0 | R=1766
+r103: A=3445 | B=New Castle Community School Corp | C=74 | D=183 | E=230 | F=227 | G=213 | H=181 | I=206 | J=218 | K=222 | L=214 | M=213 | N=260 | O=255 | P=241 | Q=0 | R=2937
+r104: A=3455 | B=C A Beard Memorial School Corp | C=63 | D=71 | E=58 | F=83 | G=83 | H=79 | I=81 | J=90 | K=67 | L=66 | M=78 | N=88 | O=82 | P=81 | Q=0 | R=1070
+r105: A=3460 | B=Taylor Community School Corp | C=46 | D=75 | E=96 | F=82 | G=92 | H=81 | I=75 | J=73 | K=94 | L=86 | M=107 | N=89 | O=76 | P=76 | Q=3 | R=1151
+r106: A=3470 | B=Northwestern School Corp | C=63 | D=128 | E=119 | F=136 | G=129 | H=146 | I=132 | J=148 | K=135 | L=160 | M=165 | N=127 | O=131 | P=116 | Q=0 | R=1835
+r107: A=3480 | B=Eastern Howard School Corporation | C=14 | D=118 | E=120 | F=121 | G=126 | H=126 | I=127 | J=124 | K=140 | L=133 | M=132 | N=113 | O=128 | P=117 | Q=0 | R=1639
+r108: A=3490 | B=Western School Corporation | C=1 | D=177 | E=168 | F=189 | G=188 | H=232 | I=199 | J=206 | K=221 | L=203 | M=193 | N=200 | O=182 | P=198 | Q=0 | R=2557
+r109: A=3500 | B=Kokomo School Corporation | C=201 | D=392 | E=402 | F=390 | G=416 | H=346 | I=376 | J=358 | K=374 | L=376 | M=370 | N=387 | O=430 | P=413 | Q=1 | R=5232
+r110: A=3625 | B=Huntington Co Com Sch Corp | C=112 | D=329 | E=353 | F=328 | G=379 | H=378 | I=370 | J=375 | K=358 | L=394 | M=374 | N=374 | O=364 | P=328 | Q=12 | R=4828
+r111: A=3640 | B=Medora Community School Corp | C=7 | D=15 | E=12 | F=16 | G=18 | H=15 | I=7 | J=17 | K=13 | L=14 | M=9 | N=14 | O=14 | P=13 | Q=0 | R=184
+r112: A=3675 | B=Seymour Community Schools | C=42 | D=385 | E=397 | F=389 | G=420 | H=374 | I=391 | J=402 | K=433 | L=369 | M=427 | N=390 | O=386 | P=441 | Q=9 | R=5255
+r113: A=3695 | B=Brownstown Cnt Com Sch Corp | C=8 | D=95 | E=96 | F=86 | G=100 | H=121 | I=106 | J=114 | K=97 | L=98 | M=112 | N=109 | O=107 | P=120 | Q=0 | R=1369
+r114: A=3710 | B=Crothersville Community Schools | C=11 | D=28 | E=33 | F=40 | G=21 | H=23 | I=39 | J=30 | K=36 | L=27 | M=31 | N=32 | O=35 | P=23 | Q=0 | R=409
+r115: A=3785 | B=Kankakee Valley School Corp | C=47 | D=203 | E=209 | F=203 | G=225 | H=237 | I=232 | J=238 | K=227 | L=245 | M=257 | N=244 | O=208 | P=246 | Q=10 | R=3031
+r116: A=3815 | B=Rensselaer Central School Corp | C=66 | D=100 | E=110 | F=99 | G=110 | H=113 | I=109 | J=106 | K=125 | L=124 | M=117 | N=94 | O=110 | P=86 | Q=6 | R=1475
+r117: A=3945 | B=Jay School Corporation | C=99 | D=237 | E=245 | F=231 | G=213 | H=242 | I=243 | J=218 | K=216 | L=215 | M=238 | N=211 | O=202 | P=188 | Q=6 | R=3004
+r118: A=3995 | B=Madison Consolidated Schools | C=140 | D=191 | E=187 | F=183 | G=217 | H=199 | I=191 | J=196 | K=176 | L=188 | M=209 | N=201 | O=180 | P=213 | Q=1 | R=2672
+r119: A=4000 | B=Southwestern-Jefferson Co Con | C=70 | D=102 | E=73 | F=89 | G=120 | H=89 | I=90 | J=76 | K=74 | L=105 | M=82 | N=87 | O=80 | P=89 | Q=0 | R=1226
+r120: A=4015 | B=Jennings County School Corporation | C=89 | D=268 | E=246 | F=267 | G=272 | H=263 | I=257 | J=321 | K=273 | L=271 | M=301 | N=317 | O=272 | P=271 | Q=6 | R=3694
+r121: A=4145 | B=Clark-Pleasant Community Sch Corp | C=217 | D=510 | E=504 | F=526 | G=568 | H=499 | I=531 | J=530 | K=556 | L=535 | M=529 | N=529 | O=535 | P=512 | Q=14 | R=7095
+r122: A=4205 | B=Center Grove Community School Corp | C=163 | D=601 | E=657 | F=679 | G=739 | H=773 | I=760 | J=793 | K=789 | L=814 | M=840 | N=765 | O=718 | P=720 | Q=0 | R=9811
+r123: A=4215 | B=Edinburgh Community School Corp | C=25 | D=41 | E=57 | F=55 | G=67 | H=42 | I=60 | J=65 | K=66 | L=55 | M=50 | N=62 | O=39 | P=57 | Q=3 | R=744
+r124: A=4225 | B=Franklin Community School Corp | C=83 | D=354 | E=351 | F=346 | G=338 | H=365 | I=389 | J=365 | K=404 | L=366 | M=383 | N=406 | O=414 | P=437 | Q=0 | R=5001
+r125: A=4245 | B=Greenwood Community Sch Corp | C=51 | D=281 | E=263 | F=301 | G=286 | H=311 | I=305 | J=353 | K=299 | L=349 | M=309 | N=332 | O=278 | P=288 | Q=5 | R=4011
+r126: A=4255 | B=Nineveh-Hensley-Jackson United | C=25 | D=135 | E=136 | F=128 | G=186 | H=175 | I=152 | J=174 | K=162 | L=176 | M=170 | N=166 | O=169 | P=142 | Q=0 | R=2096
+r127: A=4315 | B=North Knox School Corp | C=0 | D=63 | E=85 | F=87 | G=90 | H=88 | I=86 | J=95 | K=96 | L=97 | M=100 | N=62 | O=73 | P=86 | Q=0 | R=1108
+r128: A=4325 | B=South Knox School Corp | C=0 | D=86 | E=75 | F=89 | G=94 | H=91 | I=91 | J=101 | K=95 | L=88 | M=94 | N=81 | O=84 | P=92 | Q=0 | R=1161
+r129: A=4335 | B=Vincennes Community School Corp | C=37 | D=187 | E=201 | F=195 | G=197 | H=221 | I=201 | J=224 | K=218 | L=217 | M=230 | N=194 | O=189 | P=213 | Q=0 | R=2724
+r130: A=4345 | B=Wawasee Community School Corp | C=84 | D=176 | E=173 | F=193 | G=182 | H=184 | I=192 | J=197 | K=201 | L=216 | M=199 | N=200 | O=226 | P=188 | Q=4 | R=2615
+r131: A=4415 | B=Warsaw Community Schools | C=30 | D=454 | E=466 | F=529 | G=548 | H=478 | I=559 | J=524 | K=563 | L=503 | M=511 | N=519 | O=475 | P=482 | Q=6 | R=6647
+r132: A=4445 | B=Tippecanoe Valley School Corp | C=19 | D=118 | E=128 | F=107 | G=124 | H=119 | I=134 | J=129 | K=133 | L=139 | M=140 | N=150 | O=129 | P=143 | Q=0 | R=1712
+r133: A=4455 | B=Whitko Community School Corp | C=26 | D=82 | E=65 | F=71 | G=86 | H=81 | I=97 | J=84 | K=86 | L=85 | M=89 | N=76 | O=78 | P=84 | Q=1 | R=1091
+r134: A=4515 | B=Prairie Heights Community Sch Corp | C=0 | D=91 | E=95 | F=108 | G=109 | H=113 | I=128 | J=101 | K=117 | L=80 | M=89 | N=104 | O=112 | P=86 | Q=1 | R=1334
+r135: A=4525 | B=Westview School Corporation | C=9 | D=210 | E=164 | F=178 | G=152 | H=200 | I=155 | J=180 | K=176 | L=137 | M=90 | N=91 | O=75 | P=84 | Q=2 | R=1903
+r136: A=4535 | B=Lakeland School Corporation | C=49 | D=84 | E=102 | F=93 | G=100 | H=111 | I=94 | J=106 | K=96 | L=105 | M=107 | N=115 | O=124 | P=152 | Q=4 | R=1442
+r137: A=4570 | B=NW Indiana Special Education Coop | C=0 | D=4 | E=2 | F=8 | G=6 | H=5 | I=4 | J=7 | K=3 | L=5 | M=4 | N=9 | O=4 | P=4 | Q=25 | R=90
+r138: A=4580 | B=Hanover Community School Corp | C=56 | D=194 | E=195 | F=194 | G=211 | H=223 | I=213 | J=213 | K=217 | L=219 | M=201 | N=212 | O=238 | P=208 | Q=0 | R=2794
+r139: A=4590 | B=River Forest Community Sch Corp | C=42 | D=132 | E=106 | F=121 | G=111 | H=117 | I=127 | J=112 | K=120 | L=128 | M=152 | N=153 | O=142 | P=130 | Q=0 | R=1693
+r140: A=4600 | B=Merrillville Community School Corp | C=175 | D=334 | E=390 | F=389 | G=422 | H=394 | I=433 | J=444 | K=375 | L=420 | M=490 | N=527 | O=514 | P=550 | Q=7 | R=5864
+r141: A=4615 | B=Lake Central School Corporation | C=146 | D=497 | E=572 | F=575 | G=621 | H=674 | I=607 | J=750 | K=707 | L=642 | M=748 | N=757 | O=631 | P=704 | Q=31 | R=8662
+r142: A=4645 | B=Tri-Creek School Corporation | C=30 | D=255 | E=268 | F=230 | G=246 | H=294 | I=259 | J=267 | K=241 | L=238 | M=281 | N=252 | O=248 | P=236 | Q=0 | R=3345
+r143: A=4650 | B=Lake Ridge New Tech Schools | C=2 | D=103 | E=85 | F=100 | G=102 | H=104 | I=97 | J=115 | K=101 | L=111 | M=161 | N=164 | O=143 | P=154 | Q=0 | R=1542
+r144: A=4660 | B=Crown Point Community School Corp | C=256 | D=564 | E=603 | F=649 | G=610 | H=714 | I=690 | J=664 | K=731 | L=747 | M=728 | N=811 | O=777 | P=719 | Q=26 | R=9289
+r145: A=4670 | B=School City of East Chicago | C=142 | D=214 | E=237 | F=239 | G=278 | H=197 | I=229 | J=229 | K=237 | L=197 | M=270 | N=264 | O=258 | P=262 | Q=0 | R=3253
+r146: A=4680 | B=Lake Station Community Schools | C=0 | D=77 | E=65 | F=74 | G=77 | H=86 | I=71 | J=55 | K=84 | L=66 | M=77 | N=78 | O=100 | P=93 | Q=0 | R=1003
+r147: A=4690 | B=Gary Community School Corp | C=180 | D=266 | E=309 | F=368 | G=435 | H=258 | I=346 | J=268 | K=229 | L=265 | M=235 | N=276 | O=284 | P=303 | Q=3 | R=4025
+r148: A=4700 | B=Griffith Public Schools | C=24 | D=137 | E=155 | F=156 | G=139 | H=131 | I=156 | J=135 | K=167 | L=155 | M=149 | N=162 | O=183 | P=163 | Q=7 | R=2019
+r149: A=4710 | B=School City of Hammond | C=482 | D=688 | E=715 | F=751 | G=851 | H=656 | I=735 | J=680 | K=594 | L=622 | M=684 | N=707 | O=784 | P=723 | Q=33 | R=9705
+r150: A=4720 | B=School Town of Highland | C=24 | D=197 | E=233 | F=229 | G=221 | H=225 | I=244 | J=253 | K=250 | L=268 | M=295 | N=242 | O=261 | P=211 | Q=1 | R=3154
+r151: A=4730 | B=School City of Hobart | C=75 | D=267 | E=268 | F=280 | G=275 | H=307 | I=296 | J=335 | K=294 | L=303 | M=289 | N=310 | O=335 | P=358 | Q=0 | R=3992
+r152: A=4740 | B=School Town of Munster | C=56 | D=218 | E=228 | F=247 | G=289 | H=303 | I=292 | J=296 | K=358 | L=323 | M=384 | N=367 | O=339 | P=384 | Q=6 | R=4090
+r153: A=4760 | B=School City of Whiting | C=18 | D=55 | E=49 | F=63 | G=67 | H=62 | I=75 | J=72 | K=86 | L=80 | M=102 | N=115 | O=111 | P=95 | Q=0 | R=1050
+r154: A=4805 | B=New Prairie United School Corp | C=0 | D=152 | E=188 | F=193 | G=214 | H=200 | I=234 | J=224 | K=232 | L=211 | M=244 | N=246 | O=247 | P=234 | Q=0 | R=2819
+r155: A=4860 | B=MSD of New Durham Township | C=0 | D=67 | E=58 | F=66 | G=66 | H=81 | I=83 | J=79 | K=68 | L=81 | M=67 | N=63 | O=65 | P=66 | Q=0 | R=910
+r156: A=4915 | B=Tri-Township Cons School Corp | C=17 | D=11 | E=16 | F=14 | G=24 | H=14 | I=26 | J=21 | K=16 | L=16 | M=22 | N=26 | O=19 | P=24 | Q=0 | R=266
+r157: A=4925 | B=Michigan City Area Schools | C=114 | D=320 | E=359 | F=334 | G=416 | H=341 | I=369 | J=371 | K=369 | L=356 | M=342 | N=331 | O=380 | P=355 | Q=6 | R=4763
+r158: A=4940 | B=South Central Com School Corp | C=29 | D=56 | E=70 | F=59 | G=75 | H=71 | I=84 | J=73 | K=81 | L=74 | M=80 | N=82 | O=72 | P=91 | Q=0 | R=997
+r159: A=4945 | B=La Porte Community School Corp | C=373 | D=376 | E=392 | F=411 | G=453 | H=466 | I=417 | J=440 | K=427 | L=440 | M=449 | N=458 | O=429 | P=473 | Q=32 | R=6036
+r160: A=5075 | B=North Lawrence Com Schools | C=170 | D=239 | E=268 | F=251 | G=280 | H=259 | I=241 | J=249 | K=251 | L=274 | M=310 | N=295 | O=289 | P=292 | Q=7 | R=3675
+r161: A=5085 | B=Mitchell Community Schools | C=33 | D=115 | E=100 | F=113 | G=113 | H=117 | I=100 | J=112 | K=112 | L=108 | M=100 | N=114 | O=103 | P=90 | Q=2 | R=1432
+r162: A=5245 | B=Frankton-Lapel Community Schools | C=161 | D=203 | E=174 | F=176 | G=228 | H=233 | I=209 | J=226 | K=234 | L=234 | M=245 | N=229 | O=263 | P=247 | Q=2 | R=3064
+r163: A=5255 | B=South Madison Com Sch Corp | C=3 | D=357 | E=339 | F=332 | G=372 | H=367 | I=348 | J=379 | K=341 | L=343 | M=372 | N=360 | O=319 | P=328 | Q=0 | R=4560
+r164: A=5265 | B=Alexandria Community School Corp | C=52 | D=83 | E=95 | F=91 | G=97 | H=92 | I=97 | J=109 | K=108 | L=95 | M=108 | N=120 | O=113 | P=94 | Q=0 | R=1354
+r165: A=5275 | B=Anderson Community School Corp | C=253 | D=454 | E=455 | F=464 | G=472 | H=403 | I=449 | J=453 | K=446 | L=425 | M=448 | N=452 | O=439 | P=419 | Q=0 | R=6032
+r166: A=5280 | B=Elwood Community School Corp | C=83 | D=89 | E=106 | F=89 | G=99 | H=104 | I=102 | J=111 | K=90 | L=113 | M=89 | N=128 | O=100 | P=105 | Q=0 | R=1408
+r167: A=5300 | B=MSD Decatur Township | C=174 | D=422 | E=443 | F=501 | G=513 | H=454 | I=519 | J=517 | K=475 | L=512 | M=520 | N=495 | O=517 | P=435 | Q=6 | R=6503
+r168: A=5310 | B=Franklin Township Com Sch Corp | C=380 | D=721 | E=777 | F=784 | G=815 | H=888 | I=917 | J=938 | K=907 | L=939 | M=885 | N=877 | O=886 | P=836 | Q=22 | R=11572
+r169: A=5330 | B=MSD Lawrence Township | C=526 | D=1143 | E=1163 | F=1197 | G=1270 | H=1193 | I=1250 | J=1312 | K=1127 | L=1258 | M=1249 | N=1358 | O=1328 | P=1312 | Q=23 | R=16709
+r170: A=5340 | B=Perry Township Schools | C=337 | D=980 | E=1061 | F=1167 | G=1240 | H=1135 | I=1209 | J=1263 | K=1228 | L=1282 | M=1276 | N=1218 | O=1249 | P=1052 | Q=29 | R=15726
+r171: A=5350 | B=MSD Pike Township | C=226 | D=802 | E=846 | F=826 | G=827 | H=715 | I=770 | J=807 | K=722 | L=833 | M=816 | N=814 | O=808 | P=821 | Q=7 | R=10640
+r172: A=5360 | B=MSD Warren Township | C=373 | D=854 | E=873 | F=826 | G=910 | H=799 | I=802 | J=811 | K=795 | L=805 | M=872 | N=923 | O=916 | P=917 | Q=26 | R=11502
+r173: A=5370 | B=MSD Washington Township | C=270 | D=797 | E=792 | F=810 | G=823 | H=742 | I=775 | J=899 | K=863 | L=890 | M=905 | N=879 | O=979 | P=901 | Q=0 | R=11325
+r174: A=5375 | B=MSD Wayne Township | C=534 | D=950 | E=1097 | F=1101 | G=1181 | H=1031 | I=1123 | J=1155 | K=1069 | L=1134 | M=1248 | N=1295 | O=1379 | P=1437 | Q=0 | R=15734
+r175: A=5380 | B=Beech Grove City Schools | C=54 | D=440 | E=303 | F=307 | G=296 | H=287 | I=311 | J=378 | K=391 | L=512 | M=534 | N=594 | O=629 | P=443 | Q=2 | R=5481
+r176: A=5385 | B=Indianapolis Public Schools | C=691 | D=1687 | E=1792 | F=1722 | G=1883 | H=1545 | I=1660 | J=1234 | K=1139 | L=1253 | M=1149 | N=1349 | O=1365 | P=1252 | Q=53 | R=19774
+r177: A=5390 | B=Southside Sp Srvs Of Marion Co | C=0 | D=1 | E=5 | F=9 | G=12 | H=11 | I=9 | J=18 | K=20 | L=20 | M=14 | N=22 | O=17 | P=12 | Q=8 | R=178
+r178: A=5400 | B=School Town of Speedway | C=11 | D=155 | E=133 | F=138 | G=135 | H=115 | I=100 | J=122 | K=96 | L=124 | M=137 | N=152 | O=154 | P=132 | Q=3 | R=1707
+r179: A=5455 | B=Culver Community Schools Corp | C=52 | D=56 | E=43 | F=62 | G=60 | H=62 | I=60 | J=54 | K=74 | L=61 | M=41 | N=58 | O=63 | P=57 | Q=1 | R=804
+r180: A=5470 | B=Argos Community Schools | C=23 | D=47 | E=47 | F=60 | G=40 | H=62 | I=55 | J=43 | K=53 | L=54 | M=45 | N=31 | O=55 | P=39 | Q=0 | R=654
+r181: A=5480 | B=Bremen Public Schools | C=30 | D=98 | E=98 | F=100 | G=115 | H=108 | I=98 | J=108 | K=116 | L=131 | M=107 | N=120 | O=112 | P=121 | Q=0 | R=1462
+r182: A=5485 | B=Plymouth Community School Corp | C=82 | D=190 | E=170 | F=203 | G=239 | H=233 | I=231 | J=225 | K=222 | L=245 | M=258 | N=238 | O=237 | P=259 | Q=5 | R=3037
+r183: A=5495 | B=Triton School Corporation | C=17 | D=72 | E=61 | F=64 | G=71 | H=82 | I=68 | J=64 | K=79 | L=72 | M=76 | N=71 | O=50 | P=76 | Q=0 | R=923
+r184: A=5520 | B=Shoals Community School Corp | C=29 | D=37 | E=42 | F=37 | G=42 | H=42 | I=37 | J=53 | K=55 | L=39 | M=33 | N=52 | O=61 | P=36 | Q=0 | R=595
+r185: A=5525 | B=Loogootee Community Sch Corp | C=14 | D=60 | E=48 | F=54 | G=62 | H=53 | I=56 | J=49 | K=69 | L=59 | M=47 | N=51 | O=51 | P=46 | Q=3 | R=722
+r186: A=5615 | B=Maconaquah School Corp | C=82 | D=128 | E=151 | F=134 | G=125 | H=143 | I=142 | J=147 | K=144 | L=139 | M=128 | N=120 | O=133 | P=129 | Q=0 | R=1845
+r187: A=5620 | B=North Miami Community Schools | C=32 | D=56 | E=69 | F=58 | G=58 | H=51 | I=45 | J=57 | K=55 | L=54 | M=69 | N=60 | O=57 | P=69 | Q=0 | R=790
+r188: A=5625 | B=Oak Hill United School Corp | C=26 | D=102 | E=90 | F=102 | G=104 | H=91 | I=113 | J=138 | K=125 | L=126 | M=106 | N=125 | O=135 | P=114 | Q=7 | R=1504
+r189: A=5635 | B=Peru Community Schools | C=1 | D=132 | E=139 | F=125 | G=161 | H=123 | I=125 | J=138 | K=128 | L=127 | M=111 | N=112 | O=130 | P=132 | Q=4 | R=1688
+r190: A=5705 | B=Richland-Bean Blossom C S C | C=164 | D=232 | E=196 | F=234 | G=199 | H=202 | I=230 | J=202 | K=214 | L=209 | M=208 | N=189 | O=186 | P=186 | Q=3 | R=2854
+r191: A=5740 | B=Monroe County Community Sch Corp | C=338 | D=638 | E=624 | F=716 | G=677 | H=787 | I=753 | J=749 | K=802 | L=828 | M=860 | N=856 | O=840 | P=811 | Q=0 | R=10279
+r192: A=5835 | B=North Montgomery Com Sch Corp | C=109 | D=121 | E=126 | F=104 | G=130 | H=139 | I=125 | J=144 | K=127 | L=143 | M=139 | N=137 | O=120 | P=132 | Q=1 | R=1797
+r193: A=5845 | B=South Montgomery Com Sch Corp | C=101 | D=120 | E=122 | F=111 | G=142 | H=113 | I=131 | J=112 | K=133 | L=127 | M=136 | N=143 | O=106 | P=101 | Q=0 | R=1698
+r194: A=5855 | B=Crawfordsville Community Schools | C=165 | D=164 | E=187 | F=156 | G=199 | H=170 | I=179 | J=187 | K=192 | L=220 | M=233 | N=267 | O=294 | P=256 | Q=1 | R=2870
+r195: A=5900 | B=Monroe-Gregg School District | C=33 | D=104 | E=118 | F=123 | G=122 | H=119 | I=120 | J=124 | K=115 | L=106 | M=109 | N=99 | O=118 | P=128 | Q=0 | R=1538
+r196: A=5910 | B=Eminence Community School Corp | C=11 | D=12 | E=11 | F=15 | G=14 | H=28 | I=18 | J=30 | K=22 | L=22 | M=32 | N=28 | O=26 | P=20 | Q=0 | R=289
+r197: A=5925 | B=MSD Martinsville Schools | C=118 | D=247 | E=273 | F=296 | G=287 | H=318 | I=277 | J=284 | K=250 | L=290 | M=284 | N=312 | O=327 | P=284 | Q=1 | R=3848
+r198: A=5930 | B=Mooresville Con School Corp | C=99 | D=292 | E=275 | F=329 | G=313 | H=314 | I=312 | J=327 | K=309 | L=319 | M=336 | N=329 | O=327 | P=309 | Q=0 | R=4190
+r199: A=5945 | B=North Newton School Corp | C=0 | D=70 | E=57 | F=78 | G=77 | H=81 | I=80 | J=54 | K=78 | L=76 | M=68 | N=80 | O=68 | P=79 | Q=0 | R=946
+r200: A=5995 | B=South Newton School Corp | C=24 | D=69 | E=69 | F=61 | G=60 | H=65 | I=73 | J=58 | K=61 | L=53 | M=69 | N=45 | O=75 | P=59 | Q=0 | R=841
+r201: A=6055 | B=Central Noble Com School Corp | C=4 | D=74 | E=88 | F=67 | G=80 | H=81 | I=83 | J=87 | K=82 | L=88 | M=87 | N=91 | O=96 | P=86 | Q=0 | R=1094
+r202: A=6060 | B=East Noble School Corporation | C=107 | D=238 | E=214 | F=255 | G=222 | H=234 | I=282 | J=240 | K=251 | L=259 | M=265 | N=253 | O=215 | P=254 | Q=7 | R=3296
+r203: A=6065 | B=West Noble School Corporation | C=35 | D=156 | E=156 | F=165 | G=143 | H=144 | I=181 | J=173 | K=149 | L=161 | M=150 | N=171 | O=197 | P=163 | Q=7 | R=2151
+r204: A=6080 | B=Rising Sun-Ohio Co Com | C=44 | D=72 | E=59 | F=54 | G=47 | H=58 | I=54 | J=56 | K=59 | L=54 | M=68 | N=66 | O=51 | P=58 | Q=1 | R=801
+r205: A=6145 | B=Orleans Community Schools | C=16 | D=67 | E=67 | F=71 | G=69 | H=78 | I=71 | J=59 | K=56 | L=71 | M=79 | N=49 | O=51 | P=66 | Q=0 | R=870
+r206: A=6155 | B=Paoli Community School Corp | C=63 | D=92 | E=86 | F=93 | G=83 | H=101 | I=98 | J=85 | K=93 | L=79 | M=92 | N=84 | O=101 | P=98 | Q=0 | R=1248
+r207: A=6160 | B=Springs Valley Com School Corp | C=57 | D=66 | E=55 | F=64 | G=62 | H=50 | I=46 | J=69 | K=72 | L=58 | M=55 | N=72 | O=65 | P=51 | Q=0 | R=842
+r208: A=6195 | B=Spencer-Owen Community Schools | C=104 | D=161 | E=174 | F=166 | G=145 | H=159 | I=164 | J=165 | K=152 | L=157 | M=168 | N=158 | O=144 | P=145 | Q=0 | R=2162
+r209: A=6260 | B=Southwest Parke Com Sch Corp | C=52 | D=58 | E=72 | F=71 | G=61 | H=75 | I=72 | J=71 | K=71 | L=76 | M=74 | N=89 | O=88 | P=63 | Q=0 | R=993
+r210: A=6325 | B=Perry Central Com Schools Corp | C=67 | D=109 | E=91 | F=93 | G=99 | H=99 | I=104 | J=87 | K=78 | L=90 | M=90 | N=85 | O=93 | P=86 | Q=1 | R=1272
+r211: A=6340 | B=Cannelton City Schools | C=14 | D=11 | E=15 | F=9 | G=14 | H=18 | I=14 | J=10 | K=17 | L=8 | M=16 | N=21 | O=17 | P=18 | Q=0 | R=202
+r212: A=6350 | B=Tell City-Troy Twp School Corp | C=10 | D=93 | E=89 | F=104 | G=97 | H=113 | I=99 | J=97 | K=109 | L=108 | M=101 | N=99 | O=109 | P=91 | Q=3 | R=1322
+r213: A=6375 | B=North Central Parke Comm Schl Corp | C=64 | D=112 | E=77 | F=84 | G=86 | H=87 | I=95 | J=86 | K=95 | L=75 | M=80 | N=81 | O=93 | P=69 | Q=0 | R=1184
+r214: A=6445 | B=Pike County School Corp | C=50 | D=108 | E=112 | F=112 | G=112 | H=103 | I=112 | J=124 | K=136 | L=109 | M=112 | N=122 | O=102 | P=83 | Q=0 | R=1497
+r215: A=6455 | B=Porter County Education Services | C=41 | D=2 | E=2 | F=5 | G=12 | H=7 | I=6 | J=9 | K=6 | L=7 | M=14 | N=9 | O=9 | P=5 | Q=7 | R=141
+r216: A=6460 | B=MSD Boone Township | C=39 | D=55 | E=62 | F=73 | G=59 | H=78 | I=71 | J=77 | K=77 | L=78 | M=70 | N=65 | O=73 | P=77 | Q=0 | R=954
+r217: A=6470 | B=Duneland School Corporation | C=51 | D=395 | E=365 | F=407 | G=390 | H=405 | I=448 | J=463 | K=456 | L=458 | M=503 | N=498 | O=522 | P=499 | Q=9 | R=5869
+r218: A=6510 | B=East Porter County School Corp | C=20 | D=113 | E=133 | F=138 | G=152 | H=168 | I=196 | J=192 | K=176 | L=189 | M=181 | N=191 | O=160 | P=173 | Q=0 | R=2182
+r219: A=6520 | B=Porter Township School Corp | C=125 | D=103 | E=104 | F=108 | G=95 | H=110 | I=91 | J=111 | K=98 | L=98 | M=107 | N=119 | O=110 | P=97 | Q=7 | R=1483
+r220: A=6530 | B=Union Township School Corp | C=45 | D=101 | E=95 | F=103 | G=110 | H=115 | I=108 | J=121 | K=124 | L=121 | M=95 | N=89 | O=91 | P=108 | Q=0 | R=1426
+r221: A=6550 | B=Portage Township Schools | C=33 | D=390 | E=450 | F=454 | G=457 | H=469 | I=512 | J=476 | K=479 | L=531 | M=538 | N=538 | O=533 | P=544 | Q=15 | R=6419
+r222: A=6560 | B=Valparaiso Community Schools | C=0 | D=392 | E=425 | F=464 | G=444 | H=507 | I=470 | J=502 | K=484 | L=470 | M=526 | N=511 | O=535 | P=510 | Q=10 | R=6250
+r223: A=6590 | B=MSD Mount Vernon | C=33 | D=142 | E=120 | F=134 | G=149 | H=149 | I=143 | J=142 | K=178 | L=161 | M=160 | N=164 | O=128 | P=134 | Q=4 | R=1941
+r224: A=6600 | B=MSD North Posey Co Schools | C=47 | D=88 | E=98 | F=96 | G=89 | H=109 | I=108 | J=115 | K=112 | L=131 | M=101 | N=137 | O=90 | P=115 | Q=0 | R=1436
+r225: A=6620 | B=Eastern Pulaski Community Sch Corp | C=14 | D=74 | E=61 | F=68 | G=70 | H=78 | I=70 | J=86 | K=86 | L=87 | M=73 | N=87 | O=72 | P=88 | Q=0 | R=1014
+r226: A=6630 | B=West Central School Corp | C=0 | D=38 | E=42 | F=42 | G=40 | H=34 | I=51 | J=58 | K=64 | L=32 | M=56 | N=45 | O=50 | P=55 | Q=2 | R=609
+r227: A=6705 | B=South Putnam Community Schools | C=42 | D=73 | E=80 | F=76 | G=74 | H=80 | I=65 | J=85 | K=87 | L=86 | M=90 | N=83 | O=84 | P=90 | Q=0 | R=1095
+r228: A=6715 | B=North Putnam Community Schools | C=43 | D=92 | E=73 | F=102 | G=102 | H=101 | I=100 | J=111 | K=104 | L=95 | M=105 | N=86 | O=91 | P=109 | Q=0 | R=1314
+r229: A=6750 | B=Cloverdale Community Schools | C=69 | D=395 | E=408 | F=376 | G=368 | H=275 | I=322 | J=253 | K=220 | L=174 | M=119 | N=78 | O=72 | P=77 | Q=0 | R=3206
+r230: A=6755 | B=Greencastle Community School Corp | C=114 | D=108 | E=143 | F=109 | G=133 | H=128 | I=142 | J=130 | K=118 | L=134 | M=118 | N=126 | O=113 | P=130 | Q=0 | R=1746
+r231: A=6795 | B=Union School Corporation | C=15 | D=18 | E=204 | F=230 | G=361 | H=175 | I=274 | J=363 | K=402 | L=518 | M=608 | N=958 | O=1152 | P=1088 | Q=0 | R=6366
+r232: A=6805 | B=Randolph Southern School Corp | C=25 | D=31 | E=32 | F=42 | G=28 | H=28 | I=37 | J=31 | K=24 | L=47 | M=28 | N=37 | O=39 | P=32 | Q=0 | R=461
+r233: A=6820 | B=Monroe Central School Corp | C=80 | D=61 | E=75 | F=86 | G=84 | H=69 | I=91 | J=82 | K=82 | L=81 | M=84 | N=80 | O=85 | P=65 | Q=0 | R=1105
+r234: A=6825 | B=Randolph Central School Corp | C=108 | D=91 | E=94 | F=84 | G=118 | H=93 | I=120 | J=93 | K=106 | L=109 | M=105 | N=88 | O=88 | P=98 | Q=0 | R=1395
+r235: A=6835 | B=Randolph Eastern School Corp | C=40 | D=67 | E=64 | F=62 | G=73 | H=67 | I=69 | J=80 | K=69 | L=78 | M=67 | N=53 | O=52 | P=64 | Q=0 | R=905
+r236: A=6865 | B=South Ripley Com Sch Corp | C=22 | D=86 | E=82 | F=80 | G=74 | H=86 | I=61 | J=87 | K=78 | L=69 | M=77 | N=90 | O=83 | P=88 | Q=7 | R=1070
+r237: A=6895 | B=Batesville Community School Corp | C=43 | D=150 | E=160 | F=162 | G=172 | H=171 | I=169 | J=146 | K=174 | L=171 | M=183 | N=183 | O=155 | P=167 | Q=4 | R=2210
+r238: A=6900 | B=Jac-Cen-Del Community Sch Corp | C=23 | D=67 | E=47 | F=57 | G=56 | H=49 | I=54 | J=53 | K=50 | L=44 | M=50 | N=68 | O=59 | P=63 | Q=0 | R=740
+r239: A=6910 | B=Milan Community Schools | C=38 | D=100 | E=95 | F=90 | G=88 | H=74 | I=74 | J=71 | K=84 | L=71 | M=90 | N=80 | O=63 | P=79 | Q=1 | R=1098
+r240: A=6995 | B=Rush County Schools | C=62 | D=120 | E=144 | F=118 | G=125 | H=122 | I=122 | J=126 | K=149 | L=147 | M=128 | N=143 | O=159 | P=132 | Q=2 | R=1799
+r241: A=7150 | B=John Glenn School Corporation | C=18 | D=146 | E=140 | F=139 | G=143 | H=163 | I=164 | J=151 | K=151 | L=139 | M=159 | N=150 | O=145 | P=152 | Q=0 | R=1960
+r242: A=7175 | B=Penn-Harris-Madison School Corp | C=323 | D=661 | E=708 | F=760 | G=840 | H=832 | I=857 | J=824 | K=900 | L=898 | M=890 | N=804 | O=915 | P=867 | Q=106 | R=11185
+r243: A=7200 | B=School City of Mishawaka | C=93 | D=325 | E=358 | F=374 | G=407 | H=349 | I=399 | J=370 | K=421 | L=387 | M=393 | N=379 | O=400 | P=357 | Q=24 | R=5036
+r244: A=7205 | B=South Bend Community School Corp | C=459 | D=868 | E=909 | F=948 | G=1047 | H=806 | I=910 | J=857 | K=890 | L=902 | M=1006 | N=1080 | O=1052 | P=1070 | Q=47 | R=12851
+r245: A=7215 | B=Union-North United School Corp | C=0 | D=62 | E=78 | F=95 | G=100 | H=98 | I=103 | J=93 | K=88 | L=81 | M=108 | N=79 | O=93 | P=110 | Q=0 | R=1188
+r246: A=7230 | B=Scott County School District 1 | C=77 | D=106 | E=88 | F=103 | G=92 | H=97 | I=101 | J=99 | K=83 | L=87 | M=85 | N=84 | O=104 | P=121 | Q=0 | R=1327
+r247: A=7255 | B=Scott County School District 2 | C=76 | D=182 | E=178 | F=186 | G=197 | H=219 | I=215 | J=208 | K=179 | L=193 | M=196 | N=161 | O=171 | P=177 | Q=0 | R=2538
+r248: A=7285 | B=Shelby Eastern Schools | C=95 | D=83 | E=86 | F=81 | G=101 | H=89 | I=106 | J=103 | K=119 | L=101 | M=97 | N=94 | O=93 | P=77 | Q=0 | R=1325
+r249: A=7350 | B=Triton Central Schools | C=64 | D=87 | E=83 | F=96 | G=91 | H=91 | I=101 | J=93 | K=95 | L=113 | M=127 | N=110 | O=117 | P=128 | Q=0 | R=1396
+r250: A=7360 | B=Southwestern Con Sch Shelby Co | C=59 | D=56 | E=61 | F=51 | G=59 | H=47 | I=48 | J=38 | K=48 | L=42 | M=33 | N=48 | O=30 | P=38 | Q=0 | R=658
+r251: A=7365 | B=Shelbyville Central Schools | C=267 | D=289 | E=277 | F=260 | G=281 | H=268 | I=260 | J=276 | K=293 | L=294 | M=291 | N=282 | O=249 | P=273 | Q=0 | R=3860
+r252: A=7385 | B=North Spencer County Sch Corp | C=156 | D=139 | E=145 | F=138 | G=130 | H=159 | I=159 | J=146 | K=152 | L=171 | M=165 | N=150 | O=150 | P=156 | Q=0 | R=2116
+r253: A=7445 | B=South Spencer County Sch Corp | C=27 | D=81 | E=77 | F=68 | G=89 | H=60 | I=80 | J=79 | K=83 | L=61 | M=82 | N=87 | O=87 | P=99 | Q=0 | R=1060
+r254: A=7495 | B=Oregon-Davis School Corp | C=37 | D=49 | E=37 | F=43 | G=32 | H=35 | I=29 | J=36 | K=34 | L=41 | M=36 | N=38 | O=25 | P=31 | Q=0 | R=503
+r255: A=7515 | B=North Judson-San Pierre Sch Corp | C=3 | D=67 | E=66 | F=69 | G=70 | H=62 | I=60 | J=51 | K=79 | L=66 | M=80 | N=78 | O=79 | P=81 | Q=1 | R=912
+r256: A=7525 | B=Knox Community School Corp | C=52 | D=122 | E=117 | F=124 | G=132 | H=120 | I=129 | J=131 | K=122 | L=117 | M=109 | N=109 | O=120 | P=136 | Q=3 | R=1643
+r257: A=7605 | B=Fremont Community Schools | C=0 | D=69 | E=74 | F=86 | G=72 | H=98 | I=72 | J=71 | K=74 | L=65 | M=72 | N=82 | O=75 | P=69 | Q=1 | R=980
+r258: A=7610 | B=Hamilton Community Schools | C=2 | D=41 | E=30 | F=30 | G=49 | H=38 | I=37 | J=30 | K=30 | L=24 | M=32 | N=22 | O=26 | P=28 | Q=3 | R=422
+r259: A=7615 | B=MSD Steuben County | C=113 | D=160 | E=180 | F=157 | G=196 | H=184 | I=175 | J=181 | K=175 | L=171 | M=180 | N=158 | O=161 | P=196 | Q=0 | R=2387
+r260: A=7645 | B=Northeast School Corp | C=26 | D=52 | E=58 | F=42 | G=50 | H=48 | I=53 | J=56 | K=66 | L=65 | M=69 | N=60 | O=52 | P=56 | Q=0 | R=753
+r261: A=7715 | B=Southwest School Corporation | C=34 | D=137 | E=120 | F=137 | G=140 | H=132 | I=131 | J=136 | K=139 | L=153 | M=126 | N=146 | O=114 | P=140 | Q=0 | R=1785
+r262: A=7775 | B=Switzerland County School Corp | C=21 | D=98 | E=101 | F=99 | G=100 | H=112 | I=112 | J=111 | K=105 | L=109 | M=106 | N=97 | O=119 | P=106 | Q=3 | R=1399
+r263: A=7855 | B=Lafayette School Corporation | C=36 | D=608 | E=568 | F=596 | G=587 | H=610 | I=527 | J=520 | K=519 | L=515 | M=530 | N=499 | O=489 | P=490 | Q=2 | R=7096
+r264: A=7865 | B=Tippecanoe School Corp | C=0 | D=958 | E=924 | F=1063 | G=1032 | H=1109 | I=1082 | J=1060 | K=1044 | L=1102 | M=1002 | N=1081 | O=1001 | P=955 | Q=10 | R=13423
+r265: A=7875 | B=West Lafayette Com School Corp | C=36 | D=143 | E=147 | F=166 | G=174 | H=189 | I=167 | J=167 | K=209 | L=186 | M=183 | N=195 | O=194 | P=179 | Q=4 | R=2339
+r266: A=7935 | B=Tri-Central Community Schools | C=26 | D=58 | E=45 | F=66 | G=61 | H=63 | I=65 | J=57 | K=63 | L=53 | M=51 | N=50 | O=46 | P=59 | Q=0 | R=763
+r267: A=7945 | B=Tipton Community School Corp | C=53 | D=94 | E=88 | F=90 | G=110 | H=115 | I=89 | J=109 | K=99 | L=114 | M=99 | N=107 | O=134 | P=105 | Q=0 | R=1406
+r268: A=7950 | B=Union Co/Clg Corner Joint Sch Dist | C=46 | D=94 | E=99 | F=85 | G=101 | H=88 | I=107 | J=101 | K=96 | L=86 | M=102 | N=70 | O=89 | P=78 | Q=0 | R=1242
+r269: A=7995 | B=Evansville Vanderburgh School Corp | C=337 | D=1503 | E=1518 | F=1530 | G=1634 | H=1511 | I=1563 | J=1586 | K=1573 | L=1659 | M=1592 | N=1671 | O=1627 | P=1610 | Q=0 | R=20914
+r270: A=8010 | B=North Vermillion Com Sch Corp | C=29 | D=45 | E=51 | F=52 | G=34 | H=41 | I=47 | J=51 | K=65 | L=59 | M=67 | N=71 | O=64 | P=59 | Q=0 | R=735
+r271: A=8020 | B=South Vermillion Com Sch Corp | C=26 | D=106 | E=100 | F=111 | G=126 | H=122 | I=115 | J=134 | K=126 | L=114 | M=114 | N=114 | O=96 | P=101 | Q=0 | R=1505
+r272: A=8030 | B=Vigo County School Corp | C=384 | D=1078 | E=1040 | F=991 | G=1043 | H=1020 | I=951 | J=962 | K=934 | L=932 | M=928 | N=950 | O=890 | P=883 | Q=0 | R=12986
+r273: A=8045 | B=Manchester Community Schools | C=50 | D=109 | E=93 | F=89 | G=96 | H=121 | I=86 | J=107 | K=94 | L=92 | M=102 | N=86 | O=115 | P=98 | Q=0 | R=1338
+r274: A=8050 | B=MSD Wabash County Schools | C=147 | D=144 | E=149 | F=116 | G=143 | H=142 | I=127 | J=155 | K=120 | L=142 | M=162 | N=193 | O=230 | P=266 | Q=1 | R=2237
+r275: A=8060 | B=Wabash City Schools | C=89 | D=73 | E=80 | F=103 | G=86 | H=109 | I=85 | J=105 | K=100 | L=104 | M=119 | N=105 | O=123 | P=110 | Q=1 | R=1392
+r276: A=8115 | B=MSD Warren County | C=10 | D=91 | E=76 | F=92 | G=115 | H=101 | I=119 | J=104 | K=101 | L=124 | M=106 | N=99 | O=112 | P=102 | Q=0 | R=1352
+r277: A=8130 | B=Warrick County School Corp | C=107 | D=641 | E=639 | F=720 | G=721 | H=815 | I=761 | J=764 | K=783 | L=794 | M=740 | N=782 | O=809 | P=715 | Q=9 | R=9800
+r278: A=8205 | B=Salem Community Schools | C=8 | D=102 | E=110 | F=108 | G=128 | H=125 | I=126 | J=132 | K=117 | L=124 | M=105 | N=129 | O=120 | P=113 | Q=4 | R=1551
+r279: A=8215 | B=East Washington School Corp | C=56 | D=90 | E=64 | F=91 | G=96 | H=87 | I=98 | J=100 | K=94 | L=100 | M=116 | N=109 | O=88 | P=85 | Q=0 | R=1274
+r280: A=8220 | B=West Washington School Corp | C=3 | D=90 | E=69 | F=82 | G=87 | H=67 | I=69 | J=80 | K=67 | L=69 | M=87 | N=69 | O=75 | P=63 | Q=2 | R=979
+r281: A=8305 | B=Nettle Creek School Corporation | C=71 | D=77 | E=81 | F=85 | G=67 | H=67 | I=81 | J=83 | K=87 | L=96 | M=80 | N=110 | O=83 | P=90 | Q=0 | R=1158
+r282: A=8355 | B=Western Wayne Schools | C=74 | D=56 | E=59 | F=43 | G=61 | H=54 | I=43 | J=50 | K=47 | L=31 | M=49 | N=41 | O=44 | P=47 | Q=0 | R=699
+r283: A=8360 | B=Centerville-Abington Com Schs | C=78 | D=123 | E=103 | F=131 | G=100 | H=130 | I=131 | J=127 | K=130 | L=136 | M=132 | N=131 | O=130 | P=119 | Q=0 | R=1701
+r284: A=8375 | B=Northeastern Wayne Schools | C=70 | D=82 | E=94 | F=94 | G=86 | H=97 | I=89 | J=99 | K=98 | L=103 | M=112 | N=112 | O=94 | P=99 | Q=0 | R=1329
+r285: A=8385 | B=Richmond Community Schools | C=237 | D=362 | E=308 | F=336 | G=356 | H=300 | I=276 | J=285 | K=321 | L=312 | M=345 | N=333 | O=332 | P=302 | Q=10 | R=4415
+r286: A=8425 | B=Southern Wells Com Schools | C=35 | D=66 | E=52 | F=53 | G=69 | H=60 | I=71 | J=76 | K=71 | L=66 | M=74 | N=56 | O=61 | P=59 | Q=0 | R=869
+r287: A=8435 | B=Norwell Community Schools | C=136 | D=150 | E=157 | F=136 | G=169 | H=167 | I=188 | J=191 | K=205 | L=175 | M=186 | N=215 | O=175 | P=178 | Q=0 | R=2428
+r288: A=8445 | B=MSD Bluffton-Harrison | C=89 | D=113 | E=135 | F=138 | G=137 | H=134 | I=153 | J=132 | K=126 | L=155 | M=142 | N=126 | O=164 | P=116 | Q=0 | R=1860
+r289: A=8515 | B=North White School Corp | C=1 | D=63 | E=64 | F=55 | G=74 | H=49 | I=69 | J=68 | K=62 | L=70 | M=56 | N=71 | O=67 | P=61 | Q=0 | R=830
+r290: A=8525 | B=Frontier School Corporation | C=24 | D=60 | E=60 | F=56 | G=50 | H=54 | I=59 | J=50 | K=50 | L=37 | M=56 | N=35 | O=47 | P=42 | Q=0 | R=680
+r291: A=8535 | B=Tri-County School Corporation | C=26 | D=59 | E=51 | F=52 | G=60 | H=67 | I=57 | J=69 | K=59 | L=65 | M=53 | N=50 | O=50 | P=53 | Q=0 | R=771
+r292: A=8565 | B=Twin Lakes School Corp | C=19 | D=143 | E=151 | F=167 | G=160 | H=158 | I=161 | J=165 | K=168 | L=179 | M=145 | N=169 | O=156 | P=139 | Q=0 | R=2080
+r293: A=8625 | B=Smith-Green Community Schools | C=7 | D=55 | E=77 | F=85 | G=86 | H=78 | I=93 | J=103 | K=83 | L=84 | M=97 | N=84 | O=89 | P=79 | Q=5 | R=1105
+r294: A=8635 | B=Purdue Polytechnic High Sch North | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=44 | N=44 | O=67 | P=65 | Q=0 | R=220
+r295: A=8655 | B=Excel Center - Bloomington | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=4 | P=126 | Q=0 | R=130
+r296: A=8665 | B=Whitley County Con Schools | C=70 | D=273 | E=229 | F=257 | G=263 | H=281 | I=258 | J=285 | K=262 | L=253 | M=291 | N=301 | O=292 | P=301 | Q=4 | R=3620
+r297: A=8675 | B=Invent Learning Hub | C=0 | D=35 | E=35 | F=25 | G=38 | H=32 | I=24 | J=26 | K=26 | L=14 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=255
+r298: A=8685 | B=PLA at George H Fisher School 93 | C=0 | D=58 | E=55 | F=61 | G=62 | H=44 | I=63 | J=55 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=398
+r299: A=8690 | B=Dynamic Minds Academy | C=0 | D=3 | E=6 | F=10 | G=5 | H=17 | I=11 | J=8 | K=13 | L=7 | M=12 | N=9 | O=7 | P=27 | Q=0 | R=135
+r300: A=8940 | B=James and Rosemary Phalen Leadership Academy High School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=140 | N=131 | O=135 | P=122 | Q=0 | R=528
+r301: A=8950 | B=Phalen Leadership Academy at Francis Scott Key School 103 | C=0 | D=104 | E=127 | F=122 | G=100 | H=85 | I=78 | J=101 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=717
+r302: A=8960 | B=Purdue Polytechnic High School South Bend | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=32 | N=27 | O=34 | P=19 | Q=0 | R=112
+r303: A=8970 | B=GEO Next Generation Academy | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=34 | L=57 | M=35 | N=39 | O=36 | P=30 | Q=0 | R=231
+r304: A=8980 | B=The PATH School | C=16 | D=76 | E=81 | F=80 | G=76 | H=53 | I=77 | J=77 | K=80 | L=69 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=685
+r305: A=9000 | B=Phalen Virtual Leadership Academy | C=0 | D=6 | E=4 | F=8 | G=16 | H=13 | I=13 | J=24 | K=16 | L=27 | M=32 | N=34 | O=39 | P=23 | Q=0 | R=255
+r306: A=9004 | B=Paramount School of Excellence South Bend | C=0 | D=83 | E=70 | F=70 | G=49 | H=43 | I=57 | J=58 | K=49 | L=33 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=512
+r307: A=9015 | B=Purdue Polytechnic High School Ind | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=156 | N=165 | O=152 | P=144 | Q=0 | R=617
+r308: A=9022 | B=Paramount School of Excellence Lafayette | C=0 | D=31 | E=36 | F=24 | G=18 | H=21 | I=27 | J=33 | K=25 | L=15 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=230
+r309: A=9027 | B=Success Academy at Boys and Girls Club | C=0 | D=20 | E=20 | F=22 | G=21 | H=17 | I=21 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=121
+r310: A=9030 | B=Otwell Miller Academy | C=0 | D=21 | E=23 | F=20 | G=11 | H=19 | I=14 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=108
+r311: A=9035 | B=Indiana Connections Academy K-6 | C=0 | D=169 | E=166 | F=192 | G=257 | H=235 | I=261 | J=351 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1631
+r312: A=9036 | B=Excel Center - Southeast | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=1 | P=310 | Q=0 | R=311
+r313: A=9040 | B=Avondale Meadows Middle School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=47 | J=38 | K=46 | L=41 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=172
+r314: A=9043 | B=Premier Arts Academy | C=0 | D=44 | E=48 | F=47 | G=45 | H=37 | I=53 | J=26 | K=26 | L=25 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=351
+r315: A=9045 | B=James & Rosemary Phalen Leadership Academy Middle School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=130 | L=159 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=289
+r316: A=9048 | B=The Portage School of Leaders | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=40 | N=30 | O=24 | P=14 | Q=0 | R=108
+r317: A=9050 | B=Excel Center - Clarksville | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=2 | O=23 | P=298 | Q=0 | R=323
+r318: A=9055 | B=Excel Center - Hammond | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=4 | P=211 | Q=0 | R=215
+r319: A=9059 | B=Excel Center - Grant County | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=2 | P=86 | Q=0 | R=88
+r320: A=9060 | B=Paramount Cottage Home | C=0 | D=69 | E=62 | F=53 | G=75 | H=65 | I=65 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=389
+r321: A=9064 | B=Excel Center - Bartholomew County | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=4 | P=159 | Q=0 | R=163
+r322: A=9065 | B=Allegiant Preparatory Academy | C=0 | D=28 | E=28 | F=29 | G=20 | H=12 | I=17 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=134
+r323: A=9071 | B=Excel Center - Shadeland | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=1 | P=417 | Q=0 | R=418
+r324: A=9074 | B=Excel Center - Decatur | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=252 | Q=0 | R=252
+r325: A=9079 | B=Excel Center - Meadows | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=1 | P=360 | Q=0 | R=361
+r326: A=9090 | B=Matchbook Learning | C=0 | D=67 | E=70 | F=89 | G=78 | H=76 | I=84 | J=83 | K=83 | L=77 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=707
+r327: A=9091 | B=Indiana Microschool Collaborative | C=0 | D=9 | E=7 | F=8 | G=10 | H=5 | I=5 | J=7 | K=5 | L=3 | M=2 | N=0 | O=1 | P=0 | Q=0 | R=62
+r328: A=9100 | B=Indiana Department of Correction | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=2 | L=7 | M=32 | N=60 | O=84 | P=72 | Q=63 | R=320
+r329: A=9120 | B=Hoosier College and Career Academy | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=52 | L=182 | M=195 | N=283 | O=375 | P=431 | Q=0 | R=1518
+r330: A=9130 | B=Adelante Schools | C=0 | D=46 | E=47 | F=59 | G=55 | H=48 | I=55 | J=58 | K=60 | L=55 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=483
+r331: A=9135 | B=KIPP Indy Legacy High | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=75 | N=77 | O=86 | P=91 | Q=0 | R=329
+r332: A=9140 | B=BELIEVE Circle City High School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=93 | N=78 | O=68 | P=68 | Q=0 | R=307
+r333: A=9145 | B=Herron-Riverside High School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=72 | N=81 | O=79 | P=112 | Q=0 | R=344
+r334: A=9150 | B=Circle City Prep Charter School | C=0 | D=57 | E=57 | F=60 | G=55 | H=50 | I=41 | J=44 | K=45 | L=25 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=434
+r335: A=9160 | B=Excel Center - Muncie | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=3 | O=12 | P=273 | Q=0 | R=288
+r336: A=9165 | B=Paramount Englewood | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=16 | J=69 | K=60 | L=69 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=214
+r337: A=9170 | B=Rooted School Indianapolis | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=23 | L=29 | M=32 | N=33 | O=17 | P=19 | Q=0 | R=153
+r338: A=9190 | B=Excel Center - Gary | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=7 | P=128 | Q=0 | R=135
+r339: A=9195 | B=Timothy L. Johnson Academy Middle | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=61 | K=55 | L=48 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=164
+r340: A=9305 | B=Excel Center - Richmond | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=5 | O=21 | P=182 | Q=0 | R=208
+r341: A=9308 | B=Victory College Prep Middle School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=114 | J=119 | K=118 | L=106 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=457
+r342: A=9310 | B=Charter School of the Dunes | C=46 | D=97 | E=85 | F=88 | G=89 | H=74 | I=86 | J=85 | K=94 | L=84 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=828
+r343: A=9311 | B=Victory College Prep High School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=108 | N=105 | O=69 | P=60 | Q=0 | R=342
+r344: A=9315 | B=Signature School Inc | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=108 | N=99 | O=93 | P=82 | Q=0 | R=382
+r345: A=9320 | B=Community Montessori Inc | C=3 | D=43 | E=39 | F=41 | G=41 | H=36 | I=31 | J=29 | K=41 | L=38 | M=34 | N=42 | O=31 | P=30 | Q=0 | R=479
+r346: A=9325 | B=Options Charter Schools | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=21 | K=38 | L=64 | M=97 | N=170 | O=231 | P=497 | Q=0 | R=1118
+r347: A=9330 | B=Irvington Community School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=59 | N=74 | O=90 | P=63 | Q=0 | R=286
+r348: A=9331 | B=Irvington Community Elementary School | C=9 | D=59 | E=55 | F=54 | G=59 | H=44 | I=54 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=334
+r349: A=9332 | B=Irvington Community Middle School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=71 | K=77 | L=76 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=224
+r350: A=9335 | B=Excel Center - West | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=386 | Q=0 | R=386
+r351: A=9337 | B=Girls IN STEM Academy | C=0 | D=13 | E=14 | F=11 | G=4 | H=3 | I=12 | J=13 | K=10 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=80
+r352: A=9342 | B=The Match | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=92 | N=51 | O=0 | P=0 | Q=0 | R=143
+r353: A=9345 | B=Excel Center - Lafayette | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=15 | P=357 | Q=0 | R=373
+r354: A=9347 | B=Excel Center of West Central Indiana | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=37 | N=60 | O=31 | P=127 | Q=0 | R=255
+r355: A=9350 | B=Timothy L Johnson Academy | C=0 | D=75 | E=77 | F=70 | G=87 | H=80 | I=56 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=445
+r356: A=9351 | B=Indiana Agriculture & Technology School - Fort Wayne | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=5 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5
+r357: A=9353 | B=Indiana Agriculture & Technology School - USI Campus | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=12 | L=6 | M=11 | N=6 | O=2 | P=8 | Q=1 | R=46
+r358: A=9355 | B=Excel Center - Kokomo | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=4 | O=30 | P=348 | Q=0 | R=382
+r359: A=9358 | B=Excel Center of Evansville Southeast | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=277 | P=14 | Q=0 | R=291
+r360: A=9365 | B=Enlace Academy | C=0 | D=78 | E=77 | F=78 | G=75 | H=74 | I=78 | J=78 | K=68 | L=75 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=681
+r361: A=9380 | B=Christel House Academy South | C=0 | D=51 | E=36 | F=54 | G=61 | H=48 | I=58 | J=80 | K=64 | L=78 | M=157 | N=127 | O=125 | P=86 | Q=0 | R=1025
+r362: A=9385 | B=Christel House DORS | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=964 | R=964
+r363: A=9395 | B=Christel House Academy West | C=0 | D=56 | E=56 | F=54 | G=55 | H=61 | I=59 | J=55 | K=54 | L=54 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=504
+r364: A=9400 | B=KIPP Indy College Prep Middle | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=129 | K=127 | L=127 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=383
+r365: A=9410 | B=KIPP Indy Unite Elementary | C=0 | D=107 | E=136 | F=131 | G=158 | H=93 | I=114 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=739
+r366: A=9425 | B=Tindley Genesis Academy | C=0 | D=71 | E=42 | F=45 | G=64 | H=48 | I=49 | J=39 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=358
+r367: A=9430 | B=Tindley Summit Academy | C=0 | D=83 | E=77 | F=45 | G=33 | H=27 | I=28 | J=24 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=317
+r368: A=9445 | B=Charles A Tindley Accelerated Sch | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=52 | L=66 | M=59 | N=39 | O=50 | P=30 | Q=0 | R=296
+r369: A=9460 | B=Thea Bowman Leadership Academy | C=0 | D=48 | E=44 | F=51 | G=54 | H=46 | I=70 | J=51 | K=67 | L=62 | M=82 | N=69 | O=71 | P=48 | Q=0 | R=763
+r370: A=9485 | B=SE Neighborhood Sch of Excellence | C=0 | D=64 | E=49 | F=52 | G=62 | H=59 | I=45 | J=72 | K=63 | L=54 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=520
+r371: A=9495 | B=Joshua Academy | C=0 | D=54 | E=45 | F=45 | G=39 | H=31 | I=32 | J=19 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=265
+r372: A=9505 | B=Indiana Agriculture and Technology | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=21 | L=34 | M=67 | N=119 | O=105 | P=119 | Q=0 | R=465
+r373: A=9531 | B=Paramount Online Academy | C=0 | D=11 | E=13 | F=12 | G=7 | H=14 | I=14 | J=17 | K=33 | L=30 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=151
+r374: A=9535 | B=Gary Lighthouse Charter School | C=0 | D=67 | E=76 | F=68 | G=69 | H=61 | I=82 | J=95 | K=90 | L=102 | M=118 | N=138 | O=120 | P=114 | Q=0 | R=1200
+r375: A=9536 | B=Lawrence County Independent Schools | C=0 | D=27 | E=24 | F=25 | G=19 | H=28 | I=19 | J=21 | K=13 | L=12 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=188
+r376: A=9537 | B=The Nature School of Central Indiana | C=0 | D=29 | E=23 | F=29 | G=26 | H=20 | I=15 | J=17 | K=16 | L=10 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=185
+r377: A=9538 | B=Herron Preparatory Academy | C=0 | D=66 | E=72 | F=75 | G=70 | H=75 | I=50 | J=75 | K=50 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=533
+r378: A=9539 | B=Excel Center - Elkhart | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=6 | P=246 | Q=0 | R=252
+r379: A=9545 | B=21st Century Charter Sch of Gary | C=0 | D=77 | E=109 | F=86 | G=101 | H=65 | I=82 | J=117 | K=77 | L=90 | M=119 | N=108 | O=69 | P=83 | Q=0 | R=1183
+r380: A=9555 | B=East Chicago Urban Enterprise Academy | C=0 | D=42 | E=46 | F=49 | G=51 | H=46 | I=47 | J=51 | K=52 | L=47 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=431
+r381: A=9575 | B=Victory College Prep Elementary School | C=0 | D=98 | E=86 | F=109 | G=109 | H=91 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=493
+r382: A=9595 | B=East Chicago Lighthouse Charter | C=0 | D=39 | E=56 | F=60 | G=58 | H=42 | I=56 | J=58 | K=53 | L=56 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=478
+r383: A=9605 | B=IN Sch for the Blind & Vis Imprd | C=2 | D=1 | E=1 | F=2 | G=3 | H=1 | I=4 | J=11 | K=11 | L=12 | M=11 | N=8 | O=12 | P=9 | Q=4 | R=92
+r384: A=9610 | B=Indiana School For The Deaf | C=11 | D=16 | E=17 | F=11 | G=21 | H=18 | I=30 | J=23 | K=24 | L=39 | M=23 | N=23 | O=21 | P=26 | Q=0 | R=303
+r385: A=9615 | B=Andrew J Brown Academy | C=0 | D=59 | E=69 | F=62 | G=62 | H=41 | I=38 | J=57 | K=49 | L=46 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=483
+r386: A=9620 | B=Burris Laboratory School | C=0 | D=39 | E=41 | F=45 | G=44 | H=46 | I=49 | J=60 | K=61 | L=68 | M=68 | N=61 | O=52 | P=48 | Q=0 | R=682
+r387: A=9625 | B=Indiana Academy for Sci Math Hmn | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=25 | O=88 | P=103 | Q=0 | R=216
+r388: A=9645 | B=Avondale Meadows Academy | C=0 | D=70 | E=66 | F=57 | G=69 | H=40 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=302
+r389: A=9650 | B=Herron Charter | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=245 | N=248 | O=231 | P=237 | Q=0 | R=961
+r390: A=9651 | B=The Hope Academy, Inc. | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=4 | N=9 | O=13 | P=9 | Q=0 | R=35
+r391: A=9665 | B=Geist Montessori Academy | C=0 | D=67 | E=47 | F=45 | G=40 | H=38 | I=25 | J=22 | K=11 | L=8 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=303
+r392: A=9670 | B=Indianapolis Metropolitan High Sch | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=23 | N=35 | O=60 | P=62 | Q=0 | R=180
+r393: A=9680 | B=Paramount Brookside | C=0 | D=90 | E=89 | F=99 | G=102 | H=82 | I=92 | J=97 | K=94 | L=91 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=836
+r394: A=9685 | B=Aspire Charter Academy | C=0 | D=84 | E=76 | F=71 | G=86 | H=79 | I=67 | J=85 | K=75 | L=71 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=694
+r395: A=9690 | B=Renaissance Academy Charter School | C=0 | D=25 | E=28 | F=23 | G=29 | H=30 | I=32 | J=27 | K=12 | L=20 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=226
+r396: A=9705 | B=Hammond Academy of Science & Tech | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=98 | K=97 | L=99 | M=86 | N=71 | O=71 | P=76 | Q=0 | R=598
+r397: A=9722 | B=Springville Community Academy | C=22 | D=37 | E=39 | F=43 | G=29 | H=19 | I=19 | J=17 | K=27 | L=12 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=264
+r398: A=9725 | B=Canaan Community Academy | C=0 | D=17 | E=19 | F=35 | G=22 | H=19 | I=16 | J=19 | K=11 | L=6 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=164
+r399: A=9735 | B=Inspire Academy - A Sch of Inquiry | C=6 | D=15 | E=20 | F=19 | G=26 | H=15 | I=24 | J=18 | K=11 | L=17 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=171
+r400: A=9737 | B=Liberty Grove Schools | C=0 | D=33 | E=22 | F=22 | G=39 | H=30 | I=30 | J=28 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=204
+r401: A=9750 | B=Excel Center - Anderson | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=12 | P=290 | Q=0 | R=302
+r402: A=9760 | B=Smith Academy for Excellence | C=0 | D=8 | E=4 | F=6 | G=8 | H=8 | I=4 | J=8 | K=7 | L=9 | M=13 | N=4 | O=5 | P=7 | Q=0 | R=91
+r403: A=9785 | B=IN Math & Science Academy | C=0 | D=69 | E=72 | F=77 | G=62 | H=47 | I=52 | J=74 | K=47 | L=65 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=565
+r404: A=9790 | B=Anderson Preparatory Academy | C=0 | D=48 | E=43 | F=56 | G=56 | H=31 | I=42 | J=64 | K=52 | L=80 | M=67 | N=79 | O=73 | P=50 | Q=0 | R=741
+r405: A=9829 | B=Monarca Academy | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=70 | K=72 | L=75 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=217
+r406: A=9835 | B=The Bloomington Project School | C=0 | D=30 | E=38 | F=46 | G=35 | H=41 | I=41 | J=30 | K=27 | L=25 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=313
+r407: A=9840 | B=Excel Center - University Heights | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=4 | P=428 | Q=0 | R=432
+r408: A=9855 | B=Excel Center - Noblesville | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=1 | O=1 | P=224 | Q=0 | R=227
+r409: A=9870 | B=Discovery Charter School | C=0 | D=64 | E=54 | F=60 | G=58 | H=70 | I=62 | J=47 | K=46 | L=36 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=497
+r410: A=9875 | B=Rock Creek Community Academy | C=0 | D=51 | E=48 | F=53 | G=70 | H=57 | I=57 | J=65 | K=51 | L=38 | M=31 | N=30 | O=38 | P=29 | Q=0 | R=618
+r411: A=9880 | B=Career Academy High School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=124 | N=109 | O=107 | P=104 | Q=0 | R=444
+r412: A=9885 | B=Gary Middle College | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=23 | N=35 | O=36 | P=77 | Q=0 | R=171
+r413: A=9895 | B=IN Math & Science Academy - North | C=0 | D=46 | E=45 | F=52 | G=45 | H=40 | I=50 | J=58 | K=49 | L=58 | M=83 | N=52 | O=47 | P=28 | Q=0 | R=653
+r414: A=9900 | B=Excel Center - South Bend | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=24 | P=369 | Q=0 | R=393
+r415: A=9905 | B=Indiana Connections Academy 7-12 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=503 | L=645 | M=685 | N=974 | O=1080 | P=1140 | Q=0 | R=5027
+r416: A=9910 | B=Excel Center - Michigan Street | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=1 | O=1 | P=347 | Q=0 | R=349
+r417: A=9920 | B=Damar Charter Academy | C=0 | D=3 | E=3 | F=3 | G=13 | H=4 | I=9 | J=16 | K=16 | L=11 | M=18 | N=26 | O=15 | P=44 | Q=0 | R=181
+r418: A=9925 | B=Phalen Leadership Academy - IN Inc | C=0 | D=36 | E=34 | F=41 | G=43 | H=25 | I=40 | J=36 | K=29 | L=32 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=316
+r419: A=9935 | B=Vision Academy | C=0 | D=36 | E=47 | F=51 | G=34 | H=44 | I=36 | J=34 | K=38 | L=41 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=361
+r420: A=9950 | B=Dugger Union Community School Corp | C=0 | D=27 | E=42 | F=27 | G=50 | H=28 | I=48 | J=36 | K=47 | L=50 | M=54 | N=52 | O=44 | P=32 | Q=0 | R=537
+r421: A=9953 | B=GEO Next Generation Elementary Academy | C=0 | D=32 | E=42 | F=40 | G=45 | H=33 | I=32 | J=38 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=262
+r422: A=9954 | B=Phalen Leadership Academy at Louis B Russell School 48 | C=0 | D=29 | E=44 | F=30 | G=34 | H=25 | I=30 | J=20 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=212
+r423: A=9955 | B=Mays Community Academy | C=0 | D=15 | E=16 | F=17 | G=18 | H=12 | I=12 | J=13 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=103
+r424: A=9960 | B=Success Academy Primary School | C=0 | D=105 | E=111 | F=100 | G=105 | H=99 | I=104 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=624
+r425: A=9965 | B=Career Academy Middle School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=146 | K=153 | L=155 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=454
+r426: A=9970 | B=ACE Preparatory Academy | C=0 | D=20 | E=15 | F=15 | G=14 | H=17 | I=13 | J=14 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=108
+r427: A=9975 | B=Global Preparatory Academy | C=0 | D=108 | E=96 | F=97 | G=108 | H=88 | I=94 | J=79 | K=79 | L=60 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=809
+r428: A=9980 | B=Steel City Academy | C=0 | D=18 | E=16 | F=22 | G=24 | H=18 | I=23 | J=23 | K=26 | L=24 | M=19 | N=23 | O=22 | P=22 | Q=0 | R=280
+r429: A=9985 | B=Seven Oaks Classical School | C=0 | D=49 | E=53 | F=54 | G=51 | H=50 | I=51 | J=53 | K=52 | L=44 | M=45 | N=20 | O=31 | P=20 | Q=0 | R=573
+r430: A=9990 | B=Higher Institute of Arts & Tech | C=0 | D=26 | E=32 | F=24 | G=30 | H=21 | I=26 | J=28 | K=34 | L=33 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=254
+r431: A=9995 | B=Excel Center - Shelbyville | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=1 | O=7 | P=97 | Q=0 | R=105
+
+### Sheet "2025": 428 rows x 18 columns (Excel rows 1..428, columns A..R)
+(whole sheet shown; Excel row numbers)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=67 | D=97 | E=75 | F=94 | G=99 | H=92 | I=97 | J=106 | K=112 | L=106 | M=101 | N=113 | O=101 | P=96 | Q=1 | R=1357
+r3: A=0025 | B=North Adams Community Schools | C=93 | D=85 | E=111 | F=95 | G=103 | H=98 | I=99 | J=90 | K=88 | L=96 | M=152 | N=158 | O=159 | P=144 | Q=0 | R=1571
+r4: A=0035 | B=South Adams Schools | C=35 | D=115 | E=103 | F=115 | G=101 | H=96 | I=106 | J=97 | K=100 | L=97 | M=97 | N=89 | O=75 | P=78 | Q=8 | R=1312
+r5: A=0125 | B=MSD Southwest Allen County Schls | C=137 | D=455 | E=465 | F=501 | G=534 | H=561 | I=555 | J=595 | K=613 | L=631 | M=612 | N=630 | O=580 | P=633 | Q=0 | R=7502
+r6: A=0225 | B=Northwest Allen County Schools | C=32 | D=589 | E=614 | F=608 | G=640 | H=624 | I=664 | J=654 | K=705 | L=670 | M=678 | N=652 | O=663 | P=616 | Q=0 | R=8409
+r7: A=0235 | B=Fort Wayne Community Schools | C=1100 | D=2116 | E=2164 | F=2107 | G=2179 | H=2133 | I=2141 | J=2003 | K=2012 | L=2116 | M=2150 | N=2194 | O=2157 | P=1977 | Q=0 | R=28549
+r8: A=0255 | B=East Allen County Schools | C=123 | D=690 | E=724 | F=707 | G=740 | H=705 | I=777 | J=725 | K=745 | L=769 | M=902 | N=849 | O=834 | P=824 | Q=22 | R=10136
+r9: A=0365 | B=Bartholomew Con School Corp | C=279 | D=799 | E=838 | F=849 | G=852 | H=846 | I=848 | J=836 | K=853 | L=845 | M=967 | N=1023 | O=943 | P=879 | Q=0 | R=11657
+r10: A=0370 | B=Flat Rock-Hawcreek School Corp | C=0 | D=70 | E=86 | F=65 | G=94 | H=62 | I=83 | J=87 | K=82 | L=74 | M=67 | N=70 | O=69 | P=73 | Q=0 | R=982
+r11: A=0395 | B=Benton Community School Corp | C=22 | D=117 | E=110 | F=125 | G=119 | H=99 | I=112 | J=105 | K=140 | L=136 | M=132 | N=143 | O=126 | P=115 | Q=0 | R=1601
+r12: A=0515 | B=Blackford County Schools | C=0 | D=101 | E=115 | F=98 | G=131 | H=105 | I=88 | J=123 | K=100 | L=99 | M=108 | N=125 | O=106 | P=113 | Q=0 | R=1412
+r13: A=0615 | B=Western Boone Co Com Sch Dist | C=71 | D=97 | E=78 | F=89 | G=115 | H=121 | I=115 | J=132 | K=120 | L=117 | M=154 | N=117 | O=140 | P=108 | Q=0 | R=1574
+r14: A=0630 | B=Zionsville Community Schools | C=248 | D=530 | E=533 | F=573 | G=653 | H=626 | I=633 | J=624 | K=611 | L=602 | M=573 | N=598 | O=576 | P=582 | Q=9 | R=7971
+r15: A=0665 | B=Lebanon Community School Corp | C=104 | D=269 | E=265 | F=299 | G=288 | H=277 | I=280 | J=281 | K=298 | L=270 | M=279 | N=286 | O=262 | P=240 | Q=3 | R=3701
+r16: A=0670 | B=Brown County School Corporation | C=82 | D=97 | E=82 | F=114 | G=97 | H=115 | I=111 | J=121 | K=141 | L=134 | M=109 | N=116 | O=128 | P=101 | Q=1 | R=1549
+r17: A=0750 | B=Carroll Consolidated School Corp | C=26 | D=73 | E=78 | F=82 | G=78 | H=71 | I=80 | J=89 | K=64 | L=79 | M=78 | N=66 | O=76 | P=83 | Q=0 | R=1023
+r18: A=0755 | B=Delphi Community School Corp | C=50 | D=83 | E=89 | F=106 | G=92 | H=101 | I=104 | J=97 | K=96 | L=96 | M=98 | N=109 | O=103 | P=87 | Q=0 | R=1311
+r19: A=0775 | B=Pioneer Regional School Corp | C=35 | D=54 | E=56 | F=58 | G=58 | H=62 | I=63 | J=87 | K=76 | L=60 | M=73 | N=70 | O=68 | P=78 | Q=0 | R=898
+r20: A=0815 | B=Lewis Cass Schools | C=13 | D=91 | E=82 | F=100 | G=88 | H=108 | I=81 | J=120 | K=108 | L=104 | M=103 | N=112 | O=79 | P=93 | Q=1 | R=1283
+r21: A=0875 | B=Logansport Community Sch Corp | C=122 | D=357 | E=335 | F=323 | G=334 | H=330 | I=333 | J=322 | K=342 | L=330 | M=333 | N=357 | O=351 | P=319 | Q=0 | R=4488
+r22: A=0935 | B=Borden-Henryville School Corporation | C=56 | D=111 | E=114 | F=134 | G=123 | H=113 | I=143 | J=150 | K=152 | L=120 | M=126 | N=137 | O=142 | P=107 | Q=5 | R=1733
+r23: A=0945 | B=Silver Creek School Corporation | C=55 | D=213 | E=242 | F=234 | G=243 | H=262 | I=241 | J=230 | K=240 | L=278 | M=261 | N=250 | O=234 | P=228 | Q=3 | R=3214
+r24: A=1000 | B=Clarksville Community School Corp | C=50 | D=401 | E=374 | F=364 | G=354 | H=361 | I=376 | J=456 | K=545 | L=600 | M=687 | N=835 | O=914 | P=857 | Q=0 | R=7174
+r25: A=1010 | B=Greater Clark County Schools | C=285 | D=778 | E=826 | F=784 | G=840 | H=756 | I=793 | J=773 | K=739 | L=804 | M=828 | N=837 | O=806 | P=796 | Q=0 | R=10645
+r26: A=1125 | B=Clay Community Schools | C=92 | D=306 | E=340 | F=331 | G=309 | H=299 | I=301 | J=317 | K=308 | L=291 | M=309 | N=275 | O=279 | P=238 | Q=0 | R=3995
+r27: A=1150 | B=Clinton Central School Corporation | C=20 | D=84 | E=79 | F=77 | G=76 | H=66 | I=61 | J=64 | K=62 | L=64 | M=59 | N=60 | O=75 | P=55 | Q=0 | R=902
+r28: A=1160 | B=Clinton Prairie School Corporation | C=37 | D=88 | E=81 | F=91 | G=84 | H=96 | I=87 | J=92 | K=91 | L=72 | M=90 | N=82 | O=77 | P=85 | Q=0 | R=1153
+r29: A=1170 | B=Community Schools of Frankfort | C=105 | D=213 | E=217 | F=221 | G=208 | H=219 | I=213 | J=225 | K=204 | L=225 | M=221 | N=247 | O=220 | P=234 | Q=0 | R=2972
+r30: A=1180 | B=Rossville Con School District | C=28 | D=59 | E=64 | F=67 | G=63 | H=85 | I=74 | J=82 | K=67 | L=61 | M=87 | N=57 | O=79 | P=60 | Q=0 | R=933
+r31: A=1300 | B=Crawford County Community Sch Corp | C=4 | D=85 | E=96 | F=93 | G=93 | H=90 | I=87 | J=85 | K=97 | L=86 | M=98 | N=99 | O=108 | P=114 | Q=0 | R=1235
+r32: A=1315 | B=Barr-Reeve Community Schools Inc | C=0 | D=92 | E=69 | F=79 | G=83 | H=86 | I=98 | J=97 | K=68 | L=79 | M=69 | N=79 | O=66 | P=64 | Q=0 | R=1029
+r33: A=1375 | B=North Daviess Com Schools | C=16 | D=89 | E=73 | F=97 | G=86 | H=95 | I=91 | J=74 | K=82 | L=92 | M=86 | N=55 | O=83 | P=66 | Q=0 | R=1085
+r34: A=1405 | B=Washington Community Schools | C=105 | D=193 | E=217 | F=197 | G=214 | H=179 | I=171 | J=179 | K=174 | L=183 | M=205 | N=219 | O=207 | P=195 | Q=1 | R=2639
+r35: A=1560 | B=Sunman-Dearborn Com Sch Corp | C=29 | D=230 | E=253 | F=266 | G=305 | H=282 | I=289 | J=229 | K=277 | L=297 | M=309 | N=291 | O=319 | P=299 | Q=7 | R=3682
+r36: A=1600 | B=South Dearborn Community Sch Corp | C=30 | D=133 | E=125 | F=144 | G=115 | H=125 | I=138 | J=126 | K=143 | L=145 | M=149 | N=168 | O=154 | P=154 | Q=0 | R=1849
+r37: A=1620 | B=Lawrenceburg Community School Corp | C=95 | D=151 | E=146 | F=139 | G=165 | H=139 | I=134 | J=139 | K=156 | L=142 | M=171 | N=176 | O=191 | P=177 | Q=1 | R=2122
+r38: A=1655 | B=Decatur County Community Schools | C=40 | D=128 | E=111 | F=148 | G=140 | H=132 | I=146 | J=118 | K=126 | L=125 | M=131 | N=149 | O=156 | P=114 | Q=0 | R=1764
+r39: A=1730 | B=Greensburg Community Schools | C=96 | D=118 | E=159 | F=159 | G=147 | H=139 | I=157 | J=132 | K=135 | L=137 | M=172 | N=175 | O=140 | P=159 | Q=0 | R=2025
+r40: A=1805 | B=DeKalb Co Eastern Com Sch Dist | C=0 | D=94 | E=101 | F=105 | G=97 | H=98 | I=83 | J=94 | K=101 | L=89 | M=97 | N=99 | O=96 | P=87 | Q=0 | R=1241
+r41: A=1820 | B=Garrett-Keyser-Butler Com Sch Corp | C=0 | D=110 | E=108 | F=129 | G=132 | H=122 | I=103 | J=122 | K=132 | L=133 | M=140 | N=125 | O=153 | P=135 | Q=0 | R=1644
+r42: A=1835 | B=DeKalb Co Ctl United Sch Dist | C=170 | D=249 | E=261 | F=255 | G=281 | H=274 | I=281 | J=231 | K=268 | L=260 | M=249 | N=253 | O=243 | P=257 | Q=5 | R=3537
+r43: A=1875 | B=Delaware Community School Corp | C=12 | D=158 | E=181 | F=187 | G=203 | H=182 | I=208 | J=192 | K=215 | L=195 | M=240 | N=221 | O=210 | P=176 | Q=1 | R=2581
+r44: A=1885 | B=Wes-Del Community Schools | C=43 | D=60 | E=65 | F=65 | G=68 | H=64 | I=62 | J=66 | K=67 | L=65 | M=68 | N=55 | O=59 | P=55 | Q=0 | R=862
+r45: A=1895 | B=Liberty-Perry Community Sch Corp | C=34 | D=73 | E=69 | F=79 | G=90 | H=89 | I=101 | J=99 | K=89 | L=89 | M=93 | N=82 | O=86 | P=88 | Q=0 | R=1161
+r46: A=1900 | B=Cowan Community School Corp | C=0 | D=54 | E=62 | F=51 | G=62 | H=56 | I=55 | J=69 | K=58 | L=59 | M=56 | N=59 | O=48 | P=38 | Q=0 | R=727
+r47: A=1910 | B=Yorktown Community Schools | C=0 | D=198 | E=227 | F=193 | G=209 | H=215 | I=225 | J=227 | K=235 | L=225 | M=240 | N=204 | O=197 | P=195 | Q=3 | R=2793
+r48: A=1940 | B=Daleville Community Schools | C=1 | D=82 | E=73 | F=79 | G=84 | H=83 | I=71 | J=80 | K=80 | L=84 | M=70 | N=75 | O=72 | P=54 | Q=0 | R=988
+r49: A=1970 | B=Muncie Community Schools | C=271 | D=400 | E=407 | F=415 | G=418 | H=381 | I=377 | J=399 | K=358 | L=354 | M=362 | N=314 | O=331 | P=326 | Q=13 | R=5126
+r50: A=2040 | B=Northeast Dubois Co Sch Corp | C=77 | D=55 | E=43 | F=60 | G=74 | H=47 | I=49 | J=70 | K=55 | L=64 | M=53 | N=67 | O=55 | P=64 | Q=0 | R=833
+r51: A=2100 | B=Southeast Dubois Co Sch Corp | C=44 | D=96 | E=72 | F=98 | G=102 | H=95 | I=87 | J=105 | K=104 | L=89 | M=82 | N=86 | O=88 | P=106 | Q=0 | R=1254
+r52: A=2110 | B=Southwest Dubois Co Sch Corp | C=69 | D=161 | E=146 | F=179 | G=160 | H=166 | I=169 | J=140 | K=132 | L=123 | M=147 | N=160 | O=146 | P=138 | Q=5 | R=2041
+r53: A=2120 | B=Greater Jasper Consolidated Schs | C=98 | D=238 | E=249 | F=236 | G=226 | H=285 | I=239 | J=252 | K=248 | L=209 | M=278 | N=295 | O=265 | P=257 | Q=8 | R=3383
+r54: A=2155 | B=Fairfield Community Schools | C=0 | D=192 | E=153 | F=182 | G=178 | H=179 | I=186 | J=195 | K=168 | L=182 | M=152 | N=150 | O=164 | P=128 | Q=0 | R=2209
+r55: A=2260 | B=Baugo Community Schools | C=0 | D=158 | E=132 | F=128 | G=148 | H=133 | I=165 | J=134 | K=174 | L=131 | M=142 | N=146 | O=113 | P=144 | Q=1 | R=1849
+r56: A=2270 | B=Concord Community Schools | C=0 | D=372 | E=373 | F=378 | G=379 | H=374 | I=407 | J=347 | K=417 | L=435 | M=449 | N=392 | O=456 | P=429 | Q=4 | R=5212
+r57: A=2275 | B=Middlebury Community Schools | C=0 | D=276 | E=280 | F=286 | G=318 | H=295 | I=279 | J=345 | K=314 | L=308 | M=327 | N=338 | O=336 | P=323 | Q=3 | R=4028
+r58: A=2285 | B=Wa-Nee Community Schools | C=0 | D=202 | E=211 | F=245 | G=211 | H=219 | I=234 | J=220 | K=206 | L=226 | M=226 | N=210 | O=228 | P=206 | Q=4 | R=2848
+r59: A=2305 | B=Elkhart Community Schools | C=156 | D=775 | E=875 | F=793 | G=865 | H=810 | I=828 | J=764 | K=779 | L=773 | M=778 | N=830 | O=849 | P=815 | Q=24 | R=10714
+r60: A=2315 | B=Goshen Community Schools | C=115 | D=447 | E=430 | F=446 | G=488 | H=426 | I=431 | J=458 | K=481 | L=456 | M=496 | N=523 | O=481 | P=496 | Q=68 | R=6242
+r61: A=2395 | B=Fayette County School Corporation | C=227 | D=213 | E=238 | F=224 | G=214 | H=206 | I=224 | J=211 | K=226 | L=208 | M=245 | N=229 | O=252 | P=186 | Q=0 | R=3103
+r62: A=2400 | B=New Albany-Floyd Co Con Sch | C=261 | D=777 | E=786 | F=832 | G=866 | H=819 | I=865 | J=816 | K=854 | L=880 | M=921 | N=893 | O=892 | P=900 | Q=0 | R=11362
+r63: A=2435 | B=Attica Consolidated School Corp | C=17 | D=44 | E=41 | F=31 | G=39 | H=36 | I=39 | J=47 | K=39 | L=46 | M=38 | N=47 | O=40 | P=33 | Q=0 | R=537
+r64: A=2440 | B=Covington Community School Corp | C=63 | D=64 | E=58 | F=52 | G=70 | H=65 | I=75 | J=55 | K=70 | L=53 | M=71 | N=70 | O=61 | P=76 | Q=0 | R=903
+r65: A=2455 | B=Southeast Fountain School Corp | C=28 | D=70 | E=82 | F=76 | G=77 | H=88 | I=81 | J=83 | K=66 | L=93 | M=75 | N=82 | O=80 | P=64 | Q=0 | R=1045
+r66: A=2475 | B=Franklin County Community Sch Corp | C=29 | D=130 | E=165 | F=154 | G=146 | H=118 | I=139 | J=140 | K=157 | L=152 | M=142 | N=148 | O=150 | P=174 | Q=0 | R=1944
+r67: A=2645 | B=Rochester Community School Corp | C=85 | D=103 | E=137 | F=105 | G=116 | H=127 | I=129 | J=110 | K=114 | L=115 | M=110 | N=113 | O=118 | P=111 | Q=0 | R=1593
+r68: A=2650 | B=Caston School Corporation | C=1 | D=52 | E=64 | F=50 | G=88 | H=61 | I=65 | J=67 | K=53 | L=61 | M=76 | N=65 | O=60 | P=53 | Q=0 | R=816
+r69: A=2725 | B=East Gibson School Corporation | C=12 | D=48 | E=46 | F=40 | G=50 | H=59 | I=44 | J=48 | K=62 | L=47 | M=60 | N=57 | O=56 | P=53 | Q=0 | R=682
+r70: A=2735 | B=North Gibson School Corporation | C=47 | D=112 | E=125 | F=142 | G=143 | H=128 | I=150 | J=155 | K=142 | L=140 | M=133 | N=146 | O=156 | P=145 | Q=0 | R=1864
+r71: A=2765 | B=South Gibson School Corporation | C=0 | D=134 | E=123 | F=140 | G=165 | H=121 | I=131 | J=180 | K=192 | L=190 | M=181 | N=195 | O=195 | P=170 | Q=1 | R=2118
+r72: A=2815 | B=Eastbrook Community Sch Corp | C=57 | D=89 | E=124 | F=120 | G=92 | H=105 | I=110 | J=111 | K=131 | L=116 | M=149 | N=131 | O=120 | P=120 | Q=4 | R=1579
+r73: A=2825 | B=Madison-Grant United School Corp | C=38 | D=82 | E=114 | F=96 | G=106 | H=102 | I=121 | J=142 | K=165 | L=198 | M=194 | N=234 | O=223 | P=209 | Q=0 | R=2024
+r74: A=2855 | B=Mississinewa Community School Corp | C=140 | D=186 | E=187 | F=157 | G=173 | H=144 | I=199 | J=157 | K=167 | L=183 | M=168 | N=180 | O=193 | P=213 | Q=6 | R=2453
+r75: A=2865 | B=Marion Community Schools | C=242 | D=308 | E=300 | F=286 | G=272 | H=247 | I=238 | J=262 | K=208 | L=247 | M=266 | N=254 | O=264 | P=265 | Q=9 | R=3668
+r76: A=2920 | B=Bloomfield School District | C=29 | D=67 | E=55 | F=68 | G=60 | H=73 | I=64 | J=85 | K=78 | L=65 | M=49 | N=52 | O=50 | P=57 | Q=0 | R=852
+r77: A=2940 | B=Eastern Greene Schools | C=31 | D=76 | E=84 | F=68 | G=80 | H=76 | I=84 | J=89 | K=84 | L=81 | M=109 | N=85 | O=81 | P=83 | Q=0 | R=1111
+r78: A=2950 | B=Linton-Stockton School Corporation | C=87 | D=109 | E=111 | F=114 | G=104 | H=102 | I=98 | J=93 | K=108 | L=90 | M=105 | N=100 | O=96 | P=76 | Q=0 | R=1393
+r79: A=2960 | B=MSD Shakamak Schools | C=51 | D=46 | E=54 | F=48 | G=58 | H=38 | I=38 | J=51 | K=46 | L=38 | M=47 | N=57 | O=57 | P=50 | Q=0 | R=679
+r80: A=2980 | B=White River Valley School District | C=33 | D=48 | E=48 | F=58 | G=48 | H=62 | I=48 | J=47 | K=45 | L=59 | M=50 | N=54 | O=54 | P=50 | Q=0 | R=704
+r81: A=3005 | B=Hamilton Southeastern Schools | C=347 | D=1144 | E=1347 | F=1412 | G=1568 | H=1574 | I=1622 | J=1621 | K=1633 | L=1700 | M=1713 | N=1818 | O=1776 | P=1787 | Q=0 | R=21062
+r82: A=3025 | B=Hamilton Heights School Corp | C=84 | D=133 | E=141 | F=170 | G=199 | H=162 | I=193 | J=190 | K=140 | L=219 | M=197 | N=172 | O=180 | P=160 | Q=1 | R=2341
+r83: A=3030 | B=Westfield-Washington Schools | C=100 | D=684 | E=838 | F=774 | G=832 | H=812 | I=821 | J=730 | K=809 | L=776 | M=774 | N=786 | O=702 | P=675 | Q=11 | R=10124
+r84: A=3055 | B=Sheridan Community Schools | C=16 | D=93 | E=93 | F=86 | G=97 | H=90 | I=81 | J=81 | K=97 | L=92 | M=84 | N=101 | O=79 | P=79 | Q=0 | R=1169
+r85: A=3060 | B=Carmel Clay Schools | C=135 | D=978 | E=1090 | F=1166 | G=1172 | H=1219 | I=1256 | J=1244 | K=1356 | L=1290 | M=1306 | N=1296 | O=1273 | P=1364 | Q=0 | R=16145
+r86: A=3070 | B=Noblesville Schools | C=211 | D=702 | E=714 | F=792 | G=786 | H=791 | I=848 | J=810 | K=781 | L=796 | M=860 | N=800 | O=788 | P=819 | Q=27 | R=10525
+r87: A=3115 | B=New Palestine Community Schools | C=124 | D=262 | E=245 | F=284 | G=286 | H=293 | I=325 | J=280 | K=317 | L=289 | M=322 | N=316 | O=306 | P=302 | Q=8 | R=3959
+r88: A=3125 | B=Greenfield-Central Com Schools | C=170 | D=261 | E=304 | F=299 | G=298 | H=310 | I=299 | J=326 | K=342 | L=348 | M=352 | N=369 | O=360 | P=332 | Q=0 | R=4370
+r89: A=3135 | B=Mt Vernon Community School Corp | C=117 | D=349 | E=324 | F=365 | G=387 | H=351 | I=427 | J=377 | K=380 | L=393 | M=384 | N=352 | O=369 | P=365 | Q=0 | R=4940
+r90: A=3145 | B=Eastern Hancock Co Com Sch Corp | C=17 | D=86 | E=83 | F=87 | G=86 | H=97 | I=93 | J=94 | K=105 | L=100 | M=98 | N=86 | O=101 | P=85 | Q=1 | R=1219
+r91: A=3160 | B=Lanesville Community School Corp | C=0 | D=38 | E=56 | F=56 | G=63 | H=71 | I=57 | J=59 | K=65 | L=42 | M=53 | N=44 | O=63 | P=66 | Q=0 | R=733
+r92: A=3180 | B=North Harrison Com School Corp | C=42 | D=149 | E=154 | F=189 | G=165 | H=157 | I=148 | J=157 | K=166 | L=133 | M=155 | N=161 | O=153 | P=147 | Q=0 | R=2076
+r93: A=3190 | B=South Harrison Com Schools | C=88 | D=231 | E=229 | F=249 | G=244 | H=253 | I=219 | J=244 | K=216 | L=226 | M=223 | N=253 | O=222 | P=226 | Q=0 | R=3123
+r94: A=3295 | B=North West Hendricks Schools | C=61 | D=109 | E=138 | F=137 | G=158 | H=149 | I=161 | J=136 | K=159 | L=137 | M=158 | N=158 | O=134 | P=160 | Q=3 | R=1958
+r95: A=3305 | B=Brownsburg Community School Corp | C=257 | D=635 | E=688 | F=758 | G=757 | H=729 | I=836 | J=819 | K=825 | L=850 | M=848 | N=853 | O=844 | P=786 | Q=18 | R=10503
+r96: A=3315 | B=Avon Community School Corp | C=210 | D=631 | E=744 | F=746 | G=772 | H=776 | I=822 | J=771 | K=838 | L=909 | M=880 | N=905 | O=872 | P=861 | Q=5 | R=10742
+r97: A=3325 | B=Danville Community School Corp | C=34 | D=203 | E=209 | F=198 | G=201 | H=226 | I=215 | J=230 | K=191 | L=234 | M=210 | N=213 | O=215 | P=211 | Q=5 | R=2795
+r98: A=3330 | B=Plainfield Community School Corp | C=210 | D=396 | E=392 | F=402 | G=443 | H=420 | I=411 | J=457 | K=470 | L=456 | M=463 | N=474 | O=438 | P=465 | Q=20 | R=5917
+r99: A=3335 | B=Mill Creek Community Sch Corp | C=38 | D=111 | E=122 | F=118 | G=142 | H=100 | I=110 | J=105 | K=119 | L=108 | M=122 | N=143 | O=142 | P=130 | Q=0 | R=1610
+r100: A=3405 | B=Blue River Valley Schools | C=44 | D=43 | E=43 | F=42 | G=39 | H=40 | I=46 | J=34 | K=45 | L=48 | M=45 | N=62 | O=46 | P=43 | Q=0 | R=620
+r101: A=3415 | B=South Henry School Corp | C=0 | D=62 | E=64 | F=55 | G=60 | H=54 | I=63 | J=62 | K=76 | L=64 | M=60 | N=59 | O=81 | P=56 | Q=0 | R=816
+r102: A=3435 | B=Shenandoah School Corporation | C=48 | D=122 | E=105 | F=107 | G=113 | H=98 | I=117 | J=125 | K=138 | L=131 | M=185 | N=182 | O=212 | P=88 | Q=0 | R=1771
+r103: A=3445 | B=New Castle Community School Corp | C=66 | D=213 | E=246 | F=214 | G=187 | H=211 | I=205 | J=217 | K=201 | L=209 | M=229 | N=231 | O=230 | P=222 | Q=0 | R=2881
+r104: A=3455 | B=C A Beard Memorial School Corp | C=68 | D=60 | E=84 | F=84 | G=76 | H=82 | I=91 | J=74 | K=67 | L=73 | M=87 | N=76 | O=86 | P=69 | Q=0 | R=1077
+r105: A=3460 | B=Taylor Community School Corp | C=47 | D=101 | E=82 | F=97 | G=93 | H=74 | I=85 | J=93 | K=93 | L=97 | M=84 | N=87 | O=87 | P=85 | Q=0 | R=1205
+r106: A=3470 | B=Northwestern School Corp | C=55 | D=115 | E=124 | F=137 | G=147 | H=129 | I=142 | J=133 | K=163 | L=161 | M=134 | N=151 | O=129 | P=127 | Q=0 | R=1847
+r107: A=3480 | B=Eastern Howard School Corporation | C=4 | D=118 | E=113 | F=119 | G=124 | H=119 | I=124 | J=125 | K=131 | L=129 | M=124 | N=140 | O=122 | P=107 | Q=4 | R=1603
+r108: A=3490 | B=Western School Corporation | C=4 | D=166 | E=180 | F=175 | G=232 | H=194 | I=194 | J=217 | K=197 | L=184 | M=197 | N=187 | O=198 | P=217 | Q=0 | R=2542
+r109: A=3500 | B=Kokomo School Corporation | C=241 | D=407 | E=396 | F=389 | G=380 | H=376 | I=340 | J=369 | K=360 | L=347 | M=383 | N=407 | O=409 | P=377 | Q=16 | R=5197
+r110: A=3625 | B=Huntington Co Com Sch Corp | C=127 | D=344 | E=344 | F=378 | G=392 | H=368 | I=381 | J=347 | K=387 | L=365 | M=381 | N=370 | O=349 | P=333 | Q=8 | R=4874
+r111: A=3640 | B=Medora Community School Corp | C=12 | D=11 | E=16 | F=19 | G=12 | H=7 | I=13 | J=12 | K=8 | L=12 | M=16 | N=19 | O=17 | P=11 | Q=0 | R=185
+r112: A=3675 | B=Seymour Community Schools | C=34 | D=384 | E=401 | F=409 | G=411 | H=424 | I=419 | J=443 | K=375 | L=403 | M=425 | N=439 | O=442 | P=411 | Q=12 | R=5432
+r113: A=3695 | B=Brownstown Cnt Com Sch Corp | C=13 | D=91 | E=87 | F=104 | G=124 | H=91 | I=111 | J=100 | K=108 | L=99 | M=115 | N=111 | O=126 | P=111 | Q=0 | R=1391
+r114: A=3710 | B=Crothersville Community Schools | C=24 | D=36 | E=48 | F=25 | G=26 | H=43 | I=28 | J=40 | K=28 | L=36 | M=30 | N=39 | O=24 | P=24 | Q=0 | R=451
+r115: A=3785 | B=Kankakee Valley School Corp | C=38 | D=207 | E=207 | F=216 | G=252 | H=230 | I=239 | J=234 | K=237 | L=257 | M=244 | N=210 | O=265 | P=248 | Q=9 | R=3093
+r116: A=3815 | B=Rensselaer Central School Corp | C=66 | D=104 | E=118 | F=110 | G=117 | H=111 | I=101 | J=117 | K=125 | L=121 | M=96 | N=118 | O=104 | P=110 | Q=4 | R=1522
+r117: A=3945 | B=Jay School Corporation | C=139 | D=245 | E=236 | F=210 | G=242 | H=239 | I=205 | J=225 | K=208 | L=237 | M=203 | N=187 | O=191 | P=176 | Q=7 | R=2950
+r118: A=3995 | B=Madison Consolidated Schools | C=187 | D=187 | E=189 | F=211 | G=209 | H=171 | I=190 | J=171 | K=181 | L=186 | M=201 | N=183 | O=217 | P=168 | Q=0 | R=2651
+r119: A=4000 | B=Southwestern-Jefferson Co Con | C=78 | D=88 | E=80 | F=124 | G=92 | H=92 | I=79 | J=80 | K=115 | L=85 | M=92 | N=85 | O=94 | P=79 | Q=0 | R=1263
+r120: A=4015 | B=Jennings County School Corporation | C=86 | D=269 | E=280 | F=264 | G=272 | H=258 | I=331 | J=280 | K=279 | L=293 | M=328 | N=292 | O=294 | P=265 | Q=9 | R=3800
+r121: A=4145 | B=Clark-Pleasant Community Sch Corp | C=204 | D=501 | E=510 | F=567 | G=508 | H=523 | I=532 | J=567 | K=571 | L=552 | M=541 | N=533 | O=566 | P=495 | Q=9 | R=7179
+r122: A=4205 | B=Center Grove Community School Corp | C=141 | D=636 | E=662 | F=714 | G=769 | H=718 | I=782 | J=761 | K=789 | L=808 | M=767 | N=735 | O=727 | P=727 | Q=0 | R=9736
+r123: A=4215 | B=Edinburgh Community School Corp | C=20 | D=59 | E=60 | F=67 | G=53 | H=59 | I=64 | J=67 | K=56 | L=56 | M=70 | N=42 | O=64 | P=54 | Q=2 | R=793
+r124: A=4225 | B=Franklin Community School Corp | C=101 | D=333 | E=346 | F=335 | G=361 | H=387 | I=357 | J=389 | K=361 | L=377 | M=394 | N=416 | O=429 | P=380 | Q=0 | R=4966
+r125: A=4245 | B=Greenwood Community Sch Corp | C=48 | D=268 | E=291 | F=261 | G=321 | H=295 | I=346 | J=305 | K=343 | L=316 | M=336 | N=305 | O=313 | P=269 | Q=6 | R=4023
+r126: A=4255 | B=Nineveh-Hensley-Jackson United | C=19 | D=135 | E=125 | F=180 | G=187 | H=159 | I=167 | J=166 | K=172 | L=165 | M=179 | N=171 | O=154 | P=148 | Q=0 | R=2127
+r127: A=4315 | B=North Knox School Corp | C=0 | D=73 | E=94 | F=80 | G=89 | H=90 | I=97 | J=94 | K=114 | L=110 | M=70 | N=82 | O=91 | P=74 | Q=0 | R=1158
+r128: A=4325 | B=South Knox School Corp | C=0 | D=85 | E=96 | F=98 | G=91 | H=93 | I=101 | J=89 | K=95 | L=99 | M=85 | N=89 | O=97 | P=97 | Q=0 | R=1215
+r129: A=4335 | B=Vincennes Community School Corp | C=0 | D=205 | E=204 | F=205 | G=229 | H=196 | I=222 | J=223 | K=200 | L=220 | M=193 | N=192 | O=210 | P=209 | Q=0 | R=2708
+r130: A=4345 | B=Wawasee Community School Corp | C=75 | D=173 | E=201 | F=181 | G=184 | H=184 | I=196 | J=198 | K=217 | L=195 | M=204 | N=231 | O=206 | P=192 | Q=1 | R=2638
+r131: A=4415 | B=Warsaw Community Schools | C=20 | D=454 | E=506 | F=516 | G=491 | H=554 | I=520 | J=557 | K=507 | L=507 | M=513 | N=507 | O=518 | P=530 | Q=9 | R=6709
+r132: A=4445 | B=Tippecanoe Valley School Corp | C=17 | D=118 | E=103 | F=118 | G=124 | H=136 | I=122 | J=141 | K=145 | L=146 | M=152 | N=131 | O=153 | P=132 | Q=0 | R=1738
+r133: A=4455 | B=Whitko Community School Corp | C=2 | D=69 | E=69 | F=92 | G=89 | H=99 | I=94 | J=84 | K=85 | L=82 | M=81 | N=79 | O=86 | P=92 | Q=0 | R=1103
+r134: A=4515 | B=Prairie Heights Community Sch Corp | C=0 | D=95 | E=111 | F=103 | G=105 | H=123 | I=99 | J=104 | K=82 | L=92 | M=113 | N=116 | O=91 | P=108 | Q=4 | R=1346
+r135: A=4525 | B=Westview School Corporation | C=9 | D=205 | E=190 | F=149 | G=202 | H=169 | I=178 | J=175 | K=142 | L=171 | M=86 | N=80 | O=86 | P=85 | Q=4 | R=1931
+r136: A=4535 | B=Lakeland School Corporation | C=57 | D=109 | E=97 | F=93 | G=112 | H=91 | I=109 | J=104 | K=108 | L=108 | M=118 | N=125 | O=153 | P=123 | Q=2 | R=1509
+r137: A=4570 | B=NW Indiana Special Education Coop | C=0 | D=0 | E=6 | F=3 | G=4 | H=4 | I=7 | J=3 | K=4 | L=5 | M=7 | N=5 | O=6 | P=2 | Q=31 | R=87
+r138: A=4580 | B=Hanover Community School Corp | C=53 | D=198 | E=195 | F=215 | G=234 | H=210 | I=222 | J=209 | K=227 | L=211 | M=220 | N=233 | O=210 | P=194 | Q=0 | R=2831
+r139: A=4590 | B=River Forest Community Sch Corp | C=39 | D=123 | E=128 | F=122 | G=127 | H=131 | I=103 | J=119 | K=121 | L=129 | M=156 | N=138 | O=143 | P=128 | Q=0 | R=1707
+r140: A=4600 | B=Merrillville Community School Corp | C=157 | D=349 | E=387 | F=384 | G=418 | H=428 | I=426 | J=362 | K=421 | L=457 | M=518 | N=523 | O=577 | P=491 | Q=6 | R=5904
+r141: A=4615 | B=Lake Central School Corporation | C=192 | D=573 | E=569 | F=623 | G=674 | H=611 | I=737 | J=701 | K=643 | L=736 | M=773 | N=660 | O=706 | P=787 | Q=0 | R=8985
+r142: A=4645 | B=Tri-Creek School Corporation | C=30 | D=257 | E=230 | F=244 | G=296 | H=255 | I=257 | J=232 | K=242 | L=256 | M=249 | N=244 | O=240 | P=248 | Q=0 | R=3280
+r143: A=4650 | B=Lake Ridge New Tech Schools | C=8 | D=87 | E=91 | F=92 | G=120 | H=85 | I=106 | J=112 | K=115 | L=114 | M=158 | N=153 | O=165 | P=144 | Q=0 | R=1550
+r144: A=4660 | B=Crown Point Community School Corp | C=188 | D=574 | E=635 | F=584 | G=689 | H=659 | I=652 | J=708 | K=727 | L=693 | M=793 | N=775 | O=731 | P=714 | Q=25 | R=9147
+r145: A=4670 | B=School City of East Chicago | C=113 | D=218 | E=234 | F=231 | G=255 | H=226 | I=230 | J=230 | K=207 | L=229 | M=285 | N=254 | O=259 | P=251 | Q=3 | R=3225
+r146: A=4680 | B=Lake Station Community Schools | C=0 | D=65 | E=78 | F=71 | G=85 | H=73 | I=63 | J=85 | K=68 | L=79 | M=79 | N=98 | O=91 | P=95 | Q=0 | R=1030
+r147: A=4690 | B=Gary Community School Corp | C=231 | D=292 | E=383 | F=349 | G=367 | H=356 | I=421 | J=237 | K=256 | L=239 | M=309 | N=332 | O=316 | P=290 | Q=5 | R=4383
+r148: A=4700 | B=Griffith Public Schools | C=31 | D=152 | E=157 | F=137 | G=141 | H=160 | I=126 | J=149 | K=155 | L=143 | M=160 | N=188 | O=168 | P=141 | Q=7 | R=2015
+r149: A=4710 | B=School City of Hammond | C=517 | D=714 | E=792 | F=788 | G=801 | H=785 | I=807 | J=687 | K=653 | L=703 | M=771 | N=829 | O=808 | P=852 | Q=0 | R=10507
+r150: A=4720 | B=School Town of Highland | C=32 | D=217 | E=229 | F=224 | G=239 | H=226 | I=253 | J=246 | K=263 | L=265 | M=252 | N=274 | O=231 | P=212 | Q=2 | R=3165
+r151: A=4730 | B=School City of Hobart | C=57 | D=239 | E=282 | F=278 | G=310 | H=292 | I=318 | J=303 | K=310 | L=295 | M=310 | N=340 | O=349 | P=295 | Q=0 | R=3978
+r152: A=4740 | B=School Town of Munster | C=78 | D=214 | E=233 | F=266 | G=287 | H=276 | I=283 | J=349 | K=318 | L=323 | M=377 | N=339 | O=391 | P=359 | Q=8 | R=4101
+r153: A=4760 | B=School City of Whiting | C=30 | D=51 | E=58 | F=58 | G=62 | H=67 | I=70 | J=81 | K=88 | L=81 | M=127 | N=118 | O=100 | P=100 | Q=0 | R=1091
+r154: A=4805 | B=New Prairie United School Corp | C=0 | D=177 | E=196 | F=203 | G=205 | H=218 | I=204 | J=218 | K=211 | L=238 | M=244 | N=238 | O=234 | P=229 | Q=0 | R=2815
+r155: A=4860 | B=MSD of New Durham Township | C=0 | D=63 | E=63 | F=69 | G=79 | H=83 | I=79 | J=63 | K=81 | L=64 | M=69 | N=72 | O=73 | P=50 | Q=0 | R=908
+r156: A=4915 | B=Tri-Township Cons School Corp | C=19 | D=21 | E=14 | F=21 | G=15 | H=25 | I=26 | J=15 | K=13 | L=21 | M=25 | N=22 | O=23 | P=24 | Q=0 | R=284
+r157: A=4925 | B=Michigan City Area Schools | C=94 | D=368 | E=370 | F=401 | G=417 | H=378 | I=403 | J=387 | K=362 | L=343 | M=341 | N=401 | O=397 | P=360 | Q=8 | R=5030
+r158: A=4940 | B=South Central Com School Corp | C=23 | D=69 | E=61 | F=68 | G=72 | H=81 | I=68 | J=81 | K=71 | L=82 | M=80 | N=72 | O=86 | P=72 | Q=0 | R=986
+r159: A=4945 | B=La Porte Community School Corp | C=354 | D=405 | E=405 | F=448 | G=452 | H=420 | I=431 | J=422 | K=444 | L=433 | M=457 | N=440 | O=516 | P=432 | Q=30 | R=6089
+r160: A=5075 | B=North Lawrence Com Schools | C=0 | D=289 | E=253 | F=261 | G=263 | H=241 | I=247 | J=228 | K=270 | L=248 | M=314 | N=315 | O=294 | P=339 | Q=6 | R=3568
+r161: A=5085 | B=Mitchell Community Schools | C=48 | D=120 | E=115 | F=113 | G=115 | H=98 | I=107 | J=118 | K=117 | L=101 | M=119 | N=111 | O=94 | P=99 | Q=1 | R=1476
+r162: A=5245 | B=Frankton-Lapel Community Schools | C=137 | D=179 | E=177 | F=218 | G=230 | H=208 | I=217 | J=217 | K=226 | L=250 | M=234 | N=265 | O=242 | P=232 | Q=0 | R=3032
+r163: A=5255 | B=South Madison Com Sch Corp | C=1 | D=335 | E=323 | F=362 | G=370 | H=336 | I=376 | J=335 | K=368 | L=362 | M=363 | N=345 | O=319 | P=475 | Q=0 | R=4670
+r164: A=5265 | B=Alexandria Community School Corp | C=55 | D=98 | E=95 | F=92 | G=102 | H=101 | I=103 | J=108 | K=91 | L=96 | M=123 | N=114 | O=101 | P=95 | Q=0 | R=1374
+r165: A=5275 | B=Anderson Community School Corp | C=234 | D=454 | E=485 | F=461 | G=460 | H=460 | I=455 | J=488 | K=452 | L=456 | M=460 | N=466 | O=440 | P=410 | Q=0 | R=6181
+r166: A=5280 | B=Elwood Community School Corp | C=118 | D=100 | E=95 | F=99 | G=94 | H=106 | I=111 | J=89 | K=116 | L=92 | M=136 | N=104 | O=111 | P=90 | Q=1 | R=1462
+r167: A=5300 | B=MSD Decatur Township | C=147 | D=453 | E=480 | F=471 | G=469 | H=508 | I=511 | J=472 | K=502 | L=498 | M=507 | N=547 | O=483 | P=430 | Q=7 | R=6485
+r168: A=5310 | B=Franklin Township Com Sch Corp | C=363 | D=743 | E=767 | F=770 | G=870 | H=905 | I=878 | J=882 | K=933 | L=864 | M=870 | N=899 | O=858 | P=796 | Q=15 | R=11413
+r169: A=5330 | B=MSD Lawrence Township | C=550 | D=1136 | E=1191 | F=1205 | G=1231 | H=1236 | I=1270 | J=1138 | K=1250 | L=1224 | M=1362 | N=1343 | O=1348 | P=1250 | Q=13 | R=16747
+r170: A=5340 | B=Perry Township Schools | C=299 | D=1045 | E=1187 | F=1215 | G=1235 | H=1241 | I=1293 | J=1260 | K=1324 | L=1258 | M=1259 | N=1297 | O=1163 | P=1147 | Q=20 | R=16243
+r171: A=5350 | B=MSD Pike Township | C=332 | D=817 | E=829 | F=786 | G=786 | H=772 | I=844 | J=718 | K=816 | L=786 | M=819 | N=817 | O=860 | P=692 | Q=0 | R=10674
+r172: A=5360 | B=MSD Warren Township | C=471 | D=921 | E=857 | F=884 | G=878 | H=840 | I=829 | J=809 | K=827 | L=854 | M=910 | N=932 | O=952 | P=919 | Q=32 | R=11915
+r173: A=5370 | B=MSD Washington Township | C=233 | D=834 | E=852 | F=790 | G=796 | H=774 | I=812 | J=860 | K=885 | L=873 | M=881 | N=1019 | O=912 | P=870 | Q=0 | R=11391
+r174: A=5375 | B=MSD Wayne Township | C=313 | D=1069 | E=1112 | F=1116 | G=1161 | H=1158 | I=1208 | J=1104 | K=1158 | L=1178 | M=1306 | N=1394 | O=1445 | P=1424 | Q=0 | R=16146
+r175: A=5380 | B=Beech Grove City Schools | C=69 | D=182 | E=209 | F=188 | G=198 | H=201 | I=192 | J=197 | K=229 | L=211 | M=249 | N=248 | O=205 | P=212 | Q=0 | R=2790
+r176: A=5385 | B=Indianapolis Public Schools | C=836 | D=1757 | E=1811 | F=1767 | G=1832 | H=1765 | I=1752 | J=1238 | K=1334 | L=1273 | M=1430 | N=1521 | O=1405 | P=1284 | Q=50 | R=21055
+r177: A=5390 | B=Southside Sp Srvs Of Marion Co | C=0 | D=2 | E=8 | F=11 | G=11 | H=7 | I=20 | J=22 | K=18 | L=24 | M=23 | N=22 | O=15 | P=9 | Q=8 | R=200
+r178: A=5400 | B=School Town of Speedway | C=16 | D=152 | E=134 | F=150 | G=119 | H=115 | I=113 | J=111 | K=125 | L=139 | M=161 | N=171 | O=148 | P=120 | Q=2 | R=1776
+r179: A=5455 | B=Culver Community Schools Corp | C=53 | D=45 | E=63 | F=56 | G=63 | H=55 | I=51 | J=63 | K=62 | L=39 | M=55 | N=63 | O=55 | P=54 | Q=0 | R=777
+r180: A=5470 | B=Argos Community Schools | C=18 | D=42 | E=58 | F=40 | G=61 | H=56 | I=44 | J=52 | K=55 | L=42 | M=34 | N=58 | O=41 | P=37 | Q=1 | R=639
+r181: A=5480 | B=Bremen Public Schools | C=29 | D=95 | E=98 | F=118 | G=113 | H=97 | I=111 | J=114 | K=134 | L=106 | M=133 | N=118 | O=119 | P=112 | Q=0 | R=1497
+r182: A=5485 | B=Plymouth Community School Corp | C=113 | D=162 | E=206 | F=229 | G=249 | H=227 | I=229 | J=221 | K=240 | L=256 | M=264 | N=246 | O=268 | P=252 | Q=6 | R=3168
+r183: A=5495 | B=Triton School Corporation | C=20 | D=63 | E=64 | F=75 | G=83 | H=73 | I=66 | J=73 | K=71 | L=73 | M=76 | N=53 | O=77 | P=64 | Q=0 | R=931
+r184: A=5520 | B=Shoals Community School Corp | C=10 | D=45 | E=41 | F=42 | G=48 | H=37 | I=53 | J=56 | K=37 | L=33 | M=53 | N=64 | O=38 | P=46 | Q=0 | R=603
+r185: A=5525 | B=Loogootee Community Sch Corp | C=24 | D=53 | E=57 | F=61 | G=53 | H=62 | I=45 | J=74 | K=59 | L=45 | M=55 | N=56 | O=49 | P=65 | Q=4 | R=762
+r186: A=5615 | B=Maconaquah School Corp | C=81 | D=145 | E=137 | F=121 | G=155 | H=141 | I=146 | J=141 | K=140 | L=126 | M=125 | N=150 | O=149 | P=126 | Q=0 | R=1883
+r187: A=5620 | B=North Miami Community Schools | C=57 | D=66 | E=56 | F=55 | G=54 | H=46 | I=61 | J=56 | K=46 | L=65 | M=64 | N=55 | O=71 | P=66 | Q=0 | R=818
+r188: A=5625 | B=Oak Hill United School Corp | C=30 | D=100 | E=92 | F=95 | G=91 | H=113 | I=135 | J=116 | K=128 | L=105 | M=125 | N=135 | O=123 | P=139 | Q=6 | R=1533
+r189: A=5635 | B=Peru Community Schools | C=3 | D=142 | E=144 | F=153 | G=155 | H=128 | I=151 | J=140 | K=142 | L=128 | M=121 | N=143 | O=151 | P=127 | Q=2 | R=1830
+r190: A=5705 | B=Richland-Bean Blossom C S C | C=101 | D=231 | E=231 | F=190 | G=200 | H=225 | I=194 | J=211 | K=202 | L=214 | M=207 | N=185 | O=203 | P=179 | Q=3 | R=2776
+r191: A=5740 | B=Monroe County Community Sch Corp | C=399 | D=619 | E=714 | F=676 | G=792 | H=741 | I=748 | J=774 | K=838 | L=781 | M=855 | N=857 | O=839 | P=821 | Q=26 | R=10480
+r192: A=5835 | B=North Montgomery Com Sch Corp | C=97 | D=143 | E=107 | F=131 | G=141 | H=138 | I=143 | J=128 | K=143 | L=129 | M=150 | N=128 | O=139 | P=130 | Q=0 | R=1847
+r193: A=5845 | B=South Montgomery Com Sch Corp | C=101 | D=111 | E=116 | F=134 | G=117 | H=125 | I=112 | J=127 | K=127 | L=138 | M=142 | N=106 | O=107 | P=121 | Q=0 | R=1684
+r194: A=5855 | B=Crawfordsville Community Schools | C=202 | D=185 | E=170 | F=199 | G=178 | H=186 | I=189 | J=185 | K=203 | L=202 | M=190 | N=225 | O=212 | P=202 | Q=2 | R=2730
+r195: A=5900 | B=Monroe-Gregg School District | C=29 | D=114 | E=121 | F=119 | G=119 | H=120 | I=119 | J=117 | K=105 | L=115 | M=105 | N=116 | O=138 | P=130 | Q=0 | R=1567
+r196: A=5910 | B=Eminence Community School Corp | C=13 | D=16 | E=11 | F=13 | G=21 | H=15 | I=22 | J=15 | K=21 | L=22 | M=23 | N=24 | O=21 | P=22 | Q=0 | R=259
+r197: A=5925 | B=MSD Martinsville Schools | C=147 | D=264 | E=308 | F=288 | G=313 | H=287 | I=285 | J=250 | K=275 | L=292 | M=302 | N=342 | O=341 | P=301 | Q=3 | R=3998
+r198: A=5930 | B=Mooresville Con School Corp | C=94 | D=269 | E=329 | F=309 | G=323 | H=315 | I=331 | J=308 | K=331 | L=337 | M=341 | N=341 | O=354 | P=336 | Q=0 | R=4318
+r199: A=5945 | B=North Newton School Corp | C=0 | D=65 | E=73 | F=76 | G=81 | H=81 | I=63 | J=79 | K=78 | L=74 | M=89 | N=79 | O=77 | P=87 | Q=2 | R=1004
+r200: A=5995 | B=South Newton School Corp | C=30 | D=62 | E=74 | F=65 | G=68 | H=73 | I=58 | J=68 | K=52 | L=71 | M=51 | N=70 | O=65 | P=39 | Q=0 | R=846
+r201: A=6055 | B=Central Noble Com School Corp | C=10 | D=89 | E=63 | F=76 | G=80 | H=83 | I=84 | J=77 | K=81 | L=90 | M=93 | N=87 | O=86 | P=96 | Q=0 | R=1095
+r202: A=6060 | B=East Noble School Corporation | C=99 | D=224 | E=257 | F=215 | G=254 | H=275 | I=235 | J=241 | K=261 | L=265 | M=266 | N=238 | O=256 | P=252 | Q=7 | R=3345
+r203: A=6065 | B=West Noble School Corporation | C=21 | D=160 | E=169 | F=150 | G=148 | H=175 | I=168 | J=147 | K=159 | L=153 | M=178 | N=204 | O=176 | P=174 | Q=10 | R=2192
+r204: A=6080 | B=Rising Sun-Ohio Co Com | C=58 | D=67 | E=55 | F=56 | G=56 | H=56 | I=61 | J=61 | K=57 | L=69 | M=68 | N=51 | O=61 | P=53 | Q=2 | R=831
+r205: A=6145 | B=Orleans Community Schools | C=28 | D=70 | E=68 | F=69 | G=75 | H=71 | I=61 | J=57 | K=72 | L=81 | M=55 | N=54 | O=70 | P=56 | Q=0 | R=887
+r206: A=6155 | B=Paoli Community School Corp | C=67 | D=85 | E=95 | F=85 | G=98 | H=99 | I=81 | J=83 | K=81 | L=89 | M=80 | N=101 | O=104 | P=87 | Q=0 | R=1235
+r207: A=6160 | B=Springs Valley Com School Corp | C=75 | D=56 | E=69 | F=62 | G=57 | H=48 | I=65 | J=72 | K=55 | L=54 | M=70 | N=59 | O=59 | P=76 | Q=0 | R=877
+r208: A=6195 | B=Spencer-Owen Community Schools | C=82 | D=160 | E=170 | F=138 | G=168 | H=166 | I=157 | J=166 | K=151 | L=170 | M=165 | N=157 | O=159 | P=147 | Q=0 | R=2156
+r209: A=6260 | B=Southwest Parke Com Sch Corp | C=47 | D=77 | E=74 | F=59 | G=71 | H=70 | I=67 | J=66 | K=74 | L=69 | M=89 | N=91 | O=69 | P=79 | Q=0 | R=1002
+r210: A=6325 | B=Perry Central Com Schools Corp | C=82 | D=107 | E=96 | F=95 | G=96 | H=100 | I=81 | J=77 | K=89 | L=89 | M=78 | N=86 | O=89 | P=107 | Q=3 | R=1275
+r211: A=6340 | B=Cannelton City Schools | C=21 | D=21 | E=10 | F=16 | G=16 | H=12 | I=11 | J=15 | K=9 | L=16 | M=16 | N=15 | O=16 | P=22 | Q=0 | R=216
+r212: A=6350 | B=Tell City-Troy Twp School Corp | C=17 | D=96 | E=108 | F=102 | G=104 | H=100 | I=99 | J=108 | K=100 | L=98 | M=105 | N=105 | O=101 | P=105 | Q=3 | R=1351
+r213: A=6375 | B=North Central Parke Comm Schl Corp | C=44 | D=110 | E=82 | F=92 | G=88 | H=93 | I=87 | J=96 | K=69 | L=84 | M=82 | N=95 | O=70 | P=88 | Q=0 | R=1180
+r214: A=6445 | B=Pike County School Corp | C=57 | D=115 | E=118 | F=111 | G=105 | H=108 | I=114 | J=147 | K=118 | L=118 | M=128 | N=101 | O=109 | P=112 | Q=0 | R=1561
+r215: A=6460 | B=MSD Boone Township | C=48 | D=54 | E=81 | F=62 | G=75 | H=68 | I=74 | J=80 | K=76 | L=71 | M=71 | N=75 | O=87 | P=74 | Q=0 | R=996
+r216: A=6470 | B=Duneland School Corporation | C=40 | D=343 | E=383 | F=378 | G=387 | H=414 | I=441 | J=424 | K=441 | L=454 | M=478 | N=515 | O=518 | P=504 | Q=12 | R=5732
+r217: A=6510 | B=East Porter County School Corp | C=0 | D=132 | E=149 | F=157 | G=174 | H=196 | I=190 | J=179 | K=194 | L=183 | M=193 | N=163 | O=182 | P=183 | Q=0 | R=2275
+r218: A=6520 | B=Porter Township School Corp | C=140 | D=101 | E=111 | F=91 | G=109 | H=90 | I=108 | J=98 | K=96 | L=98 | M=118 | N=112 | O=98 | P=133 | Q=6 | R=1509
+r219: A=6530 | B=Union Township School Corp | C=27 | D=81 | E=110 | F=105 | G=114 | H=110 | I=119 | J=118 | K=113 | L=102 | M=94 | N=98 | O=112 | P=83 | Q=0 | R=1386
+r220: A=6550 | B=Portage Township Schools | C=79 | D=451 | E=447 | F=451 | G=472 | H=504 | I=466 | J=485 | K=505 | L=496 | M=542 | N=536 | O=584 | P=497 | Q=4 | R=6519
+r221: A=6560 | B=Valparaiso Community Schools | C=0 | D=429 | E=464 | F=437 | G=494 | H=466 | I=491 | J=481 | K=465 | L=509 | M=507 | N=531 | O=523 | P=516 | Q=12 | R=6325
+r222: A=6590 | B=MSD Mount Vernon | C=47 | D=137 | E=142 | F=158 | G=151 | H=150 | I=138 | J=175 | K=158 | L=160 | M=178 | N=134 | O=141 | P=127 | Q=3 | R=1999
+r223: A=6600 | B=MSD North Posey Co Schools | C=56 | D=97 | E=100 | F=84 | G=106 | H=102 | I=115 | J=108 | K=137 | L=97 | M=129 | N=103 | O=111 | P=110 | Q=0 | R=1455
+r224: A=6620 | B=Eastern Pulaski Community Sch Corp | C=24 | D=64 | E=72 | F=76 | G=81 | H=72 | I=84 | J=83 | K=84 | L=72 | M=92 | N=83 | O=89 | P=81 | Q=0 | R=1057
+r225: A=6630 | B=West Central School Corp | C=4 | D=42 | E=42 | F=39 | G=36 | H=49 | I=57 | J=66 | K=33 | L=56 | M=50 | N=53 | O=56 | P=44 | Q=0 | R=627
+r226: A=6705 | B=South Putnam Community Schools | C=39 | D=82 | E=72 | F=72 | G=77 | H=60 | I=81 | J=88 | K=87 | L=93 | M=82 | N=87 | O=89 | P=96 | Q=0 | R=1105
+r227: A=6715 | B=North Putnam Community Schools | C=54 | D=80 | E=109 | F=99 | G=112 | H=100 | I=120 | J=102 | K=92 | L=105 | M=94 | N=94 | O=112 | P=97 | Q=0 | R=1370
+r228: A=6750 | B=Cloverdale Community Schools | C=76 | D=353 | E=385 | F=359 | G=320 | H=302 | I=279 | J=252 | K=211 | L=191 | M=83 | N=77 | O=77 | P=62 | Q=2 | R=3029
+r229: A=6755 | B=Greencastle Community School Corp | C=113 | D=154 | E=114 | F=138 | G=140 | H=149 | I=130 | J=121 | K=142 | L=120 | M=148 | N=118 | O=130 | P=101 | Q=0 | R=1818
+r230: A=6795 | B=Union School Corporation | C=19 | D=240 | E=282 | F=329 | G=304 | H=305 | I=380 | J=427 | K=499 | L=713 | M=810 | N=1139 | O=1241 | P=1133 | Q=0 | R=7821
+r231: A=6805 | B=Randolph Southern School Corp | C=33 | D=39 | E=40 | F=31 | G=30 | H=39 | I=31 | J=25 | K=41 | L=28 | M=38 | N=35 | O=34 | P=34 | Q=0 | R=478
+r232: A=6820 | B=Monroe Central School Corp | C=88 | D=81 | E=91 | F=86 | G=76 | H=97 | I=78 | J=83 | K=82 | L=85 | M=79 | N=90 | O=60 | P=74 | Q=0 | R=1150
+r233: A=6825 | B=Randolph Central School Corp | C=96 | D=100 | E=79 | F=118 | G=97 | H=114 | I=89 | J=109 | K=109 | L=98 | M=91 | N=94 | O=108 | P=106 | Q=0 | R=1408
+r234: A=6835 | B=Randolph Eastern School Corp | C=45 | D=63 | E=72 | F=69 | G=71 | H=67 | I=75 | J=64 | K=83 | L=68 | M=52 | N=51 | O=66 | P=69 | Q=0 | R=915
+r235: A=6865 | B=South Ripley Com Sch Corp | C=23 | D=78 | E=84 | F=80 | G=86 | H=64 | I=88 | J=78 | K=77 | L=84 | M=91 | N=92 | O=94 | P=79 | Q=2 | R=1100
+r236: A=6895 | B=Batesville Community School Corp | C=39 | D=162 | E=171 | F=170 | G=175 | H=162 | I=153 | J=176 | K=170 | L=161 | M=188 | N=159 | O=171 | P=158 | Q=5 | R=2220
+r237: A=6900 | B=Jac-Cen-Del Community Sch Corp | C=51 | D=51 | E=61 | F=54 | G=51 | H=49 | I=54 | J=50 | K=43 | L=50 | M=64 | N=59 | O=63 | P=81 | Q=0 | R=781
+r238: A=6910 | B=Milan Community Schools | C=30 | D=107 | E=84 | F=91 | G=73 | H=77 | I=72 | J=87 | K=71 | L=88 | M=84 | N=66 | O=82 | P=82 | Q=1 | R=1095
+r239: A=6995 | B=Rush County Schools | C=56 | D=144 | E=121 | F=120 | G=131 | H=127 | I=120 | J=134 | K=161 | L=139 | M=140 | N=170 | O=139 | P=169 | Q=1 | R=1872
+r240: A=7150 | B=John Glenn School Corporation | C=19 | D=144 | E=138 | F=142 | G=160 | H=161 | I=149 | J=150 | K=144 | L=157 | M=155 | N=156 | O=158 | P=160 | Q=0 | R=1993
+r241: A=7175 | B=Penn-Harris-Madison School Corp | C=295 | D=657 | E=738 | F=813 | G=828 | H=831 | I=836 | J=882 | K=883 | L=879 | M=795 | N=914 | O=876 | P=838 | Q=264 | R=11329
+r242: A=7200 | B=School City of Mishawaka | C=113 | D=354 | E=402 | F=389 | G=363 | H=401 | I=370 | J=418 | K=376 | L=378 | M=386 | N=402 | O=363 | P=334 | Q=14 | R=5063
+r243: A=7205 | B=South Bend Community School Corp | C=676 | D=941 | E=986 | F=926 | G=967 | H=944 | I=943 | J=922 | K=921 | L=967 | M=1069 | N=1086 | O=1171 | P=1061 | Q=0 | R=13580
+r244: A=7215 | B=Union-North United School Corp | C=0 | D=80 | E=89 | F=101 | G=96 | H=102 | I=95 | J=86 | K=78 | L=103 | M=77 | N=95 | O=114 | P=105 | Q=0 | R=1221
+r245: A=7230 | B=Scott County School District 1 | C=74 | D=89 | E=103 | F=91 | G=89 | H=101 | I=98 | J=85 | K=88 | L=81 | M=91 | N=101 | O=124 | P=113 | Q=0 | R=1328
+r246: A=7255 | B=Scott County School District 2 | C=81 | D=189 | E=187 | F=201 | G=221 | H=218 | I=212 | J=174 | K=194 | L=187 | M=168 | N=174 | O=177 | P=158 | Q=1 | R=2542
+r247: A=7285 | B=Shelby Eastern Schools | C=98 | D=78 | E=78 | F=93 | G=91 | H=103 | I=95 | J=115 | K=102 | L=95 | M=93 | N=84 | O=80 | P=87 | Q=0 | R=1292
+r248: A=7350 | B=Northwestern Con School Corp | C=62 | D=80 | E=95 | F=82 | G=93 | H=104 | I=94 | J=98 | K=112 | L=122 | M=111 | N=122 | O=134 | P=104 | Q=1 | R=1414
+r249: A=7360 | B=Southwestern Con Sch Shelby Co | C=52 | D=57 | E=53 | F=60 | G=44 | H=48 | I=41 | J=50 | K=44 | L=39 | M=57 | N=33 | O=47 | P=44 | Q=0 | R=669
+r250: A=7365 | B=Shelbyville Central Schools | C=304 | D=289 | E=265 | F=276 | G=272 | H=263 | I=256 | J=296 | K=299 | L=298 | M=287 | N=266 | O=258 | P=280 | Q=0 | R=3909
+r251: A=7385 | B=North Spencer County Sch Corp | C=168 | D=136 | E=139 | F=127 | G=156 | H=165 | I=156 | J=144 | K=168 | L=173 | M=141 | N=150 | O=169 | P=174 | Q=0 | R=2166
+r252: A=7445 | B=South Spencer County Sch Corp | C=36 | D=75 | E=74 | F=89 | G=62 | H=87 | I=72 | J=89 | K=58 | L=73 | M=84 | N=94 | O=96 | P=76 | Q=0 | R=1065
+r253: A=7495 | B=Oregon-Davis School Corp | C=39 | D=39 | E=46 | F=37 | G=36 | H=27 | I=37 | J=38 | K=38 | L=40 | M=45 | N=30 | O=43 | P=32 | Q=0 | R=527
+r254: A=7515 | B=North Judson-San Pierre Sch Corp | C=9 | D=67 | E=71 | F=65 | G=68 | H=61 | I=51 | J=79 | K=74 | L=72 | M=71 | N=75 | O=77 | P=72 | Q=2 | R=914
+r255: A=7525 | B=Knox Community School Corp | C=59 | D=127 | E=121 | F=135 | G=124 | H=133 | I=133 | J=123 | K=118 | L=100 | M=107 | N=123 | O=144 | P=124 | Q=2 | R=1673
+r256: A=7605 | B=Fremont Community Schools | C=0 | D=73 | E=80 | F=71 | G=93 | H=74 | I=71 | J=67 | K=74 | L=74 | M=90 | N=79 | O=68 | P=65 | Q=0 | R=979
+r257: A=7610 | B=Hamilton Community Schools | C=0 | D=27 | E=25 | F=39 | G=39 | H=34 | I=28 | J=33 | K=21 | L=25 | M=23 | N=25 | O=28 | P=26 | Q=2 | R=375
+r258: A=7615 | B=MSD Steuben County | C=124 | D=190 | E=169 | F=190 | G=193 | H=182 | I=185 | J=184 | K=173 | L=188 | M=158 | N=167 | O=209 | P=180 | Q=0 | R=2492
+r259: A=7645 | B=Northeast School Corp | C=23 | D=61 | E=48 | F=52 | G=50 | H=53 | I=51 | J=66 | K=60 | L=69 | M=60 | N=57 | O=67 | P=56 | Q=0 | R=773
+r260: A=7715 | B=Southwest School Corporation | C=34 | D=122 | E=124 | F=130 | G=129 | H=139 | I=137 | J=147 | K=157 | L=129 | M=152 | N=117 | O=143 | P=116 | Q=0 | R=1776
+r261: A=7775 | B=Switzerland County School Corp | C=17 | D=98 | E=91 | F=97 | G=113 | H=115 | I=108 | J=109 | K=118 | L=97 | M=105 | N=128 | O=110 | P=111 | Q=5 | R=1422
+r262: A=7855 | B=Lafayette School Corporation | C=39 | D=584 | E=627 | F=584 | G=609 | H=575 | I=534 | J=497 | K=498 | L=501 | M=515 | N=515 | O=532 | P=480 | Q=0 | R=7090
+r263: A=7865 | B=Tippecanoe School Corp | C=0 | D=932 | E=1066 | F=1043 | G=1154 | H=1086 | I=1072 | J=1043 | K=1121 | L=1029 | M=1120 | N=1071 | O=985 | P=940 | Q=1 | R=13663
+r264: A=7875 | B=West Lafayette Com School Corp | C=33 | D=139 | E=168 | F=172 | G=179 | H=172 | I=165 | J=199 | K=191 | L=173 | M=193 | N=195 | O=181 | P=183 | Q=0 | R=2343
+r265: A=7935 | B=Tri-Central Community Schools | C=27 | D=49 | E=64 | F=61 | G=67 | H=64 | I=65 | J=67 | K=51 | L=53 | M=55 | N=47 | O=59 | P=57 | Q=0 | R=786
+r266: A=7945 | B=Tipton Community School Corp | C=27 | D=90 | E=93 | F=102 | G=109 | H=89 | I=111 | J=100 | K=115 | L=93 | M=106 | N=126 | O=105 | P=100 | Q=0 | R=1366
+r267: A=7950 | B=Union Co/Clg Corner Joint Sch Dist | C=34 | D=108 | E=92 | F=109 | G=93 | H=113 | I=105 | J=103 | K=81 | L=103 | M=79 | N=98 | O=85 | P=75 | Q=0 | R=1278
+r268: A=7995 | B=Evansville Vanderburgh School Corp | C=516 | D=1549 | E=1550 | F=1588 | G=1576 | H=1591 | I=1597 | J=1573 | K=1701 | L=1608 | M=1710 | N=1683 | O=1723 | P=1624 | Q=0 | R=21589
+r269: A=8010 | B=North Vermillion Com Sch Corp | C=33 | D=51 | E=47 | F=32 | G=45 | H=48 | I=48 | J=63 | K=62 | L=67 | M=67 | N=71 | O=61 | P=36 | Q=0 | R=731
+r270: A=8020 | B=South Vermillion Com Sch Corp | C=32 | D=106 | E=116 | F=120 | G=121 | H=113 | I=133 | J=132 | K=116 | L=113 | M=118 | N=107 | O=107 | P=114 | Q=0 | R=1548
+r271: A=8030 | B=Vigo County School Corp | C=340 | D=1187 | E=1018 | F=1068 | G=1060 | H=969 | I=1023 | J=942 | K=968 | L=928 | M=992 | N=960 | O=941 | P=881 | Q=0 | R=13277
+r272: A=8045 | B=Manchester Community Schools | C=67 | D=98 | E=88 | F=98 | G=123 | H=85 | I=104 | J=96 | K=100 | L=100 | M=82 | N=121 | O=109 | P=106 | Q=0 | R=1377
+r273: A=8050 | B=MSD Wabash County Schools | C=147 | D=144 | E=115 | F=134 | G=131 | H=129 | I=149 | J=120 | K=135 | L=143 | M=165 | N=199 | O=256 | P=288 | Q=1 | R=2256
+r274: A=8060 | B=Wabash City Schools | C=93 | D=83 | E=104 | F=86 | G=114 | H=81 | I=107 | J=99 | K=108 | L=119 | M=103 | N=131 | O=114 | P=121 | Q=0 | R=1463
+r275: A=8115 | B=MSD Warren County | C=12 | D=82 | E=95 | F=115 | G=95 | H=116 | I=97 | J=98 | K=124 | L=100 | M=104 | N=112 | O=106 | P=76 | Q=0 | R=1332
+r276: A=8130 | B=Warrick County School Corp | C=103 | D=627 | E=718 | F=699 | G=811 | H=741 | I=740 | J=767 | K=781 | L=748 | M=780 | N=837 | O=756 | P=740 | Q=10 | R=9858
+r277: A=8205 | B=Salem Community Schools | C=8 | D=112 | E=112 | F=125 | G=131 | H=122 | I=138 | J=123 | K=121 | L=108 | M=137 | N=137 | O=113 | P=103 | Q=2 | R=1592
+r278: A=8215 | B=East Washington School Corp | C=55 | D=68 | E=100 | F=97 | G=84 | H=102 | I=110 | J=93 | K=92 | L=123 | M=109 | N=85 | O=96 | P=102 | Q=0 | R=1316
+r279: A=8220 | B=West Washington School Corp | C=4 | D=78 | E=84 | F=85 | G=71 | H=66 | I=76 | J=59 | K=66 | L=77 | M=68 | N=73 | O=67 | P=63 | Q=2 | R=939
+r280: A=8305 | B=Nettle Creek School Corporation | C=75 | D=83 | E=90 | F=65 | G=69 | H=79 | I=78 | J=82 | K=89 | L=79 | M=112 | N=84 | O=90 | P=97 | Q=0 | R=1172
+r281: A=8355 | B=Western Wayne Schools | C=74 | D=56 | E=39 | F=59 | G=56 | H=51 | I=51 | J=47 | K=41 | L=55 | M=42 | N=56 | O=43 | P=67 | Q=2 | R=739
+r282: A=8360 | B=Centerville-Abington Com Schs | C=81 | D=111 | E=143 | F=106 | G=131 | H=132 | I=130 | J=137 | K=136 | L=130 | M=149 | N=133 | O=125 | P=110 | Q=1 | R=1755
+r283: A=8375 | B=Northeastern Wayne Schools | C=71 | D=90 | E=91 | F=85 | G=102 | H=80 | I=95 | J=96 | K=93 | L=108 | M=117 | N=96 | O=108 | P=105 | Q=0 | R=1337
+r284: A=8385 | B=Richmond Community Schools | C=233 | D=318 | E=345 | F=343 | G=311 | H=294 | I=289 | J=332 | K=312 | L=337 | M=336 | N=369 | O=328 | P=275 | Q=14 | R=4436
+r285: A=8425 | B=Southern Wells Com Schools | C=33 | D=56 | E=60 | F=63 | G=58 | H=76 | I=79 | J=71 | K=73 | L=68 | M=56 | N=60 | O=69 | P=58 | Q=0 | R=880
+r286: A=8435 | B=Norwell Community Schools | C=93 | D=158 | E=136 | F=169 | G=174 | H=184 | I=185 | J=194 | K=183 | L=184 | M=221 | N=176 | O=192 | P=164 | Q=0 | R=2413
+r287: A=8445 | B=MSD Bluffton-Harrison | C=70 | D=125 | E=134 | F=138 | G=135 | H=148 | I=133 | J=126 | K=152 | L=145 | M=128 | N=160 | O=117 | P=102 | Q=0 | R=1813
+r288: A=8515 | B=North White School Corp | C=42 | D=74 | E=58 | F=60 | G=60 | H=70 | I=71 | J=68 | K=66 | L=63 | M=75 | N=75 | O=64 | P=58 | Q=0 | R=904
+r289: A=8525 | B=Frontier School Corporation | C=20 | D=58 | E=58 | F=53 | G=53 | H=54 | I=50 | J=50 | K=41 | L=58 | M=42 | N=44 | O=45 | P=40 | Q=0 | R=666
+r290: A=8535 | B=Tri-County School Corporation | C=30 | D=50 | E=54 | F=58 | G=71 | H=59 | I=70 | J=58 | K=69 | L=56 | M=54 | N=49 | O=55 | P=58 | Q=0 | R=791
+r291: A=8565 | B=Twin Lakes School Corp | C=0 | D=150 | E=172 | F=150 | G=168 | H=169 | I=173 | J=182 | K=177 | L=141 | M=175 | N=163 | O=149 | P=133 | Q=0 | R=2102
+r292: A=8625 | B=Smith-Green Community Schools | C=1 | D=80 | E=81 | F=82 | G=76 | H=90 | I=90 | J=80 | K=83 | L=85 | M=83 | N=87 | O=89 | P=92 | Q=4 | R=1103
+r293: A=8635 | B=Purdue Polytechnic High Sch North | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=50 | N=73 | O=62 | P=44 | Q=0 | R=229
+r294: A=8655 | B=Excel Center - Bloomington | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=117 | Q=0 | R=117
+r295: A=8665 | B=Whitley County Con Schools | C=94 | D=233 | E=256 | F=260 | G=292 | H=262 | I=281 | J=277 | K=251 | L=274 | M=303 | N=289 | O=319 | P=284 | Q=11 | R=3686
+r296: A=8675 | B=Invent Learning Hub | C=0 | D=32 | E=21 | F=28 | G=37 | H=20 | I=18 | J=26 | K=15 | L=24 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=221
+r297: A=8685 | B=PLA at George H Fisher School 93 | C=0 | D=77 | E=74 | F=55 | G=51 | H=53 | I=56 | J=51 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=417
+r298: A=8690 | B=Dynamic Minds Academy | C=0 | D=2 | E=7 | F=5 | G=15 | H=6 | I=5 | J=11 | K=9 | L=14 | M=7 | N=8 | O=10 | P=36 | Q=0 | R=135
+r299: A=8940 | B=James and Rosemary Phalen Leadership Academy High School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=157 | N=156 | O=145 | P=129 | Q=0 | R=587
+r300: A=8950 | B=Phalen Leadership Academy at Francis Scott Key School 103 | C=0 | D=130 | E=131 | F=101 | G=84 | H=77 | I=92 | J=74 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=689
+r301: A=8960 | B=Purdue Polytechnic High School South Bend | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=24 | N=40 | O=29 | P=45 | Q=0 | R=138
+r302: A=8970 | B=GEO Next Generation Academy | C=0 | D=42 | E=28 | F=28 | G=29 | H=26 | I=32 | J=19 | K=35 | L=42 | M=39 | N=44 | O=35 | P=40 | Q=0 | R=439
+r303: A=8980 | B=The PATH School | C=15 | D=77 | E=83 | F=64 | G=77 | H=86 | I=76 | J=80 | K=83 | L=64 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=705
+r304: A=9000 | B=Phalen Virtual Leadership Academy | C=0 | D=3 | E=5 | F=9 | G=14 | H=14 | I=16 | J=15 | K=24 | L=27 | M=28 | N=45 | O=32 | P=28 | Q=0 | R=260
+r305: A=9004 | B=Paramount School of Excellence South Bend | C=0 | D=77 | E=72 | F=47 | G=56 | H=55 | I=59 | J=71 | K=39 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=476
+r306: A=9015 | B=Purdue Polytechnic High School Ind | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=173 | N=164 | O=159 | P=104 | Q=0 | R=600
+r307: A=9022 | B=Paramount School of Excellence Lafayette | C=0 | D=31 | E=21 | F=16 | G=28 | H=15 | I=28 | J=38 | K=16 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=193
+r308: A=9027 | B=Success Academy at Boys and Girls Club | C=0 | D=19 | E=18 | F=18 | G=19 | H=22 | I=17 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=113
+r309: A=9030 | B=Otwell Miller Academy | C=0 | D=20 | E=20 | F=14 | G=19 | H=16 | I=18 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=107
+r310: A=9035 | B=Indiana Connections Career Academy | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=44 | K=68 | L=119 | M=145 | N=174 | O=218 | P=174 | Q=0 | R=942
+r311: A=9036 | B=Excel Center - Southeast | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=1 | P=272 | Q=0 | R=273
+r312: A=9040 | B=Avondale Meadows Middle School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=47 | J=51 | K=44 | L=50 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=192
+r313: A=9043 | B=Premier Arts Academy | C=0 | D=41 | E=46 | F=35 | G=40 | H=48 | I=24 | J=27 | K=25 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=286
+r314: A=9045 | B=James & Rosemary Phalen Leadership Academy Middle School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=156 | L=140 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=296
+r315: A=9048 | B=The Portage School of Leaders | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=22 | N=25 | O=14 | P=0 | Q=0 | R=61
+r316: A=9050 | B=Excel Center - Clarksville | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=3 | O=2 | P=324 | Q=0 | R=329
+r317: A=9055 | B=Excel Center - Hammond | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=195 | P=10 | Q=0 | R=205
+r318: A=9059 | B=Excel Center - Grant County | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=39 | Q=0 | R=39
+r319: A=9060 | B=Paramount Cottage Home | C=0 | D=61 | E=48 | F=78 | G=72 | H=81 | I=41 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=381
+r320: A=9064 | B=Excel Center - Bartholomew County | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=49 | Q=0 | R=49
+r321: A=9065 | B=Allegiant Preparatory Academy | C=0 | D=41 | E=32 | F=27 | G=23 | H=20 | I=23 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=166
+r322: A=9071 | B=Excel Center - Shadeland | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=404 | Q=0 | R=404
+r323: A=9074 | B=Excel Center - Decatur | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=259 | Q=0 | R=259
+r324: A=9079 | B=Excel Center - Meadows | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=2 | P=394 | Q=0 | R=396
+r325: A=9085 | B=pilotED Schools | C=1 | D=35 | E=25 | F=30 | G=41 | H=37 | I=29 | J=27 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=225
+r326: A=9090 | B=Matchbook Learning | C=0 | D=69 | E=86 | F=63 | G=82 | H=73 | I=84 | J=87 | K=82 | L=81 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=707
+r327: A=9100 | B=Indiana Department of Correction | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=7 | L=11 | M=41 | N=62 | O=101 | P=95 | Q=64 | R=381
+r328: A=9120 | B=Hoosier College and Career Academy | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=114 | L=238 | M=203 | N=249 | O=274 | P=406 | Q=0 | R=1484
+r329: A=9130 | B=Adelante Schools | C=0 | D=45 | E=50 | F=37 | G=41 | H=48 | I=49 | J=54 | K=58 | L=69 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=451
+r330: A=9135 | B=KIPP Indy Legacy High | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=82 | N=93 | O=101 | P=73 | Q=0 | R=349
+r331: A=9140 | B=BELIEVE Circle City High School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=76 | N=71 | O=61 | P=61 | Q=0 | R=269
+r332: A=9145 | B=Herron-Riverside High School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=79 | N=101 | O=114 | P=94 | Q=0 | R=388
+r333: A=9150 | B=Circle City Prep Charter School | C=0 | D=59 | E=60 | F=48 | G=56 | H=50 | I=48 | J=44 | K=25 | L=28 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=418
+r334: A=9160 | B=Excel Center - Muncie | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=288 | Q=0 | R=288
+r335: A=9165 | B=Paramount Englewood | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=19 | J=74 | K=94 | L=83 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=270
+r336: A=9170 | B=Rooted School Indianapolis | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=26 | L=35 | M=27 | N=19 | O=30 | P=13 | Q=0 | R=150
+r337: A=9190 | B=Excel Center - Gary | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=114 | P=11 | Q=0 | R=125
+r338: A=9195 | B=Timothy L. Johnson Academy Middle | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=53 | K=45 | L=52 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=150
+r339: A=9305 | B=Excel Center - Richmond | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=3 | P=236 | Q=0 | R=239
+r340: A=9310 | B=Charter School of the Dunes | C=45 | D=97 | E=82 | F=76 | G=88 | H=100 | I=85 | J=94 | K=86 | L=83 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=836
+r341: A=9315 | B=Signature School Inc | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=106 | N=91 | O=88 | P=99 | Q=0 | R=384
+r342: A=9320 | B=Community Montessori Inc | C=6 | D=47 | E=39 | F=40 | G=42 | H=33 | I=31 | J=37 | K=38 | L=39 | M=42 | N=30 | O=34 | P=29 | Q=0 | R=487
+r343: A=9325 | B=Options Charter Schools | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=21 | K=39 | L=72 | M=103 | N=129 | O=229 | P=450 | Q=0 | R=1043
+r344: A=9330 | B=Irvington Community School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=77 | N=89 | O=75 | P=85 | Q=0 | R=326
+r345: A=9331 | B=Irvington Community Elementary School | C=14 | D=59 | E=68 | F=64 | G=67 | H=58 | I=72 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=402
+r346: A=9332 | B=Irvington Community Middle School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=78 | K=83 | L=77 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=238
+r347: A=9335 | B=Excel Center - West | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=1 | P=409 | Q=0 | R=410
+r348: A=9337 | B=Girls IN STEM Academy | C=0 | D=19 | E=6 | F=4 | G=7 | H=8 | I=4 | J=7 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=55
+r349: A=9342 | B=The Match | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=49 | N=0 | O=0 | P=0 | Q=0 | R=49
+r350: A=9345 | B=Excel Center - Lafayette | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=4 | P=362 | Q=0 | R=366
+r351: A=9347 | B=Excel Center of West Central Indiana | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=103 | N=30 | O=2 | P=4 | Q=0 | R=139
+r352: A=9350 | B=Timothy L Johnson Academy | C=0 | D=78 | E=72 | F=86 | G=85 | H=59 | I=60 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=440
+r353: A=9353 | B=Indiana Agriculture & Technology School - USI Campus | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10 | L=14 | M=7 | N=2 | O=3 | P=2 | Q=0 | R=38
+r354: A=9355 | B=Excel Center - Kokomo | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=9 | P=382 | Q=0 | R=392
+r355: A=9358 | B=Excel Center of Evansville Southeast | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=158 | P=0 | Q=0 | R=158
+r356: A=9365 | B=Enlace Academy | C=0 | D=77 | E=74 | F=76 | G=78 | H=73 | I=76 | J=79 | K=77 | L=76 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=686
+r357: A=9380 | B=Christel House Academy South | C=0 | D=38 | E=56 | F=56 | G=48 | H=55 | I=60 | J=64 | K=69 | L=67 | M=134 | N=136 | O=96 | P=92 | Q=0 | R=971
+r358: A=9385 | B=Christel House DORS | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=1062 | R=1062
+r359: A=9395 | B=Christel House Academy West | C=0 | D=48 | E=54 | F=54 | G=54 | H=54 | I=55 | J=53 | K=55 | L=58 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=485
+r360: A=9400 | B=KIPP Indy College Prep Middle | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=122 | K=128 | L=122 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=372
+r361: A=9410 | B=KIPP Indy Unite Elementary | C=0 | D=119 | E=130 | F=117 | G=136 | H=104 | I=115 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=721
+r362: A=9425 | B=Tindley Genesis Academy | C=0 | D=62 | E=54 | F=53 | G=58 | H=64 | I=39 | J=38 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=368
+r363: A=9430 | B=Tindley Summit Academy | C=0 | D=103 | E=56 | F=40 | G=28 | H=36 | I=23 | J=26 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=312
+r364: A=9445 | B=Charles A Tindley Accelerated Sch | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=59 | L=72 | M=54 | N=58 | O=37 | P=29 | Q=0 | R=309
+r365: A=9460 | B=Thea Bowman Leadership Academy | C=0 | D=47 | E=48 | F=48 | G=59 | H=61 | I=42 | J=70 | K=73 | L=75 | M=82 | N=69 | O=49 | P=50 | Q=0 | R=773
+r366: A=9485 | B=SE Neighborhood Sch of Excellence | C=0 | D=61 | E=56 | F=59 | G=71 | H=61 | I=68 | J=72 | K=66 | L=74 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=588
+r367: A=9495 | B=Joshua Academy | C=0 | D=45 | E=45 | F=47 | G=31 | H=38 | I=32 | J=16 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=254
+r368: A=9505 | B=Indiana Agriculture and Technology | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=21 | L=47 | M=70 | N=75 | O=102 | P=125 | Q=1 | R=441
+r369: A=9531 | B=Paramount Online Academy | C=0 | D=5 | E=15 | F=8 | G=15 | H=7 | I=12 | J=27 | K=33 | L=41 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=163
+r370: A=9533 | B=Promise Prep | C=0 | D=35 | E=29 | F=25 | G=26 | H=15 | I=14 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=144
+r371: A=9535 | B=Gary Lighthouse Charter School | C=0 | D=72 | E=77 | F=63 | G=73 | H=78 | I=81 | J=79 | K=84 | L=87 | M=127 | N=113 | O=115 | P=89 | Q=0 | R=1138
+r372: A=9536 | B=Lawrence County Independent Schools | C=0 | D=23 | E=26 | F=26 | G=33 | H=21 | I=24 | J=23 | K=12 | L=17 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=205
+r373: A=9537 | B=The Nature School of Central Indiana | C=0 | D=25 | E=25 | F=27 | G=22 | H=14 | I=21 | J=13 | K=14 | L=14 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=175
+r374: A=9538 | B=Herron Preparatory Academy | C=0 | D=63 | E=72 | F=69 | G=74 | H=50 | I=50 | J=50 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=428
+r375: A=9539 | B=Excel Center - Elkhart | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=255 | P=5 | Q=0 | R=260
+r376: A=9545 | B=21st Century Charter Sch of Gary | C=0 | D=107 | E=87 | F=101 | G=82 | H=81 | I=98 | J=67 | K=93 | L=84 | M=118 | N=87 | O=88 | P=87 | Q=0 | R=1180
+r377: A=9555 | B=East Chicago Urban Enterprise Academy | C=0 | D=43 | E=47 | F=52 | G=44 | H=46 | I=48 | J=50 | K=50 | L=44 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=424
+r378: A=9575 | B=Victory College Prep | C=0 | D=66 | E=84 | F=77 | G=85 | H=84 | I=89 | J=91 | K=90 | L=89 | M=108 | N=78 | O=67 | P=50 | Q=0 | R=1058
+r379: A=9595 | B=East Chicago Lighthouse Charter | C=0 | D=60 | E=61 | F=48 | G=58 | H=53 | I=57 | J=52 | K=63 | L=43 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=495
+r380: A=9605 | B=IN Sch for the Blind & Vis Imprd | C=1 | D=0 | E=0 | F=3 | G=2 | H=4 | I=9 | J=9 | K=10 | L=7 | M=10 | N=13 | O=10 | P=3 | Q=12 | R=93
+r381: A=9610 | B=Indiana School For The Deaf | C=14 | D=17 | E=10 | F=24 | G=21 | H=28 | I=23 | J=24 | K=39 | L=25 | M=27 | N=20 | O=25 | P=13 | Q=1 | R=311
+r382: A=9615 | B=Andrew J Brown Academy | C=0 | D=57 | E=58 | F=51 | G=50 | H=41 | I=52 | J=45 | K=47 | L=34 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=435
+r383: A=9620 | B=Burris Laboratory School | C=0 | D=34 | E=40 | F=44 | G=41 | H=46 | I=48 | J=67 | K=64 | L=63 | M=64 | N=59 | O=52 | P=53 | Q=1 | R=676
+r384: A=9625 | B=Indiana Academy for Sci Math Hmn | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=17 | O=99 | P=102 | Q=0 | R=218
+r385: A=9645 | B=Avondale Meadows Academy | C=0 | D=74 | E=75 | F=66 | G=63 | H=54 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=332
+r386: A=9650 | B=Herron Charter | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=251 | N=242 | O=248 | P=240 | Q=0 | R=981
+r387: A=9651 | B=The Hope Academy, Inc. | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=2 | N=6 | O=13 | P=10 | Q=0 | R=31
+r388: A=9665 | B=Geist Montessori Academy | C=0 | D=56 | E=44 | F=44 | G=39 | H=38 | I=26 | J=25 | K=17 | L=2 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=291
+r389: A=9670 | B=Indianapolis Metropolitan High Sch | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=23 | N=44 | O=65 | P=62 | Q=0 | R=194
+r390: A=9680 | B=Paramount Brookside | C=0 | D=90 | E=98 | F=97 | G=94 | H=96 | I=92 | J=95 | K=93 | L=88 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=843
+r391: A=9685 | B=Aspire Charter Academy | C=0 | D=77 | E=78 | F=80 | G=77 | H=76 | I=77 | J=73 | K=77 | L=69 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=684
+r392: A=9690 | B=Renaissance Academy Charter School | C=0 | D=25 | E=23 | F=34 | G=27 | H=33 | I=36 | J=16 | K=25 | L=25 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=244
+r393: A=9705 | B=Hammond Academy of Science & Tech | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=95 | K=93 | L=96 | M=75 | N=74 | O=81 | P=64 | Q=0 | R=578
+r394: A=9722 | B=Springville Community Academy | C=23 | D=38 | E=41 | F=29 | G=15 | H=19 | I=19 | J=30 | K=15 | L=24 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=253
+r395: A=9725 | B=Canaan Community Academy | C=0 | D=21 | E=44 | F=19 | G=28 | H=24 | I=24 | J=11 | K=13 | L=11 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=195
+r396: A=9730 | B=Neighbors' New Vistas High School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=9 | N=23 | O=37 | P=57 | Q=13 | R=139
+r397: A=9735 | B=Inspire Academy - A Sch of Inquiry | C=10 | D=22 | E=23 | F=26 | G=25 | H=26 | I=17 | J=15 | K=15 | L=22 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=201
+r398: A=9737 | B=Liberty Grove Schools | C=0 | D=23 | E=27 | F=34 | G=35 | H=37 | I=34 | J=37 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=227
+r399: A=9750 | B=Excel Center - Anderson | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=1 | O=5 | P=315 | Q=0 | R=321
+r400: A=9760 | B=Smith Academy for Excellence | C=0 | D=0 | E=0 | F=0 | G=2 | H=3 | I=3 | J=5 | K=7 | L=15 | M=7 | N=9 | O=5 | P=8 | Q=0 | R=64
+r401: A=9785 | B=IN Math & Science Academy | C=0 | D=70 | E=63 | F=62 | G=53 | H=63 | I=64 | J=65 | K=61 | L=53 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=554
+r402: A=9790 | B=Anderson Preparatory Academy | C=0 | D=49 | E=48 | F=58 | G=39 | H=46 | I=53 | J=45 | K=72 | L=78 | M=77 | N=90 | O=65 | P=57 | Q=0 | R=777
+r403: A=9829 | B=Monarca Academy | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=65 | K=72 | L=82 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=219
+r404: A=9835 | B=The Bloomington Project School | C=0 | D=37 | E=39 | F=37 | G=45 | H=36 | I=35 | J=41 | K=25 | L=22 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=317
+r405: A=9840 | B=Excel Center - University Heights | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=432 | Q=0 | R=432
+r406: A=9855 | B=Excel Center - Noblesville | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=216 | Q=0 | R=216
+r407: A=9870 | B=Discovery Charter School | C=0 | D=61 | E=68 | F=65 | G=74 | H=72 | I=68 | J=50 | K=44 | L=34 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=536
+r408: A=9875 | B=Rock Creek Community Academy | C=0 | D=65 | E=49 | F=63 | G=62 | H=59 | I=64 | J=57 | K=50 | L=51 | M=41 | N=45 | O=33 | P=33 | Q=0 | R=672
+r409: A=9880 | B=Career Academy High School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=124 | N=120 | O=123 | P=114 | Q=0 | R=481
+r410: A=9885 | B=Gary Middle College | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=19 | N=33 | O=50 | P=100 | Q=0 | R=202
+r411: A=9895 | B=IN Math & Science Academy - North | C=0 | D=39 | E=48 | F=45 | G=40 | H=48 | I=49 | J=47 | K=62 | L=75 | M=62 | N=63 | O=40 | P=39 | Q=0 | R=657
+r412: A=9900 | B=Excel Center - South Bend | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=289 | P=7 | Q=0 | R=296
+r413: A=9905 | B=Indiana Connections Academy | C=0 | D=155 | E=157 | F=191 | G=202 | H=206 | I=257 | J=282 | K=371 | L=484 | M=555 | N=697 | O=891 | P=928 | Q=0 | R=5376
+r414: A=9910 | B=Excel Center - Michigan Street | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=385 | Q=0 | R=385
+r415: A=9920 | B=Damar Charter Academy | C=0 | D=2 | E=2 | F=7 | G=5 | H=4 | I=12 | J=11 | K=13 | L=19 | M=24 | N=17 | O=21 | P=43 | Q=0 | R=180
+r416: A=9925 | B=Phalen Leadership Academy - IN Inc | C=0 | D=34 | E=30 | F=24 | G=32 | H=27 | I=28 | J=25 | K=25 | L=22 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=247
+r417: A=9935 | B=Vision Academy | C=0 | D=41 | E=54 | F=49 | G=43 | H=45 | I=30 | J=37 | K=46 | L=46 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=391
+r418: A=9950 | B=Dugger Union Community School Corp | C=0 | D=44 | E=29 | F=50 | G=32 | H=42 | I=33 | J=44 | K=48 | L=56 | M=56 | N=51 | O=35 | P=39 | Q=0 | R=559
+r419: A=9954 | B=Phalen Leadership Academy at Louis B Russell School 48 | C=20 | D=38 | E=36 | F=40 | G=40 | H=41 | I=28 | J=31 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=274
+r420: A=9955 | B=Mays Community Academy | C=0 | D=15 | E=15 | F=17 | G=17 | H=10 | I=17 | J=10 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=101
+r421: A=9960 | B=Success Academy Primary School | C=0 | D=103 | E=108 | F=103 | G=100 | H=102 | I=94 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=610
+r422: A=9965 | B=Career Academy Middle School | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=135 | K=131 | L=148 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=414
+r423: A=9970 | B=ACE Preparatory Academy | C=0 | D=18 | E=24 | F=18 | G=16 | H=16 | I=21 | J=18 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=131
+r424: A=9975 | B=Global Preparatory Academy | C=0 | D=102 | E=94 | F=86 | G=91 | H=94 | I=65 | J=75 | K=75 | L=60 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=742
+r425: A=9980 | B=Steel City Academy | C=0 | D=17 | E=21 | F=21 | G=21 | H=23 | I=25 | J=27 | K=25 | L=15 | M=23 | N=20 | O=28 | P=20 | Q=0 | R=286
+r426: A=9985 | B=Seven Oaks Classical School | C=0 | D=56 | E=58 | F=52 | G=54 | H=54 | I=53 | J=44 | K=38 | L=50 | M=24 | N=41 | O=22 | P=20 | Q=0 | R=566
+r427: A=9990 | B=Higher Institute of Arts & Tech | C=0 | D=35 | E=27 | F=24 | G=21 | H=31 | I=23 | J=38 | K=35 | L=25 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=259
+r428: A=9995 | B=Excel Center - Shelbyville | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=1 | O=3 | P=126 | Q=0 | R=131
+
+### Sheet "2024": 419 rows x 18 columns (Excel rows 1..419, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=73 | D=80 | E=93 | F=97 | G=89 | H=97 | I=106 | J=114 | K=100 | L=103 | M=108 | N=102 | O=103 | P=94 | Q=1 | R=1360
+r3: A=0025 | B=North Adams Community Schools | C=90 | D=115 | E=104 | F=102 | G=101 | H=90 | I=82 | J=87 | K=95 | L=103 | M=156 | N=160 | O=148 | P=144 | Q=2 | R=1579
+r4: A=0035 | B=South Adams Schools | C=38 | D=100 | E=116 | F=104 | G=94 | H=103 | I=92 | J=104 | K=99 | L=93 | M=94 | N=80 | O=89 | P=94 | Q=8 | R=1308
+
+### Sheet "2023": 415 rows x 18 columns (Excel rows 1..415, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=57 | D=98 | E=92 | F=85 | G=96 | H=105 | I=114 | J=104 | K=107 | L=108 | M=103 | N=100 | O=98 | P=73 | R=1340
+r3: A=0025 | B=North Adams Community Schools | C=60 | D=120 | E=102 | F=102 | G=91 | H=88 | I=93 | J=96 | K=98 | L=119 | M=169 | N=163 | O=150 | P=158 | Q=1 | R=1610
+r4: A=0035 | B=South Adams Schools | C=35 | D=129 | E=107 | F=92 | G=97 | H=98 | I=102 | J=97 | K=98 | L=93 | M=85 | N=79 | O=102 | P=69 | Q=8 | R=1291
+
+### Sheet "2022": 414 rows x 18 columns (Excel rows 1..414, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=70 | D=87 | E=78 | F=92 | G=97 | H=117 | I=104 | J=103 | K=104 | L=106 | M=104 | N=100 | O=84 | P=78 | Q=2 | R=1326
+r3: A=0025 | B=North Adams Community Schools | C=70 | D=107 | E=111 | F=94 | G=92 | H=91 | I=96 | J=96 | K=120 | L=110 | M=166 | N=154 | O=163 | P=158 | R=1628
+r4: A=0035 | B=South Adams Schools | C=37 | D=110 | E=96 | F=101 | G=98 | H=100 | I=98 | J=96 | K=89 | L=88 | M=78 | N=92 | O=79 | P=85 | Q=3 | R=1250
+
+### Sheet "2021": 407 rows x 18 columns (Excel rows 1..407, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=61 | D=83 | E=95 | F=99 | G=118 | H=99 | I=106 | J=98 | K=107 | L=107 | M=101 | N=81 | O=82 | P=104 | Q=2 | R=1343
+r3: A=0025 | B=North Adams Community Schools | C=50 | D=101 | E=113 | F=90 | G=86 | H=102 | I=96 | J=123 | K=122 | L=111 | M=160 | N=166 | O=167 | P=154 | R=1641
+r4: A=0035 | B=South Adams Schools | C=52 | D=84 | E=103 | F=103 | G=93 | H=96 | I=97 | J=87 | K=86 | L=88 | M=89 | N=78 | O=90 | P=89 | Q=3 | R=1238
+
+### Sheet "2020": 400 rows x 18 columns (Excel rows 1..400, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=26 | D=92 | E=95 | F=124 | G=99 | H=96 | I=105 | J=107 | K=105 | L=100 | M=83 | N=80 | O=107 | P=83 | Q=2 | R=1304
+r3: A=0025 | B=North Adams Community Schools | C=73 | D=125 | E=102 | F=92 | G=98 | H=110 | I=122 | J=134 | K=116 | L=98 | M=168 | N=174 | O=161 | P=171 | R=1744
+r4: A=0035 | B=South Adams Schools | C=60 | D=123 | E=105 | F=90 | G=100 | H=103 | I=83 | J=87 | K=93 | L=103 | M=78 | N=86 | O=98 | P=84 | Q=5 | R=1298
+
+### Sheet "2019": 402 rows x 18 columns (Excel rows 1..402, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=5 | D=97 | E=126 | F=99 | G=93 | H=106 | I=105 | J=106 | K=101 | L=82 | M=78 | N=103 | O=92 | P=98 | Q=3 | R=1294
+r3: A=0025 | B=North Adams Community Schools | C=72 | D=122 | E=95 | F=104 | G=116 | H=121 | I=123 | J=120 | K=99 | L=116 | M=177 | N=178 | O=169 | P=168 | R=1780
+r4: A=0035 | B=South Adams Schools | C=61 | D=100 | E=85 | F=100 | G=97 | H=83 | I=88 | J=96 | K=102 | L=80 | M=105 | N=94 | O=87 | P=66 | Q=3 | R=1247
+
+### Sheet "2018": 398 rows x 18 columns (Excel rows 1..398, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=4 | D=122 | E=101 | F=94 | G=106 | H=101 | I=108 | J=102 | K=82 | L=83 | M=102 | N=94 | O=98 | P=83 | Q=1 | R=1281
+r3: A=0025 | B=North Adams Community Schools | C=70 | D=111 | E=107 | F=123 | G=128 | H=125 | I=116 | J=100 | K=108 | L=126 | M=174 | N=174 | O=180 | P=146 | R=1788
+r4: A=0035 | B=South Adams Schools | C=60 | D=86 | E=101 | F=103 | G=83 | H=88 | I=101 | J=96 | K=89 | L=109 | M=103 | N=91 | O=67 | P=81 | R=1258
+
+### Sheet "2017": 392 rows x 18 columns (Excel rows 1..392, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=4 | D=104 | E=94 | F=105 | G=101 | H=103 | I=101 | J=86 | K=80 | L=103 | M=91 | N=101 | O=81 | P=102 | Q=3 | R=1259
+r3: A=0025 | B=North Adams Community Schools | C=53 | D=125 | E=115 | F=122 | G=127 | H=111 | I=103 | J=109 | K=123 | L=130 | M=183 | N=180 | O=146 | P=182 | R=1809
+r4: A=0035 | B=South Adams Schools | C=46 | D=104 | E=106 | F=82 | G=94 | H=96 | I=91 | J=85 | K=112 | L=113 | M=101 | N=79 | O=91 | P=98 | R=1298
+
+### Sheet "2016": 387 rows x 18 columns (Excel rows 1..387, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | D=93 | E=103 | F=102 | G=99 | H=101 | I=86 | J=79 | K=105 | L=95 | M=100 | N=82 | O=100 | P=89 | Q=3 | R=1237
+r3: A=0025 | B=North Adams Community Schools | C=49 | D=114 | E=121 | F=118 | G=116 | H=110 | I=108 | J=128 | K=123 | L=125 | M=186 | N=152 | O=185 | P=184 | R=1819
+r4: A=0035 | B=South Adams Schools | C=43 | D=105 | E=83 | F=89 | G=93 | H=88 | I=90 | J=109 | K=116 | L=94 | M=95 | N=94 | O=104 | P=75 | Q=1 | R=1279
+
+### Sheet "2015": 295 rows x 18 columns (Excel rows 1..295, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | D=108 | E=103 | F=100 | G=103 | H=87 | I=78 | J=100 | K=90 | L=94 | M=83 | N=96 | O=91 | P=93 | Q=2 | R=1228
+r3: A=0025 | B=North Adams Community Schools | C=50 | D=120 | E=121 | F=113 | G=102 | H=104 | I=121 | J=121 | K=115 | L=122 | M=157 | N=189 | O=190 | P=168 | R=1793
+r4: A=0035 | B=South Adams Schools | C=47 | D=83 | E=93 | F=92 | G=91 | H=101 | I=99 | J=119 | K=96 | L=99 | M=113 | N=112 | O=85 | P=80 | Q=1 | R=1311
+
+### Sheet "2014": 295 rows x 18 columns (Excel rows 1..295, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | D=102 | E=99 | F=103 | G=84 | H=78 | I=101 | J=86 | K=98 | L=78 | M=98 | N=88 | O=94 | P=115 | R=1224
+r3: A=0025 | B=North Adams Community Schools | C=72 | D=125 | E=102 | F=103 | G=112 | H=113 | I=118 | J=111 | K=118 | L=113 | M=191 | N=196 | O=167 | P=193 | R=1834
+r4: A=0035 | B=South Adams Schools | C=49 | D=95 | E=95 | F=98 | G=102 | H=98 | I=110 | J=111 | K=90 | L=112 | M=126 | N=78 | O=85 | P=99 | Q=2 | R=1350
+
+### Sheet "2013": 367 rows x 18 columns (Excel rows 1..367, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | D=102 | E=100 | F=82 | G=81 | H=96 | I=85 | J=96 | K=79 | L=93 | M=87 | N=96 | O=112 | P=105 | R=1214
+r3: A=0025 | B=North Adams Community Schools | D=113 | E=106 | F=104 | G=115 | H=126 | I=108 | J=121 | K=113 | L=148 | M=203 | N=175 | O=193 | P=201 | R=1826
+r4: A=0035 | B=South Adams Schools | C=40 | D=90 | E=97 | F=102 | G=99 | H=112 | I=115 | J=93 | K=112 | L=123 | M=97 | N=77 | O=109 | P=86 | R=1352
+
+### Sheet "2012": 361 rows x 18 columns (Excel rows 1..361, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=15 | B=Adams Central Community Schools | C=0 | D=101 | E=85 | F=80 | G=95 | H=83 | I=101 | J=79 | K=87 | L=83 | M=98 | N=116 | O=110 | P=100 | Q=0 | R=1218
+r3: A=25 | B=North Adams Community Schools | C=0 | D=119 | E=110 | F=118 | G=130 | H=102 | I=115 | J=114 | K=151 | L=144 | M=182 | N=195 | O=200 | P=178 | Q=0 | R=1858
+r4: A=35 | B=South Adams Schools | C=0 | D=105 | E=105 | F=104 | G=116 | H=111 | I=92 | J=120 | K=132 | L=104 | M=103 | N=107 | O=104 | P=81 | Q=0 | R=1384
+
+### Sheet "2011": 358 rows x 18 columns (Excel rows 1..358, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | D=89 | E=83 | F=96 | G=79 | H=98 | I=81 | J=93 | K=81 | L=89 | M=118 | N=107 | O=94 | P=85 | R=1193
+r3: A=0025 | B=North Adams Community Schools | D=111 | E=127 | F=141 | G=109 | H=119 | I=121 | J=141 | K=145 | L=138 | M=195 | N=210 | O=179 | P=217 | R=1953
+r4: A=0035 | B=South Adams Schools | C=39 | D=99 | E=103 | F=111 | G=110 | H=93 | I=113 | J=129 | K=98 | L=97 | M=111 | N=111 | O=90 | P=86 | R=1390
+
+### Sheet "2010": 357 rows x 18 columns (Excel rows 1..357, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | D=85 | E=98 | F=78 | G=89 | H=81 | I=85 | J=77 | K=89 | L=116 | M=101 | N=94 | O=86 | P=92 | R=1171
+r3: A=0025 | B=North Adams Community Schools | C=15 | D=127 | E=146 | F=119 | G=128 | H=118 | I=142 | J=142 | K=130 | L=149 | M=221 | N=184 | O=216 | P=203 | R=2040
+r4: A=0035 | B=South Adams Schools | C=44 | D=109 | E=108 | F=114 | G=90 | H=111 | I=130 | J=103 | K=96 | L=118 | M=123 | N=102 | O=95 | P=85 | Q=4 | R=1432
+
+### Sheet "2009": 351 rows x 18 columns (Excel rows 1..351, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | D=92 | E=70 | F=84 | G=78 | H=85 | I=75 | J=86 | K=113 | L=92 | M=95 | N=90 | O=93 | P=101 | R=1154
+r3: A=0025 | B=North Adams Community Schools | C=22 | D=158 | E=124 | F=137 | G=120 | H=145 | I=150 | J=147 | K=155 | L=160 | M=196 | N=219 | O=201 | P=222 | R=2156
+r4: A=0035 | B=South Adams Schools | C=24 | D=108 | E=119 | F=95 | G=106 | H=127 | I=106 | J=96 | K=115 | L=111 | M=116 | N=99 | O=99 | P=93 | R=1414
+
+### Sheet "2008": 343 rows x 18 columns (Excel rows 1..343, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | D=71 | E=85 | F=78 | G=86 | H=72 | I=82 | J=111 | K=90 | L=91 | M=93 | N=95 | O=107 | P=94 | R=1155
+r3: A=0025 | B=North Adams Community Schools | D=133 | E=125 | F=123 | G=151 | H=148 | I=149 | J=153 | K=160 | L=141 | M=225 | N=214 | O=235 | P=233 | R=2190
+r4: A=0035 | B=South Adams Schools | C=22 | D=103 | E=84 | F=100 | G=114 | H=96 | I=89 | J=105 | K=100 | L=114 | M=124 | N=106 | O=107 | P=98 | R=1362
+
+### Sheet "2007": 340 rows x 18 columns (Excel rows 1..340, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | D=80 | E=82 | F=83 | G=73 | H=82 | I=111 | J=88 | K=89 | L=91 | M=93 | N=102 | O=92 | P=97 | R=1163
+r3: A=0025 | B=North Adams Community Schools | D=129 | E=129 | F=145 | G=142 | H=143 | I=151 | J=165 | K=138 | L=151 | M=221 | N=246 | O=226 | P=201 | R=2187
+r4: A=0035 | B=South Adams Schools | C=28 | D=99 | E=102 | F=112 | G=99 | H=95 | I=108 | J=106 | K=115 | L=112 | M=116 | N=124 | O=103 | P=89 | Q=3 | R=1411
+
+### Sheet "2006": 331 rows x 18 columns (Excel rows 1..331, columns A..R)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Corp ID | B=Corp Name | C=Pre-K | D=Kindergarten | E=Grade 1 | F=Grade 2 | G=Grade 3 | H=Grade 4 | I=Grade 5 | J=Grade 6 | K=Grade 7 | L=Grade 8 | M=Grade 9 | N=Grade 10 | O=Grade 11 | P=Grade 12 | Q=Grade 12+/Adult | R=TOTAL ENROLLMENT
+r2: A=0015 | B=Adams Central Community Schools | C=2 | D=70 | E=81 | F=71 | G=79 | H=106 | I=90 | J=85 | K=84 | L=85 | M=103 | N=102 | O=100 | P=86 | R=1144
+r3: A=0025 | B=North Adams Community Schools | C=7 | D=129 | E=137 | F=142 | G=147 | H=151 | I=167 | J=139 | K=154 | L=148 | M=252 | N=241 | O=197 | P=220 | R=2231
+r4: A=0035 | B=South Adams Schools | C=29 | D=102 | E=122 | F=97 | G=98 | H=110 | I=103 | J=116 | K=113 | L=103 | M=154 | N=112 | O=101 | P=99 | Q=1 | R=1460

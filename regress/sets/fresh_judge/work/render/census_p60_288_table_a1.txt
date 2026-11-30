@@ -1,0 +1,95 @@
+FILE census_p60_288_table_a1.xlsx (Excel workbook) with 1 sheet(s): ["Table A1-2024"]
+
+### Sheet "Table A1-2024": 90 rows x 11 columns (Excel rows 1..90, columns A..K)
+merged cells: E8:E9, B84:K84, B83:K83, J7:K8, B89:K89, D7:I7, B80:K80, B85:K85, C7:C9, B4:K4, B81:K81, B90:K90, B3:K3, F8:G8, D8:D9, B6:B9, B86:K86, C6:K6, B88:K88, B82:K82, B87:K87, H8:I8
+(whole sheet shown; Excel row numbers)
+r1: B=Table with row headers in column B and column headers in rows 6 through 9
+r2: B=Table A-1.
+r3: B=Percentage of People by Health Insurance Coverage Status and Type by Selected Characterist...
+r4: B=(Numbers in thousands. Population as of March of the following year. Information on confid...
+r5: (blank)
+r6: B=Characteristic | C=Total
+r7: C=Number | D=Any health insurance | J=Uninsured4
+r8: D=Percent | E=Margin of error 1 (±) | F=Private health insurance2 | H=Public health insurance3
+r9: F=Percent | G=Margin of error 1 (±) | H=Percent | I=Margin of error 1 (±) | J=Percent | K=Margin of error 1 (±)
+r10: (blank)
+r11: B=2024 Total5 | C=337100 | D=92 | E=0.2 | F=66.1 | G=0.4 | H=35.5 | I=0.3 | J=8 | K=0.2
+r12: (blank)
+r13: B=Race6 and Hispanic Origin
+r14: B=White | C=252000 | D=92 | E=0.2 | F=67.6 | G=0.4 | H=35.2 | I=0.4 | J=8 | K=0.2
+r15: B=White, not Hispanic | C=192700 | D=95.1 | E=0.2 | F=72.7 | G=0.5 | H=35.3 | I=0.4 | J=4.9 | K=0.2
+r16: B=Black | C=45720 | D=91 | E=0.6 | F=55.9 | G=1 | H=41.9 | I=0.9 | J=9 | K=0.6
+r17: B=Asian | C=23500 | D=94.4 | E=0.6 | F=73.8 | G=1.4 | H=25.9 | I=1.2 | J=5.6 | K=0.6
+r18: B=Hispanic (any race) | C=68340 | D=82.6 | E=0.6 | F=51.5 | G=0.9 | H=35.2 | I=0.7 | J=17.4 | K=0.6
+r19: (blank)
+r20: B=Age
+r21: B=Under 65 years | C=275600 | D=90.4 | E=0.2 | F=70.9 | G=0.4 | H=22.4 | I=0.4 | J=9.6 | K=0.2
+r22: B=Under 19 years 7 | C=76970 | D=93.9 | E=0.3 | F=63 | G=0.7 | H=34.2 | I=0.7 | J=6.1 | K=0.3
+r23: B=19 to 64 years | C=198600 | D=89 | E=0.2 | F=74 | G=0.4 | H=17.9 | I=0.3 | J=11 | K=0.2
+r24: B=19 to 25 years 8 | C=30410 | D=85.7 | E=0.7 | F=68.7 | G=1 | H=19.2 | I=0.8 | J=14.3 | K=0.7
+r25: B=26 to 34 years | C=41460 | D=87.1 | E=0.6 | F=72.7 | G=0.8 | H=17.3 | I=0.6 | J=12.9 | K=0.6
+r26: B=35 to 44 years | C=45520 | D=89.2 | E=0.5 | F=75.4 | G=0.7 | H=16.5 | I=0.6 | J=10.8 | K=0.5
+r27: B=45 to 64 years | C=81220 | D=91.2 | E=0.3 | F=75.8 | G=0.6 | H=18.5 | I=0.5 | J=8.8 | K=0.3
+r28: B=65 years and older | C=61490 | D=99 | E=0.1 | F=44.3 | G=0.8 | H=94.1 | I=0.3 | J=1 | K=0.1
+r29: (blank)
+r30: B=Nativity
+r31: B=Native-born | C=284000 | D=93.8 | E=0.2 | F=68 | G=0.4 | H=36.2 | I=0.3 | J=6.2 | K=0.2
+r32: B=Foreign-born | C=53120 | D=81.9 | E=0.7 | F=55.7 | G=1 | H=31.6 | I=0.7 | J=18.1 | K=0.7
+r33: B=Naturalized citizen | C=25770 | D=93.2 | E=0.5 | F=63.8 | G=1.1 | H=37.6 | I=1 | J=6.8 | K=0.5
+r34: B=Not a citizen | C=27350 | D=71.3 | E=1.2 | F=48 | G=1.4 | H=26 | I=1 | J=28.7 | K=1.2
+r35: (blank)
+r36: B=Region
+r37: B=Northeast | C=56970 | D=94.9 | E=0.5 | F=68 | G=1 | H=37.3 | I=0.9 | J=5.1 | K=0.5
+r38: B=Midwest | C=68880 | D=93.5 | E=0.4 | F=68.6 | G=0.9 | H=35.8 | I=0.8 | J=6.5 | K=0.4
+r39: B=South | C=131400 | D=89.3 | E=0.4 | F=64.7 | G=0.6 | H=33.7 | I=0.5 | J=10.7 | K=0.4
+r40: B=West | C=79790 | D=92.8 | E=0.4 | F=64.7 | G=0.8 | H=36.9 | I=0.7 | J=7.2 | K=0.4
+r41: (blank)
+r42: B=Medicaid Expansion Status9
+r43: B=Lived in Medicaid expansion state | C=241600 | D=93.4 | E=0.2 | F=66.3 | G=0.5 | H=37 | I=0.4 | J=6.6 | K=0.2
+r44: B=Did not live in Medicaid expansion state | C=95500 | D=88.4 | E=0.5 | F=65.5 | G=0.7 | H=31.8 | I=0.6 | J=11.6 | K=0.5
+r45: (blank)
+r46: B=2023 Total | C=331700 | D=92 | E=0.2 | F=65.4 | G=0.4 | H=36.3 | I=0.4 | J=8 | K=0.2
+r47: (blank)
+r48: B=Race6 and Hispanic Origin
+r49: B=White | C=249400 | D=92 | E=0.2 | F=67.1 | G=0.4 | H=35.7 | I=0.4 | J=8 | K=0.2
+r50: B=White, not Hispanic | C=192500 | D=95 | E=0.2 | F=72.3 | G=0.5 | H=35.5 | I=0.4 | J=5 | K=0.2
+r51: B=Black | C=44880 | D=91.9 | E=0.5 | F=55.9 | G=1.1 | H=42.3 | I=1.1 | J=8.1 | K=0.5
+r52: B=Asian | C=21790 | D=94.5 | E=0.6 | F=71.4 | G=1.3 | H=29.2 | I=1.3 | J=5.5 | K=0.6
+r53: B=Hispanic (any race) | C=65380 | D=82.5 | E=0.6 | F=49.5 | G=0.9 | H=37.2 | I=0.8 | J=17.5 | K=0.6
+r54: (blank)
+r55: B=Age
+r56: B=Under 65 years | C=272400 | D=90.5 | E=0.3 | F=69.7 | G=0.4 | H=23.8 | I=0.4 | J=9.5 | K=0.3
+r57: B=Under 19 years 7 | C=76280 | D=94.2 | E=0.3 | F=61.2 | G=0.8 | H=36.2 | I=0.8 | J=5.8 | K=0.3
+r58: B=19 to 64 years | C=196100 | D=89.1 | E=0.3 | F=73.1 | G=0.4 | H=18.9 | I=0.4 | J=10.9 | K=0.3
+r59: B=19 to 25 years 8 | C=30150 | D=85.9 | E=0.7 | F=67.7 | G=0.9 | H=20.7 | I=0.9 | J=14.1 | K=0.7
+r60: B=26 to 34 years | C=40350 | D=87.4 | E=0.6 | F=71.2 | G=0.8 | H=19.4 | I=0.7 | J=12.6 | K=0.6
+r61: B=35 to 44 years | C=44320 | D=88.3 | E=0.5 | F=73.6 | G=0.8 | H=17.5 | I=0.7 | J=11.7 | K=0.5
+r62: B=45 to 64 years | C=81320 | D=91.4 | E=0.4 | F=75.7 | G=0.5 | H=18.9 | I=0.6 | J=8.6 | K=0.4
+r63: B=65 years and older | C=59240 | D=99.1 | E=0.1 | F=45.2 | G=0.8 | H=93.8 | I=0.3 | J=0.9 | K=0.1
+r64: (blank)
+r65: B=Nativity
+r66: B=Native-born | C=280400 | D=94 | E=0.2 | F=67.4 | G=0.4 | H=36.9 | I=0.4 | J=6 | K=0.2
+r67: B=Foreign-born | C=51260 | D=81.2 | E=0.7 | F=54.4 | G=0.9 | H=32.7 | I=0.8 | J=18.8 | K=0.7
+r68: B=Naturalized citizen | C=24850 | D=92.8 | E=0.5 | F=63.6 | G=1 | H=38.4 | I=0.9 | J=7.2 | K=0.5
+r69: B=Not a citizen | C=26410 | D=70.3 | E=1.2 | F=45.6 | G=1.2 | H=27.4 | I=1.2 | J=29.7 | K=1.2
+r70: (blank)
+r71: B=Region
+r72: B=Northeast | C=56100 | D=94.7 | E=0.6 | F=67.2 | G=0.9 | H=38 | I=1 | J=5.3 | K=0.6
+r73: B=Midwest | C=68110 | D=94.1 | E=0.4 | F=69.4 | G=0.9 | H=35.9 | I=0.9 | J=5.9 | K=0.4
+r74: B=South | C=129200 | D=89.3 | E=0.4 | F=63.8 | G=0.7 | H=34.4 | I=0.5 | J=10.7 | K=0.4
+r75: B=West | C=78240 | D=92.8 | E=0.4 | F=63.1 | G=0.7 | H=38.6 | I=0.7 | J=7.2 | K=0.4
+r76: (blank)
+r77: B=Medicaid Expansion Status9
+r78: B=Lived in Medicaid expansion state | C=238200 | D=93.4 | E=0.2 | F=65.8 | G=0.5 | H=37.7 | I=0.4 | J=6.6 | K=0.2
+r79: B=Did not live in Medicaid expansion state | C=93420 | D=88.5 | E=0.5 | F=64.4 | G=0.9 | H=32.6 | I=0.6 | J=11.5 | K=0.5
+r80: B=1 A margin of error (MOE) is a measure of an estimate's variability. The larger the MOE in...
+r81: B=2 Private health insurance includes coverage provided through an employer or union, covera...
+r82: B=3 Public health insurance coverage includes Medicaid, Medicare, CHAMPVA (Civilian Health a...
+r83: B=4 Individuals are considered to be uninsured if they did not have health insurance coverag...
+r84: B=5 Due to the implementation of the Vintage 2024 population estimates, comparisons of the e...
+r85: B=6 Federal surveys give respondents the option of reporting more than one race. Therefore, ...
+r86: B=7 Children under the age of 19 are eligible for Medicaid/CHIP.
+r87: B=8 This age group is of special interest because of the Affordable Care Act's dependent cov...
+r88: B=9 Indicates residence in one of the 40 expansion states and the District of Columbia, or 1...
+r89: B=Note: The estimates by type of coverage are not mutually exclusive; people can be covered ...
+r90: B=Source: U.S. Census Bureau, Current Population Survey, 2024 and 2025 Annual Social and Eco...

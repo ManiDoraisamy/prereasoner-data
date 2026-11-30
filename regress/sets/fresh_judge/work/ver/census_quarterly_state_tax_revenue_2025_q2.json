@@ -1,0 +1,30 @@
+{
+ "id": "census_quarterly_state_tax_revenue_2025_q2",
+ "answers": [
+  {
+   "id": "census_quarterly_state_tax_revenue_2025_q2#1",
+   "answer": "62807380",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_quarterly_state_tax_revenue_2025_q2.xlsx', sheet_name='Table 3', header=None)\n\n# Selective sales categories are codes T13, T10, T15, T12, T16, T17, T18, T11, T19\nselective_codes = ['T13', 'T10', 'T15', 'T12', 'T16', 'T17', 'T18', 'T11', 'T19']\nmask = df[1].isin(selective_codes)\n# U.S. Total values are in column 3 (column D)\nresult = int(pd.to_numeric(df.loc[mask, 3]).sum())\n"
+  },
+  {
+   "id": "census_quarterly_state_tax_revenue_2025_q2#3",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_quarterly_state_tax_revenue_2025_q2.xlsx', sheet_name='Table 3', header=None)\n\nselective_codes = ['T13', 'T10', 'T15', 'T12', 'T16', 'T17', 'T18', 'T11', 'T19']\nmask = df[1].isin(selective_codes)\nvals = pd.to_numeric(df.loc[mask, 3], errors='coerce')\nresult = int((vals > 3000000).sum())\n"
+  },
+  {
+   "id": "census_quarterly_state_tax_revenue_2025_q2#4",
+   "answer": "230574773",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_quarterly_state_tax_revenue_2025_q2.xlsx', sheet_name='Table 3', header=None)\n\nmask = df[1].isin(['T40', 'T41'])\nresult = int(pd.to_numeric(df.loc[mask, 3]).sum())\n"
+  },
+  {
+   "id": "census_quarterly_state_tax_revenue_2025_q2#5",
+   "answer": "Texas",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_quarterly_state_tax_revenue_2025_q2.xlsx', sheet_name='Table 3', header=None)\n\nheader_row = df.iloc[5]\ntotal_taxes_row = df.iloc[6]\n\ndef get_state_total(state_name):\n    for col_idx, val in enumerate(header_row):\n        if pd.notna(val) and state_name in str(val):\n            # value is in col_idx or col_idx + 1\n            val1 = total_taxes_row[col_idx]\n            val2 = total_taxes_row[col_idx + 1] if col_idx + 1 < len(total_taxes_row) else None\n            for v in [val2, val1]:\n                try:\n                    return float(v)\n                except (ValueError, TypeError):\n                    continue\n    return 0\n\ntx_val = get_state_total('Texas')\npa_val = get_state_total('Pennsylvania')\n\nresult = 'Texas' if tx_val > pa_val else 'Pennsylvania'\n"
+  },
+  {
+   "id": "census_quarterly_state_tax_revenue_2025_q2#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_quarterly_state_tax_revenue_2025_q2.xlsx', sheet_name='Table 3', header=None)\n\nheader_row = df.iloc[5]\nseverance_row = df[df[1] == 'T53'].iloc[0]\n\ndef get_val(state_name):\n    for col_idx, val in enumerate(header_row):\n        if pd.notna(val) and state_name in str(val):\n            val1 = severance_row[col_idx]\n            val2 = severance_row[col_idx + 1] if col_idx + 1 < len(severance_row) else None\n            for v in [val2, val1]:\n                try:\n                    return float(v)\n                except (ValueError, TypeError):\n                    continue\n    return 0\n\nak_val = get_val('Alaska')\nca_val = get_val('California')\n\nresult = 'yes' if ak_val > ca_val else 'no'\n"
+  }
+ ]
+}

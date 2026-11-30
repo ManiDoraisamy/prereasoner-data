@@ -1,0 +1,66 @@
+{
+ "id": "cdc_motor_vehicle_occupant_death_rate",
+ "file": "cdc_motor_vehicle_occupant_death_rate.csv",
+ "questions": [
+  {
+   "question": "Which three states had the highest motor vehicle occupant fatality rate for all age groups combined in 2014?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Wyoming\", \"Mississippi\", \"Montana\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\ndf = df[df['State'].notna() & (df['State'] != 'United States')]\ntop3 = df.sort_values(by='All Ages, 2014', ascending=False).head(3)\nresult = top3['State'].tolist()",
+   "qid": "cdc_motor_vehicle_occupant_death_rate#1"
+  },
+  {
+   "question": "Between California and Texas, which state recorded a higher motor vehicle occupant death rate among females in 2014?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Texas",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\nca = df.loc[df['State'] == 'California', 'Female, 2014'].values[0]\ntx = df.loc[df['State'] == 'Texas', 'Female, 2014'].values[0]\nresult = 'California' if ca > tx else 'Texas'",
+   "qid": "cdc_motor_vehicle_occupant_death_rate#2"
+  },
+  {
+   "question": "number of states with all-ages occupant death rate 10 or higher in 2014",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\nstates = df[df['State'].notna() & (df['State'] != 'United States')]\nresult = int((states['All Ages, 2014'] >= 10.0).sum())",
+   "qid": "cdc_motor_vehicle_occupant_death_rate#3"
+  },
+  {
+   "question": "mean 2014 all-ages occupant death rate for states at or above 12",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "14.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\nstates = df[df['State'].notna() & (df['State'] != 'United States')]\nfiltered = states[states['All Ages, 2014'] >= 12.0]\nresult = float(filtered['All Ages, 2014'].mean())",
+   "qid": "cdc_motor_vehicle_occupant_death_rate#4"
+  },
+  {
+   "question": "What was the combined 2014 occupant fatality rate across all ages for states that had an overall rate of at least 15 per 100,000 in 2012?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "66.8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\nstates = df[df['State'].notna() & (df['State'] != 'United States')]\nfiltered = states[states['All Ages, 2012'] >= 15.0]\nresult = round(float(filtered['All Ages, 2014'].sum()), 1)",
+   "qid": "cdc_motor_vehicle_occupant_death_rate#5"
+  },
+  {
+   "question": "average 2012 all-ages occupant death rate for states below 4.0",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3.375",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_motor_vehicle_occupant_death_rate.csv')\nstates = df[df['State'].notna() & (df['State'] != 'United States')]\nfiltered = states[states['All Ages, 2012'] < 4.0]\nresult = float(filtered['All Ages, 2012'].mean())",
+   "qid": "cdc_motor_vehicle_occupant_death_rate#6"
+  }
+ ]
+}

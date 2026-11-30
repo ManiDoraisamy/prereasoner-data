@@ -1,0 +1,90 @@
+FILE treasury_average_interest_rates.csv (CSV). pandas.read_csv gives 5041 data rows x 11 columns.
+Columns and pandas dtypes: record_date (str); security_type_desc (str); security_desc (str); avg_interest_rate_amt (float64); src_line_nbr (int64); record_fiscal_year (int64); record_fiscal_quarter (int64); record_calendar_year (int64); record_calendar_quarter (int64); record_calendar_month (int64); record_calendar_day (int64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=record_date | B=security_type_desc | C=security_desc | D=avg_interest_rate_amt | E=src_line_nbr | F=record_fiscal_year | G=record_fiscal_quarter | H=record_calendar_year | I=record_calendar_quarter | J=record_calendar_month | K=record_calendar_day
+r2: A=2001-01-31 | B=Marketable | C=Treasury Notes | D=6.096 | E=2 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r3: A=2001-01-31 | B=Marketable | C=Treasury Bonds | D=8.45 | E=3 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r4: A=2001-01-31 | B=Marketable | C=Treasury Inflation-Indexed Notes | D=3.772 | E=4 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r5: A=2001-01-31 | B=Marketable | C=Treasury Inflation-Indexed Bonds | D=3.866 | E=5 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r6: A=2001-01-31 | B=Marketable | C=Federal Financing Bank | D=8.917 | E=6 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r7: A=2001-01-31 | B=Marketable | C=Total Marketable | D=6.62 | E=7 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r8: A=2001-01-31 | B=Non-marketable | C=Domestic Series | D=7.934 | E=8 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r9: A=2001-01-31 | B=Non-marketable | C=Foreign Series | D=7.196 | E=9 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r10: A=2001-01-31 | B=Non-marketable | C=R.E.A. Series | D=5 | E=10 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r11: A=2001-01-31 | B=Non-marketable | C=State and Local Government Series | D=5.576 | E=11 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r12: A=2001-01-31 | B=Non-marketable | C=United States Savings Securities | D=6.224 | E=12 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r13: A=2001-01-31 | B=Non-marketable | C=Government Account Series | D=6.65 | E=13 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r14: A=2001-01-31 | B=Non-marketable | C=Total Non-marketable | D=6.567 | E=14 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r15: A=2001-01-31 | B=Interest-bearing Debt | C=Total Interest-bearing Debt | D=6.594 | E=15 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r16: A=2001-01-31 | B=Marketable | C=Treasury Bills | D=6.059 | E=1 | F=2001 | G=2 | H=2001 | I=1 | J=1 | K=31
+r17: A=2001-02-28 | B=Marketable | C=Treasury Bills | D=5.755 | E=1 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r18: A=2001-02-28 | B=Marketable | C=Treasury Notes | D=6.076 | E=2 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r19: A=2001-02-28 | B=Marketable | C=Treasury Bonds | D=8.389 | E=3 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r20: A=2001-02-28 | B=Marketable | C=Treasury Inflation-Indexed Notes | D=3.772 | E=4 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r21: A=2001-02-28 | B=Marketable | C=Treasury Inflation-Indexed Bonds | D=3.866 | E=5 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r22: A=2001-02-28 | B=Marketable | C=Federal Financing Bank | D=8.917 | E=6 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r23: A=2001-02-28 | B=Marketable | C=Total Marketable | D=6.528 | E=7 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r24: A=2001-02-28 | B=Non-marketable | C=Domestic Series | D=7.934 | E=8 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r25: A=2001-02-28 | B=Non-marketable | C=Foreign Series | D=7.165 | E=9 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r26: A=2001-02-28 | B=Non-marketable | C=R.E.A. Series | D=5 | E=10 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r27: A=2001-02-28 | B=Non-marketable | C=State and Local Government Series | D=5.531 | E=11 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r28: A=2001-02-28 | B=Non-marketable | C=United States Savings Securities | D=6.217 | E=12 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r29: A=2001-02-28 | B=Non-marketable | C=Government Account Series | D=6.572 | E=13 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r30: A=2001-02-28 | B=Non-marketable | C=Total Non-marketable | D=6.495 | E=14 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r31: A=2001-02-28 | B=Interest-bearing Debt | C=Total Interest-bearing Debt | D=6.512 | E=15 | F=2001 | G=2 | H=2001 | I=1 | J=2 | K=28
+r32: A=2001-03-31 | B=Non-marketable | C=Total Non-marketable | D=6.508 | E=15 | F=2001 | G=2 | H=2001 | I=1 | J=3 | K=31
+r33: A=2001-03-31 | B=Interest-bearing Debt | C=Total Interest-bearing Debt | D=6.47 | E=16 | F=2001 | G=2 | H=2001 | I=1 | J=3 | K=31
+r34: A=2001-03-31 | B=Marketable | C=Treasury Bills | D=5.369 | E=1 | F=2001 | G=2 | H=2001 | I=1 | J=3 | K=31
+r35: A=2001-03-31 | B=Marketable | C=Treasury Notes | D=6.088 | E=2 | F=2001 | G=2 | H=2001 | I=1 | J=3 | K=31
+... sampled rows:
+r1186: A=2007-04-30 | B=Non-marketable | C=United States Savings Inflation Securities | D=1.835 | E=12 | F=2007 | G=3 | H=2007 | I=2 | J=4 | K=30
+r1295: A=2007-12-31 | B=Marketable | C=Treasury Bills | D=3.917 | E=1 | F=2008 | G=1 | H=2007 | I=4 | J=12 | K=31
+r1365: A=2008-04-30 | B=Non-marketable | C=United States Savings Securities | D=5.651 | E=11 | F=2008 | G=3 | H=2008 | I=2 | J=4 | K=30
+r1462: A=2008-10-31 | B=Interest-bearing Debt | C=Total Interest-bearing Debt | D=4.009 | E=16 | F=2009 | G=1 | H=2008 | I=4 | J=10 | K=31
+r1466: A=2008-11-30 | B=Marketable | C=Treasury Bonds | D=7.038 | E=3 | F=2009 | G=1 | H=2008 | I=4 | J=11 | K=30
+r1510: A=2009-02-28 | B=Marketable | C=Treasury Notes | D=3.649 | E=2 | F=2009 | G=2 | H=2009 | I=1 | J=2 | K=28
+r1721: A=2010-03-31 | B=Marketable | C=Federal Financing Bank | D=4.628 | E=5 | F=2010 | G=2 | H=2010 | I=1 | J=3 | K=31
+r1726: A=2010-03-31 | B=Non-marketable | C=State and Local Government Series | D=3.678 | E=10 | F=2010 | G=2 | H=2010 | I=1 | J=3 | K=31
+r1861: A=2010-11-30 | B=Non-marketable | C=Hope Bonds | D=0.143 | E=15 | F=2011 | G=1 | H=2010 | I=4 | J=11 | K=30
+r1909: A=2011-02-28 | B=Non-marketable | C=United States Savings Inflation Securities | D=2.485 | E=12 | F=2011 | G=2 | H=2011 | I=1 | J=2 | K=28
+r2203: A=2012-08-31 | B=Marketable | C=Total Marketable | D=2.094 | E=6 | F=2012 | G=4 | H=2012 | I=3 | J=8 | K=31
+r2486: A=2014-02-28 | B=Marketable | C=Treasury Bills | D=0.084 | E=1 | F=2014 | G=2 | H=2014 | I=1 | J=2 | K=28
+r2650: A=2014-11-30 | B=Non-marketable | C=Government Account Series | D=3.241 | E=13 | F=2015 | G=1 | H=2014 | I=4 | J=11 | K=30
+r2716: A=2015-03-31 | B=Non-marketable | C=State and Local Government Series | D=0.997 | E=10 | F=2015 | G=2 | H=2015 | I=1 | J=3 | K=31
+r2722: A=2015-03-31 | B=Non-marketable | C=Total Non-marketable | D=3.193 | E=16 | F=2015 | G=2 | H=2015 | I=1 | J=3 | K=31
+r2918: A=2016-03-31 | B=Non-marketable | C=Foreign Series | D=7.312 | E=9 | F=2016 | G=2 | H=2016 | I=1 | J=3 | K=31
+r3092: A=2017-01-31 | B=Non-marketable | C=Government Account Series | D=2.812 | E=13 | F=2017 | G=2 | H=2017 | I=1 | J=1 | K=31
+r3318: A=2018-03-31 | B=Non-marketable | C=United States Savings Securities | D=3.136 | E=11 | F=2018 | G=2 | H=2018 | I=1 | J=3 | K=31
+r3333: A=2018-04-30 | B=Non-marketable | C=State and Local Government Series | D=1.545 | E=10 | F=2018 | G=3 | H=2018 | I=2 | J=4 | K=30
+r3704: A=2020-03-31 | B=Non-marketable | C=Government Account Series Inflation Securities | D=1.298 | E=14 | F=2020 | G=2 | H=2020 | I=1 | J=3 | K=31
+r3896: A=2021-03-31 | B=Marketable | C=Treasury Inflation-Protected Securities (TIPS) | D=0.569 | E=4 | F=2021 | G=2 | H=2021 | I=1 | J=3 | K=31
+r4106: A=2022-03-31 | B=Non-marketable | C=Special Purpose Vehicle | D=0.459 | E=9 | F=2022 | G=2 | H=2022 | I=1 | J=3 | K=31
+r4390: A=2023-08-31 | B=Marketable | C=Treasury Inflation-Protected Securities (TIPS) | D=0.581 | E=4 | F=2023 | G=4 | H=2023 | I=3 | J=8 | K=31
+r4404: A=2023-09-30 | B=Marketable | C=Treasury Bills | D=5.38 | E=1 | F=2023 | G=4 | H=2023 | I=3 | J=9 | K=30
+r4472: A=2024-01-31 | B=Marketable | C=Treasury Bills | D=5.411 | E=1 | F=2024 | G=2 | H=2024 | I=1 | J=1 | K=31
+r4503: A=2024-02-29 | B=Non-marketable | C=Government Account Series Inflation Securities | D=1.137 | E=15 | F=2024 | G=2 | H=2024 | I=1 | J=2 | K=29
+r4620: A=2024-09-30 | B=Non-marketable | C=United States Savings Inflation Securities | D=4.339 | E=13 | F=2024 | G=4 | H=2024 | I=3 | J=9 | K=30
+r4662: A=2024-12-31 | B=Marketable | C=Treasury Inflation-Protected Securities (TIPS) | D=0.797 | E=4 | F=2025 | G=1 | H=2024 | I=4 | J=12 | K=31
+r4675: A=2024-12-31 | B=Interest-bearing Debt | C=Total Interest-bearing Debt | D=3.28 | E=17 | F=2025 | G=1 | H=2024 | I=4 | J=12 | K=31
+r4897: A=2026-02-28 | B=Marketable | C=Treasury Bills | D=3.72 | E=1 | F=2026 | G=2 | H=2026 | I=1 | J=2 | K=28
+... last rows:
+r5035: A=2026-10-31 | B=Non-marketable | C=Special Purpose Vehicle | D=3.14 | E=9 | F=2027 | G=1 | H=2026 | I=4 | J=10 | K=31
+r5036: A=2026-10-31 | B=Non-marketable | C=State and Local Government Series | D=3.49 | E=10 | F=2027 | G=1 | H=2026 | I=4 | J=10 | K=31
+r5037: A=2026-10-31 | B=Non-marketable | C=United States Savings Securities | D=3.131 | E=11 | F=2027 | G=1 | H=2026 | I=4 | J=10 | K=31
+r5038: A=2026-10-31 | B=Non-marketable | C=United States Savings Inflation Securities | D=4.594 | E=12 | F=2027 | G=1 | H=2026 | I=4 | J=10 | K=31
+r5039: A=2026-10-31 | B=Non-marketable | C=Government Account Series | D=3.629 | E=13 | F=2027 | G=1 | H=2026 | I=4 | J=10 | K=31
+r5040: A=2026-10-31 | B=Non-marketable | C=Government Account Series Inflation Securities | D=1.393 | E=14 | F=2027 | G=1 | H=2026 | I=4 | J=10 | K=31
+r5041: A=2026-10-31 | B=Non-marketable | C=Total Non-marketable | D=3.63 | E=15 | F=2027 | G=1 | H=2026 | I=4 | J=10 | K=31
+r5042: A=2026-10-31 | B=Interest-bearing Debt | C=Total Interest-bearing Debt | D=3.58 | E=16 | F=2027 | G=1 | H=2026 | I=4 | J=10 | K=31
+... column profiles (data rows below Excel row 1):
+  A [record_date]: {"non_empty": 5041, "distinct": 310, "top_values": {"2004-11-30": 17, "2005-01-31": 17, "2005-02-28": 17, "2005-03-31": 17, "2005-04-30": 17, "2005-05-31": 17}}
+  B [security_type_desc]: {"non_empty": 5041, "distinct": 3, "value_counts": {"Non-marketable": 2667, "Marketable": 2064, "Interest-bearing Debt": 310}}
+  C [security_desc]: {"non_empty": 5041, "distinct": 22, "value_counts": {"Domestic Series": 310, "Government Account Series": 310, "State and Local Government Series": 310, "Total Interest-bearing Debt": 310, "Total Non-marketable": 310, "Treasury Bills": 310, "Treasury Bonds": 310, "Treasury Notes": 310, "United States Savings Securities": 310, "Total Marketable": 308, "United States Savings Inflation Securities": 308, "Foreign Series": 303, "Federal Financing Bank": 288, "Treasury Inflation-Protected Securities (TIPS)": 265, "Government Account Series Inflation Securities": 193, "Treasury Floating Rate Notes (FRN)": 154, "R.E.A. Series": 132, "Hope Bonds": 103, "Special Purpose Vehicle": 78, "Treasury Inflation-Indexed Bonds": 59, "Treasury Inflation-Indexed Notes": 59, "TotalMarketable": 1}}
+  D [avg_interest_rate_amt]: {"non_empty": 5013, "numeric": 5013, "min": "0", "max": "10.251", "sum": "18192.313", "distinct": 2720, "top_values": {"5": 116, "7.312": 101, "0": 75, "7.577": 70, "4.652": 54, "4.625": 28}}
+  E [src_line_nbr]: {"non_empty": 5041, "numeric": 5041, "min": "1", "max": "17", "sum": "43593", "distinct": 17, "value_counts": {"1": 310, "10": 310, "11": 310, "12": 310, "13": 310, "14": 310, "15": 310, "2": 310, "3": 310, "4": 310, "5": 310, "6": 310, "7": 310, "8": 310, "9": 310, "16": 254, "17": 137}}
+  F [record_fiscal_year]: {"non_empty": 5041, "numeric": 5041, "min": "2001", "max": "2027", "sum": "10151930", "distinct": 27, "value_counts": {"2011": 204, "2015": 204, "2016": 204, "2021": 204, "2022": 204, "2023": 204, "2024": 204, "2025": 204, "2005": 201, "2014": 201, "2017": 198, "2026": 198, "2020": 197, "2012": 195, "2002": 192, "2010": 192, "2013": 192, "2018": 192, "2019": 192, "2009": 191, "2003": 184, "2006": 184, "2008": 182, "2004": 180, "2007": 180, "2001": 142, "2027": 16}}
+  G [record_fiscal_quarter]: {"non_empty": 5041, "numeric": 5041, "min": "1", "max": "4", "sum": "12648", "distinct": 4, "value_counts": {"3": 1268, "4": 1268, "2": 1267, "1": 1238}}
+  H [record_calendar_year]: {"non_empty": 5041, "numeric": 5041, "min": "2001", "max": "2026", "sum": "10150692", "distinct": 26, "value_counts": {"2011": 204, "2014": 204, "2015": 204, "2016": 204, "2021": 204, "2022": 204, "2023": 204, "2024": 204, "2025": 204, "2005": 202, "2020": 200, "2010": 195, "2017": 195, "2012": 192, "2013": 192, "2018": 192, "2019": 192, "2009": 191, "2001": 190, "2002": 189, "2008": 185, "2003": 184, "2004": 183, "2006": 180, "2007": 180, "2026": 163}}
+  I [record_calendar_quarter]: {"non_empty": 5041, "numeric": 5041, "min": "1", "max": "4", "sum": "12559", "distinct": 4, "value_counts": {"2": 1268, "3": 1268, "1": 1267, "4": 1238}}
+  J [record_calendar_month]: {"non_empty": 5041, "numeric": 5041, "min": "1", "max": "12", "sum": "32622", "distinct": 12, "value_counts": {"10": 424, "3": 424, "5": 423, "6": 423, "8": 423, "9": 423, "2": 422, "4": 422, "7": 422, "1": 421, "11": 409, "12": 405}}
+  K [record_calendar_day]: {"non_empty": 5041, "numeric": 5041, "min": "28", "max": "31", "sum": "153424", "distinct": 4, "value_counts": {"31": 2942, "30": 1677, "28": 326, "29": 96}}

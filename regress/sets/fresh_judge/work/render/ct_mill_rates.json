@@ -1,0 +1,13 @@
+{
+ "file": "ct_mill_rates.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 5668,
+   "cols": 9,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 8537
+}

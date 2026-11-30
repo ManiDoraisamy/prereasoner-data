@@ -1,0 +1,35 @@
+{
+ "id": "cms_ma_part_d_monthly_enrollment_by_state",
+ "answers": [
+  {
+   "id": "cms_ma_part_d_monthly_enrollment_by_state#1",
+   "answer": "25",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\neligible = df['Eligible'].str.replace(',', '').astype(int)\nresult = int((eligible > 1_000_000).sum())"
+  },
+  {
+   "id": "cms_ma_part_d_monthly_enrollment_by_state#2",
+   "answer": "735133",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\ndf['MA Enrolled_num'] = df['MA Enrolled'].str.replace(',', '').astype(int)\ndf['PDP Enrolled_num'] = df['PDP Enrolled'].str.replace(',', '').astype(int)\nresult = int(df[df['MA Enrolled_num'] < 100_000]['PDP Enrolled_num'].sum())"
+  },
+  {
+   "id": "cms_ma_part_d_monthly_enrollment_by_state#3",
+   "answer": "1997666.7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\ndf['MA Enrolled_num'] = df['MA Enrolled'].str.replace(',', '').astype(int)\nresult = float(df[df['MA Enrolled_num'] > 1_000_000]['MA Enrolled_num'].mean())"
+  },
+  {
+   "id": "cms_ma_part_d_monthly_enrollment_by_state#4",
+   "answer": "14501117",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\ndf['MA Enrolled_num'] = df['MA Enrolled'].str.replace(',', '').astype(int)\ndf['PDP Enrolled_num'] = df['PDP Enrolled'].str.replace(',', '').astype(int)\nresult = int(df[df['PDP Enrolled_num'] > 1_000_000]['MA Enrolled_num'].sum())"
+  },
+  {
+   "id": "cms_ma_part_d_monthly_enrollment_by_state#5",
+   "answer": "[\"California\", \"Florida\", \"Texas\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\ndf['MA Enrolled_num'] = df['MA Enrolled'].str.replace(',', '').astype(int)\nresult = df.nlargest(3, 'MA Enrolled_num')['STATENAME'].tolist()"
+  },
+  {
+   "id": "cms_ma_part_d_monthly_enrollment_by_state#6",
+   "answer": "Texas",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\ndf['PDP Enrolled_num'] = df['PDP Enrolled'].str.replace(',', '').astype(int)\nsubset = df[df['STATENAME'].isin(['Florida', 'Texas'])]\nresult = str(subset.loc[subset['PDP Enrolled_num'].idxmax(), 'STATENAME'])"
+  }
+ ]
+}

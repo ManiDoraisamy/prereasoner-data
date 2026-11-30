@@ -1,0 +1,13 @@
+{
+ "file": "treasury_average_interest_rates.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 5041,
+   "cols": 11,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 13506
+}

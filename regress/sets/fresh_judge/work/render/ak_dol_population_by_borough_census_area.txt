@@ -1,0 +1,61 @@
+FILE ak_dol_population_by_borough_census_area.xlsx (Excel workbook) with 1 sheet(s): ["TotalPopBCAv2025"]
+
+### Sheet "TotalPopBCAv2025": 56 rows x 15 columns (Excel rows 1..56, columns A..O)
+merged cells: J4:K4, A2:O2, J5:K5, H5:I5, L5:M5, H4:I4, N5:O5, N4:O4
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Population of Alaska by Economic Region, Borough and Census Area, 2020 to 2025
+r3: (blank)
+r4: H=Natural Increase | J=Net Migration | N=Average Annual
+r5: B=Census | C=Estimate | D=Estimate | E=Estimate | F=Estimate | G=Estimate | H=(Births-Deaths) | J=(In-Out Migrants) | L=Population Change | N=Growth Rate (Percent)
+r6: A=Area Name | B=April 2020 | C=July 2021 | D=July 2022 | E=July 2023 | F=July 2024 | G=July 2025 | H=2020-2025 | I=2024-2025 | J=2020-2025 | K=2024-2025 | L=2020-2025 | M=2024-2025 | N=2020-2025 | O=2024-2025
+r7: (blank)
+r8: A=Alaska | B=733391 | C=736266 | D=735595 | E=736815 | F=737088 | G=738737 | H=18503 | I=3389 | J=-13157 | K=-1740 | L=5346 | M=1649 | N=0.1383420075 | O=0.2234682296
+r9: (blank)
+r10: A=Anchorage / Mat-Su Region | B=398328 | C=399618 | D=401135 | E=403330 | F=405066 | G=406633 | H=9717 | I=1735 | J=-1412 | K=-168 | L=8305 | M=1567 | N=0.3930388583 | O=0.3861037158
+r11: A=Anchorage, Municipality of | B=291247 | C=290436 | D=289405 | E=289416 | F=289350 | G=289221 | H=7116 | I=1180 | J=-9142 | K=-1309 | L=-2026 | M=-129 | N=-0.1329633199 | O=-0.04459262562
+r12: A=Matanuska-Susitna Borough | B=107081 | C=109182 | D=111730 | E=113914 | F=115716 | G=117412 | H=2601 | I=555 | J=7730 | K=1141 | L=10331 | M=1696 | N=1.753114372 | O=1.454994681
+r13: (blank)
+r14: A=Gulf Coast Region | B=81619 | C=81648 | D=82370 | E=83091 | F=82927 | G=82979 | H=1008 | I=178 | J=352 | K=-126 | L=1360 | M=52 | N=0.3147639935 | O=0.06268609936
+r15: A=Chugach Census Area | B=7102 | C=7027 | D=7003 | E=6861 | F=6732 | G=6594 | H=145 | I=16 | J=-653 | K=-154 | L=-508 | M=-138 | N=-1.412995105 | O=-2.071139127
+r16: A=Copper River Census Area | B=2617 | C=2638 | D=2618 | E=2672 | F=2643 | G=2628 | H=-35 | I=-5 | J=46 | K=-10 | L=11 | M=-15 | N=0.07989468428 | O=-0.5691519636
+r17: A=Kenai Peninsula Borough | B=58799 | C=59041 | D=59916 | E=60824 | F=61040 | G=61327 | H=591 | I=128 | J=1937 | K=159 | L=2528 | M=287 | N=0.8016978997 | O=0.4690807162
+r18: A=Kodiak Island Borough | B=13101 | C=12942 | D=12833 | E=12734 | F=12512 | G=12430 | H=307 | I=39 | J=-978 | K=-121 | L=-671 | M=-82 | N=-1.00121048 | O=-0.6575254591
+r19: (blank)
+r20: A=Interior Region | B=109425 | C=111619 | D=110635 | E=110250 | F=110582 | G=110753 | H=4073 | I=754 | J=-2745 | K=-583 | L=1328 | M=171 | N=0.2297708045 | O=0.1545169088
+r21: A=Denali Borough | B=1619 | C=1656 | D=1639 | E=1664 | F=1606 | G=1631 | H=45 | I=2 | J=-33 | K=23 | L=12 | M=25 | N=0.1406593407 | O=1.544640099
+r22: A=Fairbanks North Star Borough | B=95655 | C=97812 | D=96804 | E=96448 | F=96905 | G=97083 | H=3871 | I=700 | J=-2443 | K=-522 | L=1428 | M=178 | N=0.2822484409 | O=0.1835165062
+r23: A=Southeast Fairbanks Census Area | B=6808 | C=6884 | D=7040 | E=7009 | F=7045 | G=7051 | H=208 | I=48 | J=35 | K=-42 | L=243 | M=6 | N=0.6679517178 | O=0.08513053348
+r24: A=Yukon-Koyukuk Census Area | B=5343 | C=5267 | D=5152 | E=5129 | F=5026 | G=4988 | H=-51 | I=4 | J=-304 | K=-42 | L=-355 | M=-38 | N=-1.309051353 | O=-0.7589374875
+r25: (blank)
+r26: A=Northern Region | B=28870 | C=28345 | D=27754 | E=27700 | F=27474 | G=27384 | H=1122 | I=203 | J=-2608 | K=-293 | L=-1486 | M=-90 | N=-1.006319974 | O=-0.3281198731
+r27: A=Nome Census Area | B=10046 | C=9713 | D=9671 | E=9616 | F=9601 | G=9598 | H=435 | I=73 | J=-883 | K=-76 | L=-448 | M=-3 | N=-0.8687979366 | O=-0.03125162769
+r28: A=North Slope Borough | B=11031 | C=11034 | D=10740 | E=10625 | F=10544 | G=10555 | H=318 | I=49 | J=-794 | K=-38 | L=-476 | M=11 | N=-0.8400506501 | O=0.1042703446
+r29: A=Northwest Arctic Borough | B=7793 | C=7598 | D=7343 | E=7459 | F=7329 | G=7231 | H=369 | I=81 | J=-931 | K=-179 | L=-562 | M=-98 | N=-1.425021553 | O=-1.346153846
+r30: (blank)
+r31: A=Southeast Region | B=72286 | C=72711 | D=71810 | E=70988 | F=70254 | G=70233 | H=319 | I=93 | J=-2372 | K=-114 | L=-2053 | M=-21 | N=-0.5487655948 | O=-0.02989600461
+r32: A=Haines Borough | B=2080 | C=2621 | D=2579 | E=2532 | F=2524 | G=2447 | H=5 | I=-3 | J=362 | K=-74 | L=367 | M=-77 | N=3.088348218 | O=-3.097968216
+r33: A=Hoonah-Angoon Census Area | B=2365 | C=2358 | D=2351 | E=2300 | F=2235 | G=2228 | H=-19 | I=-8 | J=-118 | K=1 | L=-137 | M=-7 | N=-1.136304729 | O=-0.3136903428
+r34: A=Juneau, City and Borough of | B=32255 | C=32255 | D=31815 | E=31529 | F=31283 | G=31182 | H=364 | I=111 | J=-1437 | K=-212 | L=-1073 | M=-101 | N=-0.6443588202 | O=-0.3233810934
+r35: A=Ketchikan Gateway Borough | B=13948 | C=13930 | D=13761 | E=13465 | F=13350 | G=13377 | H=11 | I=-5 | J=-582 | K=32 | L=-571 | M=27 | N=-0.796061517 | O=0.202042878
+r36: A=Petersburg Borough | B=3398 | C=3375 | D=3352 | E=3360 | F=3362 | G=3395 | H=1 | I=-8 | J=-4 | K=41 | L=-3 | M=33 | N=-0.01682404156 | O=0.9767648365
+r37: A=Prince of Wales-Hyder Census Area | B=5753 | C=5751 | D=5718 | E=5784 | F=5709 | G=5768 | H=-35 | I=-1 | J=50 | K=60 | L=15 | M=59 | N=0.04959886915 | O=1.028143243
+r38: A=Sitka, City and Borough of | B=8458 | C=8414 | D=8334 | E=8178 | F=8022 | G=8032 | H=33 | I=0 | J=-459 | K=10 | L=-426 | M=10 | N=-0.9841462358 | O=0.124579544
+r39: A=Skagway Borough, Municipality of | B=1240 | C=1205 | D=1144 | E=1124 | F=1116 | G=1134 | H=3 | I=6 | J=-109 | K=12 | L=-106 | M=18 | N=-1.700966823 | O=1.6
+r40: A=Wrangell, City and Borough of | B=2127 | C=2103 | D=2083 | E=2038 | F=2019 | G=2037 | H=-46 | I=-2 | J=-44 | K=20 | L=-90 | M=18 | N=-0.8233841087 | O=0.8875739645
+r41: A=Yakutat, City and Borough of | B=662 | C=699 | D=673 | E=678 | F=634 | G=633 | H=2 | I=3 | J=-31 | K=-4 | L=-29 | M=-1 | N=-0.853097996 | O=-0.1578531965
+r42: (blank)
+r43: A=Southwest Region | B=42863 | C=42325 | D=41891 | E=41456 | F=40785 | G=40755 | H=2264 | I=426 | J=-4372 | K=-456 | L=-2108 | M=-30 | N=-0.9603764967 | O=-0.07358351729
+r44: A=Aleutians East Borough | B=3420 | C=3587 | D=3685 | E=3559 | F=3061 | G=3023 | H=-5 | I=-7 | J=-392 | K=-31 | L=-397 | M=-38 | N=-2.347324154 | O=-1.249178172
+r45: A=Aleutians West Census Area | B=5232 | C=5115 | D=4995 | E=4889 | F=4931 | G=4963 | H=39 | I=7 | J=-308 | K=25 | L=-269 | M=32 | N=-1.00516126 | O=0.6468566808
+r46: A=Bethel Census Area | B=18666 | C=18481 | D=18193 | E=18182 | F=18173 | G=18188 | H=1288 | I=234 | J=-1766 | K=-219 | L=-478 | M=15 | N=-0.49409898 | O=0.08250598168
+r47: A=Bristol Bay Borough | B=844 | C=826 | D=800 | E=810 | F=774 | G=787 | H=6 | I=4 | J=-63 | K=9 | L=-57 | M=13 | N=-1.33134799 | O=1.665598975
+r48: A=Dillingham Census Area | B=4857 | C=4728 | D=4668 | E=4559 | F=4482 | G=4469 | H=144 | I=33 | J=-532 | K=-46 | L=-388 | M=-13 | N=-1.584918763 | O=-0.2904703385
+r49: A=Kusilvak Census Area | B=8368 | C=8162 | D=8147 | E=8115 | F=8058 | G=7973 | H=756 | I=146 | J=-1151 | K=-231 | L=-395 | M=-85 | N=-0.9208505629 | O=-1.060445387
+r50: A=Lake and Peninsula Borough | B=1476 | C=1426 | D=1403 | E=1342 | F=1306 | G=1352 | H=36 | I=9 | J=-160 | K=37 | L=-124 | M=46 | N=-1.670371119 | O=3.461249059
+r51: (blank)
+r52: (blank)
+r53: (blank)
+r54: A=Vintage 2025. All numbers are based on 2020 geography.
+r55: (blank)
+r56: A=Source: Alaska Department of Labor and Workforce Development, Research and Analysis Sectio...

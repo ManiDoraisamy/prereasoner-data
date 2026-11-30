@@ -1,0 +1,44 @@
+FILE cms_ma_part_d_monthly_contract_summary.xlsx (Excel workbook) with 2 sheet(s): ["Monthly Summary Report", "Sheet2"]
+
+### Sheet "Monthly Summary Report": 26 rows x 12 columns (Excel rows 1..26, columns A..L)
+merged cells: B26:L26, B25:L25, D3:F3, G3:I3, J3:L3, B23:L23, B1:L1
+(whole sheet shown; Excel row numbers)
+r1: B=Medicare Advantage, Cost, PACE, Demo, and Prescription Drug Plan Contract Report - Monthly...
+r2: (blank)
+r3: D=Drug Plan Enrollment | G=Special Needs Plan Enrollment | J=Employer Plan Enrollees
+r4: B=Current Contract Summary: | C=Number of Contracts | D=MA Only Enrollees | E=Drug Plan Enrollees | F=Total Enrollees | G=SNP Enrollees | H=Non-SNP Enrollees | I=Total Enrollees | J=Employer Plan Enrollees (800 Series Plans) | K=Non-Employer Plan Enrollees | L=Total Enrollees
+r5: (blank)
+r6: B=Total "Prepaid" Contracts (1) | C=922 | D=4127773 | E=32223236 | F=36351009 | G=8483994 | H=27867015 | I=36351009 | J=5848863 | K=30502146 | L=36351009
+r7: B=Local CCPs | C=682 | D=3884688 | E=31954356 | F=35839044 | G=8453000 | H=27386044 | I=35839044 | J=5844193 | K=29994851 | L=35839044
+r8: B=PFFS | C=4 | D=4626 | E=29669 | F=34295 | G=0 | H=34295 | I=34295 | J=0 | K=34295 | L=34295
+r9: B=MSA | C=2 | D=2896 | E=0 | F=2896 | G=0 | H=2896 | I=2896 | J=1522 | K=1374 | L=2896
+r10: B=Regional PPOs | C=15 | D=26963 | E=121677 | F=148640 | G=30994 | H=117646 | I=148640 | J=1398 | K=147242 | L=148640
+r11: B=MA Subtotal | C=703 | D=3919173 | E=32105702 | F=36024875 | G=8483994 | H=27540881 | I=36024875 | J=5847113 | K=30177762 | L=36024875
+r12: B=1876 Cost | C=6 | D=161446 | E=35316 | F=196762 | G=0 | H=196762 | I=196762 | J=1750 | K=195012 | L=196762
+r13: B=1833 Cost (HCPP) | C=5 | D=47154 | E=0 | F=47154 | G=0 | H=47154 | I=47154 | J=0 | K=47154 | L=47154
+r14: B=PACE | C=208 | D=0 | E=82218 | F=82218 | G=0 | H=82218 | I=82218 | J=0 | K=82218 | L=82218
+r15: B=Other Subtotal | C=219 | D=208600 | E=117534 | F=326134 | G=0 | H=326134 | I=326134 | J=1750 | K=324384 | L=326134
+r16: (blank)
+r17: B=Total PDPs | C=48 | D=0 | E=25481671 | F=25481671 | G=0 | H=25481671 | I=25481671 | J=6418647 | K=19063024 | L=25481671
+r18: B=Employer/Union Only Direct Contract PDP | C=1 | D=0 | E=95631 | F=95631 | G=0 | H=95631 | I=95631 | J=95631 | K=0 | L=95631
+r19: B=All Other PDP (1) | C=47 | D=0 | E=25386040 | F=25386040 | G=0 | H=25386040 | I=25386040 | J=6323016 | K=19063024 | L=25386040
+r20: (blank)
+r21: B=TOTAL | C=970 | D=4127773 | E=57704907 | F=61832680 | G=8483994 | H=53348686 | I=61832680 | J=12267510 | K=49565170 | L=61832680
+r22: (blank)
+r23: B=Totals reflect enrollment as of the October 1, 2026 payment. The payment reflects enrollme...
+r24: (blank)
+r25: B=(1) Totals include beneficiaries enrolled in employer/union only group plans (contracts wi...
+r26: B=Where a beneficiary is enrolled in both an 1876 cost or PFFS plan and a PDP plan, both enr...
+
+### Sheet "Sheet2": 10 rows x 8 columns (Excel rows 1..10, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=Type | B=Count | C=MA Only | D=Drug Plan | E=SNP | F=Non-SNP | G=EGHP | H=Non-EGHP
+r2: A=Local CCP | B=682 | C=3884688 | D=31954356 | E=8453000 | F=27386044 | G=5844193 | H=29994851
+r3: A=PFFS | B=4 | C=4626 | D=29669 | E=0 | F=34295 | G=0 | H=34295
+r4: A=MSA | B=2 | C=2896 | D=0 | E=0 | F=2896 | G=1522 | H=1374
+r5: A=Regional CCP | B=15 | C=26963 | D=121677 | E=30994 | F=117646 | G=1398 | H=147242
+r6: A=1876 Cost | B=6 | C=161446 | D=35316 | E=0 | F=196762 | G=1750 | H=195012
+r7: A=HCPP - 1833 Cost | B=5 | C=47154 | D=0 | E=0 | F=47154 | G=0 | H=47154
+r8: A=National PACE | B=208 | C=0 | D=82218 | E=0 | F=82218 | G=0 | H=82218
+r9: A=Employer/Union Only Direct Contract PDP | B=1 | C=0 | D=95631 | E=0 | F=95631 | G=95631 | H=0
+r10: A=Medicare Prescription Drug Plan | B=47 | C=0 | D=25386040 | E=0 | F=25386040 | G=6323016 | H=19063024

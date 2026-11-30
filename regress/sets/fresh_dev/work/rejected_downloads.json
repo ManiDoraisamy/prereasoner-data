@@ -82,5 +82,61 @@
   "sha256": "d9954c9a706a068ccc160a995e24a375ec9733229555e1bcb25eef2aeaba05df",
   "retrieved_utc": "2026-11-29T07:31:19Z",
   "reason": "generation returned no valid JSON in three tries, so the workbook has no candidate"
+ },
+ "me_revenue_monthly_taxable_sales_statewide": {
+  "file": "me_revenue_monthly_taxable_sales_statewide.xlsx",
+  "bytes": 54429,
+  "sha256": "b1cc79087efe0bb52b735a2d49efcd994be1e135e0147504e3834ee3467c090c",
+  "retrieved_utc": "2026-11-30T09:09:41Z",
+  "reason": "openpyxl cannot read the workbook (a drawing part named in it is missing from the archive), so render.py and pandas fail"
+ },
+ "id_sde_revenues_and_expenditures": {
+  "file": "id_sde_revenues_and_expenditures.xlsx",
+  "bytes": 2735709,
+  "sha256": "b8076be395d81af34c574d284206eda33a5faa6b7911ecd8469d06079a1ba310",
+  "retrieved_utc": "2026-11-30T09:09:57Z",
+  "reason": "left out before generation to keep the round inside its spend stop: its rendering is the round's largest (over 230,000 characters)"
+ },
+ "ers_feed_grains_yearbook_tables": {
+  "file": "ers_feed_grains_yearbook_tables.xlsx",
+  "bytes": 894796,
+  "sha256": "d0a19773a86dea21499317dd893d6392acddd217f7415f91118f404abd013c9a",
+  "retrieved_utc": "2026-11-30T09:11:48Z",
+  "reason": "left out before generation to keep the round inside its spend stop: its rendering is over 190,000 characters and shows only the first of its 36 tabs"
+ },
+ "acf_child_support_fy2024_preliminary_tables": {
+  "file": "acf_child_support_fy2024_preliminary_tables.xlsx",
+  "bytes": 362194,
+  "sha256": "3fce157d8eb5384e24e9dc921718ac9d9e8555e21604903d961f47cfbf970b0b",
+  "retrieved_utc": "2026-11-30T09:09:31Z",
+  "reason": "left out before generation to keep the round inside its spend stop: its rendering is over 170,000 characters and shows only the first of its 107 tabs"
+ },
+ "eia_steo_monthly_tables": {
+  "file": "eia_steo_monthly_tables.xlsx",
+  "bytes": 1096645,
+  "sha256": "7d28012ff726ebeafd584905d842ded42bb3c9922550cb26e005af9cd4e27fb5",
+  "retrieved_utc": "2026-11-30T09:09:04Z",
+  "reason": "left out before generation to keep the round inside its spend stop: its rendering is over 180,000 characters and shows only the first of its 28 tabs"
+ },
+ "cms_health_expenditures_by_age_and_sex": {
+  "file": "cms_health_expenditures_by_age_and_sex.xlsx",
+  "bytes": 310702,
+  "sha256": "c5591da764f65ec3bf1d4886dad4b8e7e22273015634ae326edabcf9a7edcb15",
+  "retrieved_utc": "2026-11-30T09:10:59Z",
+  "reason": "left out before generation to keep the round inside its spend stop: its rendering is over 160,000 characters"
+ },
+ "eia_seds_consumption_by_sector": {
+  "file": "eia_seds_consumption_by_sector.xlsx",
+  "bytes": 202434,
+  "sha256": "edc2e36f6c91200f3c6d5861055102801f13cc94f84dc3fb3ad37320087a2562",
+  "retrieved_utc": "2026-11-30T09:09:08Z",
+  "reason": "left out before generation to keep the round inside its spend stop: its rendering is over 160,000 characters"
+ },
+ "acf_tanf_moe_financial_data_fy2023": {
+  "file": "acf_tanf_moe_financial_data_fy2023.xlsx",
+  "bytes": 683940,
+  "sha256": "58f9c2f99f70b4e740657260751c8a61cb10c71dd7634600b1104a7722e8ba97",
+  "retrieved_utc": "2026-11-30T09:09:33Z",
+  "reason": "left out before generation to keep the round inside its spend stop: its rendering is over 180,000 characters and shows only the first of its 70 tabs"
  }
 }

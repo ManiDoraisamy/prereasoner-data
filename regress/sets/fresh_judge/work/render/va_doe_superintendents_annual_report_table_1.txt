@@ -1,0 +1,155 @@
+FILE va_doe_superintendents_annual_report_table_1.xlsx (Excel workbook) with 1 sheet(s): ["Table 1"]
+
+### Sheet "Table 1": 150 rows x 5 columns (Excel rows 1..150, columns A..E)
+merged cells: A143:E143, A148:E148, A147:E147, A149:E149, A145:E145, A146:E146, A144:E144
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1
+r2: A=September 30 Membership1,  March 31 Average Daily Membership and End-of-Year Membership7
+r3: A=2022 - 2023
+r4: A=(Posted:  10/12/2023)
+r5: A=Division No. | B=Division Name | C=September 30 Membership1 | D=March 31, 2023 Average Daily Membership | E=End-of-Year Membership7 2022-2023
+r6: A=1 | B=Accomack County | C=4594 | D=4791.18123 | E=4550
+r7: A=2 | B=Albemarle County | C=13645 | D=13832.0461 | E=13610
+r8: A=101 | B=Alexandria City | C=15482 | D=16099.0991 | E=15648
+r9: A=3 | B=Alleghany Highlands | C=2765 | D=2819.32837 | E=2758
+r10: A=4 | B=Amelia County | C=1596 | D=1649.4226 | E=1572
+r11: A=5 | B=Amherst County | C=3842 | D=3939.13435 | E=3796
+r12: A=6 | B=Appomattox County | C=2295 | D=2311.89033 | E=2281
+r13: A=7 | B=Arlington County | C=26585 | D=27494.27288 | E=26566
+r14: A=8 | B=Augusta County | C=9776 | D=9957.94376 | E=9708
+r15: A=9 | B=Bath County | C=473 | D=506.63972 | E=483
+r16: A=10 | B=Bedford County | C=8849 | D=8996.0506 | E=8837
+r17: A=11 | B=Bland County | C=787 | D=788.97174 | E=779
+r18: A=12 | B=Botetourt County | C=4391 | D=4454.26378 | E=4335
+r19: A=102 | B=Bristol City | C=2104 | D=2194.82843 | E=2086
+r20: A=13 | B=Brunswick County | C=1363 | D=1390.22969 | E=1375
+r21: A=14 | B=Buchanan County | C=2342 | D=2447.794 | E=2294
+r22: A=15 | B=Buckingham County | C=1892 | D=1952.90299 | E=1876
+r23: A=103 | B=Buena Vista City | C=846 | D=866.79258 | E=834
+r24: A=16 | B=Campbell County | C=7568 | D=7765.50893 | E=6997
+r25: A=17 | B=Caroline County | C=4198 | D=4321.66376 | E=4222
+r26: A=18 | B=Carroll County | C=3351 | D=3435.66872 | E=3283
+r27: A=19 | B=Charles City County | C=521 | D=547.26922 | E=501
+r28: A=20 | B=Charlotte County | C=1590 | D=1644.18005 | E=1584
+r29: A=104 | B=Charlottesville City | C=4251 | D=4406.12118 | E=4214
+r30: A=136 | B=Chesapeake City | C=40053 | D=40788.75334 | E=39921
+r31: A=21 | B=Chesterfield County | C=62998 | D=62957.01099 | E=62832
+r32: A=22 | B=Clarke County | C=1862 | D=1893.06014 | E=1868
+r33: A=202 | B=Colonial Beach | C=544 | D=566.29174 | E=536
+r34: A=106 | B=Colonial Heights City | C=2747 | D=2816.5512 | E=2748
+r35: A=23 | B=Craig County | C=465 | D=472.11941 | E=465
+r36: A=24 | B=Culpeper County | C=8201 | D=8307.03354 | E=8133
+r37: A=25 | B=Cumberland County | C=1200 | D=1265.83733 | E=1189
+r38: A=108 | B=Danville City | C=5424 | D=5561.547 | E=5287
+r39: A=26 | B=Dickenson County | C=1865 | D=1931.9 | E=1835
+r40: A=27 | B=Dinwiddie County | C=4149 | D=4231.37185 | E=4162
+r41: A=28 | B=Essex County | C=1152 | D=1164.54165 | E=1145
+r42: A=29 | B=Fairfax County | C=175823 | D=179898.4985 | E=176543
+r43: A=109 | B=Falls Church City | C=2444 | D=2458.35341 | E=2476
+r44: A=30 | B=Fauquier County | C=10671 | D=10663.45846 | E=10594
+r45: A=31 | B=Floyd County | C=1691 | D=1724.44048 | E=1674
+r46: A=32 | B=Fluvanna County | C=3383 | D=3400.33696 | E=3338
+r47: A=135 | B=Franklin City | C=970 | D=1017.75205 | E=903
+r48: A=33 | B=Franklin County | C=6002 | D=6204.62554 | E=5980
+r49: A=34 | B=Frederick County | C=13826 | D=13928.07086 | E=12797
+r50: A=110 | B=Fredericksburg City | C=3626 | D=3725.49243 | E=3637
+r51: A=111 | B=Galax City | C=1326 | D=1383.16922 | E=1311
+r52: A=35 | B=Giles County | C=3366 | D=3385.38321 | E=3421
+r53: A=36 | B=Gloucester County | C=4956 | D=5006.82227 | E=4843
+r54: A=37 | B=Goochland County | C=2544 | D=2635.62199 | E=2546
+r55: A=38 | B=Grayson County | C=1520 | D=1558.73422 | E=1525
+r56: A=39 | B=Greene County | C=2795 | D=2835.16435 | E=2793
+r57: A=40 | B=Greensville County | C=1938 | D=2030.47347 | E=1808
+r58: A=41 | B=Halifax County | C=4292 | D=4569.18287 | E=4244
+r59: A=112 | B=Hampton City | C=19088 | D=19586.05207 | E=18827
+r60: A=42 | B=Hanover County | C=16743 | D=17002.17836 | E=16754
+r61: A=113 | B=Harrisonburg City | C=6340 | D=6664.05443 | E=6426
+r62: A=43 | B=Henrico County | C=49243 | D=50171.59139 | E=49280
+r63: A=44 | B=Henry County | C=6724 | D=6972.45262 | E=6721
+r64: A=45 | B=Highland County | C=190 | D=200.33846 | E=187
+r65: A=114 | B=Hopewell City | C=3675 | D=3945.62704 | E=3666
+r66: A=46 | B=Isle of Wight County | C=5520 | D=5591.27928 | E=5406
+r67: A=48 | B=King George County | C=4401 | D=4460.68582 | E=4358
+r68: A=50 | B=King William County | C=2039 | D=2064.10023 | E=2050
+r69: A=49 | B=King and Queen County | C=804 | D=831.44332 | E=787
+r70: A=51 | B=Lancaster County | C=956 | D=1029.80147 | E=953
+r71: A=52 | B=Lee County | C=2771 | D=2940.05549 | E=2747
+r72: A=137 | B=Lexington City | C=487 | D=479.91703 | E=488
+r73: A=53 | B=Loudoun County | C=81117 | D=81933.6604 | E=81687
+r74: A=54 | B=Louisa County | C=5037 | D=5109.12888 | E=5039
+r75: A=55 | B=Lunenburg County | C=1501 | D=1556.01379 | E=1511
+r76: A=115 | B=Lynchburg City | C=7566 | D=7634.33112 | E=7454
+r77: A=56 | B=Madison County | C=1626 | D=1664.74823 | E=1625
+r78: A=143 | B=Manassas City | C=7418 | D=7505.7367 | E=7404
+r79: A=144 | B=Manassas Park City | C=3298 | D=3392.70617 | E=3301
+r80: A=116 | B=Martinsville City | C=1703 | D=1804.31757 | E=1714
+r81: A=57 | B=Mathews County | C=884 | D=898.6894 | E=856
+r82: A=58 | B=Mecklenburg County | C=3755 | D=3908.58147 | E=3721
+r83: A=59 | B=Middlesex County | C=1172 | D=1228.15936 | E=1171
+r84: A=60 | B=Montgomery County | C=9528 | D=9632.60088 | E=9423
+r85: A=62 | B=Nelson County | C=1439 | D=1464.06289 | E=1413
+r86: A=63 | B=New Kent County | C=3383 | D=3448.35392 | E=3399
+r87: A=117 | B=Newport News City | C=25574 | D=26210.51178 | E=25083
+r88: A=118 | B=Norfolk City | C=25619 | D=27138.60503 | E=25194
+r89: A=65 | B=Northampton County | C=1294 | D=1351.33624 | E=1269
+r90: A=66 | B=Northumberland County | C=1144 | D=1180.51446 | E=1140
+r91: A=119 | B=Norton City | C=783 | D=806.2397 | E=764
+r92: A=67 | B=Nottoway County | C=1710 | D=1814.99999 | E=1714
+r93: A=68 | B=Orange County | C=4826 | D=4973.65714 | E=4784
+r94: A=69 | B=Page County | C=2924 | D=3013.17893 | E=2911
+r95: A=70 | B=Patrick County | C=2383 | D=2452.11459 | E=2377
+r96: A=120 | B=Petersburg City | C=3935 | D=4199.04041 | E=3919
+r97: A=71 | B=Pittsylvania County | C=7617 | D=7808.30631 | E=7605
+r98: A=142 | B=Poquoson City | C=2056 | D=2057.09161 | E=2038
+r99: A=121 | B=Portsmouth City | C=12810 | D=13216.45805 | E=12465
+r100: A=72 | B=Powhatan County | C=4123 | D=4193.07243 | E=4140
+r101: A=73 | B=Prince Edward County | C=1788 | D=1872.37844 | E=1787
+r102: A=74 | B=Prince George County | C=5948 | D=6047.32536 | E=5883
+r103: A=75 | B=Prince William County | C=89188 | D=90618.07883 | E=89156
+r104: A=77 | B=Pulaski County | C=3824 | D=3937.93075 | E=3794
+r105: A=122 | B=Radford City | C=3618 | D=3649.03077 | E=3560
+r106: A=78 | B=Rappahannock County | C=691 | D=722.7817 | E=686
+r107: A=123 | B=Richmond City | C=20365 | D=21265.04673 | E=20148
+r108: A=79 | B=Richmond County | C=1310 | D=1342.48939 | E=1319
+r109: A=124 | B=Roanoke City | C=13072 | D=13463.75648 | E=13032
+r110: A=80 | B=Roanoke County | C=13476 | D=13725.69558 | E=13514
+r111: A=81 | B=Rockbridge County | C=2459 | D=2506.45165 | E=2458
+r112: A=82 | B=Rockingham County | C=11083 | D=11431.42496 | E=11070
+r113: A=83 | B=Russell County | C=3199 | D=3361.98628 | E=3161
+r114: A=139 | B=Salem City | C=3669 | D=3704.0309 | E=3648
+r115: A=84 | B=Scott County | C=3792 | D=3603.57598 | E=3824
+r116: A=85 | B=Shenandoah County | C=5434 | D=5592.74458 | E=5431
+r117: A=86 | B=Smyth County | C=3834 | D=3951.51711 | E=3768
+r118: A=87 | B=Southampton County | C=2438 | D=2575.17414 | E=2395
+r119: A=88 | B=Spotsylvania County | C=23766 | D=24047.06152 | E=23821
+r120: A=89 | B=Stafford County | C=30570 | D=31099.97654 | E=30801
+r121: A=126 | B=Staunton City | C=2561 | D=2654.97064 | E=2544
+r122: A=127 | B=Suffolk City | C=13968 | D=14384.60064 | E=13854
+r123: A=90 | B=Surry County | C=650 | D=677.0611 | E=652
+r124: A=91 | B=Sussex County | C=968 | D=981.76388 | E=951
+r125: A=92 | B=Tazewell County | C=5271 | D=5325.14034 | E=5165
+r126: A=128 | B=Virginia Beach City | C=64050 | D=65182.63497 | E=63129
+r127: A=218 | B=Virginia School for the Deaf and Blind-Staunton | C=59 | E=61
+r128: A=93 | B=Warren County | C=4996 | D=5135.94441 | E=5011
+r129: A=94 | B=Washington County | C=6491 | D=6573.84746 | E=6441
+r130: A=130 | B=Waynesboro City | C=2857 | D=2994.90567 | E=2858
+r131: A=207 | B=West Point | C=784 | D=811.11517 | E=795
+r132: A=95 | B=Westmoreland County | C=1486 | D=1532.61377 | E=1480
+r133: A=131 | B=Williamsburg-James City County | C=11308 | D=11444.01439 | E=11282
+r134: A=132 | B=Winchester City | C=4078 | D=4237.31696 | E=4053
+r135: A=96 | B=Wise County | C=5539 | D=5747.97382 | E=5444
+r136: A=97 | B=Wythe County | C=3750 | D=3790.08495 | E=3715
+r137: A=98 | B=York County | C=12642 | D=12602.20667 | E=12664
+r138: B=State Totals | C=1227127 | D=1253125.25 | E=1221869
+r139: A=Division No. | B=Division Name | C=September 30 Membership1 | D=March 31, 2023 Average Daily Membership | E=End-of-Year Membership8 2022-2023
+r140: A=917 | B=Department of Juvenile Justice | C=96 | D=90.52391 | E=103
+r141: (blank)
+r142: B=State Totals | C=1227223 | D=1253215.773 | E=1221972
+r143: A=1Includes K-12, special education, and post graduate, but excludes pre-kindergarten.
+r144: A=2Effective July 1, 2001, Alleghany Highlands no longer operates as a school division; data...
+r145: A=3Fairfax County data include Fairfax City.
+r146: A=4Greensville County data include Emporia City.
+r147: A=5Rockbridge County data include Lexington City secondary pupils for Sept. 30 and End-of-Ye...
+r148: A=6Williamsburg data include James City County.
+r149: A=7End-of-Year membership does not include grades PK and JK.
+r150: A=End of worksheet

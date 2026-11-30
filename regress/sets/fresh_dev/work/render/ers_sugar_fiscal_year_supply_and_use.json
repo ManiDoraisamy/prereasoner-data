@@ -1,0 +1,36 @@
+{
+ "file": "ers_sugar_fiscal_year_supply_and_use.xlsx",
+ "sheets": [
+  {
+   "name": "Contents",
+   "rows": 9,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Table24a",
+   "rows": 48,
+   "cols": 28,
+   "shown_whole": true
+  },
+  {
+   "name": "Table24b",
+   "rows": 48,
+   "cols": 28,
+   "shown_whole": true
+  },
+  {
+   "name": "Table56a",
+   "rows": 30,
+   "cols": 33,
+   "shown_whole": true
+  },
+  {
+   "name": "Table56b",
+   "rows": 30,
+   "cols": 33,
+   "shown_whole": true
+  }
+ ],
+ "chars": 42346
+}

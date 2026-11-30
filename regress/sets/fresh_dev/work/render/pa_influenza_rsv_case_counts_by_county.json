@@ -1,0 +1,13 @@
+{
+ "file": "pa_influenza_rsv_case_counts_by_county.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 67,
+   "cols": 7,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 4719
+}

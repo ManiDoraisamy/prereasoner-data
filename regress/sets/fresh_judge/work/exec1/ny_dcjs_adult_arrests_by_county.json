@@ -1,0 +1,90 @@
+{
+ "id": "ny_dcjs_adult_arrests_by_county",
+ "file": "ny_dcjs_adult_arrests_by_county.csv",
+ "questions": [
+  {
+   "question": "total adult arrests in yates county from 2020 through 2024",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1140",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nsub = df[(df['County'] == 'Yates') & (df['Year'].between(2020, 2024))]\nresult = int(sub['Total'].sum())",
+   "qid": "ny_dcjs_adult_arrests_by_county#1",
+   "pass1": true,
+   "result": 1140,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average annual felony drug arrests in yates county from 2020 through 2023",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nsub = df[(df['County'] == 'Yates') & (df['Year'].between(2020, 2023))]\nresult = float(sub['Drug Felony'].mean())",
+   "qid": "ny_dcjs_adult_arrests_by_county#2",
+   "pass1": true,
+   "result": 9.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "During the decade from 1970 through 1979, in how many years did Albany County report more than 3,000 total adult arrests?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nalbany_70s = df[(df['County'] == 'Albany') & (df['Year'].between(1970, 1979))]\nresult = int((albany_70s['Total'] > 3000).sum())",
+   "qid": "ny_dcjs_adult_arrests_by_county#3",
+   "pass1": true,
+   "result": 7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the cumulative number of misdemeanor driving while intoxicated arrests in Albany County over the five-year period from 1970 through 1974?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1554",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nsub = df[(df['County'] == 'Albany') & (df['Year'].between(1970, 1974))]\nresult = int(sub['DWI Misdemeanor'].sum())",
+   "qid": "ny_dcjs_adult_arrests_by_county#4",
+   "pass1": true,
+   "result": 1554,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "year with the most felony arrests in yates county between 2020 and 2025",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2021",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nsub = df[(df['County'] == 'Yates') & (df['Year'].between(2020, 2025))]\nresult = str(sub.loc[sub['Felony Total'].idxmax(), 'Year'])",
+   "qid": "ny_dcjs_adult_arrests_by_county#5",
+   "pass1": true,
+   "result": "2021",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did misdemeanor arrests outnumber felony arrests in Albany County in 1971?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ny_dcjs_adult_arrests_by_county.csv')\nrow = df[(df['County'] == 'Albany') & (df['Year'] == 1971)].iloc[0]\nresult = 'yes' if row['Misdemeanor Total'] > row['Felony Total'] else 'no'",
+   "qid": "ny_dcjs_adult_arrests_by_county#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

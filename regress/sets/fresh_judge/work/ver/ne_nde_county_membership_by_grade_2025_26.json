@@ -1,0 +1,35 @@
+{
+ "id": "ne_nde_county_membership_by_grade_2025_26",
+ "answers": [
+  {
+   "id": "ne_nde_county_membership_by_grade_2025_26#1",
+   "answer": "58",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nresult = int((df['KIND_OF_SCHOOL_LITERAL'] == 'PREKINDERGARTEN').sum())"
+  },
+  {
+   "id": "ne_nde_county_membership_by_grade_2025_26#2",
+   "answer": "105",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nresult = int(df[df['COUNTY_NAME'] == 'ARTHUR']['TOTAL'].sum())"
+  },
+  {
+   "id": "ne_nde_county_membership_by_grade_2025_26#3",
+   "answer": "52.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nresult = float(df[df['COUNTY_NAME'] == 'ARTHUR']['TOTAL'].mean())"
+  },
+  {
+   "id": "ne_nde_county_membership_by_grade_2025_26#4",
+   "answer": "1122",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nresult = int(df[df['COUNTY_NAME'] == 'ANTELOPE']['TOTAL'].sum())"
+  },
+  {
+   "id": "ne_nde_county_membership_by_grade_2025_26#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nhs = df[df['SCHOOL_NAME'] == 'ARTHUR COUNTY HIGH SCHOOL']['TOTAL'].values[0]\nelem = df[df['SCHOOL_NAME'] == 'ARTHUR COUNTY ELEMENTARY SCHOOL']['TOTAL'].values[0]\nresult = 'yes' if hs > elem else 'no'"
+  },
+  {
+   "id": "ne_nde_county_membership_by_grade_2025_26#6",
+   "answer": "SUMMERLAND HIGH SCHOOL",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nschools = ['NELIGH-OAKDALE HIGH SCHOOL', 'SUMMERLAND HIGH SCHOOL']\nsub = df[df['SCHOOL_NAME'].isin(schools)]\nresult = sub.loc[sub['TOTAL'].idxmax(), 'SCHOOL_NAME']"
+  }
+ ]
+}

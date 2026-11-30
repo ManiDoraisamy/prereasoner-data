@@ -1,0 +1,653 @@
+FILE census_state_wealth_tables_2023.xlsx (Excel workbook) with 10 sheet(s): ["Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Table 1A", "Table 2A", "Table 3A", "Table 4A", "Table 5A"]
+
+### Sheet "Table 1": 61 rows x 11 columns (Excel rows 1..61, columns A..K)
+merged cells: A61:K61, C3:C4, B3:B4, A59:K59, G3:G4, A3:A4, H3:H4, A2:K2, D3:F3, A60:K60, I3:K3, A1:K1
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 3 through 4. (Leading dots i...
+r2: A=Table 1. Median Value of Assets for Households, by Type of Asset Owned and States: 2023
+r3: A=State | B=Net Worth | C=Net Worth (Excluding Equity in Own Home) | D=Assets at Financial Institutions | G=Equity in Own Home | H=Equity in Motor Vehicles | I=Retirement accounts
+r4: D=Total | E=Checking Accounts | F=Other Interest-Earning Accounts | I=Total | J=IRA or Keogh Accounts | K=401(k) & Thrift Savings Plan
+r5: A=Total | B=191100 | C=61930 | D=10080 | E=3000 | F=7700 | G=203000 | H=13220 | I=82000 | J=57400 | K=54900
+r6: A=State
+r7: A=Alabama | B=103500 | C=22030 | D=3643 | E=999.8 | F=3034 | G=137000 | H=13580 | I=46000 | J=42000 | K=34200
+r8: A=Alaska | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r9: A=Arizona | B=204300 | C=57750 | D=10680 | E=3000 | F=8400 | G=263000 | H=13660 | I=69500 | J=56600 | K=33800
+r10: A=Arkansas | B=62500 | C=20010 | D=3000 | E=1000 | F=2500 | G=95000 | H=12620 | I=54490 | J=(B) | K=(B)
+r11: A=California | B=273800 | C=73700 | D=13600 | E=4500 | F=10000 | G=550000 | H=15000 | I=100000 | J=50000 | K=75000
+r12: A=Colorado | B=370000 | C=84510 | D=10000 | E=3000 | F=5500 | G=350000 | H=15970 | I=100000 | J=74000 | K=56900
+r13: A=Connecticut | B=253100 | C=99540 | D=15000 | E=3003 | F=10000 | G=232000 | H=13090 | I=118400 | J=100000 | K=65000
+r14: A=Delaware | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r15: A=District of Columbia | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r16: A=Florida | B=255100 | C=56200 | D=10550 | E=3000 | F=8000 | G=265000 | H=12270 | I=78000 | J=79000 | K=40000
+r17: A=Georgia | B=167000 | C=40200 | D=5140 | E=2000 | F=5000 | G=181000 | H=12200 | I=72000 | J=50000 | K=50000
+r18: A=Hawaii | B=692700 | C=239000 | D=37050 | E=5100 | F=20500 | G=600000 | H=19200 | I=149000 | J=(B) | K=(B)
+r19: A=Idaho | B=313400 | C=82520 | D=8826 | E=3000 | F=5000 | G=303100 | H=15950 | I=89000 | J=(B) | K=50000
+r20: A=Illinois | B=209500 | C=90690 | D=16000 | E=4000 | F=12000 | G=165000 | H=14270 | I=111000 | J=42000 | K=75400
+r21: A=Indiana | B=141300 | C=56160 | D=8300 | E=2000 | F=8300 | G=150000 | H=10810 | I=71700 | J=65000 | K=46800
+r22: A=Iowa | B=177100 | C=74200 | D=9100 | E=3000 | F=6006 | G=125000 | H=13400 | I=70000 | J=50000 | K=61000
+r23: A=Kansas | B=144200 | C=54620 | D=5585 | E=2000 | F=3000 | G=130000 | H=8580 | I=56000 | J=62000 | K=35000
+r24: A=Kentucky | B=81900 | C=21160 | D=3700 | E=1900 | F=3000 | G=94000 | H=12000 | I=50000 | J=(B) | K=30000
+r25: A=Louisiana | B=85230 | C=16500 | D=3320 | E=1200 | F=2000 | G=100000 | H=10530 | I=50000 | J=(B) | K=30000
+r26: A=Maine | B=303700 | C=99950 | D=12700 | E=3235 | F=7000 | G=200000 | H=10060 | I=(B) | J=(B) | K=(B)
+r27: A=Maryland | B=330500 | C=152400 | D=22000 | E=5000 | F=11800 | G=280000 | H=15170 | I=120000 | J=83000 | K=100000
+r28: A=Massachusetts | B=394900 | C=162700 | D=22700 | E=5360 | F=16000 | G=400000 | H=14980 | I=150000 | J=100000 | K=110000
+r29: A=Michigan | B=167000 | C=56100 | D=10000 | E=2200 | F=5000 | G=145000 | H=10400 | I=85000 | J=54300 | K=60000
+r30: A=Minnesota | B=271300 | C=115200 | D=15000 | E=3920 | F=10000 | G=167000 | H=13900 | I=111000 | J=60000 | K=67300
+r31: A=Mississippi | B=87280 | C=13480 | D=2500 | E=900.3 | F=4000 | G=108000 | H=10800 | I=35000 | J=(B) | K=26000
+r32: A=Missouri | B=118700 | C=41200 | D=7500 | E=2300 | F=6000 | G=144500 | H=12100 | I=57000 | J=58000 | K=30000
+r33: A=Montana | B=258100 | C=76650 | D=10100 | E=2500 | F=7000 | G=(B) | H=21300 | I=76000 | J=(B) | K=(B)
+r34: A=Nebraska | B=285800 | C=173600 | D=17000 | E=3500 | F=7000 | G=187000 | H=18640 | I=(B) | J=(B) | K=(B)
+r35: A=Nevada | B=173700 | C=40700 | D=5855 | E=3600 | F=3000 | G=233000 | H=10000 | I=70000 | J=(B) | K=(B)
+r36: A=New Hampshire | B=412600 | C=172600 | D=22000 | E=5430 | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r37: A=New Jersey | B=312400 | C=93280 | D=18100 | E=5000 | F=14000 | G=300000 | H=16100 | I=134000 | J=80000 | K=78300
+r38: A=New Mexico | B=77500 | C=24550 | D=6870 | E=2000 | F=5000 | G=132000 | H=12000 | I=50000 | J=(B) | K=(B)
+r39: A=New York | B=132800 | C=50490 | D=10000 | E=3000 | F=7020 | G=200000 | H=12000 | I=80000 | J=71000 | K=54700
+r40: A=North Carolina | B=170400 | C=64270 | D=8700 | E=2672 | F=5000 | G=180000 | H=10690 | I=56000 | J=40000 | K=49900
+r41: A=North Dakota | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r42: A=Ohio | B=154400 | C=54000 | D=11000 | E=3000 | F=10300 | G=158000 | H=11300 | I=100000 | J=67600 | K=61800
+r43: A=Oklahoma | B=78510 | C=19060 | D=5000 | E=2000 | F=5000 | G=125000 | H=13010 | I=39450 | J=48000 | K=29000
+r44: A=Oregon | B=248900 | C=92390 | D=9700 | E=3000 | F=6000 | G=270000 | H=13400 | I=92400 | J=62800 | K=42960
+r45: A=Pennsylvania | B=207700 | C=77790 | D=10750 | E=3000 | F=9400 | G=175000 | H=12750 | I=101800 | J=75000 | K=60000
+r46: A=Rhode Island | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r47: A=South Carolina | B=129900 | C=36350 | D=10000 | E=3000 | F=6840 | G=150000 | H=13000 | I=50300 | J=56200 | K=31000
+r48: A=South Dakota | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r49: A=Tennessee | B=172000 | C=41660 | D=6400 | E=2590 | F=4550 | G=179000 | H=12500 | I=74500 | J=77500 | K=40000
+r50: A=Texas | B=149500 | C=43410 | D=7600 | E=2500 | F=5400 | G=162000 | H=12890 | I=55000 | J=40000 | K=40000
+r51: A=Utah | B=282800 | C=82630 | D=13900 | E=2500 | F=8000 | G=300000 | H=14000 | I=62800 | J=18800 | K=60000
+r52: A=Vermont | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r53: A=Virginia | B=219100 | C=107500 | D=14100 | E=4000 | F=11000 | G=209000 | H=12260 | I=85200 | J=40000 | K=68100
+r54: A=Washington | B=456500 | C=139800 | D=16500 | E=5000 | F=9000 | G=392000 | H=16580 | I=143400 | J=50000 | K=95280
+r55: A=West Virginia | B=115000 | C=18000 | D=5000 | E=1500 | F=4000 | G=150000 | H=14010 | I=54400 | J=(B) | K=(B)
+r56: A=Wisconsin | B=188000 | C=76040 | D=10500 | E=2500 | F=6340 | G=175000 | H=11300 | I=58000 | J=42000 | K=47000
+r57: A=Wyoming | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r58: (blank)
+r59: A=NOTE: In dollars. Estimates are conditional on asset ownership. Sample excludes group quar...
+r60: A=Source: U.S. Census Bureau, Survey of Income and Program Participation, Survey Year 2023, ...
+r61: A=Internet Release Date: 07/24/2025
+
+### Sheet "Table 2": 61 rows x 9 columns (Excel rows 1..61, columns A..I)
+merged cells: A59:I59, B3:D3, A2:I2, A60:I60, A3:A4, E3:E4, A1:I1, F3:F4, A61:I61, G3:I3
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 3 through 4. (Leading dots i...
+r2: A=Table 2. Percent Holding Assets for Households, by Type of Asset Owned and States: 2023
+r3: A=State | B=Assets at Financial Institutions | E=Equity in Own Home | F=Equity in Motor Vehicles | G=Retirement accounts
+r4: B=Total | C=Checking Accounts | D=Other Interest-Earning Accounts | G=Total | H=IRA or Keogh Accounts | I=401(k) & Thrift Savings Plan
+r5: A=Total | B=96 | C=95 | D=78.9 | E=62.3 | F=82.3 | G=61.5 | H=32.5 | I=50.8
+r6: A=State
+r7: A=Alabama | B=91 | C=88.2 | D=74.8 | E=69 | F=75.7 | G=43.1 | H=21.9 | I=33.7
+r8: A=Alaska | B=100 | C=95.9 | D=87.8 | E=74.8 | F=93.8 | G=70.5 | H=36.4 | I=64.6
+r9: A=Arizona | B=97.7 | C=97.3 | D=80 | E=59.9 | F=87.3 | G=64.9 | H=33.2 | I=53
+r10: A=Arkansas | B=95.4 | C=93.8 | D=62.2 | E=63.1 | F=82.8 | G=42.9 | H=16.9 | I=36.4
+r11: A=California | B=95.7 | C=95.3 | D=78.2 | E=50.6 | F=83.4 | G=61.8 | H=34.2 | I=51.7
+r12: A=Colorado | B=97.3 | C=96.5 | D=88.4 | E=62.9 | F=88.5 | G=68.5 | H=38.3 | I=55.4
+r13: A=Connecticut | B=94.3 | C=94.3 | D=78.8 | E=60 | F=78.4 | G=69.9 | H=38.1 | I=58.8
+r14: A=Delaware | B=92.2 | C=92.2 | D=85.9 | E=64.7 | F=82.1 | G=65.2 | H=29.4 | I=52.7
+r15: A=District of Columbia | B=97.8 | C=97.8 | D=95.5 | E=47.2 | F=64.7 | G=75 | H=49.9 | I=68
+r16: A=Florida | B=96.2 | C=95.2 | D=78.3 | E=64.6 | F=80.4 | G=55.4 | H=30 | I=43.4
+r17: A=Georgia | B=93.1 | C=92.2 | D=71.4 | E=64.6 | F=84.4 | G=50.4 | H=22.9 | I=43.5
+r18: A=Hawaii | B=100 | C=100 | D=87.4 | E=73 | F=86.8 | G=65 | H=43.6 | I=56.2
+r19: A=Idaho | B=96.4 | C=95.1 | D=81.5 | E=65.6 | F=93.5 | G=70 | H=37 | I=58.6
+r20: A=Illinois | B=96.7 | C=95.9 | D=78 | E=69.6 | F=83.7 | G=66.7 | H=36.9 | I=55.7
+r21: A=Indiana | B=92.9 | C=92 | D=77.6 | E=65.1 | F=84.8 | G=63.8 | H=29.6 | I=56.4
+r22: A=Iowa | B=96.8 | C=96.2 | D=80.1 | E=70.4 | F=90.6 | G=72.4 | H=42.8 | I=55
+r23: A=Kansas | B=97.4 | C=96.6 | D=72 | E=68.6 | F=93.8 | G=71.6 | H=37.3 | I=53.3
+r24: A=Kentucky | B=95.4 | C=94 | D=62.7 | E=68 | F=89.9 | G=51.7 | H=22.7 | I=41.7
+r25: A=Louisiana | B=91 | C=88.7 | D=69.2 | E=66 | F=73.9 | G=44.1 | H=13.3 | I=38.3
+r26: A=Maine | B=100 | C=100 | D=82.9 | E=70.7 | F=93.8 | G=58.4 | H=33 | I=48.6
+r27: A=Maryland | B=96.8 | C=96.5 | D=87.7 | E=61.5 | F=87.5 | G=73.5 | H=39.3 | I=65
+r28: A=Massachusetts | B=97.5 | C=96.8 | D=83.4 | E=57.7 | F=79.1 | G=74.8 | H=40.6 | I=60.9
+r29: A=Michigan | B=95.1 | C=93.5 | D=84.3 | E=71.1 | F=82.3 | G=63.2 | H=33.3 | I=53.3
+r30: A=Minnesota | B=98.9 | C=97.9 | D=89.1 | E=72.9 | F=86.3 | G=71.4 | H=45.2 | I=59
+r31: A=Mississippi | B=90.8 | C=90.4 | D=61.3 | E=65.7 | F=80.2 | G=41.8 | H=10.4 | I=35.8
+r32: A=Missouri | B=94.5 | C=92.5 | D=76.1 | E=61.8 | F=86.7 | G=57 | H=31.6 | I=46
+r33: A=Montana | B=96 | C=95.1 | D=85.8 | E=55 | F=82.4 | G=68.4 | H=46.4 | I=49.7
+r34: A=Nebraska | B=100 | C=97.2 | D=85.5 | E=77.3 | F=87.8 | G=74.4 | H=36.2 | I=62.2
+r35: A=Nevada | B=96.4 | C=95.8 | D=81.2 | E=60.3 | F=85.4 | G=55.1 | H=27.5 | I=43.1
+r36: A=New Hampshire | B=100 | C=98.4 | D=71.9 | E=69.8 | F=83 | G=69.8 | H=27.9 | I=61.2
+r37: A=New Jersey | B=95.7 | C=95.7 | D=77.3 | E=61.9 | F=75.5 | G=66.7 | H=33.5 | I=56.1
+r38: A=New Mexico | B=98.8 | C=96.3 | D=74.2 | E=60.3 | F=89.3 | G=53.6 | H=18.8 | I=47
+r39: A=New York | B=95.5 | C=93.7 | D=77.4 | E=48.7 | F=57.8 | G=60.6 | H=32.2 | I=49.1
+r40: A=North Carolina | B=95.1 | C=94.4 | D=78.3 | E=65.1 | F=88.3 | G=63.5 | H=32.4 | I=54.5
+r41: A=North Dakota | B=100 | C=100 | D=87.3 | E=70 | F=84.1 | G=72 | H=51.7 | I=44.8
+r42: A=Ohio | B=97.4 | C=96.6 | D=78.8 | E=62 | F=81.9 | G=61.1 | H=35.2 | I=46.3
+r43: A=Oklahoma | B=93.6 | C=92 | D=69 | E=59.6 | F=87.8 | G=47.9 | H=19.7 | I=39.9
+r44: A=Oregon | B=98.8 | C=98.1 | D=91.5 | E=60.2 | F=88.3 | G=70.3 | H=45.1 | I=56.7
+r45: A=Pennsylvania | B=97.7 | C=96.9 | D=81.5 | E=69.2 | F=79.5 | G=62.6 | H=33.2 | I=51.3
+r46: A=Rhode Island | B=100 | C=100 | D=80.3 | E=75.3 | F=77.8 | G=60.2 | H=38.2 | I=48.1
+r47: A=South Carolina | B=93.6 | C=92.4 | D=77.8 | E=63.6 | F=82.3 | G=56.6 | H=23.7 | I=48.8
+r48: A=South Dakota | B=100 | C=100 | D=92.9 | E=56.7 | F=92.7 | G=55.6 | H=48 | I=53.5
+r49: A=Tennessee | B=93.3 | C=92.1 | D=78.4 | E=65.9 | F=85.8 | G=60 | H=29 | I=49.1
+r50: A=Texas | B=95.8 | C=94.5 | D=73.2 | E=61.9 | F=82.3 | G=55.2 | H=27.6 | I=47.3
+r51: A=Utah | B=99.5 | C=98.5 | D=95.3 | E=62.3 | F=88.1 | G=73.7 | H=32.7 | I=60.3
+r52: A=Vermont | B=95.3 | C=95.3 | D=90.9 | E=75.7 | F=90.4 | G=73.1 | H=39.4 | I=52.2
+r53: A=Virginia | B=98.3 | C=97.6 | D=83.3 | E=65.5 | F=87.2 | G=70.6 | H=42 | I=57.9
+r54: A=Washington | B=99.5 | C=98.3 | D=91.7 | E=68.6 | F=87.8 | G=70.3 | H=43.6 | I=60.2
+r55: A=West Virginia | B=92.9 | C=90.3 | D=67 | E=68.9 | F=81.8 | G=47.4 | H=14.7 | I=41.2
+r56: A=Wisconsin | B=98.6 | C=97.6 | D=87.3 | E=63 | F=90.7 | G=72.9 | H=40.2 | I=55.6
+r57: A=Wyoming | B=96.2 | C=96.2 | D=86.4 | E=55.8 | F=94.9 | G=70.2 | H=28.2 | I=49.9
+r58: (blank)
+r59: A=NOTE: Sample excludes group quarters and households in which the household reference perso...
+r60: A=Source: U.S. Census Bureau, Survey of Income and Program Participation, Survey Year 2023, ...
+r61: A=Internet Release Date: 07/24/2025
+
+### Sheet "Table 3": 61 rows x 7 columns (Excel rows 1..61, columns A..G)
+merged cells: A61:G61, A1:G1, B3:B4, A3:A4, A2:G2, A59:G59, A60:G60, C3:G3
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 3 through 4. (Leading dots i...
+r2: A=Table 3. Ownership Rates for Assets at Financial Institutions, by States: 2023
+r3: A=State | B=Number of Households (thousands) | C=Percent Owning Assets at Financial Institutions
+r4: C=Total | D=Checking | E=Savings Accounts | F=Money Market Deposit Accounts | G=Certificates of Deposit
+r5: A=Total | B=134100 | C=96 | D=95 | E=76.3 | F=14.8 | G=11
+r6: A=State
+r7: A=Alabama | B=2103 | C=91 | D=88.2 | E=69.9 | F=11.4 | G=13.3
+r8: A=Alaska | B=228 | C=100 | D=95.9 | E=87.8 | F=12 | G=(D)
+r9: A=Arizona | B=3076 | C=97.7 | D=97.3 | E=77.9 | F=16.4 | G=7.5
+r10: A=Arkansas | B=1285 | C=95.4 | D=93.8 | E=57.4 | F=12.1 | G=6.8
+r11: A=California | B=14510 | C=95.7 | D=95.3 | E=76 | F=15.5 | G=10
+r12: A=Colorado | B=2343 | C=97.3 | D=96.5 | E=86 | F=16.7 | G=12.2
+r13: A=Connecticut | B=1571 | C=94.3 | D=94.3 | E=75.7 | F=21.6 | G=14.8
+r14: A=Delaware | B=403 | C=92.2 | D=92.2 | E=85.9 | F=10.7 | G=(D)
+r15: A=District of Columbia | B=355 | C=97.8 | D=97.8 | E=88 | F=42.5 | G=10.7
+r16: A=Florida | B=9336 | C=96.2 | D=95.2 | E=76.1 | F=14.2 | G=10.6
+r17: A=Georgia | B=4335 | C=93.1 | D=92.2 | E=70.1 | F=11.1 | G=9.3
+r18: A=Hawaii | B=559 | C=100 | D=100 | E=85.9 | F=21.7 | G=19.3
+r19: A=Idaho | B=774 | C=96.4 | D=95.1 | E=80.5 | F=8.3 | G=13.3
+r20: A=Illinois | B=5074 | C=96.7 | D=95.9 | E=75.3 | F=15.6 | G=13.4
+r21: A=Indiana | B=2913 | C=92.9 | D=92 | E=75.7 | F=12.9 | G=10.8
+r22: A=Iowa | B=1297 | C=96.8 | D=96.2 | E=75.2 | F=16.8 | G=16
+r23: A=Kansas | B=1113 | C=97.4 | D=96.6 | E=68.5 | F=7.8 | G=7.3
+r24: A=Kentucky | B=1871 | C=95.4 | D=94 | E=59.3 | F=10 | G=9.8
+r25: A=Louisiana | B=1800 | C=91 | D=88.7 | E=68 | F=4.6 | G=5.6
+r26: A=Maine | B=667 | C=100 | D=100 | E=82.3 | F=6.6 | G=14.3
+r27: A=Maryland | B=2419 | C=96.8 | D=96.5 | E=85.9 | F=19.3 | G=14.5
+r28: A=Massachusetts | B=2723 | C=97.5 | D=96.8 | E=79.4 | F=19.4 | G=13.8
+r29: A=Michigan | B=4286 | C=95.1 | D=93.5 | E=82.5 | F=11.2 | G=14.2
+r30: A=Minnesota | B=2489 | C=98.9 | D=97.9 | E=86.3 | F=16.7 | G=13.6
+r31: A=Mississippi | B=1163 | C=90.8 | D=90.4 | E=59.1 | F=7.8 | G=8.1
+r32: A=Missouri | B=2605 | C=94.5 | D=92.5 | E=73.5 | F=12.8 | G=8.2
+r33: A=Montana | B=539 | C=96 | D=95.1 | E=85.8 | F=15.4 | G=6.3
+r34: A=Nebraska | B=727 | C=100 | D=97.2 | E=85.5 | F=21.1 | G=17.6
+r35: A=Nevada | B=1263 | C=96.4 | D=95.8 | E=80.8 | F=10.8 | G=6.4
+r36: A=New Hampshire | B=589 | C=100 | D=98.4 | E=70.2 | F=12.5 | G=9.8
+r37: A=New Jersey | B=3511 | C=95.7 | D=95.7 | E=73.2 | F=17.1 | G=14.7
+r38: A=New Mexico | B=933 | C=98.8 | D=96.3 | E=71.3 | F=12.1 | G=11
+r39: A=New York | B=7976 | C=95.5 | D=93.7 | E=75.1 | F=14.3 | G=11.3
+r40: A=North Carolina | B=4607 | C=95.1 | D=94.4 | E=75.5 | F=17.5 | G=8.9
+r41: A=North Dakota | B=326 | C=100 | D=100 | E=79 | F=24.5 | G=12.2
+r42: A=Ohio | B=4983 | C=97.4 | D=96.6 | E=75.3 | F=14.1 | G=10.2
+r43: A=Oklahoma | B=1635 | C=93.6 | D=92 | E=68 | F=6.6 | G=8.3
+r44: A=Oregon | B=1802 | C=98.8 | D=98.1 | E=89 | F=15.9 | G=12
+r45: A=Pennsylvania | B=5143 | C=97.7 | D=96.9 | E=76.6 | F=21.1 | G=15.8
+r46: A=Rhode Island | B=444 | C=100 | D=100 | E=78.5 | F=17.1 | G=10.7
+r47: A=South Carolina | B=2248 | C=93.6 | D=92.4 | E=74.9 | F=11.7 | G=8.2
+r48: A=South Dakota | B=298 | C=100 | D=100 | E=81.6 | F=(D) | G=(D)
+r49: A=Tennessee | B=2918 | C=93.3 | D=92.1 | E=75.8 | F=11 | G=5.2
+r50: A=Texas | B=11030 | C=95.8 | D=94.5 | E=71.4 | F=11.9 | G=7.4
+r51: A=Utah | B=1247 | C=99.5 | D=98.5 | E=94.9 | F=25.2 | G=14.6
+r52: A=Vermont | B=273 | C=95.3 | D=95.3 | E=76.4 | F=24.5 | G=20.2
+r53: A=Virginia | B=3464 | C=98.3 | D=97.6 | E=80 | F=17.7 | G=15.4
+r54: A=Washington | B=3227 | C=99.5 | D=98.3 | E=89.2 | F=21 | G=13.2
+r55: A=West Virginia | B=742 | C=92.9 | D=90.3 | E=66.1 | F=11.8 | G=9.6
+r56: A=Wisconsin | B=2609 | C=98.6 | D=97.6 | E=84.5 | F=20.2 | G=13.3
+r57: A=Wyoming | B=291 | C=96.2 | D=96.2 | E=83.6 | F=7.2 | G=10.7
+r58: (blank)
+r59: A=NOTE: Table 3 presents ownership rates for the subcomponents of assets at financial instit...
+r60: A=Source: U.S. Census Bureau, Survey of Income and Program Participation, Survey Year 2023, ...
+r61: A=Internet Release Date: 07/24/2025
+
+### Sheet "Table 4": 62 rows x 14 columns (Excel rows 1..62, columns A..N)
+merged cells: A61:N61, K4:M4, A62:N62, A2:N2, A3:A5, H4:J4, A60:N60, B3:B5, C3:N3, A1:K1, D4:G4
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 3 through 4. (Leading dots i...
+r2: A=Table 4. Percent Distribution of Household Net Worth, by Amount of Net Worth and States: 2...
+r3: A=State | B=Number of Households (thousands) | C=Household Net Worth
+r4: C=Zero or Negative | D=$1 to $24,999 | H=$25,000 to $99,999 | K=$100,000 to $499,999 | N=$500,000 or over
+r5: C=Total | D=Total | E=$1 to $4,999 | F=$5,000 to $9,999 | G=$10,000 to $24,999 | H=Total | I=$25,000 to $49,999 | J=$50,000 to $99,999 | K=Total | L=$100,000 to $249,999 | M=$250,000 to $499,999 | N=Total
+r6: A=Total | B=134100 | C=11.4 | D=15.4 | E=6.3 | F=3.4 | G=5.7 | H=12.9 | I=5.6 | J=7.3 | K=29.3 | L=15.1 | M=14.2 | N=30.9
+r7: A=State
+r8: A=Alabama | B=2103 | C=14.8 | D=14.3 | E=5.6 | F=4.4 | G=4.3 | H=20 | I=10 | J=10 | K=33.5 | L=17.1 | M=16.4 | N=17.4
+r9: A=Alaska | B=228 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r10: A=Arizona | B=3076 | C=10.4 | D=14.6 | E=6 | F=3.3 | G=5.3 | H=14.5 | I=7.2 | J=7.3 | K=29.5 | L=14.5 | M=15 | N=31
+r11: A=Arkansas | B=1285 | C=14.9 | D=21.8 | E=14.7 | F=1.8 | G=5.4 | H=18.8 | I=8.4 | J=10.4 | K=28.5 | L=17 | M=11.6 | N=15.9
+r12: A=California | B=14510 | C=9.3 | D=17.3 | E=6.7 | F=3.7 | G=6.9 | H=12.8 | I=6.3 | J=6.5 | K=20.3 | L=9.2 | M=11.1 | N=40.3
+r13: A=Colorado | B=2343 | C=9.5 | D=14.5 | E=3.3 | F=3.5 | G=7.7 | H=8.9 | I=3.4 | J=5.5 | K=21.1 | L=11.5 | M=9.6 | N=46
+r14: A=Connecticut | B=1571 | C=10 | D=13.5 | E=5.5 | F=4.2 | G=3.8 | H=14.8 | I=11.3 | J=3.5 | K=28.7 | L=9.7 | M=19 | N=33
+r15: A=Delaware | B=403 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r16: A=District of Columbia | B=355 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r17: A=Florida | B=9336 | C=12.3 | D=14.4 | E=7.3 | F=3.1 | G=4 | H=10.3 | I=5 | J=5.3 | K=29.5 | L=12.5 | M=17 | N=33.5
+r18: A=Georgia | B=4335 | C=12.7 | D=14.7 | E=5.7 | F=3 | G=6 | H=13.2 | I=4.2 | J=9.1 | K=32.7 | L=17.4 | M=15.4 | N=26.6
+r19: A=Hawaii | B=559 | C=3 | D=10.1 | E=(D) | F=(D) | G=(D) | H=7.9 | I=(D) | J=(D) | K=17 | L=(D) | M=(D) | N=61.9
+r20: A=Idaho | B=774 | C=9.7 | D=15.2 | E=3.6 | F=5.3 | G=6.4 | H=11.8 | I=3.1 | J=8.8 | K=29.1 | L=11.3 | M=17.7 | N=34.1
+r21: A=Illinois | B=5074 | C=11 | D=11.9 | E=6 | F=1.9 | G=4 | H=12.9 | I=5.5 | J=7.3 | K=34.1 | L=16.9 | M=17.2 | N=30.1
+r22: A=Indiana | B=2913 | C=13.6 | D=12.4 | E=6.9 | F=2 | G=3.5 | H=15.7 | I=6.3 | J=9.3 | K=33 | L=19.5 | M=13.6 | N=25.3
+r23: A=Iowa | B=1297 | C=9 | D=17.7 | E=5.6 | F=7.5 | G=4.6 | H=12.7 | I=4.4 | J=8.3 | K=35.5 | L=19.7 | M=15.7 | N=25.2
+r24: A=Kansas | B=1113 | C=8.6 | D=12.8 | E=5 | F=4.4 | G=3.3 | H=17.1 | I=5.1 | J=12 | K=31.1 | L=16.2 | M=14.8 | N=30.5
+r25: A=Kentucky | B=1871 | C=12.8 | D=22.2 | E=11.7 | F=1.8 | G=8.8 | H=19.1 | I=5.5 | J=13.5 | K=27 | L=14.2 | M=12.8 | N=19
+r26: A=Louisiana | B=1800 | C=14.7 | D=20.2 | E=12.2 | F=2.9 | G=5 | H=19.3 | I=8.4 | J=10.8 | K=32.6 | L=19.4 | M=13.2 | N=13.3
+r27: A=Maine | B=667 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r28: A=Maryland | B=2419 | C=14 | D=9.5 | E=3.7 | F=1.2 | G=4.6 | H=7.7 | I=3.7 | J=4 | K=27.1 | L=14.7 | M=12.4 | N=41.7
+r29: A=Massachusetts | B=2723 | C=7 | D=12.8 | E=6.9 | F=2.8 | G=3 | H=11.6 | I=4.9 | J=6.7 | K=24 | L=12.6 | M=11.4 | N=44.7
+r30: A=Michigan | B=4286 | C=12.3 | D=12.4 | E=4.9 | F=3.7 | G=3.8 | H=17 | I=5 | J=12.1 | K=32.3 | L=17.8 | M=14.5 | N=25.9
+r31: A=Minnesota | B=2489 | C=9 | D=12.7 | E=3.2 | F=2.1 | G=7.5 | H=9.6 | I=3.4 | J=6.2 | K=35.2 | L=16.8 | M=18.4 | N=33.6
+r32: A=Mississippi | B=1163 | C=19.7 | D=18.5 | E=8.5 | F=1.2 | G=8.8 | H=16 | I=3.2 | J=12.8 | K=35.5 | L=22.9 | M=12.6 | N=10.3
+r33: A=Missouri | B=2605 | C=11.8 | D=14.7 | E=7 | F=2.1 | G=5.6 | H=18.3 | I=7.3 | J=11 | K=35.3 | L=20.1 | M=15.1 | N=19.9
+r34: A=Montana | B=539 | C=8.5 | D=21.4 | E=7 | F=5.8 | G=8.6 | H=11.9 | I=5.6 | J=6.2 | K=18.9 | L=7.8 | M=11.1 | N=39.3
+r35: A=Nebraska | B=727 | C=7.7 | D=6.9 | E=(D) | F=(D) | G=(D) | H=7.7 | I=(D) | J=(D) | K=45 | L=(D) | M=(D) | N=32.7
+r36: A=Nevada | B=1263 | C=16.6 | D=15.4 | E=(D) | F=(D) | G=(D) | H=10.8 | I=(D) | J=(D) | K=28.1 | L=(D) | M=(D) | N=29.1
+r37: A=New Hampshire | B=589 | C=5.1 | D=16.7 | E=(D) | F=(D) | G=(D) | H=7.7 | I=(D) | J=(D) | K=34 | L=(D) | M=(D) | N=36.5
+r38: A=New Jersey | B=3511 | C=12.2 | D=13.2 | E=5.5 | F=3.2 | G=4.5 | H=11.1 | I=5.3 | J=5.8 | K=20.9 | L=7.9 | M=13 | N=42.6
+r39: A=New Mexico | B=933 | C=9.1 | D=25.3 | E=(D) | F=(D) | G=(D) | H=16.6 | I=(D) | J=(D) | K=25.2 | L=(D) | M=(D) | N=23.8
+r40: A=New York | B=7976 | C=16 | D=16.2 | E=7.7 | F=4.9 | G=3.5 | H=14.3 | I=8.5 | J=5.9 | K=23.8 | L=12.4 | M=11.4 | N=29.7
+r41: A=North Carolina | B=4607 | C=11.1 | D=17.4 | E=5 | F=3.9 | G=8.5 | H=12.5 | I=4.9 | J=7.6 | K=33.1 | L=15.9 | M=17.2 | N=25.9
+r42: A=North Dakota | B=326 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r43: A=Ohio | B=4983 | C=10.9 | D=18.2 | E=7 | F=4.4 | G=6.9 | H=13.9 | I=5.1 | J=8.7 | K=29.8 | L=13.6 | M=16.2 | N=27.2
+r44: A=Oklahoma | B=1635 | C=19.3 | D=19.4 | E=8.3 | F=4.5 | G=6.6 | H=15.4 | I=4.8 | J=10.6 | K=28.7 | L=15.2 | M=13.5 | N=17.2
+r45: A=Oregon | B=1802 | C=9.2 | D=20 | E=6 | F=3.7 | G=10.4 | H=7.8 | I=3.2 | J=4.7 | K=25.8 | L=13.1 | M=12.6 | N=37.1
+r46: A=Pennsylvania | B=5143 | C=7 | D=14.6 | E=6.5 | F=3.6 | G=4.6 | H=13 | I=5.7 | J=7.3 | K=36.1 | L=21 | M=15.1 | N=29.3
+r47: A=Rhode Island | B=444 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r48: A=South Carolina | B=2248 | C=12.5 | D=15.9 | E=6.9 | F=3 | G=6.1 | H=16.1 | I=9 | J=7 | K=33.9 | L=18.2 | M=15.7 | N=21.6
+r49: A=South Dakota | B=298 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r50: A=Tennessee | B=2918 | C=14 | D=18 | E=8.4 | F=4 | G=5.5 | H=11.7 | I=4.4 | J=7.3 | K=32.3 | L=15.9 | M=16.4 | N=24
+r51: A=Texas | B=11030 | C=11.7 | D=16.9 | E=6.8 | F=3.3 | G=6.7 | H=13.7 | I=5.5 | J=8.2 | K=33.2 | L=19.9 | M=13.3 | N=24.5
+r52: A=Utah | B=1247 | C=12.5 | D=11.9 | E=(D) | F=(D) | G=(D) | H=9.7 | I=(D) | J=(D) | K=32.5 | L=(D) | M=(D) | N=33.4
+r53: A=Vermont | B=273 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r54: A=Virginia | B=3464 | C=12.3 | D=11.1 | E=4.7 | F=2.2 | G=4.1 | H=11 | I=3.5 | J=7.6 | K=29.2 | L=16.8 | M=12.4 | N=36.5
+r55: A=Washington | B=3227 | C=8.1 | D=11.2 | E=5 | F=1.8 | G=4.3 | H=5.3 | I=2.9 | J=2.4 | K=28.1 | L=13 | M=15.1 | N=47.3
+r56: A=West Virginia | B=742 | C=15.6 | D=21.5 | E=5.5 | F=3.8 | G=12.2 | H=11.4 | I=3.2 | J=8.2 | K=31.2 | L=17.4 | M=13.8 | N=20.3
+r57: A=Wisconsin | B=2609 | C=11.5 | D=15 | E=3 | F=4.6 | G=7.5 | H=12.9 | I=5.2 | J=7.7 | K=31.8 | L=17.2 | M=14.6 | N=28.8
+r58: A=Wyoming | B=291 | C=15.4 | D=16.9 | E=(D) | F=(D) | G=(D) | H=17.3 | I=(D) | J=(D) | K=26.7 | L=(D) | M=(D) | N=23.7
+r59: (blank)
+r60: A=NOTE: Sample excludes group quarters and households in which the household reference perso...
+r61: A=Source: U.S. Census Bureau, Survey of Income and Program Participation, Survey Year 2023, ...
+r62: A=Internet Release Date: 07/24/2025
+
+### Sheet "Table 5": 61 rows x 11 columns (Excel rows 1..61, columns A..K)
+merged cells: A61:K61, C3:C4, B3:B4, A3:A4, A59:K59, G3:G4, H3:H4, A2:K2, D3:F3, A60:K60, I3:K3, A1:K1
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 3 through 4. (Leading dots i...
+r2: A=Table 5. Mean Value of Assets for Households, by Type of Asset Owned and States: 2023
+r3: A=State | B=Net Worth | C=Net Worth (Excluding Equity in Own Home) | D=Assets at Financial Institutions | G=Equity in Own Home | H=Equity in Motor Vehicles | I=Retirement accounts
+r4: D=Total | E=Checking Accounts | F=Other Interest-Earning Accounts | I=Total | J=IRA or Keogh Accounts | K=401(k) & Thrift Savings Plan
+r5: A=Total | B=599600 | C=414100 | D=54950 | E=12400 | F=52040 | G=299200 | H=18340 | I=329700 | J=269700 | K=227900
+r6: A=State
+r7: A=Alabama | B=270600 | C=143400 | D=28980 | E=6403 | F=27710 | G=184400 | H=19130 | I=159300 | J=134100 | K=116700
+r8: A=Alaska | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r9: A=Arizona | B=566000 | C=390600 | D=52360 | E=10690 | F=51240 | G=295600 | H=20190 | I=275800 | J=264400 | K=171300
+r10: A=Arkansas | B=365900 | C=269900 | D=32670 | E=8018 | F=37930 | G=152200 | H=17360 | I=278000 | J=(B) | K=(B)
+r11: A=California | B=822800 | C=488600 | D=65950 | E=15460 | F=62060 | G=673000 | H=19580 | I=338000 | J=244100 | K=244200
+r12: A=Colorado | B=769500 | C=514500 | D=53140 | E=8943 | F=48840 | G=406800 | H=19240 | I=361900 | J=253600 | K=274400
+r13: A=Connecticut | B=668600 | C=503600 | D=63810 | E=9783 | F=64590 | G=275200 | H=17240 | I=333000 | J=255900 | K=230000
+r14: A=Delaware | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r15: A=District of Columbia | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r16: A=Florida | B=632000 | C=426400 | D=53310 | E=11170 | F=51960 | G=320100 | H=17100 | I=345300 | J=369200 | K=189400
+r17: A=Georgia | B=446000 | C=294300 | D=34470 | E=10110 | F=31910 | G=234600 | H=19660 | I=250900 | J=208200 | K=182500
+r18: A=Hawaii | B=1232000 | C=676500 | D=90250 | E=21260 | F=79150 | G=765000 | H=21940 | I=466500 | J=(B) | K=(B)
+r19: A=Idaho | B=613700 | C=387500 | D=78840 | E=11120 | F=80420 | G=346700 | H=20450 | I=218600 | J=(B) | K=162800
+r20: A=Illinois | B=680900 | C=529000 | D=65080 | E=14770 | F=62610 | G=218800 | H=18630 | I=390700 | J=302400 | K=269100
+r21: A=Indiana | B=458400 | C=345800 | D=44480 | E=8362 | F=43520 | G=174900 | H=17260 | I=320000 | J=273000 | K=219100
+r22: A=Iowa | B=462500 | C=337900 | D=43620 | E=11690 | F=38680 | G=176900 | H=17760 | I=219900 | J=151200 | K=171600
+r23: A=Kansas | B=559000 | C=431500 | D=76460 | E=10650 | F=88710 | G=187300 | H=14150 | I=255300 | J=299500 | K=134400
+r24: A=Kentucky | B=367900 | C=270400 | D=36230 | E=6725 | F=45400 | G=144200 | H=17180 | I=295100 | J=(B) | K=151000
+r25: A=Louisiana | B=286700 | C=180900 | D=38880 | E=15080 | F=31840 | G=160700 | H=15370 | I=175400 | J=(B) | K=91030
+r26: A=Maine | B=1120000 | C=851500 | D=66570 | E=11520 | F=66420 | G=380000 | H=19030 | I=(B) | J=(B) | K=(B)
+r27: A=Maryland | B=833200 | C=617000 | D=69920 | E=19220 | F=56130 | G=355900 | H=20120 | I=444400 | J=342800 | K=300700
+r28: A=Massachusetts | B=984500 | C=706600 | D=84910 | E=15540 | F=81480 | G=486900 | H=20680 | I=538700 | J=395900 | K=402600
+r29: A=Michigan | B=538200 | C=400200 | D=39980 | E=9000 | F=35170 | G=194700 | H=18470 | I=377400 | J=363900 | K=221800
+r30: A=Minnesota | B=618400 | C=465900 | D=49780 | E=10860 | F=43440 | G=210800 | H=18680 | I=388500 | J=249800 | K=278200
+r31: A=Mississippi | B=235800 | C=134700 | D=28240 | E=6300 | F=32580 | G=153800 | H=17660 | I=115600 | J=(B) | K=68520
+r32: A=Missouri | B=434600 | C=326000 | D=35570 | E=8596 | F=33770 | G=176200 | H=16370 | I=264300 | J=207200 | K=185300
+r33: A=Montana | B=723000 | C=475700 | D=42140 | E=9354 | F=36760 | G=(B) | H=30970 | I=293900 | J=(B) | K=(B)
+r34: A=Nebraska | B=625400 | C=478000 | D=45730 | E=11220 | F=40730 | G=190700 | H=26880 | I=(B) | J=(B) | K=(B)
+r35: A=Nevada | B=492000 | C=328400 | D=54800 | E=17220 | F=44880 | G=273200 | H=16100 | I=318800 | J=(B) | K=(B)
+r36: A=New Hampshire | B=746500 | C=501600 | D=53900 | E=12080 | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r37: A=New Jersey | B=836300 | C=612200 | D=98690 | E=18410 | F=99520 | G=362900 | H=21310 | I=491500 | J=317000 | K=393700
+r38: A=New Mexico | B=463500 | C=348400 | D=52270 | E=11650 | F=54550 | G=191300 | H=17070 | I=275900 | J=(B) | K=(B)
+r39: A=New York | B=524800 | C=363000 | D=51030 | E=14070 | F=46010 | G=334900 | H=17870 | I=344300 | J=308300 | K=222800
+r40: A=North Carolina | B=447700 | C=291900 | D=39960 | E=10070 | F=36470 | G=238700 | H=12750 | I=234900 | J=194900 | K=157400
+r41: A=North Dakota | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r42: A=Ohio | B=494400 | C=367700 | D=53580 | E=17220 | F=45230 | G=205100 | H=16700 | I=317900 | J=291600 | K=198200
+r43: A=Oklahoma | B=309400 | C=215400 | D=31190 | E=7833 | F=31850 | G=157800 | H=18770 | I=198200 | J=216300 | K=131500
+r44: A=Oregon | B=730300 | C=531500 | D=67890 | E=9786 | F=62880 | G=332300 | H=22370 | I=410300 | J=399800 | K=190200
+r45: A=Pennsylvania | B=505300 | C=356600 | D=45910 | E=10780 | F=42250 | G=215700 | H=16250 | I=310200 | J=239200 | K=224800
+r46: A=Rhode Island | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r47: A=South Carolina | B=355800 | C=231400 | D=36670 | E=9216 | F=33270 | G=197300 | H=12520 | I=169100 | J=180300 | K=111500
+r48: A=South Dakota | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r49: A=Tennessee | B=501800 | C=329600 | D=44000 | E=12680 | F=37470 | G=261700 | H=16200 | I=270200 | J=238900 | K=189700
+r50: A=Texas | B=477900 | C=342700 | D=48590 | E=12010 | F=48140 | G=219700 | H=17900 | I=312700 | J=220000 | K=237400
+r51: A=Utah | B=665500 | C=430500 | D=73190 | E=10110 | F=66000 | G=377100 | H=19840 | I=273600 | J=152000 | K=252200
+r52: A=Vermont | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r53: A=Virginia | B=696100 | C=508900 | D=84850 | E=15830 | F=81710 | G=286900 | H=16200 | I=352500 | J=212000 | K=277400
+r54: A=Washington | B=938400 | C=612200 | D=74380 | E=12640 | F=67120 | G=477400 | H=23350 | I=407000 | J=263400 | K=286200
+r55: A=West Virginia | B=309000 | C=195200 | D=39840 | E=10520 | F=41160 | G=165700 | H=19850 | I=191500 | J=(B) | K=(B)
+r56: A=Wisconsin | B=566200 | C=425500 | D=52270 | E=11000 | F=46750 | G=223700 | H=20400 | I=292000 | J=230900 | K=215400
+r57: A=Wyoming | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r58: (blank)
+r59: A=NOTE: In dollars. Estimates are conditional on asset ownership and net worth below the 99t...
+r60: A=Source: U.S. Census Bureau, Survey of Income and Program Participation, Survey Year 2023, ...
+r61: A=Internet Release Date: 07/24/2025
+
+### Sheet "Table 1A": 61 rows x 11 columns (Excel rows 1..61, columns A..K)
+merged cells: A61:K61, C3:C4, B3:B4, A3:A4, A59:K59, G3:G4, H3:H4, A2:K2, D3:F3, A60:K60, I3:K3, A1:K1
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 3 through 4. (Leading dots i...
+r2: A=Table 1A. Standard Error for Median Value of Assets for Households, by Type of Asset Owned...
+r3: A=State | B=Net Worth | C=Net Worth (Excluding Equity in Own Home) | D=Assets at Financial Institutions | G=Equity in Own Home | H=Equity in Motor Vehicles | I=Retirement accounts
+r4: D=Total | E=Checking Accounts | F=Other Interest-Earning Accounts | I=Total | J=IRA or Keogh Accounts | K=401(k) & Thrift Savings Plan
+r5: A=Total | B=4372 | C=1922 | D=195.5 | E=0.1238 | F=591.5 | G=5297 | H=273.4 | I=3131 | J=2676 | K=2482
+r6: A=State
+r7: A=Alabama | B=30300 | C=5865 | D=1018 | E=117 | F=951.2 | G=10180 | H=1986 | I=14010 | J=15110 | K=4076
+r8: A=Alaska | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r9: A=Arizona | B=29820 | C=14940 | D=1859 | E=481.4 | F=2209 | G=22890 | H=728.4 | I=11210 | J=17940 | K=12510
+r10: A=Arkansas | B=17960 | C=8923 | D=1052 | E=90.57 | F=1495 | G=15800 | H=1166 | I=21110 | J=(B) | K=(B)
+r11: A=California | B=21280 | C=5973 | D=864 | E=495.4 | F=524.8 | G=32660 | H=632.1 | I=7250 | J=4040 | K=7844
+r12: A=Colorado | B=90190 | C=30020 | D=920.4 | E=133.2 | F=1402 | G=18130 | H=1728 | I=24930 | J=21460 | K=8432
+r13: A=Connecticut | B=47140 | C=28200 | D=3770 | E=1144 | F=3985 | G=32350 | H=3294 | I=44370 | J=14990 | K=16660
+r14: A=Delaware | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r15: A=District of Columbia | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r16: A=Florida | B=26200 | C=10650 | D=995.7 | E=25.78 | F=1759 | G=13170 | H=591.3 | I=10280 | J=10890 | K=10440
+r17: A=Georgia | B=13930 | C=9384 | D=966.8 | E=439.5 | F=1108 | G=15030 | H=2115 | I=11330 | J=9302 | K=5177
+r18: A=Hawaii | B=97250 | C=64810 | D=7155 | E=1152 | F=6162 | G=212900 | H=3620 | I=27060 | J=(B) | K=(B)
+r19: A=Idaho | B=117600 | C=29050 | D=2245 | E=311.8 | F=4061 | G=30030 | H=3401 | I=55050 | J=(B) | K=16370
+r20: A=Illinois | B=29350 | C=11090 | D=1693 | E=395.3 | F=1887 | G=13630 | H=2330 | I=15460 | J=8540 | K=12240
+r21: A=Indiana | B=19790 | C=6382 | D=2310 | E=328.3 | F=2385 | G=18080 | H=1689 | I=18930 | J=17580 | K=6128
+r22: A=Iowa | B=51880 | C=23590 | D=2339 | E=774.1 | F=2432 | G=24550 | H=2434 | I=22870 | J=12200 | K=19210
+r23: A=Kansas | B=91450 | C=23000 | D=671.7 | E=763.3 | F=915.4 | G=19830 | H=882.2 | I=8228 | J=58610 | K=5489
+r24: A=Kentucky | B=15000 | C=9401 | D=1214 | E=448.1 | F=268.6 | G=9258 | H=1806 | I=29270 | J=(B) | K=6414
+r25: A=Louisiana | B=19920 | C=7554 | D=1071 | E=397.5 | F=672.3 | G=8599 | H=745.1 | I=14220 | J=(B) | K=6751
+r26: A=Maine | B=199900 | C=115300 | D=3379 | E=798.5 | F=8843 | G=35060 | H=1831 | I=(B) | J=(B) | K=(B)
+r27: A=Maryland | B=109900 | C=22210 | D=3777 | E=1118 | F=2522 | G=29200 | H=2240 | I=25000 | J=24320 | K=16460
+r28: A=Massachusetts | B=103400 | C=36080 | D=2963 | E=1040 | F=2386 | G=26940 | H=1975 | I=42620 | J=17480 | K=49680
+r29: A=Michigan | B=34050 | C=8393 | D=1993 | E=433.9 | F=1372 | G=9959 | H=1300 | I=12200 | J=10280 | K=11040
+r30: A=Minnesota | B=22190 | C=14940 | D=2410 | E=671.6 | F=1987 | G=9353 | H=531.3 | I=17430 | J=12680 | K=17160
+r31: A=Mississippi | B=14200 | C=3642 | D=486.8 | E=264.4 | F=879.6 | G=12790 | H=1402 | I=17870 | J=(B) | K=14130
+r32: A=Missouri | B=19780 | C=13230 | D=1863 | E=306.2 | F=1835 | G=16810 | H=1359 | I=23520 | J=6140 | K=5030
+r33: A=Montana | B=83530 | C=37860 | D=2152 | E=375.5 | F=2822 | G=(B) | H=2618 | I=55420 | J=(B) | K=(B)
+r34: A=Nebraska | B=73890 | C=12880 | D=9483 | E=957 | F=14880 | G=15250 | H=5767 | I=(B) | J=(B) | K=(B)
+r35: A=Nevada | B=51260 | C=15430 | D=1496 | E=893.5 | F=1313 | G=15230 | H=2912 | I=33460 | J=(B) | K=(B)
+r36: A=New Hampshire | B=58450 | C=45500 | D=5523 | E=2842 | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r37: A=New Jersey | B=48780 | C=22890 | D=6186 | E=873.5 | F=5241 | G=21190 | H=1795 | I=38540 | J=27720 | K=36260
+r38: A=New Mexico | B=70260 | C=7864 | D=2123 | E=303.3 | F=2884 | G=29790 | H=1805 | I=14000 | J=(B) | K=(B)
+r39: A=New York | B=23200 | C=7278 | D=1480 | E=139.6 | F=1657 | G=13600 | H=1294 | I=10690 | J=15880 | K=8543
+r40: A=North Carolina | B=23130 | C=9283 | D=2354 | E=663.5 | F=1329 | G=20160 | H=927.3 | I=14030 | J=9906 | K=9477
+r41: A=North Dakota | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r42: A=Ohio | B=39640 | C=11560 | D=1510 | E=363.8 | F=2054 | G=13160 | H=1356 | I=17620 | J=14220 | K=14990
+r43: A=Oklahoma | B=18800 | C=7953 | D=1313 | E=530.6 | F=1411 | G=22170 | H=1398 | I=24620 | J=16140 | K=9597
+r44: A=Oregon | B=70090 | C=27310 | D=1666 | E=679.9 | F=3067 | G=28230 | H=1879 | I=10020 | J=16510 | K=12000
+r45: A=Pennsylvania | B=15360 | C=12250 | D=1533 | E=241.2 | F=989.5 | G=15460 | H=832.4 | I=10890 | J=12210 | K=8728
+r46: A=Rhode Island | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r47: A=South Carolina | B=24290 | C=4654 | D=666.7 | E=754.6 | F=2112 | G=21960 | H=2028 | I=21310 | J=14750 | K=17000
+r48: A=South Dakota | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r49: A=Tennessee | B=16500 | C=11240 | D=943.9 | E=457.7 | F=1086 | G=7872 | H=1061 | I=15940 | J=24260 | K=8207
+r50: A=Texas | B=11520 | C=5567 | D=782.3 | E=185 | F=754.1 | G=9103 | H=717.1 | I=10760 | J=3862 | K=4413
+r51: A=Utah | B=47190 | C=24360 | D=2749 | E=1067 | F=2880 | G=1693 | H=1648 | I=4346 | J=14490 | K=5621
+r52: A=Vermont | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r53: A=Virginia | B=31780 | C=11940 | D=2114 | E=1205 | F=3900 | G=17350 | H=1374 | I=14730 | J=10080 | K=22350
+r54: A=Washington | B=21000 | C=18400 | D=1350 | E=185.3 | F=1186 | G=22450 | H=827.2 | I=13120 | J=13520 | K=7569
+r55: A=West Virginia | B=36280 | C=8495 | D=1802 | E=527.9 | F=1590 | G=8621 | H=3265 | I=17190 | J=(B) | K=(B)
+r56: A=Wisconsin | B=34800 | C=13960 | D=2622 | E=263.9 | F=1258 | G=15090 | H=1846 | I=14250 | J=7334 | K=6072
+r57: A=Wyoming | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r58: (blank)
+r59: A=NOTE: In dollars. Estimates are conditional on asset ownership. Sample excludes group quar...
+r60: A=Source: U.S. Census Bureau, Survey of Income and Program Participation, Survey Year 2023, ...
+r61: A=Internet Release Date: 07/24/2025
+
+### Sheet "Table 2A": 61 rows x 9 columns (Excel rows 1..61, columns A..I)
+merged cells: A59:I59, B3:D3, A2:I2, A60:I60, A3:A4, E3:E4, A1:I1, F3:F4, A61:I61, G3:I3
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 3 through 4. (Leading dots i...
+r2: A=Table 2A. Standard Error for Percent Holding Assets for Households, by Type of Asset Owned...
+r3: A=State | B=Assets at Financial Institutions | E=Equity in Own Home | F=Equity in Motor Vehicles | G=Retirement accounts
+r4: B=Total | C=Checking Accounts | D=Other Interest-Earning Accounts | G=Total | H=IRA or Keogh Accounts | I=401(k) & Thrift Savings Plan
+r5: A=Total | B=0.2 | C=0.2 | D=0.4 | E=0.3 | F=0.4 | G=0.4 | H=0.4 | I=0.5
+r6: A=State
+r7: A=Alabama | B=2 | C=2.4 | D=2.2 | E=4.5 | F=3.5 | G=3.3 | H=4.3 | I=3.2
+r8: A=Alaska | B=0 | C=5.1 | D=6.2 | E=6.4 | F=5.2 | G=11.7 | H=13.5 | I=8.6
+r9: A=Arizona | B=1.6 | C=1.7 | D=2.3 | E=3.1 | F=2.8 | G=2.4 | H=2.6 | I=3.4
+r10: A=Arkansas | B=2 | C=2.4 | D=5.9 | E=4 | F=3.8 | G=3.1 | H=3.6 | I=3.3
+r11: A=California | B=0.5 | C=0.6 | D=0.8 | E=1.2 | F=0.9 | G=1.3 | H=1.1 | I=1.2
+r12: A=Colorado | B=1.6 | C=1.6 | D=2.2 | E=3.6 | F=1.4 | G=3.5 | H=3.3 | I=3.8
+r13: A=Connecticut | B=1.4 | C=1.4 | D=4 | E=5.2 | F=2.5 | G=3.2 | H=4.3 | I=2.9
+r14: A=Delaware | B=6 | C=6 | D=3.3 | E=8.1 | F=3.2 | G=8.5 | H=7.5 | I=9.8
+r15: A=District of Columbia | B=2.5 | C=2.5 | D=1.1 | E=11.3 | F=11.8 | G=13.3 | H=10.4 | I=12.3
+r16: A=Florida | B=0.8 | C=1 | D=1.8 | E=2 | F=1.7 | G=1.7 | H=1.6 | I=1.8
+r17: A=Georgia | B=1.4 | C=1.7 | D=2.1 | E=3.1 | F=1.8 | G=3 | H=2.8 | I=2.7
+r18: A=Hawaii | B=0 | C=0 | D=5.9 | E=6 | F=5.4 | G=4.4 | H=6 | I=2.5
+r19: A=Idaho | B=1.6 | C=1.1 | D=4.2 | E=5.1 | F=1.6 | G=3 | H=6.8 | I=3.5
+r20: A=Illinois | B=0.8 | C=0.9 | D=1.8 | E=2.2 | F=2 | G=2.8 | H=3 | I=2.4
+r21: A=Indiana | B=3.2 | C=3.2 | D=3.2 | E=2.9 | F=2.4 | G=4.1 | H=2.4 | I=4.4
+r22: A=Iowa | B=1.6 | C=1.7 | D=2.1 | E=5.7 | F=2.4 | G=4.5 | H=4.9 | I=4.1
+r23: A=Kansas | B=1.4 | C=1.2 | D=3.4 | E=4.7 | F=2.8 | G=3.5 | H=6.4 | I=4.9
+r24: A=Kentucky | B=1 | C=1.1 | D=5.1 | E=3 | F=2.4 | G=4 | H=3.1 | I=4.7
+r25: A=Louisiana | B=2.6 | C=2.6 | D=4.9 | E=3.3 | F=3.8 | G=3.9 | H=2.3 | I=4.1
+r26: A=Maine | B=0 | C=0 | D=3.3 | E=3.2 | F=2.5 | G=3.4 | H=3.9 | I=4.6
+r27: A=Maryland | B=1.2 | C=1.2 | D=1.6 | E=3 | F=2.2 | G=3.2 | H=3 | I=3.1
+r28: A=Massachusetts | B=0.9 | C=1.1 | D=2.6 | E=3 | F=3.5 | G=1.9 | H=3.3 | I=2.7
+r29: A=Michigan | B=1.3 | C=1.4 | D=1.7 | E=2.1 | F=2.1 | G=1.9 | H=2.3 | I=2.2
+r30: A=Minnesota | B=0.6 | C=0.7 | D=1.6 | E=2.4 | F=2.9 | G=3 | H=3.4 | I=3
+r31: A=Mississippi | B=3.6 | C=3.6 | D=4.3 | E=4.1 | F=3.5 | G=6.2 | H=2.8 | I=6.3
+r32: A=Missouri | B=1.4 | C=1.9 | D=4 | E=3.9 | F=3.4 | G=4.9 | H=3.4 | I=5.1
+r33: A=Montana | B=1.9 | C=2 | D=2.1 | E=5 | F=3.4 | G=6.1 | H=6.3 | I=4.3
+r34: A=Nebraska | B=0 | C=1.8 | D=5.4 | E=4.1 | F=4.2 | G=3.4 | H=5.9 | I=3.9
+r35: A=Nevada | B=2.7 | C=2.1 | D=4.3 | E=4.5 | F=1.8 | G=6.1 | H=3.2 | I=5.3
+r36: A=New Hampshire | B=0 | C=1.8 | D=8 | E=8.2 | F=5.2 | G=6.4 | H=10.2 | I=5.7
+r37: A=New Jersey | B=1 | C=1 | D=2.7 | E=2.7 | F=2.3 | G=2.5 | H=2.3 | I=3
+r38: A=New Mexico | B=0.9 | C=1.9 | D=10.3 | E=5.5 | F=3.2 | G=6.8 | H=3.1 | I=6.8
+r39: A=New York | B=0.7 | C=1 | D=1.6 | E=1.5 | F=2.4 | G=1.7 | H=1.7 | I=1.7
+r40: A=North Carolina | B=1.2 | C=1.1 | D=2.1 | E=3 | F=1.7 | G=2.6 | H=2.5 | I=2.8
+r41: A=North Dakota | B=0 | C=0 | D=6.1 | E=6.1 | F=11.3 | G=5.5 | H=9.5 | I=2.7
+r42: A=Ohio | B=0.7 | C=0.9 | D=2.7 | E=3 | F=2.5 | G=3.3 | H=3.3 | I=3.2
+r43: A=Oklahoma | B=2 | C=1.2 | D=3.1 | E=3.3 | F=3.2 | G=4.9 | H=2.5 | I=4.3
+r44: A=Oregon | B=0.5 | C=0.9 | D=2 | E=4.1 | F=1.9 | G=3.5 | H=2.9 | I=3.9
+r45: A=Pennsylvania | B=0.7 | C=0.8 | D=2 | E=2.2 | F=2.3 | G=3 | H=1.8 | I=3.2
+r46: A=Rhode Island | B=0 | C=0 | D=7.9 | E=9 | F=5.5 | G=5.4 | H=6.2 | I=4.1
+r47: A=South Carolina | B=1.9 | C=2.1 | D=2.5 | E=3.8 | F=3.4 | G=3.1 | H=3.2 | I=3.1
+r48: A=South Dakota | B=0 | C=0 | D=4.8 | E=15.1 | F=8 | G=10.3 | H=12.1 | I=11
+r49: A=Tennessee | B=1.6 | C=1.8 | D=2.2 | E=2.2 | F=2.1 | G=2.8 | H=1.8 | I=2.7
+r50: A=Texas | B=0.5 | C=0.6 | D=1.4 | E=1.6 | F=1.2 | G=1.4 | H=1.6 | I=1.5
+r51: A=Utah | B=0.3 | C=1 | D=1.5 | E=4.5 | F=2.8 | G=6.1 | H=6.2 | I=4.2
+r52: A=Vermont | B=4.7 | C=4.7 | D=9.2 | E=10.3 | F=5.9 | G=4.6 | H=6.7 | I=12.5
+r53: A=Virginia | B=0.7 | C=0.9 | D=1.8 | E=2.4 | F=1.8 | G=2.8 | H=3.2 | I=2.9
+r54: A=Washington | B=0.3 | C=0.7 | D=1.3 | E=2.6 | F=1.3 | G=1.7 | H=2.2 | I=2.1
+r55: A=West Virginia | B=1.5 | C=2.7 | D=6.2 | E=5 | F=3.1 | G=5.3 | H=5.2 | I=5.8
+r56: A=Wisconsin | B=0.6 | C=0.7 | D=2 | E=3.1 | F=1.9 | G=3 | H=2.7 | I=3.5
+r57: A=Wyoming | B=3.6 | C=3.6 | D=3.2 | E=4.2 | F=3.4 | G=6.2 | H=6.7 | I=9.8
+r58: (blank)
+r59: A=NOTE: Sample excludes group quarters and households in which the household reference perso...
+r60: A=Source: U.S. Census Bureau, Survey of Income and Program Participation, Survey Year 2023, ...
+r61: A=Internet Release Date: 07/24/2025
+
+### Sheet "Table 3A": 61 rows x 7 columns (Excel rows 1..61, columns A..G)
+merged cells: A61:G61, A1:G1, B3:B4, A3:A4, A2:G2, A59:G59, A60:G60, C3:G3
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 3 through 4. (Leading dots i...
+r2: A=Table 3A. Standard Error for Ownership Rates for Assets at Financial Institutions, by Stat...
+r3: A=State | B=Number of Households (thousands) | C=Percent Owning Assets at Financial Institutions
+r4: C=Total | D=Checking | E=Savings Accounts | F=Money Market Deposit Accounts | G=Certificates of Deposit
+r5: A=Total | B=134100 | C=0.2 | D=0.2 | E=0.4 | F=0.3 | G=0.3
+r6: A=State
+r7: A=Alabama | B=2103 | C=2 | D=2.4 | E=2.2 | F=2.5 | G=2.9
+r8: A=Alaska | B=228 | C=0 | D=5.1 | E=6.2 | F=1.7 | G=(D)
+r9: A=Arizona | B=3076 | C=1.6 | D=1.7 | E=2.3 | F=2.1 | G=1.8
+r10: A=Arkansas | B=1285 | C=2 | D=2.4 | E=5.7 | F=3 | G=1.7
+r11: A=California | B=14510 | C=0.5 | D=0.6 | E=0.8 | F=1 | G=0.7
+r12: A=Colorado | B=2343 | C=1.6 | D=1.6 | E=2.5 | F=2 | G=1.7
+r13: A=Connecticut | B=1571 | C=1.4 | D=1.4 | E=3.9 | F=2.5 | G=3.8
+r14: A=Delaware | B=403 | C=6 | D=6 | E=3.3 | F=6 | G=(D)
+r15: A=District of Columbia | B=355 | C=2.5 | D=2.5 | E=7.6 | F=12.7 | G=6.5
+r16: A=Florida | B=9336 | C=0.8 | D=1 | E=1.9 | F=1.4 | G=1
+r17: A=Georgia | B=4335 | C=1.4 | D=1.7 | E=2.1 | F=1.6 | G=1.5
+r18: A=Hawaii | B=559 | C=0 | D=0 | E=6.1 | F=3.8 | G=3
+r19: A=Idaho | B=774 | C=1.6 | D=1.1 | E=4.2 | F=4.8 | G=2
+r20: A=Illinois | B=5074 | C=0.8 | D=0.9 | E=1.8 | F=1.4 | G=1.8
+r21: A=Indiana | B=2913 | C=3.2 | D=3.2 | E=3.6 | F=1.8 | G=1.7
+r22: A=Iowa | B=1297 | C=1.6 | D=1.7 | E=3.6 | F=2.5 | G=3.3
+r23: A=Kansas | B=1113 | C=1.4 | D=1.2 | E=3.8 | F=1.6 | G=2.5
+r24: A=Kentucky | B=1871 | C=1 | D=1.1 | E=5.5 | F=2.2 | G=1.5
+r25: A=Louisiana | B=1800 | C=2.6 | D=2.6 | E=4.8 | F=1.3 | G=1.2
+r26: A=Maine | B=667 | C=0 | D=0 | E=3.2 | F=2.7 | G=3.5
+r27: A=Maryland | B=2419 | C=1.2 | D=1.2 | E=2.1 | F=2.1 | G=2.1
+r28: A=Massachusetts | B=2723 | C=0.9 | D=1.1 | E=2.4 | F=2.2 | G=2.2
+r29: A=Michigan | B=4286 | C=1.3 | D=1.4 | E=1.8 | F=1.3 | G=1.6
+r30: A=Minnesota | B=2489 | C=0.6 | D=0.7 | E=1.9 | F=2.2 | G=1.1
+r31: A=Mississippi | B=1163 | C=3.6 | D=3.6 | E=4.4 | F=2.6 | G=1.6
+r32: A=Missouri | B=2605 | C=1.4 | D=1.9 | E=3.8 | F=2.3 | G=2.1
+r33: A=Montana | B=539 | C=1.9 | D=2 | E=2.1 | F=2.2 | G=1.4
+r34: A=Nebraska | B=727 | C=0 | D=1.8 | E=5.4 | F=5.7 | G=6.2
+r35: A=Nevada | B=1263 | C=2.7 | D=2.1 | E=4.2 | F=2.7 | G=1.6
+r36: A=New Hampshire | B=589 | C=0 | D=1.8 | E=7.4 | F=4.7 | G=2.6
+r37: A=New Jersey | B=3511 | C=1 | D=1 | E=2.5 | F=2 | G=2.3
+r38: A=New Mexico | B=933 | C=0.9 | D=1.9 | E=10.2 | F=4.3 | G=2.8
+r39: A=New York | B=7976 | C=0.7 | D=1 | E=1.6 | F=1.1 | G=1.3
+r40: A=North Carolina | B=4607 | C=1.2 | D=1.1 | E=2 | F=2.9 | G=1.8
+r41: A=North Dakota | B=326 | C=0 | D=0 | E=4.6 | F=8.5 | G=10.5
+r42: A=Ohio | B=4983 | C=0.7 | D=0.9 | E=2.6 | F=1.6 | G=1.5
+r43: A=Oklahoma | B=1635 | C=2 | D=1.2 | E=2.8 | F=1.7 | G=3.1
+r44: A=Oregon | B=1802 | C=0.5 | D=0.9 | E=2.4 | F=1.4 | G=1.5
+r45: A=Pennsylvania | B=5143 | C=0.7 | D=0.8 | E=2.2 | F=1.9 | G=1.9
+r46: A=Rhode Island | B=444 | C=0 | D=0 | E=6.3 | F=3.8 | G=8.9
+r47: A=South Carolina | B=2248 | C=1.9 | D=2.1 | E=2.5 | F=2.1 | G=1.8
+r48: A=South Dakota | B=298 | C=0 | D=0 | E=8 | F=(D) | G=(D)
+r49: A=Tennessee | B=2918 | C=1.6 | D=1.8 | E=2.2 | F=1.3 | G=0.8
+r50: A=Texas | B=11030 | C=0.5 | D=0.6 | E=1.5 | F=1.1 | G=0.9
+r51: A=Utah | B=1247 | C=0.3 | D=1 | E=1.5 | F=3.7 | G=4.6
+r52: A=Vermont | B=273 | C=4.7 | D=4.7 | E=15.2 | F=7.5 | G=6.5
+r53: A=Virginia | B=3464 | C=0.7 | D=0.9 | E=2 | F=2.5 | G=1.6
+r54: A=Washington | B=3227 | C=0.3 | D=0.7 | E=1.5 | F=2.3 | G=1.8
+r55: A=West Virginia | B=742 | C=1.5 | D=2.7 | E=6 | F=1.9 | G=3.6
+r56: A=Wisconsin | B=2609 | C=0.6 | D=0.7 | E=2.1 | F=2.6 | G=2.9
+r57: A=Wyoming | B=291 | C=3.6 | D=3.6 | E=3.3 | F=1.1 | G=2.7
+r58: (blank)
+r59: A=NOTE: Sample excludes group quarters and households in which the household reference perso...
+r60: A=Source: U.S. Census Bureau, Survey of Income and Program Participation, Survey Year 2023, ...
+r61: A=Internet Release Date: 07/24/2025
+
+### Sheet "Table 4A": 62 rows x 14 columns (Excel rows 1..62, columns A..N)
+merged cells: A61:N61, K4:M4, A62:N62, A2:N2, A3:A5, H4:J4, A59:N59, A60:N60, B3:B5, C3:N3, A1:K1, D4:G4
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 3 through 4. (Leading dots i...
+r2: A=Table 4A. Standard Error for Percent Distribution of Household Net Worth, by Amount of Net...
+r3: A=State | B=Number of Households (thousands) | C=Household Net Worth
+r4: C=Zero or Negative | D=$1 to $24,999 | H=$25,000 to $99,999 | K=$100,000 to $499,999 | N=$500,000 or over
+r5: C=Total | D=Total | E=$1 to $4,999 | F=$5,000 to $9,999 | G=$10,000 to $24,999 | H=Total | I=$25,000 to $49,999 | J=$50,000 to $99,999 | K=Total | L=$100,000 to $249,999 | M=$250,000 to $499,999 | N=Total
+r6: A=Total | B=134100 | C=0.3 | D=0.3 | E=0.2 | F=0.2 | G=0.2 | H=0.3 | I=0.2 | J=0.2 | K=0.4 | L=0.3 | M=0.3 | N=0.4
+r7: A=State
+r8: A=Alabama | B=2103 | C=2.3 | D=2.3 | E=1.5 | F=1.5 | G=0.9 | H=2.4 | I=2 | J=2.1 | K=3.9 | L=3.3 | M=2.3 | N=2.1
+r9: A=Alaska | B=228 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r10: A=Arizona | B=3076 | C=2.2 | D=2.3 | E=1.8 | F=1.2 | G=1.9 | H=2.2 | I=1.6 | J=2 | K=3.4 | L=1.9 | M=3 | N=2.2
+r11: A=Arkansas | B=1285 | C=3.5 | D=3.3 | E=3.1 | F=0.7 | G=2.5 | H=4.3 | I=2.9 | J=2.8 | K=5.5 | L=3.9 | M=3.9 | N=2.8
+r12: A=California | B=14510 | C=0.9 | D=0.9 | E=0.6 | F=0.5 | G=0.7 | H=1 | I=0.6 | J=0.6 | K=1.1 | L=0.7 | M=0.8 | N=1.1
+r13: A=Colorado | B=2343 | C=1.9 | D=3.2 | E=0.9 | F=1 | G=2.5 | H=1.6 | I=1.2 | J=1.6 | K=1.9 | L=1.6 | M=1.3 | N=2.6
+r14: A=Connecticut | B=1571 | C=3.2 | D=1.8 | E=2 | F=1.2 | G=1 | H=3.9 | I=3.4 | J=1.7 | K=3.9 | L=3 | M=2.1 | N=4
+r15: A=Delaware | B=403 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r16: A=District of Columbia | B=355 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r17: A=Florida | B=9336 | C=1.3 | D=1.5 | E=1.1 | F=0.9 | G=0.7 | H=1.3 | I=0.9 | J=1.1 | K=1.8 | L=1.2 | M=1.3 | N=1.8
+r18: A=Georgia | B=4335 | C=2.1 | D=1.8 | E=1.5 | F=0.9 | G=1.5 | H=1.6 | I=1 | J=1.4 | K=2.2 | L=1.9 | M=1.4 | N=2.3
+r19: A=Hawaii | B=559 | C=0.7 | D=3 | E=(D) | F=(D) | G=(D) | H=3.6 | I=(D) | J=(D) | K=4.9 | L=(D) | M=(D) | N=5.3
+r20: A=Idaho | B=774 | C=3.3 | D=1.8 | E=0.8 | F=2.1 | G=2.3 | H=2.7 | I=2.5 | J=1.4 | K=4.2 | L=3.2 | M=2.6 | N=8.3
+r21: A=Illinois | B=5074 | C=1.6 | D=1.4 | E=1.1 | F=0.8 | G=0.8 | H=1.6 | I=0.9 | J=1.4 | K=2.1 | L=1.9 | M=1.9 | N=1.7
+r22: A=Indiana | B=2913 | C=2.8 | D=2.6 | E=2.3 | F=0.7 | G=1.7 | H=2.7 | I=1.6 | J=1.9 | K=2.2 | L=1.5 | M=1.5 | N=1.9
+r23: A=Iowa | B=1297 | C=2.1 | D=4 | E=2.5 | F=3.3 | G=1.9 | H=2 | I=1.3 | J=2 | K=2.8 | L=3.4 | M=1.7 | N=5.1
+r24: A=Kansas | B=1113 | C=3.4 | D=2.7 | E=1.5 | F=2.2 | G=1.2 | H=3.5 | I=1.6 | J=2.3 | K=5.6 | L=3 | M=4.1 | N=3.6
+r25: A=Kentucky | B=1871 | C=3.2 | D=3.9 | E=2.4 | F=1.1 | G=3.3 | H=3.9 | I=2.1 | J=2.9 | K=4.1 | L=3.5 | M=1.7 | N=3.5
+r26: A=Louisiana | B=1800 | C=2.8 | D=3.4 | E=2.7 | F=1.3 | G=1.8 | H=2.2 | I=2.1 | J=2.3 | K=3.5 | L=2.8 | M=3 | N=2.9
+r27: A=Maine | B=667 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r28: A=Maryland | B=2419 | C=2 | D=1.7 | E=1.6 | F=0.6 | G=1.5 | H=2.3 | I=1.2 | J=1.6 | K=2.5 | L=2.1 | M=2.3 | N=3.1
+r29: A=Massachusetts | B=2723 | C=1.6 | D=2.1 | E=2 | F=1 | G=1.1 | H=2.4 | I=1.8 | J=1.5 | K=2.4 | L=1.9 | M=1.8 | N=3.7
+r30: A=Michigan | B=4286 | C=1.9 | D=1.7 | E=1.1 | F=1.4 | G=0.7 | H=2.1 | I=1 | J=1.7 | K=2.4 | L=1.7 | M=1.7 | N=1.9
+r31: A=Minnesota | B=2489 | C=1.9 | D=2 | E=1.2 | F=1.2 | G=1.1 | H=2.2 | I=1 | J=1.8 | K=3.3 | L=2.5 | M=3.1 | N=2.6
+r32: A=Mississippi | B=1163 | C=3.4 | D=3.1 | E=2 | F=0.5 | G=2.5 | H=2.5 | I=0.9 | J=2.2 | K=3.7 | L=3.2 | M=2.1 | N=1.7
+r33: A=Missouri | B=2605 | C=2.1 | D=3.5 | E=2.8 | F=1.1 | G=2.1 | H=2.3 | I=1.5 | J=2.7 | K=4.8 | L=3.6 | M=2.9 | N=3.8
+r34: A=Montana | B=539 | C=1.8 | D=6.2 | E=3.2 | F=4.6 | G=2.4 | H=3.5 | I=1.3 | J=3.7 | K=6.5 | L=3 | M=4 | N=6.6
+r35: A=Nebraska | B=727 | C=4 | D=2.7 | E=(D) | F=(D) | G=(D) | H=2.3 | I=(D) | J=(D) | K=8.7 | L=(D) | M=(D) | N=5.7
+r36: A=Nevada | B=1263 | C=5.8 | D=2.2 | E=(D) | F=(D) | G=(D) | H=2.3 | I=(D) | J=(D) | K=4.6 | L=(D) | M=(D) | N=3.7
+r37: A=New Hampshire | B=589 | C=1.2 | D=6.1 | E=(D) | F=(D) | G=(D) | H=3.1 | I=(D) | J=(D) | K=4.9 | L=(D) | M=(D) | N=10.6
+r38: A=New Jersey | B=3511 | C=2.7 | D=2.1 | E=1.2 | F=0.9 | G=1.6 | H=1.8 | I=1.5 | J=1.7 | K=3 | L=1.9 | M=2.4 | N=3.4
+r39: A=New Mexico | B=933 | C=3 | D=4.3 | E=(D) | F=(D) | G=(D) | H=5.2 | I=(D) | J=(D) | K=3.8 | L=(D) | M=(D) | N=5.1
+r40: A=New York | B=7976 | C=1.5 | D=1.8 | E=1.2 | F=1 | G=0.8 | H=1.8 | I=1.4 | J=1.1 | K=1.7 | L=1 | M=1.3 | N=1.5
+r41: A=North Carolina | B=4607 | C=2 | D=2.3 | E=0.9 | F=0.9 | G=2.1 | H=1.9 | I=1.3 | J=1.6 | K=2.8 | L=2.6 | M=1.9 | N=2.7
+r42: A=North Dakota | B=326 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r43: A=Ohio | B=4983 | C=1.9 | D=2.3 | E=1.5 | F=1.5 | G=1.5 | H=1.8 | I=1.1 | J=1.6 | K=2.8 | L=1.8 | M=2.6 | N=2
+r44: A=Oklahoma | B=1635 | C=2.3 | D=2.5 | E=1.7 | F=2 | G=1.3 | H=2 | I=1.3 | J=1.9 | K=3.3 | L=2.3 | M=2 | N=3
+r45: A=Oregon | B=1802 | C=2.7 | D=3.7 | E=1.7 | F=0.7 | G=3.2 | H=1.6 | I=1 | J=1.5 | K=2.7 | L=1.6 | M=2 | N=2.5
+r46: A=Pennsylvania | B=5143 | C=1.4 | D=1.5 | E=1.3 | F=1.3 | G=1 | H=1.8 | I=1.5 | J=1.3 | K=2.5 | L=2.4 | M=1.8 | N=1.7
+r47: A=Rhode Island | B=444 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r48: A=South Carolina | B=2248 | C=2.1 | D=3.1 | E=2 | F=1.6 | G=1.2 | H=2.3 | I=1.9 | J=1.8 | K=3 | L=2.1 | M=2.6 | N=2.6
+r49: A=South Dakota | B=298 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r50: A=Tennessee | B=2918 | C=2.6 | D=2.8 | E=1.5 | F=1.5 | G=1.4 | H=1.7 | I=1.5 | J=1.4 | K=2.2 | L=1.7 | M=2 | N=2.1
+r51: A=Texas | B=11030 | C=1.2 | D=1.2 | E=0.7 | F=0.6 | G=1 | H=1.2 | I=0.8 | J=0.9 | K=1.7 | L=1.3 | M=1.1 | N=1.5
+r52: A=Utah | B=1247 | C=3.8 | D=3.1 | E=(D) | F=(D) | G=(D) | H=2.5 | I=(D) | J=(D) | K=1.9 | L=(D) | M=(D) | N=5
+r53: A=Vermont | B=273 | C=(D) | D=(D) | E=(D) | F=(D) | G=(D) | H=(D) | I=(D) | J=(D) | K=(D) | L=(D) | M=(D) | N=(D)
+r54: A=Virginia | B=3464 | C=2.1 | D=1.9 | E=1 | F=1.2 | G=1.2 | H=2.5 | I=1.1 | J=2.3 | K=2.9 | L=2.7 | M=1.3 | N=2.2
+r55: A=Washington | B=3227 | C=1.3 | D=1.9 | E=1.5 | F=0.5 | G=1 | H=1.5 | I=1.1 | J=0.8 | K=2.6 | L=1.8 | M=1.7 | N=1.8
+r56: A=West Virginia | B=742 | C=5.6 | D=3.4 | E=1.7 | F=1.3 | G=3.2 | H=3.1 | I=1.4 | J=1.9 | K=6.8 | L=5 | M=5.2 | N=3
+r57: A=Wisconsin | B=2609 | C=2.1 | D=2.6 | E=1.3 | F=1.6 | G=2.1 | H=2.6 | I=1.4 | J=1.9 | K=2.5 | L=1.9 | M=2.3 | N=2.3
+r58: A=Wyoming | B=291 | C=5.9 | D=6.2 | E=(D) | F=(D) | G=(D) | H=9.9 | I=(D) | J=(D) | K=6.5 | L=(D) | M=(D) | N=12
+r59: (blank)
+r60: A=NOTE: Sample excludes group quarters and households in which the household reference perso...
+r61: A=Source: U.S. Census Bureau, Survey of Income and Program Participation, Survey Year 2023, ...
+r62: A=Internet Release Date: 07/24/2025
+
+### Sheet "Table 5A": 61 rows x 11 columns (Excel rows 1..61, columns A..K)
+merged cells: A61:K61, C3:C4, B3:B4, A3:A4, A59:K59, G3:G4, H3:H4, A2:K2, D3:F3, A60:K60, I3:K3, A1:K1
+(whole sheet shown; Excel row numbers)
+r1: A=Table with row headers in column A and column headers in rows 3 through 4. (Leading dots i...
+r2: A=Table 5A. Standard Error for Mean Value of Assets for Households, by Type of Asset Owned a...
+r3: A=State | B=Net Worth | C=Net Worth (Excluding Equity in Own Home) | D=Assets at Financial Institutions | G=Equity in Own Home | H=Equity in Motor Vehicles | I=Retirement accounts
+r4: D=Total | E=Checking Accounts | F=Other Interest-Earning Accounts | I=Total | J=IRA or Keogh Accounts | K=401(k) & Thrift Savings Plan
+r5: A=Total | B=8617 | C=7501 | D=1306 | E=306.5 | F=1485 | G=3922 | H=267.3 | I=7984 | J=8910 | K=6893
+r6: A=State
+r7: A=Alabama | B=24680 | C=19390 | D=4121 | E=1187 | F=4150 | G=18970 | H=1756 | I=24130 | J=28470 | K=30130
+r8: A=Alaska | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r9: A=Arizona | B=57380 | C=48080 | D=8871 | E=1621 | F=10060 | G=15050 | H=1863 | I=38850 | J=70430 | K=34050
+r10: A=Arkansas | B=57680 | C=53850 | D=7210 | E=1909 | F=11470 | G=14880 | H=1235 | I=96630 | J=(B) | K=(B)
+r11: A=California | B=32320 | C=25610 | D=3709 | E=974.1 | F=4091 | G=23970 | H=618.7 | I=17390 | J=22530 | K=13880
+r12: A=Colorado | B=89690 | C=76180 | D=9176 | E=770 | F=9308 | G=19450 | H=1189 | I=73680 | J=40440 | K=63250
+r13: A=Connecticut | B=98490 | C=89280 | D=9638 | E=1399 | F=10610 | G=15270 | H=2050 | I=42130 | J=62610 | K=62140
+r14: A=Delaware | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r15: A=District of Columbia | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r16: A=Florida | B=36940 | C=32980 | D=4602 | E=880.9 | F=5712 | G=14050 | H=1647 | I=40480 | J=57970 | K=24750
+r17: A=Georgia | B=33930 | C=28430 | D=3838 | E=1446 | F=3982 | G=11980 | H=1138 | I=28750 | J=53010 | K=35710
+r18: A=Hawaii | B=103200 | C=57800 | D=22360 | E=3818 | F=23850 | G=91200 | H=1643 | I=44500 | J=(B) | K=(B)
+r19: A=Idaho | B=112500 | C=95660 | D=25990 | E=2326 | F=28790 | G=36350 | H=2963 | I=58230 | J=(B) | K=49720
+r20: A=Illinois | B=46690 | C=41510 | D=8737 | E=1406 | F=10470 | G=11030 | H=1429 | I=43150 | J=57460 | K=27430
+r21: A=Indiana | B=50600 | C=44960 | D=9921 | E=1370 | F=11860 | G=11270 | H=1865 | I=50270 | J=65200 | K=57480
+r22: A=Iowa | B=76080 | C=67860 | D=7560 | E=2595 | F=6865 | G=14050 | H=2024 | I=31890 | J=32090 | K=32910
+r23: A=Kansas | B=64300 | C=69100 | D=34050 | E=3566 | F=45500 | G=25300 | H=1329 | I=57750 | J=120700 | K=24130
+r24: A=Kentucky | B=63170 | C=57830 | D=14200 | E=1597 | F=20210 | G=21720 | H=1859 | I=48140 | J=(B) | K=27330
+r25: A=Louisiana | B=45130 | C=35270 | D=9292 | E=4526 | F=8616 | G=23520 | H=1737 | I=41130 | J=(B) | K=17740
+r26: A=Maine | B=318700 | C=299300 | D=21640 | E=5405 | F=24190 | G=71440 | H=2941 | I=(B) | J=(B) | K=(B)
+r27: A=Maryland | B=115000 | C=106100 | D=14850 | E=2870 | F=13360 | G=34390 | H=1537 | I=70470 | J=90820 | K=57420
+r28: A=Massachusetts | B=83830 | C=68700 | D=7606 | E=2169 | F=8473 | G=33290 | H=1358 | I=71560 | J=78510 | K=70050
+r29: A=Michigan | B=47190 | C=45560 | D=4773 | E=1174 | F=5083 | G=10480 | H=1392 | I=53210 | J=69250 | K=32590
+r30: A=Minnesota | B=75590 | C=66410 | D=5025 | E=1312 | F=5570 | G=14460 | H=885 | I=63710 | J=50980 | K=64050
+r31: A=Mississippi | B=32890 | C=30370 | D=5539 | E=1301 | F=7696 | G=12320 | H=1619 | I=33700 | J=(B) | K=14730
+r32: A=Missouri | B=77240 | C=69460 | D=10630 | E=1108 | F=13230 | G=10100 | H=1498 | I=65870 | J=53840 | K=54620
+r33: A=Montana | B=186200 | C=115000 | D=5995 | E=1009 | F=7558 | G=(B) | H=7499 | I=60290 | J=(B) | K=(B)
+r34: A=Nebraska | B=99570 | C=100600 | D=8719 | E=2079 | F=11880 | G=15790 | H=3324 | I=(B) | J=(B) | K=(B)
+r35: A=Nevada | B=63800 | C=46430 | D=12540 | E=5636 | F=8865 | G=25440 | H=942.4 | I=84560 | J=(B) | K=(B)
+r36: A=New Hampshire | B=138000 | C=96070 | D=11030 | E=3323 | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r37: A=New Jersey | B=81920 | C=71380 | D=15380 | E=2371 | F=18040 | G=31160 | H=1253 | I=75050 | J=52790 | K=82450
+r38: A=New Mexico | B=121200 | C=106500 | D=12310 | E=3063 | F=13460 | G=24910 | H=1934 | I=69150 | J=(B) | K=(B)
+r39: A=New York | B=31840 | C=26780 | D=4587 | E=1386 | F=5091 | G=24020 | H=865.6 | I=32860 | J=44470 | K=21550
+r40: A=North Carolina | B=54180 | C=43810 | D=5077 | E=1329 | F=5506 | G=18940 | H=3380 | I=47640 | J=48750 | K=26780
+r41: A=North Dakota | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r42: A=Ohio | B=39520 | C=32270 | D=6280 | E=2819 | F=5577 | G=12650 | H=1115 | I=28520 | J=46110 | K=29550
+r43: A=Oklahoma | B=43630 | C=39650 | D=5511 | E=2239 | F=7238 | G=12760 | H=1673 | I=38940 | J=102600 | K=17050
+r44: A=Oregon | B=75520 | C=69320 | D=12380 | E=1266 | F=13450 | G=28490 | H=1718 | I=73420 | J=78530 | K=46830
+r45: A=Pennsylvania | B=30380 | C=27310 | D=3425 | E=1099 | F=3762 | G=8718 | H=815.8 | I=26130 | J=34740 | K=25850
+r46: A=Rhode Island | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r47: A=South Carolina | B=40840 | C=33270 | D=4723 | E=900.4 | F=5222 | G=13810 | H=3363 | I=27200 | J=55020 | K=19250
+r48: A=South Dakota | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r49: A=Tennessee | B=55990 | C=46050 | D=6578 | E=1970 | F=6237 | G=30320 | H=1251 | I=37500 | J=37870 | K=37850
+r50: A=Texas | B=35390 | C=31790 | D=4823 | E=1333 | F=5935 | G=9298 | H=891.6 | I=33580 | J=24750 | K=31310
+r51: A=Utah | B=74590 | C=56250 | D=17980 | E=1964 | F=17320 | G=12790 | H=2148 | I=67490 | J=42470 | K=75430
+r52: A=Vermont | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r53: A=Virginia | B=58410 | C=51250 | D=13670 | E=1734 | F=15670 | G=18800 | H=1847 | I=44510 | J=39750 | K=37410
+r54: A=Washington | B=44660 | C=41190 | D=9721 | E=1382 | F=9517 | G=23770 | H=1552 | I=39450 | J=37010 | K=30380
+r55: A=West Virginia | B=33400 | C=25270 | D=12790 | E=2386 | F=15180 | G=9962 | H=1783 | I=47550 | J=(B) | K=(B)
+r56: A=Wisconsin | B=34570 | C=27490 | D=7914 | E=1492 | F=7600 | G=14640 | H=1959 | I=33310 | J=30690 | K=33710
+r57: A=Wyoming | B=(B) | C=(B) | D=(B) | E=(B) | F=(B) | G=(B) | H=(B) | I=(B) | J=(B) | K=(B)
+r58: (blank)
+r59: A=NOTE: In dollars. Estimates are conditional on asset ownership and net worth below the 99t...
+r60: A=Source: U.S. Census Bureau, Survey of Income and Program Participation, Survey Year 2023, ...
+r61: A=Internet Release Date: 07/24/2025

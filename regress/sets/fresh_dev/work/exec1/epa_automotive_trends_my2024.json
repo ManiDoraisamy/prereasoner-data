@@ -1,0 +1,94 @@
+{
+ "id": "epa_automotive_trends_my2024",
+ "file": "epa_automotive_trends_my2024.csv",
+ "questions": [
+  {
+   "question": "number of 2024 vehicle configurations equipped with a manual transmission",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "74",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('epa_automotive_trends_my2024.csv')\nresult = int((df['TRANS_TYPE_DESC'] == 'Manual').sum())",
+   "qid": "epa_automotive_trends_my2024#1",
+   "pass1": true,
+   "result": 74,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average cylinder count across 2024 vehicle configurations that report cylinders",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5.4921875",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('epa_automotive_trends_my2024.csv')\nresult = float(df['NUM_CYLINDRS_ROTORS'].dropna().mean())",
+   "qid": "epa_automotive_trends_my2024#2",
+   "pass1": true,
+   "result": 5.4921875,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all 2024 vehicle configurations powered by an engine with 8 or more cylinders, what is the total count of cylinders?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2348",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('epa_automotive_trends_my2024.csv')\nresult = int(df.loc[df['NUM_CYLINDRS_ROTORS'] >= 8, 'NUM_CYLINDRS_ROTORS'].sum())",
+   "qid": "epa_automotive_trends_my2024#3",
+   "pass1": true,
+   "result": 2348,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total number of forward transmission gears across all 2024 vehicle test configurations that have more than 6 gears?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9539",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('epa_automotive_trends_my2024.csv')\nresult = int(df.loc[df['TOTAL_NUM_TRANS_GEARS'] > 6, 'TOTAL_NUM_TRANS_GEARS'].sum())",
+   "qid": "epa_automotive_trends_my2024#4",
+   "pass1": true,
+   "result": 9539,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which automotive manufacturer has the highest number of vehicle test configurations listed in the model year 2024 report?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Volkswagen Group of America, Inc.",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('epa_automotive_trends_my2024.csv')\nresult = str(df['CAFE Mfr Name'].value_counts().index[0])",
+   "qid": "epa_automotive_trends_my2024#5",
+   "pass1": true,
+   "result": "Volkswagen Group of America, Inc.",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 drive types by number of 2024 vehicle configurations",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"All Wheel Drive\", \"2-Wheel Drive, Rear\", \"2-Wheel Drive, Front\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('epa_automotive_trends_my2024.csv')\nresult = df['DRIVE_SYSTEM_DESC'].value_counts().nlargest(3).index.tolist()",
+   "qid": "epa_automotive_trends_my2024#6",
+   "pass1": true,
+   "result": [
+    "All Wheel Drive",
+    "2-Wheel Drive, Rear",
+    "2-Wheel Drive, Front"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

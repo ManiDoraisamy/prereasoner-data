@@ -1,0 +1,93 @@
+{
+ "id": "eia_recs_2020_housing_characteristics_hc2_1",
+ "file": "eia_recs_2020_housing_characteristics_hc2_1.xlsx",
+ "questions": [
+  {
+   "question": "total us homes built in 2000 or later (million)",
+   "sheet": "data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "26.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nyears = ['2000 to 2009', '2010 to 2015', '2016 to 2020']\nmask = df[0].astype(str).str.strip().isin(years)\nresult = round(df.loc[mask, 1].astype(float).sum(), 2)",
+   "qid": "eia_recs_2020_housing_characteristics_hc2_1#1",
+   "pass1": true,
+   "result": 26.25,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average housing units across the 4 census regions (million)",
+   "sheet": "data",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "30.88",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nregions = ['Northeast', 'Midwest', 'South', 'West']\nmask = df[0].astype(str).str.strip().isin(regions)\nresult = round(df.loc[mask, 1].astype(float).mean(), 2)",
+   "qid": "eia_recs_2020_housing_characteristics_hc2_1#2",
+   "pass1": true,
+   "result": 30.88,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many major exterior wall material categories are reported for more than 10 million homes nationwide?",
+   "sheet": "data",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Major outside wall construction'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Major roofing material'].index[0]\nsub_df = df.iloc[start_idx + 1:end_idx].copy()\nsub_df = sub_df[pd.to_numeric(sub_df[1], errors='coerce').notna()]\nresult = int((sub_df[1].astype(float) > 10).sum())",
+   "qid": "eia_recs_2020_housing_characteristics_hc2_1#3",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all housing types in the United States, how many million homes have three or more bedrooms?",
+   "sheet": "data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "76.51",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Number of bedrooms'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Number of other rooms (excluding bathrooms)'].index[0]\nsub_df = df.iloc[start_idx + 1:end_idx].copy()\nbedrooms = ['3', '4', '5 or more']\nmask = sub_df[0].astype(str).str.strip().isin(bedrooms)\nresult = round(sub_df.loc[mask, 1].astype(float).sum(), 2)",
+   "qid": "eia_recs_2020_housing_characteristics_hc2_1#4",
+   "pass1": true,
+   "result": 76.51,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between the Northeast and the West, which Census region has more total housing units?",
+   "sheet": "data",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "West",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nne_val = float(df.loc[df[0].astype(str).str.strip() == 'Northeast', 1].values[0])\nw_val = float(df.loc[df[0].astype(str).str.strip() == 'West', 1].values[0])\nresult = 'Northeast' if ne_val > w_val else 'West'",
+   "qid": "eia_recs_2020_housing_characteristics_hc2_1#5",
+   "pass1": true,
+   "result": "West",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 2 exterior wall materials nationwide",
+   "sheet": "data",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Siding (aluminum, fiber cement, vinyl, or steel)\", \"Brick\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Major outside wall construction'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Major roofing material'].index[0]\nsub_df = df.iloc[start_idx + 1:end_idx].copy()\nsub_df['val'] = pd.to_numeric(sub_df[1], errors='coerce')\nsub_df = sub_df.dropna(subset=['val'])\ntop2 = sub_df.sort_values(by='val', ascending=False).head(2)\nresult = top2[0].astype(str).str.strip().tolist()",
+   "qid": "eia_recs_2020_housing_characteristics_hc2_1#6",
+   "pass1": true,
+   "result": [
+    "Siding (aluminum, fiber cement, vinyl, or steel)",
+    "Brick"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "census_annual_retail_trade_sales_2022",
+ "file": "census_annual_retail_trade_sales_2022.xlsx",
+ "questions": [
+  {
+   "question": "how many 3-digit naics retail subsectors had sales over 500,000 million dollars in 2022?",
+   "sheet": "Sales                      ",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = 3\ndf.columns = df.iloc[header_row]\ndf_data = df.iloc[header_row + 1:].copy()\n\ndf_data['naics_clean'] = df_data['NAICS Code'].astype(str).str.strip()\nsubsectors = df_data[df_data['naics_clean'].str.match(r'^\\d{3}$')]\n\ncol_2022 = [c for c in df_data.columns if '2022' in str(c)][0]\nsales_2022 = pd.to_numeric(subsectors[col_2022], errors='coerce')\nresult = int((sales_2022 > 500000).sum())",
+   "qid": "census_annual_retail_trade_sales_2022#1"
+  },
+  {
+   "question": "What was the total 2022 sales in millions of dollars across all three-digit NAICS retail subsectors that each had annual sales under 200,000 million dollars?",
+   "sheet": "Sales                      ",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "510664",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = 3\ndf.columns = df.iloc[header_row]\ndf_data = df.iloc[header_row + 1:].copy()\n\ndf_data['naics_clean'] = df_data['NAICS Code'].astype(str).str.strip()\nsubsectors = df_data[df_data['naics_clean'].str.match(r'^\\d{3}$')].copy()\n\ncol_2022 = [c for c in df_data.columns if '2022' in str(c)][0]\nsubsectors['sales'] = pd.to_numeric(subsectors[col_2022], errors='coerce')\nresult = int(subsectors[subsectors['sales'] < 200000]['sales'].sum())",
+   "qid": "census_annual_retail_trade_sales_2022#2"
+  },
+  {
+   "question": "average annual sales for vending machine operators from 2018 to 2022",
+   "sheet": "Sales                      ",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8134",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = 3\ndf.columns = df.iloc[header_row]\ndf_data = df.iloc[header_row + 1:].copy()\n\nrow = df_data[df_data['NAICS Code'].astype(str).str.strip() == '4542']\nyears = [c for c in df_data.columns if any(y in str(c) for y in ['2018', '2019', '2020', '2021', '2022'])]\nvals = [pd.to_numeric(row[c].values[0]) for c in years]\nresult = int(sum(vals) / len(vals))",
+   "qid": "census_annual_retail_trade_sales_2022#3"
+  },
+  {
+   "question": "What was the combined 2022 sales in millions of dollars across all five-digit NAICS categories under clothing stores?",
+   "sheet": "Sales                      ",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "189583",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = 3\ndf.columns = df.iloc[header_row]\ndf_data = df.iloc[header_row + 1:].copy()\n\ndf_data['naics_clean'] = df_data['NAICS Code'].astype(str).str.strip()\nclothing_5digit = df_data[df_data['naics_clean'].str.match(r'^4481\\d$')].copy()\n\ncol_2022 = [c for c in df_data.columns if '2022' in str(c)][0]\nresult = int(pd.to_numeric(clothing_5digit[col_2022]).sum())",
+   "qid": "census_annual_retail_trade_sales_2022#4"
+  },
+  {
+   "question": "In which year did department store sales reach their peak during the 1992 to 2022 period?",
+   "sheet": "Sales                      ",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2000",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = 3\ndf.columns = df.iloc[header_row]\ndf_data = df.iloc[header_row + 1:].copy()\n\ndept_stores = df_data[df_data['NAICS Code'].astype(str).str.strip() == '4521'].iloc[0]\n\nyear_cols = [c for c in df.columns if re.search(r'\\b(19\\d\\d|20\\d\\d)\\b', str(c))]\nsales_by_year = {}\nfor c in year_cols:\n    year_match = re.search(r'(19\\d\\d|20\\d\\d)', str(c)).group(1)\n    sales_by_year[year_match] = pd.to_numeric(dept_stores[c])\n\nresult = max(sales_by_year, key=sales_by_year.get)",
+   "qid": "census_annual_retail_trade_sales_2022#5"
+  },
+  {
+   "question": "did electronic shopping and mail-order houses have higher sales than automobile dealers in 2022?",
+   "sheet": "Sales                      ",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_annual_retail_trade_sales_2022.xlsx', sheet_name='Sales                      ', header=None)\nheader_row = 3\ndf.columns = df.iloc[header_row]\ndf_data = df.iloc[header_row + 1:].copy()\n\ncol_2022 = [c for c in df_data.columns if '2022' in str(c)][0]\ndf_data['naics_clean'] = df_data['NAICS Code'].astype(str).str.strip()\n\nonline_sales = pd.to_numeric(df_data[df_data['naics_clean'] == '4541'][col_2022].values[0])\nauto_sales = pd.to_numeric(df_data[df_data['naics_clean'] == '4411'][col_2022].values[0])\n\nresult = 'yes' if online_sales > auto_sales else 'no'",
+   "qid": "census_annual_retail_trade_sales_2022#6"
+  }
+ ]
+}

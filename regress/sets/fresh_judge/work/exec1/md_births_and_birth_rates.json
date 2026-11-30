@@ -1,0 +1,90 @@
+{
+ "id": "md_births_and_birth_rates",
+ "file": "md_births_and_birth_rates.csv",
+ "questions": [
+  {
+   "question": "total maryland births between 2000 and 2009",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "752627",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = int(df[(df['Year'] >= 2000) & (df['Year'] <= 2009)]['Number of Births'].sum())",
+   "qid": "md_births_and_birth_rates#1",
+   "pass1": true,
+   "result": 752627,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average annual birth rate in Maryland during the 1990s?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "14.88",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = float(df[(df['Year'] >= 1990) & (df['Year'] <= 1999)]['Birth Rate'].mean())",
+   "qid": "md_births_and_birth_rates#2",
+   "pass1": true,
+   "result": 14.88,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many years had a birth rate of 25.0 or higher",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = int((df['Birth Rate'] >= 25.0).sum())",
+   "qid": "md_births_and_birth_rates#3",
+   "pass1": true,
+   "result": 11,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many total live births were recorded in Maryland across the years from 2010 through 2016?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "511597",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = int(df[(df['Year'] >= 2010) & (df['Year'] <= 2016)]['Number of Births'].sum())",
+   "qid": "md_births_and_birth_rates#4",
+   "pass1": true,
+   "result": 511597,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which year did Maryland record its highest number of live births?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "1990",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = str(df.loc[df['Number of Births'].idxmax(), 'Year'])",
+   "qid": "md_births_and_birth_rates#5",
+   "pass1": true,
+   "result": "1990",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did the birth rate ever drop below 12.0",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('md_births_and_birth_rates.csv')\nresult = 'yes' if (df['Birth Rate'] < 12.0).any() else 'no'",
+   "qid": "md_births_and_birth_rates#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "id_sde_all_staff_salary_summary_2024_25",
+ "answers": [
+  {
+   "id": "id_sde_all_staff_salary_summary_2024_25#1",
+   "answer": "[\"JOINT SCHOOL DISTRICT NO. 2\", \"BOISE INDEPENDENT DISTRICT\", \"BONNEVILLE JOINT DISTRICT\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nh_idx = next(i for i, r in df.iterrows() if r.astype(str).str.contains('Provider Name').any())\n\nprov_col = next(c for c in df.columns if 'Provider Name' in str(df.iloc[h_idx, c]))\nactual_col = next(c for c in df.columns if 'Actual' in str(df.iloc[h_idx, c]))\n\ndata = df.iloc[h_idx + 1:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\ndata['actual'] = pd.to_numeric(data[actual_col], errors='coerce')\n\nresult = data.sort_values(by='actual', ascending=False).head(3)[prov_col].tolist()"
+  },
+  {
+   "id": "id_sde_all_staff_salary_summary_2024_25#2",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nh_idx = next(i for i, r in df.iterrows() if r.astype(str).str.contains('Provider Name').any())\n\nactual_col = next(c for c in df.columns if 'Actual' in str(df.iloc[h_idx, c]))\n\ndata = df.iloc[h_idx + 1:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\ndata['actual'] = pd.to_numeric(data[actual_col], errors='coerce')\n\nresult = int((data['actual'] >= 1000).sum())"
+  },
+  {
+   "id": "id_sde_all_staff_salary_summary_2024_25#3",
+   "answer": "12522",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nh_idx = next(i for i, r in df.iterrows() if r.astype(str).str.contains('Provider Name').any())\n\nactual_col = next(c for c in df.columns if 'Actual' in str(df.iloc[h_idx, c]))\nfte_col = next(c for c in df.columns if 'FTE' in str(df.iloc[h_idx, c]))\n\ndata = df.iloc[h_idx + 1:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\ndata['actual'] = pd.to_numeric(data[actual_col], errors='coerce')\ndata['fte'] = pd.to_numeric(data[fte_col], errors='coerce')\n\nresult = int(data[data['fte'] >= 1000]['actual'].sum())"
+  },
+  {
+   "id": "id_sde_all_staff_salary_summary_2024_25#4",
+   "answer": "2.532",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nh_idx = next(i for i, r in df.iterrows() if r.astype(str).str.contains('Provider Name').any())\n\nactual_col = next(c for c in df.columns if 'Actual' in str(df.iloc[h_idx, c]))\nfte_col = next(c for c in df.columns if 'FTE' in str(df.iloc[h_idx, c]))\n\ndata = df.iloc[h_idx + 1:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\ndata['actual'] = pd.to_numeric(data[actual_col], errors='coerce')\ndata['fte'] = pd.to_numeric(data[fte_col], errors='coerce')\n\nresult = float(data[data['actual'] < 10]['fte'].mean())"
+  },
+  {
+   "id": "id_sde_all_staff_salary_summary_2024_25#5",
+   "answer": "12.66",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nh_idx = next(i for i, r in df.iterrows() if r.astype(str).str.contains('Provider Name').any())\n\nactual_col = next(c for c in df.columns if 'Actual' in str(df.iloc[h_idx, c]))\nfte_col = next(c for c in df.columns if 'FTE' in str(df.iloc[h_idx, c]))\n\ndata = df.iloc[h_idx + 1:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\ndata['actual'] = pd.to_numeric(data[actual_col], errors='coerce')\ndata['fte'] = pd.to_numeric(data[fte_col], errors='coerce')\n\nresult = float(data[data['actual'] < 10]['fte'].sum())"
+  },
+  {
+   "id": "id_sde_all_staff_salary_summary_2024_25#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('id_sde_all_staff_salary_summary_2024_25.xlsx', sheet_name='Overview', header=None)\nh_idx = next(i for i, r in df.iterrows() if r.astype(str).str.contains('Provider Name').any())\n\nfte_col = next(c for c in df.columns if 'FTE' in str(df.iloc[h_idx, c]))\n\ndata = df.iloc[h_idx + 1:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\ndata['fte'] = pd.to_numeric(data[fte_col], errors='coerce')\n\nresult = 'yes' if (data['fte'] >= 4000).any() else 'no'"
+  }
+ ]
+}

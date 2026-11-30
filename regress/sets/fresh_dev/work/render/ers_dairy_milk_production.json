@@ -1,0 +1,18 @@
+{
+ "file": "ers_dairy_milk_production.xlsx",
+ "sheets": [
+  {
+   "name": "quarterly table",
+   "rows": 183,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "data",
+   "rows": 716,
+   "cols": 8,
+   "shown_whole": true
+  }
+ ],
+ "chars": 94467
+}

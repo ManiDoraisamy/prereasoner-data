@@ -1,0 +1,521 @@
+Recorded Date,GASO Name,GASO NPI,Service Counties,Service ZIPs,Rate Type,Contracted Ambulance Provider NPI,Contracted Ambulance Provider Name,A0428 (BLS-NE),A0429 (BLS-E),A0426 (ALS1-NE),A0427 (ALS1-E),A0433 (ALS2),A0434 (SCT),A0998 (Non-TX),A0425 (Mileage),Effective Date,Additional Comments
+07/14/2025,Douglas County Hospital District 2,1386699858,Douglas,98858,resident,,,,1105.26,,,,,,24.21,01/01/2024,
+09/18/2024,City of Walla Walla Fire Department,1720004112,Walla Walla,"99323, 99324, 99329, 99348, 99360, 99361, 99362, 99363",resident,,,758,796,822,884,962,,75,12,01/01/2025,
+09/18/2024,City of Walla Walla Fire Department,1720004112,Walla Walla,"99323, 99324, 99329, 99348, 99360, 99361, 99362, 99363",nonresident,,,962,1012,1074,1114,1188,,75,12,01/01/2025,
+09/18/2024,City of Bremerton,1750354536,Kitsap,"98310, 98312, 98337",resident,,,895,895,1115,1115,1280,,,18,01/01/2025,
+09/18/2024,Mukilteo Fire Department,1699886408,Snohomish,98275,resident,,,1063,1063,1583,1583,1744,,,27,06/03/2024,
+09/18/2024,Ferry County Emergency Medical Services District 1,1356476477,Ferry,99166,resident,,,955,1055,1180,1200,1245,1500,,20,01/11/2023,"Our agency additionally bills for the following line items:
+
+Extra Ambulance Attendant	A0424	$75.00
+12-Lead EKG-Ferry	93005	$100.00
+Defibrillation-Ferry	A0384	$125.00
+CPR-Ferry	92950	$425.00
+IV-Ferry	A0394	$100.00
+Supraglottic-Ferry	A0398	$75.00
+BVM-Ferry	A0398	$50.00
+Oxygen-Ferry	A0422	$50.00
+C-Collar	A0382	$25.00
+Epinephrine	A0382	$50.00
+Oral Glucose	A0382	$25.00
+Naloxone	A0382	$100.00
+Nitroglycerin	A0382	$25.00"
+09/18/2024,JEFFERSON COUNTY FIRE PROTECTION DISTRICT #4,1760517981,Jefferson,98320,resident,,,0,700,0,800,900,0,0,18,07/01/2019,
+09/18/2024,Cowlitz County Fire District 6,1194815589,Cowlitz,"98611, 98626, 98645",resident,,,1700,1700,1700,1700,1700,,605,20.17,01/01/2023,"Non-TX (A0998) - We bill for treat, no transport - that's only if we gave medication of some sort. If we respond to a call and it's a refusal then we don't charge. There has to be medication given for us to bill the call."
+09/18/2024,Cowlitz 2 Fire & Rescue,1417921644,Cowlitz,"98626, 98632",resident,,,1518.38,1518.38,1518.38,1518.38,1518.38,0,0,18,01/01/2025,
+09/18/2024,City of Anacortes Fire Department,1811320021,Skagit,"98221, 98232, 98238",resident,,,750.22,842.46,1008.5,1076.14,1211.43,,,19.68,01/01/2024,
+09/18/2024,City of Anacortes Fire Department,1811320021,Skagit,"98221, 98232, 98238",nonresident,,,1045.39,1106.89,1430.34,1436.49,1512.74,,,22.14,01/01/2024,
+09/19/2024,Pierce County Fire District 5,1740256015,"Pierce, Kitsap","98332, 98333, 98335",resident,,,750,750,1389,1389,1522,,,21,06/08/2021,
+09/19/2024,Snoqualmie Pass Fire and Rescue,1750614509,"Kittitas, King","98068, 98925, 98940",resident,,,,772,,,,,,24,01/01/2025,
+09/19/2024,Snoqualmie Pass Fire and Rescue,1750614509,"Kittitas, King","98068, 98925, 98940",nonresident,,,,1152,,,,,,24,01/01/2025,
+09/19/2024,West Thurston Regional Fire Authority,1588960561,Thurston,"98501, 98502, 98512, 98531, 98556, 98579, 98589",resident,,,800,,,,,,,,01/01/2023,We also charge $18 per mile for residents and $20 per mile for non-residents
+09/19/2024,West Thurston Regional Fire Authority,1588960561,Thurston,"98501, 98502, 98512, 98531, 98556, 98579, 98589",nonresident,,,1000,,,,,,,,01/01/2023,We also charge $18 per mile for residents and $20 per mile for non-residents
+09/19/2024,Mason County Fire Protection District 6,1285932178,Mason,98592,resident,,,650,650,,,,,,20,01/01/2018,
+09/19/2024,Pacific County Fire District #1,1699749432,Pacific,"98624, 98631, 98637, 98640, 98641, 98644",resident,,,425,600,700,700,1100,1200,,15,09/01/2022,
+09/23/2024,Cowlitz County Fire District 3,1972278802,Cowlitz,"98645, 98649",resident,,,1190,1190,1372,1372,,,,25,06/01/2022,
+09/24/2024,Town of Creston,1134238983,Lincoln,"99103, 99117, 99185",resident,,,562.5,562.5,650,650,,,,15,03/23/2017,
+09/24/2024,Pierce County Fire District No 3,1063485837,Pierce,"98388, 98439, 98466, 98467, 98496, 98498, 98499",resident,,,950,950,1250,1250,1385,,,25,01/01/2024,These rates will remain in effect through 2025.  The milage rate is per mile.  We do not bill for non-transport and we don't do SCT.
+09/24/2024,Pend Oreille County Fire district 2,1720085269,"Stevens, Pend Oreille","99009, 99114, 99119, 99139, 99152, 99153, 99156, 99180",resident,,,2000,2000,3000,3000,3500,4000,350,35,11/01/2021,
+09/24/2024,City of Bothell,1184715476,"King, Snohomish","98011, 98012, 98021",resident,,,933,,,,,,,20,01/01/2025,
+09/24/2024,City of Bothell,1184715476,"King, Snohomish","98011, 98012, 98021",contract1,1699760892,TriMed,1450,,,,,,,23,01/01/2025,
+09/24/2024,Pierce County Fire District 23,1841473691,"Pierce, Lewis","98304, 98328, 98330, 98397, 98398",resident,,,,869.46,,,,,,24.35,07/01/2024,Systems Design EMS is our billing agency. Rate changes are typically effective 1 July every year.
+09/24/2024,City of Bellevue Fire Department,1427328467,King,"98004, 98005, 98006, 98007, 98008, 98009, 98039, 98056, 98059",resident,,,950,950,,,,,,15,01/01/2021,
+09/24/2024,City of Bellevue Fire Department,1427328467,King,"98004, 98005, 98006, 98007, 98008, 98009, 98039, 98056, 98059",contract1,1336214204,Tri Med Ambulance,950,950,,,,,,15,01/01/2021,
+09/24/2024,CITY OF EVERETT FIRE DEPARTMENT,1770561706,Snohomish,"98201, 98203, 98204, 98205, 98206, 98207, 98208, 98271",resident,,,,824.26,,1078.81,1187.91,,,22.42,01/01/2024,"Contracted private GASO, Northwest Ambulance, may request reasonable price changes based on market conditions and price or cost analysis on an 
+annual basis after December 31st, 2024."
+05/29/2025,Spokane City Fire Department,1770618490,Spokane,"99201, 99202, 99208, 99217, 99218, 99219, 99220, 99223, 99228",contract1,1770618490,American Medical Response Service INC,4795.28,4795.28,4795.28,4795.28,4795.28,,,47.72,06/01/2025,
+09/24/2024,CITY OF EVERETT FIRE DEPARTMENT,1770561706,Snohomish,"98201, 98203, 98204, 98205, 98206, 98207, 98208, 98271",contract1,1679770549,Northwest Ambulance,997,997,,,,2459,,21.6,12/31/2024,"Contracted private GASO, Northwest Ambulance, may request reasonable price changes based on market conditions and price or cost analysis on an 
+annual basis after December 31st, 2024."
+09/25/2024,City of Pasco,1043340045,Franklin,99301,resident,,,1400,1400,1400,1400,1400,,,25,01/01/2025,
+09/25/2024,City of Pasco,1043340045,Franklin,99301,nonresident,,,2380,2380,2380,2380,2380,,,25,01/01/2025,
+09/25/2024,Franklin County Public Hospital District #1,1033462320,Franklin,"99326, 99330, 99343, 99344",resident,,,800,800,,,,,300,20,10/01/2024,
+09/25/2024,Franklin County Public Hospital District #1,1033462320,Franklin,"99326, 99330, 99343, 99344",nonresident,,,1600,1600,,,,,300,20,10/01/2024,
+09/25/2024,Grays Harbor Fire Protection District No 2,1952374829,Grays Harbor,"98520, 98563",resident,,,1300,1300,1500,1500,1700,1800,0,22,01/01/2023,
+09/26/2024,Vashon Island Fire & Rescue,1801071931,King,98070,resident,,,,1000,,,,,,20,01/01/2024,
+09/26/2024,South Kitsap Fire and Rescue,1528153657,Kitsap,"98312, 98322, 98337, 98353, 98359, 98366, 98367, 98384, 98386",resident,,,,895,,1115,1280,,,20,05/01/2024,Rates Resolution 2024-04
+09/26/2024,Clallam County Fire Protection District No. 4,1104862184,Clallam,98363,resident,,,850,850,1120,1120,1245,,,25,06/26/2024,
+09/26/2024,Kirkland Fire,1801196472,King,"98033, 98034",resident,,,907.74,907.74,,,,,,21.19,01/01/2025,Rates for Trimed are the existing rates as well as rates going forward in 2025. They have no plan to increase rates.
+09/26/2024,Kirkland Fire,1801196472,King,"98033, 98034",contract1,1699760892,Tri-Med,1450,1450,,,,,,23,01/01/2025,Rates for Trimed are the existing rates as well as rates going forward in 2025. They have no plan to increase rates.
+09/26/2024,North County Regional Fire Authority,1578748729,Snohomish,"98223, 98292",resident,,,995,995,1476,1476,1573,,,26,01/01/2024,
+09/26/2024,Lincoln County Fire Protection District #1,1427265560,Lincoln,99032,resident,,,600,,700,,800,,,16,03/01/2015,
+09/26/2024,Snohomish County Fire Protection District 5,1346339959,Snohomish,"98272, 98293, 98294",resident,,,,771.88,,1141.03,1275.29,,,21.49,01/01/2025,
+09/26/2024,Central Kitsap Fire & Rescue 1,1942288972,Kitsap,"98310, 98311, 98312, 98315, 98370, 98380, 98383",resident,,,895,895,,1115,1280,,,20,01/01/2024,
+09/27/2024,Whitman County Public Hospital District No 2,1003016866,Whitman,"99104, 99130",resident,,,800,850,1000,,1000,,,18,12/07/2022,
+09/27/2024,City of Port Angeles,1053399089,Clallam,"98362, 98363",resident,,,800,800,1070,1070,1195,,,19.5,01/01/2024,
+09/30/2024,City of Burlington Fire Department,1558836940,Skagit,"98229, 98232, 98233, 98273, 98284",resident,,,750.22,842.46,1008.5,1076.14,1211.43,,,19.68,01/01/2024,
+09/30/2024,City of Burlington Fire Department,1558836940,Skagit,"98229, 98232, 98233, 98273, 98284",nonresident,,,1045.39,1106.89,1430.34,1436.49,1512.74,,,22.14,01/01/2024,
+10/01/2024,Lewis County FPD 1,1891857322,Lewis,"98532, 98570",resident,,,975,975,1375,1375,1575,,250,25,10/01/2024,
+10/01/2024,City of Raymond Fire Department,1306992045,"Grays Harbor, Pacific","98554, 98561, 98577, 98586",resident,,,800,800,1000,1000,1200,1300,0,16,01/01/2017,
+10/01/2024,Graham Fire & Rescue,1538133061,Pierce,"98338, 98360, 98375, 98387, 98446",resident,,,,900,,1200,1350,,,24,07/01/2022,
+10/02/2024,Douglas County Fire District #5/Mansfield Ambulance,1225631674,Douglas,"98813, 98830, 98843, 98858, 99115",resident,,,700,950,,1150,1350,,250,18,12/01/2020,
+10/02/2024,Mountain View Fire and Rescue,1154071157,King,"98010, 98022, 98042, 98092",resident,,,,1100,,,,,,21,01/01/2025,
+10/02/2024,Pierce County Fire District 14,1457328973,Pierce,"98371, 98404, 98443",resident,,,975,975,,,,,,26,01/01/2025,We do not set rates or have a contracted rate for our contracted private GASO
+10/02/2024,Snohomish County Fire Protection District 26,1932281417,"King, Snohomish","98251, 98256, 98288, 98293, 98294",resident,,,,771.88,,1141.03,1275.29,,,21.49,01/01/2025,
+10/02/2024,City of Clarkston,1043442759,Asotin,99403,resident,,,660,850,795,1050,1225,850,660,23,11/01/2024,
+10/02/2024,BENTON COUNTY FIRE DIST NO 2,1104033240,Benton,99320,resident,,,,750,,850,1050,,125,14,02/13/2023,
+10/02/2024,BENTON COUNTY FIRE DIST NO 2,1104033240,Benton,99320,nonresident,,,,950,,1050,1150,,125,14,02/13/2023,
+10/02/2024,City of Sedro-Woolley,1093113300,Skagit,"98235, 98255, 98263, 98284",resident,,,750.22,842.46,1008.5,1076.14,1211.43,,,19.68,01/01/2024,
+10/02/2024,City of Sedro-Woolley,1093113300,Skagit,"98235, 98255, 98263, 98284",nonresident,,,1045.39,1106.89,1430.34,1436.49,1512.74,,,22.14,01/01/2024,
+10/02/2024,Lewis County Fire District #4,1154468627,Lewis,98356,resident,,,,1300,,,,,,18,01/01/2000,
+10/02/2024,Lewis County Fire District #4,1154468627,Lewis,98356,nonresident,,,,1600,,,,,,18,01/01/2000,
+10/02/2024,Snohomish County Fire District #4,1952374712,Snohomish,"98201, 98290, 98296",resident,,,916,916,1295,1295,1405,,,23,01/01/2025,
+10/04/2024,Deer Park Ambulance,1184714438,"Spokane, Stevens","99003, 99006, 99009, 99013, 99026, 99034, 99110, 99148, 99173",resident,,,2700,2700,2700,2700,2700,,,18.5,08/03/2022,
+10/04/2024,City of Aberdeen Ambulance,1144297938,Grays Harbor,98520,resident,,,950,950,1150,1150,1350,1450,0,20,01/01/2025,
+10/04/2024,City of Aberdeen Ambulance,1144297938,Grays Harbor,98520,nonresident,,,1150,1150,1350,1350,1550,1650,0,20,01/01/2025,
+10/04/2024,KING COUNTY FIRE PROTECTION DISTRICT 50/Skykomish Fire Department,1598731614,King,"98224, 98288",resident,,,,800,,,,,,20,12/01/2023,
+10/04/2024,Aero Skagit Emergency Services,1174676316,"Skagit, Whatcom","98237, 98255, 98267, 98283, 98284",resident,,,750.22,842.46,1008.5,1076.14,1211.43,,,19.68,01/01/2024,"County government has indicated there will be no increase in 2025, so the rates inputted are for 2024 and will be the same in 2025."
+10/04/2024,Aero Skagit Emergency Services,1174676316,"Skagit, Whatcom","98237, 98255, 98267, 98283, 98284",nonresident,,,1045.39,1106.89,1430.34,1436.49,1512.74,,,22.14,01/01/2024,"County government has indicated there will be no increase in 2025, so the rates inputted are for 2024 and will be the same in 2025."
+10/04/2024,Lewis County Fire District No. 2,1356724017,Lewis,"98581, 98591, 98593, 98596",resident,,,1175,1175,1575,1575,1775,0,0,23,01/01/2025,"Data entered is rates effective 1-1-2025. Previously, these are the same rates for non-residents, but residents were $100 less per transport code and our mileage was $21. Also, effective 1-1-2025 we are eliminating balance billing for residents only."
+10/04/2024,Valley Regional Fire Authority,1528120656,"Pierce, King","98001, 98002, 98092",resident,,,1400,1400,,,,,,23,01/01/2025,
+10/06/2024,SNOHOMISH COUNTY FIRE DISTRICT NO 24,1497042758,"Skagit, Snohomish","98223, 98241",resident,,,960,960,1580,1580,1680,0,0,29,11/18/2019,
+10/07/2024,City of Kennewick,1477548253,Benton,"99336, 99337, 99338",resident,,,660,660,660,660,660,660,,10,01/01/2018,City of Kennewick transports when emergency calls are received from 911 dispatch. City of Kennewick bills only when transport services are received.
+10/07/2024,City of Kennewick,1477548253,Benton,"99336, 99337, 99338",nonresident,,,990,990,990,990,990,990,,10,01/01/2018,City of Kennewick transports when emergency calls are received from 911 dispatch. City of Kennewick bills only when transport services are received.
+10/07/2024,Benton County Fire Protection District #4,1487946588,Benton,"99320, 99353",resident,,,750,850,850,950,1050,0,0,20,01/01/2025,
+10/07/2024,Stevens County Fire District 7,1962161380,"Ferry, Stevens","99101, 99109, 99114, 99157, 99167",nonresident,,,100,1000,,,,,,18,04/01/2024,
+10/07/2024,Stevens County Fire District 7,1962161380,"Ferry, Stevens","99101, 99109, 99114, 99157, 99167",contract1,1962161380,Stevens County Fire District 7,100,1000,,,,,,18,04/01/2024,
+10/07/2024,Columbia County Fire District #3,1043298102,Columbia,"99328, 99347, 99359, 99361",resident,,,950,1000,,1120,,1200,,15,08/28/2019,
+10/08/2024,Lynden Fire Department,1962476317,Whatcom,98264,resident,,,,853,,,,,,20,01/01/2025,
+10/08/2024,LINCOLN COUNTY FIRE PROTECTION DISTRICT NO 8,1548790421,Lincoln,99103,resident,,,700,700,800,800,800,800,,17,05/18/2022,
+10/08/2024,LINCOLN COUNTY FIRE PROTECTION DISTRICT NO 8,1548790421,Lincoln,99103,contract1,1548790421,,700,700,800,800,800,800,,16,05/18/2022,
+10/08/2024,Kitsap County Fire Protection Dist 2,1578813929,Kitsap,98110,resident,,,,895,,1115,1280,,,18,01/01/2024,
+10/08/2024,Whatcom County Fire District 17,1548716087,Whatcom,98248,resident,,,780,853,,1063,1347,,354,20,01/01/2025,
+10/08/2024,City of Pullman Ambulance,1689721250,Whitman,"99161, 99163, 99164",resident,,,900,900,1050,1050,1200,,,17,02/01/2018,"We assign ALS 1, ALS 2, and BLS service costs by patient pick-up location (In service area vs Outside service area). Mileage rate remains the same. Outside of service area fees are $150 higher than In service area fees."
+10/08/2024,Jefferson County Fire District #2,1336575000,Jefferson,98376,resident,,,700,700,,800,900,,,19,05/01/2022,
+10/08/2024,Fire District #1 Benton County,1366687717,Benton,"99302, 99336, 99337, 99338",resident,,,1200,1200,1200,1200,1200,,,20,10/01/2024,
+10/09/2024,West Mason Fire,1205301074,Mason,"98541, 98548, 98555, 98560, 98563, 98584, 98592",resident,,,850,850,,,,,,18.5,01/01/2023,"Our rates were looked at by commissioners last January. We are considering a non-transport fee, but we have not yet."
+10/09/2024,Benton County Fire Protection District 6,1255657003,Benton,"99345, 99346",resident,,,700,700,700,700,700,700,0,11,05/11/2015,
+10/09/2024,Benton County Fire Protection District 6,1255657003,Benton,"99345, 99346",nonresident,,,1000,1000,1000,1000,1000,1000,0,11,05/11/2015,
+10/09/2024,Walla Walla County Fire District 4,1912357344,Walla Walla,99362,resident,,,700,800,,900,1100,,150,12,10/08/2024,
+10/09/2024,Walla Walla County Fire District 4,1912357344,Walla Walla,99362,nonresident,,,900,1000,,1100,1300,,250,12,10/08/2024,
+10/09/2024,Snohomish County Fire District 19,1922199520,Snohomish,"98223, 98287, 98292",resident,,,950,950,,1050,1125,,,24,01/01/2025,
+10/09/2024,College Place Fire Department,1194183178,Walla Walla,"99324, 99362",resident,,,700,800,,,,,,12,10/09/2024,
+10/09/2024,College Place Fire Department,1194183178,Walla Walla,"99324, 99362",nonresident,,,900,1000,,,,,,12,10/09/2024,
+10/09/2024,Snohomish County Fire Protection District No 21,1023556289,Snohomish,98223,resident,,,995,995,1500,1500,1600,0,0,26,01/01/2025,
+10/09/2024,Pierce County Fire Protection District 16,1366415994,Pierce,"98329, 98349, 98351, 98394, 98395",resident,,,,857,,1140,1428,,,27,01/01/2025,
+10/09/2024,Mossyrock Emergency Services,1598737611,Lewis,"98564, 98582, 98585",resident,,,650,875,,1275,1475,,,18,06/09/2016,The contracted agency rarely (>5 per year) transports for the Fire District and only in the circumstance that the Fire District is not able to respond to the 911 call.  The private ambulance transport revenue does not go to the fire district in any way.  The Fire District pays the private ambulance co. to provide ALS services to the Fire District 911 calls that need it.
+10/09/2024,Mossyrock Emergency Services,1598737611,Lewis,"98564, 98582, 98585",nonresident,,,750,975,,1375,1575,,,18,06/09/2016,The contracted agency rarely (>5 per year) transports for the Fire District and only in the circumstance that the Fire District is not able to respond to the 911 call.  The private ambulance transport revenue does not go to the fire district in any way.  The Fire District pays the private ambulance co. to provide ALS services to the Fire District 911 calls that need it.
+10/09/2024,Mossyrock Emergency Services,1598737611,Lewis,"98564, 98582, 98585",contract1,1588105670,Adventure Medics,1175,1175,,1800,2150,2950,,18,12/01/2022,The contracted agency rarely (>5 per year) transports for the Fire District and only in the circumstance that the Fire District is not able to respond to the 911 call.  The private ambulance transport revenue does not go to the fire district in any way.  The Fire District pays the private ambulance co. to provide ALS services to the Fire District 911 calls that need it.
+10/09/2024,Pend Oreille Fire District #3,1215476379,Pend Oreille,"99006, 99009, 99156, 99180",resident,,,1000,1000,1200,1200,1350,1700,,20,01/01/2024,
+10/10/2024,City of Buckley Fire Department,1932487873,Pierce,"98022, 98321, 98323, 98396",resident,,,,1218.8,,1705.28,1705.28,,,34.38,01/01/2025,"Effective January 1, 2025, we anticipate beginning to also utilize Olympic Ambulance Service for ambulance transports.  They report that they will also be submitting their rates to include our service area.  The City of Buckley Fire Department intends to continue to provide BLS-E, ALS-1E and ALS-2 transports when resources are available.  Our rates above mirror Olympic Ambulance's rates that will be applied to our service area and will become effective on January 1, 2025."
+10/10/2024,Snohomish County Fire District #17,1134343254,Snohomish,"98223, 98252, 98258, 98291",resident,,,,1250,,1675,1775,,,26.5,03/01/2024,
+10/10/2024,Cowlitz County Fire District #5,1568434348,Cowlitz,98625,resident,,,1200,1200,1200,1200,1200,,,18,07/01/2023,
+10/10/2024,The City of Montesano Ambulance Services,1033101191,Grays Harbor,98563,resident,,,904,1023,1194,1230,1554,1701,,25,01/01/2025,We have a standby rate that is not typically used often but is intended for standby time at a facility it is the same rate for inside and outside residents for 2025 that rate is 114.00
+10/10/2024,The City of Montesano Ambulance Services,1033101191,Grays Harbor,98563,nonresident,,,1268,1427,1477,1612,1853,1937,,25,01/01/2025,We have a standby rate that is not typically used often but is intended for standby time at a facility it is the same rate for inside and outside residents for 2025 that rate is 114.00
+10/10/2024,KITSAP COUNTY FIRE DISTRICT 18,1023080397,Kitsap,"98345, 98364, 98370",resident,,,,800,,950,1100,,,19,01/01/2025,
+10/10/2024,City of Olympia,1558123885,Thurston,"98501, 98502, 98503, 98506, 98512, 98513, 98516, 98530, 98576, 98589",resident,,,1300,1300,,,,,,28.75,10/01/2024,
+10/10/2024,Camas Washougal Fire Department,1801941315,Clark,"98606, 98607, 98671",resident,,,765,1021,1021,1021,,,270,26,01/01/2025,
+10/10/2024,Camas Washougal Fire Department,1801941315,Clark,"98606, 98607, 98671",nonresident,,,765,1630,1630,1630,,,270,28,01/01/2025,
+10/10/2024,Grant County Fire District 8,1215906656,Grant,"99321, 99349",resident,,,620,990,0,1175,1700,0,0,20,01/01/2025,
+10/10/2024,East Grays Habor Fire Rescue,1316911563,Grays Harbor,"98541, 98557",resident,,,1267.56,1427.1,1476.27,1611.77,1853.26,1893.7,,24.04,01/01/2025,
+10/10/2024,Whatcom County Fire Protection District No. 7,1114990090,Whatcom,"98220, 98225, 98226, 98227, 98228, 98229, 98230, 98231, 98240, 98244, 98247, 98248, 98262, 98264, 98266, 98276, 98281, 98295",resident,,,780,853,1063,1063,1347,,354,20,01/01/2025,
+10/10/2024,King County Fire Prot Dist 27,1184409989,King,98024,resident,,,,950,,,,,,,01/01/2024,
+10/10/2024,King County Fire Prot Dist 27,1184409989,King,98024,contract1,1699760892,TriMed Ambulance,,1450,,,,,,,07/01/2024,
+10/10/2024,Snohomish County Fire Protection District 15,1629486642,Snohomish,"98271, 98292",resident,,,995,995,1500,1500,1600,0,0,25,01/01/2025,
+10/10/2024,Clallam County Fire District 3,1881801454,"Jefferson, Clallam","98324, 98362, 98382",resident,,,1100,1100,1400,1400,1450,,,24,01/01/2025,"Clallam County Fire District #3 maintains a contractual partnership with Olympic Ambulance for ambulance transports. As currently structured, Olympic Ambulance maintains the ability to set their own rates. While there are no regulated rates in contract language, or by code, ordinance, county etc., Olympic Ambulance and the District have both agreed to include Olympic rates with a description of our relationship for your review to ensure transparency and prevent risk of misinterpretation."
+10/10/2024,Clallam County Fire District 3,1881801454,"Jefferson, Clallam","98324, 98362, 98382",contract1,1912083023,Olympic Ambulance Service,1218.8,1218.8,1705.28,1705.28,1705.28,1876.05,,34.38,01/01/2022,"Clallam County Fire District #3 maintains a contractual partnership with Olympic Ambulance for ambulance transports. As currently structured, Olympic Ambulance maintains the ability to set their own rates. While there are no regulated rates in contract language, or by code, ordinance, county etc., Olympic Ambulance and the District have both agreed to include Olympic rates with a description of our relationship for your review to ensure transparency and prevent risk of misinterpretation."
+10/10/2024,King County Fire District 45,1396454740,King,"98014, 98019",resident,,,1030.47,1030.47,,,,,,20.61,01/01/2025,Do not collect out of pocket charges and do not charge any person employed in district.
+10/10/2024,GRANT COUNTY FIRE PROTECTION DISTRICT 6,1134861909,Grant,99135,resident,,,650,850,,,,,300,15,11/12/2020,
+10/10/2024,Spokane County Fire District 2,1770543928,Spokane,99012,resident,,,,450,,600,600,,,10,01/01/2012,
+10/10/2024,Spokane County Fire District 2,1770543928,Spokane,99012,contract1,1770518490,American Medical Response,,2387,,2387,2387,,,23.45,07/01/2024,
+10/10/2024,East Pierce Fire and Rescue,1871569137,Pierce,"98321, 98323, 98352, 98354, 98360, 98371, 98385, 98390, 98391",resident,,,,850,,1050,1150,,,22,07/01/2015,
+10/11/2024,Whatcom County Fire Protection District No. 14,1881858108,Whatcom,"98244, 98295",resident,,,780,853,,,,,,20,01/01/2025,
+10/11/2024,North Whatcom Fire & Rescue Services,1699838235,Whatcom,"98226, 98230, 98231, 98240, 98247, 98248, 98264",resident,,,,853,,,,,,20,01/01/2025,We are a 911 dispatched Fire/EMS department.
+10/11/2024,LEWIS COUNTY FIRE DISTRICT 15,1679956064,"Cowlitz, Lewis","98565, 98581, 98591, 98593, 98596",resident,,,,1025,,1680,2325,,,21,01/01/2025,
+10/11/2024,Thurston County Fire Protection District 12,1124574413,Thurston,"98501, 98530, 98531, 98576, 98589",resident,,,1000,1000,,,,,,25,10/01/2024,
+10/11/2024,Spokane County Fire District No-4,1902304108,Spokane,"99003, 99005, 99006, 99009, 99021, 99025, 99156, 99208",resident,,,2700,2700,2700,2700,2700,,450,18.5,01/01/2024,Contracted Private GASO Oxygen Admiration $62.57
+10/11/2024,Spokane County Fire District No-4,1902304108,Spokane,"99003, 99005, 99006, 99009, 99021, 99025, 99156, 99208",nonresident,,,2900,2900,2900,2900,2900,,550,18.5,01/01/2024,Contracted Private GASO Oxygen Admiration $62.57
+10/11/2024,Spokane County Fire District No-4,1902304108,Spokane,"99003, 99005, 99006, 99009, 99021, 99025, 99156, 99208",contract1,1770518490,AMR,2880.96,2880.96,2880.96,2880.96,2880.96,,,19.74,06/01/2024,Contracted Private GASO Oxygen Admiration $62.57
+03/19/2025,Chehalis Fire Department,1346021615,Lewis,"98531, 98544, 98568, 98579",contract1,1356446405,MEDIX AMBULANCE,,1654.2,,1964.37,,,,48.51,05/01/2025,
+10/11/2024,Snohomish Regional Fire & Rescue,1225129810,Snohomish,"98012, 98021, 98072, 98077, 98201, 98208, 98258, 98272, 98290, 98296",resident,,,928.52,928.52,1293.5,1293.5,1400.6,,,22.91,01/01/2025,Nonresident rates are for those that live in unprotected land meaning they don't pay into a fire protection agency. We have unprotected land that boarders our fire district.
+10/11/2024,Snohomish Regional Fire & Rescue,1225129810,Snohomish,"98012, 98021, 98072, 98077, 98201, 98208, 98258, 98272, 98290, 98296",nonresident,,,1358.5,1358.5,1723.48,1723.48,1830.58,,,25.65,01/01/2025,Nonresident rates are for those that live in unprotected land meaning they don't pay into a fire protection agency. We have unprotected land that boarders our fire district.
+10/11/2024,Othello Ambulance Service,1811108822,Adams,99344,resident,,,1550.75,1550.75,,,,,,55.5,01/01/2024,
+10/12/2024,Neah Bay Ambulance,1801180849,Clallam,"98357, 98381",resident,,,1000,1000,1250,1250,1500,0,0,25,10/11/2024,
+10/13/2024,Lincoln County Fire Dist 6,1275662231,Lincoln,99134,resident,,,700,,,,,,100,20,01/01/2025,Milage is per loaded mile.
+10/13/2024,Grays Harbor Fire Protection District #8,1346430220,Grays Harbor,"98562, 98571",resident,,,1200,1200,,,,,200,22,10/10/2024,
+10/14/2024,City of Lewiston Fire Department,1306838859,Asotin,"99113, 99347, 99401, 99402, 99403",resident,,,273.68,655,464.33,900,900,,275,16,10/01/2024,We are a Lewiston ID based City government Fire Department who provides service for Asotin County.
+10/14/2024,Skamania County Hospital District,1861490633,Skamania,"98605, 98610, 98648, 98651, 98671",resident,,,3389,3389,3889,3889,3889,0,200,20,01/01/2025,
+10/14/2024,Mason County Fire Protection District 18,1639156912,Mason,"98548, 98555, 98584",resident,,,1000,1000,1000,1000,1000,,,21,10/01/2024,
+10/14/2024,Whitman County fire District #7,1356797872,"Spokane, Whitman","99004, 99146, 99158, 99170, 99171, 99176",resident,,,850,850,1000,1000,,,,18,03/01/2023,
+10/14/2024,GRANT COUNTY FIRE DISTRICT 10,1710075254,Grant,"98848, 99344, 99357",resident,,,835,850,1150,1200,,,,17,09/01/2024,
+10/14/2024,City of Snoqualmie,1972843860,King,98065,resident,,,1539.66,1539.66,,,,,,20,01/01/2025,
+10/14/2024,City of Snoqualmie,1972843860,King,98065,contract1,1699760892,Tri-Med Ambulance LLC,1450,1450,,,,,,23,01/01/2024,
+10/14/2024,South Whatcom Fire Authority,1972741189,Whatcom,98229,resident,,,779,854,1063,1063,1346,,355,21,01/01/2025,
+10/14/2024,Stevens County Sheriffs Ambulance,1104970268,"Ferry, Stevens","99101, 99107, 99114, 99126, 99131, 99141, 99146, 99151, 99157, 99160, 99167",resident,,,2100,2100,2200,2200,2500,0,100,43.97,10/14/2024,
+10/14/2024,city of Raymond,1306992045,"Grays Harbor, Pacific",98537,resident,,,800,800,1000,1000,1200,1300,,16,01/01/2017,
+10/14/2024,Snohomish County Fire District 22,1265523864,Snohomish,"98223, 98252, 98258, 98270, 98271",resident,,,900,900,,,,,,16,05/02/2022,
+10/14/2024,King County Fire District 10,1255633475,King,"98006, 98008, 98014, 98019, 98024, 98027, 98029, 98038, 98040, 98045, 98052, 98053, 98058, 98059, 98061, 98074",resident,,,1323,1323,,,,,,24.46,11/01/2024,
+10/14/2024,Clallam 2 Fire-Rescue,1871569871,Clallam,"98362, 98363",resident,,,750,800,,1070,1195,,700,22.5,11/11/2017,
+10/14/2024,City of Mount Vernon,1215259239,Skagit,"98221, 98232, 98233, 98237, 98257, 98267, 98273, 98274, 98283, 98284",resident,,,750.22,842.46,1008.5,1076.14,1211.43,,,19.68,01/01/2024,
+10/14/2024,City of Mount Vernon,1215259239,Skagit,"98221, 98232, 98233, 98237, 98257, 98267, 98273, 98274, 98283, 98284",nonresident,,,1045.39,1106.89,1430.34,1436.49,1512.74,,,19.68,01/01/2024,
+10/14/2024,City of Moses Lake Fire Department,1497750434,Grant,98837,resident,,,1054.7,1054.7,1210.8,1210.8,1210.8,,278.5,30,01/01/2025,
+10/14/2024,City of Moses Lake Fire Department,1497750434,Grant,98837,nonresident,,,1265.9,1265.9,1359.2,1359.2,1359.2,,312.6,30,01/01/2025,
+10/14/2024,SE Thurston Fire Authority,1386004034,Thurston,"98576, 98597",resident,,,,1050,,,,,,21,01/01/2025,
+10/14/2024,Mason County Fire Protection District5,1154308534,Mason,"98312, 98380, 98524, 98528, 98541, 98546, 98548, 98584",resident,,,1050,1050,1250,1250,1450,0,0,25,11/01/2024,
+10/14/2024,San Juan Island Emergency Medical Service,1750349460,San Juan,98250,resident,,,1350,1350,1350,1350,1350,1350,,20.5,01/01/2024,
+10/14/2024,Franklin County Fire District 3,1407196405,Franklin,99301,resident,,,650,650,850,850,850,850,250,18,10/14/2024,
+10/14/2024,Franklin County Fire District 3,1407196405,Franklin,99301,nonresident,,,750,750,950,950,950,950,350,18,10/14/2024,
+10/14/2024,LEWIS COUNTY FIRE DISTRICT 5,1417288929,Lewis,"98532, 98542, 98565, 98596",resident,,,,1800,,2200,3200,,250,25,01/01/2025,
+10/14/2024,City of Sunnyside Fire Department,1356340624,Yakima,"98930, 98944",resident,,,732,766,795,928,964,1377,124,16,09/01/2024,"The 98930 Zip Code is for the Service Area of the City of Grandview, where Sunnyside Fire provides Ambulance Services based on a contract. Rates are the exact same and Sunnyside Fire is compensated for dedicated services by the City of Grandview via an EMS Utility Tax. The transport fees are the same as for the City of Sunnyside."
+10/14/2024,City of Sunnyside Fire Department,1356340624,Yakima,"98930, 98944",nonresident,,,962,995,1025,1158,1194,1607,354,16,09/01/2024,"The 98930 Zip Code is for the Service Area of the City of Grandview, where Sunnyside Fire provides Ambulance Services based on a contract. Rates are the exact same and Sunnyside Fire is compensated for dedicated services by the City of Grandview via an EMS Utility Tax. The transport fees are the same as for the City of Sunnyside."
+10/14/2024,Shoreline Fire Department,1194028571,"King, Snohomish","98020, 98028, 98133, 98155, 98177",resident,,,1074.89,1074.89,,,,,,20.3,01/01/2025,
+10/14/2024,Shoreline Fire Department,1194028571,"King, Snohomish","98020, 98028, 98133, 98155, 98177",contract1,1699760892,Tri-Med Ambulance,1150,1450,1500,1900,1500,1500,,23,08/01/2024,
+10/15/2024,Longview Fire Department,1427305085,"Cowlitz, Clark","98581, 98611, 98625, 98626, 98629, 98632, 98645, 98649, 98674",resident,,,,885,,1439,1439,,,22,01/01/2024,Contractor also operates non emergency ambulance service outside the scope of our contract and will submit rates and areas individually.
+10/15/2024,Longview Fire Department,1427305085,"Cowlitz, Clark","98581, 98611, 98625, 98626, 98629, 98632, 98645, 98649, 98674",contract1,1356446405,Medix Ambulance,,1764,,1764,1764,,,29.05,05/13/2024,Contractor also operates non emergency ambulance service outside the scope of our contract and will submit rates and areas individually.
+10/15/2024,Jefferson 5,1437121563,Jefferson,"98368, 98376, 98382",resident,,,0,1000,0,1250,1250,0,0,22,01/01/2025,Resolution covered at commissioner meeting.
+10/15/2024,Douglas/Okanogan County Fire District 15,1437230646,"Okanogan, Douglas","98812, 98813, 98834, 98846",resident,,,1160.97,1160.97,1562.33,1562.33,1950.01,2236.93,,28.92,01/01/2025,
+10/15/2024,Pend Oreille County Fire District 4,1952811820,Pend Oreille,"99119, 99156, 99180",resident,,,1000,1000,,1500,3000,5000,0,20,01/01/2024,
+10/15/2024,South King Fire,0000000000,King,"98001, 98003, 98023, 98063, 98093, 98148, 98198",contract1,1699760892,Tri Med,1150,1450,1500,1900,1500,1500,0,23,08/01/2024,
+10/15/2024,City of Hoquiam Fire Department,1649349788,Grays Harbor,"98520, 98536, 98550, 98552, 98566, 98569, 98571, 98587",resident,,,1058.9,1058.9,1497.31,1497.31,,,275,19,01/01/2025,"We don't charge a ""ALS2"". We charge $70 for an EKG, $50 for Oxygen, $25 for an IV, and $40 for a cervical Collar"
+10/15/2024,City of Hoquiam Fire Department,1649349788,Grays Harbor,"98520, 98536, 98550, 98552, 98566, 98569, 98571, 98587",nonresident,,,1323.63,1323.63,1871.64,1871.64,,,275,19,01/01/2025,"We don't charge a ""ALS2"". We charge $70 for an EKG, $50 for Oxygen, $25 for an IV, and $40 for a cervical Collar"
+10/15/2024,Pierce County Fire Protection District 13,1053980227,Pierce,98422,resident,,,,700,,,,,,18,03/08/2022,
+10/15/2024,Pierce County Fire Protection District 13,1053980227,Pierce,98422,nonresident,,,,900,,,,,,18,03/08/2022,
+10/15/2024,City of Vancouver,1285685578,Clark,"98601, 98604, 98606, 98607, 98629, 98642, 98660, 98661, 98662, 98663, 98664, 98665, 98671, 98674, 98675, 98682, 98683, 98684, 98685, 98686",resident,,,954.42,1527.07,1145.29,1813.39,1813.39,,1813.39,29.87,01/01/2025,
+10/15/2024,City of Vancouver,1285685578,Clark,"98601, 98604, 98606, 98607, 98629, 98642, 98660, 98661, 98662, 98663, 98664, 98665, 98671, 98674, 98675, 98682, 98683, 98684, 98685, 98686",contract1,1285685578,"American Medical Response Northwest, Inc.",954.42,1527.07,1145.29,1813.39,1813.39,,1813.39,29.87,01/01/2025,
+10/15/2024,Skagit County Fire District 13,1639550643,Skagit,"98221, 98257",resident,,,750.22,842.46,,,,,,19.68,01/01/2024,
+10/15/2024,Skagit County Fire District 13,1639550643,Skagit,"98221, 98257",nonresident,,,1045.39,1106.89,,,,,,22.14,01/01/2024,
+10/15/2024,Whatcom County Fire District 16,1720600406,Whatcom,98244,resident,,,780,853,1063,1063,1347,,,20,01/01/2025,
+10/15/2024,City of Ocean Shores,1578782991,Grays Harbor,"98535, 98550, 98569",resident,,,1028,1028,1343,1343,1530,1530,0,21,06/25/2024,
+10/15/2024,City of Ocean Shores,1578782991,Grays Harbor,"98535, 98550, 98569",nonresident,,,1453,1453,1684,1684,1999,1999,385,21,06/25/2024,
+10/15/2024,Lewis County Fire District 14,1508853193,Lewis,98377,resident,,,,950,,1250,,,,20,01/01/2025,
+10/15/2024,Richland Fire and Emergency Services,1215901129,Benton,"99352, 99354",resident,,,1042,1042,1042,1042,1042,,,24,01/01/2025,
+10/15/2024,Richland Fire and Emergency Services,1215901129,Benton,"99352, 99354",nonresident,,,1564,1564,1564,1564,1564,,,24,01/01/2025,
+10/15/2024,Asotin County Fire District #1,1720698483,Asotin,"99402, 99403",resident,,,470,570,700,800,800,,100,15,10/01/2022,
+10/15/2024,North Kitsap Fire and Rescue,1730208265,Kitsap,"98340, 98342, 98346, 98370, 98392",resident,,,800,800,950,950,1100,0,0,19,01/01/2025,
+10/15/2024,North Country Emergency Medical Services,1881697654,"Cowlitz, Skamania, Clark","98601, 98603, 98604, 98606, 98610, 98616, 98629, 98675",resident,,,,1900,,2100,2400,,,22.5,05/23/2024,
+10/15/2024,Thurston County Fire Protection District 6,1205469970,Thurston,"98501, 98512, 98513, 98540, 98589",resident,,,,1000,,,,,,25,11/01/2024,
+10/15/2024,South Beach Regional Fire Authority,1013756204,"Grays Harbor, Pacific","98520, 98547, 98590, 98595",resident,,,,964,,1125,,,,23,01/01/2025,
+10/15/2024,Walla Walla County Fire Protection District #5,1326025677,"Walla Walla, Franklin, Benton","99301, 99302, 99323, 99335, 99336, 99337, 99338, 99348, 99352, 99353, 99354, 99360, 99361, 99362, 99363",resident,,,600,800,,950,1000,,,18,10/14/2024,
+10/15/2024,Walla Walla County Fire Protection District #5,1326025677,"Walla Walla, Franklin, Benton","99301, 99302, 99323, 99335, 99336, 99337, 99338, 99348, 99352, 99353, 99354, 99360, 99361, 99362, 99363",nonresident,,,850,900,,1100,1200,,,18,10/14/2024,
+10/15/2024,Kittitas County Fire Protection District 2,1184774770,Kittitas,"98926, 98934, 98946, 98950",resident,,,833,857,1119,,1224,,,23,01/01/2024,
+10/15/2024,Kittitas County Fire Protection District 2,1184774770,Kittitas,"98926, 98934, 98946, 98950",nonresident,,,1060,1128,1462,,1626,,,23,01/01/2024,
+10/15/2024,Bald Hills Fire Protection District 17,1861939977,Thurston,98597,resident,,,,1200,,,,,,26,01/01/2025,
+10/15/2024,Kalispel Indian Community of the Kalispel Indian Reservation,1053800417,Pend Oreille,"99119, 99180",resident,,,650,650,,,,,0,15,11/01/2024,
+10/15/2024,Kalispel Indian Community of the Kalispel Indian Reservation,1053800417,Pend Oreille,"99119, 99180",nonresident,,,650,650,,,,,0,15,11/01/2024,
+10/15/2024,Mason County Fire Protection Dist 4,1548247927,Mason,98584,resident,,,1000,1000,,,,,,20,11/01/2024,
+10/15/2024,Grays Harbor County Fire Protection District 7,1669891362,Grays Harbor,"98535, 98536, 98550, 98569",resident,,,705,805,,,,,175,17,10/15/2024,"We contract with nearby City Departments, and a private ambulance service to provide ALS services as well as some BLS services.  These contracts do not contain any information about what the City or Service can or will charge to patients. The contract only specifies our per-call service fee that our District will pay to the City/Service. These fees are paid from EMS levy funds, and from Fire levy funds if EMS is insufficient."
+10/15/2024,Grays Harbor County Fire Protection District 7,1669891362,Grays Harbor,"98535, 98536, 98550, 98569",nonresident,,,1211,1311,,,,,275,17,10/15/2024,"We contract with nearby City Departments, and a private ambulance service to provide ALS services as well as some BLS services.  These contracts do not contain any information about what the City or Service can or will charge to patients. The contract only specifies our per-call service fee that our District will pay to the City/Service. These fees are paid from EMS levy funds, and from Fire levy funds if EMS is insufficient."
+10/15/2024,Chelan County Public Hospital District #2 doing business as Lake Chelan Health EMS,1447476478,"Okanogan, Douglas, Chelan","98816, 98817, 98822, 98830, 98831, 98843, 98846, 98852",resident,,,1152,1295.75,1512,1663.25,1871.25,0,0,58,01/01/2025,
+10/16/2024,San Juan County Fire District #4,1649398405,San Juan,98261,resident,,,1500,1500,1500,1500,1750,0,0,28.6,01/01/2025,
+10/16/2024,Wahkiakum County Fire District 3,1386610798,"Wahkiakum, Pacific","98621, 98638, 98643",resident,,,800,800,1000,1000,1100,0,0,17,01/01/2024,
+10/16/2024,Wahkiakum County Fire District 3,1386610798,"Wahkiakum, Pacific","98621, 98638, 98643",contract1,1356446405,Medix Ambulance Service Inc,1764,1764,1764,1764,1764,3150,420.62,29.05,05/01/2024,
+10/16/2024,Grays Harbor Fire District 1,1669042974,Grays Harbor,"98568, 98579",resident,,,1200,,1400,,1600,,,28,04/08/2024,
+10/16/2024,Grays Harbor Fire District 1,1669042974,Grays Harbor,"98568, 98579",nonresident,,,1400,,1600,,2000,,,28,04/08/2024,
+10/16/2024,Grays Harbor Fire District 1,1669042974,Grays Harbor,"98568, 98579",contract1,1689608820,American Medical Responce,4104,,,,,,,50,01/01/2025,
+10/16/2024,ISLAND COUNTY FPD 1,1861416471,Island,98282,resident,,,,1176.13,,1581.75,1713.73,,,24.27,01/01/2025,
+10/16/2024,Lewis County Fire District 6,1902087893,Lewis,98532,resident,,,,1500,,1800,3200,,,40,01/01/2025,
+10/16/2024,Lewis County Fire District 6,1902087893,Lewis,98532,contract1,1689608820,AMR,,4104,,4104,,,,50,01/01/2025,
+10/16/2024,Clark-Cowlitz Fire Rescue,1841878717,"Cowlitz, Clark","98601, 98604, 98605, 98606, 98629, 98642, 98662, 98674, 98675, 98685, 98686",resident,,,991,1527,1182,1850,2150,,1850,29.87,10/15/2024,
+10/16/2024,Jefferson County Fire Protection District 1 (aka East Jefferson Fire Rescue),1083688287,Jefferson,"98325, 98339, 98358, 98365, 98368",resident,,,700,750,,900,1000,1200,700,20,01/01/2025,
+10/16/2024,Riverside Fire Authority,1972073963,Lewis,"98531, 98544, 98568, 98579",resident,,,1025,1025,1475,1475,1825,,,23,11/01/2024,
+10/16/2024,City of DuPont,1750577193,Pierce,98327,resident,,,,950,,1250,1385,,,25,05/14/2024,
+10/16/2024,Whatcom County Fire Protection District No. 1,1073740585,Whatcom,"98226, 98247, 98276",resident,,,780,854,1063,1063,1347,1063,354,21,01/01/2025,
+10/16/2024,South Pierce Fire & Rescue,1225279847,Pierce,"98328, 98558, 98580",resident,,,784,784,1043,1043,1306,,,24,04/17/2023,"Residents and Non-Residents are charged the same rates, but we do NOT bill residents personally, only their insurance, if any."
+10/16/2024,Lewis County Fire Protection District #11,1336757616,"Pacific, Lewis","98532, 98572",resident,,,,1025,,1680,2325,,,21,01/01/2025,
+10/16/2024,Lewis County Fire Protection District #11,1336757616,"Pacific, Lewis","98532, 98572",contract1,1689608820,AMR,4104,4104,4104,4104,4104,,,50,01/01/2025,
+10/16/2024,Cascade Medical Ambulance,1962406389,Chelan,"98821, 98826, 98847",resident,,,1945.5,2086.5,2920.5,2920.5,3706.5,4448,637.5,57.5,01/01/2025,
+10/16/2024,Thurston County Fire District 9,1225002868,Thurston,"98501, 98502, 98512",resident,,,750,750,,,,,,16,05/10/2018,The BOC is currently evaluating new rates as part of the budget process this year and will be considering a resolution to adjust them.
+10/16/2024,Thurston County Fire District 9,1225002868,Thurston,"98501, 98502, 98512",nonresident,,,850,850,,,,,,18,05/10/2018,The BOC is currently evaluating new rates as part of the budget process this year and will be considering a resolution to adjust them.
+10/16/2024,City of Chehalis,1346021615,Lewis,98532,resident,,,,1004,,1313,1519,,,20.6,09/11/2023,"Correction made due to Ordinance 1072B has a 3% increase for 2025 rates. Also, we corrected the NPI number for our contracted service AMR and at the Lewis County EMS consortium meeting on 10-15-24. The majority approved a 2025 rate increase per AMR's request."
+10/16/2024,City of Chehalis,1346021615,Lewis,98532,nonresident,,,,1172,,1416,1622,,,20.6,09/11/2023,"Correction made due to Ordinance 1072B has a 3% increase for 2025 rates. Also, we corrected the NPI number for our contracted service AMR and at the Lewis County EMS consortium meeting on 10-15-24. The majority approved a 2025 rate increase per AMR's request."
+10/16/2024,Central Pierce Fire & Rescue,1750354528,Pierce,"98338, 98360, 98371, 98372, 98373, 98374, 98375, 98387, 98390, 98404, 98424, 98438, 98443, 98444, 98445, 98446, 98447, 98448, 98499",resident,,,,976,,1311,1582,,,25,01/01/2025,
+10/17/2024,Marysville Fire District,1326291071,Snohomish,"98201, 98223, 98258, 98270, 98271, 98282, 98292",resident,,,935,935,1255,1255,1395,,,23.35,01/01/2025,"Rates adopted on 10/16/2024 via Board resolution 2021-002, Exhibit A update for rates effective 01/01/2025-12/31/2025"
+10/17/2024,Marysville Fire District,1326291071,Snohomish,"98201, 98223, 98258, 98270, 98271, 98282, 98292",nonresident,,,1055,1055,1380,1380,1515,,,25.65,01/01/2025,"Rates adopted on 10/16/2024 via Board resolution 2021-002, Exhibit A update for rates effective 01/01/2025-12/31/2025"
+10/17/2024,Cowlitz County-Lewis County Fire District 20,1306292560,Lewis,"98581, 98591, 98593, 98596",resident,,,,1025,,1680,2325,,,21,01/01/2025,THIS AGENCY CONTRACTS FOR ALS SERVICES FROM LEWIS COUNTY FIRE DISTRICT 15. THEIR PARAMEDIC WILL BOARD FD20'S AMBULANCE AND FD20 WILL SUBMIT THE ALS BILLING
+10/17/2024,Cowlitz County-Lewis County Fire District 20,1306292560,Lewis,"98581, 98591, 98593, 98596",contract1,1679956064,LEWIS COUNTY FIRE DISTRICT  #15,,,,1680,2325,,,21,01/01/2025,THIS AGENCY CONTRACTS FOR ALS SERVICES FROM LEWIS COUNTY FIRE DISTRICT 15. THEIR PARAMEDIC WILL BOARD FD20'S AMBULANCE AND FD20 WILL SUBMIT THE ALS BILLING
+10/18/2024,City of Tacoma Fire Department,1477645414,Pierce,"98354, 98401, 98402, 98403, 98404, 98405, 98406, 98407, 98408, 98409, 98411, 98413, 98415, 98416, 98417, 98418, 98419, 98421, 98422, 98424, 98444, 98445, 98465",resident,,,,1250,,1570,,,300,25,01/01/2025,These rates were just approved by the Government and Performance Finance Committee of the City of Tacoma.
+10/19/2024,Spokane County Fire District #9,0000000000,Spokane,"99021, 99026, 99207, 99208, 99217, 99218",contract1,1770618490,American Medical Response,2387,2387,2387,2387,2387,,,25.37,07/01/2024,Spokane County Fire District #9 is a participating local government agency within in the Spokane County Ambulance Service Board.  We chose to submit as individual agencies.
+10/19/2024,Spokane County Fire District #13\Newman Lake Fire and Rescue,0000000000,Spokane,99025,contract1,1770618490,American Medical Response,2387,2387,2387,2387,2387,,,25.37,07/01/2024,Spokane County Fire District #13 /Newman Lake Fire and Rescue is a participating local government agency within in the Spokane County Ambulance Service Board. We chose to submit as individual agencies.
+10/21/2024,Spokane County Fire District 8,0000000000,Spokane,"99016, 99019, 99023, 99036, 99037, 99203, 99206, 99212, 99223",contract1,1770618490,American Medical Response,2387,2387,2387,2387,2387,,,25.37,07/01/2024,Spokane County Fire District 8 is a participating local government agency within in the Spokane County Ambulance Service Board. We chose to submit as individual agencies.
+10/22/2024,Lewis County Fire District 10,1083760219,Lewis,98361,resident,,,,800,,950,,,,18,11/09/2022,"The date of 11/2022 was for an increase in mileage, we started our billing with Systems in 1012"
+10/22/2024,Lewis County Fire District 10,1083760219,Lewis,98361,nonresident,,,,900,,,,,,,11/09/2022,"The date of 11/2022 was for an increase in mileage, we started our billing with Systems in 1012"
+10/22/2024,City of Cheney,0000000000,Spokane,99004,contract1,1770618490,American Medical Response,2387,2387,2387,2387,2387,,,25.37,07/01/2024,"The City of Cheney is a participating local government agency within in the
+Spokane County Ambulance Service Board. We chose to submit as an individual agency."
+10/23/2024,Wilbur Ambulance,1487645479,Lincoln,99185,resident,,,,750,,800,1000,,200,20,02/07/2023,The mileage amount is per mile - loaded. We do not bill separately for supplies. Our billing is done through Systems Design West.
+10/23/2024,Wilbur Ambulance,1487645479,Lincoln,99185,nonresident,,,,950,,1000,1200,,200,20,02/07/2023,The mileage amount is per mile - loaded. We do not bill separately for supplies. Our billing is done through Systems Design West.
+10/25/2024,Yakima County,0000000000,Yakima,"98901, 98902, 98903, 98904, 98907, 98908, 98909, 98921, 98923, 98929, 98930, 98932, 98933, 98935, 98936, 98937, 98938, 98939, 98942, 98944, 98947, 98948, 98951, 98952, 98953",resident,,,1597.94,1641.4,1727.6,2271.85,2271.85,,,47.17,09/10/2024,
+10/25/2024,Yakima County,0000000000,Yakima,"98901, 98902, 98903, 98904, 98907, 98908, 98909, 98921, 98923, 98929, 98930, 98932, 98933, 98935, 98936, 98937, 98938, 98939, 98942, 98944, 98947, 98948, 98951, 98952, 98953",contract1,1285669903,American Medical Response Ambulance Service INC,1597.94,1641.4,1727.6,2271.85,2271.85,,,47.17,09/10/2024,
+10/25/2024,City of Seattle,1538999388,King,"98039, 98040, 98101, 98102, 98103, 98104, 98105, 98106, 98107, 98108, 98109, 98111, 98112, 98113, 98114, 98115, 98116, 98117, 98118, 98119, 98121, 98122, 98124, 98125, 98126, 98127, 98129, 98131, 98133, 98134, 98136, 98139, 98141, 98144, 98145, 98146, 98154, 98161, 98164, 98165, 98170, 98174, 98175, 98177, 98178, 98181, 98185, 98190, 98191, 98194, 98195, 98199",contract1,1689608820,AMR,3459.86,3459.86,,,,,,,10/01/2024,"Currently no local rates, just contract rates with GASO"
+10/26/2024,San Juan County Fire Protection District No. 2,1912383332,San Juan,"98243, 98245, 98279, 98280",resident,,,1100,1350,1100,1500,1750,,,28.6,08/01/2015,
+11/01/2024,North Mason Regional Fire Authority,1174954119,Mason,"98528, 98588",resident,,,,750,,1000,1200,,,22,01/01/2024,
+11/06/2024,Garfield County Fire District 1,1992989800,Garfield,99347,resident,,,550,650,600,850,,1000,,15,01/01/2019,
+11/06/2024,Garfield County Fire District 1,1992989800,Garfield,99347,nonresident,,,750,800,775,1000,,1250,,15,01/01/2019,
+11/09/2024,Lewis County Fire District #18,1689721821,Lewis,98336,resident,,,,750,,900,,,,18,01/08/2019,
+11/09/2024,Lewis County Fire District #18,1689721821,Lewis,98336,nonresident,,,,850,,1000,,,,18,01/08/2019,
+11/10/2024,Spokane County Fire Protection District #11,0000000000,Spokane,99030,contract1,1770618490,American Medical Response,2387,2387,2387,2387,2387,,,25.37,07/01/2024,Spokane County Fire Protection District #11 is a participating local government agency within the Spokane County Ambulance Service Board. Each agency is submitting as individuals.
+12/02/2024,WhidbeyHealth,1710927231,Island,"98236, 98239, 98249, 98253, 98260, 98277, 98278",resident,,,625,794,1128,1407,1426,,263,32,01/01/2024,
+12/06/2024,Methow Valley Rural EMS,0000000000,Okanogan,"98814, 98833, 98856, 98862",contract1,1669479119,Aero Methow,1463.92,1638.99,1763.79,1847.68,2481.39,,,24.86,01/01/2024,
+12/11/2024,Oroville Rural EMS District,0000000000,Okanogan,98844,contract1,1881684132,Life Line,1565,1624,1789,1859,2318,,260,38,01/01/2024,
+12/12/2024,Whitman County Fire District 12,1386126464,Whitman,99163,resident,,,700,750,,800,850,,,16,07/06/2018,
+12/12/2024,Whitman County Fire District 12,1386126464,Whitman,99163,nonresident,,,750,800,,850,900,,,16,07/06/2018,
+12/12/2024,PASCO FIRE DEPARTMENT,1043340045,"Walla Walla, Franklin, Benton","99301, 99336, 99337, 99338, 99352, 99354",resident,,,1400,1400,1400,1400,1400,,250,25,01/01/2025,We did not add Non-Transport (A0998) Rate of $250 for both Resident and Non-Resident.
+12/12/2024,PASCO FIRE DEPARTMENT,1043340045,"Walla Walla, Franklin, Benton","99301, 99336, 99337, 99338, 99352, 99354",nonresident,,,2380,2380,2380,2380,2380,,250,25,01/01/2025,We did not add Non-Transport (A0998) Rate of $250 for both Resident and Non-Resident.
+12/17/2024,City of Pullman Ambulance,1689721250,Whitman,"99161, 99163, 99164",resident,,,900,900,1050,1050,1250,,,17,02/01/2018,
+12/24/2024,Kittitas County Hospital Dist 2,1700977204,Kittitas,"98068, 98922, 98925, 98940, 98941, 98943, 98946",resident,,,863,907,,1273,1405,,,24.5,01/01/2025,
+12/24/2024,Kittitas County Hospital Dist 2,1700977204,Kittitas,"98068, 98922, 98925, 98940, 98941, 98943, 98946",nonresident,,,1151,1210,,1697,1873,,,24.5,01/01/2025,
+12/26/2024,South County Fire and Rescue,1740709393,Snohomish,"98011, 98012, 98020, 98021, 98026, 98033, 98036, 98037, 98043, 98055, 98072, 98073, 98087, 98201, 98204, 98208, 98275, 98296",resident,,,,936,,1308,1431,,,23,01/01/2025,
+01/07/2025,Ilwaco Fire Department,1609501931,Pacific,"98586, 98614, 98624, 98631, 98638, 98640",resident,,,600,600,,800,900,,250,20,06/01/2023,
+01/07/2025,Ilwaco Fire Department,1609501931,Pacific,"98586, 98614, 98624, 98631, 98638, 98640",nonresident,,,750,750,,950,1000,,250,20,06/01/2023,
+01/08/2025,Renton Regional Fire Authority,1750905246,King,"98055, 98056, 98057, 98058, 98059",resident,,,,1400,,,,,,23,02/01/2025,Our fuel rate is $23.00 per mile.
+02/06/2025,Puget Sound Regional Fire Authority,1083297154,King,"98030, 98031, 98032, 98038, 98042, 98051, 98055, 98158, 98168, 98188, 98198",resident,,,1139.6,1139.6,,,,,,20.72,01/01/2025,
+02/06/2025,Puget Sound Regional Fire Authority,1083297154,King,"98030, 98031, 98032, 98038, 98042, 98051, 98055, 98158, 98168, 98188, 98198",contract1,1699760892,TriMed Ambulance,1450,1450,,,,,,23,01/01/2025,
+02/25/2025,Tonasket EMS District,1255403051,Okanogan,98844,contract1,1881684132,Life Line,1565,1624,1789,1859,2318,,260,38,01/01/2024,
+03/18/2025,RIVERSIDE FIRE AUTHORITY,1972073963,Lewis,"98531, 98544, 98568, 98579",resident,,,1025,1025,1475,1475,1825,,,23,11/01/2024,The updated rates are for a new to the area contracted provider.
+03/18/2025,RIVERSIDE FIRE AUTHORITY,1972073963,Lewis,"98531, 98544, 98568, 98579",contract1,1356446405,Medix Ambulance,,1654.2,,1964.37,,,,48.51,05/01/2025,The updated rates are for a new to the area contracted provider.
+03/18/2025,Lewis County Fire District 13,1972073963,Lewis,"98532, 98538",resident,,,1025,1025,1475,1475,1825,,,23,11/01/2024,The updated rates are for anew the area contracted provider.
+03/18/2025,Lewis County Fire District 13,1972073963,Lewis,"98532, 98538",contract1,1356446405,Medix Ambulance,,1654.2,,1964.37,,,,48.51,05/01/2025,The updated rates are for anew the area contracted provider.
+05/29/2025,Spokane City Fire Department,1770618490,Spokane,"99201, 99202, 99208, 99217, 99218, 99219, 99220, 99223, 99228",resident,,,4795.28,4795.28,4795.28,4795.28,4795.28,,,,06/01/2025,
+06/23/2025,Spokane Fire Department,0000000000,Spokane,"99201, 99202, 99203, 99204, 99205, 99206, 99208",resident,,,4795.28,4795.28,4795.28,4795.28,4795.28,,,47.72,07/19/2025,
+06/23/2025,Spokane Fire Department,0000000000,Spokane,"99201, 99202, 99203, 99204, 99205, 99206, 99208",contract1,1770518490,American Medical Response,4795.28,4795.28,4795.28,4795.28,4795.28,,,47.72,07/19/2025,
+06/25/2025,Spokane Valley Fire Department,0000000000,Spokane,"99016, 99019, 99027, 99037, 99206, 99212",contract1,1770618490,American Medical Response,3916.3,3916.3,3916.3,3916.3,3916.3,3916.3,,63.42,07/01/2024,
+03/19/2025,Chehalis Fire Department,1346021615,Lewis,"98531, 98544, 98568, 98579",resident,,,1172,1172,1416,1416,1622,,,20.6,01/01/2025,
+08/20/2025,City of Sedro-Woolley Fire Department,1093113300,Skagit,"98221, 98222, 98223, 98232, 98233, 98235, 98237, 98238, 98241, 98255, 98257, 98263, 98264, 98267, 98273, 98274, 98283, 98284",resident,,,1109.05,1174.3,1517.45,1523.97,1604.87,,,23.49,01/01/2026,
+08/25/2025,City of Walla Walla Fire Department,1720004112,Walla Walla,"99323, 99324, 99329, 99348, 99360, 99361, 99362",resident,,,758,796,822,884,962,,75,12,01/01/2011,Our rates have been the same since 01/01/2011
+08/25/2025,City of Walla Walla Fire Department,1720004112,Walla Walla,"99323, 99324, 99329, 99348, 99360, 99361, 99362",nonresident,,,962,1012,1074,1114,1188,,75,12,01/01/2011,Our rates have been the same since 01/01/2011
+08/25/2025,San Juan County Fire District #4,1649398405,San Juan,98261,resident,,,1500,1500,1500,1500,1750,0,0,28.6,01/01/2026,
+08/25/2025,City of Bellevue Fire Department,1427328467,King,"98004, 98005, 98006, 98007, 98008, 98009",resident,,,950,950,,,,,,15,01/01/2021,
+08/25/2025,City of Bellevue Fire Department,1427328467,King,"98004, 98005, 98006, 98007, 98008, 98009",contract1,1699760892,TriMed Ambulance,950,950,,,,,,15,01/01/2021,
+08/25/2025,Lewis County Fire District #15,1679956064,"Cowlitz, Lewis","98565, 98581, 98591, 98593, 98596",resident,,,,1025,,1680,2325,,,21,01/01/2026,
+08/25/2025,Ferry County Emergency Medical Services District 1,1356476477,Ferry,99166,resident,,,955,1055,1180,1200,1245,1500,,20,01/01/2026,
+08/25/2025,Jefferson County Fire District #2,1336575000,Jefferson,98376,resident,,,700,700,,800,900,,,19,05/01/2022,
+08/25/2025,Franklin Co. Public Hospital Dist 1,1033462320,Franklin,"99326, 99330, 99343",resident,,,800,800,,,,,300,20,05/19/2020,Franklin Co. Public Hospital District 1 does not charge for non-transports unless we are toned out more than 3 times by the same person in a month.
+08/25/2025,Franklin Co. Public Hospital Dist 1,1033462320,Franklin,"99326, 99330, 99343",nonresident,,,1600,1600,,,,,300,20,05/19/2020,Franklin Co. Public Hospital District 1 does not charge for non-transports unless we are toned out more than 3 times by the same person in a month.
+08/25/2025,Mason County Fire Protection District No. 6,1285932178,Mason,98592,resident,,,650,650,,,,,,20,02/19/2019,
+08/25/2025,Tekoa Community Ambulance,1023214293,Whitman,99033,contract1,1023214293,Tekoa Community Ambulance,750,,,,,,,,01/01/2025,
+08/25/2025,SE Thurston Fire Authority,1386004034,Thurston,"98576, 98597",resident,,,1050,1050,,,,,,21,01/01/2026,
+08/25/2025,Lewis County Fire district 10,1083760219,Lewis,"98361, 98377",resident,,,,1200,,1500,2000,,,22,03/25/2025,
+08/26/2025,Cowlitz County Fire District #5,1568434348,Cowlitz,98625,resident,,,1200,1200,1200,1200,1200,,,18,07/01/2023,
+08/26/2025,Grays Harbor Fire District #2,1952374829,Grays Harbor,"98520, 98563",resident,,,,1300,,1500,1700,2000,,25,06/01/2025,all charges are for E and NE
+08/26/2025,Cowlitz County Fire District 6,1194815589,Cowlitz,"98611, 98626, 98645",resident,,,1700,1700,1700,1700,1700,,,20.17,01/01/2025,
+08/26/2025,Cowlitz 2 Fire & Rescue,1417921644,Cowlitz,"98626, 98632",resident,,,1579.12,1579.12,1579.12,1579.12,1579.12,0,0,18,01/01/2026,
+08/26/2025,Lewis County Fire District 1,1891857322,Lewis,"98532, 98570",resident,,,,975,,1375,1575,,,25,09/19/2024,
+08/26/2025,Lewis County Fire District 6,1902087893,Lewis,98532,resident,,,,1500,,1800,3200,,,40,01/01/2025,
+08/26/2025,Lewis County Fire District 6,1902087893,Lewis,98532,contract1,1356446405,MEDIX/Metro West,,1736.91,,2062.59,2062.59,,,50.94,06/01/2026,
+08/26/2025,Lincoln County Fire Protection District #1 Fire Service and Ambulance Service,1427265560,Lincoln,99032,resident,,,700,,800,,900,,,20,04/01/2025,
+08/27/2025,Vashon Island Fire & Rescue,1801071931,King,98070,resident,,,,1000,,,,,,20,01/01/2024,
+08/28/2025,Renton Regional Fire Authority,1750905246,King,"98031, 98055, 98056, 98057, 98058, 98059",resident,,,1400,1400,,,,,115.34,23,01/01/2026,
+08/28/2025,Snohomish County Fire Protection District No 21,1023556289,Snohomish,98223,resident,,,995,995,1500,1500,1600,0,0,26,01/01/2026,
+08/29/2025,The City of Montesano Ambulance Services,1033101191,Grays Harbor,98563,resident,,,931,1054,1230,1267,1601,1752,,26,01/01/2026,We have a standby rate that is not typically used often but is intended for standby time at a facility. It is the same rate for inside and outside residents for 2026 the rate is 117.00
+08/29/2025,The City of Montesano Ambulance Services,1033101191,Grays Harbor,98563,nonresident,,,1306,1470,1521,1660,1909,1995,,26,01/01/2026,We have a standby rate that is not typically used often but is intended for standby time at a facility. It is the same rate for inside and outside residents for 2026 the rate is 117.00
+08/29/2025,Mason County Fire District 18,1639156912,Mason,"98548, 98555, 98584",resident,,,1000,1000,,1000,1000,,,21,10/01/2024,
+08/29/2025,Whitman County Public Hospital District No2,1003016866,Whitman,"99104, 99130",resident,,,800,850,1000,,1000,,,18,12/07/2022,
+08/29/2025,Pierce County Fire District No 3,1063485837,Pierce,"98388, 98466, 98467, 98498, 98499",resident,,,950,950,1250,1250,1385,,,25,01/01/2024,There has been no rate change since 1/1/24.
+09/05/2025,City of Clarkston Fire Department,1043442759,Asotin,99403,resident,,,660,850,795,1050,1225,850,660,23,11/01/2024,
+09/08/2025,Lewis County Fire District 13,1972073963,Lewis,"98532, 98538",contract1,1356446405,Medix Ambulance,,1736.91,,2062.59,,,,50.94,06/01/2026,
+09/09/2025,Brinnon Fire Department,1760517981,Jefferson,98320,resident,,,740.5,740.5,846.25,846.25,952.02,,211.56,18.5,01/01/2026,
+09/09/2025,Enumclaw Fire Department,1336432079,King,98022,resident,,,,1170.37,,,,,,21.28,01/01/2026,
+09/10/2025,Central Kitsap Fire & Rescue 1,1942288972,Kitsap,"98310, 98311, 98312, 98315, 98370, 98380, 98383",resident,,,985,985,,1225,1410,,,22,01/01/2026,
+09/10/2025,North County Regional Fire Authority,1578748729,Snohomish,"98223, 98292",resident,,,995,995,1476,1476,1573,,,26,01/01/2025,
+09/10/2025,North Kitsap Fire and Rescue,1730208265,Kitsap,"98340, 98342, 98346, 98370, 98392",resident,,,985,985,1225,1225,1410,0,0,22,01/01/2026,
+09/12/2025,Whatcom County Fire District 17,1548716087,Whatcom,98248,resident,,,802,877,,1093,1385,950,364,21,01/01/2026,
+09/12/2025,City of Lynden Fire Department,1962476317,Whatcom,98264,resident,,,,877,,,,,,21,01/01/2026,
+09/12/2025,Whatcom Medic One,1578547022,Whatcom,"98220, 98225, 98226, 98227, 98228, 98229, 98230, 98231, 98240, 98244, 98247, 98248, 98262, 98276, 98295",resident,,,802,877,1093,1093,1385,,,21,01/01/2026,
+09/15/2025,Lewis County Fire Protection District #14,1508853193,Lewis,"98336, 98356, 98361, 98377",resident,,,1250,1350,,1680,1680,,,22,01/01/2026,
+09/15/2025,Whatcom County Fire District No. 7,1114990090,Whatcom,"98225, 98226, 98227, 98229, 98230, 98232, 98247, 98264, 98267, 98275, 98284, 98295",resident,,,802,877,1093,1093,1385,,364,21,01/01/2026,
+09/16/2025,North Whatcom Fire and Rescue,1699838235,Whatcom,"98226, 98230, 98247, 98248, 98264",resident,,,,877,,,,,,21,01/01/2026,
+09/16/2025,Snohomish County Fire Prot Dist 5,1346339959,Snohomish,"98021, 98072, 98077, 98224, 98251, 98256, 98272, 98288, 98294, 98296",resident,,,,1000,,1450,1600,,,25,01/01/2026,
+09/17/2025,Jefferson County Fire Protection District #1,1083688287,Jefferson,"98325, 98339, 98358, 98368, 98382",resident,,,725,900,,1100,1200,1200,,21,01/01/2026,
+09/18/2025,Snoqualmie Pass Fire and Rescue,1750614509,"Kittitas, King","98045, 98068, 98925",resident,,,,,,,,,,,01/01/2026,
+09/18/2025,Snoqualmie Pass Fire and Rescue,1750614509,"Kittitas, King","98045, 98068, 98925",nonresident,,,,1209.6,,,,,,25.2,01/01/2026,
+09/18/2025,King County FPD 27 - Fall City,1184409989,King,98024,resident,,,,1021.58,,,,,,20.43,01/01/2026,
+09/18/2025,Central Mason Fire and EMS,1154308534,Mason,"98524, 98528, 98546, 98548, 98555, 98560, 98584, 98592",resident,,,1050,1050,1250,1250,1450,0,0,25,11/01/2024,
+09/18/2025,City of Hoquiam Fire Department,1649349788,Grays Harbor,"98520, 98536, 98550, 98566, 98569, 98571, 98587",resident,,,1124,1124,1588,1588,,,275,19,01/01/2026,"We don't charge a ""ALS2"". We charge $70 for an EKG, $50 for Oxygen, $25 for an IV, and$40 for a cervical Collar"
+09/18/2025,City of Hoquiam Fire Department,1649349788,Grays Harbor,"98520, 98536, 98550, 98566, 98569, 98571, 98587",nonresident,,,1404,1404,1985,1985,,,275,19,01/01/2026,"We don't charge a ""ALS2"". We charge $70 for an EKG, $50 for Oxygen, $25 for an IV, and$40 for a cervical Collar"
+09/18/2025,City of Redmond,1780425751,King,"98052, 98053",resident,,,,1027,,,,,,20.54,01/01/2026,
+09/19/2025,Chehalis Fire Department,1346021615,Lewis,"98531, 98544, 98568, 98579",resident,,,,1004,,1313,1519,,,20.6,11/01/2024,The updated rates are for a new contracted provider
+09/19/2025,Chehalis Fire Department,1346021615,Lewis,"98531, 98544, 98568, 98579",nonresident,,,,1172,,1416,1622,,,20.6,11/01/2024,The updated rates are for a new contracted provider
+09/19/2025,Chehalis Fire Department,1346021615,Lewis,"98531, 98544, 98568, 98579",contract1,1356446405,Medix Ambulance,,1654.2,,1964.37,,,,48.51,05/01/2025,The updated rates are for a new contracted provider
+09/22/2025,Marysville Fire District,1326291071,Snohomish,"98201, 98223, 98258, 98270, 98271, 98282, 98292",resident,,,960,960,1285,1285,1430,,,23.9,01/01/2026,
+09/22/2025,Marysville Fire District,1326291071,Snohomish,"98201, 98223, 98258, 98270, 98271, 98282, 98292",nonresident,,,1080,1080,1415,1415,1550,,,26.25,01/01/2026,
+09/22/2025,Pend Oreille County Fire District 2,1720085269,"Stevens, Pend Oreille","99009, 99101, 99109, 99114, 99119, 99126, 99129, 99131, 99139, 99141, 99151, 99152, 99153, 99156, 99157, 99167, 99180",resident,,,2560,2560,3840,3840,4480,5120,,45,01/01/2026,
+09/23/2025,Lewis County Fire District No. 2,1356724017,Lewis,"98542, 98591, 98596",resident,,,1292.5,1292.5,1732.5,1732.5,1952.5,0,0,25.3,01/01/2026,
+09/23/2025,City of Snoqualmie,1972843860,King,98065,resident,,,1581.23,1581.23,,,,,,20,01/01/2026,
+05/27/2026,City of Snoqualmie,1972843860,King,98065,contract1,1699760892,Tri-Med,1300,1600,1650,2050,2200,1650,,26,01/01/2026,
+09/23/2025,Snohomish County Fire District 4,1952374712,Snohomish,"98201, 98290, 98296",resident,,,942,942,1331,1331,1444,,,24,01/01/2026,
+09/25/2025,Kirkland Fire,1801196472,"King, Snohomish","98004, 98005, 98007, 98011, 98028, 98033, 98034, 98052",resident,,,932.25,932.25,,,,,,21.76,01/01/2026,
+09/25/2025,Kirkland Fire,1801196472,"King, Snohomish","98004, 98005, 98007, 98011, 98028, 98033, 98034, 98052",contract1,1699760892,TRIMED,1600,1600,,,,,,26,01/01/2026,
+09/26/2025,Richland Fire & Emergency Services,1215901129,Benton,"99352, 99354",resident,,,1146,1146,1146,1146,1146,,,24,01/01/2026,
+09/26/2025,Richland Fire & Emergency Services,1215901129,Benton,"99352, 99354",nonresident,,,1719,1719,1719,1719,1719,,,24,01/01/2026,
+09/29/2025,Kitsap County Fire District 18,1023080397,Kitsap,"98345, 98364, 98370",resident,,,,985,,1225,1410,,,22,01/01/2026,
+09/30/2025,COWLITZ COUNTY-LEWIS COUNTY FIRE DISTRICT 20,1306292560,Lewis,"98581, 98591, 98593, 98596",resident,,,,1025,,1680,2325,,,21,01/01/2026,
+09/30/2025,COWLITZ COUNTY-LEWIS COUNTY FIRE DISTRICT 20,1306292560,Lewis,"98581, 98591, 98593, 98596",contract1,1679956064,LEWIS COUNTY FIRE DISTRICT #15,,,,1680,2325,,,21,01/01/2026,
+10/02/2025,Chelan County Public Hospital District No. 1,1962406389,Chelan,"98821, 98826, 98847",resident,,,2043.5,2191.5,3067,3067,3892.5,4670.5,670,61,01/01/2026,
+10/02/2025,East Grays Harbor Fire Rescue,1316911563,Grays Harbor,"98541, 98557",resident,,,1305.59,1469.91,1520.56,1660.13,1908.86,1950.51,,24.76,01/01/2026,
+10/02/2025,Pierce County Fire District 23,1841473691,"Pierce, Lewis","98304, 98328, 98330",resident,,,895.54,895.54,,,,,,25.08,01/01/2026,
+10/06/2025,South Kitsap Fire and Rescue,1528153657,Kitsap,"98312, 98322, 98337, 98353, 98359, 98366, 98367, 98378, 98384, 98386, 98395",resident,,,985,985,1225,1225,1410,,306.25,22,01/01/2026,
+10/06/2025,Fire District #1 Benton County,1366687717,Benton,"99302, 99336, 99337, 99338",resident,,,1200,1200,1200,1200,1200,,,20,10/01/2024,
+10/07/2025,LINCOLN COUNTY FIRE PROTECTION DISTRICT NO 8,1548790421,Lincoln,99103,resident,,,750,750,850,850,850,850,,20,01/01/2026,
+10/07/2025,LINCOLN COUNTY FIRE PROTECTION DISTRICT NO 8,1548790421,Lincoln,99103,contract1,1548790421,,750,750,850,850,850,850,,20,01/01/2026,
+10/08/2025,City of Bothell Fire Department,1184715476,"King, Snohomish","98011, 98012, 98021",resident,,,959,959,,,,,,20,01/01/2026,
+10/08/2025,City of Bothell Fire Department,1184715476,"King, Snohomish","98011, 98012, 98021",contract1,1699760892,TriMed Ambulance LLC,1600,1600,,,,,,26,01/01/2026,
+10/08/2025,City of Kennewick,1477548253,Benton,"99336, 99337, 99338",resident,,,810,810,900,900,990,,0,15,01/01/2026,
+10/08/2025,City of Kennewick,1477548253,Benton,"99336, 99337, 99338",nonresident,,,1215,1215,1350,1350,1485,,0,15,01/01/2026,
+10/08/2025,Amerian Medical Response ambulance Service Inc,0000000000,Yakima,"98901, 98902, 98903, 98904, 98907, 98908, 98909, 98920, 98921, 98923, 98929, 98930, 98932, 98933, 98935, 98936, 98937, 98938, 98939, 98942, 98944, 98947, 98948, 98951, 98952, 98953",resident,,,,,,,,,,,10/23/2025,
+10/08/2025,Amerian Medical Response ambulance Service Inc,0000000000,Yakima,"98901, 98902, 98903, 98904, 98907, 98908, 98909, 98920, 98921, 98923, 98929, 98930, 98932, 98933, 98935, 98936, 98937, 98938, 98939, 98942, 98944, 98947, 98948, 98951, 98952, 98953",contract1,1689608820,American Medical Response Ground Ambulance INC,1669.85,1715.26,1805.34,2374.08,2374.08,0,0,49.29,10/23/2025,
+10/08/2025,Fairfield Ambulance,1770543928,Spokane,"99012, 99018, 99030, 99033, 99039",resident,,,,450,,600,600,,,,01/01/2026,
+10/08/2025,Fairfield Ambulance,1770543928,Spokane,"99012, 99018, 99030, 99033, 99039",contract1,1770618490,American Medical Response,4699.56,4699.56,4699.56,4699.56,4699.56,,,63.43,01/01/2026,
+10/09/2025,Whatcom County Fire District 16,1720600406,Whatcom,"98220, 98244",resident,,,802,877,1093,1093,1145,,,21,01/01/2026,
+10/09/2025,Snohomish County Fire Protection District 15,1629486642,Snohomish,"98270, 98271, 98292",resident,,,995,995,1500,1500,1600,0,0,25,01/01/2026,
+10/10/2025,Douglas County Fire District #5,1225631674,Douglas,"98813, 98830, 98843, 98858, 99115",resident,,,700,950,,1150,1350,,250,25,01/01/2026,
+10/10/2025,Douglas County Fire District #5,1225631674,Douglas,"98813, 98830, 98843, 98858, 99115",nonresident,,,950,1200,,1500,1700,,400,25,01/01/2026,
+10/10/2025,South Whatcom Fire Authority,1972741189,Whatcom,98229,resident,,,801,878,1093,1093,1384,,365,22,01/01/2026,
+10/10/2025,Clallam County Fire Protection District No.4,1104862184,Clallam,"98343, 98363",resident,,,872.95,872.95,1150.24,1150.24,1278.62,,,25,01/01/2026,
+10/10/2025,Stevens County Sheriffs Ambulance,1104970268,"Ferry, Stevens","99101, 99107, 99114, 99126, 99131, 99141, 99146, 99151, 99157, 99160, 99167",resident,,,2100,2100,2200,2200,2500,0,150,38,01/01/2026,
+10/13/2025,Spokane Valley Fire Department,0000000000,Spokane,"99016, 99019, 99027, 99037, 99206, 99212, 99216",contract1,1770618490,"American Medical Response Ambulance Service, Inc",5404.49,5404.49,5404.09,5404.49,5404.49,5404.49,,72.94,01/01/2026,
+10/13/2025,Whatcom County Fire Protection District 19 Glacier Fire and Rescue,1578701975,Whatcom,98244,resident,,,802,877,,,,,,21,01/01/2026,
+10/13/2025,Bremerton Fire Department,1750354536,Kitsap,"98310, 98311, 98312, 98337",resident,,,895,895,1115,1115,1280,,,20,01/01/2026,
+10/14/2025,City of Mount Vernon,1215259239,Skagit,"98235, 98238, 98273, 98274",resident,,,1109.05,1174.3,1517.45,1523.97,1604.87,0,0,23.49,01/01/2026,
+10/14/2025,LEWIS COUNTY FIRE DISTRICT 5,1417288929,Lewis,"98532, 98542, 98565, 98596",resident,,,,1800,,2200,3200,,250,25,01/01/2026,
+10/14/2025,Anacortes Fire Department,1811320021,Skagit,"98221, 98232, 98233, 98237, 98257, 98267, 98273, 98274, 98284",resident,,,1109.05,1174.3,1517.45,1523.97,1604.87,,,23.49,01/01/2026,
+10/14/2025,Bainbridge Island Fire Department,1578813929,Kitsap,98110,resident,,,,895,,1115,1280,,,18,01/01/2026,
+10/14/2025,Town of Wilbur Ambulance,1487645479,Lincoln,99185,resident,,,,750,,800,1000,,200,20,01/01/2026,Mileage is per mile - loaded. Supplies not billed separately. Billing done through Systems Design West
+10/14/2025,Town of Wilbur Ambulance,1487645479,Lincoln,99185,nonresident,,,,950,,1000,1200,,200,20,01/01/2026,Mileage is per mile - loaded. Supplies not billed separately. Billing done through Systems Design West
+10/15/2025,North Mason Regional Fire Authority,1174954119,"Kitsap, Mason","98310, 98528, 98588",resident,,,750,750,1000,1000,1200,0,115.34,22,01/01/2026,
+10/15/2025,Whitman County Fire District #7,1356797872,Whitman,"99149, 99158, 99170, 99171, 99176",resident,,,850,850,1000,1000,1000,1000,200,18,03/01/2023,
+10/15/2025,Whitman County Fire District #7,1356797872,Whitman,"99149, 99158, 99170, 99171, 99176",contract1,1356797872,Whitman County Fire District #7,850,850,1000,1000,1000,1000,200,18,03/01/2023,
+10/15/2025,Franklin County Public Hospital District #1,1033462320,Franklin,"99301, 99326, 99330, 99343, 99344",resident,,,800,800,,,,,300,20,05/19/2020,No charges for non-transports unless medical supplies are used.
+10/15/2025,Franklin County Public Hospital District #1,1033462320,Franklin,"99301, 99326, 99330, 99343, 99344",nonresident,,,1600,1600,,,,,300,20,05/19/2020,No charges for non-transports unless medical supplies are used.
+10/15/2025,EAST PIERCE FIRE AND RESCUE,1871569137,Pierce,"98321, 98354, 98371, 98372, 98385, 98390, 98391",resident,,,,850,,1050,1150,,,22,01/01/2026,
+10/15/2025,South Snohomish County Fire & Rescue Regional Fire Authority,1740709393,Snohomish,"98011, 98012, 98020, 98021, 98026, 98033, 98036, 98037, 98043, 98055, 98072, 98073, 98087, 98201, 98204, 98208, 98275, 98296",resident,,,,961,,1342,1469,,,24,01/01/2026,
+10/16/2025,Camas Washougal Fire Department,1801941315,Clark,"98607, 98671",resident,,,788,1052,788,1052,1052,,278,26,01/01/2026,"City changed rates after initial submission, please use this submission for 2026. Thank you, Shaun"
+10/16/2025,Camas Washougal Fire Department,1801941315,Clark,"98607, 98671",nonresident,,,788,1678,788,1678,1678,,278,29,01/01/2026,"City changed rates after initial submission, please use this submission for 2026. Thank you, Shaun"
+10/16/2025,Clallam County Fire District 3,1881801454,"Jefferson, Clallam","98324, 98362, 98382",resident,,,1100,1100,1400,1400,1450,,,24,01/01/2025,"Clallam County Fire District #3 maintains a contractual partnership with Olympic Ambulance for ambulance transports. As currently structured, Olympic Ambulance maintains the ability to set their own rates. While there are no regulated rates in contract language, or by code, ordinance, county etc., Olympic Ambulance and the District have both agreed to include Olympic rates with a description of our relationship for your review to ensure transparency and prevent risk of misinterpretation."
+10/16/2025,Clallam County Fire District 3,1881801454,"Jefferson, Clallam","98324, 98362, 98382",contract1,1912083023,Olympic Ambulance Service,1218.8,1218.8,1705.28,1705.28,1705.28,1876.05,,34.38,01/01/2022,"Clallam County Fire District #3 maintains a contractual partnership with Olympic Ambulance for ambulance transports. As currently structured, Olympic Ambulance maintains the ability to set their own rates. While there are no regulated rates in contract language, or by code, ordinance, county etc., Olympic Ambulance and the District have both agreed to include Olympic rates with a description of our relationship for your review to ensure transparency and prevent risk of misinterpretation."
+10/16/2025,Skagit County Fire District 13,1639550643,Skagit,"98221, 98257, 98273",resident,,,1109.05,1174.3,,,,,,23.49,01/01/2026,
+10/16/2025,Whatcom County Fire Protection District No. 1,1073740585,Whatcom,"98226, 98247, 98276",resident,,,802,877,1093,1093,1385,1093,364,21,01/01/2026,
+10/16/2025,Advanced Life Systems,1174572739,"Spokane, Yakima","98903, 98948, 99202, 99204, 99208, 99216",resident,,,1504,1556.5,2084,2084.5,2238.5,2238.5,0,39.5,04/01/2020,These rates were in effect prior to the current ownership and have not been changed.
+10/16/2025,Lewis County Fire Protection District #11,1336757616,Lewis,"98532, 98572",resident,,,,1025,,1680,2325,,150,21,01/01/2025,Our District will not be adjusting our rates for 2026.
+10/16/2025,Pasco Fire Department,1043340045,"Walla Walla, Franklin, Benton",99301,resident,,,1400,1400,1400,1400,1400,,250,25,01/01/2026,
+10/16/2025,Pasco Fire Department,1043340045,"Walla Walla, Franklin, Benton",99301,nonresident,,,2380,2380,2380,2380,2380,,250,25,01/01/2026,
+10/16/2025,Camano Island Fire & Rescue,1861416471,Island,98282,resident,,,,1209.06,,1625.27,1760.96,,,24.95,01/01/2026,
+10/17/2025,Benton County Fire District #4,1487946588,Benton,"99320, 99352, 99353",resident,,,1050,1050,1050,1050,1050,1050,,20,01/01/2026,
+10/17/2025,COwlitz County Fire District 3,1972278802,Cowlitz,"98611, 98645, 98649",resident,,,,1190,,1372,,,,25,08/28/2024,"We also charge a ""Treat non Transport"" for non tax paying residents of $800.00 If we respond for a non tax paying resident and provide care. I was not sure what box to put that in, but wanted to disclose it."
+10/17/2025,JEFFERSON COUNTY FIRE PROTECTION DISTRICT #4 aka Brinnon Fire Department,1760517981,"Jefferson, Mason","98320, 98376, 98555",resident,,,997.78,1042.7,1319.8,1319.8,1493.73,2027.94,322.31,21.21,01/01/2026,"Approved and updated by resolution on October 10, 2025, by the BOC."
+10/18/2025,Spokane County Fire District 8,0000000000,Spokane,"99016, 99019, 99023, 99036, 99037, 99223",contract1,1770618490,American Medical Response,5404.49,5404.49,5404.49,5404.49,5404.49,0,0,72.94,01/01/2026,
+10/20/2025,Whatcom County Fire Protection District No. 14,1881858108,Whatcom,"98244, 98266, 98295",resident,,,802,877,,,,,,21,01/01/2026,
+10/20/2025,Columbia County Fire District #3,1043298102,Columbia,"99328, 99347, 99359, 99361",resident,,,950,1000,,1120,,1200,,15,08/28/2019,
+10/20/2025,Lincoln County Fire District #6,1275662231,Lincoln,99134,resident,,,700,700,,,,,100,20,01/01/2026,
+10/20/2025,City of Vancouver,1285685578,Clark,"98606, 98607, 98660, 98661, 98662, 98663, 98664, 98665, 98682, 98683, 98684, 98686",resident,,,,1572.88,,1867.79,1867.79,,1867.79,30.77,01/01/2026,
+10/20/2025,City of Vancouver,1285685578,Clark,"98606, 98607, 98660, 98661, 98662, 98663, 98664, 98665, 98682, 98683, 98684, 98686",contract1,1285685578,"American Medical Response Northwest, Inc.",,1572.88,,1867.79,1867.79,,1867.79,30.77,01/01/2026,
+10/20/2025,Snohomish Regional Fire and Rescue,1225129810,Snohomish,"98012, 98021, 98072, 98077, 98201, 98208, 98258, 98272, 98290, 98296",resident,,,953.59,953.59,1328.42,1328.42,1438.42,,,23.53,01/01/2026,Non-resident rates are for those that live in unprotected land meaning they don't pay into a fire protection agency.  We have unprotected land that boarders our fire district.
+10/30/2025,Clark County Emergency Medical Service District #2,1285685578,Clark,"98601, 98604, 98606, 98607, 98629, 98642, 98660, 98661, 98662, 98663, 98664, 98665, 98671, 98674, 98675, 98682, 98683, 98684, 98685, 98686",resident,,,1393.45,2336.42,1672.12,2774.49,2774.49,,2774.49,45.7,01/01/2026,
+10/20/2025,Snohomish Regional Fire and Rescue,1225129810,Snohomish,"98012, 98021, 98072, 98077, 98201, 98208, 98258, 98272, 98290, 98296",nonresident,,,1395.18,1395.18,1770.01,1770.01,1880.01,,,26.34,01/01/2026,Non-resident rates are for those that live in unprotected land meaning they don't pay into a fire protection agency.  We have unprotected land that boarders our fire district.
+10/21/2025,Ruston Fire Department,1972368504,Pierce,98047,resident,,,900,900,,,,,,22,01/01/2026,
+10/21/2025,Yakima County,0000000000,Yakima,"98901, 98902, 98903, 98904, 98907, 98908, 98909, 98920, 98921, 98923, 98929, 98930, 98932, 98933, 98935, 98936, 98937, 98938, 98939, 98942, 98944, 98947, 98951, 98952, 98953",contract1,1689608820,American Medical Response Ambulance Service Inc,1669.85,1715.26,1805.34,2374.08,2374.08,0,0,49.29,01/01/2026,
+10/21/2025,Clallam County Fire Protection District No. 2,1871569871,Clallam,"98362, 98363",resident,,,1100,1100,1400,1400,1450,,700,23.5,01/01/2026,"New rates adopted by Board of Fire Commissioners to take effect January 1, 2026"
+10/22/2025,Shoreline Fire Department Regional Fire Authority,1669359485,"King, Snohomish","98020, 98028, 98133, 98155, 98177",resident,,,1103.91,1103.91,,,,,,20.85,01/01/2026,
+10/22/2025,Shoreline Fire Department Regional Fire Authority,1669359485,"King, Snohomish","98020, 98028, 98133, 98155, 98177",contract1,1699760892,Tri-Med Ambulance,1300,1600,1650,2050,2200,1650,,26,01/01/2026,
+10/22/2025,Shoreline Fire Department,1194028571,"King, Snohomish","98020, 98028, 98133, 98155, 98177",resident,,,1103.91,1103.91,,,,,,20.85,01/01/2026,
+10/22/2025,Shoreline Fire Department,1194028571,"King, Snohomish","98020, 98028, 98133, 98155, 98177",contract1,1699760892,Tri-Med Ambulance,1300,1600,1650,2050,2200,1650,0,26,01/01/2026,
+10/22/2025,San Juan Island Emergency Medical Service,1750349460,San Juan,98250,resident,,,1500,1500,1500,1500,1500,,200,28.6,01/01/2026,
+10/23/2025,Adams County Public Hospital District #2,1992729461,Adams,"99032, 99105, 99169, 99341, 99371",resident,,,,911.6,,,,,0.01,25.44,01/01/2026,"We also have professional fees, code 69209, the new price for 2026 is $49.93."
+10/24/2025,Burlington Fire Department,1558836940,Skagit,"98229, 98232, 98233, 98237, 98284",resident,,,1109.05,1174.3,1517.45,1523.97,1604.87,,,23.49,01/01/2026,
+10/24/2025,RIVERSIDE FIRE AUTHORITY,1972073963,Lewis,"98531, 98544, 98568, 98579",resident,,,1025,1025,1475,1475,1825,,,23,11/01/2024,These updated rates are scheduled as part of an annual adjustment per contract.
+10/24/2025,RIVERSIDE FIRE AUTHORITY,1972073963,Lewis,"98531, 98544, 98568, 98579",contract1,1356446405,Medix Ambulance,,1736.91,,2062.59,,,,50.94,06/01/2026,These updated rates are scheduled as part of an annual adjustment per contract.
+10/24/2025,South Beach Regional Fire Authority,1013756204,"Grays Harbor, Pacific","98520, 98547, 98595",resident,,,,993,,1194,1509,,,36,01/01/2026,
+10/24/2025,South Beach Regional Fire Authority,1013756204,"Grays Harbor, Pacific","98520, 98547, 98595",nonresident,,,,1385,,1565,1799,,,36,01/01/2026,
+10/24/2025,Walla Walla County Fire Protection District #5,1326025677,"Walla Walla, Franklin, Benton","99301, 99302, 99323, 99324, 99329, 99348, 99352, 99360, 99361, 99363",resident,,,600,800,,950,1000,,,18,10/14/2024,
+10/24/2025,Walla Walla County Fire Protection District #5,1326025677,"Walla Walla, Franklin, Benton","99301, 99302, 99323, 99324, 99329, 99348, 99352, 99360, 99361, 99363",nonresident,,,850,900,,1100,1200,,,,10/14/2024,
+10/27/2025,Skamania County Hospital District,1861490633,Skamania,"98605, 98610, 98639, 98648, 98651, 98671",resident,,,3389,3389,4000,4000,4389,,1200,25,01/01/2026,"Skamania EMS & Rescue charges an Ã¢â‚¬Å“all-inclusiveÃ¢â‚¬Â rate for patients treated and transported, and for patients receiving service under the Treatment in Place/Treat and Refer fee. 
+
+Mileage fees are charged in addition to the Ã¢â‚¬Å“all-inclusiveÃ¢â‚¬Â rate and are accounted for beginning at the scene of the emergency and ending at the admitting facility. Mileage charges are not applied to Treatment in Place service calls.
+
+BLS Emergency $3,389
+ALS 1 Emergency $4,000
+ALS 2 Emergency $4,389
+Mileage (charged per) $ 20
+Treatment in Place/Treat and Refer BLS $ 600
+Treatment in Place/Treat and Refer ALS $1,200"
+10/27/2025,Pierce County Fire District 5,1740256015,"Pierce, Kitsap","98332, 98333, 98335",resident,,,750,750,1389,1389,1522,,,21,06/08/2021,
+10/27/2025,North Country EMS,1881697654,"Cowlitz, Skamania, Clark","98601, 98603, 98604, 98616, 98629, 98674, 98675",resident,,,1900,1900,2100,2100,2400,,,22.5,05/23/2024,
+10/27/2025,Quinault Nation EMS,1245501048,"Jefferson, Grays Harbor","98331, 98526, 98552, 98562, 98566, 98571, 98575, 98587",resident,,,2016,2500,3016,3500,3800,4200,250,15,01/01/2026,I do not know what Olympic Ambulance Charges the patients. We currently do not pay Olympic even though we are contracted with them.
+10/27/2025,Quinault Nation EMS,1245501048,"Jefferson, Grays Harbor","98331, 98526, 98552, 98562, 98566, 98571, 98575, 98587",nonresident,,,2500,2800,3500,3800,4200,4500,450,15,01/01/2026,I do not know what Olympic Ambulance Charges the patients. We currently do not pay Olympic even though we are contracted with them.
+10/27/2025,LifeLine Ambulance,1881684132,Grant,98823,resident,,,1565,1624,1789,1859,2318,,,38,01/01/2026,
+10/27/2025,LifeLine Ambulance,1881684132,Grant,98823,contract1,1881684132,LifeLine Ambulance,1565,1624,1789,1859,2318,,,38,01/01/2026,
+10/27/2025,Seattle Fire Department,1538999388,King,"98039, 98040, 98101, 98102, 98103, 98104, 98105, 98106, 98107, 98108, 98109, 98111, 98112, 98113, 98114, 98115, 98116, 98117, 98118, 98119, 98121, 98122, 98124, 98125, 98126, 98127, 98129, 98131, 98133, 98134, 98136, 98139, 98141, 98144, 98145, 98146, 98154, 98161, 98164, 98165, 98170, 98174, 98175, 98177, 98178, 98181, 98185, 98190, 98191, 98194, 98195, 98199",resident,,,950,950,,,,,,15,01/01/2026,
+10/30/2025,Spokane Fire Department,0000000000,Spokane,"99201, 99202, 99203, 99204, 99205, 99206, 99207, 99208, 99209, 99210, 99211, 99212, 99213, 99214, 99215, 99216, 99217, 99218, 99219, 99220, 99223, 99224, 99228, 99251, 99252, 99256, 99258, 99260, 99299",contract1,1770618490,"American Medical Response, Inc",5274.81,5274.81,5274.81,5274.81,5274.81,,,52.49,01/01/2026,
+10/27/2025,Seattle Fire Department,1538999388,King,"98039, 98040, 98101, 98102, 98103, 98104, 98105, 98106, 98107, 98108, 98109, 98111, 98112, 98113, 98114, 98115, 98116, 98117, 98118, 98119, 98121, 98122, 98124, 98125, 98126, 98127, 98129, 98131, 98133, 98134, 98136, 98139, 98141, 98144, 98145, 98146, 98154, 98161, 98164, 98165, 98170, 98174, 98175, 98177, 98178, 98181, 98185, 98190, 98191, 98194, 98195, 98199",contract1,1689608820,American Medical Response Ambulance Services Inc,3805.85,3805.85,,,,,,54.45,01/01/2026,
+10/28/2025,South Pend Oreille Fire and Rescue,1215476379,Pend Oreille,"99009, 99156, 99180",resident,,,,2000,,2500,3000,,,30,01/01/2026,
+10/28/2025,South Pend Oreille Fire and Rescue,1215476379,Pend Oreille,"99009, 99156, 99180",nonresident,,,,2200,,2700,3200,,,30,01/01/2026,
+10/28/2025,Douglas/Okanogan County Fire District 15,1437230646,"Okanogan, Douglas","98812, 98813, 98834, 98846",resident,,,1277.07,1277.07,1718.56,1718.56,2145.01,2460.62,,31.81,01/01/2026,
+10/28/2025,Asotin County Fire Protection District #1,1720698483,Asotin,"99402, 99403",resident,,,570,570,800,800,800,,100,15,10/01/2022,
+10/28/2025,Lewis County FD 8,1316179476,Lewis,"98532, 98533, 98542, 98570, 98582, 98585, 98591",resident,,,1275,1275,1875,1875,2275,,,18,01/01/2026,
+10/28/2025,Lewis County FD 8,1316179476,Lewis,"98532, 98533, 98542, 98570, 98582, 98585, 98591",nonresident,,,1525,1525,2125,2125,2525,,,18,01/01/2026,
+10/28/2025,City of Sunnyside Fire Department,1356340624,Yakima,"98930, 98944",resident,,,1010,1045,1076,1216,1254,1687,372,21,01/01/2026,
+10/28/2025,Spokane County Fire District No-4,1902304108,Spokane,"99003, 99005, 99006, 99009, 99021, 99025, 99156, 99208",resident,,,2700,2700,2700,2700,2700,0,450,18.5,01/01/2026,
+10/28/2025,Spokane County Fire District No-4,1902304108,Spokane,"99003, 99005, 99006, 99009, 99021, 99025, 99156, 99208",nonresident,,,2900,2900,2900,2900,2900,0,550,18.5,01/01/2026,
+10/28/2025,Spokane County Fire District No-4,1902304108,Spokane,"99003, 99005, 99006, 99009, 99021, 99025, 99156, 99208",contract1,1770618490,"American Medical Response Ambulance Service, Inc",2997.46,2997.46,2997.46,2997.46,2997.46,0,0,20.54,01/01/2026,
+10/28/2025,City of Moses Lake Fire Department,1497750434,Grant,98837,resident,,,1083.18,1083.18,,1243.49,1243.49,,286.02,38,01/01/2026,
+10/28/2025,City of Moses Lake Fire Department,1497750434,Grant,98837,nonresident,,,1300.08,1300.08,,1395.9,1395.9,,321.04,38,01/01/2026,
+10/28/2025,Grays Harbor Fire District 1,1669042974,Grays Harbor,"98568, 98579",resident,,,1200,1200,0,0,0,0,0,28,04/08/2024,
+10/28/2025,Grays Harbor Fire District 1,1669042974,Grays Harbor,"98568, 98579",nonresident,,,1400,1400,0,0,0,0,0,28,04/08/2024,
+10/28/2025,Deer Park Ambulance,1184714438,"Spokane, Stevens","99006, 99013, 99021, 99026, 99034, 99110, 99131, 99137, 99148, 99173, 99181, 99217",resident,,,2900,2900,3000,3000,3200,,125,30,01/01/2026,
+10/29/2025,Snohomish County Fire District #24,1497042758,"Skagit, Snohomish","98223, 98241",resident,,,960,960,,1580,1680,,,29,11/18/2019,
+10/29/2025,Pierce County Fire District 16,1366415994,Pierce,"98329, 98349, 98351, 98394, 98395",resident,,,,883,,1174,1471,,,28,01/01/2026,Additional Attendant 440
+10/29/2025,West Thurston Regional Fire Authority,1588960561,Thurston,"98501, 98512, 98531, 98556, 98579",resident,,,800,,,,,,,,01/01/2023,
+10/29/2025,West Thurston Regional Fire Authority,1588960561,Thurston,"98501, 98512, 98531, 98556, 98579",nonresident,,,1000,,,,,,,,01/01/2023,
+10/29/2025,Mountain View Fire and Rescue,1154071157,King,"98010, 98022, 98042, 98092",resident,,,,1300,,,,,,23,01/01/2026,
+10/29/2025,Grays Harbor Fire Protection District #8,1346430220,Grays Harbor,"98562, 98571",resident,,,1200,1200,,,,,200,22,01/01/2025,
+10/29/2025,Lewiston Fire Department,1306838859,"Asotin, Whitman","99113, 99179, 99401, 99402",resident,,,286,684,485,941,,,287,16.5,10/01/2025,
+10/29/2025,Stevens County Fire Protection District 7,1962161380,Stevens,"99006, 99013, 99026, 99034, 99040, 99101, 99109, 99110, 99114, 99122, 99126, 99129, 99131, 99137, 99141, 99148, 99151, 99157, 99167, 99173, 99181",resident,,,0,0,,,,0,0,0,01/01/2026,"Rate reported as 0 dollars for residents, as we do not charge resident taxpayers for transport outside of repeated calls in a week span, in which case the rates of out of district are used."
+10/29/2025,Stevens County Fire Protection District 7,1962161380,Stevens,"99006, 99013, 99026, 99034, 99040, 99101, 99109, 99110, 99114, 99122, 99126, 99129, 99131, 99137, 99141, 99148, 99151, 99157, 99167, 99173, 99181",nonresident,,,1000,1000,,,,2000,100,25,01/01/2026,"Rate reported as 0 dollars for residents, as we do not charge resident taxpayers for transport outside of repeated calls in a week span, in which case the rates of out of district are used."
+10/29/2025,Orville Rural EMS District,0000000000,Okanogan,"98814, 98827, 98829, 98840, 98841, 98844, 98849, 98855, 98859, 99116, 99124, 99155",resident,,,1565,1624,1789,1859,2318,,,,01/01/2026,
+10/29/2025,Orville Rural EMS District,0000000000,Okanogan,"98814, 98827, 98829, 98840, 98841, 98844, 98849, 98855, 98859, 99116, 99124, 99155",contract1,1881684132,"LifeLine Ambulance, Inc.",1565,1624,1789,1859,2318,,,,01/01/2026,
+10/29/2025,Methow Valley EMS District,0000000000,Okanogan,"98814, 98827, 98833, 98834, 98856, 98862",contract1,1669479119,Aero Methow,1553.06,1738.79,1871.2,1960.2,2632.5,,250,26.36,01/01/2026,
+10/29/2025,Tonasket EMS District,0000000000,Okanogan,"98827, 98855, 98859",contract1,1881684132,"LifeLine Ambulance, Inc",1565,1624,1789,1859,2318,,260,38,01/01/2026,
+10/30/2025,Clallam County Fire District 5,1689858722,Clallam,98326,resident,,,1000,1000,1300,1300,1500,1500,0,25,11/01/2025,
+10/30/2025,Valley Regional Fire Authority,1528120656,"Pierce, King","98001, 98002, 98047, 98071, 98092",resident,,,1600,1600,,,,,,26,01/01/2026,
+10/30/2025,Clark County Emergency Medical Service District #2,1285685578,Clark,"98601, 98604, 98606, 98607, 98629, 98642, 98660, 98661, 98662, 98663, 98664, 98665, 98671, 98674, 98675, 98682, 98683, 98684, 98685, 98686",contract1,1285685578,American Medical Response Northwest,1393.45,2336.42,1672.12,2774.49,2774.49,,2774.49,45.7,01/01/2026,
+10/31/2025,Clark-Cowlitz Fire Rescue,1841878717,"Cowlitz, Clark","98601, 98604, 98605, 98606, 98629, 98642, 98662, 98674, 98675, 98685, 98686",resident,,,1393.45,2336.42,1672.12,2774.49,2774.49,,2774.49,45.7,01/01/2026,
+10/31/2025,Spokane County Fire District #13,0000000000,Spokane,99025,contract1,1770618490,American Medical Response Ambulance Service Inc.,5404.49,5404.49,5404.49,5404.49,5404.49,,72.94,72.94,01/01/2026,All rates in Spokane ASB are set by local contractor
+10/31/2025,Medix Ambulance Service Inc,1356446405,"Cowlitz, Pacific, Lewis","98531, 98532, 98624, 98631, 98632",resident,,,1764,1764,1764,1764,1764,3100,420.62,29.05,01/01/2026,Medix Ambulance has two sets of rates. Pacific County and Cowlitz County are the first rates listed. Lewis County are the rates listed as the contracted private rate 1.
+10/31/2025,Medix Ambulance Service Inc,1356446405,"Cowlitz, Pacific, Lewis","98531, 98532, 98624, 98631, 98632",contract1,1356446405,Medix Ambulance,1654.2,1654.2,1964.37,1964.37,1764,3100,420.62,48.51,01/01/2026,Medix Ambulance has two sets of rates. Pacific County and Cowlitz County are the first rates listed. Lewis County are the rates listed as the contracted private rate 1.
+10/31/2025,CITY OF EVERETT FIRE DEPARTMENT,1770561706,Snohomish,"98201, 98203, 98204, 98205, 98206, 98207, 98208, 98271",resident,,,,0,,0,0,,0,0,01/01/2026,Contracted private rate has not changed since last update.
+10/31/2025,CITY OF EVERETT FIRE DEPARTMENT,1770561706,Snohomish,"98201, 98203, 98204, 98205, 98206, 98207, 98208, 98271",nonresident,,,,846.52,,1107.94,1219.98,,0,23.03,01/01/2026,Contracted private rate has not changed since last update.
+10/31/2025,CITY OF EVERETT FIRE DEPARTMENT,1770561706,Snohomish,"98201, 98203, 98204, 98205, 98206, 98207, 98208, 98271",contract1,1679770549,Northwest Ambulance,997,997,,,,2459,,21.6,12/31/2024,Contracted private rate has not changed since last update.
+10/31/2025,CITY OF PORT ANGELES,1053399089,Clallam,"98362, 98363",resident,,,1100,1100,1400,1400,1450,,,23.5,01/01/2026,
+10/31/2025,Spokane County Fire District #9,0000000000,Spokane,"99021, 99026, 99207, 99208, 99217, 99218",contract1,1770618490,American Medical Response,5404.49,5404.49,5404.49,5404.49,5404.49,,,72.94,01/01/2026,
+10/31/2025,Kittitas County Fire Protection District 2,1184774770,Kittitas,"98926, 98934, 98946, 98950",resident,,,878.82,904.14,1180.55,,1391.32,,,24.27,01/01/2026,
+10/31/2025,Kittitas County Fire Protection District 2,1184774770,Kittitas,"98926, 98934, 98946, 98950",nonresident,,,1118.3,1190.04,1542.41,,1815.43,,,24.27,01/01/2026,
+10/31/2025,Spokane County Fire District 2,1770543928,Spokane,"99012, 99018, 99030, 99033, 99039",resident,,,,450,,600,600,,,,01/01/2026,Correction to previously submitted rates for Spokane County Fire District 2 due to rate change negotiated after rates were submitted on 10/8/2026
+10/31/2025,Spokane County Fire District 2,1770543928,Spokane,"99012, 99018, 99030, 99033, 99039",contract1,1770618490,American Medical Response,5404,5404,5404,5404,5404,,,72.94,01/01/2026,Correction to previously submitted rates for Spokane County Fire District 2 due to rate change negotiated after rates were submitted on 10/8/2026
+11/01/2025,LEWIS County Fire District #18,1689721821,Lewis,"98336, 98356, 98377",resident,,,900,1000,1400,1400,,,,20,10/14/2025,
+11/01/2025,LEWIS County Fire District #18,1689721821,Lewis,"98336, 98356, 98377",nonresident,,,1200,1300,1700,1700,,,,20,10/14/2025,
+11/03/2025,Whitman County Fire District 12,1386126464,Whitman,"99113, 99163",resident,,,800,850,,1000,1000,,,,10/09/2025,
+11/03/2025,Whitman County Fire District 12,1386126464,Whitman,"99113, 99163",nonresident,,,850,900,,1050,1050,,,,10/09/2025,
+11/04/2025,City of Buckley,1932487873,"Pierce, King","98022, 98321, 98323, 98396",resident,,,,1218.5,,1705.28,1705.28,,,34.38,01/01/2026,
+11/04/2025,City of Buckley,1932487873,"Pierce, King","98022, 98321, 98323, 98396",contract1,1912083023,Olympic Ambulance,,1486.57,,2080.44,2080.44,,,41.94,01/01/2026,
+11/04/2025,Lewis County Fire Protection District #3,1598737611,Lewis,"98564, 98582, 98585",resident,,,,1300,,1775,1975,,,25,11/05/2025,The contracted agency rarely (>5 per year) transports for the Fire District and only in the circumstance that the Fire District is not able to respond to the 911 call. The private ambulance transport revenue does not go to the fire district. The Fire District pays the private ambulance company to provide ALS services to the Fire District 911 calls that need it.
+11/04/2025,Lewis County Fire Protection District #3,1598737611,Lewis,"98564, 98582, 98585",nonresident,,,,1400,,1875,2075,,,25,11/05/2025,The contracted agency rarely (>5 per year) transports for the Fire District and only in the circumstance that the Fire District is not able to respond to the 911 call. The private ambulance transport revenue does not go to the fire district. The Fire District pays the private ambulance company to provide ALS services to the Fire District 911 calls that need it.
+11/04/2025,Lewis County Fire Protection District #3,1598737611,Lewis,"98564, 98582, 98585",contract1,1588105670,Adventure Medics,,1175,,1800,2150,2950,,25,12/01/2022,The contracted agency rarely (>5 per year) transports for the Fire District and only in the circumstance that the Fire District is not able to respond to the 911 call. The private ambulance transport revenue does not go to the fire district. The Fire District pays the private ambulance company to provide ALS services to the Fire District 911 calls that need it.
+11/08/2025,Spokane County Fire District 3,0000000000,Spokane,"99004, 99022, 99031, 99224",contract1,1770618490,American Medical Response,5404.49,5404.49,5404.49,5404.49,5404.49,,,72.94,01/01/2026,
+11/08/2025,Spokane County Fire District 11,0000000000,Spokane,99030,contract1,1770618490,American Medical Response,5404.49,5404.49,5404.49,5404.49,5404.49,,,72.94,01/01/2026,
+11/08/2025,City of Airway Heights Fire Department,0000000000,Spokane,"99001, 99224",contract1,1770618490,American Medical Response,5404.49,5404.49,5404.49,5404.49,5404.49,,,72.94,01/01/2026,
+11/08/2025,Spokane County Fire District 5,0000000000,Spokane,"99029, 99224",contract1,1770618490,American Medical Response,5404.49,5404.49,5404.49,5404.49,5404.49,,,72.94,01/01/2026,
+11/08/2025,Spokane County Fire District 10,0000000000,Spokane,"99022, 99029, 99224",contract1,1770618490,American Medical Response,5404.49,5404.49,5404.49,5404.49,5404.49,,,72.94,01/01/2026,
+11/08/2025,City of Cheney Fire Department,0000000000,Spokane,99004,contract1,1770618490,American Medical Response,5404.49,5404.49,5404.49,5404.49,5404.49,,,72.94,01/01/2026,
+11/08/2025,City of Longview,1427305085,Cowlitz,"98581, 98603, 98609, 98611, 98616, 98626, 98632, 98645, 98649, 98674",resident,,,1792.22,1792.22,1792.22,1792.22,1792.22,1792.22,1792.22,29.51,01/01/2026,
+11/08/2025,City of Longview,1427305085,Cowlitz,"98581, 98603, 98609, 98611, 98616, 98626, 98632, 98645, 98649, 98674",contract1,1356446405,Medix Ambulance Service Inc,1792.22,1792.22,1792.22,1792.22,1792.22,1792.22,1792.22,29.51,01/01/2026,
+11/13/2025,Pierce County Fire District 13,1053980227,Pierce,98422,resident,,,900,900,,,,,,25,01/01/2026,
+11/13/2025,Pierce County Fire District 13,1053980227,Pierce,98422,nonresident,,,1200,1200,,,,,,25,01/01/2026,
+11/14/2025,Skagit County EMS,0000000000,"Skagit, Whatcom","98237, 98255, 98263, 98267, 98284",contract1,1174676316,Aero Skagit Emergency Services,1109.05,1174.3,1517.45,1523.97,1604.87,,,23.49,01/01/2026,
+04/17/2026,Spokane County Fire District 9,1740142892,Spokane,"99005, 99021, 99026, 99206, 99208, 99212, 99217, 99218",resident,,,1950,1950,2250,2250,2450,,,32.5,07/01/2026,"Spokane County Fire District #9 will begin ambulance transport services July 1, 2026.  The contract with our current provider (AMR) will end at that time.  The rates submitted in this form have been set and approved by our Board of Commissioners."
+04/29/2026,Cowlitz 2 Fire & Rescue,1417921644,Cowlitz,"98626, 98632",resident,,,1600,1600,1600,1600,1600,,,21,07/01/2026,"Our Board of Commissioners passed a resolution to set our rates and mileage effective July 1, 2026 due to significant increase in consumable prices and fuel."

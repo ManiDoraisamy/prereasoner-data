@@ -1,0 +1,13 @@
+{
+ "file": "md_births_and_birth_rates.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 115,
+   "cols": 3,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 3848
+}

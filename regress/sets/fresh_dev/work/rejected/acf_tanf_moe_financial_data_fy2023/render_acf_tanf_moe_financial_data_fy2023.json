@@ -1,0 +1,426 @@
+{
+ "file": "acf_tanf_moe_financial_data_fy2023.xlsx",
+ "sheets": [
+  {
+   "name": "Table of Contents",
+   "rows": 30,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Reader's Guide",
+   "rows": 0,
+   "cols": 0,
+   "shown_whole": true
+  },
+  {
+   "name": "A.1 Fed & State by Category",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "A.2 FY22-23 Comparison",
+   "rows": 47,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "A.3 FY22-23 Difference",
+   "rows": 47,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "A.4 FY22-23 MOE Comparison",
+   "rows": 55,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "A.5 FY23 Federal TANF Funds",
+   "rows": 8,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "A.6 Summary Federal Funds",
+   "rows": 54,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "B. Total Expenditures",
+   "rows": 54,
+   "cols": 46,
+   "shown_whole": true
+  },
+  {
+   "name": "C.1 Federal Expenditures",
+   "rows": 54,
+   "cols": 46,
+   "shown_whole": true
+  },
+  {
+   "name": "C.2 State Expenditures",
+   "rows": 54,
+   "cols": 44,
+   "shown_whole": true
+  },
+  {
+   "name": "C.3 Analysis MOE Spending",
+   "rows": 54,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "D. State ToC",
+   "rows": 52,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Alabama",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Alaska",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Arizona",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Arkansas",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "California",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Colorado",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Connecticut",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Delaware",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "DC",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Florida",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Georgia",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Hawaii",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Idaho",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Illinois",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Indiana",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Iowa",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Kansas",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Kentucky",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Louisiana",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Maine",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Maryland",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Massachusetts",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Michigan",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Minnesota",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Mississippi",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Missouri",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Montana",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Nebraska",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Nevada",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "New Hampshire",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "New Jersey",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "New Mexico",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "New York",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "North Carolina",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "North Dakota",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Ohio",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Oklahoma",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Oregon",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Pennsylvania",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Rhode Island",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "South Carolina",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "South Dakota",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Tennessee",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Texas",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Utah",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Vermont",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Virginia",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Washington",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "West Virginia",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Wisconsin",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Wyoming",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "E.1 Fed&State Funding Streams",
+   "rows": 54,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "E.2 SFAG",
+   "rows": 55,
+   "cols": 46,
+   "shown_whole": null
+  },
+  {
+   "name": "E.3 MOE in TANF",
+   "rows": 55,
+   "cols": 46,
+   "shown_whole": null
+  },
+  {
+   "name": "E.4 MOE SSP",
+   "rows": 55,
+   "cols": 46,
+   "shown_whole": null
+  },
+  {
+   "name": "E.5 Contingency",
+   "rows": 55,
+   "cols": 46,
+   "shown_whole": null
+  },
+  {
+   "name": "F. Appendix",
+   "rows": 57,
+   "cols": 16,
+   "shown_whole": null
+  }
+ ],
+ "chars": 183472
+}

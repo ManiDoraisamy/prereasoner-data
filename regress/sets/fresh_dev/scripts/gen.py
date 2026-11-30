@@ -3,7 +3,8 @@ temperature 0, seed 0, JSON schema reply). The client is built here from the env
 Run from regress/sets/fresh_dev with GOOGLE_CLOUD_PROJECT set:
   python scripts/gen.py generate [ids...]   -> work/gen/<id>.json
   python scripts/gen.py verify   [ids...]   -> work/ver/<id>.json   (needs work/exec1/<id>.json)
-Token use of every call is appended to work/usage.jsonl. Nothing here prints prompts, questions or answers."""
+Token use of every call is appended to work/usage.jsonl (the second and third rounds' to their own logs). Nothing here
+prints prompts, questions or answers."""
 import json
 import os
 import sys
@@ -12,7 +13,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from sources import records, second_round  # noqa: E402
+from sources import records, second_round, third_round  # noqa: E402
 
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
@@ -56,9 +57,11 @@ llm = _LLM()
 PRICE_IN, PRICE_OUT = 1.00, 6.00
 BUDGET_STOP = 9.5     # the owner's cap for this set is $10
 SECOND_ROUND_STOP = 5.0   # the second round's own stop (2026-11-29), logged apart
+THIRD_ROUND_STOP = 14.0   # the third round's own stop (2026-11-30), logged apart
 N_QUESTIONS = 6
 USAGE = os.path.join(ROOT, "work", "usage.jsonl")
 SECOND_ROUND_USAGE = os.path.join(ROOT, "work", "usage_second_round.jsonl")
+THIRD_ROUND_USAGE = os.path.join(ROOT, "work", "usage_third_round.jsonl")
 
 _last_usage = {}
 
@@ -81,7 +84,16 @@ def _install_usage_hook():
 
 
 def _usage(sid):
+    if third_round(sid):
+        return THIRD_ROUND_USAGE
     return SECOND_ROUND_USAGE if second_round(sid) else USAGE
+
+
+def _stop(sid):
+    """The spend at which a source's round stops asking."""
+    if third_round(sid):
+        return THIRD_ROUND_STOP
+    return SECOND_ROUND_STOP if second_round(sid) else BUDGET_STOP
 
 
 def spent(path=USAGE):
@@ -97,7 +109,7 @@ def spent(path=USAGE):
 
 def call(step, sid, system, prompt, schema, max_out=32000, timeout=240):
     cost, _, _ = spent(_usage(sid))
-    if cost >= (SECOND_ROUND_STOP if second_round(sid) else BUDGET_STOP):
+    if cost >= _stop(sid):
         raise SystemExit(f"budget stop: estimated ${cost:.2f}")
     for attempt in range(3):
         t0 = time.time()
@@ -218,10 +230,56 @@ SECOND_ROUND_KINDS_RULE = ("Give each of the {n} questions a different kind from
                            "least two answer types other than number when the data allows.")
 
 
+THIRD_ROUND_KINDS_RULE = (
+    "Kinds, from: " + KINDS + ". At least four of the {n} questions must be an aggregate over a SET of lines that the "
+    "question describes: one filtered_sum (a total over the lines that meet a condition), one average (a mean over the "
+    "lines of a group, a category or a period), one filtered_count (how many lines meet a condition), and one more "
+    "filtered_sum or average. The set is described by a condition, a group, a period or a category (every line above a "
+    "threshold, every member of a group, every period of a span, every line of a category), never one named line; and "
+    "each is computed over data the sheet holds as separate rows or columns, never one printed figure looked up, so the "
+    "program adds up, averages or counts the separate lines itself and leaves out the sheet's own total and subtotal "
+    "lines. The other two questions each take a different kind from the rest of the list. Use at least two answer "
+    "types other than number when the data allows.\n"
+    "   Style: give each question a \"style\", \"terse\" or \"full\". Exactly three of the {n} are terse and the "
+    "other three full; you choose which, and at least two of the terse ones are among the aggregates. A full question "
+    "follows rule 1. A terse question is worded instead the way a person types into a chat box: one short line, not a "
+    "complete sentence when a person would not write one; lower case allowed; no column header or row label copied "
+    "word for word; values named the way people say them; units and rounding left unstated unless the answer needs "
+    "them. A terse question must still have exactly one right answer on the sheet (rule 2 holds): keep whatever pins "
+    "the period, the group and the measure when the sheet has several, and drop only what a person would drop.")
+THIRD_ROUND_GEN_SCHEMA = {
+    "type": "object",
+    "properties": {"questions": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"question": {"type": "string"}, "sheet": {"type": "string"}, "kind": {"type": "string"},
+                       "style": {"type": "string", "enum": ["terse", "full"]},
+                       "answer_type": {"type": "string", "enum": ["number", "name", "list", "yes_no", "date"]},
+                       "answer": {"type": "string"}, "program": {"type": "string"}},
+        "required": ["question", "sheet", "kind", "style", "answer_type", "answer", "program"]}}},
+    "required": ["questions"]}
+_KIND_FIELD = '"kind": "...", '
+
+
 def kinds_rule(sid, n):
     """The first round's rule 4 as it was written, or the second round's: six kinds, a sum, an average and a count
-    among them (the forms the first round barely held)."""
+    among them (the forms the first round barely held); or the third round's: four aggregates over a set of lines the
+    question describes, and three of the six worded tersely."""
+    if third_round(sid):
+        return THIRD_ROUND_KINDS_RULE.format(n=n)
     return (SECOND_ROUND_KINDS_RULE if second_round(sid) else KINDS_RULE).format(n=n)
+
+
+def gen_prompt(sid):
+    """The question writer's prompt: GEN_PROMPT as written, and in the third round with "style" among the fields each
+    question returns."""
+    if not third_round(sid):
+        return GEN_PROMPT
+    assert GEN_PROMPT.count(_KIND_FIELD) == 1
+    return GEN_PROMPT.replace(_KIND_FIELD, _KIND_FIELD + '"style": "terse or full", ')
+
+
+def gen_schema(sid):
+    return THIRD_ROUND_GEN_SCHEMA if third_round(sid) else GEN_SCHEMA
 
 
 def load(sid):
@@ -238,10 +296,10 @@ def generate(ids):
         if (ids and sid not in ids) or os.path.exists(out):
             continue
         meta, text = load(sid)
-        prompt = GEN_PROMPT.format(file=meta["file"], publisher=rec["publisher"], render_note=RENDER_NOTE,
-                                   rendering=text, n=N_QUESTIONS, kinds_rule=kinds_rule(sid, N_QUESTIONS), answer_rules=ANSWER_RULES,
-                                   program_rules=PROGRAM_RULES.format(file=meta["file"]))
-        res = call("generate", sid, GEN_SYSTEM, prompt, GEN_SCHEMA)
+        prompt = gen_prompt(sid).format(file=meta["file"], publisher=rec["publisher"], render_note=RENDER_NOTE,
+                                        rendering=text, n=N_QUESTIONS, kinds_rule=kinds_rule(sid, N_QUESTIONS), answer_rules=ANSWER_RULES,
+                                        program_rules=PROGRAM_RULES.format(file=meta["file"]))
+        res = call("generate", sid, GEN_SYSTEM, prompt, gen_schema(sid))
         if res is None:
             print(f"gen FAIL {sid}")
             continue
@@ -269,11 +327,11 @@ def more(ids):
         g = json.load(open(path, encoding="utf-8"))
         meta, text = load(sid)
         prev = "\n".join("- " + q["question"] for q in g["questions"])
-        prompt = GEN_PROMPT.format(file=meta["file"], publisher=rec["publisher"], render_note=RENDER_NOTE,
-                                   rendering=text, n=N_QUESTIONS, kinds_rule=kinds_rule(sid, N_QUESTIONS), answer_rules=ANSWER_RULES,
-                                   program_rules=PROGRAM_RULES.format(file=meta["file"])) + \
+        prompt = gen_prompt(sid).format(file=meta["file"], publisher=rec["publisher"], render_note=RENDER_NOTE,
+                                        rendering=text, n=N_QUESTIONS, kinds_rule=kinds_rule(sid, N_QUESTIONS), answer_rules=ANSWER_RULES,
+                                        program_rules=PROGRAM_RULES.format(file=meta["file"])) + \
             MORE_SUFFIX.format(n=N_QUESTIONS, previous=prev)
-        res = call("generate_more", sid, GEN_SYSTEM, prompt, GEN_SCHEMA)
+        res = call("generate_more", sid, GEN_SYSTEM, prompt, gen_schema(sid))
         if res is None:
             print(f"more FAIL {sid}")
             continue
@@ -337,5 +395,7 @@ if __name__ == "__main__":
     {"generate": generate, "more": more, "verify": verify}[step](ids)
     cost, pin, pout = spent(USAGE)
     cost2, pin2, pout2 = spent(SECOND_ROUND_USAGE)
+    cost3, pin3, pout3 = spent(THIRD_ROUND_USAGE)
+    print(f"third round est ${cost3:.2f}: {pin3} prompt tokens, {pout3} output+thinking tokens")
     print(f"second round est ${cost2:.2f}: {pin2} prompt tokens, {pout2} output+thinking tokens")
     print(f"first round total est ${cost:.2f}: {pin} prompt tokens, {pout} output+thinking tokens")

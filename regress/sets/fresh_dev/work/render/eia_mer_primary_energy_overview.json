@@ -1,0 +1,18 @@
+{
+ "file": "eia_mer_primary_energy_overview.xlsx",
+ "sheets": [
+  {
+   "name": "Monthly Data",
+   "rows": 656,
+   "cols": 13,
+   "shown_whole": false
+  },
+  {
+   "name": "Annual Data",
+   "rows": 89,
+   "cols": 13,
+   "shown_whole": true
+  }
+ ],
+ "chars": 29755
+}

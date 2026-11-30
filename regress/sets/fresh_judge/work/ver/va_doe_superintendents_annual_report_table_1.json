@@ -1,0 +1,35 @@
+{
+ "id": "va_doe_superintendents_annual_report_table_1",
+ "answers": [
+  {
+   "id": "va_doe_superintendents_annual_report_table_1#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_doe_superintendents_annual_report_table_1.xlsx', sheet_name='Table 1', header=None)\nhdr_idx = df[df.apply(lambda r: r.astype(str).str.contains('Division Name').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndf = df.iloc[hdr_idx + 1:].copy()\ndf = df[pd.to_numeric(df['Division No.'], errors='coerce').notna()]\ndf = df[~df['Division Name'].astype(str).str.contains('State Totals', case=False, na=False)]\nmembership_col = [c for c in df.columns if 'September 30' in c][0]\ndf[membership_col] = pd.to_numeric(df[membership_col], errors='coerce')\nresult = int((df[membership_col] >= 50000).sum())"
+  },
+  {
+   "id": "va_doe_superintendents_annual_report_table_1#2",
+   "answer": "94635.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_doe_superintendents_annual_report_table_1.xlsx', sheet_name='Table 1', header=None)\nhdr_idx = df[df.apply(lambda r: r.astype(str).str.contains('Division Name').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndf = df.iloc[hdr_idx + 1:].copy()\ndf = df[pd.to_numeric(df['Division No.'], errors='coerce').notna()]\ndf = df[~df['Division Name'].astype(str).str.contains('State Totals', case=False, na=False)]\nmembership_col = [c for c in df.columns if 'September 30' in c][0]\ndf[membership_col] = pd.to_numeric(df[membership_col], errors='coerce')\nresult = float(df[df[membership_col] > 50000][membership_col].mean())"
+  },
+  {
+   "id": "va_doe_superintendents_annual_report_table_1#3",
+   "answer": "[\"Fairfax County\", \"Prince William County\", \"Loudoun County\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_doe_superintendents_annual_report_table_1.xlsx', sheet_name='Table 1', header=None)\nhdr_idx = df[df.apply(lambda r: r.astype(str).str.contains('Division Name').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndf = df.iloc[hdr_idx + 1:].copy()\ndf = df[pd.to_numeric(df['Division No.'], errors='coerce').notna()]\ndf = df[~df['Division Name'].astype(str).str.contains('State Totals', case=False, na=False)]\nmembership_col = [c for c in df.columns if 'September 30' in c][0]\ndf[membership_col] = pd.to_numeric(df[membership_col], errors='coerce')\nresult = df.nlargest(3, membership_col)['Division Name'].tolist()"
+  },
+  {
+   "id": "va_doe_superintendents_annual_report_table_1#4",
+   "answer": "328223",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_doe_superintendents_annual_report_table_1.xlsx', sheet_name='Table 1', header=None)\nhdr_idx = df[df.apply(lambda r: r.astype(str).str.contains('Division Name').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndf = df.iloc[hdr_idx + 1:].copy()\ndf = df[pd.to_numeric(df['Division No.'], errors='coerce').notna()]\ndf = df[~df['Division Name'].astype(str).str.contains('State Totals', case=False, na=False)]\nmembership_col = [c for c in df.columns if 'September 30' in c][0]\ndf[membership_col] = pd.to_numeric(df[membership_col], errors='coerce')\ncity_df = df[df['Division Name'].astype(str).str.strip().str.endswith('City')]\nresult = int(city_df[membership_col].sum())"
+  },
+  {
+   "id": "va_doe_superintendents_annual_report_table_1#5",
+   "answer": "7389",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_doe_superintendents_annual_report_table_1.xlsx', sheet_name='Table 1', header=None)\nhdr_idx = df[df.apply(lambda r: r.astype(str).str.contains('Division Name').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndf = df.iloc[hdr_idx + 1:].copy()\ndf = df[pd.to_numeric(df['Division No.'], errors='coerce').notna()]\ndf = df[~df['Division Name'].astype(str).str.contains('State Totals', case=False, na=False)]\nmembership_col = [c for c in df.columns if 'September 30' in c][0]\ndf[membership_col] = pd.to_numeric(df[membership_col], errors='coerce')\ncounty_df = df[df['Division Name'].astype(str).str.strip().str.endswith('County')]\nresult = int(county_df[county_df[membership_col] < 1000][membership_col].sum())"
+  },
+  {
+   "id": "va_doe_superintendents_annual_report_table_1#6",
+   "answer": "Chesterfield County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_doe_superintendents_annual_report_table_1.xlsx', sheet_name='Table 1', header=None)\nhdr_idx = df[df.apply(lambda r: r.astype(str).str.contains('Division Name').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndf = df.iloc[hdr_idx + 1:].copy()\nadm_col = [c for c in df.columns if 'Average Daily Membership' in c][0]\ndf[adm_col] = pd.to_numeric(df[adm_col], errors='coerce')\nsub = df[df['Division Name'].isin(['Chesterfield County', 'Henrico County'])]\nresult = sub.loc[sub[adm_col].idxmax()]['Division Name']"
+  }
+ ]
+}

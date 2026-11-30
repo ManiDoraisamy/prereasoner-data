@@ -1,0 +1,72 @@
+{
+ "file": "epa_national_emissions_trends_tier1.xlsx",
+ "sheets": [
+  {
+   "name": "README",
+   "rows": 76,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "DevelopmentOfData",
+   "rows": 74,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "CO",
+   "rows": 35,
+   "cols": 41,
+   "shown_whole": true
+  },
+  {
+   "name": "NOX",
+   "rows": 35,
+   "cols": 41,
+   "shown_whole": true
+  },
+  {
+   "name": "PM10Primary",
+   "rows": 31,
+   "cols": 41,
+   "shown_whole": true
+  },
+  {
+   "name": "PM25Primary",
+   "rows": 31,
+   "cols": 37,
+   "shown_whole": true
+  },
+  {
+   "name": "SO2",
+   "rows": 35,
+   "cols": 41,
+   "shown_whole": true
+  },
+  {
+   "name": "VOC",
+   "rows": 34,
+   "cols": 41,
+   "shown_whole": true
+  },
+  {
+   "name": "NH3",
+   "rows": 37,
+   "cols": 37,
+   "shown_whole": true
+  },
+  {
+   "name": "Black Carbon",
+   "rows": 31,
+   "cols": 25,
+   "shown_whole": true
+  },
+  {
+   "name": "Organic Carbon",
+   "rows": 31,
+   "cols": 25,
+   "shown_whole": true
+  }
+ ],
+ "chars": 118629
+}

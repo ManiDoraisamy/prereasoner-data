@@ -1,0 +1,13 @@
+{
+ "file": "de_influenza_vaccinations.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 36562,
+   "cols": 9,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 13703
+}

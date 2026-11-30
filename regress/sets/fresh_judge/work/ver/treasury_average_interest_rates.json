@@ -1,0 +1,35 @@
+{
+ "id": "treasury_average_interest_rates",
+ "answers": [
+  {
+   "id": "treasury_average_interest_rates#1",
+   "answer": "6.43",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nsubset = df[(df['record_date'] == '2001-01-31') & (df['security_type_desc'] == 'Non-marketable') & (~df['security_desc'].str.startswith('Total'))]\nresult = subset['avg_interest_rate_amt'].mean()"
+  },
+  {
+   "id": "treasury_average_interest_rates#2",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nsubset = df[(df['record_date'] == '2001-01-31') & (~df['security_desc'].str.startswith('Total'))]\nresult = int((subset['avg_interest_rate_amt'] > 6.0).sum())"
+  },
+  {
+   "id": "treasury_average_interest_rates#3",
+   "answer": "32.497",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nsubset = df[(df['record_date'] == '2001-01-31') & (~df['security_desc'].str.startswith('Total'))]\nresult = round(subset[subset['avg_interest_rate_amt'] >= 7.0]['avg_interest_rate_amt'].sum(), 3)"
+  },
+  {
+   "id": "treasury_average_interest_rates#4",
+   "answer": "37.16",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nsubset = df[(df['record_date'] == '2001-01-31') & (df['security_type_desc'] == 'Marketable') & (~df['security_desc'].str.startswith('Total'))]\nresult = round(subset['avg_interest_rate_amt'].sum(), 3)"
+  },
+  {
+   "id": "treasury_average_interest_rates#5",
+   "answer": "[\"Federal Financing Bank\", \"Treasury Bonds\", \"Treasury Notes\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nsubset = df[(df['record_date'] == '2001-01-31') & (df['security_type_desc'] == 'Marketable') & (~df['security_desc'].str.startswith('Total'))]\nresult = subset.sort_values(by='avg_interest_rate_amt', ascending=False).head(3)['security_desc'].tolist()"
+  },
+  {
+   "id": "treasury_average_interest_rates#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nr_jan = df[(df['record_date'] == '2001-01-31') & (df['security_desc'] == 'Total Interest-bearing Debt')]['avg_interest_rate_amt'].values[0]\nr_feb = df[(df['record_date'] == '2001-02-28') & (df['security_desc'] == 'Total Interest-bearing Debt')]['avg_interest_rate_amt'].values[0]\nresult = 'yes' if r_feb < r_jan else 'no'"
+  }
+ ]
+}

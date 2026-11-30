@@ -4,7 +4,9 @@ KnowledgeReasoner.serve inside an analysis execution context on its own request 
 KnowledgeReasoner.settled). --set unseen reads regress/sets/fresh_unseen (208 questions on 52 workbooks from sites the
 other sets do not draw on, each key reached again by a blind check); --set frozen reads regress/sets/fresh_frozen (the
 212 its review found right, read on 2026-11-28 and spent). A launch gate reads a set once; neither is read for
-development. --upload sends each workbook as a client does (run_dev_decisions.uploaded_tables): sidebar, the Google
+development. --set judge reads regress/sets/fresh_judge (the judge half of fresh dev's third round, 186 questions on 32
+workbooks): the totals a change written from the find half is judged by, read for every such change and never
+for development. --upload sends each workbook as a client does (run_dev_decisions.uploaded_tables): sidebar, the Google
 Sheets sidebar's payload, the tab the question was written on first and eight tabs at most; web, the web upload's,
 which refuses a workbook of more than eight worksheets. Without it the engine is given the whole file.
 
@@ -26,8 +28,8 @@ the Decisions API and kept in regress/sets/calls, and the retry model's answers 
 read can be replayed. The messy benchmark's frozen split is read by its own owner (python -m regress.run_messy
 --split frozen), which also reports totals only.
 
-usage: python -X utf8 -m regress.run_frozen --set unseen|frozen --tag NAME [--upload [sidebar|web]] [--threads 4] [--resume]
-       python -X utf8 -m regress.run_frozen --set unseen --tag NAME --system neon|opus [--cap 15] [--resume]
+usage: python -X utf8 -m regress.run_frozen --set unseen|frozen|judge --tag NAME [--upload [sidebar|web]] [--threads 4] [--resume]
+       python -X utf8 -m regress.run_frozen --set unseen|judge --tag NAME --system neon|opus [--cap 15] [--resume]
 """
 from __future__ import annotations
 
@@ -47,7 +49,8 @@ from engine.tables import LIKELY_WRONG
 from regress import eval_sets
 
 READS = eval_sets.SETS / "frozen_reads"
-SETS = {"unseen": ("freshunseen", "fresh_unseen", eval_sets.fresh_unseen), "frozen": ("freshfrozen", "fresh_frozen", eval_sets.fresh_frozen)}
+SETS = {"unseen": ("freshunseen", "fresh_unseen", eval_sets.fresh_unseen), "frozen": ("freshfrozen", "fresh_frozen", eval_sets.fresh_frozen),
+        "judge": ("freshjudge", "fresh_judge", eval_sets.fresh_judge)}
 UPLOADS = {"sidebar": "sidebar", "web": "file"}     # --upload -> the way run_dev_decisions.uploaded_tables sends a file
 
 

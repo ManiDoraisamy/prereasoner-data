@@ -1,0 +1,180 @@
+{
+ "file": "cms_health_expenditures_by_age_and_sex.xlsx",
+ "sheets": [
+  {
+   "name": "Table 1",
+   "rows": 23,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2",
+   "rows": 23,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 3",
+   "rows": 23,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 4",
+   "rows": 23,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 5",
+   "rows": 23,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 6",
+   "rows": 23,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 7",
+   "rows": 29,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 7-1",
+   "rows": 29,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 7-2",
+   "rows": 29,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 8",
+   "rows": 421,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 9",
+   "rows": 211,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 10",
+   "rows": 212,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 11",
+   "rows": 212,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 12",
+   "rows": 211,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 13",
+   "rows": 211,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 14",
+   "rows": 211,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 15",
+   "rows": 211,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 16",
+   "rows": 211,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 17",
+   "rows": 211,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 18",
+   "rows": 211,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 19",
+   "rows": 211,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 20",
+   "rows": 211,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 21",
+   "rows": 211,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 22",
+   "rows": 211,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 23",
+   "rows": 211,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 24",
+   "rows": 212,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 25",
+   "rows": 24,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 26",
+   "rows": 24,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Table 27",
+   "rows": 21,
+   "cols": 11,
+   "shown_whole": null
+  }
+ ],
+ "chars": 164406
+}

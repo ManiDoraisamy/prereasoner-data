@@ -1,0 +1,94 @@
+{
+ "id": "cms_ma_part_d_monthly_enrollment_by_state",
+ "file": "cms_ma_part_d_monthly_enrollment_by_state.csv",
+ "questions": [
+  {
+   "question": "number of jurisdictions where total eligible beneficiaries exceed 1,000,000",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "25",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\neligible = df['Eligible'].str.replace(',', '').astype(int)\nresult = int((eligible > 1000000).sum())",
+   "qid": "cms_ma_part_d_monthly_enrollment_by_state#1",
+   "pass1": true,
+   "result": 25,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total stand-alone drug plan enrollment across states and territories with fewer than 100,000 medicare advantage enrollees",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "735128",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\nma = df['MA Enrolled'].str.replace(',', '').astype(int)\npdp = df['PDP Enrolled'].str.replace(',', '').astype(int)\nresult = int(pdp[ma < 100000].sum())",
+   "qid": "cms_ma_part_d_monthly_enrollment_by_state#2",
+   "pass1": true,
+   "result": 735133,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average Medicare Advantage enrollment across all states where Medicare Advantage enrollment exceeds 1 million?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1997666.7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\nma = df['MA Enrolled'].str.replace(',', '').astype(int)\nresult = round(float(ma[ma > 1000000].mean()), 1)",
+   "qid": "cms_ma_part_d_monthly_enrollment_by_state#3",
+   "pass1": true,
+   "result": 1997666.7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among states with more than 1 million people enrolled in stand-alone prescription drug plans, what is the combined Medicare Advantage enrollment?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "14501117",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\npdp = df['PDP Enrolled'].str.replace(',', '').astype(int)\nma = df['MA Enrolled'].str.replace(',', '').astype(int)\nresult = int(ma[pdp > 1000000].sum())",
+   "qid": "cms_ma_part_d_monthly_enrollment_by_state#4",
+   "pass1": true,
+   "result": 14501117,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three states have the highest number of Medicare Advantage enrollees?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"California\", \"Florida\", \"Texas\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\ndf['MA_clean'] = df['MA Enrolled'].str.replace(',', '').astype(int)\nresult = df.nlargest(3, 'MA_clean')['STATENAME'].tolist()",
+   "qid": "cms_ma_part_d_monthly_enrollment_by_state#5",
+   "pass1": true,
+   "result": [
+    "California",
+    "Florida",
+    "Texas"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "between florida and texas, which has more stand-alone part d enrollees?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Texas",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cms_ma_part_d_monthly_enrollment_by_state.csv')\npdp_fl = int(df.loc[df['STATENAME'] == 'Florida', 'PDP Enrolled'].values[0].replace(',', ''))\npdp_tx = int(df.loc[df['STATENAME'] == 'Texas', 'PDP Enrolled'].values[0].replace(',', ''))\nresult = 'Texas' if pdp_tx > pdp_fl else 'Florida'",
+   "qid": "cms_ma_part_d_monthly_enrollment_by_state#6",
+   "pass1": true,
+   "result": "Texas",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

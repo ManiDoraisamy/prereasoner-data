@@ -1,0 +1,66 @@
+{
+ "id": "sd_doe_fall_enrollment_public_districts_2025",
+ "file": "sd_doe_fall_enrollment_public_districts_2025.xlsx",
+ "questions": [
+  {
+   "question": "districts with at least 1000 k-12 students",
+   "sheet": "Pubdisgr-2025",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nhdr_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'District Name'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndata = data[data['District Name'].astype(str).str.strip() != 'State Total']\ndata = data[data['District Name'].notna()]\ncol = [c for c in data.columns if 'TOTAL KG-12' in c][0]\nresult = int((pd.to_numeric(data[col]) >= 1000).sum())",
+   "qid": "sd_doe_fall_enrollment_public_districts_2025#1"
+  },
+  {
+   "question": "total pk-12 enrollment for districts with 0 pk students",
+   "sheet": "Pubdisgr-2025",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "33395",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nhdr_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'District Name'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndata = data[data['District Name'].astype(str).str.strip() != 'State Total']\ndata = data[data['District Name'].notna()]\npk_col = [c for c in data.columns if c == 'PK'][0]\ntot_col = [c for c in data.columns if 'TOTAL PK-12' in c][0]\nfiltered = data[pd.to_numeric(data[pk_col]) == 0]\nresult = int(pd.to_numeric(filtered[tot_col]).sum())",
+   "qid": "sd_doe_fall_enrollment_public_districts_2025#2"
+  },
+  {
+   "question": "What was the average kindergarten enrollment per public school district in fall 2025, rounded to two decimal places?",
+   "sheet": "Pubdisgr-2025",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "74.52",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nhdr_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'District Name'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndata = data[data['District Name'].astype(str).str.strip() != 'State Total']\ndata = data[data['District Name'].notna()]\nkg_col = [c for c in data.columns if c == 'KG'][0]\nresult = round(float(pd.to_numeric(data[kg_col]).mean()), 2)",
+   "qid": "sd_doe_fall_enrollment_public_districts_2025#3"
+  },
+  {
+   "question": "Across all school districts reporting at least 50 prekindergarten students, what was the total enrollment for grades kindergarten through 12?",
+   "sheet": "Pubdisgr-2025",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "54503",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nhdr_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'District Name'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndata = data[data['District Name'].astype(str).str.strip() != 'State Total']\ndata = data[data['District Name'].notna()]\npk_col = [c for c in data.columns if c == 'PK'][0]\ntot_col = [c for c in data.columns if 'TOTAL KG-12' in c][0]\nfiltered = data[pd.to_numeric(data[pk_col]) >= 50]\nresult = int(pd.to_numeric(filtered[tot_col]).sum())",
+   "qid": "sd_doe_fall_enrollment_public_districts_2025#4"
+  },
+  {
+   "question": "Which three school districts had the highest total enrollment in grades kindergarten through 12 in fall 2025?",
+   "sheet": "Pubdisgr-2025",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Sioux Falls 49-5\", \"Rapid City Area 51-4\", \"Harrisburg 41-2\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nhdr_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'District Name'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\ndata = data[data['District Name'].astype(str).str.strip() != 'State Total']\ndata = data[data['District Name'].notna()]\ntot_col = [c for c in data.columns if 'TOTAL KG-12' in c][0]\ndata['kg12_num'] = pd.to_numeric(data[tot_col])\ntop3 = data.sort_values(by='kg12_num', ascending=False).head(3)\nresult = top3['District Name'].tolist()",
+   "qid": "sd_doe_fall_enrollment_public_districts_2025#5"
+  },
+  {
+   "question": "which district had more 12th graders, Huron 02-2 or Mitchell 17-2?",
+   "sheet": "Pubdisgr-2025",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Huron 02-2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nhdr_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'District Name'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[hdr_idx]]\nd12_col = [c for c in data.columns if str(c) == '12'][0]\nh = pd.to_numeric(data[data['District Name'] == 'Huron 02-2'][d12_col]).iloc[0]\nm = pd.to_numeric(data[data['District Name'] == 'Mitchell 17-2'][d12_col]).iloc[0]\nresult = 'Huron 02-2' if h > m else 'Mitchell 17-2'",
+   "qid": "sd_doe_fall_enrollment_public_districts_2025#6"
+  }
+ ]
+}

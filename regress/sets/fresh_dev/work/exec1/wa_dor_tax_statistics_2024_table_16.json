@@ -1,0 +1,94 @@
+{
+ "id": "wa_dor_tax_statistics_2024_table_16",
+ "file": "wa_dor_tax_statistics_2024_table_16.xlsx",
+ "questions": [
+  {
+   "question": "fy 2024 number of counties receiving emergency communications sales tax distributions",
+   "sheet": "16C",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "23",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16C', header=None)\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any('Em. Communications' in str(val) for val in row.values):\n        header_row_idx = idx\n        break\n\nem_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Em. Communications' in str(df.iloc[header_row_idx, col_idx]):\n        em_col = col_idx\n        break\n\ncounties_df = df.iloc[header_row_idx+2:].copy()\ncounties_df = counties_df[counties_df[0].notna() & (~counties_df[0].astype(str).str.contains('TOTAL', case=False))]\ncounties_df = counties_df[~counties_df[0].astype(str).str.startswith(('1', '2', '3'))]\n\nval_series = pd.to_numeric(counties_df[em_col], errors='coerce')\nresult = int(val_series.notna().sum())",
+   "qid": "wa_dor_tax_statistics_2024_table_16#1",
+   "pass1": true,
+   "result": 23,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total fy 2024 juvenile correction tax distributions for counties with at least 5 million dollars distributed",
+   "sheet": "16B",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "69424948.42",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16B', header=None)\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any('Juvenile Correction' in str(val) for val in row.values):\n        header_row_idx = idx\n        break\n\njc_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Juvenile Correction' in str(df.iloc[header_row_idx, col_idx]):\n        jc_col = col_idx\n        break\n\ncounties_df = df.iloc[header_row_idx+2:].copy()\ncounties_df = counties_df[counties_df[0].notna() & (~counties_df[0].astype(str).str.contains('TOTAL', case=False))]\ncounties_df = counties_df[~counties_df[0].astype(str).str.startswith(('1', '2'))]\n\nvals = pd.to_numeric(counties_df[jc_col], errors='coerce')\nresult = round(float(vals[vals >= 5000000].sum()), 2)",
+   "qid": "wa_dor_tax_statistics_2024_table_16#2",
+   "pass1": true,
+   "result": 69424948.42,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average Local Infrastructure Financing Tool (LIFT) distribution among the counties that received funding under that program in fiscal year 2024?",
+   "sheet": "16E",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1000000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16E', header=None)\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any('Infrastructure-LIFT' in str(val) for val in row.values):\n        header_row_idx = idx\n        break\n\nlift_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Infrastructure-LIFT' in str(df.iloc[header_row_idx, col_idx]):\n        lift_col = col_idx\n        break\n\ncounties_df = df.iloc[header_row_idx+2:].copy()\ncounties_df = counties_df[counties_df[0].notna() & (~counties_df[0].astype(str).str.contains('TOTAL', case=False))]\ncounties_df = counties_df[~counties_df[0].astype(str).str.startswith(('1', '2', '3', '4'))]\n\nvals = pd.to_numeric(counties_df[lift_col], errors='coerce').dropna()\nresult = float(vals.mean())",
+   "qid": "wa_dor_tax_statistics_2024_table_16#3",
+   "pass1": true,
+   "result": 1000000.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In fiscal year 2024, what was the total municipal transit sales and use tax distribution for counties where the basic and optional distribution exceeded 100 million dollars?",
+   "sheet": "16A",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1473062820.14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16A', header=None)\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any('Municipal Transit' in str(val) for val in row.values):\n        header_row_idx = idx\n        break\n\nbasic_col = None\ntransit_col = None\nfor col_idx in range(df.shape[1]):\n    text = str(df.iloc[header_row_idx, col_idx])\n    if 'Basic and Optional' in text:\n        basic_col = col_idx\n    elif 'Municipal Transit' in text:\n        transit_col = col_idx\n\ncounties_df = df.iloc[header_row_idx+2:].copy()\ncounties_df = counties_df[counties_df[0].notna() & (~counties_df[0].astype(str).str.contains('TOTAL', case=False))]\ncounties_df = counties_df[~counties_df[0].astype(str).str.startswith(('1', '2', '3'))]\n\nbasic_vals = pd.to_numeric(counties_df[basic_col], errors='coerce')\ntransit_vals = pd.to_numeric(counties_df[transit_col], errors='coerce')\n\nmask = basic_vals > 100000000\nresult = round(float(transit_vals[mask].sum()), 2)",
+   "qid": "wa_dor_tax_statistics_2024_table_16#4",
+   "pass1": true,
+   "result": 1473062820.17,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "between king and pierce, which county received more cultural access sales tax in fy 2024?",
+   "sheet": "16F",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Pierce",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16F', header=None)\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any('Cultural Access' in str(val) for val in row.values):\n        header_row_idx = idx\n        break\n\nca_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Cultural Access' in str(df.iloc[header_row_idx, col_idx]):\n        ca_col = col_idx\n        break\n\ncounties_df = df.iloc[header_row_idx+2:].copy()\ncounties_df = counties_df[counties_df[0].notna()]\nking_val = pd.to_numeric(counties_df[counties_df[0].str.strip() == 'King'][ca_col], errors='coerce').values[0]\npierce_val = pd.to_numeric(counties_df[counties_df[0].str.strip() == 'Pierce'][ca_col], errors='coerce').values[0]\n\nresult = 'Pierce' if pierce_val > king_val else 'King'",
+   "qid": "wa_dor_tax_statistics_2024_table_16#5",
+   "pass1": true,
+   "result": "Pierce",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three counties received the highest local criminal justice sales and use tax distributions in fiscal year 2024?",
+   "sheet": "16B",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"King\", \"Pierce\", \"Snohomish\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('wa_dor_tax_statistics_2024_table_16.xlsx', sheet_name='16B', header=None)\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any('Criminal Justice' in str(val) for val in row.values):\n        header_row_idx = idx\n        break\n\ncj_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Criminal Justice' in str(df.iloc[header_row_idx, col_idx]):\n        cj_col = col_idx\n        break\n\ncounties_df = df.iloc[header_row_idx+2:].copy()\ncounties_df = counties_df[counties_df[0].notna() & (~counties_df[0].astype(str).str.contains('TOTAL', case=False))]\ncounties_df = counties_df[~counties_df[0].astype(str).str.startswith(('1', '2'))]\n\ncounties_df['val'] = pd.to_numeric(counties_df[cj_col], errors='coerce')\nresult = counties_df.nlargest(3, 'val')[0].str.strip().tolist()",
+   "qid": "wa_dor_tax_statistics_2024_table_16#6",
+   "pass1": true,
+   "result": [
+    "King",
+    "Pierce",
+    "Snohomish"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

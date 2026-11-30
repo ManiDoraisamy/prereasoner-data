@@ -1,0 +1,48 @@
+{
+ "file": "ut_usbe_fall_enrollment_2026.xlsx",
+ "sheets": [
+  {
+   "name": "Title and Notes",
+   "rows": 34,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "State Total Time Series",
+   "rows": 14,
+   "cols": 30,
+   "shown_whole": true
+  },
+  {
+   "name": "State",
+   "rows": 4,
+   "cols": 30,
+   "shown_whole": true
+  },
+  {
+   "name": "By County",
+   "rows": 30,
+   "cols": 30,
+   "shown_whole": true
+  },
+  {
+   "name": "By LEA",
+   "rows": 155,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "By School",
+   "rows": 1064,
+   "cols": 32,
+   "shown_whole": false
+  },
+  {
+   "name": "EnrollmentGrowth",
+   "rows": 34,
+   "cols": 5,
+   "shown_whole": true
+  }
+ ],
+ "chars": 85586
+}

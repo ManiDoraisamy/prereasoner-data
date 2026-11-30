@@ -1,0 +1,30 @@
+{
+ "id": "wa_ground_ambulance_locally_set_rates",
+ "answers": [
+  {
+   "id": "wa_ground_ambulance_locally_set_rates#1",
+   "answer": "78",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('wa_ground_ambulance_locally_set_rates.csv')\nresult = int((df['Rate Type'] == 'nonresident').sum())"
+  },
+  {
+   "id": "wa_ground_ambulance_locally_set_rates#2",
+   "answer": "25.21",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('wa_ground_ambulance_locally_set_rates.csv')\nresult = round(float(df['A0425 (Mileage)'].mean()), 2)"
+  },
+  {
+   "id": "wa_ground_ambulance_locally_set_rates#3",
+   "answer": "53041.54",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('wa_ground_ambulance_locally_set_rates.csv')\nnon_tx = df['A0998 (Non-TX)']\nresult = round(float(non_tx[non_tx > 0].sum()), 2)"
+  },
+  {
+   "id": "wa_ground_ambulance_locally_set_rates#4",
+   "answer": "1359.42",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('wa_ground_ambulance_locally_set_rates.csv')\nresult = round(float(df['A0429 (BLS-E)'].dropna().mean()), 2)"
+  },
+  {
+   "id": "wa_ground_ambulance_locally_set_rates#5",
+   "answer": "Lewis",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('wa_ground_ambulance_locally_set_rates.csv')\ncounties = df['Service Counties'].dropna().str.split(',\\\\s*').explode()\nresult = str(counties.value_counts().index[0])"
+  }
+ ]
+}

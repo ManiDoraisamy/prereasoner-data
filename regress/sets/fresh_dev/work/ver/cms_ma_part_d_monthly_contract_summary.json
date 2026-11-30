@@ -1,0 +1,35 @@
+{
+ "id": "cms_ma_part_d_monthly_contract_summary",
+ "answers": [
+  {
+   "id": "cms_ma_part_d_monthly_contract_summary#1",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2')\nresult = int((df['SNP'] > 0).sum())"
+  },
+  {
+   "id": "cms_ma_part_d_monthly_contract_summary#2",
+   "answer": "744",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2')\nresult = int(df[df['Drug Plan'] > 100000]['Count'].sum())"
+  },
+  {
+   "id": "cms_ma_part_d_monthly_contract_summary#3",
+   "answer": "4241997",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2')\nresult = int(df[df['SNP'] > 0]['SNP'].mean())"
+  },
+  {
+   "id": "cms_ma_part_d_monthly_contract_summary#4",
+   "answer": "216122",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2')\nresult = int(df[df['Count'] < 10]['MA Only'].sum())"
+  },
+  {
+   "id": "cms_ma_part_d_monthly_contract_summary#5",
+   "answer": "[\"Local CCP\", \"National PACE\", \"Medicare Prescription Drug Plan\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2')\nresult = df.nlargest(3, 'Count')['Type'].tolist()"
+  },
+  {
+   "id": "cms_ma_part_d_monthly_contract_summary#6",
+   "answer": "Medicare Prescription Drug Plan",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_ma_part_d_monthly_contract_summary.xlsx', sheet_name='Sheet2')\nresult = str(df.loc[df['EGHP'].idxmax(), 'Type'])"
+  }
+ ]
+}

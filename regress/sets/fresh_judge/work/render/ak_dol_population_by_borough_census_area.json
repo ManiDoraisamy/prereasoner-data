@@ -1,0 +1,12 @@
+{
+ "file": "ak_dol_population_by_borough_census_area.xlsx",
+ "sheets": [
+  {
+   "name": "TotalPopBCAv2025",
+   "rows": 56,
+   "cols": 15,
+   "shown_whole": true
+  }
+ ],
+ "chars": 7442
+}

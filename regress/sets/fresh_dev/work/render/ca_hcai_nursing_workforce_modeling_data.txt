@@ -1,0 +1,88 @@
+FILE ca_hcai_nursing_workforce_modeling_data.xlsx (Excel workbook) with 1 sheet(s): ["supply_demand"]
+
+### Sheet "supply_demand": 8353 rows x 8 columns (Excel rows 1..8353, columns A..H)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Region Type | B=Region | C=County | D=Role | E=Year | F=Supply | G=Demand | H=DOF Pop
+r2: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2022 | F=62 | G=85.31356101 | H=1643683
+r3: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2023 | F=66 | G=83.04973623 | H=1650656
+r4: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2024 | F=67 | G=84.08069149 | H=1641869
+r5: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2025 | F=65 | G=86.13088805 | H=1654555
+r6: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2026 | F=66 | G=86.46649494 | H=1660187
+r7: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2027 | F=68 | G=87.63821416 | H=1666430
+r8: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2028 | F=69 | G=88.82455197 | H=1673310
+r9: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2029 | F=70 | G=89.6704254 | H=1680926
+r10: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2030 | F=72 | G=90.62962367 | H=1689225
+r11: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2031 | F=73 | G=91.50886714 | H=1698247
+r12: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2032 | F=74 | G=92.2983952 | H=1707696
+r13: A=CCC Region | B=Bay Area Region | C=Alameda | D=Nurse Anesthetist | E=2033 | F=76 | G=93.07480118 | H=1716738
+r14: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2022 | F=62 | G=85.31356101 | H=1643683
+r15: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2023 | F=66 | G=83.04973623 | H=1650656
+r16: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2024 | F=67 | G=84.08069149 | H=1641869
+r17: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2025 | F=65 | G=86.13088805 | H=1654555
+r18: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2026 | F=66 | G=86.46649494 | H=1660187
+r19: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2027 | F=68 | G=87.63821416 | H=1666430
+r20: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2028 | F=69 | G=88.82455197 | H=1673310
+r21: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2029 | F=70 | G=89.6704254 | H=1680926
+r22: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2030 | F=72 | G=90.62962367 | H=1689225
+r23: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2031 | F=73 | G=91.50886714 | H=1698247
+r24: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2032 | F=74 | G=92.2983952 | H=1707696
+r25: A=CHIS Region | B=Greater Bay Area | C=Alameda | D=Nurse Anesthetist | E=2033 | F=76 | G=93.07480118 | H=1716738
+r26: A=Job First Region | B=Bay Area | C=Alameda | D=Nurse Anesthetist | E=2022 | F=62 | G=85.31356101 | H=1643683
+r27: A=Job First Region | B=Bay Area | C=Alameda | D=Nurse Anesthetist | E=2023 | F=66 | G=83.04973623 | H=1650656
+r28: A=Job First Region | B=Bay Area | C=Alameda | D=Nurse Anesthetist | E=2024 | F=67 | G=84.08069149 | H=1641869
+r29: A=Job First Region | B=Bay Area | C=Alameda | D=Nurse Anesthetist | E=2025 | F=65 | G=86.13088805 | H=1654555
+r30: A=Job First Region | B=Bay Area | C=Alameda | D=Nurse Anesthetist | E=2026 | F=66 | G=86.46649494 | H=1660187
+r31: A=Job First Region | B=Bay Area | C=Alameda | D=Nurse Anesthetist | E=2027 | F=68 | G=87.63821416 | H=1666430
+r32: A=Job First Region | B=Bay Area | C=Alameda | D=Nurse Anesthetist | E=2028 | F=69 | G=88.82455197 | H=1673310
+r33: A=Job First Region | B=Bay Area | C=Alameda | D=Nurse Anesthetist | E=2029 | F=70 | G=89.6704254 | H=1680926
+r34: A=Job First Region | B=Bay Area | C=Alameda | D=Nurse Anesthetist | E=2030 | F=72 | G=90.62962367 | H=1689225
+r35: A=Job First Region | B=Bay Area | C=Alameda | D=Nurse Anesthetist | E=2031 | F=73 | G=91.50886714 | H=1698247
+... sampled rows:
+r872: A=CCC Region | B=Los Angeles Region | C=Los Angeles | D=Nurse Anesthetist | E=2028 | F=414 | G=568.1092328 | H=9728338
+r1121: A=CHIS Region | B=San Joaquin Valley | C=Merced | D=Nurse Anesthetist | E=2025 | F=1 | G=10.54701261 | H=286863
+r1220: A=CHIS Region | B=Northern & Sierra | C=Mono | D=Nurse Anesthetist | E=2028 | F=1 | G=0.8711649935 | H=13046
+r1375: A=Job First Region | B=Capitol | C=Nevada | D=Nurse Anesthetist | E=2027 | F=2 | G=3.94302966 | H=98637
+r2337: A=Job First Region | B=Bay Area | C=Sonoma | D=Nurse Anesthetist | E=2029 | F=20 | G=24.09213128 | H=474968
+r2555: A=CCC Region | B=Central Valley/Mother Lode Region | C=Tulare | D=Nurse Anesthetist | E=2031 | F=20 | G=22.14809938 | H=491915
+r2695: A=CCC Region | B=North/Far North Region | C=Yolo | D=Nurse Anesthetist | E=2027 | F=15 | G=6.582314259 | H=222244
+r2888: A=CCC Region | B=Central Valley/Mother Lode Region | C=Amador | D=Registered Nurse | E=2028 | F=268.1325989 | G=378.6528047 | H=40828
+r2896: A=CHIS Region | B=Northern & Sierra | C=Amador | D=Registered Nurse | E=2024 | F=255.9369603 | G=288.4785889 | H=39611
+r2985: A=CCC Region | B=Central Valley/Mother Lode Region | C=Calaveras | D=Registered Nurse | E=2029 | F=130.4201009 | G=341.723426 | H=43830
+r3068: A=Labor Market Region | B=Rural Labor Markets or Non-Metro Areas | C=Colusa | D=Registered Nurse | E=2028 | F=80.98526662 | G=128.2534688 | H=21962
+r3406: A=Labor Market Region | B=El Centro MSA | C=Imperial | D=Registered Nurse | E=2030 | F=783.8689008 | G=1149.333252 | H=189817
+r3416: A=CCC Region | B=Central Valley/Mother Lode Region | C=Inyo | D=Registered Nurse | E=2028 | F=128.8791267 | G=204.4885947 | H=18387
+r3686: A=Labor Market Region | B=Los Angeles-Long Beach-Anaheim MSA | C=Los Angeles | D=Registered Nurse | E=2022 | F=67668.21457 | G=72878.83937 | H=9861493
+r3782: A=Labor Market Region | B=San Francisco-Oakland-Berkeley MSA | C=Marin | D=Registered Nurse | E=2022 | F=1871.438951 | G=1602.448889 | H=255459
+r4370: A=CCC Region | B=North/Far North Region | C=Sacramento | D=Registered Nurse | E=2022 | F=13769.42143 | G=11889.88106 | H=1572254
+r4937: A=Labor Market Region | B=Redding MSA | C=Shasta | D=Registered Nurse | E=2025 | F=1632.325343 | G=2009.627264 | H=177677
+r5058: A=CHIS Region | B=Greater Bay Area | C=Solano | D=Registered Nurse | E=2026 | F=3658.040484 | G=3084.611716 | H=449134
+r5264: A=Job First Region | B=North State | C=Tehama | D=Registered Nurse | E=2028 | F=236.1709598 | G=396.4076659 | H=64097
+r5396: A=CHIS Region | B=Northern & Sierra | C=Tuolumne | D=Registered Nurse | E=2028 | F=432.8024962 | G=821.7374036 | H=53591
+r5408: A=Job First Region | B=Eastern Sierra | C=Tuolumne | D=Registered Nurse | E=2028 | F=432.8024962 | G=821.7374036 | H=53591
+r5801: A=Labor Market Region | B=Rural Labor Markets or Non-Metro Areas | C=Calaveras | D=Vocational Nurse | E=2025 | F=67.72086754 | G=46.32778769 | H=44352
+r6149: A=CCC Region | B=San Diego/Imperial Region | C=Imperial | D=Vocational Nurse | E=2025 | F=290.8308493 | G=228.8230403 | H=182500
+r6384: A=Labor Market Region | B=Rural Labor Markets or Non-Metro Areas | C=Lake | D=Vocational Nurse | E=2032 | F=111.5044224 | G=116.3817776 | H=61975
+r6601: A=CHIS Region | B=Northern & Sierra | C=Mariposa | D=Vocational Nurse | E=2033 | F=32.45851528 | G=28.17477284 | H=16093
+r6631: A=CCC Region | B=North/Far North Region | C=Mendocino | D=Vocational Nurse | E=2027 | F=109.3761541 | G=166.9510333 | H=88423
+r7372: A=Job First Region | B=Bay Area | C=San Francisco | D=Vocational Nurse | E=2024 | F=1039.769231 | G=943.1826052 | H=843071
+r7756: A=Job First Region | B=North State | C=Sierra | D=Vocational Nurse | E=2024 | F=4 | G=4.400575313 | H=3171
+r7934: A=CHIS Region | B=San Joaquin Valley | C=Stanislaus | D=Vocational Nurse | E=2022 | F=1080.608779 | G=1039.787775 | H=548215
+r8176: A=CHIS Region | B=Northern & Sierra | C=Tuolumne | D=Vocational Nurse | E=2024 | F=109.921662 | G=125.5898154 | H=54407
+... last rows:
+r8346: A=Labor Market Region | B=Yuba City MSA | C=Yuba | D=Vocational Nurse | E=2026 | F=90.22570856 | G=75.88032059 | H=85645
+r8347: A=Labor Market Region | B=Yuba City MSA | C=Yuba | D=Vocational Nurse | E=2027 | F=90.99361935 | G=76.56784617 | H=86421
+r8348: A=Labor Market Region | B=Yuba City MSA | C=Yuba | D=Vocational Nurse | E=2028 | F=91.75034228 | G=77.25714373 | H=87199
+r8349: A=Labor Market Region | B=Yuba City MSA | C=Yuba | D=Vocational Nurse | E=2029 | F=92.53019946 | G=77.95618714 | H=87988
+r8350: A=Labor Market Region | B=Yuba City MSA | C=Yuba | D=Vocational Nurse | E=2030 | F=93.50143189 | G=78.67915219 | H=88804
+r8351: A=Labor Market Region | B=Yuba City MSA | C=Yuba | D=Vocational Nurse | E=2031 | F=94.26493419 | G=79.39237139 | H=89609
+r8352: A=Labor Market Region | B=Yuba City MSA | C=Yuba | D=Vocational Nurse | E=2032 | F=95.03404835 | G=80.10736256 | H=90416
+r8353: A=Labor Market Region | B=Yuba City MSA | C=Yuba | D=Vocational Nurse | E=2033 | F=95.81390554 | G=80.81172189 | H=91211
+... column profiles (data rows below Excel row 1):
+  A [Region Type]: {"non_empty": 8352, "distinct": 4, "value_counts": {"CCC Region": 2088, "CHIS Region": 2088, "Job First Region": 2088, "Labor Market Region": 2088}}
+  B [Region]: {"non_empty": 8352, "distinct": 55, "top_values": {"Northern & Sierra": 900, "North/Far North Region": 792, "Rural Labor Markets or Non-Metro Areas": 756, "Central Valley/Mother Lode Region": 540, "Bay Area Region": 432, "Central Coast": 432}}
+  C [County]: {"non_empty": 8352, "distinct": 58, "top_values": {"Alameda": 144, "Alpine": 144, "Amador": 144, "Butte": 144, "Calaveras": 144, "Colusa": 144}}
+  D [Role]: {"non_empty": 8352, "distinct": 3, "value_counts": {"Nurse Anesthetist": 2784, "Registered Nurse": 2784, "Vocational Nurse": 2784}}
+  E [Year]: {"non_empty": 8352, "numeric": 8352, "min": "2022", "max": "2033", "sum": "16933680", "distinct": 12, "value_counts": {"2022": 696, "2023": 696, "2024": 696, "2025": 696, "2026": 696, "2027": 696, "2028": 696, "2029": 696, "2030": 696, "2031": 696, "2032": 696, "2033": 696}}
+  F [Supply]: {"non_empty": 8352, "numeric": 8352, "min": "0", "max": "77465.39983", "sum": "17397170.94", "distinct": 1479, "top_values": {"1": 644, "0": 468, "3": 120, "4": 108, "12": 76, "7": 76}}
+  G [Demand]: {"non_empty": 8352, "numeric": 8352, "min": "0", "max": "94823.12907", "sum": "18707767.82", "distinct": 2051, "top_values": {"0": 144, "1.008232444": 8, "1.010804465": 8, "0.004130985282": 4, "0.004132316937": 4, "0.004136311904": 4}}
+  H [DOF Pop]: {"non_empty": 8352, "numeric": 8352, "min": "1163", "max": "9861493", "sum": "5683926360", "distinct": 694, "top_values": {"1176": 24, "1179": 24, "100110": 12, "100177": 12, "100474": 12, "100601": 12}}

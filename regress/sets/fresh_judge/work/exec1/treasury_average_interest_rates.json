@@ -1,0 +1,94 @@
+{
+ "id": "treasury_average_interest_rates",
+ "file": "treasury_average_interest_rates.csv",
+ "questions": [
+  {
+   "question": "average rate across individual non-marketable securities on january 31, 2001",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6.43",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nsub = df[(df['record_date'] == '2001-01-31') & (df['security_type_desc'] == 'Non-marketable') & (~df['security_desc'].str.contains('Total', case=False))]\nresult = round(float(sub['avg_interest_rate_amt'].mean()), 2)",
+   "qid": "treasury_average_interest_rates#1",
+   "pass1": true,
+   "result": 6.43,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of individual securities with an average rate over 6% on jan 31, 2001",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nsub = df[(df['record_date'] == '2001-01-31') & (~df['security_desc'].str.contains('Total', case=False))]\nresult = int((sub['avg_interest_rate_amt'] > 6.0).sum())",
+   "qid": "treasury_average_interest_rates#2",
+   "pass1": true,
+   "result": 8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the combined sum of the average interest rates for all individual debt categories that had a rate of at least 7% on January 31, 2001?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "32.497",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nsub = df[(df['record_date'] == '2001-01-31') & (~df['security_desc'].str.contains('Total', case=False)) & (df['avg_interest_rate_amt'] >= 7.0)]\nresult = round(float(sub['avg_interest_rate_amt'].sum()), 3)",
+   "qid": "treasury_average_interest_rates#3",
+   "pass1": true,
+   "result": 32.497,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the sum of the average interest rates across all individual marketable securities on January 31, 2001?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "37.16",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nsub = df[(df['record_date'] == '2001-01-31') & (df['security_type_desc'] == 'Marketable') & (~df['security_desc'].str.contains('Total', case=False))]\nresult = round(float(sub['avg_interest_rate_amt'].sum()), 3)",
+   "qid": "treasury_average_interest_rates#4",
+   "pass1": true,
+   "result": 37.16,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three individual marketable security types had the highest average interest rates at the end of January 2001?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Federal Financing Bank\", \"Treasury Bonds\", \"Treasury Notes\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nsub = df[(df['record_date'] == '2001-01-31') & (df['security_type_desc'] == 'Marketable') & (~df['security_desc'].str.contains('Total', case=False))]\nresult = sub.sort_values(by='avg_interest_rate_amt', ascending=False).head(3)['security_desc'].tolist()",
+   "qid": "treasury_average_interest_rates#5",
+   "pass1": true,
+   "result": [
+    "Federal Financing Bank",
+    "Treasury Bonds",
+    "Treasury Notes"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did the overall interest-bearing debt average rate drop from january 31, 2001 to february 28, 2001?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_average_interest_rates.csv')\nrate_jan = df[(df['record_date'] == '2001-01-31') & (df['security_desc'] == 'Total Interest-bearing Debt')]['avg_interest_rate_amt'].iloc[0]\nrate_feb = df[(df['record_date'] == '2001-02-28') & (df['security_desc'] == 'Total Interest-bearing Debt')]['avg_interest_rate_amt'].iloc[0]\nresult = 'yes' if rate_feb < rate_jan else 'no'",
+   "qid": "treasury_average_interest_rates#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "file": "co_building_permit_counts.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 5759,
+   "cols": 12,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 11144
+}

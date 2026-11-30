@@ -1,0 +1,42 @@
+{
+ "file": "wa_dor_tax_statistics_2024_table_16.xlsx",
+ "sheets": [
+  {
+   "name": "16A",
+   "rows": 52,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "16B",
+   "rows": 50,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "16C",
+   "rows": 51,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "16D",
+   "rows": 51,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "16E",
+   "rows": 52,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "16F",
+   "rows": 51,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 13066
+}

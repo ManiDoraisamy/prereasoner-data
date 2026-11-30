@@ -1,0 +1,127 @@
+{
+ "id": "nsf_federal_funds_rd_table_a4",
+ "file": "nsf_federal_funds_rd_table_a4.xlsx",
+ "questions": [
+  {
+   "question": "number of survey volumes with no budget year projection",
+   "sheet": "Table A-4",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Volume number', case=False).any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\nbudget_col = [c for c in data.columns if 'Budget year' in c][0]\nmissing = data[budget_col].astype(str).str.strip().str.lower().isin(['na', 'nan', ''])\nresult = int(missing.sum())",
+   "qid": "nsf_federal_funds_rd_table_a4#1"
+  },
+  {
+   "question": "What is the sum of the budget year projection fiscal years for all volumes where the prior year actual fell between 1952 and 1955 inclusive?",
+   "sheet": "Table A-4",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7822",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Volume number', case=False).any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\nprior_col = [c for c in data.columns if 'Prior year' in c][0]\nbudget_col = [c for c in data.columns if 'Budget year' in c][0]\ndata[prior_col] = pd.to_numeric(data[prior_col], errors='coerce')\ndata[budget_col] = pd.to_numeric(data[budget_col], errors='coerce')\nsubset = data[(data[prior_col] >= 1952) & (data[prior_col] <= 1955)]\nresult = int(subset[budget_col].sum())",
+   "qid": "nsf_federal_funds_rd_table_a4#2"
+  },
+  {
+   "question": "mean current year estimate for volumes with prior actuals from 2018 onward",
+   "sheet": "Table A-4",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2021.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Volume number', case=False).any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\nprior_col = [c for c in data.columns if 'Prior year' in c][0]\ncurrent_col = [c for c in data.columns if 'Current year' in c][0]\ndata[prior_col] = pd.to_numeric(data[prior_col], errors='coerce')\ndata[current_col] = pd.to_numeric(data[current_col], errors='coerce')\nsubset = data[data[prior_col] >= 2018]\nresult = float(subset[current_col].mean())",
+   "qid": "nsf_federal_funds_rd_table_a4#3"
+  },
+  {
+   "question": "What is the total of the prior year actual fiscal years for all survey volumes whose prior year was during the 1950s?",
+   "sheet": "Table A-4",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "17595",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Volume number', case=False).any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\nprior_col = [c for c in data.columns if 'Prior year' in c][0]\ndata[prior_col] = pd.to_numeric(data[prior_col], errors='coerce')\nsubset = data[(data[prior_col] >= 1950) & (data[prior_col] <= 1959)]\nresult = int(subset[prior_col].sum())",
+   "qid": "nsf_federal_funds_rd_table_a4#4"
+  },
+  {
+   "question": "Which survey volume had a current year estimate for fiscal year 2000?",
+   "sheet": "Table A-4",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Volume 49",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Volume number', case=False).any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\nvol_col = [c for c in data.columns if 'Volume number' in c][0]\ncurrent_col = [c for c in data.columns if 'Current year' in c][0]\ndata[current_col] = pd.to_numeric(data[current_col], errors='coerce')\nrow = data[data[current_col] == 2000]\nresult = str(row[vol_col].values[0]).strip()",
+   "qid": "nsf_federal_funds_rd_table_a4#5"
+  },
+  {
+   "question": "did volume 70 include a budget year projection",
+   "sheet": "Table A-4",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Volume number', case=False).any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\nvol_col = [c for c in data.columns if 'Volume number' in c][0]\nbudget_col = [c for c in data.columns if 'Budget year' in c][0]\nval = data[data[vol_col].astype(str).str.strip() == 'Volume 70'][budget_col].values[0]\nval_str = str(val).strip().lower()\nresult = 'no' if val_str in ['na', 'nan', ''] else 'yes'",
+   "qid": "nsf_federal_funds_rd_table_a4#6"
+  },
+  {
+   "question": "how many volumes have a budget year projection",
+   "sheet": "Table A-4",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "64",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Volume number', case=False, na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['volume', 'prior', 'current', 'budget']\ndf_data = df_data[df_data['volume'].astype(str).str.startswith('Volume')].copy()\nvalid_budget = df_data[pd.to_numeric(df_data['budget'], errors='coerce').notna()]\nresult = int(len(valid_budget))",
+   "qid": "nsf_federal_funds_rd_table_a4#7"
+  },
+  {
+   "question": "What is the sum of the current year estimated fiscal years across all survey volumes that had a prior year actual during the 1990s?",
+   "sheet": "Table A-4",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "19955",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Volume number', case=False, na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['volume', 'prior', 'current', 'budget']\ndf_data = df_data[df_data['volume'].astype(str).str.startswith('Volume')].copy()\ndf_data['prior'] = pd.to_numeric(df_data['prior'], errors='coerce')\ndf_data['current'] = pd.to_numeric(df_data['current'], errors='coerce')\nsubset = df_data[(df_data['prior'] >= 1990) & (df_data['prior'] <= 1999)]\nresult = int(subset['current'].sum())",
+   "qid": "nsf_federal_funds_rd_table_a4#8"
+  },
+  {
+   "question": "average current year estimate for volumes with prior year actual in the 1980s",
+   "sheet": "Table A-4",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1985.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Volume number', case=False, na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['volume', 'prior', 'current', 'budget']\ndf_data = df_data[df_data['volume'].astype(str).str.startswith('Volume')].copy()\ndf_data['prior'] = pd.to_numeric(df_data['prior'], errors='coerce')\ndf_data['current'] = pd.to_numeric(df_data['current'], errors='coerce')\nsubset = df_data[(df_data['prior'] >= 1980) & (df_data['prior'] <= 1989)]\nresult = float(subset['current'].mean())",
+   "qid": "nsf_federal_funds_rd_table_a4#9"
+  },
+  {
+   "question": "What is the sum of the budget year projection fiscal years for all volumes with a prior year actual from 2010 through 2015?",
+   "sheet": "Table A-4",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "12087",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Volume number', case=False, na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['volume', 'prior', 'current', 'budget']\ndf_data = df_data[df_data['volume'].astype(str).str.startswith('Volume')].copy()\ndf_data['prior'] = pd.to_numeric(df_data['prior'], errors='coerce')\ndf_data['budget'] = pd.to_numeric(df_data['budget'], errors='coerce')\nsubset = df_data[(df_data['prior'] >= 2010) & (df_data['prior'] <= 2015)]\nresult = int(subset['budget'].sum())",
+   "qid": "nsf_federal_funds_rd_table_a4#10"
+  },
+  {
+   "question": "Which survey volumes included a budget year projection for fiscal years 2015 through 2017?",
+   "sheet": "Table A-4",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Volume 63\", \"Volume 64\", \"Volume 65\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Volume number', case=False, na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['volume', 'prior', 'current', 'budget']\ndf_data = df_data[df_data['volume'].astype(str).str.startswith('Volume')].copy()\ndf_data['budget'] = pd.to_numeric(df_data['budget'], errors='coerce')\nsubset = df_data[(df_data['budget'] >= 2015) & (df_data['budget'] <= 2017)]\nresult = subset['volume'].tolist()",
+   "qid": "nsf_federal_funds_rd_table_a4#11"
+  },
+  {
+   "question": "between volume 20 and volume 30 which had the earlier prior year actual",
+   "sheet": "Table A-4",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Volume 20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Volume number', case=False, na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['volume', 'prior', 'current', 'budget']\ndf_data = df_data[df_data['volume'].astype(str).str.startswith('Volume')].copy()\ndf_data['prior'] = pd.to_numeric(df_data['prior'], errors='coerce')\nv20_val = df_data.loc[df_data['volume'] == 'Volume 20', 'prior'].values[0]\nv30_val = df_data.loc[df_data['volume'] == 'Volume 30', 'prior'].values[0]\nresult = 'Volume 20' if v20_val < v30_val else 'Volume 30'",
+   "qid": "nsf_federal_funds_rd_table_a4#12"
+  }
+ ],
+ "rounds": 2
+}

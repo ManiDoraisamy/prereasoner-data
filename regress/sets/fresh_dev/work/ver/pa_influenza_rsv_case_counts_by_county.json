@@ -1,0 +1,35 @@
+{
+ "id": "pa_influenza_rsv_case_counts_by_county",
+ "answers": [
+  {
+   "id": "pa_influenza_rsv_case_counts_by_county#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('pa_influenza_rsv_case_counts_by_county.csv')\nresult = int((df['RSV Cases'] >= 50).sum())"
+  },
+  {
+   "id": "pa_influenza_rsv_case_counts_by_county#2",
+   "answer": "9190",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('pa_influenza_rsv_case_counts_by_county.csv')\nresult = int(df.loc[df['Influenza Cases'] >= 1000, 'Influenza A Case Count'].sum())"
+  },
+  {
+   "id": "pa_influenza_rsv_case_counts_by_county#3",
+   "answer": "67.625",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('pa_influenza_rsv_case_counts_by_county.csv')\nresult = float(df.loc[df['RSV Cases'] >= 40, 'RSV Cases'].mean())"
+  },
+  {
+   "id": "pa_influenza_rsv_case_counts_by_county#4",
+   "answer": "526",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('pa_influenza_rsv_case_counts_by_county.csv')\nresult = int(df.loc[df['Influenza A Case Count'] > 1000, 'Influenza B Case Count'].sum())"
+  },
+  {
+   "id": "pa_influenza_rsv_case_counts_by_county#5",
+   "answer": "[\"PHILADELPHIA\", \"ALLEGHENY\", \"DAUPHIN\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('pa_influenza_rsv_case_counts_by_county.csv')\nresult = df.nlargest(3, 'RSV Cases')['County'].tolist()"
+  },
+  {
+   "id": "pa_influenza_rsv_case_counts_by_county#6",
+   "answer": "BERKS",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('pa_influenza_rsv_case_counts_by_county.csv')\nsubset = df[df['County'].isin(['BERKS', 'BUCKS'])]\nresult = subset.loc[subset['RSV Cases'].idxmax(), 'County']"
+  }
+ ]
+}

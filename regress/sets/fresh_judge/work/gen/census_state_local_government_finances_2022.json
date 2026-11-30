@@ -1,0 +1,66 @@
+{
+ "id": "census_state_local_government_finances_2022",
+ "file": "census_state_local_government_finances_2022.xlsx",
+ "questions": [
+  {
+   "question": "number of states with zero state and local individual income tax in 2022",
+   "sheet": "2022_US_WY",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_local_government_finances_2022.xlsx', sheet_name='2022_US_WY', header=None)\nstate_cols = {}\nfor c in range(df.shape[1]):\n    val = df.iloc[8, c]\n    if pd.notna(val) and str(val).strip() and str(val).strip() not in ['Description', 'United States Total', 'District of Columbia']:\n        state_cols[str(val).strip()] = c\n\nrow_idx = df[df.iloc[:, 1].astype(str).str.strip().str.startswith('Individual income')].index[0]\nzero_states = [s for s, c in state_cols.items() if pd.to_numeric(df.iloc[row_idx, c], errors='coerce') == 0]\nresult = len(zero_states)",
+   "qid": "census_state_local_government_finances_2022#1"
+  },
+  {
+   "question": "total state individual income tax in thousands for states collecting at least 20 billion dollars in 2022",
+   "sheet": "2022_US_WY",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "284654992",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_local_government_finances_2022.xlsx', sheet_name='2022_US_WY', header=None)\nstate_cols = {}\nfor c in range(df.shape[1]):\n    val = df.iloc[8, c]\n    if pd.notna(val) and str(val).strip() and str(val).strip() not in ['Description', 'United States Total', 'District of Columbia']:\n        state_cols[str(val).strip()] = c\n\nrow_idx = df[df.iloc[:, 1].astype(str).str.strip().str.startswith('Individual income')].index[0]\nvals = []\nfor c in state_cols.values():\n    val = pd.to_numeric(df.iloc[row_idx, c + 2], errors='coerce')\n    if val >= 20000000:\n        vals.append(val)\nresult = int(sum(vals))",
+   "qid": "census_state_local_government_finances_2022#2"
+  },
+  {
+   "question": "What was the average state government motor fuel tax revenue across the 50 states in fiscal year 2022, in thousands of dollars?",
+   "sheet": "2022_US_WY",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1095661.9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_local_government_finances_2022.xlsx', sheet_name='2022_US_WY', header=None)\nstate_cols = {}\nfor c in range(df.shape[1]):\n    val = df.iloc[8, c]\n    if pd.notna(val) and str(val).strip() and str(val).strip() not in ['Description', 'United States Total', 'District of Columbia']:\n        state_cols[str(val).strip()] = c\n\nrow_idx = df[df.iloc[:, 1].astype(str).str.strip().str.startswith('Motor fuel')].index[0]\nvals = [pd.to_numeric(df.iloc[row_idx, c + 2], errors='coerce') for c in state_cols.values()]\nresult = sum(vals) / len(vals)",
+   "qid": "census_state_local_government_finances_2022#3"
+  },
+  {
+   "question": "What was the total state government general sales tax revenue in fiscal year 2022 among states collecting at least $10 billion in state general sales taxes, in thousands of dollars?",
+   "sheet": "2022_US_WY",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "295858337",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_local_government_finances_2022.xlsx', sheet_name='2022_US_WY', header=None)\nstate_cols = {}\nfor c in range(df.shape[1]):\n    val = df.iloc[8, c]\n    if pd.notna(val) and str(val).strip() and str(val).strip() not in ['Description', 'United States Total', 'District of Columbia']:\n        state_cols[str(val).strip()] = c\n\nrow_idx = df[df.iloc[:, 1].astype(str).str.strip().str.startswith('General sales')].index[0]\nvals = []\nfor c in state_cols.values():\n    val = pd.to_numeric(df.iloc[row_idx, c + 2], errors='coerce')\n    if val >= 10000000:\n        vals.append(val)\nresult = int(sum(vals))",
+   "qid": "census_state_local_government_finances_2022#4"
+  },
+  {
+   "question": "top 3 states by total state and local general sales tax in 2022",
+   "sheet": "2022_US_WY",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"California\", \"Texas\", \"Florida\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_local_government_finances_2022.xlsx', sheet_name='2022_US_WY', header=None)\nstate_cols = {}\nfor c in range(df.shape[1]):\n    val = df.iloc[8, c]\n    if pd.notna(val) and str(val).strip() and str(val).strip() not in ['Description', 'United States Total', 'District of Columbia']:\n        state_cols[str(val).strip()] = c\n\nrow_idx = df[df.iloc[:, 1].astype(str).str.strip().str.startswith('General sales')].index[0]\nstate_sales = {s: pd.to_numeric(df.iloc[row_idx, c], errors='coerce') for s, c in state_cols.items()}\nsorted_states = sorted(state_sales.items(), key=lambda x: x[1], reverse=True)\nresult = [s[0] for s in sorted_states[:3]]",
+   "qid": "census_state_local_government_finances_2022#5"
+  },
+  {
+   "question": "Between Texas and Florida, which state collected a higher amount of total state and local property taxes in fiscal year 2022?",
+   "sheet": "2022_US_WY",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Texas",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_local_government_finances_2022.xlsx', sheet_name='2022_US_WY', header=None)\nstate_cols = {}\nfor c in range(df.shape[1]):\n    val = df.iloc[8, c]\n    if pd.notna(val) and str(val).strip() in ['Texas', 'Florida']:\n        state_cols[str(val).strip()] = c\n\nrow_idx = df[df.iloc[:, 1].astype(str).str.strip().str.startswith('Property')].index[0]\ntx_val = pd.to_numeric(df.iloc[row_idx, state_cols['Texas']], errors='coerce')\nfl_val = pd.to_numeric(df.iloc[row_idx, state_cols['Florida']], errors='coerce')\nresult = 'Texas' if tx_val > fl_val else 'Florida'",
+   "qid": "census_state_local_government_finances_2022#6"
+  }
+ ]
+}

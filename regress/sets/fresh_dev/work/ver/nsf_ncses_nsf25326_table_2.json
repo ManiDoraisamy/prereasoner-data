@@ -1,0 +1,30 @@
+{
+ "id": "nsf_ncses_nsf25326_table_2",
+ "answers": [
+  {
+   "id": "nsf_ncses_nsf25326_table_2#1",
+   "answer": "37658",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_ncses_nsf25326_table_2.xlsx', sheet_name='Table 2', header=None)\n# Row 6 is 'Current $millions' (index 5)\n# Rows 7 to 77 are current dollars (indices 6 to 76)\n# Column 0 is Year, Column 18 (S) is Higher education -> Business\ncurrent_df = df.iloc[6:77].copy()\ncurrent_df[0] = current_df[0].astype(str).str.extract(r'(\\d{4})')[0].astype(int)\nsubset = current_df[(current_df[0] >= 2010) & (current_df[0] <= 2019)]\nresult = int(subset[18].astype(float).sum())"
+  },
+  {
+   "id": "nsf_ncses_nsf25326_table_2#2",
+   "answer": "34803.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_ncses_nsf25326_table_2.xlsx', sheet_name='Table 2', header=None)\n# Constant 2017 $millions starts at row 78 (index 77)\n# Data rows 79 to 149 (indices 78 to 148)\n# Column 0 is Year, Column 3 (D) is Federal intramural\nconst_df = df.iloc[78:149].copy()\nconst_df[0] = const_df[0].astype(str).str.extract(r'(\\d{4})')[0].astype(int)\nsubset = const_df[(const_df[0] >= 2015) & (const_df[0] <= 2019)]\nresult = float(subset[3].astype(float).mean())"
+  },
+  {
+   "id": "nsf_ncses_nsf25326_table_2#3",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_ncses_nsf25326_table_2.xlsx', sheet_name='Table 2', header=None)\n# Constant 2017 $millions data: rows 79 to 149 (indices 78 to 148)\n# Column 0 is Year, Column 1 (B) is All performers, All funding sources (total)\nconst_df = df.iloc[78:149].copy()\nconst_df[0] = const_df[0].astype(str).str.extract(r'(\\d{4})')[0].astype(int)\nsubset = const_df[(const_df[0] >= 2000) & (const_df[0] <= 2020)]\nresult = int((subset[1].astype(float) > 500000).sum())"
+  },
+  {
+   "id": "nsf_ncses_nsf25326_table_2#4",
+   "answer": "83072",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_ncses_nsf25326_table_2.xlsx', sheet_name='Table 2', header=None)\n# Current dollars: rows 7 to 77 (indices 6 to 76)\n# Column 0 is Year, Column 5 (F) is FFRDCs -> Federal\ncurrent_df = df.iloc[6:77].copy()\ncurrent_df[0] = current_df[0].astype(str).str.extract(r'(\\d{4})')[0].astype(int)\nsubset = current_df[(current_df[0] >= 1990) & (current_df[0] <= 1999)]\nresult = int(subset[5].astype(float).sum())"
+  },
+  {
+   "id": "nsf_ncses_nsf25326_table_2#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_ncses_nsf25326_table_2.xlsx', sheet_name='Table 2', header=None)\n# Row 74 (index 73) corresponds to year 2020 in current dollars\n# Column 17 (R) is Nonfederal government funding for Higher Education\n# Column 19 (T) is Higher Education own funds\ncurrent_df = df.iloc[6:77].copy()\ncurrent_df[0] = current_df[0].astype(str).str.extract(r'(\\d{4})')[0].astype(int)\nrow_2020 = current_df[current_df[0] == 2020].iloc[0]\nown_funds = float(row_2020[19])\nnonfed_govt = float(row_2020[17])\nresult = 'yes' if own_funds > nonfed_govt else 'no'"
+  }
+ ]
+}

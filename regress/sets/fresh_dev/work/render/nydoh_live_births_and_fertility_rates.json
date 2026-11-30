@@ -1,0 +1,13 @@
+{
+ "file": "nydoh_live_births_and_fertility_rates.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 11440,
+   "cols": 7,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 8776
+}

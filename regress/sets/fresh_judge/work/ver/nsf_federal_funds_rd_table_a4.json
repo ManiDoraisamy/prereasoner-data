@@ -1,0 +1,35 @@
+{
+ "id": "nsf_federal_funds_rd_table_a4",
+ "answers": [
+  {
+   "id": "nsf_federal_funds_rd_table_a4#7",
+   "answer": "64",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'volume number'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\nproj_col = [c for c in df_data.columns if 'budget year projection' in c.lower()][0]\nvalid_proj = pd.to_numeric(df_data[proj_col], errors='coerce').dropna()\nresult = int(len(valid_proj))"
+  },
+  {
+   "id": "nsf_federal_funds_rd_table_a4#8",
+   "answer": "19955",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'volume number'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\nprior_col = [c for c in df_data.columns if 'prior year actual' in c.lower()][0]\ncurr_col = [c for c in df_data.columns if 'current year estimate' in c.lower()][0]\n\ndf_data['prior'] = pd.to_numeric(df_data[prior_col], errors='coerce')\ndf_data['curr'] = pd.to_numeric(df_data[curr_col], errors='coerce')\n\nsubset = df_data[(df_data['prior'] >= 1990) & (df_data['prior'] <= 1999)]\nresult = int(subset['curr'].sum())"
+  },
+  {
+   "id": "nsf_federal_funds_rd_table_a4#9",
+   "answer": "1985.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'volume number'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\nprior_col = [c for c in df_data.columns if 'prior year actual' in c.lower()][0]\ncurr_col = [c for c in df_data.columns if 'current year estimate' in c.lower()][0]\n\ndf_data['prior'] = pd.to_numeric(df_data[prior_col], errors='coerce')\ndf_data['curr'] = pd.to_numeric(df_data[curr_col], errors='coerce')\n\nsubset = df_data[(df_data['prior'] >= 1980) & (df_data['prior'] <= 1989)]\nresult = float(subset['curr'].mean())"
+  },
+  {
+   "id": "nsf_federal_funds_rd_table_a4#10",
+   "answer": "12087",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'volume number'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\nprior_col = [c for c in df_data.columns if 'prior year actual' in c.lower()][0]\nproj_col = [c for c in df_data.columns if 'budget year projection' in c.lower()][0]\n\ndf_data['prior'] = pd.to_numeric(df_data[prior_col], errors='coerce')\ndf_data['proj'] = pd.to_numeric(df_data[proj_col], errors='coerce')\n\nsubset = df_data[(df_data['prior'] >= 2010) & (df_data['prior'] <= 2015)]\nresult = int(subset['proj'].sum())"
+  },
+  {
+   "id": "nsf_federal_funds_rd_table_a4#11",
+   "answer": "[\"Volume 63\", \"Volume 64\", \"Volume 65\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'volume number'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\nvol_col = df_data.columns[0]\nproj_col = [c for c in df_data.columns if 'budget year projection' in c.lower()][0]\n\ndf_data['proj'] = pd.to_numeric(df_data[proj_col], errors='coerce')\nsubset = df_data[(df_data['proj'] >= 2015) & (df_data['proj'] <= 2017)]\nresult = list(subset[vol_col].astype(str).str.strip())"
+  },
+  {
+   "id": "nsf_federal_funds_rd_table_a4#12",
+   "answer": "Volume 20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_federal_funds_rd_table_a4.xlsx', sheet_name='Table A-4', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'volume number'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\nvol_col = df_data.columns[0]\nprior_col = [c for c in df_data.columns if 'prior year actual' in c.lower()][0]\n\ndf_data['prior'] = pd.to_numeric(df_data[prior_col], errors='coerce')\nvols = df_data[df_data[vol_col].astype(str).str.strip().str.lower().isin(['volume 20', 'volume 30'])]\nresult = vols.sort_values(by='prior').iloc[0][vol_col].strip()"
+  }
+ ]
+}

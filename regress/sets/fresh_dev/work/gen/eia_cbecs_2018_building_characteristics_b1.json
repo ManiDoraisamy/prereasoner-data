@@ -1,0 +1,66 @@
+{
+ "id": "eia_cbecs_2018_building_characteristics_b1",
+ "file": "eia_cbecs_2018_building_characteristics_b1.xlsx",
+ "questions": [
+  {
+   "question": "total floorspace of commercial buildings constructed before 1970",
+   "sheet": "data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "26543",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Year constructed'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Census region and division'].index[0]\nsub_df = df.iloc[start_idx + 1:end_idx].copy()\ntarget_labels = ['Before 1920', '1920 to 1945', '1946 to 1959', '1960 to 1969']\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(target_labels)]\nresult = int(sub_df[2].astype(float).sum())",
+   "qid": "eia_cbecs_2018_building_characteristics_b1#1"
+  },
+  {
+   "question": "average weekly operating hours across all climate zones",
+   "sheet": "data",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "63",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\nstart_idx = df[df[0].astype(str).str.strip().str.startswith('Climate zone')].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Number of floors'].index[0]\nsub_df = df.iloc[start_idx + 1:end_idx].copy()\nresult = float(sub_df[6].astype(float).mean())",
+   "qid": "eia_cbecs_2018_building_characteristics_b1#2"
+  },
+  {
+   "question": "Among the nine Census divisions, how many have more than 10,000 million square feet of total floorspace?",
+   "sheet": "data",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\ndivisions = [\n    'New England', 'Middle Atlantic', 'East North Central',\n    'West North Central', 'South Atlantic', 'East South Central',\n    'West South Central', 'Mountain', 'Pacific'\n]\nsub_df = df[df[0].astype(str).str.strip().isin(divisions)].copy()\nresult = int((sub_df[2].astype(float) > 10000).sum())",
+   "qid": "eia_cbecs_2018_building_characteristics_b1#3"
+  },
+  {
+   "question": "What is the total floorspace, in million square feet, for all commercial buildings that have two or more floors?",
+   "sheet": "data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "52847",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Number of floors'].index[0]\nend_idx = df[df[0].astype(str).str.strip().str.startswith('Elevators and escalators')].index[0]\nsub_df = df.iloc[start_idx + 1:end_idx].copy()\nmultistory_labels = ['2', '3', '4 to 9', '10 or more']\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(multistory_labels)]\nresult = int(sub_df[2].astype(float).sum())",
+   "qid": "eia_cbecs_2018_building_characteristics_b1#4"
+  },
+  {
+   "question": "top two census regions by total number of buildings",
+   "sheet": "data",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"South\", \"Midwest\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\nregions = ['Northeast', 'Midwest', 'South', 'West']\nsub_df = df[df[0].astype(str).str.strip().isin(regions)].copy()\nsub_df[1] = sub_df[1].astype(float)\ntop2 = sub_df.sort_values(by=1, ascending=False).head(2)\nresult = top2[0].str.strip().tolist()",
+   "qid": "eia_cbecs_2018_building_characteristics_b1#5"
+  },
+  {
+   "question": "Which Census region has the highest average floorspace per building?",
+   "sheet": "data",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Northeast",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_cbecs_2018_building_characteristics_b1.xlsx', sheet_name='data', header=None)\nregions = ['Northeast', 'Midwest', 'South', 'West']\nsub_df = df[df[0].astype(str).str.strip().isin(regions)].copy()\nsub_df[4] = sub_df[4].astype(float)\nresult = sub_df.loc[sub_df[4].idxmax(), 0].strip()",
+   "qid": "eia_cbecs_2018_building_characteristics_b1#6"
+  }
+ ]
+}

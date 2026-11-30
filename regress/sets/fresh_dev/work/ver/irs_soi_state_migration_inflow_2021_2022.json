@@ -1,0 +1,35 @@
+{
+ "id": "irs_soi_state_migration_inflow_2021_2022",
+ "answers": [
+  {
+   "id": "irs_soi_state_migration_inflow_2021_2022#1",
+   "answer": "[\"Georgia\", \"Florida\", \"Tennessee\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nal_inflow = df[(df['y2_statefips'] == 1) & (df['y1_statefips'] <= 56) & (df['y1_statefips'] != 1)]\nresult = al_inflow.sort_values(by='n1', ascending=False).head(3)['y1_state_name'].tolist()"
+  },
+  {
+   "id": "irs_soi_state_migration_inflow_2021_2022#2",
+   "answer": "Texas",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nsubset = df[(df['y2_statefips'] == 1) & (df['y1_state_name'].isin(['Texas', 'California']))]\nresult = subset.sort_values(by='n2', ascending=False).iloc[0]['y1_state_name']"
+  },
+  {
+   "id": "irs_soi_state_migration_inflow_2021_2022#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nstates = df[(df['y2_statefips'] == 1) & (df['y1_statefips'] <= 56) & (df['y1_statefips'] != 1)]\nresult = int((states['n1'] >= 3000).sum())"
+  },
+  {
+   "id": "irs_soi_state_migration_inflow_2021_2022#4",
+   "answer": "1485345",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nstates = df[(df['y2_statefips'] == 1) & (df['y1_statefips'] <= 56) & (df['y1_statefips'] != 1)]\nresult = int(states[states['n1'] >= 4000]['AGI'].sum())"
+  },
+  {
+   "id": "irs_soi_state_migration_inflow_2021_2022#5",
+   "answer": "10937",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nstates = df[(df['y2_statefips'] == 1) & (df['y1_statefips'] <= 56) & (df['y1_statefips'] != 1)]\nresult = float(states[states['n1'] >= 3000]['n2'].mean())"
+  },
+  {
+   "id": "irs_soi_state_migration_inflow_2021_2022#6",
+   "answer": "28712",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('irs_soi_state_migration_inflow_2021_2022.csv')\nstates = df[(df['y2_statefips'] == 1) & (df['y1_statefips'] <= 56) & (df['y1_statefips'] != 1)]\nresult = int(states[states['n1'] >= 3000]['n1'].sum())"
+  }
+ ]
+}

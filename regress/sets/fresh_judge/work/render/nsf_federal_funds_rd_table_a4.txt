@@ -1,0 +1,82 @@
+FILE nsf_federal_funds_rd_table_a4.xlsx (Excel workbook) with 1 sheet(s): ["Table A-4"]
+
+### Sheet "Table A-4": 77 rows x 4 columns (Excel rows 1..77, columns A..D)
+merged cells: A2:D2
+(whole sheet shown; Excel row numbers)
+r1: A=Table A-4
+r2: A=Survey of Federal Funds for Research and Development, by volume number and federal fiscal ...
+r3: A=(Survey volume number and fiscal year)
+r4: A=Volume number | B=Prior year actual | C=Current year estimate | D=Budget year projection
+r5: A=Volume 1 | B=1951 | C=1952 | D=na
+r6: A=Volume 2 | B=1952 | C=1953 | D=1954
+r7: A=Volume 3 | B=1953 | C=1954 | D=1955
+r8: A=Volume 4 | B=1954 | C=1955 | D=1956
+r9: A=Volume 5 | B=1955 | C=1956 | D=1957
+r10: A=Volume 6 | B=1956 | C=1957 | D=1958
+r11: A=Volume 7 | B=1957 | C=1958 | D=1959
+r12: A=Volume 8 | B=1958 | C=1959 | D=1960
+r13: A=Volume 9 | B=1959 | C=1960 | D=1961
+r14: A=Volume 10 | B=1960 | C=1961 | D=1962
+r15: A=Volume 11 | B=1961 | C=1962 | D=1963
+r16: A=Volume 12 | B=1962 | C=1963 | D=1964
+r17: A=Volume 13 | B=1963 | C=1964 | D=1965
+r18: A=Volume 14 | B=1964 | C=1965 | D=1966
+r19: A=Volume 15 | B=1965 | C=1966 | D=1967
+r20: A=Volume 16 | B=1966 | C=1967 | D=1968
+r21: A=Volume 17 | B=1967 | C=1968 | D=1969
+r22: A=Volume 18 | B=1968 | C=1969 | D=1970
+r23: A=Volume 19 | B=1969 | C=1970 | D=1971
+r24: A=Volume 20 | B=1970 | C=1971 | D=1972
+r25: A=Volume 21 | B=1971 | C=1972 | D=1973
+r26: A=Volume 22 | B=1972 | C=1973 | D=1974
+r27: A=Volume 23 | B=1973 | C=1974 | D=1975
+r28: A=Volume 24 | B=1974 | C=1975 | D=1976
+r29: A=Volume 25 | B=1975 | C=1976 | D=1977
+r30: A=Volume 26 | B=1976 | C=1977 | D=1978
+r31: A=Volume 27 | B=1977 | C=1978 | D=1979
+r32: A=Volume 28 | B=1978 | C=1979 | D=1980
+r33: A=Volume 29 | B=1979 | C=1980 | D=1981
+r34: A=Volume 30 | B=1980 | C=1981 | D=1982
+r35: A=Volume 31 | B=1981 | C=1982 | D=1983
+r36: A=Volume 32 | B=1982 | C=1983 | D=1984
+r37: A=Volume 33 | B=1983 | C=1984 | D=1985
+r38: A=Volume 34 | B=1984 | C=1985 | D=1986
+r39: A=Volume 35 | B=1985 | C=1986 | D=1987
+r40: A=Volume 36 | B=1986 | C=1987 | D=1988
+r41: A=Volume 37 | B=1987 | C=1988 | D=1989
+r42: A=Volume 38 | B=1988 | C=1989 | D=1990
+r43: A=Volume 39 | B=1989 | C=1990 | D=1991
+r44: A=Volume 40 | B=1990 | C=1991 | D=1992
+r45: A=Volume 41 | B=1991 | C=1992 | D=1993
+r46: A=Volume 42 | B=1992 | C=1993 | D=1994
+r47: A=Volume 43 | B=1993 | C=1994 | D=1995
+r48: A=Volume 44 | B=1994 | C=1995 | D=1996
+r49: A=Volume 45 | B=1995 | C=1996 | D=1997
+r50: A=Volume 46 | B=1996 | C=1997 | D=1998
+r51: A=Volume 47 | B=1997 | C=1998 | D=1999
+r52: A=Volume 48 | B=1998 | C=1999 | D=2000
+r53: A=Volume 49 | B=1999 | C=2000 | D=2001
+r54: A=Volume 50 | B=2000 | C=2001 | D=2002
+r55: A=Volume 51 | B=2001 | C=2002 | D=2003
+r56: A=Volume 52 | B=2002 | C=2003 | D=2004
+r57: A=Volume 53 | B=2003 | C=2004 | D=2005
+r58: A=Volume 54 | B=2004 | C=2005 | D=2006
+r59: A=Volume 55 | B=2005 | C=2006 | D=2007
+r60: A=Volume 56 | B=2006 | C=2007 | D=2008
+r61: A=Volume 57 | B=2007 | C=2008 | D=2009
+r62: A=Volume 58 | B=2008 | C=2009 | D=2010
+r63: A=Volume 59 | B=2009 | C=2010 | D=2011
+r64: A=Volume 60 | B=2010 | C=2011 | D=2012
+r65: A=Volume 61 | B=2011 | C=2012 | D=2013
+r66: A=Volume 62 | B=2012 | C=2013 | D=2014
+r67: A=Volume 63 | B=2013 | C=2014 | D=2015
+r68: A=Volume 64 | B=2014 | C=2015 | D=2016
+r69: A=Volume 65 | B=2015 | C=2016 | D=2017
+r70: A=Volume 66 | B=2016 | C=2017 | D=na
+r71: A=Volume 67 | B=2017 | C=2018 | D=na
+r72: A=Volume 68 | B=2018 | C=2019 | D=na
+r73: A=Volume 69 | B=2019 | C=2020 | D=na
+r74: A=Volume 70 | B=2020 | C=2021 | D=na
+r75: A=Volume 71 | B=2021 | C=2022 | D=na
+r76: A=Volume 72 | B=2022 | C=2023 | D=na
+r77: A=Volume 73 | B=2023 | C=2024 | D=na

@@ -1,0 +1,50 @@
+{
+ "id": "ca_dof_e1_population_estimates_2026",
+ "answers": [
+  {
+   "id": "ca_dof_e1_population_estimates_2026#3",
+   "answer": "8213.5",
+   "program": "import pandas as pd\n\ndf_pop = pd.read_excel('ca_dof_e1_population_estimates_2026.xlsx', sheet_name='E-1 CountyState2026', header=None)\ndf_house = pd.read_excel('ca_dof_e1_population_estimates_2026.xlsx', sheet_name='E-1H CountyState2026', header=None)\n\npop_counties = df_pop.iloc[5:63].copy()\npop_counties.columns = ['County', 'Pop2025', 'Pop2026', 'PopChange']\npop_counties['Pop2026'] = pd.to_numeric(pop_counties['Pop2026'])\n\nhouse_counties = df_house.iloc[5:63].copy()\nhouse_counties.columns = ['County', 'House2025', 'House2026', 'HouseChange']\nhouse_counties['House2025'] = pd.to_numeric(house_counties['House2025'])\nhouse_counties['House2026'] = pd.to_numeric(house_counties['House2026'])\n\nmerged = pd.merge(pop_counties, house_counties, on='County')\nlarge_counties = merged[merged['Pop2026'] >= 1000000]\nresult = float((large_counties['House2026'] - large_counties['House2025']).mean())"
+  },
+  {
+   "id": "ca_dof_e1_population_estimates_2026#5",
+   "answer": "[\"Yuba\", \"Madera\", \"Del Norte\"]",
+   "program": "import pandas as pd\n\ndf_house = pd.read_excel('ca_dof_e1_population_estimates_2026.xlsx', sheet_name='E-1H CountyState2026', header=None)\nhouse_counties = df_house.iloc[5:63].copy()\nhouse_counties.columns = ['County', 'House2025', 'House2026', 'PercentChange']\nhouse_counties['PercentChange'] = pd.to_numeric(house_counties['PercentChange'])\ntop3 = house_counties.sort_values(by='PercentChange', ascending=False).head(3)\nresult = top3['County'].tolist()"
+  },
+  {
+   "id": "ca_dof_e1_population_estimates_2026#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf_house = pd.read_excel('ca_dof_e1_population_estimates_2026.xlsx', sheet_name='E-1H CountyState2026', header=None)\nhouse_counties = df_house.iloc[5:63].copy()\nhouse_counties.columns = ['County', 'House2025', 'House2026', 'PercentChange']\nhouse_counties['House2025'] = pd.to_numeric(house_counties['House2025'])\nhouse_counties['House2026'] = pd.to_numeric(house_counties['House2026'])\ndecreased = (house_counties['House2026'] < house_counties['House2025']).any()\nresult = 'yes' if decreased else 'no'"
+  },
+  {
+   "id": "ca_dof_e1_population_estimates_2026#13",
+   "answer": "17",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_dof_e1_population_estimates_2026.xlsx', sheet_name='E-1 CountyState2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('State/County', na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['County', 'Pop_2025', 'Pop_2026', 'Pct_Change']\ndf_data = df_data[df_data['County'].notna()]\ndf_data = df_data[~df_data['County'].astype(str).str.contains('California|Department|Demographic|Phone|information|Released', case=False)]\ndf_data['Pop_2025'] = pd.to_numeric(df_data['Pop_2025'], errors='coerce')\ndf_data['Pop_2026'] = pd.to_numeric(df_data['Pop_2026'], errors='coerce')\ndf_data = df_data.dropna(subset=['Pop_2025', 'Pop_2026'])\nresult = int((df_data['Pop_2026'] > df_data['Pop_2025']).sum())"
+  },
+  {
+   "id": "ca_dof_e1_population_estimates_2026#14",
+   "answer": "85407",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_dof_e1_population_estimates_2026.xlsx', sheet_name='E-1 CountyState2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('State/County', na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['County', 'Pop_2025', 'Pop_2026', 'Pct_Change']\ndf_data = df_data[df_data['County'].notna()]\ndf_data = df_data[~df_data['County'].astype(str).str.contains('California|Department|Demographic|Phone|information|Released', case=False)]\ndf_data['Pop_2026'] = pd.to_numeric(df_data['Pop_2026'], errors='coerce')\ndf_data['Pct_Change'] = pd.to_numeric(df_data['Pct_Change'], errors='coerce')\ndf_data = df_data.dropna(subset=['Pop_2026', 'Pct_Change'])\nlost_1pct = df_data[df_data['Pct_Change'] <= -1.0]\nresult = int(lost_1pct['Pop_2026'].sum())"
+  },
+  {
+   "id": "ca_dof_e1_population_estimates_2026#15",
+   "answer": "11903.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_dof_e1_population_estimates_2026.xlsx', sheet_name='E-1 CountyState2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('State/County', na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['County', 'Pop_2025', 'Pop_2026', 'Pct_Change']\ndf_data = df_data[df_data['County'].notna()]\ndf_data = df_data[~df_data['County'].astype(str).str.contains('California|Department|Demographic|Phone|information|Released', case=False)]\ndf_data['Pop_2026'] = pd.to_numeric(df_data['Pop_2026'], errors='coerce')\ndf_data = df_data.dropna(subset=['Pop_2026'])\nunder_20k = df_data[df_data['Pop_2026'] < 20000]\nresult = float(under_20k['Pop_2026'].mean())"
+  },
+  {
+   "id": "ca_dof_e1_population_estimates_2026#16",
+   "answer": "9874784",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_dof_e1_population_estimates_2026.xlsx', sheet_name='E-1H CountyState2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('State/County', na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['County', 'Housing_2025', 'Housing_2026', 'Pct_Change']\ndf_data = df_data[df_data['County'].notna()]\ndf_data = df_data[~df_data['County'].astype(str).str.contains('California|Department|Demographic|Phone|information|Released', case=False)]\ndf_data['Housing_2026'] = pd.to_numeric(df_data['Housing_2026'], errors='coerce')\ndf_data = df_data.dropna(subset=['Housing_2026'])\nover_500k = df_data[df_data['Housing_2026'] > 500000]\nresult = int(over_500k['Housing_2026'].sum())"
+  },
+  {
+   "id": "ca_dof_e1_population_estimates_2026#17",
+   "answer": "[\"Placer\", \"Yuba\", \"San Benito\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_dof_e1_population_estimates_2026.xlsx', sheet_name='E-1 CountyState2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('State/County', na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['County', 'Pop_2025', 'Pop_2026', 'Pct_Change']\ndf_data = df_data[df_data['County'].notna()]\ndf_data = df_data[~df_data['County'].astype(str).str.contains('California|Department|Demographic|Phone|information|Released', case=False)]\ndf_data['Pct_Change'] = pd.to_numeric(df_data['Pct_Change'], errors='coerce')\ndf_data = df_data.dropna(subset=['Pct_Change'])\ntop3 = df_data.sort_values(by='Pct_Change', ascending=False).head(3)\nresult = top3['County'].tolist()"
+  },
+  {
+   "id": "ca_dof_e1_population_estimates_2026#18",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ca_dof_e1_population_estimates_2026.xlsx', sheet_name='E-1 CountyState2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('State/County', na=False)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = ['County', 'Pop_2025', 'Pop_2026', 'Pct_Change']\nsf = df_data[df_data['County'].astype(str).str.strip() == 'San Francisco'].iloc[0]\nresult = 'yes' if float(sf['Pop_2026']) > float(sf['Pop_2025']) else 'no'"
+  }
+ ]
+}

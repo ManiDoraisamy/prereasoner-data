@@ -1,0 +1,35 @@
+{
+ "id": "census_susb_enterprise_employment_size_2022",
+ "answers": [
+  {
+   "id": "census_susb_enterprise_employment_size_2022#1",
+   "answer": "326945",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\n# Header is at row index 2 (Excel row 3)\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[2]]\ndf = df.iloc[3:].reset_index(drop=True)\n\n# Filter for Retail Trade and enterprise sizes with 500 or more employees\nrt = df[df['NAICS Description'] == 'Retail Trade']\n# Sizes with 500 or more employees are tiers 03 to 11 (or total minus tier 02)\nlarge_sizes = rt[~rt['Enterprise Size'].str.startswith(('01:', '02:'))]\nresult = int(pd.to_numeric(large_sizes['Establishments']).sum())"
+  },
+  {
+   "id": "census_susb_enterprise_employment_size_2022#2",
+   "answer": "1419254",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[2]]\ndf = df.iloc[3:].reset_index(drop=True)\n\ncon = df[df['NAICS Description'] == 'Construction']\ncon_500plus = con[~con['Enterprise Size'].str.startswith(('01:', '02:'))]\nresult = int(pd.to_numeric(con_500plus['Employment']).sum())"
+  },
+  {
+   "id": "census_susb_enterprise_employment_size_2022#3",
+   "answer": "78",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[2]]\ndf = df.iloc[3:].reset_index(drop=True)\n\naccom = df[df['NAICS Description'] == 'Accommodation and Food Services']\ntiers = accom[accom['Enterprise Size'].str.startswith(('09:', '10:', '11:'))]\nresult = float(pd.to_numeric(tiers['Firms']).mean())\nif result.is_integer():\n    result = int(result)"
+  },
+  {
+   "id": "census_susb_enterprise_employment_size_2022#4",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[2]]\ndf = df.iloc[3:].reset_index(drop=True)\n\n# Enterprise size 20,000+ employees excluding total national row (NAICS == '--')\ntier_20k = df[(df['Enterprise Size'].str.startswith('11:')) & (df['NAICS'] != '--')].copy()\ntier_20k['Employment'] = pd.to_numeric(tier_20k['Employment'])\nresult = int((tier_20k['Employment'] > 1000000).sum())"
+  },
+  {
+   "id": "census_susb_enterprise_employment_size_2022#5",
+   "answer": "[\"Health Care and Social Assistance\", \"Professional, Scientific, and Technical Services\", \"Manufacturing\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[2]]\ndf = df.iloc[3:].reset_index(drop=True)\n\n# Filter for industry sector totals\nsectors = df[(df['Enterprise Size'].str.startswith('01:')) & (df['NAICS'] != '--')].copy()\nsectors['Annual Payroll'] = pd.to_numeric(sectors['Annual Payroll ($1,000)'])\ntop3 = sectors.sort_values(by='Annual Payroll', ascending=False).head(3)\nresult = top3['NAICS Description'].tolist()"
+  },
+  {
+   "id": "census_susb_enterprise_employment_size_2022#6",
+   "answer": "Retail Trade",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_susb_enterprise_employment_size_2022.xlsx', sheet_name='US large employment sizes', header=None)\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[2]]\ndf = df.iloc[3:].reset_index(drop=True)\n\ntotals = df[df['Enterprise Size'].str.startswith('01: ')]\ntargets = totals[totals['NAICS Description'].isin(['Manufacturing', 'Retail Trade'])].copy()\ntargets['Employment'] = pd.to_numeric(targets['Employment'])\nresult = targets.sort_values(by='Employment', ascending=False).iloc[0]['NAICS Description']"
+  }
+ ]
+}

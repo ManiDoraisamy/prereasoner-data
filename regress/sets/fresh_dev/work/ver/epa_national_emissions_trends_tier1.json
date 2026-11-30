@@ -1,0 +1,35 @@
+{
+ "id": "epa_national_emissions_trends_tier1",
+ "answers": [
+  {
+   "id": "epa_national_emissions_trends_tier1#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='SO2', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'source category'].index[0]\nheaders = df.iloc[header_row].tolist()\ncol_2020 = [i for i, h in enumerate(headers) if str(h).strip() in ['2020', '2020.0']][0]\n\ntier1_rows = df.iloc[header_row + 1 : header_row + 14]\nvals = pd.to_numeric(tier1_rows.iloc[:, col_2020], errors='coerce')\nresult = int((vals > 100).sum())"
+  },
+  {
+   "id": "epa_national_emissions_trends_tier1#2",
+   "answer": "63802.320287",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='CO', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'source category'].index[0]\nheaders = df.iloc[header_row].tolist()\ncol_2022 = [i for i, h in enumerate(headers) if str(h).strip() in ['2022', '2022.0']][0]\n\ntier1_rows = df.iloc[header_row + 1 : header_row + 14]\nvals = pd.to_numeric(tier1_rows.iloc[:, col_2022], errors='coerce')\nresult = float(vals[vals > 1000].sum())"
+  },
+  {
+   "id": "epa_national_emissions_trends_tier1#3",
+   "answer": "2518.1186132",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='NOX', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'source category'].index[0]\nheaders = df.iloc[header_row].tolist()\n\nyears = ['2018', '2019', '2020', '2021', '2022']\ncol_indices = [i for i, h in enumerate(headers) if str(h).split('.')[0].strip() in years]\n\nhwy_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'HIGHWAY VEHICLES'].index[0]\nvals = pd.to_numeric(df.iloc[hwy_row, col_indices], errors='coerce')\nresult = float(vals.mean())"
+  },
+  {
+   "id": "epa_national_emissions_trends_tier1#4",
+   "answer": "111.22550871",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='VOC', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'source category'].index[0]\nheaders = df.iloc[header_row].tolist()\ncol_2023 = [i for i, h in enumerate(headers) if str(h).split('.')[0].strip() == '2023'][0]\n\ntier1_rows = df.iloc[header_row + 1 : header_row + 14]\nvals = pd.to_numeric(tier1_rows.iloc[:, col_2023], errors='coerce')\nresult = float(vals[vals < 100].sum())"
+  },
+  {
+   "id": "epa_national_emissions_trends_tier1#5",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='NH3', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'source category'].index[0]\nheaders = df.iloc[header_row].tolist()\n\nwildfires_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'wildfires'].index[0]\ns = pd.to_numeric(df.iloc[wildfires_row, 1:], errors='coerce')\nmax_col = s.idxmax()\nresult = str(int(float(headers[max_col])))"
+  },
+  {
+   "id": "epa_national_emissions_trends_tier1#6",
+   "answer": "OFF-HIGHWAY",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='Black Carbon', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'source category'].index[0]\nheaders = df.iloc[header_row].tolist()\ncol_2023 = [i for i, h in enumerate(headers) if str(h).split('.')[0].strip() == '2023'][0]\n\nhwy_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'HIGHWAY VEHICLES'].index[0]\noff_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'OFF-HIGHWAY'].index[0]\n\nhwy_val = float(df.iloc[hwy_idx, col_2023])\noff_val = float(df.iloc[off_idx, col_2023])\n\nresult = df.iloc[off_idx, 0] if off_val > hwy_val else df.iloc[hwy_idx, 0]"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "epa_national_emissions_trends_tier1",
+ "file": "epa_national_emissions_trends_tier1.xlsx",
+ "questions": [
+  {
+   "question": "in 2020 how many tier 1 emission categories produced over 100 thousand tons of so2",
+   "sheet": "SO2",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='SO2', header=None)\nheader_idx = df[df[0] == 'Source Category'].index[0]\nheaders = df.iloc[header_idx].values\ncol_2020 = [i for i, h in enumerate(headers) if str(h).strip().replace('.0', '') == '2020'][0]\ntier1_rows = df.iloc[header_idx + 1 : header_idx + 14]\nvals = pd.to_numeric(tier1_rows[col_2020], errors='coerce')\nresult = int((vals > 100).sum())",
+   "qid": "epa_national_emissions_trends_tier1#1",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total volume of carbon monoxide emissions in 2022 from source categories that each emitted over 1,000 thousand tons?",
+   "sheet": "CO",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "63802.320287",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='CO', header=None)\nheader_idx = df[df[0] == 'Source Category'].index[0]\nheaders = df.iloc[header_idx].values\ncol_2022 = [i for i, h in enumerate(headers) if str(h).strip().replace('.0', '') == '2022'][0]\ntier1_rows = df.iloc[header_idx + 1 : header_idx + 14]\nvals = pd.to_numeric(tier1_rows[col_2022], errors='coerce')\nresult = float(vals[vals > 1000].sum())",
+   "qid": "epa_national_emissions_trends_tier1#2",
+   "pass1": true,
+   "result": 63802.3202824,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average annual highway vehicle nox emissions from 2018 through 2022",
+   "sheet": "NOX",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2518.1186132",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='NOX', header=None)\nheader_idx = df[df[0] == 'Source Category'].index[0]\nheaders = df.iloc[header_idx].values\nyears = ['2018', '2019', '2020', '2021', '2022']\ncol_indices = [i for i, h in enumerate(headers) if str(h).strip().replace('.0', '') in years]\nhw_row = df[df[0].astype(str).str.strip() == 'HIGHWAY VEHICLES'].index[0]\nvals = pd.to_numeric(df.iloc[hw_row, col_indices])\nresult = float(vals.mean())",
+   "qid": "epa_national_emissions_trends_tier1#3",
+   "pass1": true,
+   "result": 2518.11861306,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all tier 1 categories that produced less than 100 thousand tons of VOCs in 2023, what was their combined emissions total?",
+   "sheet": "VOC",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "111.22550871",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='VOC', header=None)\nheader_idx = df[df[0] == 'Source Category'].index[0]\nheaders = df.iloc[header_idx].values\ncol_2023 = [i for i, h in enumerate(headers) if str(h).strip().replace('.0', '') == '2023'][0]\ntier1_rows = df.iloc[header_idx + 1 : header_idx + 14]\nvals = pd.to_numeric(tier1_rows[col_2023], errors='coerce')\nresult = float(vals[vals < 100].sum())",
+   "qid": "epa_national_emissions_trends_tier1#4",
+   "pass1": true,
+   "result": 111.225508707,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which year did national ammonia emissions from wildfires reach their highest level?",
+   "sheet": "NH3",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='NH3', header=None)\nheader_idx = df[df[0] == 'Source Category'].index[0]\nheaders = df.iloc[header_idx].values\nwf_idx = df[df[0].astype(str).str.strip() == 'Wildfires'].index[0]\nwf_row = df.iloc[wf_idx]\n\nyears = []\nvals = []\nfor i in range(1, len(headers)):\n    val = pd.to_numeric(wf_row[i], errors='coerce')\n    h = str(headers[i]).strip().replace('.0', '')\n    if pd.notna(val) and h.isdigit():\n        years.append(h)\n        vals.append(val)\n\ns = pd.Series(vals, index=years)\nresult = str(s.idxmax())",
+   "qid": "epa_national_emissions_trends_tier1#5",
+   "pass1": true,
+   "result": "2020",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "which produced more black carbon in 2023 highway vehicles or off-highway",
+   "sheet": "Black Carbon",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "OFF-HIGHWAY",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_national_emissions_trends_tier1.xlsx', sheet_name='Black Carbon', header=None)\nheader_idx = df[df[0] == 'Source Category'].index[0]\nheaders = df.iloc[header_idx].values\ncol_2023 = [i for i, h in enumerate(headers) if str(h).strip().replace('.0', '') == '2023'][0]\n\nhw_idx = df[df[0].astype(str).str.strip() == 'HIGHWAY VEHICLES'].index[0]\noff_idx = df[df[0].astype(str).str.strip() == 'OFF-HIGHWAY'].index[0]\n\nhw_val = float(df.iloc[hw_idx, col_2023])\noff_val = float(df.iloc[off_idx, col_2023])\n\nresult = str(df.iloc[off_idx, 0]) if off_val > hw_val else str(df.iloc[hw_idx, 0])",
+   "qid": "epa_national_emissions_trends_tier1#6",
+   "pass1": true,
+   "result": "OFF-HIGHWAY",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

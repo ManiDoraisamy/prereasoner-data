@@ -1,0 +1,462 @@
+{
+ "date": "2026-11-30",
+ "rule": "the third round's surviving sources sorted by the sha256 hex of their id; even positions (0, 2, 4, ...) the find half, odd positions the judge half; where the halves' health workbooks differ by more than three, adjacent pairs (positions 2k, 2k+1) with one health workbook on the heavier side are swapped, lowest position first, until they do not",
+ "survivors": 64,
+ "find": 32,
+ "judge": 32,
+ "health": {
+  "find": 9,
+  "judge": 7
+ },
+ "swaps": [],
+ "order": [
+  {
+   "position": 0,
+   "sha256": "04fe11817b74edaa8f968c9a1aaff81cf6f0ffdc53518dd2de3b3ed08d40c4dc",
+   "id": "eia_state_energy_co2_emissions",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 1,
+   "sha256": "0a4e39f69c3e51653a43adb3c0d495671f0b3f732b48cf1b7edc1480235fc49c",
+   "id": "ak_dol_population_by_borough_census_area",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 2,
+   "sha256": "0fdaf2bb94d3f059fdbb6b6bacccfc38cb732192f0442ff9d16eb703355cbdf2",
+   "id": "eia_mer_primary_energy_overview",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 3,
+   "sha256": "1543965e3b747f1e21dc46fc430881fe0d41951d4c90613d51ee9f973e44e917",
+   "id": "id_sde_all_staff_salary_summary_2024_25",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 4,
+   "sha256": "1a655b635a99e9b075e4774a576499a7be6e7f92bcc12bdcc3f9a62476d4c382",
+   "id": "ca_hcai_hospital_encounters_homeless_statewide",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 5,
+   "sha256": "1ca8652fc89243aceda2641cc221900be222a04153af515a8dc6556c81d7d748",
+   "id": "ak_dol_population_components_of_change",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 6,
+   "sha256": "1fa48e3eadd58c81fd0241013d41fb5ddd55a0f885794b00c562823566834c6b",
+   "id": "nydoh_opioid_related_deaths_by_age_group",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 7,
+   "sha256": "218345b56fda5e6aa17becf2f14f52b2be7cd3d482dbf817cd43f84c086658d9",
+   "id": "md_births_and_birth_rates",
+   "domain": "health",
+   "half": "judge"
+  },
+  {
+   "position": 8,
+   "sha256": "24a3cfc15b0a6eb447a14af5f0f749ec1b50df8570cb001e4b6af84c7348387b",
+   "id": "cms_ma_part_d_monthly_enrollment_by_state",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 9,
+   "sha256": "2a91f916366083b245e27b57c9fb11311a7c5b95149026b64f10294815caf1cc",
+   "id": "in_doe_corporation_enrollment_by_grade",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 10,
+   "sha256": "385824215767f7b5d28280e1e21f9aae9b9af805765bbab9ba2d225992ef3ddd",
+   "id": "co_building_permit_counts",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 11,
+   "sha256": "3b0cc2843ceea45dff9909b9f778c754fe2ec806f69f0960c2d7e655a409e950",
+   "id": "va_doe_superintendents_annual_report_table_1",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 12,
+   "sha256": "3c51e8211e7fc52c0140ae45135b3b0489c3ac77306de5e1761e449484bcb2f1",
+   "id": "census_susb_enterprise_employment_size_2022",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 13,
+   "sha256": "3c696161d763ea195b7a2596f9db996455e1a531388d757342bce5714d015c65",
+   "id": "de_influenza_vaccinations",
+   "domain": "health",
+   "half": "judge"
+  },
+  {
+   "position": 14,
+   "sha256": "3cc57abcd5d3d23989f564c593b7896e892deff18f307bc517e4c3c6e3823cbc",
+   "id": "fhwa_national_highway_construction_cost_index",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 15,
+   "sha256": "3de781e045b545e34762f64c0cffcebccd85561dc0a99f11dd56808ecdbc53f5",
+   "id": "nydoh_birth_defect_prevalence",
+   "domain": "health",
+   "half": "judge"
+  },
+  {
+   "position": 16,
+   "sha256": "3f514c3726d5f38d73dbc17a6babd317b551f742e44084810e37b3805e76999b",
+   "id": "cdc_motor_vehicle_occupant_death_rate",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 17,
+   "sha256": "41c46a74d89d97e9d5d8ccb84c5b270a7321e3a50ef7a880bff12f9622b7022c",
+   "id": "sd_doe_fall_enrollment_public_districts_2025",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 18,
+   "sha256": "4b91977b869056683ddb1a42dc49f1529de8e7f8096d7c05bcfd4c29008a6a5c",
+   "id": "ca_hcai_nursing_workforce_modeling_data",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 19,
+   "sha256": "4ce5138707f7c3b1865200b8cb52dff37f1065e21df93a3ce57e47f243d95156",
+   "id": "ne_revenue_annual_sales_tax_summary",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 20,
+   "sha256": "4ea13c991ed633bc1129cf17c239755db498e006e9a93a41360d6f904ae9e2bd",
+   "id": "eia_cbecs_2018_building_characteristics_b1",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 21,
+   "sha256": "505bc7a22125e6514ea886e90566b7c7bd808169b1a95b624aca43ea52366f2d",
+   "id": "ny_dcjs_adult_arrests_by_county",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 22,
+   "sha256": "574f69cbd40eade1d315750e8a1f4df0261ca211e30f474b204a08d6938ba673",
+   "id": "va_vetpop2023_national_table_1l",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 23,
+   "sha256": "578772185205725ead4a3a1c39c1fce15969647fb2c0273f8c8a05eb4d3a2b4e",
+   "id": "hud_picture_of_subsidized_households_state_2024",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 24,
+   "sha256": "6276aebf39256e677496f5edd74c9029387e6c04d70d6833011edeb7a54eda11",
+   "id": "nydoh_live_births_and_fertility_rates",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 25,
+   "sha256": "67df450241b5fc4150cc09dc7982f030746acb44a72ffec514480092ff4459d5",
+   "id": "census_state_local_government_finances_2022",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 26,
+   "sha256": "6a966a6a768df3e3e9f58fe8e82acbaf19a206a9451f14de6fa0046025b58191",
+   "id": "ers_dairy_milk_production",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 27,
+   "sha256": "6df5c0830eb4ef936858058c19d8f3dfbe4e5e28c56cef6f869c6289c609e1db",
+   "id": "census_p60_288_table_a1",
+   "domain": "health",
+   "half": "judge"
+  },
+  {
+   "position": 28,
+   "sha256": "705029dda21825592b3609149833c2c3f84297f5facee23dcbc0cf522577a1f5",
+   "id": "epa_national_emissions_trends_tier1",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 29,
+   "sha256": "7443ed6680b9d23ee3a041b0fa97d524e201ee23dedb67272d74cf76f6ce8b03",
+   "id": "va_vetpop2023_state_table_6l",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 30,
+   "sha256": "75086303d8239ce5b263c57c45c7f2e3bec14ba8487ec5baa3da7733b42447e9",
+   "id": "eia_recs_2020_housing_characteristics_hc2_1",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 31,
+   "sha256": "8062952ef0a3b727f0d0f4e1182452ea2dd4e642530038bff2bfb82a711fd807",
+   "id": "cms_nhe_projections_health_insurance_enrollment",
+   "domain": "health",
+   "half": "judge"
+  },
+  {
+   "position": 32,
+   "sha256": "867d5246f59775376d98583d6e4008dc17b2e67b719197aef14708c16171b7d2",
+   "id": "irs_soi_state_migration_inflow_2021_2022",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 33,
+   "sha256": "878e613c6ca18e4fede9f394fd2bb9588efd61e9ed02168f920ef9534f4648cc",
+   "id": "ne_nde_student_absences_by_district_2025_26",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 34,
+   "sha256": "957815608ef92b15d20fe6b80c66b1b1fa11ce9d21b206687dd8b4a1cc39e1c2",
+   "id": "epa_automotive_trends_my2024",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 35,
+   "sha256": "98cb0098c81a5ec9211272591120da8a79cf55fa54731e59b524b09fec12decd",
+   "id": "va_doe_superintendents_annual_report_table_19",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 36,
+   "sha256": "99e9a4f871b0756b4d1e1767b96136eb349cd8dd8c9ca7550a3f587de57760d7",
+   "id": "ers_sugar_fiscal_year_supply_and_use",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 37,
+   "sha256": "9ad06cc1c86fca0cddbb69fc329521b7eb56d45049a9422dc4b9166deb761795",
+   "id": "census_state_wealth_tables_2023",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 38,
+   "sha256": "a5e1a08af364f4c8fd333912d05910735bda4118cd239ccdcfd3f606402cb716",
+   "id": "nsf_ncses_nsf25326_table_2",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 39,
+   "sha256": "a6ec2af5aa3949497110af9c51febd1f826c7cbcfd4f3c5d4f59dc57c2435a16",
+   "id": "fhwa_nbi_bridge_condition_by_functional_class_2024",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 40,
+   "sha256": "a7221016774c893765d263d651179226052723ca0316fa41e31ed0078382be3f",
+   "id": "fhwa_traffic_volume_trends_2025_09",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 41,
+   "sha256": "a89c1f6e4cfb9fe5c886c037ca43c2ec1c74ecece609da2f321fd4e64b674f8d",
+   "id": "census_cps_educational_attainment_2024_table_3",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 42,
+   "sha256": "a93eafc7e52ae58654d7147d53463c4bfc70cf077ba4d4e8a38308c018ffb214",
+   "id": "fl_edr_population_estimates_2026",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 43,
+   "sha256": "a9b3e14fcfc5127febaf4b2e4222ddbe1153ef6056e9c96f7ed031771fbeb41d",
+   "id": "treasury_average_interest_rates",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 44,
+   "sha256": "ac9344c28b884f97312014db17021d2fa00891c506165b1a69df45439c0397d0",
+   "id": "ut_usbe_fall_enrollment_2026",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 45,
+   "sha256": "bc4ec1ec1ab12398abbd1b6cd6601f846fcf2a44d05e9054d75e29b557847e90",
+   "id": "faa_aerospace_forecast_carriers_2026",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 46,
+   "sha256": "bd4790e90b5e9e7a3f0faa3d05e9db0eb4c451ec1d0f1a1f537924b56d3dc184",
+   "id": "epa_egrid_2023_summary_tables",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 47,
+   "sha256": "bf136805e10071982238164a589b7bae4380e05a6d14b950df4ef2c62aad7d4a",
+   "id": "ct_mill_rates",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 48,
+   "sha256": "bfa66e37bc498142382d38fec7e9f795ac7e9b92271f752ce9c53afb70f4c761",
+   "id": "irs_soi_historical_table_20",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 49,
+   "sha256": "ca2116a249c08442df93df10290c85e7146c3a56cccc8e2f0da4cbdcb1bf4e65",
+   "id": "census_annual_retail_trade_sales_2022",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 50,
+   "sha256": "d365e42355f9a0dedadacedf4d5eb74ce96ebb7fd6e8eab7e058c0c88672edbc",
+   "id": "wa_dor_tax_statistics_2024_table_16",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 51,
+   "sha256": "dbbf603e60e9ad848673e5cc34b8307d3e27814e899f457864ba1deb8e0f8bba",
+   "id": "census_quarterly_state_tax_revenue_2025_q2",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 52,
+   "sha256": "e06711dd11f8a399cb6ae3088090f971085e2e251243415ed7f70f4639f828c3",
+   "id": "cms_ma_part_d_monthly_contract_summary",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 53,
+   "sha256": "e3fa16eaaec063aea32da7f12fe5273033d891b65d525ff977410469712bc732",
+   "id": "ne_nde_county_membership_by_grade_2025_26",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 54,
+   "sha256": "e4ca3bf566b42b567e016d82ff17a54f0bed21b7140b7318a5d181da034e7e81",
+   "id": "il_dor_monthly_collections_fy2027",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 55,
+   "sha256": "ea2972821ec68daf1542356de39c1cff0cb97229503a66de6d1a6137e6bf6541",
+   "id": "me_revenue_annual_taxable_sales_by_town",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 56,
+   "sha256": "ebe010ad8aad3b83ff7781ff130ecf715170e0e731fe032b0609ad2a119509db",
+   "id": "la_doe_nonpublic_enrollment_by_grade_and_race",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 57,
+   "sha256": "f0a01c3f6ec81886bf8ae3ae4c986f491c1356903c586a58db161671b9d6f5f5",
+   "id": "ca_dof_e1_population_estimates_2026",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 58,
+   "sha256": "f0dd97e2078fd7929c6094d224cf97358054bf07d839af4cc700b6a99cd4f679",
+   "id": "pa_influenza_rsv_case_counts_by_county",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 59,
+   "sha256": "f0fa91d31cbeccbb058289990f2e8ed6e06a2ac53e8676554fd28f3193ce9de7",
+   "id": "cdc_household_pulse_anxiety_depression",
+   "domain": "health",
+   "half": "judge"
+  },
+  {
+   "position": 60,
+   "sha256": "f679fc8c356a6503e3614dc0eecff45d269aee04448d2655a95fd5650dfdc631",
+   "id": "wa_ground_ambulance_locally_set_rates",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 61,
+   "sha256": "fa3c1901fd5f4235ebf7130f5f0a2681fbece715a835da7bd53f0c3d0268274a",
+   "id": "nsf_federal_funds_rd_table_a4",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 62,
+   "sha256": "fcbb80dfbf44bb8b8141981554588d7768bb3f6aabb3d23da4f82864a7e7dc4a",
+   "id": "wa_dor_tax_statistics_2024_table_2",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 63,
+   "sha256": "ffc700500ea5ee425e901230bb72ab572084d2fac06fa56f8a2db7afa4239a03",
+   "id": "de_medicaid_enrollment",
+   "domain": "health",
+   "half": "judge"
+  }
+ ]
+}

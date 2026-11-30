@@ -1,0 +1,35 @@
+{
+ "id": "me_revenue_annual_taxable_sales_by_town",
+ "answers": [
+  {
+   "id": "me_revenue_annual_taxable_sales_by_town#1",
+   "answer": "675781456",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', skiprows=2)\naugusta = df[(df['Town'].astype(str).str.lower() == 'augusta') & (df['Year'] >= 2021) & (df['Year'] <= 2025)]\nresult = int(augusta['BLDG. SUPPLY'].sum())"
+  },
+  {
+   "id": "me_revenue_annual_taxable_sales_by_town#2",
+   "answer": "397463257.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', skiprows=2)\naugusta = df[(df['Town'].astype(str).str.lower() == 'augusta') & (df['Year'] >= 2021) & (df['Year'] <= 2025)]\nresult = float(augusta['AUTO TRANSPORTATION'].mean())"
+  },
+  {
+   "id": "me_revenue_annual_taxable_sales_by_town#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', skiprows=2)\naugusta = df[(df['Town'].astype(str).str.lower() == 'augusta') & (df['Year'] >= 2007) & (df['Year'] <= 2025)]\nresult = int((augusta['TOTAL'] > 1e9).sum())"
+  },
+  {
+   "id": "me_revenue_annual_taxable_sales_by_town#4",
+   "answer": "187121652",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', skiprows=2)\naugusta = df[(df['Town'].astype(str).str.lower() == 'augusta') & (df['Year'] >= 2017) & (df['Year'] <= 2019)]\nresult = int(augusta['FOOD STORE'].sum())"
+  },
+  {
+   "id": "me_revenue_annual_taxable_sales_by_town#5",
+   "answer": "2024",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', skiprows=2)\naugusta = df[(df['Town'].astype(str).str.lower() == 'augusta') & (df['Year'] >= 2007) & (df['Year'] <= 2025)]\nmax_row = augusta.loc[augusta['LODGING'].idxmax()]\nresult = str(int(max_row['Year']))"
+  },
+  {
+   "id": "me_revenue_annual_taxable_sales_by_town#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('me_revenue_annual_taxable_sales_by_town.xlsx', sheet_name='Sheet1', skiprows=2)\naugusta = df[df['Town'].astype(str).str.lower() == 'augusta'].set_index('Year')\nsales_2019 = augusta.loc[2019, 'RESTAURANT']\nsales_2020 = augusta.loc[2020, 'RESTAURANT']\nresult = 'yes' if sales_2020 < sales_2019 else 'no'"
+  }
+ ]
+}

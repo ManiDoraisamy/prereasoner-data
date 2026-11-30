@@ -1,0 +1,13 @@
+{
+ "file": "epa_automotive_trends_my2024.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1978,
+   "cols": 164,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 141392
+}

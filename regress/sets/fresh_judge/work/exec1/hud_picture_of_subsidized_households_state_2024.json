@@ -1,0 +1,93 @@
+{
+ "id": "hud_picture_of_subsidized_households_state_2024",
+ "file": "hud_picture_of_subsidized_households_state_2024.xlsx",
+ "questions": [
+  {
+   "question": "What is the total number of people assisted in Alaska across individual housing programs that have more than 1,000 units?",
+   "sheet": "State_Extract31DEC2024",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "13637",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nak = df[(df['State'] == 'AK') & (df['program_label'] != 'Summary of All HUD Programs')]\nfiltered = ak[ak['total_units'] > 1000]\nresult = int(filtered['people_total'].sum())",
+   "qid": "hud_picture_of_subsidized_households_state_2024#1",
+   "pass1": true,
+   "result": 13637,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "alabama avg hud subsidy spending per unit across specific programs",
+   "sheet": "State_Extract31DEC2024",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "591",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nal = df[(df['State'] == 'AL') & (df['program_label'] != 'Summary of All HUD Programs')]\nresult = int(al['spending_per_month'].mean())",
+   "qid": "hud_picture_of_subsidized_households_state_2024#2",
+   "pass1": true,
+   "result": 591,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many alaska housing programs have tenant rent at least 500",
+   "sheet": "State_Extract31DEC2024",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nak = df[(df['State'] == 'AK') & (df['program_label'] != 'Summary of All HUD Programs')]\nresult = int((ak['rent_per_month'] >= 500).sum())",
+   "qid": "hud_picture_of_subsidized_households_state_2024#3",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In Arkansas, what is the combined number of subsidized units across all individual housing programs where average household income is under $15,000?",
+   "sheet": "State_Extract31DEC2024",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "40435",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nar = df[(df['State'] == 'AR') & (df['program_label'] != 'Summary of All HUD Programs')]\nfiltered = ar[ar['hh_income'] < 15000]\nresult = int(filtered['total_units'].sum())",
+   "qid": "hud_picture_of_subsidized_households_state_2024#4",
+   "pass1": true,
+   "result": 40435,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 2 alaska housing programs by total units",
+   "sheet": "State_Extract31DEC2024",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Housing Choice Vouchers\", \"Public Housing\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nak = df[(df['State'] == 'AK') & (df['program_label'] != 'Summary of All HUD Programs')]\nresult = ak.sort_values(by='total_units', ascending=False)['program_label'].head(2).tolist()",
+   "qid": "hud_picture_of_subsidized_households_state_2024#5",
+   "pass1": true,
+   "result": [
+    "Housing Choice Vouchers",
+    "Public Housing"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Public Housing and Project Based Section 8 in Alaska, which program assists a greater number of total people?",
+   "sheet": "State_Extract31DEC2024",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Public Housing",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_picture_of_subsidized_households_state_2024.xlsx', sheet_name='State_Extract31DEC2024')\nak = df[df['State'] == 'AK']\nph_people = ak[ak['program_label'] == 'Public Housing']['people_total'].values[0]\npb_people = ak[ak['program_label'] == 'Project Based Section 8']['people_total'].values[0]\nresult = 'Public Housing' if ph_people > pb_people else 'Project Based Section 8'",
+   "qid": "hud_picture_of_subsidized_households_state_2024#6",
+   "pass1": true,
+   "result": "Public Housing",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "file": "nydoh_birth_defect_prevalence.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 7365,
+   "cols": 7,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 8410
+}

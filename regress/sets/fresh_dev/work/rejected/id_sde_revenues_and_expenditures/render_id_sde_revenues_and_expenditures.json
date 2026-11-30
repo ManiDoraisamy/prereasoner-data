@@ -1,0 +1,534 @@
+{
+ "file": "id_sde_revenues_and_expenditures.xlsx",
+ "sheets": [
+  {
+   "name": "FY2025 M&O Fund Rev & by ADA",
+   "rows": 199,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "FY2025 All Funds Rev & by ADA",
+   "rows": 199,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "FY2025 M&O Fund Expd & by ADA",
+   "rows": 199,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "FY2025 All Funds Expd & by ADA",
+   "rows": 199,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "FY2024 M&O Fund Rev & by ADA",
+   "rows": 197,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2024 All Funds Rev & by ADA",
+   "rows": 197,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2024 M&O Fund Expd & by ADA",
+   "rows": 197,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2024 All Funds Expd & by ADA",
+   "rows": 197,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2023 M&O Fund Rev & by ADA",
+   "rows": 193,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2023 All Funds Rev & by ADA",
+   "rows": 193,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2023 M&O Fund Expd & by ADA",
+   "rows": 193,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2023 All Funds Expd & by ADA",
+   "rows": 193,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2022 M&O Fund Rev & by ADA",
+   "rows": 191,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2022 All Funds Rev & by ADA",
+   "rows": 191,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2022 M&O Fund Expd & by ADA",
+   "rows": 191,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2022 All Funds Expd & by ADA",
+   "rows": 191,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2021 M&O Fund Rev & by ADA",
+   "rows": 189,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2021 All Funds Rev & by ADA",
+   "rows": 189,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2021 M&O Fund Expd & by ADA",
+   "rows": 189,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2021 All Funds Expd & by ADA",
+   "rows": 189,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2020 M&O Fund Rev & by ADA",
+   "rows": 184,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2020 All Funds Rev & by ADA",
+   "rows": 184,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2020 M&O Fund Expd & by ADA",
+   "rows": 184,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2020 All Funds Expd & by ADA",
+   "rows": 184,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2019 M&O Fund Rev & by ADA",
+   "rows": 182,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2019 All Funds Rev & by ADA",
+   "rows": 182,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2019 M&O Fund Expd & by ADA",
+   "rows": 182,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2019 All Funds Expd & by ADA",
+   "rows": 182,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2018 M&O Fund Rev & by ADA",
+   "rows": 177,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2018 All Funds Rev & by ADA",
+   "rows": 177,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2018 M&O Fund Expd & by ADA",
+   "rows": 177,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2018 All Funds Expd & by ADA",
+   "rows": 177,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2017 M&O Fund Rev & by ADA",
+   "rows": 175,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2017 All Funds Rev & by ADA",
+   "rows": 175,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2017 M&O Fund Expd & by ADA",
+   "rows": 175,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2017 All Funds Expd & by ADA",
+   "rows": 175,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2016 M&O Fund Rev & by ADA",
+   "rows": 173,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2016 All Funds Rev & by ADA",
+   "rows": 173,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2016 M&O Fund Expd & by ADA",
+   "rows": 173,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2016 All Funds Expd & by ADA",
+   "rows": 173,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2015 M&O Fund Rev & by ADA",
+   "rows": 173,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2015 All Funds Rev & by ADA",
+   "rows": 173,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2015 M&O Fund Expd & by ADA",
+   "rows": 173,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2015 All Funds Expd & by ADA",
+   "rows": 173,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2014 M&O Fund Rev & by ADA",
+   "rows": 172,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2014 All Funds Rev & by ADA",
+   "rows": 172,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2014 M&O Fund Expd & by ADA",
+   "rows": 172,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2014 All Funds Expd & by ADA",
+   "rows": 172,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2013 M&O Fund Rev & by ADA",
+   "rows": 169,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2013 All Funds Rev & by ADA",
+   "rows": 169,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2013 M&O Fund Expd & by ADA",
+   "rows": 169,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2013 All Funds Expd & by ADA",
+   "rows": 169,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2012 M&O Fund Rev & by ADA",
+   "rows": 168,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2012 All Funds Rev & by ADA",
+   "rows": 168,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY 2012 M&O Fund Expd & by ADA",
+   "rows": 168,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2012 All Funds Expd & by ADA",
+   "rows": 168,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2011 M&O Fund Rev & by ADA",
+   "rows": 168,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2011 All Funds Rev & by ADA",
+   "rows": 168,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2011 M&O Fund Expd & by ADA",
+   "rows": 168,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2011 All Funds Expd & by ADA",
+   "rows": 168,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2010 M&O Fund Rev & by ADA",
+   "rows": 159,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2010 All Funds Rev & by ADA",
+   "rows": 159,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2010 M&O Fund Expd & by ADA",
+   "rows": 159,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2010 All Funds Expd & by ADA",
+   "rows": 159,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2009 M&O Fund Rev & by ADA",
+   "rows": 154,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2009 All Funds Rev & by ADA",
+   "rows": 154,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2009 M&O Fund Expd & by ADA",
+   "rows": 154,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2009 All Funds Expd & by ADA",
+   "rows": 154,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2008 M&O Fund Rev & by ADA",
+   "rows": 152,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2008 All Funds Rev & by ADA",
+   "rows": 152,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2008 M&O Fund Expd & by ADA",
+   "rows": 152,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2008 All Funds Expd & by ADA",
+   "rows": 152,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2007 M&O Fund Rev & by ADA",
+   "rows": 150,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2007 All Funds Rev & by ADA",
+   "rows": 150,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2007 M&O Fund Expd & by ADA",
+   "rows": 150,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2007 All Funds Expd & by ADA",
+   "rows": 152,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2006 M&O Fund Rev & by ADA",
+   "rows": 146,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2006 All Funds Rev & by ADA",
+   "rows": 146,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2006 M&O Fund Expd & by ADA",
+   "rows": 146,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2006 All Funds Expd & by ADA",
+   "rows": 146,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2005 M&O Fund Rev & by ADA",
+   "rows": 140,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2005 All Funds Rev & by ADA",
+   "rows": 140,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2005 M&O Fund Expd & by ADA",
+   "rows": 140,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2005 All Funds Expd & by ADA",
+   "rows": 140,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2004 M&O Fund Rev & by ADA",
+   "rows": 138,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2004 All Funds Rev & by ADA",
+   "rows": 138,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2004 M&O Fund Expd & by ADA",
+   "rows": 138,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "FY2004 All Funds Expd & by ADA",
+   "rows": 139,
+   "cols": 16,
+   "shown_whole": null
+  }
+ ],
+ "chars": 231148
+}

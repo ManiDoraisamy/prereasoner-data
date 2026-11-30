@@ -1,0 +1,18 @@
+{
+ "file": "eia_cbecs_2018_building_characteristics_b1.xlsx",
+ "sheets": [
+  {
+   "name": "data",
+   "rows": 341,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "rse",
+   "rows": 341,
+   "cols": 7,
+   "shown_whole": true
+  }
+ ],
+ "chars": 51009
+}

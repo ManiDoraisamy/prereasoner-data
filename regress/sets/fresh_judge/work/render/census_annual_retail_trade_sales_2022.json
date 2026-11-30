@@ -1,0 +1,12 @@
+{
+ "file": "census_annual_retail_trade_sales_2022.xlsx",
+ "sheets": [
+  {
+   "name": "Sales                      ",
+   "rows": 81,
+   "cols": 33,
+   "shown_whole": true
+  }
+ ],
+ "chars": 31446
+}

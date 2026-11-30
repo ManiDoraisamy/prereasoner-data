@@ -1,0 +1,960 @@
+FILE il_dor_monthly_collections_fy2027.xlsx (Excel workbook) with 18 sheet(s): ["Summary", "Sales and Use", "Motor Fuel", "Cigarette", "Senior Citizen", "Liquor", "Public Utility", "Hotel", "Real Estate Transfer", "Charity Gaming", "Private Vehicle Use", "General Office", "Business Income", "Individual Income", "Automobile Renting", "Live Adult", "Cannabis", "Fund Search"]
+
+### Sheet "Summary": 58 rows x 18 columns (Excel rows 1..58, columns A..R)
+merged cells: A58:R67
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=ALL REVENUE SOURCES
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by tax type:
+r9: B=Sales and Use | F=2209131137 | G=2146962226 | H=2142002135 | I=2209746649 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8707842146
+r10: B=Motor Fuel | F=254109004.1 | G=260607427.7 | H=257800722.5 | I=249556451.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1022073606
+r11: B=Cigarette | F=72309531.7 | G=59663303.8 | H=68981266.88 | I=59446945.36 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=260401047.7
+r12: B=Senior Citizen Deferral | F=383684.46 | G=478327.52 | H=538518.62 | I=315578.83 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1716109.43
+r13: B=Liquor | F=29101875.43 | G=24806921.7 | H=24196399.79 | I=24879838.66 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=102985035.6
+r14: B=Public Utility | F=95153315.71 | G=99462659.77 | H=171934361.8 | I=89843522.8 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=456393860.1
+r15: B=Hotel | F=72777038.33 | G=68040997.02 | H=67558384.79 | I=67356026.98 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=275732447.1
+r16: B=Real Estate Transfer | F=12215641 | G=13519014 | H=11591163 | I=12276515.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=49602333.5
+r17: B=Charity Gaming | F=1229617.3 | G=155992.71 | H=86498.54 | I=702549.56 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2174658.11
+r18: B=Private Vehicle Use | F=5717726.61 | G=8283415.22 | H=9308178.61 | I=11545955.56 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=34855276
+r19: B=General Office / Misc. | F=4151970.91 | G=8362544.74 | H=19055623.94 | I=9515851.47 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=41085991.06
+r20: B=Business Income | F=524145393.1 | G=173455285 | H=2817594154 | I=562638458 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4077833290
+r21: B=Individual Income | F=2143278302 | G=1928977957 | H=2668320254 | I=2274130706 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=9014707218
+r22: B=Automobile Renting | F=11476593.35 | G=12517090.33 | H=11580735.14 | I=10539709.64 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=46114128.46
+r23: B=Live Adult Entertainment | F=2415.14 | G=2415.14 | H=2415.14 | I=2415.14 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=9660.56
+r24: B=Adult Use Cannabis | F=45750883.11 | G=42785290.33 | H=39188111.4 | I=39530229.33 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=167254514.2
+r25: F=5480934129 | G=4848080867 | H=8309738923 | I=5622027403 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2.426078132e+10
+r26: (blank)
+r27: A=Collections deposited into State
+r28: B=Treasury and in-transit to State
+r29: B=Comptroller at month end:
+r30: C=Current month | F=614776611.3 | G=545986949.9 | H=636834394.1 | I=610505777.8 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=610505777.8
+r31: C=Prior month | F=530459914.7 | G=614776611.3 | H=545986949.9 | I=636834394.1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=530459914.7
+r32: C=Net change | F=84316696.63 | G=-68789661.42 | H=90847444.22 | I=-26328616.32 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=80045863.11
+r33: (blank)
+r34: A=Comptroller fund receipts:
+r35: B=Sales and Use | F=2219453987 | G=2124804639 | H=2165417435 | I=2298497738 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8808173798
+r36: B=Motor Fuel | F=248894727 | G=265505965.1 | H=258224357.2 | I=244960081.6 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1017585131
+r37: B=Cigarette | F=74244778.03 | G=63416421.82 | H=59435250.73 | I=69457906.11 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=266554356.7
+r38: B=Senior Citizen Deferral | F=445858.38 | G=452370.59 | H=437198.65 | I=512645.77 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1848073.39
+r39: B=Liquor | F=29077437.4 | G=24804001.87 | H=24241399.67 | I=24854053.52 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=102976892.5
+r40: B=Public Utility | F=95541886.05 | G=99937376.39 | H=172598760.6 | I=86186090.76 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=454264113.8
+r41: B=Hotel | F=78986417.52 | G=65754458.33 | H=71917702.79 | I=63322640.7 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=279981219.3
+r42: B=Real Estate Transfer | F=12214377 | G=13522438 | H=11534843.5 | I=12332385 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=49604043.5
+r43: B=Charity Gaming | F=1024445.77 | G=406771.93 | H=110365.26 | I=569979.06 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2111562.02
+r44: B=Private Vehicle Use | F=4905552.07 | G=6848664.16 | H=10197929.68 | I=9075508.04 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=31027653.95
+r45: B=General Office / Misc. | F=4157153.26 | G=8344734.07 | H=19060867.67 | I=9493045.21 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=41055800.21
+r46: B=Business Income | F=574157986.6 | G=160355807.3 | H=2746593556 | I=627906256.9 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4109013607
+r47: B=Individual Income | F=1997618884 | G=2027674312 | H=2628271218 | I=2146803311 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8800367725
+r48: B=Automobile Renting | F=11473327.11 | G=12518524.37 | H=11577150.1 | I=10537720.13 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=46106721.71
+r49: B=Live Adult Entertainment | F=2415.14 | G=2415.14 | H=2415.14 | I=2415.14 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=9660.56
+r50: B=Adult Use Cannabis | F=44418200.8 | G=42521628.95 | H=39271028.92 | I=43844241.88 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=170055100.6
+r51: F=5396617433 | G=4916870529 | H=8218891479 | I=5648356019 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2.418073546e+10
+r52: (blank)
+r53: (blank)
+r54: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r55: (blank)
+r56: (blank)
+r57: A=Additional Information:
+r58: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Sales and Use": 101 rows x 18 columns (Excel rows 1..101, columns A..R)
+merged cells: A101:R110
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=SALES AND USE
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=32064308.8 | G=44835449.3 | H=28112820.34 | I=34941611.23 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=139954189.7
+r10: B=CMFT-1 County Motor Fuel Tax | F=7780181.75 | G=8775982.46 | H=8720517.92 | I=8347708.85 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=33624390.98
+r11: B=DS-1 Dry-Cleaning Tax | F=17579.24 | G=150 | H=0 | I=14954.92 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=32684.16
+r12: B=DS-3 Dry-Cleaning Fee | F=4500 | G=2250 | H=0 | I=35250 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=42000
+r13: B=LSE-1 Vehicle Leasing Tax | F=63871.76 | G=127012 | H=71476.44 | I=76750.95 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=339111.15
+r14: B=MC-1 Medical Cannabis Tax | F=887462.65 | G=970651.68 | H=832849.93 | I=903117.77 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3594082.03
+r15: B=MMFT-1 Municipal Motor Fuel Tax | F=601052.66 | G=636687.35 | H=638462.12 | I=601309.49 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2477511.62
+r16: B=PE-100 Parking Excise Tax | F=4434131.28 | G=4588997.02 | H=5125812.14 | I=2527973.05 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=16676913.49
+r17: B=PST-1 Prepaid Sales Tax | F=5776001.68 | G=5518739.7 | H=6692526.39 | I=7797095.4 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=25784363.17
+r18: B=PST-3 Prepaid Sales Tax | F=24673957.03 | G=27948792.34 | H=24759310.24 | I=23659710.62 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=101041770.2
+r19: B=RR-3 Sales and Use Quarter Monthly Tax | F=840244496.2 | G=841112840 | H=835681195.9 | I=800249769.8 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3317288302
+r20: B=RUT-25 Vehicle Use Tax | F=27619287.59 | G=20769581.81 | H=21307563.92 | I=22444631.96 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=92141065.28
+r21: B=RUT-25-LSE Vehicle Use Lease Tax | F=2742813.18 | G=3186158.12 | H=3015344.09 | I=3131207.13 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=12075522.52
+r22: B=RUT-75 Aircraft/Water Use Tax | F=1686709.96 | G=903381.92 | H=2261759.39 | I=1608315.43 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6460166.7
+r23: B=ST-1 Sale and Use Tax | F=1034614782 | G=979818406.9 | H=991773714.1 | I=1091375431 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4097582334
+r24: B=ST-14 Chicago Soft Drink Tax | F=1559030.34 | G=1519486.47 | H=1552898.51 | I=1517586.97 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6149002.29
+r25: B=ST-201 Rental Purchase Agrmt Tax | F=1774814.77 | G=1969728.5 | H=1685693.82 | I=1685461.85 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=7115698.94
+r26: B=ST-4 MPEA Food/Beverage Tax | F=6704556 | G=6696881.01 | H=6600625.61 | I=6542447.49 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=26544510.11
+r27: B=ST-44 Use Tax | F=172386.39 | G=325390.25 | H=83379.27 | I=163141.25 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=744297.16
+r28: B=ST-556 Trans Sales Tax | F=190031278.9 | G=177839818.7 | H=182119892.2 | I=174334084.8 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=724325074.5
+r29: B=ST-556-LSE Trans Sales Lease Tax | F=10423595.04 | G=9876533.43 | H=10617118.4 | I=10323979.56 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=41241226.43
+r30: B=ST-70 Aviation Fuel Sales Tax | F=11049213 | G=9479657.25 | H=10321921.3 | I=12897650.34 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=43748441.89
+r31: B=ST-8 Tire User Fee | F=4205127.24 | G=59649.5 | H=27252.62 | I=4567458.82 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8859488.18
+r32: F=2209131137 | G=2146962226 | H=2142002135 | I=2209746649 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8707842146
+r33: (blank)
+r34: A=Collections deposited into State
+r35: B=Treasury and in-transit to State
+r36: B=Comptroller at month end:
+r37: C=Current month | F=203269997.1 | G=225427584.1 | H=202012284.1 | I=113261194.6 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=113261194.6
+r38: C=Prior month | F=213592846.5 | G=203269997.1 | H=225427584.1 | I=202012284.1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=213592846.5
+r39: C=Net change | F=-10322849.41 | G=22157586.99 | H=-23415299.96 | I=-88751089.53 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-100331651.9
+r40: (blank)
+r41: A=Comptroller fund receipts:
+r42: C=Rev Src | D=Fund
+r43: C=0071 | D=0190 | F=7655941.83 | G=8677607.16 | H=8588665.13 | I=8279638.16 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=33201852.28
+r44: C=0313 | D=0841 | F=6603152.78 | G=6138428.92 | H=6077959.26 | I=8322943.25 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=27142484.21
+r45: C=0410 | D=0812 | F=195922197.4 | G=197780839.6 | H=191681706.2 | I=187561375.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=772946118.6
+r46: C=0474 | D=0138 | F=178948146.3 | G=175803626.4 | H=184139812.6 | I=209824682.9 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=748716268.2
+r47: C=0475 | D=0337 | F=7313836.04 | G=6787330.89 | H=6648491.89 | I=6544155.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=27293814.12
+r48: C=0476 | D=0139 | F=130535387.9 | G=109783857 | H=138785644.6 | I=146936071.6 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=526040961.1
+r49: C=0477 | D=0088 | F=32885565.19 | G=32602942.24 | H=33445748.15 | I=44346555.88 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=143280811.5
+r50: C=0481 | D=0001 | F=787749706.8 | G=747285210.7 | H=727799057.4 | I=730969402.6 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2993803377
+r51: C=0481 | D=0011 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r52: C=0481 | D=0152 | F=500000 | G=500000 | H=500000 | I=500000 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2000000
+r53: C=0481 | D=0186 | F=13110029.94 | G=8360489.34 | H=3473762.3 | I=354719.47 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=25299001.05
+r54: C=0481 | D=0188 | F=58002101.74 | G=56939625.02 | H=58697714.18 | I=62834491.82 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=236473932.8
+r55: C=0481 | D=0189 | F=265935683.4 | G=253764539.1 | H=264270851 | I=234046968.1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1018018042
+r56: C=0481 | D=0377 | F=3962500 | G=7677818.97 | H=12853890.56 | I=3962500 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=28456709.53
+r57: C=0481 | D=0401 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r58: C=0481 | D=0412 | F=268558050.3 | G=255725498.7 | H=254620603.6 | I=269719916.2 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1048624069
+r59: C=0481 | D=0590 | F=281492.29 | G=249618.18 | H=231666.15 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=762776.62
+r60: C=0481 | D=0627 | F=44635551.05 | G=44635551.05 | H=61263614.48 | I=136643759.7 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=287178476.2
+r61: C=0481 | D=0648 | F=39506249.88 | G=41764704.06 | H=41731315.41 | I=46765459.55 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=169767728.9
+r62: C=0481 | D=0928 | F=2316836.35 | G=2680617.41 | H=1554695.59 | I=1901475.75 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8453625.1
+r63: C=0481 | D=0960 | F=21197735.53 | G=20315511.55 | H=20329528.05 | I=22002514.03 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=83845289.16
+r64: C=0482 | D=0960 | F=46029368.55 | G=44113682.19 | H=44144118.07 | I=47776887.48 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=182064056.3
+r65: C=0489 | D=0097 | F=1551817.71 | G=1468332.76 | H=1544827.85 | I=1517062.74 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6082041.06
+r66: C=1064 | D=0001 | F=167107.91 | G=5047.45 | H=1378.67 | I=182119.19 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=355653.22
+r67: C=1064 | D=0240 | F=877316.56 | G=26499.23 | H=7238.01 | I=956125.74 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1867179.54
+r68: C=1064 | D=0294 | F=3133273.35 | G=94640.01 | H=25849.93 | I=3414734.83 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6668498.12
+r69: C=1421 | D=0219 | F=21532678.08 | G=20853647.35 | H=21519510.97 | I=23809367.67 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=87715204.07
+r70: C=1428 | D=0548 | F=14145.62 | G=2874.45 | H=0 | I=14097.52 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=31117.59
+r71: C=1431 | D=0548 | F=4320 | G=3600 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=7920
+r72: C=1442 | D=0384 | F=769.4 | G=269.77 | H=0 | I=587.4 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1626.57
+r73: C=1635 | D=0612 | F=359087.18 | G=316516.69 | H=320280.93 | I=321229.67 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1317114.47
+r74: C=1676 | D=0717 | F=900909.48 | G=826395.03 | H=801652.79 | I=1093727.56 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3622684.86
+r75: C=1826 | D=0059 | F=108.77 | G=94.91 | H=117.98 | I=93.02 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=414.68
+r76: C=2017 | D=0160 | F=8825710.71 | G=8365433.25 | H=8284027.15 | I=9816070.35 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=35291241.46
+r77: C=2152 | D=0498 | F=28472734.98 | G=27508120.76 | H=28277357.23 | I=32621554.58 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=116879767.5
+r78: C=2163 | D=0558 | F=2347317.41 | G=2157959.9 | H=2092046.28 | I=2826529.67 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=9423853.26
+r79: C=2348 | D=0091 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r80: C=2385 | D=0125 | F=239262.85 | G=214433.71 | H=167703.19 | I=174975.28 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=796375.03
+r81: C=2458 | D=0075 | F=890072.65 | G=974930.35 | H=922915.27 | I=1061891.77 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3849810.04
+r82: C=2483 | D=0384 | F=8773419.2 | G=9488555.3 | H=9854404.23 | I=9329058.44 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=37445437.17
+r83: C=2492 | D=0384 | F=864953.18 | G=864953.18 | H=864953.18 | I=864953.18 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3459812.72
+r84: C=2553 | D=0364 | F=10658.87 | G=9300.73 | H=11561.79 | I=9115.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=40636.69
+r85: C=2592 | D=0072 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r86: C=2621 | D=0001 | F=1438487.81 | G=1446326.85 | H=1467615.14 | I=1488650.7 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5841080.5
+r87: C=2621 | D=0186 | F=359621.96 | G=361581.71 | H=366903.79 | I=372162.67 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1460270.13
+r88: C=2691 | D=0694 | F=4580360.74 | G=4559870.97 | H=5247299.39 | I=2802548.53 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=17190079.63
+r89: C=2692 | D=0939 | F=839127.83 | G=1045847.62 | H=417772.49 | I=601070.01 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2903817.95
+r90: C=2708 | D=0967 | F=598326.39 | G=633261.4 | H=635147.09 | I=590657.25 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2457392.13
+r91: C=2775 | D=0590 | F=96967.45 | G=96802.42 | H=86416.25 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=280186.12
+r92: C=2808 | D=0516 | F=12374.48 | G=11387.04 | H=12670.3 | I=37675.27 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=74107.09
+r93: C=2809 | D=0518 | F=20913522.7 | G=21880457.37 | H=21648940.1 | I=35298162.86 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=99741083.03
+r94: F=2219453987 | G=2124804639 | H=2165417435 | I=2298497738 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8808173798
+r95: (blank)
+r96: (blank)
+r97: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r98: (blank)
+r99: (blank)
+r100: A=Additional Information:
+r101: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Motor Fuel": 43 rows x 18 columns (Excel rows 1..43, columns A..R)
+merged cells: A43:R52
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=MOTOR FUEL
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=456794.38 | G=776735.09 | H=127274.4 | I=1006956.35 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2367760.22
+r10: B=IFTA Application | F=43092.21 | G=29629.29 | H=28071.44 | I=294611.1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=395404.04
+r11: B=IFTA Return | F=10229605.3 | G=7565078.55 | H=385185.59 | I=9119862.48 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=27299731.92
+r12: B=IFTA Transmittals | F=350104.94 | G=695237.77 | H=9753163.15 | I=1355068.05 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=12153573.91
+r13: B=RMFT-144 Alt Fuels Tax | F=569267.32 | G=551892.88 | H=536181.64 | I=538236.94 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2195578.78
+r14: B=RMFT-5 Motor Fuel Tax | F=236948486.2 | G=245238675.1 | H=241309656.3 | I=231672303.2 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=955169120.7
+r15: B=RMFT-5-US UST Tax | F=5489053.79 | G=5729059.09 | H=5636830 | I=5548293.39 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=22403236.27
+r16: B=Single Trip Permit | F=22600 | G=21120 | H=24360 | I=21120 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=89200
+r17: F=254109004.1 | G=260607427.7 | H=257800722.5 | I=249556451.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1022073606
+r18: (blank)
+r19: A=Collections deposited into State
+r20: B=Treasury and in-transit to State
+r21: B=Comptroller at month end:
+r22: C=Current month | F=5360271.7 | G=461734.35 | H=38099.66 | I=4634469.58 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4634469.58
+r23: C=Prior month | F=145994.57 | G=5360271.7 | H=461734.35 | I=38099.66 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=145994.57
+r24: C=Net change | F=5214277.13 | G=-4898537.35 | H=-423634.69 | I=4596369.92 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4488475.01
+r25: (blank)
+r26: A=Comptroller fund receipts:
+r27: C=Rev Src | D=Fund
+r28: C=0317 | D=0012 | F=98854580.96 | G=102106378.9 | H=98659669.16 | I=99656305.27 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=399276934.3
+r29: C=0317 | D=0952 | F=138583448.6 | G=144616579.2 | H=143264555.6 | I=133288732.1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=559753315.4
+r30: C=0318 | D=0012 | F=2801613.85 | G=6154462.91 | H=5015070.32 | I=2857098.22 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=16828245.3
+r31: C=0318 | D=0952 | F=3097633.47 | G=6804745.81 | H=5544964.56 | I=3158980.26 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=18606324.1
+r32: C=0319 | D=0012 | F=23200 | G=20520 | H=22960 | I=22040 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=88720
+r33: C=0322 | D=0072 | F=5488214.54 | G=5752599.48 | H=5686410.94 | I=5522880.33 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=22450105.29
+r34: C=0984 | D=0012 | F=40347.25 | G=33418.03 | H=26217.94 | I=445377.6 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=545360.82
+r35: C=1590 | D=0384 | F=5688.32 | G=17260.79 | H=4508.65 | I=8667.81 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=36125.57
+r36: F=248894727 | G=265505965.1 | H=258224357.2 | I=244960081.6 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1017585131
+r37: (blank)
+r38: (blank)
+r39: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r40: (blank)
+r41: (blank)
+r42: A=Additional Information:
+r43: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Cigarette": 46 rows x 18 columns (Excel rows 1..46, columns A..R)
+merged cells: A46:R55
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=CIGARETTE
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=138221.51 | G=302293.05 | H=159559.55 | I=137055.06 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=737129.17
+r10: B=License Fee | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r11: B=RC-1-A Cigarette Stamps | F=55895773.09 | G=42305303.96 | H=54039820.39 | I=42324702.96 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=194565600.4
+r12: B=RC-44 Cigarette Use Tax | F=35760 | G=1254.4 | H=0 | I=917.84 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=37932.24
+r13: B=RC-55 Little Cigar Tax | F=18636.6 | G=23643.99 | H=18874.18 | I=39142.29 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=100297.06
+r14: B=Retailer Fee | F=52650 | G=46725 | H=40875 | I=44325 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=184575
+r15: B=TP-1 Tobacco Products Tax | F=16168490.5 | G=16984083.4 | H=14722137.76 | I=16900802.21 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=64775513.87
+r16: F=72309531.7 | G=59663303.8 | H=68981266.88 | I=59446945.36 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=260401047.7
+r17: (blank)
+r18: A=Collections deposited into State
+r19: B=Treasury and in-transit to State
+r20: B=Comptroller at month end:
+r21: C=Current month | F=8331783.44 | G=4578665.42 | H=14124681.57 | I=4113720.82 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4113720.82
+r22: C=Prior month | F=10267029.77 | G=8331783.44 | H=4578665.42 | I=14124681.57 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=10267029.77
+r23: C=Net change | F=-1935246.33 | G=-3753118.02 | H=9546016.15 | I=-10010960.75 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-6153308.95
+r24: (blank)
+r25: A=Comptroller fund receipts:
+r26: C=Rev Src | D=Fund
+r27: C=0049 | D=0001 | F=7546451.69 | G=6527828.04 | H=6737765.44 | I=8120308.61 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=28932353.78
+r28: C=0049 | D=0384 | F=51825 | G=50062.98 | H=43275 | I=44250 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=189412.98
+r29: C=0049 | D=0412 | F=2113006.48 | G=1827791.87 | H=1886574.31 | I=2273686.41 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8101059.07
+r30: C=0049 | D=0694 | F=10263174.32 | G=8877846.15 | H=9163360.96 | I=11043619.72 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=39348001.15
+r31: C=0049 | D=0793 | F=10263174.33 | G=8877846.14 | H=9163360.97 | I=11043619.76 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=39348001.2
+r32: C=0050 | D=0001 | F=6921042.97 | G=5056273.61 | H=4336374.51 | I=4980306.84 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=21293997.93
+r33: C=0050 | D=0412 | F=1937892 | G=1415756.6 | H=1214184.85 | I=1394485.91 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5962319.36
+r34: C=0050 | D=0694 | F=9412618.38 | G=6876532.11 | H=5897469.33 | I=6773217.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=28959837.12
+r35: C=0050 | D=0793 | F=9412618.41 | G=6876532.09 | H=5897469.3 | I=6773217.28 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=28959837.08
+r36: C=0051 | D=0345 | F=5661487.23 | G=8514976.12 | H=7547708.02 | I=8505597.12 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=30229768.49
+r37: C=0051 | D=0733 | F=5000000 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5000000
+r38: C=0051 | D=0793 | F=5661487.22 | G=8514976.11 | H=7547708.04 | I=8505597.16 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=30229768.53
+r39: F=74244778.03 | G=63416421.82 | H=59435250.73 | I=69457906.11 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=266554356.7
+r40: (blank)
+r41: (blank)
+r42: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r43: (blank)
+r44: (blank)
+r45: A=Additional Information:
+r46: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Senior Citizen": 30 rows x 18 columns (Excel rows 1..30, columns A..R)
+merged cells: A30:R39
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=SENIOR CITIZEN DEFERRAL PROGRAM
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=0 | G=0 | H=49855.87 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=49855.87
+r10: B=Senior Citizen Deferral | F=383684.46 | G=478327.52 | H=488662.75 | I=315578.83 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1666253.56
+r11: F=383684.46 | G=478327.52 | H=538518.62 | I=315578.83 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1716109.43
+r12: (blank)
+r13: A=Collections deposited into State
+r14: B=Treasury and in-transit to State
+r15: B=Comptroller at month end:
+r16: C=Current month | F=134490.6 | G=160447.53 | H=261767.5 | I=64700.56 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=64700.56
+r17: C=Prior month | F=196664.52 | G=134490.6 | H=160447.53 | I=261767.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=196664.52
+r18: C=Net change | F=-62173.92 | G=25956.93 | H=101319.97 | I=-197066.94 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-131963.96
+r19: (blank)
+r20: A=Comptroller fund receipts:
+r21: C=Rev Src | D=Fund
+r22: C=0073 | D=0930 | F=445858.38 | G=452370.59 | H=437198.65 | I=512645.77 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1848073.39
+r23: F=445858.38 | G=452370.59 | H=437198.65 | I=512645.77 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1848073.39
+r24: (blank)
+r25: (blank)
+r26: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r27: (blank)
+r28: (blank)
+r29: A=Additional Information:
+r30: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Liquor": 33 rows x 18 columns (Excel rows 1..33, columns A..R)
+merged cells: A33:R42
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=LIQUOR
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=81075.83 | G=74009.29 | H=73310.89 | I=89110.06 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=317506.07
+r10: B=RL-26 Liquor Tax | F=28951068.45 | G=24695032.29 | H=24074620.41 | I=24717050.69 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=102437771.8
+r11: B=RL-26-A Liquor Tax (Airline) | F=10482.07 | G=7959.68 | H=8541.5 | I=9365.75 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=36349
+r12: B=RL-26-W Liquor Tax (Wine) | F=59249.08 | G=29920.44 | H=39926.99 | I=64312.16 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=193408.67
+r13: F=29101875.43 | G=24806921.7 | H=24196399.79 | I=24879838.66 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=102985035.6
+r14: (blank)
+r15: A=Collections deposited into State
+r16: B=Treasury and in-transit to State
+r17: B=Comptroller at month end:
+r18: C=Current month | F=139608.11 | G=142527.94 | H=97528.06 | I=123313.2 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=123313.2
+r19: C=Prior month | F=115170.08 | G=139608.11 | H=142527.94 | I=97528.06 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=115170.08
+r20: C=Net change | F=24438.03 | G=2919.83 | H=-44999.88 | I=25785.14 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8143.12
+r21: (blank)
+r22: A=Comptroller fund receipts:
+r23: C=Rev Src | D=Fund
+r24: C=0294 | D=0001 | F=16574139.35 | G=14138281.05 | H=13817597.8 | I=14166810.52 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=58696828.72
+r25: C=0294 | D=0694 | F=12503298.05 | G=10665720.82 | H=10423801.87 | I=10687243 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=44280063.74
+r26: F=29077437.4 | G=24804001.87 | H=24241399.67 | I=24854053.52 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=102976892.5
+r27: (blank)
+r28: (blank)
+r29: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r30: (blank)
+r31: (blank)
+r32: A=Additional Information:
+r33: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Public Utility": 59 rows x 18 columns (Excel rows 1..59, columns A..R)
+merged cells: A59:R68
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=PUBLIC UTILITY
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=328024.68 | G=-124959.47 | H=79550.15 | I=80929.44 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=363544.8
+r10: B=ICT-1 Invested Capital ES | F=13426.81 | G=0 | H=75968697.34 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=75982124.15
+r11: B=ICT-4 Invested Capital | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r12: B=License Fee | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r13: B=RG-1 Gas Tax | F=88674.09 | G=350826.78 | H=221641.82 | I=200492.57 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=861635.26
+r14: B=RG-6 Natural Gas Charges | F=5952749.14 | G=5946319.17 | H=5898059.51 | I=5990180.63 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=23787308.45
+r15: B=RPU-10 Energy Efficiency Pgm | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r16: B=RPU-13 Electricity Tax | F=2959734.61 | G=3573818.36 | H=2210560.85 | I=3065652.26 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=11809766.08
+r17: B=RPU-50 Electricity Qtr Mthly | F=31441043.3 | G=36323996.73 | H=33365234.46 | I=27954984.67 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=129085259.2
+r18: B=RPU-50 Natural Gas Qtr Mthly | F=3980611.74 | G=4086495.96 | H=4722246.1 | I=4519865 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=17309218.8
+r19: B=RPU-50 Telecom Qtr Mthly | F=27114713.57 | G=27577898.61 | H=25809943.39 | I=26317363.73 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=106819919.3
+r20: B=RPU-6 Electricity Charges | F=15818743.61 | G=16304740.02 | H=17886240.75 | I=17465228.15 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=67474952.53
+r21: B=RT-10 Telecom Maint Fees | F=852738.74 | G=868544.89 | H=877007.55 | I=720782.44 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3319073.62
+r22: B=RT-2 Telecom Tax | F=6602855.42 | G=4554978.72 | H=4895179.89 | I=3528043.91 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=19581057.94
+r23: F=95153315.71 | G=99462659.77 | H=171934361.8 | I=89843522.8 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=456393860.1
+r24: (blank)
+r25: A=Collections deposited into State
+r26: B=Treasury and in-transit to State
+r27: B=Comptroller at month end:
+r28: C=Current month | F=10393755.28 | G=9919038.66 | H=9254639.88 | I=12912071.92 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=12912071.92
+r29: C=Prior month | F=10782325.62 | G=10393755.28 | H=9919038.66 | I=9254639.88 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=10782325.62
+r30: C=Net change | F=-388570.34 | G=-474716.62 | H=-664398.78 | I=3657432.04 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2129746.3
+r31: (blank)
+r32: A=Comptroller fund receipts:
+r33: C=Rev Src | D=Fund
+r34: C=0413 | D=0001 | F=12961659.04 | G=12311804.65 | H=11894149.18 | I=11528135.72 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=48695748.59
+r35: C=0415 | D=0001 | F=5061844.14 | G=4339562.97 | H=4732377.42 | I=5441951.9 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=19575736.43
+r36: C=0419 | D=0802 | F=29450.79 | G=0 | H=75968650.84 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=75998101.63
+r37: C=1424 | D=0412 | F=3811939.01 | G=3681292.41 | H=3597326.97 | I=3523743.65 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=14614302.04
+r38: C=1424 | D=0568 | F=2811939.01 | G=2681292.41 | H=2597326.97 | I=2523743.65 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=10614302.04
+r39: C=1424 | D=0729 | F=4630003.03 | G=4414886.62 | H=4276633.21 | I=4155474.49 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=17476997.35
+r40: C=1424 | D=0802 | F=861951.28 | G=867950.4 | H=894675.99 | I=742549.08 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3367126.75
+r41: C=1443 | D=0564 | F=476141.75 | G=464136.01 | H=484754.68 | I=438798.46 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1863830.9
+r42: C=1443 | D=0925 | F=476141.75 | G=464136.01 | H=484754.68 | I=438798.46 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1863830.9
+r43: C=1445 | D=0550 | F=7835643.83 | G=7516908.73 | H=8198627.28 | I=6855605.61 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=30406785.45
+r44: C=1446 | D=0550 | F=5577377.06 | G=5572986.22 | H=5528885.88 | I=5616385.81 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=22295634.97
+r45: C=1497 | D=0001 | F=33143719.38 | G=39173610.16 | H=35248346.22 | I=25720056.66 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=133285732.4
+r46: C=1497 | D=0059 | F=595509.88 | G=782001.34 | H=660601.41 | I=365912.05 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2404024.68
+r47: C=1760 | D=0719 | F=9793749.56 | G=9367797.33 | H=8878325.98 | I=8658525.52 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=36698398.39
+r48: C=2483 | D=0384 | F=43127.38 | G=40531.26 | H=40294.69 | I=44625.86 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=168579.19
+r49: C=2490 | D=0384 | F=187.3 | G=187.3 | H=187.3 | I=187.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=749.2
+r50: C=2491 | D=0384 | F=25313.5 | G=25313.5 | H=25313.5 | I=25313.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=101254
+r51: C=2740 | D=0427 | F=7406188.36 | G=8232979.07 | H=9087528.39 | I=10106283.04 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=34832978.86
+r52: F=95541886.05 | G=99937376.39 | H=172598760.6 | I=86186090.76 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=454264113.8
+r53: (blank)
+r54: (blank)
+r55: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r56: (blank)
+r57: (blank)
+r58: A=Additional Information:
+r59: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Hotel": 41 rows x 18 columns (Excel rows 1..41, columns A..R)
+merged cells: A41:R50
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=HOTEL
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=1478959.73 | G=1182207 | H=1383978.17 | I=2967726.45 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=7012871.35
+r10: B=RHM-1 Return | F=71298078.6 | G=66858790.02 | H=66174406.62 | I=64388300.53 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=268719575.8
+r11: F=72777038.33 | G=68040997.02 | H=67558384.79 | I=67356026.98 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=275732447.1
+r12: (blank)
+r13: A=Collections deposited into State
+r14: B=Treasury and in-transit to State
+r15: B=Comptroller at month end:
+r16: C=Current month | F=18883413.18 | G=21169951.87 | H=16810633.87 | I=20844020.15 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=20844020.15
+r17: C=Prior month | F=25092792.37 | G=18883413.18 | H=21169951.87 | I=16810633.87 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=25092792.37
+r18: C=Net change | F=-6209379.19 | G=2286538.69 | H=-4359318 | I=4033386.28 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-4248772.22
+r19: (blank)
+r20: A=Comptroller fund receipts:
+r21: C=Rev Src | D=Fund
+r22: C=0138 | D=0452 | F=4755868.6 | G=4222151.81 | H=4577108.4 | I=3886307.53 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=17441436.34
+r23: C=0139 | D=0001 | F=353268.82 | G=517214.71 | H=569608.39 | I=520287.89 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1960379.81
+r24: C=0139 | D=0621 | F=1057903.8 | G=683408.84 | H=830242.38 | I=661440.25 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3232995.27
+r25: C=0139 | D=0624 | F=2115808.04 | G=1366818.37 | H=1660485.49 | I=1322881.24 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6465993.14
+r26: C=0139 | D=0763 | F=8463232.22 | G=5467273.4 | H=6641942 | I=5291524.89 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=25863972.51
+r27: C=0139 | D=0960 | F=26605539.3 | G=21255612.85 | H=23353235.18 | I=20941776.15 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=92156163.48
+r28: C=0139 | D=0969 | F=3475970.27 | G=2245487.17 | H=2727940.32 | I=2173304.73 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=10622702.49
+r29: C=0140 | D=0337 | F=11147937.76 | G=9995008.31 | H=10838590.19 | I=9203203.64 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=41184739.9
+r30: C=0141 | D=0225 | F=625000 | G=625000 | H=625000 | I=625000 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2500000
+r31: C=0142 | D=0225 | F=10867625 | G=10867625 | H=10867625 | I=10867625 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=43470500
+r32: C=0143 | D=0229 | F=9415651.16 | G=8358624.58 | H=9060473.89 | I=7678163.41 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=34512913.04
+r33: C=2483 | D=0384 | F=102612.55 | G=150233.29 | H=165451.55 | I=151125.97 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=569423.36
+r34: F=78986417.52 | G=65754458.33 | H=71917702.79 | I=63322640.7 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=279981219.3
+r35: (blank)
+r36: (blank)
+r37: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r38: (blank)
+r39: (blank)
+r40: A=Additional Information:
+r41: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Real Estate Transfer": 35 rows x 18 columns (Excel rows 1..35, columns A..R)
+merged cells: A35:R44
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=REAL ESTATE TRANSFER
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=5403 | G=0 | H=0 | I=13356 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=18759
+r10: B=Real Estate Tax | F=10093078 | G=11409846 | H=9597951 | I=10335719.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=41436594.5
+r11: B=Rental Housing Surcharge | F=2117160 | G=2109168 | H=1993212 | I=1927440 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8146980
+r12: F=12215641 | G=13519014 | H=11591163 | I=12276515.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=49602333.5
+r13: (blank)
+r14: A=Collections deposited into State
+r15: B=Treasury and in-transit to State
+r16: B=Comptroller at month end:
+r17: C=Current month | F=6880 | G=3456 | H=59775.5 | I=3906 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3906
+r18: C=Prior month | F=5616 | G=6880 | H=3456 | I=59775.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5616
+r19: C=Net change | F=1264 | G=-3424 | H=56319.5 | I=-55869.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-1710
+r20: (blank)
+r21: A=Comptroller fund receipts:
+r22: C=Rev Src | D=Fund
+r23: C=0426 | D=0286 | F=4894369.46 | G=5707165.98 | H=4770707.8 | I=5196127.56 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=20568370.8
+r24: C=0426 | D=0298 | F=1468310.87 | G=1712149.81 | H=1431212.3 | I=1558838.22 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6170511.2
+r25: C=0426 | D=0299 | F=3426058.67 | G=3995016.21 | H=3339495.4 | I=3637289.22 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=14397859.5
+r26: C=0426 | D=0926 | F=300000 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=300000
+r27: C=2015 | D=0150 | F=2125638 | G=2108106 | H=1993428 | I=1940130 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8167302
+r28: F=12214377 | G=13522438 | H=11534843.5 | I=12332385 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=49604043.5
+r29: (blank)
+r30: (blank)
+r31: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r32: (blank)
+r33: (blank)
+r34: A=Additional Information:
+r35: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Charity Gaming": 52 rows x 18 columns (Excel rows 1..52, columns A..R)
+merged cells: A52:R61
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=CHARITY GAMING
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=7022.19 | G=5480.97 | H=8189.19 | I=12733.18 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=33425.53
+r10: B=PT-10 Pull Tab/Jar Game Tax | F=402766.68 | G=17845.48 | H=12740.47 | I=369157.98 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=802510.61
+r11: B=PT-11 Pull Tab/Jar Game Tax | F=1641.9 | G=150 | H=199.85 | I=1088.93 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3080.68
+r12: B=PT-6 Pull Tab/Jar Game License | F=21500 | G=20000 | H=16000 | I=15000 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=72500
+r13: B=PT-8 Pull Tab/Jar Game License | F=5000 | G=0 | H=0 | I=5000 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=10000
+r14: B=RB-1 Bingo Tax | F=232464.5 | G=6895.96 | H=16305.27 | I=215709.38 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=471375.11
+r15: B=RB-1-L Bingo Tax | F=3963.87 | G=9215.08 | H=6381.4 | I=5432.27 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=24992.62
+r16: B=RB-2 Bingo License | F=1000 | G=1000 | H=400 | I=400 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2800
+r17: B=RB-3 Bingo License | F=7000 | G=6800 | H=3800 | I=5200 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=22800
+r18: B=RB-30 Bingo License | F=1800 | G=2550 | H=2100 | I=3150 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=9600
+r19: B=RCG-1 Charitable Games License | F=6050 | G=6450 | H=3600 | I=5325 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=21425
+r20: B=RCG-18 Charitable Games Tax | F=12626.16 | G=10911.22 | H=9825.36 | I=54429.82 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=87792.56
+r21: B=RCG-7 Charitable Games License | F=1500 | G=0 | H=0 | I=500 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2000
+r22: B=RCG-9 Charitable Games Permit | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r23: B=RCOA-1 Coin Tax Decal | F=525282 | G=68694 | H=6957 | I=9423 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=610356
+r24: F=1229617.3 | G=155992.71 | H=86498.54 | I=702549.56 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2174658.11
+r25: (blank)
+r26: A=Collections deposited into State
+r27: B=Treasury and in-transit to State
+r28: B=Comptroller at month end:
+r29: C=Current month | F=293635.63 | G=42856.41 | H=18989.69 | I=151560.19 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=151560.19
+r30: C=Prior month | F=88464.1 | G=293635.63 | H=42856.41 | I=18989.69 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=88464.1
+r31: C=Net change | F=205171.53 | G=-250779.22 | H=-23866.72 | I=132570.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=63096.09
+r32: (blank)
+r33: A=Comptroller fund receipts:
+r34: C=Rev Src | D=Fund
+r35: C=0037 | D=0001 | F=9200 | G=7400 | H=8600 | I=6600 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=31800
+r36: C=0039 | D=0085 | F=8350 | G=2900 | H=6250 | I=6750 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=24250
+r37: C=0040 | D=0050 | F=100259.08 | G=27040.17 | H=15237.84 | I=93563.98 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=236101.07
+r38: C=0041 | D=0412 | F=100259.02 | G=27040.17 | H=15237.84 | I=93563.99 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=236101.02
+r39: C=0043 | D=0085 | F=17235.43 | G=8239.27 | H=13349.36 | I=10672.12 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=49496.18
+r40: C=0053 | D=0001 | F=393657 | G=252897 | H=15544 | I=7561 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=669659
+r41: C=0423 | D=0085 | F=11762.5 | G=7750 | H=9000 | I=10500 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=39012.5
+r42: C=0423 | D=0412 | F=11762.5 | G=7750 | H=9000 | I=10500 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=39012.5
+r43: C=0424 | D=0085 | F=185980.12 | G=32877.67 | H=9073.09 | I=165133.99 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=393064.87
+r44: C=0424 | D=0412 | F=185980.12 | G=32877.65 | H=9073.13 | I=165133.98 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=393064.88
+r45: F=1024445.77 | G=406771.93 | H=110365.26 | I=569979.06 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2111562.02
+r46: (blank)
+r47: (blank)
+r48: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r49: (blank)
+r50: (blank)
+r51: A=Additional Information:
+r52: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Private Vehicle Use": 33 rows x 18 columns (Excel rows 1..33, columns A..R)
+merged cells: A33:R42
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=PRIVATE VEHICLE USE
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=761582.36 | G=803919.91 | H=727924.1 | I=798925.86 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3092352.23
+r10: B=RUT-50 Return | F=4956144.25 | G=7479495.31 | H=8580254.51 | I=10747029.7 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=31762923.77
+r11: F=5717726.61 | G=8283415.22 | H=9308178.61 | I=11545955.56 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=34855276
+r12: (blank)
+r13: A=Collections deposited into State
+r14: B=Treasury and in-transit to State
+r15: B=Comptroller at month end:
+r16: C=Current month | F=2162233.03 | G=3596984.09 | H=2707233.02 | I=5177680.54 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5177680.54
+r17: C=Prior month | F=1350058.49 | G=2162233.03 | H=3596984.09 | I=2707233.02 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1350058.49
+r18: C=Net change | F=812174.54 | G=1434751.06 | H=-889751.07 | I=2470447.52 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3827622.05
+r19: (blank)
+r20: A=Comptroller fund receipts:
+r21: C=Rev Src | D=Fund
+r22: C=0521 | D=0001 | F=770140.75 | G=2121617.83 | H=5018864.59 | I=4392049.23 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=12302672.4
+r23: C=0521 | D=0263 | F=735717.46 | G=1340482.73 | H=1785650.98 | I=1280346.47 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5142197.64
+r24: C=0521 | D=0960 | F=3333333.33 | G=3333333.33 | H=3333333.33 | I=3333333.33 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=13333333.32
+r25: C=2483 | D=0384 | F=66360.53 | G=53230.27 | H=60080.78 | I=69779.01 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=249450.59
+r26: F=4905552.07 | G=6848664.16 | H=10197929.68 | I=9075508.04 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=31027653.95
+r27: (blank)
+r28: (blank)
+r29: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r30: (blank)
+r31: (blank)
+r32: A=Additional Information:
+r33: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "General Office": 47 rows x 18 columns (Excel rows 1..47, columns A..R)
+merged cells: A47:R57
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=GENERAL OFFICE / MISCELLANEOUS
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=General Office/Misc | F=305 | G=610 | H=390 | I=530 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1835
+r10: B=IL Sports Facilities Auth | F=0 | G=6258138.99 | H=18580210.26 | I=8921386.84 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=33759736.09
+r11: B=Operating Refunds | F=3953828.59 | G=2050212.11 | H=369936.27 | I=316337.15 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6690314.12
+r12: B=Remittance Clearing | F=44423.48 | G=17618.14 | H=11752.38 | I=47646 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=121440
+r13: B=Tax Compl and Admin Reimb | F=125564.82 | G=8116.48 | H=57477.91 | I=201734.72 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=392893.93
+r14: B=Tennessee Valley Authority | F=27849.02 | G=27849.02 | H=35857.12 | I=28216.76 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=119771.92
+r15: F=4151970.91 | G=8362544.74 | H=19055623.94 | I=9515851.47 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=41085991.06
+r16: (blank)
+r17: A=Collections deposited into State
+r18: B=Treasury and in-transit to State
+r19: B=Comptroller at month end:
+r20: C=Current month | F=35017.56 | G=52828.23 | H=47584.5 | I=70390.76 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=70390.76
+r21: C=Prior month | F=40199.91 | G=35017.56 | H=52828.23 | I=47584.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=40199.91
+r22: C=Net change | F=-5182.35 | G=17810.67 | H=-5243.73 | I=22806.26 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=30190.85
+r23: (blank)
+r24: A=Comptroller fund receipts:
+r25: C=Rev Src | D=Fund
+r26: C=0147 | D=0278 | F=50038.01 | G=65480.3 | H=21068.03 | I=183313.82 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=319900.16
+r27: C=0641 | D=0001 | F=8354.71 | G=8354.71 | H=8354.71 | I=10757.14 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=35821.27
+r28: C=0641 | D=0861 | F=19494.31 | G=19494.31 | H=19494.31 | I=25099.98 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=83582.91
+r29: C=0828 | D=0001 | F=0 | G=5633138.99 | H=17330210.26 | I=8296386.84 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=31259736.09
+r30: C=0856 | D=0225 | F=0 | G=625000 | H=1250000 | I=625000 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2500000
+r31: C=1121 | D=0001 | F=4699.26 | G=1461.17 | H=18188.14 | I=11997.38 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=36345.95
+r32: C=1304 | D=0583 | F=51258.94 | G=0 | H=115 | I=5732 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=57105.94
+r33: C=2483 | D=0384 | F=119517.45 | G=9772.85 | H=61868.91 | I=201734.72 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=392893.93
+r34: C=9007 | D=0012 | F=0 | G=0 | H=836.41 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=836.41
+r35: C=9007 | D=0278 | F=3903790.58 | G=1971930.74 | H=341526.72 | I=20046.69 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6237294.73
+r36: C=9007 | D=0515 | F=0 | G=0 | H=5899.59 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5899.59
+r37: C=9007 | D=0802 | F=0 | G=10101 | H=1817.28 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=11918.28
+r38: C=9007 | D=0812 | F=0 | G=0 | H=707.54 | I=112976.64 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=113684.18
+r39: C=9007 | D=0842 | F=0 | G=0 | H=780.77 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=780.77
+r40: F=4157153.26 | G=8344734.07 | H=19060867.67 | I=9493045.21 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=41055800.21
+r41: (blank)
+r42: (blank)
+r43: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r44: (blank)
+r45: (blank)
+r46: A=Additional Information:
+r47: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Business Income": 113 rows x 18 columns (Excel rows 1..113, columns A..R)
+merged cells: A86:R96, A69:R70, A73:R82
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=BUSINESS INCOME
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=28346937.99 | G=18680859.23 | H=34797846.07 | I=37218234 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=119043877.3
+r10: B=1041 Fiduciary | F=2115270.14 | G=1920814.8 | H=25198842.56 | I=15926589.96 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=45161517.46
+r11: B=1065 Partnership | F=33194905.95 | G=19936310.19 | H=447258521.9 | I=54947123.86 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=555336861.9
+r12: B=1120 C-Corporation | F=351594534.6 | G=73548459.35 | H=1334261614 | I=314825665 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2074230273
+r13: B=1120-ES Estimated Payment | F=77268293.2 | G=29513372.23 | H=560221377.8 | I=75788871.62 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=742791914.9
+r14: B=1120-ST S-Corporation | F=19052134.44 | G=26489821.63 | H=382406853.5 | I=42788648.46 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=470737458
+r15: B=505-B Extension | F=11689600 | G=3085195.66 | H=31032334 | I=20059790.02 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=65866919.68
+r16: B=516-B Pass-Through Prepayment | F=0 | G=0 | H=284900 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=284900
+r17: B=516-I Pass-Through Prepayment | F=760000 | G=0 | H=842000 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1602000
+r18: B=990-T Exempt Organization | F=123716.73 | G=280451.89 | H=1289864.07 | I=1083535.08 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2777567.77
+r19: F=524145393.1 | G=173455285 | H=2817594154 | I=562638458 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4077833290
+r20: (blank)
+r21: A=Collections deposited into State
+r22: B=Treasury and in-transit to State
+r23: B=Comptroller at month end:
+r24: C=Current month | F=16130460.53 | G=29229938.18 | H=100230536 | I=34962737.18 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=34962737.18
+r25: C=Prior month | F=66143054.11 | G=16130460.53 | H=29229938.18 | I=100230536 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=66143054.11
+r26: C=Net change | F=-50012593.58 | G=13099477.65 | H=71000597.86 | I=-65267798.86 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-31180316.93
+r27: (blank)
+r28: A=Comptroller fund receipts:
+r29: C=Rev Src | D=Fund
+r30: C=0148 | D=0001 | F=245317949.2 | G=57499535.69 | H=1032695341 | I=244584199.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1580097025
+r31: C=0148 | D=0007 | F=20903908.03 | G=4948135.35 | H=87928304.32 | I=20993635.53 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=134773983.2
+r32: C=0148 | D=0278 | F=46615914.72 | G=10886546.1 | H=195361188.7 | I=45297326.1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=298160975.6
+r33: C=0148 | D=0401 | F=2752923.82 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2752923.82
+r34: C=0148 | D=0515 | F=19615311 | G=4634062.99 | H=82464004.91 | I=19606539.62 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=126319918.5
+r35: C=0148 | D=0640 | F=0 | G=91602.91 | H=445966.48 | I=940968.53 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1478537.92
+r36: C=0148 | D=0644 | F=0 | G=91602.91 | H=445966.48 | I=940968.53 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1478537.92
+r37: C=0149 | D=0278 | F=21014605.77 | G=6060291.26 | H=99531055.01 | I=22866881.2 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=149472833.2
+r38: C=0149 | D=0401 | F=3795069.19 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3795069.19
+r39: C=0149 | D=0802 | F=128644543.2 | G=36782325.47 | H=610959874.1 | I=140022806.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=916409549
+r40: C=2488 | D=0384 | F=517736.5 | G=517736.5 | H=517736.5 | I=517736.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2070946
+r41: C=2489 | D=0384 | F=445178.01 | G=445178.01 | H=445178.01 | I=445178.01 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1780712.04
+r42: C=2558 | D=0001 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r43: C=2582 | D=0001 | F=56763454.57 | G=27398110 | H=453652036.9 | I=93962793.42 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=631776394.8
+r44: C=2582 | D=0007 | F=5276106.33 | G=2546626.97 | H=42166503.67 | I=8733747.8 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=58722984.77
+r45: C=2582 | D=0278 | F=7279253.56 | G=3513489.28 | H=58175603.09 | I=12049636.58 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=81017982.51
+r46: C=2582 | D=0401 | F=4980163.69 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4980163.69
+r47: C=2582 | D=0515 | F=4676220.32 | G=2257078.99 | H=37372229.96 | I=7740732.65 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=52046261.92
+r48: C=2582 | D=0640 | F=2779824.4 | G=1341742.45 | H=22216283.71 | I=4601553.41 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=30939403.97
+r49: C=2582 | D=0644 | F=2779824.4 | G=1341742.45 | H=22216283.71 | I=4601553.41 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=30939403.97
+r50: C=*0148 | D=0001 | F=0 | G=0 | H=30140273.96 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=30140273.96
+r51: C=*0148 | D=0007 | F=0 | G=0 | H=2562888.76 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2562888.76
+r52: C=*0148 | D=0278 | F=0 | G=0 | H=5715266.43 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5715266.43
+r53: C=*0148 | D=0515 | F=0 | G=0 | H=2404902.47 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2404902.47
+r54: C=*0149 | D=0278 | F=0 | G=0 | H=-1929847.02 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-1929847.02
+r55: C=*0149 | D=0802 | F=0 | G=0 | H=-11854774.57 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-11854774.57
+r56: C=*2582 | D=0001 | F=0 | G=0 | H=-19292523.29 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-19292523.29
+r57: C=*2582 | D=0007 | F=0 | G=0 | H=-1793220.77 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-1793220.77
+r58: C=*2582 | D=0278 | F=0 | G=0 | H=-2474041.97 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-2474041.97
+r59: C=*2582 | D=0515 | F=0 | G=0 | H=-1589334.02 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-1589334.02
+r60: C=*2582 | D=0640 | F=0 | G=0 | H=-944794.99 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-944794.99
+r61: C=*2582 | D=0644 | F=0 | G=0 | H=-944794.99 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-944794.99
+r62: F=574157986.6 | G=160355807.3 | H=2746593556 | I=627906256.9 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4109013607
+r63: (blank)
+r64: (blank)
+r65: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r66: (blank)
+r67: (blank)
+r68: A=*Reconciliation of Tax Year 2024 Returns and Payments:
+r69: A=The Department completed its reconciliation of tax year 2024 returns and payments.  Based ...
+r70: (blank)
+r71: (blank)
+r72: A=Additional Information:
+r73: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+r74: (blank)
+r75: (blank)
+r76: (blank)
+r77: (blank)
+r78: (blank)
+r79: (blank)
+r80: (blank)
+r81: (blank)
+r82: (blank)
+r83: (blank)
+r84: (blank)
+r85: A=Default Rates:
+r86: A=Business income tax is comprised of corporate income tax, replacement tax, and pass-throug...
+r87: (blank)
+r88: (blank)
+r89: (blank)
+r90: (blank)
+r91: (blank)
+r92: (blank)
+r93: (blank)
+r94: (blank)
+r95: (blank)
+r96: (blank)
+r97: (blank)
+r98: F=Default Split - Voucher Type (effective 07/01/2026)
+r99: F=Voucher | G=CIT | H=PTW-IIT | I=RT | J=Total
+r100: F=1000 | G=0.2388 | H=0.4322 | I=0.3292 | J=1.0002
+r101: F=1041 | G=0.7247 | H=0.0339 | I=0.2414 | J=1
+r102: F=1065 | G=0.0441 | H=0.8063 | I=0.1496 | J=1
+r103: F=1120 | G=0.7086 | H=0.0168 | I=0.2746 | J=1
+r104: F=1000P | G=0.2388 | H=0.4322 | I=0.3292 | J=1.0002
+r105: F=1023C | G=0.2388 | H=0.4322 | I=0.3292 | J=1.0002
+r106: F=1023CE | G=0.2388 | H=0.4322 | I=0.3292 | J=1.0002
+r107: F=1120ES | G=0.7079 | H=0.0027 | I=0.2894 | J=1
+r108: F=1120ST | G=0.0265 | H=0.7013 | I=0.2722 | J=1
+r109: F=505B | G=0.6694 | H=0.0578 | I=0.2728 | J=1
+r110: F=516B | G=0.1998 | H=0.6707 | I=0.1295 | J=1
+r111: F=516I | G=0 | H=1 | I=0 | J=1
+r112: F=990T | G=0.7477 | H=0.0027 | I=0.2496 | J=1
+r113: F=ASMT | G=0.2388 | H=0.432 | I=0.3292 | J=1
+
+### Sheet "Individual Income": 50 rows x 18 columns (Excel rows 1..50, columns A..R)
+merged cells: A50:R61
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=INDIVIDUAL INCOME
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=38641207.89 | G=45315576.35 | H=36611831.58 | I=45391581.48 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=165960197.3
+r10: B=1040 Estimated | F=32996261.16 | G=32968695.21 | H=615789397 | I=46461122.31 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=728215475.7
+r11: B=1040 Return | F=36326289.04 | G=37800882.24 | H=53614592.13 | I=206620438.8 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=334362202.2
+r12: B=501 Withholding | F=1994086983 | G=1780231717 | H=1929457421 | I=1942690826 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=7646466947
+r13: B=505-I Extension | F=502777.69 | G=692122.31 | H=1022716.74 | I=1130364.78 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3347981.52
+r14: B=941 Withholding | F=40724783.24 | G=31968963.31 | H=31824295.59 | I=31836372.22 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=136354414.4
+r15: F=2143278302 | G=1928977957 | H=2668320254 | I=2274130706 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=9014707218
+r16: (blank)
+r17: A=Collections deposited into State
+r18: B=Treasury and in-transit to State
+r19: B=Comptroller at month end:
+r20: C=Current month | F=344104446.4 | G=245408091 | H=285457127.1 | I=412784521.7 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=412784521.7
+r21: C=Prior month | F=198445028.4 | G=344104446.4 | H=245408091 | I=285457127.1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=198445028.4
+r22: C=Net change | F=145659418 | G=-98696355.37 | H=40049036.05 | I=127327394.6 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=214339493.3
+r23: (blank)
+r24: A=Comptroller fund receipts:
+r25: C=Rev Src | D=Fund
+r26: C=0147 | D=0001 | F=1421879632 | G=1443305277 | H=1871796115 | I=1528299716 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6265280740
+r27: C=0147 | D=0007 | F=132197134.1 | G=134188320.4 | H=174016372.9 | I=142082657.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=582484484.9
+r28: C=0147 | D=0278 | F=182148767.8 | G=185079885.7 | H=240030759.6 | I=196036134.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=803295547.4
+r29: C=0147 | D=0401 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r30: C=0147 | D=0515 | F=117180042.1 | G=118945399.2 | H=154244580.8 | I=125952905.5 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=516322927.7
+r31: C=0147 | D=0640 | F=69656846.03 | G=70706197.51 | H=91690206.76 | I=74870319.01 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=306923569.3
+r32: C=0147 | D=0644 | F=69656846.03 | G=70706197.51 | H=91690206.76 | I=74870319.01 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=306923569.3
+r33: C=1771 | D=0957 | F=264154.9 | G=81262.33 | H=78825.43 | I=36627.2 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=460869.86
+r34: C=2224 | D=0001 | F=2736568.76 | G=2868406.76 | H=2839015.71 | I=2817401.43 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=11261392.66
+r35: C=2224 | D=0007 | F=253314.92 | G=265518.71 | H=262798.09 | I=260797.33 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1042429.05
+r36: C=2224 | D=0278 | F=353105.64 | G=370117 | H=366324.62 | I=363535.67 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1453082.93
+r37: C=2224 | D=0515 | F=226448.18 | G=237357.64 | H=234925.57 | I=233137 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=931868.39
+r38: C=2224 | D=0640 | F=134333.67 | G=140805.38 | H=139362.63 | I=138301.62 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=552803.3
+r39: C=2224 | D=0644 | F=134333.67 | G=140805.38 | H=139362.63 | I=138301.62 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=552803.3
+r40: C=2483 | D=0384 | F=343709.78 | G=185115.31 | H=288716.01 | I=249512.13 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1067053.23
+r41: C=2494 | D=0384 | F=453645.84 | G=453645.84 | H=453645.84 | I=453645.84 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1814583.36
+r42: C=2558 | D=0001 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r43: F=1997618884 | G=2027674312 | H=2628271218 | I=2146803311 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=8800367725
+r44: (blank)
+r45: (blank)
+r46: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r47: (blank)
+r48: (blank)
+r49: A=Additional Information:
+r50: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Automobile Renting": 34 rows x 18 columns (Excel rows 1..34, columns A..R)
+merged cells: A34:R43
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=AUTOMOBILE RENTING
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=67555.08 | G=1207.7 | H=1838.19 | I=3551.31 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=74152.28
+r10: B=ART-1 Return | F=11409038.27 | G=12515882.63 | H=11578896.95 | I=10536158.33 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=46039976.18
+r11: F=11476593.35 | G=12517090.33 | H=11580735.14 | I=10539709.64 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=46114128.46
+r12: (blank)
+r13: A=Collections deposited into State
+r14: B=Treasury and in-transit to State
+r15: B=Comptroller at month end:
+r16: C=Current month | F=2762.04 | G=1328 | H=4913.04 | I=6902.55 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=6902.55
+r17: C=Prior month | F=-504.2 | G=2762.04 | H=1328 | I=4913.04 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-504.2
+r18: C=Net change | F=3266.24 | G=-1434.04 | H=3585.04 | I=1989.51 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=7406.75
+r19: (blank)
+r20: A=Comptroller fund receipts:
+r21: C=Rev Src | D=Fund
+r22: C=0033 | D=0869 | F=28280.98 | G=39210.94 | H=18157.37 | I=29153.23 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=114802.52
+r23: C=0034 | D=0868 | F=958989.82 | G=1068050.15 | H=950258.63 | I=871024.47 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=3848323.07
+r24: C=0035 | D=0337 | F=4540133.23 | G=4989096.28 | H=4700251.97 | I=4239034.77 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=18468516.25
+r25: C=0036 | D=0001 | F=5895341.24 | G=6390980.34 | H=5814164.93 | I=5321567.63 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=23422054.14
+r26: C=2483 | D=0384 | F=50581.84 | G=31186.66 | H=94317.2 | I=76940.03 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=253025.73
+r27: F=11473327.11 | G=12518524.37 | H=11577150.1 | I=10537720.13 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=46106721.71
+r28: (blank)
+r29: (blank)
+r30: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r31: (blank)
+r32: (blank)
+r33: A=Additional Information:
+r34: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Live Adult": 31 rows x 18 columns (Excel rows 1..31, columns A..R)
+merged cells: A31:R40
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=LIVE ADULT ENTERTAINMENT SURCHARGE
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=2415.14 | G=2415.14 | H=2415.14 | I=2415.14 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=9660.56
+r10: B=LA-1 Return | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r11: F=2415.14 | G=2415.14 | H=2415.14 | I=2415.14 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=9660.56
+r12: (blank)
+r13: A=Collections deposited into State
+r14: B=Treasury and in-transit to State
+r15: B=Comptroller at month end:
+r16: C=Current month | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r17: C=Prior month | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r18: C=Net change | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r19: (blank)
+r20: A=Comptroller fund receipts:
+r21: C=Rev Src | D=Fund
+r22: C=2421 | D=0158 | F=2366.84 | G=2366.84 | H=2366.84 | I=2366.84 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=9467.36
+r23: C=2422 | D=0384 | F=48.3 | G=48.3 | H=48.3 | I=48.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=193.2
+r24: F=2415.14 | G=2415.14 | H=2415.14 | I=2415.14 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=9660.56
+r25: (blank)
+r26: (blank)
+r27: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r28: (blank)
+r29: (blank)
+r30: A=Additional Information:
+r31: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Cannabis": 49 rows x 18 columns (Excel rows 1..49, columns A..R)
+merged cells: A49:R58
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | R=IDORRPT1
+r2: A=COLLECTIONS REMITTED TO THE STATE COMPTROLLER | R=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | R=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: F=ADULT USE CANNABIS
+r6: F=2026-07-31 | G=2026-08-31 | H=2026-09-30 | I=2026-10-31 | R=Total
+r7: (blank)
+r8: A=Collections by voucher type:
+r9: B=Assessments | F=355235.88 | G=242829.2 | H=259876.48 | I=236354.16 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1094295.72
+r10: B=CC-1 Cultivator Return | F=2970191.78 | G=3000042.6 | H=2450540.68 | I=2744378.21 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=11165153.27
+r11: B=CD-1 Dispensary Return | F=42425455.45 | G=39542418.53 | H=36477694.24 | I=36549496.96 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=154995065.2
+r12: F=45750883.11 | G=42785290.33 | H=39188111.4 | I=39530229.33 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=167254514.2
+r13: (blank)
+r14: A=Collections deposited into State
+r15: B=Treasury and in-transit to State
+r16: B=Comptroller at month end:
+r17: C=Current month | F=5527856.73 | G=5791518.11 | H=5708600.59 | I=1394588.04 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1394588.04
+r18: C=Prior month | F=4195174.42 | G=5527856.73 | H=5791518.11 | I=5708600.59 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4195174.42
+r19: C=Net change | F=1332682.31 | G=263661.38 | H=-82917.52 | I=-4314012.55 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=-2800586.38
+r20: (blank)
+r21: A=Comptroller fund receipts:
+r22: C=Rev Src | D=Fund
+r23: C=0313 | D=0841 | F=38168.27 | G=35894.66 | H=32537.46 | I=36529.85 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=143130.24
+r24: C=0410 | D=0812 | F=705543.31 | G=674211.21 | H=625838.7 | I=691170.96 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2696764.18
+r25: C=0474 | D=0138 | F=1146003 | G=1093430.35 | H=985993.1 | I=1122725.11 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=4348151.56
+r26: C=0476 | D=0139 | F=667486.89 | G=649052.11 | H=602511.13 | I=679642.62 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=2598692.75
+r27: C=0477 | D=0088 | F=317276.78 | G=312890.54 | H=298100.9 | I=363160.83 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1291429.05
+r28: C=0481 | D=0001 | F=4604205.51 | G=4370383.53 | H=4033093.09 | I=4562844.86 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=17570526.99
+r29: C=0481 | D=0188 | F=321344 | G=308138.04 | H=284138.15 | I=321616.95 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1235237.14
+r30: C=0481 | D=0189 | F=1442717.85 | G=1374784.53 | H=1259425.8 | I=1422644.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5499572.48
+r31: C=0481 | D=0412 | F=1534735.2 | G=1456794.53 | H=1344364.37 | I=1520948.3 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=5856842.4
+r32: C=0481 | D=0960 | F=113744.27 | G=107967.84 | H=99635.27 | I=112722.51 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=434069.89
+r33: C=0482 | D=0960 | F=246987.57 | G=234444.43 | H=216350.84 | I=244768.82 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=942551.66
+r34: C=1421 | D=0219 | F=202462.24 | G=193935.36 | H=170199.11 | I=221558.81 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=788155.52
+r35: C=1676 | D=0717 | F=7121.72 | G=6769.46 | H=6212.21 | I=7058.05 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=27161.44
+r36: C=2017 | D=0160 | F=102043.73 | G=100095.9 | H=93102.03 | I=111823.33 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=407064.99
+r37: C=2152 | D=0498 | F=274160.37 | G=261745.58 | H=245556.55 | I=274811.15 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1056273.65
+r38: C=2163 | D=0558 | F=17804.24 | G=16923.68 | H=15530.67 | I=17645.25 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=67903.84
+r39: C=2483 | D=0384 | F=98299.52 | G=101896.76 | H=98913.23 | I=109801.06 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=408910.57
+r40: C=2689 | D=0912 | F=25343046.15 | G=24278471.71 | H=22458585.69 | I=24776665.41 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=96856768.96
+r41: C=2690 | D=0919 | F=7235050.18 | G=6943798.73 | H=6400940.62 | I=7246103.71 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=27825893.24
+r42: F=44418200.8 | G=42521628.95 | H=39271028.92 | I=43844241.88 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=170055100.6
+r43: (blank)
+r44: (blank)
+r45: A=Collections reconciled to receipts | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r46: (blank)
+r47: (blank)
+r48: A=Additional Information:
+r49: A=Taxpayers remit their payments to the Department using prescribed payment vouchers.  The m...
+
+### Sheet "Fund Search": 32 rows x 14 columns (Excel rows 1..32, columns A..N)
+merged cells: A32:N33
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS DEPARTMENT OF REVENUE | N=IDORRPT1
+r2: A=COMPTROLLER FUND RECEIPTS | N=Printed by the authority of the State of Illinois - web only, 1, 11/2026
+r3: A=FISCAL YEAR 2027 | N=https://tax.illinois.gov/research/taxstats.html
+r4: (blank)
+r5: A=Comptroller Fund No =
+r6: (blank)
+r7: A=Revenue Source | B=2026-07-31 | C=2026-08-31 | D=2026-09-30 | E=2026-10-31 | N=Total
+r8: (blank)
+r9: A=Sales and Use | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r10: A=Motor Fuel | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r11: A=Cigarette | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r12: A=Senior Citizen Deferral | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r13: A=Liquor | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r14: A=Public Utility | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r15: A=Hotel | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r16: A=Real Estate | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r17: A=Gaming | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r18: A=Private Vehicle Use | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r19: A=General Office / Misc. | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r20: A=Business Income | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r21: A=Individual Income | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r22: A=Automobile Renting | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r23: A=Live Adult Entertainment | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r24: A=Adult Use Cannabis | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r25: B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r26: (blank)
+r27: (blank)
+r28: A=How to use this sheet:
+r29: A=This sheet summarizes Comptroller fund receipts by revenue source.  Enter the 4-digit fund...
+r30: (blank)
+r31: A=Additional note:
+r32: A=Pass-through withholding individual income tax is reported in the Business Income line abo...

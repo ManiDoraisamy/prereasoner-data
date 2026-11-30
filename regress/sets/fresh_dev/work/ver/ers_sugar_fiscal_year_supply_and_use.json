@@ -1,0 +1,30 @@
+{
+ "id": "ers_sugar_fiscal_year_supply_and_use",
+ "answers": [
+  {
+   "id": "ers_sugar_fiscal_year_supply_and_use#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\n# Table 56a is Mexico sugar supply and use in actual weight (tel quel, metric tons),\n# Table 56b is raw value (standard / raw value equivalent).\n# Let's verify Table 56a vs Table 56b titles or descriptions.\n# In Table 56a note: \"Tel quel means as made, or actual weight.\"\n# In Table 56a, row 4 is 'Production'.\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table56a', header=None)\n\n# Find the header row with years\nheader_row = None\nfor r in range(len(df)):\n    if 'Items' in [str(x).strip() for x in df.iloc[r]]:\n        header_row = r\n        break\n\nyears = df.iloc[header_row]\nprod_row = df[df[0].astype(str).str.strip().str.startswith('Production')].index[0]\n\n# Years between 2015/16 and 2021/22 inclusive\ntarget_years = ['2015/16', '2016/17', '2017/18', '2018/19', '2019/20', '2020/21', '2021/22']\n\ncount = 0\nfor col_idx in range(1, len(years)):\n    yr = str(years[col_idx]).strip()\n    if yr in target_years:\n        val = float(df.iloc[prod_row, col_idx])\n        if val > 6000:\n            count += 1\n\nresult = count"
+  },
+  {
+   "id": "ers_sugar_fiscal_year_supply_and_use#2",
+   "answer": "2325.259",
+   "program": "import pandas as pd\n\n# Sheet Table24a has 1,000 short tons\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table24a', header=None)\n\n# Find header row\nheader_row = None\nfor r in range(len(df)):\n    if 'Items' in [str(x).strip() for x in df.iloc[r]]:\n        header_row = r\n        break\n\ncol_2015_16 = None\nfor col_idx in range(df.shape[1]):\n    if str(df.iloc[header_row, col_idx]).strip() == '2015/16':\n        col_2015_16 = col_idx\n        break\n\n# State/territory cane sugar production rows\n# Labels start with 'Production: cane sugar:'\nstate_rows = []\nfor r in range(header_row + 1, len(df)):\n    item = str(df.iloc[r, 0]).strip()\n    if item.startswith('Production: cane sugar:'):\n        val = float(df.iloc[r, col_2015_16])\n        if val > 150:\n            state_rows.append(val)\n\nresult = sum(state_rows)"
+  },
+  {
+   "id": "ers_sugar_fiscal_year_supply_and_use#3",
+   "answer": "4957.514",
+   "program": "import pandas as pd\n\n# Sheet Table24a has 1,000 short tons\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table24a', header=None)\n\nheader_row = None\nfor r in range(len(df)):\n    if 'Items' in [str(x).strip() for x in df.iloc[r]]:\n        header_row = r\n        break\n\nyears = ['2016/17', '2017/18', '2018/19', '2019/20', '2020/21']\ncols = []\nfor col_idx in range(df.shape[1]):\n    if str(df.iloc[header_row, col_idx]).strip() in years:\n        cols.append(col_idx)\n\n# Production: beet sugar row\nbeet_row = None\nfor r in range(header_row + 1, len(df)):\n    if str(df.iloc[r, 0]).strip() == 'Production: beet sugar':\n        beet_row = r\n        break\n\nvals = [float(df.iloc[beet_row, c]) for c in cols]\nresult = sum(vals) / len(vals)"
+  },
+  {
+   "id": "ers_sugar_fiscal_year_supply_and_use#4",
+   "answer": "1736.968",
+   "program": "import pandas as pd\n\n# Sheet Table24a has 1,000 short tons\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table24a', header=None)\n\nheader_row = None\nfor r in range(len(df)):\n    if 'Items' in [str(x).strip() for x in df.iloc[r]]:\n        header_row = r\n        break\n\nyears = ['2017/18', '2018/19', '2019/20', '2020/21', '2021/22']\ncols = []\nfor col_idx in range(df.shape[1]):\n    if str(df.iloc[header_row, col_idx]).strip() in years:\n        cols.append(col_idx)\n\ntrq_row = None\nfor r in range(header_row + 1, len(df)):\n    if str(df.iloc[r, 0]).strip() == 'Program imports: tariff-rate quota':\n        trq_row = r\n        break\n\nvals = [float(df.iloc[trq_row, c]) for c in cols]\nresult = sum(vals) / len(vals)"
+  },
+  {
+   "id": "ers_sugar_fiscal_year_supply_and_use#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_sugar_fiscal_year_supply_and_use.xlsx', sheet_name='Table24a', header=None)\n\nheader_row = None\nfor r in range(len(df)):\n    if 'Items' in [str(x).strip() for x in df.iloc[r]]:\n        header_row = r\n        break\n\ncol_target = None\nfor col_idx in range(df.shape[1]):\n    if str(df.iloc[header_row, col_idx]).strip() == '2021/22':\n        col_target = col_idx\n        break\n\nbeet_row = df[df[0].astype(str).str.strip() == 'Production: beet sugar'].index[0]\ncane_row = df[df[0].astype(str).str.strip() == 'Production: cane sugar'].index[0]\n\nbeet_prod = float(df.iloc[beet_row, col_target])\ncane_prod = float(df.iloc[cane_row, col_target])\n\nresult = 'yes' if beet_prod > cane_prod else 'no'"
+  }
+ ]
+}

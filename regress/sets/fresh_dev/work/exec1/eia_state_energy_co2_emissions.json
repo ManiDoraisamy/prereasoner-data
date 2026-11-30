@@ -1,0 +1,94 @@
+{
+ "id": "eia_state_energy_co2_emissions",
+ "file": "eia_state_energy_co2_emissions.xlsx",
+ "questions": [
+  {
+   "question": "number of states including dc with lower energy co2 emissions in 2022 than in 1970",
+   "sheet": "Table 1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\nheaders = [str(int(v)) if isinstance(v, (int, float)) and not pd.isna(v) else str(v).strip() for v in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nstop_idx = data[data['State'].astype(str).str.contains('Total', case=False, na=False)].index[0]\nstates_df = data.loc[:stop_idx - 1].copy()\n\nemissions_1970 = pd.to_numeric(states_df['1970'])\nemissions_2022 = pd.to_numeric(states_df['2022'])\nresult = int((emissions_2022 < emissions_1970).sum())",
+   "qid": "eia_state_energy_co2_emissions#1",
+   "pass1": true,
+   "result": 15,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the combined 2022 energy-related carbon dioxide emissions, in million metric tons, of all states that emitted more than 200 million metric tons that year?",
+   "sheet": "Table 1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1433.7188988",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\nheaders = [str(int(v)) if isinstance(v, (int, float)) and not pd.isna(v) else str(v).strip() for v in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nstop_idx = data[data['State'].astype(str).str.contains('Total', case=False, na=False)].index[0]\nstates_df = data.loc[:stop_idx - 1].copy()\n\nemissions_2022 = pd.to_numeric(states_df['2022'])\nresult = float(emissions_2022[emissions_2022 > 200].sum())",
+   "qid": "eia_state_energy_co2_emissions#2",
+   "pass1": true,
+   "result": 1433.7188987957634,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average 2022 energy-related co2 emissions across all states and dc",
+   "sheet": "Table 1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "96.75308925490196",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\nheaders = [str(int(v)) if isinstance(v, (int, float)) and not pd.isna(v) else str(v).strip() for v in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nstop_idx = data[data['State'].astype(str).str.contains('Total', case=False, na=False)].index[0]\nstates_df = data.loc[:stop_idx - 1].copy()\n\nemissions_2022 = pd.to_numeric(states_df['2022'])\nresult = float(emissions_2022.mean())",
+   "qid": "eia_state_energy_co2_emissions#3",
+   "pass1": true,
+   "result": 96.75308926111975,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In 1970, what was the total energy-related carbon dioxide emissions, in million metric tons, for all states that emitted more than 200 million metric tons of carbon dioxide that year?",
+   "sheet": "Table 1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1769.2753496",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\nheaders = [str(int(v)) if isinstance(v, (int, float)) and not pd.isna(v) else str(v).strip() for v in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nstop_idx = data[data['State'].astype(str).str.contains('Total', case=False, na=False)].index[0]\nstates_df = data.loc[:stop_idx - 1].copy()\n\nemissions_1970 = pd.to_numeric(states_df['1970'])\nresult = float(emissions_1970[emissions_1970 > 200].sum())",
+   "qid": "eia_state_energy_co2_emissions#4",
+   "pass1": true,
+   "result": 1769.2753496033574,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three states had the highest energy-related carbon dioxide emissions in 2022?",
+   "sheet": "Table 1",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Texas\", \"California\", \"Florida\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\nheaders = [str(int(v)) if isinstance(v, (int, float)) and not pd.isna(v) else str(v).strip() for v in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nstop_idx = data[data['State'].astype(str).str.contains('Total', case=False, na=False)].index[0]\nstates_df = data.loc[:stop_idx - 1].copy()\n\nstates_df['2022'] = pd.to_numeric(states_df['2022'])\ntop3 = states_df.sort_values(by='2022', ascending=False).head(3)\nresult = top3['State'].tolist()",
+   "qid": "eia_state_energy_co2_emissions#5",
+   "pass1": true,
+   "result": [
+    "Texas",
+    "California",
+    "Florida"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "which state had higher energy co2 emissions in 2022, New York or Pennsylvania",
+   "sheet": "Table 1",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Pennsylvania",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'State'].index[0]\nheaders = [str(int(v)) if isinstance(v, (int, float)) and not pd.isna(v) else str(v).strip() for v in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nstop_idx = data[data['State'].astype(str).str.contains('Total', case=False, na=False)].index[0]\nstates_df = data.loc[:stop_idx - 1].copy()\n\nstates_df['2022'] = pd.to_numeric(states_df['2022'])\nny_val = states_df[states_df['State'] == 'New York']['2022'].values[0]\npa_val = states_df[states_df['State'] == 'Pennsylvania']['2022'].values[0]\nresult = 'Pennsylvania' if pa_val > ny_val else 'New York'",
+   "qid": "eia_state_energy_co2_emissions#6",
+   "pass1": true,
+   "result": "Pennsylvania",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

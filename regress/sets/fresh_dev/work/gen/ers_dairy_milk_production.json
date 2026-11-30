@@ -1,0 +1,66 @@
+{
+ "id": "ers_dairy_milk_production",
+ "file": "ers_dairy_milk_production.xlsx",
+ "questions": [
+  {
+   "question": "total milk output in million pounds for all fourth quarters from 2020 to 2024",
+   "sheet": "data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "277961",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\ndf['Value'] = pd.to_numeric(df['Value'], errors='coerce')\nmask = (\n    (df['Year'] >= 2020)\n    & (df['Year'] <= 2024)\n    & (df['Period'] == 'OCT-DEC')\n    & (df['Data_item'].str.strip() == 'Milk production')\n)\nresult = int(df.loc[mask, 'Value'].sum())",
+   "qid": "ers_dairy_milk_production#1"
+  },
+  {
+   "question": "average milk per cow in pounds across the 4 quarters of 2020",
+   "sheet": "data",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5941",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\ndf['Value'] = pd.to_numeric(df['Value'], errors='coerce')\nmask = (\n    (df['Year'] == 2020)\n    & (df['Aggregation'] == 'Not applicable')\n    & (df['Data_item'].str.contains('Milk per cow'))\n)\nresult = round(float(df.loc[mask, 'Value'].mean()), 2)\nif result.is_integer():\n    result = int(result)",
+   "qid": "ers_dairy_milk_production#2"
+  },
+  {
+   "question": "How many calendar quarters from 2018 through 2022 had a 16-percent protein feed value of at least $12.00 per hundredweight?",
+   "sheet": "data",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\ndf['Value'] = pd.to_numeric(df['Value'], errors='coerce')\nmask = (\n    (df['Year'] >= 2018)\n    & (df['Year'] <= 2022)\n    & (df['Aggregation'] == 'Not applicable')\n    & (df['Data_item'].str.contains('feed value', case=False))\n    & (df['Value'] >= 12.0)\n)\nresult = int(mask.sum())",
+   "qid": "ers_dairy_milk_production#3"
+  },
+  {
+   "question": "What was the total volume of milk produced in million pounds during the second quarter (April through June) across the years 2021 through 2025?",
+   "sheet": "data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "290084",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\ndf['Value'] = pd.to_numeric(df['Value'], errors='coerce')\nmask = (\n    (df['Year'] >= 2021)\n    & (df['Year'] <= 2025)\n    & (df['Period'] == 'APR-JUN')\n    & (df['Data_item'].str.strip() == 'Milk production')\n)\nresult = int(df.loc[mask, 'Value'].sum())",
+   "qid": "ers_dairy_milk_production#4"
+  },
+  {
+   "question": "In which year did the price of replacement dairy cows first reach or exceed $3,000 per head in any quarter?",
+   "sheet": "data",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2025",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\ndf['Value'] = pd.to_numeric(df['Value'], errors='coerce')\nmask = (\n    (df['Aggregation'] == 'Not applicable')\n    & (df['Data_item'].str.contains('Replacement cow price'))\n    & (df['Value'] >= 3000)\n)\nresult = str(int(df.loc[mask, 'Year'].min()))",
+   "qid": "ers_dairy_milk_production#5"
+  },
+  {
+   "question": "did us milk cow herd exceed 9.5 million head in any quarter of 2021",
+   "sheet": "data",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\ndf['Value'] = pd.to_numeric(df['Value'], errors='coerce')\nmask = (\n    (df['Year'] == 2021)\n    & (df['Aggregation'] == 'Not applicable')\n    & (df['Data_item'].str.strip() == 'Milk cow')\n)\nresult = 'yes' if (df.loc[mask, 'Value'] > 9500).any() else 'no'",
+   "qid": "ers_dairy_milk_production#6"
+  }
+ ]
+}

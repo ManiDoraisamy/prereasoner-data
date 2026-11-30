@@ -1,0 +1,94 @@
+{
+ "id": "co_building_permit_counts",
+ "file": "co_building_permit_counts.csv",
+ "questions": [
+  {
+   "question": "arapahoe county 2010 total household population in jurisdictions over 50,000 residents",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "467689",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nsubset = df[(df['countyFips'] == 5) & (df['year'] == 2010) & (df['placeFips'] > 0) & (df['totalPopulation'] > 50000)]\nresult = int(subset['householdPopulation'].sum())",
+   "qid": "co_building_permit_counts#1",
+   "pass1": true,
+   "result": 467689,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "alamosa county average population across sub-county areas in 2010",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5158",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nsubset = df[(df['countyFips'] == 3) & (df['year'] == 2010) & (df['placeFips'] > 0)]\nresult = int(subset['totalPopulation'].mean())",
+   "qid": "co_building_permit_counts#2",
+   "pass1": true,
+   "result": 5158,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In Arapahoe County, how many local jurisdictions or areas had a total population of fewer than 1,000 residents in 2010?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nsubset = df[(df['countyFips'] == 5) & (df['year'] == 2010) & (df['placeFips'] > 0) & (df['totalPopulation'] < 1000)]\nresult = int(len(subset))",
+   "qid": "co_building_permit_counts#3",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In Adams County, how many total Census Bureau building permits were issued in 2010 across communities with more than 30,000 residents?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "130",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nsubset = df[(df['countyFips'] == 1) & (df['year'] == 2010) & (df['placeFips'] > 0) & (df['totalPopulation'] > 30000)]\nresult = int(subset['cbBuildingPermit'].sum())",
+   "qid": "co_building_permit_counts#4",
+   "pass1": true,
+   "result": 130,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 adams county areas by census building permits in 2010",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Thornton (Part)\", \"Commerce City\", \"Aurora (Part)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nsubset = df[(df['countyFips'] == 1) & (df['year'] == 2010) & (df['placeFips'] > 0)]\nresult = subset.sort_values(by='cbBuildingPermit', ascending=False)['area'].head(3).tolist()",
+   "qid": "co_building_permit_counts#5",
+   "pass1": true,
+   "result": [
+    "Thornton (Part)",
+    "Commerce City",
+    "Aurora (Part)"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Commerce City and Federal Heights, which community had more vacant housing units in 2010?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Commerce City",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('co_building_permit_counts.csv')\nsubset = df[(df['countyFips'] == 1) & (df['year'] == 2010) & (df['area'].isin(['Commerce City', 'Federal Heights']))]\nresult = str(subset.sort_values(by='vacantHousingUnits', ascending=False)['area'].iloc[0])",
+   "qid": "co_building_permit_counts#6",
+   "pass1": true,
+   "result": "Commerce City",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

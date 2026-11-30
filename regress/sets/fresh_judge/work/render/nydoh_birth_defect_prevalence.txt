@@ -1,0 +1,86 @@
+FILE nydoh_birth_defect_prevalence.csv (CSV). pandas.read_csv gives 7365 data rows x 7 columns.
+Columns and pandas dtypes: Birth Year (int64); Birth Defect Name (str); Sex (str); Residence (str); Birth Defect Count (int64); Live Births (int64); Prevalence Per 10,000 Live Births (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Birth Year | B=Birth Defect Name | C=Sex | D=Residence | E=Birth Defect Count | F=Live Births | G=Prevalence Per 10,000 Live Births
+r2: A=1992 | B=Anencephalus | C=All | D=NYC | E=7 | F=131574 | G=0.53
+r3: A=1992 | B=Spina bifida without anencephalus | C=All | D=NYC | E=57 | F=131574 | G=4.33
+r4: A=1992 | B=Encephalocele | C=All | D=NYC | E=22 | F=131574 | G=1.67
+r5: A=1992 | B=Anophthalmia/microphthalmia | C=All | D=NYC | E=20 | F=131574 | G=1.52
+r6: A=1992 | B=Congenital cataract | C=All | D=NYC | E=19 | F=131574 | G=1.44
+r7: A=1992 | B=Anotia/microtia | C=All | D=NYC | E=21 | F=131574 | G=1.6
+r8: A=1992 | B=Common truncus (truncus arteriosus) | C=All | D=NYC | E=13 | F=131574 | G=0.99
+r9: A=1992 | B=Transposition of the great arteries (TGA) | C=All | D=NYC | E=11 | F=131574 | G=0.84
+r10: A=1992 | B=Dextro-transposition of great arteries (d-TGA) | C=All | D=NYC | E=8 | F=131574 | G=0.61
+r11: A=1992 | B=Tetralogy of Fallot | C=All | D=NYC | E=66 | F=131574 | G=5.02
+r12: A=1992 | B=Ventricular septal defect | C=All | D=NYC | E=417 | F=131574 | G=31.69
+r13: A=1992 | B=Atrioventricular septal defect (Endocardial\ncushion defect) | C=All | D=NYC | E=43 | F=131574 | G=3.27
+r14: A=1992 | B=Pulmonary valve atresia and stenosis | C=All | D=NYC | E=119 | F=131574 | G=9.04
+r15: A=1992 | B=Pulmonary valve atresia | C=All | D=NYC | E=10 | F=131574 | G=0.76
+r16: A=1992 | B=Tricuspid valve atresia and stenosis | C=All | D=NYC | E=16 | F=131574 | G=1.22
+r17: A=1992 | B=Tricuspid valve atresia | C=All | D=NYC | E=10 | F=131574 | G=0.76
+r18: A=1992 | B=Ebstein anomaly | C=All | D=NYC | E=3 | F=131574 | G=0.23
+r19: A=1992 | B=Aortic valve stenosis | C=All | D=NYC | E=14 | F=131574 | G=1.06
+r20: A=1992 | B=Hypoplastic left heart syndrome | C=All | D=NYC | E=21 | F=131574 | G=1.6
+r21: A=1992 | B=Coarctation of the aorta | C=All | D=NYC | E=43 | F=131574 | G=3.27
+r22: A=1992 | B=Total anomalous pulmonary venous connection | C=All | D=NYC | E=6 | F=131574 | G=0.46
+r23: A=1992 | B=Cleft palate alone | C=All | D=NYC | E=58 | F=131574 | G=4.41
+r24: A=1992 | B=Choanal atresia | C=All | D=NYC | E=25 | F=131574 | G=1.9
+r25: A=1992 | B=Esophageal atresia/tracheoesophageal fistula | C=All | D=NYC | E=37 | F=131574 | G=2.81
+r26: A=1992 | B=Rectal and large intestinal atresia/stenosis | C=All | D=NYC | E=46 | F=131574 | G=3.5
+r27: A=1992 | B=Biliary atresia | C=All | D=NYC | E=23 | F=131574 | G=1.75
+r28: A=1992 | B=Renal agenesis/hypoplasia | C=All | D=NYC | E=37 | F=131574 | G=2.81
+r29: A=1992 | B=Bladder exstrophy | C=All | D=NYC | E=3 | F=131574 | G=0.23
+r30: A=1992 | B=Gastroschisis | C=All | D=NYC | E=18 | F=131574 | G=1.37
+r31: A=1992 | B=Omphalocele | C=All | D=NYC | E=13 | F=131574 | G=0.99
+r32: A=1992 | B=Diaphragmatic hernia | C=All | D=NYC | E=26 | F=131574 | G=1.98
+r33: A=1992 | B=Trisomy 13 | C=All | D=NYC | E=17 | F=131574 | G=1.29
+r34: A=1992 | B=Trisomy 21 (Down syndrome) | C=All | D=NYC | E=170 | F=131574 | G=12.92
+r35: A=1992 | B=Trisomy 18 | C=All | D=NYC | E=23 | F=131574 | G=1.75
+... sampled rows:
+r1186: A=1996 | B=Holoprosencephaly | C=All | D=NYS excluding\nNYC | E=4 | F=140664 | G=0.28
+r1462: A=1998 | B=Clubfoot | C=All | D=NYC | E=114 | F=119883 | G=9.51
+r1510: A=1998 | B=Congenital posterior urethral valves | C=Male | D=All | E=16 | F=132267 | G=1.21
+r1909: A=2000 | B=Pulmonary valve atresia and stenosis | C=All | D=NYC | E=80 | F=120988 | G=6.61
+r2486: A=2002 | B=Choanal atresia | C=Female | D=All | E=25 | F=122323 | G=2.04
+r2650: A=2003 | B=Single ventricle | C=All | D=NYC | E=6 | F=119469 | G=0.5
+r2716: A=2003 | B=Tricuspid valve atresia | C=Female | D=All | E=8 | F=123281 | G=0.65
+r2722: A=2003 | B=Cleft palate alone | C=Female | D=All | E=66 | F=123281 | G=5.35
+r2918: A=2004 | B=Bladder exstrophy | C=Male | D=All | E=2 | F=127401 | G=0.16
+r3092: A=2005 | B=Pulmonary valve atresia and stenosis | C=All | D=NYC | E=111 | F=117086 | G=9.48
+r3318: A=2006 | B=Spina bifida without anencephalus | C=All | D=NYC | E=31 | F=119430 | G=2.6
+r3333: A=2006 | B=Ebstein anomaly | C=All | D=NYC | E=5 | F=119430 | G=0.42
+r3704: A=2007 | B=Ventricular septal defect | C=All | D=All | E=1136 | F=252662 | G=44.96
+r3896: A=2008 | B=Atrioventricular septal defect (Endocardial\ncushion defect) | C=Female | D=All | E=65 | F=121467 | G=5.35
+r4390: A=2010 | B=Trisomy 18 | C=Female | D=All | E=16 | F=118278 | G=1.35
+r4404: A=2010 | B=Spina bifida without anencephalus | C=All | D=All | E=60 | F=242914 | G=2.47
+r4503: A=2011 | B=Congenital cataract | C=All | D=NYC | E=24 | F=118719 | G=2.02
+r4620: A=2011 | B=Renal agenesis/hypoplasia | C=Female | D=All | E=47 | F=117353 | G=4.01
+r4675: A=2011 | B=Turner syndrome | C=All | D=All | E=13 | F=239736 | G=0.54
+r4897: A=2012 | B=Coarctation of the aorta | C=All | D=All | E=152 | F=239224 | G=6.35
+r5316: A=2014 | B=Transposition of the great arteries (TGA) | C=Female | D=All | E=14 | F=116829 | G=1.2
+r5452: A=2014 | B=Double outlet right ventricle | C=All | D=NYS excluding\nNYC | E=32 | F=120901 | G=2.65
+r5770: A=2016 | B=Bladder exstrophy | C=Male | D=All | E=5 | F=118978 | G=0.42
+r5916: A=2016 | B=Omphalocele | C=All | D=NYS excluding\nNYC | E=20 | F=118263 | G=1.69
+r5968: A=2017 | B=Trisomy 21 (Down syndrome) | C=All | D=NYC | E=135 | F=110682 | G=12.2
+r5994: A=2017 | B=Ventricular septal defect | C=Male | D=All | E=633 | F=117098 | G=54.06
+r6015: A=2017 | B=Trisomy 13 | C=Male | D=All | E=6 | F=117098 | G=0.51
+r6636: A=2019 | B=Omphalocele | C=All | D=NYS excluding\nNYC | E=24 | F=116242 | G=2.06
+r6692: A=2020 | B=Deletion 22q11.2 | C=All | D=NYC | E=19 | F=94857 | G=2
+r6908: A=2021 | B=Pulmonary valve atresia | C=All | D=NYC | E=6 | F=92523 | G=0.65
+... last rows:
+r7359: A=2022 | B=Congenital posterior urethral valves | C=All | D=NYS excluding\nNYC | E=16 | F=114718 | G=1.39
+r7360: A=2022 | B=Small intestinal atresia/stenosis | C=All | D=NYS excluding\nNYC | E=50 | F=114718 | G=4.36
+r7361: A=2022 | B=Cleft lip alone | C=All | D=NYS excluding\nNYC | E=30 | F=114718 | G=2.62
+r7362: A=2022 | B=Cleft lip with cleft palate | C=All | D=NYS excluding\nNYC | E=60 | F=114718 | G=5.23
+r7363: A=2022 | B=Single ventricle | C=All | D=NYS excluding\nNYC | E=24 | F=114718 | G=2.09
+r7364: A=2022 | B=Interrupted aortic arch | C=All | D=NYS excluding\nNYC | E=12 | F=114718 | G=1.05
+r7365: A=2022 | B=Double outlet right ventricle | C=All | D=NYS excluding\nNYC | E=56 | F=114718 | G=4.88
+r7366: A=2022 | B=Holoprosencephaly | C=All | D=NYS excluding\nNYC | E=13 | F=114718 | G=1.13
+... column profiles (data rows below Excel row 1):
+  A [Birth Year]: {"non_empty": 7365, "numeric": 7365, "min": "1992", "max": "2022", "sum": "14781781", "distinct": 31, "top_values": {"2016": 242, "2019": 241, "2013": 240, "2014": 240, "2015": 240, "2018": 240}}
+  B [Birth Defect Name]: {"non_empty": 7365, "distinct": 49, "top_values": {"Anencephalus": 155, "Anophthalmia/microphthalmia": 155, "Anotia/microtia": 155, "Aortic valve stenosis": 155, "Atrioventricular septal defect (Endocardial\\ncushion defect)": 155, "Biliary atresia": 155}}
+  C [Sex]: {"non_empty": 7365, "distinct": 3, "value_counts": {"All": 4477, "Male": 1460, "Female": 1428}}
+  D [Residence]: {"non_empty": 7365, "distinct": 3, "value_counts": {"All": 4385, "NYS excluding\\nNYC": 1495, "NYC": 1485}}
+  E [Birth Defect Count]: {"non_empty": 7365, "numeric": 7365, "min": "1", "max": "1459", "sum": "481168", "distinct": 482, "top_values": {"10": 216, "9": 211, "12": 208, "7": 199, "8": 189, "13": 185}}
+  F [Live Births]: {"non_empty": 7365, "numeric": 7365, "min": "92523", "max": "287481", "sum": "1089485052", "distinct": 155, "top_values": {"107821": 49, "112733": 49, "114400": 49, "116040": 49, "116242": 49, "117341": 49}}
+  G [Prevalence Per 10,000 Live Births]: {"non_empty": 7365, "numeric": 7365, "min": "0.04", "max": "103.51", "sum": "32946.73", "distinct": 1367, "top_values": {"0.65": 45, "0.33": 43, "0.67": 43, "0.59": 42, "0.92": 41, "1.23": 41}}

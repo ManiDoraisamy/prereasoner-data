@@ -1,0 +1,25 @@
+{
+ "id": "va_doe_superintendents_annual_report_table_19",
+ "answers": [
+  {
+   "id": "va_doe_superintendents_annual_report_table_19#2",
+   "answer": "508.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_doe_superintendents_annual_report_table_19.xlsx', sheet_name='Table 19', header=None)\n\nb_col = df[1].astype(str).str.strip()\nstart_idx = df[b_col == 'REGIONAL SPECIAL EDUCATION PROGRAMS'].index[0] + 1\nend_idx = df[b_col == 'REGIONAL CAREER AND TECHNICAL EDUCATION PROGRAMS'].index[0]\n\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[0], errors='coerce').notna()]\n\nresult = float(pd.to_numeric(sub_df[22], errors='coerce').sum())"
+  },
+  {
+   "id": "va_doe_superintendents_annual_report_table_19#3",
+   "answer": "14.93",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_doe_superintendents_annual_report_table_19.xlsx', sheet_name='Table 19', header=None)\n\nb_col = df[1].astype(str).str.strip()\nstart_idx = df[b_col == 'REGIONAL CAREER AND TECHNICAL EDUCATION PROGRAMS'].index[0] + 1\nend_idx = df[b_col == 'REGIONAL ALTERNATIVE EDUCATION PROGRAMS'].index[0]\n\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[0], errors='coerce').notna()]\n\nresult = float(pd.to_numeric(sub_df[18], errors='coerce').mean())"
+  },
+  {
+   "id": "va_doe_superintendents_annual_report_table_19#4",
+   "answer": "192.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_doe_superintendents_annual_report_table_19.xlsx', sheet_name='Table 19', header=None)\n\nb_col = df[1].astype(str).str.strip()\nstart_idx = df[b_col == 'REGIONAL ALTERNATIVE EDUCATION PROGRAMS'].index[0] + 1\nend_idx = df[df[0].astype(str).str.contains('STATE', case=False, na=False)].index[0]\n\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[0], errors='coerce').notna()]\n\nresult = float(pd.to_numeric(sub_df[18], errors='coerce').sum())"
+  },
+  {
+   "id": "va_doe_superintendents_annual_report_table_19#6",
+   "answer": "Colonial Beach",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_doe_superintendents_annual_report_table_19.xlsx', sheet_name='Table 19', header=None)\n\ncb_row = df[df[1].astype(str).str.strip() == 'Colonial Beach']\nwp_row = df[df[1].astype(str).str.strip() == 'West Point']\n\ncb_val = float(cb_row[22].values[0])\nwp_val = float(wp_row[22].values[0])\n\nresult = 'Colonial Beach' if cb_val > wp_val else 'West Point'"
+  }
+ ]
+}

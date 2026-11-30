@@ -1,0 +1,12 @@
+{
+ "file": "census_p60_288_table_a1.xlsx",
+ "sheets": [
+  {
+   "name": "Table A1-2024",
+   "rows": 90,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 7174
+}

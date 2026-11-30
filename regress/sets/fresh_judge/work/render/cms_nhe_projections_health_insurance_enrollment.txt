@@ -1,0 +1,73 @@
+FILE cms_nhe_projections_health_insurance_enrollment.xlsx (Excel workbook) with 1 sheet(s): ["Table 17"]
+
+### Sheet "Table 17": 68 rows x 23 columns (Excel rows 1..68, columns A..W)
+merged cells: A66:V66, A65:V65
+(whole sheet shown; Excel row numbers)
+r1: A=Table 17\nHealth Insurance Enrollment and Enrollment Growth Rates, Calendar Years, 2013-20...
+r2: N=Projected
+r3: B=2013 | C=2014 | D=2015 | E=2016 | F=2017 | G=2018 | H=2019 | I=2020 | J=2021 | K=2022 | L=2023 | M=2024 | N=2025 | O=2026 | P=2027 | Q=2028 | R=2029 | S=2030 | T=2031 | U=2032 | V=2033 | W=2034
+r4: A=Spending ($ billions)
+r5: A=Medicare | B=588.9 | C=617.3 | D=647.7 | E=675.7 | F=704.9 | G=751.6 | H=805.2 | I=833.8 | J=894.6 | K=951.7 | L=1037.3 | M=1118 | N=1204 | O=1314.6 | P=1422.7 | Q=1544.2 | R=1664.6 | S=1783.7 | T=1911.1 | U=2035.8 | V=2188.3 | W=2354.3
+r6: A=Medicaid | B=445 | C=498.2 | D=543 | E=564.9 | F=578.8 | G=596.8 | H=615.4 | I=672.5 | J=738.1 | K=809.9 | L=873.7 | M=931.7 | N=1009 | O=1057.1 | P=1077.6 | Q=1115.7 | R=1172.1 | S=1226.4 | T=1290.6 | U=1359 | V=1433.8 | W=1518.6
+r7: A=CHIP | B=13.5 | C=13.2 | D=14.7 | E=16.8 | F=18.1 | G=18.6 | H=19.9 | I=21.2 | J=22.5 | K=23.7 | L=24.6 | M=31 | N=35.1 | O=37.9 | P=39.5 | Q=41.2 | R=43 | S=45 | T=47.1 | U=49.4 | V=51.8 | W=54.4
+r8: A=Other Public | B=358.6 | C=370.3 | D=381.3 | E=392.6 | F=408.5 | G=425.5 | H=448.2 | I=764.3 | J=661.6 | K=623.7 | L=586 | M=591 | N=601.8 | O=617 | P=636.2 | Q=659.8 | R=683.3 | S=708.3 | T=734.4 | U=761.7 | V=790.5 | W=820.2
+r9: A=Private Health Insurance1 | B=880.2 | C=926.8 | D=981.9 | E=1037 | F=1081.4 | G=1142.8 | H=1179.3 | I=1184.3 | J=1263.1 | K=1358.6 | L=1511.2 | M=1644.6 | N=1779 | O=1891.1 | P=1979.1 | Q=2067.2 | R=2153.6 | S=2248.3 | T=2347.2 | U=2451.8 | V=2565.7 | W=2678.4
+r10: A=Employer-sponsored Insurance | B=829.1 | C=845.4 | D=880.5 | E=926.8 | F=965.7 | G=1013.1 | H=1050.3 | I=1052.7 | J=1120.9 | K=1203.9 | L=1333.5 | M=1429.1 | N=1549.8 | O=1650.5 | P=1732.9 | Q=1820.4 | R=1896.9 | S=1978 | T=2058.6 | U=2148.4 | V=2246.7 | W=2343.1
+r11: A=Direct Purchase2 | B=51.1 | C=81.3 | D=101.4 | E=110.2 | F=115.7 | G=129.7 | H=129 | I=131.5 | J=142.2 | K=154.7 | L=177.6 | M=215.5 | N=229.3 | O=240.6 | P=246.2 | Q=246.8 | R=256.7 | S=270.3 | T=288.6 | U=303.5 | V=319 | W=335.3
+r12: A=Uninsured3 | B=— | C=— | D=— | E=— | F=— | G=— | H=— | I=— | J=— | K=— | L=— | M=— | N=— | O=— | P=— | Q=— | R=— | S=— | T=— | U=— | V=— | W=—
+r13: A=Enrollment (in millions)
+r14: A=Medicare | B=51.3 | C=52.8 | D=54.3 | E=55.8 | F=57.2 | G=58.7 | H=60.2 | I=61.6 | J=62.6 | K=63.8 | L=65.2 | M=66.6 | N=67.8 | O=69.2 | P=70.8 | Q=72.5 | R=73.8 | S=75 | T=75.9 | U=76.7 | V=77.4 | W=78.1
+r15: A=Medicaid | B=59.1 | C=66.8 | D=71.5 | E=73.5 | F=74 | G=73.4 | H=72.9 | I=76.2 | J=84.7 | K=91.1 | L=92.2 | M=84.3 | N=81.1 | O=80.8 | P=78.5 | Q=78.2 | R=78.7 | S=79 | T=79.6 | U=80.2 | V=80.9 | W=81.8
+r16: A=CHIP | B=6 | C=5.9 | D=6 | E=6.5 | F=6.8 | G=7 | H=7.2 | I=7.2 | J=7.2 | K=7.2 | L=7.3 | M=7.3 | N=7.3 | O=7.4 | P=7.4 | Q=7.4 | R=7.4 | S=7.5 | T=7.6 | U=7.6 | V=7.7 | W=7.8
+r17: A=Other Public | B=— | C=— | D=— | E=— | F=— | G=— | H=— | I=— | J=— | K=— | L=— | M=— | N=— | O=— | P=— | Q=— | R=— | S=— | T=— | U=— | V=— | W=—
+r18: A=Private Health Insurance1 | B=191 | C=194.8 | D=200.4 | E=201.9 | F=202.2 | G=200.7 | H=202.1 | I=200.1 | J=200.8 | K=204 | L=207 | M=214.3 | N=217.1 | O=213.3 | P=213.4 | Q=212.6 | R=212.3 | S=212.3 | T=213.1 | U=213.1 | V=212.9 | W=212.7
+r19: A=Employer-sponsored Insurance | B=169.2 | C=169.8 | D=172.2 | E=173.1 | F=175.6 | G=175.2 | H=176.4 | I=174 | J=173.6 | K=175.1 | L=175.6 | M=178.6 | N=179.9 | O=179.8 | P=180 | Q=180.4 | R=180.1 | S=179.8 | T=179.5 | U=179.2 | V=178.9 | W=178.5
+r20: A=Direct Purchase2 | B=22.6 | C=26 | D=29.4 | E=29.8 | F=27.7 | G=26.8 | H=26.8 | I=27.5 | J=28.6 | K=30 | L=32.5 | M=36.7 | N=38.3 | O=34.5 | P=34.3 | Q=33.1 | R=33.1 | S=33.3 | T=34.5 | U=34.7 | V=34.8 | W=35
+r21: A=Uninsured3 | B=44.3 | C=35.6 | D=29.7 | E=28.9 | F=30 | G=30.8 | H=31.9 | I=31.4 | J=28.7 | K=26.8 | L=25.2 | M=28 | N=28.6 | O=31.6 | P=32.9 | Q=33.3 | R=33.1 | S=33.1 | T=32.7 | U=33 | V=33.3 | W=33.5
+r22: A=Insured Share of US Population4 | B=0.86 | C=0.888 | D=0.908 | E=0.911 | F=0.908 | G=0.907 | H=0.904 | I=0.906 | J=0.914 | K=0.92 | L=0.925 | M=0.918 | N=0.917 | O=0.908 | P=0.905 | Q=0.904 | R=0.904 | S=0.905 | T=0.906 | U=0.906 | V=0.905 | W=0.905
+r23: A=Spending per Enrollee ($)
+r24: A=Medicare | B=11483 | C=11683 | D=11929 | E=12119 | F=12319 | G=12795 | H=13366 | I=13547 | J=14293 | K=14921 | L=15915 | M=16779 | N=17751 | O=18983 | P=20096 | Q=21310 | R=22543 | S=23789 | T=25185 | U=26552 | V=28277 | W=30129
+r25: A=Medicaid | B=7532 | C=7463 | D=7596 | E=7690 | F=7825 | G=8131 | H=8446 | I=8823 | J=8713 | K=8893 | L=9473 | M=11050 | N=12442 | O=13082 | P=13730 | Q=14266 | R=14901 | S=15526 | T=16214 | U=16939 | V=17730 | W=18554
+r26: A=CHIP | B=2259 | C=2235 | D=2453 | E=2578 | F=2651 | G=2643 | H=2779 | I=2958 | J=3117 | K=3302 | L=3388 | M=4236 | N=4788 | O=5158 | P=5361 | Q=5567 | R=5784 | S=6005 | T=6228 | U=6469 | V=6720 | W=6972
+r27: A=Other Public | B=— | C=— | D=— | E=— | F=— | G=— | H=— | I=— | J=— | K=— | L=— | M=— | N=— | O=— | P=— | Q=— | R=— | S=— | T=— | U=— | V=— | W=—
+r28: A=Private Health Insurance1 | B=4609 | C=4758 | D=4901 | E=5137 | F=5349 | G=5695 | H=5835 | I=5918 | J=6290 | K=6661 | L=7300 | M=7676 | N=8196 | O=8864 | P=9274 | Q=9725 | R=10143 | S=10592 | T=11013 | U=11506 | V=12053 | W=12595
+r29: A=Employer-sponsored Insurance | B=4901 | C=4980 | D=5113 | E=5354 | F=5500 | G=5783 | H=5955 | I=6049 | J=6456 | K=6877 | L=7595 | M=8000 | N=8616 | O=9181 | P=9627 | Q=10093 | R=10533 | S=11001 | T=11469 | U=11986 | V=12559 | W=13124
+r30: A=Direct Purchase2 | B=2263 | C=3134 | D=3454 | E=3695 | F=4175 | G=4831 | H=4812 | I=4791 | J=4979 | K=5149 | L=5458 | M=5871 | N=5994 | O=6969 | P=7174 | Q=7456 | R=7752 | S=8115 | T=8364 | U=8743 | V=9158 | W=9589
+r31: A=Uninsured3 | B=— | C=— | D=— | E=— | F=— | G=— | H=— | I=— | J=— | K=— | L=— | M=— | N=— | O=— | P=— | Q=— | R=— | S=— | T=— | U=— | V=— | W=—
+r32: A=Annual Growth Rates (%)
+r33: A=Spending
+r34: A=Medicare | B=— | C=0.048 | D=0.049 | E=0.043 | F=0.043 | G=0.066 | H=0.071 | I=0.036 | J=0.073 | K=0.064 | L=0.09 | M=0.078 | N=0.077 | O=0.092 | P=0.082 | Q=0.085 | R=0.078 | S=0.072 | T=0.071 | U=0.065 | V=0.075 | W=0.076
+r35: A=Medicaid | B=— | C=12 | D=9 | E=4 | F=2.5 | G=3.1 | H=3.1 | I=9.3 | J=9.7 | K=9.7 | L=7.9 | M=6.6 | N=8.3 | O=4.8 | P=1.9 | Q=3.5 | R=5.1 | S=4.6 | T=5.2 | U=5.3 | V=5.5 | W=5.9
+r36: A=CHIP | B=— | C=-2.1 | D=11.6 | E=13.8 | F=7.8 | G=3 | H=7 | I=6.4 | J=5.9 | K=5.8 | L=3.7 | M=25.9 | N=13.3 | O=8 | P=4.2 | Q=4.2 | R=4.5 | S=4.6 | T=4.7 | U=4.8 | V=4.9 | W=4.9
+r37: A=Other Public | B=— | C=3.3 | D=3 | E=3 | F=4.1 | G=4.1 | H=5.4 | I=70.5 | J=-13.4 | K=-5.7 | L=-6 | M=0.9 | N=1.8 | O=2.5 | P=3.1 | Q=3.7 | R=3.6 | S=3.7 | T=3.7 | U=3.7 | V=3.8 | W=3.8
+r38: A=Private Health Insurance1 | B=— | C=5.3 | D=6 | E=5.6 | F=4.3 | G=5.7 | H=3.2 | I=0.4 | J=6.7 | K=7.6 | L=11.2 | M=8.8 | N=8.2 | O=6.3 | P=4.7 | Q=4.4 | R=4.2 | S=4.4 | T=4.4 | U=4.5 | V=4.6 | W=4.4
+r39: A=Employer-sponsored Insurance | B=— | C=2 | D=4.2 | E=5.3 | F=4.2 | G=4.9 | H=3.7 | I=0.2 | J=6.5 | K=7.4 | L=10.8 | M=7.2 | N=8.4 | O=6.5 | P=5 | Q=5.1 | R=4.2 | S=4.3 | T=4.1 | U=4.4 | V=4.6 | W=4.3
+r40: A=Direct Purchase2 | B=— | C=59.3 | D=24.7 | E=8.7 | F=5 | G=12.1 | H=-0.5 | I=1.9 | J=8.1 | K=8.8 | L=14.8 | M=21.3 | N=6.4 | O=4.9 | P=2.3 | Q=0.2 | R=4 | S=5.3 | T=6.8 | U=5.1 | V=5.1 | W=5.1
+r41: A=Uninsured3 | B=— | C=— | D=— | E=— | F=— | G=— | H=— | I=— | J=— | K=— | L=— | M=— | N=— | O=— | P=— | Q=— | R=— | S=— | T=— | U=— | V=— | W=—
+r42: A=Enrollment
+r43: A=Medicare | B=— | C=0.03 | D=0.028 | E=0.027 | F=0.026 | G=0.027 | H=0.026 | I=0.022 | J=0.017 | K=0.019 | L=0.022 | M=0.022 | N=0.018 | O=0.021 | P=0.022 | Q=0.024 | R=0.019 | S=0.015 | T=0.012 | U=0.01 | V=0.009 | W=0.01
+r44: A=Medicaid | B=— | C=13 | D=7.1 | E=2.7 | F=0.7 | G=-0.8 | H=-0.7 | I=4.6 | J=11.1 | K=7.5 | L=1.3 | M=-8.6 | N=-3.8 | O=-0.4 | P=-2.9 | Q=-0.4 | R=0.6 | S=0.4 | T=0.8 | U=0.8 | V=0.8 | W=1.2
+r45: A=CHIP | B=— | C=-1.1 | D=1.7 | E=8.3 | F=4.8 | G=3.3 | H=1.8 | I=0 | J=0.5 | K=-0.2 | L=1.1 | M=0.7 | N=0.2 | O=0.3 | P=0.2 | Q=0.4 | R=0.5 | S=0.8 | T=1 | U=0.9 | V=1 | W=1.1
+r46: A=Other Public | B=— | C=— | D=— | E=— | F=— | G=— | H=— | I=— | J=— | K=— | L=— | M=— | N=— | O=— | P=— | Q=— | R=— | S=— | T=— | U=— | V=— | W=—
+r47: A=Private Health Insurance1 | B=— | C=2 | D=2.9 | E=0.8 | F=0.2 | G=-0.8 | H=0.7 | I=-1 | J=0.3 | K=1.6 | L=1.5 | M=3.5 | N=1.3 | O=-1.7 | P=0 | Q=-0.4 | R=-0.1 | S=0 | T=0.4 | U=0 | V=-0.1 | W=-0.1
+r48: A=Employer-sponsored Insurance | B=— | C=0.3 | D=1.4 | E=0.5 | F=1.4 | G=-0.2 | H=0.7 | I=-1.3 | J=-0.3 | K=0.8 | L=0.3 | M=1.7 | N=0.7 | O=-0.1 | P=0.1 | Q=0.2 | R=-0.2 | S=-0.2 | T=-0.2 | U=-0.1 | V=-0.2 | W=-0.2
+r49: A=Direct Purchase2 | B=— | C=15.1 | D=13.1 | E=1.6 | F=-7.1 | G=-3.1 | H=-0.1 | I=2.4 | J=4.1 | K=5.2 | L=8.3 | M=12.8 | N=4.2 | O=-9.8 | P=-0.6 | Q=-3.6 | R=0.1 | S=0.6 | T=3.6 | U=0.6 | V=0.4 | W=0.4
+r50: A=Uninsured3 | B=— | C=-19.5 | D=-16.6 | E=-2.7 | F=3.7 | G=2.5 | H=3.8 | I=-1.8 | J=-8.6 | K=-6.4 | L=-6 | M=11.1 | N=2 | O=10.7 | P=4 | Q=1.2 | R=-0.6 | S=0 | T=-1.1 | U=0.8 | V=1 | W=0.5
+r51: A=Insured Share of US Population4 | B=— | C=3.3 | D=2.2 | E=0.4 | F=-0.3 | G=-0.2 | H=-0.3 | I=0.2 | J=0.9 | K=0.7 | L=0.6 | M=-0.8 | N=-0.1 | O=-1 | P=-0.4 | Q=-0.1 | R=0.1 | S=0 | T=0.1 | U=0 | V=-0.1 | W=0
+r52: A=Spending per Enrollee
+r53: A=Medicare | B=— | C=0.017 | D=0.021 | E=0.016 | F=0.017 | G=0.039 | H=0.045 | I=0.013 | J=0.055 | K=0.044 | L=0.067 | M=0.054 | N=0.058 | O=0.069 | P=0.059 | Q=0.06 | R=0.058 | S=0.055 | T=0.059 | U=0.054 | V=0.065 | W=0.065
+r54: A=Medicaid | B=— | C=-0.9 | D=1.8 | E=1.2 | F=1.8 | G=3.9 | H=3.9 | I=4.5 | J=-1.2 | K=2.1 | L=6.5 | M=16.6 | N=12.6 | O=5.1 | P=4.9 | Q=3.9 | R=4.4 | S=4.2 | T=4.4 | U=4.5 | V=4.7 | W=4.6
+r55: A=CHIP | B=— | C=-1 | D=9.7 | E=5.1 | F=2.8 | G=-0.3 | H=5.1 | I=6.5 | J=5.4 | K=6 | L=2.6 | M=25 | N=13 | O=7.7 | P=3.9 | Q=3.8 | R=3.9 | S=3.8 | T=3.7 | U=3.9 | V=3.9 | W=3.7
+r56: A=Other Public | B=— | C=— | D=— | E=— | F=— | G=— | H=— | I=— | J=— | K=— | L=— | M=— | N=— | O=— | P=— | Q=— | R=— | S=— | T=— | U=— | V=— | W=—
+r57: A=Private Health Insurance1 | B=— | C=3.2 | D=3 | E=4.8 | F=4.1 | G=6.5 | H=2.4 | I=1.4 | J=6.3 | K=5.9 | L=9.6 | M=5.2 | N=6.8 | O=8.2 | P=4.6 | Q=4.9 | R=4.3 | S=4.4 | T=4 | U=4.5 | V=4.8 | W=4.5
+r58: A=Employer-sponsored Insurance | B=— | C=1.6 | D=2.7 | E=4.7 | F=2.7 | G=5.1 | H=3 | I=1.6 | J=6.7 | K=6.5 | L=10.4 | M=5.3 | N=7.7 | O=6.6 | P=4.9 | Q=4.8 | R=4.4 | S=4.4 | T=4.3 | U=4.5 | V=4.8 | W=4.5
+r59: A=Direct Purchase2 | B=— | C=38.5 | D=10.2 | E=7 | F=13 | G=15.7 | H=-0.4 | I=-0.4 | J=3.9 | K=3.4 | L=6 | M=7.6 | N=2.1 | O=16.3 | P=2.9 | Q=3.9 | R=4 | S=4.7 | T=3.1 | U=4.5 | V=4.7 | W=4.7
+r60: A=Uninsured3 | B=— | C=— | D=— | E=— | F=— | G=— | H=— | I=— | J=— | K=— | L=— | M=— | N=— | O=— | P=— | Q=— | R=— | S=— | T=— | U=— | V=— | W=—
+r61: A=Private Health Insurance spending per enrollee ($)\n(excluding Medigap)5 | B=4720 | C=4881 | D=5043 | E=5297 | F=5514 | G=5888 | H=6040 | I=6131 | J=6518 | K=6912 | L=7581 | M=7964 | N=8503 | O=9222 | P=9659 | Q=10135 | R=10578 | S=11051 | T=11491 | U=12009 | V=12584 | W=13155
+r62: A=1The total private health insurance category includes employer-sponsored insurance and dir...
+r63: A=2Direct purchase includes those with Medicare supplemental coverage and individually-purch...
+r64: A=3Uninsured spending on healthcare cannot be estimated or projected due to data limitations...
+r65: A=4Population estimates reflect the U.S. Bureau of Census definition for resident-based popu...
+r66: A=5Category is limited to only those sources that represent primary insurance coverage, thus...
+r67: A=NOTES:  Numbers may not add to totals because of rounding.  "—" Not applicable.
+r68: A=SOURCE:  Centers for Medicare & Medicaid Services, Office of the Actuary, National Health ...

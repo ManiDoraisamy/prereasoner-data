@@ -1,0 +1,88 @@
+FILE de_influenza_vaccinations.csv (CSV). pandas.read_csv gives 36562 data rows x 9 columns.
+Columns and pandas dtypes: location (str); county (str); indicator (str); value (float64); start_date (str); end_date (str); date_used (float64); unit (str); age_adjusted (bool)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=location | B=county | C=indicator | D=value | E=start_date | F=end_date | G=date_used | H=unit | I=age_adjusted
+r2: A=Camden | B=Kent County | C=Percentage Vaccinated | D=1 | E=08/01/2022 12:00:00 AM | F=08/31/2022 12:00:00 AM | H=percentage | I=False
+r3: A=Camden | B=Kent County | C=Percentage Vaccinated | D=10.2 | E=09/01/2022 12:00:00 AM | F=09/30/2022 12:00:00 AM | H=percentage | I=False
+r4: A=Camden | B=Kent County | C=Percentage Vaccinated | D=25.9 | E=10/01/2022 12:00:00 AM | F=10/31/2022 12:00:00 AM | H=percentage | I=False
+r5: A=Camden | B=Kent County | C=Percentage Vaccinated | D=32.7 | E=11/01/2022 12:00:00 AM | F=11/30/2022 12:00:00 AM | H=percentage | I=False
+r6: A=Camden | B=Kent County | C=Percentage Vaccinated | D=35.9 | E=12/01/2022 12:00:00 AM | F=12/31/2022 12:00:00 AM | H=percentage | I=False
+r7: A=Camden | B=Kent County | C=Percentage Vaccinated | D=37.2 | E=01/01/2023 12:00:00 AM | F=01/31/2023 12:00:00 AM | H=percentage | I=False
+r8: A=Camden | B=Kent County | C=Percentage Vaccinated | D=38.1 | E=02/01/2023 12:00:00 AM | F=02/28/2023 12:00:00 AM | H=percentage | I=False
+r9: A=Camden | B=Kent County | C=Percentage Vaccinated | D=38.4 | E=03/01/2023 12:00:00 AM | F=03/31/2023 12:00:00 AM | H=percentage | I=False
+r10: A=Camden | B=Kent County | C=Percentage Vaccinated | D=38.4 | E=04/01/2023 12:00:00 AM | F=04/30/2023 12:00:00 AM | H=percentage | I=False
+r11: A=Camden | B=Kent County | C=Percentage Vaccinated | D=1.2 | E=08/01/2023 12:00:00 AM | F=08/31/2023 12:00:00 AM | H=percentage | I=False
+r12: A=Camden | B=Kent County | C=Percentage Vaccinated | D=9.5 | E=09/01/2023 12:00:00 AM | F=09/30/2023 12:00:00 AM | H=percentage | I=False
+r13: A=Camden | B=Kent County | C=Percentage Vaccinated | D=23.3 | E=10/01/2023 12:00:00 AM | F=10/31/2023 12:00:00 AM | H=percentage | I=False
+r14: A=Camden | B=Kent County | C=Percentage Vaccinated | D=29.5 | E=11/01/2023 12:00:00 AM | F=11/30/2023 12:00:00 AM | H=percentage | I=False
+r15: A=Camden | B=Kent County | C=Percentage Vaccinated | D=31.7 | E=12/01/2023 12:00:00 AM | F=12/31/2023 12:00:00 AM | H=percentage | I=False
+r16: A=Camden | B=Kent County | C=Percentage Vaccinated | D=33.5 | E=01/01/2024 12:00:00 AM | F=01/31/2024 12:00:00 AM | H=percentage | I=False
+r17: A=Camden | B=Kent County | C=Percentage Vaccinated | D=34.2 | E=02/01/2024 12:00:00 AM | F=02/29/2024 12:00:00 AM | H=percentage | I=False
+r18: A=Camden | B=Kent County | C=Percentage Vaccinated | D=34.7 | E=03/01/2024 12:00:00 AM | F=03/31/2024 12:00:00 AM | H=percentage | I=False
+r19: A=Camden | B=Kent County | C=Percentage Vaccinated | D=34.9 | E=04/01/2024 12:00:00 AM | F=04/30/2024 12:00:00 AM | H=percentage | I=False
+r20: A=Camden | B=Kent County | C=Percentage Vaccinated | D=1.1 | E=08/01/2024 12:00:00 AM | F=08/31/2024 12:00:00 AM | H=percentage | I=False
+r21: A=Camden | B=Kent County | C=Percentage Vaccinated | D=7.4 | E=09/01/2024 12:00:00 AM | F=09/30/2024 12:00:00 AM | H=percentage | I=False
+r22: A=Camden | B=Kent County | C=Percentage Vaccinated | D=17.5 | E=10/01/2024 12:00:00 AM | F=10/31/2024 12:00:00 AM | H=percentage | I=False
+r23: A=Camden | B=Kent County | C=Percentage Vaccinated | D=22.1 | E=11/01/2024 12:00:00 AM | F=11/30/2024 12:00:00 AM | H=percentage | I=False
+r24: A=Camden | B=Kent County | C=Percentage Vaccinated | D=23.8 | E=12/01/2024 12:00:00 AM | F=12/31/2024 12:00:00 AM | H=percentage | I=False
+r25: A=Camden | B=Kent County | C=Percentage Vaccinated | D=25.4 | E=01/01/2025 12:00:00 AM | F=01/31/2025 12:00:00 AM | H=percentage | I=False
+r26: A=Camden | B=Kent County | C=Percentage Vaccinated | D=26.1 | E=02/01/2025 12:00:00 AM | F=02/28/2025 12:00:00 AM | H=percentage | I=False
+r27: A=Camden | B=Kent County | C=Percentage Vaccinated | D=26.5 | E=03/01/2025 12:00:00 AM | F=03/31/2025 12:00:00 AM | H=percentage | I=False
+r28: A=Camden | B=Kent County | C=Percentage Vaccinated | D=26.7 | E=04/01/2025 12:00:00 AM | F=04/30/2025 12:00:00 AM | H=percentage | I=False
+r29: A=Camden | B=Kent County | C=Percentage Vaccinated | D=0.6 | E=08/01/2025 12:00:00 AM | F=08/31/2025 12:00:00 AM | H=percentage | I=False
+r30: A=Camden | B=Kent County | C=Percentage Vaccinated | D=6.7 | E=09/01/2025 12:00:00 AM | F=09/30/2025 12:00:00 AM | H=percentage | I=False
+r31: A=Camden | B=Kent County | C=Percentage Vaccinated | D=15.7 | E=10/01/2025 12:00:00 AM | F=10/31/2025 12:00:00 AM | H=percentage | I=False
+r32: A=Camden | B=Kent County | C=Flu Vaccine Doses Administered | D=36 | E=08/01/2022 12:00:00 AM | F=08/31/2022 12:00:00 AM | H=people | I=False
+r33: A=Camden | B=Kent County | C=Flu Vaccine Doses Administered | D=360 | E=09/01/2022 12:00:00 AM | F=09/30/2022 12:00:00 AM | H=people | I=False
+r34: A=Camden | B=Kent County | C=Flu Vaccine Doses Administered | D=915 | E=10/01/2022 12:00:00 AM | F=10/31/2022 12:00:00 AM | H=people | I=False
+r35: A=Camden | B=Kent County | C=Flu Vaccine Doses Administered | D=1155 | E=11/01/2022 12:00:00 AM | F=11/30/2022 12:00:00 AM | H=people | I=False
+... sampled rows:
+r4376: A=State Senate District 17 | B=Kent County | C=Flu Vaccine Doses Administered (Age: 65+) | D=5028 | E=04/01/2023 12:00:00 AM | F=04/30/2023 12:00:00 AM | H=people | I=False
+r4772: A=Zip Code 19901 | B=Kent County | C=Percentage Vaccinated (Age: 18-34) | D=0.9 | E=09/01/2025 12:00:00 AM | F=09/30/2025 12:00:00 AM | H=percentage | I=False
+r9242: A=Census Tract 148.09 | B=New Castle County | C=Flu Vaccine Doses Administered | D=2689 | E=04/01/2023 12:00:00 AM | F=04/30/2023 12:00:00 AM | H=people | I=False
+r10114: A=Census Tract 164.01 | B=New Castle County | C=Flu Vaccine Doses Administered | D=1536 | E=02/01/2025 12:00:00 AM | F=02/28/2025 12:00:00 AM | H=people | I=False
+r10673: A=Elsmere | B=New Castle County | C=Percentage Vaccinated | D=0.3 | E=08/01/2022 12:00:00 AM | F=08/31/2022 12:00:00 AM | H=percentage | I=False
+r11445: A=New Castle County | B=New Castle County | C=Percentage Vaccinated (Age: 0-4) | D=41.6 | E=04/01/2023 12:00:00 AM | F=04/30/2023 12:00:00 AM | H=percentage | I=False
+r11479: A=New Castle County | B=New Castle County | C=Flu Vaccine Doses Administered (Age: 12-17) | D=3797 | E=10/01/2025 12:00:00 AM | F=10/31/2025 12:00:00 AM | H=people | I=False
+r11833: A=New Castle County | B=New Castle County | C=Percentage Vaccinated | D=0.5 | E=08/01/2025 12:00:00 AM | F=08/31/2025 12:00:00 AM | H=percentage | I=False
+r13518: A=State House District 22 | B=New Castle County | C=Percentage Vaccinated (Age: 65+) | D=25.6 | E=09/01/2022 12:00:00 AM | F=09/30/2022 12:00:00 AM | H=percentage | I=False
+r13558: A=State House District 22 | B=New Castle County | C=Percentage Vaccinated | D=45.1 | E=03/01/2023 12:00:00 AM | F=03/31/2023 12:00:00 AM | H=percentage | I=False
+r14639: A=State House District 5 | B=New Castle County | C=Flu Vaccine Doses Administered (Age: 50-64) | D=1152 | E=12/01/2022 12:00:00 AM | F=12/31/2022 12:00:00 AM | H=people | I=False
+r15022: A=State House District 7 | B=New Castle County | C=Flu Vaccine Doses Administered | D=139 | E=08/01/2022 12:00:00 AM | F=08/31/2022 12:00:00 AM | H=people | I=False
+r17375: A=State Senate District 8 | B=New Castle County | C=Flu Vaccine Doses Administered (Age: 18-34) | D=1894 | E=12/01/2023 12:00:00 AM | F=12/31/2023 12:00:00 AM | H=people | I=False
+r19642: A=Zip Code 19711 | B=New Castle County | C=Flu Vaccine Doses Administered (Age: 18-34) | D=1615 | E=10/01/2022 12:00:00 AM | F=10/31/2022 12:00:00 AM | H=people | I=False
+r20124: A=Zip Code 19713 | B=New Castle County | C=Percentage Vaccinated (Age: 50-64) | D=27.5 | E=01/01/2024 12:00:00 AM | F=01/31/2024 12:00:00 AM | H=percentage | I=False
+r20951: A=Zip Code 19802 | B=New Castle County | C=Percentage Vaccinated (Age: 18-34) | D=4.8 | E=10/01/2022 12:00:00 AM | F=10/31/2022 12:00:00 AM | H=percentage | I=False
+r21479: A=Zip Code 19804 | B=New Castle County | C=Flu Vaccine Doses Administered | D=1143 | E=09/01/2023 12:00:00 AM | F=09/30/2023 12:00:00 AM | H=people | I=False
+r21524: A=Zip Code 19804 | B=New Castle County | C=Percentage Vaccinated | D=24.4 | E=03/01/2025 12:00:00 AM | F=03/31/2025 12:00:00 AM | H=percentage | I=False
+r23099: A=Census Tract 504.01 | B=Sussex County | C=Percentage Vaccinated | D=17.9 | E=10/01/2022 12:00:00 AM | F=10/31/2022 12:00:00 AM | H=percentage | I=False
+r24489: A=Ocean View | B=Sussex County | C=Percentage Vaccinated | D=0.9 | E=08/01/2023 12:00:00 AM | F=08/31/2023 12:00:00 AM | H=percentage | I=False
+r26297: A=State Senate District 21 | B=Sussex County | C=Percentage Vaccinated (Age: 50-64) | D=17.3 | E=12/01/2023 12:00:00 AM | F=12/31/2023 12:00:00 AM | H=percentage | I=False
+r26418: A=State Senate District 6 | B=Sussex County | C=Flu Vaccine Doses Administered (Age: 18-34) | D=181 | E=09/01/2023 12:00:00 AM | F=09/30/2023 12:00:00 AM | H=people | I=False
+r29382: A=Census Tract 143.02 | C=Flu Vaccine Doses Administered | D=237 | E=09/01/2023 12:00:00 AM | F=09/30/2023 12:00:00 AM | H=people | I=False
+r30918: A=Census Tract 507.07 | C=Percentage Vaccinated | D=8.5 | E=09/01/2025 12:00:00 AM | F=09/30/2025 12:00:00 AM | H=percentage | I=False
+r31629: A=Delaware | C=Percentage Vaccinated | D=0.4 | E=08/25/2019 12:00:00 AM | F=08/31/2019 12:00:00 AM | H=percentage | I=False
+r32599: A=Delaware | C=Flu Vaccine Doses Administered (Age: 12-17) | D=26207 | E=06/20/2021 12:00:00 AM | F=06/26/2021 12:00:00 AM | H=people | I=False
+r34875: A=Delaware | C=Flu Vaccine Doses Administered (Age: 5-11) | D=103 | E=08/16/2020 12:00:00 AM | F=08/22/2020 12:00:00 AM | H=people | I=False
+r34982: A=Delaware | C=Flu Vaccine Doses Administered (Age: 5-11) | D=21129 | E=01/08/2023 12:00:00 AM | F=01/14/2023 12:00:00 AM | H=people | I=False
+r35527: A=Delaware | C=Flu Vaccine Doses Administered (Age: 65+) | D=116658 | E=02/06/2022 12:00:00 AM | F=02/12/2022 12:00:00 AM | H=people | I=False
+r35776: A=Delaware | C=Percentage Vaccinated (Age: 65+) | D=63.2 | E=03/21/2021 12:00:00 AM | F=03/27/2021 12:00:00 AM | H=percentage | I=False
+... last rows:
+r36556: A=Delaware | C=Percentage Vaccinated | D=7.2 | E=09/28/2025 12:00:00 AM | F=10/04/2025 12:00:00 AM | H=percentage | I=False
+r36557: A=Delaware | C=Percentage Vaccinated | D=10 | E=10/05/2025 12:00:00 AM | F=10/11/2025 12:00:00 AM | H=percentage | I=False
+r36558: A=Delaware | C=Percentage Vaccinated | D=12.3 | E=10/12/2025 12:00:00 AM | F=10/18/2025 12:00:00 AM | H=percentage | I=False
+r36559: A=Delaware | C=Percentage Vaccinated | D=14.4 | E=10/19/2025 12:00:00 AM | F=10/25/2025 12:00:00 AM | H=percentage | I=False
+r36560: A=Delaware | C=Percentage Vaccinated | D=16.2 | E=10/26/2025 12:00:00 AM | F=11/01/2025 12:00:00 AM | H=percentage | I=False
+r36561: A=Delaware | C=Percentage Vaccinated | D=17.5 | E=11/02/2025 12:00:00 AM | F=11/08/2025 12:00:00 AM | H=percentage | I=False
+r36562: A=Delaware | C=Percentage Vaccinated | D=18.6 | E=11/09/2025 12:00:00 AM | F=11/15/2025 12:00:00 AM | H=percentage | I=False
+r36563: A=Delaware | C=Percentage Vaccinated | D=19.5 | E=11/16/2025 12:00:00 AM | F=11/22/2025 12:00:00 AM | H=percentage | I=False
+... column profiles (data rows below Excel row 1):
+  A [location]: {"non_empty": 36562, "distinct": 374, "top_values": {"Delaware": 4939, "Sussex County": 470, "New Castle County": 442, "Zip Code 19702": 422, "Kent County": 420, "Zip Code 19711": 358}}
+  B [county]: {"non_empty": 29106, "distinct": 3, "value_counts": {"New Castle County": 16383, "Kent County": 6423, "Sussex County": 6300}}
+  C [indicator]: {"non_empty": 36562, "distinct": 16, "value_counts": {"Percentage Vaccinated": 13337, "Flu Vaccine Doses Administered": 6636, "Flu Vaccine Doses Administered (Age: 50-64)": 2149, "Percentage Vaccinated (Age: 50-64)": 2073, "Flu Vaccine Doses Administered (Age: 65+)": 1849, "Percentage Vaccinated (Age: 65+)": 1823, "Percentage Vaccinated (Age: 18-34)": 1590, "Flu Vaccine Doses Administered (Age: 18-34)": 1562, "Flu Vaccine Doses Administered (Age: 35-49)": 1342, "Percentage Vaccinated (Age: 35-49)": 1333, "Flu Vaccine Doses Administered (Age: 12-17)": 521, "Percentage Vaccinated (Age: 12-17)": 519, "Flu Vaccine Doses Administered (Age: 5-11)": 501, "Percentage Vaccinated (Age: 5-11)": 501, "Percentage Vaccinated (Age: 0-4)": 414, "Flu Vaccine Doses Administered (Age: 0-4)": 412}}
+  D [value]: {"non_empty": 36562, "numeric": 36562, "min": "0", "max": "356306", "sum": "168037743", "distinct": 7750, "top_values": {"0": 779, "0.5": 548, "0.4": 484, "0.3": 404, "0.6": 386, "0.7": 329}}
+  E [start_date]: {"non_empty": 36562, "distinct": 323, "top_values": {"09/01/2023 12:00:00 AM": 1851, "01/01/2023 12:00:00 AM": 1710, "09/01/2022 12:00:00 AM": 1698, "10/01/2022 12:00:00 AM": 1697, "11/01/2022 12:00:00 AM": 1693, "12/01/2022 12:00:00 AM": 1693}}
+  F [end_date]: {"non_empty": 36562, "distinct": 323, "top_values": {"09/30/2023 12:00:00 AM": 1868, "12/31/2022 12:00:00 AM": 1710, "09/30/2022 12:00:00 AM": 1698, "10/31/2022 12:00:00 AM": 1697, "01/31/2023 12:00:00 AM": 1693, "11/30/2022 12:00:00 AM": 1693}}
+  G [date_used]: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  H [unit]: {"non_empty": 36562, "distinct": 2, "value_counts": {"percentage": 21590, "people": 14972}}
+  I [age_adjusted]: {"non_empty": 36562, "distinct": 1, "value_counts": {"False": 36562}}

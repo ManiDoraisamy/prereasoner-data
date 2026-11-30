@@ -1,0 +1,13 @@
+{
+ "file": "wa_ground_ambulance_locally_set_rates.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 494,
+   "cols": 18,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 21592
+}

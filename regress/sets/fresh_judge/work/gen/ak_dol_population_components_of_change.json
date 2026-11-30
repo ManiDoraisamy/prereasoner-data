@@ -1,0 +1,66 @@
+{
+ "id": "ak_dol_population_components_of_change",
+ "file": "ak_dol_population_components_of_change.xlsx",
+ "questions": [
+  {
+   "question": "total deaths in alaska from 2020-21 through 2024-25",
+   "sheet": "TotalPopAndCompOfChangeAKv2025",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "28673",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\ndata = df[df[0].astype(str).str.match(r'^\\d{4}-\\d{2}$')].copy()\n# column 5 is Deaths\ntarget_periods = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25']\nsub = data[data[0].isin(target_periods)]\nresult = int(sub[5].astype(float).sum())",
+   "qid": "ak_dol_population_components_of_change#1"
+  },
+  {
+   "question": "how many years had negative net migration between 2010-11 and 2024-25",
+   "sheet": "TotalPopAndCompOfChangeAKv2025",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\ndata = df[df[0].astype(str).str.match(r'^\\d{4}-\\d{2}$')].copy()\ndata = data[(data[0] >= '2010-11') & (data[0] <= '2024-25')]\n# column 9 is Net Migration\nnet_mig = pd.to_numeric(data[9], errors='coerce')\nresult = int((net_mig < 0).sum())",
+   "qid": "ak_dol_population_components_of_change#2"
+  },
+  {
+   "question": "What was the average annual number of births in Alaska across the decade spanning 2000-01 to 2009-10?",
+   "sheet": "TotalPopAndCompOfChangeAKv2025",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10629.0",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\ndata = df[df[0].astype(str).str.match(r'^\\d{4}-\\d{2}$')].copy()\ndata = data[(data[0] >= '2000-01') & (data[0] <= '2009-10')]\n# column 4 is Births\nresult = float(pd.to_numeric(data[4]).mean())",
+   "qid": "ak_dol_population_components_of_change#3"
+  },
+  {
+   "question": "Between 2015-16 and 2019-20, what was the total natural increase in Alaska's population?",
+   "sheet": "TotalPopAndCompOfChangeAKv2025",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "29377",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\ndata = df[df[0].astype(str).str.match(r'^\\d{4}-\\d{2}$')].copy()\ndata = data[(data[0] >= '2015-16') & (data[0] <= '2019-20')]\n# column 6 is Natural Increase\nresult = int(pd.to_numeric(data[6]).sum())",
+   "qid": "ak_dol_population_components_of_change#4"
+  },
+  {
+   "question": "which annual period had the highest net migration into alaska between 1980-81 and 1989-90",
+   "sheet": "TotalPopAndCompOfChangeAKv2025",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "1982-83",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\ndata = df[df[0].astype(str).str.match(r'^\\d{4}-\\d{2}$')].copy()\ndata = data[(data[0] >= '1980-81') & (data[0] <= '1989-90')]\n# column 9 is Net Migration\ndata['net_mig'] = pd.to_numeric(data[9], errors='coerce')\nresult = str(data.loc[data['net_mig'].idxmax(), 0])",
+   "qid": "ak_dol_population_components_of_change#5"
+  },
+  {
+   "question": "Did Alaska's total population exceed 740,000 at the end of the 2015-16 annual period?",
+   "sheet": "TotalPopAndCompOfChangeAKv2025",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ak_dol_population_components_of_change.xlsx', sheet_name='TotalPopAndCompOfChangeAKv2025', header=None)\ndata = df[df[0].astype(str).str.strip() == '2015-16']\n# column 1 is End of Period Population\npop = float(data.iloc[0, 1])\nresult = 'yes' if pop > 740000 else 'no'",
+   "qid": "ak_dol_population_components_of_change#6"
+  }
+ ]
+}

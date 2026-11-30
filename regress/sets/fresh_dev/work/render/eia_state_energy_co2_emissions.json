@@ -1,0 +1,12 @@
+{
+ "file": "eia_state_energy_co2_emissions.xlsx",
+ "sheets": [
+  {
+   "name": "Table 1",
+   "rows": 58,
+   "cols": 58,
+   "shown_whole": true
+  }
+ ],
+ "chars": 51010
+}

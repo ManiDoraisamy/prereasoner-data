@@ -1,0 +1,84 @@
+{
+ "file": "fhwa_traffic_volume_trends_2025_09.xlsx",
+ "sheets": [
+  {
+   "name": "Page1",
+   "rows": 77,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "Page 2",
+   "rows": 61,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Page 3",
+   "rows": 57,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "Page 4",
+   "rows": 70,
+   "cols": 23,
+   "shown_whole": true
+  },
+  {
+   "name": "Page 5",
+   "rows": 70,
+   "cols": 23,
+   "shown_whole": true
+  },
+  {
+   "name": "Page 6",
+   "rows": 73,
+   "cols": 23,
+   "shown_whole": true
+  },
+  {
+   "name": "Page 7",
+   "rows": 63,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "Page 8",
+   "rows": 63,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "Figure 1",
+   "rows": 319,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Figure 2",
+   "rows": 33,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "Figure 3",
+   "rows": 38,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Data",
+   "rows": 359,
+   "cols": 36,
+   "shown_whole": true
+  },
+  {
+   "name": "SAVMT",
+   "rows": 310,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 109515
+}

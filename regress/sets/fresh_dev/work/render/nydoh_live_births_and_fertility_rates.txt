@@ -1,0 +1,86 @@
+FILE nydoh_live_births_and_fertility_rates.csv (CSV). pandas.read_csv gives 11440 data rows x 7 columns.
+Columns and pandas dtypes: Year (int64); Table (int64); County (str); Measure (str); Measurement (str); Mother's Age Range (str); Birth or Fertility Rate (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Year | B=Table | C=County | D=Measure | E=Measurement | F=Mother's Age Range | G=Birth or Fertility Rate
+r2: A=2023 | B=8 | C=Albany | D=Birth Rate | E=Rate per 1,000 population | F=Total | G=8.7
+r3: A=2023 | B=8 | C=Albany | D=Fertility Rate | E=Rate per 1,000 females | F=<15 | G=0
+r4: A=2023 | B=8 | C=Albany | D=Fertility Rate | E=Rate per 1,000 females | F=15-17 | G=3.5
+r5: A=2023 | B=8 | C=Albany | D=Fertility Rate | E=Rate per 1,000 females | F=18-19 | G=7.4
+r6: A=2023 | B=8 | C=Albany | D=Fertility Rate | E=Rate per 1,000 females | F=20-24 | G=19.3
+r7: A=2023 | B=8 | C=Albany | D=Fertility Rate | E=Rate per 1,000 females | F=25-29 | G=60
+r8: A=2023 | B=8 | C=Albany | D=Fertility Rate | E=Rate per 1,000 females | F=30-34 | G=96.7
+r9: A=2023 | B=8 | C=Albany | D=Fertility Rate | E=Rate per 1,000 females | F=35-39 | G=59.7
+r10: A=2023 | B=8 | C=Albany | D=Fertility Rate | E=Rate per 1,000 females | F=40-44 | G=12.3
+r11: A=2023 | B=8 | C=Albany | D=Fertility Rate | E=Rate per 1,000 females | F=45+ | G=0.8
+r12: A=2023 | B=8 | C=Albany | D=Fertility Rate | E=Rate per 1,000 females | F=Total | G=39.9
+r13: A=2023 | B=8 | C=Allegany | D=Birth Rate | E=Rate per 1,000 population | F=Total | G=9
+r14: A=2023 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=<15 | G=0
+r15: A=2023 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=15-17 | G=1.2
+r16: A=2023 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=18-19 | G=13.5
+r17: A=2023 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=20-24 | G=51.7
+r18: A=2023 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=25-29 | G=124
+r19: A=2023 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=30-34 | G=92.6
+r20: A=2023 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=35-39 | G=33.3
+r21: A=2023 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=40-44 | G=12.2
+r22: A=2023 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=45+ | G=0
+r23: A=2023 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=Total | G=46.7
+r24: A=2023 | B=8 | C=Bronx | D=Birth Rate | E=Rate per 1,000 population | F=Total | G=11.7
+r25: A=2023 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=<15 | G=0.3
+r26: A=2023 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=15-17 | G=5.7
+r27: A=2023 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=18-19 | G=23.1
+r28: A=2023 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=20-24 | G=58.6
+r29: A=2023 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=25-29 | G=85.8
+r30: A=2023 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=30-34 | G=86.7
+r31: A=2023 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=35-39 | G=58.5
+r32: A=2023 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=40-44 | G=18.7
+r33: A=2023 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=45+ | G=2.2
+r34: A=2023 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=Total | G=55.5
+r35: A=2023 | B=8 | C=Broome | D=Birth Rate | E=Rate per 1,000 population | F=Total | G=8.6
+... sampled rows:
+r2337: A=2020 | B=8 | C=Fulton | D=Fertility Rate | E=Rate per 1,000 females | F=20-24 | G=78.8
+r2555: A=2020 | B=8 | C=Orange | D=Fertility Rate | E=Rate per 1,000 females | F=15-17 | G=2.5
+r2888: A=2019 | B=8 | C=Bronx | D=Fertility Rate | E=Rate per 1,000 females | F=25-29 | G=92.9
+r2896: A=2019 | B=8 | C=Broome | D=Fertility Rate | E=Rate per 1,000 females | F=15-17 | G=6.5
+r2985: A=2019 | B=8 | C=Cortland | D=Fertility Rate | E=Rate per 1,000 females | F=18-19 | G=12.2
+r3406: A=2019 | B=8 | C=Schoharie | D=Fertility Rate | E=Rate per 1,000 females | F=30-34 | G=99.5
+r3686: A=2018 | B=8 | C=Clinton | D=Fertility Rate | E=Rate per 1,000 females | F=Total | G=47.8
+r3782: A=2018 | B=8 | C=Genesee | D=Fertility Rate | E=Rate per 1,000 females | F=40-44 | G=5.4
+r4937: A=2017 | B=8 | C=Ulster | D=Fertility Rate | E=Rate per 1,000 females | F=40-44 | G=10.7
+r5264: A=2016 | B=8 | C=Kings | D=Fertility Rate | E=Rate per 1,000 females | F=25-29 | G=83.5
+r5396: A=2016 | B=8 | C=Onondaga | D=Fertility Rate | E=Rate per 1,000 females | F=25-29 | G=94.8
+r5408: A=2016 | B=8 | C=Ontario | D=Fertility Rate | E=Rate per 1,000 females | F=30-34 | G=116
+r5801: A=2015 | B=8 | C=Chemung | D=Fertility Rate | E=Rate per 1,000 females | F=18-19 | G=51.9
+r6149: A=2015 | B=8 | C=Orleans | D=Fertility Rate | E=Rate per 1,000 females | F=<15 | G=0
+r6601: A=2014 | B=8 | C=Erie | D=Fertility Rate | E=Rate per 1,000 females | F=Total | G=57.1
+r6631: A=2014 | B=8 | C=Fulton | D=Fertility Rate | E=Rate per 1,000 females | F=40-44 | G=6.3
+r7372: A=2013 | B=8 | C=Hamilton | D=Birth Rate | E=Rate per 1,000 population | F=Total | G=6.3
+r7756: A=2013 | B=8 | C=Suffolk | D=Fertility Rate | E=Rate per 1,000 females | F=Total | G=56
+r8176: A=2012 | B=8 | C=Montgomery | D=Fertility Rate | E=Rate per 1,000 females | F=15-17 | G=12.9
+r8745: A=2011 | B=8 | C=Erie | D=Fertility Rate | E=Rate per 1,000 females | F=<15 | G=0.4
+r8772: A=2011 | B=8 | C=Fulton | D=Fertility Rate | E=Rate per 1,000 females | F=20-24 | G=103
+r8908: A=2011 | B=8 | C=Nassau | D=Fertility Rate | E=Rate per 1,000 females | F=40-44 | G=15.5
+r8971: A=2011 | B=8 | C=Onondaga | D=Fertility Rate | E=Rate per 1,000 females | F=25-29 | G=105
+r9205: A=2011 | B=8 | C=Tioga | D=Fertility Rate | E=Rate per 1,000 females | F=40-44 | G=6.6
+r9288: A=2011 | B=8 | C=Yates | D=Fertility Rate | E=Rate per 1,000 females | F=18-19 | G=29.5
+r9314: A=2010 | B=8 | C=Allegany | D=Fertility Rate | E=Rate per 1,000 females | F=35-39 | G=20.5
+r9758: A=2010 | B=8 | C=Putnam | D=Fertility Rate | E=Rate per 1,000 females | F=Total | G=53.1
+r10597: A=2009 | B=8 | C=Steuben | D=Fertility Rate | E=Rate per 1,000 females | F=18-19 | G=72.7
+r10869: A=2008 | B=8 | C=Delaware | D=Fertility Rate | E=Rate per 1,000 females | F=Total | G=52.4
+r11252: A=2008 | B=8 | C=Saratoga | D=Fertility Rate | E=Rate per 1,000 females | F=45+ | G=0.7
+... last rows:
+r11434: A=2008 | B=8 | C=Yates | D=Fertility Rate | E=Rate per 1,000 females | F=20-24 | G=78.8
+r11435: A=2008 | B=8 | C=Yates | D=Fertility Rate | E=Rate per 1,000 females | F=25-29 | G=135
+r11436: A=2008 | B=8 | C=Yates | D=Fertility Rate | E=Rate per 1,000 females | F=30-34 | G=70.9
+r11437: A=2008 | B=8 | C=Yates | D=Fertility Rate | E=Rate per 1,000 females | F=35-39 | G=58.3
+r11438: A=2008 | B=8 | C=Yates | D=Fertility Rate | E=Rate per 1,000 females | F=40-44 | G=8.2
+r11439: A=2008 | B=8 | C=Yates | D=Fertility Rate | E=Rate per 1,000 females | F=45+ | G=1.1
+r11440: A=2008 | B=8 | C=Yates | D=Fertility Rate | E=Rate per 1,000 females | F=<15 | G=0
+r11441: A=2008 | B=8 | C=Yates | D=Fertility Rate | E=Rate per 1,000 females | F=Total | G=59.7
+... column profiles (data rows below Excel row 1):
+  A [Year]: {"non_empty": 11440, "numeric": 11440, "min": "2008", "max": "2023", "sum": "23057320", "distinct": 16, "value_counts": {"2008": 715, "2009": 715, "2010": 715, "2011": 715, "2012": 715, "2013": 715, "2014": 715, "2015": 715, "2016": 715, "2017": 715, "2018": 715, "2019": 715, "2020": 715, "2021": 715, "2022": 715, "2023": 715}}
+  B [Table]: {"non_empty": 11440, "numeric": 11440, "min": "8", "max": "8", "sum": "91520", "distinct": 1, "value_counts": {"8": 11440}}
+  C [County]: {"non_empty": 11440, "distinct": 65, "top_values": {"Albany": 176, "Allegany": 176, "Bronx": 176, "Broome": 176, "Cattaraugus": 176, "Cayuga": 176}}
+  D [Measure]: {"non_empty": 11440, "distinct": 2, "value_counts": {"Fertility Rate": 10400, "Birth Rate": 1040}}
+  E [Measurement]: {"non_empty": 11440, "distinct": 2, "value_counts": {"Rate per 1,000 females": 10400, "Rate per 1,000 population": 1040}}
+  F [Mother's Age Range]: {"non_empty": 11440, "distinct": 10, "value_counts": {"Total": 2080, "15-17": 1040, "18-19": 1040, "20-24": 1040, "25-29": 1040, "30-34": 1040, "35-39": 1040, "40-44": 1040, "45+": 1040, "<15": 1040}}
+  G [Birth or Fertility Rate]: {"non_empty": 11440, "numeric": 11440, "min": "0", "max": "205", "sum": "452965.7", "distinct": 1073, "top_values": {"0": 882, "0.1": 117, "0.3": 115, "0.5": 111, "0.4": 108, "0.2": 107}}

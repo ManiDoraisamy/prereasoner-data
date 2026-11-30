@@ -1,0 +1,66 @@
+{
+ "file": "census_state_wealth_tables_2023.xlsx",
+ "sheets": [
+  {
+   "name": "Table 1",
+   "rows": 61,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2",
+   "rows": 61,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 3",
+   "rows": 61,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 4",
+   "rows": 62,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 5",
+   "rows": 61,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 1A",
+   "rows": 61,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2A",
+   "rows": 61,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 3A",
+   "rows": 61,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 4A",
+   "rows": 62,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 5A",
+   "rows": 61,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 61411
+}

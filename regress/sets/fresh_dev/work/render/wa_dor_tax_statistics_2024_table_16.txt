@@ -1,0 +1,332 @@
+FILE wa_dor_tax_statistics_2024_table_16.xlsx (Excel workbook) with 6 sheet(s): ["16A", "16B", "16C", "16D", "16E", "16F"]
+
+### Sheet "16A": 52 rows x 5 columns (Excel rows 1..52, columns A..E)
+merged cells: A50:E50, A4:E4, A48:E48, A2:E2, A52:E52, A51:E51, A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 16A
+r2: A=LOCAL SALES AND USE TAX DISTRIBUTIONS1
+r3: (blank)
+r4: A=Amounts for all Local Taxing Districts in Each County2  -  Fiscal Year 2024
+r5: B=City/County               Basic and Optional | C=Municipal Transit3 | D=High-Capacity Transit | E=Housing & Related Services
+r6: A=County | B=up to 1.0% | C=0.1% - 0.9% | D=0.009 | E=0.001
+r7: A=Adams | B=5073544.19 | C=502136.04
+r8: A=Asotin | B=4501732.92 | C=1851794.1
+r9: A=Benton | B=65575708 | C=52496463.3
+r10: A=Chelan | B=31980472.11 | C=2187094.93 | E=1566882.19
+r11: A=Clallam | B=20100061.98 | C=14403879.58 | E=2003553.72
+r12: A=Clark | B=133185885.5 | C=93147106.24 | E=7049698.82
+r13: A=Columbia | B=1178955.81 | C=586537.04
+r14: A=Cowlitz | B=33515781.4 | C=7100777.46 | E=1502641.91
+r15: A=Douglas | B=16707209.12 | C=25591197.09 | E=616161.46
+r16: A=Ferry | B=1052974.31
+r17: A=Franklin | B=29159420.21 | C=105348.6
+r18: A=Garfield | B=501649.23 | C=200685.18
+r19: A=Grant | B=42848880.2 | C=12279776.85
+r20: A=Grays Harbor | B=18524772.98 | C=14588557.5
+r21: A=Island | B=18909422.01 | C=18199351.74 | E=1884188.39
+r22: A=Jefferson | B=8833425.71 | C=8049030.91 | E=881283.09
+r23: A=King | B=946430869.2 | C=901408924.6 | D=1727107759 | E=93619050
+r24: A=Kitsap | B=70815476.37 | C=79448663.61 | E=7048453.02
+r25: A=Kittitas | B=18792860.52 | C=1485475.94 | E=742083.2
+r26: A=Klickitat | B=5959300.66 | C=60220.89
+r27: A=Lewis | B=23901653.55 | C=5332034.79
+r28: A=Lincoln | B=2866868.8
+r29: A=Mason | B=12844936.5 | C=8454341.82
+r30: A=Okanogan | B=10639351.26 | C=4185877.94
+r31: A=Pacific | B=5036933.02 | C=1714957.9
+r32: A=Pend Oreille | B=2644683.66
+r33: A=Pierce | B=246088519.9 | C=119558899.2 | D=(incl. w/ King) | E=21508464.01
+r34: A=San Juan | B=8876765.33 | C=427241.11 | E=238245.67
+r35: A=Skagit | B=45475133.41 | C=20888311.78 | E=4528096.91
+r36: A=Skamania | B=2848937.34
+r37: A=Snohomish | B=222124278.6 | C=242597166.6 | D=(incl. w/ King) | E=22970244.99
+r38: A=Spokane | B=159403592.2 | C=116350723.5 | E=7517715.86
+r39: A=Stevens | B=9137099.91
+r40: A=Thurston | B=83664572.85 | C=92557606.95 | E=8335898.58
+r41: A=Wahkiakum | B=678848.56
+r42: A=Walla Walla | B=17335836.71 | C=10206262.8
+r43: A=Whatcom | B=67321448.71 | C=49886695.15 | E=6754483.86
+r44: A=Whitman | B=11625564.58
+r45: A=Yakima | B=59189941.98 | C=11339121.33
+r46: (blank)
+r47: A=TOTAL | B=2465353369 | C=1917192262 | D=1727107759 | E=188767145.7
+r48: (blank)
+r49: (blank)
+r50: A=1Distributions exclude state-retained administrative fee.
+r51: A=2Amounts for multi-county districts shown for the largest county.
+r52: A=3Distributions include Transportation Benefit District taxes.
+
+### Sheet "16B": 50 rows x 5 columns (Excel rows 1..50, columns A..E)
+merged cells: A50:E50, A4:E4, A2:E2, A49:E49, A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 16B
+r2: A=LOCAL SALES AND USE TAX DISTRIBUTIONS1
+r3: (blank)
+r4: A=Amounts for all Local Taxing Districts in Each County2  -  Fiscal Year 2024
+r5: B=Criminal Justice | C=Juvenile Correction | D=Public Facilities | E=Public Safety
+r6: A=County | B=0.001 | C=0.001 | D=0.002 | E=0.003
+r7: A=Adams | B=507360.85 | E=1472369.44
+r8: A=Asotin | D=1102141 | E=1531592.47
+r9: A=Benton | B=6557735.09 | C=6557733.76 | E=18133485.5
+r10: A=Chelan | B=3198220.94 | D=7560373 | E=330565.47
+r11: A=Clallam | B=2010082.59 | C=2008587.98 | E=512272.09
+r12: A=Clark | B=13316794.55 | E=11918491.09
+r13: A=Columbia | B=117901.72
+r14: A=Cowlitz | B=3353550.19 | E=398957.57
+r15: A=Douglas | B=1663976.32 | E=15616.69
+r16: A=Ferry | B=105300.49 | E=300967.45
+r17: A=Franklin | B=2915999.01 | C=2915998.29 | D=5012243 | E=7486989.08
+r18: A=Garfield
+r19: A=Grant | B=4284937.48 | E=11908619.63
+r20: A=Grays Harbor | B=1852578.33 | E=5235744.67
+r21: A=Island | B=1890982.2 | C=1890980.55
+r22: A=Jefferson | B=883400.79 | E=2586769.11
+r23: A=King | B=94364148.25 | E=3728573.36
+r24: A=Kitsap | B=7081542.46 | C=7081541.98
+r25: A=Kittitas | B=1879295.83 | C=1879295.76 | E=5394272.05
+r26: A=Klickitat
+r27: A=Lewis | B=2390206.93 | C=2390192.97
+r28: A=Lincoln | B=286694.9 | E=818352.07
+r29: A=Mason | B=1284499.89 | C=1284499.63 | E=367232.4
+r30: A=Okanogan | B=1070732.08 | C=1063188.55 | E=263885.53
+r31: A=Pacific | B=503452.19
+r32: A=Pend Oreille | B=264422.98
+r33: A=Pierce | B=24567607.65 | C=24746648.19 | E=28570.75
+r34: A=San Juan | B=887712.89 | C=887712.21 | E=2611542.43
+r35: A=Skagit | B=4547606.37 | E=12334620.22
+r36: A=Skamania | B=284853.33
+r37: A=Snohomish | B=22537273.17 | E=3000512.36
+r38: A=Spokane | B=15940512.01 | C=15940550.55 | D=15940552 | E=14453637.96
+r39: A=Stevens | B=913730.17 | C=70185.2 | E=198094.66
+r40: A=Thurston | B=8366244.16 | C=8366243.91 | E=3924070.74
+r41: A=Wahkiakum
+r42: A=Walla Walla | B=1733657.47 | C=1733657.62 | E=4886898.64
+r43: A=Whatcom | B=6732226.79 | C=6732230.03 | E=7324736.25
+r44: A=Whitman | B=1162430.91 | C=1162428.89
+r45: A=Yakima | B=5919182.05 | E=16198324.83
+r46: (blank)
+r47: A=TOTAL | B=245376853 | C=86711676.07 | D=29615309 | E=137365764.5
+r48: (blank)
+r49: A=1Distributions exclude state-retained administrative fee.
+r50: A=2Amounts for multi-county districts shown for the largest county.
+
+### Sheet "16C": 51 rows x 5 columns (Excel rows 1..51, columns A..E)
+merged cells: A50:E50, A4:E4, A2:E2, A52:E52, A51:E51, A49:E49, A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 16C
+r2: A=LOCAL SALES AND USE TAX DISTRIBUTIONS1
+r3: (blank)
+r4: A=Amounts for all Local Taxing Districts in Each County2  -  Fiscal Year 2024
+r5: B=Zoo & Aquarium | C=Em. Communications | D=Mental Health | E=Affordable Housing3
+r6: A=County | B=0.001 | C=0.001 | D=0.001 | E=0.0073 or 0.0146%
+r7: A=Adams | C=507360.37 | E=51473.23
+r8: A=Asotin | E=30949.24
+r9: A=Benton | D=6517994.97 | E=618727.25
+r10: A=Chelan | C=3155661.22 | E=321377.04
+r11: A=Clallam | C=2010080.32 | D=2010078.18 | E=228672.33
+r12: A=Clark | D=13318737.01 | E=1470524.28
+r13: A=Columbia | C=117795.75 | D=117901.39 | E=12912.51
+r14: A=Cowlitz | C=3348639.65 | D=3082962.09 | E=240635
+r15: A=Douglas | C=1662837.33 | E=160606.58
+r16: A=Ferry | D=105078.46
+r17: A=Franklin | D=2902098.87 | E=138940.46
+r18: A=Garfield | C=98786.6 | E=5136.79
+r19: A=Grant | C=4284936.52 | E=388379.52
+r20: A=Grays Harbor | C=3669506.74 | D=1852575.51 | E=105206.02
+r21: A=Island | D=1890974.24 | E=146440.13
+r22: A=Jefferson | C=883401.28 | D=883400.59 | E=82451.36
+r23: A=King | D=91610436.04 | E=11688110.3
+r24: A=Kitsap | C=14129316.66 | D=7081315.23 | E=750123.92
+r25: A=Kittitas | D=1864607.36 | E=164233.27
+r26: A=Klickitat | E=54212.91
+r27: A=Lewis | D=2390273.95 | E=233150.81
+r28: A=Lincoln | C=286694.64 | E=15053.76
+r29: A=Mason | C=1284490.35 | D=1284399.27 | E=121900.28
+r30: A=Okanogan | C=2124366.56 | D=1063960.03 | E=97445.62
+r31: A=Pacific | C=503738.9 | D=503739.85 | E=40900.11
+r32: A=Pend Oreille | D=263233.7 | E=24130.78
+r33: A=Pierce | B=24996581.78 | C=24560447.99 | D=24484752.57 | E=2943978.03
+r34: A=San Juan | C=1771359.59 | D=887710.97 | E=82053.83
+r35: A=Skagit | C=4547605.07 | D=4547602.63 | E=511536.79
+r36: A=Skamania | D=284853.18 | E=16716.55
+r37: A=Snohomish | C=22944247.12 | D=23021372.37 | E=2157318.4
+r38: A=Spokane | C=15937064.1 | D=15937020.28 | E=1581535.63
+r39: A=Stevens
+r40: A=Thurston | C=16713546.43 | D=8365943.31 | E=1023521.32
+r41: A=Wahkiakum | C=132286.04 | D=67886.29 | E=6946.98
+r42: A=Walla Walla | D=1733665.82 | E=96061.54
+r43: A=Whatcom | D=6732226.51 | E=683598.73
+r44: A=Whitman | C=2319525.41 | E=64337.46
+r45: A=Yakima | D=5911007.17 | E=499172.14
+r46: (blank)
+r47: A=TOTAL | B=24996581.78 | C=126993694.6 | D=230717807.8 | E=26858470.9
+r48: (blank)
+r49: A=1Distributions exclude state-retained administrative fee.
+r50: A=2Amounts for multi-county districts shown for the largest county.
+r51: A=3Credited against the state general fund.
+
+### Sheet "16D": 51 rows x 5 columns (Excel rows 1..51, columns A..E)
+merged cells: A50:E50, A4:E4, A2:E2, A52:E52, A49:E49, A51:E51, A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 16D
+r2: A=LOCAL SALES AND USE TAX DISTRIBUTIONS1
+r3: (blank)
+r4: A=Amounts for all Local Taxing Districts in Each County2  -  Fiscal Year 2024
+r5: B=Regional Centers3 | C=Regional Theaters3 | D=Rural Counties3 | E=Hospital Benefit3
+r6: A=County | B=0.00033 | C=0.02 or 0.25% | D=0.0009 | E=0.065
+r7: A=Adams | D=460588.24
+r8: A=Asotin | D=500299.92
+r9: A=Benton | B=2182738.41 | D=5952998.09
+r10: A=Chelan | B=1497617.91 | D=2897850.82
+r11: A=Clallam | D=1824267.18
+r12: A=Clark | B=4430009.78
+r13: A=Columbia | D=107056.2
+r14: A=Cowlitz | B=1115151.66 | C=675844.4 | D=3041359.75
+r15: A=Douglas | D=1509031.71
+r16: A=Ferry | D=95359.93
+r17: A=Franklin | B=908962.25 | D=2647049.28
+r18: A=Garfield | D=41653.24
+r19: A=Grant | D=3730821.27
+r20: A=Grays Harbor | B=616377.46 | D=1681064.98
+r21: A=Island | D=1714714
+r22: A=Jefferson | D=801296.25
+r23: A=King | B=1498097.23
+r24: A=Kitsap | B=2357154.08
+r25: A=Kittitas | D=1698237.62
+r26: A=Klickitat | D=542094.74
+r27: A=Lewis | B=795218.6 | D=2168816.86
+r28: A=Lincoln | D=260342.95
+r29: A=Mason | D=1165979.57
+r30: A=Okanogan | D=965496.42
+r31: A=Pacific | D=457027.66
+r32: A=Pend Oreille | D=240103.79
+r33: A=Pierce | B=5786799.58 | E=2000000
+r34: A=San Juan | D=805072.39
+r35: A=Skagit | B=1512929.8 | D=4126239.11
+r36: A=Skamania | D=257965.67
+r37: A=Snohomish | B=7769498.46
+r38: A=Spokane | B=5307665.03
+r39: A=Stevens | D=830524.68
+r40: A=Thurston | B=2624139.5
+r41: A=Wahkiakum | D=61563.23
+r42: A=Walla Walla | D=1572340.41
+r43: A=Whatcom | B=2238302.13 | D=6104522.34
+r44: A=Whitman | D=1055257.55
+r45: A=Yakima | B=1232788.55 | C=933919.97 | D=5368251.73
+r46: (blank)
+r47: A=TOTAL | B=41873450.43 | C=1609764.37 | D=54685247.58 | E=2000000
+r48: (blank)
+r49: A=1Distributions exclude state-retained administrative fee.
+r50: A=2Amounts for multi-county districts shown for the largest county.
+r51: A=3Credited against the state general fund.
+
+### Sheet "16E": 52 rows x 4 columns (Excel rows 1..52, columns A..D)
+merged cells: A1:D1, A50:D50, A4:D4, A52:D52, A2:D2, A51:D51, A49:D49
+(whole sheet shown; Excel row numbers)
+r1: A=Table 16E
+r2: A=LOCAL SALES AND USE TAX DISTRIBUTIONS1
+r3: (blank)
+r4: A=Amounts for all Local Taxing Districts in Each County2  -  Fiscal Year 2024
+r5: B=Infrastructure-LIFT3 | C=Revitalization-LRF3 | D=Health Sciences3
+r6: A=County | B=0.065 | C=0.065 | D=0.0002
+r7: A=Adams
+r8: A=Asotin
+r9: A=Benton | C=830000
+r10: A=Chelan | C=500000
+r11: A=Clallam
+r12: A=Clark | C=220000
+r13: A=Columbia
+r14: A=Cowlitz
+r15: A=Douglas
+r16: A=Ferry
+r17: A=Franklin
+r18: A=Garfield
+r19: A=Grant
+r20: A=Grays Harbor
+r21: A=Island
+r22: A=Jefferson
+r23: A=King | B=2000000 | C=1250000
+r24: A=Kitsap | C=330000
+r25: A=Kittitas
+r26: A=Klickitat
+r27: A=Lewis
+r28: A=Lincoln
+r29: A=Mason
+r30: A=Okanogan
+r31: A=Pacific
+r32: A=Pend Oreille
+r33: A=Pierce | B=1000000 | C=1000000
+r34: A=San Juan
+r35: A=Skagit | B=500000
+r36: A=Skamania
+r37: A=Snohomish | B=500000
+r38: A=Spokane | B=1000000 | C=250000 | D=3216749.23
+r39: A=Stevens
+r40: A=Thurston
+r41: A=Wahkiakum
+r42: A=Walla Walla
+r43: A=Whatcom | B=1000000
+r44: A=Whitman
+r45: A=Yakima | B=1000000
+r46: (blank)
+r47: A=TOTAL | B=7000000 | C=4380000 | D=3216749.23
+r48: (blank)
+r49: A=1Distributions exclude state-retained administrative fee.
+r50: A=2Amounts for multi-county districts shown for the largest county.
+r51: A=3Credited against the state general fund.
+r52: A=4The Annexation Area Tax expired at the end of June 2022.
+
+### Sheet "16F": 51 rows x 3 columns (Excel rows 1..51, columns A..C)
+merged cells: A1:G1, A51:G51, A50:G50, A4:G4, A2:G2, A52:G52, A49:G49
+(whole sheet shown; Excel row numbers)
+r1: A=Table 16F
+r2: A=LOCAL SALES AND USE TAX DISTRIBUTIONS1
+r3: (blank)
+r4: A=Amounts for all Local Taxing Districts in Each County2  -  Fiscal Year 2024
+r5: B=Cultural Access | C=Arena Project3
+r6: A=County | B=0.001 | C=N/A
+r7: A=Adams
+r8: A=Asotin
+r9: A=Benton
+r10: A=Chelan
+r11: A=Clallam
+r12: A=Clark
+r13: A=Columbia
+r14: A=Cowlitz
+r15: A=Douglas
+r16: A=Ferry
+r17: A=Franklin
+r18: A=Garfield
+r19: A=Grant
+r20: A=Grays Harbor
+r21: A=Island
+r22: A=Jefferson
+r23: A=King | B=7104598.25 | C=163250.63
+r24: A=Kitsap
+r25: A=Kittitas
+r26: A=Klickitat
+r27: A=Lewis
+r28: A=Lincoln
+r29: A=Mason
+r30: A=Okanogan
+r31: A=Pacific
+r32: A=Pend Oreille
+r33: A=Pierce | B=7364549.45
+r34: A=San Juan
+r35: A=Skagit
+r36: A=Skamania
+r37: A=Snohomish
+r38: A=Spokane
+r39: A=Stevens
+r40: A=Thurston | B=3098784.9
+r41: A=Wahkiakum
+r42: A=Walla Walla
+r43: A=Whatcom
+r44: A=Whitman
+r45: A=Yakima
+r46: (blank)
+r47: A=TOTAL | B=17567932.6 | C=163250.63
+r48: (blank)
+r49: A=1Distributions exclude state-retained administrative fee.
+r50: A=2Amounts for multi-county districts shown for the largest county.
+r51: A=3Previously deferred local taxes/interest.

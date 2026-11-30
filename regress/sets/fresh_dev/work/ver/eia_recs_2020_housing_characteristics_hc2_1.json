@@ -1,0 +1,35 @@
+{
+ "id": "eia_recs_2020_housing_characteristics_hc2_1",
+ "answers": [
+  {
+   "id": "eia_recs_2020_housing_characteristics_hc2_1#1",
+   "answer": "26.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nyears = ['2000 to 2009', '2010 to 2015', '2016 to 2020']\nmask = df[0].astype(str).str.strip().isin(years)\nresult = float(pd.to_numeric(df.loc[mask, 1]).sum())"
+  },
+  {
+   "id": "eia_recs_2020_housing_characteristics_hc2_1#2",
+   "answer": "30.88",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nregions = ['Northeast', 'Midwest', 'South', 'West']\nmask = df[0].astype(str).str.strip().isin(regions)\nresult = float(pd.to_numeric(df.loc[mask, 1]).mean())"
+  },
+  {
+   "id": "eia_recs_2020_housing_characteristics_hc2_1#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Major outside wall construction'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Major roofing material'].index[0]\nwall_df = df.iloc[start_idx + 1:end_idx]\ncounts = pd.to_numeric(wall_df[1], errors='coerce')\nresult = int((counts > 10).sum())"
+  },
+  {
+   "id": "eia_recs_2020_housing_characteristics_hc2_1#4",
+   "answer": "76.51",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Number of bedrooms'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Number of other rooms (excluding bathrooms)'].index[0]\nbed_df = df.iloc[start_idx + 1:end_idx]\ntarget_categories = ['3', '4', '5 or more']\nmask = bed_df[0].astype(str).str.strip().isin(target_categories)\nresult = round(float(pd.to_numeric(bed_df.loc[mask, 1]).sum()), 2)"
+  },
+  {
+   "id": "eia_recs_2020_housing_characteristics_hc2_1#5",
+   "answer": "West",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nregions = ['Northeast', 'West']\nsub = df[df[0].astype(str).str.strip().isin(regions)].copy()\nsub[1] = pd.to_numeric(sub[1])\nresult = str(sub.loc[sub[1].idxmax(), 0]).strip()"
+  },
+  {
+   "id": "eia_recs_2020_housing_characteristics_hc2_1#6",
+   "answer": "[\"Siding (aluminum, fiber cement, vinyl, or steel)\", \"Brick\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_recs_2020_housing_characteristics_hc2_1.xlsx', sheet_name='data', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Major outside wall construction'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Major roofing material'].index[0]\nwall_df = df.iloc[start_idx + 1:end_idx].copy()\nwall_df[1] = pd.to_numeric(wall_df[1], errors='coerce')\nresult = wall_df.sort_values(by=1, ascending=False).iloc[:2][0].str.strip().tolist()"
+  }
+ ]
+}

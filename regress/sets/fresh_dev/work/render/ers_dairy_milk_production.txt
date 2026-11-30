@@ -1,0 +1,906 @@
+FILE ers_dairy_milk_production.xlsx (Excel workbook) with 2 sheet(s): ["quarterly table", "data"]
+
+### Sheet "quarterly table": 183 rows x 6 columns (Excel rows 1..183, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=U.S. quarterly milk production and related data
+r2: A=Year and quarter
+r3: B=Milk cow | C=Milk per cow | D=Milk production | E=16-percent protein feed value¹ | F=Replacement cow price²
+r4: B=1,000 head | C=Pounds | D=Million pounds | E=Dollars per hundredweight | F=Dollars per head
+r5: A=1998
+r6: A=JAN-MAR | B=9174 | C=4268 | D=39155 | E=5.31 | F=1070
+r7: A=APR-JUN | B=9165 | C=4447 | D=40753 | E=5.03 | F=1110
+r8: A=JUL-SEP | B=9142 | C=4210 | D=38486 | E=4.38 | F=1120
+r9: A=OCT-DEC | B=9121 | C=4261 | D=38868 | E=4.2 | F=1180
+r10: A=ANNUAL | B=9150 | C=17185 | D=157262 | E=4.73 | F=1120
+r11: A=1999
+r12: A=JAN-MAR | B=9122 | C=4436 | D=40461 | E=4.22 | F=1250
+r13: A=APR-JUN | B=9151 | C=4589 | D=41997 | E=4.2 | F=1240
+r14: A=JUL-SEP | B=9168 | C=4334 | D=39732 | E=3.87 | F=1280
+r15: A=OCT-DEC | B=9169 | C=4406 | D=40399 | E=3.75 | F=1380
+r16: A=ANNUAL | B=9152 | C=17763 | D=162589 | E=4.01 | F=1280
+r17: A=2000
+r18: A=JAN-MAR | B=9182 | C=4637 | D=42576 | E=4.01 | F=1330
+r19: A=APR-JUN | B=9205 | C=4687 | D=43143 | E=4.25 | F=1340
+r20: A=JUL-SEP | B=9214 | C=4456 | D=41062 | E=3.79 | F=1350
+r21: A=OCT-DEC | B=9196 | C=4416 | D=40612 | E=4.13 | F=1350
+r22: A=ANNUAL | B=9199 | C=18197 | D=167393 | E=4.04 | F=1340
+r23: A=2001
+r24: A=JAN-MAR | B=9133 | C=4517 | D=41250 | E=4.3 | F=1320
+r25: A=APR-JUN | B=9100 | C=4691 | D=42685 | E=4.41 | F=1400
+r26: A=JUL-SEP | B=9082 | C=4460 | D=40508 | E=4.52 | F=1590
+r27: A=OCT-DEC | B=9095 | C=4496 | D=40889 | E=4.43 | F=1700
+r28: A=ANNUAL | B=9102 | C=18162 | D=165332 | E=4.41 | F=1500
+r29: A=2002
+r30: A=JAN-MAR | B=9113 | C=4662 | D=42485 | E=4.4 | F=1610
+r31: A=APR-JUN | B=9148 | C=4820 | D=44089 | E=4.52 | F=1710
+r32: A=JUL-SEP | B=9154 | C=4571 | D=41846 | E=4.9 | F=1670
+r33: A=OCT-DEC | B=9142 | C=4555 | D=41643 | E=4.88 | F=1430
+r34: A=ANNUAL | B=9139 | C=18608 | D=170063 | E=4.67 | F=1600
+r35: A=2003
+r36: A=JAN-MAR | B=9141 | C=4714 | D=43091 | E=4.86 | F=1380
+r37: A=APR-JUN | B=9107 | C=4830 | D=43989 | E=4.98 | F=1300
+r38: A=JUL-SEP | B=9068 | C=4603 | D=41740 | E=4.64 | F=1310
+r39: A=OCT-DEC | B=9009 | C=4610 | D=41528 | E=4.73 | F=1380
+r40: A=ANNUAL | B=9081 | C=18759 | D=170348 | E=4.8 | F=1340
+r41: A=2004
+r42: A=JAN-MAR | B=8993 | C=4755 | D=42762 | E=5.21 | F=1390
+r43: A=APR-JUN | B=9002 | C=4870 | D=43839 | E=5.92 | F=1580
+r44: A=JUL-SEP | B=9027 | C=4676 | D=42212 | E=5.1 | F=1720
+r45: A=OCT-DEC | B=9019 | C=4659 | D=42019 | E=4.58 | F=1640
+r46: A=ANNUAL | B=9010 | C=18960 | D=170832 | E=5.2 | F=1580
+r47: A=2005
+r48: A=JAN-MAR | B=9001 | C=4813 | D=43326 | E=4.56 | F=1620
+r49: A=APR-JUN | B=9042 | C=5068 | D=45825 | E=4.88 | F=1770
+r50: A=JUL-SEP | B=9073 | C=4863 | D=44121 | E=4.81 | F=1830
+r51: A=OCT-DEC | B=9085 | C=4806 | D=43659 | E=4.47 | F=1870
+r52: A=ANNUAL | B=9050 | C=19550 | D=176931 | E=4.68 | F=1770
+r53: A=2006
+r54: A=JAN-MAR | B=9121 | C=4995 | D=45563 | E=4.61 | F=1840
+r55: A=APR-JUN | B=9156 | C=5125 | D=46925 | E=4.98 | F=1770
+r56: A=JUL-SEP | B=9137 | C=4889 | D=44675 | E=4.93 | F=1680
+r57: A=OCT-DEC | B=9133 | C=4885 | D=44619 | E=5.63 | F=1650
+r58: A=ANNUAL | B=9137 | C=19895 | D=181782 | E=5.04 | F=1730
+r59: A=2007
+r60: A=JAN-MAR | B=9152 | C=5033 | D=46063 | E=6.29 | F=1660
+r61: A=APR-JUN | B=9170 | C=5173 | D=47438 | E=6.89 | F=1730
+r62: A=JUL-SEP | B=9198 | C=5013 | D=46111 | E=6.81 | F=1950
+r63: A=OCT-DEC | B=9236 | C=4985 | D=46042 | E=7.2 | F=2020
+r64: A=ANNUAL | B=9189 | C=20204 | D=185654 | E=6.8 | F=1830
+r65: A=2008
+r66: A=JAN-MAR | B=9285 | C=5129 | D=47622 | E=8.34 | F=1960
+r67: A=APR-JUN | B=9311 | C=5237 | D=48761 | E=9.87 | F=1940
+r68: A=JUL-SEP | B=9327 | C=5024 | D=46859 | E=9.99 | F=1980
+r69: A=OCT-DEC | B=9331 | C=5009 | D=46736 | E=8.47 | F=1920
+r70: A=ANNUAL | B=9314 | C=20397 | D=189978 | E=9.17 | F=1950
+r71: A=2009
+r72: A=JAN-MAR | B=9295 | C=5092 | D=47332 | E=7.86 | F=1630
+r73: A=APR-JUN | B=9262 | C=5274 | D=48850 | E=7.65 | F=1390
+r74: A=JUL-SEP | B=9158 | C=5108 | D=46782 | E=6.76 | F=1280
+r75: A=OCT-DEC | B=9092 | C=5086 | D=46238 | E=6.81 | F=1240
+r76: A=ANNUAL | B=9202 | C=20561 | D=189202 | E=7.27 | F=1390
+r77: A=2010
+r78: A=JAN-MAR | B=9095 | C=5208 | D=47370 | E=6.82 | F=1340
+r79: A=APR-JUN | B=9121 | C=5462 | D=49817 | E=6.79 | F=1330
+r80: A=JUL-SEP | B=9135 | C=5266 | D=48102 | E=7.16 | F=1320
+r81: A=OCT-DEC | B=9139 | C=5207 | D=47588 | E=8.05 | F=1330
+r82: A=ANNUAL | B=9122 | C=21142 | D=192877 | E=7.2 | F=1330
+r83: A=2011
+r84: A=JAN-MAR | B=9173 | C=5283 | D=48461 | E=9.21 | F=1300
+r85: A=APR-JUN | B=9194 | C=5487 | D=50450 | E=11.21 | F=1420
+r86: A=JUL-SEP | B=9207 | C=5288 | D=48683 | E=11.71 | F=1480
+r87: A=OCT-DEC | B=9223 | C=5276 | D=48661 | E=10.89 | F=1480
+r88: A=ANNUAL | B=9199 | C=21334 | D=196255 | E=10.76 | F=1420
+r89: A=2012
+r90: A=JAN-MAR | B=9262 | C=5521 | D=51136 | E=11.33 | F=1460
+r91: A=APR-JUN | B=9262 | C=5571 | D=51600 | E=11.94 | F=1440
+r92: A=JUL-SEP | B=9217 | C=5290 | D=48754 | E=12.79 | F=1420
+r93: A=OCT-DEC | B=9205 | C=5340 | D=49152 | E=12.57 | F=1390
+r94: A=ANNUAL | B=9236 | C=21722 | D=200642 | E=12.16 | F=1430
+r95: A=2013
+r96: A=JAN-MAR³ | B=NA | C=NA | D=50562 | E=12.81 | F=1370
+r97: A=APR-JUN | B=NA | C=NA | D=52037 | E=12.76 | F=NA
+r98: A=JUL-SEP | B=9226 | C=5358 | D=49429 | E=11.58 | F=NA
+r99: A=OCT-DEC | B=9204 | C=5349 | D=49232 | E=9.64 | F=1410
+r100: A=ANNUAL | B=9224 | C=21819 | D=201260 | E=11.7 | F=1380
+r101: A=2014
+r102: A=JAN-MAR | B=9218 | C=5533 | D=51005 | E=9.69 | F=1440
+r103: A=APR-JUN | B=9255 | C=5718 | D=52917 | E=10.63 | F=1810
+r104: A=JUL-SEP | B=9275 | C=5517 | D=51168 | E=9.26 | F=1970
+r105: A=OCT-DEC | B=9294 | C=5483 | D=50958 | E=8.47 | F=2120
+r106: A=ANNUAL | B=9261 | C=22249 | D=206048 | E=9.51 | F=1830
+r107: A=2015
+r108: A=JAN-MAR | B=9316 | C=5574 | D=51928 | E=8.26 | F=1990
+r109: A=APR-JUN | B=9329 | C=5760 | D=53739 | E=8.31 | F=1970
+r110: A=JUL-SEP | B=9318 | C=5542 | D=51645 | E=8.03 | F=2030
+r111: A=OCT-DEC | B=9316 | C=5495 | D=51196 | E=7.56 | F=1980
+r112: A=ANNUAL | B=9320 | C=22372 | D=208508 | E=8.04 | F=1990
+r113: A=2016
+r114: A=JAN-MAR | B=9313 | C=5688 | D=52975 | E=7.27 | F=1830
+r115: A=APR-JUN | B=9326 | C=5827 | D=54344 | E=7.65 | F=1830
+r116: A=JUL-SEP | B=9336 | C=5632 | D=52581 | E=7.17 | F=1730
+r117: A=OCT-DEC | B=9360 | C=5614 | D=52551 | E=6.93 | F=1690
+r118: A=ANNUAL | B=9334 | C=22761 | D=212451 | E=7.26 | F=1760
+r119: A=2017
+r120: A=JAN-MAR | B=9381 | C=5713 | D=53596 | E=7.08 | F=1620
+r121: A=APR-JUN | B=9408 | C=5887 | D=55388 | E=7.51 | F=1640
+r122: A=JUL-SEP | B=9416 | C=5675 | D=53438 | E=7.36 | F=1620
+r123: A=OCT-DEC | B=9419 | C=5638 | D=53105 | E=7.24 | F=1610
+r124: A=ANNUAL | B=9406 | C=22914 | D=215527 | E=7.3 | F=1620
+r125: A=2018
+r126: A=JAN-MAR | B=9434 | C=5767 | D=54408 | E=7.59 | F=1520
+r127: A=APR-JUN | B=9416 | C=5928 | D=55822 | E=8.38 | F=1360
+r128: A=JUL-SEP | B=9384 | C=5752 | D=53975 | E=7.94 | F=1320
+r129: A=OCT-DEC | B=9359 | C=5703 | D=53379 | E=7.89 | F=1230
+r130: A=ANNUAL | B=9398 | C=23152 | D=217584 | E=7.95 | F=1360
+r131: A=2019
+r132: A=JAN-MAR | B=9341 | C=5826 | D=54423 | E=8.13 | F=1140
+r133: A=APR-JUN | B=9328 | C=5974 | D=55722 | E=8.51 | F=1140
+r134: A=JUL-SEP | B=9325 | C=5819 | D=54261 | E=8.42 | F=1230
+r135: A=OCT-DEC | B=9347 | C=5781 | D=54038 | E=8.1 | F=1310
+r136: A=ANNUAL | B=9335 | C=23401 | D=218444 | E=8.29 | F=1200
+r137: A=2020
+r138: A=JAN-MAR | B=9383 | C=5986 | D=56170 | E=8.04 | F=1300
+r139: A=APR-JUN | B=9369 | C=5982 | D=56042 | E=7.71 | F=1250
+r140: A=JUL-SEP | B=9390 | C=5900 | D=55399 | E=7.62 | F=1310
+r141: A=OCT-DEC | B=9442 | C=5896 | D=55671 | E=8.22 | F=1340
+r142: A=ANNUAL | B=9396 | C=23764 | D=223282 | E=7.9 | F=1300
+r143: A=2021
+r144: A=JAN-MAR | B=9468 | C=6005 | D=56854 | E=9.38 | F=1360
+r145: A=APR-JUN | B=9504 | C=6117 | D=58136 | E=11.24 | F=1370
+r146: A=JUL-SEP | B=9439 | C=5915 | D=55833 | E=11.52 | F=1380
+r147: A=OCT-DEC | B=9386 | C=5904 | D=55415 | E=10.84 | F=1340
+r148: A=ANNUAL | B=9449 | C=23943 | D=226238 | E=10.74 | F=1360
+r149: A=2022
+r150: A=JAN-MAR | B=9380 | C=6001 | D=56289 | E=11.98 | F=1380
+r151: A=APR-JUN | B=9407 | C=6146 | D=57811 | E=14.12 | F=1570
+r152: A=JUL-SEP | B=9407 | C=5997 | D=56418 | E=14.25 | F=1710
+r153: A=OCT-DEC | B=9405 | C=5943 | D=55898 | E=13.38 | F=1730
+r154: A=ANNUAL | B=9400 | C=24087 | D=226416 | E=13.43 | F=1590
+r155: A=2023
+r156: A=JAN-MAR | B=9419 | C=6036 | D=56856 | E=13.5 | F=1720
+r157: A=APR-JUN | B=9406 | C=6168 | D=58012 | E=13.59 | F=1720
+r158: A=JUL-SEP | B=9365 | C=5976 | D=55965 | E=11.87 | F=1760
+r159: A=OCT-DEC | B=9344 | C=5937 | D=55478 | E=10.43 | F=1850
+r160: A=ANNUAL | B=9384 | C=24117 | D=226311 | E=12.35 | F=1760
+r161: A=2024
+r162: A=JAN-MAR | B=9338 | C=6099 | D=56954 | E=9.8 | F=1890
+r163: A=APR-JUN | B=9330 | C=6146 | D=57342 | E=9.68 | F=2120
+r164: A=JUL-SEP | B=9342 | C=6004 | D=56094 | E=8.68 | F=2360
+r165: A=OCT-DEC | B=9369 | C=5924 | D=55499 | E=8.45 | F=2600
+r166: A=ANNUAL | B=9345 | C=24172 | D=225889 | E=9.15 | F=2240
+r167: A=2025
+r168: A=JAN-MAR | B=9410 | C=6043 | D=56865 | E=8.77 | F=2660
+r169: A=APR-JUN | B=9474 | C=6205 | D=58783 | E=9.29 | F=2860
+r170: A=JUL-SEP | B=9543 | C=6100 | D=58208 | E=8.6 | F=3000
+r171: A=OCT-DEC | B=9564 | C=6044 | D=57802 | E=8.4 | F=3110
+r172: A=ANNUAL | B=9498 | C=24390 | D=231658 | E=8.76 | F=2930
+r173: A=2026
+r174: A=JAN-MAR | B=9622 | C=6091 | D=58603 | E=8.6 | F=2980
+r175: A=APR-JUN | B=9676 | C=6234 | D=60317 | E=9.47 | F=3130
+r176: A=JUL-SEP | B=9715 | C=6128 | D=59529 | E=9.92 | F=3260
+r177: A=Note: Totals may not add precisely due to rounding.
+r178: A=¹ The 16-percent dairy feed value is used by USDA, National Agricultural Statistics Servic...
+r179: A=The value is a composite of U.S. average prices for corn, soybeans, and alfalfa hay, with ...
+r180: A=² Published in the first month of the quarter.
+r181: A=³ No averages are calculated for 2013 quarters where data are missing.
+r182: A=Source: USDA, Economic Research Service calculations using data from USDA, National Agricu...
+r183: A=Publication date: November 12, 2026
+
+### Sheet "data": 716 rows x 8 columns (Excel rows 1..716, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=Year | B=Period | C=Timeperiod_id | D=Timeperiod_name | E=Aggregation | F=Data_item | G=Value | H=Units
+r2: A=1998 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=5.31 | H=Dollars per hundredweight
+r3: A=1998 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9174 | H=1,000 head
+r4: A=1998 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=4268 | H=Pounds
+r5: A=1998 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=39155 | H=Million pounds
+r6: A=1998 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1070 | H=Dollars per head
+r7: A=1998 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=5.03 | H=Dollars per hundredweight
+r8: A=1998 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9165 | H=1,000 head
+r9: A=1998 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=4447 | H=Pounds
+r10: A=1998 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=40753 | H=Million pounds
+r11: A=1998 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1110 | H=Dollars per head
+r12: A=1998 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=4.38 | H=Dollars per hundredweight
+r13: A=1998 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9142 | H=1,000 head
+r14: A=1998 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=4210 | H=Pounds
+r15: A=1998 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=38486 | H=Million pounds
+r16: A=1998 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1120 | H=Dollars per head
+r17: A=1998 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=4.2 | H=Dollars per hundredweight
+r18: A=1998 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9121 | H=1,000 head
+r19: A=1998 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=4261 | H=Pounds
+r20: A=1998 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=38868 | H=Million pounds
+r21: A=1998 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1180 | H=Dollars per head
+r22: A=1998 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=4.73 | H=Dollars per hundredweight
+r23: A=1998 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9150 | H=1,000 head
+r24: A=1998 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=17185 | H=Pounds
+r25: A=1998 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=157262 | H=Million pounds
+r26: A=1998 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1120 | H=Dollars per head
+r27: A=1999 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=4.22 | H=Dollars per hundredweight
+r28: A=1999 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9122 | H=1,000 head
+r29: A=1999 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=4436 | H=Pounds
+r30: A=1999 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=40461 | H=Million pounds
+r31: A=1999 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1250 | H=Dollars per head
+r32: A=1999 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=4.2 | H=Dollars per hundredweight
+r33: A=1999 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9151 | H=1,000 head
+r34: A=1999 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=4589 | H=Pounds
+r35: A=1999 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=41997 | H=Million pounds
+r36: A=1999 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1240 | H=Dollars per head
+r37: A=1999 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=3.87 | H=Dollars per hundredweight
+r38: A=1999 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9168 | H=1,000 head
+r39: A=1999 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=4334 | H=Pounds
+r40: A=1999 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=39732 | H=Million pounds
+r41: A=1999 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1280 | H=Dollars per head
+r42: A=1999 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=3.75 | H=Dollars per hundredweight
+r43: A=1999 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9169 | H=1,000 head
+r44: A=1999 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=4406 | H=Pounds
+r45: A=1999 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=40399 | H=Million pounds
+r46: A=1999 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1380 | H=Dollars per head
+r47: A=1999 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=4.01 | H=Dollars per hundredweight
+r48: A=1999 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9152 | H=1,000 head
+r49: A=1999 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=17763 | H=Pounds
+r50: A=1999 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=162589 | H=Million pounds
+r51: A=1999 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1280 | H=Dollars per head
+r52: A=2000 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=4.01 | H=Dollars per hundredweight
+r53: A=2000 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9182 | H=1,000 head
+r54: A=2000 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=4637 | H=Pounds
+r55: A=2000 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=42576 | H=Million pounds
+r56: A=2000 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1330 | H=Dollars per head
+r57: A=2000 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=4.25 | H=Dollars per hundredweight
+r58: A=2000 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9205 | H=1,000 head
+r59: A=2000 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=4687 | H=Pounds
+r60: A=2000 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=43143 | H=Million pounds
+r61: A=2000 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1340 | H=Dollars per head
+r62: A=2000 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=3.79 | H=Dollars per hundredweight
+r63: A=2000 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9214 | H=1,000 head
+r64: A=2000 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=4456 | H=Pounds
+r65: A=2000 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=41062 | H=Million pounds
+r66: A=2000 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1350 | H=Dollars per head
+r67: A=2000 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=4.13 | H=Dollars per hundredweight
+r68: A=2000 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9196 | H=1,000 head
+r69: A=2000 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=4416 | H=Pounds
+r70: A=2000 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=40612 | H=Million pounds
+r71: A=2000 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1350 | H=Dollars per head
+r72: A=2000 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=4.04 | H=Dollars per hundredweight
+r73: A=2000 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9199 | H=1,000 head
+r74: A=2000 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=18197 | H=Pounds
+r75: A=2000 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=167393 | H=Million pounds
+r76: A=2000 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1340 | H=Dollars per head
+r77: A=2001 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=4.3 | H=Dollars per hundredweight
+r78: A=2001 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9133 | H=1,000 head
+r79: A=2001 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=4517 | H=Pounds
+r80: A=2001 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=41250 | H=Million pounds
+r81: A=2001 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1320 | H=Dollars per head
+r82: A=2001 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=4.41 | H=Dollars per hundredweight
+r83: A=2001 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9100 | H=1,000 head
+r84: A=2001 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=4691 | H=Pounds
+r85: A=2001 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=42685 | H=Million pounds
+r86: A=2001 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1400 | H=Dollars per head
+r87: A=2001 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=4.52 | H=Dollars per hundredweight
+r88: A=2001 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9082 | H=1,000 head
+r89: A=2001 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=4460 | H=Pounds
+r90: A=2001 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=40508 | H=Million pounds
+r91: A=2001 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1590 | H=Dollars per head
+r92: A=2001 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=4.43 | H=Dollars per hundredweight
+r93: A=2001 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9095 | H=1,000 head
+r94: A=2001 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=4496 | H=Pounds
+r95: A=2001 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=40889 | H=Million pounds
+r96: A=2001 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1700 | H=Dollars per head
+r97: A=2001 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=4.41 | H=Dollars per hundredweight
+r98: A=2001 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9102 | H=1,000 head
+r99: A=2001 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=18162 | H=Pounds
+r100: A=2001 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=165332 | H=Million pounds
+r101: A=2001 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1500 | H=Dollars per head
+r102: A=2002 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=4.4 | H=Dollars per hundredweight
+r103: A=2002 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9113 | H=1,000 head
+r104: A=2002 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=4662 | H=Pounds
+r105: A=2002 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=42485 | H=Million pounds
+r106: A=2002 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1610 | H=Dollars per head
+r107: A=2002 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=4.52 | H=Dollars per hundredweight
+r108: A=2002 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9148 | H=1,000 head
+r109: A=2002 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=4820 | H=Pounds
+r110: A=2002 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=44089 | H=Million pounds
+r111: A=2002 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1710 | H=Dollars per head
+r112: A=2002 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=4.9 | H=Dollars per hundredweight
+r113: A=2002 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9154 | H=1,000 head
+r114: A=2002 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=4571 | H=Pounds
+r115: A=2002 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=41846 | H=Million pounds
+r116: A=2002 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1670 | H=Dollars per head
+r117: A=2002 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=4.88 | H=Dollars per hundredweight
+r118: A=2002 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9142 | H=1,000 head
+r119: A=2002 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=4555 | H=Pounds
+r120: A=2002 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=41643 | H=Million pounds
+r121: A=2002 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1430 | H=Dollars per head
+r122: A=2002 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=4.67 | H=Dollars per hundredweight
+r123: A=2002 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9139 | H=1,000 head
+r124: A=2002 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=18608 | H=Pounds
+r125: A=2002 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=170063 | H=Million pounds
+r126: A=2002 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1600 | H=Dollars per head
+r127: A=2003 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=4.86 | H=Dollars per hundredweight
+r128: A=2003 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9141 | H=1,000 head
+r129: A=2003 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=4714 | H=Pounds
+r130: A=2003 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=43091 | H=Million pounds
+r131: A=2003 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1380 | H=Dollars per head
+r132: A=2003 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=4.98 | H=Dollars per hundredweight
+r133: A=2003 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9107 | H=1,000 head
+r134: A=2003 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=4830 | H=Pounds
+r135: A=2003 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=43989 | H=Million pounds
+r136: A=2003 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1300 | H=Dollars per head
+r137: A=2003 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=4.64 | H=Dollars per hundredweight
+r138: A=2003 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9068 | H=1,000 head
+r139: A=2003 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=4603 | H=Pounds
+r140: A=2003 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=41740 | H=Million pounds
+r141: A=2003 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1310 | H=Dollars per head
+r142: A=2003 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=4.73 | H=Dollars per hundredweight
+r143: A=2003 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9009 | H=1,000 head
+r144: A=2003 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=4610 | H=Pounds
+r145: A=2003 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=41528 | H=Million pounds
+r146: A=2003 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1380 | H=Dollars per head
+r147: A=2003 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=4.8 | H=Dollars per hundredweight
+r148: A=2003 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9081 | H=1,000 head
+r149: A=2003 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=18759 | H=Pounds
+r150: A=2003 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=170348 | H=Million pounds
+r151: A=2003 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1340 | H=Dollars per head
+r152: A=2004 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=5.21 | H=Dollars per hundredweight
+r153: A=2004 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=8993 | H=1,000 head
+r154: A=2004 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=4755 | H=Pounds
+r155: A=2004 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=42762 | H=Million pounds
+r156: A=2004 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1390 | H=Dollars per head
+r157: A=2004 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=5.92 | H=Dollars per hundredweight
+r158: A=2004 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9002 | H=1,000 head
+r159: A=2004 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=4870 | H=Pounds
+r160: A=2004 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=43839 | H=Million pounds
+r161: A=2004 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1580 | H=Dollars per head
+r162: A=2004 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=5.1 | H=Dollars per hundredweight
+r163: A=2004 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9027 | H=1,000 head
+r164: A=2004 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=4676 | H=Pounds
+r165: A=2004 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=42212 | H=Million pounds
+r166: A=2004 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1720 | H=Dollars per head
+r167: A=2004 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=4.58 | H=Dollars per hundredweight
+r168: A=2004 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9019 | H=1,000 head
+r169: A=2004 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=4659 | H=Pounds
+r170: A=2004 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=42019 | H=Million pounds
+r171: A=2004 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1640 | H=Dollars per head
+r172: A=2004 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=5.2 | H=Dollars per hundredweight
+r173: A=2004 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9010 | H=1,000 head
+r174: A=2004 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=18960 | H=Pounds
+r175: A=2004 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=170832 | H=Million pounds
+r176: A=2004 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1580 | H=Dollars per head
+r177: A=2005 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=4.56 | H=Dollars per hundredweight
+r178: A=2005 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9001 | H=1,000 head
+r179: A=2005 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=4813 | H=Pounds
+r180: A=2005 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=43326 | H=Million pounds
+r181: A=2005 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1620 | H=Dollars per head
+r182: A=2005 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=4.88 | H=Dollars per hundredweight
+r183: A=2005 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9042 | H=1,000 head
+r184: A=2005 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5068 | H=Pounds
+r185: A=2005 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=45825 | H=Million pounds
+r186: A=2005 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1770 | H=Dollars per head
+r187: A=2005 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=4.81 | H=Dollars per hundredweight
+r188: A=2005 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9073 | H=1,000 head
+r189: A=2005 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=4863 | H=Pounds
+r190: A=2005 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=44121 | H=Million pounds
+r191: A=2005 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1830 | H=Dollars per head
+r192: A=2005 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=4.47 | H=Dollars per hundredweight
+r193: A=2005 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9085 | H=1,000 head
+r194: A=2005 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=4806 | H=Pounds
+r195: A=2005 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=43659 | H=Million pounds
+r196: A=2005 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1870 | H=Dollars per head
+r197: A=2005 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=4.68 | H=Dollars per hundredweight
+r198: A=2005 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9050 | H=1,000 head
+r199: A=2005 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=19550 | H=Pounds
+r200: A=2005 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=176931 | H=Million pounds
+r201: A=2005 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1770 | H=Dollars per head
+r202: A=2006 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=4.61 | H=Dollars per hundredweight
+r203: A=2006 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9121 | H=1,000 head
+r204: A=2006 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=4995 | H=Pounds
+r205: A=2006 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=45563 | H=Million pounds
+r206: A=2006 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1840 | H=Dollars per head
+r207: A=2006 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=4.98 | H=Dollars per hundredweight
+r208: A=2006 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9156 | H=1,000 head
+r209: A=2006 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5125 | H=Pounds
+r210: A=2006 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=46925 | H=Million pounds
+r211: A=2006 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1770 | H=Dollars per head
+r212: A=2006 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=4.93 | H=Dollars per hundredweight
+r213: A=2006 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9137 | H=1,000 head
+r214: A=2006 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=4889 | H=Pounds
+r215: A=2006 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=44675 | H=Million pounds
+r216: A=2006 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1680 | H=Dollars per head
+r217: A=2006 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=5.63 | H=Dollars per hundredweight
+r218: A=2006 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9133 | H=1,000 head
+r219: A=2006 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=4885 | H=Pounds
+r220: A=2006 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=44619 | H=Million pounds
+r221: A=2006 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1650 | H=Dollars per head
+r222: A=2006 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=5.04 | H=Dollars per hundredweight
+r223: A=2006 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9137 | H=1,000 head
+r224: A=2006 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=19895 | H=Pounds
+r225: A=2006 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=181782 | H=Million pounds
+r226: A=2006 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1730 | H=Dollars per head
+r227: A=2007 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=6.29 | H=Dollars per hundredweight
+r228: A=2007 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9152 | H=1,000 head
+r229: A=2007 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5033 | H=Pounds
+r230: A=2007 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=46063 | H=Million pounds
+r231: A=2007 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1660 | H=Dollars per head
+r232: A=2007 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=6.89 | H=Dollars per hundredweight
+r233: A=2007 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9170 | H=1,000 head
+r234: A=2007 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5173 | H=Pounds
+r235: A=2007 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=47438 | H=Million pounds
+r236: A=2007 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1730 | H=Dollars per head
+r237: A=2007 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=6.81 | H=Dollars per hundredweight
+r238: A=2007 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9198 | H=1,000 head
+r239: A=2007 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5013 | H=Pounds
+r240: A=2007 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=46111 | H=Million pounds
+r241: A=2007 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1950 | H=Dollars per head
+r242: A=2007 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=7.2 | H=Dollars per hundredweight
+r243: A=2007 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9236 | H=1,000 head
+r244: A=2007 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=4985 | H=Pounds
+r245: A=2007 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=46042 | H=Million pounds
+r246: A=2007 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=2020 | H=Dollars per head
+r247: A=2007 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=6.8 | H=Dollars per hundredweight
+r248: A=2007 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9189 | H=1,000 head
+r249: A=2007 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=20204 | H=Pounds
+r250: A=2007 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=185654 | H=Million pounds
+r251: A=2007 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1830 | H=Dollars per head
+r252: A=2008 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=8.34 | H=Dollars per hundredweight
+r253: A=2008 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9285 | H=1,000 head
+r254: A=2008 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5129 | H=Pounds
+r255: A=2008 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=47622 | H=Million pounds
+r256: A=2008 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1960 | H=Dollars per head
+r257: A=2008 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=9.87 | H=Dollars per hundredweight
+r258: A=2008 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9311 | H=1,000 head
+r259: A=2008 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5237 | H=Pounds
+r260: A=2008 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=48761 | H=Million pounds
+r261: A=2008 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1940 | H=Dollars per head
+r262: A=2008 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=9.99 | H=Dollars per hundredweight
+r263: A=2008 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9327 | H=1,000 head
+r264: A=2008 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5024 | H=Pounds
+r265: A=2008 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=46859 | H=Million pounds
+r266: A=2008 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1980 | H=Dollars per head
+r267: A=2008 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=8.47 | H=Dollars per hundredweight
+r268: A=2008 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9331 | H=1,000 head
+r269: A=2008 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5009 | H=Pounds
+r270: A=2008 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=46736 | H=Million pounds
+r271: A=2008 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1920 | H=Dollars per head
+r272: A=2008 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=9.17 | H=Dollars per hundredweight
+r273: A=2008 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9314 | H=1,000 head
+r274: A=2008 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=20397 | H=Pounds
+r275: A=2008 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=189978 | H=Million pounds
+r276: A=2008 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1950 | H=Dollars per head
+r277: A=2009 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=7.86 | H=Dollars per hundredweight
+r278: A=2009 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9295 | H=1,000 head
+r279: A=2009 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5092 | H=Pounds
+r280: A=2009 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=47332 | H=Million pounds
+r281: A=2009 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1630 | H=Dollars per head
+r282: A=2009 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=7.65 | H=Dollars per hundredweight
+r283: A=2009 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9262 | H=1,000 head
+r284: A=2009 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5274 | H=Pounds
+r285: A=2009 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=48850 | H=Million pounds
+r286: A=2009 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1390 | H=Dollars per head
+r287: A=2009 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=6.76 | H=Dollars per hundredweight
+r288: A=2009 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9158 | H=1,000 head
+r289: A=2009 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5108 | H=Pounds
+r290: A=2009 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=46782 | H=Million pounds
+r291: A=2009 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1280 | H=Dollars per head
+r292: A=2009 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=6.81 | H=Dollars per hundredweight
+r293: A=2009 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9092 | H=1,000 head
+r294: A=2009 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5086 | H=Pounds
+r295: A=2009 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=46238 | H=Million pounds
+r296: A=2009 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1240 | H=Dollars per head
+r297: A=2009 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=7.27 | H=Dollars per hundredweight
+r298: A=2009 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9202 | H=1,000 head
+r299: A=2009 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=20561 | H=Pounds
+r300: A=2009 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=189202 | H=Million pounds
+r301: A=2009 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1390 | H=Dollars per head
+r302: A=2010 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=6.82 | H=Dollars per hundredweight
+r303: A=2010 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9095 | H=1,000 head
+r304: A=2010 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5208 | H=Pounds
+r305: A=2010 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=47370 | H=Million pounds
+r306: A=2010 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1340 | H=Dollars per head
+r307: A=2010 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=6.79 | H=Dollars per hundredweight
+r308: A=2010 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9121 | H=1,000 head
+r309: A=2010 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5462 | H=Pounds
+r310: A=2010 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=49817 | H=Million pounds
+r311: A=2010 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1330 | H=Dollars per head
+r312: A=2010 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=7.16 | H=Dollars per hundredweight
+r313: A=2010 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9135 | H=1,000 head
+r314: A=2010 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5266 | H=Pounds
+r315: A=2010 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=48102 | H=Million pounds
+r316: A=2010 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1320 | H=Dollars per head
+r317: A=2010 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=8.05 | H=Dollars per hundredweight
+r318: A=2010 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9139 | H=1,000 head
+r319: A=2010 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5207 | H=Pounds
+r320: A=2010 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=47588 | H=Million pounds
+r321: A=2010 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1330 | H=Dollars per head
+r322: A=2010 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=7.2 | H=Dollars per hundredweight
+r323: A=2010 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9122 | H=1,000 head
+r324: A=2010 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=21142 | H=Pounds
+r325: A=2010 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=192877 | H=Million pounds
+r326: A=2010 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1330 | H=Dollars per head
+r327: A=2011 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=9.21 | H=Dollars per hundredweight
+r328: A=2011 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9173 | H=1,000 head
+r329: A=2011 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5283 | H=Pounds
+r330: A=2011 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=48461 | H=Million pounds
+r331: A=2011 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1300 | H=Dollars per head
+r332: A=2011 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=11.21 | H=Dollars per hundredweight
+r333: A=2011 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9194 | H=1,000 head
+r334: A=2011 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5487 | H=Pounds
+r335: A=2011 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=50450 | H=Million pounds
+r336: A=2011 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1420 | H=Dollars per head
+r337: A=2011 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=11.71 | H=Dollars per hundredweight
+r338: A=2011 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9207 | H=1,000 head
+r339: A=2011 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5288 | H=Pounds
+r340: A=2011 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=48683 | H=Million pounds
+r341: A=2011 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1480 | H=Dollars per head
+r342: A=2011 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=10.89 | H=Dollars per hundredweight
+r343: A=2011 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9223 | H=1,000 head
+r344: A=2011 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5276 | H=Pounds
+r345: A=2011 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=48661 | H=Million pounds
+r346: A=2011 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1480 | H=Dollars per head
+r347: A=2011 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=10.76 | H=Dollars per hundredweight
+r348: A=2011 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9199 | H=1,000 head
+r349: A=2011 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=21334 | H=Pounds
+r350: A=2011 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=196255 | H=Million pounds
+r351: A=2011 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1420 | H=Dollars per head
+r352: A=2012 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=11.33 | H=Dollars per hundredweight
+r353: A=2012 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9262 | H=1,000 head
+r354: A=2012 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5521 | H=Pounds
+r355: A=2012 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=51136 | H=Million pounds
+r356: A=2012 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1460 | H=Dollars per head
+r357: A=2012 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=11.94 | H=Dollars per hundredweight
+r358: A=2012 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9262 | H=1,000 head
+r359: A=2012 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5571 | H=Pounds
+r360: A=2012 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=51600 | H=Million pounds
+r361: A=2012 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1440 | H=Dollars per head
+r362: A=2012 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=12.79 | H=Dollars per hundredweight
+r363: A=2012 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9217 | H=1,000 head
+r364: A=2012 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5290 | H=Pounds
+r365: A=2012 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=48754 | H=Million pounds
+r366: A=2012 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1420 | H=Dollars per head
+r367: A=2012 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=12.57 | H=Dollars per hundredweight
+r368: A=2012 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9205 | H=1,000 head
+r369: A=2012 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5340 | H=Pounds
+r370: A=2012 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=49152 | H=Million pounds
+r371: A=2012 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1390 | H=Dollars per head
+r372: A=2012 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=12.16 | H=Dollars per hundredweight
+r373: A=2012 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9236 | H=1,000 head
+r374: A=2012 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=21722 | H=Pounds
+r375: A=2012 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=200642 | H=Million pounds
+r376: A=2012 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1430 | H=Dollars per head
+r377: A=2013 | B=JAN-MAR³ | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=12.81 | H=Dollars per hundredweight
+r378: A=2013 | B=JAN-MAR³ | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | H=1,000 head
+r379: A=2013 | B=JAN-MAR³ | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | H=Pounds
+r380: A=2013 | B=JAN-MAR³ | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=50562 | H=Million pounds
+r381: A=2013 | B=JAN-MAR³ | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1370 | H=Dollars per head
+r382: A=2013 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=12.76 | H=Dollars per hundredweight
+r383: A=2013 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | H=1,000 head
+r384: A=2013 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | H=Pounds
+r385: A=2013 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=52037 | H=Million pounds
+r386: A=2013 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | H=Dollars per head
+r387: A=2013 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=11.58 | H=Dollars per hundredweight
+r388: A=2013 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9226 | H=1,000 head
+r389: A=2013 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5358 | H=Pounds
+r390: A=2013 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=49429 | H=Million pounds
+r391: A=2013 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | H=Dollars per head
+r392: A=2013 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=9.64 | H=Dollars per hundredweight
+r393: A=2013 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9204 | H=1,000 head
+r394: A=2013 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5349 | H=Pounds
+r395: A=2013 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=49232 | H=Million pounds
+r396: A=2013 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1410 | H=Dollars per head
+r397: A=2013 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=11.7 | H=Dollars per hundredweight
+r398: A=2013 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9224 | H=1,000 head
+r399: A=2013 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=21819 | H=Pounds
+r400: A=2013 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=201260 | H=Million pounds
+r401: A=2013 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1380 | H=Dollars per head
+r402: A=2014 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=9.69 | H=Dollars per hundredweight
+r403: A=2014 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9218 | H=1,000 head
+r404: A=2014 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5533 | H=Pounds
+r405: A=2014 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=51005 | H=Million pounds
+r406: A=2014 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1440 | H=Dollars per head
+r407: A=2014 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=10.63 | H=Dollars per hundredweight
+r408: A=2014 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9255 | H=1,000 head
+r409: A=2014 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5718 | H=Pounds
+r410: A=2014 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=52917 | H=Million pounds
+r411: A=2014 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1810 | H=Dollars per head
+r412: A=2014 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=9.26 | H=Dollars per hundredweight
+r413: A=2014 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9275 | H=1,000 head
+r414: A=2014 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5517 | H=Pounds
+r415: A=2014 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=51168 | H=Million pounds
+r416: A=2014 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1970 | H=Dollars per head
+r417: A=2014 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=8.47 | H=Dollars per hundredweight
+r418: A=2014 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9294 | H=1,000 head
+r419: A=2014 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5483 | H=Pounds
+r420: A=2014 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=50958 | H=Million pounds
+r421: A=2014 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=2120 | H=Dollars per head
+r422: A=2014 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=9.51 | H=Dollars per hundredweight
+r423: A=2014 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9261 | H=1,000 head
+r424: A=2014 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=22249 | H=Pounds
+r425: A=2014 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=206048 | H=Million pounds
+r426: A=2014 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1830 | H=Dollars per head
+r427: A=2015 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=8.26 | H=Dollars per hundredweight
+r428: A=2015 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9316 | H=1,000 head
+r429: A=2015 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5574 | H=Pounds
+r430: A=2015 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=51928 | H=Million pounds
+r431: A=2015 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1990 | H=Dollars per head
+r432: A=2015 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=8.31 | H=Dollars per hundredweight
+r433: A=2015 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9329 | H=1,000 head
+r434: A=2015 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5760 | H=Pounds
+r435: A=2015 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=53739 | H=Million pounds
+r436: A=2015 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1970 | H=Dollars per head
+r437: A=2015 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=8.03 | H=Dollars per hundredweight
+r438: A=2015 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9318 | H=1,000 head
+r439: A=2015 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5542 | H=Pounds
+r440: A=2015 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=51645 | H=Million pounds
+r441: A=2015 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=2030 | H=Dollars per head
+r442: A=2015 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=7.56 | H=Dollars per hundredweight
+r443: A=2015 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9316 | H=1,000 head
+r444: A=2015 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5495 | H=Pounds
+r445: A=2015 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=51196 | H=Million pounds
+r446: A=2015 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1980 | H=Dollars per head
+r447: A=2015 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=8.04 | H=Dollars per hundredweight
+r448: A=2015 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9320 | H=1,000 head
+r449: A=2015 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=22372 | H=Pounds
+r450: A=2015 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=208508 | H=Million pounds
+r451: A=2015 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1990 | H=Dollars per head
+r452: A=2016 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=7.27 | H=Dollars per hundredweight
+r453: A=2016 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9313 | H=1,000 head
+r454: A=2016 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5688 | H=Pounds
+r455: A=2016 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=52975 | H=Million pounds
+r456: A=2016 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1830 | H=Dollars per head
+r457: A=2016 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=7.65 | H=Dollars per hundredweight
+r458: A=2016 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9326 | H=1,000 head
+r459: A=2016 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5827 | H=Pounds
+r460: A=2016 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=54344 | H=Million pounds
+r461: A=2016 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1830 | H=Dollars per head
+r462: A=2016 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=7.17 | H=Dollars per hundredweight
+r463: A=2016 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9336 | H=1,000 head
+r464: A=2016 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5632 | H=Pounds
+r465: A=2016 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=52581 | H=Million pounds
+r466: A=2016 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1730 | H=Dollars per head
+r467: A=2016 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=6.93 | H=Dollars per hundredweight
+r468: A=2016 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9360 | H=1,000 head
+r469: A=2016 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5614 | H=Pounds
+r470: A=2016 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=52551 | H=Million pounds
+r471: A=2016 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1690 | H=Dollars per head
+r472: A=2016 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=7.26 | H=Dollars per hundredweight
+r473: A=2016 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9334 | H=1,000 head
+r474: A=2016 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=22761 | H=Pounds
+r475: A=2016 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=212451 | H=Million pounds
+r476: A=2016 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1760 | H=Dollars per head
+r477: A=2017 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=7.08 | H=Dollars per hundredweight
+r478: A=2017 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9381 | H=1,000 head
+r479: A=2017 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5713 | H=Pounds
+r480: A=2017 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=53596 | H=Million pounds
+r481: A=2017 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1620 | H=Dollars per head
+r482: A=2017 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=7.51 | H=Dollars per hundredweight
+r483: A=2017 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9408 | H=1,000 head
+r484: A=2017 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5887 | H=Pounds
+r485: A=2017 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=55388 | H=Million pounds
+r486: A=2017 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1640 | H=Dollars per head
+r487: A=2017 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=7.36 | H=Dollars per hundredweight
+r488: A=2017 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9416 | H=1,000 head
+r489: A=2017 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5675 | H=Pounds
+r490: A=2017 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=53438 | H=Million pounds
+r491: A=2017 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1620 | H=Dollars per head
+r492: A=2017 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=7.24 | H=Dollars per hundredweight
+r493: A=2017 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9419 | H=1,000 head
+r494: A=2017 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5638 | H=Pounds
+r495: A=2017 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=53105 | H=Million pounds
+r496: A=2017 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1610 | H=Dollars per head
+r497: A=2017 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=7.3 | H=Dollars per hundredweight
+r498: A=2017 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9406 | H=1,000 head
+r499: A=2017 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=22914 | H=Pounds
+r500: A=2017 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=215527 | H=Million pounds
+r501: A=2017 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1620 | H=Dollars per head
+r502: A=2018 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=7.59 | H=Dollars per hundredweight
+r503: A=2018 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9434 | H=1,000 head
+r504: A=2018 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5767 | H=Pounds
+r505: A=2018 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=54408 | H=Million pounds
+r506: A=2018 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1520 | H=Dollars per head
+r507: A=2018 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=8.38 | H=Dollars per hundredweight
+r508: A=2018 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9416 | H=1,000 head
+r509: A=2018 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5928 | H=Pounds
+r510: A=2018 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=55822 | H=Million pounds
+r511: A=2018 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1360 | H=Dollars per head
+r512: A=2018 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=7.94 | H=Dollars per hundredweight
+r513: A=2018 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9384 | H=1,000 head
+r514: A=2018 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5752 | H=Pounds
+r515: A=2018 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=53975 | H=Million pounds
+r516: A=2018 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1320 | H=Dollars per head
+r517: A=2018 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=7.89 | H=Dollars per hundredweight
+r518: A=2018 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9359 | H=1,000 head
+r519: A=2018 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5703 | H=Pounds
+r520: A=2018 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=53379 | H=Million pounds
+r521: A=2018 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1230 | H=Dollars per head
+r522: A=2018 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=7.95 | H=Dollars per hundredweight
+r523: A=2018 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9398 | H=1,000 head
+r524: A=2018 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=23152 | H=Pounds
+r525: A=2018 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=217584 | H=Million pounds
+r526: A=2018 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1360 | H=Dollars per head
+r527: A=2019 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=8.13 | H=Dollars per hundredweight
+r528: A=2019 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9341 | H=1,000 head
+r529: A=2019 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5826 | H=Pounds
+r530: A=2019 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=54423 | H=Million pounds
+r531: A=2019 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1140 | H=Dollars per head
+r532: A=2019 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=8.51 | H=Dollars per hundredweight
+r533: A=2019 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9328 | H=1,000 head
+r534: A=2019 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5974 | H=Pounds
+r535: A=2019 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=55722 | H=Million pounds
+r536: A=2019 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1140 | H=Dollars per head
+r537: A=2019 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=8.42 | H=Dollars per hundredweight
+r538: A=2019 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9325 | H=1,000 head
+r539: A=2019 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5819 | H=Pounds
+r540: A=2019 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=54261 | H=Million pounds
+r541: A=2019 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1230 | H=Dollars per head
+r542: A=2019 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=8.1 | H=Dollars per hundredweight
+r543: A=2019 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9347 | H=1,000 head
+r544: A=2019 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5781 | H=Pounds
+r545: A=2019 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=54038 | H=Million pounds
+r546: A=2019 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1310 | H=Dollars per head
+r547: A=2019 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=8.29 | H=Dollars per hundredweight
+r548: A=2019 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9335 | H=1,000 head
+r549: A=2019 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=23401 | H=Pounds
+r550: A=2019 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=218444 | H=Million pounds
+r551: A=2019 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1200 | H=Dollars per head
+r552: A=2020 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=8.04 | H=Dollars per hundredweight
+r553: A=2020 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9383 | H=1,000 head
+r554: A=2020 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=5986 | H=Pounds
+r555: A=2020 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=56170 | H=Million pounds
+r556: A=2020 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1300 | H=Dollars per head
+r557: A=2020 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=7.71 | H=Dollars per hundredweight
+r558: A=2020 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9369 | H=1,000 head
+r559: A=2020 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=5982 | H=Pounds
+r560: A=2020 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=56042 | H=Million pounds
+r561: A=2020 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1250 | H=Dollars per head
+r562: A=2020 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=7.62 | H=Dollars per hundredweight
+r563: A=2020 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9390 | H=1,000 head
+r564: A=2020 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5900 | H=Pounds
+r565: A=2020 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=55399 | H=Million pounds
+r566: A=2020 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1310 | H=Dollars per head
+r567: A=2020 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=8.22 | H=Dollars per hundredweight
+r568: A=2020 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9442 | H=1,000 head
+r569: A=2020 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5896 | H=Pounds
+r570: A=2020 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=55671 | H=Million pounds
+r571: A=2020 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1340 | H=Dollars per head
+r572: A=2020 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=7.9 | H=Dollars per hundredweight
+r573: A=2020 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9396 | H=1,000 head
+r574: A=2020 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=23764 | H=Pounds
+r575: A=2020 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=223282 | H=Million pounds
+r576: A=2020 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1300 | H=Dollars per head
+r577: A=2021 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=9.38 | H=Dollars per hundredweight
+r578: A=2021 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9468 | H=1,000 head
+r579: A=2021 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=6005 | H=Pounds
+r580: A=2021 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=56854 | H=Million pounds
+r581: A=2021 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1360 | H=Dollars per head
+r582: A=2021 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=11.24 | H=Dollars per hundredweight
+r583: A=2021 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9504 | H=1,000 head
+r584: A=2021 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=6117 | H=Pounds
+r585: A=2021 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=58136 | H=Million pounds
+r586: A=2021 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1370 | H=Dollars per head
+r587: A=2021 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=11.52 | H=Dollars per hundredweight
+r588: A=2021 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9439 | H=1,000 head
+r589: A=2021 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5915 | H=Pounds
+r590: A=2021 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=55833 | H=Million pounds
+r591: A=2021 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1380 | H=Dollars per head
+r592: A=2021 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=10.84 | H=Dollars per hundredweight
+r593: A=2021 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9386 | H=1,000 head
+r594: A=2021 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5904 | H=Pounds
+r595: A=2021 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=55415 | H=Million pounds
+r596: A=2021 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1340 | H=Dollars per head
+r597: A=2021 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=10.74 | H=Dollars per hundredweight
+r598: A=2021 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9449 | H=1,000 head
+r599: A=2021 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=23943 | H=Pounds
+r600: A=2021 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=226238 | H=Million pounds
+r601: A=2021 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1360 | H=Dollars per head
+r602: A=2022 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=11.98 | H=Dollars per hundredweight
+r603: A=2022 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9380 | H=1,000 head
+r604: A=2022 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=6001 | H=Pounds
+r605: A=2022 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=56289 | H=Million pounds
+r606: A=2022 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1380 | H=Dollars per head
+r607: A=2022 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=14.12 | H=Dollars per hundredweight
+r608: A=2022 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9407 | H=1,000 head
+r609: A=2022 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=6146 | H=Pounds
+r610: A=2022 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=57811 | H=Million pounds
+r611: A=2022 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1570 | H=Dollars per head
+r612: A=2022 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=14.25 | H=Dollars per hundredweight
+r613: A=2022 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9407 | H=1,000 head
+r614: A=2022 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5997 | H=Pounds
+r615: A=2022 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=56418 | H=Million pounds
+r616: A=2022 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1710 | H=Dollars per head
+r617: A=2022 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=13.38 | H=Dollars per hundredweight
+r618: A=2022 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9405 | H=1,000 head
+r619: A=2022 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5943 | H=Pounds
+r620: A=2022 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=55898 | H=Million pounds
+r621: A=2022 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1730 | H=Dollars per head
+r622: A=2022 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=13.43 | H=Dollars per hundredweight
+r623: A=2022 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9400 | H=1,000 head
+r624: A=2022 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=24087 | H=Pounds
+r625: A=2022 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=226416 | H=Million pounds
+r626: A=2022 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1590 | H=Dollars per head
+r627: A=2023 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=13.5 | H=Dollars per hundredweight
+r628: A=2023 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9419 | H=1,000 head
+r629: A=2023 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=6036 | H=Pounds
+r630: A=2023 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=56856 | H=Million pounds
+r631: A=2023 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1720 | H=Dollars per head
+r632: A=2023 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=13.59 | H=Dollars per hundredweight
+r633: A=2023 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9406 | H=1,000 head
+r634: A=2023 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=6168 | H=Pounds
+r635: A=2023 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=58012 | H=Million pounds
+r636: A=2023 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=1720 | H=Dollars per head
+r637: A=2023 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=11.87 | H=Dollars per hundredweight
+r638: A=2023 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9365 | H=1,000 head
+r639: A=2023 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=5976 | H=Pounds
+r640: A=2023 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=55965 | H=Million pounds
+r641: A=2023 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=1760 | H=Dollars per head
+r642: A=2023 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=10.43 | H=Dollars per hundredweight
+r643: A=2023 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9344 | H=1,000 head
+r644: A=2023 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5937 | H=Pounds
+r645: A=2023 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=55478 | H=Million pounds
+r646: A=2023 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=1850 | H=Dollars per head
+r647: A=2023 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=12.35 | H=Dollars per hundredweight
+r648: A=2023 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9384 | H=1,000 head
+r649: A=2023 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=24117 | H=Pounds
+r650: A=2023 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=226311 | H=Million pounds
+r651: A=2023 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=1760 | H=Dollars per head
+r652: A=2024 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=9.8 | H=Dollars per hundredweight
+r653: A=2024 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9338 | H=1,000 head
+r654: A=2024 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=6099 | H=Pounds
+r655: A=2024 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=56954 | H=Million pounds
+r656: A=2024 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=1890 | H=Dollars per head
+r657: A=2024 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=9.68 | H=Dollars per hundredweight
+r658: A=2024 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9330 | H=1,000 head
+r659: A=2024 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=6146 | H=Pounds
+r660: A=2024 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=57342 | H=Million pounds
+r661: A=2024 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=2120 | H=Dollars per head
+r662: A=2024 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=8.68 | H=Dollars per hundredweight
+r663: A=2024 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9342 | H=1,000 head
+r664: A=2024 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=6004 | H=Pounds
+r665: A=2024 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=56094 | H=Million pounds
+r666: A=2024 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=2360 | H=Dollars per head
+r667: A=2024 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=8.45 | H=Dollars per hundredweight
+r668: A=2024 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9369 | H=1,000 head
+r669: A=2024 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=5924 | H=Pounds
+r670: A=2024 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=55499 | H=Million pounds
+r671: A=2024 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=2600 | H=Dollars per head
+r672: A=2024 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=9.15 | H=Dollars per hundredweight
+r673: A=2024 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9345 | H=1,000 head
+r674: A=2024 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=24172 | H=Pounds
+r675: A=2024 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=225889 | H=Million pounds
+r676: A=2024 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=2240 | H=Dollars per head
+r677: A=2025 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=8.77 | H=Dollars per hundredweight
+r678: A=2025 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9410 | H=1,000 head
+r679: A=2025 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=6043 | H=Pounds
+r680: A=2025 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=56865 | H=Million pounds
+r681: A=2025 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=2660 | H=Dollars per head
+r682: A=2025 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=9.29 | H=Dollars per hundredweight
+r683: A=2025 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9474 | H=1,000 head
+r684: A=2025 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=6205 | H=Pounds
+r685: A=2025 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=58783 | H=Million pounds
+r686: A=2025 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=2860 | H=Dollars per head
+r687: A=2025 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=8.6 | H=Dollars per hundredweight
+r688: A=2025 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9543 | H=1,000 head
+r689: A=2025 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=6100 | H=Pounds
+r690: A=2025 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=58208 | H=Million pounds
+r691: A=2025 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=3000 | H=Dollars per head
+r692: A=2025 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=16-percent protein feed value¹ | G=8.4 | H=Dollars per hundredweight
+r693: A=2025 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk cow | G=9564 | H=1,000 head
+r694: A=2025 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk per cow | G=6044 | H=Pounds
+r695: A=2025 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Milk production | G=57802 | H=Million pounds
+r696: A=2025 | B=OCT-DEC | C=16 | D=Quarter 4 | E=Not applicable | F=Replacement cow price² | G=3110 | H=Dollars per head
+r697: A=2025 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=16-percent protein feed value¹ | G=8.76 | H=Dollars per hundredweight
+r698: A=2025 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Milk cow | G=9498 | H=1,000 head
+r699: A=2025 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk per cow | G=24390 | H=Pounds
+r700: A=2025 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly sum | F=Milk production | G=231658 | H=Million pounds
+r701: A=2025 | B=ANNUAL | C=17 | D=Annual aggregation | E=Quarterly average | F=Replacement cow price² | G=2930 | H=Dollars per head
+r702: A=2026 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=16-percent protein feed value¹ | G=8.6 | H=Dollars per hundredweight
+r703: A=2026 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk cow | G=9622 | H=1,000 head
+r704: A=2026 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk per cow | G=6091 | H=Pounds
+r705: A=2026 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Milk production | G=58603 | H=Million pounds
+r706: A=2026 | B=JAN-MAR | C=13 | D=Quarter 1 | E=Not applicable | F=Replacement cow price² | G=2980 | H=Dollars per head
+r707: A=2026 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=16-percent protein feed value¹ | G=9.47 | H=Dollars per hundredweight
+r708: A=2026 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk cow | G=9676 | H=1,000 head
+r709: A=2026 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk per cow | G=6234 | H=Pounds
+r710: A=2026 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Milk production | G=60317 | H=Million pounds
+r711: A=2026 | B=APR-JUN | C=14 | D=Quarter 2 | E=Not applicable | F=Replacement cow price² | G=3130 | H=Dollars per head
+r712: A=2026 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=16-percent protein feed value¹ | G=9.92 | H=Dollars per hundredweight
+r713: A=2026 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk cow | G=9715 | H=1,000 head
+r714: A=2026 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk per cow | G=6128 | H=Pounds
+r715: A=2026 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Milk production | G=59529 | H=Million pounds
+r716: A=2026 | B=JUL-SEP | C=15 | D=Quarter 3 | E=Not applicable | F=Replacement cow price² | G=3260 | H=Dollars per head

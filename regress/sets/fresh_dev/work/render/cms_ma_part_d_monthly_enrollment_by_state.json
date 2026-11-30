@@ -1,0 +1,13 @@
+{
+ "file": "cms_ma_part_d_monthly_enrollment_by_state.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 53,
+   "cols": 8,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 4845
+}

@@ -1,0 +1,50 @@
+{
+ "id": "census_state_wealth_tables_2023",
+ "answers": [
+  {
+   "id": "census_state_wealth_tables_2023#1",
+   "answer": "Hawaii",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_wealth_tables_2023.xlsx', sheet_name='Table 1', header=None)\nstate_row = df[df[0] == 'State'].index[0]\ndata = df.iloc[state_row + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.startswith(('NOTE', 'Source', 'Internet'))]\ndata[1] = pd.to_numeric(data[1], errors='coerce')\ndata = data.dropna(subset=[1])\nresult = str(data.loc[data[1].idxmax(), 0])"
+  },
+  {
+   "id": "census_state_wealth_tables_2023#2",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_wealth_tables_2023.xlsx', sheet_name='Table 2', header=None)\nstate_row = df[df[0] == 'State'].index[0]\ndata = df.iloc[state_row + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.startswith(('NOTE', 'Source', 'Internet'))]\ndata[4] = pd.to_numeric(data[4], errors='coerce')\nresult = int((data[4] >= 70).sum())"
+  },
+  {
+   "id": "census_state_wealth_tables_2023#6",
+   "answer": "[\"Hawaii\", \"Washington\", \"Colorado\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_wealth_tables_2023.xlsx', sheet_name='Table 4', header=None)\nstate_row = df[df[0] == 'State'].index[0]\ndata = df.iloc[state_row + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.startswith(('NOTE', 'Source', 'Internet'))]\ndata = data[data[0] != 'District of Columbia']\ndata[13] = pd.to_numeric(data[13], errors='coerce')\nresult = data.nlargest(3, 13)[0].tolist()"
+  },
+  {
+   "id": "census_state_wealth_tables_2023#7",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_wealth_tables_2023.xlsx', sheet_name='Table 2', header=None)\nstart_idx = df[df[0] == 'State'].index[0] + 1\ndf_states = df.iloc[start_idx:].dropna(subset=[0])\ndf_states = df_states[~df_states[0].astype(str).str.startswith(('NOTE', 'Source', 'Internet'))]\ndf_states = df_states[df_states[0] != 'Total']\nmv = pd.to_numeric(df_states[5], errors='coerce')\nresult = int((mv >= 90).sum())"
+  },
+  {
+   "id": "census_state_wealth_tables_2023#8",
+   "answer": "29292",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_wealth_tables_2023.xlsx', sheet_name='Table 4', header=None)\nstart_idx = df[df[0] == 'State'].index[0] + 1\ndf_states = df.iloc[start_idx:].dropna(subset=[0])\ndf_states = df_states[~df_states[0].astype(str).str.startswith(('NOTE', 'Source', 'Internet'))]\ndf_states = df_states[df_states[0] != 'Total']\npct_500k = pd.to_numeric(df_states[13], errors='coerce')\nhh = pd.to_numeric(df_states[1], errors='coerce')\nresult = float(hh[pct_500k >= 40].sum())"
+  },
+  {
+   "id": "census_state_wealth_tables_2023#9",
+   "answer": "465340",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_wealth_tables_2023.xlsx', sheet_name='Table 1', header=None)\nstart_idx = df[df[0] == 'State'].index[0] + 1\ndf_states = df.iloc[start_idx:].dropna(subset=[0])\ndf_states = df_states[~df_states[0].astype(str).str.startswith(('NOTE', 'Source', 'Internet'))]\ndf_states = df_states[df_states[0] != 'Total']\nw = pd.to_numeric(df_states[1], errors='coerce')\nresult = float(w[w > 350000].mean())"
+  },
+  {
+   "id": "census_state_wealth_tables_2023#10",
+   "answer": "9159",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_wealth_tables_2023.xlsx', sheet_name='Table 3', header=None)\nstart_idx = df[df[0] == 'State'].index[0] + 1\ndf_states = df.iloc[start_idx:].dropna(subset=[0])\ndf_states = df_states[~df_states[0].astype(str).str.startswith(('NOTE', 'Source', 'Internet'))]\ndf_states = df_states[df_states[0] != 'Total']\nhh = pd.to_numeric(df_states[1], errors='coerce')\nchk = pd.to_numeric(df_states[3], errors='coerce')\nresult = float(hh[chk >= 98].sum())"
+  },
+  {
+   "id": "census_state_wealth_tables_2023#11",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_wealth_tables_2023.xlsx', sheet_name='Table 1', header=None)\nus_val = pd.to_numeric(df[df[0] == 'Total'][1].values[0])\nfl_val = pd.to_numeric(df[df[0] == 'Florida'][1].values[0])\nresult = 'yes' if fl_val > us_val else 'no'"
+  },
+  {
+   "id": "census_state_wealth_tables_2023#12",
+   "answer": "Pennsylvania",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_state_wealth_tables_2023.xlsx', sheet_name='Table 5', header=None)\noh_val = pd.to_numeric(df[df[0] == 'Ohio'][10].values[0])\npa_val = pd.to_numeric(df[df[0] == 'Pennsylvania'][10].values[0])\nresult = 'Pennsylvania' if pa_val > oh_val else 'Ohio'"
+  }
+ ]
+}

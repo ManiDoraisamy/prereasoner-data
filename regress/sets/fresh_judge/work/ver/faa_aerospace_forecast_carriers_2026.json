@@ -1,0 +1,35 @@
+{
+ "id": "faa_aerospace_forecast_carriers_2026",
+ "answers": [
+  {
+   "id": "faa_aerospace_forecast_carriers_2026#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_aerospace_forecast_carriers_2026.xlsx', sheet_name='Comm Pax 5', header=None)\n\n# Row index 7 is header (FISCAL YEAR, DOMESTIC, INTERNATIONAL, TOTAL, ...)\n# Column 1 is Fiscal Year, Column 4 is Total Enplanements (Millions)\ndata = df.iloc[9:25].copy()  # rows 10 to 24 (up to 2024)\ndata[1] = pd.to_numeric(data[1].astype(str).str.extract(r'(\\d{4})')[0])\ndata[4] = pd.to_numeric(data[4])\n\nfiltered = data[(data[1] >= 2010) & (data[1] <= 2024)]\nresult = int((filtered[4] > 800).sum())\n"
+  },
+  {
+   "id": "faa_aerospace_forecast_carriers_2026#2",
+   "answer": "83.170563585",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_aerospace_forecast_carriers_2026.xlsx', sheet_name='Comm Capacity 6', header=None)\n\n# Column 1 is Fiscal Year, Column 10 (K) is System % Load Factor\ndata = df.iloc[9:25].copy()\ndata[1] = pd.to_numeric(data[1].astype(str).str.extract(r'(\\d{4})')[0])\ndata[10] = pd.to_numeric(data[10])\n\npre_pandemic = data[(data[1] >= 2010) & (data[1] <= 2019)]\nresult = float(pre_pandemic[10].mean())\n"
+  },
+  {
+   "id": "faa_aerospace_forecast_carriers_2026#3",
+   "answer": "10544.203906",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_aerospace_forecast_carriers_2026.xlsx', sheet_name='Fuel 23', header=None)\n\n# Column 1 is Fiscal Year, Column 5 (F) is Jet Fuel General Aviation\ndata = df.iloc[9:53].copy()\ndata[1] = pd.to_numeric(data[1].astype(str).str.extract(r'(\\d{4})')[0])\ndata[5] = pd.to_numeric(data[5])\n\nforecast = data[(data[1] >= 2026) & (data[1] <= 2030)]\nresult = float(forecast[5].sum())\n"
+  },
+  {
+   "id": "faa_aerospace_forecast_carriers_2026#4",
+   "answer": "872",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_aerospace_forecast_carriers_2026.xlsx', sheet_name='Main Jet Aircraft 21', header=None)\n\n# Column 1 is Calendar Year, Column 11 (L) is Regional Jets\ndata = df.iloc[9:25].copy()\ndata[1] = pd.to_numeric(data[1].astype(str).str.extract(r'(\\d{4})')[0])\ndata[11] = pd.to_numeric(data[11])\n\nperiod = data[(data[1] >= 2010) & (data[1] <= 2019)]\nresult = int(period[11].sum())\n"
+  },
+  {
+   "id": "faa_aerospace_forecast_carriers_2026#5",
+   "answer": "2021",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_aerospace_forecast_carriers_2026.xlsx', sheet_name='Main Jet Aircraft 21', header=None)\n\n# Column 1 is Calendar Year, Column 12 (M) is Total Jets\ndata = df.iloc[9:26].copy()\ndata['year'] = pd.to_numeric(data[1].astype(str).str.extract(r'(\\d{4})')[0])\ndata['total_jets'] = pd.to_numeric(data[12])\n\nperiod = data[(data['year'] >= 2010) & (data['year'] <= 2025)]\nmin_idx = period['total_jets'].idxmin()\nresult = str(int(period.loc[min_idx, 'year']))\n"
+  },
+  {
+   "id": "faa_aerospace_forecast_carriers_2026#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_aerospace_forecast_carriers_2026.xlsx', sheet_name='Comm Cargo Rev 19', header=None)\n\n# Column 1 is Fiscal Year, Column 8 (I) is Total Domestic, Column 9 (J) is Total Int'l\ndata = df.iloc[9:26].copy()\ndata['year'] = pd.to_numeric(data[1].astype(str).str.extract(r'(\\d{4})')[0])\nrow_2024 = data[data['year'] == 2024].iloc[0]\n\ndomestic = float(row_2024[8])\nintl = float(row_2024[9])\nresult = 'yes' if intl > domestic else 'no'\n"
+  }
+ ]
+}

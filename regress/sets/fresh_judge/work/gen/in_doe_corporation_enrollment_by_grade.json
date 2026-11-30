@@ -1,0 +1,66 @@
+{
+ "id": "in_doe_corporation_enrollment_by_grade",
+ "file": "in_doe_corporation_enrollment_by_grade.xlsx",
+ "questions": [
+  {
+   "question": "number of school corporations with total enrollment of at least 10,000 in 2026",
+   "sheet": "2026",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "26",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\ntotal_col = [c for c in df.columns if 'TOTAL' in str(c).upper()][0]\ndf[total_col] = pd.to_numeric(df[total_col], errors='coerce')\nresult = int((df[total_col] >= 10000).sum())",
+   "qid": "in_doe_corporation_enrollment_by_grade#1"
+  },
+  {
+   "question": "In the 2026 school year, what was the total kindergarten enrollment among school corporations with an overall enrollment exceeding 15,000 students?",
+   "sheet": "2026",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10467",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\ntotal_col = [c for c in df.columns if 'TOTAL' in str(c).upper()][0]\nk_col = [c for c in df.columns if 'KINDER' in str(c).upper()][0]\n\ndf[total_col] = pd.to_numeric(df[total_col], errors='coerce')\ndf[k_col] = pd.to_numeric(df[k_col], errors='coerce')\n\nsubset = df[df[total_col] > 15000]\nresult = int(subset[k_col].sum())",
+   "qid": "in_doe_corporation_enrollment_by_grade#2"
+  },
+  {
+   "question": "average grade 1 enrollment for corporations with over 15,000 total students in 2026",
+   "sheet": "2026",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1369",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\ntotal_col = [c for c in df.columns if 'TOTAL' in str(c).upper()][0]\ng1_col = [c for c in df.columns if str(c).strip().upper() == 'GRADE 1'][0]\n\ndf[total_col] = pd.to_numeric(df[total_col], errors='coerce')\ndf[g1_col] = pd.to_numeric(df[g1_col], errors='coerce')\n\nsubset = df[df[total_col] > 15000]\nresult = int(subset[g1_col].mean())",
+   "qid": "in_doe_corporation_enrollment_by_grade#3"
+  },
+  {
+   "question": "total pre-k enrollment in 2026 across districts with 20,000 or more students",
+   "sheet": "2026",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1816",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\ntotal_col = [c for c in df.columns if 'TOTAL' in str(c).upper()][0]\nprek_col = [c for c in df.columns if 'PRE-K' in str(c).upper() or 'PREK' in str(c).upper()][0]\n\ndf[total_col] = pd.to_numeric(df[total_col], errors='coerce')\ndf[prek_col] = pd.to_numeric(df[prek_col], errors='coerce')\n\nsubset = df[df[total_col] >= 20000]\nresult = int(subset[prek_col].sum())",
+   "qid": "in_doe_corporation_enrollment_by_grade#4"
+  },
+  {
+   "question": "Which three school corporations reported the largest total student enrollments in the 2026 school year?",
+   "sheet": "2026",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Fort Wayne Community Schools\", \"Evansville Vanderburgh School Corp\", \"Hamilton Southeastern Schools\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\ntotal_col = [c for c in df.columns if 'TOTAL' in str(c).upper()][0]\nname_col = [c for c in df.columns if 'NAME' in str(c).upper()][0]\n\ndf[total_col] = pd.to_numeric(df[total_col], errors='coerce')\ntop3 = df.nlargest(3, total_col)\nresult = top3[name_col].tolist()",
+   "qid": "in_doe_corporation_enrollment_by_grade#5"
+  },
+  {
+   "question": "Between Carmel Clay Schools and Hamilton Southeastern Schools, which school corporation had a higher total student enrollment in 2026?",
+   "sheet": "2026",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Hamilton Southeastern Schools",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('in_doe_corporation_enrollment_by_grade.xlsx', sheet_name='2026')\nname_col = [c for c in df.columns if 'NAME' in str(c).upper()][0]\ntotal_col = [c for c in df.columns if 'TOTAL' in str(c).upper()][0]\n\ndf[total_col] = pd.to_numeric(df[total_col], errors='coerce')\ncarmel = df[df[name_col] == 'Carmel Clay Schools'][total_col].values[0]\nhse = df[df[name_col] == 'Hamilton Southeastern Schools'][total_col].values[0]\n\nresult = 'Hamilton Southeastern Schools' if hse > carmel else 'Carmel Clay Schools'",
+   "qid": "in_doe_corporation_enrollment_by_grade#6"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+FILE ct_mill_rates.csv (CSV). pandas.read_csv gives 5668 data rows x 9 columns.
+Columns and pandas dtypes: Grand List Year (int64); Fiscal Year End June 30 (int64); Town Code (float64); Service District Code (str); Municipality/District (str); Mill Rate (float64); Mill Rate - Real & Personal Property (float64); Mill Rate - Motor Vehicle (float64); Flat Rate Fee / Other Rate (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Grand List Year | B=Fiscal Year End June 30 | C=Town Code | D=Service District Code | E=Municipality/District | F=Mill Rate | G=Mill Rate - Real & Personal Property | H=Mill Rate - Motor Vehicle | I=Flat Rate Fee / Other Rate
+r2: A=2023 | B=2025 | C=1 | D=1 | E=Andover | G=31.46 | H=31.46
+r3: A=2023 | B=2025 | C=2 | D=2 | E=Ansonia | G=26.49 | H=32.46
+r4: A=2023 | B=2025 | C=3 | D=3 | E=Ashford | G=34.364 | H=32.46
+r5: A=2023 | B=2025 | C=3 | E=Ashford - Lake Chaffee Improvement Association Inc | G=0 | H=0 | I=236
+r6: A=2023 | B=2025 | C=4 | E=Avon - Pond Place Tax District | G=8.35 | H=0
+r7: A=2023 | B=2025 | C=4 | D=4 | E=Avon | G=29.66 | H=29.66
+r8: A=2023 | B=2025 | C=4 | E=Avon - Farmington Woods District | G=12.9419 | H=0
+r9: A=2023 | B=2025 | C=4 | E=Avon - Hunters Run Tax District | G=21.55 | H=0
+r10: A=2023 | B=2025 | C=4 | E=Avon - Lakeview Association, Inc. | G=0 | H=0 | I=No Tax
+r11: A=2023 | B=2025 | C=4 | E=Avon - Secret Lake Association Inc | G=0 | H=0 | I=100-400
+r12: A=2023 | B=2025 | C=5 | D=301 | E=Barkhamsted - Barkhamsted Fire District | G=1.4 | H=1.4
+r13: A=2023 | B=2025 | C=5 | D=5 | E=Barkhamsted | G=24.2 | H=24.2
+r14: A=2023 | B=2025 | C=6 | D=6 | E=Beacon Falls | G=29.83 | H=29.83
+r15: A=2023 | B=2025 | C=7 | D=304 | E=Berlin - Worthington Fire District | G=1.9 | H=0
+r16: A=2023 | B=2025 | C=7 | D=7 | E=Berlin | G=30.21 | H=30.21
+r17: A=2023 | B=2025 | C=7 | D=303 | E=Berlin - Kensington Fire District | G=1.1 | H=0
+r18: A=2023 | B=2025 | C=8 | D=8 | E=Bethany | G=28.42 | H=28.42
+r19: A=2023 | B=2025 | C=9 | D=9 | E=Bethel | G=29.17 | H=29.17
+r20: A=2023 | B=2025 | C=10 | D=10 | E=Bethlehem | G=21.75 | H=21.75
+r21: A=2023 | B=2025 | C=10 | E=Bethlehem - Kasson Grove Property Owners Association | G=3.9 | H=0
+r22: A=2023 | B=2025 | C=11 | D=306 | E=Bloomfield - Blue Hills Fire District | G=3.1 | H=0
+r23: A=2023 | B=2025 | C=11 | D=305 | E=Bloomfield - Center Fire District | G=1.75 | H=0
+r24: A=2023 | B=2025 | C=11 | D=11 | E=Bloomfield | G=37.49 | H=32.46
+r25: A=2023 | B=2025 | C=12 | D=12 | E=Bolton | G=32.74 | H=32.46
+r26: A=2023 | B=2025 | C=13 | D=13 | E=Bozrah | G=22.75 | H=22.75
+r27: A=2023 | B=2025 | C=14 | E=Branford - Harbour Village Tax District | G=0.0179 | H=0
+r28: A=2023 | B=2025 | C=14 | E=Branford - Hotchkiss Grove Shore District | G=0.142 | H=0
+r29: A=2023 | B=2025 | C=14 | E=Branford - Johnson Point District | G=0.9603 | H=0
+r30: A=2023 | B=2025 | C=14 | D=732 | E=Branford - Linden Shore District | G=1.1 | H=0
+r31: A=2023 | B=2025 | C=14 | E=Branford - Pine Orchard Association (The) | G=5 | H=0
+r32: A=2023 | B=2025 | C=14 | E=Branford - Plymouth Colony Tax District | G=22.94 | H=0
+r33: A=2023 | B=2025 | C=14 | E=Branford - Stonegate Tax District | G=0 | H=0 | I=NO TAX
+r34: A=2023 | B=2025 | C=14 | E=Branford - Stony Creek Association | G=0.0002 | H=0
+r35: A=2023 | B=2025 | C=14 | E=Branford - Sylvan Point Tax District | G=25.04 | H=0
+... sampled rows:
+r1186: A=2021 | B=2023 | C=60 | E=Guilford - Sunrise District (Sunrise Community Association Inc.) | G=0.0004 | H=0
+r1295: A=2021 | B=2023 | C=96 | E=New Milford - Millstone Ridge Tax District | G=0 | H=0 | I=750
+r1462: A=2021 | B=2023 | C=163 | E=Windham - Windham District #2 | G=11.19 | H=0
+r1466: A=2021 | B=2023 | C=164 | D=164 | E=Windsor | G=33.27 | H=32.46
+r1510: A=2020 | B=2022 | C=14 | D=732 | E=Branford - Linden Shore District | G=1.1 | I=0
+r1721: A=2020 | B=2022 | C=81 | D=81 | E=Middlebury | G=34.83 | H=34.83
+r1861: A=2020 | B=2022 | C=131 | D=131 | E=Southington | G=29.03 | H=29.03
+r1909: A=2020 | B=2022 | C=153 | E=Watertown - Lake Winnemaug Association | I=96
+r2486: A=2018 | B=2020 | C=26 | E=Chester | F=28.79
+r2650: A=2018 | B=2020 | C=85 | E=Monroe - Northbrook Tax District | F=19.68
+r2716: A=2018 | B=2020 | C=104 | E=Norwich - City Consolidated District  (CCD) | F=7.71
+r2722: A=2018 | B=2020 | C=105 | E=Old Lyme - Point of Woods Association Inc | F=2.39
+r2918: A=2017 | B=2019 | C=33 | D=0 | E=Cromwell | F=30.33
+r3092: A=2017 | B=2019 | C=127 | D=1 | E=Sherman - Candlewood Tax District | F=4.35
+r3318: A=2016 | B=2018 | C=93 | D=2 | E=New Haven + Chapel West | F=2.5
+r3333: A=2016 | B=2018 | C=103 | D=2 | E=Norwalk 2nd No Garbage | F=24.96
+r3704: A=2015 | B=2017 | C=140 | D=0 | E=Thomaston | F=34.07
+r3896: A=2014 | B=2016 | C=93 | D=1 | E=New Haven+Town Green (FKA Downtown) | F=1.99
+r4106: A=2013 | B=2015 | C=53 | D=0 | E=Franklin | F=24.72
+r4390: A=2012 | B=2014 | C=53 | D=0 | E=Franklin | F=21.54
+r4404: A=2012 | B=2014 | C=59 | D=10 | E=Groton - Sewer District | F=0.25
+r4472: A=2012 | B=2014 | C=93 | D=5 | E=New Haven Grand Ave (GAVA) | F=1.25
+r4503: A=2012 | B=2014 | C=104 | D=1 | E=Norwich, City of (Paid Fire) | F=32.27
+r4620: A=2025 | B=2027 | C=1 | D=1 | E=Andover | G=31.58 | H=31.58
+r4662: A=2025 | B=2027 | C=15 | D=15 | E=Bridgeport | G=27.95 | H=31.75
+r4675: A=2025 | B=2027 | C=19 | E=Brooklyn - Paradise Lake District
+r4897: A=2025 | B=2027 | C=88 | D=88 | E=Naugatuck | G=40.44 | H=32.46
+r5316: A=2024 | B=2026 | C=57 | E=Greenwich - Greenwich Sewer Improvement | G=0.04 | H=0
+r5452: A=2024 | B=2026 | C=93 | E=New Haven - Chapel West Special Services District | G=2.5 | H=0
+r5644: A=2024 | B=2026 | C=158 | D=792 | E=Westport - Saugatuck Island Special Taxing District | G=1.3 | H=0
+... last rows:
+r5662: A=2024 | B=2026 | C=166 | D=166 | E=Wolcott | G=35.93 | H=32.46
+r5663: A=2024 | B=2026 | C=167 | D=167 | E=Woodbridge | G=32.62 | H=32.46
+r5664: A=2024 | B=2026 | C=168 | D=168 | E=Woodbury | G=23.62 | H=23.62
+r5665: A=2024 | B=2026 | C=168 | D=786 | E=Woodbury - Woodlake Tax District | G=27.7 | H=0
+r5666: A=2024 | B=2026 | C=169 | D=169 | E=Woodstock | G=23.04 | H=23.04
+r5667: A=2024 | B=2026 | C=169 | E=Woodstock - Lake Bunggee Tax District | G=4.59 | H=0
+r5668: A=2024 | B=2026 | C=169 | E=Woodstock - Quassett Lake District | G=2.52 | H=0
+r5669: A=2024 | B=2026 | C=169 | E=Woodstock - Witches Woods Tax District | G=2.22 | H=0
+... column profiles (data rows below Excel row 1):
+  A [Grand List Year]: {"non_empty": 5668, "numeric": 5668, "min": "2012", "max": "2025", "sum": "11446119", "distinct": 14, "value_counts": {"2024": 525, "2025": 525, "2023": 502, "2022": 491, "2021": 482, "2020": 479, "2019": 472, "2018": 449, "2017": 298, "2012": 295, "2015": 290, "2016": 290, "2014": 288, "2013": 282}}
+  B [Fiscal Year End June 30]: {"non_empty": 5668, "numeric": 5668, "min": "2014", "max": "2027", "sum": "11457455", "distinct": 14, "value_counts": {"2026": 525, "2027": 525, "2025": 502, "2024": 491, "2023": 482, "2022": 479, "2021": 472, "2020": 449, "2019": 298, "2014": 295, "2017": 290, "2018": 290, "2016": 288, "2015": 282}}
+  C [Town Code]: {"non_empty": 5666, "numeric": 5666, "min": "1", "max": "611", "sum": "507534", "distinct": 177, "top_values": {"57": 248, "137": 162, "59": 154, "103": 150, "14": 141, "69": 119}}
+  D [Service District Code]: {"non_empty": 3614, "distinct": 270, "top_values": {"0": 1084, "1": 235, "2": 134, "3": 96, "4": 78, "5": 50}}
+  E [Municipality/District]: {"non_empty": 5668, "distinct": 933, "top_values": {"Andover": 14, "Ansonia": 14, "Ashford": 14, "Avon": 14, "Barkhamsted": 14, "Beacon Falls": 14}}
+  F [Mill Rate]: {"non_empty": 1929, "numeric": 1929, "min": "0", "max": "76.55", "sum": "36417.09566", "distinct": 1169, "top_values": {"1": 20, "2": 17, "2.5": 17, "1.5": 14, "1.7": 14, "2.1": 12}}
+  G [Mill Rate - Real & Personal Property]: {"non_empty": 3395, "numeric": 3395, "min": "0", "max": "94.8439", "sum": "48756.7344", "distinct": 1878, "top_values": {"0": 243, "3": 37, "2.5": 30, "1.6": 24, "3.5": 22, "1": 20}}
+  H [Mill Rate - Motor Vehicle]: {"non_empty": 3002, "numeric": 3002, "min": "0", "max": "45", "sum": "38538.234", "distinct": 803, "top_values": {"0": 1419, "32.46": 239, "32": 42, "37": 39, "45": 33, "3": 26}}
+  I [Flat Rate Fee / Other Rate]: {"non_empty": 410, "distinct": 175, "top_values": {"0": 53, "NO TAX": 42, "NOT REPORTED": 16, "250": 8, "CONSOLIDATED": 8, "200": 7}}

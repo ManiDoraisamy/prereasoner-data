@@ -1,0 +1,12 @@
+{
+ "file": "census_quarterly_state_tax_revenue_2025_q2.xlsx",
+ "sheets": [
+  {
+   "name": "Table 3",
+   "rows": 46,
+   "cols": 106,
+   "shown_whole": true
+  }
+ ],
+ "chars": 18190
+}

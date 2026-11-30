@@ -1,0 +1,35 @@
+{
+ "id": "eia_state_energy_co2_emissions",
+ "answers": [
+  {
+   "id": "eia_state_energy_co2_emissions#1",
+   "answer": "15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]\ncol_1970 = [c for c in df.columns if str(df.iloc[header_idx, c]).strip() in ['1970', '1970.0']][0]\ncol_2022 = [c for c in df.columns if str(df.iloc[header_idx, c]).strip() in ['2022', '2022.0']][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ntotal_idx = data[data[0].astype(str).str.strip().str.startswith('Total')].index[0]\ndata = data.loc[:total_idx - 1]\n\ndiff = pd.to_numeric(data[col_2022]) < pd.to_numeric(data[col_1970])\nresult = int(diff.sum())"
+  },
+  {
+   "id": "eia_state_energy_co2_emissions#2",
+   "answer": "1433.7188988",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]\ncol_2022 = [c for c in df.columns if str(df.iloc[header_idx, c]).strip() in ['2022', '2022.0']][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ntotal_idx = data[data[0].astype(str).str.strip().str.startswith('Total')].index[0]\ndata = data.loc[:total_idx - 1]\n\nvals = pd.to_numeric(data[col_2022])\nresult = float(vals[vals > 200].sum())"
+  },
+  {
+   "id": "eia_state_energy_co2_emissions#3",
+   "answer": "96.75308925490196",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]\ncol_2022 = [c for c in df.columns if str(df.iloc[header_idx, c]).strip() in ['2022', '2022.0']][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ntotal_idx = data[data[0].astype(str).str.strip().str.startswith('Total')].index[0]\ndata = data.loc[:total_idx - 1]\n\nvals = pd.to_numeric(data[col_2022])\nresult = float(vals.mean())"
+  },
+  {
+   "id": "eia_state_energy_co2_emissions#4",
+   "answer": "1769.2753496",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]\ncol_1970 = [c for c in df.columns if str(df.iloc[header_idx, c]).strip() in ['1970', '1970.0']][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ntotal_idx = data[data[0].astype(str).str.strip().str.startswith('Total')].index[0]\ndata = data.loc[:total_idx - 1]\n\nvals = pd.to_numeric(data[col_1970])\nresult = float(vals[vals > 200].sum())"
+  },
+  {
+   "id": "eia_state_energy_co2_emissions#5",
+   "answer": "[\"Texas\", \"California\", \"Florida\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]\ncol_2022 = [c for c in df.columns if str(df.iloc[header_idx, c]).strip() in ['2022', '2022.0']][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ntotal_idx = data[data[0].astype(str).str.strip().str.startswith('Total')].index[0]\ndata = data.loc[:total_idx - 1]\n\ndata['val'] = pd.to_numeric(data[col_2022])\ntop3 = data.sort_values(by='val', ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "eia_state_energy_co2_emissions#6",
+   "answer": "Pennsylvania",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_state_energy_co2_emissions.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]\ncol_2022 = [c for c in df.columns if str(df.iloc[header_idx, c]).strip() in ['2022', '2022.0']][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ntotal_idx = data[data[0].astype(str).str.strip().str.startswith('Total')].index[0]\ndata = data.loc[:total_idx - 1]\n\nny_val = float(data[data[0] == 'New York'][col_2022].values[0])\npa_val = float(data[data[0] == 'Pennsylvania'][col_2022].values[0])\nresult = 'New York' if ny_val > pa_val else 'Pennsylvania'"
+  }
+ ]
+}

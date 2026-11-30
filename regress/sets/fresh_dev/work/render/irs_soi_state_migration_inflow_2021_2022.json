@@ -1,0 +1,13 @@
+{
+ "file": "irs_soi_state_migration_inflow_2021_2022.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 2855,
+   "cols": 7,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 6701
+}

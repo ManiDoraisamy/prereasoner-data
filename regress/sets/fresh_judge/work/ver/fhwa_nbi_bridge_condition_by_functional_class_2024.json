@@ -1,0 +1,45 @@
+{
+ "id": "fhwa_nbi_bridge_condition_by_functional_class_2024",
+ "answers": [
+  {
+   "id": "fhwa_nbi_bridge_condition_by_functional_class_2024#1",
+   "answer": "[\"IOWA\", \"PENNSYLVANIA\", \"ILLINOIS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_nbi_bridge_condition_by_functional_class_2024.xlsx', sheet_name='2024', header=None)\ndata = df.iloc[7:61].copy()\ndata[4] = pd.to_numeric(data[4])\ntop3 = data.sort_values(by=4, ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "fhwa_nbi_bridge_condition_by_functional_class_2024#4",
+   "answer": "1196.5925925925926",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_nbi_bridge_condition_by_functional_class_2024.xlsx', sheet_name='2023', header=None)\ndata = df.iloc[7:61].copy()\nresult = float(pd.to_numeric(data[12]).mean())"
+  },
+  {
+   "id": "fhwa_nbi_bridge_condition_by_functional_class_2024#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_nbi_bridge_condition_by_functional_class_2024.xlsx', sheet_name='2024', header=None)\ndata = df.iloc[7:61].copy()\nca_val = pd.to_numeric(data[data[0] == 'CALIFORNIA'][12].values[0])\ntx_val = pd.to_numeric(data[data[0] == 'TEXAS'][12].values[0])\nresult = 'yes' if ca_val > tx_val else 'no'"
+  },
+  {
+   "id": "fhwa_nbi_bridge_condition_by_functional_class_2024#7",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_nbi_bridge_condition_by_functional_class_2024.xlsx', sheet_name='2024', header=None)\ndata = df.iloc[7:61]\nresult = int((data.iloc[:, 14] == 0).sum())"
+  },
+  {
+   "id": "fhwa_nbi_bridge_condition_by_functional_class_2024#8",
+   "answer": "4348448.518518519",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_nbi_bridge_condition_by_functional_class_2024.xlsx', sheet_name='2024', header=None)\ndata = df.iloc[7:61]\nresult = float(data.iloc[:, 15].astype(float).mean())"
+  },
+  {
+   "id": "fhwa_nbi_bridge_condition_by_functional_class_2024#10",
+   "answer": "5581.37037037037",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_nbi_bridge_condition_by_functional_class_2024.xlsx', sheet_name='2022', header=None)\ndata = df.iloc[7:61]\nresult = float(data.iloc[:, 3].astype(float).mean())"
+  },
+  {
+   "id": "fhwa_nbi_bridge_condition_by_functional_class_2024#11",
+   "answer": "[\"TEXAS\", \"CALIFORNIA\", \"FLORIDA\", \"LOUISIANA\", \"OHIO\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_nbi_bridge_condition_by_functional_class_2024.xlsx', sheet_name='2024', header=None)\ndata = df.iloc[7:61].copy()\ndata[5] = data[5].astype(float)\ntop5 = data.sort_values(by=5, ascending=False).head(5)\nresult = top5[0].tolist()"
+  },
+  {
+   "id": "fhwa_nbi_bridge_condition_by_functional_class_2024#12",
+   "answer": "NEW YORK",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('fhwa_nbi_bridge_condition_by_functional_class_2024.xlsx', sheet_name='2023', header=None)\ndata = df.iloc[7:61].copy()\nny_val = data.loc[data[0] == 'NEW YORK', 14].values[0]\npa_val = data.loc[data[0] == 'PENNSYLVANIA', 14].values[0]\nresult = 'NEW YORK' if ny_val > pa_val else 'PENNSYLVANIA'"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "ne_nde_county_membership_by_grade_2025_26",
+ "file": "ne_nde_county_membership_by_grade_2025_26.csv",
+ "questions": [
+  {
+   "question": "how many schools in the state are classified as prekindergarten facilities",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "58",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nresult = int((df['KIND_OF_SCHOOL_LITERAL'] == 'PREKINDERGARTEN').sum())",
+   "qid": "ne_nde_county_membership_by_grade_2025_26#1"
+  },
+  {
+   "question": "What is the total student membership across all schools located in Arthur County?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "105",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nresult = int(df[df['COUNTY_NAME'] == 'ARTHUR']['TOTAL'].sum())",
+   "qid": "ne_nde_county_membership_by_grade_2025_26#2"
+  },
+  {
+   "question": "average school enrollment in arthur county",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "52.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nresult = float(df[df['COUNTY_NAME'] == 'ARTHUR']['TOTAL'].mean())",
+   "qid": "ne_nde_county_membership_by_grade_2025_26#3"
+  },
+  {
+   "question": "What is the total number of students enrolled across all schools in Antelope County?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1122",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nresult = int(df[df['COUNTY_NAME'] == 'ANTELOPE']['TOTAL'].sum())",
+   "qid": "ne_nde_county_membership_by_grade_2025_26#4"
+  },
+  {
+   "question": "In Arthur County, does Arthur County High School have more students enrolled than Arthur County Elementary School?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\nhs = df[df['SCHOOL_NAME'] == 'ARTHUR COUNTY HIGH SCHOOL']['TOTAL'].values[0]\nelem = df[df['SCHOOL_NAME'] == 'ARTHUR COUNTY ELEMENTARY SCHOOL']['TOTAL'].values[0]\nresult = 'yes' if hs > elem else 'no'",
+   "qid": "ne_nde_county_membership_by_grade_2025_26#5"
+  },
+  {
+   "question": "which has higher enrollment, neligh-oakdale high school or summerland high school",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "SUMMERLAND HIGH SCHOOL",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('ne_nde_county_membership_by_grade_2025_26.csv')\ntot1 = df[df['SCHOOL_NAME'] == 'NELIGH-OAKDALE HIGH SCHOOL']['TOTAL'].values[0]\ntot2 = df[df['SCHOOL_NAME'] == 'SUMMERLAND HIGH SCHOOL']['TOTAL'].values[0]\nresult = 'SUMMERLAND HIGH SCHOOL' if tot2 > tot1 else 'NELIGH-OAKDALE HIGH SCHOOL'",
+   "qid": "ne_nde_county_membership_by_grade_2025_26#6"
+  }
+ ]
+}

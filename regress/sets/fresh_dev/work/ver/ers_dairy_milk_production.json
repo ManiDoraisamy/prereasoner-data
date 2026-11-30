@@ -1,0 +1,35 @@
+{
+ "id": "ers_dairy_milk_production",
+ "answers": [
+  {
+   "id": "ers_dairy_milk_production#1",
+   "answer": "277961",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\nfiltered = df[(df['Year'].between(2020, 2024)) & (df['Period'] == 'OCT-DEC') & (df['Data_item'] == 'Milk production')]\nresult = int(pd.to_numeric(filtered['Value']).sum())"
+  },
+  {
+   "id": "ers_dairy_milk_production#2",
+   "answer": "5941",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\nfiltered = df[(df['Year'] == 2020) & (df['Period'].isin(['JAN-MAR', 'APR-JUN', 'JUL-SEP', 'OCT-DEC'])) & (df['Data_item'] == 'Milk per cow')]\nresult = float(pd.to_numeric(filtered['Value']).mean())"
+  },
+  {
+   "id": "ers_dairy_milk_production#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\nfiltered = df[(df['Year'].between(2018, 2022)) & (df['Period'].isin(['JAN-MAR', 'APR-JUN', 'JUL-SEP', 'OCT-DEC'])) & (df['Data_item'].str.contains('16-percent protein feed value', na=False))]\nresult = int((pd.to_numeric(filtered['Value']) >= 12.0).sum())"
+  },
+  {
+   "id": "ers_dairy_milk_production#4",
+   "answer": "290084",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\nfiltered = df[(df['Year'].between(2021, 2025)) & (df['Period'] == 'APR-JUN') & (df['Data_item'] == 'Milk production')]\nresult = int(pd.to_numeric(filtered['Value']).sum())"
+  },
+  {
+   "id": "ers_dairy_milk_production#5",
+   "answer": "2025",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\nfiltered = df[(df['Period'].isin(['JAN-MAR', 'APR-JUN', 'JUL-SEP', 'OCT-DEC'])) & (df['Data_item'].str.contains('Replacement cow price', na=False))]\nfiltered = filtered[pd.to_numeric(filtered['Value'], errors='coerce') >= 3000]\nresult = str(int(filtered.sort_values(['Year', 'Timeperiod_id']).iloc[0]['Year']))"
+  },
+  {
+   "id": "ers_dairy_milk_production#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_dairy_milk_production.xlsx', sheet_name='data')\nfiltered = df[(df['Year'] == 2021) & (df['Period'].isin(['JAN-MAR', 'APR-JUN', 'JUL-SEP', 'OCT-DEC'])) & (df['Data_item'] == 'Milk cow')]\nresult = 'yes' if (pd.to_numeric(filtered['Value']) > 9500).any() else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "sd_doe_fall_enrollment_public_districts_2025",
+ "answers": [
+  {
+   "id": "sd_doe_fall_enrollment_public_districts_2025#1",
+   "answer": "24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nheader_row = df[df.iloc[:, 0] == 'District Name'].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['District Name'].notna() & (data['District Name'] != 'State Total')]\n\nresult = int((pd.to_numeric(data['TOTAL KG-12']) >= 1000).sum())"
+  },
+  {
+   "id": "sd_doe_fall_enrollment_public_districts_2025#2",
+   "answer": "33395",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nheader_row = df[df.iloc[:, 0] == 'District Name'].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['District Name'].notna() & (data['District Name'] != 'State Total')]\n\ndata['PK'] = pd.to_numeric(data['PK'])\ndata['TOTAL PK-12'] = pd.to_numeric(data['TOTAL PK-12'])\nresult = int(data[data['PK'] == 0]['TOTAL PK-12'].sum())"
+  },
+  {
+   "id": "sd_doe_fall_enrollment_public_districts_2025#3",
+   "answer": "74.52",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nheader_row = df[df.iloc[:, 0] == 'District Name'].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['District Name'].notna() & (data['District Name'] != 'State Total')]\n\nkg_series = pd.to_numeric(data['KG'])\nresult = round(float(kg_series.mean()), 2)"
+  },
+  {
+   "id": "sd_doe_fall_enrollment_public_districts_2025#4",
+   "answer": "54503",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nheader_row = df[df.iloc[:, 0] == 'District Name'].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['District Name'].notna() & (data['District Name'] != 'State Total')]\n\ndata['PK'] = pd.to_numeric(data['PK'])\ndata['TOTAL KG-12'] = pd.to_numeric(data['TOTAL KG-12'])\nresult = int(data[data['PK'] >= 50]['TOTAL KG-12'].sum())"
+  },
+  {
+   "id": "sd_doe_fall_enrollment_public_districts_2025#5",
+   "answer": "[\"Sioux Falls 49-5\", \"Rapid City Area 51-4\", \"Harrisburg 41-2\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('sd_doe_fall_enrollment_public_districts_2025.xlsx', sheet_name='Pubdisgr-2025', header=None)\nheader_row = df[df.iloc[:, 0] == 'District Name'].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['District Name'].notna() & (data['District Name'] != 'State Total')]\n\ndata['TOTAL KG-12'] = pd.to_numeric(data['TOTAL KG-12'])\ntop3 = data.sort_values(by='TOTAL KG-12', ascending=False).head(3)\nresult = top3['District Name'].tolist()"
+  }
+ ]
+}

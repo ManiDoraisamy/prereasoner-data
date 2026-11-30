@@ -1,0 +1,13 @@
+{
+ "file": "cdc_motor_vehicle_occupant_death_rate.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 53,
+   "cols": 16,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 9064
+}

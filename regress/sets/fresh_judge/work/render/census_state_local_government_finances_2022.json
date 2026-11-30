@@ -1,0 +1,12 @@
+{
+ "file": "census_state_local_government_finances_2022.xlsx",
+ "sheets": [
+  {
+   "name": "2022_US_WY",
+   "rows": 186,
+   "cols": 262,
+   "shown_whole": false
+  }
+ ],
+ "chars": 172323
+}

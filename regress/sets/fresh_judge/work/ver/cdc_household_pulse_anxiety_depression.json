@@ -1,0 +1,35 @@
+{
+ "id": "cdc_household_pulse_anxiety_depression",
+ "answers": [
+  {
+   "id": "cdc_household_pulse_anxiety_depression#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nfiltered = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Age')\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n]\nresult = int((filtered['Value'] >= 20).sum())"
+  },
+  {
+   "id": "cdc_household_pulse_anxiety_depression#2",
+   "answer": "25.66",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nfiltered = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Race/Hispanic ethnicity')\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n]\nresult = float(filtered['Value'].mean())"
+  },
+  {
+   "id": "cdc_household_pulse_anxiety_depression#3",
+   "answer": "46.4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nage_60_plus = ['60 - 69 years', '70 - 79 years', '80 years and above']\nfiltered = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Age')\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n    & (df['Subgroup'].isin(age_60_plus))\n]\nresult = float(filtered['Value'].sum())"
+  },
+  {
+   "id": "cdc_household_pulse_anxiety_depression#4",
+   "answer": "26.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nunder_60 = ['18 - 29 years', '30 - 39 years', '40 - 49 years', '50 - 59 years']\nfiltered = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Age')\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n    & (df['Subgroup'].isin(under_60))\n]\nresult = float(filtered['Value'].mean())"
+  },
+  {
+   "id": "cdc_household_pulse_anxiety_depression#5",
+   "answer": "Female",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nfiltered = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Sex')\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n]\nresult = filtered.sort_values(by='Value', ascending=False).iloc[0]['Subgroup']"
+  },
+  {
+   "id": "cdc_household_pulse_anxiety_depression#6",
+   "answer": "[\"Hispanic or Latino\", \"Non-Hispanic, other races and multiple races\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('cdc_household_pulse_anxiety_depression.csv')\nfiltered = df[\n    (df['Indicator'] == 'Symptoms of Depressive Disorder')\n    & (df['Group'] == 'By Race/Hispanic ethnicity')\n    & (df['Time Period Label'] == 'Apr 23 - May 5, 2020')\n]\nresult = filtered.sort_values(by='Value', ascending=False).head(2)['Subgroup'].tolist()"
+  }
+ ]
+}
