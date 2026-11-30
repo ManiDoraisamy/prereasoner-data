@@ -299,4 +299,16 @@ assert.equal(rateGrid.csv,rateFile.sheets[0].csv,'a host grid reads percentages 
   assert.equal(read.ok,true,read.error);
   assert.equal(read.sheets[0].csv,'Kind of business,Oct.3\nRetail,1\nFood,2');
 }
+// A question reads eight worksheets. A workbook that holds more is read by its first eight, in its own order, and
+// the others that hold cells are named as left out; an empty worksheet is not named. Refused whole ("workbooks may
+// contain at most 8 worksheets"), 18 of 95 real government workbooks could not be asked through a file upload.
+{
+  const book=XLSX.utils.book_new();
+  for(let at=1;at<=11;at++)XLSX.utils.book_append_sheet(book,at===10?XLSX.utils.aoa_to_sheet([[]]):XLSX.utils.aoa_to_sheet([['id','n'],[at,at*2]]),'T'+at);
+  const many=WORKBOOK_IMPORT.convert({buffer:Buffer.from(XLSX.write(book,{type:'array',bookType:'xlsx'}))},XLSX,UPLOAD_LIMITS);
+  assert.equal(many.ok,true,many.error);
+  assert.deepEqual(many.sheets.map(sheet=>sheet.name),['T1','T2','T3','T4','T5','T6','T7','T8']);
+  assert.deepEqual(many.leftOut,[{name:'T9',reason:'a question reads 8 worksheets'},{name:'T11',reason:'a question reads 8 worksheets'}]);
+  assert.equal(many.sheets[7].csv,'id,n\n8,16');
+}
 console.log('workbook layout: checks passed (including source-row lineage, 3 downloaded originals, 3 timezones, 2 date systems and host grids)');

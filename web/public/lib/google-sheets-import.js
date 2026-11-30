@@ -27,10 +27,12 @@
         chunks.push(value);
       }}finally{reader.releaseLock();}
       const sheets=await root.XLSX_READER.readWorkbook(new Blob(chunks,{type:MIME}));
-      if(!sheets.length)throw new Error('This spreadsheet has no data rows to analyze.');
-      return sheets.map(s=>({name:sheets.length>1?s.name:title||s.name,data:s.csv,
+      const left=sheets.leftOut||[];
+      if(!sheets.length)throw new Error(left.length?'Sheet "'+left[0].name+'": '+left[0].reason:'This spreadsheet has no data rows to analyze.');
+      const note=root.XLSX_READER.leftOutNote(left);
+      return sheets.map((s,at)=>({name:sheets.length>1?s.name:title||s.name,data:s.csv,
         import:{...s.import,source:'google-sheets',formulaValues:'google-export-snapshot'},
-        source:{kind:'google-sheets',warnings:(s.import?.warnings||[]).map(warning=>warning.slice(0,4096))}}));
+        source:{kind:'google-sheets',warnings:[...(at===0&&note?[note]:[]),...(s.import?.warnings||[])].map(warning=>warning.slice(0,4096))}}));
     }catch(error){
       if(error.name==='AbortError')throw new Error('Google Sheet import timed out. Try again or export a smaller workbook.');
       throw error;

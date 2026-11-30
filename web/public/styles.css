@@ -477,6 +477,7 @@ body{background:#fff;color:#211d2c}
 .chipx{all:unset;cursor:pointer;color:#9b94a6;font:17px/1 var(--disp);padding:3px 5px;border-radius:6px}.chipx:hover{background:#f6e7e7;color:#b33a3a}
 .morex{color:#5d536d;font-size:13px}.morex:hover{color:var(--brand)}
 .err{color:#b13a3a;font-family:var(--disp)}
+.upnote{color:#746b83;font:12.5px/1.45 var(--disp);text-align:center;max-width:680px;margin:2px auto 0}.upnote:empty{display:none}
 .sitefoot{padding-bottom:22px}.sitefoot a{color:#756e7f}.sitefoot a:hover{color:var(--brand)}
 .preview{border:1px solid #e2dfe7;box-shadow:0 20px 60px rgba(32,26,48,.16)}
 .pbackdrop{background:rgba(24,20,32,.28)}

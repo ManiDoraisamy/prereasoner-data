@@ -92,6 +92,7 @@
     </div>
     <button type=button class=morex id=morex aria-haspopup=dialog>More examples<svg viewBox="0 0 24 24" aria-hidden=true><polyline points="9 6 15 12 9 18"></polyline></svg></button>
     <div class=err id=err></div>
+    <div class=upnote id=upnote></div>
   </form>
   </div>
   <footer class=sitefoot><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></footer>
@@ -154,6 +155,8 @@ const DEMO_LOAD=Promise.all([
   if(p&&$('q').value===Q0){ $('q').value=p; DEMO_Q=p; }    // a question the user typed or a picker round-trip restored
 }).catch(e=>{ if(isSample)$('err').textContent='The demo data did not load ('+(e&&e.message||e)+'). Attach your own file, or reload.'; });
 function renderChips(){
+  // The worksheets a workbook's import left out, as its first table carries them (XLSX_READER.leftOutNote).
+  $('upnote').textContent=SHEETS.flatMap(s=>((s.source&&s.source.warnings)||[]).filter(w=>w.startsWith(XLSX_READER.LEFT_OUT))).join(' ');
   $('chips').innerHTML=SHEETS.map((s,i)=>'<span class=chip role=button tabindex=0 data-i="'+i+'" title="Preview '+escAttr(s.filename||s.name)+'"><span class=ic aria-hidden=true><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"></rect><path d="M2.5 6h11M6 2.5v11"></path></svg></span><span class=nm>'+esc(s.name)+'</span><button class=chipx type=button aria-label="Remove '+escAttr(s.name)+'" title="Remove">&times;</button></span>').join('');
   [...$('chips').querySelectorAll('.chip')].forEach(el=>el.onclick=e=>{if(!e.target.closest('.chipx'))openPreview(+el.dataset.i);});
   [...$('chips').querySelectorAll('.chip')].forEach(el=>el.onkeydown=e=>{if(!e.target.closest('.chipx')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPreview(+el.dataset.i);}});
@@ -224,9 +227,10 @@ $('file').addEventListener('change',async function(e){     // CSV/TSV read as te
   try{
     for(const f of files){
       if(/\.(xlsx|xlsm|xls)$/i.test(f.name)){
-        const used=await XLSX_READER.readWorkbook(f);
-        if(!used.length)throw new Error('“'+f.name+'” has no sheet with a header and a data row.');
-        used.forEach(x=>pending.push({name:used.length>1?x.name:baseName(f.name),data:x.csv,filename:f.name,import:x.import,source:{kind:'excel',warnings:(x.import?.warnings||[]).map(warning=>warning.slice(0,4096))}}));
+        const used=await XLSX_READER.readWorkbook(f), left=used.leftOut||[];
+        if(!used.length)throw new Error(left.length?'Sheet "'+left[0].name+'": '+left[0].reason+'.':'“'+f.name+'” has no sheet with a header and a data row.');
+        const note=XLSX_READER.leftOutNote(left);
+        used.forEach((x,at)=>pending.push({name:used.length>1?x.name:baseName(f.name),data:x.csv,filename:f.name,import:x.import,source:{kind:'excel',warnings:[...(at===0&&note?[note]:[]),...(x.import?.warnings||[])].map(warning=>warning.slice(0,4096))}}));
       }else{
         const data=await XLSX_READER.readText(f);
         if(!parseCSV(data).rows.length)throw new Error('“'+f.name+'” has no data rows.');

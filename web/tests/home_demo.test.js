@@ -292,6 +292,24 @@ for (const [stored, pathname, want, why] of [
     'expanded workbook dimensions must be bounded');
 }
 
+// A workbook's worksheets past a limit are left out and named under the box, not the upload refused: the reader asks
+// the importer to leave them out, words the note, and the page shows the note its first table carries.
+{
+  const reader = fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'xlsx-reader.js'), 'utf8');
+  const root = {UPLOAD_LIMITS: {workbookBytes: 1, textBytes: 1, totalChars: 1, timeoutMs: 1}};
+  vm.runInNewContext(reader, {window: root});
+  assert(reader.includes('worker.postMessage({buffer,leaveOut:true},[buffer])'), 'an upload leaves a worksheet past a limit out');
+  assert.strictEqual(root.XLSX_READER.leftOutNote([]), '');
+  assert.strictEqual(root.XLSX_READER.leftOutNote([
+    {name: 'Wide', reason: 'each worksheet may contain at most 256 columns'},
+    {name: 'T9', reason: 'a question reads 8 worksheets'}, {name: 'T10', reason: 'a question reads 8 worksheets'}]),
+    'Worksheets left out: “Wide” (each worksheet may contain at most 256 columns); “T9”, “T10” (a question reads 8 worksheets).');
+  const many = Array.from({length: 15}, (_, at) => ({name: 'S' + at, reason: 'a question reads 8 worksheets'}));
+  assert(root.XLSX_READER.leftOutNote(many).endsWith('“S11” and 3 more (a question reads 8 worksheets).'), 'a dozen names at most');
+  assert(html.includes('id=upnote') && html.includes("w.startsWith(XLSX_READER.LEFT_OUT)"), 'the page says which worksheets were left out');
+  assert(html.includes('XLSX_READER.leftOutNote(left)'), 'the upload carries the note on the first table of its workbook');
+}
+
 assert(html.includes('id=loginbtn') && html.includes('ensureSignedIn'), 'Login must invoke the real Firebase auth flow');
 assert(!html.includes('loginSoon'), 'the dead coming-soon login handler must be removed');
 

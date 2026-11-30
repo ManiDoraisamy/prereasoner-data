@@ -15,12 +15,26 @@
       let settled=false;
       const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);worker.terminate();fn(value);};
       const timer=setTimeout(()=>finish(reject,new Error('spreadsheet parsing timed out')),WORKER_TIMEOUT_MS);
+      // The tables, with the worksheets the importer left out of them (leftOut: [{name, reason}]) held on the list.
       worker.onmessage=e=>e.data&&e.data.ok
-        ?finish(resolve,e.data.sheets||[])
+        ?finish(resolve,Object.assign(e.data.sheets||[],{leftOut:e.data.leftOut||[]}))
         :finish(reject,new Error((e.data&&e.data.error)||'could not read the spreadsheet'));
       worker.onerror=()=>finish(reject,new Error('could not read the spreadsheet'));
-      worker.postMessage({buffer},[buffer]);
+      // A worksheet past a limit is left out and named, not the workbook refused: the page has no picker to choose
+      // worksheets again from, as the Sheets sidebar has none.
+      worker.postMessage({buffer,leaveOut:true},[buffer]);
     }));
+  }
+
+  // What a workbook's tables say of the worksheets left out of them, as one import warning: the names by the reason
+  // each was left out for, a dozen names at most. '' when none was.
+  const LEFT_OUT='Worksheets left out: ';
+  function leftOutNote(leftOut){
+    const byReason=new Map();
+    for(const sheet of leftOut||[])byReason.set(sheet.reason,[...(byReason.get(sheet.reason)||[]),sheet.name]);
+    if(!byReason.size)return '';
+    const named=names=>names.slice(0,12).map(name=>'“'+name+'”').join(', ')+(names.length>12?' and '+(names.length-12)+' more':'');
+    return LEFT_OUT+[...byReason].map(([reason,names])=>named(names)+' ('+reason+')').join('; ')+'.';
   }
 
   async function readText(file){
@@ -34,5 +48,5 @@
     return text;
   }
 
-  root.XLSX_READER={readWorkbook,readText,MAX_XLSX_BYTES,MAX_TEXT_BYTES,MAX_OUTPUT_CHARS};
+  root.XLSX_READER={readWorkbook,readText,leftOutNote,LEFT_OUT,MAX_XLSX_BYTES,MAX_TEXT_BYTES,MAX_OUTPUT_CHARS};
 })(window);

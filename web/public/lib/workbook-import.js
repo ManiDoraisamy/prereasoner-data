@@ -356,11 +356,12 @@
     if(lastRow<range.s.r||lastColumn<range.s.c)return null;
     return {s:range.s,e:{r:lastRow,c:lastColumn}};
   }
-  // The whole conversion: file bytes ({buffer}) or live cells ({grids}) -> {ok, sheets} or {ok:false,
+  // The whole conversion: file bytes ({buffer}) or live cells ({grids}) -> {ok, sheets, leftOut} or {ok:false,
   // error}, within the upload limits. The upload worker (lib/xlsx-worker.js) runs it off the page; the
   // Google Sheets add-on's sidebar runs it on its page. One tab past the limits refuses the workbook,
   // unless the caller has no picker to choose again from (`leaveOut`, the sidebar): that tab is named in
-  // leftOut with the reason, and the others come back.
+  // leftOut with the reason, and the others come back. The worksheets past the eighth are left out for every
+  // caller and named the same way.
   function convert(data,XLSX,limits){
     const leftOut=[];
     const leaving=(name,reason,named=true)=>{
@@ -375,11 +376,18 @@
       });
       // Number formats are kept (cellNF) so an elapsed duration can be told from a date.
       const date1904=Boolean(workbook.Workbook&&workbook.Workbook.WBProps&&workbook.Workbook.WBProps.date1904);
-      if(workbook.SheetNames.length>limits.sheets)throw new Error('workbooks may contain at most 8 worksheets');
-      let total=0;
+      // A question reads limits.sheets worksheets. A workbook that holds more is read by its first ones, in its own
+      // order, and the others that hold cells are named as left out, as the Sheets sidebar names the tabs past one
+      // read: refused whole, 18 of 95 real government workbooks could not be asked at all through a file upload
+      // (2026-11-30).
+      let total=0,read=0;
       const sheets=[];
       for(const name of workbook.SheetNames){
         const sheet=workbook.Sheets[name];
+        if(read>=limits.sheets){
+          if(filledRange(sheet,XLSX))leftOut.push({name,reason:'a question reads '+limits.sheets+' worksheets'});
+          continue;
+        }
         // A worksheet's own problem names it: a workbook (or a whole spreadsheet) can have several.
         let normalized;
         try{
@@ -399,6 +407,7 @@
         total+=normalized.csv.length;
         normalized.import.sourceSheet=name;
         sheets.push({name,...normalized});
+        read++;
         if(normalized.summaryCsv){
           total+=normalized.summaryCsv.length;
           const base=name+' summaries';let summaryName=base;

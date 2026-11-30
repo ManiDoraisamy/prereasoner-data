@@ -16,9 +16,13 @@ function runWorker(data){
 }
 function readWorkbook(file){
   const bytes=fs.readFileSync(file);
-  const result=runWorker({buffer:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)});
+  // As the upload sends it (web/public/lib/xlsx-reader.js): a worksheet past a limit is left out and named, and a
+  // workbook none of whose worksheets is read is refused for the first one's reason, as the page says it.
+  const result=runWorker({buffer:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),leaveOut:true});
   if(!result||!result.ok)throw new Error(file+': '+(result&&result.error||'worker failed'));
-  return result.sheets;
+  const left=result.leftOut||[];
+  if(!result.sheets.length&&left.length)throw new Error(file+': Sheet "'+left[0].name+'": '+left[0].reason);
+  return Object.assign(result.sheets,{leftOut:left});
 }
 // The grids a live host (Excel task pane, Sheets sidebar) posts to the same worker.
 function normalizeGrids(grids){

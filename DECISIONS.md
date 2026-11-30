@@ -24,10 +24,18 @@ refused 27; seven of them for no reason the person could act on.
   cell holds.
 - **Checked.** Every workbook that imported before imports to the same bytes: 226 of 226 files and host grids
   (`prereasoner-scratch/importer/snapshot.js`, before and after); only the source range a sheet reports is tighter.
-  Seven refused workbooks now import. The Sheets sidebar loads the importer as version 8.
-- **Not changed.** A workbook of more than eight worksheets is still refused whole by the web upload (18 of the
-  95), where the Sheets sidebar reads eight tabs, the tab in view first, and names the rest. Two sheets that do
-  hold more than 256 columns are refused as before.
+  Seven refused workbooks now import. The Sheets sidebar loads the importer as version 9.
+- **A worksheet past a limit is left out and named, not the workbook refused** (`convert`,
+  `web/public/lib/xlsx-reader.js` `leftOutNote`, `web/public/index.html`, `web/public/lib/google-sheets-import.js`).
+  A question reads eight worksheets. The web upload refused a workbook that held more ("workbooks may contain at
+  most 8 worksheets": 18 of the 95, the workbooks of 41 of fresh dev's 320 questions), and refused a workbook whole
+  for one sheet past a limit, where the Sheets sidebar reads eight tabs and names the rest. A file is now read as
+  the sidebar reads a spreadsheet: its first eight worksheets in its own order, a sheet past a limit left out, and
+  the worksheets left out named with the reason in one line under the question box ("Worksheets left out: ..."),
+  carried as an import warning on the workbook's first table. A workbook none of whose worksheets can be read is
+  refused for the first one's reason. With it 93 of the 95 files import, and 29 of those 41 questions sit on one
+  of the first eight worksheets; the other 12 need a way to choose worksheets, which the web page does not have.
+  The evaluator's reader (`tests/workbook_fixture.js`) reads a file the same way.
 
 ## A misspelt city cell is found by its spelling, never by a search of every vector (2026-11-30)
 
