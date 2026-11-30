@@ -30,9 +30,10 @@ from pathlib import Path
 
 SETS = ("demo", "messy", "databench", "wtq", "freshdev")       # the development workbooks: the measure
 # Ordinary tables the corpus is fitted on, never a measure: WikiTableQuestions' training tables that no dev question
-# reads, and the tables of BIRD's training databases (not fetched by regress.eval_sets: bird_training_databases).
-TRAINING = ("wtq-train", "bird-train")
-BIRD_ROWS = 500                 # the rows of a database table read as a sheet someone uploads
+# reads, the tables of BIRD's training databases (not fetched by regress.eval_sets: bird_training_databases), and
+# DataBench's training datasets, whose dev datasets are one of SETS.
+TRAINING = ("wtq-train", "bird-train", "databench-train")
+TRAINING_ROWS = 500             # the rows of a database table or of a dataset read as a sheet someone uploads
 
 
 def pair_id(text: str, uri: str) -> str:
@@ -56,16 +57,37 @@ def table_texts(table: dict):
             {"name": str(column or "column"), "columns": [str(column or "value")], "rows": [[cell] for cell in kept][:MAXVALS]})
 
 
+def uploaded_sheet(header, rows, name: str, position: int) -> dict:
+    """A header and its rows as a client would upload them: a CSV, read as an uploaded sheet is. A carriage return in
+    a cell becomes a line feed: a CSV writer quotes a line feed under every Python, and a bare carriage return only
+    since 3.13, where an older reader then refuses the row."""
+    from engine.tables import canonical_table_name, csv_table
+    from regress.run_dev_decisions import csv_text
+
+    rows = [[cell.replace("\r\n", "\n").replace("\r", "\n") if isinstance(cell, str) else cell for cell in row]
+            for row in rows]
+    return csv_table(csv_text([header, *rows]), canonical_table_name(name, position))
+
+
+def databench_training_tables(books=None):
+    """(dataset, request tables) of DataBench's training datasets (Osés Grijalba et al., LREC-COLING 2024; MIT), each
+    dataset's first TRAINING_ROWS rows as a client would upload them (regress.eval_sets.databench_training_tables)."""
+    from engine.tables import normalize_tables
+    from regress import eval_sets
+
+    for book, tab, header, rows in eval_sets.databench_training_tables(TRAINING_ROWS, books):
+        yield book, normalize_tables([uploaded_sheet(header, rows, tab, 0)])
+
+
 def bird_training_databases(books=None):
     """(database, request tables) of BIRD's training databases (Li et al., NeurIPS 2023; CC BY-SA 4.0), each table's
-    first BIRD_ROWS rows as a client would upload them: a CSV of the header and the rows, read as an uploaded sheet
-    is. The databases are BIRD's train.zip (https://bird-bench.github.io/) unpacked under
-    PREREASONER_DATASETS/bird/extracted/train/train_databases; regress.eval_sets does not fetch them."""
+    first TRAINING_ROWS rows as a client would upload them. The databases are BIRD's train.zip
+    (https://bird-bench.github.io/) unpacked under PREREASONER_DATASETS/bird/extracted/train/train_databases;
+    regress.eval_sets does not fetch them."""
     import sqlite3
 
-    from engine.tables import canonical_table_name, csv_table, normalize_tables
+    from engine.tables import normalize_tables
     from regress import eval_sets
-    from regress.run_dev_decisions import csv_text
 
     root = eval_sets.datasets() / "bird" / "extracted" / "train" / "train_databases"
     if not root.is_dir():
@@ -81,14 +103,11 @@ def bird_training_databases(books=None):
             request = []
             for position, name in enumerate(names):
                 quoted = '"' + name.replace('"', '""') + '"'        # a table's own name, from the database's catalog
-                cursor = connection.execute(f"SELECT * FROM {quoted} LIMIT {BIRD_ROWS}")  # nosec B608
+                cursor = connection.execute(f"SELECT * FROM {quoted} LIMIT {TRAINING_ROWS}")  # nosec B608
                 header = [column[0] for column in cursor.description]
-                # A carriage return in a cell becomes a line feed: a CSV writer quotes a line feed under every Python,
-                # and a bare carriage return only since 3.13, where an older reader then refuses the row.
-                rows = [[cell.replace("\r\n", "\n").replace("\r", "\n") if isinstance(cell, str) else cell for cell in row]
-                        for row in cursor.fetchall()]
+                rows = cursor.fetchall()
                 if len(rows) >= 3:
-                    request.append(csv_table(csv_text([header, *rows]), canonical_table_name(name, position)))
+                    request.append(uploaded_sheet(header, rows, name, position))
         finally:
             connection.close()
         yield path.parent.name, normalize_tables(request)
@@ -108,6 +127,9 @@ def workbook_tables(name: str, books=None):
         return
     if name == "bird-train":
         yield from bird_training_databases(books)
+        return
+    if name == "databench-train":
+        yield from databench_training_tables(books)
         return
     if name == "demo":
         for folder in sorted(Path("web/public/dataset").iterdir()):

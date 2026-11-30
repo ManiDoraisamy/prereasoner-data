@@ -59,7 +59,9 @@ its training tables that no dev question reads, and on the tables of the trainin
 Schema.org properties. The repository holds each text's hash and labels
 (`training/schema_org/fixtures/ordinary_sheets.jsonl`), never the tables: `python -m regress.eval_sets fetch`
 downloads WikiTableQuestions, and BIRD's `train.zip` is unpacked by hand. Keep those attributions when
-redistributing the head.
+redistributing the head. The corpus the generator builds also reads, the same way, the training datasets of
+[DataBench](https://huggingface.co/datasets/cardiffnlp/databench) (Osés Grijalba et al., LREC-COLING 2024; MIT);
+the head in the runtime bundle was fitted before they were added.
 
 Python packages installed from the requirement files and browser libraries loaded by the frontend retain their
 upstream licenses. Before publishing a model bundle or container image, preserve the notices shipped by those

@@ -332,6 +332,31 @@ def databench_grader(kind: str, truth, official: bool = False):
     return grade
 
 
+def _databench_tab(folder: Path) -> str:
+    return re.sub(r"^\d+_", "", folder.name).replace("_", " ")
+
+
+def databench_training_tables(rows: int, books=None):
+    """(dataset, tab, header, the first ``rows`` rows) of DataBench's training datasets, each cell as the loader reads
+    it, without questions: tables to fit on. ``books``: only these datasets."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    for n in DATABENCH_SPLITS["train"]:
+        folder = next(_need(_databench_root()).glob(f"{n:03d}_*"))
+        if books is not None and folder.name not in books:
+            continue
+        source = pq.ParquetFile(folder / "all.parquet")
+        groups, held = [], 0
+        for index in range(source.num_row_groups):      # a dataset of a million rows is not read whole for its first
+            groups.append(source.read_row_group(index))
+            held += groups[-1].num_rows
+            if held >= rows:
+                break
+        frame = pa.concat_tables(groups).slice(0, rows).to_pandas()
+        yield (folder.name, _databench_tab(folder), [str(c) for c in frame.columns],
+               [[_databench_cell(v) for v in record] for record in frame.itertuples(index=False, name=None)])
+
+
 def _databench_loader(folder: Path, tab: str):
     def load():
         import pandas as pd
@@ -358,7 +383,7 @@ def databench(split: str = "dev", max_rows: int | None = None) -> list[Item]:
         folder = next(_need(_databench_root()).glob(f"{n:03d}_*"))
         if max_rows and databench_book_size(folder)[0] > max_rows:
             continue
-        tab = re.sub(r"^\d+_", "", folder.name).replace("_", " ")
+        tab = _databench_tab(folder)
         load = _databench_loader(folder, tab)
         for at, row in enumerate(pd.read_parquet(folder / "qa.parquet").itertuples(index=False)):
             items.append(Item(f"db/{folder.name}/{at}", row.question, folder.name, folder.name, row.type, "gold", load,

@@ -873,17 +873,18 @@ def test_an_ordinary_sheet_is_labelled_where_it_was_judged():
     generic_names = {contract.properties[item].name for item in generic}
     from training.schema_org.real_sheets import TRAINING
 
-    assert len({line["text_sha256"] for line in held}) == len(held) == 6210
-    assert {name: sum(1 for line in held if line["set"] == name) for name in TRAINING} == {"wtq-train": 4782, "bird-train": 1428}
-    assert len({(line["set"], line["book"], line["table"]) for line in held}) == 1843
+    assert len({line["text_sha256"] for line in held}) == len(held) == 6571
+    assert {name: sum(1 for line in held if line["set"] == name) for name in TRAINING} == {
+        "wtq-train": 4782, "bird-train": 1428, "databench-train": 361}
+    assert len({(line["set"], line["book"], line["table"]) for line in held}) == 1892
     assert all("text" not in line for line in held), "the fixture names a text by its hash; the dataset holds the text"
     for line in held:
         said = [*line["right"], *line["wrong"], *line["aside"]]
         assert len(set(said)) == len(said) and set(said) <= names - generic_names, (line["book"], line["column"], said)
     assert {key: sum(len(line[key]) for line in held) for key in ("right", "wrong", "aside")} == {
-        "right": 1375, "wrong": 2420, "aside": 515}
+        "right": 1517, "wrong": 2507, "aside": 584}
     print("  PASS  an ordinary table's text holds what both judges call right, leaves unknown what they set aside, "
-          f"and loses its label when it is no longer that text ({len(held)} texts of 1,843 tables of two training sets)")
+          f"and loses its label when it is no longer that text ({len(held)} texts of 1,892 tables of three training sets)")
 
 
 def test_a_database_table_is_read_as_an_uploaded_sheet():
@@ -893,7 +894,7 @@ def test_a_database_table_is_read_as_an_uploaded_sheet():
     import sqlite3
 
     try:
-        from training.schema_org.real_sheets import BIRD_ROWS, bird_training_databases, table_texts
+        from training.schema_org.real_sheets import TRAINING_ROWS, bird_training_databases, table_texts
         import regress.run_dev_decisions  # noqa: F401  what the loader imports when it is called
     except ImportError as missing:
         print(f"  SKIP  a database table is read as an uploaded sheet (the evaluation's dependencies are not installed: {missing.name})")
@@ -919,7 +920,7 @@ def test_a_database_table_is_read_as_an_uploaded_sheet():
                 del os.environ["PREREASONER_DATASETS"]
             else:
                 os.environ["PREREASONER_DATASETS"] = held
-    assert [book for book, _request in found] == ["shop"] and BIRD_ROWS >= 100
+    assert [book for book, _request in found] == ["shop"] and TRAINING_ROWS >= 100
     (table,) = found[0][1]                                   # the table of one row is no sheet anyone asks about
     assert table["columns"] == ["city", "note"] and len(table["rows"]) == 4, table["columns"]
     assert table["rows"][0][1] == "left at the door\nring twice" and "\r" not in "".join(map(str, sum(table["rows"], [])))
@@ -927,8 +928,49 @@ def test_a_database_table_is_read_as_an_uploaded_sheet():
     print("  PASS  a database table is read as an uploaded sheet, a carriage return in a cell and all")
 
 
+def test_a_dataset_is_read_as_an_uploaded_sheet():
+    # DataBench's training datasets are tables to fit on: the first rows of each, as a client would upload them, read
+    # without the rest of a dataset of a million rows.
+    import os
+
+    try:
+        import pandas as pd
+        import pyarrow  # noqa: F401
+        import regress.run_dev_decisions  # noqa: F401  what the loader imports when it is called
+        from regress import eval_sets
+        from training.schema_org.real_sheets import TRAINING, TRAINING_ROWS, databench_training_tables, table_texts
+    except ImportError as missing:
+        print(f"  SKIP  a dataset is read as an uploaded sheet (the evaluation's dependencies are not installed: {missing.name})")
+        return
+    held = os.environ.get("PREREASONER_DATASETS")
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder) / eval_sets.SOURCES["databench"]["folder"] / "data"
+        for n in eval_sets.DATABENCH_SPLITS["train"]:
+            (root / f"{n:03d}_Shop_Orders").mkdir(parents=True)
+        cities = ["Lyon", "Paris", "Nice", "Lille"]
+        pd.DataFrame({"city": [cities[at % 4] for at in range(TRAINING_ROWS + 40)],
+                      "note": ["call first\rthen deliver" if at == 1 else f"order {at}" for at in range(TRAINING_ROWS + 40)],
+                      "amount": [float(at) for at in range(TRAINING_ROWS + 40)]}
+                     ).to_parquet(root / "007_Shop_Orders" / "all.parquet", row_group_size=200)
+        os.environ["PREREASONER_DATASETS"] = folder
+        try:
+            found = list(databench_training_tables(books={"007_Shop_Orders"}))
+        finally:
+            if held is None:
+                del os.environ["PREREASONER_DATASETS"]
+            else:
+                os.environ["PREREASONER_DATASETS"] = held
+    assert "databench-train" in TRAINING and [book for book, _request in found] == ["007_Shop_Orders"]
+    (table,) = found[0][1]
+    assert table["columns"] == ["city", "note", "amount"] and len(table["rows"]) == TRAINING_ROWS, (table["columns"], len(table["rows"]))
+    assert table["rows"][1][1] == "call first\nthen deliver" and str(table["rows"][2][2]) in ("2", "2.0"), table["rows"][1:3]
+    assert any(column == "city" for column, _kind, _text in table_texts(table))
+    print("  PASS  a dataset is read as an uploaded sheet: its first rows, of however many row groups")
+
+
 TESTS = [
     test_a_database_table_is_read_as_an_uploaded_sheet,
+    test_a_dataset_is_read_as_an_uploaded_sheet,
     test_a_source_is_drawn_alike_from_every_stratum,
     test_a_stratum_in_ten_is_held_out_whole,
     test_two_heads_are_compared_on_the_properties_both_qualify_and_by_their_ranges,

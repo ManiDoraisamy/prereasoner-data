@@ -107,12 +107,13 @@ their Spider runs remain in `spider/results/RESULTS.md` as measurements of those
 `training/schema_org/corpus.py` reads only explicit source adapters and release records. Current
 sources include Wikidata, IANA, Unicode CLDR, Google libphonenumber, GeoNames, ECB, European
 Commission TEDB, Nager.Date, CDC/NCHS, NIH/NLM CDE, public product-template fixtures, class-free
-demo uploads, and ordinary tables: WikiTableQuestions training tables that no dev question reads and the tables of
-BIRD's training databases, each as a client sends it, labelled where a head fired
-(`training/schema_org/fixtures/ordinary_sheets.jsonl`). The build reads WikiTableQuestions from the fetched dataset
-(`python -m regress.eval_sets fetch`) and BIRD's databases from `bird/extracted/train/train_databases` under
-`PREREASONER_DATASETS` (BIRD's `train.zip`, unpacked), and stops if a judged text is no longer what its table reads
-as.
+demo uploads, and ordinary tables: WikiTableQuestions training tables that no dev question reads, the tables of
+BIRD's training databases and DataBench's training datasets (the first 500 rows of each of the last two), each as a
+client sends it, labelled where a head fired (`training/schema_org/fixtures/ordinary_sheets.jsonl`). The build reads
+WikiTableQuestions and DataBench from the fetched datasets (`python -m regress.eval_sets fetch`; DataBench's files
+need `pandas` and `pyarrow`, as the evaluation does) and BIRD's databases from `bird/extracted/train/train_databases`
+under `PREREASONER_DATASETS` (BIRD's `train.zip`, unpacked), and stops if a judged text is no longer what its table
+reads as.
 
 Important invariants:
 

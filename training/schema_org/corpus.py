@@ -303,9 +303,9 @@ def ordinary_sheet_instances(contract, *, fixture: Path = ORDINARY_SHEETS, table
     Every other instance is a relation whose columns a mapping names, so a head fitted on them alone has never read
     a column that is no Schema.org property at all, and on real workbooks four in five of the specific properties it
     fired were wrong (spider/results/RESULTS.md, 2026-11-29). These are tables of public TRAINING sets
-    (real_sheets.TRAINING: WikiTableQuestions' training tables that no dev question reads, and the tables of BIRD's
-    training databases), each as a client sends it and as the head reads it (real_sheets.table_texts): the table's
-    summary and each column the served column path types.
+    (real_sheets.TRAINING: WikiTableQuestions' training tables that no dev question reads, the tables of BIRD's
+    training databases, and DataBench's training datasets), each as a client sends it and as the head reads it
+    (real_sheets.table_texts): the table's summary and each column the served column path types.
 
     The fixture names each text by its sha256, never holding it, with the specific properties some head fired on it
     or gave three chances in ten, as blind judges call them: right, wrong, or undecided. A property is right or wrong
