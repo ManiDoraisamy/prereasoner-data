@@ -10,7 +10,7 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
-## Fresh dev's third round, the baselines at 722048ae: the engine's first answers 103 of the find half's 187 (rounds one and two: 279 of 320), Gemini 4 Neon alone 83 of the 88 it was asked before its spending cap; the judge half, read for totals only, 102 of 186 first, 128 as served and 138 with every Retry clicked; DataBench training's find questions 327 of 400 (2026-11-30)
+## Fresh dev's third round, the baselines at 722048ae: the engine's first answers 103 of the find half's 187 (rounds one and two: 279 of 320), Gemini 4 Neon alone 179 of 187; the judge half, read for totals only, 102 of 186 first, 128 as served and 138 with every Retry clicked; DataBench training's find questions 327 of 400 (2026-11-30)
 
 - **The sets** (a8ca9f91; `regress/sets/README.md`). 64 public workbooks downloaded after the second round's, split
   by workbook: 32 with 187 questions join fresh dev (FD-0353 to FD-0539, the find half, read for diagnosis), 32 with
@@ -26,8 +26,9 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   heading over a block; about 15), a bin named in a label against the bins the table splits it into (about 12), and a
   run of year or age columns to add or average (about 8).
 - **Gemini 4 Neon alone on the find half** (`python -m regress.run_public --run 2026-11-30-r3 --set freshdev --system
-  neon`, records in `regress/sets/public/records/2026-11-30-r3/freshdev/`). 83 of the 88 questions asked before the run
-  reached its cap (126 calls, $12.73), 3 called unanswerable, 2 wrong. The remaining 99 are not yet asked.
+  neon`, records in `regress/sets/public/records/2026-11-30-r3/freshdev/`). 179 of 187 (95.7%), 5 called
+  unanswerable, 3 wrong; 225 calls, $16.98 in two runs (the first stopped at its cap after 88 questions). Rounds one and
+  two: 301 of 320, as recorded before.
 - **The judge half as served** (`regress/sets/frozen_reads/2026-11-30-judge-722048ae.json`, the served entry, the web
   importer's upload). First answers 102 of 186 (54.8%); with each very likely wrong answer retried, as production
   does, 128 (68.8%); with every likely-wrong answer's Retry clicked as well, 138 (74.2%). 9 questions got no first
