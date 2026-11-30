@@ -10,6 +10,50 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
 
+## A sixth pass of near misses does not pay: the head fitted on it fires 153 right and 27 wrong on real workbooks where the head in place fires 150 and 24; not promoted (2026-11-30)
+
+The head in the runtime bundle is still 3ee0b2ec, the fifth promoted, in the entry below. What is on main is the
+labels; the next fit uses them.
+
+The fifth head scores 139 specific properties at .3 or more on a training table's text without firing, that nobody
+had read (startDate 74, datePublished 29, addressCountry 15, addressLocality 12). Three blind judges read them: 78
+right, 29 wrong, 32 set aside. The fixture holds 1,688 right (1,610), 2,578 wrong (2,549), 654 set aside (622), on
+the same 6,571 texts of 1,892 tables.
+
+The head fitted on them (5a34b31f, corpus e55e09b0, 53,944 instances, built clean at 6d9c21bc; the official job at
+6d9c21bc on a leased GPU; single precision):
+
+| | the head in place (3ee0b2ec) | with the sixth pass (5a34b31f) |
+|---|---|---|
+| real workbooks (1,836 texts, 2,189 judged fires): right / wrong | 150 / 24 | 153 / 27 |
+| precision | .862 | .850 |
+| fires the two judges leave undecided | 101 | 105 |
+| WikiTableQuestions dev | 115 / 9 | 119 / 10 |
+| the fresh workbooks | 12 / 13 | 12 / 15 |
+| the demo datasets | 15 / 0 | 14 / 0 |
+| messy, DataBench | 5 / 1, 3 / 1 | the same |
+| this corpus's test split less what the corpus before 2026-11-29 trained on (7,029): recall / precision | .960 / .952 | .961 / .953 |
+| its publishers (3,099) | .967 / .935 | .966 / .935 |
+| strata kept out of training (1,759) | .967 / .928 | .967 / .928 |
+| ordinary tables no head was fitted on (1,006 texts, 161 held labels) | .73 / .91 | .76 / .91 |
+| properties qualified, classes released | 64, 13 | the same 64, the same 13 |
+
+Rates are over the 64 properties both qualify. Five right fires gained, dates and a duration on WikiTableQuestions
+tables; two lost, both towns (the customers table of the demo datasets is one: addressLocality's threshold went back
+up, .872 -> .915). Four wrong fires gained (a county column and a table of park attendance read as towns, a
+period written as text read as startDate, a table of players as duration) and one lost. Three right for three wrong
+is not the bar the promotions met, so it is not promoted.
+
+The right fires gained on real workbooks by each pass: 16, 18, 6, 14, 5, and now 3 beside 3 wrong ones. What the
+passes still find is dates: of the 104 properties the head fitted here nearly fires unread, 87 are startDate or
+datePublished, on columns headed Date or Year that the judges leave undecided as often as not. The passes on the
+tables at hand have stopped paying. What is left wrong is in the fifth promotion's entry: the fresh workbooks
+(government statistics, 12 right and 13 wrong), which no training table resembles.
+
+Records: `training/schema_org/records/2026-11-29/sixth_pass_real_workbooks.json`, `sixth_pass_on_its_test.json`,
+`ordinary_tables_judgments.jsonl`.
+
+
 ## The Schema.org property head, fifth promotion: DataBench's training datasets and two more passes of near misses; the head fires 150 right and 24 wrong on real workbooks (the head promoted before it 131 and 25, the head before 2026-11-29 98 and 478) and reads again the towns the fourth promotion cost (2026-11-30)
 
 The runtime bundle holds the head 3ee0b2ec (corpus 4799f11f, 53,944 instances, built clean at 5c9f3e7e; the official
