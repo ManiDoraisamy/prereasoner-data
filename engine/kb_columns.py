@@ -91,6 +91,8 @@ class KbColumns:
         self.words: dict[str, tuple[list[str], object, object]] = {
             table: (surfaces[start:end], q[start:end], scale[start:end]) for table, (start, end) in words["tables"].items()}
         self.canonical: dict[str, list[str]] = {table: canonicals[start:end] for table, (start, end) in words["tables"].items()}
+        self.keys: dict[str, list[str]] = {table: words["norms"][start:end] for table, (start, end) in words["tables"].items()}
+        self._row_of: dict[str, dict[str, int]] = {}                # table -> {surface: its row}, read on first use
         self._memo: OrderedDict = OrderedDict()        # (table, cell) -> its OPTIONS nearest words
         self._chosen: OrderedDict = OrderedDict()      # (table, cell) -> the Decisions API's word, or None
         self._memo_lock = threading.Lock()
@@ -208,6 +210,16 @@ class KbColumns:
         if len(sample) <= CHECK_FIRST or found < CLEAR_BELOW or found > CLEAR_ABOVE:
             return found
         return len(self.match(sample, table)) / len(sample)
+
+    def norms(self, table: str, surfaces) -> list[str]:
+        """The stored keys (``norm``) the knowledgebase's rows of ``table``'s ``surfaces`` are read by
+        (knowledgebase."words", its index on norm and type): a row's stored key need not be what today's normalizer
+        makes of its surface ('Charite' is stored as 'charit')."""
+        rows = self._row_of.get(table)
+        if rows is None:
+            rows = self._row_of[table] = {surface: at for at, surface in enumerate(self.words[table][0])}
+        keys = self.keys[table]
+        return sorted({key for surface in surfaces if surface in rows for key in keys[rows[surface]].split()})
 
     def warm(self) -> KbColumns:
         """Load the head and the word vectors before an instance takes questions (kb_columns)."""

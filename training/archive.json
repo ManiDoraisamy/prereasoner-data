@@ -215,20 +215,20 @@
    "weights": "all"
   },
   "kb-tables": {
-   "bytes": 18383407,
+   "bytes": 57344170,
    "exclude": [],
-   "files": 11,
-   "note": "training/kb_tables inputs at the 2026-11-30 promotion: the words export, Wikidata labels in 15 languages, the head's four column files (judged training-workbook and development columns), and the Decisions cell eval with its scripts",
+   "files": 29,
+   "note": "training/kb_tables inputs at the 2026-11-30 promotion (weight revision 67b224d8): the words exports (as the vectors were encoded, and with stored norms), Wikidata labels in 15 languages, the head's four column files, the Decisions cell eval, the key-head comparisons on BIRD with its extract and features, and the served measurement records with their scripts",
    "packed": "2026-11-30",
    "packed_from": [
     "kb-tables-inputs"
    ],
    "parts": [
     {
-     "bytes": 13820711,
+     "bytes": 51318939,
      "path": "kb-tables/part-0000.tar.zst",
-     "revision": "8e2b8c56e5f4a0944a4b30034ebe722c2a9e0d13",
-     "sha256": "53e369a04e91c6a2bc0517c43a2afb460b14e786b77001a65871ca94b376e01f"
+     "revision": "169552c737c61574bd7e60031c278f7c35a9b623",
+     "sha256": "a96ff738b9f09e98359862949d0be412b15126a9ddc47e5c676391552b405da2"
     }
    ],
    "restore": "archive",

@@ -320,7 +320,7 @@ committed Schema.org artifacts. Runtime validation rejects missing or mismatched
 
 The public bundle is
 [`prereasoner/prereasoner-weights`](https://huggingface.co/prereasoner/prereasoner-weights) at
-immutable revision `1bd1b502c6fbef737e4d32333eb2b4932e5e6815`. The promoted property-head SHA-256 is
+immutable revision `67b224d882544806d9cfdbe0002da55c64270a4a`. The promoted property-head SHA-256 is
 `3ee0b2ec6cff10aade41c3720b8f6e40092c6790d6a07e8887ffa583385108ad`.
 `python -m engine.fetch_weights` downloads that revision without a token and verifies every digest.
 The manifest lists the encoder (`encoder.pt`, `encoder_meta.pt`, `qwen_lora/`), its heads

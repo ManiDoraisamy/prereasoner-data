@@ -39,12 +39,21 @@ is silent, measured before it serves.
   wrongly: 95.7% right on the even mix. A call of 30 cells answers in 0.4 to 0.9 s. Offered surfaces, not entities,
   "Londres" split its probability over five spellings of London and matched none.
 - **Measured served** (spider/results/RESULTS.md, same date): the demo gate 92 of 92 before and after; the demo's place
-  datasets written in six other languages 73 of 120 as served (67 engine alone) before, 117 of 120 after, with no retry; a real
-  12,165-row file's first question 170.8 s before, 164.8 s after.
+  datasets written in six other languages 73 of 120 as served (67 engine alone) before, 117 of 120 after, with no
+  retry; the gate's knowledgebase-table preparation 96.8 -> 84.5 s; a real 12,165-row file six of six right before
+  and after, its first question 170.8 s before and 164.8 or 276.3 s after: the change joins its City and State
+  columns, and reading the matched cities' vectors from production's knowledgebase is a cold read of up to 94 s.
 - **One writer.** `training/kb_tables/` (columns, head, vectors, calibrate, promote; the GPU steps by `job.sh`) is the
   one writer of `engine/data/kb_table_head.{npz,json}` and `engine/data/kb_words/`, pinned in `weights_manifest.json`
-  at weight revision 1bd1b502; its inputs are the archive group `kb-tables`. `training.kb_tables.head` on those inputs
-  reproduces the promoted head exactly (the same weights; 0 of 2,511 development choices differ).
+  at weight revision 67b224d8 (1bd1b502 before each word carried its stored key); its inputs are the archive group
+  `kb-tables`. `training.kb_tables.head` on those inputs reproduces the promoted head exactly (the same weights; 0 of
+  2,511 development choices differ).
+- **What changes for an answer, besides other languages.** A name the knowledgebase lacks is disclosed as unmatched,
+  not counted as its nearest other entity: Toronto General Hospital (absent) was counted as Toronto East General
+  Hospital by the spelling agreement, and is now declined by both the meaning floor (0.91 against hospitals' 0.97)
+  and the Decisions API (none, 0.86); `tests/test_nongeo.py` names a Canadian hospital the knowledgebase holds and
+  checks that the absent one is disclosed. A word's rows are read by the keys the index stores for it, carried in
+  the vectors' metadata: 'Charite' is stored under 'charit', which today's normalizer does not make of it.
 - **The word vectors age with the knowledgebase.** They are built from an export of `knowledgebase."words"`; a word a
   later sync adds reaches a cell by meaning only at the next build. A word a sync removes is matched and then names no
   row, which is a cell that names no entity.
@@ -54,8 +63,11 @@ is silent, measured before it serves.
   BIRD does not declare counts wrong): clean, the head finds 171 right and 142 wrong where the detector finds 188 and
   166; with the key values written another way, 180 and 142 against 136 and 162; with neutral key headers, 103 and 191
   against 1 and 168. On Spider's training databases, whose errors the detector's name rules were written against, the
-  detector finds 276 right and 3 wrong where the head finds 254 and 8. Fewer right keys on clean tables is a loss the
-  join cannot take, so the head does not replace the detector yet.
+  detector finds 276 right and 3 wrong where the head finds 254 and 8. Fitted on Spider and half of BIRD and read on
+  BIRD's other half (190 keys), the head at the threshold keeping 80% of its fitted half right finds 63 right and 53
+  wrong on clean tables where the detector finds 83 and 51 (90 and 56 against 57 and 47 with the values written
+  another way; 70 and 71 against 0 and 49 with neutral headers). Fewer right keys on clean tables is a loss the join
+  cannot take, so the head does not replace the detector yet.
 
 ## A worksheet's limits read the cells it holds; a cell of text under a date format is its text (2026-11-30)
 

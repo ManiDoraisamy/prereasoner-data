@@ -6,8 +6,10 @@ precision), stored as int8 with one float32 scale a row (a unit vector's largest
 type's: PART.npz (q, int8 rows; scale) and PART_words.json (surfaces in order, each one's types).
 ``assemble``: the parts as engine/kb_columns.py reads them, a block of rows a table (a surface of two tables is a row of
 each): kb_words/vectors.npy (int8), kb_words/scale.npy (float32) and kb_words/words.json (each table's [start, end)
-rows, the surfaces in row order, each row's canonical name in its table (the first by name where the surface names two
-entities), and the words export's hash).
+rows, the surfaces in row order (every surface the parts encoded; an export taken later may hold words a sync added
+since, which are counted and reach a cell by meaning at the next encoding), each row's canonical name in its table (the first by name where the surface names two
+entities), each row's stored keys (``norm``: the key its knowledgebase rows are read by, space-separated where the
+surface's rows hold two), and the words export's hash).
 
 usage: python -m training.kb_tables.vectors encode WORDS.jsonl.gz OUT_DIR places|others
        python -m training.kb_tables.vectors assemble WORDS.jsonl.gz PARTS_DIR... OUT_DIR"""
@@ -80,14 +82,17 @@ def assemble(words_path: Path, part_dirs: list[Path], out: Path) -> None:
         vectors = np.load(folder / f"{part}.npz", allow_pickle=False)
         loaded.append((words, vectors["q"], vectors["scale"].astype(np.float32)))
     expected = surface_types(words_path)
-    canonical = {}
+    canonical, norms = {}, defaultdict(set)
     for word in map(json.loads, gzip.open(words_path, "rt", encoding="utf-8")):
         if word["surface"] and word.get("canonical"):
             key = (word["type"], word["surface"])
             canonical[key] = min(canonical.get(key, word["canonical"]), word["canonical"])
-    seen = [s for words, _q, _s in loaded for s in words["surfaces"]]
-    if sorted(seen) != sorted(expected):
-        raise SystemExit("the parts do not hold the export's surfaces")
+        if word["surface"] and word.get("norm"):
+            norms[(word["type"], word["surface"])].add(word["norm"])
+    seen = {s for words, _q, _s in loaded for s in words["surfaces"]}
+    if not seen <= set(expected):
+        raise SystemExit("the parts hold surfaces the export does not: they were encoded from another knowledgebase")
+    unencoded = len(set(expected) - seen)              # words a later sync added: reached by meaning at the next build
     by_table = defaultdict(list)
     for index, (words, _q, _scale) in enumerate(loaded):
         for at, kinds in enumerate(words["types"]):
@@ -97,7 +102,7 @@ def assemble(words_path: Path, part_dirs: list[Path], out: Path) -> None:
     total = sum(len(rows) for rows in by_table.values())
     q = np.empty((total, width), dtype=np.int8)
     scale = np.empty(total, dtype=np.float32)
-    surfaces, canonicals, tables, row = [], [], {}, 0
+    surfaces, canonicals, keys, tables, row = [], [], [], {}, 0
     for kind in sorted(by_table):
         start = row
         for index, at in by_table[kind]:
@@ -105,15 +110,17 @@ def assemble(words_path: Path, part_dirs: list[Path], out: Path) -> None:
             q[row], scale[row] = part_q[at], part_scale[at]
             surfaces.append(words["surfaces"][at])
             canonicals.append(canonical.get((kind, words["surfaces"][at]), words["surfaces"][at]))
+            keys.append(" ".join(sorted(norms.get((kind, words["surfaces"][at]), ()))))
             row += 1
         tables[kind] = [start, row]
     np.save(target / "vectors.npy", q)
     np.save(target / "scale.npy", scale)
     export = hashlib.sha256(words_path.read_bytes()).hexdigest()
-    (target / "words.json").write_text(json.dumps({"tables": tables, "surfaces": surfaces, "canonicals": canonicals,
-                                                   "words_export_sha256": export,
+    (target / "words.json").write_text(json.dumps({"tables": tables, "surfaces": surfaces, "canonicals": canonicals, "norms": keys,
+                                                   "words_export_sha256": export, "unencoded_surfaces": unencoded,
                                                    "tokens": TOKENS}, ensure_ascii=False), encoding="utf-8")
-    print(f"{total} rows over {len(tables)} tables ({len(expected)} distinct surfaces) at {target}", flush=True)
+    print(f"{total} rows over {len(tables)} tables ({len(seen)} distinct surfaces; {unencoded} of the export's not yet "
+          f"encoded) at {target}", flush=True)
 
 
 def main(argv: list[str]) -> int:

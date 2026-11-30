@@ -9,7 +9,7 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
-## A column joins a knowledgebase table by meaning: the demo gate 92 of 92 before and after; the demo place datasets with their places written in six other languages 73 of 120 as served (67 engine alone) -> 117 of 120 (as served and engine alone); the knowledgebase-table preparation 96.8 -> 70.7 s over the gate (2026-11-30)
+## A column joins a knowledgebase table by meaning: the demo gate 92 of 92 before and after; the demo place datasets with their places written in six other languages 73 of 120 as served (67 engine alone) -> 117 of 120 (as served and engine alone); the knowledgebase-table preparation 96.8 -> 84.5 s over the gate, its column typing 36.3 -> 13.2 s (2026-11-30)
 
 - **The change** (DECISIONS.md, same date; `engine/kb_columns.py`). A column joins knowledgebase table T when the
   knowledgebase-table head names T (the Decisions API where it names none) and half its distinct cells have a word of
@@ -17,7 +17,8 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   among its five nearest entities at 0.8. Before (b7eb2af1): exact normalized lookup, 80% of cells, and the
   Schema.org router grounded by exact names. Both sides measured on this box against production's knowledgebase
   (read through the proxy), base at b7eb2af1 (worktree `joins-base`), the change in worktree `joins` with the bundle
-  at weight revision 1bd1b502 (head 2050774a, vectors 5f3ebcde). Records in the archive group `kb-tables` and in
+  at weight revision 67b224d8 (head 2050774a, vectors 5f3ebcde; 1bd1b502 for the runs before each word carried its
+  stored key). Records in the archive group `kb-tables` and in
   `prereasoner-scratch/schema-corpus-20261130/joins/`.
 - **The demo gate** (`tests.test_datasets`, `EVAL_EXECUTION_MODES=default`, every dataset, prompt and every non-chat
   follow-up): 92 answers, 0 failures, before and after.
@@ -37,19 +38,25 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   120. After, no answer was
   retried. The three left wrong are one question ("how many deliveries in Europe" on neartail-shipping in Hindi,
   Japanese and Chinese: two of its four European cities in those scripts reach no city).
-- **Latency, the gate** (each answer's `[timing]` spans): the knowledgebase-table preparation 96.8 s over the gate's
-  22 tables before, 70.7 s after (the slowest 15.7 -> 6.9 s); the column typing 36.3 -> 17.7 s (the
-  Schema.org router's encoder against the head on bge-m3), the city-name spelling index 6.0 s -> none, the Decisions
-  API's table and cell questions 17.0 s (12.3 for tables, 4.7 for cells). The base ran first on a cold database, so spans that read it (the base
-  image, 21.5 -> 7.7 s) favour the change and are not counted for it. On the six place datasets in seven languages,
-  each answer's seconds: median 2.72 -> 2.54, mean 5.01 -> 3.27 (the base's slowest, 314 s, built its base image on the cold database).
+- **Latency, the gate** (each answer's `[timing]` spans; the change's figures from its last run, at weight revision
+  67b224d8, with the run before it in brackets): the knowledgebase-table preparation 96.8 s over the gate's 22 tables
+  before, 84.5 s after (70.7; the slowest 15.7 -> 10.5 s); within it the column typing 36.3 -> 13.2 s (the Schema.org
+  router's encoder against the head on bge-m3), the city-name spelling index 6.0 s -> none, the Decisions API's table
+  and cell questions 13.6 s (9.0 for tables, 4.6 for cells), the share of cells matched 7.3 -> 10.7 s. Spans that read
+  production's knowledgebase swing with its cache (it holds 128 MB): the base ran first on a cold database, and the
+  base image (code this change does not touch) took 21.5 s then and 7.7 s in the change's first run. On the six place
+  datasets in seven languages, each answer's seconds: median 2.72 -> 2.58 (2.54), mean 5.01 -> 3.81 (3.27); the base's
+  slowest, 314 s, built its base image on the cold database.
 - **Latency, a real file** (`real_file_probe.py`: `nydoh_child_adult_care_food_program.csv`, 12,165 rows, the file
   production never answered before 2026-11-30's fix, its six fresh-dev questions in a fresh process): six of six right
-  before and after; the first question 170.8 s before, 164.8 s after (the table's preparation 41.8 -> 54.6 s). The
-  change joins the file's City (81% of cells) and State columns, which the exact lookup did not. A first cut that
-  read 300 cells of every column the head named took 254.1 s (the preparation 119.3 s, 66 s encoding the cells of
-  four address columns the head called streets, none of them matching): a column's share is now read on 32 cells and
-  goes on to 128 only when they leave it between a fifth and four fifths.
+  before and after. The first question 170.8 s before; after, 164.8 s in one run and 276.3 s in the last, whose
+  extra 112 s are two cold reads of production's knowledgebase, 94 s each: the base image (5.2 s in the base's run)
+  and the vectors of the cities the file's City column matched, a read the base never made because the exact lookup
+  joined neither that column (81% of its cells match by meaning) nor State. The later questions take 6.6 to 14.7 s
+  after against 9.2 to 20.9 s before. A first cut that read 300 cells of every column the head named took 254.1 s (the
+  preparation 119.3 s, 66 s encoding the cells of four address columns the head called streets, none of them
+  matching): a column's share is now read on 32 cells and goes on to 128 only when they leave it between a fifth and
+  four fifths (the share 66.0 -> 7.5 s).
 - **Not measured here, and why.** The public benchmark's engine system answers on a request database with no
   knowledgebase (`regress/run_public.py`, `scratch_database`), and the dev replay reads none either: this change
   cannot move them. The served fresh-dev and messy sets read the knowledgebase's links; their before and after is the

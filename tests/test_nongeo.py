@@ -17,7 +17,9 @@ HOSP = {"name": "hospitals", "columns": ["hospital", "beds"], "rows": [
 # The demo sheets (web/public/dataset/formfacade-bank-deposits, neartail-catering,
 # formesign-hospital-transfers). Countries: UBS and Credit Suisse Switzerland, Deutsche Bank Germany, BNP
 # Paribas France, JPMorgan Chase United States, Barclays United Kingdom; the French Laundry and Eleven Madison
-# Park United States; Toronto General Canada, Charite Germany, the other four hospitals United States.
+# Park United States; Toronto Western Canada, Charite Germany, the other four hospitals United States. The demo sheet's
+# Toronto General Hospital is not in the knowledgebase (its nearest, Toronto East General Hospital, is another
+# hospital), so these world-join cases name one it holds; TORONTO_GENERAL keeps the demo's row for its disclosure.
 BANKS = {"name": "deposits", "columns": ["bank", "account manager", "deposits"], "rows": [
     ["UBS", "Martin Keller", 900], ["Credit Suisse", "Anna Roth", 650], ["Deutsche Bank", "Jonas Weber", 700],
     ["BNP Paribas", "Claire Dubois", 550], ["JPMorgan Chase", "Emily Park", 1200],
@@ -29,7 +31,8 @@ CATERING = {"name": "catering", "columns": ["restaurant", "event", "amount"], "r
 TRANSFERS = {"name": "transfers", "columns": ["hospital", "signed", "transfers"], "rows": [
     ["Mayo Clinic", "2026-08-04", 14], ["Massachusetts General Hospital", "2026-08-06", 11],
     ["Johns Hopkins Hospital", "2026-08-08", 9], ["Cleveland Clinic", "2026-08-11", 12],
-    ["Charite", "2026-08-13", 7], ["Toronto General Hospital", "2026-08-15", 8]]}
+    ["Charite", "2026-08-13", 7], ["Toronto Western Hospital", "2026-08-15", 8]]}
+TORONTO_GENERAL = {**TRANSFERS, "rows": [*TRANSFERS["rows"][:-1], ["Toronto General Hospital", "2026-08-15", 8]]}
 
 
 def _scalar(res):
@@ -187,6 +190,12 @@ def main():
     most = served(schema, Q.serve, [TRANSFERS], "which country has the most transfers?", schema=schema)
     if (most.get("unmatched") or {}).get("names") != ["Mayo Clinic"]:
         fails.append(f"Mayo Clinic is not disclosed as unmatched: {most.get('unmatched')}")
+    # A hospital the knowledgebase lacks is disclosed, never counted as the nearest other hospital of its city: the
+    # spelling-agreement match counted Toronto General Hospital as Toronto East General Hospital (2026-10-09 to
+    # 2026-11-30), which the meaning match and the Decisions API both decline (engine/kb_columns.py).
+    lacked = served(schema, Q.serve, [TORONTO_GENERAL], "which country has the most transfers?", schema=schema)
+    if sorted((lacked.get("unmatched") or {}).get("names") or []) != ["Mayo Clinic", "Toronto General Hospital"]:
+        fails.append(f"Toronto General Hospital is not disclosed as unmatched: {lacked.get('unmatched')}")
     by_country = served(schema, Q.serve, [BANKS], "total deposits by country", schema=schema)
     grouped = sorted(rows_of(by_country))
     print(f"total deposits by country -> {grouped}")

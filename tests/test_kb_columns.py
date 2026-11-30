@@ -92,6 +92,7 @@ def _data(folder: Path, floors=None):
     np.save(words / "vectors.npy", np.round(matrix / scale[:, None]).astype(np.int8))
     np.save(words / "scale.npy", scale.astype(np.float32))
     (words / "words.json").write_text(json.dumps({"tables": tables, "surfaces": surfaces, "canonicals": surfaces,
+                                                   "norms": [s.lower() for s in surfaces],
                                                    "floors": floors or {"country": 0.9, "city": 0.97}}), encoding="utf-8")
     return folder
 
@@ -341,6 +342,23 @@ class _Nearest:
     def match(self, cells, table):
         return {cell: self.found[cell] for cell in cells if cell in self.found}
 
+    @staticmethod
+    def norms(table, surfaces):
+        return sorted(f"key:{surface}" for surface in surfaces)          # a stored key need not be the normalizer's
+
+
+def test_a_words_rows_are_read_by_their_stored_key():
+    """'Charite' is stored under the key 'charit', not what today's normalizer makes of it ('charite'), so a lookup by
+    the normalized surface missed the row its own name matched and reported Charité unmatched (2026-11-30): a word's
+    rows are read by the keys the index stores for it."""
+    with tempfile.TemporaryDirectory() as folder, _Installed():
+        data = _data(Path(folder))
+        words = json.loads((data / "kb_words" / "words.json").read_text(encoding="utf-8"))
+        words["norms"] = ["charit" if s == "India" else s.lower() for s in words["surfaces"]]
+        (data / "kb_words" / "words.json").write_text(json.dumps(words), encoding="utf-8")
+        columns = kb.KbColumns(data)
+        assert columns.norms("country", ["India", "Germany", "Atlantis"]) == ["charit", "germany"]
+
 
 def test_a_city_cell_names_the_cities_of_its_nearest_name():
     """'Pariss' takes the cities its nearest city name names, each once; the pair is the name's primary city, then the
@@ -384,7 +402,7 @@ def test_a_non_place_cell_resolves_by_its_nearest_word():
     assert found == {"Johns Hopkns Hospital": "Q1472068", "Xqzv Kpltr": None}, found
     sql, params = connection.calls[0]
     assert "ORDER BY surface, is_primary IS TRUE DESC, length(qid), qid" in sql, sql
-    assert params[0] == "hospital" and params[2] == ["Johns Hopkins Hospital"], params
+    assert params[0] == "hospital" and params[1] == ["key:Johns Hopkins Hospital"] and params[2] == ["Johns Hopkins Hospital"], params
 
 
 def test_a_name_cell_takes_the_primary_canonical_name():
@@ -458,6 +476,7 @@ TESTS = [
     test_a_cell_meaning_leaves_unmatched_is_asked_of_the_decisions_api,
     test_the_decisions_api_chooses_among_entities_not_spellings,
     test_a_share_the_first_cells_settle_reads_no_more,
+    test_a_words_rows_are_read_by_their_stored_key,
     test_a_city_cell_names_the_cities_of_its_nearest_name,
     test_a_non_place_cell_resolves_by_its_nearest_word,
     test_a_name_cell_takes_the_primary_canonical_name,

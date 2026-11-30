@@ -305,14 +305,15 @@ class EntityQuery(RoutedQuery):
         cosine)}, {surface: [row, ...]}), each row ``fields`` of knowledgebase."words", in the order of its qid then id.
         Read at preparation."""
         from engine.kb_columns import kb_columns
-        matched = kb_columns().match(cells, wtype)
+        reader = kb_columns()
+        matched = reader.match(cells, wtype)
         surfaces = sorted({surface for surface, _sim in matched.values()})
         rows = {}
         if surfaces:
             cursor = self._rconn().cursor()
             cursor.execute(f'SELECT surface, {fields} FROM knowledgebase."words" WHERE type=%s AND norm = ANY(%s) '  # nosec B608: callers' constant columns
                            "AND surface = ANY(%s) ORDER BY surface, qid, id",
-                           (wtype, sorted({normalize_surface(s) for s in surfaces}), surfaces))
+                           (wtype, reader.norms(wtype, surfaces), surfaces))
             for surface, *row in cursor.fetchall():
                 rows.setdefault(surface, []).append(row)
         return matched, rows

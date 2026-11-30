@@ -45,13 +45,13 @@
     "kb_table_head.npz": "2050774a86f6127564c66f9761e94d4c5678930603888eec610922e9526ce53a",
     "kb_words/scale.npy": "f0780270b314f7792843aa6f819c5861c87a9280416d931bdd1d3d2c206ff54d",
     "kb_words/vectors.npy": "5f3ebcde9cca95a94ded181067b6740e813069e5ae2b51372d56cd5abf8e5b34",
-    "kb_words/words.json": "1abfda77b058a8e42e41e383fc1210132cdba3173c738063a17e950abcfcb3bf",
+    "kb_words/words.json": "6907c6694f5908391d7bba1dd7f96ae07230a6f30ddfc8002fcd39854667cc0a",
     "primitives.npz": "2daecaa89b465dafd65a22427ca144a97018d82a9bf192120bfef5e5366d7ebc",
     "qwen_lora/adapter_config.json": "9e9d1bb22602d4cb1a01b48af9d8ecb460a6c3dfe1320f6840727bdfb086e266",
     "qwen_lora/adapter_model.safetensors": "1ef13f8bf69b6e51d6e2a61d7170a82f32bb6cfb393e7542d28b7bb447c51ce4",
     "schema_property_head.pt": "3ee0b2ec6cff10aade41c3720b8f6e40092c6790d6a07e8887ffa583385108ad"
   },
   "repository": "prereasoner/prereasoner-weights",
-  "revision": "1bd1b502c6fbef737e4d32333eb2b4932e5e6815",
+  "revision": "67b224d882544806d9cfdbe0002da55c64270a4a",
   "version": 1
 }

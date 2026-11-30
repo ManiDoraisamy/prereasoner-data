@@ -518,8 +518,10 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                       "qid": qids.get(key.lower())} for key in keys}
 
     def _city_vectors(self, names):
-        """(norm, qid, vector) of the city names the cells matched (``_city_matches``). Read at preparation."""
-        norms = sorted({normalize_surface(name) for name in names} - {""})
+        """(norm, qid, vector) of the city names the cells matched (``_city_matches``), read by the keys the index
+        stores for them (engine/kb_columns.py ``norms``). Read at preparation."""
+        from engine.kb_columns import kb_columns
+        norms = kb_columns().norms("city", names)
         if not norms:
             return []
         cursor = self._rconn().cursor()
@@ -553,7 +555,8 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         87 hospital names named two QIDs, and either could be served). Every distinct value at once, at
         preparation."""
         from engine.kb_columns import kb_columns
-        matched = kb_columns().match(list(values), label)
+        reader = kb_columns()
+        matched = reader.match(list(values), label)
         out = {value: None for value in values}
         surfaces = sorted({surface for surface, _sim in matched.values()})
         if not surfaces:
@@ -561,7 +564,7 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         cursor = self._rconn().cursor()
         cursor.execute(f'SELECT DISTINCT ON (surface) surface, qid FROM knowledgebase."words" WHERE type=%s '  # nosec B608: a constant order
                        f'AND norm = ANY(%s) AND surface = ANY(%s) AND qid IS NOT NULL ORDER BY surface, {_ENTITY_TIE_BREAK}',
-                       (label, sorted({normalize_surface(s) for s in surfaces}), surfaces))
+                       (label, reader.norms(label, surfaces), surfaces))
         qids = dict(cursor.fetchall())
         for value, (surface, _sim) in matched.items():
             if value in out:

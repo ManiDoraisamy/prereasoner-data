@@ -238,7 +238,7 @@ command for repository training.
 | `engine/data/weights_manifest.json` | public weight revision and every runtime SHA-256; under `base_models`, the hashes of the stock bge-m3 files the image bakes from the hub (not trained here) |
 
 The public bundle is `prereasoner/prereasoner-weights` at immutable revision
-`1bd1b502c6fbef737e4d32333eb2b4932e5e6815`. `python -m engine.fetch_weights` downloads and verifies
+`67b224d882544806d9cfdbe0002da55c64270a4a`. `python -m engine.fetch_weights` downloads and verifies
 it without requiring a token. That revision also holds the retired readers' files (`readers/`); the
 manifest does not list them and the fetcher does not download them.
 
