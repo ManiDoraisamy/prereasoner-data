@@ -658,10 +658,10 @@ def test_real_workbook_judgements_are_whole():
 
     rows = [json.loads(line) for line in (SCHEMA_COLUMNS / "judgments.jsonl").open(encoding="utf-8")]
     said = ("right", "wrong", "unsure")
-    assert len({row["pair"] for row in rows}) == len(rows) == 2146, "a judged pair is missing or twice in the set"
+    assert len({row["pair"] for row in rows}) == len(rows) == 2180, "a judged pair is missing or twice in the set"
     assert all(row["judge_a"] in said and row["judge_b"] in said for row in rows), "a pair lacks a judge's verdict"
     verdicts = schema_column_verdicts()
-    assert Counter(verdicts.values()) == {"wrong": 1605, "right": 229, "set aside": 312}, Counter(verdicts.values())
+    assert Counter(verdicts.values()) == {"wrong": 1638, "right": 229, "set aside": 313}, Counter(verdicts.values())
     # A text of our own workbooks is kept, and its pair's id is the hash of that text and the property: a text
     # rebuilt from the workbooks (real_sheets texts) meets its verdict by it.
     ours = [row for row in rows if "text" in row]
