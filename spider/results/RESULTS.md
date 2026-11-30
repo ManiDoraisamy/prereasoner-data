@@ -139,6 +139,10 @@ ones nothing. On a 670,000-cell three-table workbook the head's features cost 1.
 - **Reproduce**: `python -m regress.eval_sets fetch semtab_2t`, then `python -m regress.run_semtab --tag <tag>`
   (a whole run in table order replays the recorded calls; the knowledgebase is read as it stands, so a later sync of
   its entity tables can move the counts); totals and each table's records in `regress/results/semtab/<tag>/`.
+  Replayed so at 5c61ed2a, a clean tree, from the committed calls alone: every count above the same and each table's
+  annotations and typing records identical, the 1,263 calls all replayed and none sent; the knowledgebase's entity
+  version (its last entity-table refresh, knowledgebase."schedule") 2026-09-28 13:38:23 UTC, the word vectors built
+  from export 571c190b; 779.7 s for the served preparations and 282.9 s for the ablation with the answers replayed.
 
 ## The matched cities' vectors encoded in process: the 12,165-row file's table preparation 126.6 -> 45.9 s, its slow statements no longer the cities' vectors; the demo gate 92 of 92, its table preparation 84.5 -> 55.6 s (2026-11-30)
 
