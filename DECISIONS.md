@@ -68,7 +68,8 @@ when a CSV is attached, check whether the table is already there and needs an in
   own limits (`MAX_API_CONVERSATIONS`, `MAX_API_CONVERSATION_STORAGE_BYTES`); its turns pass their own gate (20 a
   minute, 6 at once), answering an early 429 as a router asks.
 - **The reply.** The answer as the web chat renders it, then its mark and the mark's reason in words, since a chat
-  client shows no icons. A streamed reply sends the answer as soon as it is computed, keep-alive comments before it,
+  client shows no icons, then the SQL query that computed it in a fenced block: each answer comes with its query
+  (prereasoner.com). A streamed reply sends the answer as soon as it is computed, keep-alive comments before it,
   and the retry's answer after it when the answer was served very likely wrong, so the answer never waits for the retry
   (owner, 2026-11-27); a reply that is one body carries the settled answer, as the MCP tool does. Usage counts tokens
   as characters / 4.

@@ -115,12 +115,15 @@ def test_a_routers_session_id_names_the_chat():
     assert openai_api.parse_request(body, {"x-session-id": "s-43"}).key == "session:s-43"
 
 
-def test_the_reply_carries_its_mark_in_words_and_usage_counts_characters():
+def test_the_reply_carries_its_mark_in_words_its_query_and_usage_counts_characters():
     result = {"status": "answered", "check": {"state": "answered", "level": "likely_correct",
                                               "reason": "I read this as “the total of amount where region is East”, 81% sure."}}
     assert openai_api.marked("15", result) == ("15\n\nLikely correct. I read this as “the total of amount where region is "
                                                "East”, 81% sure.")
     assert openai_api.marked("Hello", None) == "Hello"
+    queried = {**result, "sql": 'SELECT SUM("amount") FROM "sales" WHERE "region" = \'East\''}
+    assert openai_api.marked("15", queried).endswith(
+        "81% sure.\n\n```sql\nSELECT SUM(\"amount\") FROM \"sales\" WHERE \"region\" = 'East'\n```"), "each answer comes with its query"
     assert openai_api.usage(40, "15") == {"prompt_tokens": 10, "completion_tokens": 1, "total_tokens": 11}
     body = openai_api.completion("chatcmpl-1", "15", openai_api.usage(40, "15"), created=1)
     assert body["choices"][0]["message"] == {"role": "assistant", "content": "15"} and body["object"] == "chat.completion"
@@ -237,7 +240,7 @@ TESTS = [
     test_the_question_is_the_last_user_message_and_the_model_is_named,
     test_a_resent_chat_is_one_conversation_and_its_history_holds_no_tables,
     test_a_routers_session_id_names_the_chat,
-    test_the_reply_carries_its_mark_in_words_and_usage_counts_characters,
+    test_the_reply_carries_its_mark_in_words_its_query_and_usage_counts_characters,
     test_the_model_is_listed_hidden_until_it_has_a_price,
     test_an_api_key_verifies_as_its_principal_and_names_its_chats_conversations,
     test_the_route_answers_one_body_or_a_stream_with_the_retry_after_the_answer,
