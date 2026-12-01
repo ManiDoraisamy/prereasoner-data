@@ -41,7 +41,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any
 
-MODEL_ID = "prereasoner/sheets"
+MODEL_ID = "prereasoner/data"
 CHARS_PER_TOKEN = 4
 MAX_OUTPUT_TOKENS = 4096
 KEEP_ALIVE = b": keep-alive\n\n"
@@ -328,7 +328,7 @@ def models_feed(created: int = 1764547200) -> dict:
     model = {
         "schema_version": "2.4",
         "id": MODEL_ID,
-        "name": "Prereasoner: Sheets",
+        "name": "Prereasoner: Data",
         "created": created,
         "description": ("Interpretable AI for regulated businesses. Attach a CSV and ask in plain English: each answer "
                         "comes with the SQL query that computed it from your rows."),
