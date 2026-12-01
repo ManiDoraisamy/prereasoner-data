@@ -9,6 +9,30 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release 66348847 live (a column joined both to the knowledgebase and to another tab keeps both mappings); Chrome gate 77 of 78 existing and 102 of 102 fresh; the unseen set as served 141 -> 148 of 208 against 59955ef6, still under d34edf7f's 154 (2026-12-01)
+
+- **What 59955ef6's unseen read showed** (`regress/run_frozen.py --set unseen --upload`, totals only,
+  `regress/sets/frozen_reads/2026-12-01-launch-59955ef6.json`): 120 by the engine alone, 141 as served, 151 with every
+  Retry clicked, of 208 (d34edf7f: 132, 154, 164). Ten questions got no answer: six "query planning unavailable", none
+  at d34edf7f. The same failure on fresh dev as served (FD-0021..0024, the CMS marketplace workbook): the key's mapping
+  replaced the column's knowledgebase mapping (eea16bd3, DECISIONS 2026-11-30 keys entry).
+- **The release.** Engine `prereasoner-api-00397-xoq` (tag `maps`, `engine@sha256:1bb79325...`, Cloud Build e9a11dab of
+  66348847: eea16bd3's fix, 4a81aa84's first-question latency fix and the hermetic record its test needed; the first
+  build, 86cd239a of eea16bd3, stopped in the live product suite on that record), 100% from 05:10 UTC; release smoke
+  job ok (execution 22gwr); both engine jobs on the image. Rollback: `prereasoner-api-00394-som` by name.
+- **Chrome gate** (`prereasoner-scratch/gate-66348847/`): existing pass 77 of 78, the known miss; every answer equal
+  to the previous gate's fresh pass and one mark up (formfacade-leads "total budget in Germany", likely correct -> very
+  likely correct). Fresh pass 102 of 102 on all 24 datasets, every answer and mark equal to the previous gate's fresh
+  pass; the question box open at every timed turn's end (59 of 59), each marked answer's icon on screen (39 of 39).
+  Chrome froze the gate tab three times; each pass resumed in a new tab from the captures in localStorage.
+- **The unseen set on 66348847** (`2026-12-01-launch-66348847.json`): 126 by the engine alone, 148 as served, 159 with
+  every Retry clicked, of 208; no question unanswered by planning (3 errors and 2 asked for their parts, as at
+  d34edf7f). Still 6, 6 and 5 under d34edf7f. Fresh dev as served (rounds one and two, the questions d34edf7f's served
+  run read) shows where: the selection replay loses one answer there, the served path seven, through columns the keys
+  between tabs reach ("Line → County", "Total Charges → MS-DRG Description") from keys that join two tabs' measure
+  columns, and two questions where the connected workbook leaves no program to lower (FD-0114, FD-0115). Sent to the
+  owner of the keys (session "Named dimensions for join").
+
 ## The find half's next shapes: a lone label where a band stands, a total over two lines by its sums beside its means, a figure a bound mark opens, a held line, two bins side by side, "has any"; fresh dev's first answers 398 -> 403 of 507 as the Sheets sidebar sends it (the find half 120 -> 124 of 187), unwarned and wrong 41 -> 40; WikiTableQuestions dev 235 -> 236 and messy 105 -> 106, DataBench dev and the demo gate level (2026-12-01)
 
 - **The change** (DECISIONS.md, 2026-12-01): `engine/sheet/line_roles.py` `_siblings_of_bands`; `engine/sheet/line_facts.py`

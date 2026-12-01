@@ -1,0 +1,151 @@
+{
+ "calls_batch": "2026-12-01-launch-59955ef6-freshunseen-31336",
+ "commit": "59955ef6d8d2d1f6bb9e80364a2b23108715f06d",
+ "date": "2026-12-01",
+ "dirty": false,
+ "questions": 208,
+ "retry_tokens_sent": [
+  49434,
+  12777
+ ],
+ "seconds": 3176.2,
+ "set": "fresh_unseen",
+ "tag": "launch-59955ef6",
+ "totals": {
+  "clicked_right": 151,
+  "domain": {
+   "health": {
+    "n": 56,
+    "right": 43
+   },
+   "other": {
+    "n": 152,
+    "right": 98
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 192,
+    "right": 141
+   },
+   "asked": {
+    "n": 12,
+    "right": 0
+   },
+   "error": {
+    "n": 2,
+    "right": 0
+   },
+   "parts": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "final_right": 141,
+  "first": {
+   "answer": {
+    "n": 195,
+    "right": 120
+   },
+   "asked": {
+    "n": 6,
+    "right": 0
+   },
+   "error": {
+    "n": 5,
+    "right": 0
+   },
+   "parts": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "first_right": 120,
+  "form": {
+   "average": {
+    "n": 24,
+    "right": 17
+   },
+   "comparison": {
+    "n": 23,
+    "right": 14
+   },
+   "count": {
+    "n": 24,
+    "right": 20
+   },
+   "group": {
+    "n": 25,
+    "right": 17
+   },
+   "lookup": {
+    "n": 24,
+    "right": 19
+   },
+   "period": {
+    "n": 28,
+    "right": 19
+   },
+   "sum": {
+    "n": 22,
+    "right": 12
+   },
+   "top_n": {
+    "n": 38,
+    "right": 23
+   }
+  },
+  "level": {
+   "None": {
+    "n": 11,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 97,
+    "right": 70
+   },
+   "likely_wrong": {
+    "n": 21,
+    "right": 8
+   },
+   "very_likely_correct": {
+    "n": 42,
+    "right": 40
+   },
+   "very_likely_wrong": {
+    "n": 37,
+    "right": 2
+   }
+  },
+  "n": 208,
+  "retried": {
+   "False": {
+    "n": 173,
+    "right": 118
+   },
+   "True": {
+    "n": 35,
+    "right": 23
+   }
+  },
+  "route": {
+   "engine - CSV -> knowledgebase join + bitemporal/freshness": {
+    "n": 1,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 199,
+    "right": 120
+   },
+   "engine - query planning unavailable": {
+    "n": 6,
+    "right": 0
+   },
+   "engine - typed AST decomposition requested": {
+    "n": 2,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}
