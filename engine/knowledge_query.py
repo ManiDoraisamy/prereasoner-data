@@ -574,22 +574,29 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         return held[kind]
 
     def _row_context(self, table, column, matches, references, places, pick=None):
-        """The column of ``table`` whose cells name, row by row, an entity the knowledgebase's row of the entity each
-        ``column`` cell names also names (a city's country or region, a party's country): a key between the two
-        columns. ``matches``: {cell: its candidates, each [qid, ...]}; ``pick``: the choice among candidates (a city's
-        ``city_of``, else the first). A routed country or
-        state column qualifies when, over the rows whose own cell names an entity, CELL_SHARE or more have a city
-        candidate whose row names it (SPLIT_LEAST such rows at least), and so do CELL_SHARE of those whose city cell has
-        a single candidate, where SPLIT_LEAST rows have one; the most agreeing qualifies, then the one naming the most
-        entities. Each (cell, its row's cell) then takes, of the cell's candidates, those ``_keyed`` keeps for the row's
-        entity (confirmed, else neither confirmed nor refuted), and ``pick`` among them; each cell its pick in the most
-        of its rows, and a cell every candidate of which its rows refute none (``refuted``). {"column", "share", "pairs": [[cell, context
-        cell, qid], ...], "picks": {cell: qid}, "refuted": [cell, ...]}, or None. Read at preparation."""
+        """The columns of ``table`` whose cells name, row by row, an entity the knowledgebase's row of the entity each
+        ``column`` cell names also names (a city's country or region, a party's country): keys between the columns.
+        ``matches``: {cell: its candidates, each [qid, ...]}; ``pick``: the choice among candidates (a city's
+        ``city_of``, else the first). A routed country or state column is a key when, over the rows whose own cell
+        names an entity, CELL_SHARE or more have a candidate whose row names it (SPLIT_LEAST such rows at least), and
+        so do CELL_SHARE of those whose cell has a single candidate, where SPLIT_LEAST rows have one.
+
+        Every key narrows a cell's candidates in its row: each keeps those ``_keyed`` keeps for the row's entity
+        (confirmed, else neither confirmed nor refuted), the finest first, and ``pick`` chooses among those left. The
+        join pins each (cell, its row's cell in the finest key) to the pick in most of that pair's rows; the finest key
+        is the one naming the most entities, as a column of states names at least as many as the column of the
+        countries they lie in ('Springfield' beside 'Massachusetts' and 'United States', SemTab table G04AXW0O, is
+        narrowed by both and pinned on the state: the country alone, which agrees on every row, kept Springfield,
+        Missouri). Each cell takes its pick in the most of its rows, and a cell with candidates that no row leaves one
+        is ``refuted``. {"column": the finest key, "share": its agreement, "pairs": [[cell, its cell, qid], ...],
+        "picks": {cell: qid}, "refuted": [cell, ...]}, or None. Read at preparation."""
+        from collections import Counter
+
         from engine.entities import city_of
         from engine.kb_columns import CELL_SHARE, SPLIT_LEAST
         pick = pick or city_of
         at = table["columns"].index(column)
-        best = None
+        keys = []
         for other, held in sorted(places.items()):
             if held.get("type") not in ("country", "state") or other == column:
                 continue
@@ -615,29 +622,39 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
             if single >= SPLIT_LEAST and single_agreed / single < CELL_SHARE:
                 continue
             named = len({entity(ctx) for _cell, ctx in rows} - {None})
-            score = (agreed / checked, named, -index)
-            if best is None or score > best[0]:
-                best = (score, other, rows, entity, held["type"])
-        if best is None:
+            keys.append(((named, agreed / checked, -index), other, index, entity, held["type"]))
+        if not keys:
             return None
-        (share, _named, _index), other, rows, entity, kind = best
-        pairs, votes = {}, {}
-        for cell, ctx in rows:
-            candidates = matches.get(cell) or []
-            if not candidates:
+        keys.sort(key=lambda key: key[0], reverse=True)
+        (_named, share, _index), other, pinned = keys[0][0], keys[0][1], keys[0][2]
+
+        def cell_of(row, index):
+            return str(row[index]) if index < len(row) and row[index] not in (None, "") else None
+        narrowed, votes, pair_votes, held = {}, {}, {}, set()
+        for row in table["rows"]:
+            cell, ctx = cell_of(row, at), cell_of(row, pinned)
+            candidates = (matches.get(cell) or []) if cell is not None else []
+            if ctx is None or not candidates:
                 continue
-            if (cell, ctx) not in pairs:
-                qid = entity(ctx)
-                kept = set(self._keyed([c[0] for c in candidates], {(kind, qid)}, references)) if qid else {c[0] for c in candidates}
-                options = [c for c in candidates if c[0] in kept]
-                pairs[(cell, ctx)] = pick(options) if options else None
-            if pairs[(cell, ctx)]:
-                votes.setdefault(cell, {}).setdefault(pairs[(cell, ctx)], 0)
-                votes[cell][pairs[(cell, ctx)]] += 1
+            held.add(cell)
+            context = tuple(cell_of(row, index) for _score, _other, index, _entity, _kind in keys)
+            if (cell, context) not in narrowed:
+                options = candidates
+                for (_score, _other, _index, entity, kind), value in zip(keys, context):
+                    qid = entity(value) if value is not None else None
+                    if qid:
+                        kept = set(self._keyed([c[0] for c in options], {(kind, qid)}, references))
+                        options = [c for c in options if c[0] in kept]
+                narrowed[(cell, context)] = pick(options) if options else None
+            chosen = narrowed[(cell, context)]
+            if chosen:
+                votes.setdefault(cell, Counter())[chosen] += 1
+                pair_votes.setdefault((cell, ctx), Counter())[chosen] += 1
         picks = {cell: min(counted, key=lambda qid: (-counted[qid], qid)) for cell, counted in votes.items()}
-        refuted = sorted({cell for cell, _ctx in rows if matches.get(cell)} - set(picks))
+        pairs = {pair: min(counted, key=lambda qid: (-counted[qid], qid)) for pair, counted in pair_votes.items()}
+        refuted = sorted(held - set(picks))
         return {"column": other, "share": round(share, 4), "refuted": refuted,
-                "pairs": [[cell, ctx, qid] for (cell, ctx), qid in sorted(pairs.items()) if qid], "picks": picks}
+                "pairs": [[cell, ctx, qid] for (cell, ctx), qid in sorted(pairs.items())], "picks": picks}
 
     def _route_table(self, table):
         """Which knowledgebase table each column of ``table`` joins (engine/kb_columns.py): (the place routes,

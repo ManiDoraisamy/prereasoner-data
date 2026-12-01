@@ -679,6 +679,48 @@ def test_a_city_is_the_city_its_rows_country_names():
     assert (("Birmingham", "United States"), "Q79867") in q._city_disamb_pairs([table], "people", "City", "Country")
 
 
+def test_a_city_is_narrowed_by_every_key_of_its_row_and_pinned_on_the_finest():
+    """'Springfield' beside 'Massachusetts' and 'United States' (SemTab, table G04AXW0O: 36 cells read as Springfield,
+    Missouri) is the Springfield whose knowledgebase row names Massachusetts. The country column agreed on every row and
+    the state column on fewer (a city whose region the knowledgebase does not hold confirms no state), so the country
+    alone was the row's key, and it holds every American Springfield. Every key column narrows the candidates, the
+    state's first, and the join pins each city on the state, the key naming the most entities; the country still
+    separates a Georgetown whose region is not held."""
+    from engine.entities import EntityQuery
+    from engine.knowledge_query import KnowledgeQuery
+
+    rows = [["Springfield", "Massachusetts", "United States"], ["Springfield", "Missouri", "United States"],
+            ["Akron", "Ohio", "United States"], ["Lowell", "Massachusetts", "United States"],
+            ["Springfield", "Massachusetts", "United States"], ["Georgetown", "Demerara-Mahaica", "Guyana"]]
+    states = {"Massachusetts": "Q771", "Missouri": "Q1581", "Ohio": "Q1397", "Demerara-Mahaica": "Q1191993"}
+    countries = {"United States": "Q30", "Guyana": "Q734", "Malaysia": "Q833"}
+    q = KnowledgeQuery.__new__(KnowledgeQuery)
+    q._route_table = lambda table: ({("people", "City"): "city", ("people", "State"): "u_s_state",
+                                     ("people", "Country"): "country"}, [], {}, {})
+    q._qualifiers = lambda splits: {}
+    q._name_matches = lambda values, kind: {value: value for value in values}
+    q._canonical_names = lambda kind, keys: {key: {"country": key, "qid": {**states, **countries}.get(key)} for key in keys}
+    q._kind_qids = lambda kind: set((states if kind == "state" else countries).values())
+    candidates = {"Springfield": [["Q135615", "United States", False, 169176, 1.0], ["Q49158", "United States", False, 155929, 1.0]],
+                  "Akron": [["Q163132", "United States", True, 190000, 1.0]], "Lowell": [["Q49162", "United States", True, 115000, 1.0]],
+                  "Georgetown": [["Q11180", "Malaysia", False, 708127, 1.0], ["Q10715", "Guyana", False, 118363, 1.0]]}
+    q._city_matches = lambda values: ({value: candidates[value] for value in values if value in candidates}, {})
+    references = {"Q135615": {"Q30", "Q1581"}, "Q49158": {"Q30", "Q771"}, "Q163132": {"Q30", "Q1397"},
+                  "Q49162": {"Q30", "Q771"}, "Q11180": {"Q833"}, "Q10715": {"Q734"}}
+    table = {"name": "people", "columns": ["City", "State", "Country"], "rows": rows}
+    record = _prepared_city(q, table, None, references)
+    context = record["columns"]["City"]["context"]
+    assert context["column"] == "State", context
+    assert ["Springfield", "Massachusetts", "Q49158"] in context["pairs"], context
+    assert ["Springfield", "Missouri", "Q135615"] in context["pairs"], context
+    assert ["Georgetown", "Demerara-Mahaica", "Q10715"] in context["pairs"], context
+    q._prepared = lambda table: type("P", (), {"columns": record["columns"]})()
+    assert q.context_column([table], "people", "City") == "State"
+    pinned = dict(q._city_disamb_pairs([table], "people", "City", "State"))
+    assert pinned[("Springfield", "Massachusetts")] == "Q49158" and pinned[("Springfield", "Missouri")] == "Q135615"
+    assert dict(EntityQuery._city_pairs(q, [table], "people", "City"))["Springfield"] == "Q49158"
+
+
 def test_a_party_is_the_party_its_rows_country_names():
     """'Republican People's Party' beside 'Turkey' (SemTab, table 8QA9EYPI: read as the Dutch party of that name) is
     the party whose knowledgebase row names Turkey, once the country column is a key of the party column: a column of
@@ -803,6 +845,7 @@ TESTS = [
     test_a_county_column_joins_the_state_table_through_its_state_field,
     test_a_composite_city_is_the_city_its_other_fields_name,
     test_a_city_is_the_city_its_rows_country_names,
+    test_a_city_is_narrowed_by_every_key_of_its_row_and_pinned_on_the_finest,
     test_a_party_is_the_party_its_rows_country_names,
     test_a_city_is_its_names_primary_city_only_under_its_own_name,
 ]
