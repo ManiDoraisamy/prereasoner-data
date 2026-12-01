@@ -358,5 +358,7 @@ answered by the retry or marked.
 
 ## License
 
-[Apache 2.0](LICENSE). Models, knowledge data, and dependencies keep their upstream terms; see
+[GNU AGPL-3.0-only](LICENSE). You may use, change and share Prereasoner, keeping its copyright and license
+notices. If you share a changed copy, or run one as a service that other people use over a network, you must offer
+them its source code under the same license. Models, knowledge data, and dependencies keep their upstream terms; see
 [THIRD_PARTY.md](THIRD_PARTY.md). Citation metadata is in [CITATION.cff](CITATION.cff).

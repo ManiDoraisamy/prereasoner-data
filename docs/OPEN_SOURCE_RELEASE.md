@@ -1,10 +1,10 @@
 # Open-Source Release Guide
 
-This guide distinguishes an Apache-2.0 **source release** from a reproducible Community Edition
+This guide distinguishes an AGPL-3.0 **source release** from a reproducible Community Edition
 runtime and from a hosted production deployment. See the [documentation map](README.md) for the
 architecture and status vocabulary.
 
-This repository can be published as Apache-2.0 source code. A public clone can run the
+This repository can be published as AGPL-3.0 source code. A public clone can run the
 deterministic SQL planner, routing, enrichment-policy, source-parser, migration, MCP, and
 frontend tests without downloading model weights or provisioning a production database. Without the
 weight bundle, `tests.test_complex_datasets` reports its model-backed cases as SKIP (skips are not
@@ -54,7 +54,7 @@ source and deterministic non-model test path are reproducible without those depl
 
 ## What May Be Claimed
 
-- **Source release:** the Apache-2.0 code can be published with the committed deterministic test
+- **Source release:** the AGPL-3.0 code can be published with the committed deterministic test
   path, source notices, and documented external-artifact boundary.
 - **Reproducible runtime bundle:** yes. The public repository is pinned by commit and per-file hashes.
   Reproducing the historical training run is not yet established because the stable unified-router

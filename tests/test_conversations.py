@@ -436,11 +436,11 @@ def test_an_api_keys_chat_is_one_conversation_named_by_its_key():
         raise AssertionError("an id and a key are one name too many")
 
 
-def test_an_api_keys_conversations_lapse_sooner_under_their_own_limits():
-    """One API key serves a router's every user: its conversations lapse a day after their last turn, and count
-    against the key's own limits, not one person's."""
+def test_an_api_keys_conversations_lapse_under_their_own_limits():
+    """One API key serves a router's every user: its conversations lapse thirty days after their last turn (owner,
+    2026-12-01), and count against the key's own limits, not one person's."""
     now = datetime(2026, 12, 1, tzinfo=timezone.utc)
-    assert (conversations._expiry("api:openrouter", now) - now).days == 1
+    assert (conversations._expiry("api:openrouter", now) - now).days == 30
     assert (conversations._expiry("google-sub", now) - now).days == 90
 
     class Cursor:
@@ -945,7 +945,7 @@ def test_analysis_turn_matches_exact_sheet_revision_before_web_state():
 
 TESTS = [
     test_an_api_keys_chat_is_one_conversation_named_by_its_key,
-    test_an_api_keys_conversations_lapse_sooner_under_their_own_limits,
+    test_an_api_keys_conversations_lapse_under_their_own_limits,
     test_a_sheet_uploaded_when_a_client_opened_is_no_chat_until_a_question_names_it,
     test_conversation_page_uses_a_stable_timestamp_and_id_cursor,
     test_save_state_locks_and_replaces_only_the_previous_state_bytes,

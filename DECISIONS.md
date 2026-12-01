@@ -64,11 +64,12 @@ when a CSV is attached, check whether the table is already there and needs an in
 - **Identity.** An API key (`pr_...`) verifies in both services against `PREREASONER_API_KEYS`, the keys' sha256 hashes
   only (`engine/auth.py`), as the principal `api:<name>`; the chat service passes it to the engine as a browser passes
   its token, and only an API key's principal may name a conversation by key. One key serves a router's every user, so
-  its conversations lapse a day after their last turn (`API_CONVERSATION_RETENTION_DAYS`) and count against the key's
+  its conversations lapse thirty days after their last turn (`API_CONVERSATION_RETENTION_DAYS`; owner, 2026-12-01: a day was too short) and count against the key's
   own limits (`MAX_API_CONVERSATIONS`, `MAX_API_CONVERSATION_STORAGE_BYTES`); its turns pass their own gate (20 a
   minute, 6 at once), answering an early 429 as a router asks.
 - **The reply.** The answer as the web chat renders it, then its mark and the mark's reason in words, since a chat
-  client shows no icons. A streamed reply sends the answer as soon as it is computed, keep-alive comments before it,
+  client shows no icons, then the SQL query that computed it in a fenced block: each answer comes with its query
+  (prereasoner.com). A streamed reply sends the answer as soon as it is computed, keep-alive comments before it,
   and the retry's answer after it when the answer was served very likely wrong, so the answer never waits for the retry
   (owner, 2026-11-27); a reply that is one body carries the settled answer, as the MCP tool does. Usage counts tokens
   as characters / 4.
@@ -1427,7 +1428,14 @@ and large binaries. This repo starts clean; the private repos remain as archives
 
 ## License
 
-Apache 2.0 — the patent grant matters for research code intended for broad reuse.
+GNU AGPL-3.0-only (owner, 2026-12-01), replacing Apache 2.0. A changed copy must stay open: whoever shares one, or
+runs one as a service that other people use over a network (section 13, which plain GPL lacks), must offer them its
+source under the same license, and the copyright and license notices are kept. AGPL-3.0 carries its own patent
+license (section 11), so the patent grant that chose Apache 2.0 is not lost. The owner is the only author in the
+history, so no other contributor's consent was needed. Copies released before this change stay under Apache 2.0.
+Third-party code, datasets and models keep their own terms (`THIRD_PARTY.md`; `regress/databench_compare.py` is
+MIT), and the Hugging Face weight cards (`docs/HUGGING_FACE_MODEL_CARD.md`, `docs/HUGGING_FACE_ADAPTER_CARD.md`)
+still release the weights under Apache-2.0.
 
 ## The generalized Schema.org head is the active class-routing vocabulary
 

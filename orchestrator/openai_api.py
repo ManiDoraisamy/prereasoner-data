@@ -18,7 +18,8 @@ Reading a request (``parse_request``):
   turn, so each turn lands on one conversation, its tables unchanged stored once (sync's ``changed`` false).
 
 Writing a reply: the answer as the web chat renders it (engine/answer_presentation.py terminal_reply), then its mark
-and the mark's reason in words (engine/tables.py answer_check), since a chat client shows no icons. An answer served
+and the mark's reason in words (engine/tables.py answer_check), since a chat client shows no icons, then the SQL query
+that computed it: each answer comes with its query. An answer served
 very likely wrong is owed its retry (engine/retry.py): a streamed reply sends the answer first and the retry's answer
 after it, so the answer never waits for the retry (owner, 2026-11-27); a reply that is one body carries the settled
 answer, as the MCP tool does (mcp_server/engine_client.py settled_query). Usage counts tokens as characters / 4, the
@@ -40,7 +41,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any
 
-MODEL_ID = "prereasoner/sheets"
+MODEL_ID = "prereasoner/data"
 CHARS_PER_TOKEN = 4
 MAX_OUTPUT_TOKENS = 4096
 KEEP_ALIVE = b": keep-alive\n\n"
@@ -270,12 +271,19 @@ def terminal_result(turn: dict) -> dict | None:
 
 
 def marked(reply: str, result: dict | None) -> str:
-    """The reply with its mark and the mark's reason, as words: the web chat's icon and what it opens on."""
-    check = (result or {}).get("check")
-    if not isinstance(check, dict) or check.get("level") not in LEVELS:
-        return reply
-    reason = str(check.get("reason") or "").strip()
-    return f"{reply}\n\n{LEVELS[check['level']]}." + (f" {reason}" if reason else "")
+    """The reply with its mark and the mark's reason, as words (the web chat's icon and what it opens on), then the SQL
+    query that computed the answer: each answer comes with its query, which a chat client can show and a reviewer can
+    run on the same rows."""
+    result = result or {}
+    check = result.get("check")
+    text = reply
+    if isinstance(check, dict) and check.get("level") in LEVELS:
+        reason = str(check.get("reason") or "").strip()
+        text += f"\n\n{LEVELS[check['level']]}." + (f" {reason}" if reason else "")
+    sql = result.get("sql")
+    if isinstance(sql, str) and sql.strip():
+        text += f"\n\n```sql\n{sql.strip()}\n```"
+    return text
 
 
 def completion_id() -> str:
@@ -320,10 +328,10 @@ def models_feed(created: int = 1764547200) -> dict:
     model = {
         "schema_version": "2.4",
         "id": MODEL_ID,
-        "name": "Prereasoner: Sheets",
+        "name": "Prereasoner: Data",
         "created": created,
-        "description": ("Answers questions about the CSV tables attached to a chat, each answer computed from the rows "
-                        "with how it read the question and how sure it is."),
+        "description": ("Interpretable AI for regulated businesses. Attach a CSV and ask in plain English: each answer "
+                        "comes with the SQL query that computed it from your rows."),
         "input_modalities": [
             priced_as({"type": "text", "supported_inputs": {"max_context_length": {"value": context, "unit": "token"},
                                                             "max_prompt_length": {"value": context, "unit": "token"}}},

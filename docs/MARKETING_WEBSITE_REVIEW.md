@@ -35,7 +35,7 @@ The website history contains seven deliberate Prereasoner revisions from 2026-08
 - **Community Edition**.
 
 Community Edition must not be removed or silently redefined. Its intended launch offer is the
-Apache-2.0 engine, public runtime weights, CPU operation, and a reproducible shared reference-data
+AGPL-3.0 engine, public runtime weights, CPU operation, and a reproducible shared reference-data
 layer. The task is to finish and evidence that offer, not delete it because some launch artifacts
 are not public yet.
 
@@ -43,7 +43,7 @@ are not public yet.
 
 | Website claim | Repository evidence |
 |---|---|
-| Apache-2.0 engine source | `LICENSE` and the public source tree |
+| AGPL-3.0 engine source | `LICENSE` and the public source tree |
 | CPU-capable model size | the whole runtime runs on CPU; its local models are the Qwen2.5-0.5B encoder (used without its decoder), stock bge-m3 and the bge-small embedder, and no local SQL model is loaded. Own-data closed choices and the retry of an answer most likely wrong call Gemini's Developer API. Recorded prediction latency is in `spider/results/RESULTS.md`; service memory for this design is not yet measured |
 | Inspectable query and source-row path | planner, execution trace, and workbook implementation |
 | Deterministic source synchronization | source-specific ETL, releases, checksums, and replay metadata under `db/sync/` |

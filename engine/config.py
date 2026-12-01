@@ -136,11 +136,12 @@ def api_key_hashes() -> dict[str, str]:
 
 def api_conversation_retention_days() -> int:
     """How long a conversation an API key's chat completions keep lasts after its last turn: each OpenRouter chat
-    is one conversation (engine/conversations.py keyed_conversation_id), resent whole on every turn."""
+    is one conversation (engine/conversations.py keyed_conversation_id), resent whole on every turn. Thirty days
+    (owner, 2026-12-01: a day was too short), under the key's own limits."""
     try:
-        days = int(os.environ.get("API_CONVERSATION_RETENTION_DAYS", "1"))
+        days = int(os.environ.get("API_CONVERSATION_RETENTION_DAYS", "30"))
     except ValueError:
-        days = 1
+        days = 30
     return max(1, min(days, 90))
 
 
