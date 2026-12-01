@@ -190,6 +190,34 @@ def test_tabs_with_the_same_columns_are_not_foreign_keys_of_each_other():
     assert ("sales", "sku", "products", "sku") in discover_fks([products, sales]), discover_fks([products, sales])
 
 
+def test_one_table_or_copies_of_one_export_profile_no_column_for_keys():
+    """A request of one table, or of tabs of one layout, holds no candidate key, so key_pairs profiles none of its
+    columns: profiling the 12,165-row childcare file's columns took 4.3 s of its first question on production
+    (2026-12-01). Contrast: tables of two layouts are profiled and paired."""
+    from engine import relations
+    profiled = []
+    real = relations._profile
+
+    def counted(table, position):
+        profiled.append((table["name"], position))
+        return real(table, position)
+
+    relations._profile = counted
+    try:
+        sites = {"name": "sites", "columns": ["Site", "County", "Meals"],
+                 "rows": [["A", "Kings", 10], ["B", "Queens", 4], ["C", "Kings", 7]]}
+        pairs, matrix = relations.key_pairs([sites])
+        assert pairs == [] and matrix.shape == (0, len(relations.FEATURES)) and profiled == [], (pairs, profiled)
+        copy = {"name": "sites 2025", "columns": ["meals", "site", "county"], "rows": [[3, "D", "Bronx"]]}
+        assert relations.key_pairs([sites, copy])[0] == [] and profiled == [], profiled
+        counties = {"name": "counties", "columns": ["County", "Region"], "rows": [["Kings", "NYC"], ["Queens", "NYC"]]}
+        pairs, _matrix = relations.key_pairs([sites, counties])
+        assert profiled and ("sites", "County", "counties", "County") in {
+            (child.table, child.name, parent.table, parent.name) for child, parent in pairs}, pairs
+    finally:
+        relations._profile = real
+
+
 def test_name_signaled_foreign_keys_still_resolve():
     # Contrastive: the name-signal requirement must NOT over-reject real FKs. An id-named FK (shops.city_id ->
     # cities.id) and the relationship-named STRING FK (orders.customer -> customers.name) both carry name evidence.
@@ -1089,6 +1117,7 @@ TESTS = [
     test_non_unique_parent_is_not_a_spurious_foreign_key,
     test_values_inside_an_unrelated_key_are_no_key_by_inclusion_alone,
     test_tabs_with_the_same_columns_are_not_foreign_keys_of_each_other,
+    test_one_table_or_copies_of_one_export_profile_no_column_for_keys,
     test_name_signaled_foreign_keys_still_resolve,
     test_foreign_key_names_keep_the_referenced_entity_namespace,
     test_explicit_relationship_prevents_a_competing_inferred_parent,

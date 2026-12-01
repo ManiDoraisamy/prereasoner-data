@@ -405,10 +405,14 @@ def key_pairs(tables) -> tuple[list[tuple[_Column, _Column]], np.ndarray]:
     never parent and child) — and its features (FEATURES), one row each. The names' similarities are the cosines of
     their bge-m3 vectors (engine/prepared.py input_vectors): the child's header to the parent's table name, to the parent column's header,
     to both ("<table> <header>") and to its own table's name; the parent's header to its table's name; and how far the
-    parent's table names the child's header ahead of the best other table, the child's own included."""
+    parent's table names the child's header ahead of the best other table, the child's own included. Tables of one
+    layout (a request of one table) hold no candidate, and no column is profiled: profiling a 12,165-row table's
+    columns took 4.3 s of its first question on production (2026-12-01)."""
+    layouts = [layout(table["columns"]) for table in tables]
+    if len(set(layouts)) < 2:
+        return [], np.zeros((0, len(FEATURES)), dtype=np.float64)
     profiles = [[_profile(table, position) for position in range(len(table["columns"]))] for table in tables]
     names = [_grams(table["name"]) for table in tables]
-    layouts = [layout(table["columns"]) for table in tables]
     parents = []
     for t, columns in enumerate(profiles):
         keys = [column for column in columns if column.unique]

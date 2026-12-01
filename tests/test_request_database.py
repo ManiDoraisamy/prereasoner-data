@@ -531,6 +531,31 @@ def test_a_workbook_is_prepared_once_while_requests_wait_for_it():
     assert not prepared._PREPARING
 
 
+def test_an_upload_keeps_its_vectors_before_it_prepares_its_tables():
+    """The 12,165-row childcare file's first question (production, 2026-12-01) landed on another instance than its
+    sync's background preparation, read the table preparation it had stored, and found the stock reading's vectors not
+    kept yet: it encoded the 1,327 texts itself, 54.5 of its 104.6 s. The vectors need no table's preparation, so the
+    upload keeps them first (prepare_sheets), and a question elsewhere prepares the tables while they are encoded."""
+    done = []
+
+    class Resolver:
+        def ingest(self, tables):
+            return tables, []
+
+        def end_request(self):
+            done.append("ended")
+
+    class Preparations:
+        def get(self, resolver, table, conversation):
+            done.append(("table", table["name"], conversation))
+
+    tables = [{"name": "sites", "columns": ["Site"], "rows": [["A"]]}, {"name": "meals", "columns": ["Meals"], "rows": [[1]]}]
+    with patch.object(prepared, "keep_sheet_vectors", lambda norm, conversation: done.append(("vectors", len(norm), conversation))), \
+            patch.object(prepared, "preparations", Preparations):
+        prepared.prepare_sheets(Resolver(), tables, "conv-1")
+    assert done == [("vectors", 2, "conv-1"), ("table", "sites", "conv-1"), ("table", "meals", "conv-1"), "ended"], done
+
+
 TESTS = [
     test_a_workbook_is_prepared_once_while_requests_wait_for_it,
     test_a_decimal_result_compares_with_an_untyped_number,
@@ -549,6 +574,7 @@ TESTS = [
     test_a_conversion_holds_one_rate_row_per_currency_and_day,
     test_a_preparation_round_trips_through_its_stored_form,
     test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance,
+    test_an_upload_keeps_its_vectors_before_it_prepares_its_tables,
 ]
 
 

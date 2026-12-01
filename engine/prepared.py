@@ -1487,17 +1487,22 @@ def hold_sheet_vectors(tables, database) -> None:
 
 
 def prepare_sheets(resolver, tables, conversation):
-    """Prepare a conversation's synced tables as their upload does: each table's preparation, then the workbook a
-    question reads of them, compiled once, with the stock reading's vectors of its targets (keep_sheet_vectors). A
-    question that arrives during it waits for the preparation in progress rather than starting another."""
+    """Prepare a conversation's synced tables as their upload does: first the workbook a question reads of them,
+    compiled once, with the stock reading's vectors of its targets (keep_sheet_vectors), then each table's
+    preparation. The vectors come first because they need no table's preparation and are most of a large sheet's
+    first-question work: a question that arrives during the upload on another instance prepares the tables there while
+    this instance encodes, and finds the vectors kept when its reading begins. With the tables first, the 12,165-row
+    childcare file's first question read the stored preparation and then encoded the 1,327 texts itself, 54.5 of its
+    104.6 s (production, 2026-12-01). A question that arrives during it on this instance waits for the preparation in
+    progress rather than starting another."""
     from engine.request_state import request_scope
     try:
         with request_scope():
             norm, _fks = resolver.ingest(tables)
-            for table in norm:
-                preparations().get(resolver, table, conversation)
             with request_timing.span("prepare_vectors_keep"):
                 keep_sheet_vectors(norm, conversation)
+            for table in norm:
+                preparations().get(resolver, table, conversation)
     finally:
         try:
             resolver.end_request()

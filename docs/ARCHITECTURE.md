@@ -163,11 +163,14 @@ labels those reach. Preparation reads PostgreSQL and the models; it starts in th
 its sheets (`/api/conversation/sync`), else the first question computes it, and a question that arrives meanwhile
 waits for it instead of preparing again. It is kept in `chat.prepared_table` for the conversation (the newest 64
 records per conversation, deleted with it, not counted against the user's storage) and cached in the process. The
-same background step then encodes the stock reading's vectors of each table's targets (`keep_sheet_vectors`: bge-m3
+same background step first encodes the stock reading's vectors of each table's targets (`keep_sheet_vectors`: bge-m3
 over its cells, column names and labels, about 18 texts a second on 8 threads and 7.5 on 4) and keeps them there under
 their own key, by the table's content and the stock model alone, so a knowledgebase refresh keeps them; a question on
 any instance holds them before its reading (`hold_sheet_vectors`). Measured 2026-11-20 on a 10,000-line sheet of 2,024
-targets: the first question's reading took 124.6 s when it encoded them, 0.4 s after the background step.
+targets: the first question's reading took 124.6 s when it encoded them, 0.4 s after the background step. The vectors
+come before the tables' preparations (`prepare_sheets`): they need none, so a question that lands on another instance
+during the upload prepares the tables there while they are encoded (2026-12-01: with the tables first, the 12,165-row
+childcare file's question read the stored preparation and encoded the 1,327 texts itself, 54.5 of its 104.6 s).
 
 At question time PostgreSQL answers only what the request cannot hold: conversation records and saved
 references, the exact-name lookup of the question's words (each name cached per instance), the exchange rates of a
