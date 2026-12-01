@@ -270,19 +270,43 @@ def terminal_result(turn: dict) -> dict | None:
     return engine if isinstance(engine, dict) else None
 
 
+def whole_query(result: dict) -> str:
+    """The one SQL query that computed an answer from the request's rows. A decided answer runs as views, each reading
+    the one before (the web chat's reasoning steps), and its `sql` is only the last of them: the query is that view
+    with every view it reads, in their order, as one WITH query. A retried answer is one written query, its `sql`."""
+    views = [view for view in result.get("views") or () if isinstance(view, dict) and str(view.get("sql") or "").strip()]
+    output = next((view for view in views if view.get("is_output")), None)
+    if output is None:
+        sql = result.get("sql")
+        return sql.strip() if isinstance(sql, str) else ""
+    by_name = {view.get("name"): view for view in views}
+    needed, reading = set(), [output]
+    while reading:
+        for name in reading.pop().get("inputs") or ():
+            if name in by_name and name not in needed:
+                needed.add(name)
+                reading.append(by_name[name])
+    steps = [view for view in views if view.get("name") in needed]
+    final = str(output["sql"]).strip()
+    if not steps:
+        return final
+    defined = ",\n".join('"' + str(view["name"]).replace('"', '""') + f'" AS (\n  {str(view["sql"]).strip()}\n)'
+                         for view in steps)
+    return f"WITH {defined}\n{final}"
+
+
 def marked(reply: str, result: dict | None) -> str:
     """The reply with its mark and the mark's reason, as words (the web chat's icon and what it opens on), then the SQL
-    query that computed the answer: each answer comes with its query, which a chat client can show and a reviewer can
-    run on the same rows."""
+    query that computed the answer from the request's rows (whole_query), which a chat client can show."""
     result = result or {}
     check = result.get("check")
     text = reply
     if isinstance(check, dict) and check.get("level") in LEVELS:
         reason = str(check.get("reason") or "").strip()
         text += f"\n\n{LEVELS[check['level']]}." + (f" {reason}" if reason else "")
-    sql = result.get("sql")
-    if isinstance(sql, str) and sql.strip():
-        text += f"\n\n```sql\n{sql.strip()}\n```"
+    sql = whole_query(result)
+    if sql:
+        text += f"\n\n```sql\n{sql}\n```"
     return text
 
 

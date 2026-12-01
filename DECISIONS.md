@@ -94,7 +94,9 @@ when a CSV is attached, check whether the table is already there and needs an in
   minute, 6 at once), answering an early 429 as a router asks.
 - **The reply.** The answer as the web chat renders it, then its mark and the mark's reason in words, since a chat
   client shows no icons, then the SQL query that computed it in a fenced block: each answer comes with its query
-  (prereasoner.com). A streamed reply sends the answer as soon as it is computed, keep-alive comments before it,
+  (prereasoner.com). A decided answer runs as views and its `sql` is only the last, so the reply's query is that view
+  with every view it reads as one WITH query (`orchestrator/openai_api.py` `whole_query`); the live East total first
+  showed only its sum, not the filter the sum read. A streamed reply sends the answer as soon as it is computed, keep-alive comments before it,
   and the retry's answer after it when the answer was served very likely wrong, so the answer never waits for the retry
   (owner, 2026-11-27); a reply that is one body carries the settled answer, as the MCP tool does. Usage counts tokens
   as characters / 4.
