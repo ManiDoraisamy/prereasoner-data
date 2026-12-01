@@ -9,6 +9,23 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release 9d9c08df gated: Chrome gate 76 of 78 existing and 101 of 102 fresh; the unseen set as served 148 -> 151 of 208 (first answers 126 -> 133, every Retry clicked 159 -> 162) (2026-12-01)
+
+- **Chrome gate** on `prereasoner-api-00402-kiw` (tag `coin`), all 24 datasets, against the deployed site. Existing
+  pass (the 24 conversations of 66348847's fresh pass): 76 of 78, every answer and mark equal to 8adeff42's existing
+  pass but one chat follow-up, customer-orders' "in GBP for the whole of Europe?" after an average, which the chat
+  rewrite read as the average this time (145.28 GBP; 8adeff42's pass read the total, 1,888.69). Fresh pass: 101 of
+  102; question box open at every timed turn's end (67 of 67), each marked answer's icon on screen (43 of 43), asking
+  to the turn's end median 6.6 s, p90 36.2 s. The miss in both passes is complex-unsold-products' chat follow-up "how
+  about customers from Lyon?": [Omega], served likely wrong, where Alpha, Beta, Delta and Omega are right; it has
+  been [Omega] in every pass since 8adeff42 (the products absent from the purchases of customers whose city is other
+  than Lyon: the negation in "no customer from Lyon" read on the city). Tag `sibs` (8adeff42) removed after the gate.
+- **The unseen set's launch read** (`regress/sets/frozen_reads/2026-12-01-launch-9d9c08df.json`, totals only,
+  records and recorded calls kept): engine alone 133, as served 151, every Retry clicked 162 of 208 (66348847: 126 /
+  148 / 159; d34edf7f: 132 / 154 / 164). By form, right as served: average 17 of 24, comparison 15 of 23, count 21 of
+  24, group 18 of 25, lookup 21 of 24, period 20 of 28, sum 13 of 22, top-n 26 of 38. Gemini 4 Neon alone 179, Claude
+  Opus 5.5 alone 181.
+
 ## Releases 8adeff42 and 9d9c08df live; the accuracy table as served on 66348847: fresh dev 429 of 507 and 443 with every Retry clicked, messy 112, the unseen set 148 of 208, the public sets 1,159 and 1,190 of 1,450 (2026-12-01)
 
 - **Release 8adeff42** (this session's cycle of 2026-12-01 over 02dd3ac7): `prereasoner-api-00399-kon` (tag `sibs`,
