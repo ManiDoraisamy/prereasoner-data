@@ -191,6 +191,19 @@ def _no_chance(lines: int, figures: list[float]) -> bool:
     return lines / product < CHANCE_MOST
 
 
+def _between_pair(own: dict[int, float], tied: list[int], pair: list[dict[int, float]]) -> bool:
+    """Whether each of a line's figures that does not add up its two lines lies between theirs, as a mean, a median or
+    a share of the two does (a region's mean building size between its two divisions'); a figure a little past their
+    sum is a sum that does not tie, and the line is no total of them."""
+    for c, v in own.items():
+        if c in tied:
+            continue
+        held = [line[c] for line in pair if c in line]
+        if len(held) == 2 and not min(held) - 1e-9 <= v <= max(held) + 1e-9:
+            return False
+    return True
+
+
 def _heads_over(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, int]], axes: frozenset[int] = frozenset()) -> dict[int, int]:
     """Totals printed over their blocks, each read by the lines under it alone: a region over its states, a county over
     its unincorporated and incorporated parts, the incorporated part over its cities. The upward reading
@@ -198,7 +211,10 @@ def _heads_over(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, i
     total of three commands beside loose lines under them) leaves every total above them untied. Here each line, from
     the last up, is tried as the total of the lines that follow it, down to the first line where its figures tie: at
     least OVER_TIE_FIGURES of them and half of its own, each a sum of BLOCK_TIE_CELLS nonzero cells or more, or every
-    nonzero figure where there are PAIR_TIE_FIGURES (a block of two lines). A total already found under it stands for
+    nonzero figure where there are PAIR_TIE_FIGURES (a block of two lines), or, in a block of two lines, at least
+    OVER_TIE_FIGURES sums whose size makes them no chance while the line's other figures are its means, medians or
+    shares (a census region over its two divisions: buildings and floorspace add up, the mean size and the share do
+    not; fresh dev FD-0378..FD-0381, 2026-12-01, read only the region of three divisions as their total). A total already found under it stands for
     its whole block, so a total of totals ties their sum; it adds up no block of its own and gets no span
     (block_spans). A line the other readings took (taken) closes whatever stands over it. Where the line's largest
     figure is passed by a sum of figures none of which is negative, no later line can tie it and the reading stops.
@@ -223,10 +239,12 @@ def _heads_over(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, i
         counted: dict[int, int] = {}
         written: dict[int, int] = {c: places(v) for c, v in own.items()}     # the most decimal places each column is written with
         members, over_totals, signed, j = 0, False, own[largest] < 0, at + 1
+        under: list[int] = []
         while j < len(rows) and members < HEAD_BLOCK_MOST:
             r = rows[j]
             if r in taken:
                 break
+            under.append(r)
             for c, v in numbers[r].items():
                 total[c] = total.get(c, 0.0) + v
                 if v:
@@ -243,6 +261,8 @@ def _heads_over(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, i
                 hits = sum(1 for c in tied if counted[c] >= BLOCK_TIE_CELLS)
                 if hits < OVER_TIE_FIGURES and len(tied) >= PAIR_TIE_FIGURES and len(tied) == len(own):
                     hits = len(tied)     # the sum of two lines on every one of many figures at once is no chance
+                elif hits < OVER_TIE_FIGURES and members == 2 and len(tied) >= OVER_TIE_FIGURES and _between_pair(own, tied, [numbers[r] for r in under]):
+                    hits = len(tied)     # a pair's sums on several figures, the rest means or shares: no chance by their size
                 if hits >= OVER_TIE_FIGURES and hits * 2 >= figures and _no_chance(len(rows), [abs(own[c]) / (unit_of(written[c]) or 1.0) for c in tied]):
                     heads[head], ends[head] = hits, last
                     if not over_totals:

@@ -8,7 +8,7 @@ the same cells again cost more. Now:
 * ``RequestDatabase`` is the request's private SQLite database. ``main`` holds the request's tables as the planner
   types them, the own-data path's tables of the request's workbook (engine/program/store.py, under names no request
   table takes), the request's words (input_words: each distinct text cell and its bge-m3 vector once read), each joined
-  column's mapping (one table per column, listed in _mappings: a cell's knowledgebase entity, or its parent cell in
+  column's mapping (one table per column and kind, listed in _mappings: a cell's knowledgebase entity, or its parent cell in
   another request table) and the hybrid search's vectors; ``knowledgebase`` holds the part of the
   knowledgebase the request can reach. The own-data path's verification of its candidates, the decomposition probe, the
   deterministic plan of every route, the world path's checks, the hybrid search and the resolution slides all read it.
@@ -83,7 +83,7 @@ STORED_PER_CONVERSATION = 64
 # The request database's table of the request's distinct text cells and their bge-m3 vectors (RequestDatabase.hold_words,
 # word_vectors): engine/relations.py reads keys between the request's tables by meaning through it.
 INPUT_WORDS = "input_words"
-# A joined column's mapping: one table per column, "<source table>_<column>-<target table>_<column>" (mapping_name),
+# A joined column's mapping: one table per column and kind, "<source table>_<column>-<target table>_<column>" (mapping_name),
 # each listed in the _mappings catalog (RequestDatabase.replace_mapping). A column of the request's tables mapped into
 # the knowledgebase holds each cell's entity (engine/knowledge_bridges.py); a key into another request table holds each
 # cell's parent cell (engine/relations.py key_mapping).

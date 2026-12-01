@@ -354,32 +354,34 @@ class Decoder:
         # ranks of one answering that place; only where the order call's question reads a place
         frames.extend(_Frame(frame.base + score, frame.slots, lambda options, b=frame.build, n=nth: _nth_ranked(b(options), n))
                       for nth, score in search.nth_ways() for frame in plain)
-        return _best(frames, k, self.policy, lambda program: _without_held_sections(program, self.indexes))
+        return _best(frames, k, self.policy, lambda program: _without_held_places(program, self.indexes))
 
 
-def _without_held_sections(program: Program, indexes: Mapping[str, TableIndex]) -> Program:
-    """The program without the sections its other conditions hold already: a section that keeps every line a program's
-    other conditions keep says nothing they do not ("on the line hunting and fishing and under license taxes" keeps the
-    line "on the line hunting and fishing" keeps). Two programs equal but for such sections are one reading, and the
-    k best list it once, by the higher of the two: listed twice, the fifty held twenty-five readings of the Census
-    Bureau's state tax collections and the right one fell out (fresh dev FD-0107, 2026-11-29). Both are still built, so
-    the reading's own count of conditions scores each as it stands (a year's panel and its period, "under Year 2023
-    and the period falls in 2023", is the higher of its pair)."""
+def _without_held_places(program: Program, indexes: Mapping[str, TableIndex]) -> Program:
+    """The program without the sections and lines its other conditions hold already: a section or a line that keeps
+    every line a program's other conditions keep says nothing they do not ("on the line hunting and fishing and under
+    license taxes" keeps the line "on the line hunting and fishing" keeps; "Data_item is Milk production and on the line
+    oct-dec quarter 4 milk production" keeps what the item and the quarter keep). Two programs equal but for such
+    places are one reading, and the k best list it once, by the higher of the two: listed twice, the fifty held
+    twenty-five readings of the Census Bureau's state tax collections and the right one fell out (fresh dev FD-0107,
+    2026-11-29), and a line beside the values that name it held the place a year's condition needed (FD-0430,
+    2026-12-01). Both are still built, so the reading's own count of conditions scores each as it stands (a year's
+    panel and its period, "under Year 2023 and the period falls in 2023", is the higher of its pair)."""
     try:
         if isinstance(program, Stated):
-            return replace(program, figure=_without_held_sections(program.figure, indexes))
+            return replace(program, figure=_without_held_places(program.figure, indexes))
         if isinstance(program, Calc):
-            return replace(program, left=_without_held_sections(program.left, indexes), right=_without_held_sections(program.right, indexes))
+            return replace(program, left=_without_held_places(program.left, indexes), right=_without_held_places(program.right, indexes))
         if isinstance(program, Check):
-            return replace(program, left=_without_held_sections(program.left, indexes), right=None if program.right is None else _without_held_sections(program.right, indexes))
+            return replace(program, left=_without_held_places(program.left, indexes), right=None if program.right is None else _without_held_places(program.right, indexes))
         where = program.where
-        if len(where) < 2 or not any(isinstance(condition, InSection) for condition in where):
+        if len(where) < 2 or not any(isinstance(condition, (InSection, OnLine)) for condition in where):
             return program
         index = indexes[program.table]
         masks = {condition: index.mask(condition) for condition in where}
         kept = list(where)
         for condition in where:
-            if not isinstance(condition, InSection) or len(kept) < 2:
+            if not isinstance(condition, (InSection, OnLine)) or len(kept) < 2:
                 continue
             others = -1
             for other in kept:
@@ -447,7 +449,7 @@ def _bound(frame: _Frame, indices: tuple[int, ...]) -> float | None:
 
 def _best(frames: list[_Frame], k: int, policy: Policy, reading_of: Callable[[Program], Program] | None = None) -> tuple[list[Program], int, int, int]:
     """The k best programs of the frames, best first. ``reading_of`` gives the one reading two programs may both state
-    (_without_held_sections): only the first of them is listed."""
+    (_without_held_places): only the first of them is listed."""
     heap: list[tuple[float, int, tuple[int, ...]]] = []
     candidates = 0
     for at, frame in enumerate(frames):
@@ -659,7 +661,7 @@ class _Search:
                         if len(run) >= 2:
                             runs.setdefault(tuple(sorted(run, key=fold)), (filtered, name))
             for (first, a, name_a), (second, b, name_b) in combinations(placed, 2):
-                if first == second and abs(a - b) >= 2:
+                if first == second and a != b:
                     run = first[min(a, b):max(a, b) + 1]
                     runs.setdefault(tuple(sorted(run, key=fold)), (filtered, name_a, name_b))
             for values, names in runs.items():
@@ -873,8 +875,22 @@ class _Search:
             if word == "number":
                 out.extend(index.atom_of(IsNumber(Col(table.id, position)), position) for position in index.number_columns if self.s(coordinate(SLOT_FILTER, Col(table.id, position).name)) > 0)
             else:
-                out.extend(index.atom_of(IsBlank(Col(table.id, position), filled=word == "filled"), position) for position in range(len(table.columns)))
+                out.extend(self._blank_atom(table, index, position, filled=word == "filled") for position in range(len(table.columns)))
         return out
+
+    @staticmethod
+    def _blank_atom(table: CatalogTable, index: TableIndex, position: int, filled: bool) -> Atom:
+        """A cell blank or filled. "Plan types that have any SNP enrollees" over a number column no line leaves blank:
+        filled keeps every line and says nothing there; where the column holds zeros, its filled lines are those not 0,
+        read from the same words (regress/sets/fresh_dev FD-0524, 2026-12-01: the average of all nine plan types, zeros
+        and all, answered). By the cells alone."""
+        column = Col(table.id, position)
+        atom = index.atom_of(IsBlank(column, filled=filled), position)
+        if filled and position in index.number_columns:
+            every = (1 << len(table.lines)) - 1
+            if index.mask(atom.condition) == every and index.mask(Compare(column, EQ, 0.0)):
+                return Atom(Compare(column, NE, 0.0), position, atom.names)
+        return atom
 
     def line_compared_atoms(self, table: CatalogTable, index: TableIndex) -> list[Atom]:
         """"More medals than Canada": a comparison the reading names, against a text value it names on this table that

@@ -195,6 +195,7 @@ def parse_period(text: str) -> Period | None:
 _FIGURE = re.compile(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\d])")
 _SPAN_MARK = frozenset("-–—/")     # what joins a span written short ("1996–97", "2010/11")
 _TIME_MARK = re.compile(r"\d:\d")
+_BOUND_MARK = frozenset("<>≤≥")    # a figure one of these opens is a bound, not a value ("<500 employees")
 FIGURE_SHARE = 0.3                 # a cell is figures, not prose that holds one, when this share of its marks are digits
 
 
@@ -203,13 +204,17 @@ def figures_of(text: str) -> tuple[float, ...]:
     "12.9 (55.2)" (12.9, 55.2), "1st" (1,), "1,370" (1370,). A minus is a sign only where a figure opens the cell or a
     bracket; between two figures it joins them. A span written short ("1996–97", "2010/11") reads its second figure
     whole (1997, 2011), as a later year of the same century. A time ("2:05.19") holds no figures here: its reading is
-    a duration's (engine/program/semantics.py duration_seconds)."""
+    a duration's (engine/program/semantics.py duration_seconds). A figure a bound mark opens ("<500", "> 20") is no
+    figure: it says on which side the cell's values lie, not one of them; read as 500, a size class of "02: <500
+    employees" passed "500 or more" (regress/sets/fresh_dev FD-0353, FD-0354, 2026-12-01)."""
     if _TIME_MARK.search(text):
         return ()
     out: list[float] = []
     previous = None
     for match in _FIGURE.finditer(text):
         body, start = match.group(1), match.start(1)
+        if text[:start].rstrip()[-1:] in _BOUND_MARK:
+            continue
         value = float(body.replace(",", ""))
         before = text[start - 1] if start else ""
         if before in ("-", MINUS_SIGN) and (start == 1 or text[:start - 1].rstrip() == "" or text[start - 2] == "("):

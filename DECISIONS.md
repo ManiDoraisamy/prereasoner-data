@@ -5,6 +5,32 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A lone label where a band stands is its sibling; a total over two lines ties its sums beside its means; a figure a bound mark opens is no value; a line the other conditions hold is no condition; two bins side by side are a run; "has any" over a column no line leaves blank is "not 0" (2026-12-01)
+
+Fresh dev's third round, the find half's misses at 59955ef6 (regress/sets/fresh_dev FD-0353..FD-0539).
+
+- **A lone label where a band stands** (`engine/sheet/line_roles.py` `_siblings_of_bands`, signal `S_ALONE_LIKE_BAND`).
+  A line holding one label and no figure, over figure lines, in the column where a lone label the sheet already sets
+  apart as a band stands, is a band too. A press release's flat CSV keeps its regions as lines of their own with no gap,
+  style or subtotal ("Northeast" over its states read a band, standing over the header's code line; "South Atlantic",
+  "North Central" ... stayed records). With no band in the sheet a lone label over figures stays a record (a name with
+  its figures blank).
+- **A total over two lines** (`engine/sheet/line_facts.py` `_heads_over`, `_between_pair`). In a block of two lines, the
+  line's figures that add the two (at least OVER_TIE_FIGURES, half its figures, no chance by their size) tie it when
+  each figure that does not add lies between the two lines' own, as a mean, a median or a share does: a census region
+  over its two divisions, buildings and floorspace added, the mean size and the share between. A figure a little past
+  the pair's sum is a sum that does not tie, and the line is no total.
+- **A figure a bound mark opens** (`engine/sheet/values.py` `figures_of`, `_BOUND_MARK`: "<", ">", "≤", "≥") says on which
+  side a cell's values lie and is no figure of its part column: "02: <500 employees" read 500, and "500 or more" kept
+  the class under 500. A trailing mark keeps its figure ("20,000+", the class's lowest).
+- **The decoder.** A line the program's other conditions hold already (OnLine) is no condition, as a section is
+  (`_without_held_places`); two bins side by side are a run between them ("aged 30 to 39": 30-34 and 35-39); "has any"
+  over a number column no line leaves blank and that holds zeros reads as "not 0" (`_blank_atom`): filled keeps every
+  line there.
+- **Measured** (spider/results/RESULTS.md, 2026-12-01): fresh dev as the sidebar sends it 398 -> 403 of 507 (7 gained,
+  2 lost), unwarned and wrong 41 -> 40; WikiTableQuestions dev 235 -> 236, messy 105 -> 106, DataBench dev and the demo
+  gate at their references.
+
 ## The keys between a request's tables are read by a learned head and the Decisions API, not by name rules; a key the values match only by format or meaning joins through its mapping, one table per joined column (2026-11-30)
 
 The owner's order (2026-11-30): joins by meaning, "semantic match, not stupid hard coded lookup", for the request's own
@@ -33,7 +59,11 @@ tables as for the knowledgebase (the knowledgebase half: the entry below).
 - **Mapped keys.** A key fewer than 90% of whose values equal the parent's as the join compares them is `mapped`: the
   equi-joins (planning's `relate`, compose's flattened view, saved references) do not take it; the request's links do,
   through its mapping (`key_mapping`: each child cell's parent cell, equal, else by format, else by meaning), held in
-  the request database and read by the connected catalog (`engine/program/connected.py` `connect`).
+  the request database and read by the connected catalog (`engine/program/connected.py` `connect`). A column holds
+  one mapping of each kind (2026-12-01, eea16bd3): a state column mapped into the knowledgebase and a key into another
+  tab's state column keeps both. Until then the key's mapping replaced the knowledgebase's, the place link read a
+  dropped table and every served question on such a workbook was "query planning unavailable" (fresh dev FD-0021..0024;
+  six of the unseen set's 208 at release 59955ef6).
 - **Fitted and measured on databases it never saw** (`training/keys`: features, fit, measure, promote; inputs and the
   recorded API answers in the archive group `keys`). Spider's and BIRD's training databases, each table's first 2,000
   rows, in three readings: as they are; each declared key's text values written another way (case, a separator, spaces);

@@ -9,6 +9,33 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The find half's next shapes: a lone label where a band stands, a total over two lines by its sums beside its means, a figure a bound mark opens, a held line, two bins side by side, "has any"; fresh dev's first answers 398 -> 403 of 507 as the Sheets sidebar sends it (the find half 120 -> 124 of 187), unwarned and wrong 41 -> 40; WikiTableQuestions dev 235 -> 236 and messy 105 -> 106, DataBench dev and the demo gate level (2026-12-01)
+
+- **The change** (DECISIONS.md, 2026-12-01): `engine/sheet/line_roles.py` `_siblings_of_bands`; `engine/sheet/line_facts.py`
+  `_heads_over` with `_between_pair`; `engine/sheet/values.py` `figures_of` and its bound marks; `engine/program/decoder.py`
+  `_without_held_places`, a run between two bins side by side, `_blank_atom`.
+- **Each compile rule by fingerprints first** (every dev workbook as replayed: fresh dev as the sidebar sends it,
+  messy, WikiTableQuestions dev, DataBench dev; 310 workbooks). The bound mark moves one (the census enterprise sizes,
+  its "Enterprise Size #2" part); the sibling band moves nine, all fresh dev (the EIA buildings and housing tables, the
+  FHWA traffic pages, the IRS excise table, the census retail tables); the total over two lines moves nine (the EIA
+  buildings' regions, coal production by state, Florida's counties, the sugar tables, and one WikiTableQuestions table,
+  a climate table whose precipitation is its rain and snow added).
+- **Fresh dev as the Sheets sidebar sends it** (`regress.run_dev_decisions --sets freshdev --upload sidebar --record`,
+  against the same replay at 59955ef6, tag `next-sidebar`): 398 -> 403 of 507. Gained FD-0240, FD-0378, FD-0424,
+  FD-0426, FD-0428, FD-0508, FD-0524; lost FD-0429 (Texas against California, read under "West") and FD-0523 (now
+  very likely wrong, which serving retries). Labels: right 377 -> 386, flagged right 21 -> 17, flagged wrong 15 -> 14,
+  very likely wrong 53 -> 50, unwarned and wrong 41 -> 40. The held line (FD-0430, FD-0433) moved nothing: the year's
+  condition is still not built.
+- **The other sets at parity** (`--sets wtq,databench,messy,demo --demo-maps --record`): WikiTableQuestions dev 235 ->
+  236 of 300 (unwarned wrong 29 -> 26), messy 105 -> 106 of 120 (messy80, very likely wrong -> flagged right), DataBench
+  dev 263 of 300 and the demo gate 86 of 91 with every label as before.
+- **References kept anew**: WikiTableQuestions dev and fresh dev from a run of the committed code (`--sets wtq,freshdev
+  --record --keep`; fresh dev's reference reads each workbook whole: right 369 -> 368, unwarned and wrong 59 -> 49 since
+  the reference of 2026-11-30, the knowledgebase joins and the keys between tables since then included); DataBench dev
+  and messy from the parity run (the compile rule of two lines moves none of their workbooks), the demo gate from its
+  run with the two-line rule. The recorded answers: `regress/sets/calls/2026-12-01-{lines-sidebar,cycle-sidebar,
+  cycle-parity,pairs-sidebar,pairs-demo,final-keep}-*`.
+
 ## Release 59955ef6 live (the keys between a request's tables by a learned head and the Decisions API); Chrome gate 77 of 78 existing and 102 of 102 fresh on all 24 datasets; the public test sets as served 1,159 of 1,450 and 1,190 with every likely-wrong answer's Retry clicked (2026-12-01)
 
 - **The release.** Engine `prereasoner-api-00394-som` (tag `keys`, `engine@sha256:f34229dc...`, Cloud Build 7beeee64,

@@ -782,7 +782,9 @@ def test_months_under_a_years_heading_are_read_and_are_no_values() -> None:
     position = next(c.position for c in table.columns if c.name == "Period #§")
     assert [day for day in table.days[position] if day] == ["2023-01-01", "2023-02-01", "2023-03-01", "2024-01-01", "2024-02-01", "2024-03-01"]
     values = index_of(table).value_lines
-    assert not values[position] and "january" not in values[0] and "annual totals" in values[0]
+    assert not values[position] and "january" not in values[0]
+    # "Annual Totals" stands alone where the years' headings stand: a band over the year's line, no value (2026-12-01)
+    assert "annual totals" not in values[0] and [line.section for line in table.lines][0] == ("Annual Totals",)
 
 
 def test_a_run_of_months_is_the_range_between_its_ends() -> None:

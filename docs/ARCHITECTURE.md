@@ -141,7 +141,7 @@ Every question runs on one private SQLite database (`engine/prepared.py:RequestD
 starts and closed when it ends. `main` holds the request's tables as the planner types them (a REAL column as
 canonical decimal text ordered by the `decimal` collation, an INTEGER column as integers), the request's words
 (`input_words`: every distinct text cell, its bge-m3 vector once the key head reads it), each joined column's mapping
-(one table per column, `"<source table>_<column>-<target table>_<column>"`, listed in `_mappings`: a column mapped into
+(one table per column and kind, `"<source table>_<column>-<target table>_<column>"`, listed in `_mappings`: a column mapped into
 the knowledgebase holds each cell's entity, a key into another request table each cell's parent cell), and the hybrid
 search's vectors; `knowledgebase` holds the part of the knowledgebase the request
 can reach. The own-data path's program tables (`_t0`, ... over the request's workbook: `program_tables`), its

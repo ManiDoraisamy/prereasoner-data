@@ -211,6 +211,30 @@ def test_periods():
         assert not _setup([[header, "Rate"], [36892, 1.0], [36923, 2.0], [36951, 3.0]])[1].is_date_column(0)
 
 
+PLANS = [["Type", "Count", "SNP"], ["Local CCP", 682, 8453000], ["PFFS", 4, 0], ["MSA", 2, 0], ["Regional CCP", 15, 30994], ["1876 Cost", 6, 0]]
+
+
+def test_any_of_a_column_no_line_leaves_blank_is_not_zero():
+    """"The average SNP enrollment among the plan types that have any SNP enrollees" (fresh dev FD-0524, 2026-12-01:
+    every plan type's average, zeros and all, answered): over a number column no line leaves blank, filled keeps every
+    line; where the column holds zeros, the filled lines the reading names are those not 0. A column with a blank keeps
+    its filled condition; so does a column with no zero."""
+    catalog, table, tables = _setup(PLANS)
+    snp = Col(table.id, 2)
+    named = {name: 1.0 for name in coordinates(Agg(AVG, snp, table.id, (IsBlank(snp, filled=True),)), catalog.column_kind)}
+    listed = [p.program for p in Decoder(catalog).decode(Reading(named), k=200).programs]
+    some = Agg(AVG, snp, table.id, (Compare(snp, NE, 0.0),))
+    assert some in listed and Agg(AVG, snp, table.id, (IsBlank(snp, filled=True),)) not in listed, listed[:5]
+    assert _one(_answer(some, tables)) == (8453000 + 30994) / 2
+    # negative: a blank among the cells, or no zero, keeps filled as it reads
+    for rows in ([row if row[0] != "MSA" else ["MSA", 2, ""] for row in PLANS], [row if row[0] not in ("PFFS", "MSA", "1876 Cost") else [row[0], row[1], 5] for row in PLANS]):
+        catalog, table, tables = _setup(rows)
+        snp = Col(table.id, 2)
+        filled = Agg(AVG, snp, table.id, (IsBlank(snp, filled=True),))
+        listed = [p.program for p in Decoder(catalog).decode(Reading({name: 1.0 for name in coordinates(filled, catalog.column_kind)}), k=200).programs]
+        assert filled in listed and not any(isinstance(c, Compare) for p in listed for c in getattr(p, "where", ())), listed[:5]
+
+
 def test_blanks():
     """19 programs keep a line with a blank measure; 2 fail if a blank counts 0. A blank is skipped and can be asked for; a line with no key is not a group; a marker is filled; in + and - one blank side counts 0, both blank is no line; in * a blank leaves the line out."""
     rows = [["Name", "A", "B", "Note"], ["x", 10.0, 1.0, "ok"], ["y", 0.0, "", "-"], ["z", "", 3.0, ""], ["", 5.0, 5.0, "ok"], ["w", "", "", "ok"]]
@@ -1014,6 +1038,13 @@ def test_a_run_of_bins_from_a_named_value():
     assert _one(_answer(older, tables)) == 183.0
     averaged = Reading({name: 1.0 for name in coordinates(Agg(AVG, rate, table.id, (Equals(age, "30-34"),)), catalog.column_kind)})
     assert Agg(AVG, rate, table.id, (OneOf(age, ("30-34", "35-39", "40-44", "45+")),)) in [p.program for p in Decoder(catalog).decode(averaged, k=200).programs]
+    # two values side by side are a run between them ("women aged 30 to 39": "30" of "30-34" and "39" of "35-39"; fresh
+    # dev FD-0508, 2026-12-01, listed only the runs from each to an end)
+    thirties = Agg(AVG, rate, table.id, (OneOf(age, ("30-34", "35-39")),))
+    phrases = {coordinate("contains", age.name, "30"): 1.0, coordinate("contains", age.name, "39"): 0.9,
+               **{name: 1.0 for name in coordinates(Agg(AVG, rate, table.id, ()), catalog.column_kind)}, coordinate("filter", age.name): 1.0}
+    assert thirties in [p.program for p in Decoder(catalog).decode(Reading(phrases), k=200).programs]
+    assert _one(_answer(thirties, tables)) == 80.0
     # negative: names hold no run
     catalog, table, tables = _setup([["State", "Rate"], ["Alabama", 1.0], ["Alaska", 2.0], ["Arizona", 3.0], ["Arkansas", 4.0]])
     state, rate = (Col(table.id, at) for at in range(2))
@@ -1322,6 +1353,16 @@ def test_a_section_the_other_conditions_hold_is_no_condition():
     # where the reading scores no section, the line alone is the higher and the one listed
     listed = wheres({name: score for name, score in scores.items() if not name.startswith("section:")} | {coordinate("section", table.id, "west--total"): -1.0})
     assert {own} in listed and {own, under} not in listed
+    # a line the other conditions hold is no condition either ("Data_item is Milk production and on the line oct-dec
+    # quarter 4 milk production", fresh dev FD-0430, held the place the years' condition needed); a line that narrows
+    # them is one
+    from engine.program.decoder import _without_held_places
+    from engine.program.language import Compare
+    indexes = Decoder(catalog).indexes
+    named = Agg(SUM, a, table.id, (Equals(Col(table.id, 0), "w1"), own))
+    assert _without_held_places(named, indexes).where == (Equals(Col(table.id, 0), "w1"),)
+    narrowing = Agg(SUM, a, table.id, (Compare(a, ">", 15.0), shared))
+    assert _without_held_places(narrowing, indexes) == narrowing
 
 
 def test_a_figure_is_stated_in_a_unit_and_rounded():
@@ -1876,6 +1917,26 @@ def test_a_text_column_of_figures_reads_each_figure_as_a_number():
     assert _answer(Rank(ENTITY_LINE, table.id, HIGHEST, (), second, (team,)), tables) == (("D", 4.0),)
     assert _answer(Show(table.id, (team,), (CompareColumns(first, ">", second),), listing=True), tables) == (("A",), ("B",))
     assert read_as(Agg(SUM, first, table.id), catalog) == 'the total of Score #1 on "Sheet1"'
+
+
+SIZES = [["Sector", "Enterprise Size", "Employment"], ["Construction", "02: <500 employees", 500.0], ["Construction", "03: 500-749 employees", 100.0],
+         ["Construction", "04: 750-999 employees", 120.0], ["Construction", "05: 1,000-1,999 employees", 130.0], ["Construction", "06: 20,000+ employees", 180.0]]
+
+
+def test_a_figure_a_bound_mark_opens_is_no_value():
+    """"Employed by enterprises with 500 or more workers" over size classes "02: <500 employees", "03: 500-749
+    employees" ... "11: 20,000+ employees" (fresh dev FD-0353, FD-0354, 2026-12-01): the class's second figure read 500
+    for "<500", and "Enterprise Size #2 is at least 500" kept the class under 500 too. A figure a bound mark opens
+    ("<", ">", "≤", "≥") says on which side the class's values lie, not one of them: the part holds none for it, and
+    the classes from 500 up are those the comparison keeps. A trailing mark ("20,000+") keeps its figure, the class's
+    lowest."""
+    catalog, table, tables = _setup(SIZES)
+    names = [column.name for column in table.columns]
+    lower = Col(table.id, names.index("Enterprise Size #2"))
+    assert [number for number in table.numbers[lower.position] if number is not None and number == number] == [500.0, 750.0, 1000.0, 20000.0], table.numbers[lower.position]
+    larger = Agg(SUM, Col(table.id, 2), table.id, (Compare(lower, GE, 500.0),))
+    assert _one(_answer(larger, tables)) == 530.0
+    assert _one(_answer(Agg(COUNT, None, table.id, (Compare(lower, LT, 500.0),)), tables)) == 0.0, "no class holds a figure under 500"
 
 
 def test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part():
@@ -2953,9 +3014,9 @@ def test_explain_carries_the_named_contributions():
 TESTS = [
     test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column,
     test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it,
-    test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
+    test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
     test_every_name_is_from_a_closed_list, test_forms_refuse_what_they_cannot_say, test_signs, test_printed_lines_are_read_by_label_and_never_added, test_shortest_label_first_and_unlabelled_printed_lines, test_a_column_filled_only_on_printed_lines_reads_them,
-    test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
+    test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_any_of_a_column_no_line_leaves_blank_is_not_zero, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
     test_calc_shapes, test_rank_across_peer_columns, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_run_of_bins_from_a_named_value, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_figure_is_stated_in_a_unit_and_rounded, test_a_rank_answers_the_place_asked, test_a_section_the_other_conditions_hold_is_no_condition, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
     test_scores_come_in_as_data_and_nothing_else_moves_the_list, test_contributions_are_named_and_sum_to_the_score, test_intervention_a_named_coordinate_moves_the_score_by_its_weight, test_policy_prunes_values_only_where_it_says, test_conditions_stay_on_distinct_columns,
     test_a_value_of_a_few_valued_number_column_is_named, test_a_number_condition_may_be_an_equality, test_a_breakdown_gives_a_figure_for_each_group, test_amounts_in_several_currencies_are_given_per_currency, test_a_column_stating_its_currency_is_not_split_by_currency, test_a_rate_column_gives_a_percent_share_of_a_measure, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,

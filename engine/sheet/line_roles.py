@@ -5,7 +5,7 @@ from __future__ import annotations
 from engine.sheet.grid import Grid
 from engine.sheet.line_facts import LABEL_VALUE, OVER_TIE_FIGURES, LineFacts, _no_chance, line_facts, places, sums_to, unit_of
 from engine.sheet.line_model import final_scores, line_features, load_model
-from engine.sheet.names import (BAND, HEADER, NOTE, RECORD, S_ABOVE_TABLE, S_ALONE_AFTER_GAP, S_ALONE_AFTER_TOTAL, S_ALONE_BEFORE_HEADER, S_ALONE_OVER_PARTS, S_ALONE_OVER_REPEATS, S_ALONE_STYLED, S_ARITHMETIC_TIE, S_AUTOFILTER_TOP, S_BELOW_TABLE, S_FIGURES, S_FORMULA_CLOSES_BLOCK,
+from engine.sheet.names import (BAND, HEADER, NOTE, RECORD, S_ABOVE_TABLE, S_ALONE_AFTER_GAP, S_ALONE_AFTER_TOTAL, S_ALONE_BEFORE_HEADER, S_ALONE_LIKE_BAND, S_ALONE_OVER_PARTS, S_ALONE_OVER_REPEATS, S_ALONE_STYLED, S_ARITHMETIC_TIE, S_AUTOFILTER_TOP, S_BELOW_TABLE, S_FIGURES, S_FORMULA_CLOSES_BLOCK,
                                 S_FORMULA_COMPUTED, S_FORMULA_TOTAL, S_FROZEN_LAST, S_GROUP_TIE, S_JOINED_ABOVE, S_JOINED_BELOW, S_LABEL_VALUE, S_MERGED_OVER_COLUMNS, S_MODEL, S_NAMES_BODY, S_SPANNED_KEY, S_STYLE_OF_HEADER, S_TEXT_LINE, TITLE, TOTAL,
                                 V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
 from engine.sheet.values import year_number
@@ -346,6 +346,7 @@ def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[
     panels = _over_repeated_labels(grid, facts, heads, leftmost)
     breakdowns = _over_parts(grid, facts, heads, printed, leftmost)
     roles: dict[int, tuple[str, tuple[str, ...]]] = {}
+    lone_records: list[int] = []
     for r in rows:
         f = facts[r]
         if r in heads:
@@ -399,12 +400,30 @@ def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[
                 roles[r] = (BAND, (S_ALONE_OVER_PARTS,))
             else:
                 roles[r] = (RECORD, (S_TEXT_LINE,))
+                if alone and following is not None and following.number > 0:
+                    lone_records.append(r)
             continue
         if last_figures is not None and r > last_figures and figures == 0 and (f.filled <= 2 or f.wordy) and not _fills_table(grid, r, f, heads, roles.get(f.prev, (None,))[0] == RECORD):
             roles[r] = (NOTE, (S_LABEL_VALUE,) if _sets_a_label(grid, r, f, max((h for h in heads if h < r), default=None)) else (S_BELOW_TABLE,))
             continue
         roles[r] = (RECORD, (S_FIGURES if figures else S_TEXT_LINE,))
+    _siblings_of_bands(facts, roles, lone_records)
     return roles
+
+
+def _siblings_of_bands(facts: dict[int, LineFacts], roles: dict[int, tuple[str, tuple[str, ...]]], lone: list[int]) -> None:
+    """A lone label over figures, in the column where a lone label the sheet already sets apart as a band stands, is a
+    band too: its sibling. A press release's flat CSV keeps its regions as lines of their own ("Northeast" over its
+    states, then "South Atlantic", "North Central" ...), with no gap, style or subtotal to set them apart; the first
+    stood over the header's code line and was read a band, the others were records, and "the states of the South
+    Atlantic region" could only be read as names holding "south" (fresh dev FD-0424, 2026-12-01). By where the lines
+    stand alone."""
+    if not lone:
+        return
+    columns = {facts[r].first_col for r, (role, _signals) in roles.items() if role == BAND and facts[r].filled == 1 and facts[r].number + facts[r].date == 0}
+    for r in lone:
+        if facts[r].first_col in columns:
+            roles[r] = (BAND, (S_ALONE_LIKE_BAND,))
 
 
 def _name_unnamed_bodies(heads: dict[int, list[str]], facts: dict[int, LineFacts], printed: dict[int, list[str]], scores: dict[int, float]) -> None:
