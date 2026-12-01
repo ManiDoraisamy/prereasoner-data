@@ -283,8 +283,9 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     itself where the mapping names none). A key whose values repeat in the other table adds nothing (the join would
     repeat lines), nor does a reached column no line fills."""
     copies = {link.table_id: CatalogTable(link.table_id, copy.deepcopy(catalog.table(link.table_id).table), catalog.table(link.table_id).kind,
-                                          catalog.table(link.table_id).adds_twice)
+                                          catalog.table(link.table_id).adds_twice, catalog.table(link.table_id).knowledgebase)
               for link in links}
+    known = {table.id: set(table.knowledgebase) for table in catalog.tables}     # CatalogTable.knowledgebase, as columns are added
     plain = Catalog([copies.get(table.id, table) for table in catalog.tables], catalog.name)
     order = [r for r, link in enumerate(links) if not isinstance(link, Upload)]
     pending = [r for r, link in enumerate(links) if isinstance(link, Upload)]
@@ -327,6 +328,8 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 if not filled:
                     continue
                 holds[(link.table_id, position)] = (link.other, q)
+                if q in known[link.other]:
+                    known[link.table_id].add(position)
                 path = (name, *(column.path if column.path and column.col == -1 else (column.name,)))
                 table.columns.append(Column(position, -1, "", ARROW.join(path), path=path, role=column.role, kind=column.kind, format_kind=column.format_kind,
                                             unit=column.unit, filled=filled, distinct=len(seen)))
@@ -343,10 +346,13 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                     seen.add(cell.value)
             if not filled:
                 continue
+            if isinstance(link, Link):
+                known[link.table_id].add(position)
             table.columns.append(Column(position, -1, "", ARROW.join((name, *column.path)), path=(name, *column.path),
                                         role="measure" if column.kind == V_NUMBER else "label", kind=column.kind, filled=filled, distinct=len(seen),
                                         unit=link.unit()))
-    return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice) if table.id in copies else table for table in plain.tables],
+    return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id])) if table.id in copies else table
+                    for table in plain.tables],
                    catalog.name, {column: _root(holds, column) for column in holds})
 
 

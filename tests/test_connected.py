@@ -149,6 +149,41 @@ def test_a_key_reaches_the_other_tables_columns() -> None:
     print("  PASS  a key reaches the other table's columns, and its two columns are linked for the value sets")
 
 
+def test_a_currency_the_knowledgebase_holds_of_a_place_is_not_its_lines_currency() -> None:
+    """messy81 and messy41 (served at 66348847): a roster's Loc and an order export's Shipping Country joined the
+    knowledgebase by meaning, their country's currency was read as each line's, and an average salary or an average
+    order total came back per currency where each sheet holds one. Only the sheet states its lines' currency: a column
+    of its own codes, or one a key reaches in another of its tables (an account's currency). A place's currency is
+    its country's."""
+    from engine.program.index import index_of
+
+    _use_fake_reader()
+    plain_orders = {"name": "orders", "columns": ["Customer", "City", "Amount"], "rows": [row[:3] for row in ORDERS["rows"]]}
+    accounts = {"name": "customers", "columns": ["Customer", "Currency"],
+                "rows": [["Ann", "EUR"], ["Bob", "EUR"], ["Cy", "JPY"], ["Di", "JPY"], ["Ed", "EUR"]]}
+
+    def connected_table(orders, customers, keys):
+        tables = normalize_tables([orders, customers])
+        links = RequestLinks({"orders": tuple(orders["columns"]), "customers": tuple(customers["columns"])}, (PLACE,), (), keys, ())
+        with scratch_database() as database:
+            _knowledgebase(database)
+            key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+            _connected_key, connected = connected_workbook(key, plain, links, database.connection)
+        table = connected.catalog.table("t0")
+        return [column.name for column in table.columns], index_of(table)
+
+    names, index = connected_table(plain_orders, CUSTOMERS, ())
+    reached = names.index(f"City{ARROW}country{ARROW}currency")
+    assert index.table.texts[reached][:4] == ["EUR", "EUR", "JPY", "JPY"], index.table.texts[reached]
+    assert reached in index.table.knowledgebase and names.index("City") not in index.table.knowledgebase
+    assert index.currency_column is None, (names, index.currency_column)
+    names, index = connected_table(ORDERS, CUSTOMERS, ())
+    assert index.currency_column == names.index("Currency"), "the sheet's own codes state its lines' currency"
+    names, index = connected_table(plain_orders, accounts, (KeyLink("orders", "Customer", 0, "customers", "Customer", 0),))
+    assert index.currency_column == names.index(f"Customer{ARROW}Currency"), (names, index.currency_column)
+    print("  PASS  a currency the knowledgebase holds of a place is not its lines' currency; the sheet's own, or a key's, is")
+
+
 def test_a_money_column_reads_in_the_target_currency_on_the_as_of_day() -> None:
     _key, _plain, _connected_key, connected = _connected("USD")
     names = _names(connected.catalog)
@@ -491,6 +526,7 @@ TESTS = [
     test_a_key_and_what_it_reaches_hold_the_other_tables_values,
     test_an_answer_names_a_column_a_key_reaches_by_its_sheets_header,
     test_a_place_column_reaches_its_country_continent_currency_and_population,
+    test_a_currency_the_knowledgebase_holds_of_a_place_is_not_its_lines_currency,
     test_a_key_reaches_the_other_tables_columns,
     test_a_money_column_reads_in_the_target_currency_on_the_as_of_day,
     test_a_sheet_that_states_its_rates_is_read_at_its_own_rates,

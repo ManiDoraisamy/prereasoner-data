@@ -139,8 +139,13 @@ class TableIndex:
     @cached_property
     def currency_column(self) -> int | None:
         """The first text column whose every filled cell is an ISO 4217 code, holding at least two: it names the currency
-        of its line's amounts, and a figure over lines in different currencies is given per currency."""
+        of its line's amounts, and a figure over lines in different currencies is given per currency. Only the sheet
+        states that: a currency the knowledgebase holds of a place a cell names (CatalogTable.knowledgebase: "Loc → country
+        → currency") is that country's, not its line's. Read as the line's, it gave a roster's average salary and an order
+        export's average total per currency where the sheets hold one (messy, served at 66348847: 109 -> 105 right)."""
         for position in self.text_columns:
+            if position in self.table.knowledgebase:
+                continue
             codes = set(self.value_lines.get(position, {}))
             if len(codes) >= 2 and codes <= CURRENCY_CODES:
                 return position

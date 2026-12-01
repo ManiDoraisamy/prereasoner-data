@@ -25,15 +25,19 @@ PROSE_LINES = 5         # ... over at least this many filled text cells
 
 
 class CatalogTable:
-    """One table a program can read. id is stable for a workbook: "t3" by compiled order, "f1" a family, "n2" a tab's notes."""
+    """One table a program can read. id is stable for a workbook: "t3" by compiled order, "f1" a family, "n2" a tab's notes.
+    knowledgebase: the positions of the columns a request's link added from the knowledgebase, itself or through a key
+    (engine/program/connected.py connect): facts of the entity a cell names (a city's country, that country's
+    currency), never a statement the sheet makes of its lines."""
 
-    __slots__ = ("id", "table", "kind", "adds_twice", "lines", "folds", "numbers", "days", "texts", "written", "__dict__")
+    __slots__ = ("id", "table", "kind", "adds_twice", "knowledgebase", "lines", "folds", "numbers", "days", "texts", "written", "__dict__")
 
-    def __init__(self, table_id: str, table: Table, kind: str, adds_twice: bool = False):
+    def __init__(self, table_id: str, table: Table, kind: str, adds_twice: bool = False, knowledgebase: frozenset[int] = frozenset()):
         self.id = table_id
         self.table = table
         self.kind = kind
         self.adds_twice = adds_twice
+        self.knowledgebase = frozenset(knowledgebase)
         order = {}
         for line in (*table.lines, *table.printed):
             order.setdefault(line.tab, len(order))
