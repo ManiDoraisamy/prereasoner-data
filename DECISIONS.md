@@ -5,6 +5,28 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A wholly empty column between a sheet's columns reaches the sheet compiler as the gap it is (2026-12-01)
+
+- **The class.** The sheet compiler cuts tables side by side at a blank column (`engine/sheet/compiler.py`
+  `_column_groups`: columns no header or line fills). The one importer every client runs
+  (`web/public/lib/workbook-import.js`: the web upload and the web app's Google Sheets import through
+  `lib/xlsx-worker.js`, the Excel task pane through the same worker, the Sheets sidebar through `WORKBOOK_IMPORT.convert`,
+  and the evaluation's `regress/upload_sheets.js`) named every column its header leaves unnamed "Column <letter>", the
+  wholly empty ones too, so the compiler found a named column where the sheet has a gap and read the tables beside it
+  as one. The census workbook's tab (fresh dev FD-0113 to FD-0116): state-to-state flows in A to D, a blank E, the movers
+  by state in F to J, a blank K, State Names in L, read as one table of 2,704 lines with the states' figures on its
+  first 52, so the keys from the flows reached the per-state table beside the states' own figures. That was the only
+  place a client named an empty column.
+- **The decision.** A column the header leaves unnamed and no line fills, before the sheet's last column that holds
+  cells, goes out with an empty header cell, as the sheet leaves it: a gap between tables, or a blank margin (a blank
+  column A, a header-less tab's empty columns). One after the last stays named, since the engine trims a CSV's trailing
+  empty columns and the map must keep its width; a column a line fills keeps its letter name as before. The import's
+  column map binds each column by the name the engine gives its header cell (`engine/column_names.py`
+  `canonical_columns`: an empty cell is "Column" and its place in the CSV, a clash shortened with that place), so
+  `validate_import_metadata` still finds the map equal to the CSV's columns; past column A the engine's place and the
+  sheet's letter differ, and the importer names it as the engine will. The engine's planner tables name the column as
+  before ("Column E"); the compiler's grid holds the empty cell. The sidebar loads the importer as `?v=10`.
+
 ## A table of any width is read: the program store holds a column once a query reads it, a decomposition fuses its leaves by the columns they read, and the retry splits a copy past SQLite's columns (2026-12-01)
 
 - **The class.** SQLite holds at most 2,000 columns in a table (and in a query's result). Uploads are capped at 256

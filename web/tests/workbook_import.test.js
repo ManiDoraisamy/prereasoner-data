@@ -52,7 +52,7 @@ const stacked=XLSX.utils.aoa_to_sheet([['Table 5.','Percentage distribution of r
   ['Alabama',null,100,17.3,2.5,51.9,38.7,30.8,14.6],['Alaska',null,100,20.6,2.5,57.9,43.6,21.5,19.5]]);
 stacked['!merges']=[{s:{r:3,c:0},e:{r:7,c:1}}];
 assert.equal(WORKBOOK_IMPORT.normalize(stacked,XLSX).csv.split('\n')[0],
-  'Geographic area,Column B,Total,Federal sources Total 1,Federal sources Title I,State sources Total 1,'
+  'Geographic area,,Total,Federal sources Total 1,Federal sources Title I,State sources Total 1,'
   +'State sources assistance,Local sources Total 1,Local sources Taxes and parent government contributions');
 // A label merged over two lines of the header names its columns on both, once; a line of names under it joins after it.
 const deep=XLSX.utils.aoa_to_sheet([['State','Total','Basis',null,null,null,'Status',null,null],[null,null,null,null,null,null,'All',null,'Limited'],
@@ -158,6 +158,24 @@ assert.equal(helper.csv,'id,amount,Column C\n1,10,check\n2,20,ok');
 const [numbers]=normalizeGrids([{name:'numbers',rows:[[1,2],[3,4]]}]);
 assert.equal(numbers.csv,'Column A,Column B\n1,2\n3,4');
 assert.equal(numbers.import.headerRow,null);
+// A blank column between two tables side by side reaches the engine as the gap it is (the Census Bureau's
+// state-to-state flows beside its movers by state, 2026-12-01): its header cell goes out empty, so the sheet
+// compiler cuts the tables there, and the column map binds it by the name the engine gives an empty header cell,
+// its place in the CSV (engine/column_names.py canonical_columns), so the map matches the CSV's own columns. A column
+// the header leaves unnamed but a line fills keeps its letter in the CSV; past column A the engine's name and the
+// sheet's letter differ, and a clash between them is shortened with each one's place, as the engine does
+// (tests/test_request_limits.py pins the same CSV and map on the engine's side).
+const beside=WORKBOOK_IMPORT.normalize(XLSX.utils.aoa_to_sheet([['From','To','Estimate',null,'State','In-movers'],
+  ['Ohio','Iowa',12,null,'Ohio',40],['Iowa','Ohio',7,null,'Iowa',33]]),XLSX);
+assert.equal(beside.csv,'From,To,Estimate,,State,In-movers\nOhio,Iowa,12,,Ohio,40\nIowa,Ohio,7,,Iowa,33');
+assert.deepEqual(beside.import.columnBindings.map(b=>[b.name,b.column]),
+  [['From','A'],['To','B'],['Estimate','C'],['Column D','D'],['State','E'],['In-movers','F']]);
+const offsetSheet=XLSX.utils.aoa_to_sheet([['State','Amount',null,null,'Region','Total'],['CA',1,9,null,'West',5],['NY',2,8,null,'East',7]],{origin:'B1'});
+offsetSheet['!ref']='B1:G3';
+const offset=WORKBOOK_IMPORT.normalize(offsetSheet,XLSX);
+assert.equal(offset.csv.split('\n')[0],'State,Amount,Column D,,Region,Total');
+assert.deepEqual(offset.import.columnBindings.map(b=>[b.name,b.column]),
+  [['State','B'],['Amount','C'],['Column D [column C]','D'],['Column D [column D]','E'],['Region','F'],['Total','G']]);
 const [dupes]=normalizeGrids([{name:'dupes',rows:[['id','customer','customer'],[1,'A','B']]}]);
 assert.equal(dupes.csv,'id,customer [column B],customer [column C]\n1,A,B');
 const [errors]=normalizeGrids([{name:'errors',rows:[['id','ratio'],[1,'#DIV/0!']],errors:[[false,false],[false,true]]}]);

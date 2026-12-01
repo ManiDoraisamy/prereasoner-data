@@ -9,6 +9,30 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A wholly empty column reaches the sheet compiler as empty: on the 61 fresh dev questions over workbooks of two layouts or more, first answers 49 -> 51 and final 54 -> 56 (the census workbook's FD-0113 and FD-0115 right); messy 111 / 115 as before; the demo gate 92 of 92 (2026-12-01)
+
+At the commit after 8c0c805d that lands it (`web/public/lib/workbook-import.js`, the one importer every client runs),
+measured on 8c0c805d with only that change in the worktree. Served entry, `--record`, one run at a time; the uploads as
+the clients send them (`regress/upload_sheets.js` runs the importer). Recorded Decisions answers
+`regress/sets/calls/2026-12-01-keys-sub-gap-*` and `-keys-messy-gap-*`.
+
+- **The subset** (`--upload sidebar`, tag `keys-sub-gap`, against `keys-sub-wide`): 49 -> 51 first, 54 -> 56 final.
+  Won FD-0016, FD-0113 ("moved from California to Texas": the flows table's Estimate where Residence 1 Year Ago is
+  California and Current Residence is Texas) and FD-0115 (the per-state table's top three In-Movers Estimate), first
+  and final; lost FD-0015's first answer (a line condition joined its reading; very likely wrong, so its retry still
+  answers it right). Eleven questions moved, all on four workbooks: the census migration tab, now two tables (flows,
+  2,704 lines; movers by state, 53); the census school finances' seven tabs, each without its blank "Column B"; and,
+  where nothing stands side by side, HRSA's organ donation (a blank column A on its read-me tab) and the CMS trust fund
+  (a header-less tab's twelve empty columns). On those the closed questions describe a workbook without the empty
+  columns and the choice's probabilities move: right answers marked lower (FD-0014, FD-0017, FD-0020, FD-0114 likely
+  correct -> likely wrong; FD-0013, FD-0112 very likely correct -> likely correct), one wrong answer warned (FD-0018
+  likely correct -> likely wrong). Serving FD-0013 and FD-0017 with either importer reproduces each run's own calls,
+  hash for hash.
+- **Messy** as served (`--upload web`, `keys-messy-gap`): 111 first / 115 final as before; messy21, right, likely
+  correct -> very likely correct.
+- **The demo gate** (`tests.test_datasets`, live Postgres, `EVAL_EXECUTION_MODES=default`): 92 of 92, the 14 chat
+  follow-ups skipped as always.
+
 ## A table of any width is read (the program store holds a column once a query reads it): the census tab of 500 columns has 46 candidates where it had none; the 61 fresh dev questions over workbooks of two layouts or more unchanged at 49 / 54, messy 111 / 115 as before, the demo gate 92 of 92 (2026-12-01)
 
 At the commit after b57b802a that lands it (`engine/program/store.py`, `engine/program/execute.py`,
