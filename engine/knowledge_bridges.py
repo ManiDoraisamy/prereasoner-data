@@ -38,7 +38,7 @@ class KnowledgeBridgeMixin:
 
     def _mapping(self, main_table, route_column):
         """The name of ``main_table``'s ``route_column``'s mapping in the request's database, or None."""
-        return self._database().mapping_of(main_table, route_column)
+        return self._database().mapping_of(main_table, route_column, MAPPING_KNOWLEDGEBASE)
 
     def _bridge_select(self, main_table, route_column, fields=("value", "world_key"), names=None):
         """The SELECT of one routed column's mapping rows: the cell and what it names, each ``fields`` column under

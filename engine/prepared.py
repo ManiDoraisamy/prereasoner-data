@@ -982,10 +982,13 @@ class RequestDatabase:
     def replace_mapping(self, source_table, source_column, target_table, target_column, kind, rows):
         """Hold ``rows`` as the mapping of ``source_table``'s ``source_column`` into ``target_table``'s ``target_column``
         (``kind``: MAPPING_KNOWLEDGEBASE, rows of MAPPING_COLUMNS[kind], or MAPPING_TABLE, rows of (value, target)), in
-        place of the column's mapping before, and list it in the _mappings catalog. Returns the mapping's name
-        (``mapping_name``)."""
+        place of the column's mapping of that kind before, and list it in the _mappings catalog. Returns the mapping's
+        name (``mapping_name``). A column holds one mapping of each kind: a state column both mapped into the
+        knowledgebase and a key into another tab's state column keeps both (the key's mapping dropped the
+        knowledgebase's, and every served question on such a workbook failed on the missing table: fresh dev FD-0021,
+        2026-12-01)."""
         self._mappings_table()
-        old = self.mapping_of(source_table, source_column)
+        old = self.mapping_of(source_table, source_column, kind)
         if old is not None:
             self.connection.execute(f"DROP TABLE IF EXISTS main.{_q(old)}")
             self.connection.execute(f'DELETE FROM main.{_q(MAPPINGS)} WHERE "name" = ?', (old,))
@@ -1008,12 +1011,12 @@ class RequestDatabase:
             f'CREATE TABLE IF NOT EXISTS main.{_q(MAPPINGS)} ("name" TEXT PRIMARY KEY, "source_table" TEXT, '
             '"source_column" TEXT, "target_table" TEXT, "target_column" TEXT, "kind" TEXT, "cells" INTEGER)')
 
-    def mapping_of(self, source_table, source_column):
-        """The name of the mapping that holds ``source_table``'s ``source_column``, or None."""
+    def mapping_of(self, source_table, source_column, kind):
+        """The name of the mapping of ``kind`` that holds ``source_table``'s ``source_column``, or None."""
         if not self.has_table(MAPPINGS):
             return None
-        row = self.connection.execute(f'SELECT "name" FROM main.{_q(MAPPINGS)} WHERE "source_table" = ? AND "source_column" = ?',
-                                      (source_table, source_column)).fetchone()
+        row = self.connection.execute(f'SELECT "name" FROM main.{_q(MAPPINGS)} WHERE "source_table" = ? AND "source_column" = ? AND "kind" = ?',
+                                      (source_table, source_column, kind)).fetchone()
         return row[0] if row else None
 
     def mappings(self, source_table=None, kind=None):

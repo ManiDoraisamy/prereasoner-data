@@ -51,7 +51,7 @@ def main():
         fails.append(f"(1) model mis-typed 'name' -> {routes[('customers','name')]!r} (should be untyped)")
 
     # (2) aggregate world join on the model-typed column, on a request database (3) reads after it
-    from engine.prepared import request_database
+    from engine.prepared import MAPPING_KNOWLEDGEBASE, request_database
     request = request_database()
     database = request.__enter__()
     res = served(schema, Q.serve, [CUST], "how many customers in France", schema=schema)
@@ -68,7 +68,7 @@ def main():
             fails.append(f"(2) expected >=2 French customers, got {got!r}")
 
     # (3) world_qid in the city column's mapping = the model's table qid (Q515 city)
-    bn = database.mapping_of("customers", "city")             # "customers_city-city_qid"
+    bn = database.mapping_of("customers", "city", MAPPING_KNOWLEDGEBASE)     # "customers_city-city_qid"
     bridge = database.connection.execute(
         f'SELECT DISTINCT "world_type","world_qid" FROM main.{qident(bn)}').fetchall() if bn else []
     request.__exit__(None, None, None)

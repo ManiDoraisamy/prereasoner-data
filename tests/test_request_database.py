@@ -207,7 +207,10 @@ def test_a_tables_identity_ignores_the_columns_a_dataset_op_synthesizes():
 def test_a_mapping_is_one_table_per_column_listed_in_the_catalog():
     """A joined column's mapping is its own table, "<source table>_<column>-<target table>_<column>", listed in _mappings;
     writing a column's mapping again replaces that column's alone. Before (2026-11-30) every routed column of a table
-    shared one "<table> connected to knowledgebase" bridge told apart by a "column" field."""
+    shared one "<table> connected to knowledgebase" bridge told apart by a "column" field. A column holds one mapping of
+    each kind: a state column mapped into the knowledgebase and a key into another tab's state column keeps both (fresh
+    dev FD-0021, 2026-12-01: the key's mapping dropped the knowledgebase's, and every served question on the 8-tab
+    workbook failed on the missing table)."""
     from engine.prepared import MAPPING_KNOWLEDGEBASE, MAPPING_TABLE, MAPPINGS
     database = RequestDatabase()
     try:
@@ -220,14 +223,20 @@ def test_a_mapping_is_one_table_per_column_listed_in_the_catalog():
         again = database.replace_mapping("orders", "city", "city", "qid", MAPPING_KNOWLEDGEBASE,
                                          [("Lyon", "city", "Q456", "France", "Q515", "Q456", "")])
         assert (city, country, product) == ("orders_city-city_qid", "orders_country-country_name", "orders_product-products_name")
-        assert again == city and database.mapping_of("orders", "city") == city
+        assert again == city and database.mapping_of("orders", "city", MAPPING_KNOWLEDGEBASE) == city
         assert database.connection.execute(f'SELECT "value", "world_key" FROM main."{city}"').fetchall() == [("Lyon", "Q456")]
         assert database.connection.execute(f'SELECT "value", "target" FROM main."{product}" ORDER BY 1').fetchall() == [
             ("Gizmo", "Gizmo"), ("acme widget", "ACME Widget")]
         catalog = database.connection.execute(f'SELECT "name", "kind", "cells" FROM main."{MAPPINGS}" ORDER BY 1').fetchall()
         assert catalog == [(city, MAPPING_KNOWLEDGEBASE, 1), (country, MAPPING_KNOWLEDGEBASE, 1), (product, MAPPING_TABLE, 2)], catalog
         assert [row[0] for row in database.mappings("orders", MAPPING_KNOWLEDGEBASE)] == [country, city]
-        assert database.mapping_of("orders", "amount") is None
+        assert database.mapping_of("orders", "amount", MAPPING_KNOWLEDGEBASE) is None
+        # the city column is also a key into another tab's cities: its key's mapping stands beside its knowledgebase one
+        keyed = database.replace_mapping("orders", "city", "stores", "city", MAPPING_TABLE, [("Lyon", "Lyon")])
+        assert database.mapping_of("orders", "city", MAPPING_KNOWLEDGEBASE) == city and database.mapping_of("orders", "city", MAPPING_TABLE) == keyed
+        assert database.has_table(city) and database.has_table(keyed), "neither mapping drops the other"
+        again = database.replace_mapping("orders", "city", "stores", "city", MAPPING_TABLE, [("Lyon", "Lyon"), ("Paris", "Paris")])
+        assert again == keyed and database.has_table(city)
     finally:
         database.close()
 
