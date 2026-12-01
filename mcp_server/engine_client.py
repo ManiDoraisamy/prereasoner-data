@@ -214,6 +214,33 @@ async def call_conversation_source(conversation_id: str, source_hash: str, *, pr
     return tables
 
 
+async def call_conversation_sync(tables: list[dict], *, conversation_key: str, question: str = "",
+                                 base_url: str | None = None, token: str | None = None,
+                                 timeout: float | None = None, request_id: str | None = None,
+                                 client: httpx.AsyncClient | None = None) -> dict[str, Any]:
+    """Upload the sheets of an API key's chat to the conversation its key names (engine/conversations.py
+    sync_conversation_source): {conversation_id, changed, source_hash, dataset_version}. The same sheets store
+    nothing again (changed false); its questions then name them by ``source_hash`` and carry no rows, as the web
+    clients' do. Raises EngineStatusError on a refusal, StoredSourceError(413) past the key's storage."""
+    base = (base_url or _engine_base_url()).rstrip("/")
+    body = {"tables": tables, "conversation_key": conversation_key, "question": question[:2000]}
+    try:
+        async with _http(client, timeout) as http:
+            r = await _send(http, "POST", f"{base}/api/conversation/sync", json=body,
+                            headers=_headers(token, request_id), timeout=timeout or DEFAULT_TIMEOUT)
+    except httpx.HTTPError as e:
+        raise EngineStatusError(503, f"could not reach the Prereasoner engine at {base}: {e}") from e
+    if r.status_code in (400, 413):
+        try:
+            message = str(r.json().get("error") or "")
+        except ValueError:
+            message = ""
+        raise StoredSourceError(r.status_code, message or f"the engine refused the tables (HTTP {r.status_code})")
+    if r.status_code != 200:
+        raise EngineStatusError(r.status_code)
+    return r.json()
+
+
 async def call_query(question: str, tables: list[dict], job_id: str | None = None,
                      conversation_id: str | None = None,
                      *, base_url: str | None = None, token: str | None = None,

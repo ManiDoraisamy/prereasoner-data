@@ -33,7 +33,7 @@ SUITES = ["tests.test_sheet_compile", "tests.test_program", "tests.test_named", 
           "tests.test_dataset_semantics", "tests.test_dataset_gold",
           "tests.test_conversations", "tests.test_sheet_sessions", "tests.test_provenance",
           "tests.test_release", "tests.test_promotion_gate", "tests.test_community_deploy",
-          "tests.test_mcp", "tests.test_orchestrator_unit", "tests.test_orchestrator"]
+          "tests.test_mcp", "tests.test_orchestrator_unit", "tests.test_openai_api", "tests.test_orchestrator"]
 # Whole suites of the Decisions path's model-backed code (engine/named, the stock reading): the engine image installs the
 # model stack, the public CI's hermetic job does not; there they are skipped, as skipped, never counted as passes.
 TORCH_SUITES = {"tests.test_named", "tests.test_answer", "tests.test_connected", "tests.test_kb_columns"}

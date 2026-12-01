@@ -104,6 +104,12 @@ resource "google_cloud_run_v2_service" "chat" {
         name  = "GEMINI_MODEL"
         value = var.gemini_model
       }
+      # The API keys an OpenAI-compatible chat completions request may carry (engine/auth.py), as their hashes:
+      # both services verify the key, the chat service as the turn's caller and the engine as its principal.
+      env {
+        name  = "PREREASONER_API_KEYS"
+        value = var.api_key_hashes
+      }
       env {
         name  = "GEMINI_LOCATION"
         value = var.gemini_location

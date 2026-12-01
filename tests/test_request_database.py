@@ -421,7 +421,9 @@ def test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_ins
     held_reader, held_transport = stock._READER, llm.DECISIONS_TRANSPORT
     try:
         llm.DECISIONS_TRANSPORT = FakeTransport(lambda name, question, state: {})
-        with patch.object(prepared, "read_stored_records", read), patch.object(prepared, "store_record", store):
+        with patch.object(prepared, "read_stored_records", read), patch.object(prepared, "store_record", store), \
+                patch.object(prepared, "read_records_at", lambda conversation, version: {
+                    key: blob for (held, key, at), blob in stored.items() if held == conversation and at == version}):
             stock._READER = stock.StockReader(background := Counting())
             assert prepared.keep_sheet_vectors(tables, "conv-1") == 1
             assert {"returned", "o7", "Status"} <= set(background.read), "the cells and the column names"
@@ -471,6 +473,53 @@ def test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_ins
                 served.close()
             kept, _vectors = prepared.vector_entries(next(iter(stored.values())))
             assert not set(question.read) & set(kept), "the question reads the kept workbook's vectors"
+    finally:
+        stock._READER, llm.DECISIONS_TRANSPORT = held_reader, held_transport
+
+
+def test_a_changed_upload_encodes_only_the_texts_new_to_it():
+    """A conversation's sheet re-synced with rows added (a router resends a chat's CSV on every turn, an edited sheet
+    syncs again) is another workbook, and its vectors were encoded whole again: most of a large sheet's re-sync. The
+    vectors the conversation keeps for its earlier upload are held first, so only the texts new to this one are
+    encoded, on any instance."""
+    import engine.llm as llm
+    import engine.program.stock as stock
+    from engine.tables import normalize_tables
+    from tests.test_answer import FakeBackbone, FakeTransport
+
+    class Counting(FakeBackbone):
+        def __init__(self):
+            self.read = []
+
+        def encode_texts(self, texts, **kw):
+            self.read.extend(texts)
+            return super().encode_texts(texts, **kw)
+
+    stored = {}
+    def read(conversation, keys, version):
+        return {key: stored[(conversation, key, version)] for key in keys if (conversation, key, version) in stored}
+    def store(conversation, key, version, blob):
+        stored[(conversation, key, version)] = blob
+    def read_at(conversation, version):
+        return {key: blob for (held, key, at), blob in stored.items() if held == conversation and at == version}
+    statuses = ["Shipped", "Returned", "Delivered"]
+    first = normalize_tables([{"name": "orders", "columns": ["Order", "Status", "Amount"],
+                               "rows": [[f"o{i}", statuses[i % 3], i] for i in range(30)]}])
+    grown = normalize_tables([{"name": "orders", "columns": ["Order", "Status", "Amount"],
+                               "rows": [[f"o{i}", (statuses + ["Lost"])[i % 4] if i >= 30 else statuses[i % 3], i] for i in range(34)]}])
+    held_reader, held_transport = stock._READER, llm.DECISIONS_TRANSPORT
+    try:
+        llm.DECISIONS_TRANSPORT = FakeTransport(lambda name, question, state: {})
+        with patch.object(prepared, "read_stored_records", read), patch.object(prepared, "store_record", store), \
+                patch.object(prepared, "read_records_at", read_at):
+            stock._READER = stock.StockReader(Counting())
+            assert prepared.keep_sheet_vectors(first, "conv-1") == 1
+            stock._READER = stock.StockReader(again := Counting())        # the re-sync, on another instance
+            assert prepared.keep_sheet_vectors(grown, "conv-1") == 1
+            assert {"o30", "o33"} <= set(again.read), "the new rows' texts are encoded"
+            assert not {"o7", "returned", "Status"} & set(again.read), sorted(again.read)
+            stock._READER = stock.StockReader(other := Counting())        # another conversation holds nothing of it
+            assert prepared.keep_sheet_vectors(grown, "conv-2") == 1 and "o7" in other.read
     finally:
         stock._READER, llm.DECISIONS_TRANSPORT = held_reader, held_transport
 
@@ -583,6 +632,7 @@ TESTS = [
     test_a_conversion_holds_one_rate_row_per_currency_and_day,
     test_a_preparation_round_trips_through_its_stored_form,
     test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance,
+    test_a_changed_upload_encodes_only_the_texts_new_to_it,
     test_an_upload_keeps_its_vectors_before_it_prepares_its_tables,
 ]
 
@@ -590,7 +640,8 @@ TESTS = [
 # These prepare a workbook through the Decisions path (engine/program/answer.py), whose stock reading imports torch: the
 # engine image installs it, the public CI's hermetic job does not, and there they are skipped, as skipped.
 NEEDS_TORCH = {test_a_workbook_is_prepared_once_while_requests_wait_for_it,
-               test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance}
+               test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance,
+               test_a_changed_upload_encodes_only_the_texts_new_to_it}
 
 
 def main():

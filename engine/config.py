@@ -121,6 +121,46 @@ def conversation_retention_days() -> int:
     return max(1, min(days, 3650))
 
 
+def api_key_hashes() -> dict[str, str]:
+    """The API keys this deployment accepts (engine/auth.py), as {sha256 hex of the key: the key's name}, from
+    PREREASONER_API_KEYS ("name:sha256hex,name:sha256hex"). The keys themselves are never configured, only their
+    hashes; a malformed entry is skipped. Read at call time, so a test sets it before a request."""
+    out = {}
+    for entry in (os.environ.get("PREREASONER_API_KEYS") or "").split(","):
+        name, _, digest = entry.strip().partition(":")
+        digest = digest.strip().lower()
+        if name.strip() and len(digest) == 64 and all(ch in "0123456789abcdef" for ch in digest):
+            out[digest] = name.strip()
+    return out
+
+
+def api_conversation_retention_days() -> int:
+    """How long a conversation an API key's chat completions keep lasts after its last turn: each OpenRouter chat
+    is one conversation (engine/conversations.py keyed_conversation_id), resent whole on every turn."""
+    try:
+        days = int(os.environ.get("API_CONVERSATION_RETENTION_DAYS", "1"))
+    except ValueError:
+        days = 1
+    return max(1, min(days, 90))
+
+
+def max_api_conversations() -> int:
+    """Live conversations one API key may hold: one key serves every user of a router."""
+    try:
+        count = int(os.environ.get("MAX_API_CONVERSATIONS", "100000"))
+    except ValueError:
+        count = 100_000
+    return max(1, min(count, 1_000_000))
+
+
+def max_api_conversation_storage_bytes() -> int:
+    try:
+        size = int(os.environ.get("MAX_API_CONVERSATION_STORAGE_BYTES", str(20 * 1024 * 1024 * 1024)))
+    except ValueError:
+        size = 20 * 1024 * 1024 * 1024
+    return max(1024 * 1024, min(size, 200 * 1024 * 1024 * 1024))
+
+
 def max_conversations_per_user() -> int:
     try:
         count = int(os.environ.get("MAX_CONVERSATIONS_PER_USER", "1000"))

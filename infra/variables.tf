@@ -88,6 +88,12 @@ variable "admin_emails" {
   default     = ""
 }
 
+variable "api_key_hashes" {
+  description = "API keys the OpenAI-compatible chat completions accept (orchestrator/openai_api.py), as \"name:sha256hex\" entries joined by commas: the sha256 of each key, never the key. Empty accepts none."
+  type        = string
+  default     = ""
+}
+
 variable "gemini_model" {
   description = "Vertex AI Gemini model id used by the engine and the chat service."
   type        = string

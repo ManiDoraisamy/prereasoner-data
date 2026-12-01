@@ -1378,6 +1378,23 @@ def read_stored_records(conversation, keys, version) -> dict[str, bytes]:
     return {key: bytes(record) for key, record in rows}
 
 
+def read_records_at(conversation, version) -> dict[str, bytes]:
+    """Every record ``conversation`` keeps in chat.prepared_table at ``version``, by key."""
+    if not conversation:
+        return {}
+    from engine.pg import _pg
+    connection = _pg()
+    try:
+        cursor = connection.cursor()
+        cursor.execute('SELECT table_key, record FROM "chat"."prepared_table" '
+                       'WHERE conversation_id = %s AND preparation_version = %s', (conversation, version))
+        rows = cursor.fetchall()
+        connection.commit()
+    finally:
+        connection.close()
+    return {key: bytes(record) for key, record in rows}
+
+
 def store_record(conversation, key, version, blob) -> None:
     """Keep ``blob`` for ``conversation`` in chat.prepared_table under ``key``: its newest STORED_PER_CONVERSATION
     records stay. A record is derived data, rebuilt when missing, so it is not counted against the user's storage."""
@@ -1457,7 +1474,14 @@ def keep_sheet_vectors(tables, conversation) -> int:
     if read_stored_records(conversation, [key], version):
         return 0
     _workbook, prepared = prepared_workbook(tables)
-    texts, vectors = stock_reader().vectors(workbook_texts(prepared.catalog, prepared.targets))
+    reader = stock_reader()
+    # A changed upload of the conversation (rows added, a cell fixed) holds most of the texts an earlier upload's
+    # vectors hold: those are held first, so only the texts new to this upload are encoded (the stock reader encodes
+    # what its cache does not hold). A full encoding was most of a large sheet's re-sync.
+    for _earlier, blob in read_records_at(conversation, version).items():
+        held_texts, held_vectors = vector_entries(blob)
+        reader.hold(held_texts, held_vectors)
+    texts, vectors = reader.vectors(workbook_texts(prepared.catalog, prepared.targets))
     if not texts:
         return 0
     store_record(conversation, key, version, vector_record(texts, vectors))

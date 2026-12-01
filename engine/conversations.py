@@ -30,6 +30,7 @@ from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 
 from engine import config
+from engine.auth import is_api_principal
 from engine.analysis import (
     MAX_ANALYSIS_SNAPSHOT_BYTES,
     AnalysisConflict,
@@ -41,6 +42,7 @@ from engine.pg import _pg
 
 # conversation_id is also a Postgres schema name — keep it a safe, fixed-shape identifier.
 _ID_RE = re.compile(r"^c_[0-9a-f]{32}$")
+MAX_CONVERSATION_KEY_CHARS = 512
 MAX_STATE_BYTES = 1 * 1024 * 1024
 MAX_PAGE_SIZE = 100
 MAX_DATASET_OPS = 200
@@ -117,9 +119,12 @@ def source_snapshot_hash(sheets) -> str:
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
-def _expiry(now=None):
+def _expiry(user_id=None, now=None):
+    """When a conversation lapses after its last activity: an API key's chats sooner (engine.auth.is_api_principal),
+    since each is resent whole on every turn and one key serves a router's every user."""
     current = now or datetime.now(timezone.utc)
-    return current + timedelta(days=config.conversation_retention_days())
+    days = config.api_conversation_retention_days() if is_api_principal(user_id) else config.conversation_retention_days()
+    return current + timedelta(days=days)
 
 
 def _user_metadata_bytes(cur, user_id) -> int:
@@ -138,14 +143,38 @@ def _user_metadata_bytes(cur, user_id) -> int:
 
 def _check_storage(cur, user_id, *, previous=0, replacement=0):
     projected = _user_metadata_bytes(cur, user_id) - int(previous) + int(replacement)
-    if projected > config.max_conversation_storage_bytes():
+    limit = config.max_api_conversation_storage_bytes() if is_api_principal(user_id) else config.max_conversation_storage_bytes()
+    if projected > limit:
         raise QuotaExceeded("conversation storage limit reached")
 
 
-def resolve_conversation(user_id, conversation_id, initial_prompt, sheets):
+def _owned(user_id, conversation_id) -> bool:
+    conn = _pg()
+    try:
+        cur = conn.cursor()
+        cur.execute('SELECT 1 FROM "chat"."user_conversation" WHERE conversation_id = %s AND user_id = %s',
+                    (conversation_id, user_id))
+        found = cur.fetchone() is not None
+        conn.commit()
+        return found
+    finally:
+        conn.close()
+
+
+def keyed_conversation_id(user_id, key) -> str:
+    """The conversation an API key's chat is: one id per (principal, chat key), so every turn of one chat a router
+    resends whole names the same conversation (orchestrator/openai_api.py conversation_key). The key holds the
+    principal, so no other principal's key reaches it; ownership is still checked as for any id."""
+    if not isinstance(key, str) or not 1 <= len(key) <= MAX_CONVERSATION_KEY_CHARS:
+        raise ValueError("conversation key must be 1 to %d characters" % MAX_CONVERSATION_KEY_CHARS)
+    return "c_" + hashlib.sha256(f"{user_id}\x00{key}".encode("utf-8")).hexdigest()[:32]
+
+
+def resolve_conversation(user_id, conversation_id, initial_prompt, sheets, *, minted_id=None):
     """Return the conversation id to use as the working schema. Upserts the user profile.
     If `conversation_id` is given it MUST belong to `user_id` (else NotOwned). Otherwise a new
-    conversation is minted, owned by `user_id`, storing the opening prompt + the uploaded tables.
+    conversation is minted, owned by `user_id`, storing the opening prompt + the uploaded tables:
+    under `minted_id` when given (keyed_conversation_id), else a random id.
     `user_id` is always the server-verified token subject — never client-supplied."""
     conn = _pg()
     try:
@@ -183,7 +212,7 @@ def resolve_conversation(user_id, conversation_id, initial_prompt, sheets):
                         # questions could name their source by hash (2026-10-02).
                         cur.execute('UPDATE "chat"."conversation" SET last_active_at = now(), '
                                     'expires_at = %s WHERE conversation_id = %s',
-                                    (_expiry(), conversation_id))
+                                    (_expiry(user_id), conversation_id))
                         conn.commit()
                         return conversation_id
                     _check_storage(cur, user_id, previous=previous, replacement=source_bytes)
@@ -195,24 +224,28 @@ def resolve_conversation(user_id, conversation_id, initial_prompt, sheets):
                                 'dataset_version = dataset_version + %s, last_active_at = now(), expires_at = %s '
                                 'WHERE conversation_id = %s',
                                 (json.dumps(stored_tables), source_hash, source_bytes, int(source_changed),
-                                 _expiry(), conversation_id))
+                                 _expiry(user_id), conversation_id))
                 else:
                     cur.execute('UPDATE "chat"."conversation" SET last_active_at = now(), expires_at = %s '
-                                'WHERE conversation_id = %s', (_expiry(), conversation_id))
+                                'WHERE conversation_id = %s', (_expiry(user_id), conversation_id))
                 conn.commit()
                 return conversation_id
             cur.execute('SELECT count(*) FROM "chat"."user_conversation" uc '
                         'JOIN "chat"."conversation" c ON c.conversation_id = uc.conversation_id '
                         'WHERE uc.user_id = %s AND c.expires_at > now()', (user_id,))
-            if int(cur.fetchone()[0]) >= config.max_conversations_per_user():
+            if int(cur.fetchone()[0]) >= (config.max_api_conversations() if is_api_principal(user_id) else config.max_conversations_per_user()):
                 raise QuotaExceeded("conversation limit reached; delete a saved chat from Chats to start another one")
             _check_storage(cur, user_id, replacement=source_bytes)
-            cid = _new_id()
+            cid = minted_id or _new_id()
             cur.execute('INSERT INTO "chat"."conversation" '
                         '(conversation_id, initial_prompt, tables, source_hash, source_bytes, expires_at) '
-                        'VALUES (%s, %s, %s, %s, %s, %s)',
+                        'VALUES (%s, %s, %s, %s, %s, %s)' + (' ON CONFLICT (conversation_id) DO NOTHING' if minted_id else ''),
                         (cid, (initial_prompt or "")[:2000], json.dumps(stored_tables), source_hash,
-                         source_bytes, _expiry()))
+                         source_bytes, _expiry(user_id)))
+            if minted_id and cur.rowcount == 0:
+                # Two first turns of one keyed chat raced and the other minted it: it is this one, if ours.
+                conn.rollback()
+                return resolve_conversation(user_id, cid, initial_prompt, sheets)
             cur.execute('INSERT INTO "chat"."user_conversation" (user_id, conversation_id) VALUES (%s, %s)',
                         (user_id, cid))
             conn.commit()
@@ -227,17 +260,30 @@ def resolve_conversation(user_id, conversation_id, initial_prompt, sheets):
         conn.close()
 
 
-def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt=""):
+def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt="", *, key=None):
     """Store the sheets a conversation's questions run on, without running a question: the one upload.
 
     Every client uploads here when its sheets change, then asks by ``conversation_id`` and the returned
     ``source_hash``, so a question carries no rows (2026-10-02). With no ``conversation_id`` the upload
     starts a conversation. A changed source marks analyses stale and advances the dataset version; the
-    existing answer remains renderable until the user explicitly recalculates it.
+    existing answer remains renderable until the user explicitly recalculates it. The same sheets store
+    nothing again (``changed`` false).
+
+    ``key`` names the conversation by an API key's chat instead (keyed_conversation_id): the first upload of the
+    chat starts it under that id, every later one is that conversation's.
     """
     stored_tables = _store_tables(sheets)
     if not stored_tables:
         raise ValueError("at least one source table is required")
+    if key is not None:
+        if conversation_id:
+            raise ValueError("name a conversation by its id or by its key, not both")
+        keyed = keyed_conversation_id(user_id, key)
+        if not _owned(user_id, keyed):
+            created = resolve_conversation(user_id, None, initial_prompt, sheets, minted_id=keyed)
+            return {"conversation_id": created, "changed": True,
+                    "source_hash": source_snapshot_hash(stored_tables), "dataset_version": 1}
+        conversation_id = keyed
     if not conversation_id:
         created = resolve_conversation(user_id, None, initial_prompt, sheets)
         return {"conversation_id": created, "changed": True,
@@ -269,7 +315,7 @@ def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt=""
                         'dataset_version = dataset_version + %s, last_active_at = now(), expires_at = %s '
                         'WHERE conversation_id = %s',
                         (json.dumps(stored_tables), source_hash, source_bytes, int(changed),
-                         _expiry(), conversation_id))
+                         _expiry(user_id), conversation_id))
             conn.commit()
             return {"conversation_id": conversation_id, "changed": changed,
                     "source_hash": source_hash, "dataset_version": int(row[2] or 0) + int(changed)}
@@ -864,7 +910,7 @@ def stored_source(user_id, conversation_id, source_hash, *, tables=True):
         if (row[1] or "") != source_hash:
             raise SourceChanged(row[1] or "")
         cur.execute('UPDATE "chat"."conversation" SET last_active_at = now(), expires_at = %s '
-                    'WHERE conversation_id = %s', (_expiry(), conversation_id))
+                    'WHERE conversation_id = %s', (_expiry(user_id), conversation_id))
         conn.commit()
         return (row[0] or []) if tables else None
     finally:
@@ -886,7 +932,7 @@ def get_conversation(user_id, conversation_id):
         row = cur.fetchone()
         if row:
             cur.execute('UPDATE "chat"."conversation" SET last_active_at = now(), expires_at = %s '
-                        'WHERE conversation_id = %s', (_expiry(), conversation_id))
+                        'WHERE conversation_id = %s', (_expiry(user_id), conversation_id))
         conn.commit()
         if not row:
             raise NotOwned("conversation not found")
@@ -931,7 +977,7 @@ def save_state(user_id, conversation_id, state):
             _check_storage(cur, user_id, previous=int(owned[1] or 0), replacement=state_bytes)
             cur.execute('UPDATE "chat"."conversation" SET state = %s, state_bytes = %s, '
                         'last_active_at = now(), expires_at = %s WHERE conversation_id = %s',
-                        (encoded, state_bytes, _expiry(), conversation_id))
+                        (encoded, state_bytes, _expiry(user_id), conversation_id))
             conn.commit()
             result = {"saved": conversation_id}
             if source_hash:

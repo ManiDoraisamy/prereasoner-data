@@ -2,6 +2,8 @@
 
 Routes:
   POST /chat        {message, tables, history} + optional Bearer  -> {reply, traces, history}
+  POST /v1/chat/completions   OpenAI-compatible chat completions for an API key (orchestrator/openai_api.py)
+  GET  /v1/models             the model those serve, as a router's provider feed reads it
   GET  /healthz     liveness
   ANY  /api/**      proxied to the engine (ENGINE_BASE_URL) — pre-warm pings, direct engine calls
   GET  /...         static files from web/public (the chat UI); / -> index.html
@@ -17,6 +19,7 @@ from __future__ import annotations
 import asyncio
 from concurrent.futures import TimeoutError as FutureTimeoutError
 import importlib
+import queue
 import threading
 import hashlib
 import time
@@ -32,6 +35,7 @@ from engine.request_limits import (
     JSONBodyError, RequestGate, allowed_origin, parse_content_length, read_json_object,
 )
 from mcp_server import engine_client
+from orchestrator import openai_api
 from orchestrator.orchestrator import run_chat
 from engine.request_validation import RequestValidationError, validate_chat_request
 from engine.trace import drain_request
@@ -52,6 +56,10 @@ CHAT_REFUSALS = {
     429: _BUSY,
     503: _BUSY,
 }
+# One API key serves a router's every user: its own bound, under the engine's capacity (a router retries an early
+# 429 with another provider rather than queueing it).
+API_GATE = RequestGate(requests=20, window_seconds=60, in_flight=6)
+API_KEEPALIVE_SECONDS = 10
 _SUGGESTIONS = OrderedDict()
 _SUGGESTIONS_LOCK = threading.Lock()
 
@@ -123,6 +131,8 @@ class H(BaseHTTPRequestHandler):
             except Exception:  # noqa: BLE001 - readiness must not expose import details
                 ready = False
             self._send(200 if ready else 503, json_dumps({"ok": ready, "service": "orchestrator"}))
+        elif path.rstrip("/") == "/v1/models":
+            self._send(200, json_dumps(openai_api.models_feed()))
         elif path.rstrip("/") == "/config":
             # The chat UI reads this to decide sign-in: "test" => local AUTH_TEST_SUB bypass,
             # "firebase" => real Google sign-in (talking to the deployed engine).
@@ -139,6 +149,8 @@ class H(BaseHTTPRequestHandler):
             self._suggestions()
         elif path.rstrip("/") == "/chat":
             self._chat()
+        elif path.rstrip("/") == "/v1/chat/completions":
+            self._completions()
         elif path.startswith("/api/"):
             self._proxy_api("POST")
         else:
@@ -282,6 +294,109 @@ class H(BaseHTTPRequestHandler):
             if lease is not None:
                 lease.release()
 
+    # ---------- /v1/chat/completions ----------
+    def _api_error(self, status, message, kind="invalid_request_error", code=None, retry_after=None):
+        self._send(status, json_dumps(openai_api.error_body(status, message, kind, code)), retry_after=retry_after)
+
+    def _completions(self):
+        """OpenAI-compatible chat completions for an API key: the web chat's own turn over the tables the request
+        attaches (orchestrator/openai_api.py), streamed with keep-alives or as one body."""
+        from engine.auth import is_api_principal, verified_identity
+        from engine.config import auth_test_sub
+        lease = None
+        try:
+            try:
+                uid, _ = verified_identity(self._bearer())
+            except Exception:                                # noqa: BLE001 - same verification boundary as chat
+                uid = None
+            if not uid or not (is_api_principal(uid) or auth_test_sub()):
+                self._api_error(401, "a valid API key is required", "authentication_error", "invalid_api_key"); return
+            if not llm.available():
+                self._api_error(503, "the model is unavailable; try again shortly", "server_error"); return
+            try:
+                body = read_json_object(self.rfile, self.headers.get("Content-Length"), MAX_BODY)
+            except JSONBodyError as exc:
+                self._api_error(exc.status_code, str(exc)); return
+            try:
+                call = openai_api.parse_request(body, self.headers)
+                # The turn's inputs bounded as the web chat's are: one validator for both.
+                message, tables, history = validate_chat_request(
+                    {"message": call.message, "tables": call.tables, "history": call.history})[:3]
+            except openai_api.ApiRequestError as exc:
+                self._api_error(exc.status, str(exc), exc.kind, exc.code); return
+            except RequestValidationError as exc:
+                self._api_error(exc.status_code, str(exc)); return
+            lease, retry_after, _reason = API_GATE.acquire(uid)
+            if lease is None:
+                self._api_error(429, "the model is busy; try again shortly", "rate_limit_error", retry_after=retry_after)
+                return
+            parts: queue.Queue = queue.Queue()
+            fut = asyncio.run_coroutine_threadsafe(
+                _api_turn(message, tables, history, call.key, self._bearer(), uid, parts.put), _LOOP)
+            answer_id, created = openai_api.completion_id(), int(time.time())
+            if call.stream:
+                self._stream_completion(fut, parts, answer_id, created, call.prompt_chars)
+                return
+            answer, retried = _settled(fut, parts)
+            content = retried or answer
+            self._send(200, json_dumps(openai_api.completion(answer_id, content,
+                                                             openai_api.usage(call.prompt_chars, content), created)))
+        except FutureTimeoutError:
+            self._api_error(504, "the answer timed out", "server_error")
+        except Exception as exc:                             # noqa: BLE001
+            status, kind, message = _api_failure(exc)
+            print(f"orchestrator completions failed: {type(exc).__name__}", flush=True)
+            self._api_error(status, message, kind, retry_after=5 if status == 503 else None)
+        finally:
+            if lease is not None:
+                lease.release()
+
+    def _stream_completion(self, fut, parts, answer_id, created, prompt_chars):
+        """The reply as server-sent events: a keep-alive comment while the answer is computed, the answer as soon as
+        it is, the retry's answer after it when one is owed, then the finish with the usage."""
+        drain_request()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("X-Accel-Buffering", "no")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.close_connection = True
+        sent = ""
+
+        def write(data: bytes) -> None:
+            self.wfile.write(data)
+            self.wfile.flush()
+
+        write(openai_api.chunk(answer_id, created, {"role": "assistant", "content": ""}))
+        deadline = time.monotonic() + 2 * CHAT_TIMEOUT_SECONDS
+        try:
+            while True:
+                try:
+                    kind, text = parts.get(timeout=API_KEEPALIVE_SECONDS)
+                except queue.Empty:
+                    if fut.done() and fut.exception() is not None:
+                        raise fut.exception()
+                    if time.monotonic() > deadline:
+                        fut.cancel()
+                        raise FutureTimeoutError()
+                    write(openai_api.KEEP_ALIVE)
+                    continue
+                if kind == "done":
+                    if fut.exception() is not None:
+                        raise fut.exception()
+                    break
+                piece = text if kind == "answer" else "\n\nRevised answer: " + text
+                write(openai_api.chunk(answer_id, created, {"content": piece}))
+                sent += piece
+            write(openai_api.chunk(answer_id, created, {}, "stop", openai_api.usage(prompt_chars, sent)))
+        except Exception as exc:                             # noqa: BLE001 - a stream ends with its error event
+            status, kind, message = (504, "server_error", "the answer timed out") if isinstance(exc, FutureTimeoutError) \
+                else _api_failure(exc)
+            print(f"orchestrator completions stream failed: {type(exc).__name__}", flush=True)
+            write(b"data: " + json_dumps(openai_api.error_body(status, message, kind)).encode("utf-8") + b"\n\n")
+        write(openai_api.DONE)
+
     # ---------- /api proxy ----------
     def _proxy_api(self, method):
         try:
@@ -319,6 +434,64 @@ class H(BaseHTTPRequestHandler):
             self._send(404, json_dumps({"error": "not found"})); return
         ctype = _MIME.get(f.suffix.lower(), "application/octet-stream")
         self._send(200, f.read_bytes(), ctype)
+
+
+async def _api_turn(message, tables, history, key, token, uid, deliver):
+    """One chat completions turn: the chat's tables uploaded to the conversation its key names (stored again only
+    when changed), the question asked by their snapshot as the web chat asks it, the answer delivered with its mark,
+    then the retry's answer when the answer was served very likely wrong. Delivers ("answer", text), maybe ("retry",
+    text), then ("done", None), the last also when the turn fails."""
+    try:
+        conversation, source_hash = None, None
+        if tables:
+            synced = await engine_client.call_conversation_sync(
+                tables, conversation_key=key, question=message, base_url=config.ENGINE_BASE_URL, token=token)
+            conversation, source_hash = synced["conversation_id"], synced["source_hash"]
+        common = dict(engine_base_url=config.ENGINE_BASE_URL, bearer_token=token, model=config.llm_model(),
+                      project=config.GOOGLE_CLOUD_PROJECT, location=config.GEMINI_LOCATION, principal=uid)
+        inline = [] if source_hash else tables
+        first = await run_chat(message, inline, history, conversation_id=conversation, source_hash=source_hash, **common)
+        result = openai_api.terminal_result(first)
+        deliver(("answer", openai_api.marked(first["reply"], result)))
+        if result is not None and engine_client.owes_retry(result):
+            again = await run_chat(message, inline, history, conversation_id=first.get("conversation_id") or conversation,
+                                   source_hash=source_hash, retry=True, **common)
+            retried = openai_api.terminal_result(again)
+            if retried is not None and retried.get("status") in ("answered", "clarify"):
+                deliver(("retry", openai_api.marked(again["reply"], retried)))
+    finally:
+        deliver(("done", None))
+
+
+def _settled(fut, parts):
+    """(the answer, the retry's answer or None) of a turn, once it is done: a reply that is one body carries the
+    settled answer, as the MCP tool's does."""
+    answer = retried = None
+    deadline = time.monotonic() + 2 * CHAT_TIMEOUT_SECONDS
+    while True:
+        try:
+            kind, text = parts.get(timeout=max(1.0, deadline - time.monotonic()))
+        except queue.Empty:
+            fut.cancel()
+            raise FutureTimeoutError()
+        if kind == "answer":
+            answer = text
+        elif kind == "retry":
+            retried = text
+        else:
+            break
+    fut.result(timeout=5)                                    # the turn's own failure, raised here
+    return answer, retried
+
+
+def _api_failure(exc):
+    """(HTTP status, OpenAI error type, message) of a turn that failed."""
+    if isinstance(exc, engine_client.StoredSourceError):
+        return (exc.status if exc.status in (400, 404, 409, 413) else 502), "invalid_request_error", str(exc)
+    if isinstance(exc, engine_client.EngineStatusError):
+        status, body = CHAT_REFUSALS.get(exc.status, CHAT_REFUSALS[503])
+        return status, ("rate_limit_error" if status in (429, 503) else "invalid_request_error"), body["error"]
+    return 500, "server_error", CHAT_FAILURE
 
 
 def main():
