@@ -84,12 +84,14 @@ CREATE TABLE IF NOT EXISTS public.settlement (
   country      text,                  -- denormalized country name
   admin_qid    text,
   admin        text,
+  region_qid   text,                  -- the public.admin row its admin entity lies in (sync_wikidata.py --regions)
   population   bigint,
   lat          double precision,      -- geo NEARBY reads lat/lng
   lng          double precision,
   timezone     text,
   is_capital   boolean DEFAULT false
 );
+ALTER TABLE public.settlement ADD COLUMN IF NOT EXISTS region_qid text;
 
 CREATE TABLE IF NOT EXISTS public.currency (
   code         text PRIMARY KEY,      -- ISO 4217 (falls back to qid)

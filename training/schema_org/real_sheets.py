@@ -43,14 +43,15 @@ def pair_id(text: str, uri: str) -> str:
 
 def table_texts(table: dict):
     """(column or '*', kind, text) of what the head reads on one request table."""
-    from engine.knowledge_typing import KnowledgeTypingMixin, names_no_entity
+    from engine.kb_columns import sql_type_shares
+    from engine.knowledge_typing import KnowledgeTypingMixin
     from engine.schema_model import summarize_table
 
     yield "*", "table", summarize_table(table)
     for index, column in enumerate(table["columns"]):
         cells = [str(row[index]) for row in table["rows"] if index < len(row) and row[index] not in (None, "")]
         kept = [cell for cell in cells if cell.strip()]
-        if (len(cells) < 3 or not kept or names_no_entity(cells)
+        if (len(cells) < 3 or not kept or sql_type_shares(cells)["TEXT"] == 0
                 or sum(len(cell) for cell in kept) / len(kept) > KnowledgeTypingMixin.FREETEXT_MIN_AVGLEN):
             continue
         yield str(column), "column", summarize_table(

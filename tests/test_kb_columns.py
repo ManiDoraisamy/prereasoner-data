@@ -187,11 +187,12 @@ def test_a_column_joins_when_both_checks_pass():
         table = {"name": "t", "columns": ["Pays", "Hospital", "Customer", "Amount", SYNTH_COLUMN_PREFIX + "currency"],
                  "rows": [["Inde", "Mayo Clinic", "Ava", "10", "EUR"], ["Allemagne", "Mercy Hospital", "Ben", "12", "EUR"],
                           ["Japon", "City Clinic", "Cleo", "7", "EUR"]]}
-        routes, typing, entity_tables = q._route_table(table)
+        routes, typing, entity_tables, heads = q._route_table(table)
     finally:
         kb.kb_columns, kb.decide_tables = held
     assert routes == {("t", "Pays"): "country"}, routes
     assert entity_tables == {"Hospital": "hospital"}, entity_tables
+    assert heads == {}, heads                       # no column writes several values in a cell
     assert reader.read == ["Pays", "Hospital", "Customer"], reader.read
     assert asked == [("t", ["Customer"], reader.classes)], asked
     record = {item["column"]: item for item in typing}
@@ -365,8 +366,8 @@ def test_a_city_cell_names_the_cities_of_its_nearest_name():
     most populous. A cell with no nearest name has no candidates."""
     from engine.entities import EntityQuery
 
-    connection = _Recorder([("Paris", "Q90", "France", True, 2100000), ("Paris", "Q90", "France", True, 2100000),
-                            ("Paris", "Q830149", "United States", False, 25000)])
+    connection = _Recorder([("Paris", "Q90", "France", True, 2100000, "Paris"), ("Paris", "Q90", "France", True, 2100000, "Paris"),
+                            ("Paris", "Q830149", "United States", False, 25000, "Paris")])
     held = kb.kb_columns
     kb.kb_columns = lambda: _Nearest({"Pariss": ("Paris", 0.98)})
     try:
@@ -422,8 +423,8 @@ def test_the_matched_cities_vectors_are_encoded_without_a_database_read():
 
 def test_a_non_place_cell_resolves_by_its_nearest_word():
     """A hospital cell takes the entity its nearest hospital word names; a name two entities share takes the
-    primary one, then the lowest numeric qid, the same way every time (87 hospital names named two qids in
-    production, 2026-10-02); a cell with no nearest word resolves to None."""
+    entity whose own name it is, then the primary one, then the lowest numeric qid, the same way every time (87 hospital
+    names named two qids in production, 2026-10-02); a cell with no nearest word resolves to None."""
     from engine.knowledge_query import KnowledgeQuery
 
     connection = _Recorder([("Johns Hopkins Hospital", "Q1472068")])
@@ -437,7 +438,7 @@ def test_a_non_place_cell_resolves_by_its_nearest_word():
         kb.kb_columns = held
     assert found == {"Johns Hopkns Hospital": "Q1472068", "Xqzv Kpltr": None}, found
     sql, params = connection.calls[0]
-    assert "ORDER BY surface, is_primary IS TRUE DESC, length(qid), qid" in sql, sql
+    assert "ORDER BY surface, canonical = surface DESC, is_primary IS TRUE DESC, length(qid), qid" in sql, sql
     assert params[0] == "hospital" and params[1] == ["key:Johns Hopkins Hospital"] and params[2] == ["Johns Hopkins Hospital"], params
 
 
@@ -488,18 +489,260 @@ def test_an_answer_carries_typing_only_when_a_column_was_typed():
     assert reasoner._attach_typing(None, [_RECORD]) is None
 
 
-def test_a_column_of_numbers_dates_or_true_false_names_no_entity():
-    """Preparing a subscriptions export ran the encoder on every column, twice on most (2026-10-30): none of these
-    names anything, and neither the head nor the knowledgebase is asked about them."""
-    from engine.knowledge_typing import names_no_entity
+def test_a_columns_types_are_sql_types():
+    """A cell's primitive type is an SQL type: INTEGER, NUMERIC, DATE, TIMESTAMP, BOOLEAN or TEXT. A column with no TEXT
+    names nothing: preparing a subscriptions export ran the encoder on every column, twice on most (2026-10-30), and
+    neither the head nor the knowledgebase is asked about such a column."""
+    shares = kb.sql_type_shares
+    assert shares(["1", "2", "-3"])["INTEGER"] == 1.0 and shares(["2.5", "1,004.25"])["NUMERIC"] == 1.0
+    assert shares(["2026-01-01", "2026-02-03"])["DATE"] == 1.0 and shares(["2026-02-03 12:00"])["TIMESTAMP"] == 1.0
+    assert shares(["TRUE", "false", "True"])["BOOLEAN"] == 1.0
+    assert shares(["1", "2026-01-01", "TRUE", ""])["TEXT"] == 0.0
+    assert shares(["Paris", "1"]) == {"INTEGER": 0.5, "NUMERIC": 0.0, "DATE": 0.0, "TIMESTAMP": 0.0, "BOOLEAN": 0.0, "TEXT": 0.5}
+    assert shares(["Greater than 6 months", "3 to 6 months"])["TEXT"] == 1.0
+    assert shares(["NO", "SE"])["TEXT"] == 1.0            # country codes, not booleans
 
-    assert names_no_entity(["1", "2.5", "-3"])
-    assert names_no_entity(["2026-01-01", "2026-02-03 12:00"])
-    assert names_no_entity(["TRUE", "false", "True"])
-    assert names_no_entity(["1", "2026-01-01", "TRUE"])
-    assert not names_no_entity(["Paris", "1"])
-    assert not names_no_entity(["Greater than 6 months", "3 to 6 months"])
-    assert not names_no_entity(["NO", "SE"])             # country codes, not booleans
+
+def test_a_surrogate_key_is_no_knowledgebase_type():
+    """A column whose distinct cells are codes (order ids, 'C-001') is a PRIMARY KEY: a value with no meaning of its
+    own, reached through the key and never read for a knowledgebase type. Names that are unique are no key, nor are
+    repeated codes."""
+    assert kb.key_role(["1001", "1002", "1003"]) == "PRIMARY KEY"
+    assert kb.key_role(["C-001", "C-002", "C-003", "C-004"]) == "PRIMARY KEY"
+    assert kb.key_role(["Algeria", "Ghana", "Poland"]) is None
+    assert kb.key_role(["C-001", "C-001", "C-002"]) is None
+
+
+def test_a_cells_written_form_is_read_by_its_characters():
+    """A cell's parts are separated by punctuation that does not stand between two letters or digits, a currency
+    symbol is a part of its own, and spaces never separate parts (SemTab's Tough Tables, 2026-12-01). Cells that write
+    two values together split; a name holding a number, a hyphen or a doubled space does not."""
+    parts = kb.cell_parts
+    assert parts("Adair County, Kentucky") == ("P,P", ("Adair County", "Kentucky"))
+    assert parts("Plymouth, Massachusetts") == ("P,P", ("Plymouth", "Massachusetts"))
+    assert parts("$1,004,000") == ("SP", ("$", "1,004,000"))
+    assert parts("Action Party (Italy)") == ("P(P)", ("Action Party", "Italy"))
+    assert parts("12,500 km2 (4,800 sq mi)") == ("P(P)", ("12,500 km2", "4,800 sq mi"))
+    assert parts("Peugeot 107") == ("P", ("Peugeot 107",))
+    assert parts("New  Jersey") == ("P", ("New Jersey",))
+    assert parts("BB-8") == ("P", ("BB-8",)) and parts("PG-13") == ("P", ("PG-13",))
+    assert parts("O'Brien") == ("P", ("O'Brien",))
+
+
+class _Parts:
+    """KbColumns as the split reads it: each part column's table by its header, each table's share, and the cells
+    that are words of a table by meaning."""
+    classes = ["state", "city", "administrative territorial entity", "none"]
+
+    def __init__(self, named, shares, words=()):
+        self.named, self.shares, self.words, self.read = named, shares, set(words), []
+
+    def tables(self, columns):
+        self.read.extend(header for header, _cells in columns)
+        return [self.named.get(header, (None, 0.9)) for header, _cells in columns]
+
+    def share(self, cells, table):
+        return self.shares.get(table, 0.0)
+
+    def nearest(self, cells, table):
+        return {cell: (cell, 1.0) for cell in cells if cell in self.words}
+
+
+COUNTIES = ["Adair County, Kentucky", "Abbeville County, South Carolina", "Gila County, Arizona", "Nez Perce County, Idaho"]
+
+
+def test_a_composite_column_is_a_row_type_only_when_a_field_has_a_type():
+    """A county column's second field is states (a knowledgebase type): the column is a row type, each cell's head
+    field its county and its state field qualifying it. A column of names written 'Surname, Given' has fields of no
+    type: it is read whole. A money column's first field is a currency: its head field is the amount, an SQL NUMERIC.
+    Cells that are themselves words of the table the head names for the whole column ('Washington, DC' among cities)
+    are names, not rows."""
+    reader = _Parts({"County 2": ("state", 0.99)}, {"state": 1.0})
+    split = kb.read_split(reader, "County", COUNTIES, "state")
+    assert split["share"] == 1.0 and split["forms"][0]["form"] == "P,P", split
+    assert split["forms"][0]["fields"] == [{"type": "TEXT"}, {"type": "state", "share": 1.0}], split
+    assert split["heads"]["Adair County, Kentucky"] == "Adair County", split
+    assert split["qualifiers"]["Adair County, Kentucky"] == [("state", "Kentucky")], split
+    assert kb.read_split(_Parts({}, {}), "Name", ["Smith, John", "Jones, Mary", "Brown, Ann"], None) is None
+    money = kb.read_split(_Parts({}, {}), "GDP", ["$11,800", "$159,000", "$2,949.57"], None)
+    assert money["forms"][0]["fields"] == [{"type": "currency"}, {"type": "NUMERIC"}], money
+    assert money["heads"]["$159,000"] == "159,000" and money["qualifiers"] == {}, money
+    cities = ["Washington, DC", "Saint Paul, MN", "Fort Worth, TX"]
+    assert kb.read_split(_Parts({"City 2": ("state", 0.99)}, {"state": 1.0}), "City", cities, "city")["share"] == 1.0
+    named = _Parts({"City 2": ("state", 0.99)}, {"state": 1.0}, words=cities)
+    assert kb.read_split(named, "City", cities, "city") is None            # the same column, its cells city words
+
+
+def test_a_county_column_joins_the_state_table_through_its_state_field():
+    """SemTab's Tough Tables, table G04AXW0O (2026-12-01): a column of 'Adair County, Kentucky' cells and plain states
+    joined the state table because the Decisions API read each county as its state. As a row type it joins the state
+    table through its state field, so a question by state counts each county in its state, and the column's typing
+    says it is composite with a state field. A column of one value a cell is read as before."""
+    from engine.knowledge_query import KnowledgeQuery
+
+    reader = _Parts({"Birthplace": ("state", 0.99), "Birthplace 2": ("state", 0.99), "City": ("city", 0.99)},
+                    {"state": 1.0, "city": 1.0})
+    held = kb.kb_columns, kb.decide_tables
+    kb.kb_columns = lambda: reader
+    kb.decide_tables = lambda name, columns, classes: [None] * len(columns)
+    try:
+        q = KnowledgeQuery.__new__(KnowledgeQuery)
+        q.words = {"country": {}, "city": {}, "u_s_state": {}}
+        table = {"name": "people", "columns": ["Birthplace", "City", "Order"],
+                 "rows": [[county, city, f"ORD-{n}"] for n, (county, city)
+                          in enumerate(zip(COUNTIES + ["Ohio"], ["Columbia", "Abbeville", "Globe", "Lewiston", "Akron"]))]}
+        routes, typing, entity_tables, splits = q._route_table(table)
+    finally:
+        kb.kb_columns, kb.decide_tables = held
+    assert routes == {("people", "Birthplace"): "u_s_state", ("people", "City"): "city"}, routes
+    assert entity_tables == {}, entity_tables
+    assert splits["Birthplace"]["heads"] == {cell: cell.split(",")[0] for cell in COUNTIES}, splits
+    record = {item["column"]: item for item in typing}
+    assert record["Birthplace"]["composite"] == 0.8 and record["Birthplace"]["row_type"][0]["fields"][1]["type"] == "state"
+    assert "composite" not in record["City"], record["City"]
+    assert record["Order"]["key"] == "PRIMARY KEY" and not record["Order"]["joined"], record["Order"]
+
+
+def _prepared_city(q, cities, required, references, context_column=None):
+    """prepare_table over one city column 'Town' (and, with ``context_column``, a country column beside it)."""
+    import engine.knowledge_query as knowledge_query
+    q._city_countries = lambda qids: {}
+    q._city_vectors = lambda named: []
+    q._reached_rows = lambda table, qids: None
+    q._references = lambda table, qids: {qid: references.get(qid, set()) for qid in qids}
+    held = knowledge_query.read_labels
+    knowledge_query.read_labels = lambda qids: {}
+    try:
+        return q.prepare_table(cities)
+    finally:
+        knowledge_query.read_labels = held
+
+
+def test_a_composite_city_is_the_city_its_other_fields_name():
+    """'Plymouth, Massachusetts' (SemTab, table OSW6TAGK: 256 cells read as Plymouth, England) is the Plymouth whose
+    knowledgebase row names Massachusetts, the entity its state field names; each match is kept under the whole cell.
+    A cell whose fields name a region every candidate's row names another of matches nothing; a candidate whose row
+    names no region at all is neither confirmed nor refuted, and stands when none is confirmed."""
+    from engine.knowledge_query import KnowledgeQuery
+
+    cells = ["Plymouth, Massachusetts", "Salem, Massachusetts", "Plymouth, Ohio"]
+    q = KnowledgeQuery.__new__(KnowledgeQuery)
+    split = {"heads": {cell: cell.split(",")[0] for cell in cells},
+             "qualifiers": {cell: [("state", cell.split(", ")[1])] for cell in cells}}
+    q._route_table = lambda table: ({("towns", "Town"): "city"}, [], {}, {"Town": split})
+    q._qualifiers = lambda splits: {"Town": {cell: {("state", "Q771")} if "Massachusetts" in cell else {("state", "Q1397")}
+                                             for cell in cells}}
+    q._kind_qids = lambda kind: {"Q771", "Q1397", "Q21"}
+    q._city_matches = lambda values: ({"Plymouth": [["Q43382", "United Kingdom", True, 267918, 1.0],
+                                                    ["Q326295", "United States", False, 61217, 1.0]],
+                                       "Salem": [["Q54140", "United States", True, 44000, 1.0]]}, {})
+    record = _prepared_city(q, {"name": "towns", "columns": ["Town"], "rows": [[cell] for cell in cells]}, None,
+                            {"Q43382": {"Q145", "Q21"}, "Q326295": {"Q30", "Q771"}, "Q54140": {"Q30", "Q771"}})
+    town = record["columns"]["Town"]
+    assert [c[0] for c in town["cells"]["Plymouth, Massachusetts"]] == ["Q326295"], town
+    assert town["identity"] == {"Plymouth, Massachusetts": "Q326295", "Plymouth, Ohio": None, "Salem, Massachusetts": "Q54140"}
+    assert "Plymouth, Ohio" not in town["cells"], town
+    # a candidate whose row holds no region yet is neither confirmed nor refuted: it stands when none is confirmed
+    assert q._keyed(["Q43382", "Q9"], {("state", "Q1397")}, {"Q43382": {"Q145", "Q21"}, "Q9": {"Q30"}}) == ["Q9"]
+
+
+def test_a_city_is_the_city_its_rows_country_names():
+    """'Birmingham' beside 'United States' (SemTab, table G04AXW0O: 941 cells read as Birmingham, England) is the
+    Birmingham whose knowledgebase row names the United States, once the country column is a key of the city column:
+    rows whose single candidate city lies in the row's country agree. Each (city, row's country) pair keeps its city
+    for the row-by-row join, and the city cell its pick in most of its rows."""
+    from engine.entities import EntityQuery
+    from engine.knowledge_query import KnowledgeQuery
+
+    rows = [["Birmingham", "United States"], ["Columbia", "United States"], ["Akron", "United States"],
+            ["Lowell", "United States"], ["Birmingham", "United States"]]
+    q = KnowledgeQuery.__new__(KnowledgeQuery)
+    q._route_table = lambda table: ({("people", "City"): "city", ("people", "Country"): "country"}, [], {}, {})
+    q._qualifiers = lambda splits: {}
+    q._name_matches = lambda values, kind: {value: value for value in values}
+    q._canonical_names = lambda kind, keys: {key: {"country": key, "qid": "Q30" if key == "United States" else None} for key in keys}
+    candidates = {"Birmingham": [["Q2256", "United Kingdom", True, 1137100, 1.0], ["Q79867", "United States", False, 200733, 1.0]],
+                  "Columbia": [["Q38453", "United States", True, 136000, 1.0]], "Akron": [["Q163132", "United States", True, 190000, 1.0]],
+                  "Lowell": [["Q49162", "United States", True, 115000, 1.0]]}
+    q._city_matches = lambda values: ({value: candidates[value] for value in values if value in candidates}, {})
+    record = _prepared_city(q, {"name": "people", "columns": ["City", "Country"], "rows": rows}, None,
+                            {"Q2256": {"Q145"}, "Q79867": {"Q30"}, "Q38453": {"Q30"}, "Q163132": {"Q30"}, "Q49162": {"Q30"}})
+    city = record["columns"]["City"]
+    assert city["context"]["column"] == "Country" and city["context"]["share"] == 1.0, city
+    assert ["Birmingham", "United States", "Q79867"] in city["context"]["pairs"], city
+    assert [c[0] for c in city["cells"]["Birmingham"]] == ["Q79867"], city
+    q._prepared = lambda table: type("P", (), {"columns": record["columns"]})()
+    table = {"name": "people", "columns": ["City", "Country"], "rows": rows}
+    assert EntityQuery._city_pairs(q, [table], "people", "City")[0] == ("Akron", "Q163132")
+    assert dict(EntityQuery._city_pairs(q, [table], "people", "City"))["Birmingham"] == "Q79867"
+    assert q.context_column([table], "people", "City") == "Country"
+    assert (("Birmingham", "United States"), "Q79867") in q._city_disamb_pairs([table], "people", "City", "Country")
+
+
+def test_a_party_is_the_party_its_rows_country_names():
+    """'Republican People's Party' beside 'Turkey' (SemTab, table 8QA9EYPI: read as the Dutch party of that name) is
+    the party whose knowledgebase row names Turkey, once the country column is a key of the party column: a column of
+    any knowledgebase type is tied to its row's country as a city column is. Without the Turkish party the Dutch one is
+    refuted by the row's country, and the cell names none."""
+    import engine.knowledge_query as knowledge_query
+    from engine.knowledge_query import KnowledgeQuery
+
+    rows = [["Republican People's Party", "Turkey"], ["Republican People's Party", "Turkey"], ["Labour Party", "Norway"],
+            ["Centre Party", "Sweden"], ["Venstre", "Denmark"]]
+    countries = {"Turkey": "Q43", "Norway": "Q20", "Sweden": "Q34", "Denmark": "Q35"}
+    q = KnowledgeQuery.__new__(KnowledgeQuery)
+    q._route_table = lambda table: ({("ministers", "Country"): "country"}, [], {"Party": "political party"}, {})
+    q._qualifiers = lambda splits: {}
+    q._type_qid = lambda label: "Q7278"
+    q._name_matches = lambda values, kind: {value: value for value in values}
+    q._canonical_names = lambda kind, keys: {key: {"country": key, "qid": countries.get(key)} for key in keys}
+    q._world_candidates = lambda values, label: {value: {"Republican People's Party": ["Q14256409", "Q19079"],
+                                                         "Labour Party": ["Q1092"], "Centre Party": ["Q1124"],
+                                                         "Venstre": ["Q1131"]}.get(value, []) for value in values}
+    references = {"Q14256409": {"Q55"}, "Q19079": {"Q43"}, "Q1092": {"Q20"}, "Q1124": {"Q34"}, "Q1131": {"Q35"}}
+    q._references = lambda table, qids: {qid: references.get(qid, set()) for qid in qids}
+    q._reached_rows = lambda table, qids: None
+    held = knowledge_query.read_labels
+    knowledge_query.read_labels = lambda qids: {}
+    try:
+        record = q.prepare_table({"name": "ministers", "columns": ["Party", "Country"], "rows": rows})
+    finally:
+        knowledge_query.read_labels = held
+    party = record["nongeo"]["Party"]
+    assert party["matches"]["Republican People's Party"] == "Q19079", party
+    assert party["context"]["column"] == "Country" and party["context"]["share"] == 1.0, party
+    # the knowledgebase without the Turkish party: the Dutch one is refuted by the row's country, and the cell has none
+    q._world_candidates = lambda values, label: {value: {"Republican People's Party": ["Q14256409"], "Labour Party": ["Q1092"],
+                                                         "Centre Party": ["Q1124"], "Venstre": ["Q1131"]}.get(value, [])
+                                                 for value in values}
+    q._kind_qids = lambda kind: {"Q43", "Q20", "Q34", "Q35", "Q55"}
+    knowledge_query.read_labels = lambda qids: {}
+    try:
+        record = q.prepare_table({"name": "ministers", "columns": ["Party", "Country"], "rows": rows})
+    finally:
+        knowledge_query.read_labels = held
+    assert record["nongeo"]["Party"]["matches"]["Republican People's Party"] is None, record["nongeo"]["Party"]
+    assert record["nongeo"]["Party"]["matches"]["Venstre"] == "Q1131", record["nongeo"]["Party"]
+
+
+def test_a_city_is_its_names_primary_city_only_under_its_own_name():
+    """The knowledgebase marks the most populous place of a canonical name primary, and an alias row carries its
+    entity's mark: London was the primary city of 'Augusta' and won on population (SemTab, 170 cells). A city is the
+    primary city of a surface only when the surface is its own name."""
+    from engine.entities import EntityQuery, city_of
+
+    connection = _Recorder([("Augusta", "Q84", "United Kingdom", True, 8799728, "London"),
+                            ("Augusta", "Q181962", "United States", True, 202081, "Augusta"),
+                            ("Augusta", "Q28206", "United States", False, 18899, "Augusta")])
+    held = kb.kb_columns
+    kb.kb_columns = lambda: _Nearest({"Augusta": ("Augusta", 1.0)})
+    try:
+        q = EntityQuery.__new__(EntityQuery)
+        q._rconn = lambda: connection
+        matches, _named = q._city_matches(["Augusta"])
+    finally:
+        kb.kb_columns = held
+    assert city_of(matches["Augusta"]) == "Q181962", matches
 
 
 def test_a_city_cell_names_its_names_primary_city_then_the_most_populous():
@@ -553,7 +796,15 @@ TESTS = [
     test_a_name_cell_takes_the_primary_canonical_name,
     test_the_typing_record_brackets_a_serve,
     test_an_answer_carries_typing_only_when_a_column_was_typed,
-    test_a_column_of_numbers_dates_or_true_false_names_no_entity,
+    test_a_columns_types_are_sql_types,
+    test_a_surrogate_key_is_no_knowledgebase_type,
+    test_a_cells_written_form_is_read_by_its_characters,
+    test_a_composite_column_is_a_row_type_only_when_a_field_has_a_type,
+    test_a_county_column_joins_the_state_table_through_its_state_field,
+    test_a_composite_city_is_the_city_its_other_fields_name,
+    test_a_city_is_the_city_its_rows_country_names,
+    test_a_party_is_the_party_its_rows_country_names,
+    test_a_city_is_its_names_primary_city_only_under_its_own_name,
 ]
 
 

@@ -130,17 +130,21 @@ def given_head(world, named: dict[str, str]):
 
 
 def entities_of(world, table: dict, preparation: TablePreparation) -> dict[str, dict]:
-    """The QID serving joins each cell of each joined column to, read from ``preparation`` by serving's own pairs
-    (_city_pairs, _name_pairs) and its non-geographic matches: {column: {cell: QID}}."""
+    """The entity each cell of each joined column is, read from ``preparation`` by serving's own pairs (_city_pairs,
+    _name_pairs: the mapping the request's links join through) and its non-geographic matches: {column: {cell: QID}}.
+    A composite column's cell is the entity its head field names (its ``identity``), not the entity a field of it
+    joins ('Adair County, Kentucky' joins the state table as Kentucky and is no state)."""
     world._prepared = lambda _table: preparation
     out = {}
     try:
         for (_name, column), world_table in sorted(preparation.routes.items()):
+            identity = preparation.columns.get(column, {}).get("identity")
             if WORLD_TABLE_TYPE.get(world_table) == "city":
-                out[column] = dict(world._city_pairs([table], table["name"], column))
+                out[column] = dict(identity) if identity is not None else dict(world._city_pairs([table], table["name"], column))
             else:
                 names = preparation.columns.get(column, {}).get("names", {})
-                out[column] = {cell: (names.get(key) or {}).get("qid") for cell, key in world._name_pairs([table], table["name"], column)}
+                pairs = identity.items() if identity is not None else world._name_pairs([table], table["name"], column)
+                out[column] = {cell: (names.get(key) or {}).get("qid") if key else None for cell, key in pairs}
         for column, held in sorted(preparation.nongeo.items()):
             out[column] = dict(held["matches"])
     finally:

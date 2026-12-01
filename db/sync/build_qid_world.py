@@ -46,6 +46,7 @@ _CITY_COLUMNS = {
     "name": "text",
     "country": "text",
     "population": "bigint",
+    "located_in_the_administrative_territorial_entity": "text",
     "updated_at": "date",
     "source": "text",
 }
@@ -106,11 +107,14 @@ def rebuild(connection) -> dict[str, int]:
             """
         )
         country_count = cursor.rowcount
+        # A city's located-in entity is the region of the knowledgebase it lies in (sync_wikidata.py --regions:
+        # its P131 entity or the first-level subdivision above it), a key into the state table like its country.
+        cursor.execute("ALTER TABLE public.settlement ADD COLUMN IF NOT EXISTS region_qid text")
         cursor.execute(
             """
             INSERT INTO knowledgebase."city"
-              (qid, name, country, population, updated_at, source)
-            SELECT qid, name, country_qid, population, CURRENT_DATE,
+              (qid, name, country, population, located_in_the_administrative_territorial_entity, updated_at, source)
+            SELECT qid, name, country_qid, population, region_qid, CURRENT_DATE,
                    'Wikidata synchronized projection'
               FROM public.settlement
              WHERE qid IS NOT NULL AND name IS NOT NULL

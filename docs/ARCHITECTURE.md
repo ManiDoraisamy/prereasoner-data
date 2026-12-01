@@ -801,7 +801,9 @@ only when two checks pass:
    highest at or over its threshold, each threshold the lowest that kept 95% of validation fires right. Where it
    names none, the Decisions API (`engine/llm.py` `decide`) is asked once for the table's silent columns, a closed
    choice among the same tables and none.
-2. **Words.** Half or more of the column's distinct cells (300 at most, a seeded draw) have a word of T.
+2. **Words.** Half or more of the column's distinct cells have a word of T, read on 32 cells of a seeded draw and
+   on 128 when those leave it between a fifth and four fifths (`share`); a composite cell by its field of T where it
+   has one, else by its head field.
 
 A cell's word of T is its nearest word by meaning among T's words (`engine/data/kb_words/`: every distinct surface of
 `knowledgebase."words"`, bge-m3 vectors stored int8 with a scale a row, held in memory), taken when it is the cell's
@@ -812,6 +814,29 @@ probability of 0.8 or more (`decide_cells`). The word's own surface then names t
 (`engine/entities.py`, `engine/knowledge_query.py`), so "Inde" reaches India and "Pariss" Paris. Each (table, cell)
 is computed once a process. The typing record of every column read (named by the head or by the Decisions API, the
 share of its cells matched, whether it joined) reaches the response's `typing`.
+
+**Datatypes, in SQL's terms.** A cell's primitive type is an SQL type (`sql_type`: INTEGER, NUMERIC, DATE,
+TIMESTAMP, BOOLEAN, TEXT); a column with no TEXT is read by neither the head nor the knowledgebase. Each knowledgebase
+table is a user-defined type (city, country, state, political party ...), its item-valued columns keys to the
+entities they name (`city.country`, `city.located_in_the_administrative_territorial_entity`, `political party.country`:
+`db/sync`). A surrogate key (`key_role`: distinct codes, PRIMARY KEY) is no knowledgebase type. A column whose cells
+write several values together is an SQL row type (`read_split`). A cell's written form is read from its own characters
+(`cell_parts`, by Unicode class, no pattern list): punctuation that does not stand between two letters or digits
+separates fields, a currency symbol is a field of its own, and spaces never separate fields ("Adair County, Kentucky"
+is `P,P`, "$1,004,000" is `SP`, "Peugeot 107" one field). A form that three or more distinct cells share holds when a
+field other than its head (its first TEXT field) is a currency or a knowledgebase type in half or more of its values,
+each field typed on its own values (`field_type`); it does not hold when half a draw of its cells are themselves words of
+the table the head names for the whole column ("Washington, DC" among cities is a name). In preparation
+(`engine/knowledge_query.py` `prepare_table`) a composite cell is the entity its head field names among those whose
+knowledgebase row names the entities its other fields name (`_references`, `_qualifiers`: "Plymouth, Massachusetts" is
+the Plymouth whose row names Massachusetts); a cell whose head names no entity of the column's table joins it through a
+field of that table ("Adair County, Kentucky" joins the state table as Kentucky) and is itself none of its entities
+(`identity`). A city column is tied the same way to the country or state column of its rows when the knowledgebase's
+keys hold between the two (`_row_context`): each (city, row cell) pair keeps its city for the row-by-row join
+(`engine/entities.py` `_city_disamb_pairs`, `context_column`) and the city cell its pick in most of its rows. A city is a
+name's primary city only under its own name (`_city_matches`), and a name two entities share names the entity whose own
+name it is first (`_name_matches`, `_resolve_world_qids`). The typing record adds `composite`, `row_type` (each form and
+its fields' types) and `key`.
 
 ## Named-Dimension Typing And Its Evidence
 

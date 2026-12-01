@@ -18,20 +18,32 @@ A column joins knowledgebase table T when both of two checks pass:
 A cell's entity is its nearest word of T when that word is the cell's own name (spelled the same once normalized,
 engine/embeddings.py normalize_surface) or stands at T's floor or more: the word's own surface then names the knowledgebase
 rows (engine/entities.py, engine/knowledge_query.py), so "Inde", "भारत" and "India" all reach India. Ties are broken
-by the higher similarity, then by the surface's text."""
+by the higher similarity, then by the surface's text.
+
+Datatypes, in SQL's terms. A cell's primitive type is an SQL type (``sql_type``: INTEGER, NUMERIC, DATE, TIMESTAMP,
+BOOLEAN, TEXT); a column with no TEXT names no entity and no table reads it. Each knowledgebase table is a user-defined
+type (city, country, state, political party ...). A surrogate key (``key_role``: PRIMARY KEY) is no type of the
+knowledgebase. A column whose cells write several values together is an SQL row type (``read_split``): its written
+form, read from its own cells by Unicode character class and no pattern list (``cell_parts``: "Adair County, Kentucky"
+is P,P; "$1,004,000" is SP; "Action Party (Italy)" is P(P)), holds when a field after its head is a currency or a
+knowledgebase type; each field's type is read on the field, the cell is the entity its head field names, and its
+other fields qualify it through the knowledgebase's keys (engine/knowledge_query.py ``prepare_table``)."""
 from __future__ import annotations
 
 import hashlib
 import json
 import random
 import threading
-from collections import OrderedDict
+import unicodedata
+from collections import Counter, OrderedDict
 from pathlib import Path
 
 import numpy as np
 
 from engine.config import DATA_DIR
 from engine.embeddings import normalize_surface
+from engine.numeric import parse_decimal
+from engine.sql_schema import _DATE_RE
 
 HEAD_TOKENS = 128          # tokens of a column's text the head reads (as it was fitted: training/kb_tables/head.py)
 SAMPLE_CELLS = 12          # distinct cells of a column its text shows
@@ -46,6 +58,11 @@ OPTIONS = 5                # a cell's nearest entities (canonical names) the Dec
 SEARCH_WORDS = 24          # a cell's nearest words its OPTIONS entities are drawn from
 DECIDE_FLOOR = 0.8         # the probability its choice must reach (decisions_cells_eval, 2026-11-30)
 DECIDE_BATCH = 30          # cells one Decisions call asks about
+CONTEXT_CELLS = 12         # the column's values a Decisions call is shown beside the cells it asks about
+SPLIT_LEAST = 3            # distinct cells a written form must hold for the column to be read by that form's parts
+SPLIT_FORMS = 4            # the written forms of a column read for a split, the most cells first
+KEY_SHARE = 0.9            # the share of a surrogate key's cells that are codes
+SQL_TYPES = ("INTEGER", "NUMERIC", "DATE", "TIMESTAMP", "BOOLEAN", "TEXT")
 NONE = "none"
 HEAD = DATA_DIR / "kb_table_head.npz"
 HEAD_META = DATA_DIR / "kb_table_head.json"
@@ -59,6 +76,138 @@ def column_text(header, cells) -> str:
     seed = hashlib.sha256(json.dumps([str(header), distinct[:200]], ensure_ascii=False).encode("utf-8")).hexdigest()
     sample = random.Random(seed).sample(distinct, min(SAMPLE_CELLS, len(distinct)))
     return f"{str(header)[:80]}: " + "; ".join(cell[:CELL_CHARS] for cell in sample)
+
+
+def sql_type(text: str) -> str:
+    """A cell's SQL type: INTEGER or NUMERIC (a number, engine/numeric.py parse_decimal, whole or not), DATE or TIMESTAMP
+    (a date written in digits, engine/sql_schema.py _DATE_RE, without or with its time), BOOLEAN (TRUE or FALSE), and
+    TEXT, any other."""
+    try:
+        number = parse_decimal(text)
+        return "INTEGER" if number == number.to_integral_value() else "NUMERIC"
+    except (TypeError, ValueError, ArithmeticError):
+        pass
+    if _DATE_RE.match(text):
+        return "TIMESTAMP" if len(text) > 10 else "DATE"
+    return "BOOLEAN" if text.lower() in ("true", "false") else "TEXT"
+
+
+def sql_type_shares(cells) -> dict[str, float]:
+    """The share of a column's filled cells of each SQL type (``sql_type``). A column with no TEXT names no entity:
+    neither the head nor the knowledgebase reads it."""
+    kinds = Counter(sql_type(text) for text in (str(cell).strip() for cell in cells) if text)
+    total = sum(kinds.values())
+    return {kind: kinds[kind] / total if total else 0.0 for kind in SQL_TYPES}
+
+
+def key_role(cells) -> str | None:
+    """PRIMARY KEY when a column is a surrogate key, a value with no meaning of its own that names its row: three or
+    more filled cells, every one distinct, and KEY_SHARE of them a code (an INTEGER, or TEXT of letters and digits with
+    a digit and no space, its punctuation between them: 'C-001', 'ORD1002'); else None. Such a column is no
+    knowledgebase type: its rows are reached through the key (engine/relations.py ``discover_fks`` between a request's
+    tables), never by the meaning of its values."""
+    texts = [str(cell).strip() for cell in cells if str(cell).strip()]
+    if len(texts) < 3 or len(set(texts)) != len(texts):
+        return None
+    codes = sum(1 for text in texts if sql_type(text) == "INTEGER" or (
+        " " not in text and any(char.isdigit() for char in text) and cell_parts(text)[0] == "P"))
+    return "PRIMARY KEY" if codes / len(texts) >= KEY_SHARE else None
+
+
+def cell_parts(text) -> tuple[str, tuple[str, ...]]:
+    """A cell's written form and its parts. Parts are separated by punctuation (any character that is neither a letter,
+    a digit nor a space) that does not stand between two letters or digits: "1,004,000", "BB-8" and "O'Brien" are one
+    part each. A currency symbol (Unicode category Sc) is a part of its own. Spaces never separate parts: "Peugeot 107"
+    and "New  Jersey" are one part each. The form writes each part as P, a currency symbol as S, between the separators:
+    "Adair County, Kentucky" is ("P,P", ("Adair County", "Kentucky")) and "$1,004,000" is ("SP", ("$", "1,004,000"))."""
+    text = str(text).strip()
+    form, parts, current = [], [], []
+
+    def close():
+        part = " ".join("".join(current).split())
+        current.clear()
+        if part:
+            form.append("P")
+            parts.append(part)
+
+    for at, char in enumerate(text):
+        if char.isalnum() or char.isspace():
+            current.append(char)
+        elif unicodedata.category(char) == "Sc":
+            close()
+            form.append("S")
+            parts.append(char)
+        elif 0 < at < len(text) - 1 and text[at - 1].isalnum() and text[at + 1].isalnum():
+            current.append(char)
+        else:
+            close()
+            form.append(char)
+    close()
+    return "".join(form), tuple(parts)
+
+
+def field_type(reader, header: str, values) -> dict:
+    """A composite field's type, read on the field's distinct values: ``currency`` (the knowledgebase's currencies) when
+    every value is a currency symbol; else their SQL type (``sql_type_shares``; a column of INTEGER and NUMERIC values is
+    NUMERIC, of DATE and TIMESTAMP values TIMESTAMP, as SQL widens it) when none is TEXT; else
+    the knowledgebase type (table) the head names for them, with the share of them that are its words (``share``), or
+    TEXT when the head names none."""
+    distinct = sorted({value for value in values if value})
+    if distinct and all(len(value) == 1 and unicodedata.category(value) == "Sc" for value in distinct):
+        return {"type": "currency"}
+    shares = sql_type_shares(distinct)
+    if shares["TEXT"] == 0:
+        held = {kind for kind, share in shares.items() if share}
+        for narrow, wide in (("INTEGER", "NUMERIC"), ("DATE", "TIMESTAMP")):     # SQL widens a mixed column
+            if held <= {narrow, wide}:
+                return {"type": wide if wide in held else narrow}
+        return {"type": max(SQL_TYPES[:-1], key=lambda kind: (shares[kind], kind))}
+    (table, _score), = reader.tables([(header, distinct)])
+    if table is None:
+        return {"type": "TEXT"}
+    return {"type": table, "share": round(reader.share(distinct, table), 4)}
+
+
+def read_split(reader, header: str, cells, whole_table: str | None) -> dict | None:
+    """The column read as an SQL row type (``cell_parts``), or None when no written form of it holds. Each form of two or
+    more parts that SPLIT_LEAST or more distinct cells share is read (SPLIT_FORMS at most, the most cells first): each
+    field's values as a column (``field_type``). A form holds when a field other than its first TEXT field (its head
+    field) is a currency, or a knowledgebase type in CELL_SHARE or more of its values; it does not when CELL_SHARE of a
+    draw of its cells (CHECK_FIRST) are themselves words of ``whole_table``, the table the head names for the whole
+    column, by meaning (``nearest``): such cells are names, not rows. {"share": the share of the column's distinct cells
+    a holding form reads, "forms": [{"form", "cells", "fields": [each field's type]}], "heads": {cell: its head field},
+    "qualifiers": {cell: [(knowledgebase type, value), ...]}: each cell's other fields of a knowledgebase type, which
+    qualify its head (``prepare_table``: 'Plymouth, Massachusetts' is the Plymouth that lies in Massachusetts)}."""
+    distinct = sorted({str(cell).strip() for cell in cells if str(cell).strip()})
+    written = {cell: cell_parts(cell) for cell in distinct}
+    counts = Counter(form for form, _parts in written.values())
+    candidates = sorted((form for form, count in counts.items()
+                         if count >= SPLIT_LEAST and sum(kind in "PS" for kind in form) >= 2),
+                        key=lambda form: (-counts[form], form))[:SPLIT_FORMS]
+    forms, heads, qualifiers = [], {}, {}
+    for form in candidates:
+        members = [cell for cell in distinct if written[cell][0] == form]
+        kinds = [kind for kind in form if kind in "PS"]
+        if "P" not in kinds:
+            continue
+        head = kinds.index("P")
+        if whole_table:
+            draw = check_sample(members)[:CHECK_FIRST]
+            if len(reader.nearest(draw, whole_table)) / len(draw) >= CELL_SHARE:
+                continue
+        fields = [field_type(reader, f"{header} {k + 1}", [written[cell][1][k] for cell in members])
+                  for k in range(len(kinds))]
+        typed = [k for k, field in enumerate(fields) if k != head and field.get("share", 0.0) >= CELL_SHARE]
+        if not typed and not any(field["type"] == "currency" for k, field in enumerate(fields) if k != head):
+            continue
+        forms.append({"form": form, "cells": len(members), "fields": fields})
+        for cell in members:
+            heads[cell] = written[cell][1][head]
+            if typed:
+                qualifiers[cell] = [(fields[k]["type"], written[cell][1][k]) for k in typed]
+    if not forms:
+        return None
+    return {"share": round(len(heads) / len(distinct), 4), "forms": forms, "heads": heads, "qualifiers": qualifiers}
 
 
 def check_sample(cells) -> list[str]:
@@ -184,7 +333,8 @@ class KbColumns:
             if unasked:
                 from engine import request_timing
                 with request_timing.span("kb_cell_decisions"):
-                    chosen = decide_cells(table, {cell: [name for _surface, name, _sim in top[cell]] for cell in unasked})
+                    chosen = decide_cells(table, {cell: [name for _surface, name, _sim in top[cell]] for cell in unasked},
+                                          check_sample(cells)[:CONTEXT_CELLS])
                 with self._memo_lock:
                     for cell, surface in chosen.items():
                         self._chosen[(table, cell)] = surface
@@ -263,9 +413,12 @@ def decide_tables(table_name: str, columns: list[tuple[str, list]], classes: lis
     return out
 
 
-def decide_cells(table: str, options: dict[str, list[str]]) -> dict[str, str | None]:
+def decide_cells(table: str, options: dict[str, list[str]], context=()) -> dict[str, str | None]:
     """The Decisions API's entity of ``table`` for each cell, among the cell's options (its nearest entities by
-    meaning, by canonical name) and none: {cell: the name it chose at DECIDE_FLOOR or more, else None}. DECIDE_BATCH cells a call, the calls at
+    meaning, by canonical name) and none. The question asks whether the cell IS one of them: asked which state
+    'Middlesex County, Massachusetts' was, the API named the state it lies in, and 'Kerala' was read as India (SemTab's
+    Tough Tables, 2026-12-01). ``context``, a seeded draw of the column's values (CONTEXT_CELLS), is the call's state:
+    'Vienne' among Berlin, Le Caire and Varsovie is Vienna, not the French town of that name: {cell: the name it chose at DECIDE_FLOOR or more, else None}. DECIDE_BATCH cells a call, the calls at
     once; a call that cannot be answered leaves its cells out, so a later request asks again."""
     from concurrent.futures import ThreadPoolExecutor
 
@@ -277,13 +430,16 @@ def decide_cells(table: str, options: dict[str, list[str]]) -> dict[str, str | N
         questions = {}
         for n, cell in enumerate(batch):
             criteria = {f"w{i + 1}": f"the {table} named \"{name}\"" for i, name in enumerate(options[cell])}
-            criteria[NONE] = f"none of these: the value names another {table}, or no {table}"
+            criteria[NONE] = (f"none of these: the value is not itself one of them, but another {table}, something "
+                              f"inside or part of one, its language or people, or no {table}")
             questions[f"c{n}"] = {"instructions": f"A spreadsheet column holds the knowledgebase's {table} table's kind "
-                                                  f"of thing. Which {table} is the cell value \"{cell}\"? It may be "
-                                                  "written in another language, abbreviated or misspelt.",
+                                                  f"of thing. Is the cell value \"{cell}\" itself one of these {table}s, "
+                                                  "by its name? It may be written in another language, abbreviated or "
+                                                  "misspelt.",
                                   "criteria": criteria}
         try:
-            answer = decide({"knowledgebase table": table}, questions)
+            answer = decide({"knowledgebase table": table, **({"other values of the column": list(context)} if context else {})},
+                            questions)
         except LLMUnavailable:
             return {}
         out = {}
@@ -301,4 +457,5 @@ def decide_cells(table: str, options: dict[str, list[str]]) -> dict[str, str | N
     return found
 
 
-__all__ = ["CELL_SHARE", "KbColumns", "column_text", "check_sample", "decide_cells", "decide_tables", "kb_columns"]
+__all__ = ["CELL_SHARE", "KbColumns", "SQL_TYPES", "cell_parts", "column_text", "check_sample", "decide_cells",
+           "decide_tables", "field_type", "kb_columns", "key_role", "read_split", "sql_type", "sql_type_shares"]

@@ -20,6 +20,7 @@ Run:
   python db/sync/sync_entity.py --qid Q6256 --label country --max 1000   # bulk one type
   python db/sync/sync_entity.py --qid Q515  --label city --schema-only   # table only, no rows
   python db/sync/sync_entity.py --qid Q515  --label city --lazy "Kyoto"  # sync one entity offline
+  python db/sync/sync_entity.py --label "political party" --words     # register the words its rows lack
 """
 from __future__ import annotations
 import argparse
@@ -205,6 +206,27 @@ def ensure_entity(eqid, type_qid, value=None):
     return eqid
 
 
+def register_words(cur, label, batch=2000):
+    """Register in knowledgebase."words" every row of knowledgebase."<label>" that has no word of that type: its name
+    as surface and canonical, its stored key (normalize_surface), its bge-small vector and its qid. A row without a
+    word is never matched: no cell reaches it, by name or by meaning (training/kb_tables/vectors.py encodes the words).
+    Returns the number registered."""
+    from psycopg2.extras import execute_values
+    cur.execute(f'SELECT p.qid, p.name FROM knowledgebase."{label}" p '                       # nosec B608: a table name
+                'WHERE p.qid IS NOT NULL AND p.name IS NOT NULL AND p.name <> p.qid AND NOT EXISTS '
+                '(SELECT 1 FROM knowledgebase."words" w WHERE w.qid = p.qid AND w.type = %s) ORDER BY p.qid', (label,))
+    missing = [(qid, name.strip()) for qid, name in cur.fetchall() if name and name.strip()]
+    embedder = Embedder.get()
+    for at in range(0, len(missing), batch):
+        part = missing[at:at + batch]
+        vectors = embedder.encode([name for _qid, name in part])
+        execute_values(cur, 'INSERT INTO knowledgebase."words"(surface,canonical,type,norm,embedding,qid) VALUES %s',
+                       [(name, name, label, normalize_surface(name), pgvector_literal(vector), qid)
+                        for (qid, name), vector in zip(part, vectors)], template="(%s,%s,%s,%s,%s::vector,%s)")
+    print(f'  words: {len(missing)} rows of knowledgebase."{label}" registered', flush=True)
+    return len(missing)
+
+
 def lazy_resolve(value, type_qid, label=None):
     """Explicitly resolve and synchronize one operator-selected entity."""
     eqid = find_entity(value, type_qid)
@@ -219,10 +241,14 @@ def main():
     ap.add_argument("--max", type=int, default=1000); ap.add_argument("--show", action="store_true")
     ap.add_argument("--schema-only", action="store_true", help="create the faithful table without populating rows")
     ap.add_argument("--lazy", help="explicitly find this value in Wikidata and sync it + register its word")
+    ap.add_argument("--words", action="store_true", help="only register the words of the table's rows that have none")
     a = ap.parse_args()
 
     if a.lazy:
         lazy_resolve(a.lazy, a.qid, a.label); return 0
+    if a.words:
+        conn = _pg(); conn.autocommit = True
+        register_words(conn.cursor(), a.label); return 0
 
     print(f"discovering Wikidata schema for {a.label} ({a.qid})...", flush=True)
     props = discover(a.qid)
@@ -250,6 +276,7 @@ def main():
         cur.execute(ins, [str(r.get(c)) if r.get(c) is not None else None for c in cols])
     cur.execute(f'SELECT COUNT(*) FROM knowledgebase."{tbl}"')
     print(f'  CREATED knowledgebase."{tbl}" ({", ".join(cols)}) = {cur.fetchone()[0]} rows', flush=True)
+    register_words(cur, tbl)
     if a.show:
         cur.execute(f'SELECT * FROM knowledgebase."{tbl}" ORDER BY name LIMIT 4')
         for r in cur.fetchall():

@@ -14,6 +14,7 @@ Run (after `psql -f db/init.sql`):
   export KB_PG_HOST=... KB_PG_PASSWORD=...        # see db/sync/_conn.py
   python db/sync/sync_wikidata.py --reset               # full (pop>=1000), hours
   python db/sync/sync_wikidata.py --reset --high-only   # fast seed (pop>=100000), ~minutes
+  python db/sync/sync_wikidata.py --regions             # only each settlement's region (sync_regions), ~minutes
 """
 from __future__ import annotations
 import argparse
@@ -255,6 +256,48 @@ def fetch_country_band(cq, lo, hi, depth=0):
         return fetch_country_band(cq, lo, mid, depth + 1) + fetch_country_band(cq, mid, hi, depth + 1)
 
 
+REGION_Q = """SELECT ?a ?r WHERE {
+  VALUES ?a { __ADMINS__ }
+  VALUES ?r { __REGIONS__ }
+  ?a wdt:P131* ?r .
+}"""
+
+
+def sync_regions(cn, batch=200):
+    """Each settlement's region: the row of ``admin`` (the first-level country subdivisions, the knowledgebase's
+    state table) that its administrative entity (``admin_qid``, P131) is, or lies in upward along P131. An entity
+    lying in two takes the lowest qid. Writes settlement.region_qid, which build_qid_world.py projects into
+    knowledgebase."city" as the city's located-in entity: the entity of the knowledgebase it lies in."""
+    from psycopg2.extras import execute_values
+    cur = cn.cursor()
+    cur.execute("ALTER TABLE settlement ADD COLUMN IF NOT EXISTS region_qid text")
+    cur.execute("SELECT qid FROM admin WHERE qid IS NOT NULL")
+    regions = sorted({row[0] for row in cur.fetchall()})
+    cur.execute("SELECT DISTINCT admin_qid FROM settlement WHERE admin_qid IS NOT NULL")
+    admins = sorted({row[0] for row in cur.fetchall()})
+    found = {admin: {admin} for admin in admins if admin in set(regions)}
+    rest = [admin for admin in admins if admin not in found]
+    values = " ".join("wd:" + qid for qid in regions)
+    for at in range(0, len(rest), batch):
+        part = rest[at:at + batch]
+        query = REGION_Q.replace("__ADMINS__", " ".join("wd:" + qid for qid in part)).replace("__REGIONS__", values)
+        for b in wdqs(query):
+            admin, region = qid_of(V(b, "a")), qid_of(V(b, "r"))
+            if admin and region:
+                found.setdefault(admin, set()).add(region)
+        print(f"  regions: {min(at + batch, len(rest))}/{len(rest)} administrative entities read, {len(found)} placed", flush=True)
+        time.sleep(1)
+    pairs = [(admin, min(held, key=lambda qid: (len(qid), qid))) for admin, held in sorted(found.items())]
+    cur.execute("UPDATE settlement SET region_qid = NULL WHERE region_qid IS NOT NULL")
+    execute_values(cur, "UPDATE settlement s SET region_qid = v.region FROM (VALUES %s) v(admin, region) "
+                        "WHERE s.admin_qid = v.admin", pairs, page_size=1000)
+    cn.commit()
+    cur.execute("SELECT count(*), count(region_qid) FROM settlement")
+    total, placed = cur.fetchone()
+    print(f"regions: {placed} of {total} settlements placed in a region ({len(pairs)} of {len(admins)} admin entities)", flush=True)
+    return placed, total
+
+
 LABELS_SQL = """INSERT INTO entity_label(qid,label,lang,is_alias,kind)
 SELECT qid,name,'en',false,'settlement' FROM settlement WHERE name IS NOT NULL
 UNION ALL SELECT qid,name,'en',false,'country' FROM country WHERE name IS NOT NULL
@@ -268,11 +311,16 @@ def main():
     ap.add_argument("--reset", action="store_true", help="TRUNCATE world tables first (clean build)")
     ap.add_argument("--min-pop", type=int, default=1000, help="lowest settlement population to import")
     ap.add_argument("--high-only", action="store_true", help="only pop>=100000 (fast seed)")
+    ap.add_argument("--regions", action="store_true", help="only place each settlement in its region (sync_regions)")
     a = ap.parse_args()
     min_pop = 100000 if a.high_only else a.min_pop
 
     cn = connect(); cur = cn.cursor()
     ensure_schema(cn)
+    if a.regions:
+        sync_regions(cn)
+        cn.close()
+        return
     if a.reset:
         cur.execute("TRUNCATE settlement,country,admin,continent,currency,element,timezone,entity_label")
         cn.commit(); print("reset: truncated world tables", flush=True)
@@ -314,6 +362,8 @@ def main():
                 upsert(cn, "settlement", srows); cn.commit(); total += len(srows)
                 print(f"  [{i+1}/{len(crows)}] {cname}: +{len(srows)}  (total {total})", flush=True)
 
+    print("regions...", flush=True)
+    sync_regions(cn)
     print("entity_label...", flush=True)
     cur.execute(LABELS_SQL); cn.commit()
     cur.execute("SELECT count(*) FROM settlement"); ns = cur.fetchone()[0]

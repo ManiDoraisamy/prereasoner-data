@@ -329,15 +329,18 @@ class EntityQuery(RoutedQuery):
         """Every city each cell can name, and the city names the cells matched with the cities each names: ({cell:
         [[qid, country name, is_primary, population, cosine], ...]}, {name: [qid, ...]}). A cell names the cities its
         city name names (``_nearest_rows``: 'Bombay' and 'Mumbaï' reach Mumbai, a misspelling the name it misspells),
-        and ``_city_pairs`` picks one. Read at preparation."""
-        matched, rows = self._nearest_rows(cells, "city", "qid, canon_country, is_primary, (props->>'population')::bigint")
+        and ``_city_pairs`` picks one. A city is the name's primary city only under its own name: the knowledgebase
+        marks the most populous place of a canonical name primary, and its alias rows carry the mark, so London was the
+        primary city of 'Augusta' (SemTab's Tough Tables, 2026-12-01). Read at preparation."""
+        matched, rows = self._nearest_rows(cells, "city", "qid, canon_country, is_primary, (props->>'population')::bigint, canonical")
         out = {}
         for cell, (surface, sim) in matched.items():
             seen, found = set(), []
-            for qid, country, primary, population in rows.get(surface, ()):
+            for qid, country, primary, population, canonical in rows.get(surface, ()):
                 if qid and qid not in seen:
                     seen.add(qid)
-                    found.append([qid, country, bool(primary), int(population or 0), round(sim, 4)])
+                    own = normalize_surface(canonical or "") == normalize_surface(surface)
+                    found.append([qid, country, bool(primary) and own, int(population or 0), round(sim, 4)])
             if found:
                 out[cell] = found
         named = {surface: sorted({row[0] for row in rows.get(surface, ()) if row[0]}) for surface, _sim in matched.values()}
@@ -345,11 +348,13 @@ class EntityQuery(RoutedQuery):
 
     def _name_matches(self, cells, wtype):
         """The entity of ``wtype`` each cell names: {cell: canonical name}, the canonical name of the cell's word of that
-        type (``_nearest_rows``); a word two entities share names the primary one. Read at preparation."""
+        type (``_nearest_rows``); a word two entities share names the one whose own name it is, then the primary one.
+        Read at preparation."""
         matched, rows = self._nearest_rows(cells, wtype, "canonical, is_primary")
         out = {}
         for cell, (surface, _sim) in matched.items():
-            found = [(not primary, canonical) for canonical, primary in rows.get(surface, ()) if canonical]
+            found = [((normalize_surface(canonical) != normalize_surface(surface), not primary), canonical)
+                     for canonical, primary in rows.get(surface, ()) if canonical]
             if found:
                 out[cell] = min(found, key=lambda item: item[0])[1]
         return out
@@ -378,27 +383,26 @@ class EntityQuery(RoutedQuery):
         matches = self._prepared(t).columns.get(route_col, {}).get("cells", {})
         return [(cell, matches.get(cell) or cell) for cell in self._cells(t, route_col)]
 
+    def context_column(self, norm, mtab, route_col):
+        """The column of ``mtab`` whose cells name, row by row, an entity of the knowledgebase row of each city
+        ``route_col`` names (its preparation's ``context``, engine/knowledge_query.py ``_row_context``), or None."""
+        t = next((x for x in norm if x["name"] == mtab), None)
+        if not t or route_col not in t["columns"]:
+            return None
+        return (self._prepared(t).columns.get(route_col, {}).get("context") or {}).get("column")
+
     def _city_disamb_pairs(self, norm, mtab, route_col, disamb_col):
-        """Same-name city disambiguation when the UPLOAD itself carries a per-row country column (branches_geo has
-        BOTH a city column and a country column to separate its two 'Paris' rows). Each (city, country) PAIR takes
-        the city whose country name is THAT row's country (then is_primary, population): [((cell, country), qid)],
-        so the join pins BOTH the city name AND its row-country. knowledgebase."city".country is a country QID
-        ('Q142'), not 'France', so a name-vs-name join on the city table never matched -> empty SUM."""
+        """Same-name cities separated row by row by the column of their row that names their country or region
+        (``context_column``): [((cell, the row's cell), qid)], each pair the city whose knowledgebase row names the
+        entity the row's cell names (its preparation's ``context`` pairs), so the join pins both the city cell and its
+        row's cell. A sheet of 'Birmingham' beside 'United States' names Birmingham, Alabama."""
         t = next((x for x in norm if x["name"] == mtab), None)
         if not t or route_col not in t["columns"] or disamb_col not in t["columns"]:
             return []
-        ci = t["columns"].index(route_col); di = t["columns"].index(disamb_col)
-        rows = sorted({(str(r[ci]), str(r[di])) for r in t["rows"]
-                       if r[ci] not in (None, "") and r[di] not in (None, "")})
-        matches = self._prepared(t).columns.get(route_col, {}).get("cells", {})
-        pairs = []
-        for cell, ctx in rows:                                    # the qid whose country name == this row's country
-            found = matches.get(cell) or []
-            if found:
-                best = sorted(found, key=lambda c: ((c[1] or "").lower() == ctx.lower(), c[2], c[3]),
-                              reverse=True)[0]
-                pairs.append(((cell, ctx), best[0]))
-        return pairs
+        context = self._prepared(t).columns.get(route_col, {}).get("context") or {}
+        if context.get("column") != disamb_col:
+            return []
+        return [((cell, ctx), qid) for cell, ctx, qid in context.get("pairs", ())]
 
     def _qid_labels(self, qids):
         """qid -> canonical label (the qid->canonical index of knowledgebase."words"; knowledgebase."types" holds
@@ -417,21 +421,24 @@ class EntityQuery(RoutedQuery):
             return {}
 
     def _world_joins(self, upfrom, joins, sch, norm, mtab, route_col, as_of, mf=None):
-        """idx==0 = the CELL-side join. CITY cells resolve to a stable qid (``_city_pairs``; a country column in
-        the sheet separates same-name cities) and join on Cities.qid; other world types use the name bridge (safe
+        """idx==0 = the CELL-side join. CITY cells resolve to a stable qid (``_city_pairs``; the row's column the
+        knowledgebase's keys tie to them separates same-name cities, ``context_column``) and join on Cities.qid; other world types use the name bridge (safe
         superset of lower()=lower()). ``mf``, the question's world filter, is applied after the join; it never
         changes which entity a cell names."""
         fw = upfrom
         wt0 = joins[0]["right_table"]
-        disamb = self.disambiguator(sch, mtab, route_col, wt0)
-        warnings = [] if disamb else self.ambiguities(next(t for t in norm if t["name"] == mtab), route_col, wt0)
         wtype = WORLD_TABLE_TYPE.get(wt0)
+        disamb_city_bridge = None
+        if wtype == "city":                          # a city's row column, a key the knowledgebase holds (``context_column``)
+            context = self.context_column(norm, mtab, route_col)
+            # a column of the row names each city's country or region (branches_geo's two 'Paris' rows), so each (city,
+            # row cell) PAIR resolves to a qid at preparation and the join pins BOTH -> the row-correct city
+            disamb_city_bridge = self._city_bridge_disamb_sql(norm, mtab, route_col, context) if context else None
+            disamb = (context, "context") if disamb_city_bridge else None
+        else:
+            disamb = self.disambiguator(sch, mtab, route_col, wt0)
+        warnings = [] if disamb else self.ambiguities(next(t for t in norm if t["name"] == mtab), route_col, wt0)
         city_bridge = self._city_bridge_sql(norm, mtab, route_col) if (wtype == "city" and not disamb) else None
-        # disamb + city: the upload carries a per-row country column to separate same-name cities (branches_geo's two
-        # 'Paris' rows). The inherited name-vs-name disambiguator join can't work qid-keyed, so resolve each
-        # (city, country) PAIR to a qid and join on BOTH -> the row-correct city (replaces the broken else-branch).
-        disamb_city_bridge = (self._city_bridge_disamb_sql(norm, mtab, route_col, disamb[0])
-                              if (wtype == "city" and disamb) else None)
         name_bridge = (self._cell_bridge_sql(norm, mtab, route_col, wtype)
                        if (wtype and wtype != "city" and not disamb) else None)
         for idx, j in enumerate(joins):

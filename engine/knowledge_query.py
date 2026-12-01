@@ -40,7 +40,7 @@ from engine.prepared import (current_database, decimal_cursor, encode_city_vecto
 from engine.tables import qident
 from engine.encoder_overlay import EncoderQuery, load_encoder
 from engine.knowledge_bridges import KnowledgeBridgeMixin
-from engine.knowledge_typing import KnowledgeTypingMixin, names_no_entity
+from engine.knowledge_typing import KnowledgeTypingMixin
 from engine.knowledge_tables import COUNT_CUE
 from engine.bridge import STOP
 from engine.closed_class import (
@@ -59,6 +59,18 @@ from engine.query_contract import (DROPPED_PART_MODEL, QUANTITY_WORDS, UNMATCHED
 from engine import request_timing
 
 # The order a non-geo entity lookup breaks a tie in: the name's primary entity, then the lowest numeric QID.
+_QID = re.compile(r"Q[0-9]+")          # a knowledgebase entity's key, as its item-valued columns store it
+
+
+def _row_type(split):
+    """A composite column's typing evidence: the share of its distinct cells a row type reads (``composite``) and each
+    form with its fields' types (``row_type``), or nothing for a column of one value a cell."""
+    if not split:
+        return {}
+    return {"composite": split["share"],
+            "row_type": [{"form": form["form"], "cells": form["cells"], "fields": form["fields"]} for form in split["forms"]]}
+
+
 _ENTITY_TIE_BREAK = "is_primary IS TRUE DESC, length(qid), qid"
 # How many of the names a non-geo answer could not match it lists.
 UNMATCHED_NAMES_SHOWN = 5
@@ -392,32 +404,96 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         * for a column joining a non-place table, the entity each of its cells names (``_resolve_world_qids``);
         * the knowledgebase rows those entities are, their labels, and the vectors of the city names the cells
           matched (a question's city words, ``_nn``).
+
+        A composite column (engine/kb_columns.py ``read_split``) is an SQL row type. A cell is the entity its head field
+        names, among those whose knowledgebase row names the entities its other fields name (``_references``, ``_keyed``:
+        the knowledgebase's item-valued columns are its keys; 'Plymouth, Massachusetts' is the Plymouth whose row names
+        Massachusetts). A cell whose head names no entity of the column's table joins it through a field of that table
+        ('Adair County, Kentucky' joins the state table as Kentucky) and is itself no entity of it: each composite
+        column keeps its cells' own entities apart (``identity``). A city column's cells are tied the same way to the
+        entity another column of their row names, where the knowledgebase's keys hold between the two columns
+        (``_row_context``), and so are a column's entities of any other type (a party beside its country). Matches are kept under the whole cell, as every reader of a preparation looks a cell up.
         Reads PostgreSQL and the models."""
-        routes, typing, entity_tables = self._route_table(table)
+        from engine.entities import city_of
+        routes, typing, entity_tables, splits = self._route_table(table)
+        qualified = self._qualifiers(splits)
         columns, cities, reached_cities, labels = {}, [], set(), set()
-        for (_name, column), world in sorted(routes.items()):
+        order = sorted(routes.items(), key=lambda item: (WORLD_TABLE_TYPE.get(item[1]) == "city", item[0]))
+        for (_name, column), world in order:
             world_type = WORLD_TABLE_TYPE.get(world)
             cells = self._cells(table, column)
             if not world_type or not cells:
                 continue
+            split = splits.get(column) or {}
+            heads = split.get("heads", {})
+            head = (lambda cell, heads=heads: heads.get(cell.strip(), cell.strip()))
+            required = qualified.get(column, {})
             if world_type == "city":
-                matches, named = self._city_matches(cells)
-                qids = sorted({candidate[0] for found in matches.values() for candidate in found})
-                columns[column] = {"type": "city", "cells": matches, "countries": self._city_countries(qids)}
+                found, named = self._city_matches(sorted({head(cell) for cell in cells}))
+                references = self._references("city", {c[0] for candidates in found.values() for c in candidates})
+                matches = {}
+                for cell in cells:
+                    candidates = found.get(head(cell), [])
+                    need = required.get(cell.strip())
+                    if need:
+                        kept = set(self._keyed([c[0] for c in candidates], need, references))
+                        candidates = [c for c in candidates if c[0] in kept]
+                    if candidates:
+                        matches[cell] = candidates
+                held = {"type": "city", "cells": matches}
+                context = self._row_context(table, column, matches, references, columns)
+                if context:
+                    held["context"] = {key: context[key] for key in ("column", "share", "pairs")}
+                    for cell, qid in context["picks"].items():
+                        matches[cell] = [c for c in matches[cell] if c[0] == qid]
+                    for cell in context["refuted"]:
+                        matches.pop(cell, None)
+                if split:
+                    held["identity"] = {cell: (city_of(matches[cell]) if matches.get(cell) else None) for cell in cells}
+                qids = sorted({candidate[0] for found_ in matches.values() for candidate in found_})
+                held["countries"] = self._city_countries(qids)
+                columns[column] = held
                 reached_cities.update(qids)
                 cities.extend(self._city_vectors(named))
             else:
-                matches = self._name_matches(cells, world_type)
+                fields = {cell: [value for kind, value in quals if kind == world_type]
+                          for cell, quals in split.get("qualifiers", {}).items()}
+                own = self._name_matches(sorted({head(cell) for cell in cells}), world_type)
+                through = self._name_matches(sorted({value for values in fields.values() for value in values}), world_type)
+                matches, identity = {}, {}
+                for cell in cells:
+                    name = own.get(head(cell))
+                    joined = name or next((through[value] for value in fields.get(cell.strip(), ()) if value in through), None)
+                    if joined:
+                        matches[cell] = joined
+                    identity[cell] = name
                 keys = sorted({matches.get(cell) or cell for cell in cells})
-                columns[column] = {"type": world_type, "cells": matches,
-                                   "names": self._canonical_names(world_type, keys)}
+                columns[column] = {"type": world_type, "cells": matches, "names": self._canonical_names(world_type, keys),
+                                   **({"identity": identity} if split else {})}
         nongeo, reached = {}, {}
         for col, label in sorted(entity_tables.items()):
             type_qid = self._type_qid(label)
             if not type_qid:
                 continue
-            matches = self._resolve_world_qids(self._cells(table, col), label)
-            nongeo[col] = {"label": label, "qid": type_qid, "matches": matches}
+            split = splits.get(col) or {}
+            heads = split.get("heads", {})
+            cells = self._cells(table, col)
+            found = self._world_candidates(sorted({heads.get(cell.strip(), cell.strip()) for cell in cells}), label)
+            references = self._references(label[:63], {qid for qids in found.values() for qid in qids})
+            candidates = {}
+            for cell in cells:
+                options = found.get(heads.get(cell.strip(), cell.strip()), [])
+                need = qualified.get(col, {}).get(cell.strip())
+                if need:
+                    options = self._keyed(options, need, references)
+                if options:
+                    candidates[cell] = [[qid] for qid in options]
+            context = self._row_context(table, col, candidates, references, columns, pick=lambda options: options[0][0])
+            picks, refuted = (context["picks"], set(context["refuted"])) if context else ({}, set())
+            matches = {cell: picks.get(cell) or (candidates[cell][0][0] if cell in candidates and cell not in refuted else None)
+                       for cell in cells}
+            nongeo[col] = {"label": label, "qid": type_qid, "matches": matches,
+                           **({"context": {key: context[key] for key in ("column", "share", "pairs")}} if context else {})}
             entities = sorted({qid for qid in matches.values() if qid})
             labels.update(entities)
             block = self._reached_rows(label[:63], entities)
@@ -432,39 +508,187 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                 "typing": typing, "columns": columns, "nongeo": nongeo,
                 "reached": reached, "labels": read_labels(sorted(labels)), "cities": cities}
 
+    def _references(self, table, qids):
+        """{qid: the entities its row of knowledgebase.<table> names}: every value of the row that is an entity's qid,
+        the row's own aside. The knowledgebase stores each item-valued property of an entity as the related entity's qid
+        (db/sync/sync_entity.py, db/sync/build_qid_world.py): its keys are known from its rows, no column is named here.
+        Read at preparation."""
+        if not qids:
+            return {}
+        cursor = self._rconn().cursor()
+        cursor.execute("SELECT to_regclass(%s)", (f'knowledgebase.{qident(table)}',))
+        if cursor.fetchone()[0] is None:
+            return {}
+        cursor.execute(f"SELECT * FROM knowledgebase.{qident(table)} WHERE qid = ANY(%s)", (sorted(qids),))  # nosec B608: a quoted table name
+        names = [description[0] for description in cursor.description]
+        out = {}
+        for row in cursor.fetchall():
+            record = dict(zip(names, row))
+            out[str(record["qid"])] = {str(value) for name, value in record.items()
+                                       if name != "qid" and value is not None and _QID.fullmatch(str(value))}
+        return out
+
+    def _qualifiers(self, splits):
+        """{column: {cell: {(kind, qid), ...}}}: the entities each composite cell's other fields name, each field read in the
+        knowledgebase type its column's split named for it (engine/kb_columns.py ``read_split``): a country or state by
+        its canonical name's qid, a city by ``city_of``, any other type by its word's entity."""
+        from engine.entities import city_of
+        wanted = {}
+        for split in splits.values():
+            for quals in split.get("qualifiers", {}).values():
+                for kind, value in quals:
+                    wanted.setdefault(kind, set()).add(value)
+        resolved = {}
+        for kind, values in sorted(wanted.items()):
+            values = sorted(values)
+            if kind in ("country", "state"):
+                names = self._name_matches(values, kind)
+                rows = self._canonical_names(kind, sorted(set(names.values())))
+                resolved.update({(kind, value): rows.get(name, {}).get("qid") for value, name in names.items()})
+            elif kind == "city":
+                found, _named = self._city_matches(values)
+                resolved.update({(kind, value): city_of(candidates) for value, candidates in found.items() if candidates})
+            else:
+                resolved.update({(kind, value): qid for value, qid in self._resolve_world_qids(values, kind).items()})
+        return {column: {cell: {(kind, resolved[(kind, value)]) for kind, value in quals if resolved.get((kind, value))}
+                         for cell, quals in split.get("qualifiers", {}).items()}
+                for column, split in splits.items()}
+
+    def _keyed(self, candidates, need, references):
+        """Of ``candidates`` (qids, in order), those whose knowledgebase row names every entity ``need`` asks for
+        ({(kind, qid)}: a composite cell's other fields); else those whose row names no entity of a kind ``need`` asks
+        for, which the knowledgebase's keys neither confirm nor refute (a city whose region is not yet held); never one
+        whose row names another entity of that kind. Read at preparation."""
+        confirmed = [qid for qid in candidates if all(other in references.get(qid, set()) for _kind, other in need)]
+        if confirmed:
+            return confirmed
+        kinds = {kind for kind, _other in need}
+        return [qid for qid in candidates if not any(references.get(qid, set()) & self._kind_qids(kind) for kind in kinds)]
+
+    def _kind_qids(self, kind):
+        """The qids of every entity of knowledgebase type ``kind`` (its words), kept for the instance."""
+        held = self.__dict__.setdefault("_kinds", {})
+        if kind not in held:
+            held[kind] = {row[0] for row in self._kb_rows(
+                'SELECT DISTINCT qid FROM knowledgebase."words" WHERE type = %s AND qid IS NOT NULL', (kind,))}
+        return held[kind]
+
+    def _row_context(self, table, column, matches, references, places, pick=None):
+        """The column of ``table`` whose cells name, row by row, an entity the knowledgebase's row of the entity each
+        ``column`` cell names also names (a city's country or region, a party's country): a key between the two
+        columns. ``matches``: {cell: its candidates, each [qid, ...]}; ``pick``: the choice among candidates (a city's
+        ``city_of``, else the first). A routed country or
+        state column qualifies when, over the rows whose own cell names an entity, CELL_SHARE or more have a city
+        candidate whose row names it (SPLIT_LEAST such rows at least), and so do CELL_SHARE of those whose city cell has
+        a single candidate, where SPLIT_LEAST rows have one; the most agreeing qualifies, then the one naming the most
+        entities. Each (cell, its row's cell) then takes, of the cell's candidates, those ``_keyed`` keeps for the row's
+        entity (confirmed, else neither confirmed nor refuted), and ``pick`` among them; each cell its pick in the most
+        of its rows, and a cell every candidate of which its rows refute none (``refuted``). {"column", "share", "pairs": [[cell, context
+        cell, qid], ...], "picks": {cell: qid}, "refuted": [cell, ...]}, or None. Read at preparation."""
+        from engine.entities import city_of
+        from engine.kb_columns import CELL_SHARE, SPLIT_LEAST
+        pick = pick or city_of
+        at = table["columns"].index(column)
+        best = None
+        for other, held in sorted(places.items()):
+            if held.get("type") not in ("country", "state") or other == column:
+                continue
+            index = table["columns"].index(other)
+
+            def entity(cell, held=held):
+                name = held["cells"].get(cell)
+                return (held["names"].get(name) or {}).get("qid") if name else None
+            rows = [(str(row[at]), str(row[index])) for row in table["rows"]
+                    if at < len(row) and index < len(row) and row[at] not in (None, "") and row[index] not in (None, "")]
+            checked = agreed = single = single_agreed = 0
+            for cell, ctx in rows:
+                qid, candidates = entity(ctx), matches.get(cell) or []
+                if not qid or not candidates:
+                    continue
+                checked += 1
+                agreed += any(qid in references.get(c[0], set()) for c in candidates)
+                if len(candidates) == 1:
+                    single += 1
+                    single_agreed += qid in references.get(candidates[0][0], set())
+            if checked < SPLIT_LEAST or agreed / checked < CELL_SHARE:
+                continue
+            if single >= SPLIT_LEAST and single_agreed / single < CELL_SHARE:
+                continue
+            named = len({entity(ctx) for _cell, ctx in rows} - {None})
+            score = (agreed / checked, named, -index)
+            if best is None or score > best[0]:
+                best = (score, other, rows, entity, held["type"])
+        if best is None:
+            return None
+        (share, _named, _index), other, rows, entity, kind = best
+        pairs, votes = {}, {}
+        for cell, ctx in rows:
+            candidates = matches.get(cell) or []
+            if not candidates:
+                continue
+            if (cell, ctx) not in pairs:
+                qid = entity(ctx)
+                kept = set(self._keyed([c[0] for c in candidates], {(kind, qid)}, references)) if qid else {c[0] for c in candidates}
+                options = [c for c in candidates if c[0] in kept]
+                pairs[(cell, ctx)] = pick(options) if options else None
+            if pairs[(cell, ctx)]:
+                votes.setdefault(cell, {}).setdefault(pairs[(cell, ctx)], 0)
+                votes[cell][pairs[(cell, ctx)]] += 1
+        picks = {cell: min(counted, key=lambda qid: (-counted[qid], qid)) for cell, counted in votes.items()}
+        refuted = sorted({cell for cell, _ctx in rows if matches.get(cell)} - set(picks))
+        return {"column": other, "share": round(share, 4), "refuted": refuted,
+                "pairs": [[cell, ctx, qid] for (cell, ctx), qid in sorted(pairs.items()) if qid], "picks": picks}
+
     def _route_table(self, table):
         """Which knowledgebase table each column of ``table`` joins (engine/kb_columns.py): (the place routes,
         {(table, column): world table}; the typing evidence, a record a column; the non-place joins, {column: the
-        knowledgebase type}). Read at preparation.
+        knowledgebase type}; each composite column's row type, {column: ``read_split``}). Read at preparation.
 
-        A column of three or more cells that are not all numbers, dates or TRUE/FALSE is read by the knowledgebase-
-        table head; the Decisions API is asked, once for the table, for the columns the head leaves to none; a
-        column joins the table either names only when CELL_SHARE of its distinct cells have a word of that table
-        (engine/kb_columns.py ``share``). A synthesized measure-currency column holds an ISO code the engine wrote,
-        never an entity."""
-        from engine.kb_columns import CELL_SHARE, decide_tables, kb_columns
-        columns = []
+        A column of three or more cells some of which are TEXT (engine/kb_columns.py ``sql_type_shares``) and that is
+        no surrogate key (``key_role``) is read by the knowledgebase-table head; the Decisions API is asked, once for
+        the table, for the columns the head leaves to none. A composite column is read as an SQL row type
+        (``read_split``). A column joins the table either names only when CELL_SHARE of its distinct cells have a word
+        of that table (engine/kb_columns.py ``share``): a composite cell by its field of that table where it has one,
+        else by its head field. A synthesized measure-currency column holds an ISO code the engine wrote, never an
+        entity."""
+        from engine.kb_columns import CELL_SHARE, decide_tables, kb_columns, key_role, read_split, sql_type_shares
+        columns, typing, keys = [], [], []
         for ci, col in enumerate(table["columns"]):
             if is_synthetic_currency_column(col):
                 continue
             cells = [str(rw[ci]).strip() for rw in table["rows"] if ci < len(rw) and rw[ci] not in (None, "")]
             cells = [cell for cell in cells if cell]
-            if len(cells) >= 3 and not names_no_entity(cells):
+            if len(cells) < 3 or sql_type_shares(cells)["TEXT"] == 0:
+                continue
+            if key_role(cells):
+                keys.append(col)
+            else:
                 columns.append((col, cells))
         reader = kb_columns()
+        splits = {}
         with request_timing.span("typing"):
             named = reader.tables(columns)
+            for i, (col, cells) in enumerate(columns):
+                split = read_split(reader, col, cells, named[i][0])
+                if split:
+                    splits[col] = split
         silent = [i for i, (found, _score) in enumerate(named) if found is None]
         if silent:
             with request_timing.span("typing_decisions"):
                 asked = decide_tables(table["name"], [columns[i] for i in silent], reader.classes)
         decided = {i: ("head", found, score) for i, (found, score) in enumerate(named) if found is not None}
         decided.update({i: ("decisions", found, None) for i, found in zip(silent, asked if silent else ()) if found})
-        routes, typing, entity_tables = {}, [], {}
+        routes, entity_tables = {}, {}
         with request_timing.span("membership"):
             for i, (source, found, score) in sorted(decided.items()):
                 col, cells = columns[i]
-                share = reader.share(cells, found)
+                split = splits.get(col) or {}
+
+                def member(cell, split=split, found=found):
+                    """The value of ``cell`` that would be an entity of ``found``: its field of that type, else its head."""
+                    field = next((value for kind, value in split.get("qualifiers", {}).get(cell, ()) if kind == found), None)
+                    return field or split.get("heads", {}).get(cell, cell)
+                share = reader.share([member(cell) for cell in cells], found)
                 joined = share >= CELL_SHARE
                 friendly = TYPE_TO_FRIENDLY.get(found)
                 if joined and friendly is not None:
@@ -475,8 +699,19 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                 typing.append({"table": table["name"], "column": col, "kind": "knowledgebase_table", "named_by": source,
                                "table_named": found, "score": None if score is None else round(score, 4),
                                "cell_share": round(share, 4), "joined": joined,
-                               "grounded_to": friendly if joined and friendly else found if joined else None})
-        return routes, typing, entity_tables
+                               "grounded_to": friendly if joined and friendly else found if joined else None,
+                               **_row_type(split)})
+            read = {record["column"] for record in typing}
+            for col, split in sorted(splits.items()):
+                if col not in read:
+                    typing.append({"table": table["name"], "column": col, "kind": "knowledgebase_table", "named_by": None,
+                                   "table_named": None, "score": None, "cell_share": 0.0, "joined": False,
+                                   "grounded_to": None, **_row_type(split)})
+            for col in keys:
+                typing.append({"table": table["name"], "column": col, "kind": "knowledgebase_table", "named_by": None,
+                               "table_named": None, "score": None, "cell_share": 0.0, "joined": False,
+                               "grounded_to": None, "key": "PRIMARY KEY"})
+        return routes, typing, entity_tables, splits
 
     def _type_qid(self, label):
         """The Wikidata qid of a knowledgebase type, by its label (knowledgebase."types")."""
@@ -544,29 +779,48 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
     # The faithful Wikidata tables (knowledgebase."hospital"/"software"/...) join like the geo ones: resolve the uploaded
     # cell -> the type's qid (knowledgebase.words, type=<leaf>), JOIN knowledgebase."<leaf>" ON qid, filter by a world attribute
     # (country), aggregate the uploaded metric. Missing facts abstain; serving never fetches or writes them.
-    def _resolve_world_qids(self, values, label):
-        """value -> the world qid of type ``label`` (None when none): the entity of the value's word of that type
-        (engine/kb_columns.py ``match``: its nearest by meaning, else the Decisions API's choice among its nearest),
-        so a name in another language, script or spelling names it. knowledgebase.words.type stores the exact
-        Wikidata label ('academic journal'). The word is read back by its own surface; a name two entities share
-        picks one the same way every time: the primary entity of the name, then the lowest numeric QID (2026-10-02:
-        87 hospital names named two QIDs, and either could be served). Every distinct value at once, at
-        preparation."""
+    def _world_candidates(self, values, label):
+        """value -> every entity of type ``label`` the value's word names, in the order a name two entities share picks
+        among them (``_resolve_world_qids``): {value: [qid, ...]}, empty for a value with no word. Read at preparation."""
         from engine.kb_columns import kb_columns
         reader = kb_columns()
         matched = reader.match(list(values), label)
-        out = {value: None for value in values}
+        out = {value: [] for value in values}
         surfaces = sorted({surface for surface, _sim in matched.values()})
         if not surfaces:
             return out
         cursor = self._rconn().cursor()
-        cursor.execute(f'SELECT DISTINCT ON (surface) surface, qid FROM knowledgebase."words" WHERE type=%s '  # nosec B608: a constant order
-                       f'AND norm = ANY(%s) AND surface = ANY(%s) AND qid IS NOT NULL ORDER BY surface, {_ENTITY_TIE_BREAK}',
+        cursor.execute(f'SELECT surface, qid FROM knowledgebase."words" WHERE type=%s '  # nosec B608: a constant order
+                       f'AND norm = ANY(%s) AND surface = ANY(%s) AND qid IS NOT NULL '
+                       f'ORDER BY surface, canonical = surface DESC, {_ENTITY_TIE_BREAK}',
                        (label, reader.norms(label, surfaces), surfaces))
-        qids = dict(cursor.fetchall())
+        candidates = {}
+        for surface, qid in cursor.fetchall():
+            if qid not in candidates.setdefault(surface, []):
+                candidates[surface].append(qid)
         for value, (surface, _sim) in matched.items():
             if value in out:
-                out[value] = qids.get(surface)
+                out[value] = list(candidates.get(surface, []))
+        return out
+
+    def _resolve_world_qids(self, values, label, required=None):
+        """value -> the world qid of type ``label`` (None when none): the entity of the value's word of that type
+        (engine/kb_columns.py ``match``: its nearest by meaning, else the Decisions API's choice among its nearest),
+        so a name in another language, script or spelling names it. knowledgebase.words.type stores the exact
+        Wikidata label ('academic journal'). The word is read back by its own surface; a name two entities share
+        picks one the same way every time: the entity whose own name it is (its canonical name), then the primary
+        entity of the name, then the lowest numeric QID (2026-10-02: 87 hospital names named two QIDs, and either could
+        be served). ``required`` ({value: {(kind, qid), ...}}): a value whose other fields name entities takes the first
+        of its word's entities ``_keyed`` keeps. Every distinct value at once, at preparation."""
+        found = self._world_candidates(values, label)
+        required = {value: need for value, need in (required or {}).items() if need}
+        references = self._references(label[:63], {qid for value in required for qid in found.get(value, ())}) if required else {}
+        out = {}
+        for value in values:
+            options = found.get(value, [])
+            if value in required:
+                options = self._keyed(options, required[value], references)
+            out[value] = options[0] if options else None
         return out
 
     def _world_type_map(self):

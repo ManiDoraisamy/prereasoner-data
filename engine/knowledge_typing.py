@@ -1,11 +1,9 @@
 """The typing evidence of a served request: which knowledgebase table each column of the request's tables joins and
 why (engine/knowledge_query.py ``_route_table``, engine/kb_columns.py), captured per serve for the response's
-``typing``; and which columns name nothing at all (``names_no_entity``)."""
+``typing``."""
 from __future__ import annotations
 
-from engine.numeric import parse_decimal
 from engine.request_state import RequestLocal
-from engine.sql_schema import _DATE_RE
 
 
 class KnowledgeTypingMixin:
@@ -35,17 +33,3 @@ class KnowledgeTypingMixin:
             if (record["table"], record["column"]) not in seen:
                 buffer.append(record)
                 seen.add((record["table"], record["column"]))
-
-
-def names_no_entity(cells):
-    """Whether a column's cells are all numbers, dates or TRUE/FALSE: none of them is the name of anything."""
-    return all(_number(cell) or _DATE_RE.match(cell.strip()) or cell.strip().lower() in ("true", "false")
-               for cell in cells)
-
-
-def _number(cell):
-    try:
-        parse_decimal(cell)
-    except (TypeError, ValueError):
-        return False
-    return True

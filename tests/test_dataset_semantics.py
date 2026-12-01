@@ -337,7 +337,7 @@ def test_synthesized_currency_column_is_never_world_routed():
     held = kb_columns.kb_columns
     kb_columns.kb_columns = lambda: Reader()
     try:
-        routes, _typing, _entities = query._route_table(table)
+        routes, _typing, _entities, _heads = query._route_table(table)
     finally:
         kb_columns.kb_columns = held
     assert ("responses", synth) not in routes, f"the synthesized currency column must never be world-routed, got {routes}"

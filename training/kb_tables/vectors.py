@@ -2,7 +2,7 @@
 serving computes a cell's (engine/program/stock.py: the served backbone, 32 tokens, mean-pooled, unit length, single
 precision), stored as int8 with one float32 scale a row (a unit vector's largest component / 127).
 
-``encode`` (a GPU pod): one part, the place tables' surfaces (city, country, state, continent, element) or every other
+``encode`` (a GPU pod, else the CPU): one part, the place tables' surfaces (city, country, state, continent, element) or every other
 type's: PART.npz (q, int8 rows; scale) and PART_words.json (surfaces in order, each one's types).
 ``assemble``: the parts as engine/kb_columns.py reads them, a block of rows a table (a surface of two tables is a row of
 each): kb_words/vectors.npy (int8), kb_words/scale.npy (float32) and kb_words/words.json (each table's [start, end)
@@ -11,7 +11,10 @@ since, which are counted and reach a cell by meaning at the next encoding), each
 entities), each row's stored keys (``norm``: the key its knowledgebase rows are read by, space-separated where the
 surface's rows hold two), and the words export's hash).
 
+``grow``: both parts of a later export from the promoted vectors, encoding only the surfaces they lack.
+
 usage: python -m training.kb_tables.vectors encode WORDS.jsonl.gz OUT_DIR places|others
+       python -m training.kb_tables.vectors grow PRIOR_KB_WORDS_DIR WORDS.jsonl.gz OUT_DIR
        python -m training.kb_tables.vectors assemble WORDS.jsonl.gz PARTS_DIR... OUT_DIR"""
 from __future__ import annotations
 
@@ -44,15 +47,14 @@ def part_surfaces(types: dict[str, set[str]], part: str) -> list[str]:
     return sorted(surface for surface, kinds in types.items() if chosen(kinds))
 
 
-def encode(words_path: Path, out: Path, part: str) -> None:
+def _encoded(surfaces: list[str], backbone=None):
+    """(int8 rows, float32 scales, the backbone) of ``surfaces``: bge-m3 on CUDA when present, else the CPU, as serving
+    computes a cell's (single precision, unit length)."""
     import torch
 
     from engine.named.backbone import load_backbone
-    out.mkdir(parents=True, exist_ok=True)
-    types = surface_types(words_path)
-    backbone = load_backbone("bge-m3").to("cuda")
-    surfaces = part_surfaces(types, part)
-    start = time.time()
+    if backbone is None:
+        backbone = load_backbone("bge-m3").to("cuda" if torch.cuda.is_available() else "cpu")
     rows = []
     with torch.inference_mode():
         for at in range(0, len(surfaces), 16384):
@@ -61,14 +63,52 @@ def encode(words_path: Path, out: Path, part: str) -> None:
             vectors = torch.nn.functional.normalize(vectors.float(), dim=-1).cpu().numpy()
             index = {text: i for i, text in enumerate(distinct)}
             rows.append(np.stack([vectors[index[text]] for text in chunk]))
-    matrix = np.concatenate(rows).astype(np.float32)
-    scale = np.abs(matrix).max(axis=1) / 127.0
-    q = np.round(matrix / scale[:, None]).astype(np.int8)
+    matrix = np.concatenate(rows).astype(np.float32) if rows else np.zeros((0, 1024), dtype=np.float32)
+    scale = np.abs(matrix).max(axis=1) / 127.0 if len(matrix) else np.zeros(0, dtype=np.float32)
+    q = np.round(matrix / scale[:, None]).astype(np.int8) if len(matrix) else np.zeros((0, 1024), dtype=np.int8)
+    return q, scale.astype(np.float32), matrix, backbone
+
+
+def encode(words_path: Path, out: Path, part: str) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    types = surface_types(words_path)
+    surfaces = part_surfaces(types, part)
+    start = time.time()
+    q, scale, matrix, _backbone = _encoded(surfaces)
     error = float(np.abs((q.astype(np.float32) * scale[:, None] * matrix).sum(axis=1) - 1.0).max())
     np.savez(out / f"{part}.npz", q=q, scale=scale.astype(np.float32))
     (out / f"{part}_words.json").write_text(json.dumps({"surfaces": surfaces, "types": [sorted(types[s]) for s in surfaces]},
                                                        ensure_ascii=False), encoding="utf-8")
     print(f"{part}: {len(surfaces)} surfaces in {time.time() - start:.0f} s; int8 cosine error at most {error:.5f}", flush=True)
+
+
+def grow(prior: Path, words_path: Path, out: Path) -> None:
+    """Both parts for a later export of knowledgebase."words", from the promoted word vectors ``prior`` (a kb_words
+    folder): each surface's row as promoted where it holds one, and the surfaces a sync added since encoded here
+    (``_encoded``), so a word the knowledgebase gains reaches a cell by meaning without the whole export encoded again.
+    The parts ``assemble`` reads, at out/PART.npz and out/PART_words.json."""
+    out.mkdir(parents=True, exist_ok=True)
+    held = json.loads((prior / "words.json").read_text(encoding="utf-8"))
+    vectors = np.load(prior / "vectors.npy", allow_pickle=False)
+    scales = np.load(prior / "scale.npy", allow_pickle=False).astype(np.float32)
+    row_of = {}
+    for start_end in held["tables"].values():
+        for row in range(start_end[0], start_end[1]):
+            row_of.setdefault(held["surfaces"][row], row)
+    types = surface_types(words_path)
+    backbone = None
+    for part in PARTS:
+        surfaces = part_surfaces(types, part)
+        missing = [surface for surface in surfaces if surface not in row_of]
+        start = time.time()
+        q_new, scale_new, _matrix, backbone = _encoded(missing, backbone) if missing else (None, None, None, backbone)
+        added = {surface: k for k, surface in enumerate(missing)}
+        q = np.stack([vectors[row_of[s]] if s in row_of else q_new[added[s]] for s in surfaces]) if surfaces else vectors[:0]
+        scale = np.array([scales[row_of[s]] if s in row_of else scale_new[added[s]] for s in surfaces], dtype=np.float32)
+        np.savez(out / f"{part}.npz", q=q, scale=scale)
+        (out / f"{part}_words.json").write_text(json.dumps({"surfaces": surfaces, "types": [sorted(types[s]) for s in surfaces]},
+                                                           ensure_ascii=False), encoding="utf-8")
+        print(f"{part}: {len(surfaces)} surfaces, {len(missing)} encoded in {time.time() - start:.0f} s", flush=True)
 
 
 def assemble(words_path: Path, part_dirs: list[Path], out: Path) -> None:
@@ -128,6 +168,8 @@ def main(argv: list[str]) -> int:
         encode(Path(argv[1]), Path(argv[2]), argv[3])
     elif argv[0] == "assemble":
         assemble(Path(argv[1]), [Path(a) for a in argv[2:-1]], Path(argv[-1]))
+    elif argv[0] == "grow":
+        grow(Path(argv[1]), Path(argv[2]), Path(argv[3]))
     else:
         raise SystemExit(__doc__)
     return 0
