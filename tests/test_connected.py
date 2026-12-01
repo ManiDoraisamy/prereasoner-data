@@ -84,8 +84,11 @@ def test_a_place_column_reaches_its_country_continent_currency_and_population() 
     _key, plain, _connected_key, connected = _connected()
     assert _names(plain.catalog) == ["Customer", "City", "Amount", "Currency"], _names(plain.catalog)
     names = _names(connected.catalog)
-    assert names[:8] == ["Customer", "City", "Amount", "Currency", f"City{ARROW}country", f"City{ARROW}population",
-                         f"City{ARROW}country{ARROW}continent", f"City{ARROW}country{ARROW}currency"], names
+    # the country's currency is reached too (test_a_currency_the_knowledgebase_holds_of_a_place_is_not_its_lines_currency),
+    # but here the sheet's own Currency states it on every line the mapping matches, so it is not added again
+    assert names[:7] == ["Customer", "City", "Amount", "Currency", f"City{ARROW}country", f"City{ARROW}population",
+                         f"City{ARROW}country{ARROW}continent"], names
+    assert f"City{ARROW}country{ARROW}currency" not in names, names
     countries, _ = _column(connected.catalog, f"City{ARROW}country")
     continents, _ = _column(connected.catalog, f"City{ARROW}country{ARROW}continent")
     _, population = _column(connected.catalog, f"City{ARROW}population")
@@ -291,6 +294,49 @@ def test_a_key_whose_values_repeat_adds_nothing() -> None:
     assert f"Customer{ARROW}Tier" not in _names(connected.catalog), "a join on a repeated key would repeat lines"
     assert f"City{ARROW}country" in _names(connected.catalog)
     print("  PASS  a key whose values repeat in the other table adds nothing")
+
+
+def test_a_reached_column_that_restates_the_lines_own_column_is_not_added() -> None:
+    """The fresh dev set served at aca45cf0: a key the Decisions API found between a sheet's tabs reached the other tab's
+    columns, and "Statewide Rank → MS-DRG Description" stood beside the tab's own MS-DRG Description, "Line → County"
+    beside its own County; the closed questions offered both, and the reading went to the reached one. A column a key or
+    the knowledgebase reaches that, on every line it fills, holds the folded cell of a column the table already has adds
+    no fact to the line, so it is not added: "City → country" beside the sheet's own Country (a line the mapping does
+    not match is not compared), "Customer → City" beside the order's own City. One line that differs keeps it; a
+    converted amount states its unit and stays, even at a rate of one."""
+    _use_fake_reader()
+    countries = ["FRANCE", "France", "Japan", "Japan", "Nowhere"]
+    orders = {"name": "orders", "columns": [*ORDERS["columns"], "Country"],
+              "rows": [[*row, country] for row, country in zip(ORDERS["rows"], countries)]}
+    customers = {"name": "customers", "columns": ["Customer", "Tier", "City"],
+                 "rows": [[*row, order[1]] for row, order in zip(CUSTOMERS["rows"], ORDERS["rows"])]}
+
+    def connected_names(orders, customers, money=()):
+        tables = normalize_tables([orders, customers])
+        links = RequestLinks({"orders": tuple(orders["columns"]), "customers": tuple(customers["columns"])}, (PLACE,), (), (KEY,), money)
+        with scratch_database() as database:
+            _knowledgebase(database)
+            key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+            _connected_key, connected = connected_workbook(key, plain, links, database.connection, "USD" if money else None)
+        return _names(connected.catalog), connected.catalog
+
+    names, catalog = connected_names(orders, customers)
+    assert f"City{ARROW}country" not in names and f"Customer{ARROW}City" not in names, names
+    assert f"City{ARROW}country{ARROW}continent" in names and f"Customer{ARROW}Tier" in names, names
+    tier = names.index(f"Customer{ARROW}Tier")
+    assert sorted(key for key in catalog.identities if key[0] == "t0") == [("t0", 0), ("t0", tier)], catalog.identities
+    texts = catalog.table("t0").texts
+    assert all(len(texts[position]) == len(texts[0]) for position in range(len(names))), "no cell of a column not added is left"
+    assert texts[tier] == ["Gold", "Silver", "Gold", "Bronze", "Gold"], texts[tier]
+    moved = {**orders, "rows": [*orders["rows"][:3], [*orders["rows"][3][:4], "China"], orders["rows"][4]]}
+    elsewhere = {**customers, "rows": [*customers["rows"][:3], ["Di", "Bronze", "Kyoto"], customers["rows"][4]]}
+    names, _catalog = connected_names(moved, elsewhere)
+    assert f"City{ARROW}country" in names and f"Customer{ARROW}City" in names, names
+    sheet = MoneyLink("orders", 3, None, (2,), ("rate_to_usd",), AS_OF, (("USD", (("EUR", "1"), ("JPY", "1"))),))
+    names, catalog = connected_names(orders, customers, (sheet,))
+    _, usd = _column(catalog, f"Amount{ARROW}USD")
+    assert usd == [100.0, 50.0, 2000.0, 3000.0, 10.0], usd
+    print("  PASS  a reached column that restates the line's own column is not added; one that differs on a line, and a conversion, are")
 
 
 def test_a_link_on_another_column_at_that_place_is_not_placed() -> None:
@@ -535,6 +581,7 @@ TESTS = [
     test_a_linked_value_is_read_as_one_across_the_key_and_its_column,
     test_a_place_column_few_cells_match_is_not_linked,
     test_a_key_whose_values_repeat_adds_nothing,
+    test_a_reached_column_that_restates_the_lines_own_column_is_not_added,
     test_a_link_on_another_column_at_that_place_is_not_placed,
     test_a_table_with_a_place_column_takes_no_entity_link,
     test_without_links_the_workbook_is_its_own,

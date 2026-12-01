@@ -5,6 +5,34 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A column a key or the knowledgebase reaches that restates a column the table already has is not added (2026-12-01)
+
+- **The harm.** Since release 59955ef6 the Decisions API is asked about a child column the key head leaves without a
+  parent (from head probability 0.05), and it found keys between the fresh dev workbooks' tabs that d34edf7f's name rules
+  did not. On the 61 fresh dev questions whose workbook holds two table layouts or more, served as the Sheets sidebar
+  sends them, first answers fell 50 -> 44 and final 55 -> 53. The keys were mostly right; what hurt was what they
+  reached: "Statewide Rank → MS-DRG Description" beside the tab's own MS-DRG Description, "Line → County" and
+  "Line → Jurisdiction" beside its own County and Jurisdiction. The closed questions offered both and the reading took
+  the reached one.
+- **The decision** (`engine/program/connected.py` `_restates`). A column reached through a key or a knowledgebase link
+  is not added when, on every line it fills, the table already holds the same folded cell (`cell_fold`, the comparison
+  the keys join on) in one of its columns, its own or one reached before it: such a column adds no fact to the line and
+  offers the question the line's own column under another name. "City → country" beside a sheet's own Country goes
+  (a line the mapping does not match is not compared); one line that differs keeps it. A converted amount states its
+  unit and always stays, even at a rate of one. One mechanism, by the cells' values; no word decides it.
+- **Not the floor.** Raising the fallback's asking floor to 0.5 measured 49 / 55 on the same subset but costs the
+  held-out keys (Spider as it is 303 -> 264 right, BIRD 90 -> 70); the floor stays 0.05 and `engine/relations.py` is
+  unchanged, so the held-out keys are as they were.
+- **Where the class recurs.** The retry reads the same connected catalog (`TableQuery.workbook`), so it takes the rule.
+  Compose's world table (`engine/knowledge_compose.py` `_world_lookup`) drops a world attribute whose name an uploaded
+  column already has: a name test for a naming clash, left as it is.
+- **What is left.** The census workbook (FD-0113, FD-0115) loses its retry. On main its tab of flows got four keys into
+  a table of 119 columns and reached 488 of them: 500 columns, past what the program store can hold in SQLite (four SQL
+  columns per column, 2,000 at most), so no program ran and both questions were very likely wrong and retried, right.
+  With the rule 368 fit, the path answers, and it reads the keys' reached columns beside the tab's second table: the
+  importer names the empty spacer columns ("Column E"), so the compiler never splits the two tables side by side. Both
+  causes are the next changes.
+
 ## A lone label where a band stands is its sibling; a total over two lines ties its sums beside its means; a figure a bound mark opens is no value; a line the other conditions hold is no condition; two bins side by side are a run; "has any" over a column no line leaves blank is "not 0" (2026-12-01)
 
 Fresh dev's third round, the find half's misses at 59955ef6 (regress/sets/fresh_dev FD-0353..FD-0539).

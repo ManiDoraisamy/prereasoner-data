@@ -9,6 +9,38 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A reached column that restates the table's own column is not added: on the 61 fresh dev questions over workbooks of two layouts or more, first answers 44 -> 49 against main (lost none), final 53 -> 54; messy as served 111 / 114 -> 111 / 115; the demo gate 92 of 92 (2026-12-01)
+
+At the commit after aca45cf0 that lands it (`engine/program/connected.py` `_restates`), measured on aca45cf0 with only
+that change in the worktree; key head `engine/data/key_head.json` and `engine/relations.py` unchanged (ASK_FLOOR 0.05).
+Served entry: `regress.run_dev_decisions --served --record`, one run at a time. Recorded Decisions answers
+`regress/sets/calls/2026-12-01-keys-*` and the retry's `regress/sets/retry_calls/2026-12-01-keys-*`.
+
+- **The subset**: the fresh dev questions whose workbook, as the Sheets sidebar sends it (`--upload sidebar`), holds
+  two table layouts or more (61 of the 320 of `served_upload_sidebar/freshdev.jsonl.gz`), the asking floor of the key
+  fallback set per run. Right, first answer / final (the retry its mark owes):
+
+  | Run (tag) | First | Final |
+  |---|---|---|
+  | d34edf7f, the committed served records | 50 | 55 |
+  | main, ASK_FLOOR 0.05 (`keys-sub-base`) | 44 | 53 |
+  | ASK_FLOOR 0.5 (`keys-sub-050`) | 49 | 55 |
+  | no fallback (`keys-sub-noask`) | 51 | 55 |
+  | **main and the rule** (`keys-sub-dup`) | **49** | **54** |
+
+  The rule against main, first answers: won FD-0114, FD-0187, FD-0267, FD-0268, FD-0273, lost none; final: won
+  FD-0267, FD-0268, FD-0275, lost FD-0113 and FD-0115, the census workbook (DECISIONS.md: its tab reached 500 columns
+  on main, past the program store's SQLite limit, so both were very likely wrong and retried right; with the rule the
+  path answers them wrong, FD-0113 marked likely correct). No reading of the rule's run takes "Line → County",
+  "Line → Jurisdiction" or "Statewide Rank → MS-DRG Description" any more.
+- **Messy** as served (`--sets messy --upload web`, `keys-messy-dup`): 111 first / 115 final against 9d9c08df's
+  111 / 114 (`served-kbcurrency2-messy`); the one change is messy33, the same wrong first answer now very likely wrong,
+  its retry right.
+- **The held-out keys** are unchanged by construction: the rule is in the connected catalog, which `training/keys`
+  never reads.
+- **The demo gate** (`tests.test_datasets`, live Postgres, `EVAL_EXECUTION_MODES=default`): 92 of 92, the 14 chat
+  follow-ups skipped as always.
+
 ## Release 9d9c08df gated: Chrome gate 76 of 78 existing and 101 of 102 fresh; the unseen set as served 148 -> 151 of 208 (first answers 126 -> 133, every Retry clicked 159 -> 162) (2026-12-01)
 
 - **Chrome gate** on `prereasoner-api-00402-kiw` (tag `coin`), all 24 datasets, against the deployed site. Existing

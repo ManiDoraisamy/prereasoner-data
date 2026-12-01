@@ -281,7 +281,8 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     the workbook's own catalog is never changed; a key's columns follow the other table's own links, so what that
     table reaches is reached through the key too: a line's cell reads the other table's line its mapping names (the cell
     itself where the mapping names none). A key whose values repeat in the other table adds nothing (the join would
-    repeat lines), nor does a reached column no line fills."""
+    repeat lines), nor does a reached column no line fills, nor one that restates a column the table already has
+    (``_restates``: "city → country" beside the sheet's own Country). A converted amount states its unit, so it stays."""
     copies = {link.table_id: CatalogTable(link.table_id, copy.deepcopy(catalog.table(link.table_id).table), catalog.table(link.table_id).kind,
                                           catalog.table(link.table_id).adds_twice, catalog.table(link.table_id).knowledgebase)
               for link in links}
@@ -316,17 +317,16 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 if q == link.key:
                     continue
                 position = len(table.columns)
-                filled, seen = 0, set()
-                for line in held.lines:
+                cells = {}
+                for j, line in enumerate(held.lines):
                     key = cell_fold(line.cells.get(link.position)) if line.role == RECORD else None
                     key = mapped.get(key, key)
                     cell = other.lines[keys[key]].cells.get(q) if key in keys else None
                     if cell is not None:
-                        line.cells[position] = cell
-                        filled += 1
-                        seen.add(cell.value)
-                if not filled:
+                        cells[j] = cell
+                if not cells or _restates(held, cells):
                     continue
+                filled, seen = _place(held, position, cells)
                 holds[(link.table_id, position)] = (link.other, q)
                 if q in known[link.other]:
                     known[link.table_id].add(position)
@@ -337,15 +337,14 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
         name = link.header(table.columns[link.position].name)
         for at, column in enumerate(link.reaches):
             position = len(table.columns)
-            filled, seen = 0, set()
-            for line, row in zip(held.lines, reached[r]):
+            cells = {}
+            for j, (line, row) in enumerate(zip(held.lines, reached[r])):
                 cell = _cell(column.kind, row[at]) if line.role == RECORD else None
                 if cell is not None:
-                    line.cells[position] = cell
-                    filled += 1
-                    seen.add(cell.value)
-            if not filled:
+                    cells[j] = cell
+            if not cells or (isinstance(link, Link) and _restates(held, cells)):
                 continue
+            filled, seen = _place(held, position, cells)
             if isinstance(link, Link):
                 known[link.table_id].add(position)
             table.columns.append(Column(position, -1, "", ARROW.join((name, *column.path)), path=(name, *column.path),
@@ -354,6 +353,31 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id])) if table.id in copies else table
                     for table in plain.tables],
                    catalog.name, {column: _root(holds, column) for column in holds})
+
+
+def _restates(held: CatalogTable, cells: dict[int, Cell]) -> bool:
+    """Whether a reached column (its cell on each line it fills, by line) restates a column the table already has: on
+    every line it fills, that column holds the same folded cell, the comparison the keys join on (cell_fold). Such a
+    column adds no fact to the line and offers the question its own column under another name."""
+    lines = held.lines
+    same = None
+    for j, cell in cells.items():
+        value = cell_fold(cell)
+        if value is None:
+            continue
+        own = lines[j].cells
+        same = ({position for position, other in own.items() if cell_fold(other) == value} if same is None else
+                {position for position in same if cell_fold(own.get(position)) == value})
+        if not same:
+            return False
+    return bool(same)
+
+
+def _place(held: CatalogTable, position: int, cells: dict[int, Cell]) -> tuple[int, set]:
+    """Writes a reached column's cells at ``position``; its filled count and its distinct values."""
+    for j, cell in cells.items():
+        held.lines[j].cells[position] = cell
+    return len(cells), {cell.value for cell in cells.values()}
 
 
 def _root(holds: dict[tuple[str, int], tuple[str, int]], column: tuple[str, int]) -> tuple[str, int]:
