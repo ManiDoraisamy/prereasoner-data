@@ -26,7 +26,7 @@ SCAN = DATA / "corpus_scan.jsonl"
 RAW = DATA / "raw_csv"
 CACHE_F = ROOT / "training/data/wd_cache.json"                              # expansion outputs live in training/data
 OUT = ROOT / "training/data/discovered_types.json"
-UA = "PrereasonerWorldExpand/1.0 (research; mani.doraisamy@gmail.com)"
+UA = "PrereasonerWorldExpand/1.0 (research; support@guesswork.co)"
 
 # headers that are clearly NOT world entities (metadata / measures / enums / ids / free text) — they prioritize
 # which columns to spend API calls on; the TYPE decision is still made from the resolved values, not the header.

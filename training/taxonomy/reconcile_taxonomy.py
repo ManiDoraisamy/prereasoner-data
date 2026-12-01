@@ -29,7 +29,7 @@ OUT = ROOT / "training/data"
 DROP = {"Q35120", "Q136433660", "Q23958946", "Q99526405"}
 NODE_TABLE = {"Q515": "Cities", "Q123964505": "Places", "Q6256": "Countries",
               "Q35657": "States", "Q5107": "Continents", "Q11344": "Elements"}
-UA = {"User-Agent": "PrereasonerResearch/1.0 (mani.doraisamy@gmail.com)"}
+UA = {"User-Agent": "PrereasonerResearch/1.0 (support@guesswork.co)"}
 SEARCH_CACHE = OUT / "wd_class_search.json"
 VCACHE = OUT / "value_p31_cache.json"                                       # value->P31 fallback cache
 COHERENCE_THRESH = 0.80                                                     # skip incoherent clusters (cluster_coherence.py)

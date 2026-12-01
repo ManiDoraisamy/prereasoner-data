@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-UA = "PrereasonerWorldExpand/1.0 (research; mani.doraisamy@gmail.com)"
+UA = "PrereasonerWorldExpand/1.0 (research; support@guesswork.co)"
 CACHE = Path(__file__).resolve().parent.parent.parent / "training/data/p279_cache.json"
 
 # (qid, friendly, marker) — existing world tables + the discovered types
