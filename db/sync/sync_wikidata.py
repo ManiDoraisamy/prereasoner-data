@@ -316,11 +316,11 @@ def main():
     min_pop = 100000 if a.high_only else a.min_pop
 
     cn = connect(); cur = cn.cursor()
-    ensure_schema(cn)
-    if a.regions:
+    if a.regions:                                    # the staging tables exist: their regions only, no schema applied
         sync_regions(cn)
         cn.close()
         return
+    ensure_schema(cn)
     if a.reset:
         cur.execute("TRUNCATE settlement,country,admin,continent,currency,element,timezone,entity_label")
         cn.commit(); print("reset: truncated world tables", flush=True)
