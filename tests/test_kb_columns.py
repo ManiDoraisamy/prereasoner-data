@@ -819,9 +819,29 @@ def test_semtab_scores_as_semtab_publishes_them():
     assert (cta["annotated"], cta["score"], cta["exact"], cta["precision"], cta["recall"]) == (1, 0.8, 0, 0.8, 0.4), cta
 
 
+def test_semtab_scores_a_pinned_city_column_row_by_row():
+    """The served join pins each (city, row's key cell) pair (engine/entities.py _city_disamb_pairs), so 'Springfield'
+    beside 'Missouri' joins Springfield, Missouri while the column's pick, the city of most of its rows, is
+    Springfield, Massachusetts. The SemTab runner scored the pick on every row (SemTab table G04AXW0O: 180 cells the
+    join serves right counted wrong); it scores the pinned pair, none where the join drops the row, and keeps the
+    per-cell score apart."""
+    from regress.run_semtab import annotate
+
+    table = {"columns": ["City", "State"], "rows": [["Springfield", "Massachusetts"], ["Springfield", "Missouri"],
+                                                    ["Springfield", "Oregon"], ["Akron", "Ohio"]]}
+    found = ({"City": {"Springfield": "Q49158", "Akron": "Q163132"}},
+             {"City": ("State", {("Springfield", "Massachusetts"): "Q49158", ("Springfield", "Missouri"): "Q135615",
+                                 ("Akron", "Ohio"): "Q163132"})})
+    targets = [(1, 0), (2, 0), (3, 0), (4, 0)]
+    assert annotate(table["rows"], table, targets, found) == {"1,0": "Q49158", "2,0": "Q135615", "4,0": "Q163132"}
+    assert annotate(table["rows"], table, targets, found, by_row=False) == {
+        "1,0": "Q49158", "2,0": "Q49158", "3,0": "Q49158", "4,0": "Q163132"}
+
+
 TESTS = [
     test_a_city_cell_names_its_names_primary_city_then_the_most_populous,
     test_semtab_scores_as_semtab_publishes_them,
+    test_semtab_scores_a_pinned_city_column_row_by_row,
     test_a_cell_reaches_its_nearest_word_by_meaning,
     test_a_floor_is_its_tables_own,
     test_a_cells_nearest_word_is_computed_once,

@@ -844,9 +844,12 @@ the table the head names for the whole column ("Washington, DC" among cities is 
 knowledgebase row names the entities its other fields name (`_references`, `_qualifiers`: "Plymouth, Massachusetts" is
 the Plymouth whose row names Massachusetts); a cell whose head names no entity of the column's table joins it through a
 field of that table ("Adair County, Kentucky" joins the state table as Kentucky) and is itself none of its entities
-(`identity`). A city column is tied the same way to the country or state column of its rows when the knowledgebase's
-keys hold between the two (`_row_context`): each (city, row cell) pair keeps its city for the row-by-row join
-(`engine/entities.py` `_city_disamb_pairs`, `context_column`) and the city cell its pick in most of its rows. A city is a
+(`identity`). A city column is tied the same way to the country and state columns of its rows where the knowledgebase's
+keys hold between them (`_row_context`): every such key narrows a cell's candidates in its row, and each (city, row
+cell) pair of the finest key, the one naming the most entities, keeps its city for the row-by-row join
+(`engine/entities.py` `_city_disamb_pairs`, `context_column`); the city cell takes its pick in most of its rows. A
+city's state key is its located-in entity (`db/sync/sync_wikidata.py --regions`, projected by
+`db/sync/build_qid_world.py`). A city is a
 name's primary city only under its own name (`_city_matches`), and a name two entities share names the entity whose own
 name it is first (`_name_matches`, `_resolve_world_qids`). The typing record adds `composite`, `row_type` (each form and
 its fields' types) and `key`.

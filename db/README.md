@@ -143,6 +143,11 @@ python db/sync/mirror_schema.py                      # optional: discover/pre-cr
 python db/sync/build_wikipedia.py                    # optional: pre-create empty qid-PK entity tables
 ```
 
+Both syncs place each settlement in its region (`settlement.region_qid`: the first-level subdivision its
+administrative entity is or lies in), which `build_qid_world` projects as the city's located-in entity, the key that
+tells Springfield, Massachusetts from Springfield, Missouri. `python -m db.sync.sync_wikidata --regions` refreshes only
+that (~45 minutes of WDQS; it holds no lock or connection while it reads), then rebuild the projection.
+
 `import_dump.py` is a legacy alternative bulk import from the
 `philippesaade/wikidata` HF parquet dump (resumable, `CHUNK_DIR` env controls the
 chunk cache dir). The importer pins an immutable dataset revision; the WDQS path above has

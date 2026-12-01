@@ -13,10 +13,15 @@ _resolve_world_qids).
 * CTA, named: a target column's annotation is the Wikidata class (knowledgebase."types") of the table the head, or
   the Decisions API where the head is silent, names for it.
 * CTA, joined: the same for the columns that join the table they are named (the share gate passed).
-* CEA, served: a target cell's QID is the entity serving joins it to: in a city column the city its word names that
-  serving picks (engine/entities.py _city_pairs, city_of), in a country or state column its canonical name's QID
-  (_name_pairs, _canonical_names), in a column of any other table its word's QID (_resolve_world_qids); a cell of a
-  column that joins nothing has none.
+* CEA, served: a target cell's QID is the entity serving joins its row to: in a city column whose rows hold a key
+  column (a country or state column the knowledgebase's keys tie to it, engine/knowledge_query.py _row_context) the
+  city the join pins for the (cell, the row's key cell) pair, and none where the pair has none, as the join drops
+  that row (engine/entities.py context_column, _city_disamb_pairs); in another city column the city its word names
+  that serving picks (_city_pairs, city_of); in a country or state column its canonical name's QID (_name_pairs,
+  _canonical_names); in a column of any other table its word's QID (_resolve_world_qids); a cell of a column that
+  joins nothing has none.
+* CEA, served, by cell: the same with one entity per city cell, the pick of most of its rows (_city_pairs), as the
+  runs before 2026-12-02 scored every city column; kept to compare with them.
 * CEA, given the table (an oracle ablation, labelled so: it reads the ground truth's types): the head is replaced by
   the ground truth's type, as the one of our tables SemTab's CTA score rates highest for it, and every such column
   joins; the cells are then matched and looked up exactly as served. It measures the cell step alone.
@@ -129,18 +134,23 @@ def given_head(world, named: dict[str, str]):
         kb_columns_module.decide_tables = held
 
 
-def entities_of(world, table: dict, preparation: TablePreparation) -> dict[str, dict]:
+def entities_of(world, table: dict, preparation: TablePreparation) -> tuple[dict[str, dict], dict[str, tuple]]:
     """The entity each cell of each joined column is, read from ``preparation`` by serving's own pairs (_city_pairs,
-    _name_pairs: the mapping the request's links join through) and its non-geographic matches: {column: {cell: QID}}.
-    A composite column's cell is the entity its head field names (its ``identity``), not the entity a field of it
-    joins ('Adair County, Kentucky' joins the state table as Kentucky and is no state)."""
+    _name_pairs: the mapping the request's links join through) and its non-geographic matches: {column: {cell: QID}};
+    and, for a city column whose join pins each (cell, row's key cell) pair (context_column, _city_disamb_pairs),
+    {column: (the key column, {(cell, key cell): QID})}. A composite column's cell is the entity its head field names
+    (its ``identity``), not the entity a field of it joins ('Adair County, Kentucky' joins the state table as Kentucky
+    and is no state)."""
     world._prepared = lambda _table: preparation
-    out = {}
+    out, pinned = {}, {}
     try:
         for (_name, column), world_table in sorted(preparation.routes.items()):
             identity = preparation.columns.get(column, {}).get("identity")
             if WORLD_TABLE_TYPE.get(world_table) == "city":
                 out[column] = dict(identity) if identity is not None else dict(world._city_pairs([table], table["name"], column))
+                key = world.context_column([table], table["name"], column) if identity is None else None
+                if key:
+                    pinned[column] = (key, dict(world._city_disamb_pairs([table], table["name"], column, key)))
             else:
                 names = preparation.columns.get(column, {}).get("names", {})
                 pairs = identity.items() if identity is not None else world._name_pairs([table], table["name"], column)
@@ -149,15 +159,23 @@ def entities_of(world, table: dict, preparation: TablePreparation) -> dict[str, 
             out[column] = dict(held["matches"])
     finally:
         del world._prepared
-    return {column: {cell: qid for cell, qid in cells.items() if qid} for column, cells in out.items()}
+    return {column: {cell: qid for cell, qid in cells.items() if qid} for column, cells in out.items()}, pinned
 
 
-def annotate(cells: dict, table: dict, targets: list, found: dict[str, dict]) -> dict[str, str]:
-    """The targets' QIDs: {"row,column": QID} for each target (row counting the header as 0) whose cell has one."""
+def annotate(cells: dict, table: dict, targets: list, found: tuple[dict, dict], by_row: bool = True) -> dict[str, str]:
+    """The targets' QIDs: {"row,column": QID} for each target (row counting the header as 0) whose cell has one; a
+    pinned city column's (``entities_of``) by its row's pair unless ``by_row`` is off."""
+    found, pinned = found
     out = {}
     for row, column in targets:
         name = table["columns"][column]
-        qid = found.get(name, {}).get(str(cells[row - 1][column]))
+        cell = str(cells[row - 1][column])
+        if by_row and name in pinned:
+            key, pairs = pinned[name]
+            at = table["columns"].index(key)
+            qid = pairs.get((cell, str(cells[row - 1][at]))) if at < len(cells[row - 1]) else None
+        else:
+            qid = found.get(name, {}).get(cell)
         if qid:
             out[f"{row},{column}"] = qid
     return out
@@ -168,7 +186,9 @@ def measure(world, tid: str, text: str, targets: list, given: dict) -> dict:
     table = normalize_tables([csv_table(text, tid)])[0]
     started = time.time()
     preparation = world._prepared(table)
-    served = annotate(table["rows"], table, targets, entities_of(world, table, preparation))
+    found = entities_of(world, table, preparation)
+    served = annotate(table["rows"], table, targets, found)
+    by_cell = annotate(table["rows"], table, targets, found, by_row=False)
     served_seconds = time.time() - started
     named = {table["columns"][column]: label for (_t, column), (label, _score) in given.items()}
     oracle = {}
@@ -176,7 +196,7 @@ def measure(world, tid: str, text: str, targets: list, given: dict) -> dict:
         with given_head(world, named):
             record = world.prepare_table(table)
         oracle = annotate(table["rows"], table, targets, entities_of(world, table, TablePreparation("given", "given", record)))
-    return {"table": tid, "typing": preparation.typing, "served": served, "given": oracle,
+    return {"table": tid, "typing": preparation.typing, "served": served, "served_by_cell": by_cell, "given": oracle,
             "columns": table["columns"], "seconds": round(served_seconds, 2), "given_seconds": round(time.time() - started - served_seconds, 2)}
 
 
@@ -185,7 +205,7 @@ def totals(data: dict, held: dict[str, str], given: dict, measured: list[dict]) 
     done = {row["table"] for row in measured}
     cea = {cell: entity for cell, entity in data["cea"].items() if cell[0] in done}
     cta = {column: types for column, types in data["cta"].items() if column[0] in done}
-    named, joined, sources, served, oracle = {}, {}, Counter(), {}, {}
+    named, joined, sources, served, by_cell, oracle = {}, {}, Counter(), {}, {}, {}
     for row in measured:
         at = {name: index for index, name in enumerate(row["columns"])}
         for record in row["typing"]:
@@ -195,7 +215,7 @@ def totals(data: dict, held: dict[str, str], given: dict, measured: list[dict]) 
                 sources[record["named_by"]] += 1
                 if record["joined"]:
                     joined[column] = held[record["table_named"]]
-        for into, kept in ((served, row["served"]), (oracle, row["given"])):
+        for into, kept in ((served, row["served"]), (by_cell, row.get("served_by_cell", row["served"])), (oracle, row["given"])):
             for key, qid in kept.items():
                 r, c = map(int, key.split(","))
                 into[(row["table"], r, c)] = qid
@@ -205,6 +225,7 @@ def totals(data: dict, held: dict[str, str], given: dict, measured: list[dict]) 
         "cta_named": eval_sets.semtab_cta_score(cta, named, data["ancestors"], data["descendants"]) | {"named_by": dict(sources)},
         "cta_joined": eval_sets.semtab_cta_score(cta, joined, data["ancestors"], data["descendants"]),
         "cea_served": eval_sets.semtab_cea_score(cea, served),
+        "cea_served_by_cell": eval_sets.semtab_cea_score(cea, by_cell),
         "cea_given_table": eval_sets.semtab_cea_score(cea, oracle),
         "cea_given_table_on_its_columns": eval_sets.semtab_cea_score(given_cea, oracle),
         "seconds": round(sum(row["seconds"] for row in measured), 1),
