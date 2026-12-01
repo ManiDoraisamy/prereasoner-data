@@ -549,11 +549,55 @@ def _discover_fks(tables, min_incl):
     for slot, (parent_table, parent, chosen) in decide_keys(tables, asks).items():
         best[slot] = (chosen, parent_table, parent, held[(*slot, parent_table, parent)][1])
     order = {(table["name"], column): (t, c) for t, table in enumerate(tables) for c, column in enumerate(table["columns"])}
+    best = _one_relation_per_pairing(tables, best, order)
     fks = []
     for (child_table, child), (p, parent_table, parent, exact) in sorted(best.items(), key=lambda item: order[item[0]]):
         fks.append({"from_table": child_table, "from_col": child, "to_table": parent_table, "to_col": parent,
                     "conf": round(p, 2), "inclusion": round(exact, 2), "mapped": exact < min_incl})
     return fks
+
+
+def _row_pairing(tables, child_table, child, parent_table, parent) -> set:
+    """The rows a key pairs: (child row, parent row) for each child cell whose format a parent cell holds (format_key),
+    the parent's cells being distinct."""
+    named = {table["name"]: table for table in tables}
+    rows_of = {}
+    for y, cell in enumerate(cells(named[parent_table], named[parent_table]["columns"].index(parent))):
+        rows_of.setdefault(format_key(cell), y)
+    rows_of.pop(None, None)
+    return {(x, rows_of[k]) for x, cell in enumerate(cells(named[child_table], named[child_table]["columns"].index(child)))
+            if (k := format_key(cell)) in rows_of}
+
+
+def _one_relation_per_pairing(tables, best: dict, order: dict) -> dict:
+    """``best`` ({(child table, child column): (probability, parent table, parent column, exact share)}) with one key a
+    relation: two tables are related by which rows of the one go with which rows of the other, and a key that pairs no
+    row the more probable keys between the same two tables (either way) do not already pair restates their relation and
+    is dropped. Tabs that describe the same things repeat their figures: a workbook's tabs of per-state statistics each
+    hold the state's total consumers, unique in its tab, and the totals were read as keys between the tabs beside the
+    state (fresh dev's CMS marketplace workbook, 2026-12-01; the Decisions API took them at 0.91 to 0.97): each pairs the
+    tabs' rows as the state does. Two keys pairing different rows (an origin and a destination) are two relations. A key
+    and its own reverse (one column of each table, either way) are left to ``relate``, which keeps the first; a key that
+    pairs rows only by meaning (none by format) is kept."""
+    pairs: dict = {}
+    for slot, (_p, parent_table, _parent, _exact) in best.items():
+        pairs.setdefault(frozenset((slot[0], parent_table)), []).append(slot)
+    kept = dict(best)
+    for between, slots in pairs.items():
+        if len(slots) < 2 or len(between) < 2:
+            continue
+        first = min(between)
+        held: list[tuple[set, tuple]] = []
+        for slot in sorted(slots, key=lambda s: (-best[s][0], order[s])):
+            _p, parent_table, parent, _exact = best[slot]
+            pairing = _row_pairing(tables, slot[0], slot[1], parent_table, parent)
+            pairing = pairing if slot[0] == first else {(y, x) for x, y in pairing}
+            columns = frozenset((slot, (parent_table, parent)))
+            if pairing and any(pairing <= other for other, kept_columns in held if kept_columns != columns):
+                del kept[slot]
+            else:
+                held.append((pairing, columns))
+    return kept
 
 
 def decide_keys(tables, asks: dict) -> dict:

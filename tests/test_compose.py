@@ -311,6 +311,54 @@ def test_keys_compare_once_their_format_is_set_aside():
     assert format_key("1e999999") == "t1e999999" and format_key("1E-999999") == "t1e999999"
 
 
+STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois"]
+CONSUMERS = [190112, 27100, 325567, 103223, 44658, 4211902, 1305114, 22340, 101945, 398814]
+
+
+def _state_tabs():
+    """Two tabs of one workbook about the same states (fresh dev's CMS marketplace workbook, shrunk): each holds the
+    state's total consumers, the same figure in both and unique in each."""
+    enrollment = {"name": "2_by_enrollment_status", "columns": ["State Name", "Platform", "Number of Consumers", "New Consumers"],
+                  "rows": [[state, "HC.gov", total, total // 7] for state, total in zip(STATES, CONSUMERS)]}
+    premium = {"name": "5_by_premium", "columns": ["State Name", "Platform", "Number of Consumers", "Average Premium"],
+               "rows": [[state, "HC.gov", total, 400 + i * 13] for i, (state, total) in enumerate(zip(STATES, CONSUMERS))]}
+    return enrollment, premium
+
+
+def test_keys_that_pair_the_same_rows_are_one_relation():
+    """engine/relations.py _one_relation_per_pairing: two tables are related by which rows go with which. Tabs about the
+    same states repeat each state's total, unique in each tab, and the totals were read as keys between the tabs beside the
+    state, both ways (fresh dev FD-0021..0024, 2026-12-01: the Decisions API took them at 0.91 to 0.97). Each pairs the
+    tabs' rows as the state does, so the most probable key stands for the relation and the totals are dropped. Contrast:
+    a flight's origin and its destination pair a flight with two different airports, and both keys stand."""
+    from engine.relations import _one_relation_per_pairing
+    enrollment, premium = _state_tabs()
+    tables = [enrollment, premium]
+    order = {(t["name"], c): (i, j) for i, t in enumerate(tables) for j, c in enumerate(t["columns"])}
+    best = {("5_by_premium", "State Name"): (1.0, "2_by_enrollment_status", "State Name", 1.0),
+            ("5_by_premium", "Number of Consumers"): (0.96, "2_by_enrollment_status", "Number of Consumers", 1.0),
+            ("2_by_enrollment_status", "Number of Consumers"): (0.97, "5_by_premium", "Number of Consumers", 1.0)}
+    assert list(_one_relation_per_pairing(tables, best, order)) == [("5_by_premium", "State Name")]
+    airports = {"name": "airports", "columns": ["code", "city"], "rows": [["JFK", "New York"], ["LAX", "Los Angeles"], ["ORD", "Chicago"]]}
+    flights = {"name": "flights", "columns": ["flight", "origin", "destination"],
+               "rows": [["AA1", "JFK", "LAX"], ["AA2", "LAX", "ORD"], ["AA3", "ORD", "JFK"], ["AA4", "JFK", "ORD"]]}
+    tables = [airports, flights]
+    order = {(t["name"], c): (i, j) for i, t in enumerate(tables) for j, c in enumerate(t["columns"])}
+    best = {("flights", "origin"): (0.99, "airports", "code", 1.0), ("flights", "destination"): (0.98, "airports", "code", 1.0)}
+    assert _one_relation_per_pairing(tables, best, order) == best
+
+
+def test_a_figure_two_tabs_repeat_is_no_key_between_them():
+    """The repeated totals of two tabs about the same states, through discover_fks: the state relates the tabs (a key
+    between two columns of distinct values is listed both ways, and relate keeps one) and no total is a key (on
+    59955ef6 the CMS workbook's tabs were keyed by their totals beside the state)."""
+    from engine.relations import relate
+    enrollment, premium = _state_tabs()
+    edges = discover_fks([enrollment, premium])         # engine/joins.py: (child, column, parent, column)
+    assert edges and all(edge[1] == edge[3] == "State Name" for edge in edges), edges
+    assert [(e["from_col"], e["to_col"]) for e in relate([enrollment, premium])["fks"]] == [("State Name", "State Name")]
+
+
 def test_a_keys_mapping_names_each_cells_parent_by_value_format_and_meaning():
     """engine/relations.py key_mapping: each distinct child cell's parent cell — the one equal to it as the join
     compares them, else the one of its format, else for text its nearest parent cell by meaning at the middle floor and
@@ -1125,6 +1173,8 @@ TESTS = [
     test_a_keys_role_naming_another_table_is_no_reference_to_a_third,
     test_keys_compare_once_their_format_is_set_aside,
     test_a_keys_mapping_names_each_cells_parent_by_value_format_and_meaning,
+    test_keys_that_pair_the_same_rows_are_one_relation,
+    test_a_figure_two_tabs_repeat_is_no_key_between_them,
 ]
 
 

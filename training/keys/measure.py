@@ -84,7 +84,8 @@ def main(argv: list[str] | None = None) -> None:
             report[f"{corpus}:{mode}"] = {**dict(counts), "of": total}
             print(f"{corpus:6s} {mode:8s} right {counts['right']:3d} wrong {counts['wrong']:3d} undecided {counts['undecided']:3d} "
                   f"missed {counts['missed']:3d} of {total}   (Decisions calls: {dict(sent)})", flush=True)
-    prepared.WORD_ENCODER.save()
+    if prepared.WORD_ENCODER.added:
+        prepared.WORD_ENCODER.save()
     name = f"measure-{Path(args.head).stem if args.head else 'promoted'}-{relations.DECIDE_FLOOR:g}{'-question' if args.question else ''}.json"
     (folder / name).write_text(json.dumps({"head": str(args.head or relations.KEY_HEAD), "decide_floor": relations.DECIDE_FLOOR,
                                            "report": report, "calls": dict(sent)}, indent=1), encoding="utf-8")
