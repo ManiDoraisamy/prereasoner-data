@@ -56,7 +56,7 @@ from engine.program.names import (BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, L
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
 from engine.program.words import YEARS_FROM
-from engine.sheet.names import P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR
+from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR
 
 W = 2.0                    # an API probability's weight on the decoder's reading
 # The answer's mark is the choice's own probability of it, in four levels (owner, 2026-11-27: the answer and its mark
@@ -722,7 +722,12 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
     And the columns the question lists one by one ("across ages 1-4, 5-14 and 15-24"), at the sum of their terms: the
     answer's columns read at NAMED_PEERS_SHARE of its likeliest or more, when they are NAMED_PEERS_LEAST or more number
     columns of one table's peer set, short of the whole set, and together hold NAMED_PEERS_MASS of the answer. A measure
-    answer spread thin over lookalike columns lists none."""
+    answer spread thin over lookalike columns lists none.
+    And the run between two columns of an ordered axis (periods or a sequence across) the answer reads as its two
+    likeliest, at the sum of their terms, where a column stands between them: "average annual beet sugar production
+    from 2016/17 through 2020/21" reads the two years it names, and the years between them are the run it asks; read
+    as the two added ("2016/17 plus 2020/21") it was never built (fresh dev FD-0402, FD-0438, 2026-12-01). Both are
+    offered: two years may also be the two the question adds."""
     probabilities, mapping = fields.get("measure") or {}, record.options.get("measure") or {}
     read = {name: probabilities.get(option, 0.0) for option, name in mapping.items()}
     if not read or max(read.values()) <= 0.0:
@@ -744,6 +749,13 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
             if names.get(total) == likeliest and scores.get(likeliest, 0.0) > 0:
                 hold(table.id, members, scores[likeliest])
         held = tuple(position for position, name in names.items() if name in listed)
+        ends = sorted(held, key=lambda position: (-read[names[position]], position))[:2]
+        if len(ends) == 2 and sum(read[names[position]] for position in ends) >= NAMED_PEERS_MASS:
+            low, high = sorted(ends)
+            for axis in table.table.axes:
+                run = tuple(position for position in axis.positions if low <= position <= high)
+                if axis.kind in (AXIS_PERIOD, AXIS_SEQUENCE) and low in axis.positions and high in axis.positions and len(run) > 2:
+                    hold(table.id, run, sum(scores.get(names[position], 0.0) for position in ends))
         if len(held) < max(NAMED_PEERS_LEAST, len(listed)) or sum(read[names[position]] for position in held) < NAMED_PEERS_MASS:
             continue
         if any(set(held) < set(peers) for peers in index.peer_sets):
@@ -797,11 +809,18 @@ def composed_period_scores(scores: Mapping[str, float], record: ReadingRecord, f
             span = period_from_name(name.split(":", 1)[1])
             if span.kind in (P_MONTH, P_QUARTER) and span.start and term(span_p, option) > 0:
                 named.append((term(span_p, option), span))
+    relation = max(DATE_RELATIONS, key=lambda r: relation_p.get(r, 0.0)) if relation_p else "on"
+    held = term(relation_p, relation) if relation_p else 0.0
+    if relation == "between" and held > 0 and len(named) < 2:
+        # "fourth quarters from 2020 to 2024": the years the reading holds are the two ends when the period question
+        # names fewer than two periods (it read 2020-q4 and 2024-q4 under none; fresh dev FD-0430, 2026-12-01)
+        years = [(score, period_from_name(name.split(":", 1)[1])) for name, score in scores.items()
+                 if name.startswith(f"{SLOT_PERIOD}:") and score > 0 and name.split(":", 1)[1].isdigit()]
+        if len({span.start for _, span in years}) >= 2:
+            named = years
     if not named:
         return dict(scores)
     named.sort(key=lambda item: (-item[0], item[1].start))
-    relation = max(DATE_RELATIONS, key=lambda r: relation_p.get(r, 0.0)) if relation_p else "on"
-    held = term(relation_p, relation) if relation_p else 0.0
     added: dict[str, float] = {}
     if held <= 0 or relation == "on":
         added = {span.name: t for t, span in named if span.kind == P_DAY}

@@ -22,7 +22,7 @@ from engine.sheet.names import (AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENC
                                 P_DAY, P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_KEY_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
                                 STRAY_ERROR, STRAY_LABEL, STRAY_MARKER, STRAY_NOTE, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TITLE, TOTAL, V_BLANK, V_BOOL, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
 from engine.sheet.payload import TabPayload
-from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, digit_period, figure_share, number_with_word, parse_period, quantity_of, section_year, year_number
+from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, digit_period, figure_share, number_with_word, parse_period, quantity_of, section_year, split_year, year_number
 
 _UNIT_IN_NAME = re.compile(r"\(([^()]{1,12})\)\s*$")
 _DATE_IN_TEXT = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b")     # a date written in digits; a month in words is no date here
@@ -1317,7 +1317,8 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
         cell = grid.rows[name_rows[-1]].get(column.col) if name_rows else None
         if cell is not None:
             period = cell.period or (parse_period(str(cell.value)) if cell.kind == V_TEXT else None)
-            header_grain[column.position] = period.kind if period is not None else P_YEAR if cell.kind == V_NUMBER and year_number(cell.value) else None
+            year = (cell.kind == V_NUMBER and year_number(cell.value)) or (cell.kind == V_TEXT and split_year(str(cell.value)) is not None)
+            header_grain[column.position] = period.kind if period is not None else P_YEAR if year else None
             if cell.kind == V_NUMBER and float(cell.value).is_integer():
                 sequence[column.position] = cell.value
     _printed_row_totals(columns, records)

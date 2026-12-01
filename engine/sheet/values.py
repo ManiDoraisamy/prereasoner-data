@@ -247,6 +247,19 @@ def figure_share(text: str) -> float:
     return sum(mark.isdigit() for mark in marks) / len(marks) if marks else 0.0
 
 
+_SPLIT_YEAR = re.compile(r"(\d{4})\s*[-–/]\s*(\d{2}|\d{4})")
+
+
+def split_year(text: str) -> int | None:
+    """A season or a fiscal year written as the two calendar years it spans ("2016/17", "1999-00", "2016–2017"): its
+    first year; None for any other text. A header of such years names a period as a year does (compiler._axes)."""
+    m = _SPLIT_YEAR.fullmatch(text.strip())
+    if not m:
+        return None
+    first, second = int(m[1]), int(m[2])
+    return first if 1900 <= first <= 2100 and second in (first + 1, (first + 1) % 100) else None
+
+
 def year_number(value: float) -> bool:
     """A number that reads as a year when it sits where a label sits."""
     return float(value).is_integer() and 1900 <= value <= 2100

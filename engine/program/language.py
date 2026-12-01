@@ -719,14 +719,34 @@ def _compares_with(condition: Condition, number: float) -> bool:
     return False
 
 
-def is_sound(program: Program) -> bool:
-    """A program that says something: a column does not rank or show under a condition fixing that same column to one value, nor group or rank by itself. Conditions are free otherwise: a measure may compare with a number (61.2), a list may hold a word (18.2)."""
+_SEVERAL = (Compare, Between, CompareColumns, CompareLine, OneOf)
+
+
+def _ranges_one_line(where: tuple[Condition, ...]) -> bool:
+    """Do the conditions pin a line by its label and also keep several lines, by a comparison of their figures or by
+    values they name? A total, an average or a count ranges over the lines its conditions keep; on the line a label
+    names there is one line to range over, and the condition beside it no longer chooses which lines count. "The
+    combined emissions of the categories that produced less than 100 thousand tons" read as "the total of 2023 where
+    2023 is below 100000 and on the line 'total without wildfires'" (fresh dev FD-0403), "the contracts of plan types
+    with over 100k enrollees" as "the total of Count where Drug Plan is above 100000 and on the line 'local ccp'"
+    (FD-0523), "the combined consumption of Africa, the Middle East and Non-OECD Americas" as "the total of 2040 where
+    Region is Africa or Middle East or Non-OECD Americas and on the line 'middle east'" (FD-0228): 26 of the 35 such
+    readings served on fresh dev were wrong (2026-12-01)."""
+    return any(isinstance(condition, OnLine) for condition in where) and any(isinstance(condition, _SEVERAL) for condition in where)
+
+
+def is_sound(program: Program, *, in_check: bool = False) -> bool:
+    """A program that says something: a column does not rank or show under a condition fixing that same column to one value, nor group or rank by itself. Conditions are free otherwise: a measure may compare with a number (61.2), a list may hold a word (18.2).
+    A total, an average or a count does not range over one line its label pins while a comparison keeps lines
+    (_ranges_one_line); inside a check (in_check) it may: "did the line's figure pass" is the check's own question."""
     if isinstance(program, Stated):
-        return is_sound(program.figure)
+        return is_sound(program.figure, in_check=in_check)
     if isinstance(program, Calc):
-        return is_sound(program.left) and is_sound(program.right)
+        return is_sound(program.left, in_check=in_check) and is_sound(program.right, in_check=in_check)
     if isinstance(program, Check):
-        return all(is_sound(side) for side in _sides(program))
+        return all(is_sound(side, in_check=True) for side in _sides(program))
+    if isinstance(program, (Agg, Breakdown)) and not in_check and _ranges_one_line(program.where):
+        return False
     fixed = {condition.column for condition in program.where if isinstance(condition, Equals)}
     if isinstance(program, Show):           # the line after Bo's may show the column that names Bo; no key is absent from itself
         if program.absent is not None and any(isinstance(condition, Equals) and condition.column == program.absent.by for condition in program.absent.where):
