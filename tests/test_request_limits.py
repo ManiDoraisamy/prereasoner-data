@@ -1150,6 +1150,52 @@ def test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata():
             raise AssertionError("a row map for different CSV rows entered the parsed source cache")
 
 
+def test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap():
+    """The census workbook as the clients sent it at b57b802a: its tab holds state-to-state flows (A to D), a blank
+    column, and the movers by state (F to L), and the importer named the blank column "Column E", so the sheet compiler
+    found no gap and read one table of 2,704 lines with the 52 states' figures on its first lines. The importer
+    (web/public/lib/workbook-import.js) sends such a column with an empty header cell and binds it by the name the
+    engine gives that cell (engine/column_names.py canonical_columns: its place in the CSV, a clash shortened with it);
+    the upload is accepted as the importer sends it, and the compiler cuts the two tables there. A map that binds the
+    gap by its sheet letter, past column A, is not the CSV's own columns and is refused."""
+    from engine import server
+    from engine.program.catalog import Catalog
+    from engine.sheet import compile_workbook, workbook_from_json
+
+    def meta(range_, bindings):
+        return {"sourceSheet": "S", "sourceRange": range_, "headerRow": 1,
+                "sourceRows": {"encoding": "ranges", "count": 2, "ranges": [[0, 2, 2]]},
+                "columnBindings": [{"name": name, "column": column} for name, column in bindings]}
+
+    # as the importer sends them (web/tests/workbook_import.test.js pins the same CSV and map)
+    beside = {"name": "flows", "data": "From,To,Estimate,,State,In-movers\nOhio,Iowa,12,,Ohio,40\nIowa,Ohio,7,,Iowa,33",
+              "import": meta("A1:F3", [("From", "A"), ("To", "B"), ("Estimate", "C"), ("Column D", "D"), ("State", "E"), ("In-movers", "F")])}
+    clash = {"name": "offset", "data": "State,Amount,Column D,,Region,Total\nCA,1,9,,West,5\nNY,2,8,,East,7",
+             "import": meta("B1:G3", [("State", "B"), ("Amount", "C"), ("Column D [column C]", "D"), ("Column D [column D]", "E"),
+                                      ("Region", "F"), ("Total", "G")])}
+    with patch.dict(server._PARSED_TABLES, {}, clear=True):
+        for sheet in (beside, clash):
+            table = server._parsed_tables([sheet])[0]
+            assert table["columns"] == [binding["name"] for binding in sheet["import"]["columnBindings"]], table["columns"]
+        table = server._parsed_tables([beside])[0]
+        assert table["grid"]["rows"][0][3] == "", "the gap reaches the compiler as an empty header cell"
+        catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [table["grid"]]})))
+        assert [[column.name for column in compiled.columns] for compiled in catalog.tables] == [["From", "To", "Estimate"], ["State", "In-movers"]], \
+            [[column.name for column in compiled.columns] for compiled in catalog.tables]
+        named = {**beside, "data": beside["data"].replace(",,State", ",Column D,State", 1)}     # as the importer sent it before
+        grid = server._parsed_tables([named])[0]["grid"]
+        assert len(Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [grid]}))).tables) == 1, \
+            "a blank column named in the header hides the gap"
+        lettered = {**clash, "import": meta("B1:G3", [("State", "B"), ("Amount", "C"), ("Column D [column C]", "D"), ("Column E", "E"),
+                                                      ("Region", "F"), ("Total", "G")])}
+        try:
+            server._parsed_tables([lettered])
+        except RequestValidationError:
+            pass
+        else:
+            raise AssertionError("a map naming the gap by its sheet letter matched the CSV's columns")
+
+
 def test_physical_columns_obey_excel_bounds_even_without_a_declared_range():
     from engine.request_validation import RequestValidationError, validate_import_metadata
 
@@ -1170,6 +1216,7 @@ def test_physical_columns_obey_excel_bounds_even_without_a_declared_range():
 TESTS = [
     test_an_answer_leaves_nothing_to_settle,
     test_physical_columns_obey_excel_bounds_even_without_a_declared_range,
+    test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap,
     test_physical_import_metadata_survives_validation_storage_and_source_identity,
     test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata,
     test_a_new_accounts_concurrent_first_requests_share_one_principal,

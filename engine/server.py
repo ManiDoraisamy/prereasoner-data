@@ -51,7 +51,7 @@ from engine.analysis import (
     analysis_input_hash,
     decorate_analysis_response,
 )
-from engine.auth import _bearer, _verify_principal
+from engine.auth import _bearer, _verify_principal, is_api_principal
 from engine import llm
 from engine.config import HOST, PORT
 from engine.conversations import (
@@ -464,7 +464,9 @@ class H(BaseHTTPRequestHandler):
             self._send(500, json_dumps({"error": "internal server error"}))
 
     def _post_conv_sync(self):
-        """POST /api/conversation/sync updates source data but deliberately does not run analysis."""
+        """POST /api/conversation/sync updates source data but deliberately does not run analysis. An API key's chat
+        names its conversation by ``conversation_key`` (engine/conversations.py keyed_conversation_id) instead of an
+        id: the chat completions a router resends whole carry no id of ours."""
         try:
             req = self._read_json()
             if req is None:
@@ -477,7 +479,10 @@ class H(BaseHTTPRequestHandler):
                 question = req.get("question") or ""
                 if not isinstance(question, str):
                     raise RequestValidationError("question must be text")
-                synced = sync_conversation_source(sub, req.get("id", ""), tables, question[:2000])
+                key = req.get("conversation_key")
+                if key is not None and not is_api_principal(sub):
+                    raise RequestValidationError("a conversation key names an API key's chat")
+                synced = sync_conversation_source(sub, req.get("id", ""), tables, question[:2000], key=key)
                 self._send(200, json_dumps(synced))
                 if MODEL is not None:
                     # The first question finds its tables prepared (engine/prepared.py), and their rows parsed

@@ -39,6 +39,64 @@ not on Schema.org or the encoder's structural names.
   them. Both wait on `sync_wikidata.py`'s Wikidata User-Agent, which carries a personal contact address: the
   session's privacy guard refuses to run or edit any sync command that reads it.
 
+## An API key's chat completions are the web chat's own turn: OpenAI-compatible, CSV attached, one conversation per chat (2026-12-01)
+
+The owner's order (2026-12-01): build the OpenAI-compatible chat endpoint with CSV attachments for OpenRouter, and
+when a CSV is attached, check whether the table is already there and needs an incremental update or a full sync.
+
+- **One path.** `POST /v1/chat/completions` (`orchestrator/server.py`, the request read and the reply written by
+  `orchestrator/openai_api.py`) turns a request into the web chat's turn inputs, bounds them with the web chat's
+  validator (`validate_chat_request`), uploads the tables by `/api/conversation/sync` and asks by the snapshot's hash
+  through `run_chat`: no second chat loop, planner or presentation. `GET /v1/models` is the provider feed a router
+  polls, hidden (`is_ready` false) until the deployment sets a price (`OPENAI_PRICE_*`).
+- **Attachments.** CSV and TSV only: a `file` part's base64 `file_data` (the shape OpenAI's and OpenRouter's chat
+  completions carry), a text part a client inlined (`File: "name"` then the rows), or a fenced block of delimited rows.
+  A spreadsheet, a PDF, an image, a file by id or URL is refused (415) with how to attach each worksheet as CSV: the
+  one importer that turns a workbook into CSV is the browser's (`web/public/lib/xlsx-worker.js`), and a second one here
+  would compete with it.
+- **One conversation per chat.** Chat completions carry no conversation id of ours, and a router resends the whole chat
+  on every turn. The chat's key is the router's `session_id` (OpenRouter's sticky-routing key) when it sends one, else
+  the chat's first user message, its tables and the router's end-user id; `engine/conversations.py`
+  `keyed_conversation_id` makes it one conversation id per (principal, key). The first turn's upload starts it, every
+  later one finds it: the same tables store nothing again (`changed` false), a changed table is stored and prepared
+  again, and its vectors are encoded only for the texts new to it (`engine/prepared.py` `keep_sheet_vectors` holds the
+  conversation's earlier vector records first), which also serves the Sheets sidebar's re-syncs.
+- **Identity.** An API key (`pr_...`) verifies in both services against `PREREASONER_API_KEYS`, the keys' sha256 hashes
+  only (`engine/auth.py`), as the principal `api:<name>`; the chat service passes it to the engine as a browser passes
+  its token, and only an API key's principal may name a conversation by key. One key serves a router's every user, so
+  its conversations lapse a day after their last turn (`API_CONVERSATION_RETENTION_DAYS`) and count against the key's
+  own limits (`MAX_API_CONVERSATIONS`, `MAX_API_CONVERSATION_STORAGE_BYTES`); its turns pass their own gate (20 a
+  minute, 6 at once), answering an early 429 as a router asks.
+- **The reply.** The answer as the web chat renders it, then its mark and the mark's reason in words, since a chat
+  client shows no icons. A streamed reply sends the answer as soon as it is computed, keep-alive comments before it,
+  and the retry's answer after it when the answer was served very likely wrong, so the answer never waits for the retry
+  (owner, 2026-11-27); a reply that is one body carries the settled answer, as the MCP tool does. Usage counts tokens
+  as characters / 4.
+- **Not settled here.** The prices, and whether OpenRouter forwards `session_id` to a provider (the fingerprint keys
+  the chat when it does not), are checked against a live listing.
+
+## A wholly empty column between a sheet's columns reaches the sheet compiler as the gap it is (2026-12-01)
+
+- **The class.** The sheet compiler cuts tables side by side at a blank column (`engine/sheet/compiler.py`
+  `_column_groups`: columns no header or line fills). The one importer every client runs
+  (`web/public/lib/workbook-import.js`: the web upload and the web app's Google Sheets import through
+  `lib/xlsx-worker.js`, the Excel task pane through the same worker, the Sheets sidebar through `WORKBOOK_IMPORT.convert`,
+  and the evaluation's `regress/upload_sheets.js`) named every column its header leaves unnamed "Column <letter>", the
+  wholly empty ones too, so the compiler found a named column where the sheet has a gap and read the tables beside it
+  as one. The census workbook's tab (fresh dev FD-0113 to FD-0116): state-to-state flows in A to D, a blank E, the movers
+  by state in F to J, a blank K, State Names in L, read as one table of 2,704 lines with the states' figures on its
+  first 52, so the keys from the flows reached the per-state table beside the states' own figures. That was the only
+  place a client named an empty column.
+- **The decision.** A column the header leaves unnamed and no line fills, before the sheet's last column that holds
+  cells, goes out with an empty header cell, as the sheet leaves it: a gap between tables, or a blank margin (a blank
+  column A, a header-less tab's empty columns). One after the last stays named, since the engine trims a CSV's trailing
+  empty columns and the map must keep its width; a column a line fills keeps its letter name as before. The import's
+  column map binds each column by the name the engine gives its header cell (`engine/column_names.py`
+  `canonical_columns`: an empty cell is "Column" and its place in the CSV, a clash shortened with that place), so
+  `validate_import_metadata` still finds the map equal to the CSV's columns; past column A the engine's place and the
+  sheet's letter differ, and the importer names it as the engine will. The engine's planner tables name the column as
+  before ("Column E"); the compiler's grid holds the empty cell. The sidebar loads the importer as `?v=10`.
+
 ## A table of any width is read: the program store holds a column once a query reads it, a decomposition fuses its leaves by the columns they read, and the retry splits a copy past SQLite's columns (2026-12-01)
 
 - **The class.** SQLite holds at most 2,000 columns in a table (and in a query's result). Uploads are capped at 256

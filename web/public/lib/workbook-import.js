@@ -197,7 +197,8 @@
       };
       columns=columns.map((name,i)=>{
         const c=keep[i];
-        // A column the header leaves unnamed and no line fills is no column of the table: it keeps its letter.
+        // A column the header leaves unnamed and no line fills is no column of the table: nothing names it (its
+        // header cell goes out empty, below).
         if(!named(headers[c])&&!below(c).length)return name;
         const parts=[];
         for(const r of [...upper].reverse()){
@@ -233,6 +234,30 @@
     });
     if(duplicates.length)warnings.push('Repeated headers were kept and distinguished by column letter: '+[...new Set(duplicates)].join(', ')+'.');
     if(columns.some((name,i)=>name!==String(headers[i]||'').trim()&&byteLength(String(headers[i]||''))>63))warnings.push('Long field names were shortened with column-letter suffixes for stable database identifiers.');
+    // A column the header leaves unnamed and no line fills is empty on the sheet: a blank column between tables side
+    // by side (the Census Bureau's state-to-state flows beside its in- and out-movers by state, 2026-12-01), or a
+    // blank margin. Its header cell goes out empty, as the sheet leaves it, so the engine's sheet compiler sees the
+    // gap and cuts its tables there (engine/sheet/compiler.py _column_groups); named "Column E", it was a column of
+    // the table and the two tables were read as one. One after the last column that holds cells keeps its name: the
+    // engine trims a CSV's trailing empty columns, and the map must keep its width. The column map binds each column
+    // by the name the engine gives its header cell (engine/column_names.py canonical_columns: an empty cell by its
+    // place in the CSV), since the engine checks the map against the CSV's own columns.
+    const engineNames=cells=>{
+      const names=cells.map((name,i)=>String(name).replace(/[\uD800-\uDFFF]/gu,'\uFFFD').trim()||'Column '+XLSX.utils.encode_col(i));
+      const counts=new Map();
+      names.forEach(name=>counts.set(name.toLowerCase(),(counts.get(name.toLowerCase())||0)+1));
+      const used=new Set();
+      return names.map((name,i)=>{
+        const suffix=' [column '+XLSX.utils.encode_col(i)+']';
+        let candidate=counts.get(name.toLowerCase())>1||byteLength(name)>63?shorten(name,suffix):name;
+        let counter=1;
+        while(used.has(candidate.toLowerCase()))candidate=shorten(name,suffix+' '+(++counter));
+        used.add(candidate.toLowerCase());return candidate;
+      });
+    };
+    const lastHeld=keep.reduce((at,c)=>named(headers[c])||below(c).length?c:at,-1);
+    const header=columns.map((name,i)=>keep[i]<lastHeld&&!named(headers[keep[i]])&&!below(keep[i]).length?'':name);
+    const bound=engineNames(header);
     let end=rows.length;
     while(end>start+1&&!count(rows[end-1]))end--;
     // A separated, sparse final annotation block is metadata, not table rows.
@@ -289,12 +314,12 @@
     if(!data.length)return null;
     while(lines.length&&!lines[lines.length-1])lines.pop();
     const blank=Array(columns.length).fill(null);
-    const normalized=XLSX.utils.aoa_to_sheet([columns,...lines.map(line=>line||blank)]);
+    const normalized=XLSX.utils.aoa_to_sheet([header,...lines.map(line=>line||blank)]);
     return {csv:XLSX.utils.sheet_to_csv(normalized,{blankrows:true}),
-      summaryCsv:summaryRows.length?XLSX.utils.sheet_to_csv(XLSX.utils.aoa_to_sheet([columns,...summaryRows]),{blankrows:false}):null,import:{
+      summaryCsv:summaryRows.length?XLSX.utils.sheet_to_csv(XLSX.utils.aoa_to_sheet([header,...summaryRows]),{blankrows:false}):null,import:{
       version:2,method:'deterministic-layout',headerRow:start<0?null:start+bounds.s.r+1,
       dataRows:data.length,columns:keep.length,leftOutColumns:[],skippedBlankRows:skipped,warnings,
-      columnBindings:keep.map((c,i)=>({name:columns[i],column:letter(c),originalHeader:start>=0?headers[c]:null})),
+      columnBindings:keep.map((c,i)=>({name:bound[i],column:letter(c),originalHeader:start>=0?headers[c]:null})),
       sourceRange:sheet['!ref'],sourceRows:sourceRows(dataSourceRows),summarySourceRows:sourceRows(summarySourceRows),
       prefixRows:Math.max(0,start),suffixRows:rows.length-end,formulaValues:'cached-only',
     }};

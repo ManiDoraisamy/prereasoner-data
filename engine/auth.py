@@ -6,21 +6,52 @@ Postgres owner, which is derived once from verified claims and then kept immutab
 users retain their Google subject. The RTDB trace key and the dataset-attestation key are the verified
 Firebase UID, which both services derive from the same token. Neither key is client-selectable.
 
+An API key (API_KEY_PREFIX, the OpenAI-compatible chat completions: orchestrator/openai_api.py) verifies against the
+hashes the deployment configures (engine.config.api_key_hashes) as the principal API_PRINCIPAL_PREFIX + its name, in
+both services alike: the chat service checks it, then passes it to the engine as a browser passes its token.
+
 Non-prod bypass: AUTH_TEST_SUB -> fixed sub, skips token verification (test-only).
 """
 from __future__ import annotations
-from engine.config import auth_test_sub
+
+import hashlib
+import hmac
+
+from engine.config import api_key_hashes, auth_test_sub
 
 _FB_AUTH = None
+API_KEY_PREFIX = "pr_"          # a Prereasoner API key; a Firebase ID token is a JWT and never starts so
+API_PRINCIPAL_PREFIX = "api:"   # the principal an API key verifies as: "api:" + the key's configured name
+
+
+def api_key_principal(token):
+    """The principal an API key verifies as, or None: the key's sha256 compared with each configured hash in
+    constant time."""
+    if not isinstance(token, str) or not token.startswith(API_KEY_PREFIX):
+        return None
+    digest = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    found = None
+    for known, name in api_key_hashes().items():
+        if hmac.compare_digest(known, digest):
+            found = name
+    return f"{API_PRINCIPAL_PREFIX}{found}" if found else None
+
+
+def is_api_principal(user_id) -> bool:
+    return isinstance(user_id, str) and user_id.startswith(API_PRINCIPAL_PREFIX)
 
 
 def verified_identity(token):
-    """Verify a Firebase ID token; return (firebase_uid, google_sub) or (None, None). No database."""
+    """Verify a Firebase ID token or an API key; return (firebase_uid, google_sub) or (None, None). No database. An
+    API key's identity is its principal, with no Google subject."""
     test = auth_test_sub()
     if test:
         return test, test
     if not token:
         return None, None
+    if isinstance(token, str) and token.startswith(API_KEY_PREFIX):
+        principal = api_key_principal(token)
+        return (principal, None) if principal else (None, None)
     global _FB_AUTH
     if _FB_AUTH is None:
         import firebase_admin

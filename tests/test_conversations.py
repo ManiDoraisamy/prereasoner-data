@@ -392,6 +392,73 @@ def test_the_first_upload_starts_a_conversation():
     assert calls == [("user", None, "total amount", tables)], "the first question names the conversation"
 
 
+def test_an_api_keys_chat_is_one_conversation_named_by_its_key():
+    """A router resends a chat whole on every turn and names no conversation of ours: its key does
+    (keyed_conversation_id). The first upload starts the conversation under that id; a later turn's upload of the
+    same sheets stores nothing again (changed false); a key names no conversation of a signed-in user's."""
+    tables = [{"name": "sales", "data": "region,amount\nEast,10\n"}]
+    keyed = conversations.keyed_conversation_id("api:openrouter", "chat:abc")
+    minted = []
+
+    def resolve(user_id, conversation_id, prompt, sheets, *, minted_id=None):
+        minted.append((user_id, conversation_id, minted_id))
+        return minted_id
+
+    with patch.object(conversations, "_owned", return_value=False), patch.object(conversations, "resolve_conversation", resolve):
+        first = conversations.sync_conversation_source("api:openrouter", "", tables, "total", key="chat:abc")
+    assert first["conversation_id"] == keyed and first["changed"] and minted == [("api:openrouter", None, keyed)]
+
+    class Cursor:
+        def __init__(self):
+            self.statements, self.one = [], None
+
+        def execute(self, statement, params=None):
+            text = str(statement)
+            self.statements.append(text)
+            self.one = ((10, conversations.source_snapshot_hash(tables), 1) if "SELECT c.source_bytes, c.source_hash" in text
+                        else (0,))
+
+        def fetchone(self):
+            return self.one
+
+    cursor = Cursor()
+    with patch.object(conversations, "_owned", return_value=True), \
+            patch.object(conversations, "_pg", return_value=_Connection(cursor)):
+        again = conversations.sync_conversation_source("api:openrouter", "", tables, "and West?", key="chat:abc")
+    assert again == {"conversation_id": keyed, "changed": False, "source_hash": conversations.source_snapshot_hash(tables),
+                     "dataset_version": 1}, again
+    assert not any("analysis" in statement and "stale" in statement for statement in cursor.statements)
+    try:
+        conversations.sync_conversation_source("api:openrouter", keyed, tables, "", key="chat:abc")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("an id and a key are one name too many")
+
+
+def test_an_api_keys_conversations_lapse_sooner_under_their_own_limits():
+    """One API key serves a router's every user: its conversations lapse a day after their last turn, and count
+    against the key's own limits, not one person's."""
+    now = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    assert (conversations._expiry("api:openrouter", now) - now).days == 1
+    assert (conversations._expiry("google-sub", now) - now).days == 90
+
+    class Cursor:
+        def execute(self, statement, params=None):
+            pass
+
+        def fetchone(self):
+            return (300 * 1024 * 1024,)
+
+    conversations._check_storage(Cursor(), "api:openrouter", replacement=0)
+    try:
+        conversations._check_storage(Cursor(), "google-sub", replacement=0)
+    except conversations.QuotaExceeded:
+        pass
+    else:
+        raise AssertionError("a person's 256 MB still binds a person")
+
+
 def test_admin_deletion_drops_one_conversation_schema_per_transaction():
     """2026-10-10: the web app's bulk delete dropped every schema of an account of about 790 conversations in one
     transaction, held a lock on each of their tables, and Postgres ran out of lock slots ("out of shared memory").
@@ -877,6 +944,8 @@ def test_analysis_turn_matches_exact_sheet_revision_before_web_state():
 
 
 TESTS = [
+    test_an_api_keys_chat_is_one_conversation_named_by_its_key,
+    test_an_api_keys_conversations_lapse_sooner_under_their_own_limits,
     test_a_sheet_uploaded_when_a_client_opened_is_no_chat_until_a_question_names_it,
     test_conversation_page_uses_a_stable_timestamp_and_id_cursor,
     test_save_state_locks_and_replaces_only_the_previous_state_bytes,

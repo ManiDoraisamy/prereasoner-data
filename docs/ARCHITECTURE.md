@@ -67,6 +67,18 @@ slug; a second call follows only when the engine asks for a split or cannot read
 most 20 s and is sent once more after a timeout, a 429 or a 5xx (`engine/llm.py`): Vertex's shared pool holds a
 single request for a minute or two now and then while its median stays under 2 s.
 
+The same service answers OpenAI-compatible chat completions for an API key (`POST /v1/chat/completions`,
+`GET /v1/models`; `orchestrator/openai_api.py`), the shape a model router such as OpenRouter calls. A request becomes
+the web chat's own turn: its attached CSV or TSV tables (a `file` part, an inlined file, or a fenced block; a
+spreadsheet, PDF or image is refused with how to attach it) are uploaded to the conversation its chat names, and the
+question runs through `run_chat` by their snapshot's hash. The router resends the whole chat on every turn, so the
+chat's key is its `session_id`, or else its first user message with its tables and the router's end-user id
+(`engine/conversations.py` `keyed_conversation_id`): every turn lands on one conversation, its unchanged tables are not
+stored again, and a changed upload encodes only the texts new to it (`engine/prepared.py` `keep_sheet_vectors`). The
+reply is the answer with its mark in words; a streamed reply sends the retry's answer after the answer when the answer
+was served very likely wrong. The key verifies in both services as the principal `api:<name>` (`engine/auth.py`,
+`PREREASONER_API_KEYS` holding only the keys' hashes); its conversations lapse after a day, under their own limits.
+
 ## Execution backend boundary
 
 `engine/deterministic/plan.py` owns the shared topologically ordered stage DAG, table identity, scalar attribute names, and
@@ -991,7 +1003,7 @@ maintenance command from loading model artifacts.
 | `web/` | Workbook state, uploads, references, trace rendering; the rail component and importer the Sheets add-on loads | SQL semantics |
 | `sheets-addon/` | Read-only Sheets sidebar and its server: cells, sign-in, server-to-server Prereasoner calls | Step presentation, import rules, reasoning, or sheet mutation |
 | `mcp_server/` | Typed adapter over the engine HTTP API | A second planner or result synthesis |
-| `orchestrator/` | Optional conversation and tool invocation | Arithmetic or factual answers without engine evidence |
+| `orchestrator/` | Optional conversation and tool invocation; the OpenAI-compatible chat completions over it | Arithmetic or factual answers without engine evidence |
 | `db/` | Reproducible schema and knowledge synchronization | Request routing |
 | `training/` | Offline datasets, fitting, and calibration | A competing serving implementation |
 | `spider/` | Serving-faithful evaluation and research artifacts | Production selection shortcuts |
