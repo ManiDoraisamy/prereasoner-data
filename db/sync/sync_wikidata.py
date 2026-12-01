@@ -270,11 +270,20 @@ def sync_regions(cn, batch=200):
     knowledgebase."city" as the city's located-in entity: the entity of the knowledgebase it lies in."""
     from psycopg2.extras import execute_values
     cur = cn.cursor()
-    cur.execute("ALTER TABLE settlement ADD COLUMN IF NOT EXISTS region_qid text")
+    # Serving reads settlement ("near Paris"): an ALTER, even ADD COLUMN IF NOT EXISTS, takes the table's
+    # exclusive lock until its transaction ends, and a transaction held open across the Wikidata reads below
+    # blocked every such read for 35 minutes (2026-12-01). The column is added only when missing, in its own
+    # short transaction, and the reads run outside any transaction.
+    cur.execute("SELECT 1 FROM pg_attribute WHERE attrelid = 'settlement'::regclass "
+                "AND attname = 'region_qid' AND NOT attisdropped")
+    if cur.fetchone() is None:
+        cur.execute("SET LOCAL lock_timeout = '10s'")
+        cur.execute("ALTER TABLE settlement ADD COLUMN region_qid text")
     cur.execute("SELECT qid FROM admin WHERE qid IS NOT NULL")
     regions = sorted({row[0] for row in cur.fetchall()})
     cur.execute("SELECT DISTINCT admin_qid FROM settlement WHERE admin_qid IS NOT NULL")
     admins = sorted({row[0] for row in cur.fetchall()})
+    cn.commit()
     found = {admin: {admin} for admin in admins if admin in set(regions)}
     rest = [admin for admin in admins if admin not in found]
     values = " ".join("wd:" + qid for qid in regions)
