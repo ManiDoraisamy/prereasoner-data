@@ -154,8 +154,8 @@ def test_qid_world_rebuild_converges_a_legacy_text_column_to_its_declared_type()
 class _Recorded:
     """A connection and cursor that record each statement and commit, in order, for the lock tests below."""
 
-    def __init__(self, column: bool, rows: dict[str, list] | None = None):
-        self.events, self.column, self.rows, self.result = [], column, rows or {}, []
+    def __init__(self, column: bool, rows: dict[str, list] | None = None, events: list | None = None):
+        self.events, self.column, self.rows, self.result = [] if events is None else events, column, rows or {}, []
         self.rowcount = 0
 
     def cursor(self):
@@ -181,7 +181,7 @@ class _Recorded:
         self.events.append("rollback")
 
     def close(self):
-        return None
+        self.events.append("close")
 
 
 def test_the_region_fill_holds_no_lock_on_settlement_while_it_reads_wikidata():
@@ -191,21 +191,27 @@ def test_the_region_fill_holds_no_lock_on_settlement_while_it_reads_wikidata():
     import psycopg2.extras
     from db.sync import sync_wikidata
 
+    # Then, the connection held idle through those reads was dropped by the server, and the 45 minutes of reads were
+    # lost at the write (2026-12-01): no connection is held across the reads; the write opens its own.
     for column in (True, False):
-        connection = _Recorded(column, {"SELECT qid FROM admin": [("Q1",)],
-                                        "SELECT DISTINCT admin_qid FROM settlement": [("Q1",), ("Q2",)],
-                                        "SELECT count(*), count(region_qid)": [(10, 1)]})
-        saved = sync_wikidata.wdqs, sync_wikidata.time.sleep, psycopg2.extras.execute_values
-        sync_wikidata.wdqs = lambda query: connection.events.append("read") or []
+        events = []
+        rows = {"SELECT qid FROM admin": [("Q1",)], "SELECT DISTINCT admin_qid FROM settlement": [("Q1",), ("Q2",)],
+                "SELECT count(*), count(region_qid)": [(10, 1)]}
+        saved = (sync_wikidata.connect, sync_wikidata.wdqs, sync_wikidata.time.sleep,
+                 psycopg2.extras.execute_values)
+        sync_wikidata.connect = lambda: events.append("connect") or _Recorded(column, rows, events)
+        sync_wikidata.wdqs = lambda query: events.append("read") or []
         sync_wikidata.time.sleep = lambda seconds: None
         psycopg2.extras.execute_values = lambda cur, sql, rows, page_size=100: cur.execute(sql)
         try:
-            sync_wikidata.sync_regions(connection)
+            sync_wikidata.sync_regions()
         finally:
-            sync_wikidata.wdqs, sync_wikidata.time.sleep, psycopg2.extras.execute_values = saved
-        events = connection.events
-        first_read = events.index("read")
-        assert events[first_read - 1] == "commit", events
+            (sync_wikidata.connect, sync_wikidata.wdqs, sync_wikidata.time.sleep,
+             psycopg2.extras.execute_values) = saved
+        first_read, last_read = events.index("read"), len(events) - 1 - events[::-1].index("read")
+        assert events[first_read - 2:first_read] == ["commit", "close"], events
+        assert events.count("connect") == 2 and events.index("connect", first_read) > last_read, events
+        assert events[-1] == "close" and "UPDATE" in " ".join(events[last_read:]), events
         alters = [event for event in events if event.startswith("ALTER")]
         assert alters == ([] if column else ["ALTER TABLE settlement ADD COLUMN region_qid text"]), alters
         # The ALTER commits on its own: its lock is not held while the settlement rows are read either.
@@ -222,7 +228,7 @@ def test_the_city_rebuild_never_alters_the_settlement_staging_table():
     for column in (True, False):
         connection = _Recorded(column, {"SELECT count(*) FROM knowledgebase.": [(1,)]})
         rebuild(connection)
-        statements = [event for event in connection.events if event not in ("commit", "rollback")]
+        statements = [event for event in connection.events if event not in ("commit", "rollback", "close")]
         assert not any(statement.startswith("ALTER") and "settlement" in statement for statement in statements)
         insert = next(s for s in statements if s.startswith('INSERT INTO knowledgebase."city"'))
         assert ("region_qid, CURRENT_DATE" in insert) is column, insert
