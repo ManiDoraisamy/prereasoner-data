@@ -63,6 +63,33 @@ Served entry: `regress.run_dev_decisions --served --record`, one run at a time. 
 - **The demo gate** (`tests.test_datasets`, live Postgres, `EVAL_EXECUTION_MODES=default`): 92 of 92, the 14 chat
   follow-ups skipped as always.
 
+## The accuracy table as served on 9d9c08df: fresh dev 397 / 432 / 444 of 507, messy 111 / 115, the unseen set 133 / 151 / 162 of 208, the public sets 1,108 / 1,164 / 1,193 of 1,450 (2026-12-01)
+
+- **Measured** on release 9d9c08df (fresh dev and messy: `regress.run_dev_decisions --served ... --upload`, records
+  `regress/sets/dev_decisions/served_runs/2026-12-01-9d9c08df/`; the unseen set's launch read, entry below; the public
+  sets: `regress.run_public --run 2026-12-01-9d9c08df --system prereasoner`, records
+  `regress/sets/public/records/2026-12-01-9d9c08df/`). Right, of the questions; the percentage and the distance from
+  ninety percent in brackets. Gemini 4 Neon and Claude Opus 5.5 alone as before.
+
+  | Set | Questions | 90% is | Engine alone | Retry very likely wrong (production) | Retry very likely wrong + likely wrong | Gemini 4 Neon alone | Claude Opus 5.5 alone |
+  |---|---|---|---|---|---|---|---|
+  | Fresh dev, round one | 176 | 159 | 157 (89.2%, -2) | 168 (95.5%, +9) | 169 (96.0%, +10) | 169 (96.0%, +10) | 166 (94.3%, +7) |
+  | Fresh dev, round two | 144 | 130 | 117 (81.3%, -13) | 127 (88.2%, -3) | 130 (90.3%, 0) | 133 (92.4%, +3) | 124 (86.1%, -6) |
+  | Fresh dev, round three find half | 187 | 169 | 123 (65.8%, -46) | 137 (73.3%, -32) | 145 (77.5%, -24) | 179 (95.7%, +10) | not measured |
+  | **Fresh dev, all** | 507 | 457 | 397 (78.3%, -60) | 432 (85.2%, -25) | 444 (87.6%, -13) | 481 (94.9%, +24) | not measured |
+  | Messy | 120 | 108 | 111 (92.5%, +3) | 115 (95.8%, +7) | 111 (92.5%, +3) | 109 (90.8%, +1) | 111 (92.5%, +3) |
+  | Unseen (read at the launch) | 208 | 188 | 133 (63.9%, -55) | 151 (72.6%, -37) | 162 (77.9%, -26) | 179 (86.1%, -9) | 181 (87.0%, -7) |
+  | DataBench test, within the upload limit | 450 | 405 | 351 (78.0%, -54) | 370 (82.2%, -35) | 381 (84.7%, -24) | 399 (88.7%, -6) | 404 (89.8%, -1) |
+  | WikiTableQuestions test sample | 1,000 | 900 | 757 (75.7%, -143) | 794 (79.4%, -106) | 812 (81.2%, -88) | 859 (85.9%, -41) | 841 (84.1%, -59) |
+  | **Public sets, total** | 1,450 | 1,305 | 1,108 (76.4%, -197) | 1,164 (80.3%, -141) | 1,193 (82.3%, -112) | 1,258 (86.8%, -47) | 1,245 (85.9%, -60) |
+
+  Against 66348847's served records: fresh dev 392 / 429 / 443 -> 397 / 432 / 444 (round two 114 -> 117 first, the
+  find half 120 -> 123), messy 105 / 112 / 109 -> 111 / 115 / 111 (the knowledgebase's currency of a place, 9d9c08df);
+  the public sets against 59955ef6's 1,104 / 1,159 / 1,190. Messy with every Retry clicked is below messy as served:
+  four of its likely-wrong answers are right and their retries are not. Above both models on messy and fresh dev's round
+  one only; the six fresh dev questions over the hospital workbook whose tab passes the sidebar's 256 columns
+  (FD-0278..FD-0283) are refused as the sidebar sends them.
+
 ## Release 9d9c08df gated: Chrome gate 76 of 78 existing and 101 of 102 fresh; the unseen set as served 148 -> 151 of 208 (first answers 126 -> 133, every Retry clicked 159 -> 162) (2026-12-01)
 
 - **Chrome gate** on `prereasoner-api-00402-kiw` (tag `coin`), all 24 datasets, against the deployed site. Existing
