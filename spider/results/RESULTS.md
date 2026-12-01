@@ -9,6 +9,58 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Releases 8adeff42 and 9d9c08df live; the accuracy table as served on 66348847: fresh dev 429 of 507 and 443 with every Retry clicked, messy 112, the unseen set 148 of 208, the public sets 1,159 and 1,190 of 1,450 (2026-12-01)
+
+- **Release 8adeff42** (this session's cycle of 2026-12-01 over 02dd3ac7): `prereasoner-api-00399-kon` (tag `sibs`,
+  `engine@sha256:ee14c79f...`, Cloud Build cb7697b1), 100% from 07:35 UTC after 66348847's gate; smoke ok (74cc4).
+  Existing pass 77 of 78 (24 conversations): the known miss (customer-orders "in GBP for the whole of Europe?") is now
+  right (1,888.69 GBP), and complex-unsold-products' chat follow-up "how about customers from Lyon?" answered [Omega]
+  where all four products are right. Asked whole on the selection, 66348847 and 9d9c08df read that question alike
+  (likely wrong, the four products by "city is other than Lyon" not the absent ones), so the two chat follow-ups that
+  moved are the chat rewrite's; the fresh pass of the next release asks it again.
+- **Release 9d9c08df** (the knowledgebase's currency of a place is no line's currency, session "Named dimensions for
+  join": messy as served 105 -> 111 first answers on its measurement): `prereasoner-api-00402-kiw` (tag `coin`,
+  `engine@sha256:2fb2e7b3...`, Cloud Build b4a315ab), 100% from 10:46 UTC; smoke ok (gkkng); both engine jobs on the
+  image. Rollback `prereasoner-api-00399-kon` (`sibs`); tag `maps` removed.
+- **The table as served on 66348847** (fresh dev and messy: `regress.run_dev_decisions --served ... --upload`, records
+  `regress/sets/dev_decisions/served_runs/2026-12-01-66348847/`; the unseen set's launch read; the public sets on
+  59955ef6, whose single tables the later releases read alike). Right, of the questions; the percentage and the
+  distance from ninety percent in brackets.
+
+  | Set | Questions | 90% is | Engine alone | Retry very likely wrong (production) | Retry very likely wrong + likely wrong | Gemini 4 Neon alone | Claude Opus 5.5 alone |
+  |---|---|---|---|---|---|---|---|
+  | Fresh dev, round one | 176 | 159 | 158 (89.8%, -1) | 168 (95.5%, +9) | 169 (96.0%, +10) | 169 (96.0%, +10) | 166 (94.3%, +7) |
+  | Fresh dev, round two | 144 | 130 | 114 (79.2%, -16) | 127 (88.2%, -3) | 129 (89.6%, -1) | 133 (92.4%, +3) | 124 (86.1%, -6) |
+  | Fresh dev, round three find half | 187 | 169 | 120 (64.2%, -49) | 134 (71.7%, -35) | 145 (77.5%, -24) | 179 (95.7%, +10) | not measured |
+  | **Fresh dev, all** | 507 | 457 | 392 (77.3%, -65) | 429 (84.6%, -28) | 443 (87.4%, -14) | 481 (94.9%, +24) | not measured |
+  | Messy | 120 | 108 | 105 (87.5%, -3) | 112 (93.3%, +4) | 109 (90.8%, +1) | 109 (90.8%, +1) | 111 (92.5%, +3) |
+  | Unseen (read at the launch) | 208 | 188 | 126 (60.6%, -62) | 148 (71.2%, -40) | 159 (76.4%, -29) | 179 (86.1%, -9) | 181 (87.0%, -7) |
+  | DataBench test, within the upload limit | 450 | 405 | 350 (77.8%, -55) | 371 (82.4%, -34) | 381 (84.7%, -24) | 399 (88.7%, -6) | 404 (89.8%, -1) |
+  | WikiTableQuestions test sample | 1,000 | 900 | 754 (75.4%, -146) | 788 (78.8%, -112) | 809 (80.9%, -91) | 859 (85.9%, -41) | 841 (84.1%, -59) |
+  | **Public sets, total** | 1,450 | 1,305 | 1,104 (76.1%, -201) | 1,159 (79.9%, -146) | 1,190 (82.1%, -115) | 1,258 (86.8%, -47) | 1,245 (85.9%, -60) |
+
+  Against d34edf7f's served records: fresh dev round one 159 / 166 / 168 -> 158 / 168 / 169, round two 121 / 131 / 131
+  -> 114 / 127 / 129, messy 109 / 114 / 112 -> 105 / 112 / 109. The rounds-one-and-two loss and messy's are the served
+  path's (the selection replay loses one answer there): keys between tabs' measure columns, and the knowledgebase's
+  currency of a place read as the lines' (fixed in 9d9c08df). The judge half's read on 66348847 is void: it ran
+  beside two other sessions' engine processes and 12 of its requests failed for memory.
+
+## A column ranked by itself read as its different values ("the highest 3 unique county codes"): measured and not kept; DataBench dev 263 -> 260 of 300 (2026-12-01)
+
+- **The change** (`engine/program/language.py` `is_sound`, `engine/program/output.py`): a group rank whose key is its own
+  measure, by its highest or lowest and more than one asked, is sound and reads "the 3 highest different values of
+  County FIPS"; the decoder then lists it wherever the reading takes one column as both the key and the measure.
+- **Measured** (`--sets wtq,databench --record`, against the references kept at 8adeff42; fresh dev as the sidebar
+  sends it against the same replay without the change): DataBench dev 263 -> 260 of 300, gained 058_US/16 and
+  060_Bakery/17 (both ask for unique values), lost 054_Joe/16, 055_German/18, 055_German/19, 059_Second/18 and
+  061_Disneyland/19 ("the 3 highest numbers of followers": the lines, repeats included), unwarned and wrong 13 -> 15;
+  WikiTableQuestions dev 236 -> 236 (one listing moved); fresh dev 403 -> 403. The choice cannot tell "the highest 3
+  unique values" from "the 3 highest values" by the listing alone, and nothing in the reading says the question asks
+  for different values: offered only where the reading reads that, it would need a closed question of its own. Not
+  kept. A first run of these replays died of memory (three engine processes beside another session's) and is not
+  counted.
+
+
 ## Release 66348847 live (a column joined both to the knowledgebase and to another tab keeps both mappings); Chrome gate 77 of 78 existing and 102 of 102 fresh; the unseen set as served 141 -> 148 of 208 against 59955ef6, still under d34edf7f's 154 (2026-12-01)
 
 - **What 59955ef6's unseen read showed** (`regress/run_frozen.py --set unseen --upload`, totals only,
