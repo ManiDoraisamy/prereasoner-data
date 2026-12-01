@@ -89,6 +89,9 @@ Served entry: `regress.run_dev_decisions --served --record`, one run at a time. 
   four of its likely-wrong answers are right and their retries are not. Above both models on messy and fresh dev's round
   one only; the six fresh dev questions over the hospital workbook whose tab passes the sidebar's 256 columns
   (FD-0278..FD-0283) are refused as the sidebar sends them.
+- **Fresh dev's round three judge half** (186 questions never read, totals only,
+  `regress/sets/frozen_reads/2026-12-01-judge-9d9c08df.json`): engine alone 111, as served 135, every Retry clicked 145
+  (53a4037c: 108 / 133; 722048ae: 102 / 128 / 138); eight first answers and six served ones are errors.
 
 ## Release 9d9c08df gated: Chrome gate 76 of 78 existing and 101 of 102 fresh; the unseen set as served 148 -> 151 of 208 (first answers 126 -> 133, every Retry clicked 159 -> 162) (2026-12-01)
 
