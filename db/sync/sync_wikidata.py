@@ -279,6 +279,7 @@ def sync_regions(cn, batch=200):
     if cur.fetchone() is None:
         cur.execute("SET LOCAL lock_timeout = '10s'")
         cur.execute("ALTER TABLE settlement ADD COLUMN region_qid text")
+    cn.commit()
     cur.execute("SELECT qid FROM admin WHERE qid IS NOT NULL")
     regions = sorted({row[0] for row in cur.fetchall()})
     cur.execute("SELECT DISTINCT admin_qid FROM settlement WHERE admin_qid IS NOT NULL")

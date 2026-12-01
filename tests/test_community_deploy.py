@@ -208,7 +208,8 @@ def test_the_region_fill_holds_no_lock_on_settlement_while_it_reads_wikidata():
         assert events[first_read - 1] == "commit", events
         alters = [event for event in events if event.startswith("ALTER")]
         assert alters == ([] if column else ["ALTER TABLE settlement ADD COLUMN region_qid text"]), alters
-        assert all(events.index(alter) < first_read for alter in alters)
+        # The ALTER commits on its own: its lock is not held while the settlement rows are read either.
+        assert all(events[events.index(alter) + 1] == "commit" for alter in alters), events
         assert not column or not any("lock_timeout" in event for event in events)
 
 
