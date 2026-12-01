@@ -9,6 +9,52 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release 59955ef6 live (the keys between a request's tables by a learned head and the Decisions API); Chrome gate 77 of 78 existing and 102 of 102 fresh on all 24 datasets; the public test sets as served 1,159 of 1,450 and 1,190 with every likely-wrong answer's Retry clicked (2026-12-01)
+
+- **The release.** Engine `prereasoner-api-00394-som` (tag `keys`, `engine@sha256:f34229dc...`, Cloud Build 7beeee64,
+  built from 59955ef6: c203923c with f31604e8, the keys between a request's tables), 100% of traffic after the release
+  smoke job (execution j9ngx, ok at 01:13 UTC); both engine jobs on the image. Hosting and chat unchanged. Rollback:
+  `prereasoner-api-00391-jaf` by name.
+- **Chrome gate** (the deployed site, the owner's account, the in-page controller; records in
+  `prereasoner-scratch/gate-59955ef6/`). Existing pass 77 of 78, the known miss (customer-orders "in GBP for the whole
+  of Europe?" after an average); every answer and every mark equal to the previous gate's existing pass (78 of 78).
+  Fresh pass 102 of 102 on all 24 datasets, orders.csv among them (the previous gate's storage refusal is gone: 228 of
+  the account's older gate conversations were deleted with the owner's yes, the 24 the existing pass reopens kept);
+  the 97 answers the previous fresh pass also gave are the same and no mark moved. Marks, fresh pass: 41 very likely
+  correct, 19 likely correct, 1 a question back, 41 none (world or composed routes). The question box was open at
+  every timed turn's end (61 of 61) and each marked answer's icon was on screen with it (37 of 37). The engine's
+  `[timing]` lines on the revision, 01:15 to 03:00 UTC: 200 requests, all 200, median 3.0 s, p90 7.8 s, longest
+  104.6 s (the 12,165-row file's first question on a fresh upload, asked before the gate: what 4a81aa84 fixes, not
+  yet released). Tag `bins` removed after the gate.
+- **The public test sets as served** (`regress/run_public.py --run 2026-12-01-launch --system prereasoner`, from a
+  checkout at 59955ef6; records `regress/sets/public/records/2026-12-01-launch`; spend $0.39). Against the launch run
+  of d34edf7f (`2026-11-30-launch`, DataBench as the corrected grader reads it, `2026-11-30-grader`), right of the same
+  questions:
+
+  | Set | the engine's own answer | as served (very likely wrong retried) | with every likely-wrong answer's Retry clicked | Gemini 4 Neon | Claude Opus 5.5 |
+  |---|---|---|---|---|---|
+  | DataBench test, 450 within the upload limit | 349 -> 350 | 370 -> 371 | 381 -> 381 (84.7%) | 399 | 404 |
+  | WikiTableQuestions test sample, 1,000 | 751 -> 754 | 784 -> 788 (7 gained, 3 lost) | 810 -> 809 (80.9%) | 859 | 841 |
+  | **Public sets, 1,450** | 1,100 -> 1,104 | 1,154 -> 1,159 | 1,191 -> 1,190 (82.1%) | 1,258 | 1,245 |
+
+  The rules of the last two releases were written for government workbooks and move the public sets by a few
+  answers either way; ninety percent of the public total is 1,305, 115 above the clicked figure.
+
+## A stated amount read in a column's unit (thousands, millions), on its own: measured and not kept; fresh dev's first answers 398 -> 396 of 507 (2026-12-01)
+
+- **The rule** (`closed.named_amounts`, the amount part of the reading's withdrawn named values): a number the reading
+  states, a hundred times a number column's middle figure or more, names its thousandth and its millionth where each
+  lands among that column's figures, at the stated number's score ("over 100 million dollars" over collections
+  published in thousands of dollars: 100,000).
+- **Measured** (`--sets freshdev --upload sidebar --record`, against the same replay at 59955ef6, tag `next-sidebar`;
+  its records not kept): 398 -> 396 of 507,
+  1 gained (FD-0493), 3 lost (FD-0164, FD-0474, FD-0496), unwarned and wrong 41 -> 43. Its own targets (FD-0452, FD-0456:
+  a Washington tax table in thousands) moved from wrong to flagged wrong, not right: the scaled comparison was listed
+  and not chosen. Not kept.
+- **At 59955ef6** (the knowledgebase joins by meaning and the keys by a learned head, over 53a4037c): fresh dev 398 of
+  507 as the Sheets sidebar sends it, every question's outcome as at 53a4037c (`next-sidebar`).
+
+
 ## Release c203923c live (the sheet compiler's rules from fresh dev's third round, the knowledgebase joins by meaning); Chrome gate 77 of 78 existing and 97 of 97 fresh on 23 of 24 datasets, the 24th's upload refused by the account's storage limit (2026-11-30)
 
 - **What shipped.** Engine `prereasoner-api-00391-jaf` (tag `bins`,
