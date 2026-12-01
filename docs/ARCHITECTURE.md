@@ -77,7 +77,7 @@ chat's key is its `session_id`, or else its first user message with its tables a
 stored again, and a changed upload encodes only the texts new to it (`engine/prepared.py` `keep_sheet_vectors`). The
 reply is the answer with its mark in words and the SQL query that computed it; a streamed reply sends the retry's answer after the answer when the answer
 was served very likely wrong. The key verifies in both services as the principal `api:<name>` (`engine/auth.py`,
-`PREREASONER_API_KEYS` holding only the keys' hashes); its conversations lapse after a day, under their own limits.
+`PREREASONER_API_KEYS` holding only the keys' hashes); its conversations lapse thirty days after their last turn, under their own limits.
 
 ## Execution backend boundary
 

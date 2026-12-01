@@ -64,7 +64,7 @@ when a CSV is attached, check whether the table is already there and needs an in
 - **Identity.** An API key (`pr_...`) verifies in both services against `PREREASONER_API_KEYS`, the keys' sha256 hashes
   only (`engine/auth.py`), as the principal `api:<name>`; the chat service passes it to the engine as a browser passes
   its token, and only an API key's principal may name a conversation by key. One key serves a router's every user, so
-  its conversations lapse a day after their last turn (`API_CONVERSATION_RETENTION_DAYS`) and count against the key's
+  its conversations lapse thirty days after their last turn (`API_CONVERSATION_RETENTION_DAYS`; owner, 2026-12-01: a day was too short) and count against the key's
   own limits (`MAX_API_CONVERSATIONS`, `MAX_API_CONVERSATION_STORAGE_BYTES`); its turns pass their own gate (20 a
   minute, 6 at once), answering an early 429 as a router asks.
 - **The reply.** The answer as the web chat renders it, then its mark and the mark's reason in words, since a chat
