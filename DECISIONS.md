@@ -5,6 +5,40 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Datatypes in SQL's terms; a cell is matched only when it is the entity (2026-12-01)
+
+SemTab's Tough Tables (entry below) showed the knowledgebase join's wrong cells in a few families, each also a wrong
+answer on a person's sheet: a county column joined the state table and each county became its state; a city name took
+its most populous namesake whatever its row said; London was the primary city of 'Augusta'; a country column read
+'Kerala' as India and a language column 'French' as France. The owner's decision: standardize every datatype on SQL,
+not on Schema.org or the encoder's structural names.
+
+- **The datatypes.** A cell's primitive type is an SQL type (`engine/kb_columns.py` `sql_type`: INTEGER, NUMERIC, DATE,
+  TIMESTAMP, BOOLEAN, TEXT); each knowledgebase table is a user-defined type and its item-valued columns are keys to
+  the entities they name, known from the knowledgebase's own rows (`engine/knowledge_query.py` `_references`); a
+  surrogate key, distinct codes with no meaning of their own, is a PRIMARY KEY and no knowledgebase type (`key_role`);
+  a column whose cells write several values together is an SQL row type (`read_split`), its written form read from its
+  own characters by Unicode class with no pattern list (`cell_parts`), each field typed on its values (`field_type`).
+- **A cell is the entity it names, never one it relates to.** A composite cell is the entity its head field names
+  among those whose row names its other fields' entities; a candidate whose row holds no key of that kind stands only
+  when none is confirmed, and a refuted one never (`_keyed`). A cell whose head is no entity of the column's table
+  joins it through its field of that table ('Adair County, Kentucky' counts in Kentucky) and is itself none
+  (`identity`). An entity column takes its row's country or state column as a key where most rows agree
+  (`_row_context`), the world join pinning each (cell, row cell) pair. A name's own bearer comes before an entity that
+  bears it as an alias (`_city_matches`, `_name_matches`, `_resolve_world_qids`). The Decisions API is asked whether a
+  cell IS one of its options, beside a draw of the column's values (`decide_cells`).
+- **What it replaces, deleted.** `names_no_entity`; the city disambiguation that compared a row's country cell with a
+  candidate's country name as text (`_city_disamb_pairs`, the lexical `disambiguator` for cities); the primary flag
+  read for a surface it was not computed for; the question "which X is the cell".
+- **Measured** (spider/results/RESULTS.md, same date): CEA as served precision .901 -> .957, recall .514 -> .520, F1
+  .654 -> .674; the demo gate 92 of 92; the demo place datasets in six other languages 117 of 120 before and after.
+- **Not yet run: the knowledgebase's data.** `db/sync/sync_wikidata.py --regions` places each settlement in its region
+  and `db/sync/build_qid_world.py` projects it into the city table's located-in column, the key that tells Plymouth,
+  Massachusetts from Plymouth, Minnesota; `db/sync/sync_entity.py --words` registers the 18,347 entity rows that have
+  no word (the Turkish Republican People's Party among them), and `training/kb_tables/vectors.py grow` encodes only
+  them. Both wait on `sync_wikidata.py`'s Wikidata User-Agent, which carries a personal contact address: the
+  session's privacy guard refuses to run or edit any sync command that reads it.
+
 ## A table of any width is read: the program store holds a column once a query reads it, a decomposition fuses its leaves by the columns they read, and the retry splits a copy past SQLite's columns (2026-12-01)
 
 - **The class.** SQLite holds at most 2,000 columns in a table (and in a query's result). Uploads are capped at 256

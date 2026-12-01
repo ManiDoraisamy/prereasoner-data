@@ -9,6 +9,65 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The knowledgebase join in SQL's terms: SemTab's Tough Tables cell entities as served precision .901 -> .957, recall .514 -> .520, F1 .654 -> .674, wrong cells 37,735 -> 15,430; county cells read as their state 17,982 -> 53, cities read through another name 931 -> 4; the demo gate 92 of 92; the demo place datasets in six other languages 117 of 120 before and after (2026-12-01)
+
+- **The change** (DECISIONS.md, same date; 45832e9e). A cell's primitive type is an SQL type; a surrogate key is no
+  knowledgebase type; a composite column is an SQL row type whose head field names the cell's entity and whose other
+  fields qualify it through the knowledgebase's keys; a cell whose head is no entity of the column's table joins it
+  through its field of that table and is itself none of its entities; an entity column takes its row's country or
+  state column as a key where most rows agree; a name's own bearer comes before an entity that bears it as an alias;
+  the Decisions API is asked whether a cell IS one of its options, beside a draw of the column's values.
+- **The run**: `python -m regress.run_semtab --tag final --record` at 45832e9e, a clean tree, weight revision 67b224d8,
+  production's knowledgebase at entity version 2026-09-28 13:38:23 UTC read in a read-only session; 1,256 Decisions
+  calls, recorded in `regress/sets/semtab/calls/` (2026-12-01's batches). Replayed from those alone at 45832e9e's code
+  (`--tag final-replay`, no API call): every count and each table's records identical. Base: the run of 5c61ed2a
+  above. The preparations' time is not measured cleanly here: these runs shared the machine with other sessions' jobs
+  (1,971 to 2,171 s over the 180 tables against 1,090 s alone at 5c61ed2a); the added work is reading each candidate's
+  knowledgebase row (`_references`) and resolving the fields that qualify a cell.
+
+  | measure | before | after |
+  |---|---|---|
+  | CEA as served: annotated / right | 380,569 / 342,834 | 362,552 / 347,122 |
+  | CEA as served: precision / recall / F1 | .901 / .514 / .654 | .957 / .520 / .674 |
+  | CEA given the table (oracle ablation): precision / recall | .958 / .246 | .966 / .248 |
+  | CTA as named: AF1 | .203 | .203 |
+  | CTA of the joined columns: AF1 | .101 | .103 |
+
+  4,414 right cells gained and 126 lost, column by column.
+- **The real failing cells, before and after** (the cell's most common annotation over its rows):
+
+  | table | cell | before | after | ground truth |
+  |---|---|---|---|---|
+  | G04AXW0O | Middlesex County, Massachusetts (78) | Massachusetts | none | the county, which the knowledgebase lacks |
+  | G04AXW0O | Birmingham beside United States (171) | Birmingham, England | Birmingham, Alabama | Birmingham, Alabama |
+  | G04AXW0O | Augusta (32) | London | Augusta, Georgia | Augusta, Georgia |
+  | G04AXW0O | Canton beside Ohio (24) | Guangzhou | Canton, Q2086257 | Canton, Ohio (needs each city's region) |
+  | G04AXW0O | Springfield beside Massachusetts (36) | Springfield, Q135615 | Springfield, Q135615 | Springfield, Massachusetts (needs each city's region) |
+  | OSW6TAGK | Plymouth, Massachusetts (128) | Plymouth, England | Plymouth, England | Plymouth, Massachusetts (needs each city's region) |
+  | R98KCEZA | Kerala (18) | India | none | Kerala, a state the knowledgebase lacks |
+  | R98KCEZA | Punjab, India (26) | India | none | Punjab |
+  | HMZSW57P | French (18) | France | none | the French language |
+  | 8QA9EYPI | Republican People's Party (Turkey) (26) | the Dutch party of that name | none | the Turkish party, which has no word yet |
+
+- **By family, wrong cells as served**: county or parish cells 17,982 -> 53; cities reached through another name 931 ->
+  4; a city name's other city 16,093 -> 13,466; country cells 220 -> 38; party cells 213 -> 109; state cells (all)
+  18,302 -> 76.
+- **The Decisions question, measured before it served** (the 641 cells of 2026-11-30's evaluation, asked again without a
+  column): names the knowledgebase holds another way 284 right, 6 wrong -> 275 right, 4 wrong (misspellings 185 -> 184,
+  labels in other languages 46 -> 47, aliases 53 -> 44: an old or alternate name is more often declined); names it lacks
+  4 wrong -> 1. Asked without the column's values, 'Vienne' (Vienna in French, and a French town) took neither and the
+  French demo variant lost one answer (117 -> 116 of 120); beside the column's values it is Vienna and the variants are
+  117 of 120 again, the same three answers left wrong as before the change (Hindi, Japanese, Chinese: two of the four
+  European cities of "how many deliveries in Europe" reach no city).
+- **Gates at 45832e9e**: the demo gate (`tests.test_datasets`, `EVAL_EXECUTION_MODES=default`) 92 of 92;
+  `regress.run_regression --offline` PASS; the hermetic suites all pass (`tests.run_all`, live and orchestrator suites
+  off).
+- **Not done here: the knowledgebase's data.** Each city's region (`db/sync/sync_wikidata.py --regions`, then
+  `db/sync/build_qid_world.py`) and the words 18,347 entity rows lack (`db/sync/sync_entity.py --label <table> --words`,
+  then `training/kb_tables/vectors.py grow`, calibrate, promote) are built and not run: `sync_wikidata.py` sends a
+  personal contact as its Wikidata User-Agent, and every sync command that would run it is refused by the session's
+  privacy guard. Springfield, Plymouth and Canton wait for the regions, the Turkish party for its word.
+
 ## A table of any width is read (the program store holds a column once a query reads it): the census tab of 500 columns has 46 candidates where it had none; the 61 fresh dev questions over workbooks of two layouts or more unchanged at 49 / 54, messy 111 / 115 as before, the demo gate 92 of 92 (2026-12-01)
 
 At the commit after b57b802a that lands it (`engine/program/store.py`, `engine/program/execute.py`,

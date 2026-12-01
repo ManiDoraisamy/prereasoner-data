@@ -810,7 +810,8 @@ A cell's word of T is its nearest word by meaning among T's words (`engine/data/
 own name spelled the same once normalized, or when it stands at T's floor (calibrated per table so that what meaning
 adds is right 95% of the time, `training/kb_tables/calibrate.py`). A cell that meaning leaves unmatched is asked of
 the Decisions API: a closed choice among its five nearest entities of T (by canonical name) and none, taken at a
-probability of 0.8 or more (`decide_cells`). The word's own surface then names the knowledgebase rows
+probability of 0.8 or more (`decide_cells`). It asks whether the cell IS one of them, beside a draw of twelve of the
+column's values: asked which state 'Middlesex County, Massachusetts' was, it named the state the county lies in. The word's own surface then names the knowledgebase rows
 (`engine/entities.py`, `engine/knowledge_query.py`), so "Inde" reaches India and "Pariss" Paris. Each (table, cell)
 is computed once a process. The typing record of every column read (named by the head or by the Decisions API, the
 share of its cells matched, whether it joined) reaches the response's `typing`.
