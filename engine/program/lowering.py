@@ -12,8 +12,8 @@ from engine.program.catalog import Catalog
 from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed)
 from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES
 from engine.program.semantics import fold as fold_text
-from engine.program.store import (DATE, INTEGER, LABEL, LABEL_LENGTH, LINE, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, REAL, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT, TEXT, day_column, fold_column,
-                                  number_column, peers_table, sql_table, table_columns, table_id_of, text_column, words_column)
+from engine.program.store import (LABEL, LABEL_LENGTH, LINE, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT, day_column, fold_column,
+                                  number_column, peers_table, sql_table, table_id_of, text_column, words_column)
 from engine.sheet.names import RECORD
 from engine.sql_ast import (Abs, Aggregate, BinaryExpr, BlankAsZero, BooleanExpr, ColumnRef, Comparison, DatePart, InPredicate, Join, Literal, LongestRun, OrderTerm, Rounded, ScalarSubquery, SelectItem, SelectQuery, SQLType, Star, and_predicates, column_refs)
 
@@ -431,20 +431,14 @@ def _affinity(column: ColumnRef) -> str:
     return {SQLType.REAL: "REAL", SQLType.INTEGER: "INTEGER"}.get(column.type, "TEXT")
 
 
-_KIND_TYPES = {INTEGER: SQLType.INTEGER, TEXT: SQLType.TEXT, REAL: SQLType.REAL, DATE: SQLType.DATE}
-
-
-def plan_schema(query: SelectQuery, catalog: Catalog, whole_tables: bool = False) -> list[dict]:
-    """The columns a query reads, as the deterministic lowering wants them. Only those, a plan's generated classes need no more, unless
-    whole_tables: then every column of each table it reads, so the plans of several queries over one table declare it alike (a decomposition
-    fuses its leaves' plans, engine/decomposition.py). A join's target lists its line numbers, which prove it one line per value."""
+def plan_schema(query: SelectQuery, catalog: Catalog) -> list[dict]:
+    """The columns a query reads, as the deterministic lowering wants them: only those, a plan's generated classes need no
+    more, and the store holds those (engine/program/store.py stores a position once read). A decomposition fuses its
+    leaves' plans over one table by the columns each declares (engine/decomposition.py _merge_table). A join's target
+    lists its line numbers, which prove it one line per value."""
     seen: dict[tuple[str, str], dict] = {}
     for column in column_refs(query):
         seen.setdefault((column.table, column.name), {"table": column.table, "name": column.name, "affinity": _affinity(column), "is_date": column.type == SQLType.DATE})
-    if whole_tables:
-        for name in sorted({table for table, _column in seen}):
-            for column, kind in table_columns(catalog, name):
-                seen.setdefault((name, column), {"table": name, "name": column, "affinity": _affinity(ColumnRef(name, column, _KIND_TYPES[kind])), "is_date": kind == DATE})
     for join in _joins(query):     # a calculation's sides too: one may read a table's melted view beside its lines
         seen[(join.table, LINE)]["values"] = list(range(len(catalog.table(table_id_of(join.table)).lines)))
     return [seen[key] for key in sorted(seen)]
@@ -462,10 +456,10 @@ def _joins(node):
             yield from _joins(item)
 
 
-def to_plan(program: Program, catalog: Catalog, slug: str = "program", whole_tables: bool = False) -> AnalysisPlan:
-    """The one plan both deterministic emitters read; whole_tables: each table it reads declared whole (plan_schema)."""
+def to_plan(program: Program, catalog: Catalog, slug: str = "program") -> AnalysisPlan:
+    """The one plan both deterministic emitters read."""
     query = to_query(program, catalog)
-    schema = plan_schema(query, catalog, whole_tables)
+    schema = plan_schema(query, catalog)
     plan = lower_calculation(slug, query, schema, ()) if isinstance(program, (Calc, Check, Stated)) else lower_select_query(slug, query, schema, ())
     # The store holds a number as the sheet's float: both programs read it as its shortest decimal, one exact reading.
     tables = tuple(replace(table, columns=tuple(replace(column, binary_float=column.type == SQLType.REAL) for column in table.columns)) for table in plan.tables)

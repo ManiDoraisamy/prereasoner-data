@@ -9,6 +9,28 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A table of any width is read (the program store holds a column once a query reads it): the census tab of 500 columns has 46 candidates where it had none; the 61 fresh dev questions over workbooks of two layouts or more unchanged at 49 / 54, messy 111 / 115 as before, the demo gate 92 of 92 (2026-12-01)
+
+At the commit after b57b802a that lands it (`engine/program/store.py`, `engine/program/execute.py`,
+`engine/decomposition.py`, `engine/retry.py`), measured on b57b802a with only that change in the worktree; key head and
+`engine/relations.py` unchanged. A correctness hardening: no answer of the subset moves, since with the duplicate-column
+rule no table of it passes 498 columns.
+
+- **The census workbook with every reached column** (`census_state_to_state_migration_2023.xlsx`, FD-0115 through the
+  served entry with b57b802a's duplicate-column rule turned off, so its tab of flows holds 12 own and 488 reached
+  columns, 500): the selection's pool 0 ("planner: no valid AST candidate") -> 46 candidates, answered at 0.77.
+- **The subset** (as b57b802a's entry, `--upload sidebar`, tag `keys-sub-wide`): 49 first / 54 final, every answer
+  and every mark as `keys-sub-dup`; every Decisions and retry answer replayed from that run's records.
+- **Messy** as served (`--upload web`, `keys-messy-wide`): 111 first / 115 final, every question as `keys-messy-dup`.
+- **The demo gate** (`tests.test_datasets`, live Postgres, `EVAL_EXECUTION_MODES=default`): 92 of 92, the 14 chat
+  follow-ups skipped as always.
+- **Latency.** The store's writes in a served request take at most 0.04 s a question either way (old: every position
+  on a table's first use; new: each position once read), and the store's programs return the same rows both ways
+  (155 programs on the census workbook, a sum of each number column and a listing of each text column). Three
+  questions served alternately on b57b802a and on this change, two rounds: 366.6 s and 355.5 s in all, the machine's
+  load moving a question's time up to twice from one round to the next; the subset's own wall time (1,421 s on
+  `keys-sub-dup` with live calls, 1,858 s here with every answer replayed) is that load, not the store.
+
 ## A reached column that restates the table's own column is not added: on the 61 fresh dev questions over workbooks of two layouts or more, first answers 44 -> 49 against main (lost none), final 53 -> 54; messy as served 111 / 114 -> 111 / 115; the demo gate 92 of 92 (2026-12-01)
 
 At the commit after aca45cf0 that lands it (`engine/program/connected.py` `_restates`), measured on aca45cf0 with only

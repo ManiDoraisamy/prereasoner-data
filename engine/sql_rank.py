@@ -340,15 +340,14 @@ class PoolSelection:
         """The member decided, or None when the likeliest answer is very likely wrong."""
         return None if self.selected is None else self.pool[self.selected]
 
-    def plan(self, index: int, slug: str, whole_tables: bool = False):
+    def plan(self, index: int, slug: str):
         """The one plan both deterministic emitters run for pool member ``index`` (engine/program/lowering.py to_plan),
-        with the tables it reads loaded on the request's database; ``whole_tables`` declares each table whole, as the
-        plans a decomposition fuses must (engine/decomposition.py)."""
+        with the columns it reads loaded on the request's database."""
         from engine.program.execute import prepare
         from engine.program.lowering import to_plan
 
         prepare(self.programs[index], self.tables)
-        return to_plan(self.programs[index], self.catalog, slug, whole_tables)
+        return to_plan(self.programs[index], self.catalog, slug)
 
     def reaches_world(self, index: int) -> bool:
         """Whether pool member ``index``'s program reads a column the request's links reach in the knowledgebase

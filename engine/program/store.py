@@ -5,6 +5,10 @@ starts with an underscore, which no request table's canonical name does (engine/
 table t3 is the SQL table _t3. It holds, per line: _line (its order), _role, _label (fold) and _label_len, _section (fold), _section_text, _section_path (fold). Per column at position p: c{p}_t the cell as an answer prints it (as the sheet wrote it, CatalogTable.written), c{p}_f its fold, c{p}_n its number as the sheet's binary float, which SQLite computes natively for the candidates and both deterministic programs read as its
 shortest decimal for a chosen one (ColumnSpec.binary_float), c{p}_d its ISO day. A blank is NULL in all four. A column of prose (CatalogTable.prose_columns) also holds c{p}_w, its cell's number of words. _t3_peers holds one row per line and column: _line, _role, _label, _section, _name, _f, _n. "_one" is the one row
 a calculation selects from. Identifiers are ours, so nothing a sheet writes reaches SQL except as a bound value or a typed literal.
+
+A position's columns are stored once a query reads them (``stored_positions``; RequestTables.ensure), so a table of any width fits: SQLite
+holds at most 2,000 columns in a table, four of them a position, and a table the request's links connect can reach more (the census
+workbook's tab of flows, four keys into a table of 119 columns: 500 positions).
 """
 from __future__ import annotations
 
@@ -13,6 +17,7 @@ import sqlite3
 
 from engine.prepared import connect
 from engine.program.catalog import Catalog, CatalogTable
+from engine.sql_ast import column_refs
 
 
 def text_column(position: int) -> str:
@@ -46,7 +51,7 @@ def request_name(catalog: Catalog, sql_name: str, column: str) -> tuple[str, str
     fold_column, number_column, day_column, words_column) by its header, as the request's own schema names them; any
     other (a table no catalog table stores, a line's role or label) as it is."""
     held = catalog.by_id.get(table_id_of(sql_name)) if sql_name.startswith("_") else None
-    stored = re.fullmatch(r"c(\d+)_[tfndw]", column)
+    stored = _STORED.fullmatch(column)
     if held is None:
         return sql_name, column
     position = int(stored.group(1)) if stored else None
@@ -78,21 +83,50 @@ PEER_NUMBER = "_n"
 INTEGER, TEXT, REAL, DATE = "integer", "text", "real", "date"     # what a store column holds; a day is ISO text
 
 
-def table_layout(table: CatalogTable) -> list[tuple[str, str]]:
-    """(name, kind) of each column a catalog table is stored with, in its order."""
-    columns = [(LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (LABEL_LENGTH, INTEGER), (SECTION_FOLD, TEXT), (SECTION_TEXT, TEXT), (SECTION_PATH, TEXT)]
-    for position in range(len(table.columns)):
+LINE_LAYOUT = ((LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (LABEL_LENGTH, INTEGER), (SECTION_FOLD, TEXT), (SECTION_TEXT, TEXT), (SECTION_PATH, TEXT))
+PEERS_LAYOUT = ((LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (SECTION_FOLD, TEXT), (SECTION_PATH, TEXT), (PEER_NAME, TEXT), (PEER_FOLD, TEXT), (PEER_NUMBER, REAL), ("position", INTEGER))
+_STORED = re.compile(r"c(\d+)_[tfndw]")
+
+
+def position_layout(table: CatalogTable, positions) -> list[tuple[str, str]]:
+    """(name, kind) of the stored columns of ``positions`` (in their order): four each, and a prose column's words."""
+    prose = set(table.prose_columns)
+    columns = []
+    for position in positions:
         columns.extend(((text_column(position), TEXT), (fold_column(position), TEXT), (number_column(position), REAL), (day_column(position), DATE)))
-    columns.extend((words_column(position), REAL) for position in table.prose_columns)
+        if position in prose:
+            columns.append((words_column(position), REAL))
     return columns
 
 
-def table_columns(catalog: Catalog, sql_name: str) -> list[tuple[str, str]]:
-    """(name, kind) of each column of a store table, by its SQL name (sql_table or peers_table), in its order: the
-    columns RequestTables creates."""
-    if sql_name.endswith("_peers"):
-        return [(LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (SECTION_FOLD, TEXT), (SECTION_PATH, TEXT), (PEER_NAME, TEXT), (PEER_FOLD, TEXT), (PEER_NUMBER, REAL), ("position", INTEGER)]
-    return table_layout(catalog.table(table_id_of(sql_name)))
+def _position_cells(table: CatalogTable, positions) -> list[list]:
+    """Each line's cells in position_layout's order."""
+    prose = set(table.prose_columns)
+    words = {position: table.words(position) for position in positions if position in prose}
+    rows = []
+    for i in range(len(table.lines)):
+        row = []
+        for position in positions:
+            row.extend((table.written[position][i], table.folds[position][i], table.numbers[position][i], table.days[position][i]))
+            if position in words:
+                row.append(words[position][i])
+        rows.append(row)
+    return rows
+
+
+def stored_positions(query, catalog: Catalog) -> dict[str, set[int]]:
+    """{catalog table id -> the positions whose stored columns ``query`` reads}: every store table the query reads a
+    column of, its melted view (peers_table) aside, with no position where it reads its lines alone."""
+    out: dict[str, set[int]] = {}
+    for ref in column_refs(query):
+        table_id = table_id_of(ref.table) if ref.table.startswith("_") else None
+        if table_id not in catalog.by_id:
+            continue
+        held = out.setdefault(table_id, set())
+        stored = _STORED.fullmatch(ref.name)
+        if stored:
+            held.add(int(stored.group(1)))
+    return out
 
 
 _STORAGE = {INTEGER: "INTEGER", TEXT: "TEXT", REAL: "REAL", DATE: "TEXT"}
@@ -109,21 +143,29 @@ def column_lineage(catalog: Catalog) -> dict[tuple[str, str], tuple[str, str]]:
     return out
 
 
-def write_table(connection: sqlite3.Connection, name: str, table: CatalogTable, temporary: bool = False) -> None:
-    """Create the SQL table ``name`` holding ``table``'s lines in its stored layout (table_layout); ``temporary``: a TEMP
-    table, which the connection alone sees (engine/program/connected.py reads a table's own columns from one)."""
-    columns = table_layout(table)
+def write_table(connection: sqlite3.Connection, name: str, table: CatalogTable, positions=(), temporary: bool = False) -> None:
+    """Create the SQL table ``name`` holding ``table``'s lines with their line columns and the stored columns of
+    ``positions`` (position_layout); ``temporary``: a TEMP table, which the connection alone sees
+    (engine/program/connected.py reads the columns its links join on from one)."""
+    positions = sorted(set(positions))
+    columns = [*LINE_LAYOUT, *position_layout(table, positions)]
     definition = ", ".join(f'"{column}" {_STORAGE[kind]}' + (" PRIMARY KEY" if column == LINE else "") for column, kind in columns)
     connection.execute(f'CREATE {"TEMP " if temporary else ""}TABLE "{name}" ({definition})')
-    words = [table.words(position) for position in table.prose_columns]
-    rows = []
-    for i, line in enumerate(table.lines):
-        row = [i, line.role, table.label_folds[i], len(table.label_folds[i]), table.section_folds[i], table.section_texts[i], table.section_paths[i]]
-        for position in range(len(table.columns)):
-            row.extend((table.written[position][i], table.folds[position][i], table.numbers[position][i], table.days[position][i]))
-        row.extend(held[i] for held in words)
-        rows.append(row)
+    cells = _position_cells(table, positions)
+    rows = [[i, line.role, table.label_folds[i], len(table.label_folds[i]), table.section_folds[i], table.section_texts[i], table.section_paths[i], *cells[i]]
+            for i, line in enumerate(table.lines)]
     connection.executemany(f'INSERT INTO "{name}" VALUES ({",".join("?" * len(columns))})', rows)
+
+
+def add_positions(connection: sqlite3.Connection, name: str, table: CatalogTable, positions) -> None:
+    """Add the stored columns of ``positions`` to the SQL table ``name`` (write_table), filled line by line."""
+    positions = sorted(set(positions))
+    columns = position_layout(table, positions)
+    for column, kind in columns:
+        connection.execute(f'ALTER TABLE "{name}" ADD COLUMN "{column}" {_STORAGE[kind]}')
+    assignments = ", ".join(f'"{column}" = ?' for column, _kind in columns)
+    connection.executemany(f'UPDATE "{name}" SET {assignments} WHERE "{LINE}" = ?',
+                           ([*row, i] for i, row in enumerate(_position_cells(table, positions))))
 
 
 class RequestTables:
@@ -135,15 +177,29 @@ class RequestTables:
         self.connection = connection if connection is not None else connect()
         self.connection.execute(f'CREATE TABLE "{ONE_ROW}" ("one" INTEGER)')
         self.connection.execute(f'INSERT INTO "{ONE_ROW}" VALUES (1)')
-        self._loaded: set[str] = set()
+        self._held: dict[str, set[int]] = {}      # a loaded table -> the positions it stores
         self._peers_loaded: set[str] = set()
 
-    def ensure(self, table_id: str) -> None:
-        if table_id in self._loaded:
-            return
-        write_table(self.connection, sql_table(table_id), self.catalog.table(table_id))
+    def ensure(self, table_id: str, positions=()) -> None:
+        """The SQL table of ``table_id`` loaded, with the stored columns of ``positions``: its lines on first use, a
+        position's columns once something reads it (stored_positions)."""
+        held = self._held.get(table_id)
+        table = self.catalog.table(table_id)
+        if held is None:
+            write_table(self.connection, sql_table(table_id), table, positions)
+            self._held[table_id] = set(positions)
+        else:
+            missing = set(positions) - held
+            if not missing:
+                return
+            add_positions(self.connection, sql_table(table_id), table, missing)
+            held.update(missing)
         self.connection.commit()
-        self._loaded.add(table_id)
+
+    def ensure_query(self, query) -> None:
+        """Every store table ``query`` reads, with the positions it reads."""
+        for table_id, positions in stored_positions(query, self.catalog).items():
+            self.ensure(table_id, positions)
 
     def ensure_peers(self, table_id: str) -> None:
         if table_id in self._peers_loaded:
@@ -151,7 +207,7 @@ class RequestTables:
         self.ensure(table_id)
         table: CatalogTable = self.catalog.table(table_id)
         name = peers_table(table_id)
-        definition = ", ".join(f'"{column}" {_STORAGE[kind]}' for column, kind in table_columns(self.catalog, name))
+        definition = ", ".join(f'"{column}" {_STORAGE[kind]}' for column, kind in PEERS_LAYOUT)
         self.connection.execute(f'CREATE TABLE "{name}" ({definition})')
         rows = []
         for i, line in enumerate(table.lines):

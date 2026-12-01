@@ -5,6 +5,30 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A table of any width is read: the program store holds a column once a query reads it, a decomposition fuses its leaves by the columns they read, and the retry splits a copy past SQLite's columns (2026-12-01)
+
+- **The class.** SQLite holds at most 2,000 columns in a table (and in a query's result). Uploads are capped at 256
+  columns a table (`engine/request_validation.py` MAX_UPLOAD_COLUMNS) and the mapping tables are narrow, so the
+  request's own tables never reach it; the columns the request's links add do. The census workbook's tab of flows
+  (fresh dev FD-0113 to FD-0116) reached 488 columns through four keys into a table of 119: 500 columns, and the
+  program store wrote four SQL columns for each, so no program ran and the question had no candidate ("planner: no
+  valid AST candidate"). Every writer past the limit: the program store (`engine/program/store.py`, four columns a
+  position), the TEMP copy a link joins on (`engine/program/connected.py` reach, the same writer), a decomposition's
+  fused plan (each leaf declared its tables whole, `whole_tables`, so a plan over a wide table selected every column),
+  and the retry's typed copies (`engine/retry.py`, one column a column, past 2,000 connected columns).
+- **The decision.** The store writes a table's line columns on first use and a position's columns once a query reads
+  them (`stored_positions`, from the lowered query's column references; `RequestTables.ensure`, `add_positions`):
+  `engine/program/execute.py` prepare lowers the program and loads what its query reads, which both emitters' plans
+  declare. A link's TEMP copy holds the positions its joins read (`reads`). A decomposition leaf's plan declares the
+  columns it reads, and the fused plan's table is their union (`engine/decomposition.py` _merge_table); `whole_tables`
+  is deleted. The retry copies a table SQLite holds as it did (its prompt unchanged), and a wider one as tables of at
+  most SQLite's columns, each with the line's number (`_line`), the prompt saying which table each continues and how to
+  join it. No link is capped.
+- **Why not split the store's table.** Every program's SQL names one table per catalog table, and SQLite reads a
+  double-quoted name no table holds as a string: a query over parts would need joins in every lowering, and a column a
+  part lacks would read as its own name. Storing what is read keeps one table per catalog table, exactly the columns the
+  query names.
+
 ## A column a key or the knowledgebase reaches that restates a column the table already has is not added (2026-12-01)
 
 - **The harm.** Since release 59955ef6 the Decisions API is asked about a child column the key head leaves without a

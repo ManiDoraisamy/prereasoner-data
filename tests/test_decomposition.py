@@ -474,11 +474,11 @@ def test_decomposition_tries_next_ranked_candidate_when_best_cannot_dual_lower()
     lowered = []
 
     class FirstUnsupported(type(selection)):
-        def plan(self, index, slug, whole_tables=False):
+        def plan(self, index, slug):
             lowered.append(index)
             if index == 0:
                 raise UnsupportedDeterministicPlan("not in the dual subset")
-            return super().plan(index, slug, whole_tables)
+            return super().plan(index, slug)
 
     from dataclasses import fields
     selection = FirstUnsupported(**{field.name: getattr(selection, field.name) for field in fields(selection)})
@@ -516,6 +516,33 @@ def test_a_leaf_keeps_only_a_cutoff_the_question_states():
     plan = build_decomposed_plan(planner, "capped", [], (), _proposal(),
                                  question="the first 100 available products never purchased")
     assert plan.output
+
+
+def test_leaves_over_one_table_fuse_by_the_columns_each_reads():
+    """A leaf's plan declares the columns its query reads (engine/program/lowering.py plan_schema), which is all the
+    store holds of a table that a request's links make wider than a SQLite table (engine/program/store.py): the fused
+    plan's table is the union of the leaves', the first leaf's key standing. A column two leaves declare unlike, or
+    another column under an attribute one already holds, is a disagreement."""
+    from engine.decomposition import _merge_table
+    from engine.deterministic.plan import ColumnSpec, TableSpec
+
+    def table(*columns):
+        return TableSpec("_t0", "T0", "t0", "conversation", columns)
+
+    line = ColumnSpec("_line", "line", SQLType.INTEGER, primary_key=True, nullable=False)
+    name = ColumnSpec("c0_f", "c0_f", SQLType.TEXT)
+    other_key = ColumnSpec("c3_n", "c3_n", SQLType.REAL, primary_key=True)
+    fused = _merge_table(table(line, name), table(other_key))
+    assert [column.name for column in fused.columns] == ["_line", "c0_f", "c3_n"], fused.columns
+    assert [column.name for column in fused.columns if column.primary_key] == ["_line"], "the first leaf's key stands"
+    assert _merge_table(table(line, name), table(line, name)) == table(line, name)
+    assert _merge_table(None, table(other_key)) == table(other_key)
+    for unlike in (table(line, ColumnSpec("c0_f", "c0_f", SQLType.REAL)), table(line, ColumnSpec("c9_t", "c0_f", SQLType.TEXT))):
+        try:
+            _merge_table(table(line, name), unlike)
+        except DecompositionError:
+            continue
+        raise AssertionError(f"{unlike.columns} fused with {name}")
 
 
 def test_anti_join_evidence_takes_the_first_reading_that_keeps_the_left_grain():
@@ -572,6 +599,7 @@ def test_anti_join_evidence_takes_the_first_reading_that_keeps_the_left_grain():
 
 
 TESTS = [
+    test_leaves_over_one_table_fuse_by_the_columns_each_reads,
     test_anti_join_evidence_takes_the_first_reading_that_keeps_the_left_grain,
     test_long_leaf_names_are_unique_postgres_identifiers_with_the_root_slug,
     test_long_leaf_names_keep_hash_free_labels,

@@ -434,8 +434,9 @@ def build_decomposed_plan(
 def _leaf_readings(planner, slug, node, tables, *, feeds_cross: bool, question: str, lineage=None, catalogs=None):
     """Yield a leaf's contract-compatible readings, lowered and named for the root slug.
 
-    Readings come in the selection's order (`leaf_candidates`), each its program's one plan with its tables declared
-    whole, so the leaves' plans over one table fuse (sql_rank.PoolSelection.plan). Raises DecompositionError, naming
+    Readings come in the selection's order (`leaf_candidates`), each its program's one plan declaring the columns it
+    reads (sql_rank.PoolSelection.plan); the leaves' plans over one table fuse by the union of those (_merge_table).
+    Raises DecompositionError, naming
     the first reason a reading failed, when the leaf has none: the model restates the leaf (a bounded correction).
     ``lineage`` gains the store columns of the leaf's workbook that hold another column's values
     (engine/program/store.py column_lineage): the request's links connect the tables the leaves read; ``catalogs``
@@ -477,7 +478,7 @@ def _leaf_readings(planner, slug, node, tables, *, feeds_cross: bool, question: 
                 first_rejection = rejection
             continue
         try:
-            child = shown_plan(selection.plan(index, node["id"], whole_tables=True))
+            child = shown_plan(selection.plan(index, node["id"]))
         except UnsupportedDeterministicPlan as exc:
             if first_lowering_failure is None:
                 first_lowering_failure = exc
@@ -526,27 +527,30 @@ def _leaf_readings(planner, slug, node, tables, *, feeds_cross: bool, question: 
 
 
 def _merge_table(existing, incoming):
+    """One table two leaves' plans read: its columns are the union of those each declares (a leaf declares the
+    columns it reads, engine/program/lowering.py plan_schema), a column both declare declared alike."""
     if existing is None:
         return incoming
 
-    def shape(spec):
+    def shape(column):
         # Everything EXCEPT the identity flag. Two leaves may prove identity on
         # different unique columns of the same table — a standalone scan prefers the
         # id while a join proves its target name column. The fused plan shares one
         # mapped class, joins reference columns explicitly, and either proven key
         # keeps the ORM identity stable, so the first leaf's proof stands.
-        return [
-            (column.name, column.attribute, column.type, column.nullable)
-            for column in spec.columns
-        ]
+        return (column.attribute, column.type, column.nullable)
 
+    held = {column.name: column for column in existing.columns}
+    attributes = {column.attribute for column in existing.columns}
     if (
         existing.class_name != incoming.class_name
         or existing.attribute != incoming.attribute
         or existing.schema != incoming.schema
-        or shape(existing) != shape(incoming)
+        or any(shape(held[column.name]) != shape(column) if column.name in held else column.attribute in attributes
+               for column in incoming.columns)
     ):
         raise DecompositionError(f"subplans disagree about table {incoming.name!r}")
+    columns = (*existing.columns, *(replace(column, primary_key=False) for column in incoming.columns if column.name not in held))
     relationships = list(existing.relationships)
     for relationship in incoming.relationships:
         if relationship not in relationships:
@@ -555,7 +559,7 @@ def _merge_table(existing, incoming):
                     f"subplans disagree about relationship {incoming.name}.{relationship.attribute}"
                 )
             relationships.append(relationship)
-    return replace(existing, relationships=tuple(relationships))
+    return replace(existing, columns=columns, relationships=tuple(relationships))
 
 
 def _shapes(views, tables, slug) -> dict[str, tuple[str, ...]]:

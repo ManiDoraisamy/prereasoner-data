@@ -257,8 +257,8 @@ def test_the_request_tables_hold_the_reached_columns() -> None:
         key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
         _key, connected = connected_workbook(key, plain, _links(), database.connection, "USD")
         store = RequestTables(connected.catalog, database.connection)
-        store.ensure("t0")
         position = _names(connected.catalog).index(f"City{ARROW}country")
+        store.ensure("t0", (position,))
         rows = database.connection.execute(f'SELECT "{text_column(position)}" FROM "{sql_table("t0")}" ORDER BY "_line"').fetchall()
         assert [row[0] for row in rows] == ["France", "France", "Japan", "Japan", None], rows
         held = {row[0] for row in database.connection.execute("SELECT name FROM sqlite_temp_master").fetchall()}

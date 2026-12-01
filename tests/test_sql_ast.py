@@ -2272,6 +2272,45 @@ def test_an_answer_very_likely_wrong_is_served_at_once_and_owed_its_retry():
         assert not owes_retry(failed) and kept is first
 
 
+def test_the_retry_reads_a_table_wider_than_sqlite_holds_in_parts():
+    """A table the request's links connect can hold more columns than a SQLite table (the census workbook's tab of flows
+    reached 488 through four keys): the retry's copy of it is split into tables of at most SQLite's columns, each with
+    the line's number, and the prompt says which table each continues and how to join them; a table that fits is copied
+    and described as before."""
+    import contextvars
+
+    from engine import prepared
+    from engine.retry import PART_LINE, retry
+
+    width = 2100
+    wide = {"name": "wide", "columns": ["Name", *[f"Figure {at}" for at in range(1, width)]],
+            "rows": [["Ann", *range(1, width)], ["Bob", *[at * 2 for at in range(1, width)]]]}
+    narrow = {"name": "orders", "columns": ["Code", "Qty"], "rows": [["007", 1]]}
+    guard = TableQuery.guard.__get__(_hermetic_planner())
+    sql = (f'SELECT b."Figure 2050" FROM "wide" AS a JOIN "wide (columns 2)" AS b ON a."{PART_LINE}" = b."{PART_LINE}" '
+           "WHERE a.\"Name\" = 'Bob'")
+    prompts, restore = _neon([{"answerable": True, "sql": sql, "reason": "r"}])
+
+    def run():
+        database = prepared.RequestDatabase(None, "wide")
+        token = prepared._DATABASE.set(database)
+        try:
+            outcome = retry("Bob's figure 2050", [wide, narrow], guard)
+            return outcome, database.connection.execute("SELECT name FROM temp.sqlite_master").fetchall()
+        finally:
+            prepared._DATABASE.reset(token)
+            database.close()
+    try:
+        outcome, left = contextvars.copy_context().run(run)
+    finally:
+        restore()
+    assert outcome.answered and outcome.rows == ((4100,),), outcome
+    assert left == [], "every part is dropped"
+    assert f'TABLE "wide (columns 2)" (2 rows; more of the columns of "wide", line for line: join the two on "{PART_LINE}")' in prompts[0], prompts[0][:400]
+    assert 'TABLE "orders" (1 rows)\n' in prompts[0], "a table that fits is described as before"
+    assert 'TAB IN VIEW: "wide"' in prompts[0] and 'TAB IN VIEW: "wide (columns 2)"' not in prompts[0]
+
+
 def test_the_retry_reads_typed_copies_of_the_tables_and_leaves_the_database_alone():
     """The retry (engine/retry.py) shows the model, and runs its query over, TEMP copies of the request's tables typed by
     their own cells: a column of plain numbers is numbers, so "Amount > 50" is a number comparison (the planner's
@@ -2597,6 +2636,7 @@ TESTS = [
     test_the_selection_is_the_decisions_paths_listed_candidates,
     test_an_answer_very_likely_wrong_is_served_at_once_and_owed_its_retry,
     test_the_retry_reads_typed_copies_of_the_tables_and_leaves_the_database_alone,
+    test_the_retry_reads_a_table_wider_than_sqlite_holds_in_parts,
     test_the_retry_is_told_to_put_the_answer_first,
     test_an_answer_is_served_with_its_mark_one_of_four_levels,
     test_an_analysis_runs_the_chosen_program_on_both_emitters,
@@ -2695,6 +2735,7 @@ NEEDS_TORCH = (
     test_the_selection_is_the_decisions_paths_listed_candidates,
     test_an_answer_very_likely_wrong_is_served_at_once_and_owed_its_retry,
     test_the_retry_reads_typed_copies_of_the_tables_and_leaves_the_database_alone,
+    test_the_retry_reads_a_table_wider_than_sqlite_holds_in_parts,
     test_the_retry_is_told_to_put_the_answer_first,
     test_an_answer_is_served_with_its_mark_one_of_four_levels,
     test_an_analysis_runs_the_chosen_program_on_both_emitters,

@@ -123,9 +123,9 @@ def retry(question: str, tables: list[dict], guard) -> Retried:
 
     with span("retry"), scratch_database() as database:
         connection = database.connection
-        names = _typed_copies(connection, tables)
+        copies = _typed_copies(connection, tables)
         try:
-            prompt = _prompt(question, connection, names, database.active_sheet)
+            prompt = _prompt(question, connection, copies, database.active_sheet)
             try:
                 written = write_query(SYSTEM, prompt)
             except LLMUnavailable as exc:
@@ -150,7 +150,7 @@ def retry(question: str, tables: list[dict], guard) -> Retried:
                     return Retried(True, written.sql, written.reason, error=str(exc))
             return Retried(True, written.sql, written.reason, error="no query ran")
         finally:
-            for name in names:
+            for name, _continues in copies:
                 connection.execute(f"DROP TABLE IF EXISTS temp.{_q(name)}")
 
 
@@ -194,19 +194,44 @@ def _cell(value, kind: str):
     return str(value)
 
 
-def _typed_copies(connection, tables: list[dict]) -> list[str]:
+PART_LINE = "_line"     # the line's number in each part of a table split across copies (_parts)
+
+
+def _parts(name: str, columns: list[str], widest: int) -> list[tuple[str, str | None, list[int]]]:
+    """A table's copies: (name, the table it continues or None, its columns' positions). A table of at most ``widest``
+    columns, SQLite's most, is one copy as it is. A wider one (a table the request's links connect can reach more:
+    four keys into a table of 119 columns reached 488) is split into copies of at most ``widest`` columns, each with the
+    line's number first (PART_LINE) so the query joins them line for line; a copy after the first is
+    "<table> (columns N)"."""
+    if len(columns) <= widest:
+        return [(name, None, list(range(len(columns))))]
+    size = widest - 1
+    return [(name if at == 0 else f"{name} (columns {at // size + 1})", None if at == 0 else name, list(range(at, min(at + size, len(columns)))))
+            for at in range(0, len(columns), size)]
+
+
+def _typed_copies(connection, tables: list[dict]) -> list[tuple[str, str | None]]:
     """TEMP tables of the request's tables, each named as its table so the written query's unqualified names read it,
-    each column typed by its cells (``_kind``). Returns their names."""
-    names = []
+    each column typed by its cells (``_kind``); a table wider than SQLite holds in several copies (``_parts``). Returns
+    each copy's name and the table it continues (None for a table's first)."""
+    widest = connection.getlimit(sqlite3.SQLITE_LIMIT_COLUMN)
+    copies = []
     for table in tables:
         name, columns, rows = str(table["name"]), [str(column) for column in table["columns"]], table["rows"]
         kinds = [_kind(row[at] if at < len(row) else None for row in rows) for at in range(len(columns))]
-        connection.execute(f"DROP TABLE IF EXISTS temp.{_q(name)}")
-        connection.execute(f"CREATE TEMP TABLE {_q(name)} (" + ", ".join(f"{_q(column)} {kind}" for column, kind in zip(columns, kinds)) + ")")
-        connection.executemany(f"INSERT INTO temp.{_q(name)} VALUES ({','.join('?' * len(columns))})",
-                               ([_cell(row[at] if at < len(row) else None, kinds[at]) for at in range(len(columns))] for row in rows))
-        names.append(name)
-    return names
+        parts = _parts(name, columns, widest)
+        for part, continues, positions in parts:
+            names, types = [columns[at] for at in positions], [kinds[at] for at in positions]
+            line = len(parts) > 1
+            if line:
+                names, types = [PART_LINE, *names], ["INTEGER", *types]
+            connection.execute(f"DROP TABLE IF EXISTS temp.{_q(part)}")
+            connection.execute(f"CREATE TEMP TABLE {_q(part)} (" + ", ".join(f"{_q(column)} {kind}" for column, kind in zip(names, types)) + ")")
+            connection.executemany(f"INSERT INTO temp.{_q(part)} VALUES ({','.join('?' * len(names))})",
+                                   ([*([number] if line else []), *(_cell(row[at] if at < len(row) else None, kinds[at]) for at in positions)]
+                                    for number, row in enumerate(rows)))
+            copies.append((part, continues))
+    return copies
 
 
 def _shown(value) -> str:
@@ -216,16 +241,20 @@ def _shown(value) -> str:
     return text
 
 
-def _prompt(question: str, connection, names: list[str], in_view: str | None = None) -> str:
+def _prompt(question: str, connection, copies: list[tuple[str, str | None]], in_view: str | None = None) -> str:
     """The question and its tables as the model reads them: per table its columns with their SQLite types, its row
     count, its first SAMPLE_ROWS lines, and the values of each text column that holds at most FEW_VALUES of them; the
-    tab the client has in view (engine/prepared.py RequestDatabase.active_sheet) when the workbook has several."""
+    tab the client has in view (engine/prepared.py RequestDatabase.active_sheet) when the workbook has several. A
+    copy that continues a table split across copies (``_parts``) says so, and how to join it."""
     parts = []
-    for name in names:
+    for name, continues in copies:
         info = connection.execute(f"PRAGMA temp.table_info({_q(name)})").fetchall()
         columns = [(row[1], row[2] or "TEXT") for row in info]
         count = connection.execute(f"SELECT COUNT(*) FROM temp.{_q(name)}").fetchone()[0]
-        lines = [f"TABLE {_q(name)} ({count} rows)"]
+        split = any(other == name for _part, other in copies)
+        joined = (f"; more of the columns of {_q(continues)}, line for line: join the two on {_q(PART_LINE)}" if continues is not None else
+                  f"; its other columns are in the tables that continue it, joined on {_q(PART_LINE)}" if split else "")
+        lines = [f"TABLE {_q(name)} ({count} rows{joined})"]
         for column, kind in columns:
             line = f"  {_q(column)} {kind}"
             if kind.upper() not in ("REAL", "INTEGER", "NUM", "NUMERIC"):
@@ -239,7 +268,8 @@ def _prompt(question: str, connection, names: list[str], in_view: str | None = N
             lines.append("  first rows:")
             lines.extend("    (" + ", ".join(_shown(value) for value in row) + ")" for row in sample)
         parts.append("\n".join(lines))
-    view = f"\n\nTAB IN VIEW: {_q(in_view)}" if in_view and len(names) > 1 and in_view in names else ""
+    tabs = [name for name, continues in copies if continues is None]
+    view = f"\n\nTAB IN VIEW: {_q(in_view)}" if in_view and len(tabs) > 1 and in_view in tabs else ""
     return "TABLES:\n" + "\n\n".join(parts) + view + f"\n\nQUESTION: {question}"
 
 

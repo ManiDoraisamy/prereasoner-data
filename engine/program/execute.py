@@ -40,12 +40,16 @@ def needs_peers(program: Program) -> tuple[str, ...]:
     return (program.table,) if isinstance(program, Rank) and program.entity == ENTITY_PEER else ()
 
 
-def prepare(program: Program, tables: RequestTables) -> None:
-    """Load what a program reads."""
+def prepare(program: Program, tables: RequestTables):
+    """Load what a program reads, and return its query (to_query): each table it reads, with the stored columns its
+    query reads (engine/program/store.py stores a position once read), and a peer rank's melted view."""
+    query = to_query(program, tables.catalog)
     for table_id in tables_of(program):
         tables.ensure(table_id)
+    tables.ensure_query(query)
     for table_id in needs_peers(program):
         tables.ensure_peers(table_id)
+    return query
 
 
 _LETTERS = re.compile(r"[^\W\d_]+")     # a run of letters of any script
@@ -109,8 +113,8 @@ def _displayed(program: Program, rows, tables: RequestTables) -> tuple[tuple, ..
 
 def run(program: Program, tables: RequestTables) -> Result:
     """The program through the typed AST, on SQLite's floats."""
-    prepare(program, tables)
-    return Result(_displayed(program, tables.execute(render_query(to_query(program, tables.catalog), dialect=SQL_DIALECT)), tables))
+    query = prepare(program, tables)
+    return Result(_displayed(program, tables.execute(render_query(query, dialect=SQL_DIALECT)), tables))
 
 
 def _plain(cell):

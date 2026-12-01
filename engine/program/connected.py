@@ -114,6 +114,11 @@ class Link:
     def reaches(self) -> tuple[Reach, ...]:
         return self.world()["reaches"]
 
+    @property
+    def reads(self) -> tuple[int, ...]:
+        """The positions of the table its joins read: its column."""
+        return (self.position,)
+
     def header(self, name: str) -> str:
         """The type production read an entity column as, when the column's own name does not say it."""
         return f"{name} ({self.entity_table})" if self.entity_table and fold(self.entity_table) != fold(name) else name
@@ -154,6 +159,11 @@ class Conversion:
         amount = f"u.{qident(number_column(self.position))}"
         product = f"decimal_mul({amount}, x{{r}}.rate)" if self.sheet else f"{amount} * x{{r}}.rate"
         return (Reach((self.target,), V_NUMBER, product),)
+
+    @property
+    def reads(self) -> tuple[int, ...]:
+        """The positions of the table its joins read: the amount, the currency code and the day."""
+        return (self.position, self.currency) + (() if self.date is None else (self.date,))
 
     def header(self, name: str) -> str:
         return name
@@ -239,10 +249,14 @@ def _reach_table(table_id: str) -> str:
 
 def reach(catalog: Catalog, links: list, connection) -> tuple:
     """What each place, entity and money link reaches on the request's database, line for line, and for a key (whose
-    columns are read from the other table's cells) its mapping's (cell, parent cell) rows: each linked table's own
-    columns are held in a TEMP table for the joins, which read the mappings in main and the knowledgebase rows the
-    request reached."""
+    columns are read from the other table's cells) its mapping's (cell, parent cell) rows: each linked table's columns
+    its links join on (``reads``) are held in a TEMP table for the joins, which read the mappings in main and the
+    knowledgebase rows the request reached."""
     held = []
+    reads: dict[str, set[int]] = {}
+    for link in links:
+        if not isinstance(link, Upload):
+            reads.setdefault(link.table_id, set()).update(link.reads)
     try:
         out = []
         for r, link in enumerate(links):
@@ -252,7 +266,7 @@ def reach(catalog: Catalog, links: list, connection) -> tuple:
                 continue
             name = _reach_table(link.table_id)
             if name not in held:
-                write_table(connection, name, catalog.table(link.table_id), temporary=True)
+                write_table(connection, name, catalog.table(link.table_id), reads[link.table_id], temporary=True)
                 held.append(name)
             selected = ", ".join(column.sql.format(r=r) for column in link.reaches)
             rows = connection.execute(f'SELECT {selected} FROM temp.{qident(name)} AS u {link.joins(r)} ORDER BY u.{qident(LINE)}').fetchall()
