@@ -14,7 +14,7 @@ Run (after `psql -f db/init.sql`):
   export KB_PG_HOST=... KB_PG_PASSWORD=...        # see db/sync/_conn.py
   python db/sync/sync_wikidata.py --reset               # full (pop>=1000), hours
   python db/sync/sync_wikidata.py --reset --high-only   # fast seed (pop>=100000), ~minutes
-  python db/sync/sync_wikidata.py --regions             # only each settlement's region (sync_regions), ~minutes
+  python db/sync/sync_wikidata.py --regions             # only each settlement's region (sync_regions), ~45 minutes
 """
 from __future__ import annotations
 import argparse
@@ -263,18 +263,34 @@ REGION_Q = """SELECT ?a ?r WHERE {
 }"""
 
 
-def sync_regions(cn, batch=200):
+def sync_regions(batch=200):
     """Each settlement's region: the row of ``admin`` (the first-level country subdivisions, the knowledgebase's
     state table) that its administrative entity (``admin_qid``, P131) is, or lies in upward along P131. An entity
     lying in two takes the lowest qid. Writes settlement.region_qid, which build_qid_world.py projects into
-    knowledgebase."city" as the city's located-in entity: the entity of the knowledgebase it lies in."""
+    knowledgebase."city" as the city's located-in entity: the entity of the knowledgebase it lies in.
+
+    Serving reads settlement ("near Paris"): an ALTER, even ADD COLUMN IF NOT EXISTS, takes the table's exclusive
+    lock until its transaction ends, and a transaction held open across the Wikidata reads blocked every such read
+    for 35 minutes (2026-12-01). The column is added only when missing, in its own short transaction, and no
+    connection is held across the reads: the server dropped one left idle through them, and the fill's 45 minutes
+    of reads were lost at its write. The write opens its own."""
     from psycopg2.extras import execute_values
-    cur = cn.cursor()
-    cur.execute("ALTER TABLE settlement ADD COLUMN IF NOT EXISTS region_qid text")
-    cur.execute("SELECT qid FROM admin WHERE qid IS NOT NULL")
-    regions = sorted({row[0] for row in cur.fetchall()})
-    cur.execute("SELECT DISTINCT admin_qid FROM settlement WHERE admin_qid IS NOT NULL")
-    admins = sorted({row[0] for row in cur.fetchall()})
+    cn = connect()
+    try:
+        cur = cn.cursor()
+        cur.execute("SELECT 1 FROM pg_attribute WHERE attrelid = 'settlement'::regclass "
+                    "AND attname = 'region_qid' AND NOT attisdropped")
+        if cur.fetchone() is None:
+            cur.execute("SET LOCAL lock_timeout = '10s'")
+            cur.execute("ALTER TABLE settlement ADD COLUMN region_qid text")
+        cn.commit()
+        cur.execute("SELECT qid FROM admin WHERE qid IS NOT NULL")
+        regions = sorted({row[0] for row in cur.fetchall()})
+        cur.execute("SELECT DISTINCT admin_qid FROM settlement WHERE admin_qid IS NOT NULL")
+        admins = sorted({row[0] for row in cur.fetchall()})
+        cn.commit()
+    finally:
+        cn.close()
     found = {admin: {admin} for admin in admins if admin in set(regions)}
     rest = [admin for admin in admins if admin not in found]
     values = " ".join("wd:" + qid for qid in regions)
@@ -288,12 +304,17 @@ def sync_regions(cn, batch=200):
         print(f"  regions: {min(at + batch, len(rest))}/{len(rest)} administrative entities read, {len(found)} placed", flush=True)
         time.sleep(1)
     pairs = [(admin, min(held, key=lambda qid: (len(qid), qid))) for admin, held in sorted(found.items())]
-    cur.execute("UPDATE settlement SET region_qid = NULL WHERE region_qid IS NOT NULL")
-    execute_values(cur, "UPDATE settlement s SET region_qid = v.region FROM (VALUES %s) v(admin, region) "
-                        "WHERE s.admin_qid = v.admin", pairs, page_size=1000)
-    cn.commit()
-    cur.execute("SELECT count(*), count(region_qid) FROM settlement")
-    total, placed = cur.fetchone()
+    cn = connect()
+    try:
+        cur = cn.cursor()
+        cur.execute("UPDATE settlement SET region_qid = NULL WHERE region_qid IS NOT NULL")
+        execute_values(cur, "UPDATE settlement s SET region_qid = v.region FROM (VALUES %s) v(admin, region) "
+                            "WHERE s.admin_qid = v.admin", pairs, page_size=1000)
+        cn.commit()
+        cur.execute("SELECT count(*), count(region_qid) FROM settlement")
+        total, placed = cur.fetchone()
+    finally:
+        cn.close()
     print(f"regions: {placed} of {total} settlements placed in a region ({len(pairs)} of {len(admins)} admin entities)", flush=True)
     return placed, total
 
@@ -315,12 +336,11 @@ def main():
     a = ap.parse_args()
     min_pop = 100000 if a.high_only else a.min_pop
 
+    if a.regions:                                    # the staging tables exist: their regions only, no schema applied
+        sync_regions()
+        return
     cn = connect(); cur = cn.cursor()
     ensure_schema(cn)
-    if a.regions:
-        sync_regions(cn)
-        cn.close()
-        return
     if a.reset:
         cur.execute("TRUNCATE settlement,country,admin,continent,currency,element,timezone,entity_label")
         cn.commit(); print("reset: truncated world tables", flush=True)
@@ -363,7 +383,9 @@ def main():
                 print(f"  [{i+1}/{len(crows)}] {cname}: +{len(srows)}  (total {total})", flush=True)
 
     print("regions...", flush=True)
-    sync_regions(cn)
+    cn.close()                                       # idle through the region reads, a held connection is dropped
+    sync_regions()
+    cn = connect(); cur = cn.cursor()
     print("entity_label...", flush=True)
     cur.execute(LABELS_SQL); cn.commit()
     cur.execute("SELECT count(*) FROM settlement"); ns = cur.fetchone()[0]

@@ -151,6 +151,90 @@ def test_qid_world_rebuild_converges_a_legacy_text_column_to_its_declared_type()
     assert truncate < statements.index(changed[0]) < insert
 
 
+class _Recorded:
+    """A connection and cursor that record each statement and commit, in order, for the lock tests below."""
+
+    def __init__(self, column: bool, rows: dict[str, list] | None = None, events: list | None = None):
+        self.events, self.column, self.rows, self.result = [] if events is None else events, column, rows or {}, []
+        self.rowcount = 0
+
+    def cursor(self):
+        return self
+
+    def execute(self, statement, params=None):
+        text = " ".join(str(statement).split())
+        self.events.append(text)
+        self.result = next((rows for start, rows in self.rows.items() if text.startswith(start)), [])
+        if "pg_attribute" in text:
+            self.result = [(1,)] if self.column else ([(0,)] if "count(*)" in text else [])
+
+    def fetchone(self):
+        return self.result[0] if self.result else None
+
+    def fetchall(self):
+        return list(self.result)
+
+    def commit(self):
+        self.events.append("commit")
+
+    def rollback(self):
+        self.events.append("rollback")
+
+    def close(self):
+        self.events.append("close")
+
+
+def test_the_region_fill_holds_no_lock_on_settlement_while_it_reads_wikidata():
+    # sync_regions ran ALTER TABLE settlement ADD COLUMN IF NOT EXISTS (an exclusive lock, even when the column
+    # exists) and kept its transaction open across 45 minutes of Wikidata reads: served "near Paris" lookups of
+    # public.settlement waited on the lock for 35 minutes until the fill was stopped (2026-12-01).
+    import psycopg2.extras
+    from db.sync import sync_wikidata
+
+    # Then, the connection held idle through those reads was dropped by the server, and the 45 minutes of reads were
+    # lost at the write (2026-12-01): no connection is held across the reads; the write opens its own.
+    for column in (True, False):
+        events = []
+        rows = {"SELECT qid FROM admin": [("Q1",)], "SELECT DISTINCT admin_qid FROM settlement": [("Q1",), ("Q2",)],
+                "SELECT count(*), count(region_qid)": [(10, 1)]}
+        saved = (sync_wikidata.connect, sync_wikidata.wdqs, sync_wikidata.time.sleep,
+                 psycopg2.extras.execute_values)
+        sync_wikidata.connect = lambda: events.append("connect") or _Recorded(column, rows, events)
+        sync_wikidata.wdqs = lambda query: events.append("read") or []
+        sync_wikidata.time.sleep = lambda seconds: None
+        psycopg2.extras.execute_values = lambda cur, sql, rows, page_size=100: cur.execute(sql)
+        try:
+            sync_wikidata.sync_regions()
+        finally:
+            (sync_wikidata.connect, sync_wikidata.wdqs, sync_wikidata.time.sleep,
+             psycopg2.extras.execute_values) = saved
+        first_read, last_read = events.index("read"), len(events) - 1 - events[::-1].index("read")
+        assert events[first_read - 2:first_read] == ["commit", "close"], events
+        assert events.count("connect") == 2 and events.index("connect", first_read) > last_read, events
+        assert events[-1] == "close" and "UPDATE" in " ".join(events[last_read:]), events
+        alters = [event for event in events if event.startswith("ALTER")]
+        assert alters == ([] if column else ["ALTER TABLE settlement ADD COLUMN region_qid text"]), alters
+        # The ALTER commits on its own: its lock is not held while the settlement rows are read either.
+        assert all(events[events.index(alter) + 1] == "commit" for alter in alters), events
+        assert not column or not any("lock_timeout" in event for event in events)
+
+
+def test_the_city_rebuild_never_alters_the_settlement_staging_table():
+    # The rebuild's ALTER TABLE public.settlement ADD COLUMN IF NOT EXISTS held settlement's exclusive lock for
+    # the rebuild's whole transaction, blocking served "near <city>" reads (2026-12-01). It reads the region
+    # column when the sync has made it and projects no region when not.
+    from db.sync.build_qid_world import rebuild
+
+    for column in (True, False):
+        connection = _Recorded(column, {"SELECT count(*) FROM knowledgebase.": [(1,)]})
+        rebuild(connection)
+        statements = [event for event in connection.events if event not in ("commit", "rollback", "close")]
+        assert not any(statement.startswith("ALTER") and "settlement" in statement for statement in statements)
+        insert = next(s for s in statements if s.startswith('INSERT INTO knowledgebase."city"'))
+        assert ("region_qid, CURRENT_DATE" in insert) is column, insert
+        assert connection.events.count("commit") == 1
+
+
 def test_state_projection_builder_does_not_pull_the_model_runtime():
     """The state projection builder must stay importable in the minimal sync image."""
     source = _text("db/sync/build_u_s_state.py")
@@ -892,6 +976,8 @@ TESTS = [
     test_bootstrap_plan_is_minimal_deterministic_and_non_shell,
     test_qid_world_projection_is_an_offline_atomic_transform,
     test_qid_world_rebuild_converges_a_legacy_text_column_to_its_declared_type,
+    test_the_region_fill_holds_no_lock_on_settlement_while_it_reads_wikidata,
+    test_the_city_rebuild_never_alters_the_settlement_staging_table,
     test_state_projection_builder_does_not_pull_the_model_runtime,
     test_state_projection_rebuild_is_atomic_and_reports_unresolved_rows,
     test_bootstrap_builds_every_table_the_maintenance_catalog_promises,

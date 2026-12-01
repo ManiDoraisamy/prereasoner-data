@@ -109,12 +109,17 @@ def rebuild(connection) -> dict[str, int]:
         country_count = cursor.rowcount
         # A city's located-in entity is the region of the knowledgebase it lies in (sync_wikidata.py --regions:
         # its P131 entity or the first-level subdivision above it), a key into the state table like its country.
-        cursor.execute("ALTER TABLE public.settlement ADD COLUMN IF NOT EXISTS region_qid text")
+        # The sync owns that staging column; the rebuild never alters public.settlement (an ALTER holds the
+        # table's exclusive lock, which blocks served "near <city>" reads, until this transaction commits) and
+        # projects no region while the sync has not placed any.
+        cursor.execute("SELECT count(*) FROM pg_attribute WHERE attrelid = 'public.settlement'::regclass "
+                       "AND attname = 'region_qid' AND NOT attisdropped")
+        region = "region_qid" if cursor.fetchone()[0] else "NULL"
         cursor.execute(
-            """
+            f"""
             INSERT INTO knowledgebase."city"
               (qid, name, country, population, located_in_the_administrative_territorial_entity, updated_at, source)
-            SELECT qid, name, country_qid, population, region_qid, CURRENT_DATE,
+            SELECT qid, name, country_qid, population, {region}, CURRENT_DATE,
                    'Wikidata synchronized projection'
               FROM public.settlement
              WHERE qid IS NOT NULL AND name IS NOT NULL

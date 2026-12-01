@@ -74,3 +74,7 @@ path in `engine/master.py`.
 
 Use synthetic fixtures in tests. Do not commit conversation snapshots, uploaded customer data, database dumps,
 credentials, or production evaluation checkpoints containing sensitive content.
+
+## License
+
+Prereasoner is licensed under the [GNU AGPL-3.0-only](LICENSE). A contribution is accepted under the same license.
