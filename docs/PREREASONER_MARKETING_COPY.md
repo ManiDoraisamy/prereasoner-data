@@ -168,12 +168,12 @@ Run the Prereasoner engine on your own data.
 
 ### Supporting copy
 
-The Community Edition includes the Apache-2.0 engine, public runtime weights, and the code used to
+The Community Edition includes the AGPL-3.0 engine, public runtime weights, and the code used to
 build the shared reference tables. Run it on your CPU or deploy it to your own Google Cloud project.
 
 ### What is included
 
-- Apache-2.0 source code;
+- AGPL-3.0 source code;
 - public, hash-verified runtime weights;
 - typed SQL planning and calculation checks;
 - source synchronization code and release metadata; and

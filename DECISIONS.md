@@ -1428,7 +1428,14 @@ and large binaries. This repo starts clean; the private repos remain as archives
 
 ## License
 
-Apache 2.0 — the patent grant matters for research code intended for broad reuse.
+GNU AGPL-3.0-only (owner, 2026-12-01), replacing Apache 2.0. A changed copy must stay open: whoever shares one, or
+runs one as a service that other people use over a network (section 13, which plain GPL lacks), must offer them its
+source under the same license, and the copyright and license notices are kept. AGPL-3.0 carries its own patent
+license (section 11), so the patent grant that chose Apache 2.0 is not lost. The owner is the only author in the
+history, so no other contributor's consent was needed. Copies released before this change stay under Apache 2.0.
+Third-party code, datasets and models keep their own terms (`THIRD_PARTY.md`; `regress/databench_compare.py` is
+MIT), and the Hugging Face weight cards (`docs/HUGGING_FACE_MODEL_CARD.md`, `docs/HUGGING_FACE_ADAPTER_CARD.md`)
+still release the weights under Apache-2.0.
 
 ## The generalized Schema.org head is the active class-routing vocabulary
 
