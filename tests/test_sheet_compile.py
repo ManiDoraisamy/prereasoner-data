@@ -119,6 +119,25 @@ def test_multi_row_header_joins_with_merges():
     assert table.columns[2].letter == "C"
 
 
+
+def test_a_label_carried_right_stops_where_the_group_above_it_ends():
+    """The IRS's excise taxes by fiscal year (fresh dev FD-0418..0423, 2026-12-02): over its columns a year, merged over
+    its group in the years 2006 to 2008 (rates, total, four quarters); under them "by quarter ending—" and each
+    quarter's date; under every column its number. A label on a line sparser than the lines under it carries right over
+    the columns they name, so 2008's last quarter named every later year ("2015 by quarter ending— 2008-09-08 32") and
+    no question could name a fiscal year after 2008. It carries within its group: a label of a line above it starts
+    another. Negative: within the group the label still names every quarter."""
+    rows = [["Type", 2005, 2006, "", "", "", 2007, "", "", "", 2008, 2009],
+            ["", "", "Total", "by quarter", "", "", "Total", "by quarter", "", "", "", ""],
+            ["", "", "", "Q1", "Q2", "Q3", "", "Q1", "Q2", "Q3", "", ""],
+            ["", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+            ["Gasoline", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ["Diesel", 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], ["Coal", 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]
+    merges = [{"s": {"r": 0, "c": 2}, "e": {"r": 0, "c": 5}}, {"s": {"r": 0, "c": 6}, "e": {"r": 0, "c": 9}}]
+    names = [column.name for column in _tab_heads(rows, {1, 2, 3, 4}, merges=merges).tables[0].columns]
+    assert names[10:] == ["2008 10", "2009 11"], names
+    assert names[3:6] == ["2006 by quarter Q1 3", "2006 by quarter Q2 4", "2006 by quarter Q3 5"], names
+    assert names[7:10] == ["2007 by quarter Q1 7", "2007 by quarter Q2 8", "2007 by quarter Q3 9"], names
+
 def test_total_lines_are_printed_and_never_records():
     rows = [["Book", "Amt", "Qty"], ["a", 1, 2], ["b", 3, 4], ["Subtotal", 4, 6], ["c", 5, 6], ["d", 7, 8], ["", 16, 20]]
     formulas = [[3, 1, "=SUM(B2:B3)"], [3, 2, "=SUM(C2:C3)"], [6, 1, "=B4+SUM(B5:B6)"], [6, 2, "=C4+SUM(C5:C6)"]]
@@ -1560,7 +1579,7 @@ def test_xlsx_reader_builds_the_wire_payload():
 
 
 TESTS = [
-    test_number_parser, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges,
+    test_number_parser, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges, test_a_label_carried_right_stops_where_the_group_above_it_ends,
     test_total_lines_are_printed_and_never_records, test_total_word_inside_a_name_stays_a_record, test_total_word_in_prose_is_no_mark,
     test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,

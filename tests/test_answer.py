@@ -352,6 +352,34 @@ def test_a_number_under_a_magnitude_is_read_at_its_size() -> None:
     assert magnitude_scores({number("1"): 4.0, number("1000"): 9.0}, {"g03": 0.9, NONE: 0.05})[number("1000")] == 9.0, "a number the reading already holds keeps its score"
 
 
+
+def test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in() -> None:
+    """Fresh dev as the sidebar sends it, 2026-12-02: "number of general and selective sales tax lines over 100 million
+    dollars in fiscal 2024" on Washington's "Fiscal Years 2020 to 2024 ($000)" compared the figures with 100,000,000
+    (FD-0452; the sheet counts thousands: 100,000). When the workbook is prepared one call asks, per table with number
+    columns, what unit of magnitude it writes its figures in, from its title and headers; a number the question states
+    under a magnitude joins in each table's unit, at its full size only where a table writes figures in full.
+    Negative: a tie or a likelier none is no unit, and a workbook asked nothing reads the number at its full size."""
+    from engine.program.closed import magnitude_scores, scale_record, table_scales
+    number = lambda text: coordinate(SLOT_NUMBER, text)     # noqa: E731
+    millions = {"g06": 0.9, NONE: 0.05}
+    assert set(magnitude_scores({number("100"): 1.0}, millions, {3})) == {number("100"), number("100000")}, "thousands only"
+    assert set(magnitude_scores({number("100"): 1.0}, millions, {0, 3})) == {number("100"), number("100000"), number("100000000")}
+    assert set(magnitude_scores({number("100"): 1.0}, millions)) == {number("100"), number("100000000")}, "no unit asked: full size"
+    assert set(magnitude_scores({number("2"): 1.0}, {"g12": 0.9, NONE: 0.05}, {6})) == {number("2"), number("2000000")}, "2 trillion in millions"
+    rows = [["Fiscal Years 2020 to 2024 ($000)", "", ""], ["Source", "Fiscal Year 2023", "Fiscal Year 2024"],
+            ["Retail Sales", 14884882.1, 14868951.78], ["Use", 1024292.19, 998305.9124], ["Cigarette", 273212.3389, 245525.7869]]
+    catalog = Catalog.from_model(compile_workbook(_workbook(rows)))
+    state, questions, keys = scale_record(catalog)
+    assert list(questions) == ["s00"] and keys == {"s00": catalog.tables[0].id}
+    assert state["tables"]["s00"]["title"] == "Fiscal Years 2020 to 2024 ($000)" and state["tables"]["s00"]["number columns"] == ["Fiscal Year 2023", "Fiscal Year 2024"]
+    assert table_scales({"s00": {"g03": 0.8, NONE: 0.1}}, keys) == {catalog.tables[0].id: 3}
+    assert table_scales({"s00": {"g03": 0.3, NONE: 0.6}}, keys) == {catalog.tables[0].id: 0}, "none likelier"
+    assert table_scales({"s00": {option: 0.2 for option in ("g03", "g06", "g09", "g12", NONE)}}, keys) == {catalog.tables[0].id: 0}, "a tie is no unit"
+    _use_fake_reader()
+    prepared = _with_transport(FakeTransport(lambda name, question, state: {"g03": 0.9} if name.startswith("s") else {}), lambda: prepare(_workbook(rows)))
+    assert prepared.scales == {prepared.catalog.tables[0].id: 3}
+
 def test_a_figure_asked_by_its_sign_compares_with_zero() -> None:
     """Fresh dev's second round, 2026-11-29: "how many rows have a negative projected average annual percent change"
     counted the lines whose cell is "-0.2", and "did state 2 experience an overall net job loss in 1978" checked the
@@ -870,6 +898,8 @@ def test_text_dates_are_typed_when_the_workbook_loads() -> None:
     def rule(name, question, state):
         if name.startswith("c"):
             return {"date": 0.95}
+        if name.startswith("s"):     # the scale call prepare asks beside the dates (closed.scale_record)
+            return {}
         word = question["instructions"].split('"')[1]
         return {months[word]: 0.9} if word in months else {NONE: 0.9}
     transport = FakeTransport(rule)
@@ -993,7 +1023,7 @@ TESTS = [
     test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_choice_alone,

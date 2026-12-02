@@ -395,8 +395,10 @@ Only the retry (step 8 below) runs a query a model wrote.
    the grid's unit for its column (`dataset_semantics.apply`; the compiler gives the column that unit), never a column
    the grid gains. The workbook is one tab per table, named as the
    table is, in the request's order.
-2. `prepared_workbook` compiles it, types its text dates (one Decisions call), warms the decoder and lists each
-   table's targets, once per content, kept in the process (`WORKBOOK_CACHE_CELLS`); in a served request the stock
+2. `prepared_workbook` compiles it, types its text dates (one Decisions call) and, beside them, asks the unit of
+   magnitude each table writes its figures in from its title and headers (one Decisions call: `closed.scale_record`;
+   "Fiscal Years 2020 to 2024 ($000)" counts thousands), warms the decoder and lists each table's targets, once per
+   content, kept in the process (`WORKBOOK_CACHE_CELLS`); in a served request the stock
    reading's vectors its conversation keeps for its tables are held before the reading (`hold_sheet_vectors`).
 3. In a served request the world layer's links connect it (`engine/program/connected.py`). `KnowledgeReasoner._serve`
    registers `link_request` on the request's database; the own-data path's first read of the workbook builds the
@@ -421,7 +423,8 @@ Only the retry (step 8 below) runs a query a model wrote.
    question's own words name a comparison's two outcomes; a fourth, beside them too, whether the question takes lines
    by where they stand in a table, the first ones or the last, whether it counts the most lines in a row, whether it
    asks for a median or a standard deviation, whether it keeps rows whose number lies between two numbers it
-   states, and whether it writes a number under a magnitude ("one million", "40k"): what the reading call's
+   states, and whether it writes a number under a magnitude ("one million", "40k"; read in the unit each table writes
+   its figures in, "100 million dollars" as 100,000 in a table of thousands): what the reading call's
    questions do not offer). The shown and key questions offer a table's section among its columns where its lines
    stand under sections, and the fused reading names the peer sets the measure answer's columns stand for (the
    columns a row total adds up; three or more listed one by one). The fused reading feeds the

@@ -31,7 +31,7 @@ from engine.named.chooser import PRIOR, score_candidates
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.closed import (ANSWERED, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record,
-                                   fused_reading, order_record, reading_record, said_record, value_set_question)
+                                   fused_reading, order_record, reading_record, said_record, scale_record, table_scales, value_set_question)
 from engine.program.dates import typed_dates
 from engine.program.decoder import Decoder
 from engine.program.language import Program, coordinates
@@ -53,12 +53,14 @@ class Prepared:
     """One workbook, ready for questions: its catalog (text dates typed), decoder, each table's targets, the text dates
     typed (cell text -> ISO day or month) and, for a workbook a request's links connect (engine/program/connected.py),
     the column pairs its keys link. Nothing in it belongs to one request: the request's tables are built on the
-    request's database (RequestTables)."""
+    request's database (RequestTables). scales: each table's power of ten, the unit of magnitude it writes its figures
+    in (closed.table_scales; 0 written in full), which a number the question states under a magnitude is read in."""
     catalog: Catalog
     decoder: Decoder
     targets: dict[str, tuple[list[Target], list[tuple[str, ...]]]]
     typed: dict[str, str] = field(default_factory=dict)
     linked: frozenset[tuple[str, str]] = frozenset()
+    scales: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -92,15 +94,29 @@ class Answer:
 
 
 def prepare(workbook: WorkbookPayload) -> Prepared:
-    """A workbook ready for questions. Raises LLMUnavailable when the date-typing call fails."""
+    """A workbook ready for questions. Raises LLMUnavailable when the date-typing or the scale call fails. The scale
+    call reads the tables' titles and headers, which typing dates does not move, so it runs beside the date typing."""
     with span("program_compile"):
         catalog = Catalog.from_model(compile_workbook(workbook))
-    with span("decisions_dates"):
-        typed = typed_dates(catalog)
+    with ThreadPoolExecutor(max_workers=1) as beside:
+        scaled = beside.submit(contextvars.copy_context().run, scales_of, catalog)
+        with span("decisions_dates"):
+            typed = typed_dates(catalog)
+        scales = scaled.result()
     if typed:
         with span("program_compile"):
             catalog = Catalog.from_model(compile_workbook(workbook, typed))
-    return prepare_catalog(catalog, typed)
+    return prepare_catalog(catalog, typed, scales=scales)
+
+
+def scales_of(catalog: Catalog) -> dict[str, int]:
+    """Each data table's unit of magnitude (closed.scale_record): one Decisions call, none when no table holds a
+    number column. Raises LLMUnavailable."""
+    state, questions, keys = scale_record(catalog)
+    if not questions:
+        return {}
+    with span("decisions_scales"):
+        return table_scales(decide(state, questions).fields, keys)
 
 
 def family_columns(catalog: Catalog) -> frozenset[tuple[str, str]]:
@@ -129,15 +145,17 @@ def family_columns(catalog: Catalog) -> frozenset[tuple[str, str]]:
     return frozenset(pairs)
 
 
-def prepare_catalog(catalog: Catalog, typed: dict[str, str] | None = None, linked: frozenset[tuple[str, str]] = frozenset()) -> Prepared:
+def prepare_catalog(catalog: Catalog, typed: dict[str, str] | None = None, linked: frozenset[tuple[str, str]] = frozenset(),
+                    scales: dict[str, int] | None = None) -> Prepared:
     """A compiled workbook's catalog ready for questions: the decoder warmed and each table's targets listed. typed: the
     text dates its compile read; linked: the column pairs its keys link (engine/program/connected.py), to which the
-    pairs a family table shares with the tabs it merges are added (family_columns)."""
+    pairs a family table shares with the tabs it merges are added (family_columns); scales: each table's unit of
+    magnitude (scales_of)."""
     with span("program_prepare"):
         decoder = Decoder(catalog)
         decoder.warm()
         targets = workbook_targets(catalog)
-    return Prepared(catalog, decoder, targets, dict(typed or {}), linked | family_columns(catalog))
+    return Prepared(catalog, decoder, targets, dict(typed or {}), linked | family_columns(catalog), dict(scales or {}))
 
 
 def convert_target(question: str, catalog: Catalog, targets: list[str], active_sheet: str | None = None) -> str | None:
@@ -174,7 +192,8 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     tokens = reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens
     with span("program_pool"):
         fused = fused_reading(named, record, reading.fields, set_names, sets.fields["value_set"] if sets else None,
-                              said_words, said.fields if said else None, prepared.linked, order.fields, catalog)
+                              said_words, said.fields if said else None, prepared.linked, order.fields, catalog,
+                              set(prepared.scales.values()))
         decoded = prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS)
         verified = verify(decoded.programs, tables, fused.expected, top=DECODE_K)
         listed = [candidate for candidate in score_candidates(verified, fused, catalog, PRIOR) if candidate.rows]

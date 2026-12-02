@@ -76,7 +76,11 @@
     const named=v=>text(v)?v.trim():year(v)?String(v):'';
     let start=rows.findIndex((r,i)=>i<64&&r.every(text));
     if(start<0)start=rows.findIndex((r,i)=>i<64&&count(r)>=2&&count(r)*3>=width*2&&r.every(v=>!filled(v)||text(v)));
-    if(start<0)start=rows.findIndex((r,i)=>i<64&&count(r)*3>=width*2&&yearsAcross(r));
+    // A year merged over its group of columns ("2006" over its rates, total and four quarters) names each of them:
+    // counted as one cell, a line of years by group fell short of two thirds of the width and the sheet had no header
+    // (the IRS's excise taxes by fiscal year, 2026-12-02).
+    const spanned=(r,i)=>r.reduce((n,v,c)=>n+(!filled(v)?0:Math.max(1,...merges.filter(m=>m.s.r===i+bounds.s.r&&m.s.c===c+bounds.s.c).map(m=>m.e.c-m.s.c+1))),0);
+    if(start<0)start=rows.findIndex((r,i)=>i<64&&spanned(r,i)*3>=width*2&&yearsAcross(r));
     const inferredHeader=start>=0;
     if(!inferredHeader){start=-1;warnings.push('No header row was identified. All rows were kept with column-letter names.');}
     // A label merged down over the header's lines ("State" beside "Benefits" over "Total, Federal, State") sits in

@@ -5,6 +5,50 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A number stated under a magnitude is read in the unit each table writes its figures in (2026-12-02)
+
+Government tables often count thousands or millions: Washington's tax collections are "Fiscal Years 2020 to 2024
+($000)", the NSF's research spending "(Dollars in thousands)", the EPA's emissions "(thousands of tons)". A question
+writes its number in full: "over 100 million dollars", "less than 100 thousand tons". The order call already asks
+which magnitude the question writes after a number (`closed.magnitude_scores`), and the number joined the reading at
+its full size, 100,000,000, where the sheet's 100,000 was meant; no reading saw a table's title. When a workbook is
+prepared one more closed question is asked, per table holding a number column (at most 12): in what unit of
+magnitude it writes its figures, from its tab, its title and its number columns' headers (`closed.scale_record`,
+`table_scales`; thousands, millions, billions, trillions or none, the likeliest taken only above none). It runs
+beside the date typing (`engine/program/answer.py` `prepare`, `scales_of`), is kept on the preparation
+(`Prepared.scales`, carried to a connected workbook) and read by `magnitude_scores`: the stated number joins in each
+table's unit, and at its full size only where a table writes its figures in full. No word of a title is read by the
+engine; the API answers the closed question.
+
+## A difference between two figures is also read by its size (2026-12-02)
+
+"What is the difference in tonnes between the Malabar class and the UT507 class?" asks how far apart the two are,
+whichever is larger: WikiTableQuestions' answer is 60, and SQUALL's own query for each such question takes the
+absolute value. The language held the reading (`engine/program/language.py` Calc magnitude, rendered "the size of
+(...)", lowered to ABS), but the decoder built a difference only with its sign, in both orders, and the choice took
+the first: Malabar minus UT507, -60. The decoder now builds, beside each signed difference of a pair, the difference
+stated by its size, once per pair (`engine/program/decoder.py` `_CALC_READINGS`: the contrast of two lines or two sets
+of lines, two columns of one line, two measures, two tables). A sum and a ratio are never read by size. The choice
+reads the three; an answer returned by the size and by one of the signed orders is one answer, its probability summed.
+
+## A line of years merged over its groups is a header; a label carried right stops where a line above it starts another (2026-12-02)
+
+The IRS's excise taxes by fiscal year (fresh dev FD-0418..FD-0423) stand under a header of years: 1999 to 2005 one
+column each, 2006 to 2008 each merged over six (rates, total, four quarters), 2009 to 2025 one column each; under them
+the groups' labels ("Tax rates in effect", "Total", "by quarter ending—"), each quarter's date, and a line of column
+numbers. No question could name a year after 2008:
+
+- **The browser importer** (`web/public/lib/workbook-import.js`) takes a line of years for the header where it fills two
+  thirds of the width, cell by cell: the three merged years counted one cell each, the line fell short, no header was
+  found and every column kept its letter for a name, as the Sheets sidebar and the web upload both send it. A label
+  merged across columns now counts the columns it covers.
+- **The sheet compiler** (`engine/sheet/compiler.py` `_header_paths`) carries a label of a header line sparser than the
+  lines under it right over the columns they name, until the line's next label: under the column numbers, 2008's last
+  quarter ("by quarter ending— 2008-09-08") named every later year ("2015 by quarter ending— 2008-09-08 32"), and
+  "Total" took the third quarter beside it. A carried label now stops where a line above it starts a label of its own
+  (a merge's covered cells start nothing, nor does a blank: "2026" still names the months under "Adjusted" on the
+  Census Bureau's retail sales).
+
 ## A question starts its tables' preparations beside its first steps (2026-12-02)
 
 A request's tables were prepared (engine/prepared.py: the knowledgebase typing and matching their links read) only when

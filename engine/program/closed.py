@@ -39,7 +39,7 @@ import hashlib
 import json
 import math
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from itertools import combinations
@@ -56,7 +56,7 @@ from engine.program.names import (BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, L
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
 from engine.program.words import YEARS_FROM
-from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR
+from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, V_NUMBER
 
 W = 2.0                    # an API probability's weight on the decoder's reading
 # The answer's mark is the choice's own probability of it, in four levels (owner, 2026-11-27: the answer and its mark
@@ -76,6 +76,7 @@ ANSWERED, WARNED, ERRED = "answered", "warned", "erred"
 
 # ------------------------------------------------------------------------------------------- the sheet's description
 EXAMPLES, CELL_CHARS, MAX_COLUMNS = 3, 30, 60
+TITLE_CHARS = 160          # a table's title in the scale call, its unit with it ("Fiscal Years 2020 to 2024 ($000)"), clipped
 FAMILY_TABS_NAMED = 3      # a family table merging more tabs is named by its first and last
 FAMILY_TABS_LISTED = 12
 TAB_IN_VIEW_CONVENTION = ("A question that names no tab, when tables on several tabs could answer it alike, asks about "
@@ -935,13 +936,13 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
                   set_names: Sequence[str] = (), set_probabilities: Mapping[str, float] | None = None,
                   said_words: Mapping[str, str] | None = None, said_fields: Mapping[str, Mapping[str, float]] | None = None,
                   linked: frozenset[tuple[str, str]] = frozenset(), order_fields: Mapping[str, Mapping[str, float]] | None = None,
-                  catalog: Catalog | None = None) -> NamedReading:
+                  catalog: Catalog | None = None, scales: Collection[int] = ()) -> NamedReading:
     """The stock reading with the API's answers in it, applied in order: the slots' terms, the percent operator, the
     stated number, period and year, the value set (a value read as one across the columns a key links), the counted
     values, the composed period, the question's own two words, the end of the table it takes its lines from, a stated
     number at the magnitude the question writes after it, a section
     the shown or key question did not offer and the peer sets its measure columns name (both over ``catalog``); and the
-    closed heads."""
+    closed heads. ``scales``: the powers of ten the workbook's tables write their figures in (table_scales)."""
     scores = api_scores(named.reading.scores, record, fields)
     scores = percent_scores(scores, record.percent, fields.get("row_formula"))
     scores = added_scores(scores, record.numbers, fields.get("stated_number"))
@@ -956,7 +957,7 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
         scores = said_scores(scores, said_words, said_fields)
     if order_fields:
         scores = order_scores(scores, order_fields)
-        scores = magnitude_scores(scores, order_fields.get("number_magnitude"))
+        scores = magnitude_scores(scores, order_fields.get("number_magnitude"), scales)
     if catalog is not None:
         scores = section_scores(scores, record, fields, catalog)
         scores = peer_set_scores(scores, record, fields, catalog)
@@ -1031,18 +1032,22 @@ MAGNITUDE_OPTIONS = {"g03": "thousands: the number times 1,000", "g06": "million
 MAGNITUDE_UNDER = 1000     # a number of a thousand or more is written out in full: a magnitude scales only smaller ones
 
 
-def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, float] | None) -> dict[str, float]:
+def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, float] | None, scales: Collection[int] = ()) -> dict[str, float]:
     """A stated number at its size: where the API holds one magnitude likelier than none, each number the reading holds
     below MAGNITUDE_UNDER (written in digits or as a word) joins the reading again times that magnitude, at its own
     score: "one million" is 1 and 1,000,000, "40k" is 40 and 40,000. The number as written stays, since a question may
     state a count beside it ("which three states had over one million"); the decoder builds from both and the choice
-    reads the lines."""
+    reads the lines. ``scales``: the powers of ten the workbook's tables write their figures in (table_scales; 0 for
+    a table that writes them in full): the number joins at its size in each, "over 100 million dollars" as 100,000 on
+    a table of thousands of dollars ("Fiscal Years 2020 to 2024 ($000)"), and at its full size only where a table
+    writes its figures in full (none given: every table does)."""
     out = dict(scores)
     if not probabilities:
         return out
     best = max(sorted(MAGNITUDES), key=lambda option: probabilities.get(option, 0.0))
     if probabilities.get(best, 0.0) <= max(probabilities.get(NONE, 0.0), P_FLOOR):
         return out
+    powers = sorted({MAGNITUDES[best] - scale for scale in (scales or (0,))}, reverse=True)
     prefix = f"{SLOT_NUMBER}:"
     for name, score in scores.items():
         if not name.startswith(prefix) or score <= 0:
@@ -1052,7 +1057,52 @@ def magnitude_scores(scores: Mapping[str, float], probabilities: Mapping[str, fl
         except ArithmeticError:
             continue
         if 0 < abs(number) < MAGNITUDE_UNDER:
-            out.setdefault(coordinate(SLOT_NUMBER, number_text(number * Decimal(10) ** MAGNITUDES[best])), score)
+            for power in powers:
+                out.setdefault(coordinate(SLOT_NUMBER, number_text(number * Decimal(10) ** power)), score)
+    return out
+
+
+# The unit of magnitude a table writes its figures in: "Fiscal Years 2020 to 2024 ($000)" counts thousands of dollars,
+# so "over 100 million dollars" is 100,000 there (fresh dev FD-0452, 2026-12-02: compared at 100,000,000, no line
+# kept). One question per table with number columns, asked once when the workbook is prepared
+# (engine/program/answer.py prepare): its tab, its title where the lines over its header name it, and its number
+# columns' headers. The answer is the table's; no word of a title is read here.
+SCALE_QUESTION = ("In what unit of magnitude does this table write its figures, as its title or its headers say (in "
+                  "thousands, $000, (000s), in millions, $ billions)? none if they are written in full or nothing says.")
+SCALE_OPTIONS = {"g03": "thousands: each figure counts thousands", "g06": "millions: each figure counts millions",
+                 "g09": "billions: each figure counts billions", "g12": "trillions: each figure counts trillions"}
+SCALE_TABLES_MOST = 12
+SCALE_HEADERS_MOST = 12
+
+
+def scale_record(catalog: Catalog) -> tuple[dict, dict, dict[str, str]]:
+    """(STATE, questions, question key -> table id) of the scale call: one question per data table holding a number
+    column, at most SCALE_TABLES_MOST. Empty questions where no table holds one."""
+    tables: dict[str, dict] = {}
+    questions: dict[str, dict] = {}
+    keys: dict[str, str] = {}
+    for table in catalog.tables:
+        if table.kind not in (KIND_TABLE, KIND_FAMILY) or not table.lines or len(keys) >= SCALE_TABLES_MOST:
+            continue
+        numbers = [column.name[:OPTION_CHARS] for column in table.table.columns if column.kind == V_NUMBER]
+        if not numbers:
+            continue
+        key = f"s{len(keys):02d}"
+        title = table.table.name
+        tables[key] = {"tab": table.tab, **({"title": title[:TITLE_CHARS]} if title and title != table.tab else {}),
+                       "number columns": numbers[:SCALE_HEADERS_MOST]}
+        questions[key] = {"instructions": f"Table {key}. {SCALE_QUESTION}", "criteria": {**SCALE_OPTIONS, NONE: "written in full, or nothing says"}}
+        keys[key] = table.id
+    return {"tables": tables}, questions, keys
+
+
+def table_scales(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, str]) -> dict[str, int]:
+    """Each asked table's power of ten: the magnitude the API holds likelier than none and than every other, else 0."""
+    out: dict[str, int] = {}
+    for key, table_id in keys.items():
+        probabilities = fields.get(key) or {}
+        best = max(sorted(SCALE_OPTIONS), key=lambda option: probabilities.get(option, 0.0))
+        out[table_id] = MAGNITUDES[best] if probabilities.get(best, 0.0) > max(probabilities.get(NONE, 0.0), P_FLOOR) else 0
     return out
 
 
@@ -1237,4 +1287,4 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
 __all__ = ["ORDER_QUESTION", "order_record", "order_scores", "ANSWERED", "CHOOSE_K", "ERRED", "T_ERR", "T_FLAG", "T_SURE", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses",
            "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
-           "value_set_question", "value_set_scores"]
+           "value_set_question", "value_set_scores", "scale_record", "table_scales"]

@@ -78,6 +78,9 @@ def _periods(atom: Atom) -> frozenset[str]:
 _ONCE = (f"{SLOT_NUMBER}:", f"{SLOT_BLANK}:", f"{SLOT_COMPARISON}:")
 _PERIOD = f"{SLOT_PERIOD}:"
 RANK_COUNT_MOST = 50           # a rank keeps at most this many when the question states how many
+# A calc's readings: each operator with its sign, and a difference stated by its size ("the difference between the Malabar
+# class and the UT507 class" is how far apart the two are, whichever is larger: 60, not -60), built once per pair.
+_CALC_READINGS = (*((op, False) for op in CALC_OPS), (MINUS, True))
 _ROUND = 9                     # scores compare at this many places, so a float's last bits, which follow the order terms were added in, never break a tie
 _CLOSE = 1e-8
 NAMED_VALUES_MOST = 4          # as many values as the reading's set question reads as named together (closed.VALUE_SET_MOST)
@@ -1445,20 +1448,20 @@ class _Search:
         shown_numbers = self.column_options(table, index.number_columns, SLOT_SHOWN)
         left_shown = self.left_columns(shown_numbers, SLOT_SHOWN)
         left_measures = self.left_columns(measures, SLOT_MEASURE)
-        for op in CALC_OPS:
-            head = base + s(coordinate(SLOT_CALC_OP, op)) + self.type_score(A_PERCENT if op == OVER else A_NUMBER)
+        for op, sized in _CALC_READINGS:
+            head = base + s(coordinate(SLOT_CALC_OP, op)) + self.type_score(A_PERCENT if op == OVER else A_NUMBER) + (s(coordinate(SLOT_SIZE, STATED_BY_SIZE)) if sized else 0.0)
             # one column, two lines or two sets of lines: the value differs
             for held, other in groups:
-                frames.append(_Frame(head + aggregate + conditions(2), (plain, held, other), lambda options, o=op: _contrast_agg(table, index, options, o)))
-                frames.append(_Frame(head + conditions(2), (shown_numbers, held, other), lambda options, o=op: _contrast_show(table, options, o)))
-                frames.append(_Frame(head + aggregate + conditions(3), (plain, held, other, selectors[0]), lambda options, o=op: _contrast_agg(table, index, options, o)))
+                frames.append(_Frame(head + aggregate + conditions(2), (plain, held, other), lambda options, o=op, z=sized: _contrast_agg(table, index, options, o, z)))
+                frames.append(_Frame(head + conditions(2), (shown_numbers, held, other), lambda options, o=op, z=sized: _contrast_show(table, options, o, z)))
+                frames.append(_Frame(head + aggregate + conditions(3), (plain, held, other, selectors[0]), lambda options, o=op, z=sized: _contrast_agg(table, index, options, o, z)))
             for count, chosen in enumerate(read_lines, 1):
                 # one line, two columns
-                frames.append(_Frame(head + conditions(count), (left_shown, shown_numbers, chosen), lambda options, o=op: _columns_on_a_line(table, options, o)))
+                frames.append(_Frame(head + conditions(count), (left_shown, shown_numbers, chosen), lambda options, o=op, z=sized: _columns_on_a_line(table, options, o, z)))
             # one set of lines, two measures
-            frames.append(_Frame(head + aggregate + conditions(0), (left_measures, plain), lambda options, o=op: _two_measures(table, options, o)))
+            frames.append(_Frame(head + aggregate + conditions(0), (left_measures, plain), lambda options, o=op, z=sized: _two_measures(table, options, o, z)))
             for count, chosen in enumerate(selectors, 1):
-                frames.append(_Frame(head + aggregate + conditions(count), (left_measures, plain, chosen), lambda options, o=op: _two_measures(table, options, o)))
+                frames.append(_Frame(head + aggregate + conditions(count), (left_measures, plain, chosen), lambda options, o=op, z=sized: _two_measures(table, options, o, z)))
         # one measure's spread, its highest less its lowest over the kept lines ("how long have they been playing", "the
         # difference between the highest and the lowest average"): a contrast of two aggregates of one column
         spread = base + s(coordinate(SLOT_CALC_OP, MINUS)) + self.type_score(A_NUMBER) + s(coordinate(SLOT_AGGREGATE, MAX)) + s(coordinate(SLOT_AGGREGATE, MIN))
@@ -1492,9 +1495,11 @@ class _Search:
                 a_atoms = self.per_column(self.atoms_of(first, self.decoder.indexes[first.id]), self.policy.rank_values)
                 b_atoms = self.per_column(self.atoms_of(second, self.decoder.indexes[second.id]), self.policy.rank_values)
                 base = form + s(coordinate(SLOT_TABLE, first.id)) + s(coordinate(SLOT_TABLE, second.id))
-                for op in CALC_OPS:
-                    frames.append(_Frame(base + s(coordinate(SLOT_CALC_OP, op)), (a_columns, a_atoms, b_columns, b_atoms),
-                                         lambda options, a=first, b=second, o=op: Calc(Show(a.id, (options[0],), (options[1].condition,)), o, Show(b.id, (options[2],), (options[3].condition,)))))
+                for op, sized in _CALC_READINGS:
+                    if sized and first.id > second.id:
+                        continue
+                    frames.append(_Frame(base + s(coordinate(SLOT_CALC_OP, op)) + (s(coordinate(SLOT_SIZE, STATED_BY_SIZE)) if sized else 0.0), (a_columns, a_atoms, b_columns, b_atoms),
+                                         lambda options, a=first, b=second, o=op, z=sized: Calc(Show(a.id, (options[0],), (options[1].condition,)), o, Show(b.id, (options[2],), (options[3].condition,)), magnitude=z)))
         return frames
 
 
@@ -1534,30 +1539,30 @@ def _keeps_lines(index: TableIndex, table: CatalogTable, atoms: Sequence[Atom]) 
     return bool(mask)
 
 
-def _contrast_agg(table, index, options, op):
+def _contrast_agg(table, index, options, op, sized=False):
     measure, left, right, *shared = options
-    if left is right or (op == PLUS and repr(left.condition) > repr(right.condition)):
+    if left is right or ((op == PLUS or sized) and repr(left.condition) > repr(right.condition)):
         return None
     atoms = shared[0] if shared else ()
     if any(atom.group == left.group for atom in atoms) or (atoms and not (_keeps_lines(index, table, (left, *atoms)) and _keeps_lines(index, table, (right, *atoms)))):
         return None
     with_shared = tuple(atom.condition for atom in atoms)
-    return Calc(Agg(SUM, measure, table.id, with_shared + (left.condition,)), op, Agg(SUM, measure, table.id, with_shared + (right.condition,)))
+    return Calc(Agg(SUM, measure, table.id, with_shared + (left.condition,)), op, Agg(SUM, measure, table.id, with_shared + (right.condition,)), magnitude=sized)
 
 
-def _contrast_show(table, options, op):
+def _contrast_show(table, options, op, sized=False):
     column, left, right = options
-    if left is right or (op == PLUS and repr(left.condition) > repr(right.condition)):
+    if left is right or ((op == PLUS or sized) and repr(left.condition) > repr(right.condition)):
         return None
-    return Calc(Show(table.id, (column,), (left.condition,)), op, Show(table.id, (column,), (right.condition,)))
+    return Calc(Show(table.id, (column,), (left.condition,)), op, Show(table.id, (column,), (right.condition,)), magnitude=sized)
 
 
-def _columns_on_a_line(table, options, op):
+def _columns_on_a_line(table, options, op, sized=False):
     a, b, atoms = options
-    if a == b or (op == PLUS and a > b):
+    if a == b or ((op == PLUS or sized) and a > b):
         return None
     where = tuple(atom.condition for atom in atoms)
-    return Calc(Show(table.id, (a,), where), op, Show(table.id, (b,), where))
+    return Calc(Show(table.id, (a,), where), op, Show(table.id, (b,), where), magnitude=sized)
 
 
 def _versus_lines(table, options, op, said=None):
@@ -1679,12 +1684,12 @@ def _share_versus(table_id, options, where, op, number):
     return Check(VERSUS, Calc(Agg(SUM, a, table_id, where), OVER, Agg(SUM, b, table_id, where)), op=op, number=number)
 
 
-def _two_measures(table, options, op):
+def _two_measures(table, options, op, sized=False):
     a, b, *chosen = options
-    if a == b or (op == PLUS and repr(a) > repr(b)):
+    if a == b or ((op == PLUS or sized) and repr(a) > repr(b)):
         return None
     where = tuple(atom.condition for atom in chosen[0]) if chosen else ()
-    return Calc(Agg(SUM, a, table.id, where), op, Agg(SUM, b, table.id, where))
+    return Calc(Agg(SUM, a, table.id, where), op, Agg(SUM, b, table.id, where), magnitude=sized)
 
 
 def _spread(table, options):

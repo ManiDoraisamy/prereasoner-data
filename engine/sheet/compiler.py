@@ -361,7 +361,7 @@ def _column_groups(grid: Grid, region: _Region, roles: dict[int, tuple[str, tupl
 
 
 def _header_paths(grid: Grid, header_rows: list[int], span: list[int]) -> dict[int, tuple[list[str], list[str]]]:
-    """Each column's name path and the addresses it came from: a merge gives its text to the columns it spans; on an upper line of a block, a label carries right over the columns the line below names, until the next label."""
+    """Each column's name path and the addresses it came from: a merge gives its text to the columns it spans; on an upper line of a block, a label carries right over the columns the line below names, until the next label, and no further than its group: a label of a line above it starts another ("by quarter ending—" and its dates under "2008" stop where "2009" stands over its own column; carried on, every later year was named by 2008's last quarter, the IRS's excise taxes by fiscal year, 2026-12-02)."""
     paths: dict[int, tuple[list[str], list[str]]] = {c: ([], []) for c in span}
     inside = set(span)
     for at, r in enumerate(header_rows):
@@ -369,11 +369,14 @@ def _header_paths(grid: Grid, header_rows: list[int], span: list[int]) -> dict[i
         lower = set()
         for below in header_rows[at + 1:]:
             lower.update(grid.rows[below])
+        starts = set()
+        for above in header_rows[:at]:
+            starts.update(grid.rows[above])
         held: Cell | None = None
         upper_is_sparse = bool(lower) and len([c for c in line if c in inside]) < len([c for c in lower if c in inside])
         previous = None
         for c in span:
-            if previous is not None and c != previous + 1:
+            if (previous is not None and c != previous + 1) or (c in starts and c not in line):
                 held = None
             previous = c
             cell = line.get(c)

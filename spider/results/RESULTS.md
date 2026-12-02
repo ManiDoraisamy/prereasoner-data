@@ -9,6 +9,122 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A number stated under a magnitude read in each table's unit: on the 47 fresh dev questions that state one, 35 -> 38 answers right, unwarned and wrong 7 -> 6, none lost (2026-12-02)
+
+- **The change** (DECISIONS.md, same date).
+- **Read live** on eight fresh dev workbooks as the sidebar sends them: thousands for Washington's "($000)" (0.96),
+  the NSF's "(Dollars in thousands)" (0.98), the EPA's three "(thousands of tons)" tables (0.83 to 0.91) and the IRS's
+  "[Money amounts are in thousands of dollars]" (0.97); none for Illinois's dollars, the FAA's pilots and the CBECS
+  table of thousands of buildings beside millions of square feet (0.83); none, wrongly, for the Census Bureau's trade
+  history, whose unit no title or header states (0.45, millions 0.25).
+- **Measured**, the 47 fresh dev questions that write a number under a magnitude, as the Sheets sidebar sends them,
+  recorded answers, with and without the call on 6aec98f2 + the header rules + the size of a difference: the chosen
+  answer right 35 -> 38 (FD-0403 "less than 100 thousand tons" read at 100 on the EPA's thousands of tons; FD-0456
+  "less than $10 million" at 10,000 on Washington's thousands; FD-0452 "over 100 million dollars" at 100,000, right
+  and marked very likely wrong), unwarned and wrong 7 -> 6 (FD-0420 now compares at 500,000 thousand dollars as its
+  question says, and stays wrong for another reason). None lost.
+- **The three together** (the header rules, the size of a difference, each table's unit; references kept from these
+  runs): fresh dev, each workbook whole, the chosen answer right 382 -> 383 of 507 (4 won, 3 lost), unwarned and wrong
+  47 -> 45, very likely wrong marks 49 -> 56 (the workbooks the header rules rename read again); WikiTableQuestions dev
+  235 -> 236; DataBench dev, messy and the demo exactly as before them.
+
+## A difference between two figures is also read by its size: WikiTableQuestions' training difference questions 16 -> 18 of 24, its dev set 235 -> 236; fresh dev, DataBench dev and messy exactly level (2026-12-02)
+
+- **The change** (DECISIONS.md, same date).
+- **Found** on WikiTableQuestions' training find set (600 questions, 43196754): 24 ask a difference or how much more,
+  16 right; the 4 served negative were all wrong (nt-11888 -60 for 60, nt-7615 -0.057 for 0.057).
+- **Measured**, recorded answers, 6aec98f2's code without and with the change: the 24 training questions 16 -> 18
+  (nt-11888, nt-7615 won, both now marked likely correct where they were warned; none lost); WikiTableQuestions dev
+  235 -> 236 of 300 (nt-5753 won), unwarned and wrong 26 -> 27; fresh dev, each workbook whole, 378 -> 378, no answer
+  moved; DataBench dev 263 -> 263 and messy 106 -> 106, exactly; the demo questions as on main (customer-orders#1 and
+  formesign-hospital-transfers#2 differ from the reference on main too, the knowledgebase's data since 8fd0bb0a).
+
+## A line of years merged over its groups is a header, a carried header label stops at its group: the IRS's excise taxes named by year (FD-0418, FD-0423 right as the sidebar sends them); on the 51 questions over the 9 workbooks it moves, 34 -> 36 right first, unwarned and wrong 8 -> 6 (2026-12-02)
+
+- **The change** (DECISIONS.md, same date): the browser importer counts a label merged across columns as the columns
+  it covers when it looks for a header of years; the sheet compiler stops a label carried right where a header line
+  above it starts another.
+- **What the sheets read now** (each dev workbook's compiled tables, 6aec98f2 against the change): 9 of 216 move, all
+  in fresh dev; messy, WikiTableQuestions, DataBench and the demo compile as before. The IRS's excise taxes, as the
+  sidebar sends them, read a header for the first time ("1999 1" ... "2008 Tax rates in effect on October 1, 2007 20"
+  ... "2025 42", where every column was "Column A" to "Column AQ"); on the whole workbook the years after 2008 lose
+  2008's last quarter ("2015 by quarter ending— 2008-09-08 32" -> "2015 32"). Labels carried past their group leave
+  the Census Bureau's school finances ("Instruction Geographic area Employee..." -> "Instruction Total 1"), the EIA's
+  summary statistics ("Commercial Independent Power Producers..." -> "Commercial Year 2025"), the FAA's airmen and the
+  FHWA's traffic volumes ("September Percent Change 2024 CCHANGE" -> "September Percent Change CCHANGE").
+- **Measured**, the 51 fresh dev questions on those workbooks, recorded answers, before and after on 6aec98f2's code:
+  as the Sheets sidebar sends them 34 -> 36 right first (FD-0418, FD-0423 on the IRS's sheet and FD-0174 won; FD-0428
+  lost, a question every run of the day has moved), unwarned and wrong 8 -> 6 (FD-0421, FD-0422 now marked very likely
+  wrong); each workbook whole, the one view no client sends, 28 -> 27 (FD-0109 lost: its right answer had read a
+  column named with "Geographic area" carried into it), unwarned 9 -> 8, the marks lower as each moved workbook is
+  read again (very likely wrong 7 -> 13 answers).
+
+## Several values of a column ranked by themselves (its distinct top values): DataBench dev 270 -> 269, not kept (2026-12-02)
+
+- **The change** (`engine/program/language.py` `is_sound`): a group ranked by its own column, sound only for several
+  values ("the highest 3 unique county codes", DataBench dev 058_US/16: three lines ranked gave a code twice, no
+  reading kept each code once).
+- **Measured**, DataBench dev, recorded answers, on the code of the same day's three changes (the header rules, the
+  size of a difference, each table's unit): 270 -> 269 right of 300 (058_US/16 and 060_Bakery/17 won; 055_German/18,
+  055_German/19 and 061_Disneyland/19 lost, DataBench's answers to "the top N" keeping a value as often as lines hold
+  it), unwarned and wrong 13 -> 12. Not kept: nothing on the sheet or in the question tells the two apart where the
+  question does not say "unique", and the set's own answers go both ways.
+
+## A stated magnitude at the scales a sheet states its figures in, and the table's title shown to the reading: measured on the 47 fresh dev questions that state one, not kept (2026-12-02)
+
+- **The family**: five fresh dev misses compare a number stated with a magnitude against a table that states its figures
+  in thousands or millions: "over 100 million dollars" on Washington DOR's "Fiscal Years 2020 to 2024 ($000)" (FD-0452,
+  FD-0453, FD-0456), "first exceed 3 billion dollars" on NSF's "(Dollars in thousands)" (FD-0250), "exceed 2 trillion
+  dollars" on a table of millions (FD-0246). The reading joins "100 million" at 100 and 100,000,000 only, and it never
+  sees a table's title (closed.py sheet_state sends the tab, the columns and three examples).
+- **Measured**, the 47 questions as the Sheets sidebar sends them, recorded answers, before and after on 6aec98f2's code:
+  the number also joined at each smaller power of a thousand (closed.py magnitude_scores): 34 -> 34 right, unwarned
+  wrong 7 -> 6 (FD-0452 compared at 100,000 but marked very likely wrong; FD-0246 built at 2,000,000 in the wrong shape;
+  answers already right moved to the smaller scale and stayed right). With each table's title in the sheet's
+  description as well: 34 -> 32 (FD-0452 right; FD-0164, FD-0211, FD-0256 right -> very likely wrong as every titled
+  workbook's reading is asked again). Neither kept: the choice does not tell the scales apart without the title, and
+  the title's re-read moves more than it wins on these questions.
+
+## The choice's decision replayed offline: an answer's best reading against its readings summed is level (1,087 against 1,088 right of 1,317); where the losses sit (2026-12-02)
+
+- **Read** from the committed references (fresh dev, WikiTableQuestions dev, DataBench dev, messy, demo: each listing's
+  probability, answer and grade), no API call: an answer scored by its best listing's probability plus a share of its
+  other listings' (0 to 1; 1 is `closed.choose_answer`'s summed mass) picks right 1,087 to 1,088 of 1,317 at every
+  share (fresh dev 382 to 384, WikiTableQuestions 239 to 240, DataBench 268 to 270, messy 108 to 109, demo 87). The
+  summing is not what loses answers.
+- **Where they are lost**, the same references: the right answer listed and not chosen 80 (fresh dev 35, WikiTable-
+  Questions 25, DataBench 12, messy 8), never built 149 (fresh dev 89, WikiTableQuestions 35, DataBench 18, messy 3,
+  demo 4).
+
+## Release 07dffa12's table: fresh dev 409 / 437 / 450 of 507, the unseen set's launch read 133 / 154 / 164 of 208, the public sets 1,111 / 1,166 / 1,201 of 1,450; release 6aec98f2 (the lines directly under a band) live and gated (2026-12-02)
+
+- **Measured** on release 07dffa12 (fresh dev and messy: `regress.run_dev_decisions --served ... --upload`, the unseen
+  set's launch read and the judge half through `regress.run_frozen --upload`, the public sets:
+  `regress.run_public --run 2026-12-02-07dffa12 --system prereasoner`). Right, of the questions; the percentage and the
+  distance from ninety percent in brackets. Gemini 4 Neon and Claude Opus 5.5 alone as before.
+
+  | Set | Questions | 90% is | Engine alone | Retry very likely wrong (production) | Retry very likely wrong + likely wrong | Gemini 4 Neon alone | Claude Opus 5.5 alone |
+  |---|---|---|---|---|---|---|---|
+  | Fresh dev, round one | 176 | 159 | 161 (91.5%, +2) | 167 (94.9%, +8) | 168 (95.5%, +9) | 169 (96.0%, +10) | 166 (94.3%, +7) |
+  | Fresh dev, round two | 144 | 130 | 118 (81.9%, -12) | 129 (89.6%, -1) | 130 (90.3%, 0) | 133 (92.4%, +3) | 124 (86.1%, -6) |
+  | Fresh dev, round three find half | 187 | 169 | 130 (69.5%, -39) | 141 (75.4%, -28) | 152 (81.3%, -17) | 179 (95.7%, +10) | not measured |
+  | **Fresh dev, all** | 507 | 457 | 409 (80.7%, -48) | 437 (86.2%, -20) | 450 (88.8%, -7) | 481 (94.9%, +24) | not measured |
+  | Messy | 120 | 108 | 111 (92.5%, +3) | 115 (95.8%, +7) | 111 (92.5%, +3) | 109 (90.8%, +1) | 111 (92.5%, +3) |
+  | Unseen (read at the launch) | 208 | 188 | 133 (63.9%, -55) | 154 (74.0%, -34) | 164 (78.8%, -24) | 179 (86.1%, -9) | 181 (87.0%, -7) |
+  | DataBench test, within the upload limit | 450 | 405 | 351 (78.0%, -54) | 371 (82.4%, -34) | 382 (84.9%, -23) | 399 (88.7%, -6) | 404 (89.8%, -1) |
+  | WikiTableQuestions test sample | 1,000 | 900 | 760 (76.0%, -140) | 795 (79.5%, -105) | 819 (81.9%, -81) | 859 (85.9%, -41) | 841 (84.1%, -59) |
+  | **Public sets, total** | 1,450 | 1,305 | 1,111 (76.6%, -194) | 1,166 (80.4%, -139) | 1,201 (82.8%, -104) | 1,258 (86.8%, -47) | 1,245 (85.9%, -60) |
+
+  Against 9d9c08df's: fresh dev 397 / 432 / 444 -> 409 / 437 / 450 (round three's find half 123 / 137 / 145 -> 130 /
+  141 / 152), the unseen set 133 / 151 / 162 -> 133 / 154 / 164, the public sets 1,108 / 1,164 / 1,193 -> 1,111 /
+  1,166 / 1,201. Fresh dev's third round's judge half, read for totals only: 111 / 130 / 138 of 186 (9d9c08df: 111 /
+  135 / 145; the engine's first answers equal, its retries' written queries moved).
+- **Release 6aec98f2** (the lines directly under a band; main's 256-column limit in the engine): engine
+  prereasoner-api-00426-hed at 100% through `infra/shift_traffic.sh` (the 1,000-column revision's tag removed), both
+  engine jobs on its image, Hosting from 6aec98f2's web/ (the title lines over a header in the import record, 256
+  columns). Chrome gate: the existing conversations' pass equal to efc24592's and 07dffa12's, 78 of 78 answers word
+  for word.
+
 ## A question's tables prepared beside its first steps: the hospital workbook's first question 185 -> 161 s at an instance's speed, its answers as before (2026-12-02)
 
 - **The change** (DECISIONS.md, same date): `engine/knowledge.py` `_serve` starts the request tables' preparations in a

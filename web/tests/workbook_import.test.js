@@ -32,6 +32,17 @@ const yearsHead=normalize([['Doctorates by field'],[],['Field',1978,1983,1988,19
 assert.equal(yearsHead.import.headerRow,3);
 assert.equal(yearsHead.csv.split('\n')[0],'Field,1978,1983,1988,1993');
 assert.equal(yearsHead.csv.split('\n').length,3);
+// A line of years with some years merged over a group of columns is a header (the IRS's excise taxes by fiscal year,
+// 2026-12-02: "2006" over its rates, total and quarters). Counted cell by cell it held less than two thirds of the
+// width, no header was found and every column was named by its letter.
+const excise=XLSX.utils.aoa_to_sheet([['Federal excise taxes'],['Type',2004,2005,2006,null,null,null,2007,null,null,null,2008,2009,2010],
+  [null,null,null,'Total','Q1','Q2','Q3','Total','Q1','Q2','Q3',null,null,null],['Gasoline',1,2,3,4,5,6,7,8,9,10,11,12,13]]);
+excise['!merges']=[{s:{r:1,c:3},e:{r:1,c:6}},{s:{r:1,c:7},e:{r:1,c:10}}];
+const exciseRead=WORKBOOK_IMPORT.normalize(excise,XLSX);
+assert.equal(exciseRead.import.headerRow,2);
+const exciseHead=exciseRead.csv.split('\n')[0].split(',');
+assert.deepEqual(exciseHead.slice(0,5),['Type','2004','2005','2006','Column E']);
+assert.deepEqual(exciseHead.slice(11),['2008','2009','2010']);
 assert.equal(normalize([['Alabama',2020,1999,2005],['Alaska',1,2,3]]).import.headerRow,null);
 assert.equal(normalize([['Region',5,6,7],['East',1,2,3]]).import.headerRow,null);
 const tall=XLSX.utils.aoa_to_sheet([['State','Benefits',null,null,'Administration',null,null],[null,'Total','Federal','State','Total','Federal','State'],
