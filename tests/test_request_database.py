@@ -614,7 +614,65 @@ def test_an_upload_keeps_its_vectors_before_it_prepares_its_tables():
     assert done == [("vectors", 2, "conv-1"), ("table", "sites", "conv-1"), ("table", "meals", "conv-1"), "ended"], done
 
 
+def test_a_question_starts_its_tables_preparations_beside_its_first_steps():
+    """The hospital report's tables were prepared only when the question's links were first read, after the workbook's
+    compile, its dates call and the probe: its first answer took 185 s at an instance's speed and ran past the chat's
+    180 s wait on production (2026-12-02). A question starts its tables' preparations (no vectors: its own reading
+    encodes those) before its own first steps, in a thread, and its links wait for them."""
+    from engine.knowledge import KnowledgeReasoner
+    from engine.tables import PROGRAM_MODEL
+
+    done = []
+
+    class Resolver:
+        def ingest(self, tables):
+            return tables, []
+
+        def end_request(self):
+            done.append("ended")
+
+    class Preparations:
+        def get(self, resolver, table, conversation):
+            done.append(("table", table["name"], conversation))
+
+    tables = [{"name": "sites", "columns": ["Site"], "rows": [["A"]]}]
+    with patch.object(prepared, "keep_sheet_vectors", lambda norm, conversation: done.append("vectors")), \
+            patch.object(prepared, "preparations", Preparations):
+        prepared.prepare_sheets(Resolver(), tables, "conv-1", vectors=False)
+    assert done == [("table", "sites", "conv-1"), "ended"], done
+
+    order = []
+
+    class World:
+        def begin_request(self):
+            pass
+
+        def link_request(self, as_of, explicit_fks):
+            order.append("links registered")
+
+        def begin_typing(self):
+            pass
+
+        def take_typing(self):
+            return []
+
+    class Composed:
+        def serve(self, tables, question, sub, **kwargs):
+            order.append("first steps")
+            return {"model": PROGRAM_MODEL, "result": {"columns": ["n"], "rows": [[1]]}}
+
+    reasoner = KnowledgeReasoner.__new__(KnowledgeReasoner)
+    reasoner.qw, reasoner.composed = World(), Composed()
+    started = lambda resolver, tables, conversation, vectors=True: order.append(("preparations", vectors))
+    with patch.object(prepared, "prepare_sheets_in_background", started), \
+            patch.object(KnowledgeReasoner, "_tag_present", lambda self, res, question, tables: res), \
+            patch.object(KnowledgeReasoner, "_verify_calculations", lambda self, res, tables, question, fks: res):
+        reasoner._serve(tables, "how many sites", "user")
+    assert order == ["links registered", ("preparations", False), "first steps"], order
+
+
 TESTS = [
+    test_a_question_starts_its_tables_preparations_beside_its_first_steps,
     test_a_workbook_is_prepared_once_while_requests_wait_for_it,
     test_a_decimal_result_compares_with_an_untyped_number,
     test_every_value_is_held_exactly_as_the_planner_types_it,

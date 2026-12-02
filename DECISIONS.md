@@ -5,6 +5,18 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A question starts its tables' preparations beside its first steps (2026-12-02)
+
+A request's tables were prepared (engine/prepared.py: the knowledgebase typing and matching their links read) only when
+the own-data path first read its links, after the workbook's compile, its dates call and the probe. Those steps do not
+need the preparations, and the dates call is a wait on the network. `engine/knowledge.py` `_serve` now starts the
+request tables' preparations in a thread as the question begins (`prepare_sheets_in_background(..., vectors=False)`:
+the tables alone; the question's own reading encodes the stock vectors), and the links wait for a preparation in
+progress (`Preparations.get`), as a question already waits for a synced sheet's. The same computation, begun sooner:
+no answer moves. Measured (spider/results/RESULTS.md, same date): the hospital workbook's first question 185 -> 161 s
+at an instance's speed; the column limit stays 256 until a wide workbook's first question lands well inside the chat's
+180 s wait.
+
 ## A subtotal heads its parts under the bands it stands under; the lines directly under a band are its level (2026-12-02)
 
 Fresh dev's ranked and averaged questions over a level of a sheet's hierarchy ("the top two census regions", "the

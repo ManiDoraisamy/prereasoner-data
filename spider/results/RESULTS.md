@@ -9,6 +9,26 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A question's tables prepared beside its first steps: the hospital workbook's first question 185 -> 161 s at an instance's speed, its answers as before (2026-12-02)
+
+- **The change** (DECISIONS.md, same date): `engine/knowledge.py` `_serve` starts the request tables' preparations in a
+  thread as the question begins; the links wait for them.
+- **The run**: `regress.run_dev_decisions --sets freshdev --served --upload sidebar --record --ids FD-0278,...,FD-0283
+  --threads 8` (an instance's encoding speed on this workstation), at High priority, the limit raised to 1,000 in the
+  working tree for the run alone (main holds 256), against the same run without the change (`cols-rnew2-t8`, entry
+  below; tag `cols-overlap-t8b`):
+
+  | phase (FD-0278, the workbook's first question) | before | the preparations begun with the question |
+  |---|---|---|
+  | first answer | 185.1 s | 160.8 s |
+  | the knowledgebase preparation on the question's path | 64 s (typing 34.1, membership 19.7, its own 10) | 37.6 s waited for it (`prepare_wait`) |
+  | compile + dates call | 13.5 + 14.8 s | 17.2 + 19.5 s (beside the preparation) |
+  | planner schema encode / stock reading | 13.4 / 50.3 s | 19.5 / 51.1 s |
+
+  The six answered as before: 2 right first, 4 after the retry, 6 with a click. On production a synced sheet's own
+  background preparation (its vectors, then its tables) runs beside these; the check that counts is the chat's 180 s
+  wait for the engine on the deployed site.
+
 ## The lines directly under a band are its level: fresh dev level both ways (414 sidebar, 378 whole), unwarned and wrong 32 -> 30 as the sidebar sends it; FD-0381 right (2026-12-02)
 
 - **The change** (DECISIONS.md, same date): subtotals name their parts under the bands they stand under; a section

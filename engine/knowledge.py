@@ -89,6 +89,13 @@ class KnowledgeReasoner:
                decomposition=None):
         self.qw.begin_request()             # fresh request-scoped memo for shared-knowledge lookups
         self.qw.link_request(as_of, explicit_fks)   # the own-data path's workbook gains what the request's tables reach
+        if tables:
+            # The tables' preparations (what their links read) start now, beside the workbook's compile and the
+            # probe, and the links wait for them (engine/prepared.py Preparations.get).
+            from engine.deterministic.context import current_analysis_context
+            from engine.prepared import prepare_sheets_in_background
+            context = current_analysis_context()
+            prepare_sheets_in_background(self.qw, tables, context.conversation_id if context else None, vectors=False)
         if NEAR.search(question or "") and self._asks_for_places(question):
             r = self._nearby(question)
             if r:                                                           # geo nearby handled (server emits its result)
