@@ -62,6 +62,10 @@ wrapper, flag, artifact, route, test, configuration key, or document that
 competes with its replacement. "Keep both for now" requires explicit user
 approval and a documented removal condition.
 
+The same holds for what is deployed: each Cloud Run service runs exactly one revision. Traffic moves
+only through `infra/shift_traffic.sh`, which removes every other revision's tag in the same step; a
+tagged old revision is a second live engine that keeps its warm instances running and is paid for.
+
 ## Accuracy and forward progress
 
 - Treat the user's stated accuracy objective as an active engineering goal, not a reason to stop

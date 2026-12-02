@@ -510,7 +510,8 @@ resource "google_cloud_run_v2_service" "api" {
     type    = "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST"
   }
 
-  # A release deploys its revision with `gcloud run deploy --no-traffic --tag`, then moves traffic to it
+  # A release deploys its revision with `gcloud run deploy --no-traffic --tag`, then moves traffic to it with
+  # infra/shift_traffic.sh, which removes every other revision's tag
   # (infra/README.md, "Releases deploy revisions with gcloud"). gcloud names the revision, stamps its client and
   # adds the tag; those belong to the release, not to this file, so a plan does not undo them. Cloud Run refuses
   # a template change that reuses an existing revision's name, so a template change on a gcloud-deployed service
