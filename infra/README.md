@@ -264,7 +264,8 @@ Community deployment explicitly enables the reviewed `iana_country` dataset.
 >
 > Known benign diff: after any `gcloud run services update-traffic` (tags, pins), the Cloud Run
 > API re-materializes an all-zero service-level `scaling {}` block and every plan shows
-> `- scaling { manual_instance_count = 0 -> null ... }` for both services. Applying it is a
+> `- scaling { manual_instance_count = 0 -> null ... }` for the chat service (the engine's
+> service-level block is managed: it holds the warm instances). Applying it is a
 > no-op that creates no revision; the block returns on the next gcloud service mutation.
 >
 > Releases deploy revisions with gcloud: the hosted deployment releases an image with
@@ -277,10 +278,12 @@ Community deployment explicitly enables the reviewed `iana_country` dataset.
 >
 > Each service runs exactly one deployed revision. `infra/shift_traffic.sh` is the only way traffic
 > moves, for a release and for a rollback: it routes 100% to the named revision and removes every tag
-> on any other revision in the same command, then fails if any other revision is still routed or
-> tagged. Never move traffic with a bare `update-traffic`. A tagged revision keeps its minimum
-> instances running whether or not it takes traffic: two engine instances each, 4 vCPU and 16 GiB
-> with CPU always allocated. Fifteen release tags left in place from 2026-11-21 to 2026-11-27 kept up
+> on an older revision in the same command, then fails if any other revision is still routed or an
+> older one tagged. A newer tagged revision is a release candidate at its gate and keeps its tag. Never move traffic with a bare `update-traffic`. The engine's two warm instances are a
+> service-level minimum (`gcloud run services update --min`), divided among the revisions taking
+> traffic; every revision's own minimum is 0. Never deploy with `--min-instances`: a revision-level
+> minimum stays with a tagged revision whether or not it takes traffic, two 4 vCPU / 16 GiB engines
+> with CPU always allocated. Until 2026-12-02 the minimum was per revision. Fifteen release tags left in place from 2026-11-21 to 2026-11-27 kept up
 > to 26 idle engine instances running (about 2,000 instance-hours) and filled the database's 50
 > connection slots, which failed the release smoke of 5ada49a1; the tag `years` left on 2026-12-01
 > doubled the engine's cost again. A rollback names the previous revision; it starts cold.

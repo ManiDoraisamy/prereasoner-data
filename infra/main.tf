@@ -305,11 +305,18 @@ resource "google_cloud_run_v2_service" "api" {
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = var.deletion_protection
 
+  # The warm instances belong to the service, not to a revision: Cloud Run divides them among the revisions that
+  # take traffic, so a release's tagged revision at 0% keeps none warm. A revision-level minimum stays with every
+  # tagged revision; a tag left on the previous release kept two idle engines running (infra/README.md).
+  scaling {
+    min_instance_count = min(var.min_instances, local.engine_max_instances) # default 2: see the variable
+  }
+
   template {
     service_account = google_service_account.run.email
 
     scaling {
-      min_instance_count = min(var.min_instances, local.engine_max_instances) # default 2: see the variable
+      min_instance_count = 0
       # Questions run in parallel in an instance (engine/request_state.py), and Cloud Run adds
       # instances, up to four, when those running are busy: at 60% of the request limit below or
       # 60% CPU. A new instance passes its startup probe about 70 s after it starts (2026-10-05, on
