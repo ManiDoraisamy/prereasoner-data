@@ -28,8 +28,9 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   Answers right 196 -> 196. Won: FD-0386 (EIA net imports), FD-0426 (FHWA west: "CMILES" where "CMILES plus R"),
   FD-0483 and FD-0486 (the 2005 enrollment). Lost: FD-0174 (the FAA's t6 read where t5), FD-0169 (ERS poultry),
   FD-0428 (FHWA: "CMILES minus R"), FD-0536 (the VA's ages 70 and over as three named columns, not the run across). Unwarned wrong 21 -> 21 (five
-  each way). Every change is a reading the catalog's new text moved, as with the importer's earlier changes; the
-  titles' units are read by nothing yet.
+  each way). Every change is a reading the catalog's new text moved, as with the importer's earlier changes. This is
+  no accuracy gain yet: it is the plumbing a reading of a magnitude from the titles needs ("over 100 million dollars" as
+  100,000 in a table of thousands), and no reading reads a title's unit yet.
 - **What the compiler reads**: WA DOR table 2 is named "Fiscal Years 2020 to 2024 ($000)" with "Table 2" and "NET
   WASHINGTON STATE TAX COLLECTIONS:" as titles; the NSF tables "(Millions of current and of constant 2017 dollars)",
   "(Dollars in thousands)", "(Dollars in millions)"; the IRS's gross collections "[Money amounts are in thousands of
@@ -64,9 +65,21 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   | compile + dates call (`prepare_workbook`) / planner schema encode (375 column names) | 31.4 / 10.9 s | 32.5 / 13.4 s |
 
   Under the request's 240 s deadline by 55 s, where the limit alone would run past it. On four threads (tags
-  `cols-rbase`, `cols-rnew2`): 614.2 -> 312.1 s. Of the 312 s, 25 s is the planner schema's encoding of every column
-  name, which the decomposition probe computes for `upload_answers_alone` (it reads the names alone); 100 s is the stock
-  reading, at its 12,000-token value bound.
+  `cols-rbase`, `cols-rnew2`): 614.2 -> 312.1 s. The change's first answer by phase, here on four threads and at an
+  instance's speed (eight threads, the estimate for production):
+
+  | phase | here, four threads | an instance's speed |
+  |---|---|---|
+  | stock reading (`program_read`, 1,098 texts at its 12,000-token value bound) | 99.6 s | 50.3 s |
+  | knowledgebase typing + membership (112 head texts, the cells' draws) | 70.5 + 36.7 s | 34.1 + 19.7 s |
+  | planner schema encode (375 column names; the decomposition probe's, for `upload_answers_alone`, which reads the names alone) | 24.6 s | 13.4 s |
+  | compile + dates call (`prepare_workbook`) | 35.3 s | 32.5 s |
+  | first answer | 312.1 s | 185.1 s |
+
+  The ratio from the encoder's speed alone (production's 41 ms a stock text against this workstation's 85-106 ms under
+  load) put the first answer at about 130-150 s on an instance; measured at an instance's encoding speed it is 185 s,
+  as the calls to the Decisions API, PostgreSQL and the compile do not scale with it. The release will time FD-0279's
+  question end to end on the deployed site, the hospital workbook uploaded, against the deadline.
 - **Answers** (served, the retry each mark owes, and a click on each likely-wrong answer's Retry): at 256 none; with the
   change 2 right first, 4 after the retry, 6 with a click (`cols-rnew2-t8`; 2 / 3 / 5 in the other runs, the retry's
   own variance; the limit alone 2 / 3 / 5). As the sidebar sends them, `--upload sidebar --record` on the six and, as a
