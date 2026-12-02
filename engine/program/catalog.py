@@ -109,10 +109,14 @@ class CatalogTable:
 
     @cached_property
     def section_texts(self) -> list[str | None]:
-        """Each line's section as a column an answer shows or groups by: the heading printed over it. A line whose
-        section is the label of the subtotal that adds it up (Line.summed) has none: that label is a condition's
-        (section_paths), not a value of the line."""
-        return [" ".join(line.section[-1].split()) if line.section and not line.summed else None for line in self.lines]
+        """Each line's section as a column an answer shows or groups by: the innermost heading printed over it. The
+        labels of the subtotals that add a line up (Line.summed) are none: they are a condition's (section_paths), not
+        values of the line."""
+        out = []
+        for line in self.lines:
+            bands = line.section[:len(line.section) - int(line.summed)]
+            out.append(" ".join(bands[-1].split()) if bands else None)
+        return out
 
     @cached_property
     def section_paths(self) -> list[str | None]:
@@ -263,6 +267,8 @@ class CatalogTable:
         if isinstance(condition, IsNumber):
             return self.numbers[condition.column.position][i] is not None
         if isinstance(condition, InSection):
+            if condition.direct:
+                return (self.section_paths[i] or "").endswith(f"| {fold(condition.text)} |")
             if condition.partial:
                 return fold(condition.text) in (self.section_paths[i] or "")
             return f"| {fold(condition.text)} |" in (self.section_paths[i] or "")

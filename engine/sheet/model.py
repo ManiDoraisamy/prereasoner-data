@@ -38,7 +38,7 @@ class Line:
     section: tuple[str, ...] = ()
     label: str = ""
     scope: tuple[int, int] | None = None     # a printed line's rows, when its formulas say which it reads
-    summed: bool = False                     # its section is the label of the subtotal that adds it up, not a heading printed over it: a condition names it, no answer shows it
+    summed: int = 0                          # how many of its innermost sections are the labels of subtotals that add it up, not headings printed over it: a condition names them, no answer shows them
 
 
 @dataclass(slots=True)

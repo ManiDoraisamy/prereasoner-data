@@ -307,10 +307,14 @@ class IsNumber:
 
 @dataclass(frozen=True, slots=True)
 class InSection:
-    """A band above the line says this, whole, or holding it when partial; bands nest, and any of them counts."""
+    """A band above the line says this, whole, or holding it when partial; bands nest, and any of them counts. direct:
+    it is the line's innermost section, the line one level under it, printed lines included: under a band of regions
+    each printed over its divisions, the regions ("the top two census regions"; the compiler's subtotals name the
+    lines they add, engine/sheet/compiler.py _lines_of_subtotals)."""
     table: str
     text: str
     partial: bool = False
+    direct: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -325,7 +329,7 @@ Condition: TypeAlias = Equals | OneOf | NotEquals | Contains | InPeriod | InYear
 
 
 def addresses_printed(where: tuple[Condition, ...]) -> bool:
-    return any(isinstance(condition, OnLine) for condition in where)
+    return any(isinstance(condition, OnLine) or (isinstance(condition, InSection) and condition.direct) for condition in where)
 
 
 def condition_coordinates(condition: Condition) -> tuple[str, ...]:

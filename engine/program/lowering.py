@@ -98,6 +98,8 @@ def _line_condition(condition, table: str):
     """A condition on a line's bands or label, on its own SQL table or on the melted view, which holds them too."""
     if isinstance(condition, InSection):
         path = ColumnRef(table, SECTION_PATH, SQLType.TEXT)
+        if condition.direct:
+            return Comparison(path, "LIKE", _like(f"| {condition.text} |", ENDS))
         return Comparison(path, "LIKE", _like(condition.text) if condition.partial else _like(f"| {condition.text} |"))
     label = ColumnRef(table, LABEL, SQLType.TEXT)
     term = Comparison(label, "LIKE", _like(condition.text)) if fold_text(condition.text) else Comparison(label, "=", Literal("", SQLType.TEXT))

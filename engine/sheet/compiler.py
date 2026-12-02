@@ -937,21 +937,32 @@ def _printed_kinds(printed: list[Line], last_record_row: int) -> None:
 _SUBTOTAL_LINES = 2     # a subtotal names a block of at least this many lines
 
 
+def _bands_of(line: Line) -> tuple[str, ...]:
+    """A line's sections printed over it as bands, without those the subtotals adding it gave it (Line.summed)."""
+    return line.section[:len(line.section) - int(line.summed)]
+
+
 def _lines_of_subtotals(records: list[Line], printed: list[Line], grid: Grid) -> None:
-    """A subtotal names the lines it adds up, where the sheet gives them no section of their own: its label is their
-    section ("Central Region--Total" printed over six states: each state is under it, and "the states of the Central
-    Region" reads them; no band says so, the subtotal does). The line is marked summed: a condition names the section,
-    but it is no heading an answer shows for the line ("which state" is not "United States, total"). Which lines it adds: the rows its formulas read
-    (Line.scope), else the block its figures tie to (line_facts.block_spans). A label another printed line of the
-    table repeats ("Subtotal" under every block) names no block; a line adding other printed lines is a total of
-    blocks, and names none."""
+    """A subtotal names the lines it adds up: its label is their innermost section, under the bands they and it stand
+    under ("Central Region--Total" printed over six states: each state is under it, and "the states of the Central
+    Region" reads them; no band says so, the subtotal does; "Northeast" printed over New England and Middle Atlantic
+    in the band "Census region and division": each division stands under the band, then under Northeast). A total of
+    blocks names the printed lines it adds, and the lines under them stand under it too ("Appalachia Total" over
+    "Appalachia Central", "Northern" and "Southern", each over its states). These are the levels of the sheet's
+    hierarchy: "the census regions" are the lines directly under the band, "the sub-regions of Appalachia" those
+    directly under its total (engine/program/language.py Under). The names a subtotal gives are counted in Line.summed:
+    a condition names them, but none is a heading an answer shows for the line ("which state" is not "United States,
+    total"). Which lines a printed line adds: the rows its formulas read (Line.scope), else the block its figures tie
+    to (line_facts.block_spans). A label another printed line of the table repeats ("Subtotal" under every block)
+    names no block; a part standing under other bands than its subtotal is no part it names."""
     subtotals = [line for line in printed if line.role == SUBTOTAL and line.label]
     if not subtotals:
         return
     said = Counter(" ".join(line.label.split()).casefold() for line in printed if line.label)
     spans: dict[int, tuple[int, int]] | None = None
     printed_rows = {line.row for line in printed}
-    by_row = {line.row: line for line in records}
+    by_row = {line.row: line for line in (*records, *printed)}
+    named: list[tuple[int, int, Line, list[Line], bool]] = []
     for line in subtotals:
         span = line.scope
         if span is None:
@@ -959,12 +970,18 @@ def _lines_of_subtotals(records: list[Line], printed: list[Line], grid: Grid) ->
             span = spans.get(line.row)
         if span is None or said[" ".join(line.label.split()).casefold()] > 1:
             continue
-        if any(span[0] <= r <= span[1] for r in printed_rows if r != line.row):
+        inside = [by_row[r] for r in range(span[0], span[1] + 1) if r in by_row and r != line.row]
+        blocks = any(member.row in printed_rows for member in inside)
+        named.append((span[1] - span[0], line.row, line, inside, blocks))
+    for _, _, line, inside, blocks in sorted(named, key=lambda item: (item[0], item[1])):     # the innermost first
+        bands = _bands_of(line)
+        members = [member for member in inside if _bands_of(member) == bands and (blocks or member.row not in printed_rows)]
+        heads = [member for member in members if member.row in printed_rows]
+        if (len(heads) if blocks else len(members)) < _SUBTOTAL_LINES:
             continue
-        members = [by_row[r] for r in range(span[0], span[1] + 1) if r in by_row]
-        if len(members) >= _SUBTOTAL_LINES and not any(member.section for member in members):
-            for member in members:
-                member.section, member.summed = (line.label,), True
+        for member in members:
+            at = len(member.section) - int(member.summed)
+            member.section, member.summed = (*member.section[:at], line.label, *member.section[at:]), int(member.summed) + 1
 
 
 _KEY_NUMBERS = 100        # a column of whole numbers holding at most this many distinct values may be a key (a year, a code)

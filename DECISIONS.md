@@ -5,6 +5,27 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A subtotal heads its parts under the bands it stands under; the lines directly under a band are its level (2026-12-02)
+
+Fresh dev's ranked and averaged questions over a level of a sheet's hierarchy ("the top two census regions", "the
+region with the highest mean floorspace", "the average across the 4 census regions") read the divisions under the
+regions.
+
+- **A subtotal heads its parts under the bands** (`engine/sheet/compiler.py` `_lines_of_subtotals`, `_bands_of`;
+  `engine/sheet/model.py` Line.summed now counts levels). A subtotal names the lines it adds as their innermost section
+  under the bands both stand under ("Northeast" over New England and Middle Atlantic in the band "Census region and
+  division"; before, a part already under a band was named by no subtotal), and a total of blocks names the printed
+  lines it adds and the lines under them. The names a subtotal gives are counted in Line.summed: a condition names
+  them, no answer shows one as a line's heading (`engine/program/catalog.py` section_texts shows the innermost band).
+- **The lines directly under a band** (`engine/program/language.py` InSection direct; catalog, lowering, output). A
+  section held as the line's innermost one keeps the lines one level under it, printed lines included: under the band
+  of regions, the regions. It reads the section's own coordinate; the decoder offers it beside "under" only where the
+  section holds a level of subtotals (`engine/program/index.py` nested_bands), not where bands nest in bands ("Table
+  5b" over its years, whose lines directly under it are its odd lines: fresh dev FD-0232 lost to that until it was
+  left out).
+- **Measured** (spider/results/RESULTS.md, 2026-12-02): fresh dev as the Sheets sidebar sends it 414 -> 414, unwarned
+  and wrong 32 -> 30; each sheet whole 378 -> 378; WikiTableQuestions dev 235 -> 235; FD-0381 won in both modes.
+
 ## The column limit back to 256 until a wide workbook's first question fits the chat's wait (2026-12-02)
 
 Release efc24592 shipped the 1,000-column limit (entry below) and its check on production failed: the hospital workbook

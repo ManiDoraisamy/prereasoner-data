@@ -123,7 +123,7 @@ def _condition_words(catalog: Catalog, condition: Condition) -> str:
     if isinstance(condition, IsNumber):
         return f"{_name(catalog, condition.column)} is a number"
     if isinstance(condition, InSection):
-        return f'under "{condition.text}"'
+        return f'directly under "{condition.text}"' if condition.direct else f'under "{condition.text}"'
     if condition.text:
         return f'on the line "{condition.text}"'
     return f"on the unlabelled {condition.role or 'printed'} line"

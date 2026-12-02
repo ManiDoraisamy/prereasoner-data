@@ -868,6 +868,26 @@ def test_a_subtotal_names_the_lines_it_adds_up():
     assert {line.label: line.section for line in table.lines}["Ohio"] == ("Eastern",) and {line.label: line.section for line in table.lines}["Iowa"] == ("Central",)
 
 
+def test_a_subtotal_under_a_band_heads_its_lines_one_level_down():
+    # Fresh dev FD-0380/FD-0381, 2026-12-02: the EIA's commercial buildings by census region and division, the regions
+    # printed over their divisions inside the band "Census region and division". The subtotals named no lines, their
+    # parts standing under the band already, and "the top two census regions" ranked the divisions. A subtotal names
+    # the lines it adds under the bands both stand under: the levels of the band.
+    rows = [["Region", "Buildings", "Floorspace"], ["All buildings", 3651, 54683], ["Census region and division"], ["Northeast", 793, 15951],
+            ["New England", 275, 3749], ["Middle Atlantic", 518, 12202], ["Midwest", 1719, 25932], ["East North Central", 1110, 17561],
+            ["West North Central", 609, 8371], ["South", 1139, 12800], ["South Atlantic", 1034, 10000], ["East South Central", 105, 2800],
+            ["Climate zone"], ["Cold", 539, 7044], ["Hot", 600, 9000], ["Mixed", 700, 8000]]
+    styles = [[2, 1, 1, 0, 0], [12, 1, 1, 0, 0]]
+    table = _tab_heads(rows, {1}, rowStyles=styles).tables[0]
+    sections = {line.label: (line.section, int(line.summed)) for line in [*table.lines, *table.printed]}
+    assert sections["New England"] == (("Census region and division", "Northeast"), 1), sections
+    assert sections["Midwest"] == (("Census region and division",), 0) and sections["Cold"] == (("Climate zone",), 0), sections
+    # negative: a subtotal over lines under another band names none of them
+    rows = [["Region", "Buildings"], ["North"], ["a", 1], ["b", 2], ["South"], ["Total", 3], ["c", 5], ["d", 6]]
+    table = _tab_heads(rows, {1}).tables[0]
+    assert all(len(line.section) <= 1 for line in table.lines), [(line.label, line.section) for line in table.lines]
+
+
 def test_one_long_tie_is_a_total_among_figures_that_do_not_add():
     """The Economic Research Service prints, under thirty-one pathogens, a subtotal of their cases beside a mean total
     cost and a cost per case, which add up to nothing: one figure of three ties. "The three pathogens with the
@@ -1546,7 +1566,7 @@ TESTS = [
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
     test_a_closing_total_ends_its_table_when_records_resume, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
-    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
+    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,

@@ -426,6 +426,21 @@ class TableIndex:
         return tuple(seen)
 
     @cached_property
+    def nested_bands(self) -> frozenset[str]:
+        """The sections (folded) with a level of subtotals under them: a band of regions each printed over its divisions,
+        or a total over subtotals, where the lines one level under it (InSection direct) are not every line under it.
+        Bands nested in bands ("Table 5b" over its years) are no such level: the lines directly under the outer band are
+        its odd lines, not its peers."""
+        out: set[str] = set()
+        for line in self.table.lines:
+            summed = int(line.summed)
+            if not summed:
+                continue
+            bands, named = line.section[:len(line.section) - summed], line.section[len(line.section) - summed:]
+            out.update(fold(text) for text in (*bands[-1:], *named[:-1]))
+        return frozenset(out)
+
+    @cached_property
     def peer_sets(self) -> tuple[tuple[int, ...], ...]:
         """The peer column sets a number is read across, stated ones first: each axis of figures; the number columns that are not row totals; each run of adjacent number columns, row totals and columns named total left out; and columns sharing a word of their names. An axis named only by a total beside it is read when a question asks for it (totalled_sets), and a flag axis counts marks (flag_sets)."""
         columns = self.table.columns

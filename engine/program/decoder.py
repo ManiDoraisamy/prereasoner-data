@@ -825,6 +825,8 @@ class _Search:
             owner, _, text = name.split(":", 1)[1].partition("=")
             if owner == table.id:
                 out.append(index.atom_of(InSection(table.id, text, text not in index.bands), _SECTION_GROUP))
+                if text in index.nested_bands:      # the lines one level under it ("the census regions" under its band)
+                    out.append(index.atom_of(InSection(table.id, text, direct=True), _SECTION_GROUP))
         periods = [period_from_name(name.split(":", 1)[1]) for name in self.positive(SLOT_PERIOD)]
         if periods:
             # a column the sheet types as dates; or one the reading itself asks to filter that holds any day

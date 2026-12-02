@@ -9,6 +9,37 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The lines directly under a band are its level: fresh dev level both ways (414 sidebar, 378 whole), unwarned and wrong 32 -> 30 as the sidebar sends it; FD-0381 right (2026-12-02)
+
+- **The change** (DECISIONS.md, same date): subtotals name their parts under the bands they stand under; a section
+  condition may keep the lines directly under a band, offered where the band holds a level of subtotals.
+- **What the sheets read now**: 14 fresh dev workbooks read whole and 5 as the sidebar sends them nest their sections
+  (the EIA's commercial buildings and housing characteristics by region and division, the FAA's airmen, the Census
+  Bureau's school finances and others), one WikiTableQuestions table; DataBench dev and messy at their references exactly.
+- **Measured** on 07dffa12's code with the change, recorded answers: fresh dev as the sidebar sends it 414 -> 414 of
+  507, unwarned and wrong 32 -> 30 (FD-0381 "the region with the highest mean floorspace" won; FD-0357 lost on a
+  workbook the change does not touch, a run's carried vectors); each sheet whole 378 -> 378 (FD-0381 won, FD-0357
+  lost), unwarned 45 -> 47; WikiTableQuestions dev 235 -> 235; DataBench dev 263 and messy 106 exactly. References kept from these runs. The census regions' top two (FD-0380) now lists the
+  regions but the choice takes the divisions; the housing units' average across the 4 regions (FD-0372) still reads
+  six lines, the West's block (a subtotal over a subtotal and a line) tying to no sum the compiler reads. A first
+  version offered the direct reading under every band holding deeper ones and lost FD-0232 (the months under "Table
+  5b"'s years): offered only for levels of subtotals.
+
+## The reading told what a count and a rank's direction mean: measured and not kept; the targeted answers won, a re-read's noise lost as many (2026-12-02)
+
+- **The change** (`engine/program/closed.py` FIELDS): the aggregate question named its options (count = how many rows
+  are kept, each row counted; countd = how many different values, where the question asks for different, distinct or
+  unique ones), and the direction question said a column of ranks, places or positions counts 1 as the best (ranked
+  higher, placed better or the top one wants its lowest number). Both read on WikiTableQuestions' training find set at
+  43196754 (600 questions, 2026-12-02): 7 misses counted different values where rows were wanted or the reverse, and 2
+  ranked "the album ranked higher" by the highest chart position.
+- **Measured**, every set re-read with the two instructions (each reading's body changes, so every question is asked
+  again): WikiTableQuestions' training find set 477 -> 482 of 600 (10 won, among them nt-847, nt-10140, nt-2411 by the
+  rank's direction and nt-5435, nt-6772 by rows; 5 lost), unwarned and wrong 64 -> 56; WikiTableQuestions dev 235 ->
+  233 of 300 (2 won, 4 lost), unwarned 26 -> 27; DataBench dev 263 -> 260 (4 won, 7 lost), unwarned 13 -> 17; fresh
+  dev as the Sheets sidebar sends it 414 -> 415, unwarned 32 -> 34. About one more right in 1,707, the losses on
+  questions neither instruction touches: a re-read moves near-ties by as much as the change gains. Not kept.
+
 ## The 1,000-column limit's production check failed: the hospital workbook's first question ran past the chat's 180 s wait for the engine; the limit back to 256 (2026-12-02)
 
 - **The check** (the release session, release efc24592, engine 00423-lab): ca_hcai_hospital_annual_utilization_2025.xlsx
