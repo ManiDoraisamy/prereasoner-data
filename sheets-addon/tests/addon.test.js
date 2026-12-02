@@ -207,8 +207,9 @@ assert.throws(() => load(book([blank])).getSidebarContext(), /header row and at 
 // A tab past them that really holds that much is left out, by name and with why, and never takes the workbook down: "The
 // active sheet exceeds the current analysis capacity" kept a whole real workbook from opening (2026-11-01).
 const dense = [Array.from({length: 26}, (_, i) => 'c' + i)].concat(Array.from({length: 40000}, () => Array(26).fill(1)));
-const wide = sheet(5, 'Wide', [Array.from({length: 257}, (_, i) => 'c' + i), Array.from({length: 257}, () => 1)]);
-for (const [tab, reason] of [[sheet(9, 'Long', rows(50001)), 'it has more than 50,000 data rows'], [wide, 'it has more than 256 columns'],
+const over = addon.GRID_LIMITS.columns + 1;
+const wide = sheet(5, 'Wide', [Array.from({length: over}, (_, i) => 'c' + i), Array.from({length: over}, () => 1)]);
+for (const [tab, reason] of [[sheet(9, 'Long', rows(50001)), 'it has more than 50,000 data rows'], [wide, 'it has more than 1,000 columns'],
   [sheet(15, 'Dense', dense), 'it has more than 1,000,000 cells']]) {
   const alone = load(book([tab]));
   equal(alone.getSidebarContext().tabs, [tab.getName()], 'the plan does not refuse it, and holds up no token looking at its cells');
@@ -273,8 +274,9 @@ equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: t
 }
 // Formats and merges stay with their cells, and a merge over a dropped column ends at the last kept one.
 {
-  const row = (first, last) => { const cells = Array(400).fill(''); cells[0] = first; cells[1] = last; cells[399] = last; return cells; };
-  const formats = Array.from({length: 3}, () => { const cells = Array(400).fill('General'); cells[1] = 'yyyy-mm-dd'; cells[399] = '0.00'; return cells; });
+  const across = addon.GRID_LIMITS.columns + 144;     // past the columns a tab may have, by where one cell is
+  const row = (first, last) => { const cells = Array(across).fill(''); cells[0] = first; cells[1] = last; cells[across - 1] = last; return cells; };
+  const formats = Array.from({length: 3}, () => { const cells = Array(across).fill('General'); cells[1] = 'yyyy-mm-dd'; cells[across - 1] = '0.00'; return cells; });
   const far = sheet(62, 'Far', [row('id', 'placed'), row(1, 45292), row(2, 45293)],
     {formats, merges: [[1, 1, 1, 2], [2, 2, 2, 200], [3, 300, 3, 301]]});
   const read = load(book([far])).getWorkbookTab({name: 'Far'});
@@ -291,7 +293,7 @@ equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: t
   equal([read.rows.length, read.rows[100], read.rows[101], read.rows[102]],
     [103, [100, 1], ['', ''], ['note', 7]]);
   // The columns alone bringing a tab within the limits keep its rows where they are.
-  const spaced = sheet(64, 'Spaced', [['a', 'b'], ['', ''], [1, 2]].map(cells => cells.concat(Array(300).fill(''), [cells[0] === 'a' ? 'z' : ''])));
+  const spaced = sheet(64, 'Spaced', [['a', 'b'], ['', ''], [1, 2]].map(cells => cells.concat(Array(addon.GRID_LIMITS.columns).fill(''), [cells[0] === 'a' ? 'z' : ''])));
   equal(load(book([spaced])).getWorkbookTab({name: 'Spaced'}).rows, [['a', 'b', 'z'], ['', '', ''], [1, 2, '']]);
   // A tab still past them once trimmed is left out, saying which limit it is past.
   const stillLong = rows(50001).map((cells, r) => cells.concat(Array(300).fill(''), [r === 0 ? 'stray' : '']));

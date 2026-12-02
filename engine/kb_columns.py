@@ -8,7 +8,7 @@ A column joins knowledgebase table T when both of two checks pass:
    column's header and a sample of its cells as one text and names T: the table whose sigmoid is highest among those
    at or over their thresholds. Where it names none, the Decisions API is asked once for the table's silent columns
    (engine/llm.py decide), a closed choice among the same tables and none.
-2. Words. CELL_SHARE or more of the column's distinct cells (CHECK_CELLS at most, a seeded draw: ``share``) have a word
+2. Words. CELL_SHARE or more of the column's distinct cells (CHECK_CELLS at most, a seeded draw: ``shares``) have a word
    of T at T's floor or more, by the cosine of their bge-m3 vectors (engine/data/kb_words/: every distinct surface of
    knowledgebase."words" a table, vectors.npy int8 with scale.npy a row's scale, words.json each table's rows, their
    surfaces and the table's floor; built from the knowledgebase by training/kb_tables/vectors.py, each floor the
@@ -21,7 +21,8 @@ rows (engine/entities.py, engine/knowledge_query.py), so "Inde", "भारत" 
 by the higher similarity, then by the surface's text.
 
 Datatypes, in SQL's terms. A cell's primitive type is an SQL type (``sql_type``: INTEGER, NUMERIC, DATE, TIMESTAMP,
-BOOLEAN, TEXT); a column with no TEXT names no entity and no table reads it. Each knowledgebase table is a user-defined
+BOOLEAN, TEXT); a column whose distinct cells are under CELL_SHARE TEXT names no entity (``names_entities``) and no
+table reads it. Each knowledgebase table is a user-defined
 type (city, country, state, political party ...). A surrogate key (``key_role``: PRIMARY KEY) is no type of the
 knowledgebase. A column whose cells write several values together is an SQL row type (``read_split``): its written
 form, read from its own cells by Unicode character class and no pattern list (``cell_parts``: "Adair County, Kentucky"
@@ -100,6 +101,18 @@ def sql_type_shares(cells) -> dict[str, float]:
     return {kind: kinds[kind] / total if total else 0.0 for kind in SQL_TYPES}
 
 
+def names_entities(cells) -> bool:
+    """Whether a column can name entities: CELL_SHARE or more of its distinct filled cells are TEXT (``sql_type``). A
+    number, a date or a boolean is a value, not a name, so a column with fewer TEXT cells can never have CELL_SHARE of
+    its distinct cells be words of a knowledgebase table (``shares``), and neither the head nor the knowledgebase reads
+    it. 132 of the knowledgebase's 560,471 words are written as numbers (a film '100', a hospital '202'): a column of
+    counts is not a column of their names. Two hospital report tabs of 354 columns under a title line had 696 columns
+    with TEXT; in 582 of them that line was the only TEXT cell. Reading all 696 was more than half of the workbook's
+    first question, which ran past the request's deadline. 87 of them can name entities (2026-12-02)."""
+    distinct = {text for text in (str(cell).strip() for cell in cells) if text}
+    return bool(distinct) and sum(sql_type(text) == "TEXT" for text in distinct) >= CELL_SHARE * len(distinct)
+
+
 def key_role(cells) -> str | None:
     """PRIMARY KEY when a column is a surrogate key, a value with no meaning of its own that names its row: three or
     more filled cells, every one distinct, and KEY_SHARE of them a code (an INTEGER, or TEXT of letters and digits with
@@ -146,57 +159,69 @@ def cell_parts(text) -> tuple[str, tuple[str, ...]]:
     return "".join(form), tuple(parts)
 
 
-def field_type(reader, header: str, values) -> dict:
-    """A composite field's type, read on the field's distinct values: ``currency`` (the knowledgebase's currencies) when
-    every value is a currency symbol; else their SQL type (``sql_type_shares``; a column of INTEGER and NUMERIC values is
-    NUMERIC, of DATE and TIMESTAMP values TIMESTAMP, as SQL widens it) when none is TEXT; else
-    the knowledgebase type (table) the head names for them, with the share of them that are its words (``share``), or
-    TEXT when the head names none."""
-    distinct = sorted({value for value in values if value})
-    if distinct and all(len(value) == 1 and unicodedata.category(value) == "Sc" for value in distinct):
-        return {"type": "currency"}
-    shares = sql_type_shares(distinct)
-    if shares["TEXT"] == 0:
-        held = {kind for kind, share in shares.items() if share}
-        for narrow, wide in (("INTEGER", "NUMERIC"), ("DATE", "TIMESTAMP")):     # SQL widens a mixed column
-            if held <= {narrow, wide}:
-                return {"type": wide if wide in held else narrow}
-        return {"type": max(SQL_TYPES[:-1], key=lambda kind: (shares[kind], kind))}
-    (table, _score), = reader.tables([(header, distinct)])
-    if table is None:
-        return {"type": "TEXT"}
-    return {"type": table, "share": round(reader.share(distinct, table), 4)}
+def field_types(reader, fields: list[tuple[str, list, bool]]) -> list[dict]:
+    """Each composite field's type, read on the field's distinct values, for each (header, values, read): ``currency``
+    (the knowledgebase's currencies) when every value is a currency symbol; else their SQL type (``sql_type_shares``; a
+    column of INTEGER and NUMERIC values is NUMERIC, of DATE and TIMESTAMP values TIMESTAMP, as SQL widens it) when none
+    is TEXT; else, for a field ``read`` for a knowledgebase type, the type (table) the head names for its values, with
+    the share of them that are its words (``shares``), or TEXT when the head names none; TEXT for a field not ``read``
+    (a form's head field, whose entity is its column's own table's: ``read_split``). The head reads every field asked of
+    it in one batch, and their shares are read together."""
+    out, asked = [], []
+    for header, values, read in fields:
+        distinct = sorted({value for value in values if value})
+        if distinct and all(len(value) == 1 and unicodedata.category(value) == "Sc" for value in distinct):
+            out.append({"type": "currency"})
+            continue
+        shares = sql_type_shares(distinct)
+        if shares["TEXT"] == 0:
+            held = {kind for kind, share in shares.items() if share}
+            widened = next((wide if wide in held else narrow for narrow, wide in (("INTEGER", "NUMERIC"), ("DATE", "TIMESTAMP"))
+                            if held <= {narrow, wide}), None)     # SQL widens a mixed column
+            out.append({"type": widened or max(SQL_TYPES[:-1], key=lambda kind: (shares[kind], kind))})
+            continue
+        out.append({"type": "TEXT"})
+        if read:
+            asked.append((len(out) - 1, header, distinct))
+    named = reader.tables([(header, distinct) for _at, header, distinct in asked])
+    found = [(at, distinct, table) for (at, _header, distinct), (table, _score) in zip(asked, named) if table is not None]
+    for (at, _distinct, table), share in zip(found, reader.shares([(distinct, table) for _at, distinct, table in found])):
+        out[at] = {"type": table, "share": round(share, 4)}
+    return out
 
 
 def read_split(reader, header: str, cells, whole_table: str | None) -> dict | None:
     """The column read as an SQL row type (``cell_parts``), or None when no written form of it holds. Each form of two or
     more parts that SPLIT_LEAST or more distinct cells share is read (SPLIT_FORMS at most, the most cells first): each
-    field's values as a column (``field_type``). A form holds when a field other than its first TEXT field (its head
-    field) is a currency, or a knowledgebase type in CELL_SHARE or more of its values; it does not when CELL_SHARE of a
-    draw of its cells (CHECK_FIRST) are themselves words of ``whole_table``, the table the head names for the whole
-    column, by meaning (``nearest``): such cells are names, not rows. {"share": the share of the column's distinct cells
-    a holding form reads, "forms": [{"form", "cells", "fields": [each field's type]}], "heads": {cell: its head field},
-    "qualifiers": {cell: [(knowledgebase type, value), ...]}: each cell's other fields of a knowledgebase type, which
-    qualify its head (``prepare_table``: 'Plymouth, Massachusetts' is the Plymouth that lies in Massachusetts)}."""
+    field's values as a column (``field_types``; its head field, its first TEXT field, by its SQL type alone). A form
+    holds when a field other than its head field is a currency, or a knowledgebase type in CELL_SHARE or more of its
+    values; it does not when CELL_SHARE of a draw of its cells (CHECK_FIRST) are themselves words of ``whole_table``, the
+    table the head names for the whole column, by meaning (``nearest``, every form's draw at once): such cells are
+    names, not rows. {"share": the share of the column's distinct cells a holding form reads, "forms": [{"form",
+    "cells", "fields": [each field's type]}], "heads": {cell: its head field}, "qualifiers": {cell: [(knowledgebase
+    type, value), ...]}: each cell's other fields of a knowledgebase type, which qualify its head (``prepare_table``:
+    'Plymouth, Massachusetts' is the Plymouth that lies in Massachusetts)}."""
     distinct = sorted({str(cell).strip() for cell in cells if str(cell).strip()})
     written = {cell: cell_parts(cell) for cell in distinct}
     counts = Counter(form for form, _parts in written.values())
     candidates = sorted((form for form, count in counts.items()
                          if count >= SPLIT_LEAST and sum(kind in "PS" for kind in form) >= 2),
                         key=lambda form: (-counts[form], form))[:SPLIT_FORMS]
-    forms, heads, qualifiers = [], {}, {}
+    held = []
     for form in candidates:
         members = [cell for cell in distinct if written[cell][0] == form]
         kinds = [kind for kind in form if kind in "PS"]
-        if "P" not in kinds:
-            continue
-        head = kinds.index("P")
-        if whole_table:
-            draw = check_sample(members)[:CHECK_FIRST]
-            if len(reader.nearest(draw, whole_table)) / len(draw) >= CELL_SHARE:
-                continue
-        fields = [field_type(reader, f"{header} {k + 1}", [written[cell][1][k] for cell in members])
-                  for k in range(len(kinds))]
+        if "P" in kinds:
+            held.append((form, members, kinds, kinds.index("P")))
+    if whole_table and held:
+        draws = [check_sample(members)[:CHECK_FIRST] for _form, members, _kinds, _head in held]
+        named = reader.nearest([cell for draw in draws for cell in draw], whole_table)
+        held = [item for item, draw in zip(held, draws) if sum(cell in named for cell in draw) / len(draw) < CELL_SHARE]
+    types = field_types(reader, [(f"{header} {k + 1}", [written[cell][1][k] for cell in members], k != head)
+                                 for _form, members, kinds, head in held for k in range(len(kinds))])
+    forms, heads, qualifiers, at = [], {}, {}, 0
+    for form, members, kinds, head in held:
+        fields, at = types[at:at + len(kinds)], at + len(kinds)
         typed = [k for k, field in enumerate(fields) if k != head and field.get("share", 0.0) >= CELL_SHARE]
         if not typed and not any(field["type"] == "currency" for k, field in enumerate(fields) if k != head):
             continue
@@ -250,11 +275,13 @@ class KbColumns:
         """For each (header, cells): the table the head names, with its sigmoid, or (None, its none sigmoid)."""
         if not header_cells:
             return []
+        from engine import request_timing
         from engine.program.stock import stock_reader
         import torch
         texts = [column_text(header, cells) for header, cells in header_cells]
         with torch.inference_mode():
             distinct, vectors = stock_reader().backbone.encode_texts(texts, max_tokens=HEAD_TOKENS, batch=16)
+        request_timing.count("kb_head_texts", len(distinct))
         vectors = torch.nn.functional.normalize(vectors.float(), dim=-1).numpy()
         at = {text: i for i, text in enumerate(distinct)}
         scores = 1.0 / (1.0 + np.exp(-(np.stack([vectors[at[t]] for t in texts]) @ self.weight + self.bias)))
@@ -346,20 +373,33 @@ class KbColumns:
                     found[cell] = next((surface, sim) for surface, canonical, sim in top[cell] if canonical == name)
         return found
 
-    def share(self, cells, table: str) -> float:
-        """The share of a column's distinct cells (check_sample) with a word of ``table`` (``match``): read on the
-        first CHECK_FIRST of the draw, and on all of it only when that share is neither under CLEAR_BELOW nor over
-        CLEAR_ABOVE (a column whose share is CELL_SHARE reads under CLEAR_BELOW in CHECK_FIRST draws three times in
-        10,000). Encoding a cell is most of the cost: four in five of a column's cells are never encoded when the
-        first ones settle it (a 12,165-row file of addresses, 2026-11-30)."""
-        sample = check_sample(cells)
-        if not sample:
-            return 0.0
-        first = sample[:CHECK_FIRST]
-        found = len(self.match(first, table)) / len(first)
-        if len(sample) <= CHECK_FIRST or found < CLEAR_BELOW or found > CLEAR_ABOVE:
-            return found
-        return len(self.match(sample, table)) / len(sample)
+    def shares(self, columns: list[tuple[list, str]]) -> list[float]:
+        """For each (cells, table): the share of the column's distinct cells (check_sample) with a word of ``table``
+        (``match``): read on the first CHECK_FIRST of the draw, and on all of it only when that share is neither under
+        CLEAR_BELOW nor over CLEAR_ABOVE (a column whose share is CELL_SHARE reads under CLEAR_BELOW in CHECK_FIRST
+        draws three times in 10,000). Encoding a cell is most of the cost: four in five of a column's cells are never
+        encoded when the first ones settle it (a 12,165-row file of addresses, 2026-11-30), and the cells each stage
+        reads are encoded for all the columns at once (``_encode_cells``), in full batches rather than a column's few
+        at a time."""
+        samples = [check_sample(cells) for cells, _table in columns]
+        self._encode_cells([(table, cell) for sample, (_cells, table) in zip(samples, columns) for cell in sample[:CHECK_FIRST]])
+        found = [len(self.match(sample[:CHECK_FIRST], table)) / len(sample[:CHECK_FIRST]) if sample else 0.0
+                 for sample, (_cells, table) in zip(samples, columns)]
+        unsettled = [i for i, sample in enumerate(samples)
+                     if len(sample) > CHECK_FIRST and CLEAR_BELOW <= found[i] <= CLEAR_ABOVE]
+        self._encode_cells([(columns[i][1], cell) for i in unsettled for cell in samples[i][CHECK_FIRST:]])
+        for i in unsettled:
+            found[i] = len(self.match(samples[i], columns[i][1])) / len(samples[i])
+        return found
+
+    def _encode_cells(self, pairs: list[tuple[str, str]]) -> None:
+        """Encode, in one batched encoding, the cells of ``pairs`` (table, cell) whose nearest words of their table are
+        not yet known (``_top``), so the reads that follow find their vectors in the stock reader's cache."""
+        with self._memo_lock:
+            missing = list(dict.fromkeys(cell for table, cell in pairs if (table, cell) not in self._memo))
+        if missing:
+            from engine.program.stock import stock_reader
+            stock_reader().encode(missing)
 
     def norms(self, table: str, surfaces) -> list[str]:
         """The stored keys (``norm``) the knowledgebase's rows of ``table``'s ``surfaces`` are read by
@@ -458,4 +498,4 @@ def decide_cells(table: str, options: dict[str, list[str]], context=()) -> dict[
 
 
 __all__ = ["CELL_SHARE", "KbColumns", "SQL_TYPES", "cell_parts", "column_text", "check_sample", "decide_cells",
-           "decide_tables", "field_type", "kb_columns", "key_role", "read_split", "sql_type", "sql_type_shares"]
+           "decide_tables", "field_types", "kb_columns", "key_role", "read_split", "sql_type", "sql_type_shares"]

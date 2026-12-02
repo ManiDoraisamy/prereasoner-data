@@ -661,14 +661,16 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         {(table, column): world table}; the typing evidence, a record a column; the non-place joins, {column: the
         knowledgebase type}; each composite column's row type, {column: ``read_split``}). Read at preparation.
 
-        A column of three or more cells some of which are TEXT (engine/kb_columns.py ``sql_type_shares``) and that is
-        no surrogate key (``key_role``) is read by the knowledgebase-table head; the Decisions API is asked, once for
-        the table, for the columns the head leaves to none. A composite column is read as an SQL row type
-        (``read_split``). A column joins the table either names only when CELL_SHARE of its distinct cells have a word
-        of that table (engine/kb_columns.py ``share``): a composite cell by its field of that table where it has one,
-        else by its head field. A synthesized measure-currency column holds an ISO code the engine wrote, never an
-        entity."""
-        from engine.kb_columns import CELL_SHARE, decide_tables, kb_columns, key_role, read_split, sql_type_shares
+        A column of three or more cells that is no surrogate key (engine/kb_columns.py ``key_role``) and whose distinct
+        cells are CELL_SHARE or more TEXT (``names_entities``) is read by the knowledgebase-table head; the Decisions API is asked, once for
+        the table, for the columns the head leaves to none. A composite column one of them names a table for is read as
+        an SQL row type (``read_split``); one neither names joins nothing, and its fields would qualify no entity, so it
+        is not split (a hospital report's 66 columns were split for the 7 a table names, 2026-12-02). A column joins the
+        table either names only when CELL_SHARE of its distinct cells have a word of that table (engine/kb_columns.py
+        ``shares``): a composite cell by its field of that table where it has one, else by its head field. A
+        synthesized measure-currency column holds an ISO code the engine wrote, never an entity."""
+        from engine.kb_columns import (CELL_SHARE, decide_tables, kb_columns, key_role, names_entities, read_split,
+                                       sql_type_shares)
         columns, typing, keys = [], [], []
         for ci, col in enumerate(table["columns"]):
             if is_synthetic_currency_column(col):
@@ -679,33 +681,36 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                 continue
             if key_role(cells):
                 keys.append(col)
-            else:
+            elif names_entities(cells):
                 columns.append((col, cells))
         reader = kb_columns()
-        splits = {}
         with request_timing.span("typing"):
             named = reader.tables(columns)
-            for i, (col, cells) in enumerate(columns):
-                split = read_split(reader, col, cells, named[i][0])
-                if split:
-                    splits[col] = split
         silent = [i for i, (found, _score) in enumerate(named) if found is None]
         if silent:
             with request_timing.span("typing_decisions"):
                 asked = decide_tables(table["name"], [columns[i] for i in silent], reader.classes)
         decided = {i: ("head", found, score) for i, (found, score) in enumerate(named) if found is not None}
         decided.update({i: ("decisions", found, None) for i, found in zip(silent, asked if silent else ()) if found})
+        splits = {}
+        with request_timing.span("typing"):
+            for i in sorted(decided):
+                col, cells = columns[i]
+                split = read_split(reader, col, cells, named[i][0])
+                if split:
+                    splits[col] = split
         routes, entity_tables = {}, {}
         with request_timing.span("membership"):
-            for i, (source, found, score) in sorted(decided.items()):
-                col, cells = columns[i]
+            def member(cell, split, found):
+                """The value of ``cell`` that would be an entity of ``found``: its field of that type, else its head."""
+                field = next((value for kind, value in split.get("qualifiers", {}).get(cell, ()) if kind == found), None)
+                return field or split.get("heads", {}).get(cell, cell)
+            order = sorted(decided.items())
+            shares = reader.shares([([member(cell, splits.get(columns[i][0]) or {}, found) for cell in columns[i][1]], found)
+                                    for i, (_source, found, _score) in order])
+            for (i, (source, found, score)), share in zip(order, shares):
+                col, _cells = columns[i]
                 split = splits.get(col) or {}
-
-                def member(cell, split=split, found=found):
-                    """The value of ``cell`` that would be an entity of ``found``: its field of that type, else its head."""
-                    field = next((value for kind, value in split.get("qualifiers", {}).get(cell, ()) if kind == found), None)
-                    return field or split.get("heads", {}).get(cell, cell)
-                share = reader.share([member(cell) for cell in cells], found)
                 joined = share >= CELL_SHARE
                 friendly = TYPE_TO_FRIENDLY.get(found)
                 if joined and friendly is not None:
@@ -718,12 +723,6 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                                "cell_share": round(share, 4), "joined": joined,
                                "grounded_to": friendly if joined and friendly else found if joined else None,
                                **_row_type(split)})
-            read = {record["column"] for record in typing}
-            for col, split in sorted(splits.items()):
-                if col not in read:
-                    typing.append({"table": table["name"], "column": col, "kind": "knowledgebase_table", "named_by": None,
-                                   "table_named": None, "score": None, "cell_share": 0.0, "joined": False,
-                                   "grounded_to": None, **_row_type(split)})
             for col in keys:
                 typing.append({"table": table["name"], "column": col, "kind": "knowledgebase_table", "named_by": None,
                                "table_named": None, "score": None, "cell_share": 0.0, "joined": False,

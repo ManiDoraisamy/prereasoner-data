@@ -55,7 +55,9 @@ the calculation gate, then the own-data selection), and then the retry its mark 
 a chat client asks it. It needs a live Postgres (KB_PG_*), sends the bodies the store lacks (it implies --record, and
 keeps the retry's answers as --retry does), and reports, per set, what the person gets (an answer, a question back,
 a request for the question's parts, an error), how many are right before and after the retry, and each question
-the served entry loses or gains against the reference's always-answering pick. Its records are
+the served entry loses or gains against the reference's always-answering pick. The models are warmed first as an
+instance warms them, and each answer is timed as the server times a request: its [timing] line printed, its phases kept
+in the record's timing. Its records are
 <out>/<set>.served.jsonl; --keep writes them to regress/sets/dev_decisions/served/<set>.jsonl.gz.
 An answer served likely wrong offers a Retry: a served record also holds what a click on it gives (clicked,
 clicked_right), and the run's counts the set with every such answer clicked (clicked_right).
@@ -314,6 +316,11 @@ def items_of(name, limit):
     return [item for item in source if item.label == "gold"][:limit]
 
 
+def chosen(items, ids):
+    """``items`` that --ids names (each by its id, 'fd/FD-0278', or its name in its set, 'FD-0278'); all without it."""
+    return [item for item in items if not ids or item.id in ids or item.id.split("/", 1)[-1] in ids]
+
+
 def graded(item, rows) -> bool:
     result = list(rows)
     return bool(result) and bool(item.grade(result) or (item.alternate is not None and item.alternate(result)))
@@ -380,15 +387,35 @@ class ServedEntry:
     engine's own answer and the settled one (the same response when no retry was owed or the retry did not answer)."""
 
     def __init__(self):
+        from engine.embeddings import Embedder
+        from engine.kb_columns import kb_columns
         from engine.knowledge import KnowledgeReasoner
+        from engine.prepared import knowledge
+        from engine.program.stock import stock_reader
         from regress.live_schema import live_schema
         self.reasoner = KnowledgeReasoner()
+        # Warmed as engine/server.py warms an instance before it takes questions, so a workbook's first question is
+        # measured without the models' loads.
+        Embedder.get().encode(["warmup"])
+        stock_reader().warm()
+        knowledge().base()
+        kb_columns().warm()
         self.schema = live_schema().name
         self.first = None
+        self.timing = {}
 
     def serve(self, tables, question, schema):
-        self.first = self.reasoner.serve(tables, question, schema)
-        return self.first
+        """The engine's answer, timed as engine/server.py times a request: its one [timing] line printed, its phases
+        kept (``timing``)."""
+        from engine import request_timing
+        token = request_timing.begin("served")
+        try:
+            self.first = self.reasoner.serve(tables, question, schema)
+            return self.first
+        finally:
+            self.timing = request_timing.snapshot()
+            request_timing.emit("served")
+            request_timing.end(token)
 
     def settled(self, response, tables, question):
         return self.reasoner.settled(response, tables, question)
@@ -500,7 +527,7 @@ def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: 
     entry = ServedEntry()
     totals = {}
     for name in names:
-        items = items_of(name, args.limit)
+        items = chosen(items_of(name, args.limit), args.ids)
         held = reference(name)
         target = out / f"{name}.served.jsonl"
         measured = []
@@ -520,6 +547,7 @@ def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: 
                         book, tables = workbook_key(item, upload_of(name, args)), tables_of(item, upload_of(name, args), args.unstyled)
                     first, final = entry.ask(tables, item.question)
                     row = served_row(item, name, first if isinstance(first, dict) else {}, final if isinstance(final, dict) else {})
+                    row["timing"] = {span: round(ms) for span, ms in sorted(entry.timing.items())}
                     if row["level"] == LIKELY_WRONG and row["first"] == "answer":
                         # the owner's table (2026-11-29): the set as served, and with every likely-wrong answer's Retry clicked
                         clicked = entry.click(tables, item.question, final)
@@ -705,6 +733,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sets", default=",".join(SETS))
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--ids", type=lambda text: set(text.split(",")), default=set(),
+                        help="only these questions, comma-separated ('FD-0278,FD-0279'): a measurement of them, not parity")
     parser.add_argument("--tag", default="parity")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--resume", action="store_true", help="skip questions already recorded (the stock reader's history then differs)")
@@ -750,7 +780,7 @@ def main() -> int:
     totals = {}
     demo = DemoRequests(args.demo_maps) if "demo" in names else None
     for name in names:
-        items = demo_items(args.limit) if name == "demo" else items_of(name, args.limit)
+        items = chosen(demo_items(args.limit) if name == "demo" else items_of(name, args.limit), args.ids)
         held = reference(name)
         target = out / f"{name}.jsonl"
         done = set()

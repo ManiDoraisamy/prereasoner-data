@@ -329,8 +329,8 @@ def test_synthesized_currency_column_is_never_world_routed():
             read.extend(header for header, _cells in columns)
             return [("city" if header == synth else "country", 0.99) for header, _cells in columns]
 
-        def share(self, cells, table):
-            return 1.0
+        def shares(self, columns):
+            return [1.0] * len(columns)
 
     query = KnowledgeQuery.__new__(KnowledgeQuery)    # no model load, no database
     query.words = {"country": {}, "city": {}}

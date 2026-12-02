@@ -48,7 +48,7 @@ class _Reader:
     """The stock reader as engine/kb_columns.py reads it: encode() for cells, backbone.encode_texts() for the head."""
 
     def __init__(self):
-        self.encoded = []
+        self.encoded, self.cache = [], set()
         reader = self
 
         class Backbone:
@@ -68,7 +68,11 @@ class _Reader:
         return _unit([0.0, 0.0, 0.0, 1.0]) if "Ville" in text else _unit([1.0, 1.0, 1.0, 1.0])
 
     def encode(self, texts):
-        self.encoded.append(list(texts))
+        """Vectors through a cache, as the stock reader keeps them: ``encoded`` records each batch of texts it encoded."""
+        fresh = [text for text in dict.fromkeys(texts) if text not in self.cache]
+        if fresh:
+            self.encoded.append(fresh)
+            self.cache.update(fresh)
         return np.stack([self._vector(text) for text in texts])
 
 
@@ -136,7 +140,8 @@ def test_a_cells_nearest_word_is_computed_once():
         columns.nearest(["Inde", "Allemagne"], "country")
         columns.nearest(["Inde", "Allemagne", "Xyzzy"], "country")
         assert reader.encoded == [["Inde", "Allemagne"], ["Xyzzy"]], reader.encoded
-        assert columns.share(["Inde", "Allemagne", "Xyzzy", "Inde"], "country") == 2 / 3
+        assert columns.shares([(["Inde", "Allemagne", "Xyzzy", "Inde"], "country")]) == [2 / 3]
+        assert reader.encoded == [["Inde", "Allemagne"], ["Xyzzy"]], reader.encoded
 
 
 def test_the_head_names_a_table_only_at_its_threshold():
@@ -158,14 +163,14 @@ class _Route:
     classes = ["country", "hospital", "human", "none"]
 
     def __init__(self, named, shares):
-        self.named, self.shares, self.read = named, shares, []
+        self.named, self.held, self.read = named, shares, []
 
     def tables(self, columns):
         self.read.extend(header for header, _cells in columns)
         return [self.named.get(header, (None, 0.9)) for header, _cells in columns]
 
-    def share(self, cells, table):
-        return self.shares[table]
+    def shares(self, columns):
+        return [self.held[table] for _cells, table in columns]
 
 
 def test_a_column_joins_when_both_checks_pass():
@@ -198,6 +203,60 @@ def test_a_column_joins_when_both_checks_pass():
     record = {item["column"]: item for item in typing}
     assert record["Customer"]["named_by"] == "decisions" and not record["Customer"]["joined"], record["Customer"]
     assert record["Pays"]["grounded_to"] == "country" and record["Hospital"]["grounded_to"] == "hospital", record
+
+
+def test_a_column_of_values_under_a_title_is_never_read():
+    """A report's tab carries its title line in every column, so a column of figures holds one TEXT cell. Under half of
+    its distinct cells are TEXT, so under half could ever be knowledgebase words: neither the head nor the Decisions API
+    reads it. A column half of whose distinct cells are TEXT is read. A hospital report's two tabs of 354 columns made
+    the head read 696 columns and their cells; its first question ran past the request's deadline (2026-12-02)."""
+    from engine.knowledge_query import KnowledgeQuery
+
+    assert not kb.names_entities(["FINAL REPORT", "202", "118", "54", "77", "202"])
+    assert kb.names_entities(["n/a", "12", "Closed", "40", "12"])            # two of four distinct cells: half
+    assert not kb.names_entities(["", " "]) and not kb.names_entities(["2026-01-01", "TRUE", "3"])
+    reader = _Route({"Hospital": ("hospital", 0.8)}, {"hospital": 0.75, "human": 0.0})
+    asked = []
+    held = kb.kb_columns, kb.decide_tables
+    kb.kb_columns = lambda: reader
+    kb.decide_tables = lambda name, columns, classes: asked.extend(h for h, _c in columns) or [None] * len(columns)
+    try:
+        q = KnowledgeQuery.__new__(KnowledgeQuery)
+        q.words = {"country": {}, "city": {}}
+        table = {"name": "report", "columns": ["Hospital", "Beds", "Notes"],
+                 "rows": [["FINAL REPORT", "FINAL REPORT", "FINAL REPORT"], ["Mayo Clinic", "202", "n/a"],
+                          ["Mercy Hospital", "118", "40"], ["City Clinic", "54", "Closed"], ["Grace Hospital", "77", "12"]]}
+        _routes, typing, entity_tables, _splits = q._route_table(table)
+    finally:
+        kb.kb_columns, kb.decide_tables = held
+    assert reader.read == ["Hospital", "Notes"], reader.read
+    assert asked == ["Notes"], asked
+    assert entity_tables == {"Hospital": "hospital"}, entity_tables
+    assert [record["column"] for record in typing] == ["Hospital"], typing     # Notes: silent, and the API names none
+
+
+def test_a_column_no_table_names_is_not_split():
+    """A composite column is read as a row type only when the head or the Decisions API names a table for it: one neither
+    names joins nothing, and its fields would qualify no entity. A hospital report's project descriptions ("Renovation,
+    phase 2") were split field by field, the head reading each field, for no join (2026-12-02)."""
+    from engine.knowledge_query import KnowledgeQuery
+
+    reader = _Parts({"Birthplace": ("state", 0.99), "Birthplace 2": ("state", 0.99)}, {"state": 1.0})
+    held = kb.kb_columns, kb.decide_tables
+    kb.kb_columns = lambda: reader
+    kb.decide_tables = lambda name, columns, classes: [None] * len(columns)
+    try:
+        q = KnowledgeQuery.__new__(KnowledgeQuery)
+        q.words = {"country": {}, "city": {}, "u_s_state": {}}
+        projects = ["Renovation, phase 2", "New wing, phase 1", "Roof, west side", "Boiler, east side"]
+        table = {"name": "report", "columns": ["Birthplace", "Project"],
+                 "rows": [[county, project] for county, project in zip(COUNTIES, projects)]}
+        _routes, typing, _entities, splits = q._route_table(table)
+    finally:
+        kb.kb_columns, kb.decide_tables = held
+    assert sorted(splits) == ["Birthplace"], splits
+    assert "Project 2" not in reader.read and "Birthplace 2" in reader.read, reader.read
+    assert [record["column"] for record in typing] == ["Birthplace"], typing
 
 
 def test_the_decisions_fallback_answers_none_when_unavailable():
@@ -309,10 +368,10 @@ def test_a_share_the_first_cells_settle_reads_no_more():
         with tempfile.TemporaryDirectory() as folder, _Installed() as reader:
             columns = kb.KbColumns(_data(Path(folder)))
             addresses = [f"{n} Ogden Mills Plaza" for n in range(200)]
-            assert columns.share(addresses, "country") == 0.0
+            assert columns.shares([(addresses, "country")]) == [0.0]
             assert sum(len(batch) for batch in reader.encoded) == kb.CHECK_FIRST, [len(b) for b in reader.encoded]
             countries = ["Inde", "Allemagne"] * 3 + ["India", "Germany", "Japan"]
-            assert columns.share(countries, "country") == 1.0           # every distinct cell read: fewer than the first
+            assert columns.shares([(countries, "country")]) == [1.0]    # every distinct cell read: fewer than the first
     finally:
         llm.decide = held
 
@@ -535,14 +594,14 @@ class _Parts:
     classes = ["state", "city", "administrative territorial entity", "none"]
 
     def __init__(self, named, shares, words=()):
-        self.named, self.shares, self.words, self.read = named, shares, set(words), []
+        self.named, self.held, self.words, self.read = named, shares, set(words), []
 
     def tables(self, columns):
         self.read.extend(header for header, _cells in columns)
         return [self.named.get(header, (None, 0.9)) for header, _cells in columns]
 
-    def share(self, cells, table):
-        return self.shares.get(table, 0.0)
+    def shares(self, columns):
+        return [self.held.get(table, 0.0) for _cells, table in columns]
 
     def nearest(self, cells, table):
         return {cell: (cell, 1.0) for cell in cells if cell in self.words}
@@ -560,6 +619,7 @@ def test_a_composite_column_is_a_row_type_only_when_a_field_has_a_type():
     reader = _Parts({"County 2": ("state", 0.99)}, {"state": 1.0})
     split = kb.read_split(reader, "County", COUNTIES, "state")
     assert split["share"] == 1.0 and split["forms"][0]["form"] == "P,P", split
+    assert reader.read == ["County 2"], reader.read        # the head field is the column's own: read by its SQL type alone
     assert split["forms"][0]["fields"] == [{"type": "TEXT"}, {"type": "state", "share": 1.0}], split
     assert split["heads"]["Adair County, Kentucky"] == "Adair County", split
     assert split["qualifiers"]["Adair County, Kentucky"] == [("state", "Kentucky")], split
@@ -847,6 +907,8 @@ TESTS = [
     test_a_cells_nearest_word_is_computed_once,
     test_the_head_names_a_table_only_at_its_threshold,
     test_a_column_joins_when_both_checks_pass,
+    test_a_column_of_values_under_a_title_is_never_read,
+    test_a_column_no_table_names_is_not_split,
     test_the_decisions_fallback_answers_none_when_unavailable,
     test_a_cell_meaning_leaves_unmatched_is_asked_of_the_decisions_api,
     test_the_decisions_api_chooses_among_entities_not_spellings,

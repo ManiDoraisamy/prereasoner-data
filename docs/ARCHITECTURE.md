@@ -814,8 +814,8 @@ only when two checks pass:
    names none, the Decisions API (`engine/llm.py` `decide`) is asked once for the table's silent columns, a closed
    choice among the same tables and none.
 2. **Words.** Half or more of the column's distinct cells have a word of T, read on 32 cells of a seeded draw and
-   on 128 when those leave it between a fifth and four fifths (`share`); a composite cell by its field of T where it
-   has one, else by its head field.
+   on 128 when those leave it between a fifth and four fifths (`shares`, the draws of all a table's columns encoded
+   at once); a composite cell by its field of T where it has one, else by its head field.
 
 A cell's word of T is its nearest word by meaning among T's words (`engine/data/kb_words/`: every distinct surface of
 `knowledgebase."words"`, bge-m3 vectors stored int8 with a scale a row, held in memory), taken when it is the cell's
@@ -829,16 +829,20 @@ is computed once a process. The typing record of every column read (named by the
 share of its cells matched, whether it joined) reaches the response's `typing`.
 
 **Datatypes, in SQL's terms.** A cell's primitive type is an SQL type (`sql_type`: INTEGER, NUMERIC, DATE,
-TIMESTAMP, BOOLEAN, TEXT); a column with no TEXT is read by neither the head nor the knowledgebase. Each knowledgebase
+TIMESTAMP, BOOLEAN, TEXT); a number, a date or a boolean names no entity, so a column whose distinct cells are under
+half TEXT, which could never have half of them be words of T, is read by neither the head nor the knowledgebase
+(`names_entities`: a report's columns of figures under its title line). Each knowledgebase
 table is a user-defined type (city, country, state, political party ...), its item-valued columns keys to the
 entities they name (`city.country`, `city.located_in_the_administrative_territorial_entity`, `political party.country`:
 `db/sync`). A surrogate key (`key_role`: distinct codes, PRIMARY KEY) is no knowledgebase type. A column whose cells
-write several values together is an SQL row type (`read_split`). A cell's written form is read from its own characters
+write several values together, and that the head or the Decisions API names a table for, is an SQL row type
+(`read_split`). A cell's written form is read from its own characters
 (`cell_parts`, by Unicode class, no pattern list): punctuation that does not stand between two letters or digits
 separates fields, a currency symbol is a field of its own, and spaces never separate fields ("Adair County, Kentucky"
 is `P,P`, "$1,004,000" is `SP`, "Peugeot 107" one field). A form that three or more distinct cells share holds when a
 field other than its head (its first TEXT field) is a currency or a knowledgebase type in half or more of its values,
-each field typed on its own values (`field_type`); it does not hold when half a draw of its cells are themselves words of
+each field typed on its own values (`field_types`: the head reads a column's fields in one batch, and its head field,
+whose entity is the column's own table's, by its SQL type alone); it does not hold when half a draw of its cells are themselves words of
 the table the head names for the whole column ("Washington, DC" among cities is a name). In preparation
 (`engine/knowledge_query.py` `prepare_table`) a composite cell is the entity its head field names among those whose
 knowledgebase row names the entities its other fields name (`_references`, `_qualifiers`: "Plymouth, Massachusetts" is

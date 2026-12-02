@@ -50,7 +50,7 @@ def main():
                                  ("software", ["Photoshop", "Microsoft Word", "Blender", "Visual Studio Code"])])
     ok("head: a column of hospitals is the hospital table", named[0][0] == "hospital", f"got={named[0]}")
     ok("head: a column of software names no knowledgebase table", named[1][0] is None, f"got={named[1]}")
-    ok("words: most of the hospitals have a nearest hospital word", kb_columns().share(hospitals, "hospital") >= 0.5)
+    ok("words: most of the hospitals have a nearest hospital word", kb_columns().shares([(hospitals, "hospital")])[0] >= 0.5)
 
     from regress.live_schema import live_schema, served
     sub = live_schema().name

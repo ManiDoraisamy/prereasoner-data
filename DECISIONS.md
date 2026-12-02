@@ -5,6 +5,41 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A worksheet of up to 1,000 columns; a column of values is read for no knowledgebase type (2026-12-02)
+
+The Sheets sidebar refused the ca_hcai hospital utilization workbook's tabs of 354 columns ("each worksheet may contain
+at most 256 columns"), so its six fresh dev questions (FD-0278..0283) got no answer as a person asking them would send
+them; read whole, the engine answers them since 8c0c805d (a table of any width is read).
+
+- **The limit, 256 -> 1,000 columns a worksheet** (`engine/request_validation.py` `MAX_UPLOAD_COLUMNS`,
+  `web/public/lib/upload-limits.js` `columns`). Every copy of a table the request database holds is one SQLite column
+  per upload column (engine/prepared.py's load, the searched copy with its key, compose's views with the columns they
+  join), and SQLite holds 2,000: half leaves a copy its room (`tests/test_request_limits.py` pins it). The copies that
+  read their own 256 read the limit: the starter questions' schema check (`orchestrator/suggestions.py`), the Excel
+  host's header read and its message (`web/public/office/excel/host.js`), the importer's message. The Sheets add-on's
+  copy (`sheets-addon/Code.js` `GRID_LIMITS`, pinned to upload-limits.js by its test) takes effect with its Apps
+  Script deploy.
+- **A column of values names no entity** (`engine/kb_columns.py` `names_entities`). The knowledgebase-table head reads a
+  column only when half or more of its distinct cells are TEXT: the join needs half of them to be words of the table,
+  and a number, a date or a boolean is a value, not a name (132 of the knowledgebase's 560,471 words are written as
+  numbers, a film '100', a hospital '202'). A report's title line puts one TEXT cell in every column: the head read 696
+  columns of the hospital workbook, of which 87 can name entities: more than half of its first question, which took
+  294 s at an instance's speed, past the request's 240 s deadline.
+- **A table's typing only where it can join, and in batches.** Only a column the head or the Decisions API names a table
+  for is split into its fields (`read_split`): one neither names joins nothing, and its fields would qualify no entity
+  (the hospital tab's 66 columns were split, for 7 that a table names). A split reads a column's fields with one head
+  call (`field_types`), its head field by its SQL type alone (its entity is the column's own table's; its type was
+  shown only in the typing record), and `KbColumns.shares` (in place of `share`) encodes the cell draws of all a
+  table's columns at once.
+- **Timed as served.** The engine counts the head's texts (`kb_head_texts`) and bge-m3's encodes (`stock_encoded`) on
+  its one `[timing]` line, and the dev replay's `--served` warms the models as an instance does and keeps each
+  answer's phases in its record; `--ids` measures named questions alone.
+- **Measured** (spider/results/RESULTS.md, same date): the hospital workbook's first question 294 -> 185 s at an
+  instance's encoding speed (this workstation's eight threads; 614 -> 312 s on its four, half an instance's speed),
+  under the 240 s deadline the limit alone runs past; FD-0278..0283 as the sidebar sends them: no answer -> 2 right
+  first, 4 after the retry, 6 with a click (FD-0281 wrong unwarned); the judge book's 6 questions answered, none right
+  (one wrong unwarned); the demo replay at parity; SemTab's Tough Tables as in RESULTS.
+
 ## A band inside a header is the first band; a code line under it continues the header; a block across a gutter on a line or two is its own table; panels keyed by years (2026-12-02)
 
 Fresh dev's misses at 43196754: FHWA's traffic tables (FD-0424..FD-0429) read wrongly both ways a client sends them,
@@ -72,7 +107,7 @@ not on Schema.org or the encoder's structural names.
   the entities they name, known from the knowledgebase's own rows (`engine/knowledge_query.py` `_references`); a
   surrogate key, distinct codes with no meaning of their own, is a PRIMARY KEY and no knowledgebase type (`key_role`);
   a column whose cells write several values together is an SQL row type (`read_split`), its written form read from its
-  own characters by Unicode class with no pattern list (`cell_parts`), each field typed on its values (`field_type`).
+  own characters by Unicode class with no pattern list (`cell_parts`), each field typed on its values (`field_types`).
 - **A cell is the entity it names, never one it relates to.** A composite cell is the entity its head field names
   among those whose row names its other fields' entities; a candidate whose row holds no key of that kind stands only
   when none is confirmed, and a refuted one never (`_keyed`). A cell whose head is no entity of the column's table

@@ -9,6 +9,60 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A worksheet of up to 1,000 columns, its knowledgebase typing bounded to the columns that can name entities: the hospital workbook's six fresh dev questions answered as the Sheets sidebar sends them (none answered -> 2 right first, 4 after the retry, 6 with a click), its first question 294 -> 185 s at production's encoding speed (614 -> 312 s on the replay's four threads); the judge book's six read, none right; the demo replay at parity; SemTab's Tough Tables CEA as served 354,306 -> 354,305 right, served 1,404 -> 998 s (2026-12-02)
+
+- **The change** (DECISIONS.md, same date): the upload's column limit 256 -> 1,000 a worksheet, in every copy that held
+  256; the knowledgebase-table head reads a column only when half or more of its distinct cells are TEXT
+  (`engine/kb_columns.py` `names_entities`); only a column the head or the Decisions API names a table for is split
+  into its fields (`read_split`), and a split reads a column's fields in one batch, its head field by its SQL type
+  alone; `KbColumns.shares` encodes the cell draws of all a table's columns at once.
+- **The workbook**: ca_hcai's 2025 hospital utilization (fresh dev FD-0278..FD-0283), tabs `Page 1-6` (354 columns,
+  508 lines under a four-line title block), its non-respondents (354 columns, 13 lines) and the tips. At 256 the Sheets
+  sidebar refused it ("each worksheet may contain at most 256 columns") and the six questions got no answer. Of the
+  696 columns the head read, 87 have half or more TEXT cells; in 582 the title line was the only TEXT cell.
+- **Time**, the workbook's first question (FD-0278) on a fresh process, the models warmed as an instance warms them:
+  `regress.run_dev_decisions --sets freshdev --served --upload sidebar --record --ids FD-0278,...,FD-0283` (its records
+  keep each answer's `[timing]` phases; the engine counts the head's texts and bge-m3's encodes), at High process
+  priority, base and change back to back, other sessions' runs on the machine. The replay runs torch on four threads,
+  as an instance has four vCPUs; on this workstation four threads encode at half an instance's speed and eight at its
+  speed (the workbook's 1,057 stock texts: 84 ms a text on four threads, 42 on eight; production read the childcare
+  file's 1,327 in 54.5 s on 2026-12-01, 41 ms a text). So `--threads 8` is the instance's time:
+
+  | `--threads 8` (an instance's speed) | 1,000 columns alone (3db8726f) | + the change (main 8fd0bb0a) |
+  |---|---|---|
+  | first answer | 294.4 s | 185.1 s |
+  | knowledgebase typing / membership | 136.0 / 31.0 s | 34.1 / 19.7 s |
+  | the head's texts (`kb_head_texts`) / bge-m3 encodes (`stock_encoded`) | 797 / 2,586 | 112 / 2,093 |
+  | stock reading (`program_read`) | 53.4 s | 50.3 s |
+  | compile + dates call (`prepare_workbook`) / planner schema encode (375 column names) | 31.4 / 10.9 s | 32.5 / 13.4 s |
+
+  Under the request's 240 s deadline by 55 s, where the limit alone would run past it. On four threads (tags
+  `cols-rbase`, `cols-rnew2`): 614.2 -> 312.1 s. Of the 312 s, 25 s is the planner schema's encoding of every column
+  name, which the decomposition probe computes for `upload_answers_alone` (it reads the names alone); 100 s is the stock
+  reading, at its 12,000-token value bound.
+- **Answers** (served, the retry each mark owes, and a click on each likely-wrong answer's Retry): at 256 none; with the
+  change 2 right first, 4 after the retry, 6 with a click (`cols-rnew2-t8`; 2 / 3 / 5 in the other runs, the retry's
+  own variance; the limit alone 2 / 3 / 5). As the sidebar sends them, `--upload sidebar --record` on the six and, as a
+  control, the four of a workbook the sidebar sends the same at either limit (`cols-merged`): FD-0278..0283 right /
+  flagged wrong / asked / wrong unwarned 2 / 2 / 1 / 1; FD-0173..0176 (the FAA airmen workbook) 3 right and 1 asked at
+  both limits. The unwarned wrong answer is FD-0281: it reads the facility-level column where the question asks for the
+  administrator's name.
+- **The judge book** (the judge half's workbook with the 262-column tab, its 6 questions, totals only:
+  `regress.run_frozen --set judge --upload sidebar` on that workbook's questions): at 256 refused; with the change 6
+  answered, none right before or after the retry or with a click, 5 very likely wrong and retried, 1 served likely
+  right and wrong.
+- **The demo replay** (`--sets demo --demo-maps`, tag `cols-parity-maps`): at parity, 91 of 91, no miss. Served on the
+  live knowledgebase, `tests.test_datasets` passes.
+- **SemTab's Tough Tables** (`python -m regress.run_semtab --tag cols3 --record` on main 8fd0bb0a with the change,
+  against the `rows` run at c2d4420b): CEA as served 361,757 / 354,306 -> 361,756 / 354,305 annotated / right
+  (precision .9794, recall .5310, F1 .6886 both); by cell the same one less; given the table unchanged. CTA named 378 ->
+  374 annotated at the same score (93.235; precision .247 -> .249): the presidents' ordinals ("1" to "45", three TEXT
+  cells in 45) of 2CTX9XOZ, CHZGO92A, DRSJ0SOG and TNI3UKH2, which the Decisions API had named politicians, are no
+  longer read. CTA joined unchanged. The one cell is 8YRWSA0X's "New Beern, North Carolina": meaning leaves the
+  misspelt city under the floor and the Decisions API, asked it beside other cells now, chose none. A composite
+  column's head field reads TEXT in the typing record, and a composite column no table names has no row type there.
+  Served in 998 s (1,404).
+
 ## A band inside a header, a code line under it, a block beside a line or two, panels keyed by years: fresh dev 410 -> 414 of 507 as the Sheets sidebar sends it, unwarned and wrong 33 -> 32; each sheet whole 377 -> 378; release 43196754 gated, unseen 132 / 152 / 162 of 208 (2026-12-02)
 
 - **The changes** (DECISIONS.md, same date): `engine/sheet/compiler.py` (`_first_band` inside the header; `_regions` and

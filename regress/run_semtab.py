@@ -5,7 +5,7 @@ knowledgebase join as served, scored by SemTab 2020's own precision, recall and 
 Each table is read as a client's CSV gives it (engine/tables.py csv_table, normalize_tables) and prepared as serving
 prepares a request's table (engine/knowledge_query.py KnowledgeQuery.prepare_table): the knowledgebase-table head names
 each column's table (engine/kb_columns.py KbColumns.tables; the Decisions API's choice where it names none,
-decide_tables), the column joins that table when half its cells have a word of it (``share``), and each cell of a
+decide_tables), the column joins that table when half its cells have a word of it (``shares``), and each cell of a
 joined column takes its word (``match``: nearest by meaning, else the Decisions API's choice among its nearest
 entities) and the knowledgebase rows that word names (engine/entities.py _nearest_rows, engine/knowledge_query.py
 _resolve_world_qids).
@@ -125,12 +125,12 @@ def given_head(world, named: dict[str, str]):
     reader = kb_columns_module.kb_columns()
     held = kb_columns_module.decide_tables
     reader.tables = lambda header_cells: [(named.get(column), 1.0) for column, _cells in header_cells]
-    reader.share = lambda cells, table: 1.0
+    reader.shares = lambda columns: [1.0] * len(columns)
     kb_columns_module.decide_tables = lambda table_name, columns, labels: [None] * len(columns)
     try:
         yield
     finally:
-        del reader.tables, reader.share
+        del reader.tables, reader.shares
         kb_columns_module.decide_tables = held
 
 

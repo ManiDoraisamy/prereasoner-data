@@ -56,7 +56,7 @@ export async function readWorkbookSchema() {
     await context.sync();
     for (const item of used) {
       if (item.range.isNullObject || !item.range.columnCount) continue;
-      item.header = item.sheet.getRangeByIndexes(item.range.rowIndex, item.range.columnIndex, 1, Math.min(256,item.range.columnCount));
+      item.header = item.sheet.getRangeByIndexes(item.range.rowIndex, item.range.columnIndex, 1, Math.min(MAX_COLUMNS,item.range.columnCount));
       item.header.load('values');
     }
     await context.sync();
@@ -108,7 +108,7 @@ export async function readWorkbook(normalize = normalizeInWorker) {
         throw new Error(`Sheet "${sheet.name}": each worksheet may contain at most ${MAX_ROWS.toLocaleString('en-US')} data rows`);
       }
       if (used.columnCount > MAX_COLUMNS) {
-        throw new Error(`Sheet "${sheet.name}": each worksheet may contain at most ${MAX_COLUMNS} columns`);
+        throw new Error(`Sheet "${sheet.name}": each worksheet may contain at most ${MAX_COLUMNS.toLocaleString('en-US')} columns`);
       }
       cellTotal += used.rowCount * used.columnCount;
       if (cellTotal > MAX_CELLS) {

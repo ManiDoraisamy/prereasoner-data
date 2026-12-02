@@ -22,6 +22,7 @@ import threading
 import numpy as np
 import torch
 
+from engine import request_timing
 from engine.named.backbone import TextBackbone, load_backbone, question_words
 from engine.named.names import CALC_SIDES, CLOSED_HEADS, NONE, WORD_ROLE_CLASSES
 from engine.named.reader import MODE_NAMED_PLUS_OPEN, VALUE_TOP, NamedReading, QuestionRead
@@ -91,6 +92,7 @@ class StockReader:
                     missing = list(dict.fromkeys(texts))
                 with torch.inference_mode():
                     distinct, vectors = self.backbone.encode_texts(missing, max_tokens=TEXT_TOKENS, batch=ENCODE_BATCH)
+                request_timing.count("stock_encoded", len(distinct))
                 vectors = torch.nn.functional.normalize(vectors, dim=-1).numpy().astype(np.float16)
                 self.cache.update(zip(distinct, vectors))
             if not texts:

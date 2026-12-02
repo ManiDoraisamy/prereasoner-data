@@ -24,6 +24,16 @@ class SuggestionsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_schema(body)
 
+    def test_a_tab_as_wide_as_an_upload_is_described_and_one_column_more_is_refused(self):
+        # The add-ins send a tab's header names up to the upload's column limit (sheets-addon/Code.js GRID_LIMITS,
+        # web/public/office/excel/host.js); a copy of 256 here refused a tab the upload reads.
+        from engine.request_validation import MAX_UPLOAD_COLUMNS
+        names = [f"c{index}" for index in range(MAX_UPLOAD_COLUMNS)]
+        schema = validate_schema({"sheets": [{"name": "Wide", "columns": names}], "active_sheet": "Wide"})
+        self.assertEqual(len(schema["sheets"][0]["columns"]), MAX_UPLOAD_COLUMNS)
+        with self.assertRaises(ValueError):
+            validate_schema({"sheets": [{"name": "Wide", "columns": names + ["one more"]}], "active_sheet": "Wide"})
+
     def test_exactly_three_natural_language_questions_and_only_schema_is_sent(self):
         questions = [{"text": "How many orders are in Orders?", "sheet": 0, "columns": [0]},
             {"text": "Which cities have the most orders?", "sheet": 0, "columns": [0]},

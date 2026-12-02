@@ -1196,6 +1196,45 @@ def test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap():
             raise AssertionError("a map naming the gap by its sheet letter matched the CSV's columns")
 
 
+def test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_refused():
+    """The hospital workbook's tab of 354 columns (fresh dev FD-0278 to FD-0283) was refused by every client at 256
+    columns, though the engine reads a table of any width (8c0c805d). The limit is MAX_UPLOAD_COLUMNS, half the 2,000
+    columns SQLite holds, so every copy the request database keeps of a table, with the columns it adds, fits: a sheet of
+    the limit is parsed with its import map, passes the engine's checks, is held by the request database and joined to
+    itself (twice its columns). One column more is refused, as the clients refuse it (web/public/lib/upload-limits.js
+    holds the same number)."""
+    import sqlite3
+    from engine import server
+    from engine.column_names import column_letter
+    from engine.prepared import RequestDatabase
+    from engine.request_validation import MAX_UPLOAD_COLUMNS
+
+    assert 2 * MAX_UPLOAD_COLUMNS <= sqlite3.connect(":memory:").getlimit(sqlite3.SQLITE_LIMIT_COLUMN)
+    width = MAX_UPLOAD_COLUMNS
+    names = [f"c{index}" for index in range(width)]
+    data = "\n".join([",".join(names), ",".join(str(index) for index in range(width)),
+                      ",".join(str(2 * index) for index in range(width))])
+    sheet = {"name": "wide", "data": data,
+             "import": {"sourceSheet": "S", "sourceRange": f"A1:{column_letter(width - 1)}3", "headerRow": 1,
+                        "sourceRows": {"encoding": "ranges", "count": 2, "ranges": [[0, 2, 2]]},
+                        "columnBindings": [{"name": name, "column": column_letter(index)} for index, name in enumerate(names)]}}
+    with patch.dict(server._PARSED_TABLES, {}, clear=True):
+        table = server._parsed_tables([sheet])[0]
+    assert table["columns"] == names
+    assert upload_row_limit_error([table]) is None
+    wider = dict(table, columns=table["columns"] + ["one more"])
+    assert upload_row_limit_error([wider]) == f"wide has too many columns; maximum is {MAX_UPLOAD_COLUMNS}"
+
+    database = RequestDatabase()
+    try:
+        connection = database.load({"wide": table}, [{"table": "wide", "name": name, "affinity": "INTEGER"} for name in names])
+        joined = connection.execute('SELECT * FROM wide AS a JOIN wide AS b ON a."c1" = b."c1" ORDER BY a."c1"').fetchall()
+        assert [len(row) for row in joined] == [2 * width, 2 * width]
+        assert joined[1][width - 1] == 2 * (width - 1)
+    finally:
+        database.close()
+
+
 def test_physical_columns_obey_excel_bounds_even_without_a_declared_range():
     from engine.request_validation import RequestValidationError, validate_import_metadata
 
@@ -1215,6 +1254,7 @@ def test_physical_columns_obey_excel_bounds_even_without_a_declared_range():
 
 TESTS = [
     test_an_answer_leaves_nothing_to_settle,
+    test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_refused,
     test_physical_columns_obey_excel_bounds_even_without_a_declared_range,
     test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap,
     test_physical_import_metadata_survives_validation_storage_and_source_identity,

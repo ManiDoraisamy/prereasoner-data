@@ -19,7 +19,10 @@ MAX_HISTORY_ITEMS = 24
 MAX_HISTORY_CHARS = 80_000
 MAX_TABLES = 8
 MAX_UPLOAD_ROWS = 50_000
-MAX_UPLOAD_COLUMNS = 256
+# Each of a table's columns is a column of every copy the request database holds of it (engine/prepared.py's load, the
+# searched copy with its key, compose's views with the columns they join), and SQLite holds at most 2,000: half that
+# leaves a copy its room (tests/test_request_limits.py pins it).
+MAX_UPLOAD_COLUMNS = 1_000
 MAX_UPLOAD_CELLS = 1_000_000
 MAX_TABLE_DISPLAY_NAME_CHARS = 128
 MAX_TABLE_CHARS = 8_000_000
