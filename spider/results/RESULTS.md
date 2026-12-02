@@ -9,6 +9,69 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The knowledgebase's regions and missing words, and every key column of a row: SemTab's Tough Tables cell entities as the join serves them precision .957 -> .979, recall .520 -> .531, F1 .674 -> .689, wrong cells 15,430 -> 7,451; Springfield, Plymouth and Canton right; the demo gate 92 of 92; the demo place datasets in six other languages 117 of 120 as before (2026-12-02)
+
+- **The change** (DECISIONS.md, 2026-12-01 entry). The knowledgebase's data, on production's knowledgebase on
+  2026-12-01: `db/sync/sync_wikidata.py --regions` placed 80,641 of 200,886 settlements in their first-level region
+  (8,482 of the 46,314 administrative entities they lie in reach one along P131) and `db/sync/build_qid_world.py`
+  projected it as each city's located-in entity (the column was empty); `db/sync/sync_entity.py --words` registered
+  the 18,347 entity rows that had no word; the word vectors grew by the 1,655 surfaces those words added, every other
+  row as promoted, and were recalibrated (weights bc9672dc, 82e64703: floors hospital 0.97 -> 1.01, political party
+  0.99 -> 1.01, song 0.97 -> 0.99, musical group 0.95 -> 0.96, administrative territorial entity 0.91 -> 0.92; the head
+  unchanged). The code (5583d49e): every country or state column that is a key of an entity column narrows its cells
+  row by row, and the join pins on the finest, the key naming the most entities. The evaluator (c2d4420b):
+  `cea_served` reads each row's pinned (city, key cell) pair as the served join does (`_city_disamb_pairs`), none
+  where the join drops the row; `cea_served_by_cell`, one entity per city cell, is the score of the entries before.
+- **The runs**: `python -m regress.run_semtab --tag rows --record` at c2d4420b, a clean tree, weight revision bc9672dc,
+  knowledgebase entity version 2026-12-01 21:07:56 UTC, words export 45cf88de; 1,257 Decisions calls, every one
+  answered from the recorded batches (the bodies are the data-only run's, `regress/sets/semtab/calls/` 2026-12-01
+  kbdata); 1,404 s served and 520 s given the table over the 180 tables. Replayed from the recorded answers alone
+  (`--tag rows-replay`, no API call): each of the 180 tables' records and every score identical. The data alone:
+  `--tag kbdata --record` at 82e64703.
+
+  | measure | 45832e9e | + the data | + every key column, by cell | as the join serves it, by row |
+  |---|---|---|---|---|
+  | CEA: annotated / right / wrong | 362,552 / 347,122 / 15,430 | 362,150 / 349,428 / 12,722 | 361,805 / 353,869 / 7,936 | 361,757 / 354,306 / 7,451 |
+  | CEA: precision / recall / F1 | .957 / .520 / .674 | .965 / .524 / .679 | .978 / .530 / .688 | .979 / .531 / .689 |
+  | CEA given the table (oracle ablation): precision / recall | .966 / .248 | .967 / .248 | | .967 / .248 |
+  | CTA as named / of the joined columns: AF1 | .203 / .103 | .203 / .103 | | .203 / .103 |
+  | coverage: target cells / entities in our tables | 422,102 / 3,822 | 423,010 / 3,880 | | 423,010 / 3,880 |
+
+  Column by column against 45832e9e: 7,184 right cells gained, none lost. The data alone gained 2,306 and lost none:
+  US city columns beside a state column (wrong cells about 180 -> 40 a table in twelve tables of misspelled cities and their states), "City, State" cells
+  (913CJNCZ, 5HD27KI3: wrong 129 -> 5, 122 -> 5) and the car models and parties that had no word.
+- **The real failing cells, before (45832e9e) and after** (the cell's most common annotation over its rows):
+
+  | table | cell | before | after | ground truth |
+  |---|---|---|---|---|
+  | G04AXW0O | Springfield beside Massachusetts (36) | Springfield, Missouri | Springfield, Massachusetts | Springfield, Massachusetts |
+  | G04AXW0O | Canton beside Ohio (24) | Canton, Michigan | Canton, Ohio | Canton, Ohio |
+  | OSW6TAGK | Plymouth, Massachusetts (128) | Plymouth, England | Plymouth, Massachusetts | Plymouth, Massachusetts |
+  | 8QA9EYPI | Republican People's Party (Turkey) (26) | none | none | the Turkish party |
+
+  The Turkish party now has its word; the cell is still matched to nothing: by meaning it is the third nearest name
+  (.862, under the party floor), and the Decisions API's answer for its column's batch did not choose it (asked alone,
+  beside five other parties written 'Name (Country)', it chooses it at .89).
+- **By family, wrong cells as served** (45832e9e -> the data -> every key column): city cells 15,197 -> 12,491 ->
+  7,220, of them a city name's other city 13,466 -> 11,241 -> 6,394 and cities reached through another name 4 -> 7 ->
+  4; party cells 109 -> 107 -> 107; state cells 76 (53 of them counties) and country cells 38 throughout. The largest
+  left: Portland (163 cells: Portland, Oregon where the truth is Portland, Maine), Norfolk 133, Richmond 97,
+  Gainesville 80, Greenville 80.
+- **The Decisions API's answers for misspelled names move with the batch they are asked in.** A run at 5583d49e
+  (tag rowkeys) lost its database connection at table 42 and was resumed in a new process, which asked about other
+  cells together: 106 misspelled city cells right in the data-only run went unmatched in seven tables of misspellings
+  (HQCEC5NO: 'Bulh', 'Butt', 'Alabastre'). Asked again on the same code, 'Bulh' and 'Butt' are matched and pinned
+  through their state and 'Alabastre' and 'Delphus' are not. That run's per-cell score: .978 / .530 / .688.
+- **Gates at 5583d49e** (the engine is the same at c2d4420b): the demo gate (`tests.test_datasets`,
+  `EVAL_EXECUTION_MODES=default`) 92 of 92; the demo place datasets in six other languages 117 of 120, the same three
+  answers wrong as before (Hindi, Japanese, Chinese: "how many deliveries in Europe"); `regress.run_regression
+  --offline` PASS; the hermetic suites all pass (`tests.run_all`, live and orchestrator suites off). The data alone
+  (82e64703) passed the same four.
+- **In production**: the knowledgebase's data has been production's since 2026-12-01 21:07 UTC; the vectors
+  (bc9672dc) and the code reach it with the next release. The first region fill held public.settlement's exclusive
+  lock while it read Wikidata and blocked served "near <city>" lookups for 35 minutes before it was stopped; a sync now
+  holds no lock and no connection across its Wikidata reads (0709bf2c, dadb730d, 3db8726f).
+
 ## The knowledgebase join in SQL's terms: SemTab's Tough Tables cell entities as served precision .901 -> .957, recall .514 -> .520, F1 .654 -> .674, wrong cells 37,735 -> 15,430; county cells read as their state 17,982 -> 53, cities read through another name 931 -> 4; the demo gate 92 of 92; the demo place datasets in six other languages 117 of 120 before and after (2026-12-01)
 
 - **The change** (DECISIONS.md, same date; 45832e9e). A cell's primitive type is an SQL type; a surrogate key is no
@@ -66,7 +129,8 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   `db/sync/build_qid_world.py`) and the words 18,347 entity rows lack (`db/sync/sync_entity.py --label <table> --words`,
   then `training/kb_tables/vectors.py grow`, calibrate, promote) are built and not run: `sync_wikidata.py` sends a
   personal contact as its Wikidata User-Agent, and every sync command that would run it is refused by the session's
-  privacy guard. Springfield, Plymouth and Canton wait for the regions, the Turkish party for its word.
+  privacy guard. Springfield, Plymouth and Canton wait for the regions, the Turkish party for its word. (Run on
+  2026-12-01, once the User-Agent named the project's support address: the entry above.)
 
 ## A wholly empty column reaches the sheet compiler as empty: on the 61 fresh dev questions over workbooks of two layouts or more, first answers 49 -> 51 and final 54 -> 56 (the census workbook's FD-0113 and FD-0115 right); messy 111 / 115 as before; the demo gate 92 of 92 (2026-12-01)
 

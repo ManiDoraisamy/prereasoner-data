@@ -32,12 +32,21 @@ not on Schema.org or the encoder's structural names.
   read for a surface it was not computed for; the question "which X is the cell".
 - **Measured** (spider/results/RESULTS.md, same date): CEA as served precision .901 -> .957, recall .514 -> .520, F1
   .654 -> .674; the demo gate 92 of 92; the demo place datasets in six other languages 117 of 120 before and after.
-- **Not yet run: the knowledgebase's data.** `db/sync/sync_wikidata.py --regions` places each settlement in its region
-  and `db/sync/build_qid_world.py` projects it into the city table's located-in column, the key that tells Plymouth,
-  Massachusetts from Plymouth, Minnesota; `db/sync/sync_entity.py --words` registers the 18,347 entity rows that have
-  no word (the Turkish Republican People's Party among them), and `training/kb_tables/vectors.py grow` encodes only
-  them. Both wait on `sync_wikidata.py`'s Wikidata User-Agent, which carries a personal contact address: the
-  session's privacy guard refuses to run or edit any sync command that reads it.
+- **The knowledgebase's data, run 2026-12-01** once the Wikidata User-Agent named the project's support address.
+  `db/sync/sync_wikidata.py --regions` places each settlement in its region (80,641 of 200,886) and
+  `db/sync/build_qid_world.py` projects it as the city row's located-in entity, the key that tells Plymouth,
+  Massachusetts from Plymouth, Minnesota; `db/sync/sync_entity.py --words` registered the 18,347 entity rows that had
+  no word (the Turkish Republican People's Party among them), and `training/kb_tables/vectors.py grow` encoded only
+  the 1,655 surfaces they added (weights bc9672dc). A sync holds no lock on a table serving reads, and no connection,
+  across its Wikidata reads: the first region fill held public.settlement's exclusive lock and blocked served "near
+  <city>" lookups for 35 minutes.
+- **Every key column of a row** (2026-12-02, 5583d49e). A row's country and state columns are both keys of its city:
+  each narrows the candidates, and the join pins each (city, key cell) pair on the finest, the key naming the most
+  entities. Choosing the single most agreeing key took the country column, which agrees on every row and cannot tell
+  Springfield, Massachusetts from Springfield, Missouri. The SemTab runner scores what the join serves, row by row.
+- **Measured** with the data (spider/results/RESULTS.md, 2026-12-02): CEA as the join serves it precision .957 ->
+  .979, recall .520 -> .531, F1 .674 -> .689, wrong cells 15,430 -> 7,451; the demo gate 92 of 92; the six-language
+  variants 117 of 120 as before.
 
 ## An API key's chat completions are the web chat's own turn: OpenAI-compatible, CSV attached, one conversation per chat (2026-12-01)
 
