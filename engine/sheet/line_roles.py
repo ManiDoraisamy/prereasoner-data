@@ -250,11 +250,18 @@ def _over_repeated_labels(grid: Grid, facts: dict[int, LineFacts], heads: dict[i
     lone label: a statistical table's panels ("Doctorate" and "Nondoctorate", each over "All R&D", "Federal R&D",
     "Nonfederal R&D"), each headed by its name. A host that reads style sees the names set in bold; the flat text a
     client sends holds only the repetition, and without it every panel's lines read as one list in which "Nonfederal
-    R&D" is five lines. A run is the lines of figures that follow the lone label, each with a text in the first column,
-    up to the next lone label; two or more lone labels over the same run of two or more labels are each a panel's name."""
+    R&D" is five lines. A run is the lines of figures that follow the lone label, each with a key in the first column,
+    up to the next lone label; two or more lone labels over the same run of two or more keys are each a panel's name. A
+    key is a text, a whole number or a date as written: the NSF's R&D by performer gives "Current $millions" and
+    "Constant 2017 $millions" each over the years 1953 to 2023 (fresh dev FD-0441..FD-0444), and read as one list every
+    year was two lines."""
     def label(r: int) -> str | None:
         cell = grid.rows[r].get(leftmost)
-        return " ".join(str(cell.raw).split()).casefold() if cell is not None and cell.kind == V_TEXT else None
+        if cell is None:
+            return None
+        if cell.kind == V_TEXT or cell.kind in (V_DATE, V_PERIOD) or (cell.kind == V_NUMBER and float(cell.value).is_integer()):
+            return " ".join(str(cell.raw).split()).casefold()
+        return None
 
     runs: dict[int, tuple[str, ...]] = {}
     rows = sorted(facts)

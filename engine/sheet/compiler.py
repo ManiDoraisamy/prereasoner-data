@@ -34,6 +34,7 @@ _AXIS_TIE_SHARE = 0.8
 _LINED_UP = 0.7
 _STRAY_KEY_DATED = 0.7
 _KEYS_ALONE = 0.6
+_SIDE_LINES = 0.2   # a block across a gutter that the header names nothing of, on fewer than this share of the table's lines, is set beside it
 _FLAG_VALUES = 3
 _FLAG_LENGTH = 3
 PART_MARK = "#"      # a part column's name: its column's name, the mark and the figure's place ("Score #1")
@@ -59,6 +60,7 @@ class _Block:
     first: int
     last: int
     shared: tuple[int, ...] = ()
+    apart: bool = False      # set beside the table across a gutter, not a block of it (_column_groups)
 
     def holds(self, column: int) -> bool:
         return self.first <= column <= self.last or column in self.shared
@@ -135,9 +137,11 @@ def _fits_body(grid: Grid, r: int, region: _Region, roles: dict[int, tuple[str, 
 
 
 def _names_its_columns(grid: Grid, header: list[int], block: list[int]) -> bool:
-    """The header lines name at least two columns, and every column the block's lines fill among them."""
+    """The header lines name at least two columns, and nearly every column the block's lines fill among them (a code line
+    may name one column more: "INDEX" beside the codes of the columns named above it)."""
     named = {c for r in header for c in grid.rows[r]}
-    return len(named) >= 2 and all(c in named for r in block for c in grid.rows[r])
+    filled = {c for r in block for c in grid.rows[r]}
+    return len(named) >= 2 and len(filled & named) >= max(1, _FIT_SHARE * len(filled))
 
 
 def _regions(grid: Grid, roles: dict[int, tuple[str, tuple[str, ...]]]) -> list[_Region]:
@@ -156,10 +160,12 @@ def _regions(grid: Grid, roles: dict[int, tuple[str, tuple[str, ...]]]) -> list[
                 i += 1
                 block.append(filled[i])
             repeated = _repeated_lines(grid, block, current, roles) if current is not None and current.header_rows else 0
-            if current is not None and current.header_rows and not current.body and not pending_titles and _names_its_columns(grid, current.header_rows, block):
-                # Header lines with only blank lines between them and nothing under the first, the later naming no column
-                # the first leaves unnamed: one table's header (a units line, "-- Millions -- | -- Pounds --", set two
-                # lines below the names it measures). A title read as a header names no such columns.
+            if current is not None and current.header_rows and all(roles[x][0] == BAND for x in current.body) and not pending_titles and _names_its_columns(grid, current.header_rows, block):
+                # Header lines with only blank lines or bands between them and nothing under the first, the later naming
+                # no column the first leaves unnamed: one table's header (a units line, "-- Millions -- | -- Pounds --",
+                # set two lines below the names it measures; a line of codes under the first section's band,
+                # "Northeast" over "STATIONS | CMILES"). A title read as a header names no such columns. A band between
+                # stays in the body: the first section.
                 current.header_rows.extend(block)
             elif repeated:
                 current.repeats.append(block[:repeated])
@@ -277,15 +283,24 @@ def _column_groups(grid: Grid, region: _Region, roles: dict[int, tuple[str, tupl
     if not used:
         return []
     columns = sorted(used)
-    whole = [_Block(columns[0], columns[-1])]
     if not region.header_rows:
-        return whole
+        return [_Block(columns[0], columns[-1])]
     groups: list[list[int]] = [[columns[0]]]
     for c in columns[1:]:
         if c == groups[-1][-1] + 1:
             groups[-1].append(c)
         else:
             groups.append([c])
+    # A group across a gutter that the header names nothing of, filled on a few of the table's lines, is not the
+    # table's: a small block set beside it, level with a line or two ("CMILES | PMILES" over the national totals, right
+    # of two states' lines). It is a block of its own.
+    named = {c for h in region.header_rows for c in grid.rows[h]}
+    sides = [g for g in groups[1:] if not named.intersection(g)
+             and sum(1 for r in region.body if any(c in grid.rows[r] for c in g)) < _SIDE_LINES * len(region.body)]
+    apart = [_Block(g[0], g[-1], apart=True) for g in sides]
+    groups = [g for g in groups if g not in sides]
+    columns = [c for g in groups for c in g]
+    whole = [_Block(columns[0], columns[-1]), *apart]
     record_rows = [r for r in region.body if roles[r][0] == RECORD]
 
     def lines_of(group: list[int]) -> set[int]:
@@ -329,9 +344,9 @@ def _column_groups(grid: Grid, region: _Region, roles: dict[int, tuple[str, tupl
             continue
         at += 1
     if len(merged) >= 2 and has_own_key(merged[0]):
-        return [_Block(g[0], g[-1]) for g in merged]
+        return [*(_Block(g[0], g[-1]) for g in merged), *apart]
     if titled := _blocks_under_titles(grid, region, columns):
-        return titled
+        return [*titled, *apart]
     names = _names_of(grid, region.header_rows)
     named = sorted(names)
     texts = [names[c] for c in named]
@@ -341,7 +356,7 @@ def _column_groups(grid: Grid, region: _Region, roles: dict[int, tuple[str, tupl
             starts = [named[k] for k in range(0, len(named), size)]
             ends = [nxt - 1 for nxt in starts[1:]] + [columns[-1]]
             left = tuple(c for c in columns if c < starts[0])
-            return [_Block(first, last, left) for first, last in zip(starts, ends)]
+            return [*(_Block(first, last, left) for first, last in zip(starts, ends)), *apart]
     return whole
 
 
@@ -1129,11 +1144,15 @@ def _style_of(grid: Grid, row: int) -> tuple[bool, bool, bool]:
 
 
 def _first_band(grid: Grid, region: _Region, block: _Block, roles: dict) -> int | None:
-    """When a table has bands, the lone title directly over its header, styled like them, is its first band: the first section sits above the header, where it reads as a title, or as the header's own upper line."""
+    """When a table has bands, the lone title directly over its header, styled like them, is its first band: the first section sits above the header, where it reads as a title, or as the header's own upper line; or it sits inside the header, a lone line in the bands' column between the names and a line under them ("Northeast" between "Vehicle-Miles (Millions)" and "CMILES")."""
     bands = [r for r in region.body if roles[r][0] == BAND]
     if not bands or not region.header_rows:
         return None
-    if len(region.header_rows) >= 2 and len(grid.rows[region.header_rows[0]]) == 1:
+    band_columns = {c for r in bands for c in grid.rows[r]}
+    inner = [h for h in region.header_rows[1:-1] if len(grid.rows[h]) == 1 and set(grid.rows[h]) <= band_columns]
+    if inner:
+        title = inner[-1]
+    elif len(region.header_rows) >= 2 and len(grid.rows[region.header_rows[0]]) == 1:
         title = region.header_rows[0]
     elif region.titles and region.header_rows[0] - region.titles[-1] <= 3:
         title = region.titles[-1]
@@ -1186,6 +1205,13 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
     """One table: the region's lines cut to one block's columns."""
     holds = block.holds
     header_rows = [r for r in region.header_rows if any(holds(c) for c in grid.rows[r])]
+    own_header: set[int] = set()
+    if block.apart and not header_rows:
+        # A block set beside the table names its own columns: its first line, all words over lines of figures.
+        filled = [r for r in sorted(region.body) if any(holds(c) for c in grid.rows[r])]
+        top = [cell for c, cell in grid.rows[filled[0]].items() if holds(c)] if filled else []
+        if top and all(cell.kind == V_TEXT for cell in top) and any(cell.kind == V_NUMBER for r in filled[1:] for c, cell in grid.rows[r].items() if holds(c)):
+            header_rows, own_header = [filled[0]], {filled[0]}
     columns_used = {c for r in header_rows + region.body for c in grid.rows[r] if holds(c)}
     if not columns_used:
         return None
@@ -1233,7 +1259,7 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
     titled = section if titled_repeat else ()
     repeat_rows = {r for rows in region.repeats for r in rows}
     key_heads = _keys_over_keys(grid, region, block, roles) if block_number else set()
-    for r in sorted({*region.body, *repeat_rows}):
+    for r in sorted({*region.body, *repeat_rows} - own_header):
         if r in repeat_rows:
             # A repeated block's differing words open its section, unless a band directly above it already did: its words are then only a column's other name.
             if r in repeat_sections and not previous_band:
@@ -1375,7 +1401,7 @@ def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None) -> TabM
     tables: list[Table] = []
     for region in regions:
         blocks = _column_groups(grid, region, roles)
-        for number, block in enumerate(blocks, 1 if len(blocks) > 1 else 0):
+        for number, block in enumerate(blocks, 1 if sum(not b.apart for b in blocks) > 1 else 0):
             table = _table_of(grid, tab.name, len(tables), number, region, block, roles, tab_titles)
             if table is not None:
                 tables.append(table)

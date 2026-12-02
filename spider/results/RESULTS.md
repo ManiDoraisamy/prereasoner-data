@@ -9,6 +9,58 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A band inside a header, a code line under it, a block beside a line or two, panels keyed by years: fresh dev 410 -> 414 of 507 as the Sheets sidebar sends it, unwarned and wrong 33 -> 32; each sheet whole 377 -> 378; release 43196754 gated, unseen 132 / 152 / 162 of 208 (2026-12-02)
+
+- **The changes** (DECISIONS.md, same date): `engine/sheet/compiler.py` (`_first_band` inside the header; `_regions` and
+  `_names_its_columns` for a code line under the first band; `_column_groups`, `_Block.apart` and `_table_of` for a
+  block beside a line or two) and `engine/sheet/line_roles.py` `_over_repeated_labels` (keys that are whole numbers or
+  dates).
+- **What the sheets read now** (every dev workbook compiled before and after): the compiler rules move three fresh dev
+  workbooks (FHWA's traffic tables, the HI trust fund's two helper columns, eGRID's contents tab) and the panel keys two
+  (the NSF's R&D by performer and graduate enrollment); nothing in WikiTableQuestions dev, DataBench dev, messy or the
+  demo gate's CSVs.
+- **Measured** on main's code (8fd0bb0a's own-data path with these changes), fresh dev as the Sheets sidebar sends
+  each workbook, recorded answers, against the release (43196754, the same replay): 410 -> 414 of 507, unwarned and
+  wrong 33 -> 32. Won: FD-0426, FD-0427 (FHWA: the side block was the table's columns Q to W), FD-0018 (the HI trust
+  fund's helper columns), FD-0395, FD-0399 (eGRID), FD-0441, FD-0444 (the NSF's constant and current dollars no longer
+  one list). Lost: FD-0425 and FD-0428 (FHWA, readings that moved with the descriptive names; FD-0428 now marked likely
+  wrong), FD-0258 (graduate enrollment: "for each Year" once the years repeat under two panels). Each sheet whole: 377
+  -> 378 (FD-0396, FD-0425 won; FD-0018 lost), unwarned and wrong 42 -> 45; the reference kept from that run. A stock
+  reader's vectors carry across a run's questions, so a changed workbook moves near-ties on later ones: differences on
+  untouched workbooks are that, not the change.
+- **The demo gate** on main at 8fd0bb0a, alone: 87 -> 86 (customer-orders#1 reads currency is "GBP" beside the
+  continent); its CSVs compile identically with and without these changes, and it matched its reference on 43196754:
+  the knowledgebase change between (82e64703, 5583d49e) moved it. Its reference is left as it was.
+- **Release 43196754** (the previous entry's cycle with the /v1 commits): engine prereasoner-api-00407-gev, chat
+  prereasoner-chat-00254-sew, Hosting; Chrome gate existing 76 of 78 and fresh 101 of 102, every answer equal to
+  9d9c08df's gate but for FX amounts moved by the ECB's rates (+0.04%) and marks between levels; question box open at
+  78 of 78 timed turn ends, every marked answer's icon on screen (48 of 48); asking to the turn's end median 3.7 s, p90
+  7.6 s. The unseen fresh set's launch read (`regress/sets/frozen_reads/2026-12-02-launch-43196754.json`, totals only):
+  132 first, 152 after the retry it owes, 162 with every likely-wrong answer retried, of 208 (9d9c08df: 133 / 151 /
+  162).
+- Recorded answers: `regress/sets/calls/2026-12-02-{fhwa-sidebar2,stack-sidebar,stack-plain,main-demo,probe-twice,
+  launch-43196754,find-wtq-train}-*` and `regress/sets/retry_calls/2026-12-02-launch-43196754-*`.
+
+## The importer's line of column letters read as no line of the sheet; the reading told that a ranking's count is no filter: measured and not kept (2026-12-02)
+
+- **The line of column letters** (`engine/tables.py` `imported_grid`, from `engine/server.py` and the dev replay with
+  the import record's headerRow). Where the browser's importer finds no header row it names the columns by their letters
+  and writes them as the CSV's first line; the change held that line blank in the grid, so the compiler read the sheet's
+  own title and header lines. It moves nine fresh dev workbooks as the sidebar sends them. Measured on top of this
+  cycle's compiler rules (fresh dev as the sidebar sends it, recorded answers), by workbook: the IRS's excise taxes by
+  year read their header of years (FD-0418, FD-0419, FD-0423 won), but four answers on other workbooks it moved were
+  lost (FD-0018 the HI trust fund, FD-0233 and FD-0240 the Census Bureau's construction and retail tables, FD-0424 FHWA:
+  each a reading that moved with the tables' new names or titles, "Region And State holds 'south'" beside "under 'south
+  atlantic'"), and unwarned wrong answers rose by two: one fewer right. Not kept.
+- **A ranking's count is no filter** (`engine/program/closed.py` FIELDS["filter"] and CONDITION_FIELDS["comparison"],
+  each told that listing the top or bottom N of a ranking restricts no column and compares nothing). 34 of fresh dev's
+  ranked readings as the sidebar sends it carried a condition on the count ("the 3 lines with the highest X where X is
+  above 3"; 23 right, 11 not). Re-read with the two instructions (34 questions, live answers): the conditions were gone
+  from most readings and every outcome was the same, 23 right: the condition was harmless where it stood, and the 11
+  misses fail for other reasons (a level of printed subtotals ranked as regions or fields, FD-0155, FD-0167, FD-0380; an
+  unspecified-agents line among the pathogens, FD-0043). Not kept; every reading's body would have changed for no
+  answer.
+
 ## The knowledgebase's regions and missing words, and every key column of a row: SemTab's Tough Tables cell entities as the join serves them precision .957 -> .979, recall .520 -> .531, F1 .674 -> .689, wrong cells 15,430 -> 7,451; Springfield, Plymouth and Canton right; the demo gate 92 of 92; the demo place datasets in six other languages 117 of 120 as before (2026-12-02)
 
 - **The change** (DECISIONS.md, 2026-12-01 entry). The knowledgebase's data, on production's knowledgebase on

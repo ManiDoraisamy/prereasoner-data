@@ -5,6 +5,35 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A band inside a header is the first band; a code line under it continues the header; a block across a gutter on a line or two is its own table; panels keyed by years (2026-12-02)
+
+Fresh dev's misses at 43196754: FHWA's traffic tables (FD-0424..FD-0429) read wrongly both ways a client sends them,
+and the NSF's R&D by performer (FD-0441..FD-0444) read its two panels as one list.
+
+- **A lone label inside the header** (`engine/sheet/compiler.py` `_first_band`). Where the header's lines hold a line
+  with one cell, in the column the table's bands stand in, between the names and a line under them, it is the first
+  band, as a lone title over the header already was: read whole, "Northeast" sat between "Vehicle-Miles (Millions)"
+  and the code line "CMILES" and joined every column's name ("Miles Northeast CMILES"), and the Northeast states stood
+  under no region. A units line alone over a measure column stays a name.
+- **A code line under the first band** (`_regions`, `_names_its_columns`). Header lines with only blank lines or bands
+  between them and no line of figures are one header when the later names nearly every column it fills among the
+  earlier's (one column more, "INDEX", beside codes of the columns named above it): as the Sheets sidebar sends it,
+  the code line opened a table of its own named "Northeast" and the names' table kept no line. The band stays the first
+  section. A line naming other columns under a band is still another table's header.
+- **A block beside a line or two** (`_column_groups`, `_Block.apart`, `_table_of`). A group of columns across a blank
+  gutter that the header names nothing of, filled on fewer than a fifth of the table's lines, is not the table's: it is
+  a block of its own, its first line its names when all words over figures. FHWA set the national totals under their
+  own codes right of two states' lines ("CMILES | PMILES" over 57253 | 56133); they were the table's columns Q to W and
+  "the total travel of the states where it declined" summed R where V is below S. An unnamed column filled on most
+  lines (a remark beside each line) stays the table's.
+- **Panels keyed by years** (`engine/sheet/line_roles.py` `_over_repeated_labels`). A run of lines under a lone label
+  is keyed by its first column as written, a whole number or a date as well as a text: the NSF's R&D by performer gives
+  "Current $millions" and "Constant 2017 $millions" each over the years 1953 to 2023, and read as one list every year
+  was two lines.
+- **Measured** (spider/results/RESULTS.md, 2026-12-02): fresh dev as the Sheets sidebar sends it 410 -> 414 of 507,
+  unwarned and wrong 33 -> 32; each sheet whole 377 -> 378. Blanking the importer's line of column letters where it
+  found no header, and telling the reading that a ranking's count is no filter, were measured and not kept (RESULTS).
+
 ## Two years under "between" are one range; a total does not range over one pinned line beside several; the run between two years an answer names (2026-12-01)
 
 Fresh dev's misses at 9d9c08df, as the Sheets sidebar sends each workbook.

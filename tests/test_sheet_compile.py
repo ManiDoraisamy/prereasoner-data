@@ -234,6 +234,17 @@ def test_a_lone_label_over_repeated_labels_is_a_panels_name():
     # and one lone label is no repetition
     rows = [["Item", "A", "B"], ["First", "", ""], ["x", 1, 2], ["y", 3, 4], ["x", 5, 6], ["y", 7, 8]]
     assert not _tab(rows).tables[0].bands
+    # Fresh dev FD-0441..FD-0444, 2026-12-01: the NSF's R&D by performer, its panels keyed by years: "Current
+    # $millions" and "Constant 2017 $millions", each over the same years. Read as one list, every year was two lines and
+    # "constant-dollar federal intramural spending from 2015 to 2019" averaged both panels' figures.
+    rows = [["Year", "All performers", "Federal"], ["Current $millions"], [1953, 5160, 1146], [1954, 5621, 1127], [1955, 6185, 1292],
+            ["Constant 2017 $millions"], [1953, 51180, 11368], [1954, 55113, 11050], [1955, 59020, 12330]]
+    table = _tab(rows).tables[0]
+    assert [text for _, text in table.bands] == ["Current $millions", "Constant 2017 $millions"], table.bands
+    assert {line.row: line.section for line in table.lines}[8] == ("Constant 2017 $millions",)
+    # negative: figures that repeat no run under another lone label are no keys
+    rows = [["Year", "All"], ["First"], [1953, 5160], [1954, 5621], ["Second"], [1955, 6185], [1956, 8501]]
+    assert not _tab(rows).tables[0].bands
 
 
 def test_a_total_over_subtotals_and_loose_lines_is_printed():
@@ -1104,6 +1115,61 @@ def test_a_lone_label_where_a_band_stands_is_its_sibling():
     assert 4 in {line.row for line in table.lines} and not table.bands
 
 
+def test_a_code_line_under_the_first_band_continues_the_header():
+    # Fresh dev FD-0424..FD-0429, 2026-12-01: FHWA's traffic tables, as the Sheets sidebar sends them. The names
+    # ("Vehicle-Miles (Millions)"), a blank line, the first region's band ("Northeast"), then a line of codes
+    # ("STATIONS | CMILES | ... | INDEX", one code more than the names) over the states. The code line opened a table of
+    # its own named "Northeast", and the names' table kept no line.
+    rows = [["Region And State", "Stations", "Miles", "Change", "Revised"], [], ["Northeast"], ["", "STATIONS", "CMILES", "CCHANGE", "PCMILES", "INDEX"],
+            ["Connecticut", 5, 139, 2.1, 164, 1], ["Maine", 71, 536, 1.2, 620, 2], ["Vermont", 12, 260, -0.8, 284, 3], ["South Atlantic"],
+            ["Delaware", 11, 115, 0.5, 120, 4], ["Florida", 90, 2373, 1.9, 2400, 5], ["Georgia", 51, 1736, 2.2, 1800, 6]]
+    tab = _tab_heads(rows, {1, 4})
+    table = next(t for t in tab.tables if t.lines)
+    assert [c.name for c in table.columns] == ["Region And State", "Stations", "Miles CMILES", "Change CCHANGE", "Revised PCMILES", "INDEX"], [c.name for c in table.columns]
+    assert table.header_rows == (1, 4) and len(table.lines) == 6
+    sections = {line.row: line.section for line in table.lines}
+    assert sections[5] == ("Northeast",) and sections[10] == ("South Atlantic",), sections
+    # negative: a line naming other columns under a band is another table's header
+    rows = [["Pipe", "Vol"], [], ["Trading"], ["", "", "Trader", "Desk", "Pnl"], ["", "", "x", "d1", 1], ["", "", "y", "d2", 2], ["", "", "z", "d3", 3]]
+    tab = _tab_heads(rows, {1, 4})
+    assert [c.name for c in next(t for t in tab.tables if t.lines).columns] == ["Trader", "Desk", "Pnl"]
+
+
+def test_a_lone_label_inside_the_header_is_the_first_band():
+    # Fresh dev FD-0424..FD-0429, 2026-12-01: the same tables read whole. "Northeast", bold as the regions under it, sat
+    # between the names and the code line, one header block; it was read as part of every column's name ("Miles
+    # Northeast CMILES") and the Northeast states stood under no region.
+    rows = [["Region And State", "Stations", "Miles"], ["Northeast"], ["", "STATIONS", "CMILES"], ["Connecticut", 5, 139], ["Maine", 71, 536],
+            ["Vermont", 12, 260], ["South Atlantic"], ["Delaware", 11, 115], ["Florida", 90, 2373], ["Georgia", 51, 1736]]
+    styles = [[1, 1, 1, 0, 0], [6, 1, 1, 0, 0]]
+    table = _tab_heads(rows, {1, 2, 3}, rowStyles=styles).tables[0]
+    assert [c.name for c in table.columns] == ["Region And State", "Stations", "Miles CMILES"], [c.name for c in table.columns]
+    assert [text for _, text in table.bands] == ["Northeast", "South Atlantic"]
+    assert {line.row: line.section for line in table.lines}[4] == ("Northeast",)
+    # negative: a lone units line over a measure column, not the bands' column, stays a name
+    rows = [["Region", "Sales", "Cost"], ["", "(USD)"], ["", "Q1", "Q1"], ["East", 5, 3], ["West", 7, 2], ["North"], ["Ohio", 4, 1], ["Iowa", 6, 2]]
+    table = _tab_heads(rows, {1, 2, 3}, rowStyles=[[5, 1, 1, 0, 0]]).tables[0]
+    assert table.columns[1].name == "Sales (USD) Q1", [c.name for c in table.columns]
+
+
+def test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table():
+    # Fresh dev FD-0426, FD-0427, 2026-12-01: right of two states' lines, across blank columns, FHWA set the national
+    # totals under their own codes ("CMILES | PMILES" over 57253 | 56133). They were read as the table's columns Q to W,
+    # and "the total travel of the states where it declined" summed R where V is below S.
+    rows = [["State", "Stations", "Miles"]] + [[f"State {i}", i, 100 + i] for i in range(1, 13)]
+    rows[6] = rows[6] + ["", "", "CMILES", "PMILES"]
+    rows[7] = rows[7] + ["", "", 57253, 56133]
+    model = _tab_heads(rows, {1})
+    main, side = model.tables
+    assert [c.name for c in main.columns] == ["State", "Stations", "Miles"] and len(main.lines) == 12
+    assert [c.name for c in side.columns] == ["CMILES", "PMILES"] and [sorted(c.value for c in line.cells.values()) for line in side.lines] == [[56133, 57253]]
+    assert side.columns[0].letter == "F"
+    # negative: an unnamed column across a gutter filled on most lines stays the table's
+    rows = [["State", "Stations", "Miles"]] + [[f"State {i}", i, 100 + i, "", f"note {i}"] for i in range(1, 13)]
+    model = _tab_heads(rows, {1})
+    assert len(model.tables) == 1 and len(model.tables[0].columns) == 4
+
+
 def test_a_total_over_two_lines_ties_its_sums_beside_its_means():
     # Fresh dev FD-0378..FD-0381, 2026-12-01: census regions over their divisions, buildings and floorspace added, the
     # mean size and the share not. Only the region of three divisions was read as their total; the regions of two
@@ -1479,7 +1545,7 @@ TESTS = [
     test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
-    test_a_closing_total_ends_its_table_when_records_resume, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
+    test_a_closing_total_ends_its_table_when_records_resume, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
     test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,

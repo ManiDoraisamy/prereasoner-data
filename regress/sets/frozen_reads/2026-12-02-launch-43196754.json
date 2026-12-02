@@ -1,0 +1,139 @@
+{
+ "calls_batch": "2026-12-02-launch-43196754-freshunseen-28324",
+ "commit": "43196754b96465e19ec29d95461adefa80d7e806",
+ "date": "2026-12-02",
+ "dirty": false,
+ "questions": 208,
+ "retry_tokens_sent": [
+  125769,
+  18281
+ ],
+ "seconds": 4851.8,
+ "set": "fresh_unseen",
+ "tag": "launch-43196754",
+ "totals": {
+  "clicked_right": 162,
+  "domain": {
+   "health": {
+    "n": 56,
+    "right": 45
+   },
+   "other": {
+    "n": 152,
+    "right": 107
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 202,
+    "right": 152
+   },
+   "asked": {
+    "n": 4,
+    "right": 0
+   },
+   "parts": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "final_right": 152,
+  "first": {
+   "answer": {
+    "n": 205,
+    "right": 132
+   },
+   "error": {
+    "n": 1,
+    "right": 0
+   },
+   "parts": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "first_right": 132,
+  "form": {
+   "average": {
+    "n": 24,
+    "right": 16
+   },
+   "comparison": {
+    "n": 23,
+    "right": 16
+   },
+   "count": {
+    "n": 24,
+    "right": 20
+   },
+   "group": {
+    "n": 25,
+    "right": 18
+   },
+   "lookup": {
+    "n": 24,
+    "right": 21
+   },
+   "period": {
+    "n": 28,
+    "right": 20
+   },
+   "sum": {
+    "n": 22,
+    "right": 14
+   },
+   "top_n": {
+    "n": 38,
+    "right": 27
+   }
+  },
+  "level": {
+   "None": {
+    "n": 3,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 94,
+    "right": 70
+   },
+   "likely_wrong": {
+    "n": 24,
+    "right": 9
+   },
+   "very_likely_correct": {
+    "n": 54,
+    "right": 50
+   },
+   "very_likely_wrong": {
+    "n": 33,
+    "right": 3
+   }
+  },
+  "n": 208,
+  "retried": {
+   "False": {
+    "n": 178,
+    "right": 130
+   },
+   "True": {
+    "n": 30,
+    "right": 22
+   }
+  },
+  "route": {
+   "engine - CSV -> knowledgebase join + bitemporal/freshness": {
+    "n": 1,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 205,
+    "right": 132
+   },
+   "engine - typed AST decomposition requested": {
+    "n": 2,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}
