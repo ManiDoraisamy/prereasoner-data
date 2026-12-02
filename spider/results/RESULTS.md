@@ -9,6 +9,19 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The 1,000-column limit's production check failed: the hospital workbook's first question ran past the chat's 180 s wait for the engine; the limit back to 256 (2026-12-02)
+
+- **The check** (the release session, release efc24592, engine 00423-lab): ca_hcai_hospital_annual_utilization_2025.xlsx
+  uploaded on chat.prereasoner.com, all three tabs read, `Page 1-6` included; FD-0279's question asked at once. The
+  first ask ended at 230 s with "Prereasoner couldn't answer that right now": the chat's line `total_ms=189852
+  engine_call_ms=180006`, its wait for the engine 180 s; the engine's own work ran on after it. The second ask in the
+  same conversation answered 637, right, in 73 s.
+- **Against the measurement** (entry below): 185 s at an instance's encoding speed on this workstation, so the first
+  question was at the chat's wait, not under it; the 240 s the measurement was held to is the engine's deadline, and
+  the chat's is shorter.
+- **Done**: Hosting back to 07dffa12's web/ (the release session); every copy of the limit back at 256 on main. The
+  typing cuts stay (they move no join), and the titles.
+
 ## The title lines over a sheet's header go with its table: level on the 252 fresh dev questions whose workbooks carry them as the Sheets sidebar sends them (196 right, 21 wrong unwarned, before and after; 4 won, 4 lost); WA DOR, NSF and IRS tables now named by their titles and units (2026-12-02)
 
 - **The change** (DECISIONS.md, same date): the importer's record carries the lines over the header it drops, and the

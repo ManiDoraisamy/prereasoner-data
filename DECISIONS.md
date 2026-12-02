@@ -5,6 +5,18 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The column limit back to 256 until a wide workbook's first question fits the chat's wait (2026-12-02)
+
+Release efc24592 shipped the 1,000-column limit (entry below) and its check on production failed: the hospital workbook
+uploaded on the web site, FD-0279's question asked at once, the chat gave up at its 180 s wait for the engine (its line:
+`engine_call_ms=180006`), "Prereasoner couldn't answer that right now", while the engine went on preparing the
+workbook; the second question answered rightly in 73 s. The deadline that binds is the chat's 180 s, not the engine's
+240 s, and the first question waits through the workbook's preparation. The release session put Hosting back to
+256; this puts every copy of the limit back at 256 (`engine/request_validation.py` `MAX_UPLOAD_COLUMNS`,
+`web/public/lib/upload-limits.js`, the Sheets add-on's `GRID_LIMITS`), so a deploy from main does not open it. The
+typing cuts and the titles stay. The limit opens again when a wide workbook's first question lands well inside 180 s on
+production.
+
 ## The title lines over a sheet's header go with its table (2026-12-02)
 
 The browser importer (web/public/lib/workbook-import.js) cuts a sheet's CSV at its header line, and the lines over it

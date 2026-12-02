@@ -136,14 +136,14 @@ const grouped = await runWorkbook([sheet('Grouped', 'Visible', [
 assert.match(grouped.tables[0].data, /^"?Order ID"?,Amounts Net,Amounts Tax\n1,10,2$/);
 
 // The upload's worksheet limits hold per tab before any cell is read: two 6,000-row tabs are read, as their
-// uploaded .xlsx would be; a tab past 50,000 data rows or 1,000 columns is refused by name.
+// uploaded .xlsx would be; a tab past 50,000 data rows or 256 columns is refused by name.
 const rows = count => [['id', 'amount']].concat(Array.from({length: count}, (_, i) => [i + 1, 1]));
 const pair = await runWorkbook([sheet('A', 'Visible', rows(6000)), sheet('B', 'Visible', rows(6000))]);
 assert.equal(JSON.stringify(pair.tables.map(table => table.import.dataRows)), '[6000,6000]');   // tables from the worker's realm
 await assert.rejects(() => runWorkbook([sheet('Long', 'Visible', [], {rowCount: 50002, columnCount: 2})]),
   /^Error: Sheet "Long": each worksheet may contain at most 50,000 data rows$/);
-await assert.rejects(() => runWorkbook([sheet('Wider', 'Visible', [], {rowCount: 2, columnCount: 1001})]),
-  /^Error: Sheet "Wider": each worksheet may contain at most 1,000 columns$/);
+await assert.rejects(() => runWorkbook([sheet('Wider', 'Visible', [], {rowCount: 2, columnCount: 257})]),
+  /^Error: Sheet "Wider": each worksheet may contain at most 256 columns$/);
 const tooManyCells = [['id', ...Array.from({length: 255}, (_, i) => `c${i}`)]]
   .concat(Array.from({length: 4000}, (_, i) => [i + 1, ...Array(255).fill(1)]));
 await assert.rejects(() => runWorkbook([sheet('Wide', 'Visible', tooManyCells)]),
