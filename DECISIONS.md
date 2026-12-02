@@ -5,6 +5,28 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The title lines over a sheet's header go with its table (2026-12-02)
+
+The browser importer (web/public/lib/workbook-import.js) cuts a sheet's CSV at its header line, and the lines over it
+that name no column were lost: a table's name, its period, the unit its figures are in ("Fiscal Years 2020 to 2024
+($000)" over the Washington DOR's collections, "[Money amounts are in thousands of dollars]" over the IRS's, the NSF's
+"(Millions of current and of constant 2017 dollars)"). Read whole, the sheet compiler keeps them as the table's titles
+(`Context.titles`, its name and as-of date); as a client sends the sheet they were empty, and no reading could take
+"over 100 million dollars" as 100,000 in a table of thousands.
+
+- **The import record carries them** (`titles`): nearest first, each line by how far over the CSV's header line it
+  stands (the name lines the importer folds into the columns' names not counted) and its cells by column, at most 8
+  lines of 16 cells of 300 characters (`engine/request_validation.py` `MAX_IMPORT_TITLE_*`, the same in
+  `web/public/lib/upload-limits.js`, pinned by `tests/test_request_limits.py`); a line of more cells ends them.
+- **The grid holds them over the header** (`engine/tables.py` `table_grid` with the validated record), as far over it as
+  on the sheet and each cell in its column's place; the planner's table is unchanged. `engine/server.py` `sheet_table`
+  is the one reading of an uploaded sheet (its CSV, its record validated against it, its grid), used by the request
+  parse and by the dev replay's `--upload`, which now sends each sheet's record as a client does. The stored snapshot
+  keeps the titles, and the source hash and the web's upload-once fingerprint include them.
+- **Measured** (spider/results/RESULTS.md, same date): level, as the catalog's text moves (196 right and 21 wrong
+  unwarned of the 252 fresh dev questions on the 83 workbooks that carry titles, before and after); what a title says
+  is read by no reading yet.
+
 ## A worksheet of up to 1,000 columns; a column of values is read for no knowledgebase type (2026-12-02)
 
 The Sheets sidebar refused the ca_hcai hospital utilization workbook's tabs of 354 columns ("each worksheet may contain

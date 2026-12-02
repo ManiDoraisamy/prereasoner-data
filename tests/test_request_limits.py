@@ -1235,6 +1235,59 @@ def test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_
         database.close()
 
 
+def test_title_lines_over_a_header_reach_the_sheet_the_compiler_reads():
+    """The lines over a header that name no column (a table's name, its period, the unit of its figures) come with the
+    import record (web/public/lib/workbook-import.js), and the grid the sheet compiler reads holds them over the header
+    as the sheet does: sent as a CSV, the Washington DOR's collections lost "Fiscal Years 2020 to 2024 ($000)", and
+    "over 100 million dollars" could not be read as 100,000 in that table (fresh dev, 2026-12-02). They are bounded,
+    their columns the record's own; they are stored with the snapshot and part of its identity; the planner's table is
+    the same with them or without."""
+    from engine import server
+    from engine.conversations import _store_tables, source_snapshot_hash
+    from engine.request_validation import (MAX_IMPORT_TITLE_CHARS, MAX_IMPORT_TITLE_LINES, RequestValidationError,
+                                           validate_import_metadata, validate_tables)
+    from engine.sheet import compile_workbook, workbook_from_json
+
+    titles = [[1, [["A", "Fiscal Years 2020 to 2024 ($000)"]]], [3, [["A", "NET COLLECTIONS:"], ["B", "Table 2"]]]]
+    sheet = {"name": "Data", "data": "id,amount\n1,2", "import": {**_physical_import_metadata(), "titles": titles}}
+    table = server.sheet_table(sheet)
+    plain = server.sheet_table({**sheet, "import": _physical_import_metadata()})
+    assert (table["columns"], table["rows"]) == (plain["columns"], plain["rows"])
+    assert table["grid"]["rows"] == [["NET COLLECTIONS:", "Table 2"], [], ["Fiscal Years 2020 to 2024 ($000)"],
+                                     *plain["grid"]["rows"]], table["grid"]
+    compiled = compile_workbook(workbook_from_json({"name": "", "tabs": [table["grid"]]}))
+    read = [text for tab in compiled.tabs for one in tab.tables for _address, text in one.context.titles]
+    assert "Fiscal Years 2020 to 2024 ($000)" in read and "NET COLLECTIONS:" in read, read
+    stored = _store_tables(validate_tables([sheet]))
+    assert stored[0]["import"]["titles"] == titles, stored
+    assert source_snapshot_hash([sheet]) != source_snapshot_hash([{**sheet, "import": _physical_import_metadata()}])
+    for wrong in ([[1, [["C", "a column the record does not hold"]]]], [[2, [["A", "far"]]], [1, [["A", "near"]]]],
+                  [[1, [["A", ""]]]], [[1, [["A", "x" * (MAX_IMPORT_TITLE_CHARS + 1)]]]], [[65, [["A", "too far"]]]],
+                  [[at, [["A", "a line"]]] for at in range(1, MAX_IMPORT_TITLE_LINES + 2)], [[1, [["A", "a"], ["A", "b"]]]], []):
+        try:
+            validate_import_metadata({**_physical_import_metadata(), "titles": wrong})
+        except RequestValidationError:
+            continue
+        raise AssertionError(f"import titles accepted: {wrong!r:.120}")
+
+
+def test_the_clients_upload_limits_are_the_engines():
+    """web/public/lib/upload-limits.js holds the limits every client applies (the web importer, its worker, the Excel
+    task pane; the Sheets add-on pins its copy to it): the worksheet's columns and the titles an import record carries
+    are engine.request_validation's."""
+    import re
+    from pathlib import Path
+
+    from engine.request_validation import (MAX_IMPORT_TITLE_CELLS, MAX_IMPORT_TITLE_CHARS, MAX_IMPORT_TITLE_LINES,
+                                           MAX_UPLOAD_COLUMNS, MAX_UPLOAD_ROWS)
+    text = (Path(__file__).resolve().parents[1] / "web/public/lib/upload-limits.js").read_text(encoding="utf-8")
+    assert re.search(r"\brows:(\d+)", text)[1] == str(MAX_UPLOAD_ROWS), text
+    assert re.search(r"\bcolumns:(\d+)", text)[1] == str(MAX_UPLOAD_COLUMNS), text
+    titles = re.search(r"titles:Object\.freeze\(\{lines:(\d+),cells:(\d+),chars:(\d+)\}\)", text)
+    assert titles is not None and tuple(map(int, titles.groups())) == (
+        MAX_IMPORT_TITLE_LINES, MAX_IMPORT_TITLE_CELLS, MAX_IMPORT_TITLE_CHARS), text
+
+
 def test_physical_columns_obey_excel_bounds_even_without_a_declared_range():
     from engine.request_validation import RequestValidationError, validate_import_metadata
 
@@ -1256,6 +1309,8 @@ TESTS = [
     test_an_answer_leaves_nothing_to_settle,
     test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_refused,
     test_physical_columns_obey_excel_bounds_even_without_a_declared_range,
+    test_title_lines_over_a_header_reach_the_sheet_the_compiler_reads,
+    test_the_clients_upload_limits_are_the_engines,
     test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap,
     test_physical_import_metadata_survives_validation_storage_and_source_identity,
     test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata,

@@ -33,7 +33,7 @@ async function sheetsFingerprint(){
   const bytes=new TextEncoder().encode(JSON.stringify(SHEETS.map(s=>{
     const origin=s.import&&s.import.sourceRows?s.import:null;
     return [s.name,s.data,origin?[origin.sourceSheet,origin.sourceRange,origin.sourceRows,
-      (origin.columnBindings||[]).map(b=>[b.name,b.column])]:null];
+      (origin.columnBindings||[]).map(b=>[b.name,b.column]),origin.titles||null]:null];
   })));
   const hash=await crypto.subtle.digest('SHA-256',bytes);
   return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');

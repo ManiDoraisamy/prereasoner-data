@@ -99,7 +99,7 @@ from engine.request_validation import (
     validate_import_metadata,
 )
 from engine.sheet_sessions import clear_sheet_session, restore_sheet_session, save_sheet_session
-from engine.tables import csv_table, normalize_tables, table_name
+from engine.tables import csv_table, normalize_tables, table_grid, table_name
 from engine.trace import drain_request, emitter, request_stream, stream_final
 
 # Questions run in parallel on these shared objects: each request's own state is request-local
@@ -179,6 +179,20 @@ WORLD_ROUTES = ("/api/reason", "/api/knowledge")
 DIM_ROUTE = "/api/dimension"
 
 
+def sheet_table(sheet):
+    """The planner table of one uploaded sheet ({"name", "data", "import"}): its CSV read (csv_table), its import record
+    validated against what the CSV holds (engine/request_validation.py validate_import_metadata), and its grid holding
+    the record's title lines over the header (engine/tables.py table_grid)."""
+    table = csv_table(sheet["data"], sheet["name"])
+    imported = validate_import_metadata(sheet.get("import"), row_count=len(table["rows"]),
+                                        column_names=table["columns"] if table["columns"] else None)
+    if imported is not None:
+        table["import"] = imported
+        if imported.get("titles"):
+            table["grid"] = table_grid(sheet["name"], sheet["data"], imported=imported)
+    return table
+
+
 def _parsed_tables(sheets, snapshot=None):
     """The planner tables of uploaded sheets (csv_table, each with its grid), parsed once per content, as fresh copies:
     the serving path adds dataset-semantics columns to them and appends reference tables to the list.
@@ -201,15 +215,7 @@ def _parsed_tables(sheets, snapshot=None):
     if cached is None and sheets is None:
         return None
     if cached is None:
-        parsed = []
-        for sheet in usable:
-            table = csv_table(sheet["data"], sheet["name"])
-            imported = validate_import_metadata(sheet.get("import"), row_count=len(table["rows"]),
-                                                column_names=table["columns"] if table["columns"] else None)
-            if imported is not None:
-                table["import"] = imported
-            parsed.append(table)
-        parsed = tuple(parsed)
+        parsed = tuple(sheet_table(sheet) for sheet in usable)
         cells = sum(len(table["rows"]) * max(1, len(table["columns"])) for table in parsed)
         cached = (parsed, cells)
         if cells <= _PARSED_TABLES_MAX_CELLS:

@@ -237,22 +237,37 @@ def sheet_cell(value):
     return value
 
 
-def table_grid(name, csv_text=None, header=None, rows=None):
+def table_grid(name, csv_text=None, header=None, rows=None, imported=None):
     """The sheet the own-data path reads for one request table (engine/program/answer.py), as the sheet compiler's wire
     form of a tab (engine/sheet/payload.py), named as the table is: {"name", "rows"}. A table's own rows are not it:
     parse_rows drops blank rows and canonicalizes the header, which destroys the structure the compiler reads.
 
     An uploaded sheet (``csv_text``): its CSV parsed as plain rows, blank rows kept, each cell unquoted as parse_rows
     unquotes it and given as ``sheet_cell`` gives a text cell, the trailing all-blank columns trimmed as parse_rows
-    trims them. A table built from rows (``header`` and ``rows``: a saved reference, an enrichment table, a Spider
-    database table, a host's rows): its header as written and its rows, each text cell as ``sheet_cell`` gives it: what
-    ``normalize_tables`` gives a table that carries no grid. A unit the conversation states for a column (dataset
-    semantics) rides on the grid as its "units" (engine/sheet/payload.py), never as a column the reading sees."""
+    trims them; over its header line, the title lines its import record carries (``imported``, validated:
+    engine/request_validation.py validate_import_metadata), each as far over it as on the sheet and each cell in its
+    column's place, so the compiler reads the table's name, period and unit as it reads them on the whole sheet
+    ("Fiscal Years 2020 to 2024 ($000)", web/public/lib/workbook-import.js). A table built from rows (``header`` and
+    ``rows``: a saved reference, an enrichment table, a Spider database table, a host's rows): its header as written and
+    its rows, each text cell as ``sheet_cell`` gives it: what ``normalize_tables`` gives a table that carries no grid. A
+    unit the conversation states for a column (dataset semantics) rides on the grid as its "units"
+    (engine/sheet/payload.py), never as a column the reading sees."""
     if csv_text is None:
         return {"name": str(name), "rows": [list(header), *[[sheet_cell(cell) for cell in row] for row in rows]]}
     cells = list(_csv.reader(io.StringIO(csv_text or ""), skipinitialspace=True))
     width = max((index + 1 for row in cells for index, value in enumerate(row) if value.strip()), default=0)
-    return {"name": str(name), "rows": [[sheet_cell(_unquote(value)) for value in row[:width]] for row in cells]}
+    grid = [[sheet_cell(_unquote(value)) for value in row[:width]] for row in cells]
+    titles = (imported or {}).get("titles") or []
+    if titles:
+        place = {binding["column"]: at for at, binding in enumerate(imported["columnBindings"])}
+        lines = [[] for _ in range(titles[-1][0])]
+        for above, line in titles:
+            row = lines[len(lines) - above]
+            for column, text in line:
+                row.extend([""] * (place[column] + 1 - len(row)))
+                row[place[column]] = sheet_cell(text)
+        grid = [*lines, *grid]
+    return {"name": str(name), "rows": grid}
 
 
 def csv_table(csv_text, name):

@@ -30,7 +30,7 @@ with the links recorded there: the reference's inputs, so the knowledgebase's ch
 --upload is a new measurement, not parity: each workbook as a client sends it to the engine. The web app, the Sheets
 sidebar and the Excel task pane do not send the sheet: the browser's importer (web/public/lib/workbook-import.js)
 makes one flat CSV of each worksheet (it picks the header line, drops the lines over it, sets printed totals apart)
-and the engine reads that (engine/server.py csv_table). So a government workbook goes through that importer
+and the engine reads that (engine/server.py sheet_table). So a government workbook goes through that importer
 (regress/upload_sheets.js, the upload worker itself), messy's cells through it as a live host's grids, and a CSV
 file as its text; a workbook the importer refuses (more than eight worksheets) is an error, as the person uploading
 it meets one. --upload sidebar reads a workbook file as the Google Sheets sidebar does instead: the tab in view (the
@@ -95,7 +95,7 @@ from engine.prepared import scratch_database
 from engine.program.answer import ANSWERED, ERRED, WARNED
 from engine.program.closed import answer_key
 from engine.request_validation import canonical_table_name
-from engine.tables import LIKELY_WRONG, TableQuery, csv_table, level_of, normalize_tables
+from engine.tables import LIKELY_WRONG, TableQuery, level_of, normalize_tables
 from regress import eval_sets
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -233,9 +233,9 @@ class UploadRefused(RuntimeError):
 
 
 @functools.lru_cache(maxsize=32)
-def _imported(mode: str, source: str) -> tuple[tuple[str, str], ...]:
-    """(name, CSV text) of each table the browser's importer makes of a workbook file or of a host's grids
-    (regress/upload_sheets.js)."""
+def _imported(mode: str, source: str) -> tuple[tuple[str, str, dict | None], ...]:
+    """(name, CSV text, import record) of each table the browser's importer makes of a workbook file or of a host's
+    grids (regress/upload_sheets.js)."""
     done = subprocess.run(["node", str(UPLOAD_JS), mode, source], capture_output=True, text=True, encoding="utf-8", timeout=900)
     if done.returncode != 0 or not done.stdout.strip():
         raise RuntimeError(f"the importer did not run on {source}: {done.stderr.strip()[:300]}")
@@ -243,12 +243,13 @@ def _imported(mode: str, source: str) -> tuple[tuple[str, str], ...]:
     if not result.get("ok"):
         said = str(result.get("error"))
         raise UploadRefused((said[len(source) + 2:] if said.startswith(f"{source}: ") else said)[:300])
-    return tuple((sheet["name"], sheet["csv"]) for sheet in result["sheets"])
+    return tuple((sheet["name"], sheet["csv"], sheet.get("import")) for sheet in result["sheets"])
 
 
 def uploaded_tables(item, raw: dict, how: str) -> list[dict]:
     """The request tables a client sends for the item's workbook (--upload), each read as engine/server.py reads an
-    uploaded sheet: csv_table on its CSV text under its canonical name, its grid that CSV's rows. ``how``: "file", the
+    uploaded sheet (sheet_table: its CSV under its canonical name, with the import record the importer made for it,
+    whose title lines stand over the header of the grid). ``how``: "file", the
     workbook file through the browser's importer, one table a worksheet (named for the file when it holds one sheet,
     as web/public/index.html names it), or a CSV file as its text; "grids", the loader's tabs through the importer as
     a live host's cells; "sidebar", the workbook file's tabs so, the tab in view first and SIDEBAR_TABS of them at most;
@@ -256,10 +257,10 @@ def uploaded_tables(item, raw: dict, how: str) -> list[dict]:
     tabs = [tab for tab in raw.get("tabs") or () if (tab.get("sheetType") or "grid") == "grid"]
     path = eval_sets.fresh_file(item) if how in ("file", "sidebar") else None
     if path is not None and path.suffix.lower() == ".csv":
-        sheets = ((path.stem, path.read_bytes().decode("utf-8-sig", errors="replace")),)
+        sheets = ((path.stem, path.read_bytes().decode("utf-8-sig", errors="replace"), None),)
     elif how == "file":
         held = _imported("file", str(path))
-        sheets = held if len(held) > 1 else tuple((path.stem, text) for _name, text in held)
+        sheets = held if len(held) > 1 else tuple((path.stem, text, record) for _name, text, record in held)
     elif how in ("grids", "sidebar"):
         if how == "sidebar":     # the tab in view first, then workbook order, as many as one read holds
             in_view = eval_sets.fresh_tab(item)
@@ -270,8 +271,10 @@ def uploaded_tables(item, raw: dict, how: str) -> list[dict]:
             source.write_text(body, encoding="utf-8")
         sheets = _imported("grids", str(source))
     else:
-        sheets = tuple((tab["name"], csv_text([list(row) for row in tab.get("rows") or ()])) for tab in tabs if tab.get("rows"))
-    return [csv_table(text, canonical_table_name(name, index)) for index, (name, text) in enumerate(sheets)]
+        sheets = tuple((tab["name"], csv_text([list(row) for row in tab.get("rows") or ()]), None) for tab in tabs if tab.get("rows"))
+    from engine.server import sheet_table
+    return [sheet_table({"name": canonical_table_name(name, index), "data": text, "import": record})
+            for index, (name, text, record) in enumerate(sheets)]
 
 
 def upload_of(name: str, args) -> str | None:

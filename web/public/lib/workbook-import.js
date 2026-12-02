@@ -268,6 +268,31 @@
          /^(?:notes?|source|last reviewed|last updated)\s*:/i.test(values[0])&&
          rows.slice(i).every(r=>count(r)<=1)) {end=i;break;}
     }
+    // The lines over the header that name no column (the name lines above go into the columns' names) are no rows of
+    // the table, but they say what it is: its name, its period, the unit its figures are in ("Fiscal Years 2020 to
+    // 2024 ($000)" over the Washington DOR's collections, "[Money amounts are in thousands of dollars]" over the IRS's
+    // excise taxes). Read whole, the sheet compiler keeps them as the table's titles; left out, "over 100 million
+    // dollars" could not be read as 100,000 in that table (fresh dev, 2026-12-02). The import record carries them,
+    // nearest first, each line by how far over the CSV's header line it stands (the name lines not counted) and its
+    // cells by column, within options.titles' bounds; the engine sets them over the header in the sheet it reads
+    // (engine/tables.py table_grid). A line of more cells than a title holds ends them.
+    const titles=[];
+    const held=options&&options.titles;
+    if(held&&start>0&&!shifted){
+      const titleText=v=>{
+        const said=v instanceof Date?(v.toISOString().endsWith('T00:00:00.000Z')?v.toISOString().slice(0,10):v.toISOString().slice(0,-1)):String(v).trim();
+        return Array.from(said.replace(/[\uD800-\uDFFF]/gu,'�')).slice(0,held.chars).join('');
+      };
+      let above=0;
+      for(let r=start-1;r>=0&&titles.length<held.lines;r--){
+        if(upper.includes(r))continue;
+        above++;
+        const at=rows[r].map((v,c)=>c).filter(c=>filled(rows[r][c]));
+        if(!at.length)continue;
+        if(at.length>held.cells)break;
+        titles.push([above,at.map(c=>[letter(c),titleText(rows[r][c])])]);
+      }
+    }
     const data=[]; const skipped=[]; const summaryRows=[];
     // The lines as the CSV gives them: the data lines with the sheet's blank lines between them kept as blank lines.
     // A blank line is how a sheet sets a block apart ("1964", a blank line, five regions, a blank line, "1965"): the
@@ -317,7 +342,7 @@
     const normalized=XLSX.utils.aoa_to_sheet([header,...lines.map(line=>line||blank)]);
     return {csv:XLSX.utils.sheet_to_csv(normalized,{blankrows:true}),
       summaryCsv:summaryRows.length?XLSX.utils.sheet_to_csv(XLSX.utils.aoa_to_sheet([header,...summaryRows]),{blankrows:false}):null,import:{
-      version:2,method:'deterministic-layout',headerRow:start<0?null:start+bounds.s.r+1,
+      version:2,method:'deterministic-layout',headerRow:start<0?null:start+bounds.s.r+1,...(titles.length?{titles}:{}),
       dataRows:data.length,columns:keep.length,leftOutColumns:[],skippedBlankRows:skipped,warnings,
       columnBindings:keep.map((c,i)=>({name:bound[i],column:letter(c),originalHeader:start>=0?headers[c]:null})),
       sourceRange:sheet['!ref'],sourceRows:sourceRows(dataSourceRows),summarySourceRows:sourceRows(summarySourceRows),
@@ -422,7 +447,7 @@
           if(range&&range.e.r-range.s.r+1>limits.rows+1)throw new Error('each worksheet may contain at most '+limits.rows.toLocaleString('en-US')+' data rows');
           if(range&&range.e.c-range.s.c+1>limits.columns)throw new Error('each worksheet may contain at most '+limits.columns.toLocaleString('en-US')+' columns');
           if(range)sheet['!ref']=XLSX.utils.encode_range(range);
-          normalized=range?normalize(sheet,XLSX,{date1904}):null;
+          normalized=range?normalize(sheet,XLSX,{date1904,titles:limits.titles}):null;
           if(normalized&&normalized.csv.length>limits.tableChars)throw new Error('an expanded worksheet is too large');
         }catch(error){leaving(name,(error&&error.message)||String(error));continue;}
         if(!normalized)continue;

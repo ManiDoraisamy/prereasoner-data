@@ -27,6 +27,12 @@ MAX_UPLOAD_CELLS = 1_000_000
 MAX_TABLE_DISPLAY_NAME_CHARS = 128
 MAX_TABLE_CHARS = 8_000_000
 MAX_TABLE_TOTAL_CHARS = 20_000_000
+# The title lines an import record carries from over a sheet's header (web/public/lib/workbook-import.js): the nearest
+# lines, the cells a line holds, the characters a cell keeps. web/public/lib/upload-limits.js holds the same
+# (tests/test_request_limits.py pins it).
+MAX_IMPORT_TITLE_LINES = 8
+MAX_IMPORT_TITLE_CELLS = 16
+MAX_IMPORT_TITLE_CHARS = 300
 _SOURCE_HASH_RE = re.compile(r"[0-9a-f]{64}")
 
 # PostgreSQL identifiers are limited to 63 bytes. Runtime bridge tables append
@@ -140,6 +146,29 @@ def validate_import_metadata(value, *, row_count=None, column_names=None):
         if header is not None and (type(header) is not int or not 1 <= header <= 1048576):
             raise RequestValidationError("table import header row is invalid")
         out["headerRow"] = header
+    if "titles" in value:
+        out["titles"] = _import_titles(value["titles"], {b["column"] for b in bindings})
+    return out
+
+
+def _import_titles(titles, columns):
+    """The title lines over a sheet's header an import record carries (engine/tables.py table_grid sets them over the
+    header): [[how many lines over the header line, [[column letter, text], ...]], ...], nearest first, each column
+    one of the record's own, every text a cell's, within MAX_IMPORT_TITLE_LINES, _CELLS and _CHARS."""
+    if not isinstance(titles, list) or not 1 <= len(titles) <= MAX_IMPORT_TITLE_LINES:
+        raise RequestValidationError("table import titles are invalid")
+    out, last = [], 0
+    for line in titles:
+        if not isinstance(line, list) or len(line) != 2 or type(line[0]) is not int or not last < line[0] <= 64:
+            raise RequestValidationError("table import titles are invalid")
+        cells = line[1]
+        if (not isinstance(cells, list) or not 1 <= len(cells) <= MAX_IMPORT_TITLE_CELLS
+                or any(not isinstance(cell, list) or len(cell) != 2 or cell[0] not in columns
+                       or not isinstance(cell[1], str) or not 1 <= len(cell[1]) <= MAX_IMPORT_TITLE_CHARS for cell in cells)
+                or len({cell[0] for cell in cells}) != len(cells)):
+            raise RequestValidationError("table import titles are invalid")
+        out.append([line[0], [[cell[0], cell[1]] for cell in cells]])
+        last = line[0]
     return out
 _EXECUTION_USE = {
     "auto": "auto",

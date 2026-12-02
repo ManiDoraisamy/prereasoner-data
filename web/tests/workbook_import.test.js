@@ -329,4 +329,24 @@ assert.equal(rateGrid.csv,rateFile.sheets[0].csv,'a host grid reads percentages 
   assert.deepEqual(many.leftOut,[{name:'T9',reason:'a question reads 8 worksheets'},{name:'T11',reason:'a question reads 8 worksheets'}]);
   assert.equal(many.sheets[7].csv,'id,n\n8,16');
 }
+// The lines over a header that name no column go with the table in its import record: its name, period and unit
+// ("Fiscal Years 2020 to 2024 ($000)" over the Washington DOR's collections, fresh dev, 2026-12-02), nearest first,
+// each by how far over the CSV's header line it stands, the name lines over the header (part of its columns' names)
+// not counted. A line of more cells than a title holds ends them; a header on the first line has none.
+{
+  const [titled]=normalizeGrids([{name:'Table 2',rows:[['Table 2'],['NET WASHINGTON STATE TAX COLLECTIONS:'],[],
+    ['Fiscal Years 2020 to 2024 ($000)'],['Source','Fiscal Year 2020','Fiscal Year 2021'],['Sales',15039,16399]]}]);
+  assert.deepEqual(JSON.parse(JSON.stringify(titled.import.titles)),[[1,[['A','Fiscal Years 2020 to 2024 ($000)']]],
+    [3,[['A','NET WASHINGTON STATE TAX COLLECTIONS:']]],[4,[['A','Table 2']]]]);
+  assert.equal(titled.csv.split('\n')[0],'Source,Fiscal Year 2020,Fiscal Year 2021');
+  const [grouped]=normalizeGrids([{name:'grouped',rows:[['Orders by quarter (USD)'],['Order','Amounts',null],['ID','Net','Tax'],[1,10,2]],
+    merges:[{s:{r:1,c:1},e:{r:1,c:2}}]}]);
+  assert.match(grouped.csv,/"?ID"?,Amounts Net,Amounts Tax/);
+  assert.deepEqual(JSON.parse(JSON.stringify(grouped.import.titles)),[[1,[['A','Orders by quarter (USD)']]]]);
+  const wide=Array.from({length:20},(_,c)=>'c'+c);
+  const [crowded]=normalizeGrids([{name:'crowded',rows:[['Report'],Array.from({length:17},(_,c)=>c+1),wide,wide.map((_,c)=>c)]}]);
+  assert.equal(crowded.import.titles,undefined);
+  const [plain]=normalizeGrids([{name:'plain',rows:[['id','amount'],[1,2]]}]);
+  assert.equal(plain.import.titles,undefined);
+}
 console.log('workbook layout: checks passed (including source-row lineage, 3 downloaded originals, 3 timezones, 2 date systems and host grids)');

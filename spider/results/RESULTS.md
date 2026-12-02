@@ -9,6 +9,33 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The title lines over a sheet's header go with its table: level on the 252 fresh dev questions whose workbooks carry them as the Sheets sidebar sends them (196 right, 21 wrong unwarned, before and after; 4 won, 4 lost); WA DOR, NSF and IRS tables now named by their titles and units (2026-12-02)
+
+- **The change** (DECISIONS.md, same date): the importer's record carries the lines over the header it drops, and the
+  grid the compiler reads holds them over the header (`engine/server.py` `sheet_table`, `engine/tables.py` `table_grid`).
+- **Which questions**: as the sidebar sends them (`--upload sidebar`), 83 of fresh dev's 143 workbooks carry titles, under
+  252 of its 507 questions; the other 255 questions' grids are byte-identical.
+- **The runs**: `python -m regress.run_dev_decisions --sets freshdev --upload sidebar --record --ids <the 252>` on main
+  8fd0bb0a with this change and the 1,000-column change, tag `titles-new`; the base the same run with the record's
+  titles left out of the grid (`engine/server.py` `table_grid` given no record), tag `titles-base`. The base made no
+  Decisions call the store lacked.
+
+  | | right | flagged right | flagged wrong | asked | wrong unwarned |
+  |---|---|---|---|---|---|
+  | base | 185 | 11 | 13 | 22 | 21 |
+  | titles | 184 | 12 | 13 | 22 | 21 |
+
+  Answers right 196 -> 196. Won: FD-0386 (EIA net imports), FD-0426 (FHWA west: "CMILES" where "CMILES plus R"),
+  FD-0483 and FD-0486 (the 2005 enrollment). Lost: FD-0174 (the FAA's t6 read where t5), FD-0169 (ERS poultry),
+  FD-0428 (FHWA: "CMILES minus R"), FD-0536 (the VA's ages 70 and over as three named columns, not the run across). Unwarned wrong 21 -> 21 (five
+  each way). Every change is a reading the catalog's new text moved, as with the importer's earlier changes; the
+  titles' units are read by nothing yet.
+- **What the compiler reads**: WA DOR table 2 is named "Fiscal Years 2020 to 2024 ($000)" with "Table 2" and "NET
+  WASHINGTON STATE TAX COLLECTIONS:" as titles; the NSF tables "(Millions of current and of constant 2017 dollars)",
+  "(Dollars in thousands)", "(Dollars in millions)"; the IRS's gross collections "[Money amounts are in thousands of
+  dollars]". Not the IRS excise tables (FD-0418/0420): the importer finds no header there, and their title is a line
+  of the table under its column letters.
+
 ## A worksheet of up to 1,000 columns, its knowledgebase typing bounded to the columns that can name entities: the hospital workbook's six fresh dev questions answered as the Sheets sidebar sends them (none answered -> 2 right first, 4 after the retry, 6 with a click), its first question 294 -> 185 s at production's encoding speed (614 -> 312 s on the replay's four threads); the judge book's six read, none right; the demo replay at parity; SemTab's Tough Tables CEA as served 354,306 -> 354,305 right, served 1,404 -> 998 s (2026-12-02)
 
 - **The change** (DECISIONS.md, same date): the upload's column limit 256 -> 1,000 a worksheet, in every copy that held
