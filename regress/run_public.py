@@ -9,6 +9,10 @@ Sets (regress/eval_sets.py loads them; a sample is a committed list of ids, regr
   wtq-test         the benchmark's 1,000 of WikiTableQuestions' 4,344 test questions (seed 20261122)
   wtq-fresh        a fresh 1,000 of the 3,344 that sample left out (seed 20261123): the confirmation of 2026-11-23
   wtq-<name>       any further sample made with --new-sample (its seed and the samples it leaves out are recorded)
+  hitab-test       HiTab's test questions on the statistical reports' tables (Statistics Canada, NSF; 1,286), a seeded
+                   500 (samples/hitab-test.json, seed 20261202), each table as its tab: its title over its hierarchical
+                   header and cells, its merged regions merged; graded by eval_sets.hitab_grader (the gold list, a
+                   number at the gold's decimals)
   wtq-train        seeded WikiTableQuestions training questions SQUALL annotates, with SQUALL's human-written query (the
                    find set, read for diagnosis; --skip and --size choose which); never a gate
   wtq-train-open   seeded training questions SQUALL does not annotate (a fifth of training, the questions its SQL did not
@@ -466,6 +470,8 @@ def items_of(name: str, size: int | None, skip: int) -> tuple[list, dict, dict]:
     if name in DEV_SAMPLES:
         import regress.run_dev_decisions as dev
         return dev.items_of(DEV_SAMPLES[name], None), {}, {}
+    if name == "hitab-test":
+        return eval_sets.hitab("test", sample(name)["ids"]), {}, {}
     if name.startswith("wtq-"):
         return eval_sets.wtq_test(sample(name)["ids"]), {}, {}
     if name in OWN_SETS:
@@ -483,6 +489,10 @@ def raw_tables(item) -> list[dict]:
     if own is not None:     # a workbook of ours: its worksheets as a client sends them, each one table under its first line
         import regress.run_dev_decisions as dev
         return [{"name": table["name"], "columns": table["columns"], "rows": table["rows"]} for table in dev.tables_of(item, own)]
+    if item.id.startswith("ht/"):     # a HiTab table as its tab: the title on its first line over the table's cells
+        grid = eval_sets._hitab_grid(item.book)
+        return [{"name": "table", "columns": [str(cell) if cell != "" else f"column {at + 1}" for at, cell in enumerate(grid["rows"][0])],
+                 "rows": grid["rows"][1:]}]
     if item.id.startswith("db/"):
         import pandas as pd
         frame = pd.read_parquet(eval_sets._databench_root() / item.book / "all.parquet")

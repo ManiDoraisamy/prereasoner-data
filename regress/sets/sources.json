@@ -192,5 +192,17 @@
   "sha256": "5b9e8c6c40355dbe8e60dda02514da9b6d4e0b8a80ee5f0eb7740ca7600fc404",
   "folder": "semtab_2t",
   "root": "DataSets/ToughTablesR2-WD"
+ },
+ "hitab": {
+  "name": "HiTab (hierarchical tables from Statistics Canada and NSF reports, and ToTTo), its test and dev questions and tables",
+  "license": "Computational Use of Data Agreement v1.0 (C-UDA); the ToTTo tables MIT",
+  "commit": "d179602662b490249baf068a76fbe4137029126e",
+  "url": "https://raw.githubusercontent.com/microsoft/HiTab/d179602662b490249baf068a76fbe4137029126e/data/",
+  "folder": "hitab",
+  "sha256": {
+   "tables.zip": "c26f72f4a318c2a1a2c177f17d7cbc27db9e0bb4d30f0a7f53c037b0a15770b5",
+   "test_samples.jsonl": "cfb8296a23d4481757e1e9f63874085c90bc498386aa0b522c9ef3df65c1f339",
+   "dev_samples.jsonl": "567530ce270422d1f1bde767a732f5cb44ef2c717eacdfe43cb3ca6f990c2475"
+  }
  }
 }
