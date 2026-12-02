@@ -582,6 +582,38 @@ def test_a_measure_answer_names_the_peer_sets_behind_its_columns() -> None:
     assert read({1: 0.3, 2: 0.3, 4: 0.3})[0] == {states: round(W * (math.log(0.3) - math.log(1 / 8)), 4)}, "the total among the listed: no set of peers holds it, and the total names what it adds"
 
 
+def test_two_years_a_measure_answer_reads_name_the_run_between_them() -> None:
+    """"Average annual beet sugar production from 2016/17 through 2020/21" (fresh dev FD-0438, 2026-12-01): the
+    measure answer reads the two years it names, and the years between them are the run it asks. Years written as
+    the two calendar years a season spans ("2016/17") are a period axis as plain years are; the run is offered at the
+    sum of the two ends' terms, beside the two read as added. Two columns side by side have nothing between them, and
+    two columns of no ordered axis (two states) name no run."""
+    from engine.program.closed import ReadingRecord, peer_set_scores
+    from engine.sheet.names import AXIS_PERIOD
+    head = ["Items", "2015/16", "2016/17", "2017/18", "2018/19", "2019/20", "2020/21", "2021/22"]
+    body = [["Production: beet sugar", 5, 6, 5, 4, 5, 6, 5], ["Production: cane sugar", 4, 4, 3, 4, 3, 4, 4], ["Imports", 3, 3, 2, 3, 2, 3, 2]]
+    catalog = _catalog([head] + body)
+    table = catalog.tables[0]
+    t = table.id
+    assert [(axis.kind, axis.positions) for axis in table.table.axes] == [(AXIS_PERIOD, (1, 2, 3, 4, 5, 6, 7))], table.table.axes
+
+    def read(probabilities: dict[int, float]) -> dict:
+        options = {f"o{at:02d}": f"measure:{t}.{position}" for at, position in enumerate(range(1, 8))}
+        fields = {"measure": {**{option: probabilities.get(int(name.rsplit(".", 1)[1]), 0.0) for option, name in options.items()}, NONE: 0.01}}
+        scores = {name: W * (math.log(max(fields["measure"][option], 1e-4)) - math.log(1 / 8)) for option, name in options.items()}
+        record = ReadingRecord({}, {}, {"measure": options}, {}, {}, {}, {}, False, ())
+        out = peer_set_scores(scores, record, fields, catalog)
+        return {name: round(score, 4) for name, score in out.items() if name.startswith("peers:")}, scores
+
+    held, scores = read({2: 0.45, 6: 0.4})
+    run = coordinate("peers", t, "2,3,4,5,6")
+    assert held == {run: round(scores[f"measure:{t}.2"] + scores[f"measure:{t}.6"], 4)}, held
+    assert read({2: 0.45, 3: 0.45})[0] == {}, "side by side: nothing between them"
+    assert read({2: 0.2, 6: 0.2})[0] == {}, "together under half the answer"
+    states = _catalog([["Tax", "Alabama", "Alaska", "Arizona", "Arkansas"], ["Property", 1, 2, 3, 4], ["Sales", 5, 6, 7, 8], ["Fuel", 3, 1, 4, 1]])
+    assert not [axis for axis in states.tables[0].table.axes if axis.kind == AXIS_PERIOD]
+
+
 def test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none() -> None:
     catalog = _catalog()
     question = "total amount for East in 2024"
@@ -809,6 +841,26 @@ def test_a_run_of_months_is_the_range_between_its_ends() -> None:
     assert coordinate(SLOT_PERIOD, "2025-01-01..2025-06-30") not in composed_period_scores(scores, record, on), "no run without between"
 
 
+def test_two_years_under_between_are_one_range() -> None:
+    """"Total milk output for all fourth quarters from 2020 to 2024" (fresh dev FD-0430, 2026-12-01): the period
+    question read 2020-q4 and 2024-q4 under none, the relation question read between, and the reading's own years,
+    2020 and 2024, stood apart; no condition kept the years between. Under between, when the period question names
+    fewer than two periods, the years the reading holds are the range's ends; a column of year numbers reads it as the
+    years it holds. With one year, or with a relation other than between, nothing is composed."""
+    rows = [["Year", "Value"], [2019, 1.0], [2020, 2.0], [2022, 3.0], [2024, 4.0], [2025, 5.0]]
+    catalog = Catalog.from_model(compile_workbook(_workbook(rows)))
+    question = "total value from 2020 to 2024"
+    scores = {coordinate(SLOT_PERIOD, "2020"): 0.9, coordinate(SLOT_PERIOD, "2024"): 0.9}
+    questions = {}
+    periods = stated_period_question(questions, scores, catalog, question)
+    record = ReadingRecord({}, questions, {}, {}, periods, {}, {}, False, ())
+    fields = {"date_relation": {"between": 0.75, NONE: 0.19}, "stated_period": {NONE: 0.9}}
+    span = coordinate(SLOT_PERIOD, "2020-01-01..2024-12-31")
+    assert span in composed_period_scores(scores, record, fields)
+    assert span not in composed_period_scores(scores, record, {**fields, "date_relation": {"on": 0.9, NONE: 0.05}}), "no range without between"
+    assert span not in composed_period_scores({coordinate(SLOT_PERIOD, "2020"): 0.9}, record, fields), "one year is no range"
+
+
 def test_text_dates_are_typed_when_the_workbook_loads() -> None:
     """A column of dates written with a month word is typed by one column question and one month question per word, and
     the workbook compiled again reads those cells as days."""
@@ -941,13 +993,13 @@ TESTS = [
     test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_choice_alone,
     test_a_failed_call_reaches_the_caller,
     test_a_batch_another_run_is_writing_is_read_to_its_last_whole_line, test_packing_a_batch_again_keeps_what_was_packed, test_text_dates_are_typed_when_the_workbook_loads, test_digit_dates_ask_the_order_only_when_the_column_never_shows_it,
-    test_months_under_a_years_heading_are_read_and_are_no_values, test_a_run_of_months_is_the_range_between_its_ends,
+    test_months_under_a_years_heading_are_read_and_are_no_values, test_a_run_of_months_is_the_range_between_its_ends, test_two_years_under_between_are_one_range,
     test_the_dev_replay_runs_from_a_clean_clone,
 ]
 

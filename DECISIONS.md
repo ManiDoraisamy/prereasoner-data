@@ -5,6 +5,31 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Two years under "between" are one range; a total does not range over one pinned line beside several; the run between two years an answer names (2026-12-01)
+
+Fresh dev's misses at 9d9c08df, as the Sheets sidebar sends each workbook.
+
+- **Two years under "between"** (`engine/program/closed.py` `composed_period_scores`). Where the date relation reads
+  between and the period question names fewer than two periods, the whole years the reading holds are the range's two
+  ends: "the fourth quarters from 2020 to 2024" read 2020-Q4 and 2024-Q4 under none and listed no range (FD-0430,
+  FD-0433).
+- **A pinned line beside several** (`engine/program/language.py` `is_sound`, `_ranges_one_line`). A total, an average or
+  a count whose conditions pin one line by its label and also keep several lines, by a comparison of their figures or
+  by values they name, ranges over that one line, and the other condition no longer chooses which lines count: no
+  reading, outside a check. "The combined emissions of the categories under 100 thousand tons" read "the total of 2023
+  where 2023 is below 100000 and on the line 'total without wildfires'"; 26 of the 35 such readings served on fresh
+  dev were wrong. Group ranks over named values with a pin are left alone (the pin there was the winner's line).
+- **The run between two years** (`engine/sheet/values.py` `split_year`, `engine/sheet/compiler.py` header grain,
+  `engine/program/closed.py` `peer_set_scores`). A header written as the two calendar years a season or a fiscal year
+  spans ("2016/17") names a year as a plain year does, so such columns are a period axis; and the two likeliest
+  columns of a measure answer on one ordered axis (periods or a sequence) with a column between them name the run
+  between them, offered at the sum of their terms beside the two added: "average annual beet sugar production from
+  2016/17 through 2020/21" was read as "2016/17 plus 2020/21".
+- **Measured** (spider/results/RESULTS.md, 2026-12-01): fresh dev as the sidebar sends it 403 -> 412 of 507 (9 gained,
+  1 lost), unwarned and wrong 40 -> 36; on the code that ships, each sheet whole: fresh dev 368 -> 377, WikiTableQuestions
+  dev 236 -> 235 (one choice between two alike columns), DataBench dev 263 and messy 106 level, the demo gate 86 -> 87.
+  A rank's count refused as a condition's value was measured with these and not kept (RESULTS).
+
 ## Datatypes in SQL's terms; a cell is matched only when it is the entity (2026-12-01)
 
 SemTab's Tough Tables (entry below) showed the knowledgebase join's wrong cells in a few families, each also a wrong
@@ -78,7 +103,9 @@ when a CSV is attached, check whether the table is already there and needs an in
   minute, 6 at once), answering an early 429 as a router asks.
 - **The reply.** The answer as the web chat renders it, then its mark and the mark's reason in words, since a chat
   client shows no icons, then the SQL query that computed it in a fenced block: each answer comes with its query
-  (prereasoner.com). A streamed reply sends the answer as soon as it is computed, keep-alive comments before it,
+  (prereasoner.com). A decided answer runs as views and its `sql` is only the last, so the reply's query is that view
+  with every view it reads as one WITH query (`orchestrator/openai_api.py` `whole_query`); the live East total first
+  showed only its sum, not the filter the sum read. A streamed reply sends the answer as soon as it is computed, keep-alive comments before it,
   and the retry's answer after it when the answer was served very likely wrong, so the answer never waits for the retry
   (owner, 2026-11-27); a reply that is one body carries the settled answer, as the MCP tool does. Usage counts tokens
   as characters / 4.

@@ -72,6 +72,50 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   lock while it read Wikidata and blocked served "near <city>" lookups for 35 minutes before it was stopped; a sync now
   holds no lock and no connection across its Wikidata reads (0709bf2c, dadb730d, 3db8726f).
 
+## Two years under "between" are one range, a total does not range over one pinned line beside several, the run between two year columns: fresh dev's first answers 403 -> 412 of 507 as the Sheets sidebar sends it, unwarned and wrong 40 -> 36; on the code that ships, each sheet whole, fresh dev 368 -> 377 and the demo gate 86 -> 87, WikiTableQuestions dev 236 -> 235, DataBench dev and messy level (2026-12-01)
+
+- **The changes** (DECISIONS.md, same date): `engine/program/closed.py` `composed_period_scores` (two whole years under
+  the relation between are the range's ends), `engine/program/language.py` `is_sound` (`_ranges_one_line`),
+  `engine/sheet/values.py` `split_year` with the compiler's header grain, and `closed.peer_set_scores` (the run between
+  the measure answer's two likeliest columns of an ordered axis).
+- **Measured**, fresh dev as the Sheets sidebar sends each workbook, recorded API answers, each step against the
+  replay without it:
+  - two years under between (on e3f66752, against 8adeff42's cycle replay `pairs-sidebar`): 403 -> 405, unwarned and
+    wrong 40 -> 38; FD-0430 and FD-0433 won, none lost. WikiTableQuestions dev, DataBench dev and messy at their
+    references exactly; the demo gate's labels equal (84 right), six listings moved by 9d9c08df's currency change, which
+    its reference (8adeff42) predates.
+  - the pinned line and the year run (against the step above): 405 -> 412, unwarned and wrong 38 -> 36. Won: FD-0356,
+    FD-0389, FD-0487, FD-0493, FD-0523, FD-0525, FD-0536 (a pinned line beside a comparison or several values: the
+    total over the lines the comparison keeps), FD-0402 (the average of the cells from 2018 to 2022 on one line). Lost:
+    FD-0391 by the choice, its reading unchanged ("the total of 1970 where 1970 is above 200", now served very likely
+    wrong).
+- **On the code that ships** (main at 8c0c805d with these changes and ed50bbed's importer; the references kept from
+  this run, `regress/sets/dev_decisions/reference/`), each sheet whole, against the references kept at 8adeff42: fresh dev
+  368 -> 377 of 507 (picks 375 -> 382: 7 gained, none lost), unwarned and wrong 49 -> 42; WikiTableQuestions dev 236 ->
+  235 (nt-13227: "Area (sq miles)" chose "Area (km²)", two alike columns), DataBench dev 263 and messy 106 level, the
+  demo gate 86 -> 87 of 91 (unwarned and wrong 1 -> 0). As the sidebar sends each workbook, the same code: 410 of 507,
+  unwarned and wrong 33 (the key session's three commits against this cycle on aca45cf0: 412 -> 410, won FD-0425 and
+  FD-0429, lost FD-0395, FD-0399, FD-0426, FD-0524).
+- Recorded answers: `regress/sets/calls/2026-12-01-{years,pins2,ship,counts2}-*`.
+
+## A rank's count as no condition's value ("the 3 highest ... where X is above 3" refused): measured and not kept; fresh dev's six count-twice answers lost, none of its targets won (2026-12-01)
+
+- **The change** (`engine/program/language.py` `is_sound`, beside the existing rule for the first N lines taken; the
+  decoder's counted-rank condition slots leaving those atoms out): a rank's count, or the place it asks for, is no
+  number a condition holds a column against. It targeted the readings where such a condition took a needed one's place
+  ("the 3 organs with the most recipients ... where Transplant Year is other than 3", fresh dev FD-0015, FD-0022,
+  FD-0167, FD-0151, FD-0155, FD-0380, FD-0423).
+- **Measured** in a stack with this cycle's kept rules (fresh dev as the sidebar sends it, against the same replay
+  without the stack): none of its targets became right, and six answers the count-twice readings gave right were lost
+  (FD-0115, FD-0122, FD-0174, FD-0187, FD-0399, and FD-0391 by the choice). Why, from FD-0122's listing ("which three
+  states had the highest citizen registration rates"): the reading itself asks for a filter on the ranked column with
+  "above" (filter 3.5, comparison 1.4, the number 3 at 11.0), a misreading of "highest". "Where the rate is above 3"
+  absorbed it and kept every line; refused, the decoder fills that filter with "above the rate of the line where STATE
+  is MINNESOTA", which drops Minnesota from the three. The count read twice is the harmless reading of a misread
+  filter; the fix belongs in the reading. Not kept. A scoring change it needed (lines taken by place scored under the
+  likelier of a rank and a show reading, as the decoder's frame builds them) went with it: its test stood first in its
+  listing only because count-twice readings crowded the k best, which this rule removed.
+
 ## The knowledgebase join in SQL's terms: SemTab's Tough Tables cell entities as served precision .901 -> .957, recall .514 -> .520, F1 .654 -> .674, wrong cells 37,735 -> 15,430; county cells read as their state 17,982 -> 53, cities read through another name 931 -> 4; the demo gate 92 of 92; the demo place datasets in six other languages 117 of 120 before and after (2026-12-01)
 
 - **The change** (DECISIONS.md, same date; 45832e9e). A cell's primitive type is an SQL type; a surrogate key is no
