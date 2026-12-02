@@ -637,9 +637,24 @@ def test_two_years_a_measure_answer_reads_name_the_run_between_them() -> None:
     run = coordinate("peers", t, "2,3,4,5,6")
     assert held == {run: round(scores[f"measure:{t}.2"] + scores[f"measure:{t}.6"], 4)}, held
     assert read({2: 0.45, 3: 0.45})[0] == {}, "side by side: nothing between them"
-    assert read({2: 0.2, 6: 0.2})[0] == {}, "together under half the answer"
+    assert read({2: 0.15, 6: 0.15})[0] == {}, "the run's columns under a third of the answer"
+    # 2026-12-02: the answer spreads over the years it names; 2017/18 read above 2020/21 left nothing between the two
+    # likeliest. The likeliest with each other listed column offers its run where the run holds a third of the answer.
+    held, scores = read({2: 0.3, 3: 0.2, 6: 0.15, 4: 0.05})
+    assert held.get(run) == round(scores[f"measure:{t}.2"] + scores[f"measure:{t}.6"], 4), held
     states = _catalog([["Tax", "Alabama", "Alaska", "Arizona", "Arkansas"], ["Property", 1, 2, 3, 4], ["Sales", 5, 6, 7, 8], ["Fuel", 3, 1, 4, 1]])
     assert not [axis for axis in states.tables[0].table.axes if axis.kind == AXIS_PERIOD]
+    # a family of tabs holds the run on each tab it merges, the columns of the same names there (FD-0438: the run read
+    # on the family, whose merged lines no tab's own line answers alone)
+    from engine.program.closed import _member_runs
+    tabs = [{"name": name, "rows": [head] + body} for name in ("Table24a", "Table24b")]
+    both = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": tabs})))
+    family = next(table for table in both.tables if table.kind == "family")
+    names = [column.name for column in family.columns]
+    family_run = tuple(names.index(year) for year in ("2016/17", "2017/18", "2018/19", "2019/20", "2020/21"))
+    members = dict(_member_runs(both, family, family_run))
+    assert len(members) == 2 and all(run_ == (2, 3, 4, 5, 6) for run_ in members.values()), members
+    assert _member_runs(both, both.tables[0], (2, 3, 4)) == [], "a tab of its own is no family"
 
 
 def test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none() -> None:

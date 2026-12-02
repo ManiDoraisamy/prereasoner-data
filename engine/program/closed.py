@@ -712,6 +712,8 @@ def section_scores(scores: Mapping[str, float], record: ReadingRecord, fields: M
 NAMED_PEERS_LEAST = 3      # two named columns are row arithmetic's own; from three they are a set
 NAMED_PEERS_SHARE = 1 / 3  # each column of a named set is read at no less than this share of the likeliest column
 NAMED_PEERS_MASS = 0.5     # and together they hold at least this much of the measure answer
+NAMED_RUN_MASS = 1 / 3     # a run between two named columns of an ordered axis: its columns hold this much of the answer
+                           # (a family and its tabs split one column's probability: FD-0438's run held 0.39, its tabs the rest)
 
 
 def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: Mapping[str, Mapping[str, float]], catalog: Catalog) -> dict[str, float]:
@@ -728,7 +730,10 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
     likeliest, at the sum of their terms, where a column stands between them: "average annual beet sugar production
     from 2016/17 through 2020/21" reads the two years it names, and the years between them are the run it asks; read
     as the two added ("2016/17 plus 2020/21") it was never built (fresh dev FD-0402, FD-0438, 2026-12-01). Both are
-    offered: two years may also be the two the question adds."""
+    offered: two years may also be the two the question adds. The far end need not be the second likeliest: the
+    answer spreads over the years it names, and 2017/18 read above 2020/21 left no year between the two likeliest
+    (FD-0438, 2026-12-02); the likeliest column with each other the answer lists offers its run, where the run's
+    columns together hold NAMED_RUN_MASS of the answer (the answer spreads over the years between, not its two ends)."""
     probabilities, mapping = fields.get("measure") or {}, record.options.get("measure") or {}
     read = {name: probabilities.get(option, 0.0) for option, name in mapping.items()}
     if not read or max(read.values()) <= 0.0:
@@ -750,17 +755,41 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
             if names.get(total) == likeliest and scores.get(likeliest, 0.0) > 0:
                 hold(table.id, members, scores[likeliest])
         held = tuple(position for position, name in names.items() if name in listed)
-        ends = sorted(held, key=lambda position: (-read[names[position]], position))[:2]
-        if len(ends) == 2 and sum(read[names[position]] for position in ends) >= NAMED_PEERS_MASS:
+        ranked = sorted(held, key=lambda position: (-read[names[position]], position))
+        for other in ranked[1:]:      # the likeliest column with each other the answer lists: either may be the run's far end
+            ends = (ranked[0], other)
             low, high = sorted(ends)
             for axis in table.table.axes:
                 run = tuple(position for position in axis.positions if low <= position <= high)
-                if axis.kind in (AXIS_PERIOD, AXIS_SEQUENCE) and low in axis.positions and high in axis.positions and len(run) > 2:
-                    hold(table.id, run, sum(scores.get(names[position], 0.0) for position in ends))
+                if axis.kind not in (AXIS_PERIOD, AXIS_SEQUENCE) or low not in axis.positions or high not in axis.positions or len(run) <= 2:
+                    continue
+                if sum(read.get(names[position], 0.0) for position in run if position in names) >= NAMED_RUN_MASS:
+                    term = sum(scores.get(names[position], 0.0) for position in ends)
+                    hold(table.id, run, term)
+                    for member, members_run in _member_runs(catalog, table, run):
+                        hold(member, members_run, term)
         if len(held) < max(NAMED_PEERS_LEAST, len(listed)) or sum(read[names[position]] for position in held) < NAMED_PEERS_MASS:
             continue
         if any(set(held) < set(peers) for peers in index.peer_sets):
             hold(table.id, held, sum(scores.get(names[position], 0.0) for position in held))
+    return out
+
+
+def _member_runs(catalog: Catalog, family, run: tuple[int, ...]) -> list[tuple[str, tuple[int, ...]]]:
+    """A family table's run of columns on each tab it merges: the columns of the same names there, in sheet order. The
+    API splits a column's probability between a family and its tabs (FD-0438: the run held on the family, whose merged
+    lines no tab's own line answers alone); a tab holding every column of the run reads it too."""
+    if family.kind != KIND_FAMILY:
+        return []
+    tabs = {line.tab for line in family.lines}
+    wanted = [family.columns[position].name.casefold() for position in run]
+    out = []
+    for table in catalog.tables:
+        if table.kind != KIND_TABLE or table.tab not in tabs:
+            continue
+        at = {column.name.casefold(): position for position, column in enumerate(table.columns)}
+        if all(name in at for name in wanted):
+            out.append((table.id, tuple(sorted(at[name] for name in wanted))))
     return out
 
 
