@@ -888,13 +888,15 @@ class _Search:
         """A cell blank or filled. "Plan types that have any SNP enrollees" over a number column no line leaves blank:
         filled keeps every line and says nothing there; where the column holds zeros, its filled lines are those not 0,
         read from the same words (regress/sets/fresh_dev FD-0524, 2026-12-01: the average of all nine plan types, zeros
-        and all, answered). By the cells alone."""
+        and all, answered). Blank is the same column's other side: "foods that contain no fat at all" over a number
+        column no line leaves blank keeps no line; where the column holds zeros, its blank lines are those at 0
+        (DataBench dev 056_Emoji/2, 2026-12-02: no such food, answered). By the cells alone."""
         column = Col(table.id, position)
         atom = index.atom_of(IsBlank(column, filled=filled), position)
-        if filled and position in index.number_columns:
+        if position in index.number_columns:
             every = (1 << len(table.lines)) - 1
-            if index.mask(atom.condition) == every and index.mask(Compare(column, EQ, 0.0)):
-                return Atom(Compare(column, NE, 0.0), position, atom.names)
+            if index.mask(IsBlank(column, filled=True)) == every and index.mask(Compare(column, EQ, 0.0)):
+                return Atom(Compare(column, NE if filled else EQ, 0.0), position, atom.names)
         return atom
 
     def line_compared_atoms(self, table: CatalogTable, index: TableIndex) -> list[Atom]:

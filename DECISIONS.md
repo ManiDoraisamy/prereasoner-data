@@ -5,6 +5,14 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## On a number column no line leaves blank, blank is its zeros (2026-12-02)
+
+"Are there any foods that contain no fat at all?" (DataBench dev 056_Emoji/2) reads as the lines whose Total Fat is
+blank: over a number column no line leaves blank that keeps no line, and the check answered no where foods at 0 g
+exist. The decoder already reads filled over such a column, where it holds zeros, as the lines not at 0 (FD-0524,
+2026-12-01); blank is now that column's other side, the lines at 0 (`engine/program/decoder.py` `_blank_atom`). By the
+cells alone: a column with a blank cell keeps blank, and one holding no zero too.
+
 ## A number stated under a magnitude is read in the unit each table writes its figures in (2026-12-02)
 
 Government tables often count thousands or millions: Washington's tax collections are "Fiscal Years 2020 to 2024

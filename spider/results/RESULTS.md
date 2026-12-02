@@ -9,6 +9,39 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## On a number column no line leaves blank, blank is its zeros: DataBench dev 270 -> 272 and fresh dev 383 -> 384, none lost (2026-12-02)
+
+- **The change** (DECISIONS.md, same date).
+- **Measured**, recorded answers, on 553b6970 without and with it: DataBench dev the chosen answer right 270 -> 272 of
+  300 (056_Emoji/2 "foods that contain no fat at all", 056_Emoji/3 "foods that do not contain protein"; none lost;
+  050_ING/2 stays right, now marked very likely wrong), unwarned and wrong 13 -> 12; WikiTableQuestions dev 241 -> 241,
+  unwarned 27 -> 27 (one answer's mark rose); fresh dev, each workbook whole, 383 -> 384 (FD-0039), unwarned 45 -> 45;
+  messy and the demo exactly as before. References kept from these runs.
+
+## 553b6970 as the Sheets sidebar sends each workbook: fresh dev 415 -> 420 right, unwarned and wrong 36 -> 33 (2026-12-02)
+
+- **Measured**, recorded answers, every fresh dev workbook as the sidebar sends it (tab in view first, eight tabs a
+  read), on 6aec98f2 + the size of a difference against 553b6970 (the header rules and each table's unit added): right
+  or likely wrong and right 415 -> 420 of 507 (FD-0043, FD-0174 and the IRS's FD-0418, FD-0423 by the header rules,
+  FD-0403 and FD-0456 by the tables' units; FD-0428 lost, a question that moved in every run of the day), unwarned and
+  wrong 36 -> 33. Marks: very likely correct 147 answers (146 right), likely correct 290 (258), likely wrong 26 (16),
+  very likely wrong 38 (5); 6 not answered (the hospital workbook's wide tab past 256 columns).
+- **Released** (engine prereasoner-api-00429-paf at 100% through `infra/shift_traffic.sh`, both engine jobs on its
+  image, Hosting from its web/): Chrome gate, the existing conversations' 78 answers and a fresh pass's 102 equal the
+  last gate's word for word (101 of 102). The scale call costs 0.2 to 0.27 s per preparation, beside the dates call.
+  The unseen set's launch read, totals only: 135 / 158 / 165 of 208 (first, as served, with every likely-wrong answer
+  retried; 07dffa12 133 / 154 / 164).
+
+## Each table's unit asked from all its title lines, not its name alone: on the 47 fresh dev questions that state a magnitude 38 -> 37, not kept (2026-12-02)
+
+- **The change** (`engine/program/closed.py` scale_record): the scale question sent each table's title lines over its
+  header (up to four) where it sent the table's name, so the Census Bureau's trade history, whose "In millions of
+  dollars" stands on the line under its name, would be read in millions.
+- **Measured**, the 47 questions as the Sheets sidebar sends them, recorded answers, against 553b6970: the chosen
+  answer right 38 -> 37, unwarned and wrong 6 -> 5. FD-0246 still not answered (its reading takes the line before);
+  FD-0534 lost: the VA's veteran projections write "Numbers from this table should be reported to the nearest 1,000"
+  over their header, read as a table of thousands, and "under 12 million" became under 12,000. Not kept.
+
 ## A number stated under a magnitude read in each table's unit: on the 47 fresh dev questions that state one, 35 -> 38 answers right, unwarned and wrong 7 -> 6, none lost (2026-12-02)
 
 - **The change** (DECISIONS.md, same date).
