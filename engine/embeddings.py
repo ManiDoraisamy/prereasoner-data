@@ -13,6 +13,7 @@ cosine similarity == dot product. 384-dim. CPU-fine (33M params).
 """
 from __future__ import annotations
 import re
+import threading
 import numpy as np
 
 from engine.model_revisions import BGE_MODEL_ID as _MODEL_ID, BGE_REVISION as _MODEL_REVISION
@@ -47,8 +48,12 @@ def demonym_stems(name):
 
 
 class Embedder:
-    """Lazy singleton around bge-small. `.encode(texts) -> (n, 384) float32`, L2-normalized rows."""
+    """Lazy singleton around bge-small. `.encode(texts) -> (n, 384) float32`, L2-normalized rows. Built once whatever
+    threads ask first (a question beside a workbook's background preparation, or the warm-up: two model builds at once
+    touch process-wide torch state), and its tokenizer takes one call at a time, as engine/named/backbone.py's does."""
     _inst = None
+    _building = threading.Lock()
+    _tokenizing = threading.Lock()
 
     def __init__(self):
         import torch
@@ -64,7 +69,9 @@ class Embedder:
     @classmethod
     def get(cls):
         if cls._inst is None:
-            cls._inst = cls()
+            with cls._building:
+                if cls._inst is None:
+                    cls._inst = cls()
         return cls._inst
 
     def encode(self, texts, batch=64):
@@ -77,8 +84,9 @@ class Embedder:
         with torch.no_grad():
             for i in range(0, len(texts), batch):
                 chunk = [("" if t is None else str(t)) for t in texts[i:i + batch]]
-                enc = self.tok(chunk, padding=True, truncation=True, max_length=32,
-                               return_tensors="pt").to(self.mdl.device)
+                with self._tokenizing:
+                    enc = self.tok(chunk, padding=True, truncation=True, max_length=32, return_tensors="pt")
+                enc = enc.to(self.mdl.device)
                 cls = self.mdl(**enc).last_hidden_state[:, 0]          # [CLS]
                 cls = torch.nn.functional.normalize(cls, p=2, dim=1)
                 out.append(cls.cpu().numpy().astype(np.float32))

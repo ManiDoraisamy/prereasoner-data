@@ -1550,6 +1550,13 @@ def prepare_sheets_in_background(resolver, tables, conversation, vectors=True):
         except Exception as error:                   # noqa: BLE001 - the question prepares instead
             print(f"[prepared] background preparation skipped: {type(error).__name__}", flush=True)
 
+    # The planner's modules are first imported here, in the caller's thread. Imported for the first time by this
+    # worker and by the question at once (engine.sheet from one end, engine.program from the other, each importing
+    # the other's), one thread was handed engine.sheet.model half initialized and a process's first question
+    # answered that it could not plan (the release build of a4b1a8da, 2026-12-03).
+    import engine.program.answer  # noqa: F401
+    import engine.sheet  # noqa: F401
+
     worker = threading.Thread(target=run, name="prepare-sheets", daemon=True)
     worker.start()
     return worker

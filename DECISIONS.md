@@ -5,6 +5,54 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## What two threads of one process share is used by one of them at a time (2026-12-03)
+
+Since 2026-12-02 a question starts its tables' preparation in a thread of its own, beside its first steps
+(`engine/prepared.py` `prepare_sheets_in_background`). Two things both threads used were not safe to use at once, and
+when the question's thread lost, it answered "I couldn't reliably plan this combined analysis":
+
+- **A tokenizer takes one call at a time.** A fast tokenizer keeps its truncation and padding as state and rewrites
+  it when a call asks for another; two threads in it fail "Already borrowed" or read a text at the other call's
+  length. `engine/encoder.py` has held its tokenizer so since 2026-10; `engine/named/backbone.py` `TextBackbone` (the
+  stock bge-m3 reading) and `engine/embeddings.py` `Embedder` now hold theirs the same way, the forward pass outside
+  the lock. The embedder is also built once whatever threads ask for it first.
+- **The planner's modules are imported before a preparation thread starts.** `engine.sheet` and `engine.program`
+  import each other's modules; imported for the first time from both ends by two threads, one was handed
+  `engine.sheet.model` half initialized. The caller's thread imports them before it starts the worker.
+
+A third thing shared between threads gets the same treatment where it is owned, not a guard at its callers.
+Measured: `spider/results/RESULTS.md`, 2026-12-03.
+
+## The key head's labels are judged on both halves and audited before promotion, and it reads what a child's header says of itself (2026-12-03)
+
+The owner asked why the key head alone had never been measured against the Decisions API alone, and ordered every
+training label checked before a fit. Measured as it stood (2026-11-30's head): alone it found 265 of Spider's 391
+held-out keys with 4 wrong, the Decisions API alone 299 with 12, the two together as served 303 with 5.
+
+- **A key is true when its database declares it or two judges both call it real, on both halves and both corpora.**
+  Only the pairs a detector found on Spider's held-out half had been judged, so the fitted half taught real keys the
+  databases do not declare as none (hr_1 `departments.location_id -> locations.location_id`, car_retails
+  `orderdetails.ordernumber -> orders.ordernumber`), and BIRD's held-out "wrong" keys were mostly real. 819 more pairs
+  were read by two judges with each database's tables beside them; a pair they do not agree on teaches nothing and is
+  counted apart (`training/keys/features.py` `truth`, `verdicts`; `training/keys/fit.py`).
+- **A fit is audited before it can be promoted** (`training/keys/audit.py`; `promote.py` refuses a head without the
+  audit of the labels it was fitted on). The audit fails while any fitted candidate the fit itself holds a key, out
+  of fold, at 0.3 or more is labelled none without two judges having read it: the defect above, as a check that runs.
+- **The head reads the child's header by itself** (`engine/relations.py` `KeyHead.reference`, the feature
+  `child_reference`): a logistic reading of the header's bge-m3 vector, fitted on which child columns are a key's.
+  A quantity's few small values fall inside an unrelated table's ids exactly as a reference's do; the similarity of
+  the two names does not tell them apart (a real key's names often differ: `Striker -> Player_Id`), and neither do
+  rival tables. What the header means does: `qty` 0.07, `customer id` 0.70. No word list: the reading is learned.
+- **Served as before**: the head decides a key alone at 0.95, and the Decisions API is asked about a child it leaves
+  open. With the new head that finds more keys on every held-out reading with wrong keys level, and sends two fifths
+  fewer calls. The head alone now finds more keys than the Decisions API alone with a fifth of its wrong ones, and
+  more than production's two together except on Spider's two readings with their own headers (279 against 303);
+  dropping the call for keys is the owner's to rule on, and is not done here.
+- Not kept: the head refitted on the judged labels without the header reading (k6). It found more keys and held
+  measures inside id ranges as keys (`order_items.qty -> warehouse.wh_id` 0.98, over its threshold).
+
+Measured: `spider/results/RESULTS.md`, 2026-12-03.
+
 ## The knowledgebase's person tables checked against Wikidata, row by row (2026-12-03)
 
 The owner's order (2026-12-03): delete the wrong rows of the person tables, or fix them. knowledgebase."politician"

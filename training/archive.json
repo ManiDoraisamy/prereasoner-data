@@ -358,6 +358,27 @@
    "restore": "repo",
    "weights": "all"
   },
+  "keys-20261203": {
+   "bytes": 127382372,
+   "exclude": [],
+   "files": 138,
+   "note": "training/keys at the 2026-12-03 promotion of the key head (engine/data/key_head.json a8219a12): the inputs with the two judges' verdicts on 819 more undeclared pairs of both corpora and both halves (judge/ INSTRUCTIONS.md, chunks 03-09 with each database's tables, the 60 blind controls), and experiment k7 (features with each child header's vector, bge-m3 vector store, the heads of seeds 0-2, out-of-fold probabilities, the audit, the held-out measurements and the Decisions answers they recorded, scripts/ that pooled the pairs for judging and run the head of 2026-11-30 on the same matrix, logs/, k6_records/ of the fit without the header reading, not kept)",
+   "packed": "2026-12-03",
+   "packed_from": [
+    "training/keys/data/inputs",
+    "training/keys/data/k7"
+   ],
+   "parts": [
+    {
+     "bytes": 107841735,
+     "path": "keys-20261203/part-0000.tar.zst",
+     "revision": "bb52d445966302e7af8cc90b383d10ab4da3fe0e",
+     "sha256": "85ae124df513a626e5a7a021d59dc68e30fd2673074752a9fede3a8c9c3c63e1"
+    }
+   ],
+   "restore": "repo",
+   "weights": "all"
+  },
   "local-code": {
    "bytes": 18576005,
    "exclude": [],

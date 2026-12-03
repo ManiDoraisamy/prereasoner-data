@@ -4,14 +4,20 @@ engine/data/key_head.json.
 1. ``features``: every candidate key of Spider's and BIRD's training databases (data/inputs/, the archive group
    ``keys``), in each reading (``READINGS``: as the database has it; its key values written another way; and its key
    headers neutral too), its features as engine/relations.py key_pairs computes them for a served
-   request, and its label: a declared key, or for Spider one both judges call real (data/inputs/judge/). Text cells
-   read by meaning take their bge-m3 vectors from a store (data/<experiment>/vectors.npz) the step fills as it needs.
-2. ``fit``: gradient-boosted trees on the fitted half (all of Spider's calibration databases and half of BIRD's, by a
-   hash of the database's name), the threshold chosen on that half, scored on the held-out halves beside today's
-   detector; the trees written as engine/relations.py KeyHead reads them.
+   request, with each candidate child header's vector. A key is true when its database declares it or two judges
+   both call it real (data/inputs/judge/: the undeclared pairs that look like keys, of both corpora and both halves).
+   Text cells read by meaning take their bge-m3 vectors from a store (data/<experiment>/vectors.npz) the step fills
+   as it needs.
+2. ``fit``: the header reading (a logistic reading of a child header's vector: does a column so headed refer to
+   another table's rows) and gradient-boosted trees on the fitted half (half of Spider's and of BIRD's databases, by a
+   hash of the database's name), the threshold chosen on that half, scored on the held-out halves; both written as
+   engine/relations.py KeyHead reads them.
 3. ``measure``: the detector as served (the head, then the Decisions API with the value check) on the held-out halves,
    in MEASURED, the API's answers recorded by body.
-4. ``promote``: the fitted head into engine/data/key_head.json, pinned in engine/data/weights_manifest.json.
+4. ``audit``: the labels the fit read, before any promotion: no fitted candidate the fit itself holds a key is left
+   labelled none without two judges having read it, and no judged pair is half judged.
+5. ``promote``: the fitted head into engine/data/key_head.json, pinned in engine/data/weights_manifest.json; it refuses
+   a head whose labels' audit has not passed.
 
 Every step writes under training/keys/data/ (gitignored) until ``promote``."""
 

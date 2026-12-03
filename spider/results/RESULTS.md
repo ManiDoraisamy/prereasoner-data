@@ -9,6 +9,185 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A process's first question beside its tables' preparation: it could not plan in 2 fresh processes of 3; with one tokenizer call at a time and the planner's modules imported first, 0 of 5 (2026-12-03)
+
+Found by the release build of a4b1a8da (Cloud Build 4726954d): its live product suite failed
+`tests.test_question_families` on its first question, "total amount in Europe in GBP" over the demo's customer
+orders (one table, no key), answered "I couldn't reliably plan this combined analysis. Please try again." The same
+question passed in e098b282's build, whose log holds one `[prepared] background preparation skipped: RuntimeError`:
+the same collision, lost by the other thread, where it is only logged.
+
+- **Reproduced** on the workstation in a fresh process (the question served once through
+  `KnowledgeReasoner.serve` on a new conversation, the probe's cause printed): 2 runs of 3 failed, one on
+  `RuntimeError: Already borrowed` from the bge-m3 tokenizer (`engine/named/backbone.py` `text_tokens`, the question's
+  thread, while the preparation thread encoded), one on `ImportError: cannot import name 'Cell' from partially
+  initialized module 'engine.sheet.model'` (both threads importing the planner for the first time); the third
+  answered, with the preparation thread's `RuntimeError` logged.
+- **With the change** (DECISIONS.md, same date): 5 fresh processes of 5 answer 1,887.528, and no preparation is
+  skipped. `tests/test_program.py` holds the three cases (a tokenizer entered by three threads: 86 calls began while
+  another was inside without the lock, none with it; the modules whole when the worker starts; one embedder built
+  for four threads).
+- **In production**: no `[prepared] background preparation skipped` line in three days of the engine's logs. The
+  question's side of the collision writes no line, so how often a first question was answered so is not known; an
+  instance that has answered a question has the modules imported, which leaves the tokenizer.
+
+## The key head fitted on judged keys with a reading of the child's header: on the held-out halves of Spider's and BIRD's training databases, served as before (the head at 0.95, then the Decisions API), 1,458 keys right and 50 wrong over the eight readings against 1,270 and 46; alone, with no Decisions call, 1,363 and 18, against the Decisions API alone at 1,256 and 98 (2026-12-03)
+
+At the commit that lands it (`engine/relations.py`, `training/keys/`, `engine/data/key_head.json` sha256 a8219a12...,
+experiment k7). The owner asked why the head alone had never been measured against the Decisions API alone, and
+ordered every training label checked before any fit. No GPU: the head is trees and one logistic layer, fitted on CPU.
+
+**What was wrong with the labels.** A key was true when its database declares it; only the undeclared pairs a detector
+found on Spider's HELD-OUT half had ever been judged (375 pairs, 2026-11-30). So the fitted half taught real keys as
+none (hr_1 `departments.location_id -> locations.location_id`, car_retails `orderdetails.ordernumber ->
+orders.ordernumber`, movies_4 `movie_keywords.movie_id -> movie.movie_id`), the head held `apartment_bookings.apt_id
+-> apartments.apt_id` at 0.32 and `department.mgr_ssn -> employee.ssn` (three nine-digit numbers, all held) at 0.06,
+and BIRD's held-out "wrong" keys were mostly real ones: of the 30 the served detector was charged with, 3 are wrong.
+
+**Judging.** 819 undeclared pairs that look like keys, of both corpora and both halves, each read by two judges
+(Claude Opus 5.5 and Claude Fable 5.2, one database's tables beside each pair, `training/keys/data/inputs/judge/`
+INSTRUCTIONS.md, chunks 03 to 09): pairs the parent holds under the same header, pairs either head or the Decisions
+API takes, and, after each refit, the fitted negatives the fit itself holds a key out of fold. Both judges right 150,
+both wrong 522, 147 undecided (mostly one-to-one detail tables: mondial_geo's `politics` beside `country`), left
+out of the fit and counted apart. Sixty pairs of the 2026-11-30 judging were read again blind: the 30 wrong ones wrong
+again, 25 of the 30 right ones right and 5 undecided under the one-to-one clause, none reversed; their earlier verdicts
+stand. `training/keys/audit.py` now fails a fit that leaves a fitted candidate it holds at 0.3 or more labelled none
+unjudged, and `promote.py` refuses a head without that audit (four rounds of judging until it passed).
+
+**The header reading.** Refitted on the judged labels alone (k6), the head found more keys but held a measure whose
+few small values fall inside an id range a key: BIRD's `sales.quantity -> customers.customerid` 0.86, cars'
+`data.horsepower -> price.id` 0.95, and the regression suite's six-row `order_items.qty -> warehouse.wh_id` 0.98 (0.92
+before). Rival tables are not what it lacked (0.93 with two more tables holding the values). It lacked what the
+child's header says of itself: the feature `child_reference`, a logistic reading of the header's bge-m3 vector
+fitted on the fitted half's child columns (a key's child or not), out of fold by database for the trees. It reads
+qty 0.07, quantity 0.10, amount 0.09, customer id 0.70, store id 0.60. With it (k7): `qty -> wh_id` 0.51, a 0/1 flag
+inside a two-row lookup 0.52, and six order lines' `customer_id -> customers.id` 0.998.
+
+**Held out** (70 Spider databases, 394 true keys: declared and judged real; 35 of BIRD, 226), right / wrong, every
+reading through `python -m training.keys.measure k7` (the production head through
+`training/keys/data/k7/scripts/keys_measure_old.py`, which runs the trees of eb308f7d on the same matrix; the judged
+pairs, the fit, its audit and every report are the archive's group `keys-20261203`):
+
+| reading | production: the old head at 0.95, then the API | the Decisions API alone | the new head alone at 0.75 | the new head at 0.95, then the API (promoted) | at 0.75, then the API |
+|---|---|---|---|---|---|
+| Spider, as they are | 303 / 5 | 299 / 12 | 279 / 0 | 308 / 3 | 310 / 3 |
+| Spider, key values written another way | 300 / 3 | 281 / 11 | 276 / 0 | 303 / 4 | 304 / 4 |
+| Spider, and neutral key headers | 174 / 14 | 155 / 20 | 187 / 4 | 196 / 11 | 214 / 12 |
+| Spider, every table cut to 8 rows | 141 / 7 | 137 / 13 | 200 / 4 | 212 / 6 | 218 / 6 |
+| BIRD, as they are | 110 / 3 | 120 / 8 | 126 / 4 | 132 / 5 | 135 / 7 |
+| BIRD, key values written another way | 106 / 3 | 115 / 8 | 126 / 4 | 134 / 6 | 136 / 8 |
+| BIRD, and neutral key headers | 86 / 5 | 96 / 12 | 109 / 4 | 111 / 9 | 120 / 11 |
+| BIRD, every table cut to 8 rows | 50 / 6 | 53 / 14 | 60 / 2 | 62 / 6 | 66 / 5 |
+| all eight | 1,270 / 46 | 1,256 / 98 | 1,363 / 18 | 1,458 / 50 | 1,503 / 56 |
+
+- **The Decisions API alone** is `--head-floor 1.01 --ask-floor 0`: the head takes no key and every candidate holding
+  0.9 of the child's values is asked about (asked about every candidate, `--value-floor 0.5`: Spider as they are
+  297 / 21). The head alone finds more keys than it on six readings and makes fewer wrong ones on all eight; on
+  Spider's two readings with their own headers it finds 279 and 276 with none wrong against 299 and 281 with 12 and
+  11 (as they are at 0.30, by the fit's own sweep: 300 / 8).
+- **Served as before** (one changed variable, the head): more keys on every reading, most on small tables (8 rows:
+  141 -> 212), wrong keys level in all (46 -> 50; BIRD's three fuller readings 11 -> 20, Spider's 29 -> 24). The
+  Decisions calls of the eight readings: 596 -> 360.
+- **The head alone**, with no Decisions call for keys, finds 93 more keys than production over the eight readings
+  with 28 fewer wrong, and 24 fewer on each of Spider's two readings with their own headers. Dropping the call is a
+  change of the detector's design, not made here.
+- The operating points are read on the held-out halves, as on 2026-11-30: there is no third split. 0.95 is the
+  threshold production served; the fit's own out-of-fold choice moved between 0.65 and 0.75 across the judging rounds.
+- **Seeds.** The fit's early stopping holds a seeded tenth out: seeds 0, 1 and 2 alone at 0.75, by the fit's own
+  sweep, find 279, 281 and 282 of Spider's keys as they are with none wrong, and 127, 128 and 124 of BIRD's with 4, 3
+  and 4 (the head before, under the labels of 2026-11-30: 158 / 0 at 0.95, 265 / 4 at 0.65).
+- **What the judges saw in the sources** (kept as the databases have them): mondial_geo's and works_cycles' tables
+  with their header as a data row, mondial_geo's `geo_island` with shifted columns, composite declared keys listed a
+  column at a time (`takes.sec_id -> section.sec_id`), two pairs declared both ways (beer_factory, movie_platform),
+  cars' `data.ID -> price.ID` declared the wrong way round.
+- **As served.** `tests.test_compose` on a live Postgres 46 of 46 with the new case (six order lines: `units ->
+  customers.id` under the threshold, `customer_id -> customers.id` over it); the hermetic `tests.run_all` and
+  `regress.run_regression --offline` pass. The demo gate (`tests.test_datasets`, live): its 92 prompts and follow-ups
+  pass (14 chat follow-ups are the browser's), and its requests ask the Decisions API about a key 3 times where they
+  asked 5. The dev replay (`regress.run_dev_decisions --sets messy,freshdev`, recorded answers): messy 120 at exact
+  parity, fresh dev 507 with the one question HEAD already reads off its reference (FD-0510, its choice
+  probabilities), no call missing, so no question's records moved. Not measured: a real workbook of several
+  related tables whose keys nobody declared; neither set holds one with judged keys.
+
+## Releases 3993f76c and e098b282: the titles reverted, a stated currency the path cannot offer declines; Chrome gates (2026-12-03)
+
+- 3993f76c (engine prereasoner-api-00444-xeb): the existing conversations' 78 answers, 74 word for word as 8076ece6's
+  gate and 4 currency conversions moved 0.27% by the ECB rates refreshed at 16:31 UTC.
+- e098b282 (engine prereasoner-api-00447-non, with 78156e73's `cell_parts` and the currency rule of DECISIONS.md, same
+  date): its build's live suite passes `tests.test_geo` 71 of 71 (the build of 78156e73 failed it on "total order
+  amount in KWD"); the existing conversations' 78 answers, 69 word for word as 3993f76c's gate and 9 currency
+  conversions within 1%.
+- 8076ece6 as served, before the revert (its sidebar loss is the entry on the titles): the unseen set's launch read
+  132 / 158 / 169 of 208, fresh dev as the Sheets sidebar sends it 411 / 438 / 445 of 507, messy 110 / 113 / 111 of
+  120, the public sets 1,113 / 1,167 / 1,199 of 1,450 (built 1,254), the judge half 113 / 126 / 135 of 186. Records of
+  the public runs: `regress/sets/public/records/2026-12-03-8076ece6`, and 553b6970's
+  (`regress/sets/public/records/2026-12-02-553b6970`), kept late.
+
+## Where WikiTableQuestions answers are lost, on 3,000 training questions: never built 230 (7.7%), built and not chosen 331 (11.0%); the choice follows the decoder's order (2026-12-03)
+
+- **Measured**: `regress.run_public --set wtq-train` on main (78156e73 for 2,400 questions after the first 600, c971bed7
+  for the first 600; no change of the day moves a WikiTableQuestions table; records
+  `regress/sets/public/records/2026-12-03-wtqscale` and `2026-12-03-wtqfind`), the engine alone: right 2,439 of 3,000
+  (81.3%), the right reading among the fifty candidates 2,770 (92.3%). The test sample of 1,000 stands at 762 right
+  and 864 built; the training questions are the ones the rules were found on.
+- **By the family of SQUALL's query** (a question counts in each family its query has; never built / built and not
+  chosen, of the family's questions): count 981: 83 / 112; a number part 1,251: 69 / 119; nested 489: 45 / 86 (27%
+  lost, the most of the large families); arithmetic 346: 48 / 50; line position 282: 14 / 36; group by 144: 21 / 16;
+  in list 154: 21 / 15; plain 263: 5 / 22. Small families near half lost: two number parts 32: 7 / 9; a text's
+  length 15: 8 / 6; a year's first and last 11: 7 / 2.
+- **The marks on the losses**: of the 230 never built, 134 carry a correct mark (120 likely, 14 very likely); of the
+  331 built and not chosen, 149 do. In 159 of the 331 the right reading got under 0.05 of the choice's probability;
+  in 73 it had at least half the winner's.
+- **The choice follows the listing's order.** Chosen, by the place of the first listed reading that returns the right
+  answer: place 0: 1,362 of 1,401 (97%); 1-2: 467 of 531 (88%); 3-4: 184 of 221 (83%); 5-9: 217 of 277 (78%); 10-19:
+  134 of 192 (70%); 20 or later: 75 of 148 (51%). By the share of the listed readings that return it: under a tenth
+  516 of 682 (76%), six tenths or more 254 of 262 (97%). The instruction tells the choice the readings stand in the
+  decoder's order; both the order and how many readings repeat one answer move what it picks.
+
+## One option per distinct answer in the choice: WikiTableQuestions' training find questions 479 -> 462 of 600; not kept (2026-12-03)
+
+- **Tried** (a scratch worktree, never on main): the choice offered the first listed reading of each distinct answer in
+  place of every reading (up to fifty, many returning one answer), so a right answer far down the list moves up.
+- **Measured**, e098b282 without and with it (records `regress/sets/public/records/2026-12-03-oneper`), the 600
+  training find questions: right 479 -> 462 (17 won, 34 lost), built
+  557 both; by the place of the first right reading: place 0: 257 -> 252 of 268, 1-4: 137 -> 133 of 162, 5-19: 76 ->
+  66 of 99, 20 or later: 9 -> 11 of 28. The readings that repeat an answer are evidence the choice uses: it loses
+  without them. Wrong answers under a correct mark 65 -> 44, and very likely correct 59 right of 59 (73 of 75): the
+  shorter list makes the choice more cautious, not more often right. Not kept.
+
+## Fitted per-slot weights for the decoder's order: no ceiling on the training questions; not pursued (2026-12-03)
+
+- **Read** offline (no API call): each listed candidate's sum of the reading's scores per slot, dumped from a scratch
+  worktree for 645 training questions with a right reading listed; a conditional logit over each question's listing,
+  out of fold by question. The first listed candidate returns the right answer for 445 (69.0%); by fitted slot
+  weights 439 (68.1%); with the listed place as one more feature 457 (70.9%). The choice picks right 564 (87.4%).
+  The decoder's every weight is 1; a fit does not order the listing better, and the choice already reads past the
+  order. Not pursued.
+
+## The never-built training questions are a long tail of query shapes (2026-12-03)
+
+- Of the 3,000 training questions, 230 have no candidate that returns the right answer. By the shape of SQUALL's query
+  (columns, values and numbers made anonymous) they fall in 187 shapes; the largest: a year's span inside one cell
+  ("how long did william inge live?", `maximum_year - minimum_year`) 5 of its 5; a text's length 4 of 6; the month of
+  most lines 3 of 6; a list cell equal to a value 3 of 9. The common shapes are built nearly always (a value's row 180
+  of 184, a count over a number 31 of 35, the top of an order 182 of 185): what fails there is one question's reading
+  of its column or value, not a construct the builder lacks. No one construct opens more than 5 of 3,000.
+
+## The sheet compiler's header lines on 1,223 statistical tables with annotated headers (HiTab's training tables): the annotation's lines for 57%, its lines and a units line for about nine in ten (2026-12-03)
+
+- **Why**: fresh dev's and the unseen set's workbooks are government statistical tables, and the line model that
+  calls a line a header was fitted on Enron's business workbooks (training/sheet). Before fitting it on such tables,
+  its reading was measured on tables that carry a header annotation: HiTab's training tables from Statistics Canada
+  and the NSF, each as the tab a client sends (its title on line 1), the compiler's header lines against the rows of
+  HiTab's top header tree (`top_root`; `top_header_rows_num` counts the title on part of the tables and is not used).
+- **Measured**, main at e098b282, 1,223 tables: the compiler's header lines are the annotated ones for 694 (56.7%);
+  for 449 (36.7%) it takes more lines, and of the 464 lines it adds, 413 are one text spanning the figure columns
+  under the header ("percent", "number": the units line, which the compiler reads into the columns' names and HiTab
+  files under the row labels), 25 a section heading, 26 a line of several texts; fewer lines 44 (3.6%), other lines
+  36 (2.9%). HiTab's Wikipedia half (1,296 tables): 1,123 (86.7%) exact, 162 with more lines. About one statistical
+  table in eleven has header lines that differ in substance from its annotation: the header decision is not what
+  separates the engine from these tables, and no fit of the line model was run.
+
 ## The typed column head's training columns audited and rebuilt: on the real workbook columns, now a test no fit and no cut reads, 85 right and 35 wrong against the Decisions API's 88 and 30; as served it joins what the head in production joins; not promoted (2026-12-03)
 
 - **The audit** (the owner's order, 2026-12-03: every token of the training columns checked, everything fixed at once,

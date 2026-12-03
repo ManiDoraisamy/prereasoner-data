@@ -300,8 +300,10 @@ replay. The legacy Wikidata schema migration is still pending.
    is weighed against every column of another whose cells are all filled and distinct and that holds half its values
    by format (a number by its value, a day by its date, a text by its letters and digits without case) or by meaning
    (each cell's nearest parent value on bge-m3); gradient-boosted trees (`engine/data/key_head.json`, fitted by
-   `training/keys` on Spider's and BIRD's training databases) read the shares, the shape of both columns and the bge-m3
-   similarities of their names, and decide a key alone at 0.95 or more; for a child column they leave undecided, one
+   `training/keys` on Spider's and BIRD's training databases) read the shares, the shape of both columns, the bge-m3
+   similarities of their names and what the child's header says of itself (the head's own linear reading of the
+   header's bge-m3 vector: does a column so headed refer to another table's rows; it tells a quantity whose few
+   values fall inside an id range from a reference), and decide a key alone at 0.95 or more; for a child column they leave undecided, one
    closed Decisions question among its candidates holding 90% of its values, taken at 0.65. A key whose values equal
    the parent's only once their format or meaning is read is `mapped`: the equi-joins (planning, compose, saved
    references) do not take it, and the request's links join it through its mapping (`key_mapping`). `relate` merges

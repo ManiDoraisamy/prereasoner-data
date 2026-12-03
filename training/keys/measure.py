@@ -5,8 +5,13 @@ cells' bge-m3 vectors come from the experiment's store (training.keys.features S
 the experiment's recorded calls (calls/, by the body's hash: regress/eval_sets.py CallStore), and with --record a body they
 lack is sent to the API and kept.
 
-usage: python -m training.keys.measure EXPERIMENT [--head CANDIDATE.json] [--decide-floor P] [--ask-floor P] [--question TEXT]
-                                          [--record]"""
+The head alone is ``--ask-floor`` over 1 (no child is asked about); the Decisions API alone is ``--head-floor`` over 1
+with ``--ask-floor 0`` (the head takes no key, and every candidate that holds the value floor of the child's values is
+asked about), and with ``--value-floor`` at engine/relations.py CANDIDATE_SHARE it is asked about every candidate. A live
+call that fails is counted (``failed``): its children are left out, as serving leaves them.
+
+usage: python -m training.keys.measure EXPERIMENT [--head CANDIDATE.json] [--head-floor P] [--decide-floor P] [--ask-floor P]
+                                          [--value-floor P] [--question TEXT] [--record]"""
 from __future__ import annotations
 
 import argparse
@@ -34,6 +39,10 @@ def main(argv: list[str] | None = None) -> None:
                                                              "(engine/relations.py DECIDE_FLOOR) for this measurement")
     parser.add_argument("--ask-floor", type=float, help="the head's probability a candidate needs for the Decisions API to be asked "
                                                           "about it (engine/relations.py ASK_FLOOR) for this measurement")
+    parser.add_argument("--head-floor", type=float, help="the head's probability at which it takes a key without the API (the "
+                                                           "head's own threshold) for this measurement")
+    parser.add_argument("--value-floor", type=float, help="the share of a child's values a parent must hold for the Decisions API "
+                                                            "to be asked about it (engine/relations.py VALUE_FLOOR) for this measurement")
     parser.add_argument("--question", help="the closed question asked of a child column (engine/relations.py KEY_QUESTION, "
                                            "with {column} and {table}) for this measurement")
     parser.add_argument("--record", action="store_true")
@@ -44,9 +53,13 @@ def main(argv: list[str] | None = None) -> None:
         relations.DECIDE_FLOOR = args.decide_floor
     if args.ask_floor is not None:
         relations.ASK_FLOOR = args.ask_floor
+    if args.value_floor is not None:
+        relations.VALUE_FLOOR = args.value_floor
     folder = DATA / args.experiment
     if args.head:
         relations._HEAD = relations.KeyHead(args.head)
+    if args.head_floor is not None:
+        relations.key_head().threshold = args.head_floor
     prepared.WORD_ENCODER = Store(folder)
     calls = CallStore(folder / "calls", batch=f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}" if args.record else None)
     sent = Counter()
@@ -60,7 +73,11 @@ def main(argv: list[str] | None = None) -> None:
             return held
         if not args.record:
             raise llm.LLMUnavailable(f"no recorded answer for {digest[:12]}: run with --record")
-        answer = live(payload)
+        try:
+            answer = live(payload)
+        except Exception:
+            sent["failed"] += 1
+            raise
         calls.keep(digest, answer)
         sent["sent"] += 1
         return answer
@@ -92,9 +109,12 @@ def main(argv: list[str] | None = None) -> None:
     if prepared.WORD_ENCODER.added:
         prepared.WORD_ENCODER.save()
     name = (f"measure-{Path(args.head).stem if args.head else 'promoted'}-{relations.DECIDE_FLOOR:g}-ask{relations.ASK_FLOOR:g}"
-            f"{'-question' if args.question else ''}.json")
-    (folder / name).write_text(json.dumps({"head": str(args.head or relations.KEY_HEAD), "decide_floor": relations.DECIDE_FLOOR,
-                                           "ask_floor": relations.ASK_FLOOR, "report": report, "calls": dict(sent)}, indent=1), encoding="utf-8")
+            f"{'' if args.head_floor is None else f'-head{args.head_floor:g}'}"
+            f"{'' if args.value_floor is None else f'-value{args.value_floor:g}'}{'-question' if args.question else ''}.json")
+    (folder / name).write_text(json.dumps({"head": str(args.head or relations.KEY_HEAD), "head_floor": relations.key_head().threshold,
+                                           "decide_floor": relations.DECIDE_FLOOR, "ask_floor": relations.ASK_FLOOR,
+                                           "value_floor": relations.VALUE_FLOOR, "report": report, "calls": dict(sent)}, indent=1),
+                                          encoding="utf-8")
 
 
 if __name__ == "__main__":

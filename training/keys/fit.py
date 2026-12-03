@@ -1,15 +1,26 @@
 """Fit the key head on an experiment's features (training.keys.features) and score it out of sample.
 
-The fitted half is every database of Spider and of BIRD that training.keys.features held_out leaves out; the held-out
-halves are scored, each child column taking its most probable parent at the threshold or more, against the true keys
-(Spider's: declared and judged real, a found key the judges left undecided counted apart; BIRD's: declared, so a real
-key BIRD does not declare counts as wrong). The threshold is chosen on out-of-fold probabilities of the fitted half
+The fitted half is every database of Spider and of BIRD that training.keys.features held_out leaves out, each candidate
+labelled by training.keys.features truth (declared or judged real; a pair the judges left undecided teaches nothing and
+is left out of the fit); the held-out halves are scored, each child column taking its most probable parent at the
+threshold or more, against the true keys, a found key the judges left undecided counted apart. The threshold is chosen
+on out-of-fold probabilities of the fitted half
 (five folds by database), over every reading: the one at which found keys right less COST times those wrong is most.
 
-The trees are HistGradientBoostingClassifier's, written as engine/relations.py KeyHead reads them (head.json), with the
-probabilities KeyHead computes checked against scikit-learn's.
+The feature ``child_reference`` is fitted here first: a logistic reading of each candidate child column's header vector
+(training.keys.features headers.npz), whether a column so headed is the child of a true key, one row a child column,
+a column whose only keys the judges left undecided left out. A fitted database's rows take the reading fitted on the
+other folds' databases, so no tree learns from a reading that saw its own database's keys; the held-out halves and the
+written head take the reading fitted on the whole fitted half.
 
-usage: python -m training.keys.fit EXPERIMENT [--cost 2] [--drop FEATURE ...] [--name head]"""
+The trees are HistGradientBoostingClassifier's, written as engine/relations.py KeyHead reads them (head.json) with the
+header reading's weights, the probabilities KeyHead computes checked against scikit-learn's.
+
+``--serve P`` also writes the head with the threshold P it is to be served at beside the Decisions API (the head decides
+a key alone at P or more; training/keys/measure.py measures the two together), scored alone at P; ``--seed`` sets the
+fit's seed (its early stopping holds a seeded tenth of the fitted pairs out).
+
+usage: python -m training.keys.fit EXPERIMENT [--cost 2] [--serve P ...] [--seed 0] [--drop FEATURE ...] [--name head]"""
 from __future__ import annotations
 
 import argparse
@@ -20,11 +31,13 @@ import numpy as np
 
 from engine.relations import FEATURES, KeyHead
 from training.keys import READINGS
-from training.keys.features import DATA, held_out, truth, verdicts
+from training.keys.features import DATA, held_out, labels_identity, truth, verdicts
 
 PARAMS = {"max_iter": 300, "learning_rate": 0.05, "max_leaf_nodes": 15, "min_samples_leaf": 20, "l2_regularization": 1.0,
           "random_state": 0}
 FOLDS = 5
+REFERENCE_C = 1.0          # the header reading's inverse penalty (scikit-learn LogisticRegression)
+REFERENCE = FEATURES.index("child_reference")
 
 
 def load(experiment: str):
@@ -32,7 +45,24 @@ def load(experiment: str):
     meta = json.loads((folder / "features.json").read_text(encoding="utf-8"))
     if tuple(meta["features"]) != FEATURES:
         raise SystemExit("the experiment's features are not engine/relations.py FEATURES: extract them again")
-    return folder, meta["rows"], np.load(folder / "features.npz")["x"]
+    return folder, meta["rows"], np.load(folder / "features.npz")["x"], np.load(folder / "headers.npz")["vectors"].astype(np.float32)
+
+
+def header_reading(vectors: np.ndarray, rows: list[dict], y: np.ndarray, said: np.ndarray, mask: np.ndarray):
+    """The logistic reading of a child header's vector fitted on the child columns of ``mask``'s rows: one row a child
+    column of a database in a reading, a key's child or not; a column with no true key and a pair left undecided is
+    left out."""
+    from sklearn.linear_model import LogisticRegression
+    first, refers, open_ = {}, {}, {}
+    for i in np.nonzero(mask)[0]:
+        row = rows[i]
+        slot = (row["corpus"], row["mode"], row["db"], row["key"][0], row["key"][1])
+        first.setdefault(slot, i)
+        refers[slot] = refers.get(slot, False) or bool(y[i])
+        open_[slot] = open_.get(slot, False) or not said[i]
+    slots = [slot for slot in first if refers[slot] or not open_[slot]]
+    return LogisticRegression(C=REFERENCE_C, max_iter=5000).fit(vectors[[first[slot] for slot in slots]],
+                                                                np.array([refers[slot] for slot in slots]))
 
 
 def detect(rows, probabilities, threshold) -> dict:
@@ -88,26 +118,43 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--cost", type=float, nargs="+", default=[2.0])
     parser.add_argument("--drop", nargs="*", default=[])
     parser.add_argument("--name", default="head")
+    parser.add_argument("--serve", type=float, nargs="*", default=[])
+    parser.add_argument("--seed", type=int, default=PARAMS["random_state"])
     args = parser.parse_args(argv)
-    folder, rows, x = load(args.experiment)
+    params = {**PARAMS, "random_state": args.seed}
+    folder, rows, x, headers = load(args.experiment)
     x = x.copy()
+    vectors = headers[[row["header"] for row in rows]]
     for name in args.drop:
         x[:, FEATURES.index(name)] = 0.0                  # a dropped feature reads one value everywhere
     labels, judged = truth(), verdicts()
-    y = np.array([row["label"] for row in rows])
+    y = np.array([tuple(row["key"]) in labels[(row["corpus"], row["db"])] for row in rows])
+    said = np.array([judged.get((row["db"], *row["key"])) != "undecided" for row in rows])
     fitted = np.array([not held_out(row["db"]) for row in rows])
-    model = HistGradientBoostingClassifier(**PARAMS).fit(x[fitted], y[fitted])
+    fold_of = {name: i % FOLDS for i, name in enumerate(sorted({row["db"] for row, f in zip(rows, fitted) if f}))}
+    fold = np.array([fold_of.get(row["db"], -1) for row in rows])
+    for k in range(FOLDS):
+        inside = fitted & (fold == k)
+        x[inside, REFERENCE] = header_reading(vectors, rows, y, said, fitted & (fold != k)).predict_proba(vectors[inside])[:, 1]
+    reading = header_reading(vectors, rows, y, said, fitted)
+    x[~fitted, REFERENCE] = reading.predict_proba(vectors[~fitted])[:, 1]
+    if "child_reference" in args.drop:
+        x[:, REFERENCE] = 0.0
+    model = HistGradientBoostingClassifier(**params).fit(x[fitted & said], y[fitted & said])
+    print(f"fitted on {int((fitted & said).sum())} pairs ({int(y[fitted & said].sum())} keys), "
+          f"{int((fitted & ~said).sum())} undecided left out", flush=True)
     fit_rows = [row for row, f in zip(rows, fitted) if f]
     names = {corpus: sorted(db["db"] for db in databases(corpus)) for corpus in ("spider", "bird")}
     calibration = {corpus: [n for n in names[corpus] if not held_out(n)] for corpus in names}
     held = {corpus: [n for n in names[corpus] if held_out(n)] for corpus in names}
-    fold_of = {name: i % FOLDS for i, name in enumerate(sorted(calibration["spider"] + calibration["bird"]))}
-    folds = np.array([fold_of[row["db"]] for row in fit_rows])
-    xf, yf = x[fitted], y[fitted]
+    folds = fold[fitted]
+    xf, yf, teach = x[fitted], y[fitted], said[fitted]
     oof = np.zeros(len(fit_rows))
     for k in range(FOLDS):
-        part = HistGradientBoostingClassifier(**PARAMS).fit(xf[folds != k], yf[folds != k])
+        part = HistGradientBoostingClassifier(**params).fit(xf[(folds != k) & teach], yf[(folds != k) & teach])
         oof[folds == k] = part.predict_proba(xf[folds == k])[:, 1]
+    np.savez_compressed(folder / f"{args.name}_oof.npz", rows=np.nonzero(fitted)[0], p=oof)     # training/keys/audit.py reads it
+    identity = labels_identity()
     test_rows = [row for row, f in zip(rows, fitted) if not f]
     p_test = model.predict_proba(x[~fitted])[:, 1]
     grid = [round(float(t), 2) for t in np.arange(0.05, 0.99, 0.05)]
@@ -122,11 +169,14 @@ def main(argv: list[str] | None = None) -> None:
         cells = [f"{corpus} {mode} {k['right']}/{k['wrong']}" for corpus in names for mode in READINGS
                  for k in (score(found, corpus, mode, held[corpus], labels, judged),)]
         print(f"  {t:.2f}  " + " | ".join(cells))
-    for cost in args.cost:
-        threshold = max(grid, key=lambda t: (oof_counts[t]["right"] - cost * oof_counts[t]["wrong"], -t))
+    chosen = [(max(grid, key=lambda t: (oof_counts[t]["right"] - cost * oof_counts[t]["wrong"], -t)), f"cost{cost:g}", {"cost": cost})
+              for cost in args.cost]
+    chosen += [(served, f"serve{served:g}", {"served_beside_the_decisions_api_at": served}) for served in args.serve]
+    for threshold, label, how in chosen:
         found = detect(test_rows, p_test, threshold)
-        print(f"cost {cost:g}: threshold {threshold:.2f} (out of fold {oof_counts[threshold]['right']} right, "
-              f"{oof_counts[threshold]['wrong']} wrong)")
+        at = min(grid, key=lambda t: abs(t - threshold))
+        print(f"{label}: threshold {threshold:.2f} (out of fold at {at:.2f}: {oof_counts[at]['right']} right, "
+              f"{oof_counts[at]['wrong']} wrong)")
         report = {}
         for corpus in names:
             for mode in READINGS:
@@ -135,14 +185,17 @@ def main(argv: list[str] | None = None) -> None:
                 report[f"{corpus}:{mode}"] = {**dict(k), "of": total}
                 print(f"  {corpus:6s} {mode:8s} right {k['right']:3d} wrong {k['wrong']:3d} undecided {k['undecided']:3d} "
                       f"missed {k['missed']:3d} of {total}", flush=True)
-        head = export(model, threshold)
-        path = folder / f"{args.name}_cost{cost:g}.json"
-        path.write_text(json.dumps({**head, "provenance": {"experiment": args.experiment, "params": PARAMS, "cost": cost,
-                                                            "dropped": args.drop, "held_out": report}}), encoding="utf-8")
-        check = KeyHead(path).probability(x[~fitted][:2000])
-        gap = float(np.max(np.abs(check - p_test[:2000])))
-        if gap > 1e-6:
-            raise SystemExit(f"KeyHead's probabilities differ from scikit-learn's by {gap}")
+        head = {**export(model, threshold), "reference": {"weights": [float(w) for w in reading.coef_[0]],
+                                                          "bias": float(reading.intercept_[0])}}
+        path = folder / f"{args.name}_{label}.json"
+        path.write_text(json.dumps({**head, "provenance": {"experiment": args.experiment, "name": args.name, "params": params, **how,
+                                                            "dropped": args.drop, "labels": identity, "held_out": report}}),
+                        encoding="utf-8")
+        written = KeyHead(path)
+        gap = float(np.max(np.abs(written.probability(x[~fitted][:2000]) - p_test[:2000])))
+        read = float(np.max(np.abs(np.array([written.reference(vector) for vector in vectors[~fitted][:500]]) - x[~fitted, REFERENCE][:500])))
+        if gap > 1e-6 or read > 1e-5:
+            raise SystemExit(f"KeyHead's probabilities differ from scikit-learn's by {gap} (the trees) and {read} (the header reading)")
 
 
 if __name__ == "__main__":
