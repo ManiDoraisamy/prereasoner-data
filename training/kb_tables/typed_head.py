@@ -6,17 +6,16 @@ Rows (IN_DIR/rows.jsonl.gz): a column's text, its split, and its targets: 1 or 0
 entry for a type it says nothing about, which then adds nothing to that type's loss. Each type's loss is the mean
 binary cross-entropy over its labelled training columns (a judged real-workbook column weighs REAL_WEIGHT drawn ones;
 positives weighed up to POSITIVE_MOST as head.py weighs them), with an L2 penalty, solved by L-BFGS from zero for each
-penalty of the grid; a type keeps the penalty whose validation loss is lowest. Its threshold is the lowest score that
-keeps a precision of its validation fires right, every validation column labelled for it read, a real one weighing
-REAL_WEIGHT drawn ones, with FIRES_LEAST right fires at least (``cut``). The precision, one for all types, is the one of
-PRECISIONS under which the validation columns' types (the most specific fired: typed_columns.most_specific) are right
-most often less wrong, each column by its weight (``net``).
+penalty of the grid; a type keeps the penalty whose validation loss is lowest. Its threshold and the precision it keeps
+are chosen on the validation columns (training/kb_tables/cuts.py ``choose``: one half at least; each type that joins a
+table at the precision under which the real validation columns are typed right most often less wrong). Scores are
+computed as serving computes them (the sigmoid of the logit clipped to cuts.CLIP, single precision).
 
 With ``--hidden H`` the named outputs sit on one hidden layer of H units (GELU) instead of the vector itself, fitted by
 AdamW for each weight decay of DECAYS, stopped on the validation loss; the decay whose validation loss is lowest is kept.
 
 Writes OUT_DIR/typed_head.npz (weight, bias; hidden_weight, hidden_bias with ``--hidden``), typed_head.json (types,
-thresholds, each type's penalty and validation counts, the inputs' hashes) and scores.npz (every evaluation text's
+thresholds, each type's penalty and validation counts, each type's knowledgebase table, the inputs' hashes) and scores.npz (every evaluation text's
 sigmoids, IN_DIR/eval_texts.json's groups).
 
 usage (a GPU pod): python -m training.kb_tables.typed_head IN_DIR OUT_DIR [--hidden H]"""
@@ -32,29 +31,14 @@ import numpy as np
 import torch
 
 from engine.named.backbone import BACKBONES, load_backbone
+from training.kb_tables.cuts import CLIP, choose
 
 REAL_WEIGHT = 4.0
-FIRES_LEAST = 10           # right validation columns a type's cut must hold
 POSITIVE_MOST = 50.0
 PENALTIES = (1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6)
 DECAYS = (1e-4, 1e-3, 1e-2)                 # the hidden layer's weight decays (``--hidden``)
 EPOCHS, PATIENCE, BATCH = 80, 6, 2048
-PRECISIONS = (0.95, 0.9, 0.85, 0.8)       # the precision each cut keeps, one for all types, chosen on validation
-INPUTS = ("rows.jsonl.gz", "order.json", "eval_texts.json", "implies.json")
-
-
-def cut(scores: np.ndarray, labels: np.ndarray, weights: np.ndarray, target: float) -> float:
-    """The lowest score at which ``target`` of the columns at or over it, each by its weight, are the type's, with
-    FIRES_LEAST of them right; 1.01 when none is: a type its validation shows too few columns of never fires (a cut
-    read on three columns of polling organizations was 0.003, and it fired on every column of brands, 2026-12-03)."""
-    if not len(scores):
-        return 1.01
-    order = np.argsort(-scores, kind="stable")
-    right_weight = np.cumsum((labels * weights)[order])
-    precision = right_weight / np.cumsum(weights[order])
-    right = np.cumsum(labels[order])
-    ok = np.nonzero((precision >= target) & (right >= FIRES_LEAST))[0]
-    return float(scores[order[ok.max()]]) if len(ok) else 1.01
+INPUTS = ("rows.jsonl.gz", "order.json", "eval_texts.json", "hierarchy.json", "types.json")
 
 
 def main(argv: list[str]) -> int:
@@ -169,35 +153,20 @@ def main(argv: list[str]) -> int:
 
         def logits(inputs):
             return inputs @ weight + bias
+    def sigmoids(inputs):
+        """Every type's score as serving computes it: the sigmoid of its clipped logit, in single precision."""
+        return torch.sigmoid(logits(inputs).clamp(-CLIP, CLIP)).cpu().numpy().astype(np.float32)
+
     with torch.no_grad():
-        val_scores = torch.sigmoid(logits(val_x)).cpu().numpy()
+        val_scores = sigmoids(val_x)
     val_labels = val_y.cpu().numpy().astype(bool)
     val_known = known[validation].cpu().numpy().astype(bool)
     val_real = real[validation].cpu().numpy()
-    from engine.type_order import most_specific
-    from training.kb_tables.typed_columns import under
-    below = under(json.loads((source / "implies.json").read_text(encoding="utf-8")))
-    row_weight = np.where(val_real, REAL_WEIGHT, 1.0)
-
-    def cuts(precision):
-        return {name: cut(val_scores[val_known[:, k], k], val_labels[val_known[:, k], k],
-                          np.where(val_real[val_known[:, k]], REAL_WEIGHT, 1.0), precision) for k, name in enumerate(types)}
-
-    def net(found):
-        """Right minus wrong, each column by its weight, of each validation column's type (the most specific fired)."""
-        vector, total = np.array([found[t] for t in types]), 0.0
-        for i in range(len(val_scores)):
-            fired = {t: float(val_scores[i, k]) for k, t in enumerate(types) if val_scores[i, k] >= vector[k]}
-            picked = most_specific(fired, below)
-            if picked is not None and val_known[i, types.index(picked)]:
-                total += row_weight[i] * (1.0 if val_labels[i, types.index(picked)] else -1.0)
-        return total
-
-    tried = {precision: cuts(precision) for precision in PRECISIONS}
-    nets = {precision: net(found) for precision, found in tried.items()}
-    precision = max(PRECISIONS, key=lambda p: (round(nets[p], 6), p))
-    thresholds = tried[precision]
-    print("validation right minus wrong by precision:", {p: round(v, 1) for p, v in nets.items()}, "kept", precision, flush=True)
+    below = json.loads((source / "hierarchy.json").read_text(encoding="utf-8"))     # the types under each type
+    tables = {t["type"]: t["table"] for t in json.loads((source / "types.json").read_text(encoding="utf-8"))["types"] if t["table"]}
+    thresholds, precision, reached = choose(val_scores, val_labels, val_known, val_real, types, below, set(tables), REAL_WEIGHT)
+    print("real validation right minus wrong:", reached, "| precisions under the first:",
+          {t: p for t, p in precision.items() if p != max(precision.values())}, flush=True)
     counts = {}
     for k, name in enumerate(types):
         read = val_known[:, k]
@@ -210,8 +179,7 @@ def main(argv: list[str]) -> int:
     groups = {}
     with torch.no_grad():
         for group, texts in evaluation.items():
-            groups[group] = torch.sigmoid(logits(encode(texts))).cpu().numpy().astype(np.float16) if texts \
-                else np.zeros((0, len(types)), dtype=np.float16)
+            groups[group] = sigmoids(encode(texts)) if texts else np.zeros((0, len(types)), dtype=np.float32)
     np.savez_compressed(out / "scores.npz", **groups)
     if hidden:
         state = {name: value.cpu().numpy().astype(np.float32) for name, value in model.state_dict().items()}
@@ -220,7 +188,7 @@ def main(argv: list[str]) -> int:
     else:
         np.savez(out / "typed_head.npz", weight=weight.cpu().numpy().astype(np.float32), bias=bias.cpu().numpy().astype(np.float32))
     meta = {"types": types, "thresholds": thresholds, "validation": counts, "precision": precision, "hidden": hidden,
-            "precision_net": {str(p): round(v, 1) for p, v in nets.items()}, "hierarchy": below,
+            "validation_net": reached, "hierarchy": below, "tables": tables,
             "backbone": "bge-m3", "backbone_revision": BACKBONES["bge-m3"].revision, "head_tokens": 128,
             "training_rows": int((~validation).sum()), "validation_rows": int(validation.sum()), "device": device,
             "inputs": {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in INPUTS},

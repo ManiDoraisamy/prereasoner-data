@@ -655,6 +655,20 @@ def test_a_composite_column_is_typed_by_the_entity_its_cells_name():
     assert kb.typing_text("City", ["Paris", "Lyon", "Nice, France"]) == kb.column_text("City", ["Paris", "Lyon", "Nice, France"])
 
 
+def test_a_full_stop_after_a_letter_separates_no_part():
+    """A column of "A. Nageswara Rao; N. T. Rama Rao; S. Balachander" was typed on "A; N; S", and "Mrs. Camille Stout" on
+    "Mrs": the full stop was read as a separator, each cell as a composite, and its first part as its entity
+    (2026-12-03). A stop that follows a letter or a digit abbreviates or ends its word; the comma still separates."""
+    parts = kb.cell_parts
+    assert parts("A. Nageswara Rao") == ("P", ("A. Nageswara Rao",)) and parts("Mrs. Camille Stout")[1] == ("Mrs. Camille Stout",)
+    assert parts("St. Louis, Missouri") == ("P,P", ("St. Louis", "Missouri")) and parts("Al Unser, Jr.") == ("P,P", ("Al Unser", "Jr."))
+    assert parts("U.S. Route 395")[0] == "P" and parts("1. FC Köln")[0] == "P" and parts("$1,004,000.50") == ("SP", ("$", "1,004,000.50"))
+    assert parts("...") == ("...", ()) and parts(". x") == (".P", ("x",))
+    names = ["A. Nageswara Rao", "N. T. Rama Rao", "S. Balachander", "Gemini Ganesan"]
+    assert kb.typing_text("Co-Star", names) == kb.column_text("Co-Star", names)
+    assert kb.head_field("St. Louis, Missouri") == "St. Louis"
+
+
 class _Parts:
     """KbColumns as the split reads it: each part column's table by its header, each table's share, and the cells
     that are words of a table by meaning."""
@@ -996,6 +1010,7 @@ TESTS = [
     test_a_cells_written_form_is_read_by_its_characters,
     test_a_vowel_sign_is_part_of_its_letter_not_a_separator,
     test_a_composite_column_is_typed_by_the_entity_its_cells_name,
+    test_a_full_stop_after_a_letter_separates_no_part,
     test_a_composite_column_is_a_row_type_only_when_a_field_has_a_type,
     test_a_county_column_joins_the_state_table_through_its_state_field,
     test_a_composite_city_is_the_city_its_other_fields_name,

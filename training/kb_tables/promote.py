@@ -2,8 +2,8 @@
 engine/data/kb_table_head.{npz,json} and engine/data/kb_words/.
 
 The candidate moves together: the typed column head (training.kb_tables.typed_head: typed_head.npz, typed_head.json,
-installed as kb_table_head.npz and kb_table_head.json with each type's knowledgebase table, the words type
-regress/sets/kb_types/types.json names for it where kb_words holds that table) and the vectors with their floors
+installed as kb_table_head.npz and kb_table_head.json with each type's knowledgebase table, the one the fit's own
+types name for it (typed_head.json's tables) where kb_words holds that table) and the vectors with their floors
 (training.kb_tables.vectors assemble, then training.kb_tables.calibrate: kb_words/; a promotion of the head alone
 reads them where they are installed, engine/data). Every type's weights, bias and threshold must be there, every type
 the order names must be one of the head's, and every table with words must have a floor. weights_manifest.json pins
@@ -26,11 +26,11 @@ import numpy as np
 
 from engine.artifact_provenance import json_artifact_bytes, sha256_file, validate_weight_bundle
 from engine.config import DATA_DIR as RUNTIME_DIR
+from training.kb_tables.cuts import FLOOR
 
 FILES = ("kb_table_head.npz", "kb_words/vectors.npy", "kb_words/scale.npy", "kb_words/words.json")
 COMMITTED = "kb_table_head.json"
 FIT_WEIGHTS, FIT_META = "typed_head.npz", "typed_head.json"      # the fit's own names (training.kb_tables.typed_head)
-TYPES = Path(__file__).resolve().parents[2] / "regress" / "sets" / "kb_types" / "types.json"
 _REVISION = re.compile(r"[0-9a-f]{40}")
 
 
@@ -39,8 +39,7 @@ def candidate(head_dir: Path, words_dir: Path) -> dict:
     type's knowledgebase table, with the fit's provenance."""
     fit = json.loads((head_dir / FIT_META).read_text(encoding="utf-8"))
     words = json.loads((words_dir / "kb_words" / "words.json").read_text(encoding="utf-8"))
-    declared = json.loads(TYPES.read_text(encoding="utf-8"))["types"]
-    tables = {t["type"]: t["words_type"] for t in declared if t["type"] in fit["types"] and t["words_type"] in words["tables"]}
+    tables = {kind: table for kind, table in fit["tables"].items() if kind in fit["types"] and table in words["tables"]}
     return {"types": fit["types"], "thresholds": fit["thresholds"], "hierarchy": fit["hierarchy"], "tables": tables,
             "precision": fit["precision"], "backbone": fit["backbone"], "backbone_revision": fit["backbone_revision"],
             "head_tokens": fit["head_tokens"], "training_rows": fit["training_rows"],
@@ -59,6 +58,9 @@ def gate(head_dir: Path, words_dir: Path) -> list[str]:
         problems.append("the head has a hidden layer, which serving does not read")
     if set(meta["thresholds"]) != set(types):
         problems.append("a type has no threshold")
+    low = sorted(t for t, at in meta["thresholds"].items() if at < FLOOR)
+    if low:
+        problems.append(f"a cut under {FLOOR} (training/kb_tables/cuts.py): {', '.join(low)}")
     if not set(meta["hierarchy"]) <= set(types) or any(not set(under) <= set(types) for under in meta["hierarchy"].values()):
         problems.append("the order names a type the head does not have")
     words = json.loads((words_dir / "kb_words" / "words.json").read_text(encoding="utf-8"))

@@ -146,7 +146,10 @@ def key_role(cells) -> str | None:
 def cell_parts(text) -> tuple[str, tuple[str, ...]]:
     """A cell's written form and its parts. Parts are separated by punctuation (any character that is neither a letter,
     a digit, a combining mark nor a space) that does not stand between two letters or digits: "1,004,000", "BB-8" and
-    "O'Brien" are one part each, and so is "डानडोंग", whose vowel signs are marks of its letters. A currency symbol (Unicode category Sc) is a part of its own. Spaces never separate parts: "Peugeot 107"
+    "O'Brien" are one part each, and so is "डानडोंग", whose vowel signs are marks of its letters. A full stop that follows
+    a letter or a digit abbreviates or ends its word and separates nothing: "A. Nageswara Rao", "St. Louis" and "Al
+    Unser, Jr." keep their stops (read as a separator, a column of "A. Nageswara Rao; N. T. Rama Rao" was typed on "A;
+    N", 2026-12-03). A currency symbol (Unicode category Sc) is a part of its own. Spaces never separate parts: "Peugeot 107"
     and "New  Jersey" are one part each. The form writes each part as P, a currency symbol as S, between the separators:
     "Adair County, Kentucky" is ("P,P", ("Adair County", "Kentucky")) and "$1,004,000" is ("SP", ("$", "1,004,000"))."""
     text = str(text).strip()
@@ -161,6 +164,8 @@ def cell_parts(text) -> tuple[str, tuple[str, ...]]:
 
     for at, char in enumerate(text):
         if char.isalnum() or char.isspace() or unicodedata.category(char).startswith("M"):    # a mark is its letter's
+            current.append(char)
+        elif char == "." and at > 0 and text[at - 1].isalnum():                               # a stop is its word's
             current.append(char)
         elif unicodedata.category(char) == "Sc":
             close()

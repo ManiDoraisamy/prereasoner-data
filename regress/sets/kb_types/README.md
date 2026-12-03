@@ -18,3 +18,11 @@ sha256: tests.json 241b25f1..., semtab.json 22fd3517..., types.json 7bcb3674...
 The inputs they were drawn from are in the archive: the Wikidata draws, bearers and class parents of 2026-12-02 and
 the Decisions answers recorded then (group `kb-types-20261202`), and the promoted head's four column files, whose
 judged real-workbook columns and held-out multilingual columns the baselines read (group `kb-tables`).
+
+Since the audit of 2026-12-03 (spider/results/RESULTS.md): the 553 real-workbook columns of `baselines.json` are a
+test, in no fit and no cut (`training/kb_tables/typed_columns.py`: the judged workbooks of bucket 0 of seven); until
+then they were the validation the cuts were chosen on. The fits since add a type, `state` (the knowledgebase's state
+table's own), which `types.json`, `implies.json` and the baselines' answers do not hold: the baselines' "U.S. state"
+on a real-workbook column is read as `state` (`typed_eval.FROZEN_NAME`), and a fit's own types and order come from
+its experiment (EXP/types.json, hierarchy.json). `memberships.json` is run kbcols-20261203-jobs's; a later
+experiment keeps its own beside its texts.

@@ -5,6 +5,42 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The typed column head's columns are labelled by their cells' own items and audited before any lease; a cut is one half at least (2026-12-03)
+
+The owner's order (2026-12-03): check every token of the head's training columns, fix everything at once, then fit.
+The audit (spider/results/RESULTS.md, same date) found a fifth of the training rows of the head in production free of
+defects. What `training/kb_tables/` does since:
+
+- **A label is supported by the items the cells name.** A real table column is read by the Wikipedia article each
+  cell links to (`typed_real.py`), not by the best-known bearer of its text. An item's type is sure at its class, one
+  subclass step up, or as a row of the type's knowledgebase table; two or three steps up unless the item is nearer to
+  a type that lies neither under nor over it (an Indian state is a federated state, and no country). An occupation is
+  sure of a human half of whose occupations are of it. A type is 1 on a column at half its known cells sure, 0 at one
+  in ten possible or a word of its table, and unsaid between; a label by a table's name alone is kept only for the
+  knowledgebase's own words and the judged columns, and an occupation's word only where an item bearing it holds the
+  occupation.
+- **The state table is a type of its own**, `state`, sure of its rows and words: the table holds the first-level
+  divisions of several countries, and the class of all such divisions holds what it does not. U.S. state stays, a
+  class with no table. The head in production, fitted before, names the table's type U.S. state.
+- **The order between types is the class graph's** (`Labels.below`), not the drawn names' shares, which turned with
+  the pools.
+- **A drawn column is headed as real columns of its type are**, by a blank header's name, or not at all; never by its
+  label unless real columns are.
+- **The real gate is a test.** Its workbooks are in no fit and no cut; the cuts are chosen on a validation seventh of
+  the other real workbooks. Until now its columns were that validation, and every figure on it was the fit's own.
+- **`typed_audit.py` reads every row before a lease**, and `typed_lease.py` leases only rows it has passed: form,
+  characters, cells, headers, the splits, each drawn label against its names' items, cover.
+- **A cut is one half at least** (`cuts.py`), each type that joins a table at the precision under which the real
+  validation columns are typed best, a pick right only as the column's own type; scores are kept as serving computes
+  them, and `promote.py` refuses a cut under the floor. A cut was the lowest score that kept the precision, and lay
+  under any value serving can give.
+- **A full stop after a letter or a digit separates no part of a cell** (`engine/kb_columns.py` `cell_parts`).
+
+Not promoted: the head fitted on these columns reaches the Decisions API's level on the real workbook columns and
+does not pass it (85 right and 35 wrong against 88 and 30), and joins what the head in production joins. The
+knowledgebase's politician, musician and athlete tables hold the wrong people; they are the owner's to clean (a write
+to production), and until then no label is read from them.
+
 ## A column's user-defined type is the typed column head's; the Decisions API's column question is removed (2026-12-03)
 
 The owner's order (2026-12-03): beat the Decisions API at typing columns, then put it into production. Which

@@ -6,8 +6,10 @@ on the same texts (EXP/eval_texts.json):
       on the columns labelled by a concrete class; those labelled by an abstract class counted apart
   G2  the 450 headerless columns of 12 held-out names of one type: right when the type named is the column's or one
       nearly all of that type's items hold (its parent, EXP/implies.json)
-  G3  the real-workbook validation columns no fit trained on: the table named among the 23 the judges were asked
-      against the judged one; every added type fired on a column judged none is listed
+  G3  the judged real-workbook columns of the test workbooks (typed_columns.py: bucket TEST of seven, in no fit and
+      no cut since the audit of 2026-12-03; until then they were the validation the cuts were chosen on): the table
+      named among the 23 the judges were asked against the judged one; every added type fired on a column judged none
+      is listed. G1 is also read on the columns under half of whose cells any training column spells ("unseen")
   G4  the promoted head's held-out multilingual columns (countries and cities in 15 languages)
   G5  60 headerless columns of held-out confusers (medications, occupations, offices, events, diseases, awards): typed
       nothing, or a type half the column's items hold
@@ -32,22 +34,24 @@ import numpy as np
 
 from training.kb_tables import TABLES
 from engine.type_order import most_specific
-from training.kb_tables.typed_columns import NEARLY_ALL, TABLE_TYPE, under
+from training.kb_tables.typed_columns import NEARLY_ALL, cells_of, fold
 
 ROOT = Path(__file__).resolve().parents[2]
 SETS = ROOT / "regress" / "sets" / "kb_types"
 ABSTRACT = {"Q25400796", "Q112966864", "Q11028", "Q106559804", "Q28813620"}
 CONFIRMED_SHARE = 0.5      # the share of a column's cells that are words of a type that refines a fired one
+FROZEN_NAME = {"U.S. state": "state"}   # the frozen baselines name the state table's type as it was named before the audit
 
 
 def memberships(exp: Path) -> None:
     """Each test column's share of cells that are words of each knowledgebase table by meaning (engine/kb_columns.py
     ``KbColumns.nearest``: the cell's own name, or its nearest word at the table's floor; no Decisions call), read on
-    the cells its text shows. SETS/memberships.json: {group: [{type: share} for each column]}, types named as the typed
-    head names them (U.S. state for the words of state)."""
+    the cells its text shows. EXP/memberships.json: {group: [{type: share} for each column]}, each table's words under
+    its own type (the state table's under state). The texts are the experiment's own (a column is written as serving
+    writes it at the experiment's commit), so the shares are kept with it; regress/sets/kb_types/memberships.json is
+    run kbcols-20261203-jobs's."""
     from engine.kb_columns import kb_columns
     from engine.program.stock import stock_reader
-    from training.kb_tables.typed_columns import cells_of
     texts = json.loads((exp / "eval_texts.json").read_text(encoding="utf-8"))
     kb = kb_columns()
     columns = {group: [cells_of(text)[1] for text in written] for group, written in texts.items()}
@@ -55,18 +59,18 @@ def memberships(exp: Path) -> None:
     for start in range(0, len(cells), 2048):
         stock_reader().encode(cells[start:start + 2048])
         print(f"  encoded {min(start + 2048, len(cells))}/{len(cells)}", flush=True)
-    words = {TABLE_TYPE.get(table, table): set(kb.nearest(cells, table)) for table in kb.words if table != "type"}
+    words = {table: set(kb.nearest(cells, table)) for table in kb.words if table != "type"}
     out = {}
     for group, group_columns in columns.items():
         out[group] = [{t: round(sum(cell in held for cell in column) / len(column), 4) for t, held in words.items()
                        if any(cell in held for cell in column)} for column in group_columns]
-    (SETS / "memberships.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8", newline="\n")
+    (exp / "memberships.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8", newline="\n")
     print({group: sum(bool(c) for c in rows) for group, rows in out.items()})
 
 
 def score(exp: Path, words: bool = False) -> dict:
     """The gates; with ``words`` the knowledgebase's membership refines a fired type: a type with a table that lies
-    under a fired type is the column's too when CONFIRMED_SHARE of its cells are its words (SETS/memberships.json):
+    under a fired type is the column's too when CONFIRMED_SHARE of its cells are its words (EXP/memberships.json):
     'Gilroy; Morgantown; Somerville' fires administrative territorial entity, and 11 of its 12 cells are words of city,
     which lies under it."""
     from regress import eval_sets
@@ -74,15 +78,17 @@ def score(exp: Path, words: bool = False) -> dict:
     meta = json.loads((out / "typed_head.json").read_text(encoding="utf-8"))
     types = meta["types"]
     thresholds = np.array([meta["thresholds"][t] for t in types])
-    implies = json.loads((SETS / "implies.json").read_text(encoding="utf-8"))
-    below = under(implies)
+    implies = json.loads((SETS / "implies.json").read_text(encoding="utf-8"))       # the frozen test's own: what a type's items hold
+    fitted = json.loads((exp / "implies_sure.json").read_text(encoding="utf-8"))    # the same of a type added since (state)
+    below = {t: list(meta["hierarchy"].get(t, ())) for t in types}
     base = json.loads((SETS / "baselines.json").read_text(encoding="utf-8"))
     texts = json.loads((exp / "eval_texts.json").read_text(encoding="utf-8"))
     semtab = json.loads((SETS / "semtab.json").read_text(encoding="utf-8"))
-    qid_of = {t["type"]: t["qid"] for t in json.loads((SETS / "types.json").read_text(encoding="utf-8"))["types"]}
-    old = {TABLE_TYPE.get(table, table) for table in TABLES}
+    qid_of = {t["type"]: t["qid"] for name in (SETS / "types.json", exp / "types.json") if name.exists()
+              for t in json.loads(name.read_text(encoding="utf-8"))["types"]}     # the frozen baselines' types, then the fit's
+    old = set(TABLES)
     scores = np.load(out / "scores.npz")
-    shares = json.loads((SETS / "memberships.json").read_text(encoding="utf-8")) if words else {}
+    shares = json.loads((exp / "memberships.json").read_text(encoding="utf-8")) if words else {}
     parents = {t: {p for p in types if t in below.get(p, ())} for t in types}
 
     def picks(group, allowed=None):
@@ -101,12 +107,22 @@ def score(exp: Path, words: bool = False) -> dict:
     g1 = Counter()
     typed = picks("t3")
     differences = []
+    trained = set()                 # the spellings the fit's training columns hold: a test column half of whose cells
+    if (exp / "rows.jsonl.gz").exists():                                         # are among them is counted apart too
+        import gzip
+        for line in gzip.open(exp / "rows.jsonl.gz", "rt", encoding="utf-8"):
+            held_row = json.loads(line)
+            if held_row["split"] == "train":
+                trained.update(fold(cell) for cell in cells_of(held_row["text"])[1])
     for col, row, got in zip(semtab, base["t3"], typed):
         truth = data["cta"].get((col["table"], col["position"]))
         if truth is None:
             continue
         bucket = "abstract" if truth[0] in ABSTRACT else "concrete"
+        values = [fold(str(v)) for v in col["values"]]
+        unseen = bucket == "concrete" and sum(v in trained for v in values) < 0.5 * max(1, len(values))
         g1[bucket, "n"] += 1
+        g1["unseen", "n"] += unseen
         credits = {}
         for who, name in (("head", row["head"]), ("decisions", row["decisions"]), ("typed", got)):
             credit = eval_sets.semtab_cta_column(truth, qid_of[name], data["ancestors"], data["descendants"]) if name in qid_of else 0.0
@@ -114,6 +130,10 @@ def score(exp: Path, words: bool = False) -> dict:
             g1[bucket, who, "right"] += credit > 0
             g1[bucket, who, "wrong"] += name is not None and credit <= 0
             g1[bucket, who, "credit"] += credit
+            if unseen:
+                g1["unseen", who, "right"] += credit > 0
+                g1["unseen", who, "wrong"] += name is not None and credit <= 0
+                g1["unseen", who, "credit"] += credit
         if bucket == "concrete" and (credits["typed"] > 0) != (credits["decisions"] > 0):
             differences.append({"table": col["table"], "header": col["header"], "values": col["values"][:4], "truth": truth[0],
                                 "head": row["head"], "decisions": row["decisions"], "typed": got, "typed_right": credits["typed"] > 0})
@@ -121,7 +141,10 @@ def score(exp: Path, words: bool = False) -> dict:
     report["g1_differences"] = differences
 
     def held(column_type, named):
-        return named == column_type or (named in implies.get(column_type, {}) and implies[column_type][named] >= NEARLY_ALL)
+        share = implies.get(column_type, {}).get(named)
+        if share is None:
+            share = fitted.get(column_type, {}).get(named, 0.0)
+        return named == column_type or share >= NEARLY_ALL
 
     g2 = defaultdict(Counter)
     for row, got in zip(base["t2"], picks("t2")):
@@ -136,9 +159,10 @@ def score(exp: Path, words: bool = False) -> dict:
     added = []
     every = picks("real")
     for row, got, any_type, written in zip(base["real"], picks("real", old), every, texts["real"]):
-        label = None if row["label"] == "none" else TABLE_TYPE.get(row["label"], row["label"])
-        decided = row.get("decisions") if row.get("decisions") in old else None    # a type the judge was not asked: silent
-        for who, name in (("head", row["head"]), ("decisions", decided), ("typed", got)):
+        label = None if row["label"] == "none" else FROZEN_NAME.get(row["label"], row["label"])
+        decided = FROZEN_NAME.get(row.get("decisions"), row.get("decisions"))
+        decided = decided if decided in old else None                               # a type the judge was not asked: silent
+        for who, name in (("head", FROZEN_NAME.get(row["head"], row["head"])), ("decisions", decided), ("typed", got)):
             g3[who, "right" if name is not None and name == label else "silent on a typed column" if name is None and label
                else "silent on none" if name is None else "wrong (column is none)" if label is None else "wrong type"] += 1
             if name is not None and label is not None and name != label and implies.get(label, {}).get(name, 0.0) >= NEARLY_ALL:
@@ -166,7 +190,7 @@ def score(exp: Path, words: bool = False) -> dict:
 
     def total(who):
         return sum(v.get(who, 0) for v in report["g2"].values())
-    for bucket in ("concrete", "abstract"):
+    for bucket in ("concrete", "unseen", "abstract"):
         print(f"G1 SemTab {bucket} n={g1[bucket, 'n']}: " + "  ".join(
             f"{who} right {g1[bucket, who, 'right']} wrong {g1[bucket, who, 'wrong']} (credit {g1[bucket, who, 'credit']:.1f})"
             for who in ("head", "decisions", "typed")))

@@ -9,6 +9,91 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The typed column head's training columns audited and rebuilt: on the real workbook columns, now a test no fit and no cut reads, 85 right and 35 wrong against the Decisions API's 88 and 30; as served it joins what the head in production joins; not promoted (2026-12-03)
+
+- **The audit** (the owner's order, 2026-12-03: every token of the training columns checked, everything fixed at once,
+  then one fit). Of the 106,630 training rows of the head in production (run 5, kbcols-20261203-jobs), 20,400 carried
+  none of these:
+  - labels by a table's name alone. The knowledgebase's politician table is 15 football coaches, its musician table 49
+    Ottoman sultans and film directors, its athlete table 119 people a third of whom are none (rows a lookup by name
+    put there): 574 columns of "Steve Darby; Sankarlal Chakraborty; Khalid Jamil" were politician and not athlete, 595
+    of "Ahmet II; Ann Hui; Edward Yang" musician. Its state table holds the first-level divisions of several countries
+    and was mapped to the type U.S. state: 590 columns of "Brandenburg; Réunion; Veneto; Madhya Pradesh";
+  - a label at half a drawn column's names and its opposite under: athlete was 0 on 654 columns of people a tenth to
+    half of whom are athletes, city 0 on 1,515 columns of mixed places (16,262 drawn columns with such a label);
+  - three subclass steps for every type: an Indian state was a country;
+  - real table columns labelled by looking each cell's name up: "Surface: Carpet; Clay; Hard" was municipality,
+    "College: Wisconsin; Georgia; Penn State" U.S. state, "Nationality: Belgian; Irish" language; 14 columns of the real
+    gate stood in training under another label ("Class AAA: Perryton; Lubbock-Cooper": school in the gate,
+    municipality in training), and 99 shared their header and half their cells with a real training column;
+  - headers: 34,875 rows headed by their own label ("musician: ..."), 29,337 with none, which no client sends (the
+    importer names a blank header "Column A"); 5% of the rows had a real header, 33 of them a musician column's;
+  - 42,656 rows (40%) were misspelt copies of the drawn ones, some across a space ("Oldsmobil eAlero"); a name
+    holding "; " was two cells; the draw of chemical compound had failed and the type had no drawn column; U.S. state
+    had 40 names in 603 columns;
+  - the real gate's 553 columns were the validation the cuts were chosen on; and a cut was the lowest score that kept
+    the precision wherever it lay: car model's was 5.7e-13, element's 4e-13, voivodeship's 3.7e-25.
+  And in serving: a full stop separated a cell's parts, so a column of "A. Nageswara Rao; N. T. Rama Rao" was typed on
+  "A; N" and "Mrs. Camille Stout" on "Mrs".
+- **The rebuild** (DECISIONS.md, same date; `training/kb_tables/typed_columns.py`, `typed_real.py`). A real table
+  column is labelled by the Wikipedia article each cell links to (WikiTableQuestions' 1,333 training-only tables keep
+  their links: 21,257 titles, 20,419 items, 1,642 columns labelled, 324 of them of no type). An item's type is sure at
+  its class, one subclass step up, or as a row of the type's knowledgebase table, and two or three steps up unless the
+  item is nearer to a type that lies neither under nor over it; else possible. An occupation is sure of a human half
+  of whose occupations are of it, and of no one by a table. A column's type is 1 at half its known cells sure, 0 at one
+  in ten possible or a word of its table, unsaid between. The state table is a type of its own, `state` (55 types),
+  sure of its rows and words alone. A drawn column is headed as real training columns of its type are, by a blank
+  header's name, or not at all. The order between types is the class graph's. The real gate's workbooks are in no
+  fit and no cut; a seventh of the others' are the validation.
+- **The audit before any lease** (`training/kb_tables/typed_audit.py`; `typed_lease.py` refuses rows it has not
+  passed): on the first rebuilt set it found 1,688 rows 1 on a type and 0 on a type it lies under, 69 with a cell
+  twice or without a letter, 45 with a replacement character or a line break, a name in 57 columns, and one row written
+  as a test column; the set leased passes every check: 59,150 rows (training: 27,993 drawn, 12,393 of the
+  knowledgebase's words, 6,466 of best-known items, 2,760 judged, 1,140 linked, 1,791 confusers).
+- **The fits** (RTX 4090 leases, about $0.15 each), as served types a column (a fired type refined by the table half
+  the column's cells are words of; right / wrong):
+
+  | | SemTab, 300 concrete (credit) | of them the 221 to 223 under half of whose cells its training spells | headerless, 450 | real workbook, 553 | other languages, 1,200 | confusers, 60 |
+  |---|---|---|---|---|---|---|
+  | the Decisions API alone | 156 / 67 (117.1) | 96 / 56 (69.1) | 296 | 88 / 30 | | 54 |
+  | run 5, in production (its cuts chosen on the real workbook columns) | 159 / 58 (123.2) | | 351 | 84 / 30 | 1,125 | 56 |
+  | 1: the rebuilt columns | 132 / 42 (101.1) | 84 / 29 (66.6) | 349 | 72 / 28 | 1,118 | 54 |
+  | 2: + the corrections below, a cut one half at least | 153 / 53 (120.7) | 92 / 41 (75.8) | 344 | 77 / 42 | 1,153 | 56 |
+  | 3: + each type's precision chosen on the real validation columns | 152 / 55 (108.7) | 91 / 43 (64.4) | 336 | 85 / 35 | 1,175 | 56 |
+  | a hidden layer of 1,024 units on run 3's rows | 154 / 52 (115.2) | 92 / 41 (69.3) | 343 | 84 / 35 | 1,175 | 54 |
+
+  Run 1 fell short by rules of the rebuild itself, found on its validation columns: a linked column of "Opponent:
+  Lebanon; India; Bahrain" (the national teams) said no to country, and country's cut rose to .978 over "United States;
+  India; Canada" at .961; sure only one step up, a county lost administrative territorial entity (20,074 training
+  columns to 1,699); misspellings fell to a twelfth of the cells, under SemTab's. And its cut for bank was 7.75e-28,
+  under the least value serving's clipped sigmoid gives: as served, bank fired on 574 of the 580 real validation
+  columns of no type, which the scores kept in half precision hid from the gates. Run 2 corrects the three, never cuts
+  under one half and keeps scores as serving computes them. In run 2 athlete's cut was 1.0000 (a column of musicians
+  scores athlete 1.0) and athlete columns were read as human, which cost nothing where a type over the column's own
+  counted right; run 3 counts a pick right only when it is the column's own type and lets each type that joins a
+  table keep the precision under which the real validation columns are typed best (athlete .8, city and musician .9,
+  musical group and politician .85).
+- **The real workbook columns by the judged table**, run 3 against the Decisions API (right of n): athlete 11 of 11
+  against 7; state 25 of 26 against 25; country 24 of 25 against 25; city 16 of 17 against 15; university 1 of 4
+  against 1; musician 1 of 3 against 3; human 0 of 2 against 0; school 0 of 1 against 1; administrative territorial
+  entity 2 of 9 against 6, five of the seven others columns of Canadian provinces named `state`, the table that holds
+  them (counted right: 90 right, 30 wrong); a column of no type named: 24 against 25.
+- **As served** (`regress.run_semtab --tag clean3 --record`, run 3's head in a copy of the bundle): cell entities
+  right 364,681 against 364,353 for the head in production, wrong 985 against 877 (precision .9973 against .9976,
+  recall .5465 against .5461); 211 columns joined, as before; column types as named F1 .185 against .222 (it names
+  `state` where SemTab's class is U.S. state, and athlete where it is human).
+- **Not promoted.** Run 3 does not beat the Decisions API on the real workbook columns, names fewer SemTab columns
+  right than the head in production (152 against 159), and joins what it joins. The head in production stays (run 5, weights revision
+  9750446c), with what the audit found of it: its labels, and five cuts under 1e-7 (car model, element, chess
+  opening, voivodeship, polling organization), which fire where nothing in its validation scored; a join still needs
+  half the column's cells to be the table's words. The hidden layer changes nothing: the linear layer is not the
+  limit. The knowledgebase's three person tables are as they were.
+- **The full stop** (`engine/kb_columns.py` `cell_parts`: a stop after a letter or a digit is its word's), with the
+  head in production (`regress.run_semtab --tag stop5 --record`): cell entities right 364,261 against 364,353, wrong
+  888 against 877, 211 columns joined, column types as named F1 .2215 as before; the demo gate
+  (`tests.test_datasets`) passes; the demo's place datasets in six other languages 118 of 120, as before (fr, de,
+  es, hi 20 each; ja, zh 19); offline regression PASS; the hermetic suites pass (the other live suites not run).
+
 ## The typed column head types more SemTab columns right than the Decisions API, and fewer wrong: 158 / 59 against 156 / 67; released 997099a4, Chrome gate 78 of 78 existing and 102 of 102 fresh (2026-12-03)
 
 - **The experiment** (the owner's, 2026-12-03: beat the Decisions API at typing columns, then put it into production;
