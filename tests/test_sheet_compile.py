@@ -134,9 +134,9 @@ def test_a_label_carried_right_stops_where_the_group_above_it_ends():
             ["Gasoline", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ["Diesel", 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], ["Coal", 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]
     merges = [{"s": {"r": 0, "c": 2}, "e": {"r": 0, "c": 5}}, {"s": {"r": 0, "c": 6}, "e": {"r": 0, "c": 9}}]
     names = [column.name for column in _tab_heads(rows, {1, 2, 3, 4}, merges=merges).tables[0].columns]
-    assert names[10:] == ["2008 10", "2009 11"], names
-    assert names[3:6] == ["2006 by quarter Q1 3", "2006 by quarter Q2 4", "2006 by quarter Q3 5"], names
-    assert names[7:10] == ["2007 by quarter Q1 7", "2007 by quarter Q2 8", "2007 by quarter Q3 9"], names
+    assert names[10:] == ["2008", "2009"], names     # the line that numbers the columns names none of them
+    assert names[3:6] == ["2006 by quarter Q1", "2006 by quarter Q2", "2006 by quarter Q3"], names
+    assert names[7:10] == ["2007 by quarter Q1", "2007 by quarter Q2", "2007 by quarter Q3"], names
 
 def test_total_lines_are_printed_and_never_records():
     rows = [["Book", "Amt", "Qty"], ["a", 1, 2], ["b", 3, 4], ["Subtotal", 4, 6], ["c", 5, 6], ["d", 7, 8], ["", 16, 20]]
@@ -1100,6 +1100,58 @@ def test_a_closing_total_ends_its_table_when_records_resume():
     assert len(model.tables) == 1 and len(model.tables[0].lines) == 4
 
 
+def test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it():
+    """The EPA's national emissions tabs (fresh dev FD-0400, 2026-12-03): thirteen tier 1 categories, their total, then
+    wildfires, the total without them and the categories summed again by sector. No printed line stood above the
+    total, so nothing closed the table and "how many tier 1 categories produced over 100" counted the summary's lines
+    too. A total that ties to every record above it, figures only, closes its table where a later line states it
+    again: the lines between re-cut the same records. Contrastive: a balance sheet's "Total supply" over its use lines
+    (the ERS's sugar tables, FD-0438), which no later line repeats, is a section's total in one table. Negative: a
+    total of under four digits or one tying to no sum closes nothing, and a sheet that ends at its total is one
+    table."""
+    rows = [["Source Category", "1990", "2020"], ["FUEL ELEC", 1500, 700], ["FUEL INDUSTRIAL", 900, 200], ["METALS", 300, 50],
+            ["HIGHWAY", 200, 12], ["MISCELLANEOUS", 100, 140], [], [], ["Total", 3000, 1102], ["Wildfires", 40, 120],
+            ["Total without wildfires", 2960, 982], [], ["Stationary fuel combustion", 2400, 900], ["Industrial", 300, 50],
+            ["Transportation", 200, 12], ["Miscellaneous", 100, 140], ["Total", 3000, 1102]]
+    model = _tab_heads(rows, {1})
+    first = model.tables[0]
+    assert [line.label for line in first.lines] == ["FUEL ELEC", "FUEL INDUSTRIAL", "METALS", "HIGHWAY", "MISCELLANEOUS"], [line.label for line in first.lines]
+    assert sum(1 for line in first.lines if line.cells[2].value > 100) == 3 and len(model.tables) == 2
+    # rows 1-based: records 2 and 3, their total 4, more lines 5 and 6, a later total 7
+    from engine.sheet.compiler import _closes_table
+    from engine.sheet.grid import Grid
+    def grid_of(rows):
+        return Grid(workbook_from_json({"name": "w", "tabs": [{"name": "t", "rows": rows}]}).tabs[0])
+    regrouped = grid_of([["Item", "1990", "2020"], ["a", 1000, 3000], ["b", 2000, 4000], ["Total", 3000, 7000], ["east", 1200, 5000], ["west", 1800, 2000], ["Total", 3000, 7000]])
+    assert _closes_table(regrouped, 4, [], [], [2, 3], [5, 6, 7])
+    # contrastive: a balance sheet's supply total, then its use lines and their own total
+    balance = grid_of([["Item", "1995", "1996"], ["Beginning stocks", 1497, 1323], ["Production", 4379, 4545], ["Total supply", 5876, 5868],
+                       ["Deliveries", 4097, 4057], ["Exports", 609, 911], ["Total use", 4706, 4968]])
+    assert not _closes_table(balance, 4, [], [7], [2, 3], [5, 6, 7])
+    # negative: a total of under four digits, or one that ties to no sum, closes nothing
+    assert not _closes_table(grid_of([["Item", "x", "y"], ["a", 10, 30], ["b", 20, 40], ["Total", 30, 70], ["c", 5, 1], ["d", 7, 2], ["Total", 30, 70]]), 4, [], [7], [2, 3], [5, 6, 7])
+    assert not _closes_table(grid_of([["Item", "x", "y"], ["a", 1000, 3000], ["b", 2000, 4000], ["Total", 3500, 7500], ["c", 5, 1], ["d", 7, 2], ["Total", 3500, 7500]]), 4, [], [7], [2, 3], [5, 6, 7])
+    rows = [["Deal", "Value"], ["a", 1000], ["b", 2000], ["Total", 3000]]
+    # and a sheet that ends at its total is one table
+    model = _tab_heads(rows[:4], {1})
+    assert len(model.tables) == 1
+def test_a_line_that_numbers_the_columns_names_none_of_them():
+    """The IRS's excise taxes (fresh dev FD-0422, 2026-12-03) print 1, 2, 3 ... under the header, a number per column;
+    the numbers joined the names ("2015 32"), and no year column read as its year. A header line of whole numbers, each
+    one more per column, numbers the columns where the lines above already name each of them apart. Contrastive: under
+    "Week" spanning them all, the numbers are the names. Negative: a line of figures that do not count up."""
+    rows = [["Type", "2015", "2016", "2017", "2018", "2019"], ["", 1, 2, 3, 4, 5], ["Beer", 10, 11, 12, 13, 14], ["Wine", 20, 21, 22, 23, 24]]
+    model = _tab_heads(rows, {1, 2})
+    assert [c.name for c in model.tables[0].columns] == ["Type", "2015", "2016", "2017", "2018", "2019"], [c.name for c in model.tables[0].columns]
+    rows = [["Team", "Week", "", "", "", ""], ["", 1, 2, 3, 4, 5], ["Ann", 10, 11, 12, 13, 14], ["Bob", 20, 21, 22, 23, 24]]
+    model = _tab_heads(rows, {1, 2})     # "Week" carries right over the columns the line below names
+    names = [c.name for c in model.tables[0].columns]
+    assert len(set(names)) == len(names) and all(any(str(n) in name for name in names) for n in (1, 2, 3, 4, 5)), names
+    rows = [["Type", "2015", "2016", "2017", "2018", "2019"], ["", 1, 2, 4, 8, 16], ["Beer", 10, 11, 12, 13, 14], ["Wine", 20, 21, 22, 23, 24]]
+    model = _tab_heads(rows, {1, 2})
+    assert [c.name for c in model.tables[0].columns][1:] == ["2015 1", "2016 2", "2017 4", "2018 8", "2019 16"], [c.name for c in model.tables[0].columns]
+
+
 def test_titles_with_one_cell_a_block_part_side_by_side_blocks():
     # Phase 2, 18.2: a sparse title above a repeated header is a band of its own block, with no gutter between the blocks.
     def block(hub, base):
@@ -1584,7 +1636,7 @@ TESTS = [
     test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
-    test_a_closing_total_ends_its_table_when_records_resume, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
+    test_a_closing_total_ends_its_table_when_records_resume, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
     test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,

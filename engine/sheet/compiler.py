@@ -200,8 +200,15 @@ def _regions(grid: Grid, roles: dict[int, tuple[str, tuple[str, ...]]]) -> list[
     return regions
 
 
-def _closes_table(grid: Grid, r: int, printed: list[int], later_printed: list[int]) -> bool:
-    """A printed line that totals every printed line above it, in a table no later printed line adds it into, closes its table: its formula reads them all, or it ties to their sum. One printed line closes nothing: it may be the first section's. A total some later line reads is a level of the same table."""
+def _closes_table(grid: Grid, r: int, printed: list[int], later_printed: list[int], records: list[int] = (), later: list[int] = ()) -> bool:
+    """A printed line that totals every printed line above it, in a table no later printed line adds it into, closes its table: its formula reads them all, or it ties to their sum. One printed line closes nothing: it may be the first section's. A total some later line reads is a level of the same table.
+    With no printed line above it, a total that ties to the sum of every record above closes its table too where a
+    later printed line states it again: the lines between re-cut the same records (the EPA's national totals sum their
+    thirteen tier 1 categories, and under them wildfires, the total without them and the four sectors end at the same
+    total, fresh dev FD-0400; a state's counties, its total, then its congressional districts and the total again). A
+    total no later line repeats is a section's ("Total supply" over a balance sheet's use lines, FD-0438)."""
+    if not printed and _ties_records(grid, r, records) and any(_repeats(grid, x, r) for x in later):
+        return True
     for x in later_printed:
         for c in grid.rows[x]:
             shape = grid.shapes.get((x, c))
@@ -219,6 +226,29 @@ def _closes_table(grid: Grid, r: int, printed: list[int], later_printed: list[in
     return False
 
 
+def _ties(grid: Grid, r: int, c: int, rows: list[int]) -> bool:
+    """Line r's figure in column c is the sum of the figures of rows there, two at least, to the cent, and of four
+    digits: a tie that can't be chance."""
+    cell = grid.rows[r].get(c)
+    if cell is None or cell.kind != V_NUMBER or abs(cell.value) < 1000:
+        return False
+    cells = [grid.rows[p][c] for p in rows if c in grid.rows[p] and grid.rows[p][c].kind == V_NUMBER]
+    return len(cells) >= 2 and abs(sum(x.value for x in cells) - cell.value) < 0.01
+
+
+def _ties_records(grid: Grid, r: int, records: list[int]) -> bool:
+    """A total over two records or more ties to their sum in some column."""
+    return len(records) >= 2 and any(_ties(grid, r, c, records) for c in grid.rows[r])
+
+
+def _repeats(grid: Grid, x: int, r: int) -> bool:
+    """Later line x states total r's figures again: every figure of four digits r holds, x holds to the cent, two at
+    least."""
+    held = [(c, cell.value) for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER and abs(cell.value) >= 1000]
+    again = grid.rows[x]
+    return len(held) >= 2 and all(c in again and again[c].kind == V_NUMBER and abs(again[c].value - value) < 0.01 for c, value in held)
+
+
 def _split_at_closing_totals(grid: Grid, regions: list[_Region], roles: dict[int, tuple[str, tuple[str, ...]]]) -> list[_Region]:
     """Records that resume after a table's closing total, with no header of their own, are another table on the same header."""
     out: list[_Region] = []
@@ -230,7 +260,8 @@ def _split_at_closing_totals(grid: Grid, regions: list[_Region], roles: dict[int
                 if roles[r][0] != TOTAL:
                     continue
                 later = region.body[at + 1:]
-                if _closes_table(grid, r, printed, [x for x in later if roles[x][0] == TOTAL]) and sum(1 for x in later if roles[x][0] == RECORD) >= 2:
+                records = [x for x in current.body if x < r and roles[x][0] == RECORD]
+                if _closes_table(grid, r, printed, [x for x in later if roles[x][0] == TOTAL], records, later) and sum(1 for x in later if roles[x][0] == RECORD) >= 2:
                     keep = set(current.body) - set(later)
                     nearby = [rows for rows in current.repeats if rows[0] > r]
                     out.append(_Region(region.header_rows, [x for x in current.body if x in keep], [rows for rows in current.repeats if rows[0] < r], current.titles))
@@ -358,6 +389,37 @@ def _column_groups(grid: Grid, region: _Region, roles: dict[int, tuple[str, tupl
             left = tuple(c for c in columns if c < starts[0])
             return [*(_Block(first, last, left) for first, last in zip(starts, ends)), *apart]
     return whole
+
+
+_NUMBERED_COLUMNS = 5     # a numbering line numbers at least this many columns
+
+
+def _numbers_columns(grid: Grid, r: int, span: list[int]) -> bool:
+    """Header line r numbers the columns: at least _NUMBERED_COLUMNS whole numbers, every cell it holds in the span,
+    each one more than the one before for each column further right (1, 2, 3 ... under a statistics table's
+    header)."""
+    cells = sorted((c, cell) for c, cell in grid.rows[r].items() if c in span)
+    if len(cells) < _NUMBERED_COLUMNS or any(cell.kind != V_NUMBER or cell.value != int(cell.value) for _, cell in cells):
+        return False
+    return all(b.value - a.value == d - c for (c, a), (d, b) in zip(cells, cells[1:]))
+
+
+def _without_numbering(grid: Grid, header_rows: list[int], span: list[int]) -> list[int]:
+    """The header lines that name the columns: a line that numbers them names none where the lines above it already give
+    each column it numbers a name of its own (the IRS's excise taxes printed 1 to 42 under their years, and the years
+    were read "2015 32", no year: fresh dev FD-0422, 2026-12-03). Where the lines above leave columns it numbers
+    alike ("Week" over 1, 2, 3), the numbers are their names."""
+    out = list(header_rows)
+    for r in header_rows:
+        if not _numbers_columns(grid, r, span):
+            continue
+        rest = [x for x in out if x != r]
+        paths = _header_paths(grid, rest, span)
+        numbered = [c for c in grid.rows[r] if c in span]
+        named = [tuple(word.lower() for word in paths[c][0]) for c in numbered]
+        if all(named) and len(set(named)) == len(named):
+            out = rest
+    return out
 
 
 def _header_paths(grid: Grid, header_rows: list[int], span: list[int]) -> dict[int, tuple[list[str], list[str]]]:
@@ -1241,7 +1303,7 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
         header_rows = [r for r in header_rows if r != first_band]
     name_rows = [r for r in header_rows if r not in title_rows]
     span = block.span()
-    paths = _header_paths(grid, name_rows, span)
+    paths = _header_paths(grid, _without_numbering(grid, name_rows, span), span)
     ordered = sorted(c for c in span if c in columns_used or paths[c][0])
     names = _unique_names(paths, ordered)
     hidden_columns = grid.tab.hidden_columns
