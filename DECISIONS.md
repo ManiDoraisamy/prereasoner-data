@@ -5,6 +5,27 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A cell's SQL type is the sheet compiler's reading of it; a column's is its family, widened (2026-12-03)
+
+`engine/kb_columns.py` `sql_type` read a cell by a parser of its own (`parse_decimal` and an ISO date pattern) beside
+the sheet compiler's (`engine/sheet/values.py` `parse_number`, `parse_period`), which is how every answer reads a value.
+The two disagreed: "03/04/2005" was TEXT, so a column of such days could be read for a knowledgebase type; "(1,234)"
+and "€5" were TEXT; "45%" was INTEGER though the compiler reads 0.45. `sql_type` now takes the compiler's reading:
+INTEGER or NUMERIC by `parse_number`, DATE for a day or a month written in digits with its year (`parse_period`),
+TIMESTAMP for such a day with its time of day, BOOLEAN for SQL's TRUE and FALSE, TEXT otherwise. A month written as
+a word ("Aug 1960") stays TEXT: a month's name is the model's to read when the workbook loads
+(`engine/program/dates.py`), never a list; "Yes" stays TEXT, as DataBench's own typing keeps such columns
+categories.
+
+A column's SQL type (`column_sql_type`, read by `/api/dimension`) was its most common cell type, so 12, 13.50 and 7
+were INTEGER, a type that cannot hold 13.50, and a tie went to the first type listed. It is now the family most of its
+filled cells are in (numbers, days, booleans, text; a tie is TEXT), widened as SQL widens to hold every one of them;
+a cell outside that family violates the column's type and does not retype it ("N/A" among amounts).
+
+Measured as the experiment contract's T5 (spider/results/RESULTS.md, 2026-12-03): DataBench dev's 343 columns against
+DataBench's own types, right by family, the parser 338 and the Decisions API asked each column's SQL type 324; exact
+type 338 and 286.
+
 ## Schema.org removed; datatypes in SQL only (2026-12-02)
 
 The owner standardized datatypes on SQL (2026-12-01/02): a cell's base type is an SQL type by parser (INTEGER, NUMERIC,

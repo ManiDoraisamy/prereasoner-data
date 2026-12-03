@@ -9,6 +9,57 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The knowledgebase's types as one sigmoid per type on a single value: FAILED against the Decisions API; SQL base types by the parser: PASSED (2026-12-03)
+
+- **The experiment** (the owner's, 2026-12-02: a column's datatype, SQL's base type and the knowledgebase's
+  user-defined type, and by extension every cell's, from named dimensions, against the Decisions API). Hypothesis: one
+  logistic sigmoid per user-defined type over a single value's bge-m3 vector (as serving encodes a cell), fitted on
+  names labelled by Wikidata (a name is 1 on every type a bearer of it belongs to, P31 and its parents three steps up,
+  occupations by P106; 0 on the rest when Wikidata knows the name; masked when it does not), types TEXT columns and
+  their cells better than the column-text head (`engine/data/kb_table_head`) and the Decisions column question
+  (`engine/kb_columns.py` `decide_tables`), and serves them with no Decisions call. Base types are not learned: the
+  parser's (DECISIONS.md, same date).
+- **Data**: 54 types (the 52 rows of knowledgebase."types" that are tables, continent, element); 182,476 names drawn
+  from Wikidata's classes and the knowledgebase's words, 181,332 known; split by folded spelling 80/10/10 (seed
+  `kbdims-split-v1`), each training and calibration name also as one seeded misspelling: 288,782 training rows, 36,144
+  calibration. Test sets frozen and committed before the fit (`regress/sets/kb_types`, 815c02ec). Inputs: draws
+  a4f84efa, bearers f9a749a2, lookups 73e59935, dataset 2f49e94b; in the archive (group `kb-types-20261202`).
+- **Fit** (training/kb_tables/dims.py at 815c02ec, one RTX 4090 lease, under $0.10): all types at once, masked binary
+  cross-entropy, full-batch L-BFGS; the penalty chosen per type on calibration was the weakest offered (1e-6) for every
+  type; each threshold the lowest score with 95% precision on calibration names, plus 0.01. Six types never reach 95%:
+  city, athlete, politician, urban settlement, U.S. state, YouTube channel (they never fire). dims.npz b61b03e8.
+- **Measured** (training/kb_tables/dims_eval.py; every Decisions answer recorded by body hash in the experiment's
+  `calls`), right of n:
+
+  | Set | n | Column head | Decisions API | Sigmoids |
+  |---|---|---|---|---|
+  | T1 single held-out names, no header (the type named is one the name holds) | 4,500 | 439 | **3,667** | 1,964 |
+  | T2 columns of 12 held-out names of one type, no header | 450 | 150 | **249** | 131 |
+  | T3 SemTab Tough Tables, columns labelled by a concrete class (named / right) | 300 | 119 / 97 | 223 / **156** | 74 / 72 |
+  | T4 held-out confusers typed as nothing or as a type they hold | 500 | **494** | 372 | 491 |
+  | T6 cells of right T2 and T3 columns the rule reports as violating (gate: 2% at most) | 4,286 | | | 1,038 (24%) |
+  | T5 DataBench dev columns, SQL base type by family (exact) | 343 | | 324 (286) | **parser 338 (338)** |
+
+  On T3's 240 columns labelled by an abstract class, none of the three is right (head names 176, Decisions 228, the
+  sigmoids 48).
+- **Why it fails, on the test items**: a name alone does not carry most types. "Slovakia" scores 0.61 for country, under
+  the 0.87 that 95% precision needed (known names the label lookup holds not to be countries, "Italia" among them,
+  forced it up), so a column of countries fires on 4 of 12 values and is typed nothing; Decisions types all ten such
+  columns. "Chemistry", "Let It Go" and "Caligula" are films only by world knowledge: film fires on none of a column of
+  them. Cities drawn from Wikidata are mostly small towns ("CHENNARAM", "Köneürgenç", "IJsselstein"), and Wikidata's
+  line between a city and a town is not in the name: no calibration cut reaches 95% ("Gradište", a municipality, scores
+above Rome), and 35 of the 40 highest-scoring held-out names are cities. A person's
+  occupation is not in the name at all: "Mark Smith", "Tim Roth" and "Ricky Phillips" all score as athletes; 23 of the
+  40 highest held-out athlete scores are athletes. Where a sigmoid fires it is right: 72 of the 74 SemTab columns it
+  names, against Decisions' 156 of 223.
+- **SQL base types** (T5) pass: the parser, now the sheet compiler's reading of a cell, is right on 338 of DataBench
+  dev's 343 columns against Decisions' 324. Its 5 misses: three columns DataBench keeps as strings that hold days
+  ("30-10-2016 09:58", "2019-4", "12/1/2010 8:26": the parser and Decisions both read days), one column empty in the
+  rows read, and StockCode ("85123A" beside "71053", read as INTEGER). Decisions read counts ("0", "79", "6892") and ids
+  as TEXT and a survey's answer columns as BOOLEAN.
+- **Not kept**: no sigmoid is promoted, so nothing a served answer reads changes from them. The parser change is kept
+  (DECISIONS.md); on the 181 columns of the shipped demo datasets it routes no column differently.
+
 ## A run of years from the likeliest column to any other listed, held on a family's tabs: fresh dev 384 -> 385 (FD-0438), none lost (2026-12-02)
 
 - **The change** (DECISIONS.md, same date).

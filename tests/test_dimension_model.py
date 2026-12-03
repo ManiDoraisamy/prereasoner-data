@@ -78,8 +78,8 @@ TABLE = {"name": "sales",
 
 
 def test_a_columns_sql_type_is_its_cells_majority_beside_each_types_share():
-    """Each cell's base type is its SQL type by parser; a column's is the most common among its filled cells, beside
-    the share of each; an empty cell has none. A column of numbers, dates or booleans is never read for a
+    """Each cell's base type is its SQL type by parser; a column's is the family most of its filled cells are in,
+    widened to hold them all, beside the share of each; an empty cell has none. A column of numbers, dates or booleans is never read for a
     knowledgebase type, and the head reads only the columns that can name entities."""
     reader = _Reader({"City": ("city", 0.97), "County": ("county", 0.9)}, {"state": {"Kentucky", "South Carolina", "Arizona", "Idaho"}})
     with _Installed(reader):
@@ -87,9 +87,11 @@ def test_a_columns_sql_type_is_its_cells_majority_beside_each_types_share():
     columns = {column["name"]: column for column in readout["columns"]}
     ok(readout["table"] == "sales" and [column["name"] for column in readout["columns"]] == TABLE["columns"],
        "every column, in the table's order")
-    ok(columns["Amount"]["sql_type"] == "INTEGER" and columns["Amount"]["sql_types"]["INTEGER"] == round(2 / 3, 4)
-       and columns["Amount"]["sql_types"]["NUMERIC"] == round(1 / 3, 4), "a column's type is its majority, beside its shares")
-    ok(columns["Day"]["sql_type"] == "DATE" and columns["Day"]["sql_types"]["TIMESTAMP"] == 0.25, "dates and timestamps by parser")
+    ok(columns["Amount"]["sql_type"] == "NUMERIC" and columns["Amount"]["sql_types"]["INTEGER"] == round(2 / 3, 4)
+       and columns["Amount"]["sql_types"]["NUMERIC"] == round(1 / 3, 4),
+       "a column's type holds every one of its numbers (12, 13.50, 7 is NUMERIC, as SQL widens), beside its shares")
+    ok(columns["Day"]["sql_type"] == "TIMESTAMP" and columns["Day"]["sql_types"]["TIMESTAMP"] == 0.25,
+       "three days and one day with its time are a TIMESTAMP column")
     ok(columns["Paid"]["sql_type"] == "BOOLEAN" and columns["City"]["sql_type"] == "TEXT", "booleans and text")
     ok(reader.read[:2] == ["City", "County"] and not {"Order", "Amount", "Day", "Paid"} & set(reader.read),
        f"the head reads only the columns that can name entities, then a named composite column's fields (read {reader.read})")
@@ -147,7 +149,7 @@ def test_a_table_with_no_column_that_names_entities_loads_no_knowledgebase_reade
                                                              "rows": [["2026-01-05", 1], ["2026-01-06", 2.5]]})
     finally:
         dimension_module.kb_columns = held
-    ok([(column["sql_type"], column["knowledgebase_type"]) for column in readout["columns"]] == [("DATE", None), ("INTEGER", None)],
+    ok([(column["sql_type"], column["knowledgebase_type"]) for column in readout["columns"]] == [("DATE", None), ("NUMERIC", None)],
        "typed by parser, no reader loaded")
 
 

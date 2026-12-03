@@ -10,12 +10,15 @@ and the Decisions API's column question (engine/kb_columns.py decide_tables), ea
   T4  held-out confusers (medications, occupations, offices, events, diseases, awards): right when typed as nothing,
       or as a type the name holds
   T6  on right T2 and T3 columns, the share of values the column rule reports as violating the column's type
+  T5  (--t5) DataBench dev's columns: the SQL base type by the parser (engine/kb_columns.py column_sql_type) and by
+      the Decisions API, against DataBench's own types
+  --words  the words arm on T1 to T4: types by knowledgebase membership (``words_arm``)
 
 The candidate names, per value, the most specific type that fires (at or over its threshold; a type under another by
 the hierarchy is more specific); per column, the most specific type firing on half its values or more, the larger
 share then the higher mean between unrelated types. Decisions answers are recorded by body hash in EXP/calls.
 
-usage: python -m training.kb_tables.dims_eval EXP [--out EXP/out]"""
+usage: python -m training.kb_tables.dims_eval EXP [--out EXP/out] [--t5 | --words]"""
 from __future__ import annotations
 
 import argparse
@@ -29,6 +32,7 @@ import numpy as np
 
 ABSTRACT = {"Q25400796", "Q112966864", "Q11028", "Q106559804", "Q28813620"}
 SHARE = 0.5
+T5_ROWS = 2000             # a DataBench column's first rows the parser reads (the Decisions API sees 12 of their values)
 
 
 class Candidate:
@@ -71,18 +75,172 @@ class Candidate:
         return sum(not (self.fires(v) & allowed) for v in values)
 
 
+def _arrow_sql(kind) -> str:
+    """DataBench's own column type (its parquet's arrow type, cast by the Lector reader) in SQL's terms: integers
+    INTEGER, floats NUMERIC, timestamps TIMESTAMP, dates DATE, booleans BOOLEAN; categories, strings and lists TEXT."""
+    import pyarrow as pa
+    if pa.types.is_integer(kind):
+        return "INTEGER"
+    if pa.types.is_floating(kind) or pa.types.is_decimal(kind):
+        return "NUMERIC"
+    if pa.types.is_timestamp(kind):
+        return "TIMESTAMP"
+    if pa.types.is_date(kind):
+        return "DATE"
+    return "BOOLEAN" if pa.types.is_boolean(kind) else "TEXT"
+
+
+def t5(exp: Path, out: Path) -> dict:
+    """T5: every column of DataBench's dev datasets (050-065), its SQL type by the parser (engine/kb_columns.py
+    column_sql_type over the cells as the loader reads them, the first T5_ROWS rows) and by the Decisions API asked the
+    SQL type of the column as the head reads it (its header and 12 of its distinct cells, ten columns a call), each
+    against DataBench's own type. Right by family (a number, a day, a boolean, text) and exactly."""
+    import pyarrow.parquet as pq
+
+    from engine.kb_columns import SQL_FAMILIES, column_sql_type, column_text, sql_type_shares
+    from engine.llm import LLMUnavailable, decide
+    from regress import eval_sets
+    family = {kind: members[0] for members in SQL_FAMILIES for kind in members}
+    criteria = {"INTEGER": "whole numbers", "NUMERIC": "numbers with a fractional part",
+                "DATE": "calendar days (or months) with their year", "TIMESTAMP": "calendar days with a time of day",
+                "BOOLEAN": "true or false", "TEXT": "text: names, categories, codes, free text, lists"}
+    columns = []
+    for n in eval_sets.DATABENCH_SPLITS["dev"]:
+        folder = next(eval_sets._databench_root().glob(f"{n:03d}_*"))
+        source = pq.ParquetFile(folder / "all.parquet")
+        frame = source.read_row_group(0).slice(0, T5_ROWS).to_pandas()
+        for field in source.schema_arrow:
+            cells = [eval_sets._databench_cell(v) for v in frame[field.name]]
+            filled = [str(c).strip() for c in cells if c is not None and str(c).strip()]
+            columns.append({"table": folder.name, "header": field.name, "truth": _arrow_sql(field.type),
+                            "arrow": str(field.type), "cells": filled,
+                            "parser": column_sql_type(sql_type_shares(filled)) if filled else "TEXT"})
+
+    def ask(batch):
+        state = {"table": batch[0]["table"],
+                 "columns": [{"id": f"c{i}", "text": column_text(c["header"], c["cells"])} for i, c in enumerate(batch)]}
+        questions = {f"c{i}": {"instructions": f"Which SQL type holds the values of the column c{i}?", "criteria": criteria}
+                     for i in range(len(batch))}
+        try:
+            answer = decide(state, questions)
+        except LLMUnavailable:
+            return [None] * len(batch)
+        return [max(sorted(answer.fields[f"c{i}"]), key=lambda o: answer.fields[f"c{i}"][o]) for i in range(len(batch))]
+    batches = []
+    for table in dict.fromkeys(c["table"] for c in columns):
+        held = [c for c in columns if c["table"] == table]
+        batches += [held[at:at + 10] for at in range(0, len(held), 10)]
+    with ThreadPoolExecutor(8) as pool:
+        for batch, answers in zip(batches, pool.map(ask, batches)):
+            for column, answer in zip(batch, answers):
+                column["decisions"] = answer
+    result = Counter()
+    misses = []
+    for c in columns:
+        result["n"] += 1
+        result[c["truth"], "n"] += 1
+        for who in ("parser", "decisions"):
+            got = c[who]
+            result[who, "exact"] += got == c["truth"]
+            result[who, "family"] += got is not None and family[got] == family[c["truth"]]
+            result[c["truth"], who, "family"] += got is not None and family[got] == family[c["truth"]]
+        if c["parser"] is None or family[c["parser"]] != family[c["truth"]] or \
+                (c["decisions"] is not None and family[c["decisions"]] != family[c["truth"]]):
+            misses.append({k: c[k] for k in ("table", "header", "arrow", "truth", "parser", "decisions")} | {"values": c["cells"][:5]})
+    report = {" ".join(map(str, k)) if isinstance(k, tuple) else k: v for k, v in result.items()}
+    (out / "t5.json").write_text(json.dumps({"result": report, "misses": misses}, ensure_ascii=False, indent=1),
+                                 encoding="utf-8", newline="\n")
+    print(f"T5 DataBench dev columns: n={result['n']}  family right: parser {result['parser', 'family']}  Decisions "
+          f"{result['decisions', 'family']}; exact: parser {result['parser', 'exact']}  Decisions {result['decisions', 'exact']}")
+    for kind in ("INTEGER", "NUMERIC", "DATE", "TIMESTAMP", "BOOLEAN", "TEXT"):
+        if result[kind, "n"]:
+            print(f"   {kind:9s} n={result[kind, 'n']:4d}  parser {result[kind, 'parser', 'family']:4d}  Decisions {result[kind, 'decisions', 'family']:4d}")
+    return report
+
+
+def words_arm(exp: Path, out: Path) -> dict:
+    """The words arm, on T1 to T4's inputs: a value is of type T when it is a word of T's knowledgebase table by
+    meaning (engine/kb_columns.py ``KbColumns.nearest``: its own name, or its nearest word at T's floor; no Decisions
+    call), and a column is of the most specific type half its values are words of (the larger share, then the name,
+    between unrelated types). Only the types whose table holds words can be named; the rest are counted wrong."""
+    from engine.kb_columns import kb_columns
+    from regress import eval_sets
+    meta = json.loads((out / "dims.json").read_text(encoding="utf-8"))
+    type_of = {words: t for t, words in meta["words_types"].items()}
+    under = {t: set(meta["hierarchy"].get(t, ())) for t in meta["types"]}
+    kb = kb_columns()
+    tables = [w for w in kb.words if w in type_of]
+    tests = json.loads((exp / "tests.json").read_text(encoding="utf-8"))
+    semtab = json.loads((exp / "semtab.json").read_text(encoding="utf-8"))
+    cells = sorted({i["text"] for i in tests["t1"]} | {i["text"] for i in tests["t4"]} | {v for c in tests["t2"] for v in c["values"]}
+                   | {v for c in semtab for v in c["values"]})
+    from engine.program.stock import stock_reader
+    for at in range(0, len(cells), 4096):
+        stock_reader().encode(cells[at:at + 4096])
+        print(f"  encoded {min(at + 4096, len(cells))}/{len(cells)}", flush=True)
+    held = {}
+    for table in tables:
+        held[type_of[table]] = set(kb.nearest(cells, table))
+        print(f"  {table}: {len(held[type_of[table]])} cells are its words", flush=True)
+
+    def specific(names):
+        return [t for t in names if not any(t in under[o] for o in names if o != t)]
+
+    def column(values):
+        values = [v for v in dict.fromkeys(values) if v]
+        share = {t: sum(v in words for v in values) / len(values) for t, words in held.items()} if values else {}
+        best = specific([t for t, s in share.items() if s >= SHARE])
+        return max(best, key=lambda t: (share[t], t)) if best else None
+
+    report = {"t1": Counter(), "t2": Counter(), "t4": Counter(), "t3": Counter()}
+    for item in tests["t1"]:
+        got = column([item["text"]])
+        report["t1"]["n"] += 1
+        report["t1"]["right"] += got in set(item["pos"])
+    for col in tests["t2"]:
+        report["t2"]["n"] += 1
+        report["t2"]["right"] += column(col["values"]) == col["type"]
+    for item in tests["t4"]:
+        got = column([item["text"]])
+        report["t4"]["n"] += 1
+        report["t4"]["right"] += got is None or got in set(item["pos"])
+    data = eval_sets.semtab_2t()
+    qid_of = {t: q for t, q in meta["qids"].items()}
+    for col in semtab:
+        truth = data["cta"].get((col["table"], col["position"]))
+        if truth is None or truth[0] in ABSTRACT:
+            continue
+        got = column(col["values"])
+        credit = eval_sets.semtab_cta_column(truth, qid_of[got], data["ancestors"], data["descendants"]) if got else 0.0
+        report["t3"]["n"] += 1
+        report["t3"]["right"] += credit > 0
+        report["t3"]["credit"] += credit
+    report = {k: dict(v) for k, v in report.items()}
+    (out / "words_arm.json").write_text(json.dumps(report, indent=1), encoding="utf-8", newline="\n")
+    print("words arm:", report)
+    return report
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("exp", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--t5", action="store_true", help="only T5, the SQL base types on DataBench dev")
+    parser.add_argument("--words", action="store_true", help="only the words arm on T1 to T4")
     args = parser.parse_args(argv)
     exp, out = args.exp, args.out or args.exp / "out"
+    if args.words:
+        words_arm(exp, out)
+        return 0
     import engine.llm as llm
     from engine.kb_columns import decide_tables, kb_columns
     from regress import eval_sets
     from regress.run_dev_decisions import Replay
     (exp / "calls").mkdir(exist_ok=True)
     llm.DECISIONS_TRANSPORT = Replay(eval_sets.CallStore(exp / "calls", "dims-eval"), exp / "calls-misses", True)
+    if args.t5:
+        t5(exp, out)
+        return 0
     candidate = Candidate(out)
     head = kb_columns()
     tests = json.loads((exp / "tests.json").read_text(encoding="utf-8"))

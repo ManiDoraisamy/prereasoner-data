@@ -1,8 +1,8 @@
 """The SQL datatype readout of one table (POST /api/dimension). No served answer reads it.
 
 Datatypes are SQL's (engine/kb_columns.py): a cell's base type by parser (``sql_type``: INTEGER, NUMERIC, DATE,
-TIMESTAMP, BOOLEAN, TEXT); a column's SQL type is the most common among its filled cells, beside each type's share
-(``sql_type_shares``); a column holding TEXT that is a surrogate key is its PRIMARY KEY (``key_role``, read as serving
+TIMESTAMP, BOOLEAN, TEXT); a column's SQL type is the family most of its filled cells are in, widened to hold them
+all (``column_sql_type``), beside each type's share (``sql_type_shares``); a column holding TEXT that is a surrogate key is its PRIMARY KEY (``key_role``, read as serving
 reads it: never on a column of numbers, dates or booleans alone); a column that can name entities
 (``names_entities``) and is no key has the user-defined type of the knowledgebase table the knowledgebase-table head
 names for it (``KbColumns.tables``, on stock bge-m3), and where its cells write several values together, the SQL row
@@ -15,7 +15,7 @@ by meaning alone (``KbColumns.nearest``).
 """
 from __future__ import annotations
 
-from engine.kb_columns import SQL_TYPES, check_sample, kb_columns, key_role, names_entities, read_split, sql_type, sql_type_shares
+from engine.kb_columns import check_sample, column_sql_type, kb_columns, key_role, names_entities, read_split, sql_type, sql_type_shares
 
 ROWS_SHOWN = 24            # the rows whose cells the readout types one by one
 SHARE_DIGITS = 4
@@ -71,7 +71,7 @@ class DimensionModel:
         for at, name in enumerate(names):
             split = read_split(reader, name, filled[at], types[at]) if at in types else None
             columns.append({"name": name,
-                            "sql_type": max(SQL_TYPES, key=lambda kind: shares[at][kind]) if filled[at] else None,
+                            "sql_type": column_sql_type(shares[at]) if filled[at] else None,
                             "sql_types": {kind: round(share, SHARE_DIGITS) for kind, share in shares[at].items()},
                             "key": keys[at],
                             "knowledgebase_type": types.get(at),

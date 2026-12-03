@@ -562,6 +562,30 @@ def test_a_columns_types_are_sql_types():
     assert shares(["NO", "SE"])["TEXT"] == 1.0            # country codes, not booleans
 
 
+def test_a_cells_sql_type_is_the_sheet_compilers_reading_of_it():
+    """A cell is typed as the sheet compiler reads its value (engine/sheet/values.py), never by a second parser. Typed
+    by the old parser, a day written 03/04/2005 was TEXT, so a column of them was read for a knowledgebase type; an
+    amount in brackets or with a euro mark was TEXT, and 45% was INTEGER though the compiler reads 0.45. A month
+    written as a word is TEXT: its name is the model's to read when the workbook loads (engine/program/dates.py)."""
+    typed = kb.sql_type
+    assert [typed(t) for t in ("03/04/2005", "4/2019", "2026-02-03T12:00Z", "01/02/2024 10:30")] == ["DATE", "DATE", "TIMESTAMP", "TIMESTAMP"]
+    assert [typed(t) for t in ("(1,234)", "€5", "45%", "1e5", "007")] == ["INTEGER", "INTEGER", "NUMERIC", "INTEGER", "INTEGER"]
+    assert [typed(t) for t in ("Aug 1960", "Yes", "1/2", "12 kg", "2026-01-05 (Monday)")] == ["TEXT"] * 5
+    assert not kb.names_entities(["03/04/2005", "04/04/2005", "05/04/2005"])
+
+
+def test_a_columns_sql_type_is_its_family_widened_to_hold_every_cell():
+    """The family most of a column's filled cells are in, then the type of it that holds them all: 12, 13.50 and 7 are
+    NUMERIC (the old majority said INTEGER, which cannot hold 13.50). A cell of another family violates the column's
+    type and does not retype it; a tie between families is TEXT."""
+    column = kb.column_sql_type
+    shares = kb.sql_type_shares
+    assert column(shares(["12", "13.50", "7"])) == "NUMERIC" and column(shares(["12", "7", "N/A"])) == "INTEGER"
+    assert column(shares(["2026-01-05", "2026-01-06", "2026-01-07 10:30"])) == "TIMESTAMP"
+    assert column(shares(["Paris", "1"])) == "TEXT" and column(shares(["TRUE", "false"])) == "BOOLEAN"
+    assert column(shares(["1984", "Gold", "Amadi"])) == "TEXT"
+
+
 def test_a_surrogate_key_is_no_knowledgebase_type():
     """A column whose distinct cells are codes (order ids, 'C-001') is a PRIMARY KEY: a value with no meaning of its
     own, reached through the key and never read for a knowledgebase type. Names that are unique are no key, nor are
@@ -921,6 +945,8 @@ TESTS = [
     test_the_typing_record_brackets_a_serve,
     test_an_answer_carries_typing_only_when_a_column_was_typed,
     test_a_columns_types_are_sql_types,
+    test_a_cells_sql_type_is_the_sheet_compilers_reading_of_it,
+    test_a_columns_sql_type_is_its_family_widened_to_hold_every_cell,
     test_a_surrogate_key_is_no_knowledgebase_type,
     test_a_cells_written_form_is_read_by_its_characters,
     test_a_composite_column_is_a_row_type_only_when_a_field_has_a_type,

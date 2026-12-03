@@ -1,8 +1,8 @@
 # The knowledgebase's user-defined types: frozen test sets (2026-12-02)
 
 Frozen before any fit of the value-level types (training/kb_tables/dims.py), by `python -m training.kb_tables.dims
-assemble` on experiment kbdims-20261202. The experiment contract is in DECISIONS.md and spider/results/RESULTS.md
-(2026-12-02/03).
+assemble` on experiment kbdims-20261202. The experiment and its results are in spider/results/RESULTS.md
+(2026-12-03).
 
 | File | What it holds |
 |---|---|

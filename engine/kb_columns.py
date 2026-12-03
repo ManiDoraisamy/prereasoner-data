@@ -43,8 +43,8 @@ import numpy as np
 
 from engine.config import DATA_DIR
 from engine.embeddings import normalize_surface
-from engine.numeric import parse_decimal
-from engine.sql_schema import _DATE_RE
+from engine.sheet.names import P_DAY, P_MONTH
+from engine.sheet.values import _TIME_MARK, parse_number, parse_period
 
 HEAD_TOKENS = 128          # tokens of a column's text the head reads (as it was fitted: training/kb_tables/head.py)
 SAMPLE_CELLS = 12          # distinct cells of a column its text shows
@@ -64,6 +64,7 @@ SPLIT_LEAST = 3            # distinct cells a written form must hold for the col
 SPLIT_FORMS = 4            # the written forms of a column read for a split, the most cells first
 KEY_SHARE = 0.9            # the share of a surrogate key's cells that are codes
 SQL_TYPES = ("INTEGER", "NUMERIC", "DATE", "TIMESTAMP", "BOOLEAN", "TEXT")
+SQL_FAMILIES = (("INTEGER", "NUMERIC"), ("DATE", "TIMESTAMP"), ("BOOLEAN",), ("TEXT",))   # each family narrowest first
 NONE = "none"
 HEAD = DATA_DIR / "kb_table_head.npz"
 HEAD_META = DATA_DIR / "kb_table_head.json"
@@ -80,16 +81,18 @@ def column_text(header, cells) -> str:
 
 
 def sql_type(text: str) -> str:
-    """A cell's SQL type: INTEGER or NUMERIC (a number, engine/numeric.py parse_decimal, whole or not), DATE or TIMESTAMP
-    (a date written in digits, engine/sql_schema.py _DATE_RE, without or with its time), BOOLEAN (TRUE or FALSE), and
-    TEXT, any other."""
-    try:
-        number = parse_decimal(text)
-        return "INTEGER" if number == number.to_integral_value() else "NUMERIC"
-    except (TypeError, ValueError, ArithmeticError):
-        pass
-    if _DATE_RE.match(text):
-        return "TIMESTAMP" if len(text) > 10 else "DATE"
+    """A cell's SQL type, read as the sheet compiler reads a cell's value (engine/sheet/values.py, the one reading of
+    it): INTEGER or NUMERIC (``parse_number``: a figure with its sign, grouping, currency mark, brackets or percent,
+    whole or not: "(1,234)" INTEGER, "45%" NUMERIC), DATE (``parse_period``: a day or a month written in digits with
+    its year: "2005-03-04", "03/04/2005", "4/2019"), TIMESTAMP (such a day with its time of day: "2026-01-07 10:30:00"),
+    BOOLEAN (SQL's literals TRUE and FALSE), and TEXT, any other. A month written as a word ("Aug 1960") is TEXT here:
+    a month's name is the model's to read when the workbook is loaded (engine/program/dates.py), never a list."""
+    number = parse_number(text)
+    if number is not None:
+        return "INTEGER" if float(number.value).is_integer() else "NUMERIC"
+    period = parse_period(text)
+    if period is not None and period.start is not None and period.kind in (P_DAY, P_MONTH):
+        return "TIMESTAMP" if _TIME_MARK.search(text) else "DATE"
     return "BOOLEAN" if text.lower() in ("true", "false") else "TEXT"
 
 
@@ -99,6 +102,15 @@ def sql_type_shares(cells) -> dict[str, float]:
     kinds = Counter(sql_type(text) for text in (str(cell).strip() for cell in cells) if text)
     total = sum(kinds.values())
     return {kind: kinds[kind] / total if total else 0.0 for kind in SQL_TYPES}
+
+
+def column_sql_type(shares: dict[str, float]) -> str:
+    """A column's SQL type from its filled cells' shares (``sql_type_shares``): the family most of them are in (numbers,
+    days, booleans, text; a tie is TEXT, which holds any value), then the type of that family that holds every one of
+    them, as SQL widens: 12, 13.50 and 7 are NUMERIC; three days and one day with its time are TIMESTAMP. A cell
+    outside the column's family violates its type and does not retype it: "N/A" among amounts, "1984" among titles."""
+    family = max(SQL_FAMILIES, key=lambda kinds: (sum(shares[kind] for kind in kinds), kinds == ("TEXT",)))
+    return next(kind for kind in reversed(family) if shares[kind] > 0 or kind == family[0])
 
 
 def names_entities(cells) -> bool:
