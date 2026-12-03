@@ -1,0 +1,97 @@
+{
+ "academic journal": [],
+ "administrative territorial entity": [],
+ "athlete": [
+  "human",
+  "organism",
+  "person"
+ ],
+ "bank": [
+  "business"
+ ],
+ "bird": [],
+ "borough": [
+  "administrative territorial entity"
+ ],
+ "breed": [],
+ "business": [],
+ "car model": [],
+ "chemical compound": [
+  "polymer"
+ ],
+ "chess opening": [],
+ "city": [],
+ "country": [],
+ "cryptocurrency": [],
+ "federated state": [
+  "administrative territorial entity"
+ ],
+ "film": [],
+ "geographical feature": [],
+ "hospital": [],
+ "human": [
+  "organism",
+  "person"
+ ],
+ "industry": [],
+ "language": [],
+ "municipality": [],
+ "musical group": [],
+ "musician": [
+  "human",
+  "organism",
+  "person"
+ ],
+ "neighborhood": [],
+ "opština": [
+  "administrative territorial entity"
+ ],
+ "organism": [],
+ "person": [],
+ "political party": [],
+ "politician": [
+  "human",
+  "organism",
+  "person"
+ ],
+ "polling organization": [],
+ "polymer": [],
+ "populated place": [
+  "geographical feature"
+ ],
+ "power station": [],
+ "programming language": [],
+ "restaurant": [],
+ "school": [],
+ "ski resort": [],
+ "software": [],
+ "song": [],
+ "sports organization": [],
+ "sports team": [],
+ "street": [],
+ "taxon": [],
+ "third-level administrative division": [
+  "administrative territorial entity"
+ ],
+ "university": [],
+ "urban settlement": [
+  "administrative territorial entity"
+ ],
+ "U.S. state": [
+  "administrative territorial entity"
+ ],
+ "voivodeship": [
+  "administrative territorial entity"
+ ],
+ "website": [],
+ "writer": [
+  "human",
+  "organism",
+  "person"
+ ],
+ "YouTube channel": [],
+ "continent": [
+  "geographical feature"
+ ],
+ "element": []
+}
