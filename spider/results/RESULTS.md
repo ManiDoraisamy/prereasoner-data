@@ -84,17 +84,18 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   uploaded on the deployed site and its first question asked: 627, right; the engine's request 134.5 s, 70.5 s of it
   waiting on the table's preparation.
 
-## Each table's title in the records: fresh dev 388 -> 395, unwarned and wrong 46 -> 45; every other set exactly as before (2026-12-03)
+## Each table's title in the records: whole workbooks 388 -> 395, but as the Sheets sidebar sends them 427 -> 418, unwarned and wrong 31 -> 39; released in 8076ece6 and reverted (2026-12-03)
 
-- **Measured**, recorded answers. On c971bed7 without and with it: fresh dev picked right 385 -> 393 (14 wins, 6
-  losses), built 419 -> 421, unwarned and wrong 45 -> 45; messy, the demo, DataBench dev and WikiTableQuestions dev
-  exactly as before (their tables carry no title, or the same one: the same records asked). On 43749b3e (with the
-  table closing and column numbering) without and with it: fresh dev 388 -> 395 (14 wins, 7 losses), built 422 -> 425,
-  unwarned and wrong 46 -> 45; the FHWA's rural arterial questions (FD-0425, FD-0428) now read Page 4, among the wins.
-  References kept from that run. On main with it (997099a4's typed column head beside it), fresh dev, DataBench,
-  WikiTableQuestions and messy replay at parity. The demo was replayed here with live links, which read today's
-  knowledgebase (81 of its 91 recorded answers missed); its reference is kept with `--demo-maps` (production's request
-  databases of 2026-11-18), and 553b6970's keep of it from a live-links run is corrected in its own entry.
+- **The change** (`engine/program/closed.py` `sheet_state`: each table's title, its name where it differs from its tab,
+  beside its tab in the records the reading and the choice read; none for a family of tabs). Found on the FHWA's
+  traffic volume trends, three tabs laid out alike and told apart only by their title lines (FD-0424..0429).
+- **Measured**, recorded answers. Each workbook whole (the dev reference's mode): on c971bed7 fresh dev 385 -> 393 (14
+  wins, 6 losses), on 43749b3e 388 -> 395 (14 wins, 7 losses), unwarned and wrong 46 -> 45; messy, the demo,
+  DataBench and WikiTableQuestions as before. Kept on that and released in 8076ece6. As production sends each
+  workbook (`--upload sidebar`, the browser importer's CSV of each tab with its title lines), on 8076ece6 without and
+  with it: picked right 427 -> 418, built 448 -> 441, unwarned and wrong 31 -> 39. The sidebar mode is what serves;
+  reverted, and released again without it. A change to what the records say is measured as production sends the
+  workbooks before it is kept.
 
 ## Numbers that name lines (years, a few repeated codes) left out of the columns added across: fresh dev 385 -> 384, unwarned and wrong 45 -> 47; not kept (2026-12-03)
 
