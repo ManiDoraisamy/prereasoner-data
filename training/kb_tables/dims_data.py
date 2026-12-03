@@ -200,7 +200,7 @@ def main(argv: list[str]) -> int:
     else:
         types = types_of_kb()
         held = {"types": types, "occupations": sorted(occupations(types))}
-        types_path.write_text(json.dumps(held, ensure_ascii=False, indent=1), encoding="utf-8")
+        types_path.write_text(json.dumps(held, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     types, occupation_qids = held["types"], set(held["occupations"])
     print(f"{len(types)} types ({sum(t['rows'] > 0 for t in types)} with rows), occupations {sorted(occupation_qids)}", flush=True)
 

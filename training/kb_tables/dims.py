@@ -163,7 +163,7 @@ def assemble(exp: Path) -> None:
                    | {i["text"] for i in t4} | {v for c in semtab for v in c["values"]})
     (exp / "tests.json").write_text(json.dumps(tests, ensure_ascii=False), encoding="utf-8")
     (exp / "semtab.json").write_text(json.dumps(semtab, ensure_ascii=False), encoding="utf-8")
-    (exp / "hierarchy.json").write_text(json.dumps(tree, ensure_ascii=False, indent=1), encoding="utf-8")
+    (exp / "hierarchy.json").write_text(json.dumps(tree, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     with gzip.open(exp / "dataset.jsonl.gz", "wt", encoding="utf-8", newline="\n") as sink:
         for row in rows:
             sink.write(json.dumps(row, ensure_ascii=False) + "\n")

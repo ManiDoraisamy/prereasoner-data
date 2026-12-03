@@ -14,7 +14,7 @@ assemble` on experiment kbdims-20261202. The experiment contract is in DECISIONS
 Held out means: the names split by their folded spelling (`training/kb_tables/dims.py` `split_of`, seed
 `kbdims-split-v1`), so no test name, nor a case or punctuation variant of it, is a training or calibration name.
 
-sha256: tests.json 241b25f1..., semtab.json 22fd3517..., types.json 3e60c985..., hierarchy.json a7fb1558...
+sha256: tests.json 241b25f1..., semtab.json 22fd3517..., types.json 7bcb3674..., hierarchy.json a0f51f37...
 
 The inputs they were drawn from (the Wikidata draws and labels of 2026-12-02, `draws.jsonl` a4f84efa...,
 `bearers.jsonl` f9a749a2..., `lookups.jsonl` 73e59935..., `dataset.jsonl.gz` 2f49e94b...) are in the archive (group
