@@ -9,6 +9,85 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Releases 3993f76c and e098b282: the titles reverted, a stated currency the path cannot offer declines; Chrome gates (2026-12-03)
+
+- 3993f76c (engine prereasoner-api-00444-xeb): the existing conversations' 78 answers, 74 word for word as 8076ece6's
+  gate and 4 currency conversions moved 0.27% by the ECB rates refreshed at 16:31 UTC.
+- e098b282 (engine prereasoner-api-00447-non, with 78156e73's `cell_parts` and the currency rule of DECISIONS.md, same
+  date): its build's live suite passes `tests.test_geo` 71 of 71 (the build of 78156e73 failed it on "total order
+  amount in KWD"); the existing conversations' 78 answers, 69 word for word as 3993f76c's gate and 9 currency
+  conversions within 1%.
+- 8076ece6 as served, before the revert (its sidebar loss is the entry on the titles): the unseen set's launch read
+  132 / 158 / 169 of 208, fresh dev as the Sheets sidebar sends it 411 / 438 / 445 of 507, messy 110 / 113 / 111 of
+  120, the public sets 1,113 / 1,167 / 1,199 of 1,450 (built 1,254), the judge half 113 / 126 / 135 of 186. Records of
+  the public runs: `regress/sets/public/records/2026-12-03-8076ece6`, and 553b6970's
+  (`regress/sets/public/records/2026-12-02-553b6970`), kept late.
+
+## Where WikiTableQuestions answers are lost, on 3,000 training questions: never built 230 (7.7%), built and not chosen 331 (11.0%); the choice follows the decoder's order (2026-12-03)
+
+- **Measured**: `regress.run_public --set wtq-train` on main (78156e73 for 2,400 questions after the first 600, c971bed7
+  for the first 600; no change of the day moves a WikiTableQuestions table; records
+  `regress/sets/public/records/2026-12-03-wtqscale` and `2026-12-03-wtqfind`), the engine alone: right 2,439 of 3,000
+  (81.3%), the right reading among the fifty candidates 2,770 (92.3%). The test sample of 1,000 stands at 762 right
+  and 864 built; the training questions are the ones the rules were found on.
+- **By the family of SQUALL's query** (a question counts in each family its query has; never built / built and not
+  chosen, of the family's questions): count 981: 83 / 112; a number part 1,251: 69 / 119; nested 489: 45 / 86 (27%
+  lost, the most of the large families); arithmetic 346: 48 / 50; line position 282: 14 / 36; group by 144: 21 / 16;
+  in list 154: 21 / 15; plain 263: 5 / 22. Small families near half lost: two number parts 32: 7 / 9; a text's
+  length 15: 8 / 6; a year's first and last 11: 7 / 2.
+- **The marks on the losses**: of the 230 never built, 134 carry a correct mark (120 likely, 14 very likely); of the
+  331 built and not chosen, 149 do. In 159 of the 331 the right reading got under 0.05 of the choice's probability;
+  in 73 it had at least half the winner's.
+- **The choice follows the listing's order.** Chosen, by the place of the first listed reading that returns the right
+  answer: place 0: 1,362 of 1,401 (97%); 1-2: 467 of 531 (88%); 3-4: 184 of 221 (83%); 5-9: 217 of 277 (78%); 10-19:
+  134 of 192 (70%); 20 or later: 75 of 148 (51%). By the share of the listed readings that return it: under a tenth
+  516 of 682 (76%), six tenths or more 254 of 262 (97%). The instruction tells the choice the readings stand in the
+  decoder's order; both the order and how many readings repeat one answer move what it picks.
+
+## One option per distinct answer in the choice: WikiTableQuestions' training find questions 479 -> 462 of 600; not kept (2026-12-03)
+
+- **Tried** (a scratch worktree, never on main): the choice offered the first listed reading of each distinct answer in
+  place of every reading (up to fifty, many returning one answer), so a right answer far down the list moves up.
+- **Measured**, e098b282 without and with it (records `regress/sets/public/records/2026-12-03-oneper`), the 600
+  training find questions: right 479 -> 462 (17 won, 34 lost), built
+  557 both; by the place of the first right reading: place 0: 257 -> 252 of 268, 1-4: 137 -> 133 of 162, 5-19: 76 ->
+  66 of 99, 20 or later: 9 -> 11 of 28. The readings that repeat an answer are evidence the choice uses: it loses
+  without them. Wrong answers under a correct mark 65 -> 44, and very likely correct 59 right of 59 (73 of 75): the
+  shorter list makes the choice more cautious, not more often right. Not kept.
+
+## Fitted per-slot weights for the decoder's order: no ceiling on the training questions; not pursued (2026-12-03)
+
+- **Read** offline (no API call): each listed candidate's sum of the reading's scores per slot, dumped from a scratch
+  worktree for 645 training questions with a right reading listed; a conditional logit over each question's listing,
+  out of fold by question. The first listed candidate returns the right answer for 445 (69.0%); by fitted slot
+  weights 439 (68.1%); with the listed place as one more feature 457 (70.9%). The choice picks right 564 (87.4%).
+  The decoder's every weight is 1; a fit does not order the listing better, and the choice already reads past the
+  order. Not pursued.
+
+## The never-built training questions are a long tail of query shapes (2026-12-03)
+
+- Of the 3,000 training questions, 230 have no candidate that returns the right answer. By the shape of SQUALL's query
+  (columns, values and numbers made anonymous) they fall in 187 shapes; the largest: a year's span inside one cell
+  ("how long did william inge live?", `maximum_year - minimum_year`) 5 of its 5; a text's length 4 of 6; the month of
+  most lines 3 of 6; a list cell equal to a value 3 of 9. The common shapes are built nearly always (a value's row 180
+  of 184, a count over a number 31 of 35, the top of an order 182 of 185): what fails there is one question's reading
+  of its column or value, not a construct the builder lacks. No one construct opens more than 5 of 3,000.
+
+## The sheet compiler's header lines on 1,223 statistical tables with annotated headers (HiTab's training tables): the annotation's lines for 57%, its lines and a units line for about nine in ten (2026-12-03)
+
+- **Why**: fresh dev's and the unseen set's workbooks are government statistical tables, and the line model that
+  calls a line a header was fitted on Enron's business workbooks (training/sheet). Before fitting it on such tables,
+  its reading was measured on tables that carry a header annotation: HiTab's training tables from Statistics Canada
+  and the NSF, each as the tab a client sends (its title on line 1), the compiler's header lines against the rows of
+  HiTab's top header tree (`top_root`; `top_header_rows_num` counts the title on part of the tables and is not used).
+- **Measured**, main at e098b282, 1,223 tables: the compiler's header lines are the annotated ones for 694 (56.7%);
+  for 449 (36.7%) it takes more lines, and of the 464 lines it adds, 413 are one text spanning the figure columns
+  under the header ("percent", "number": the units line, which the compiler reads into the columns' names and HiTab
+  files under the row labels), 25 a section heading, 26 a line of several texts; fewer lines 44 (3.6%), other lines
+  36 (2.9%). HiTab's Wikipedia half (1,296 tables): 1,123 (86.7%) exact, 162 with more lines. About one statistical
+  table in eleven has header lines that differ in substance from its annotation: the header decision is not what
+  separates the engine from these tables, and no fit of the line model was run.
+
 ## The typed column head's training columns audited and rebuilt: on the real workbook columns, now a test no fit and no cut reads, 85 right and 35 wrong against the Decisions API's 88 and 30; as served it joins what the head in production joins; not promoted (2026-12-03)
 
 - **The audit** (the owner's order, 2026-12-03: every token of the training columns checked, everything fixed at once,
