@@ -9,7 +9,7 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
-## The typed column head types more SemTab columns right than the Decisions API, and fewer wrong: 158 / 59 against 156 / 67 (2026-12-03)
+## The typed column head types more SemTab columns right than the Decisions API, and fewer wrong: 158 / 59 against 156 / 67; released 997099a4, Chrome gate 78 of 78 existing and 102 of 102 fresh (2026-12-03)
 
 - **The experiment** (the owner's, 2026-12-03: beat the Decisions API at typing columns, then put it into production;
   DECISIONS.md, same date). One sigmoid per user-defined type of the knowledgebase (54) read on a column's text, as the
@@ -63,6 +63,15 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   administrative territorial entity and not city or state joined nothing. A column now joins the first of its
   candidate tables (the most specific fired type's, then those under a fired type, then the other fired types') of
   which half its cells are words.
+- **Released 997099a4**: engine `prereasoner-api-00438-naw` (tag `typed`), 100% from 09:07:15 UTC through
+  `infra/shift_traffic.sh`, which removed the previous engine's tag (rollback: `prereasoner-api-00435-maz`, by name);
+  both engine jobs on its image; chat and Hosting unchanged. **Chrome gate** (the deployed site, the owner's account,
+  the in-page controller; records in `prereasoner-scratch/gate-997099a4/`): the existing conversations' pass 78 of 78
+  answers as before (65 turns identical, 9 differ by a mark only; 4 turns first answered "chat request budget
+  exceeded", the chat's ten requests a minute per user at the gate's pace, asked again: identical); a fresh pass on all
+  24 datasets 102 of 102 answers equal to the last gate's (95 identical, 7 by a mark only). The 12,165-row file
+  uploaded on the deployed site and its first question asked: 627, right; the engine's request 134.5 s, 70.5 s of it
+  waiting on the table's preparation.
 
 ## A total of plain records closes its table where a later line repeats it: fresh dev 385 -> 387, unwarned and wrong 45 -> 44 (2026-12-03)
 
