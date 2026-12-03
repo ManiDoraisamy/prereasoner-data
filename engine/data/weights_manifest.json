@@ -14,8 +14,8 @@
   },
   "committed_artifacts": {
     "kb_table_head.json": {
-      "note": "tracked in git; the knowledgebase-table head's classes, thresholds and provenance (training/kb_tables)",
-      "sha256": "2bd00213b6d9384f5a5341047709891b9406b78c338d956ac40cfe57ebb34a22"
+      "note": "tracked in git; the typed column head's types, thresholds, order, tables and provenance (training/kb_tables)",
+      "sha256": "daf7aff0377d9fd4a62410b2a3d251ae00e46ff60613fb070b5fff8b7e9a7211"
     },
     "key_head.json": {
       "note": "tracked in git; the key head's trees, threshold and provenance (engine/relations.py, training/keys)",
@@ -30,7 +30,7 @@
     "anchor_assignment.npz": "8b529b8f71c0c8a7997230ef536e0aad5843a7c83e18dac5c3bc22a25354f788",
     "encoder.pt": "53fd3d37c64525be45a372d487b3e4f1e7f39b13fdccb8c9eaacf89e22c953b2",
     "encoder_meta.pt": "0ce503fd3939bf402da992ba05d4605072d08f24f21788a08316809480f3a5cb",
-    "kb_table_head.npz": "2050774a86f6127564c66f9761e94d4c5678930603888eec610922e9526ce53a",
+    "kb_table_head.npz": "e9a2c57bc76cabede49197c3ac663affc6a9e63b799a2af95557b5bea96f6347",
     "kb_words/scale.npy": "f0596d125e7d46a53fe7e5c254406bede790c37db5a7436f3fe10818c10f5dc5",
     "kb_words/vectors.npy": "5ee9166a9a267a01c6d98463a399d68dc09ce609000ba03393814cce338ba76a",
     "kb_words/words.json": "4e5989e072a6a6923e915b8c87d82a4cd2fd9df7f20245a781081a54c59e8737",
@@ -39,6 +39,6 @@
     "qwen_lora/adapter_model.safetensors": "1ef13f8bf69b6e51d6e2a61d7170a82f32bb6cfb393e7542d28b7bb447c51ce4"
   },
   "repository": "prereasoner/prereasoner-weights",
-  "revision": "bc9672dc614749980ad309063dcee2f22d4a6203",
+  "revision": "9750446c28b5f3a3c441350c36c3352c1a8be545",
   "version": 1
 }

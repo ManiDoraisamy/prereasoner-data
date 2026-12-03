@@ -14,7 +14,7 @@ tags:
 This repository contains the public, manifest-pinned runtime weights for
 [Prereasoner](https://github.com/ManiDoraisamy/prereasoner-data), an interpretable
 table-question-answering system. The bundle's learned components produce semantic evidence: named
-coordinates for columns and question words, and the knowledgebase-table head's table scores. Deterministic
+coordinates for columns and question words, and the typed column head's type scores. Deterministic
 code owns query construction, joins, calculation verification, rendering, and execution. No model in
 this bundle writes SQL, and the bundle is not a standalone text-to-SQL model.
 
@@ -42,7 +42,7 @@ the complete bundle, and only then installs it.
 | `qwen_lora/adapter_config.json` | PEFT adapter configuration |
 | `anchor_assignment.npz` | Calibrated named-dimension thresholds |
 | `primitives.npz` | Learned primitive-composition head |
-| `kb_table_head.npz` | Knowledgebase-table head: which knowledgebase table a column holds, on stock bge-m3 |
+| `kb_table_head.npz` | Typed column head: which of the knowledgebase's 54 user-defined types a column holds, on stock bge-m3 |
 | `kb_words/vectors.npy`, `kb_words/scale.npy`, `kb_words/words.json` | bge-m3 vectors (int8) of every distinct knowledgebase word, a block a table, with each table's calibrated floor |
 
 The source repository contains the small calibration, taxonomy, and manifest artifacts.
@@ -57,7 +57,7 @@ adapter (`sql_proposer/`) was removed from this repository on 2026-10-02 and rem
 ## Model Boundary
 
 The encoder adapter emits embeddings and named coordinates for the structural intent of composition and
-world questions; no served code reads its 71 property-named coordinates. The knowledgebase-table head names
+world questions; no served code reads its 71 property-named coordinates. The typed column head names
 the knowledgebase table a column may hold, but no score can authorize a table, join, calculation, or answer:
 a column joins only when half or more of its distinct cells are words of that table. Own-data questions take the Decisions path, which uses no file in this bundle: stock bge-m3
 (pinned by hash in the source manifest) and the engine's word reader shortlist what a question may mean,
@@ -84,7 +84,7 @@ for component boundaries, denominators, and limitations.
 
 The bytes in this bundle are immutable and hash-verified. The shared encoder's historical training run has
 incompletely recorded source-corpus provenance; do not combine its metrics with another artifact's. A column
-the knowledgebase-table head names no table for joins nothing.
+the typed column head names no table for joins nothing.
 
 ## Intended Use
 

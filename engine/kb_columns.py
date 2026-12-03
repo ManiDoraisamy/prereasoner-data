@@ -3,11 +3,13 @@ meaning, through the one served multilingual encoder (bge-m3, engine/program/sto
 
 A column joins knowledgebase table T when both of two checks pass:
 
-1. Named dimensions. The knowledgebase-table head, one sigmoid per entity table of the knowledgebase and one for none
-   (engine/data/kb_table_head.npz, its classes and thresholds in kb_table_head.json; training/kb_tables), reads the
-   column's header and a sample of its cells as one text and names T: the table whose sigmoid is highest among those
-   at or over their thresholds. Where it names none, the Decisions API is asked once for the table's silent columns
-   (engine/llm.py decide), a closed choice among the same tables and none.
+1. Named dimensions. The typed column head, one sigmoid per user-defined type of the knowledgebase (54: city, country,
+   U.S. state, human, politician, business, sports team ...; engine/data/kb_table_head.npz, its types, thresholds,
+   order and tables in kb_table_head.json; training/kb_tables), reads the column's header and a sample of its cells as
+   one text (``typing_text``: a composite cell by its head field) and fires every type at or over its threshold. The
+   column's type is the most specific fired type (``most_specific``: politician, not human); the table it may join is
+   that of the most specific fired type that has one (``KbColumns.tables``). A column no type fires on joins nothing:
+   no other model is asked.
 2. Words. CELL_SHARE or more of the column's distinct cells (CHECK_CELLS at most, a seeded draw: ``shares``) have a word
    of T at T's floor or more, by the cosine of their bge-m3 vectors (engine/data/kb_words/: every distinct surface of
    knowledgebase."words" a table, vectors.npy int8 with scale.npy a row's scale, words.json each table's rows, their
@@ -45,8 +47,9 @@ from engine.config import DATA_DIR
 from engine.embeddings import normalize_surface
 from engine.sheet.names import P_DAY, P_MONTH
 from engine.sheet.values import _TIME_MARK, parse_number, parse_period
+from engine.type_order import most_specific
 
-HEAD_TOKENS = 128          # tokens of a column's text the head reads (as it was fitted: training/kb_tables/head.py)
+HEAD_TOKENS = 128          # tokens of a column's text the head reads (as it was fitted: training/kb_tables/typed_head.py)
 SAMPLE_CELLS = 12          # distinct cells of a column its text shows
 CELL_CHARS = 40            # characters of a cell its text shows
 CELL_SHARE = 0.5           # the share of a column's distinct cells that must have a nearest word of the table
@@ -63,6 +66,7 @@ CONTEXT_CELLS = 12         # the column's values a Decisions call is shown besid
 SPLIT_LEAST = 3            # distinct cells a written form must hold for the column to be read by that form's parts
 SPLIT_FORMS = 4            # the written forms of a column read for a split, the most cells first
 KEY_SHARE = 0.9            # the share of a surrogate key's cells that are codes
+CANDIDATE_TABLES = 4       # the knowledgebase tables a column's join is read on at most, the likeliest first
 SQL_TYPES = ("INTEGER", "NUMERIC", "DATE", "TIMESTAMP", "BOOLEAN", "TEXT")
 SQL_FAMILIES = (("INTEGER", "NUMERIC"), ("DATE", "TIMESTAMP"), ("BOOLEAN",), ("TEXT",))   # each family narrowest first
 NONE = "none"
@@ -283,10 +287,12 @@ class KbColumns:
     def __init__(self, data: Path = DATA_DIR):
         head = np.load(data / HEAD.name, allow_pickle=False)
         meta = json.loads((data / HEAD_META.name).read_text(encoding="utf-8"))
-        self.classes: list[str] = list(meta["classes"])
+        self.types: list[str] = list(meta["types"])
         self.weight = head["weight"].astype(np.float32)
         self.bias = head["bias"].astype(np.float32)
-        self.thresholds = np.array([meta["thresholds"][name] for name in self.classes], dtype=np.float32)
+        self.thresholds = np.array([meta["thresholds"][name] for name in self.types], dtype=np.float32)
+        self.under: dict[str, list[str]] = {t: list(meta["hierarchy"].get(t, ())) for t in self.types}
+        self.table_of: dict[str, str] = dict(meta["tables"])          # a type -> the knowledgebase table of its words
         words = json.loads((data / WORDS.name / "words.json").read_text(encoding="utf-8"))
         import torch
         q = torch.from_numpy(np.load(data / WORDS.name / "vectors.npy", allow_pickle=False))
@@ -302,29 +308,58 @@ class KbColumns:
         self._chosen: OrderedDict = OrderedDict()      # (table, cell) -> the Decisions API's word, or None
         self._memo_lock = threading.Lock()
 
-    def tables(self, header_cells: list[tuple[str, list]]) -> list[tuple[str | None, float]]:
-        """For each (header, cells): the table the head names, with its sigmoid, or (None, its none sigmoid)."""
+    def scores(self, header_cells: list[tuple[str, list]]) -> list[dict[str, float]]:
+        """For each (header, cells): every type's sigmoid, the column read as its type is read (``typing_text``)."""
         if not header_cells:
             return []
         from engine import request_timing
         from engine.program.stock import stock_reader
         import torch
-        texts = [column_text(header, cells) for header, cells in header_cells]
+        texts = [typing_text(header, cells) for header, cells in header_cells]
         with torch.inference_mode():
             distinct, vectors = stock_reader().backbone.encode_texts(texts, max_tokens=HEAD_TOKENS, batch=16)
         request_timing.count("kb_head_texts", len(distinct))
         vectors = torch.nn.functional.normalize(vectors.float(), dim=-1).numpy()
         at = {text: i for i, text in enumerate(distinct)}
-        scores = 1.0 / (1.0 + np.exp(-(np.stack([vectors[at[t]] for t in texts]) @ self.weight + self.bias)))
+        scores = 1.0 / (1.0 + np.exp(-np.clip(np.stack([vectors[at[t]] for t in texts]) @ self.weight + self.bias, -60, 60)))
+        return [dict(zip(self.types, map(float, row))) for row in scores]
+
+    def fired(self, header_cells: list[tuple[str, list]]) -> list[dict[str, float]]:
+        """For each (header, cells): the types whose sigmoid is at or over its threshold, with their sigmoids."""
+        return [{t: score for t, score in row.items() if score >= self.thresholds[self.types.index(t)]}
+                for row in self.scores(header_cells)]
+
+    def types_of(self, header_cells: list[tuple[str, list]]) -> list[str | None]:
+        """For each (header, cells): its user-defined type, the most specific type that fires (``most_specific``), or
+        None: 'Herculano Borges; Hermann Helewegh; ...' fires human and politician, and is a column of politicians."""
+        return [most_specific(fired, self.under) for fired in self.fired(header_cells)]
+
+    def candidates(self, header_cells: list[tuple[str, list]]) -> list[list[tuple[str, float]]]:
+        """For each (header, cells): the knowledgebase tables it may join, the likeliest first, each with its type's
+        sigmoid: the table of the most specific fired type that has one; then the tables of the types under a fired type,
+        the higher sigmoid first; then those of the other fired types. None fired with a table under or of it: none.
+        'Gilroy; Morgantown; Somerville' fires administrative territorial entity, whose table holds no city: city lies
+        under it (``_route_table`` takes the first whose words are half the column's cells). 'business' has no table:
+        a column of businesses may join nothing."""
         out = []
-        for row in scores:
-            passed = [(float(row[k]), self.classes[k]) for k in range(len(self.classes)) if row[k] >= self.thresholds[k]]
-            best = max(passed, key=lambda item: (item[0], item[1])) if passed else None
-            if best is None or best[1] == NONE:
-                out.append((None, float(row[self.classes.index(NONE)])))
-            else:
-                out.append((best[1], best[0]))
+        for row in self.scores(header_cells):
+            fired = {t: score for t, score in row.items() if score >= self.thresholds[self.types.index(t)]}
+            held = {t: score for t, score in fired.items() if t in self.table_of}
+            first = most_specific(held, self.under)
+            below = {u for t in fired for u in self.under.get(t, ()) if u in self.table_of and u not in fired}
+            order = ([first] if first else []) + sorted(below, key=lambda t: (-row[t], t)) + \
+                sorted((t for t in held if t != first), key=lambda t: (-row[t], t))
+            seen, tables = set(), []
+            for t in order:
+                if self.table_of[t] not in seen:
+                    seen.add(self.table_of[t])
+                    tables.append((self.table_of[t], row[t]))
+            out.append(tables[:CANDIDATE_TABLES])
         return out
+
+    def tables(self, header_cells: list[tuple[str, list]]) -> list[tuple[str | None, float]]:
+        """For each (header, cells): its likeliest knowledgebase table (``candidates``), or (None, 0.0)."""
+        return [found[0] if found else (None, 0.0) for found in self.candidates(header_cells)]
 
     def _top(self, cells: list[str], table: str) -> dict[str, list[tuple[str, str, float]]]:
         """Each cell's nearest words of ``table`` by meaning, nearest first, one a canonical name (the nearest of its
@@ -460,30 +495,6 @@ def kb_columns() -> KbColumns:
         return _COLUMNS
 
 
-def decide_tables(table_name: str, columns: list[tuple[str, list]], classes: list[str]) -> list[str | None]:
-    """The Decisions API's table for each of ``columns`` (header, cells) of one request table, in one call: a closed
-    choice among ``classes`` (the head's, none included). A table it cannot answer for is None for every column."""
-    from engine.llm import LLMUnavailable, decide
-    if not columns:
-        return []
-    criteria = {name: f"the knowledgebase's {name} table" if name != NONE else "none of these tables" for name in classes}
-    state = {"table": table_name,
-             "columns": [{"id": f"c{i}", "text": column_text(header, cells)} for i, (header, cells) in enumerate(columns)]}
-    questions = {f"c{i}": {"instructions": "Which knowledgebase table holds the kind of thing the values of the column "
-                                           f"c{i} are? Go by the values first and the header second.", "criteria": criteria}
-                 for i in range(len(columns))}
-    try:
-        answer = decide(state, questions)
-    except LLMUnavailable:
-        return [None] * len(columns)
-    out = []
-    for i in range(len(columns)):
-        probabilities = answer.fields[f"c{i}"]
-        best = max(sorted(probabilities), key=lambda option: probabilities[option])
-        out.append(None if best == NONE else best)
-    return out
-
-
 def decide_cells(table: str, options: dict[str, list[str]], context=()) -> dict[str, str | None]:
     """The Decisions API's entity of ``table`` for each cell, among the cell's options (its nearest entities by
     meaning, by canonical name) and none. The question asks whether the cell IS one of them: asked which state
@@ -529,4 +540,5 @@ def decide_cells(table: str, options: dict[str, list[str]], context=()) -> dict[
 
 
 __all__ = ["CELL_SHARE", "KbColumns", "SQL_TYPES", "cell_parts", "column_text", "check_sample", "decide_cells",
-           "decide_tables", "field_types", "kb_columns", "key_role", "read_split", "sql_type", "sql_type_shares"]
+           "field_types", "head_field", "kb_columns", "key_role", "most_specific", "read_split", "sql_type",
+           "sql_type_shares", "typing_text"]

@@ -48,7 +48,7 @@ What runs today:
 | Component | What it is | What it decides |
 |---|---|---|
 | Encoder | `Qwen/Qwen2.5-0.5B` used without its decoder, adapted with a LoRA and a 10-block relational readout trained to fill **90 named coordinates**: 9 column types (`is_num`, `is_time`, `currency`, ...), 71 property names (`addressCountry`, `brand`, `birthDate`, ...), and 10 query intents (`intent_agg_sum`, `intent_filter_gt`, `intent_sort_desc`, ...) | What each column is, and what a composition or world question asks for |
-| Column typing | Each cell's SQL type by parser (`engine/kb_columns.py`); the knowledgebase-table head on stock bge-m3 names the knowledgebase table (user-defined type) a column holds, with the Decisions API asked where the head is silent; a composite column is read as an SQL row type; a surrogate key is a PRIMARY KEY | Which knowledgebase table a column joins: half or more of its distinct cells must also be words of that table |
+| Column typing | Each cell's SQL type by parser (`engine/kb_columns.py`); the typed column head on stock bge-m3 names the user-defined type a column holds (one of 54) and the knowledgebase table it may join, no other model asked; a composite column is read as an SQL row type; a surrogate key is a PRIMARY KEY | Which knowledgebase table a column joins: half or more of its distinct cells must also be words of that table |
 | Decisions path (own data) | The sheet compiler reads each uploaded tab; stock bge-m3 and the engine's word reader shortlist what a question may mean; the Decisions API (an external closed-choice model) answers closed questions whose options the engine built, with probabilities only; and one more closed question weighs the programs that ran | Which reading is decoded into programs, and which of four marks an answer carries: very likely correct, likely correct, likely wrong, or very likely wrong (retried) |
 | Retry (own data) | Gemini 4 Neon writes one SQLite query over the workbook, in the background, for an answer the choice holds very likely wrong or one the person retries; guarded, read-only, shown with its SQL | The answer to a question the decoder's programs did not read |
 | Program decoder and typed SQL | A deterministic decoder that builds the most probable programs of the reading, each lowered to a typed syntax tree over one table | The candidate queries themselves |
@@ -334,7 +334,7 @@ answers derived from the CSV files; `python -m tests.test_datasets` runs them ag
 | `mcp_server/` | MCP adapter over the same engine API |
 | `sheets-addon/`, `excel-addon/` | Google Sheets and Excel add-ons; they call the hosted chat service |
 | `db/` | PostgreSQL schema, source synchronization, migrations, and grants |
-| `training/` | Model training and calibration (the encoder, the knowledgebase-table head, the key head, the sheet compiler) and the training-data factory; never imported by serving |
+| `training/` | Model training and calibration (the encoder, the typed column head, the key head, the sheet compiler) and the training-data factory; never imported by serving |
 | `tests/` | Hermetic and live integration suites |
 | `spider/` | Serving-faithful Spider evaluation and recorded results |
 | `docs/` | Architecture, developer guides, testing, research, and training |

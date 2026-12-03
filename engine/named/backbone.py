@@ -1,5 +1,5 @@
 """The stock text encoder of the Decisions path: bge-m3 (568M parameters, an XLM-R large retrained for retrieval in many
-languages), its base weights at a pinned revision (engine/program/stock.py; the knowledgebase-table head and word
+languages), its base weights at a pinned revision (engine/program/stock.py; the typed column head and word
 vectors read the same model, engine/kb_columns.py).
 
 A text's vector is the mean of its tokens' last hidden states, float32 always. Distinct texts are read once, in an order

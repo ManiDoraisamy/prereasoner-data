@@ -323,11 +323,12 @@ def test_synthesized_currency_column_is_never_world_routed():
     read = []
 
     class Reader:                                     # names every column it is shown the city table, all cells matching
-        classes = ["city", "country", "none"]
-
         def tables(self, columns):
             read.extend(header for header, _cells in columns)
             return [("city" if header == synth else "country", 0.99) for header, _cells in columns]
+
+        def candidates(self, columns):
+            return [[found] for found in self.tables(columns)]
 
         def shares(self, columns):
             return [1.0] * len(columns)

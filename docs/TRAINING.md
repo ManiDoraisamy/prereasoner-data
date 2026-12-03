@@ -24,8 +24,7 @@ a column (header + cells)
     +-> each cell's SQL type (parser; no model)
     |
     v
-stock bge-m3 -> knowledgebase-table head -> the knowledgebase table the column holds, or none
-    |                                       (the Decisions API asked where the head is silent)
+stock bge-m3 -> typed column head -> the column's user-defined type and the knowledgebase table it may join, or none
     v
 each cell's nearest word of that table, at the table's calibrated floor (kb_words)
     |
@@ -58,9 +57,9 @@ corpus manifest and does not have complete source/split provenance. Treat
 `training/props/pipeline.md` as a historical reproduction contract, not proof that the original run
 can be independently recreated byte for byte.
 
-### Knowledgebase-table head, word vectors and key head (`training/kb_tables/`, `training/keys/`)
+### Typed column head, word vectors and key head (`training/kb_tables/`, `training/keys/`)
 
-`training/kb_tables/` reads the knowledgebase's columns, fits the knowledgebase-table head on stock bge-m3, and
+`training/kb_tables/` builds columns labelled by their items' Wikidata classes, fits the typed column head on stock bge-m3, and
 builds the knowledgebase's word vectors and their calibrated floors; `training/kb_tables/promote.py` is the one
 writer of `engine/data/kb_table_head.{npz,json}` and `engine/data/kb_words/`. `training/keys/` computes the key
 head's features on Spider's and BIRD's training databases in three readings, fits it and measures it served;
@@ -120,7 +119,7 @@ command for repository training.
 | `engine/data/qwen_lora/` | shared encoder adapter |
 | `engine/data/encoder.pt` | relational readout |
 | `engine/data/encoder_meta.pt` | readout constructor and allocation metadata |
-| `engine/data/kb_table_head.npz`, `kb_table_head.json` | knowledgebase-table head and its classes and thresholds (`training/kb_tables`) |
+| `engine/data/kb_table_head.npz`, `kb_table_head.json` | typed column head and its types, thresholds, order and tables (`training/kb_tables`) |
 | `engine/data/kb_words/` | the knowledgebase's word vectors and each table's floor (`training/kb_tables`) |
 | `engine/data/key_head.json` | the key head between a request's tables (`training/keys`) |
 | `engine/data/sheet_line_model.json` | the sheet compiler's header decision (installed only by `training/sheet/promote.py`) |

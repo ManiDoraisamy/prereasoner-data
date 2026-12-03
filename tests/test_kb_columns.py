@@ -2,7 +2,7 @@
 
 Registered in tests/run_all.py (a torch suite). Hermetic: a four-dimensional word index and a fake stock reader stand
 in for bge-m3 and the knowledgebase's vectors, and a recording connection for PostgreSQL. It pins the contract: a
-column joins a table only when the knowledgebase-table head (or, where the head is silent, the Decisions API) names it
+column joins a table only when the typed column head names it
 AND half its distinct cells have a nearest word of that table; a cell reaches its nearest word when that word is its
 own name or stands at the table's floor; and the word's own surface names the knowledgebase rows.
 """
@@ -77,11 +77,13 @@ class _Reader:
 
 
 def _data(folder: Path, floors=None):
-    """A data folder holding a two-class head (country, none) and the four-dimensional word index."""
+    """A data folder holding a typed head of two types (country, and human, which has no table here) and the
+    four-dimensional word index."""
     weight = np.zeros((4, 2), dtype=np.float32)
     np.savez(folder / "kb_table_head.npz", weight=weight, bias=np.zeros(2, dtype=np.float32))
-    (folder / "kb_table_head.json").write_text(json.dumps({"classes": ["country", "none"],
-                                                            "thresholds": {"country": 0.5, "none": 0.5}}), encoding="utf-8")
+    (folder / "kb_table_head.json").write_text(json.dumps({"types": ["country", "human"],
+                                                            "thresholds": {"country": 0.5, "human": 0.5},
+                                                            "hierarchy": {}, "tables": {"country": "country"}}), encoding="utf-8")
     words = folder / "kb_words"
     words.mkdir()
     surfaces, rows, tables = [], [], {}
@@ -145,47 +147,64 @@ def test_a_cells_nearest_word_is_computed_once():
 
 
 def test_the_head_names_a_table_only_at_its_threshold():
-    """The head's table is the highest sigmoid at or over its threshold; none beats a table it outscores, and a column
-    no class reaches is silent (None)."""
+    """A type fires at or over its threshold; the column's table is that of the most specific fired type that has one,
+    and a column no such type reaches names none (None): no other model is asked. A type with no table (human here)
+    is the column's type and joins nothing."""
     with tempfile.TemporaryDirectory() as folder, _Installed():
         data = _data(Path(folder))
         weight = np.zeros((4, 2), dtype=np.float32)
         weight[3, 0] = 8.0                    # a column of cities' text scores country high (only to test the rule)
-        np.savez(data / "kb_table_head.npz", weight=weight, bias=np.array([-5.0, -1.0], dtype=np.float32))
+        weight[3, 1] = 8.0
+        np.savez(data / "kb_table_head.npz", weight=weight, bias=np.array([-5.0, -50.0], dtype=np.float32))
         columns = kb.KbColumns(data)
         named = columns.tables([("Ville", ["Paris", "Lyon"]), ("Customer", ["Ava", "Ben", "Cleo"])])
+        assert columns.types_of([("Ville", ["Paris", "Lyon"])]) == ["country"]
+        np.savez(data / "kb_table_head.npz", weight=weight, bias=np.array([-50.0, -5.0], dtype=np.float32))
+        columns = kb.KbColumns(data)
+        assert columns.types_of([("Ville", ["Paris", "Lyon"])]) == ["human"]
+        assert columns.tables([("Ville", ["Paris", "Lyon"])]) == [(None, 0.0)]
     assert named[0][0] == "country" and named[0][1] > 0.95, named
-    assert named[1][0] is None, named
+    assert named[1] == (None, 0.0), named
+
+
+def test_a_column_takes_the_most_specific_type_that_fires():
+    """'Herculano Borges; Hermann Helewegh' fires human and politician: politician lies under human, so the column is a
+    politician's. Between unrelated types the higher sigmoid names it."""
+    under = {"human": ["politician"], "administrative territorial entity": ["city"], "film": [], "song": []}
+    assert kb.most_specific({"human": 0.99, "politician": 0.62}, under) == "politician"
+    assert kb.most_specific({"administrative territorial entity": 0.9, "city": 0.7, "human": 0.4}, under) == "city"
+    assert kb.most_specific({"film": 0.6, "song": 0.8}, under) == "song" and kb.most_specific({}, under) is None
 
 
 class _Route:
     """KbColumns as engine/knowledge_query.py _route_table reads it."""
-    classes = ["country", "hospital", "human", "none"]
 
-    def __init__(self, named, shares):
-        self.named, self.held, self.read = named, shares, []
+    def __init__(self, named, shares, more=None):
+        self.named, self.held, self.more, self.read, self.asked = named, shares, more or {}, [], []
+
+    def candidates(self, columns):
+        self.read.extend(header for header, _cells in columns)
+        return [[self.named[header], *self.more.get(header, ())] if header in self.named else [] for header, _cells in columns]
 
     def tables(self, columns):
-        self.read.extend(header for header, _cells in columns)
-        return [self.named.get(header, (None, 0.9)) for header, _cells in columns]
+        return [found[0] if found else (None, 0.0) for found in self.candidates(columns)]
 
     def shares(self, columns):
+        self.asked.extend(table for _cells, table in columns)
         return [self.held[table] for _cells, table in columns]
 
 
 def test_a_column_joins_when_both_checks_pass():
     """Pays is named country by the head and 3 in 4 of its cells match: a place route. Hospital is named hospital and
-    3 in 5 match: a non-place join. Customer is silent, the Decisions API names it human, and 1 in 5 match: no join.
-    The API is asked once, for the silent column alone; a numbers-only column and the engine's own currency column
-    are never read."""
+    3 in 5 match: a non-place join. Customer is silent: it joins nothing, and no other model is asked about it (the
+    Decisions API was, until the typed head named more columns right than it on SemTab, 2026-12-03). A numbers-only
+    column and the engine's own currency column are never read."""
     from engine.knowledge_query import KnowledgeQuery
 
     reader = _Route({"Pays": ("country", 0.99), "Hospital": ("hospital", 0.8)},
                     {"country": 0.75, "hospital": 0.6, "human": 0.2})
-    asked = []
-    held = kb.kb_columns, kb.decide_tables
+    held = kb.kb_columns
     kb.kb_columns = lambda: reader
-    kb.decide_tables = lambda name, columns, classes: asked.append((name, [h for h, _c in columns], classes)) or ["human"]
     try:
         q = KnowledgeQuery.__new__(KnowledgeQuery)
         q.words = {"country": {}, "city": {}}
@@ -194,21 +213,47 @@ def test_a_column_joins_when_both_checks_pass():
                           ["Japon", "City Clinic", "Cleo", "7", "EUR"]]}
         routes, typing, entity_tables, heads = q._route_table(table)
     finally:
-        kb.kb_columns, kb.decide_tables = held
+        kb.kb_columns = held
     assert routes == {("t", "Pays"): "country"}, routes
     assert entity_tables == {"Hospital": "hospital"}, entity_tables
     assert heads == {}, heads                       # no column writes several values in a cell
     assert reader.read == ["Pays", "Hospital", "Customer"], reader.read
-    assert asked == [("t", ["Customer"], reader.classes)], asked
     record = {item["column"]: item for item in typing}
-    assert record["Customer"]["named_by"] == "decisions" and not record["Customer"]["joined"], record["Customer"]
+    assert "Customer" not in record and record["Pays"]["named_by"] == "head", record
     assert record["Pays"]["grounded_to"] == "country" and record["Hospital"]["grounded_to"] == "hospital", record
+
+
+def test_a_column_joins_the_first_of_its_tables_whose_words_it_holds():
+    """'Gilroy; Morgantown; Somerville' fires administrative territorial entity and not city (city's cut is high): the
+    parent's table holds none of its cells, the table of city, which lies under it, holds them. A column joins the
+    first of its tables, the likeliest first, of which half its cells are words; one that joins none is recorded with
+    its likeliest table, unjoined. Read on the parent's table alone, 73,888 of SemTab's city cells joined nothing
+    (2026-12-03)."""
+    from engine.knowledge_query import KnowledgeQuery
+
+    reader = _Route({"Town": ("administrative territorial entity", 0.97), "Thing": ("hospital", 0.9)},
+                    {"administrative territorial entity": 0.0, "city": 0.92, "hospital": 0.1, "school": 0.2},
+                    more={"Town": [("city", 0.21)], "Thing": [("school", 0.4)]})
+    held = kb.kb_columns
+    kb.kb_columns = lambda: reader
+    try:
+        q = KnowledgeQuery.__new__(KnowledgeQuery)
+        q.words = {"country": {}, "city": {}}
+        table = {"name": "t", "columns": ["Town", "Thing"],
+                 "rows": [["Gilroy", "Mayo Clinic"], ["Morgantown", "Lake School"], ["Somerville", "Pine Office"]]}
+        routes, typing, _entities, _splits = q._route_table(table)
+    finally:
+        kb.kb_columns = held
+    assert routes == {("t", "Town"): "city"}, routes
+    record = {item["column"]: item for item in typing}
+    assert record["Town"]["table_named"] == "city" and record["Town"]["joined"], record["Town"]
+    assert record["Thing"]["table_named"] == "hospital" and not record["Thing"]["joined"], record["Thing"]
+    assert reader.asked == ["administrative territorial entity", "hospital", "city", "school"], reader.asked
 
 
 def test_a_column_of_values_under_a_title_is_never_read():
     """A report's tab carries its title line in every column, so a column of figures holds one TEXT cell. Under half of
-    its distinct cells are TEXT, so under half could ever be knowledgebase words: neither the head nor the Decisions API
-    reads it. A column half of whose distinct cells are TEXT is read. A hospital report's two tabs of 354 columns made
+    its distinct cells are TEXT, so under half could ever be knowledgebase words: the head does not read it. A column half of whose distinct cells are TEXT is read. A hospital report's two tabs of 354 columns made
     the head read 696 columns and their cells; its first question ran past the request's deadline (2026-12-02)."""
     from engine.knowledge_query import KnowledgeQuery
 
@@ -216,10 +261,8 @@ def test_a_column_of_values_under_a_title_is_never_read():
     assert kb.names_entities(["n/a", "12", "Closed", "40", "12"])            # two of four distinct cells: half
     assert not kb.names_entities(["", " "]) and not kb.names_entities(["2026-01-01", "TRUE", "3"])
     reader = _Route({"Hospital": ("hospital", 0.8)}, {"hospital": 0.75, "human": 0.0})
-    asked = []
-    held = kb.kb_columns, kb.decide_tables
+    held = kb.kb_columns
     kb.kb_columns = lambda: reader
-    kb.decide_tables = lambda name, columns, classes: asked.extend(h for h, _c in columns) or [None] * len(columns)
     try:
         q = KnowledgeQuery.__new__(KnowledgeQuery)
         q.words = {"country": {}, "city": {}}
@@ -228,23 +271,21 @@ def test_a_column_of_values_under_a_title_is_never_read():
                           ["Mercy Hospital", "118", "40"], ["City Clinic", "54", "Closed"], ["Grace Hospital", "77", "12"]]}
         _routes, typing, entity_tables, _splits = q._route_table(table)
     finally:
-        kb.kb_columns, kb.decide_tables = held
+        kb.kb_columns = held
     assert reader.read == ["Hospital", "Notes"], reader.read
-    assert asked == ["Notes"], asked
     assert entity_tables == {"Hospital": "hospital"}, entity_tables
-    assert [record["column"] for record in typing] == ["Hospital"], typing     # Notes: silent, and the API names none
+    assert [record["column"] for record in typing] == ["Hospital"], typing     # Notes: silent
 
 
 def test_a_column_no_table_names_is_not_split():
-    """A composite column is read as a row type only when the head or the Decisions API names a table for it: one neither
-    names joins nothing, and its fields would qualify no entity. A hospital report's project descriptions ("Renovation,
+    """A composite column is read as a row type only when the head names a table for it: one it names none for joins
+    nothing, and its fields would qualify no entity. A hospital report's project descriptions ("Renovation,
     phase 2") were split field by field, the head reading each field, for no join (2026-12-02)."""
     from engine.knowledge_query import KnowledgeQuery
 
     reader = _Parts({"Birthplace": ("state", 0.99), "Birthplace 2": ("state", 0.99)}, {"state": 1.0})
-    held = kb.kb_columns, kb.decide_tables
+    held = kb.kb_columns
     kb.kb_columns = lambda: reader
-    kb.decide_tables = lambda name, columns, classes: [None] * len(columns)
     try:
         q = KnowledgeQuery.__new__(KnowledgeQuery)
         q.words = {"country": {}, "city": {}, "u_s_state": {}}
@@ -253,28 +294,10 @@ def test_a_column_no_table_names_is_not_split():
                  "rows": [[county, project] for county, project in zip(COUNTIES, projects)]}
         _routes, typing, _entities, splits = q._route_table(table)
     finally:
-        kb.kb_columns, kb.decide_tables = held
+        kb.kb_columns = held
     assert sorted(splits) == ["Birthplace"], splits
     assert "Project 2" not in reader.read and "Birthplace 2" in reader.read, reader.read
     assert [record["column"] for record in typing] == ["Birthplace"], typing
-
-
-def test_the_decisions_fallback_answers_none_when_unavailable():
-    """A table the Decisions API cannot answer for has no table for any of its silent columns; its answer otherwise
-    names each column's most probable table, none as None."""
-    import engine.llm as llm
-
-    held = llm.decide
-    try:
-        def unavailable(state, questions):
-            raise llm.LLMUnavailable("down")
-        llm.decide = unavailable
-        assert kb.decide_tables("t", [("a", ["x", "y", "z"]), ("b", ["1", "2", "3"])], ["country", "none"]) == [None, None]
-        llm.decide = lambda state, questions: llm.Decision({"c0": {"country": 0.8, "none": 0.2},
-                                                            "c1": {"country": 0.1, "none": 0.9}}, 0)
-        assert kb.decide_tables("t", [("a", ["x", "y", "z"]), ("b", ["1", "2", "3"])], ["country", "none"]) == ["country", None]
-    finally:
-        llm.decide = held
 
 
 def test_a_cell_meaning_leaves_unmatched_is_asked_of_the_decisions_api():
@@ -635,7 +658,6 @@ def test_a_composite_column_is_typed_by_the_entity_its_cells_name():
 class _Parts:
     """KbColumns as the split reads it: each part column's table by its header, each table's share, and the cells
     that are words of a table by meaning."""
-    classes = ["state", "city", "administrative territorial entity", "none"]
 
     def __init__(self, named, shares, words=()):
         self.named, self.held, self.words, self.read = named, shares, set(words), []
@@ -643,6 +665,9 @@ class _Parts:
     def tables(self, columns):
         self.read.extend(header for header, _cells in columns)
         return [self.named.get(header, (None, 0.9)) for header, _cells in columns]
+
+    def candidates(self, columns):
+        return [[found] if found[0] else [] for found in self.tables(columns)]
 
     def shares(self, columns):
         return [self.held.get(table, 0.0) for _cells, table in columns]
@@ -679,16 +704,15 @@ def test_a_composite_column_is_a_row_type_only_when_a_field_has_a_type():
 
 def test_a_county_column_joins_the_state_table_through_its_state_field():
     """SemTab's Tough Tables, table G04AXW0O (2026-12-01): a column of 'Adair County, Kentucky' cells and plain states
-    joined the state table because the Decisions API read each county as its state. As a row type it joins the state
+    joined the state table because each county was read as its state. Named state, as a row type it joins the state
     table through its state field, so a question by state counts each county in its state, and the column's typing
     says it is composite with a state field. A column of one value a cell is read as before."""
     from engine.knowledge_query import KnowledgeQuery
 
     reader = _Parts({"Birthplace": ("state", 0.99), "Birthplace 2": ("state", 0.99), "City": ("city", 0.99)},
                     {"state": 1.0, "city": 1.0})
-    held = kb.kb_columns, kb.decide_tables
+    held = kb.kb_columns
     kb.kb_columns = lambda: reader
-    kb.decide_tables = lambda name, columns, classes: [None] * len(columns)
     try:
         q = KnowledgeQuery.__new__(KnowledgeQuery)
         q.words = {"country": {}, "city": {}, "u_s_state": {}}
@@ -697,7 +721,7 @@ def test_a_county_column_joins_the_state_table_through_its_state_field():
                           in enumerate(zip(COUNTIES + ["Ohio"], ["Columbia", "Abbeville", "Globe", "Lewiston", "Akron"]))]}
         routes, typing, entity_tables, splits = q._route_table(table)
     finally:
-        kb.kb_columns, kb.decide_tables = held
+        kb.kb_columns = held
     assert routes == {("people", "Birthplace"): "u_s_state", ("people", "City"): "city"}, routes
     assert entity_tables == {}, entity_tables
     assert splits["Birthplace"]["heads"] == {cell: cell.split(",")[0] for cell in COUNTIES}, splits
@@ -950,10 +974,11 @@ TESTS = [
     test_a_floor_is_its_tables_own,
     test_a_cells_nearest_word_is_computed_once,
     test_the_head_names_a_table_only_at_its_threshold,
+    test_a_column_takes_the_most_specific_type_that_fires,
     test_a_column_joins_when_both_checks_pass,
+    test_a_column_joins_the_first_of_its_tables_whose_words_it_holds,
     test_a_column_of_values_under_a_title_is_never_read,
     test_a_column_no_table_names_is_not_split,
-    test_the_decisions_fallback_answers_none_when_unavailable,
     test_a_cell_meaning_leaves_unmatched_is_asked_of_the_decisions_api,
     test_the_decisions_api_chooses_among_entities_not_spellings,
     test_a_share_the_first_cells_settle_reads_no_more,

@@ -9,6 +9,38 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The typed column head types more SemTab columns right than the Decisions API, and fewer wrong: 158 / 59 against 156 / 67 (2026-12-03)
+
+- **The experiment** (the owner's, 2026-12-03: beat the Decisions API at typing columns, then put it into production;
+  DECISIONS.md, same date). One sigmoid per user-defined type of the knowledgebase (54) read on a column's text, as the
+  knowledgebase-table head read one, several types to a column, labelled by the Wikidata classes of the items the
+  column's cells name. Test sets frozen before any fit (`regress/sets/kb_types`, 1601d68b), the head's and the
+  Decisions API's answers committed before scoring (cf612062, 0639b6dd). Fits on leased RTX 4090s, about $0.10 each.
+- **The gates**, right of n (G1: SemTab's CTA credit above 0; G2: the column's type or one nearly all its items hold;
+  G3: the judged table among the 23 the judges were asked, the Decisions API's answers outside them counted silent):
+
+  | Run (what changed) | G1 SemTab, 300 concrete: right / wrong | G2 headerless held-out, 450 | G3 real workbook, 553: right / wrong | G4 other languages, 1,200 | G5 confusers, 60 |
+  |---|---|---|---|---|---|
+  | the knowledgebase-table head alone | 97 / 22 | 196 | 89 / 4 | 1,099 | 57 |
+  | the Decisions API alone | 156 / 67 | 296 | 88 / 30 | | 54 |
+  | served until now (the head, the Decisions API where it is silent, among the head's tables) | 130 / 35 | 294 | 99 / 27 | | |
+  | 1: drawn items, the head's columns | 120 / 74 | 355 | 76 / 16 | 1,051 | 57 |
+  | 2a: a cut needs ten right fires | 128 / 73 | 355 | 79 / 25 | 1,111 | 56 |
+  | 2b: + WikiTableQuestions' training columns, labelled by their cells' best-known items | 142 / 70 | 356 | 78 / 34 | 1,098 | 55 |
+  | 3: + each type's best-known items | 153 / 66 | 367 | 79 / 35 | 1,103 | 56 |
+  | 4: + composite cells read by their head field, the cuts' precision chosen on validation | 158 / 60 | 364 | 76 / 37 | 1,098 | 56 |
+  | 5: + occupations labelled on real columns (a cell's best-known item's) | 158 / 59 | 364 | 82 / 32 | 1,104 | 56 |
+
+  On SemTab's own credit (SemTab 2020's CTA score: a parent or child of the truth earns part), run 5 scores 122.5
+  against the Decisions API's 117.1 and the head's 75.3. Counting the judge's table or its parent right on G3: run 5
+  94, the Decisions API 91, the head 90, served until now 101.
+- **Measured and not kept**: a hidden layer of 1,024 units under the same outputs (on run 2b's columns): SemTab
+  123 / 58, real workbook 69 / 41, confusers 51. The knowledgebase's membership as a second evidence (a type with a
+  table under a fired type, half the column's cells its words): SemTab +1, real workbook +2, headerless columns -13.
+- **What the head still misses**, on G3 against what served until now: Canadian provinces named U.S. state (four
+  columns; labelled by what federated state implies, U.S. state was unsaid on the best-known federated states), a
+  performer column named human where the judge names musician (three), a column of town-named schools named city.
+
 ## The knowledgebase's types as one sigmoid per type on a single value: FAILED against the Decisions API; SQL base types by the parser: PASSED (2026-12-03)
 
 - **The experiment** (the owner's, 2026-12-02: a column's datatype, SQL's base type and the knowledgebase's

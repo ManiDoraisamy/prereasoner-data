@@ -1469,7 +1469,7 @@ def test_runpod_transfers_are_inside_the_owned_lease():
         source.write_text("{}\n", encoding="utf-8")
         runpod_api.run_lease(
             1,
-            ["python", "-m", "training.kb_tables.head"],
+            ["python", "-m", "training.kb_tables.typed_head"],
             uploads=((str(source), "/workspace/input.jsonl"),),
             downloads=(("/workspace/output", str(Path(directory) / "output")),),
         )
@@ -1477,7 +1477,7 @@ def test_runpod_transfers_are_inside_the_owned_lease():
         assert run.call_args_list[0].args[0][-1] == "mkdir -p -- /workspace"
         assert "input.jsonl" in run.call_args_list[1].args[0][-2]
         # The command runs detached from the session, and its exit status and output are read back.
-        assert "training.kb_tables.head" in run.call_args_list[2].args[0][-1]
+        assert "training.kb_tables.typed_head" in run.call_args_list[2].args[0][-1]
         assert "nohup setsid" in run.call_args_list[2].args[0][-1]
         assert run.call_args_list[3].args[0][-1].startswith(f"cat {runpod_api.EXIT_FILE}")
         assert run.call_args_list[4].args[0][-1] == f"cat {runpod_api.OUTPUT_FILE}"

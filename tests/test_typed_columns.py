@@ -66,12 +66,18 @@ def test_a_type_lies_under_another_when_most_of_its_items_are_the_others():
     assert below["film"] == [] and below["politician"] == []
 
 
-def test_a_columns_type_is_the_fired_type_no_other_fired_type_lies_under():
-    below = {"human": ["politician"], "administrative territorial entity": ["city"], "film": [], "song": []}
-    assert tc.most_specific({"human": 0.99, "politician": 0.62}, below) == "politician"
-    assert tc.most_specific({"administrative territorial entity": 0.9, "city": 0.7, "human": 0.4}, below) == "city"
-    assert tc.most_specific({"film": 0.6, "song": 0.8}, below) == "song"
-    assert tc.most_specific({"human": 0.9}, below) == "human" and tc.most_specific({}, below) is None
+def test_a_column_of_best_known_items_is_labelled_by_its_items():
+    """A column of Canadian provinces is federated state and administrative territorial entity, and not U.S. state:
+    no province's item is one. Labelled by what federated state implies (one federated state in nine is a U.S. state),
+    U.S. state was unsaid, and the head named 'british columbia; manitoba; nova scotia' U.S. state (2026-12-03). A type
+    some of the names' other items hold is unsaid."""
+    province = ({"federated state", "administrative territorial entity"}, {"federated state", "administrative territorial entity"})
+    georgia = ({"federated state", "administrative territorial entity", "U.S. state"},
+               {"federated state", "administrative territorial entity", "U.S. state", "country"})
+    order = ["federated state", "administrative territorial entity", "U.S. state", "country", "film"]
+    assert tc.item_targets([province] * 10, order) == {"federated state": 1, "administrative territorial entity": 1,
+                                                       "U.S. state": 0, "country": 0, "film": 0}
+    assert "U.S. state" not in tc.item_targets([province] * 8 + [georgia] * 2, order)    # two in ten: unsaid
 
 
 def test_a_column_known_only_by_its_table_is_labelled_on_what_the_table_implies():
@@ -132,7 +138,7 @@ TESTS = [
     test_a_drawn_columns_types_are_those_half_its_items_hold,
     test_a_column_of_humans_is_no_politicians_column_when_one_in_eight_is_one,
     test_a_type_lies_under_another_when_most_of_its_items_are_the_others,
-    test_a_columns_type_is_the_fired_type_no_other_fired_type_lies_under,
+    test_a_column_of_best_known_items_is_labelled_by_its_items,
     test_a_column_known_only_by_its_table_is_labelled_on_what_the_table_implies,
     test_a_name_is_on_one_side_of_the_split_and_a_misspelling_never_writes_a_held_out_name,
     test_a_written_column_is_read_back_as_its_header_and_cells,

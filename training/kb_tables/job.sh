@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # One GPU lease of training/kb_tables, run from a clone of the repository at COMMIT (training/readers/lease.py
-# uploads IN_DIR to /workspace/in and downloads /workspace/out):
-#   head            IN_DIR holds the head's four column files (training.kb_tables.head)
+# uploads IN_DIR to /workspace/in and downloads /workspace/out; the typed column head has its own lease,
+# training/kb_tables/typed_lease.py):
 #   vectors PART    IN_DIR holds words.jsonl.gz, the export of knowledgebase."words"; PART is places or others
-# usage: bash job.sh COMMIT head | bash job.sh COMMIT vectors places|others
+# usage: bash job.sh COMMIT vectors places|others
 set -euo pipefail
 commit="$1"; step="$2"; part="${3:-}"
 in=/workspace/in; out=/workspace/out
@@ -18,8 +18,6 @@ git checkout --quiet --detach FETCH_HEAD
 test "$(git rev-parse HEAD)" = "$commit"
 python -m training.tools.install_dependencies gpu
 case "$step" in
-  head) NAMED_BACKBONE_ONLINE=1 python -m training.kb_tables.head "$in" "$out" > "$out/head.txt" 2>&1 \
-          || { echo "FAILED: head"; tail -30 "$out/head.txt"; } ;;
   vectors) NAMED_BACKBONE_ONLINE=1 python -m training.kb_tables.vectors encode "$in/words.jsonl.gz" "$out" "$part" \
           > "$out/vectors_$part.txt" 2>&1 || { echo "FAILED: vectors"; tail -30 "$out/vectors_$part.txt"; } ;;
   *) echo "unknown step $step"; exit 2 ;;

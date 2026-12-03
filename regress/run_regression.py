@@ -209,7 +209,7 @@ def run_bundle_checks(eng):
     if named[1][0] != "country" or set(words) != set(columns[1][1]):
         print(f"  FAIL kb_columns_reads: the country column named {named[1]!r}, its cells' words {words!r}")
         return ["bundle:kb_columns_reads"]
-    print(f"  ok   kb_columns_loads ({len(reader.classes)} tables; the city column named {named[0][0]!r}, "
+    print(f"  ok   kb_columns_loads ({len(reader.types)} types; the city column named {named[0][0]!r}, "
           f"the country column {named[1][0]!r}, {len(words)} of 3 cells their word)")
     return []
 

@@ -4,14 +4,13 @@ Datatypes are SQL's (engine/kb_columns.py): a cell's base type by parser (``sql_
 TIMESTAMP, BOOLEAN, TEXT); a column's SQL type is the family most of its filled cells are in, widened to hold them
 all (``column_sql_type``), beside each type's share (``sql_type_shares``); a column holding TEXT that is a surrogate key is its PRIMARY KEY (``key_role``, read as serving
 reads it: never on a column of numbers, dates or booleans alone); a column that can name entities
-(``names_entities``) and is no key has the user-defined type of the knowledgebase table the knowledgebase-table head
+(``names_entities``) and is no key has the user-defined type of the knowledgebase table the typed column head
 names for it (``KbColumns.tables``, on stock bge-m3), and where its cells write several values together, the SQL row
 type ``read_split`` reads.
 
-Deterministic and local: no Postgres and no outside model. Where serving asks the Decisions API (a column the head
-leaves silent, a cell meaning leaves unmatched: engine/knowledge_query.py ``_route_table``), this readout asks nothing:
-a column the head is silent on has no knowledgebase type here, and a row type's fields are matched to a table's words
-by meaning alone (``KbColumns.nearest``).
+Deterministic and local: no Postgres and no outside model. Where serving asks the Decisions API (a cell meaning leaves
+unmatched: engine/knowledge_query.py ``_route_table``), this readout asks nothing: a row type's fields are matched to
+a table's words by meaning alone (``KbColumns.nearest``).
 """
 from __future__ import annotations
 
@@ -50,7 +49,7 @@ def _text(value) -> str:
 
 
 class DimensionModel:
-    """The SQL datatype readout. One per process (engine/server.py DIM_MODEL); the knowledgebase-table head and word
+    """The SQL datatype readout. One per process (engine/server.py DIM_MODEL); the typed column head and word
     vectors are the process's one KbColumns, loaded on the first table with a column that can name entities."""
 
     def analyze(self, table: dict, max_rows: int = ROWS_SHOWN) -> dict:

@@ -110,7 +110,7 @@ ENRICHMENT = None                  # request-local enrichment; registry activati
 
 
 def _start_knowledge_warmup():
-    """Build the knowledgebase's base image (engine/prepared.py) and load the knowledgebase-table head and the
+    """Build the knowledgebase's base image (engine/prepared.py) and load the typed column head and the
     knowledgebase's word vectors (engine/kb_columns.py) before the first question or table needs them, without holding
     up readiness: a request that arrives first reads them."""
     def warm():

@@ -50,7 +50,7 @@ inconsistent:
 ## How `route()` picks a name
 
 `engine/knowledge_query.py:route()` serves the routes the table's preparation decided (`_route_table`): a column
-joins the knowledgebase table the knowledgebase-table head names (or, where it names none, the Decisions API) when
+joins the knowledgebase table the typed column head names when
 half its cells have a word of that table (`engine/kb_columns.py`). A place table's route is its friendly name,
 `TYPE_TO_FRIENDLY.get(type)` — `"city"` / `"country"` / `"u_s_state"` / `"Elements in the World"` — all of which are
 in `self.words` (via `WORLD_NAMES`); any other table joins by its Wikidata type.

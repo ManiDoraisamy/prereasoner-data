@@ -12,7 +12,7 @@ source release rather than rely on product language.
 > property-named coordinates. Datatypes are SQL's own (owner, 2026-12-01/02): a cell's SQL type read by a
 > parser, a knowledgebase table as a user-defined type, a composite cell as a row type, PRIMARY and FOREIGN
 > KEYs. Which knowledgebase table a column joins is decided by meaning (`engine/kb_columns.py`: a
-> knowledgebase-table head on bge-m3, and half the column's cells matching that table's words).
+> typed column head on bge-m3, and half the column's cells matching that table's words).
 
 ## Contents
 
@@ -119,7 +119,7 @@ stack collapses into one exact query. RAG searches; this queries.*
 ambiguity, and orchestrate tools, but it does not own the executed query or numeric result.
 Soft engine steps include the external closed-choice model's probabilities on the own-data path
 (section 4), **type classification + entity
-resolution** — which knowledgebase table a column holds, by the knowledgebase-table head on bge-m3 and its
+resolution** — which knowledgebase table a column holds, by the typed column head on bge-m3 and its
 calibrated thresholds, and which world entity a cell resolves to (`knowledgebase."words"` exact-norm
 match first, then a bge-small cosine nearest-neighbour above threshold). Both steps are
 interpretable, and they are *classification / resolution*, not answer-generation; once the cell
@@ -271,7 +271,7 @@ There are three model tracks and one historical warm start:
 2. **Shared intent encoder** — `training/props/pipeline.md` maps capped Wikidata
    observations into a historical property-named basis, adds intent and calculation supervision,
    and promotes the encoder bundle consumed by serving.
-3. **Column typing** — `training/kb_tables/` fits the knowledgebase-table head on bge-m3 and builds the
+3. **Column typing** — `training/kb_tables/` fits the typed column head on bge-m3 and builds the
    knowledgebase's word vectors and floors; `training/keys/` fits the key head between a request's tables.
    Each has one promotion step (`promote.py`).
 4. **Own-data readers (removed 2026-11-20)** — their labels, examples, stage-1 and stage-2 trainers,
@@ -291,7 +291,7 @@ boundary.
 
 > Prereasoner combines learned semantic signals with specified relational structure. Datatypes are SQL's
 > own: a cell's SQL type read by a parser, a knowledgebase table as a user-defined type, a composite cell as
-> a row type, PRIMARY and FOREIGN KEYs. The knowledgebase-table head proposes which table a column holds,
+> a row type, PRIMARY and FOREIGN KEYs. The typed column head proposes which table a column holds,
 > and the column joins it only when half or more of its distinct cells are words of that table. The shared
 > Qwen/LoRA representation supplies structural intent for composition and the world routes.
 > Own-data questions take the Decisions path: an external closed-choice model answers closed questions

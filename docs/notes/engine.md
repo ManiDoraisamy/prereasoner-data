@@ -27,7 +27,7 @@ the modules, the env-var contract, and the data files the serving path opens.
 | `encoder_overlay.py` | `EncoderQuery`; `load_encoder` — the single loader for `encoder_meta.pt`/`encoder.pt`/`qwen_lora`. |
 | `compose.py` | `ComposeEngine`. |
 | `knowledge_query.py` | `KnowledgeQuery`; which knowledgebase table each column joins (`_route_table`, through `kb_columns.py`) and non-geo world joins over pre-synchronized facts. |
-| `kb_columns.py` | The knowledgebase-table head, the knowledgebase's word vectors, each cell's word of a table (`KbColumns.match`) and the Decisions API's choices where meaning leaves one. |
+| `kb_columns.py` | The typed column head, the knowledgebase's word vectors, each cell's word of a table (`KbColumns.match`) and the Decisions API's choices where meaning leaves one. |
 | `knowledge_compose.py` | `ComposedKnowledgeQuery`; also the tone detector (`_human_tone`). |
 | `knowledge.py` | `KnowledgeReasoner` (geo NEARBY wrapper; the shared serving entry point for reason/knowledge; present-tagging). |
 | `dimension.py` | `DimensionModel`: the SQL datatype readout of `/api/dimension` (each column's SQL type, key, knowledgebase type and row type, each cell's SQL type) over `kb_columns.py`. |
@@ -109,7 +109,7 @@ layout.
 4. RTDB streaming is a no-op unless `RTDB_URL` is set.
 5. Server host default is `0.0.0.0:8080` (container-friendly).
 6. `/api/reason` and `/api/knowledge` share ONE `KnowledgeReasoner`; `/api/dimension` reads no encoder
-   of its own (the knowledgebase-table head on the process's stock bge-m3). Questions run in parallel on it: what describes one request (its conversation
+   of its own (the typed column head on the process's stock bge-m3). Questions run in parallel on it: what describes one request (its conversation
    schema, connections, question text, typing evidence, trace stream) is request-local
    (`engine/request_state.py`, `engine/trace.py:request_stream`), and the shared tokenizer and
    encode cache take short locks.

@@ -226,7 +226,7 @@ Keep these three layers separate:
 
 The shared encoder uses a historical 71-property compatibility basis derived primarily from capped Wikidata
 observations, plus structural, intent, and calculation training; no served code reads those 71 property dims.
-Which knowledgebase table a column holds is the knowledgebase-table head's (`engine/kb_columns.py`, World
+Which knowledgebase table a column holds is the typed column head's (`engine/kb_columns.py`, World
 Grounding And Composition). These are distinct artifacts, and their corpus and metric claims must remain
 separate. See [TRAINING.md](TRAINING.md) and [MODEL_CARD.md](MODEL_CARD.md).
 
@@ -571,12 +571,15 @@ coverage/abstention outcome; synchronization and release activation are offline 
 `engine/program/stock.py`); no key, word list or exact lookup decides a join. A column joins knowledgebase table T
 only when two checks pass:
 
-1. **Named dimensions.** The knowledgebase-table head (`engine/data/kb_table_head.npz`, its classes and thresholds in
-   `kb_table_head.json`) is one sigmoid per entity table of the knowledgebase (23 tables) and one for none, a linear
-   layer on bge-m3's vector of the column's header and twelve of its cells. It names T when T's sigmoid is the
-   highest at or over its threshold, each threshold the lowest that kept 95% of validation fires right. Where it
-   names none, the Decisions API (`engine/llm.py` `decide`) is asked once for the table's silent columns, a closed
-   choice among the same tables and none.
+1. **Named dimensions.** The typed column head (`engine/data/kb_table_head.npz`, its types, thresholds, order and
+   tables in `kb_table_head.json`) is one sigmoid per user-defined type of the knowledgebase (54: city, country,
+   U.S. state, human, politician, business, sports team ...), a linear layer on bge-m3's vector of the column's header
+   and twelve of its cells, a composite cell read by its head field ("Rock Island County, Illinois" is a county). A
+   type fires at or over its threshold; the column's type is the most specific fired type (politician, not human:
+   `engine/type_order.py`), and T is the table of the most specific fired type that has one. A column no such type
+   fires on joins nothing, and no other model is asked: on SemTab's Tough Tables the head names 158 of 300 columns
+   right and 59 wrong where the Decisions API's column question named 156 and 67 (spider/results/RESULTS.md,
+   2026-12-03).
 2. **Words.** Half or more of the column's distinct cells have a word of T, read on 32 cells of a seeded draw and
    on 128 when those leave it between a fifth and four fifths (`shares`, the draws of all a table's columns encoded
    at once); a composite cell by its field of T where it has one, else by its head field.
@@ -634,11 +637,11 @@ trained property dims are its training provenance only (`training/props/`); no s
 `/api/dimension` is the readout of these types for one posted table (`engine/dimension.py` over
 `engine/kb_columns.py`): deterministic, with no Postgres and no outside model. For each column it returns `sql_type`
 (the majority SQL type of its filled cells), `sql_types` (the share of each), `key` (`PRIMARY KEY` or null),
-`knowledgebase_type` (the table the knowledgebase-table head names for a column that can name entities and is no
+`knowledgebase_type` (the table the typed column head names for a column that can name entities and is no
 key, else null) and `row_type` (`read_split`'s forms for such a column, else null); for each cell of the first 24
 rows, its `sql_type` (null when empty). The readout reads by meaning alone: where serving asks the Decisions API about
-a column the head leaves silent or a cell meaning leaves unmatched, the readout does not, so a share it reads is the
-meaning-only floor of the served one. No served answer reads it.
+a cell meaning leaves unmatched, the readout does not, so a share it reads is the meaning-only floor of the served
+one. No served answer reads it.
 
 Mutable facts stay outside model weights: the rate for a date comes from the pinned `ecb.exchange_rate` release.
 The knowledgebase-table evidence of each column is captured through the typing buffer in
@@ -795,7 +798,7 @@ planner implementation modules.
 `engine/config.py` is the owner for runtime environment variables. `.env.example` documents deployable defaults.
 Runtime model artifacts live under `engine/data/` and are validated by a manifest; they are not source files and are
 not duplicated under versioned names. The bundle holds the encoder (`qwen_lora/`, `encoder.pt`,
-`encoder_meta.pt`), its calibrated heads (`anchor_assignment.npz`, `primitives.npz`), the knowledgebase-table head
+`encoder_meta.pt`), its calibrated heads (`anchor_assignment.npz`, `primitives.npz`), the typed column head
 (`kb_table_head.npz`) and the knowledgebase's
 word vectors (`kb_words/`), the last two written only by `training/kb_tables/promote.py`. It contains no SQL model and no fitted selector. Gemini is an
 external service configured in `engine/config.py`, not a bundle artifact. Training output becomes

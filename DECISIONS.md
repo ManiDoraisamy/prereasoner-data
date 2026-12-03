@@ -5,6 +5,43 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A column's user-defined type is the typed column head's; the Decisions API's column question is removed (2026-12-03)
+
+The owner's order (2026-12-03): beat the Decisions API at typing columns, then put it into production. Which
+knowledgebase table a column joins was the knowledgebase-table head's (23 tables and none, fitted on columns of the
+knowledgebase's own words), and where it named none the Decisions API was asked a closed question per column. Both are
+replaced by one model, the typed column head (`engine/kb_columns.py` `KbColumns`, its weights in
+`engine/data/kb_table_head.{npz,json}` under the same names; `training/kb_tables/typed_*.py`, `promote.py`):
+
+- one sigmoid per user-defined type of the knowledgebase (the 54 of `regress/sets/kb_types/types.json`: the tables of
+  knowledgebase."types", continent and element), on stock bge-m3's vector of the column's text, as the old head read it;
+- several types to a column, each labelled by the Wikidata classes of the items the column's cells name (a cell means
+  its best-known item, by sitelinks: "France" the country), so a column of politicians is politician, human, person
+  and organism, and a column of Canadian provinces is federated state and not U.S. state;
+- trained on columns drawn from each type's items and best-known items (half the places written with the place they
+  lie in, "London, Greater London"), the knowledgebase's own words, WikiTableQuestions' training tables (no dev or
+  test question reads them), and the judged columns of the training workbooks; misspelt copies of the drawn ones;
+- each type's cut the lowest score that keeps 95% of its validation fires right with ten right at least (a cut read on
+  three columns was 0.003, and that type fired on every column of brands), the precision chosen on validation;
+- the column's type is the most specific fired type (`engine/type_order.py` `most_specific`: politician, not human);
+  the tables it may join (`KbColumns.candidates`) are, the likeliest first, the table of the most specific fired type
+  that has one, then the tables of the types under a fired type, then those of the other fired types, and it joins the
+  first of which half its cells are words (`_route_table`): "Gilroy; Morgantown; Somerville" fires administrative
+  territorial entity, whose table holds no city, and joins city, which lies under it (read on the parent's table alone,
+  73,888 of SemTab's city cells and 21,755 of its county cells joined nothing); a column no type with a table fires on
+  or under joins nothing, and nothing else is asked;
+- a column half of whose cells write two or more parts is read by each cell's head field (`typing_text`, `head_field`
+  over `cell_parts`): "Rock Island County, Illinois" is a county, not the state that qualifies it.
+
+`decide_tables` is deleted with its call in `engine/knowledge_query.py` `_route_table`, its test and the SemTab
+runner's patch of it; `training/kb_tables/columns.py` and `head.py` are deleted, the lease job loses its `head` step.
+The Decisions API still chooses a cell's entity where meaning leaves it unmatched (`decide_cells`); that is not
+changed. `cell_parts` read a combining mark (Unicode M*) as punctuation, so a Hindi name ("डानडोंग") was a composite
+cell; a mark is its letter's now.
+
+Measured on sets frozen before any fit (spider/results/RESULTS.md, 2026-12-03); the gates of the experiment contract
+and what they showed are there, including the real-workbook gate the head does not pass against the old head.
+
 ## A cell's SQL type is the sheet compiler's reading of it; a column's is its family, widened (2026-12-03)
 
 `engine/kb_columns.py` `sql_type` read a cell by a parser of its own (`parse_decimal` and an ISO date pattern) beside

@@ -40,7 +40,7 @@ def main():
     ok("type labels in words", cur.fetchone()[0] >= 60)
     cn.close()
 
-    # --- (B) the knowledgebase-table head names a column's table (engine/kb_columns.py) ---
+    # --- (B) the typed column head names a column's table (engine/kb_columns.py) ---
     # One KnowledgeReasoner owns the serving models, as in production.
     wr = KnowledgeReasoner()
     qc = wr.composed

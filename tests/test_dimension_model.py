@@ -1,6 +1,6 @@
 """Hermetic tests for /api/dimension: the SQL datatype readout of one table (engine/dimension.py).
 
-A fake knowledgebase reader stands in for the knowledgebase-table head and word vectors (engine/kb_columns.py
+A fake knowledgebase reader stands in for the typed column head and word vectors (engine/kb_columns.py
 KbColumns); the readout must never reach an outside model, so the Decisions API's entry points raise if called.
 """
 from __future__ import annotations
@@ -59,13 +59,13 @@ class _Installed:
         self.reader = reader
 
     def __enter__(self):
-        self.held = (dimension_module.kb_columns, llm.decide, kb.decide_tables, kb.decide_cells)
+        self.held = (dimension_module.kb_columns, llm.decide, kb.decide_cells)
         dimension_module.kb_columns = lambda: self.reader
-        llm.decide = kb.decide_tables = kb.decide_cells = _no_outside_model
+        llm.decide = kb.decide_cells = _no_outside_model
         return self.reader
 
     def __exit__(self, *exc):
-        dimension_module.kb_columns, llm.decide, kb.decide_tables, kb.decide_cells = self.held
+        dimension_module.kb_columns, llm.decide, kb.decide_cells = self.held
 
 
 COUNTIES = ["Adair County, Kentucky", "Abbeville County, South Carolina", "Gila County, Arizona", "Nez Perce County, Idaho"]
@@ -115,8 +115,8 @@ def test_a_surrogate_key_is_its_primary_key_and_no_knowledgebase_type():
 
 
 def test_a_column_the_head_names_has_that_knowledgebase_type_and_a_silent_one_none():
-    """The user-defined type of a column is the knowledgebase table the head names; where the head is silent, the
-    readout asks nothing else and the column has none."""
+    """The user-defined type of a column is the knowledgebase table the head names; where the head names none, no
+    other model is asked and the column has none."""
     reader = _Reader({"City": ("city", 0.97)}, {})
     with _Installed(reader):
         columns = {column["name"]: column for column in dimension_module.DimensionModel().analyze(TABLE)["columns"]}

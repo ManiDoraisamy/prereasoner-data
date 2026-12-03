@@ -1,7 +1,7 @@
 """End-to-end proof that a column joins a knowledgebase table by meaning (engine/kb_columns.py).
 
 Asserts, with the production routing stack wired into KnowledgeQuery.route():
-  (1) the knowledgebase-table head and the column's words route the uploaded `city` column to the qid-keyed
+  (1) the typed column head and the column's words route the uploaded `city` column to the qid-keyed
       Wikidata table and leave the free-text/name columns untyped. NOTE: the route value is the
       wikipedia exact-label table name ("city"), NOT the older friendly name ("Cities in the World") —
       city/country migrated to the qid-keyed knowledgebase."<type>" schema; see docs/notes/naming.md;
@@ -89,12 +89,12 @@ def main():
     else:
         if city_t.get("kind") != "knowledgebase_table" or city_t.get("table_named") != "city":
             fails.append(f"(4) the city column's table was not named city: {city_t}")
-        if city_t.get("named_by") not in ("head", "decisions"):
+        if city_t.get("named_by") != "head":
             fails.append(f"(4) the record does not say what named the table: {city_t.get('named_by')!r}")
         if not city_t.get("joined") or city_t.get("grounded_to") != "city" or (city_t.get("cell_share") or 0) < 0.5:
             fails.append(f"(4) the city column did not join on half its cells: {city_t}")
 
-    print("\n" + ("PASS — the knowledgebase-table head and the column's words are wired end to end" if not fails
+    print("\n" + ("PASS — the typed column head and the column's words are wired end to end" if not fails
                   else "FAIL:\n  " + "\n  ".join(fails)))
     return 1 if fails else 0
 

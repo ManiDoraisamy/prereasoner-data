@@ -94,7 +94,7 @@ schema-linking mistakes, selection mistakes, source gaps, or entity-resolution e
 | Browser XLSX upload | **Current** | Version-pinned parser in a bounded Web Worker; release-journey tested |
 | Wikidata-backed entity grounding | **Current** | Uses legacy `public` and `knowledgebase` storage names pending migration |
 | ECB dated currency conversion | **Current** | Uses a release-labelled daily projection |
-| SQL datatype readout (`/api/dimension`) | **Current** | Deterministic: SQL types by parser, the knowledgebase-table head for a column's knowledgebase type, no Postgres and no outside model |
+| SQL datatype readout (`/api/dimension`) | **Current** | Deterministic: SQL types by parser, the typed column head for a column's knowledgebase type, no Postgres and no outside model |
 | IANA country enrichment | **Current in guided Community deploy** | Raw Terraform remains opt-in; the guided deployment applies grants and activates it |
 | Other synchronized publisher datasets | **Current storage, not serving** | Planner activation remains gated |
 | Firebase trace streaming | **Opt-in** | Completed HTTP responses still render when RTDB is disabled |

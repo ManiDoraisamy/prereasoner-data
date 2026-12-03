@@ -41,8 +41,8 @@ A local-only manifest intentionally refuses fresh-clone download. To retrain fro
 | `word_state.json` | 1 KB | ditto | yes |
 | `word_element.json` | 0.5 KB | ditto | yes |
 | `sheet_line_model.json` | 6 KB | The sheet compiler's header decision, one step function per named line coordinate (`engine.sheet.line_model`). Hash-pinned under `committed_artifacts`; installed only by `training/sheet/promote.py`. | yes |
-| `kb_table_head.npz` | 97 KB | The knowledgebase-table head: one sigmoid per knowledgebase entity table and one for none, on bge-m3 (`engine.kb_columns`). Installed only by `training/kb_tables/promote.py`. | no (gitignored, `*.npz`; fetched) |
-| `kb_table_head.json` | 2 KB | The head's classes, thresholds and training provenance. Hash-pinned under `committed_artifacts`. | yes |
+| `kb_table_head.npz` | 97 KB | The typed column head: one sigmoid per user-defined type of the knowledgebase (54), on bge-m3 (`engine.kb_columns`). Installed only by `training/kb_tables/promote.py`. | no (gitignored, `*.npz`; fetched) |
+| `kb_table_head.json` | 2 KB | The head's types, thresholds, order between types, each type's table and training provenance. Hash-pinned under `committed_artifacts`. | yes |
 | `kb_words/` | 586 MB | Every distinct surface of `knowledgebase."words"` a table: `vectors.npy` (bge-m3, int8), `scale.npy` (a row's scale), `words.json` (each table's rows, surfaces, canonical names and calibrated floor), read by `engine.kb_columns`. Installed only by `training/kb_tables/promote.py`. | no (gitignored; fetched) |
 | `sql_proposer/` | — | Retired 0.5B LoRA "d2" SQL adapter. It may still exist in old local copies (and in the weight repository's history before 2026-10-02), but it is not in `weights_manifest.json`, `engine.fetch_weights` does not download it, and no code reads it. | no (gitignored) |
 

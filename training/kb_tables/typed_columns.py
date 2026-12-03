@@ -1,8 +1,7 @@
 """Columns for the typed column head: the knowledgebase's user-defined types read on a column (its header and a sample
 of its cells, the text serving writes: engine/kb_columns.py column_text), several types to a column, labelled by the
-Wikidata classes of the items the column is drawn from. An experiment beside the knowledgebase-table head
-(training/kb_tables/columns.py, head.py): on promotion it replaces them in one change, else it is deleted
-(spider/results/RESULTS.md, 2026-12-03).
+Wikidata classes of the items the column is drawn from. It replaced the knowledgebase-table head's columns at the
+typed head's promotion (spider/results/RESULTS.md, DECISIONS.md, 2026-12-03).
 
 Labels. A drawn column holds 4 to 12 names of items verified to be of one type T (an item bearing the name is T by its
 own classes: P31 and three subclass steps, an occupation by P106; LABELS/bearers.jsonl). A type U is 1 on the column
@@ -41,7 +40,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from training.kb_tables import TABLES
-from training.kb_tables.columns import text
 
 SPLIT_SEED, NOISE_SEED, SAMPLE_SEED = "kbdims-split-v1", "kbdims-noise-v1", "kbdims-sample-v1"
 DEPTH = 3                  # subclass steps a class may lie under a type and still count as it
@@ -51,9 +49,14 @@ COLUMNS, VALIDATION_COLUMNS = 600, 100      # drawn columns a type, training and
 PROMINENT_COLUMNS, PROMINENT_VALIDATION = 300, 50   # columns a type of its best-known items
 PER_NAME = 15              # drawn columns a type per name of its pool at most
 CONFUSER_COLUMNS, CONFUSER_VALIDATION, CONFUSER_TEST, TEST_CELLS = 300, 50, 10, 12
-REAL_WEIGHT = 4.0          # a judged real-workbook column's labels weigh this many drawn ones (training/kb_tables/head.py)
+REAL_WEIGHT = 4.0          # a judged real-workbook column's labels weigh this many drawn ones (training/kb_tables/typed_head.py)
 NEUTRAL = [f"Column {letter}" for letter in "ABCDEFGH"]
 TABLE_TYPE = {"state": "U.S. state"}        # the knowledgebase's words type of a table whose type is named otherwise
+
+
+def text(header: str, cells: list[str]) -> str:
+    """A column as the head reads one: its header, then its cells, each clipped (engine/kb_columns.py column_text)."""
+    return f"{header}: " + "; ".join(cell[:40] for cell in cells)
 
 
 def fold(name: str) -> str:
@@ -149,11 +152,20 @@ def under(implies: dict[str, dict[str, float]]) -> dict[str, list[str]]:
             for t in implies}
 
 
-def most_specific(fired: dict[str, float], below: dict[str, list[str]]) -> str | None:
-    """Of the fired types (type -> score), the one no other fired type lies under; the higher score, then the name,
-    between unrelated ones. None when nothing fired."""
-    kept = [t for t in fired if not any(u in fired for u in below.get(t, ()))] or list(fired)
-    return max(kept, key=lambda t: (fired[t], t)) if kept else None
+def item_targets(names: list[tuple[set[str], set[str]]], order: list[str]) -> dict[str, int]:
+    """A column's labels from its names' items, each name (the types of the item it means, those of any item bearing
+    it): 1 on a type half the names mean, 0 on one no more than one name in ten has any item of, else unsaid. A column
+    of Canadian provinces is federated state and not U.S. state; labelled by what federated state implies, it said
+    nothing of U.S. state, and the head named provinces U.S. states (2026-12-03)."""
+    out = {}
+    for t in order:
+        meant = sum(t in held for held, _any in names)
+        some = sum(t in every for _held, every in names)
+        if meant >= HALF * len(names):
+            out[t] = 1
+        elif some <= 0.1 * len(names):
+            out[t] = 0
+    return out
 
 
 def table_targets(table: str | None, implies: dict, asked: set[str]) -> dict[str, int]:
@@ -262,17 +274,21 @@ def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path, real_path: Pa
                 continue
             table = TABLE_TYPE.get(row["table"], row["table"])
             add("train", "knowledgebase", table, header, kept, table_targets(table, implies, set(order)))
-    if prominent_path is not None:               # each type's best-known items (typed_real.py prominent)
+    if prominent_path is not None:               # each type's best-known items (typed_real.py prominent), by their items
+        typed = defaultdict(dict)                # type -> {name: (the types its item of that type holds, any item's)}
+        with prominent_path.with_name("prominent_types.jsonl").open(encoding="utf-8") as source:
+            for row in map(json.loads, source):
+                typed[row["of"]][row["name"]] = (set(row["meant"]), set(row["any"]))
         with prominent_path.open(encoding="utf-8") as source:
             for row in map(json.loads, source):
                 t = row["of"]
-                places = dict((name, place) for name, place in row["names"])
+                places = {name: place for name, place in row["names"] if name in typed[t]}
                 for split, count, key in (("train", PROMINENT_COLUMNS, "train"), ("validation", PROMINENT_VALIDATION, "calibration")):
                     pool = sorted(name for name in places if split_of(name) == key)
                     draw = random.Random(f"{SAMPLE_SEED}:prominent:{t}:{split}")
                     for header, names in drawn(pool, min(count, PER_NAME * len(pool)), draw, ["", *NEUTRAL[:1], t, "", *NEUTRAL[1:2], t]):
                         written = [f"{name}, {places[name]}" if places[name] and draw.random() < 0.5 else name for name in names]
-                        targets = table_targets(t, implies, set(order))
+                        targets = item_targets([typed[t][name] for name in names], order)
                         add(split, "prominent", t, header, written, targets)
                         add(split, "misspelt", t, header, noisy(written, draw, held_out), targets)
     if real_path is not None:                    # real table columns labelled by their cells' items (typed_real.py)

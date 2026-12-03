@@ -15,7 +15,7 @@ holds their records.
 ## Learned Artifacts And Their Data
 
 - The shared encoder: see [Historical Encoder Data](#historical-encoder-data).
-- The knowledgebase-table head and the knowledgebase's word vectors: `training/kb_tables/`, the one writer of
+- The typed column head and the knowledgebase's word vectors: `training/kb_tables/`, the one writer of
   `engine/data/kb_table_head.{npz,json}` and `engine/data/kb_words/` (`training/kb_tables/promote.py`).
 - The key head: `training/keys/`, the one writer of `engine/data/key_head.json` (`training/keys/promote.py`).
 - The sheet compiler's line model: `training/sheet/`, the one writer of `engine/data/sheet_line_model.json`

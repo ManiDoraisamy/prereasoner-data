@@ -12,105 +12,32 @@ on the same texts (EXP/eval_texts.json):
   G5  60 headerless columns of held-out confusers (medications, occupations, offices, events, diseases, awards): typed
       nothing, or a type half the column's items hold
 
-  baselines EXP --labels LABELS   the head's and the Decisions API's answer for every test column, written to
-                                  regress/sets/kb_types/baselines.json before any fit (the Decisions answers of G1 and
-                                  G2 are the recorded ones of 2026-12-03, LABELS/calls; G5's are asked now, EXP/calls)
+  (baselines: regress/sets/kb_types/baselines.json, the knowledgebase-table head's and the Decisions API's column
+   question's answer for every test column, written before any fit by this module's baselines step at cf612062, the
+   Decisions answers on the real workbook columns added at 0639b6dd; both models are gone from serving since)
+  memberships EXP                 each test column's share of cells that are words of each knowledgebase table
   score EXP                       the gates, from EXP/out/scores.npz and the baselines; EXP/out/evaluation.json
 
 A column's type is the fired type no other fired type lies under, the higher score between unrelated ones
-(typed_columns.most_specific). usage: python -m training.kb_tables.typed_eval baselines|score EXP [--labels DIR]"""
+(engine/type_order.py most_specific). usage: python -m training.kb_tables.typed_eval memberships|score EXP [--words]"""
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
 from training.kb_tables import TABLES
-from training.kb_tables.typed_columns import NEARLY_ALL, TABLE_TYPE, most_specific, under
+from engine.type_order import most_specific
+from training.kb_tables.typed_columns import NEARLY_ALL, TABLE_TYPE, under
 
 ROOT = Path(__file__).resolve().parents[2]
 SETS = ROOT / "regress" / "sets" / "kb_types"
 ABSTRACT = {"Q25400796", "Q112966864", "Q11028", "Q106559804", "Q28813620"}
-GROUPS = ("t2", "t3", "confusers", "real", "multilingual")
 CONFIRMED_SHARE = 0.5      # the share of a column's cells that are words of a type that refines a fired one
-
-
-def digest(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
-
-
-def baselines(exp: Path, labels: Path) -> None:
-    import torch
-
-    import engine.llm as llm
-    from engine.kb_columns import NONE, decide_tables, kb_columns
-    from engine.program.stock import stock_reader
-    from regress import eval_sets
-    from regress.run_dev_decisions import Replay
-    texts = json.loads((exp / "eval_texts.json").read_text(encoding="utf-8"))
-    order = json.loads((exp / "order.json").read_text(encoding="utf-8"))
-    tests = json.loads((labels / "tests.json").read_text(encoding="utf-8"))
-    semtab = json.loads((labels / "semtab.json").read_text(encoding="utf-8"))
-    confusers = json.loads((exp / "columns.json").read_text(encoding="utf-8"))["confusers"]
-    options = order + ["none"]
-    head = kb_columns()
-
-    def heads(written: list[str]) -> list[str | None]:
-        out = []
-        for start in range(0, len(written), 256):
-            part = written[start:start + 256]
-            with torch.inference_mode():
-                distinct, vectors = stock_reader().backbone.encode_texts(part, max_tokens=128, batch=16)
-            vectors = torch.nn.functional.normalize(vectors.float(), dim=-1).numpy()
-            at = {text: i for i, text in enumerate(distinct)}
-            scores = 1.0 / (1.0 + np.exp(-(np.stack([vectors[at[t]] for t in part]) @ head.weight + head.bias)))
-            for row in scores:
-                passed = [(float(row[k]), head.classes[k]) for k in range(len(head.classes)) if row[k] >= head.thresholds[k]]
-                best = max(passed) if passed else None
-                out.append(None if best is None or best[1] == NONE else TABLE_TYPE.get(best[1], best[1]))
-            print(f"  head {min(start + 256, len(written))}/{len(written)}", flush=True)
-        return out
-
-    def decisions(name, columns):
-        batches = [columns[at:at + 10] for at in range(0, len(columns), 10)]
-        with ThreadPoolExecutor(8) as pool:
-            answers = list(pool.map(lambda batch: decide_tables(name, batch, options), batches))
-        return [found for batch in answers for found in batch]
-
-    found = {group: heads(texts[group]) for group in GROUPS}
-    live = llm.DECISIONS_TRANSPORT                    # the API's own transport, which the recording replay below sends to
-    llm.DECISIONS_TRANSPORT = Replay(eval_sets.CallStore(labels / "calls", "dims-eval"), exp / "calls-misses", False)
-    t2 = decisions("columns of names", [("", c["values"]) for c in tests["t2"]])
-    by_table = defaultdict(list)
-    for col in semtab:
-        by_table[col["table"]].append(col)
-    t3 = {}
-    for table, columns in sorted(by_table.items()):
-        for col, answer in zip(columns, decisions(table, [(c["header"], c["values"]) for c in columns])):
-            t3[(table, col["position"])] = answer
-    (exp / "calls").mkdir(exist_ok=True)
-    llm.DECISIONS_TRANSPORT = live
-    llm.DECISIONS_TRANSPORT = Replay(eval_sets.CallStore(exp / "calls", "typed-eval"), exp / "calls-misses", True)
-    g5 = decisions("columns of names", [("", c["values"]) for c in confusers])
-    real = [json.loads(line) for line in (exp / "real_validation.jsonl").open(encoding="utf-8")]
-    multilingual = [json.loads(line) for line in (exp / "multilingual.jsonl").open(encoding="utf-8")]
-    out = {
-        "t2": [{"type": c["type"], "head": h, "decisions": d} for c, h, d in zip(tests["t2"], found["t2"], t2)],
-        "t3": [{"table": c["table"], "position": c["position"], "head": h, "decisions": t3[(c["table"], c["position"])]}
-               for c, h in zip(semtab, found["t3"])],
-        "confusers": [{"of": c["of"], "holds": c["holds"], "head": h, "decisions": d} for c, h, d in zip(confusers, found["confusers"], g5)],
-        "real": [{"text": digest(t), "label": r["label"], "head": h} for t, r, h in zip(texts["real"], real, found["real"])],
-        "multilingual": [{"text": digest(t), "table": r["table"], "language": r.get("language"), "head": h}
-                         for t, r, h in zip(texts["multilingual"], multilingual, found["multilingual"])]}
-    SETS.mkdir(parents=True, exist_ok=True)
-    (SETS / "baselines.json").write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8", newline="\n")
-    print({group: len(rows) for group, rows in out.items()})
 
 
 def memberships(exp: Path) -> None:
@@ -257,14 +184,11 @@ def score(exp: Path, words: bool = False) -> dict:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("step", choices=("baselines", "memberships", "score"))
+    parser.add_argument("step", choices=("memberships", "score"))
     parser.add_argument("exp", type=Path)
-    parser.add_argument("--labels", type=Path)
     parser.add_argument("--words", action="store_true", help="score with the knowledgebase's membership as second evidence")
     args = parser.parse_args(argv)
-    if args.step == "baselines":
-        baselines(args.exp, args.labels)
-    elif args.step == "memberships":
+    if args.step == "memberships":
         memberships(args.exp)
     else:
         score(args.exp, args.words)

@@ -3,15 +3,15 @@ knowledgebase join as served, scored by SemTab 2020's own precision, recall and 
 ``semtab_cea_score``, ``semtab_cta_score``).
 
 Each table is read as a client's CSV gives it (engine/tables.py csv_table, normalize_tables) and prepared as serving
-prepares a request's table (engine/knowledge_query.py KnowledgeQuery.prepare_table): the knowledgebase-table head names
-each column's table (engine/kb_columns.py KbColumns.tables; the Decisions API's choice where it names none,
-decide_tables), the column joins that table when half its cells have a word of it (``shares``), and each cell of a
+prepares a request's table (engine/knowledge_query.py KnowledgeQuery.prepare_table): the typed column head names
+each column's table (engine/kb_columns.py KbColumns.tables: that of the most specific type it fires that has one),
+the column joins that table when half its cells have a word of it (``shares``), and each cell of a
 joined column takes its word (``match``: nearest by meaning, else the Decisions API's choice among its nearest
 entities) and the knowledgebase rows that word names (engine/entities.py _nearest_rows, engine/knowledge_query.py
 _resolve_world_qids).
 
-* CTA, named: a target column's annotation is the Wikidata class (knowledgebase."types") of the table the head, or
-  the Decisions API where the head is silent, names for it.
+* CTA, named: a target column's annotation is the Wikidata class (knowledgebase."types") of the table the head
+  names for it.
 * CTA, joined: the same for the columns that join the table they are named (the share gate passed).
 * CEA, served: a target cell's QID is the entity serving joins its row to: in a city column whose rows hold a key
   column (a country or state column the knowledgebase's keys tie to it, engine/knowledge_query.py _row_context) the
@@ -74,9 +74,9 @@ KB_ARTIFACTS = ("kb_table_head.npz", "kb_words/scale.npy", "kb_words/vectors.npy
 
 
 def classes(world) -> dict[str, str]:
-    """The head's tables (none aside), each with the Wikidata class knowledgebase."types" names it by."""
-    from engine.kb_columns import NONE, kb_columns
-    return {label: world._type_qid(label) for label in kb_columns().classes if label != NONE}
+    """The tables the head's types may join, each with the Wikidata class knowledgebase."types" names it by."""
+    from engine.kb_columns import kb_columns
+    return {label: world._type_qid(label) for label in sorted(set(kb_columns().table_of.values()))}
 
 
 def given_tables(truth: dict, ancestors: dict, descendants: dict, held: dict[str, str]) -> dict:
@@ -120,18 +120,15 @@ def coverage(world, data: dict, held: dict[str, str], given: dict) -> dict:
 
 @contextlib.contextmanager
 def given_head(world, named: dict[str, str]):
-    """The ablation's head: it names ``named`` ({column: table}) and nothing else, nothing is asked of the Decisions
-    API about a column, and every column it names joins (the share is 1)."""
+    """The ablation's head: it names ``named`` ({column: table}) and nothing else, and every column it names joins (the
+    share is 1)."""
     reader = kb_columns_module.kb_columns()
-    held = kb_columns_module.decide_tables
     reader.tables = lambda header_cells: [(named.get(column), 1.0) for column, _cells in header_cells]
     reader.shares = lambda columns: [1.0] * len(columns)
-    kb_columns_module.decide_tables = lambda table_name, columns, labels: [None] * len(columns)
     try:
         yield
     finally:
         del reader.tables, reader.shares
-        kb_columns_module.decide_tables = held
 
 
 def entities_of(world, table: dict, preparation: TablePreparation) -> tuple[dict[str, dict], dict[str, tuple]]:
@@ -245,7 +242,7 @@ def provenance(args, replay: Replay) -> dict:
     return {"commit": run("git", "rev-parse", "HEAD"), "dirty": bool(run("git", "status", "--porcelain", "--untracked-files=no")),
             "dataset": eval_sets.SOURCES["semtab_2t"], "weights_revision": manifest["revision"],
             "knowledgebase_entity_version": knowledge().versions()[1].split("|")[0],
-            "words_export_sha256": words.get("words_export_sha256"), "head_classes": len(kb_columns().classes) - 1,
+            "words_export_sha256": words.get("words_export_sha256"), "head_types": len(kb_columns().types), "head_tables": len(set(kb_columns().table_of.values())),
             "artifacts": {name: manifest["files"][name] for name in KB_ARTIFACTS},
             "decisions_model": config.DECISIONS_MODEL, "decisions_calls": len(replay.used),
             "flags": {"record": args.record, "limit": args.limit, "resume": args.resume, "threads": args.threads}}

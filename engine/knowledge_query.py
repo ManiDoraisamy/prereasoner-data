@@ -662,15 +662,15 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         knowledgebase type}; each composite column's row type, {column: ``read_split``}). Read at preparation.
 
         A column of three or more cells that is no surrogate key (engine/kb_columns.py ``key_role``) and whose distinct
-        cells are CELL_SHARE or more TEXT (``names_entities``) is read by the knowledgebase-table head; the Decisions API is asked, once for
-        the table, for the columns the head leaves to none. A composite column one of them names a table for is read as
-        an SQL row type (``read_split``); one neither names joins nothing, and its fields would qualify no entity, so it
-        is not split (a hospital report's 66 columns were split for the 7 a table names, 2026-12-02). A column joins the
-        table either names only when CELL_SHARE of its distinct cells have a word of that table (engine/kb_columns.py
+        cells are CELL_SHARE or more TEXT (``names_entities``) is read by the typed column head (``KbColumns.tables``:
+        the table of the most specific fired type that has one); a column it names no table for joins nothing, and no
+        other model is asked. A composite column it names a table for is read as an SQL row type (``read_split``); one
+        it names none for is not split, its fields qualifying no entity (a hospital report's 66 columns were split for
+        the 7 a table names, 2026-12-02). A column joins the table named only when CELL_SHARE of its distinct cells have
+        a word of that table (engine/kb_columns.py
         ``shares``): a composite cell by its field of that table where it has one, else by its head field. A
         synthesized measure-currency column holds an ISO code the engine wrote, never an entity."""
-        from engine.kb_columns import (CELL_SHARE, decide_tables, kb_columns, key_role, names_entities, read_split,
-                                       sql_type_shares)
+        from engine.kb_columns import CELL_SHARE, kb_columns, key_role, names_entities, read_split, sql_type_shares
         columns, typing, keys = [], [], []
         for ci, col in enumerate(table["columns"]):
             if is_synthetic_currency_column(col):
@@ -685,18 +685,13 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                 columns.append((col, cells))
         reader = kb_columns()
         with request_timing.span("typing"):
-            named = reader.tables(columns)
-        silent = [i for i, (found, _score) in enumerate(named) if found is None]
-        if silent:
-            with request_timing.span("typing_decisions"):
-                asked = decide_tables(table["name"], [columns[i] for i in silent], reader.classes)
-        decided = {i: ("head", found, score) for i, (found, score) in enumerate(named) if found is not None}
-        decided.update({i: ("decisions", found, None) for i, found in zip(silent, asked if silent else ()) if found})
+            named = reader.candidates(columns)
+        decided = {i: found for i, found in enumerate(named) if found}
         splits = {}
         with request_timing.span("typing"):
             for i in sorted(decided):
                 col, cells = columns[i]
-                split = read_split(reader, col, cells, named[i][0])
+                split = read_split(reader, col, cells, decided[i][0][0])
                 if split:
                     splits[col] = split
         routes, entity_tables = {}, {}
@@ -705,10 +700,19 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                 """The value of ``cell`` that would be an entity of ``found``: its field of that type, else its head."""
                 field = next((value for kind, value in split.get("qualifiers", {}).get(cell, ()) if kind == found), None)
                 return field or split.get("heads", {}).get(cell, cell)
-            order = sorted(decided.items())
-            shares = reader.shares([([member(cell, splits.get(columns[i][0]) or {}, found) for cell in columns[i][1]], found)
-                                    for i, (_source, found, _score) in order])
-            for (i, (source, found, score)), share in zip(order, shares):
+            # each column's tables are read the likeliest first, all columns' next ones at once, until one holds half its
+            # cells as words: the first that does is the column's, else its likeliest is recorded as named, unjoined
+            best, pending = {}, {i: list(found) for i, found in decided.items()}
+            while pending:
+                tried = [(i, pending[i].pop(0)) for i in sorted(pending)]
+                shares = reader.shares([([member(cell, splits.get(columns[i][0]) or {}, kind) for cell in columns[i][1]], kind)
+                                        for i, (kind, _score) in tried])
+                for (i, (kind, score)), share in zip(tried, shares):
+                    if i not in best or share >= CELL_SHARE:
+                        best[i] = ("head", kind, score, share)
+                    if share >= CELL_SHARE or not pending[i]:
+                        del pending[i]
+            for i, (source, found, score, share) in sorted(best.items()):
                 col, _cells = columns[i]
                 split = splits.get(col) or {}
                 joined = share >= CELL_SHARE

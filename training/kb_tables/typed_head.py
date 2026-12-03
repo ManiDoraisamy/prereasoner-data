@@ -1,6 +1,6 @@
 """The typed column head's fit: one sigmoid per user-defined type of the knowledgebase, a linear layer on the served
-bge-m3's vector of a column's text (128 tokens, unit length; as training/kb_tables/head.py and serving encode it),
-several types to a column. An experiment beside the knowledgebase-table head (training/kb_tables/typed_columns.py).
+bge-m3's vector of a column's text (128 tokens, unit length; as serving encodes it),
+several types to a column (its columns: training/kb_tables/typed_columns.py; its promotion: promote.py).
 
 Rows (IN_DIR/rows.jsonl.gz): a column's text, its split, and its targets: 1 or 0 for the types it is labelled on, no
 entry for a type it says nothing about, which then adds nothing to that type's loss. Each type's loss is the mean
@@ -174,7 +174,8 @@ def main(argv: list[str]) -> int:
     val_labels = val_y.cpu().numpy().astype(bool)
     val_known = known[validation].cpu().numpy().astype(bool)
     val_real = real[validation].cpu().numpy()
-    from training.kb_tables.typed_columns import most_specific, under
+    from engine.type_order import most_specific
+    from training.kb_tables.typed_columns import under
     below = under(json.loads((source / "implies.json").read_text(encoding="utf-8")))
     row_weight = np.where(val_real, REAL_WEIGHT, 1.0)
 

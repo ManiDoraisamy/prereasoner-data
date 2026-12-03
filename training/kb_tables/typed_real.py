@@ -12,7 +12,8 @@ the family name, not a hamlet), and is known when that item has MIN_LINKS siteli
 a word ("Goalkeeper", "2-6") is no reading of it. A column is labelled only when half its distinct cells are known and
 half the known ones mean a type of ours, the most of them T*. A type is 1 when half the known cells mean it, 0 when no
 more than ONE_IN_TEN of them have any item of it, and says nothing otherwise; an occupation (athlete, writer, musician,
-politician) says nothing on any real column, since a name alone does not say which person is meant.
+politician) is 1 when half the known cells' best-known items hold it ("Dan Gurney" the racing driver) and says nothing
+otherwise: another person of the same name may not hold it.
 
   lookup EXP   EXP/real_items.jsonl (each cell's items: classes, occupations, sitelinks), the class parents they need
   label EXP    EXP/real_columns.jsonl: each labelled column's text (engine/kb_columns.py column_text), its table, its
@@ -107,6 +108,9 @@ def lookup(exp: Path, labels_dir: Path) -> None:
     for column in columns():
         for cell in list(dict.fromkeys(column["cells"]))[:CELLS]:
             wanted |= {cell, bare(cell)}
+    if (exp / "prominent.jsonl").exists():          # each type's best-known items are labelled by their items too
+        for row in map(json.loads, (exp / "prominent.jsonl").open(encoding="utf-8")):
+            wanted |= {name for name, _place in row["names"]}
     names = sorted(n for n in wanted if 2 <= len(n) <= 80)
     path = exp / ITEMS
     asked = {json.loads(line)["name"] for line in path.open(encoding="utf-8")} if path.exists() else set()
@@ -149,13 +153,32 @@ def lookup(exp: Path, labels_dir: Path) -> None:
         print(f"  class parents, step {_step + 1}: {len(missing)} fetched", flush=True)
         frontier = {p for c in frontier for p in held.get(c, ())}
     parents_path.write_text(json.dumps(held), encoding="utf-8", newline="\n")
+    jobs_path = exp / "closure_occupations.json"                 # the occupations' parents, as the classes'
+    jobs = json.loads((jobs_path if jobs_path.exists() else labels_dir / "closure_occupations.json").read_text(encoding="utf-8"))
+    frontier = {o for line in path.open(encoding="utf-8") for item in json.loads(line)["bearers"] for o in item[1]}
+    for _step in range(DEPTH):
+        missing = sorted(o for o in frontier if o not in jobs)
+        for at in range(0, len(missing), 150):
+            part = missing[at:at + 150]
+            found = {o: set() for o in part}
+            for b in wdqs(f"SELECT ?c ?p WHERE {{ VALUES ?c {{ {' '.join('wd:' + o for o in part)} }} ?c wdt:P279 ?p . }}", timeout=90):
+                found[qid_of(V(b, "c"))].add(qid_of(V(b, "p")))
+            jobs.update({o: sorted(p) for o, p in found.items()})
+        print(f"  occupation parents, step {_step + 1}: {len(missing)} fetched", flush=True)
+        frontier = {p for o in frontier for p in jobs.get(o, ())}
+    jobs_path.write_text(json.dumps(jobs), encoding="utf-8", newline="\n")
 
 
 def cell_items(cell: str, bearers: dict[str, list], labels) -> list[tuple[frozenset[str], int]]:
-    """The items bearing the cell's text (else its bare form): each one's types of ours and its sitelinks."""
-    found = bearers.get(cell) or bearers.get(bare(cell)) or []
-    return [(frozenset(set().union(*(labels._types(c, False) for c in classes)) if classes else set()), links)
-            for classes, _jobs, links in found]
+    """The items bearing the cell's text (else its bare form): each one's types of ours (a human's occupations among
+    them) and its sitelinks."""
+    out = []
+    for classes, jobs, links in bearers.get(cell) or bearers.get(bare(cell)) or []:
+        types = set().union(*(labels._types(c, False) for c in classes)) if classes else set()
+        if "human" in types and jobs:
+            types |= set().union(*(labels._types(o, True) for o in jobs))
+        out.append((frozenset(types), links))
+    return out
 
 
 def column_labels(distinct: list[str], bearers: dict[str, list], labels) -> tuple[str, dict[str, int], int] | str:
@@ -179,11 +202,13 @@ def column_labels(distinct: list[str], bearers: dict[str, list], labels) -> tupl
     if share[top] < HALF * len(meant):
         return "no type half its known cells hold"
     some = Counter(t for types in every.values() for t in types)
+    held = Counter(t for types in meant.values() for t in types)
     targets = {}
     for t in labels.order:
-        if t in occupations:
-            continue
-        if share[t] >= HALF * len(meant):
+        if t in occupations:                       # 1 when half the known cells' best-known items hold it, else unsaid
+            if held[t] >= HALF * len(meant):
+                targets[t] = 1
+        elif share[t] >= HALF * len(meant):
             targets[t] = 1
         elif some[t] <= ONE_IN_TEN * len(meant):
             targets[t] = 0
@@ -195,6 +220,7 @@ def label(exp: Path, labels_dir: Path) -> None:
     from training.kb_tables.typed_columns import Labels
     labels = Labels(labels_dir)
     labels.parents = json.loads((exp / "closure_classes.json").read_text(encoding="utf-8"))
+    labels.occupation_parents = json.loads((exp / "closure_occupations.json").read_text(encoding="utf-8"))
     labels._reach.clear()
     bearers = {}
     with (exp / ITEMS).open(encoding="utf-8") as source:
@@ -214,6 +240,17 @@ def label(exp: Path, labels_dir: Path) -> None:
     with (exp / "real_columns.jsonl").open("w", encoding="utf-8", newline="\n") as sink:
         for row in out:
             sink.write(json.dumps(row, ensure_ascii=False) + "\n")
+    if (exp / "prominent.jsonl").exists():          # each best-known item's types, by the items bearing its name
+        with (exp / "prominent_types.jsonl").open("w", encoding="utf-8", newline="\n") as sink:
+            for row in map(json.loads, (exp / "prominent.jsonl").open(encoding="utf-8")):
+                for name, _place in row["names"]:
+                    items = cell_items(name, bearers, labels)
+                    mine = [item for item in items if row["of"] in item[0]]
+                    if not mine:
+                        continue
+                    meant = max(mine, key=lambda item: item[1])[0]
+                    sink.write(json.dumps({"name": name, "of": row["of"], "meant": sorted(meant),
+                                           "any": sorted(frozenset().union(*(t for t, _links in items)))}, ensure_ascii=False) + "\n")
     print(f"{len(out)} real columns labelled; skipped {dict(skipped)}")
     print("their types:", Counter(row["type"] for row in out).most_common(30))
 

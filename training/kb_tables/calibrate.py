@@ -5,7 +5,7 @@ the rest, on two kinds of cell, as many of each:
 
 * a name the knowledgebase holds another way: one surface of an entity with two or more, searched among the table's
   words without that surface, so only the entity's other names (its altLabels, its names in other languages) can
-  match it rightly; and, for cities and countries, their Wikidata labels in 15 languages (training.kb_tables.columns),
+  match it rightly; and, for cities and countries, their Wikidata labels in 15 languages (the labels file of the archive group kb-tables),
   searched among every word;
 * a misspelt name the knowledgebase holds: one edit of an entity's surface (``misspelt``), searched among every word;
 * a name the knowledgebase lacks: one surface of an entity, searched among the table's words without any of that

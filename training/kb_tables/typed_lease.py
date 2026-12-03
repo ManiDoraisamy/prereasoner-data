@@ -16,8 +16,8 @@ from training.readers.lease import ALLOC, CUDA_CHECK, LARGE_GPUS, lease
 
 ROOT = Path(__file__).resolve().parents[2]
 EXPERIMENTS = ROOT / "training" / "kb_tables" / "data" / "experiments"
-CODE = ("engine/__init__.py", "engine/named/__init__.py", "engine/named/backbone.py", "training/__init__.py",
-        "training/kb_tables/__init__.py", "training/kb_tables/columns.py", "training/kb_tables/typed_columns.py",
+CODE = ("engine/__init__.py", "engine/named/__init__.py", "engine/named/backbone.py", "engine/type_order.py",
+        "training/__init__.py", "training/kb_tables/__init__.py", "training/kb_tables/typed_columns.py",
         "training/kb_tables/typed_head.py")
 PIP = "pip install -q 'torch>=2.6' 'transformers>=4.44,<5' 2>&1 | tail -1"
 

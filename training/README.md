@@ -8,7 +8,7 @@ This directory contains the model lineage and the active training and promotion 
 Serving uses one bundle:
 
 - a Qwen2.5-0.5B LoRA encoder and relational readout from `props/`;
-- the knowledgebase-table head and the knowledgebase's word vectors from `kb_tables/`;
+- the typed column head and the knowledgebase's word vectors from `kb_tables/`;
 - the key head from `keys/` and the sheet compiler's line model from `sheet/`; and
 - one hash manifest that binds the public artifacts to an immutable Hugging Face revision.
 
@@ -62,7 +62,7 @@ Never create an unowned training pod or train directly into `engine/data/`.
 
 | Path | Responsibility |
 |---|---|
-| `kb_tables/` | The knowledgebase-table head, the knowledgebase's word vectors and floors, and their promotion |
+| `kb_tables/` | The typed column head, the knowledgebase's word vectors and floors, and their promotion |
 | `keys/` | The key head between a request's tables: features, fit, served measurement, promotion |
 | `sheet/` | The sheet compiler's line model and its promotion |
 | `factory/` | The training-data factory (questions, programs and links over real tabs) |

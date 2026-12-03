@@ -5,7 +5,7 @@
 ## Summary
 
 Prereasoner is a tabular question-answering system with a learned semantic layer and a typed SQL
-layer. Learned components provide embeddings, the knowledgebase-table head's column typing, and
+layer. Learned components provide embeddings, the typed column head's column typing, and
 structural relevance signals. Own-data questions take the Decisions path: an external closed-choice
 model answers closed questions whose options the engine built, and the engine's deterministic decoder
 builds every program it decides as a typed AST, which the engine validates, renders, and executes. An
@@ -209,7 +209,7 @@ resolve this source-label ambiguity.
   those questions take the [Decisions path](#own-data-decisions-path).
 - Historical compatibility output: the 71 property-named coordinates stay in the checkpoint until a
   retrain (their training inputs are in `training/props/`); no served code reads them. Which
-  knowledgebase table a column holds is the knowledgebase-table head's (`engine/kb_columns.py`).
+  knowledgebase table a column holds is the typed column head's (`engine/kb_columns.py`).
 - Limitation: the historical encoder/LoRA training run predates the current immutable corpus
   manifest. Its exact runtime bytes and base revision are pinned, but its original source corpus and
   split provenance are incomplete. Do not claim a from-scratch reproduction of that checkpoint.
@@ -273,7 +273,7 @@ The public bundle is
 immutable revision `67b224d882544806d9cfdbe0002da55c64270a4a`.
 `python -m engine.fetch_weights` downloads that revision without a token and verifies every digest.
 The manifest lists the encoder (`encoder.pt`, `encoder_meta.pt`, `qwen_lora/`), its heads
-(`anchor_assignment.npz`, `primitives.npz`), and the knowledgebase-table head and
+(`anchor_assignment.npz`, `primitives.npz`), and the typed column head and
 the knowledgebase's word vectors (`kb_table_head.npz`, `kb_words/`: see docs/ARCHITECTURE.md, World Grounding And
 Composition); the fetcher downloads only those files. That revision also holds the retired own-data readers' files (`readers/`), which the
 manifest does not list, the fetcher does not download and no code loads. Stock bge-m3 is pinned
@@ -319,7 +319,7 @@ results are not held-out measurements; the Spider test set appeared in no reader
    corpus hash, artifact hashes, and metrics in one manifest.
 6. Publish the exact weight bundle at an immutable revision.
 7. Promote through the artifact's one promotion owner (`training/props/promote.py` for the encoder,
-   `training/kb_tables/promote.py` for the knowledgebase-table head and word vectors, `training/keys/promote.py`
+   `training/kb_tables/promote.py` for the typed column head and word vectors, `training/keys/promote.py`
    for the key head, `training/sheet/promote.py` for the sheet line model), which verifies the bundle and
    updates the runtime artifacts atomically.
 8. Run serving-faithful probes and release regression tests before tagging the source commit.

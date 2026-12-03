@@ -1,10 +1,13 @@
-"""Install the knowledgebase-table head and the knowledgebase's word vectors into engine/data: the one writer of
+"""Install the typed column head and the knowledgebase's word vectors into engine/data: the one writer of
 engine/data/kb_table_head.{npz,json} and engine/data/kb_words/.
 
-The candidate moves together: the head (training.kb_tables.head: kb_table_head.npz, kb_table_head.json) and the
-vectors with their floors (training.kb_tables.vectors assemble, then training.kb_tables.calibrate: kb_words/). Every
-class the head names but none must have words, and every table with words must have a floor. weights_manifest.json
-pins the files at the published revision of the weight repository, which must already hold them byte for byte
+The candidate moves together: the typed column head (training.kb_tables.typed_head: typed_head.npz, typed_head.json,
+installed as kb_table_head.npz and kb_table_head.json with each type's knowledgebase table, the words type
+regress/sets/kb_types/types.json names for it where kb_words holds that table) and the vectors with their floors
+(training.kb_tables.vectors assemble, then training.kb_tables.calibrate: kb_words/; a promotion of the head alone
+reads them where they are installed, engine/data). Every type's weights, bias and threshold must be there, every type
+the order names must be one of the head's, and every table with words must have a floor. weights_manifest.json pins
+the files at the published revision of the weight repository, which must already hold them byte for byte
 (``publish``: one commit of the four files to the repository named in the manifest, with a token that may write it).
 
 usage: python -m training.kb_tables.promote HEAD_DIR KB_WORDS_PARENT_DIR --revision COMMIT
@@ -26,27 +29,44 @@ from engine.config import DATA_DIR as RUNTIME_DIR
 
 FILES = ("kb_table_head.npz", "kb_words/vectors.npy", "kb_words/scale.npy", "kb_words/words.json")
 COMMITTED = "kb_table_head.json"
+FIT_WEIGHTS, FIT_META = "typed_head.npz", "typed_head.json"      # the fit's own names (training.kb_tables.typed_head)
+TYPES = Path(__file__).resolve().parents[2] / "regress" / "sets" / "kb_types" / "types.json"
 _REVISION = re.compile(r"[0-9a-f]{40}")
+
+
+def candidate(head_dir: Path, words_dir: Path) -> dict:
+    """The head's installed meta: its types, thresholds, order (``hierarchy``: a type -> the types under it) and each
+    type's knowledgebase table, with the fit's provenance."""
+    fit = json.loads((head_dir / FIT_META).read_text(encoding="utf-8"))
+    words = json.loads((words_dir / "kb_words" / "words.json").read_text(encoding="utf-8"))
+    declared = json.loads(TYPES.read_text(encoding="utf-8"))["types"]
+    tables = {t["type"]: t["words_type"] for t in declared if t["type"] in fit["types"] and t["words_type"] in words["tables"]}
+    return {"types": fit["types"], "thresholds": fit["thresholds"], "hierarchy": fit["hierarchy"], "tables": tables,
+            "precision": fit["precision"], "backbone": fit["backbone"], "backbone_revision": fit["backbone_revision"],
+            "head_tokens": fit["head_tokens"], "training_rows": fit["training_rows"],
+            "validation_rows": fit["validation_rows"], "inputs": fit["inputs"],
+            "weights_sha256": sha256_file(head_dir / FIT_WEIGHTS)}
 
 
 def gate(head_dir: Path, words_dir: Path) -> list[str]:
     problems = []
-    meta = json.loads((head_dir / "kb_table_head.json").read_text(encoding="utf-8"))
-    head = np.load(head_dir / "kb_table_head.npz", allow_pickle=False)
-    classes = meta["classes"]
-    if head["weight"].shape[1] != len(classes) or head["bias"].shape != (len(classes),):
-        problems.append("the head's weights do not hold its classes")
-    if set(meta["thresholds"]) != set(classes):
-        problems.append("a class has no threshold")
+    meta = candidate(head_dir, words_dir)
+    head = np.load(head_dir / FIT_WEIGHTS, allow_pickle=False)
+    types = meta["types"]
+    if head["weight"].shape[1] != len(types) or head["bias"].shape != (len(types),):
+        problems.append("the head's weights do not hold its types")
+    if "hidden_weight" in head.files:
+        problems.append("the head has a hidden layer, which serving does not read")
+    if set(meta["thresholds"]) != set(types):
+        problems.append("a type has no threshold")
+    if not set(meta["hierarchy"]) <= set(types) or any(not set(under) <= set(types) for under in meta["hierarchy"].values()):
+        problems.append("the order names a type the head does not have")
     words = json.loads((words_dir / "kb_words" / "words.json").read_text(encoding="utf-8"))
     vectors = np.load(words_dir / "kb_words" / "vectors.npy", mmap_mode="r")
     scale = np.load(words_dir / "kb_words" / "scale.npy", mmap_mode="r")
     rows = len(words["surfaces"])
     if vectors.shape[0] != rows or scale.shape[0] != rows or len(words.get("canonicals", ())) != rows:
         problems.append("the vectors, scales, surfaces and canonical names do not hold the same rows")
-    for name in classes:
-        if name != "none" and name not in words["tables"]:
-            problems.append(f"the head names {name!r}, which has no words")
     for table in words["tables"]:
         if table not in words.get("floors", {}):
             problems.append(f"{table!r} has no floor (training.kb_tables.calibrate)")
@@ -54,15 +74,19 @@ def gate(head_dir: Path, words_dir: Path) -> list[str]:
 
 
 def publish(head_dir: Path, words_dir: Path) -> str:
-    """One commit of the four downloaded files to the manifest's repository; its revision."""
+    """One commit to the manifest's repository of the files that differ from those its revision pins (a commit on
+    top of that revision, so the new one holds every file); its revision."""
     from huggingface_hub import CommitOperationAdd, HfApi
     manifest = json.loads((RUNTIME_DIR / "weights_manifest.json").read_text(encoding="utf-8"))
-    sources = {"kb_table_head.npz": head_dir / "kb_table_head.npz",
+    sources = {"kb_table_head.npz": head_dir / FIT_WEIGHTS,
                **{name: words_dir / name for name in FILES if name.startswith("kb_words/")}}
+    sources = {name: path for name, path in sources.items() if sha256_file(path) != manifest["files"].get(name)}
+    if not sources:                              # every file already at the manifest's revision
+        return manifest["revision"]
     commit = HfApi(token=os.environ.get("HF_TOKEN")).create_commit(
-        repo_id=manifest["repository"], repo_type="model",
+        repo_id=manifest["repository"], repo_type="model", parent_commit=manifest["revision"],
         operations=[CommitOperationAdd(path_in_repo=name, path_or_fileobj=str(path)) for name, path in sources.items()],
-        commit_message="knowledgebase-table head and the knowledgebase's word vectors (training/kb_tables)")
+        commit_message="typed column head and the knowledgebase's word vectors (training/kb_tables)")
     return commit.oid
 
 
@@ -92,22 +116,24 @@ def promote(head_dir: Path, words_dir: Path, revision: str) -> None:
         raise SystemExit("the revision must be a full 40-character commit")
     manifest_path = RUNTIME_DIR / "weights_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    sources = {"kb_table_head.npz": head_dir / "kb_table_head.npz",
+    sources = {"kb_table_head.npz": head_dir / FIT_WEIGHTS,
                **{name: words_dir / name for name in FILES if name.startswith("kb_words/")}}
     digests = {name: sha256_file(path) for name, path in sources.items()}
     _verify_published(manifest["repository"], revision, digests)
+    meta = candidate(head_dir, words_dir)
     for name, path in sources.items():
-        _install(path, RUNTIME_DIR / name)
-    head_meta = json_artifact_bytes(json.loads((head_dir / COMMITTED).read_text(encoding="utf-8")), indent=2)
+        if path.resolve() != (RUNTIME_DIR / name).resolve():
+            _install(path, RUNTIME_DIR / name)
+    head_meta = json_artifact_bytes(meta, indent=2)
     (RUNTIME_DIR / COMMITTED).write_bytes(head_meta)
     manifest["files"].update(digests)
     manifest["committed_artifacts"][COMMITTED] = {
-        "note": "tracked in git; the knowledgebase-table head's classes, thresholds and provenance (training/kb_tables)",
+        "note": "tracked in git; the typed column head's types, thresholds, order, tables and provenance (training/kb_tables)",
         "sha256": sha256_file(RUNTIME_DIR / COMMITTED)}
     manifest["revision"] = revision
     manifest_path.write_bytes(json_artifact_bytes(manifest, indent=2))
     validate_weight_bundle(RUNTIME_DIR, manifest)
-    print(f"promoted the knowledgebase-table head {digests['kb_table_head.npz'][:12]} and the word vectors "
+    print(f"promoted the typed column head {digests['kb_table_head.npz'][:12]} and the word vectors "
           f"{digests['kb_words/vectors.npy'][:12]} at {revision}", flush=True)
 
 
