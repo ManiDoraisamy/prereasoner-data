@@ -73,6 +73,27 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   uploaded on the deployed site and its first question asked: 627, right; the engine's request 134.5 s, 70.5 s of it
   waiting on the table's preparation.
 
+## Each table's title in the records: fresh dev 388 -> 395, unwarned and wrong 46 -> 45; every other set exactly as before (2026-12-03)
+
+- **Measured**, recorded answers. On c971bed7 without and with it: fresh dev picked right 385 -> 393 (14 wins, 6
+  losses), built 419 -> 421, unwarned and wrong 45 -> 45; messy, the demo, DataBench dev and WikiTableQuestions dev
+  exactly as before (their tables carry no title, or the same one: the same records asked). On 43749b3e (with the
+  table closing and column numbering) without and with it: fresh dev 388 -> 395 (14 wins, 7 losses), built 422 -> 425,
+  unwarned and wrong 46 -> 45; the FHWA's rural arterial questions (FD-0425, FD-0428) now read Page 4, among the wins.
+  References kept from that run. On main with it (997099a4's typed column head beside it), fresh dev, DataBench,
+  WikiTableQuestions and messy replay at parity; the demo misses 81 of its 91 recorded answers, its requests moved by
+  the typed column head (its link typing), whose demo reference was not kept (reported to that session).
+
+## Numbers that name lines (years, a few repeated codes) left out of the columns added across: fresh dev 385 -> 384, unwarned and wrong 45 -> 47; not kept (2026-12-03)
+
+- **The change** (`engine/program/index.py` `peer_sets`: "the number columns that are not row totals" without a
+  column of years or of at most 30 codes each held by two lines or more). Found on the ERS's dairy data (FD-0430 "total
+  milk output for all fourth quarters from 2020 to 2024"): the right lines were read, but under "the total of Year
+  plus Timeperiod_id plus Value", which crowded out the total of Value.
+- **Measured**, recorded answers on c971bed7 without and with it: fresh dev picked right 385 -> 384 (one win, two
+  losses: FD-0147 and FD-0462 among 65 changed listings), unwarned and wrong 45 -> 47; FD-0430 itself went to the
+  quarterly table's total over the lines "oct-dec", wrong and no longer warned. Not kept; the other sets were not run.
+
 ## A total of plain records closes its table where a later line repeats it: fresh dev 385 -> 387, unwarned and wrong 45 -> 44 (2026-12-03)
 
 - **Measured**, recorded answers, c971bed7 without and with it. The compiled tables of every dev and
