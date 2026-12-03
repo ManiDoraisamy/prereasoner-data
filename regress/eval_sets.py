@@ -117,7 +117,7 @@ def _download(url: str, target: Path, sha256: str) -> None:
     os.replace(partial, target)
 
 
-PUBLIC_SETS = ("wtq", "squall", "databench", "semtab_2t")
+PUBLIC_SETS = ("wtq", "squall", "databench", "semtab_2t", "hitab")
 
 
 def fetch(names=PUBLIC_SETS) -> None:
@@ -136,6 +136,13 @@ def fetch(names=PUBLIC_SETS) -> None:
         _download(source["url"], archive, source["sha256"])
         if not (root / source["folder"] / "WikiTableQuestions" / "data" / "training.tsv").exists():
             with zipfile.ZipFile(archive) as packed:
+                packed.extractall(root / source["folder"])
+    if "hitab" in names:
+        source = SOURCES["hitab"]
+        for name, sha256 in source["sha256"].items():
+            _download(source["url"] + name, root / source["folder"] / name, sha256)
+        if not (root / source["folder"] / "tables" / "raw").exists():
+            with zipfile.ZipFile(root / source["folder"] / "tables.zip") as packed:
                 packed.extractall(root / source["folder"])
     if "squall" in names:
         source = SOURCES["squall"]
@@ -270,6 +277,92 @@ def wtq_test_sample(n: int, seed: int, exclude=()) -> list[str]:
     """A seeded sample of n test ids, the ids already sampled (exclude) left out."""
     left = [key for key in wtq_test_ids() if key not in set(exclude)]
     return sorted(random.Random(seed).sample(left, n))
+
+
+# -------------------------------------------------------------------------------------------------------------- HiTab
+HITAB_SOURCES = ("statcan", "nsf")     # the statistical reports' tables; ToTTo's Wikipedia half repeats WikiTableQuestions
+
+
+def _hitab_root() -> Path:
+    return datasets() / SOURCES["hitab"]["folder"]
+
+
+def _hitab_grid(table_id: str) -> dict:
+    """A HiTab table as the tab a client sends: its title on the first line over the table's cells (HiTab's ``texts``,
+    each merged region's text in its first cell), the merged regions as the tab's merges, numbers as numbers."""
+    table = json.loads(_need(_hitab_root() / "tables" / "raw" / f"{table_id}.json").read_text(encoding="utf-8"))
+    texts = table["texts"]
+    width = max(len(row) for row in texts)
+    rows = [[table.get("title") or ""] + [""] * (width - 1)] + [[_wtq_typed(str(cell)) for cell in row] + [""] * (width - len(row)) for row in texts]
+    merges = [{"s": {"r": 0, "c": 0}, "e": {"r": 0, "c": width - 1}}] if width > 1 else []
+    merges += [{"s": {"r": int(m["first_row"]) + 1, "c": int(m["first_column"])}, "e": {"r": int(m["last_row"]) + 1, "c": int(m["last_column"])}}
+               for m in table.get("merged_regions") or ()
+               if (int(m["first_row"]), int(m["first_column"])) != (int(m["last_row"]), int(m["last_column"]))]
+    return {"name": "table", "rows": rows, "merges": merges}
+
+
+def _hitab_loader(table_id: str):
+    def load():
+        from engine.program.catalog import Catalog
+        from engine.sheet import compile_workbook, workbook_from_json
+        return Catalog.from_model(compile_workbook(workbook_from_json({"name": table_id, "tabs": [_hitab_grid(table_id)]})))
+    return load
+
+
+def _hitab_number(value):
+    try:
+        return float(str(value).replace(",", "").replace("%", "").strip())
+    except ValueError:
+        return None
+
+
+def hitab_grader(answer: list):
+    """HiTab's answer list against each row's first cell, as a multiset: a number is right when rounded to the gold's
+    decimals it is the gold (HiTab rounds its computed answers), a text when it is the gold ignoring case and outer
+    space."""
+    gold = list(answer)
+
+    def same(value, truth) -> bool:
+        number, target = _hitab_number(value), _hitab_number(truth)
+        if target is not None and number is not None:
+            text = str(truth)
+            decimals = len(text.split(".", 1)[1]) if "." in text else 0
+            return round(number, decimals) == round(target, decimals)
+        return str(value).strip().lower() == str(truth).strip().lower()
+
+    def grade(rows) -> bool:
+        predicted = [row[0] for row in rows if row and row[0] not in (None, "")]
+        if len(predicted) != len(gold):
+            return False
+        left = list(predicted)
+        for truth in gold:
+            match = next((at for at, value in enumerate(left) if same(value, truth)), None)
+            if match is None:
+                return False
+            left.pop(match)
+        return True
+    return grade
+
+
+def hitab(split: str = "test", ids=None) -> list[Item]:
+    """HiTab's questions on the statistical reports' tables (HITAB_SOURCES) of a split, in workbook order; ``ids``:
+    only those (the public benchmark's sample)."""
+    keep = set(ids) if ids is not None else None
+    items = []
+    with open(_need(_hitab_root() / f"{split}_samples.jsonl"), encoding="utf-8") as source:
+        for row in map(json.loads, source):
+            if row["table_source"] not in HITAB_SOURCES or (keep is not None and f"ht/{row['id']}" not in keep):
+                continue
+            answer = ast.literal_eval(row["answer"]) if isinstance(row["answer"], str) else row["answer"]
+            aggregation = ast.literal_eval(row["aggregation"]) if isinstance(row["aggregation"], str) else row["aggregation"]
+            items.append(Item(f"ht/{row['id']}", row["question"], row["table_id"], row["table_source"], "+".join(aggregation), "gold",
+                              _hitab_loader(row["table_id"]), hitab_grader(answer), None, []))
+    return sorted(items, key=lambda item: (item.book, item.id))
+
+
+def hitab_sample(n: int, seed: int) -> list[str]:
+    """A seeded sample of n test ids on the statistical reports' tables."""
+    return sorted(random.Random(seed).sample(sorted(item.id for item in hitab("test")), n))
 
 
 # ---------------------------------------------------------------------------------------------------------- DataBench

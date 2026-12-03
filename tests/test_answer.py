@@ -295,6 +295,18 @@ def test_a_list_of_numbers_is_read_from_each_rows_figure() -> None:
     assert grade([["Attractions", 12], ["Automotive", 41]]) and not grade([["Attractions", 13], ["Automotive", 41]])
 
 
+def test_the_hitab_grader_reads_the_gold_list_at_its_decimals() -> None:
+    """HiTab (the public benchmark's statistics row, 2026-12-02) rounds its computed answers: a ratio of 1.8461 is the
+    gold 1.8, a percent 52.14 the gold 52.1, and 52.2 is not; the answer is the list of each row's first cell, a
+    multiset of the gold's length, a text ignoring case."""
+    from regress import eval_sets
+    grade = eval_sets.hitab_grader([52.1])
+    assert grade([[52.14]]) and grade([["52.1%"]]) and not grade([[52.2]]) and not grade([[52.1], [3.0]]) and not grade([])
+    assert eval_sets.hitab_grader([1.8])([[1.8461, "ratio"]])
+    pair = eval_sets.hitab_grader(["Africa", 34.8])
+    assert pair([[34.8], ["africa"]]) and not pair([["africa"], ["africa"]])
+
+
 def test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form() -> None:
     """The data review of 2026-11-28: the grader read "Sep-23", the sheet's heading for September 2023, as the 23rd of
     September of this year and called a right answer wrong; and six keys have another answer as good as the key's,
@@ -637,9 +649,24 @@ def test_two_years_a_measure_answer_reads_name_the_run_between_them() -> None:
     run = coordinate("peers", t, "2,3,4,5,6")
     assert held == {run: round(scores[f"measure:{t}.2"] + scores[f"measure:{t}.6"], 4)}, held
     assert read({2: 0.45, 3: 0.45})[0] == {}, "side by side: nothing between them"
-    assert read({2: 0.2, 6: 0.2})[0] == {}, "together under half the answer"
+    assert read({2: 0.15, 6: 0.15})[0] == {}, "the run's columns under a third of the answer"
+    # 2026-12-02: the answer spreads over the years it names; 2017/18 read above 2020/21 left nothing between the two
+    # likeliest. The likeliest with each other listed column offers its run where the run holds a third of the answer.
+    held, scores = read({2: 0.3, 3: 0.2, 6: 0.15, 4: 0.05})
+    assert held.get(run) == round(scores[f"measure:{t}.2"] + scores[f"measure:{t}.6"], 4), held
     states = _catalog([["Tax", "Alabama", "Alaska", "Arizona", "Arkansas"], ["Property", 1, 2, 3, 4], ["Sales", 5, 6, 7, 8], ["Fuel", 3, 1, 4, 1]])
     assert not [axis for axis in states.tables[0].table.axes if axis.kind == AXIS_PERIOD]
+    # a family of tabs holds the run on each tab it merges, the columns of the same names there (FD-0438: the run read
+    # on the family, whose merged lines no tab's own line answers alone)
+    from engine.program.closed import _member_runs
+    tabs = [{"name": name, "rows": [head] + body} for name in ("Table24a", "Table24b")]
+    both = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": tabs})))
+    family = next(table for table in both.tables if table.kind == "family")
+    names = [column.name for column in family.columns]
+    family_run = tuple(names.index(year) for year in ("2016/17", "2017/18", "2018/19", "2019/20", "2020/21"))
+    members = dict(_member_runs(both, family, family_run))
+    assert len(members) == 2 and all(run_ == (2, 3, 4, 5, 6) for run_ in members.values()), members
+    assert _member_runs(both, both.tables[0], (2, 3, 4)) == [], "a tab of its own is no family"
 
 
 def test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none() -> None:
@@ -1020,7 +1047,7 @@ def test_a_warmed_reader_owns_its_weights_and_reads_the_same() -> None:
 TESTS = [
     test_a_warmed_reader_owns_its_weights_and_reads_the_same,
     test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_ties_go_to_the_earlier_listing, test_thresholds_err_warn_and_answer,
-    test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart,
+    test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
     test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,

@@ -9,6 +9,16 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A run of years from the likeliest column to any other listed, held on a family's tabs: fresh dev 384 -> 385 (FD-0438), none lost (2026-12-02)
+
+- **The change** (DECISIONS.md, same date).
+- **Measured**, recorded answers, on b37e6697 without and with it: fresh dev, each workbook whole, the chosen answer
+  right 384 -> 385 of 507 (FD-0438 "the average of the cells in 2016/17 to 2020/21 on Table24a", very likely correct;
+  FD-0439 now reads the run too and stays wrong, marked likely wrong where it was very likely wrong), unwarned and
+  wrong 45 -> 45.
+- DataBench dev 272 -> 272, WikiTableQuestions dev 241 -> 241, messy and the demo exactly as before. References kept
+  from these runs.
+
 ## On a number column no line leaves blank, blank is its zeros: DataBench dev 270 -> 272 and fresh dev 383 -> 384, none lost (2026-12-02)
 
 - **The change** (DECISIONS.md, same date).

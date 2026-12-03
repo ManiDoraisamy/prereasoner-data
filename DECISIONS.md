@@ -47,6 +47,17 @@ What remains: the served unified encoder (`encoder.pt`, `encoder_meta.pt`, its L
 was trained on, named by schema.org properties, and its training inputs (`training/props/`, `engine/data/alloc.json`,
 `engine/data/families.json`) stay as its provenance until a retrain; no served code reads the taxonomy family.
 
+## A run of years the answer reads from its likeliest column to any other it lists, held on the tabs a family merges (2026-12-02)
+
+"Average annual US beet sugar production from 2016/17 through 2020/21" (fresh dev FD-0438) asks the years between the
+two it names. The run between two columns of an ordered axis was offered only where the measure answer's two
+likeliest columns were its ends and they held half of the answer (`closed.peer_set_scores`, 2026-12-01). The answer
+spreads over the years the question names: 2016/17 0.16, 2017/18 0.10, 2020/21 0.09 on the family of the four sugar
+tabs, the same years on each tab beside them. Now the likeliest column with each other column the answer lists offers
+its run where the run's columns together hold a third of the answer (`NAMED_RUN_MASS`), and a run read on a family
+table is held on each tab it merges, on the columns of the same names (`_member_runs`): the family's merged lines are
+answered by no tab's own line alone.
+
 ## On a number column no line leaves blank, blank is its zeros (2026-12-02)
 
 "Are there any foods that contain no fat at all?" (DataBench dev 056_Emoji/2) reads as the lines whose Total Fat is
