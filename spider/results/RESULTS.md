@@ -323,7 +323,13 @@ above Rome), and 35 of the 40 highest-scoring held-out names are cities. A perso
 - **The three together** (the header rules, the size of a difference, each table's unit; references kept from these
   runs): fresh dev, each workbook whole, the chosen answer right 382 -> 383 of 507 (4 won, 3 lost), unwarned and wrong
   47 -> 45, very likely wrong marks 49 -> 56 (the workbooks the header rules rename read again); WikiTableQuestions dev
-  235 -> 236; DataBench dev, messy and the demo exactly as before them.
+  235 -> 236; DataBench dev, messy and the demo exactly as before them. Corrected 2026-12-03: the demo's reference
+  kept here came from a run with live links, which read the knowledgebase of that day, not with `--demo-maps`, the
+  request databases its reference is kept on. Replayed with `--demo-maps`, 553b6970 itself differs from it on 20 of
+  91 questions (customer-orders 10, formesign-hospital-transfers 5, orders-tiers 2, customers-orders 2,
+  complex-unsold-products 1; right 86 -> 87, wrong 1 -> 0, asked 4), and every later commit through 10396aac (the
+  typed column head among them) gives the same 91 records field for field; the reference is kept again from 10396aac
+  with `--demo-maps`, at parity.
 
 ## A difference between two figures is also read by its size: WikiTableQuestions' training difference questions 16 -> 18 of 24, its dev set 235 -> 236; fresh dev, DataBench dev and messy exactly level (2026-12-02)
 
