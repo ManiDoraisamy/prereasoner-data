@@ -42,6 +42,17 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   performer column named human where the judge names musician (three), a column of town-named schools named city.
   Run 6 labelled the best-known items by their own items (provinces are not U.S. states): SemTab 157 / 63, real
   workbook 80 / 33, other languages 1,089; not kept.
+- **G3 as serving types a column** (a fired type refined to a type under it whose table holds half the column's
+  cells by meaning, `regress/sets/kb_types/memberships.json`, as the join chain below does): run 5 84 / 30 against the
+  Decisions API's 88 / 30. Six town columns turn city ("city: san bruno; el sobrante; san mateo; palo alto",
+  "birth_place: Dublin; ...; Houston"); four columns of Canadian provinces turn U.S. state, judged administrative
+  territorial entity: the knowledgebase's state table holds every province as its own row and the administrative
+  territorial entity table none, so the join is to the one table that holds them. Five person columns stay human where
+  the judge names an occupation ("Performer: Pitbull feat. Ke$ha; Ace Wilder; Ed Sheeran" scores athlete .918 and
+  musician .818; "Rider: Dean Ellison; Lorenzo Lanzi; Max Biaggi" athlete .981 under its .999 cut): no served answer
+  changes either way, the knowledgebase's musician table holding 48 people, athlete 119, politician 15. G3 is also the
+  validation set the cuts were chosen on (its 553 columns are the fit's real validation rows), so it measures no run
+  unseen.
 - **Promoted**: run 5 (kbcols-20261203-jobs), weights revision 9750446c, `kb_table_head.npz` e9a2c57b. Chosen among the
   runs by these same sets, so they no longer measure it unseen; the serving gates below were not looked at to choose.
 - **Serving gates**, on this box, the knowledgebase read through the proxy:
