@@ -1,0 +1,148 @@
+"""The typed column head's fit: one sigmoid per user-defined type of the knowledgebase, a linear layer on the served
+bge-m3's vector of a column's text (128 tokens, unit length; as training/kb_tables/head.py and serving encode it),
+several types to a column. An experiment beside the knowledgebase-table head (training/kb_tables/typed_columns.py).
+
+Rows (IN_DIR/rows.jsonl.gz): a column's text, its split, and its targets: 1 or 0 for the types it is labelled on, no
+entry for a type it says nothing about, which then adds nothing to that type's loss. Each type's loss is the mean
+binary cross-entropy over its labelled training columns (a judged real-workbook column weighs REAL_WEIGHT drawn ones;
+positives weighed up to POSITIVE_MOST as head.py weighs them), with an L2 penalty, solved by L-BFGS from zero for each
+penalty of the grid; a type keeps the penalty whose validation loss is lowest. Its threshold is the lowest score that
+keeps PRECISION of its validation fires right, read on the real-workbook validation columns when MIN_REAL of them are
+its own, else on every validation column labelled for it (head.py's rule).
+
+Writes OUT_DIR/typed_head.npz (weight, bias), typed_head.json (types, thresholds, each type's penalty and validation
+counts, the inputs' hashes) and scores.npz (every evaluation text's sigmoids, IN_DIR/eval_texts.json's groups).
+
+usage (a GPU pod): python -m training.kb_tables.typed_head IN_DIR OUT_DIR"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from engine.named.backbone import BACKBONES, load_backbone
+
+REAL_WEIGHT = 4.0
+MIN_REAL = 5
+POSITIVE_MOST = 50.0
+PENALTIES = (1e-9, 1e-8, 3e-8, 1e-7, 3e-7, 1e-6, 3e-6)
+PRECISION = 0.95
+INPUTS = ("rows.jsonl.gz", "order.json", "eval_texts.json")
+
+
+def cut(scores: np.ndarray, labels: np.ndarray) -> float:
+    """The lowest score at which PRECISION of the columns at or over it are the type's; 1.01 when none is."""
+    order = np.argsort(-scores, kind="stable")
+    right = np.cumsum(labels[order])
+    precision = right / np.arange(1, len(order) + 1)
+    ok = np.nonzero((precision >= PRECISION) & (right > 0))[0]
+    return float(scores[order[ok.max()]]) if len(ok) else 1.01
+
+
+def main(argv: list[str]) -> int:
+    source, out = Path(argv[0]), Path(argv[1])
+    out.mkdir(parents=True, exist_ok=True)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    types = json.loads((source / "order.json").read_text(encoding="utf-8"))
+    rows = [json.loads(line) for line in gzip.open(source / "rows.jsonl.gz", "rt", encoding="utf-8")]
+    evaluation = json.loads((source / "eval_texts.json").read_text(encoding="utf-8"))
+    backbone = load_backbone("bge-m3").to(device)
+
+    def encode(texts):
+        distinct = sorted(set(texts))
+        at = {text: i for i, text in enumerate(distinct)}
+        matrix = torch.empty((len(distinct), backbone.dim), device=device)
+        with torch.inference_mode():
+            for start in range(0, len(distinct), 4096):
+                part, vectors = backbone.encode_texts(distinct[start:start + 4096], max_tokens=128, batch=256 if device == "cuda" else 16)
+                vectors = torch.nn.functional.normalize(vectors.float(), dim=-1)
+                for text, vector in zip(part, vectors):
+                    matrix[at[text]] = vector
+                print(f"  encoded {min(start + 4096, len(distinct))}/{len(distinct)}", flush=True)
+        return matrix[torch.tensor([at[t] for t in texts], device=device)].clone()
+
+    x = encode([r["text"] for r in rows])
+    column = {t: k for k, t in enumerate(types)}
+    y = torch.zeros((len(rows), len(types)), device=device)
+    known = torch.zeros((len(rows), len(types)), device=device)
+    for i, r in enumerate(rows):
+        for t, value in r["targets"].items():
+            y[i, column[t]], known[i, column[t]] = float(value), 1.0
+    validation = torch.tensor([r["split"] == "validation" for r in rows], device=device)
+    real = torch.tensor([bool(r["real"]) for r in rows], device=device)
+    weight_of = torch.where(real, torch.tensor(REAL_WEIGHT, device=device), torch.tensor(1.0, device=device)).unsqueeze(1)
+    fit_x, fit_y, fit_w = x[~validation], y[~validation], (known * weight_of)[~validation]
+    val_x, val_y, val_w = x[validation], y[validation], (known * weight_of)[validation]
+    labelled_positives = (fit_y * known[~validation]).sum(0)
+    positives = labelled_positives.clamp(min=1.0)
+    negatives = ((1 - fit_y) * known[~validation]).sum(0)
+    positive_weight = (negatives / positives).clamp(max=POSITIVE_MOST)
+    share = fit_w / fit_w.sum(0).clamp(min=1.0)                    # each type's loss is the mean over its own columns
+
+    def solve(penalty):
+        weight = torch.zeros((x.shape[1], len(types)), device=device, requires_grad=True)
+        bias = torch.zeros(len(types), device=device, requires_grad=True)
+        optimizer = torch.optim.LBFGS([weight, bias], max_iter=500, tolerance_grad=1e-7, line_search_fn="strong_wolfe")
+
+        def closure():
+            optimizer.zero_grad()
+            each = torch.nn.functional.binary_cross_entropy_with_logits(fit_x @ weight + bias, fit_y, reduction="none",
+                                                                        pos_weight=positive_weight)
+            loss = (each * share).sum() / len(types) + penalty * (weight ** 2).sum()
+            loss.backward()
+            return loss
+
+        optimizer.step(closure)
+        with torch.no_grad():
+            each = torch.nn.functional.binary_cross_entropy_with_logits(val_x @ weight + bias, val_y, reduction="none")
+            loss = (each * val_w).sum(0) / val_w.sum(0).clamp(min=1.0)
+        return weight.detach(), bias.detach(), loss.cpu().numpy()
+
+    fitted = {}
+    for penalty in PENALTIES:
+        fitted[penalty] = solve(penalty)
+        print(f"penalty {penalty:.0e}: mean validation loss {float(fitted[penalty][2].mean()):.5f}", flush=True)
+    chosen = [min(PENALTIES, key=lambda p: (fitted[p][2][k], p)) for k in range(len(types))]
+    weight = torch.stack([fitted[chosen[k]][0][:, k] for k in range(len(types))], dim=1)
+    bias = torch.stack([fitted[chosen[k]][1][k] for k in range(len(types))])
+    with torch.no_grad():
+        val_scores = torch.sigmoid(val_x @ weight + bias).cpu().numpy()
+    val_labels = val_y.cpu().numpy().astype(bool)
+    val_known = known[validation].cpu().numpy().astype(bool)
+    val_real = real[validation].cpu().numpy()
+    thresholds, counts = {}, {}
+    for k, name in enumerate(types):
+        own_real = val_known[:, k] & val_real
+        read = own_real if val_labels[own_real, k].sum() >= MIN_REAL else val_known[:, k]
+        scores_k, labels_k = val_scores[read, k], val_labels[read, k]
+        thresholds[name] = cut(scores_k, labels_k)
+        fired = scores_k >= thresholds[name]
+        counts[name] = {"read_on": "real" if read is own_real else "all", "positives": int(labels_k.sum()),
+                        "negatives": int((~labels_k).sum()), "fired": int(fired.sum()), "right": int(labels_k[fired].sum()),
+                        "penalty": chosen[k], "training_positives": int(labelled_positives[k].item())}
+    print("thresholds", {k: round(v, 3) for k, v in thresholds.items()}, flush=True)
+    groups = {}
+    with torch.no_grad():
+        for group, texts in evaluation.items():
+            groups[group] = torch.sigmoid(encode(texts) @ weight + bias).cpu().numpy().astype(np.float16) if texts \
+                else np.zeros((0, len(types)), dtype=np.float16)
+    np.savez_compressed(out / "scores.npz", **groups)
+    np.savez(out / "typed_head.npz", weight=weight.cpu().numpy().astype(np.float32), bias=bias.cpu().numpy().astype(np.float32))
+    meta = {"types": types, "thresholds": thresholds, "validation": counts, "precision": PRECISION,
+            "backbone": "bge-m3", "backbone_revision": BACKBONES["bge-m3"].revision, "head_tokens": 128,
+            "training_rows": int((~validation).sum()), "validation_rows": int(validation.sum()), "device": device,
+            "inputs": {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in INPUTS},
+            "weights_sha256": hashlib.sha256((out / "typed_head.npz").read_bytes()).hexdigest()}
+    (out / "typed_head.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    (out / "done.json").write_text(json.dumps({"ok": True}), encoding="utf-8")
+    print("done", int((~validation).sum()), "training rows,", int(validation.sum()), "validation", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
