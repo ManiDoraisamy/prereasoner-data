@@ -6633,2767 +6633,3320 @@
 {
 "text": "7376a8adc2e6891b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "1abff947e3830fbe",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "9e380fc4156aa100",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "c4e60ecc27cfb255",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "37271935ce9dc342",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "45d71c1168c56283",
 "label": "university",
-"head": "university"
+"head": "university",
+"decisions": "school"
 },
 {
 "text": "17ef511adccc34d5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "84bc6cc3ba6d881e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0abca79c1261476a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3c671e551a6dc0ab",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "620cbfff566c00af",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "b96e39c3f929bb2d",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "eda9b7e4a5228094",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "language"
 },
 {
 "text": "b8425db78b44425a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "41e5bbce784b47ff",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "874fd2430a87de1d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d0db2409dd7471b3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f7b47995ce53076e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "country"
 },
 {
 "text": "5a424f7ae1b41667",
 "label": "athlete",
-"head": "athlete"
+"head": "athlete",
+"decisions": "human"
 },
 {
 "text": "c3894a14e38c2b62",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "82a4eafb6b4e92b7",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "88149bc20727e9b3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "25d6a6295dd2a420",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "437f40d02619aef6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f661b37684a5225e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "872f4e41da6b6f7a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3d15770c156b28c8",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2d748ad137aa81f3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "67dcce22e7389371",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9ce41d83d815067b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0e7266519c2ebc14",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "7c9f166a2ff1b9bc",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "01f1b70476659059",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "97465d1d6f0efa7e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b6435be5521539e3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e4a72bba59266c26",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d2a1dd29729aeaac",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "34088239a725af61",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "dc890356e30801d7",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "799f3bc9b42f7e5f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a05073a1bb74c299",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2e0b4c9a877f8cdd",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "ff1aa7025f5c2e9c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2064dc87caec3749",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "839e9ba51bacee7d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5aed5c62a6064f40",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "country"
 },
 {
 "text": "35b71a81fadb363d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "75f66a074ab2ba9f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "politician"
 },
 {
 "text": "797a33c7fcff0803",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports organization"
 },
 {
 "text": "adae9013aa66c24b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "1a0ea5399b1788eb",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "90d33deda0740a7d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "1293b5b661ff1375",
 "label": "administrative territorial entity",
-"head": null
+"head": null,
+"decisions": "administrative territorial entity"
 },
 {
 "text": "944a6e174e5d5c2a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "24016747fd79424f",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "bd865da75978ec92",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2734658d2d078e4a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b5abff2aea9b2e98",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5c7d7dc4800fdf28",
 "label": "athlete",
-"head": null
+"head": null,
+"decisions": "athlete"
 },
 {
 "text": "64dc2da7a96feac4",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a8acc259be4215de",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "04e0783345886fbf",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b493ae861d60e5ce",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "923c16ea0e670fe3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9e24797fde446a76",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8aba5bdce832fe29",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "4b1eb74b60b2d0ab",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "981f08746738c3b4",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "874513aef2f0cd2a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9586fdf348ca4aa8",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7728d54521dc2317",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e8f98477f2519019",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "a74f483dda5744c5",
 "label": "administrative territorial entity",
-"head": null
+"head": null,
+"decisions": "administrative territorial entity"
 },
 {
 "text": "01a8682eb9f0965d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "40e1708b6490cca6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3991a84bf8209bf6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9719e613f9fef2ac",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "61088c03038e7085",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "db370d89af8e6269",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e98cb6c6c0a32546",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "54c5658fb155daf4",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "72711512533eb044",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "95348a582cf6c3d4",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9704d54975b645d6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9a521fcb7a6af716",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "language"
 },
 {
 "text": "5b6a45619d89e56e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "56ce62be2fa6fc32",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "ec8c1890ad1d182d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "840e76cc9ab7180b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "516a96696c6d3708",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "409ef46092a17047",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3c9e1d230e296adc",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "618282fea647cb31",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "663bdcf525ac002e",
 "label": "athlete",
-"head": null
+"head": null,
+"decisions": "human"
 },
 {
 "text": "e6505fd394150bc2",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7b7f38bb72d4be94",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "c6f61492ee4ae17d",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "47df5915b64952fc",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "fa09218ce1ef5e02",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2a91251809937510",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "10161f3be291c389",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0c7c9a69d6519473",
 "label": "university",
-"head": "university"
+"head": "university",
+"decisions": "university"
 },
 {
 "text": "3a9f175ca3405c27",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "170fdf209ab68afe",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "ad0dbfa0cbde5061",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "f9722166a6a6abd1",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "university"
 },
 {
 "text": "56aa63d3a06082ed",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "power station"
 },
 {
 "text": "721bcac09b53159b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a8f59c403c2e8d3b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e671a78b2efd7e67",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "ba3becd77dbb29ef",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f82ff60d1a470d9f",
 "label": "country",
-"head": null
+"head": null,
+"decisions": "country"
 },
 {
 "text": "527f25cfafecead3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "industry"
 },
 {
 "text": "4d4faa54ea3a68d6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "155da7c7cd9d8310",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "959935a447be4564",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e177d14d9079fab0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "6c4c85d33b8879f5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d1cfa41baa154aae",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "8c8efff64222c7e8",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2306c33696209054",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9b7aa8c56a19b4f9",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b0465d5019212443",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "restaurant"
 },
 {
 "text": "c547f097cd28f30c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f16c5472e8d52dfa",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "ecfbb63709cbcba0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e9c0886cc0ae8a39",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "4ad7b4df8a97212f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "26c02d69737631c0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f3df5fa05f966641",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8267adab6c359cc7",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "982cffa3d22a437c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "ef8202522ff4b6f9",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0bef1b68fd328f50",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7c220dc558c69b65",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "422cb2a60cf4bb76",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "56505c8ca3ba587e",
 "label": "administrative territorial entity",
-"head": null
+"head": null,
+"decisions": "administrative territorial entity"
 },
 {
 "text": "191d951b8e3398e9",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9ff8f8b81cd30a47",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "eb9ddaeb7c1603ca",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "6bd5715b311312d0",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "9eeb4090977c899b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "eacefef16282d311",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "64bddfc7ec3d183b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "99923126eb5c45db",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0b2c66b23981a3e3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9a5025be951a23ff",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "28f01a36522a8759",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8ba104c71f3c937d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "cd2e138735a22743",
 "label": "musician",
-"head": "musician"
+"head": "musician",
+"decisions": "musician"
 },
 {
 "text": "6e31e19ef17ad587",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "059e8cb70910196b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "64c92e0318e0a183",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "1c83cee1d9df5996",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "6d3aacb4c4604f8f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a1a8f4dfff9f0f06",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "school"
 },
 {
 "text": "0d0f6076392417d1",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "10711977bfcd7460",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "bc5dc188b4139a4b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8af67fa9e92236fe",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "76e21de4943ae68a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b3b765220d81df01",
 "label": "athlete",
-"head": "athlete"
+"head": "athlete",
+"decisions": "athlete"
 },
 {
 "text": "3108d700ccc0dcb1",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d914eea2e1968c95",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f6d5bf3f4a75d9c0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "6d16772d03371fa2",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2d83fbb18fa8f17d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a2c0906f88b85d70",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "57873e287167e245",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "914fe338a51c70a9",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9c3ce92b55520a3d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "070d23a6155f7793",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "42ac06d9849122f3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "933f9a72989c9fc5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "212ca5a4f4f6c58b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a4abddedcf5ac8d0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3cce08223b118e96",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "ca6444ec459b23af",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d26638ba9e78d2da",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "politician"
 },
 {
 "text": "bcfa777fe4bbe610",
 "label": "athlete",
-"head": "athlete"
+"head": "athlete",
+"decisions": "athlete"
 },
 {
 "text": "414c354c82be52d0",
 "label": "human",
-"head": "human"
+"head": "human",
+"decisions": "person"
 },
 {
 "text": "213639914d0ca347",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5c204dd3593b9e12",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "34f27e595acbb83f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b4a152b618c85956",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2ddaa1a19ceb32e2",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "fe609195223ad3c6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9f22d63f5af8af81",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "4c84d414cccfccdf",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "c2d435dfdf91c42d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8cb490fea09908ce",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "86b277e1d42fd204",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "song"
 },
 {
 "text": "d94d34d77fbefdce",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "7941da5544abbc67",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "39a0b6d10b857bca",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0654bdb41fcbc42a",
 "label": "restaurant",
-"head": "restaurant"
+"head": "restaurant",
+"decisions": "restaurant"
 },
 {
 "text": "8d9ef25c75ac3777",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0b5e225d78049777",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "51d3af18476e2163",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "U.S. state"
 },
 {
 "text": "9a2d40deec36e68b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "038738587a8cc2bf",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "language"
 },
 {
 "text": "4a8b8d328260f69e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "26bb2dc119dd0804",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "83130628400b07ad",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8d75665a2cc2ed75",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d75ef3e746b6fee6",
 "label": "athlete",
-"head": "athlete"
+"head": "athlete",
+"decisions": "athlete"
 },
 {
 "text": "cf62d5096477d489",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "85a96257e3dd97c1",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "street"
 },
 {
 "text": "d0859e29c0f04bae",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "393d5d7fd70f136e",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "29508c3175f0b913",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b12c59bfe3d2e904",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "26aecee5b8db52b6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "cryptocurrency"
 },
 {
 "text": "9287407d0773d1b4",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "18c68f648d05c80f",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "453337b000851a63",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "ae9756e7e59075dd",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "64141e655161d76b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9e48448c448004f7",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "9ab7817ec58c2e37",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "fa5657dd4adaf644",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8dc4570acf9c1cf6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "da81263a8cb54c76",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0689ff0a18c23ce4",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "bd47253b8f54b7a1",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "f2f72633dfbbc304",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "cbaf5302cf0b16ca",
 "label": "human",
-"head": "human"
+"head": "human",
+"decisions": "athlete"
 },
 {
 "text": "1cb5976da1854d8f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "28077e6bbc0598f1",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5a4b6598eff35cbc",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d1ac074ff5c8044a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e656fd51cdbaf829",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "17aa95c6564621d3",
 "label": "administrative territorial entity",
-"head": null
+"head": null,
+"decisions": "administrative territorial entity"
 },
 {
 "text": "c7871c531d186c51",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "014eaef2641ffc15",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "2780d97da827b657",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2efd46f8efb8ea93",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8694d212715e4bbd",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8e6730ead0ff2a44",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e31b5d6139fb6c00",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "86f9ca38d388ec86",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "6ef4d8b4d07452c3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "feb2613ffd13ab03",
 "label": "athlete",
-"head": "athlete"
+"head": "athlete",
+"decisions": "athlete"
 },
 {
 "text": "b8e412aef8648882",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "bd61125610d55da6",
 "label": "administrative territorial entity",
-"head": "administrative territorial entity"
+"head": "administrative territorial entity",
+"decisions": "administrative territorial entity"
 },
 {
 "text": "73348eca34400e2e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e79e77e9786ee396",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "02a564c77b7370ca",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7849b77402398b49",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0375fa8cb6496183",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a530eb7a8b98589a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e7cea301f065da10",
 "label": "administrative territorial entity",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d66225f1b364005d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "6a34ec6d04f6c015",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b8f8b5c75c67ae0a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f9e9e1c8b1736f4f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7adf22445abc03eb",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5a92fffddb57cce9",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "4cdd7198163441bd",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e6baf82427f27712",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a48780feec634e1c",
 "label": "school",
-"head": "school"
+"head": "school",
+"decisions": "school"
 },
 {
 "text": "c2c683ff0d1d2292",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3e2f920646e0e288",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "6a6e332cdc1e609d",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "45f7b87eba83df62",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "580324c0cd031fe6",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "4c1f7c4876d4e209",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "733bc5e2af13dac5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "66834210972ae57f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b4b2cdb7655088ef",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e3b8dbe31121dcd5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "efeafec44fd17bc4",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "71d6ccfd6f49428a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "country"
 },
 {
 "text": "c05a467de9788caf",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "industry"
 },
 {
 "text": "f8b28b7842554b4d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "59d5fd6333bfc77c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "151c2778cb891c69",
 "label": "musician",
-"head": "musician"
+"head": "musician",
+"decisions": "musician"
 },
 {
 "text": "7b6ce8e007372c44",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "politician"
 },
 {
 "text": "a5069113ffacda03",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a087991c5f09f133",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2cb7180c4d6c94a2",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "cb951f2361c0cf2d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "90a4a0bd8077bb4b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "83a941598c2dd91a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "071e18be90b5ee63",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "039efb1f8a9a08ae",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "99d5180cf246e5b6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "68963998e3c10b32",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "4eaab38132714b1f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f5f52a7e5b34587b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "98602d272621e35c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0c2a1099f1fbbb95",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "43c793e3efdbd4f1",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d72462b3b96c1f5e",
 "label": "none",
-"head": "song"
+"head": "song",
+"decisions": null
 },
 {
 "text": "5608249e79de0f79",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "5abccec956801c99",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "20b166c5cb46dac4",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "politician"
 },
 {
 "text": "1e7aa14a17ec13b3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "54898aa84333f191",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "c3159f4c35d763a3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a695c9e81e1cd2cb",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "bfe60689612d8a7d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "fdfedc86adfd5bfc",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "732fc23c31d0e0d6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "81875e6e14b8fe8a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9c165d6abd837c2c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "8ca13cc43c8ce3ca",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3f024d8cb75cb7a5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "60061da49b1de209",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "c683e37d2d21873e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "1a0cd472909f65e7",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b2426d36faae999f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "1517d3bcf20d659c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8a3c4913e58cd97c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3b535ed4e3271cb7",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a06210912de6903e",
 "label": "university",
-"head": "university"
+"head": "university",
+"decisions": "sports team"
 },
 {
 "text": "d66fa1717ddaa560",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "49ac6a0245f406f1",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "cryptocurrency"
 },
 {
 "text": "2d87c31aab1754e2",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "03208ca4893e5609",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "9b72ec753b52ff98",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "fd42798335a13b43",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "416ab5c7f61392e9",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "eea5641ba6c8ab23",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d4877641ee8ff0ae",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "5b0f20588f78a09a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5e4d38487b78a30d",
 "label": "none",
-"head": "musician"
+"head": "musician",
+"decisions": "musician"
 },
 {
 "text": "8cd6b895a3a7c352",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "623dd1a917658b49",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b3fac592d57d6c55",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7c9b470bd9432a5b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "c90b520d134bb6c7",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "36068385702cdcf3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "cca8a1b13c77e38d",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": null
 },
 {
 "text": "b54613ba93decc5a",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "bc4842c8a0eb8b7c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "4bf436c068851586",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "dff7d9778bf511f1",
 "label": "university",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "48ca3510a8cf889f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "ef5a6f61230918b5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "1f1cb4cf4f668c2e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "406792c162012269",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "6f80f069caf55650",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2b828a30190fa314",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "18edb2696e40fa3f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "01e484772a8f1650",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "076f73d165ada397",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "country"
 },
 {
 "text": "56e5971824b0bf25",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8f5504090a72f5db",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9729f52bd86b80aa",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "6f3e2c486f3a3abc",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "ca6a210dc09525bd",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7470d98ea664dc12",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "b2af84124472e37b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "650f4a412a81a6af",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0add7b8b5a95c8bf",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b2c2dfd639ca5fe2",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "geographical feature"
 },
 {
 "text": "e516d4677da9b303",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "software"
 },
 {
 "text": "56380f01b6c98c97",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "548c268959297dfd",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "504f855b04449b86",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "1aa6987ecea7636e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "682add75da992a48",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "821b8898acf5f4a5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "74e45ec0960bbed8",
 "label": "administrative territorial entity",
-"head": "administrative territorial entity"
+"head": "administrative territorial entity",
+"decisions": "administrative territorial entity"
 },
 {
 "text": "886f4314f4bbae14",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "4519f9b624abc56b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e7d985f91d852266",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7759f32fcc0abb99",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a249d2bdfe96c238",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8cb540081c491745",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f7edcee2fbb051ba",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "90128f6f9c42cabf",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "da89f56a622a6cf6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7faa1569243ea40f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "574557dfefde2424",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "39336cab2d586bec",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5991fda17986280b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "c9faa827c232c5a7",
 "label": "country",
-"head": null
+"head": null,
+"decisions": "country"
 },
 {
 "text": "71a1e6860c46cc07",
 "label": "street",
-"head": "street"
+"head": "street",
+"decisions": "street"
 },
 {
 "text": "a2f8be9ea09a1339",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "political party"
 },
 {
 "text": "c5e4f5b13a56e686",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8ff17b6c663a1872",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5df2292159f841d0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5f4eb589dac7369d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5f71ff9efc96ab4b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d2a06fff26878828",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "15c90ceb0d5b3a21",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a1c0bc6b969f0435",
 "label": "political party",
-"head": "political party"
+"head": "political party",
+"decisions": "political party"
 },
 {
 "text": "d1181ec9c52926d6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e9876dd2835022fc",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "69cd1fc93adf7602",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "d81923e06eedad0c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3c6f7da3f13e36ff",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "4a13966c691290e6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "920be99c78b4e367",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a329f012bd970cdc",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f5b7b9141eef3cc9",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "0cf4c89651f5df23",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "5a0ed9f51f9c2290",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d5d8492dae3c1e5c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "taxon"
 },
 {
 "text": "ed19262c5ab996d9",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "cb6b43b5f6fd2f8a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "political party"
 },
 {
 "text": "34e9824bde746217",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "3d96a5eab29eb8f7",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "film"
 },
 {
 "text": "84269bbcc01e0542",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "aed1bf66f23bc51d",
 "label": "athlete",
-"head": "athlete"
+"head": "athlete",
+"decisions": "athlete"
 },
 {
 "text": "fc91bd1f864329a4",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "32cbcad285e4c069",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "industry"
 },
 {
 "text": "e800ccbedcfb1de3",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "b994338fcc2d209d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "326d23b4a25d06e5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "52803d8fe3099bfa",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b4857ee3d4fa1fe5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "48181c6f317f4260",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "31cc8cda6c874ca0",
 "label": "song",
-"head": "song"
+"head": "song",
+"decisions": "song"
 },
 {
 "text": "ad6b11865948154f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "song"
 },
 {
 "text": "e14b3370533ccb94",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b84d1a0b3e9dd271",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "f28b5c99fc2e848a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b41555cb88e84d45",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "a275a92221e39119",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "72219f9c1bccfe53",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7c4bdd1f0d420ceb",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "11f06afaaff5b64f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "08ecd39f6c4cfecb",
 "label": "country",
-"head": null
+"head": null,
+"decisions": "country"
 },
 {
 "text": "881589830c24f6e2",
 "label": "none",
-"head": "film"
+"head": "film",
+"decisions": null
 },
 {
 "text": "d9d36e12317eefb1",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "4051c355c5fa62c9",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "67c3384f4f32ca58",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "1d6225de00ac1cb3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8bc012f70b7c79a0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5960b957e503df50",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "8f85b185feca78b0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "83579cb71d02c2ab",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "fc5211f995e1c5b7",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "bdb82d52f15401de",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8986a889a84b9aab",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "c0e095e66f59926f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e746bb9607b81ba6",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "45f9e13b2801a955",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "film"
 },
 {
 "text": "ce0b5862f5a85793",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "bcd549c638b0738c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "country"
 },
 {
 "text": "eacc5dff20332b79",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "1f5cc59d5f00c756",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a9da64209a011860",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e7511574a3b8859d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "musician"
 },
 {
 "text": "924c34bd4e521581",
 "label": "musician",
-"head": null
+"head": null,
+"decisions": "musician"
 },
 {
 "text": "08f3e5d277650dad",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "990457302d60c194",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b9e6b24b7e14c794",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "63cc4f83ac78db11",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9ebe3c3250f3ed2d",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "populated place"
 },
 {
 "text": "62d16ef4cb03e1a5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3ed9cb4c13056fb0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "558173952a17158b",
 "label": "athlete",
-"head": "human"
+"head": "human",
+"decisions": "human"
 },
 {
 "text": "c9c937a80f1d7f14",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3aa782261b596e1b",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "af16dce6223911f5",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "4820fe3128dba638",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e7e479ea21a45d22",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "ba8fe48567c5985e",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "municipality"
 },
 {
 "text": "27b9c75e52da4e30",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0a4ec24b5944fbad",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7d78fb8a1c86cb4b",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "b5da2d2a6ee6d1bc",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7317cc2ec10c0751",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "1fcba82d2fc400a9",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "63fe4216efc9a5f0",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "d9a4b4e31dff137d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "cea41d9fc20fedc1",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a868a9587f4e4e6a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "30e4fd4076d4a46a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2c1692616ad21a5d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "172fec21a1242f0e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "bf353a10bc2a91c2",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9c8e06cc2e62b2fe",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "54a69c71d20a41a6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "8e935ea1eba9cda6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5df988bf8710b9cb",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e22afccf8134571f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "athlete"
 },
 {
 "text": "9d047376ac0bffa3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "c944555bd7d16daa",
 "label": "athlete",
-"head": "athlete"
+"head": "athlete",
+"decisions": "person"
 },
 {
 "text": "c9a1a448aad5b6f2",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "4dc0e7403765398d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "54abb27ff7c2af0f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "78e860ec9922fb4d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f11dbdbb3ea7a408",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b9661881f8bd688b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2b8f1be3557d9c13",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2fac869fb3b01b3b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "8f1aea4b69c8ba04",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5c0cb4fc8b816c86",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f265c82ddba3d874",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "40d5d0a6ca1676f7",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "70bc1da7ae50dc7e",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "a83e1a262db6890d",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "13ae354df57f4a4a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "2afb02a57bdce551",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "52bbb5173f810326",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "3720624bd1927026",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e8cef51e00684788",
 "label": "administrative territorial entity",
-"head": "administrative territorial entity"
+"head": "administrative territorial entity",
+"decisions": "federated state"
 },
 {
 "text": "aee636b04bff3261",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "530802bc16a5bb13",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "59312d4e7df3fb16",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0764e21f6cf04457",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "606a43bac0037037",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "43f22350e2ec7d70",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "05b4af563f68333b",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "95269041ad5e8bf3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "ad2f6bc089c12b29",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b5ed9f1b5cb01e35",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "0f07dcc732270398",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "power station"
 },
 {
 "text": "6daa03753877a48d",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a7b1ef6bab2bb2fe",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "e33e91b13156d0f8",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d72525fa89d6c3ef",
 "label": "athlete",
-"head": "athlete"
+"head": "athlete",
+"decisions": "athlete"
 },
 {
 "text": "9a56a685e8cb73d0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9dfd1e75214e2609",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "134362e68a46b3f6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9729ce836016b03a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "human"
 },
 {
 "text": "13903342d7fb9fda",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "08a69bdb01597328",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "cbad474cd339b765",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "9ca62da20173da34",
 "label": "city",
-"head": "city"
+"head": "city",
+"decisions": "city"
 },
 {
 "text": "6efd3f92a96bf875",
 "label": "U.S. state",
-"head": "U.S. state"
+"head": "U.S. state",
+"decisions": "U.S. state"
 },
 {
 "text": "3a958306bc77409c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "eee25d972de1a1c0",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0ef8de85c0daa486",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "b98dea37000e4ae6",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "52a22ebc693678c3",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "62052d68f8108cbe",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "cfa172bc0e7673a7",
 "label": "street",
-"head": null
+"head": null,
+"decisions": "street"
 },
 {
 "text": "0fad95a1f98c7655",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "d3ade42119f28f5a",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f9c937b455012cfa",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "39eb9798ef82018e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a0e7a15ec8104966",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f0cc33dbce595d39",
 "label": "administrative territorial entity",
-"head": "administrative territorial entity"
+"head": "administrative territorial entity",
+"decisions": "federated state"
 },
 {
 "text": "83948b2aa2b5f217",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "ff968bff7159b61c",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "a817913d8b2a6984",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "4da3bab7e31cd1f2",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7c4b936c8da1fd1f",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f56d2957cb0f91a1",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "7b5cab1c9561dfd2",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "f3d8cb056cfdf0d2",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "59ca470260135db1",
 "label": "country",
-"head": "country"
+"head": "country",
+"decisions": "country"
 },
 {
 "text": "5a1a62d0ff40d85e",
 "label": "none",
-"head": null
+"head": null,
+"decisions": "sports team"
 },
 {
 "text": "4499ab49613b0648",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "44f427e99d3fb7e2",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "0ac4868b9da5539b",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 },
 {
 "text": "5bfffa5877f15f12",
 "label": "none",
-"head": null
+"head": null,
+"decisions": null
 }
 ],
 "multilingual": [

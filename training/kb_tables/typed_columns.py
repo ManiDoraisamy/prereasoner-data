@@ -48,6 +48,7 @@ DEPTH = 3                  # subclass steps a class may lie under a type and sti
 HALF = 0.5                 # the share of a column's items that makes a type its own
 NEARLY_ALL, ALMOST_NONE = 0.95, 0.05
 COLUMNS, VALIDATION_COLUMNS = 600, 100      # drawn columns a type, training and validation
+PROMINENT_COLUMNS, PROMINENT_VALIDATION = 300, 50   # columns a type of its best-known items
 PER_NAME = 15              # drawn columns a type per name of its pool at most
 CONFUSER_COLUMNS, CONFUSER_VALIDATION, CONFUSER_TEST, TEST_CELLS = 300, 50, 10, 12
 REAL_WEIGHT = 4.0          # a judged real-workbook column's labels weigh this many drawn ones (training/kb_tables/head.py)
@@ -195,7 +196,8 @@ def noisy(names: list[str], draw: random.Random, held_out: set[str]) -> list[str
     return out
 
 
-def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path, real_path: Path | None = None) -> None:
+def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path, real_path: Path | None = None,
+          prominent_path: Path | None = None) -> None:
     from engine.kb_columns import column_text
     exp.mkdir(parents=True, exist_ok=True)
     labels = Labels(labels_dir)
@@ -248,6 +250,19 @@ def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path, real_path: Pa
                 continue
             table = TABLE_TYPE.get(row["table"], row["table"])
             add("train", "knowledgebase", table, header, kept, table_targets(table, implies, set(order)))
+    if prominent_path is not None:               # each type's best-known items (typed_real.py prominent)
+        with prominent_path.open(encoding="utf-8") as source:
+            for row in map(json.loads, source):
+                t = row["of"]
+                places = dict((name, place) for name, place in row["names"])
+                for split, count, key in (("train", PROMINENT_COLUMNS, "train"), ("validation", PROMINENT_VALIDATION, "calibration")):
+                    pool = sorted(name for name in places if split_of(name) == key)
+                    draw = random.Random(f"{SAMPLE_SEED}:prominent:{t}:{split}")
+                    for header, names in drawn(pool, min(count, PER_NAME * len(pool)), draw, ["", *NEUTRAL[:1], t, "", *NEUTRAL[1:2], t]):
+                        written = [f"{name}, {places[name]}" if places[name] and draw.random() < 0.5 else name for name in names]
+                        targets = table_targets(t, implies, set(order))
+                        add(split, "prominent", t, header, written, targets)
+                        add(split, "misspelt", t, header, noisy(written, draw, held_out), targets)
     if real_path is not None:                    # real table columns labelled by their cells' items (typed_real.py)
         with real_path.open(encoding="utf-8") as source:
             for row in map(json.loads, source):
@@ -311,8 +326,9 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--head", type=Path, required=True)
     parser.add_argument("--sets", type=Path, default=Path(__file__).resolve().parents[2] / "regress" / "sets" / "kb_types")
     parser.add_argument("--real", type=Path, help="real table columns labelled by typed_real.py (real_columns.jsonl)")
+    parser.add_argument("--prominent", type=Path, help="each type's best-known items (typed_real.py prominent)")
     args = parser.parse_args(argv)
-    build(args.exp, args.labels, args.head, args.sets, args.real)
+    build(args.exp, args.labels, args.head, args.sets, args.real, args.prominent)
     return 0
 
 

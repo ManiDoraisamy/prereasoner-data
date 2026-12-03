@@ -39,6 +39,8 @@ HALF, ONE_IN_TEN = 0.5, 0.1
 MIN_LINKS = 3              # sitelinks a cell's best-known item needs for the cell to count as known
 DEPTH = 3
 ITEMS = "real_items.jsonl"
+PROMINENT, PROMINENT_LINKS = 1500, 20
+SKIP_PROMINENT = {"Q5", "Q215627", "Q7239", "Q16521"}   # human, person, organism, taxon: millions of items, no ordering in time
 NOTES = re.compile(r"\s*(\[[^\]]*\]|\([^)]*\))\s*$")      # a bracketed mark or a parenthesis that ends a cell
 
 
@@ -216,13 +218,48 @@ def label(exp: Path, labels_dir: Path) -> None:
     print("their types:", Counter(row["type"] for row in out).most_common(30))
 
 
+def prominent(exp: Path, labels_dir: Path) -> None:
+    """The best-known items of each type: up to PROMINENT of the items whose class is the type's or a direct subclass
+    of it, with PROMINENT_LINKS sitelinks or more, the most first, each with its English label and the label of the
+    place it lies in (P131), if any. A drawn name is an obscure item more often than not ("Walkden Farm" for a business);
+    a table names the known ones ("Nike", "Toyota"). EXP/prominent.jsonl: {"of", "names": [[label, place or null]]};
+    a type whose query the service cannot answer in time is left out (its best-known items come from the
+    knowledgebase's words where it has a table)."""
+    from db.sync.sync_wikidata import V, wdqs
+    types = json.loads((labels_dir / "types.json").read_text(encoding="utf-8"))["types"]
+    path = exp / "prominent.jsonl"
+    done = {json.loads(line)["of"] for line in path.open(encoding="utf-8")} if path.exists() else set()
+    with path.open("a", encoding="utf-8", newline="\n") as sink:
+        for held in types:
+            if held["type"] in done or held["qid"] in SKIP_PROMINENT:
+                continue
+            query = (f"SELECT ?item ?label ?links ?place WHERE {{ {{ ?item wdt:P31 wd:{held['qid']} }} UNION "
+                     f"{{ ?c wdt:P279 wd:{held['qid']} . ?item wdt:P31 ?c }} ?item wikibase:sitelinks ?links . "
+                     f"FILTER(?links >= {PROMINENT_LINKS}) ?item rdfs:label ?label FILTER(LANG(?label) = \"en\") "
+                     "OPTIONAL { ?item wdt:P131 ?p . ?p rdfs:label ?place FILTER(LANG(?place) = \"en\") } } "
+                     f"ORDER BY DESC(?links) LIMIT {PROMINENT * 2}")
+            try:
+                rows = wdqs(query, timeout=120, retries=2)
+            except Exception as error:                                   # noqa: BLE001 - the type is left out
+                print(f"  {held['type']}: {type(error).__name__}, left out", flush=True)
+                continue
+            names: dict[str, str | None] = {}
+            for b in rows:
+                label = V(b, "label")
+                if label and label not in names and len(names) < PROMINENT:
+                    names[label] = V(b, "place")
+            sink.write(json.dumps({"of": held["type"], "names": [[n, p] for n, p in names.items()]}, ensure_ascii=False) + "\n")
+            sink.flush()
+            print(f"  {held['type']}: {len(names)} best-known items", flush=True)
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("step", choices=("lookup", "label"))
+    parser.add_argument("step", choices=("lookup", "label", "prominent"))
     parser.add_argument("exp", type=Path)
     parser.add_argument("--labels", type=Path, required=True)
     args = parser.parse_args(argv)
-    (lookup if args.step == "lookup" else label)(args.exp, args.labels)
+    {"lookup": lookup, "label": label, "prominent": prominent}[args.step](args.exp, args.labels)
     return 0
 
 

@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SETS = ROOT / "regress" / "sets" / "kb_types"
 ABSTRACT = {"Q25400796", "Q112966864", "Q11028", "Q106559804", "Q28813620"}
 GROUPS = ("t2", "t3", "confusers", "real", "multilingual")
+CONFIRMED_SHARE = 0.5      # the share of a column's cells that are words of a type that refines a fired one
 
 
 def digest(text: str) -> str:
@@ -112,7 +113,35 @@ def baselines(exp: Path, labels: Path) -> None:
     print({group: len(rows) for group, rows in out.items()})
 
 
-def score(exp: Path) -> dict:
+def memberships(exp: Path) -> None:
+    """Each test column's share of cells that are words of each knowledgebase table by meaning (engine/kb_columns.py
+    ``KbColumns.nearest``: the cell's own name, or its nearest word at the table's floor; no Decisions call), read on
+    the cells its text shows. SETS/memberships.json: {group: [{type: share} for each column]}, types named as the typed
+    head names them (U.S. state for the words of state)."""
+    from engine.kb_columns import kb_columns
+    from engine.program.stock import stock_reader
+    from training.kb_tables.typed_columns import cells_of
+    texts = json.loads((exp / "eval_texts.json").read_text(encoding="utf-8"))
+    kb = kb_columns()
+    columns = {group: [cells_of(text)[1] for text in written] for group, written in texts.items()}
+    cells = sorted({cell for group in columns.values() for column in group for cell in column})
+    for start in range(0, len(cells), 2048):
+        stock_reader().encode(cells[start:start + 2048])
+        print(f"  encoded {min(start + 2048, len(cells))}/{len(cells)}", flush=True)
+    words = {TABLE_TYPE.get(table, table): set(kb.nearest(cells, table)) for table in kb.words if table != "type"}
+    out = {}
+    for group, group_columns in columns.items():
+        out[group] = [{t: round(sum(cell in held for cell in column) / len(column), 4) for t, held in words.items()
+                       if any(cell in held for cell in column)} for column in group_columns]
+    (SETS / "memberships.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8", newline="\n")
+    print({group: sum(bool(c) for c in rows) for group, rows in out.items()})
+
+
+def score(exp: Path, words: bool = False) -> dict:
+    """The gates; with ``words`` the knowledgebase's membership refines a fired type: a type with a table that lies
+    under a fired type is the column's too when CONFIRMED_SHARE of its cells are its words (SETS/memberships.json):
+    'Gilroy; Morgantown; Somerville' fires administrative territorial entity, and 11 of its 12 cells are words of city,
+    which lies under it."""
     from regress import eval_sets
     out = exp / "out"
     meta = json.loads((out / "typed_head.json").read_text(encoding="utf-8"))
@@ -126,11 +155,17 @@ def score(exp: Path) -> dict:
     qid_of = {t["type"]: t["qid"] for t in json.loads((SETS / "types.json").read_text(encoding="utf-8"))["types"]}
     old = {TABLE_TYPE.get(table, table) for table in TABLES}
     scores = np.load(out / "scores.npz")
+    shares = json.loads((SETS / "memberships.json").read_text(encoding="utf-8")) if words else {}
+    parents = {t: {p for p in types if t in below.get(p, ())} for t in types}
 
     def picks(group, allowed=None):
         found = []
-        for row in scores[group].astype(np.float32):
+        for at, row in enumerate(scores[group].astype(np.float32)):
             fired = {t: float(row[k]) for k, t in enumerate(types) if row[k] >= thresholds[k] and (allowed is None or t in allowed)}
+            if words:
+                for t, share in shares[group][at].items():
+                    if share >= CONFIRMED_SHARE and t in parents and (allowed is None or t in allowed) and parents[t] & set(fired):
+                        fired[t] = max(fired.get(t, 0.0), float(row[types.index(t)]))
             found.append(most_specific(fired, below))
         return found
 
@@ -175,9 +210,12 @@ def score(exp: Path) -> dict:
     every = picks("real")
     for row, got, any_type, written in zip(base["real"], picks("real", old), every, texts["real"]):
         label = None if row["label"] == "none" else TABLE_TYPE.get(row["label"], row["label"])
-        for who, name in (("head", row["head"]), ("typed", got)):
+        decided = row.get("decisions") if row.get("decisions") in old else None    # a type the judge was not asked: silent
+        for who, name in (("head", row["head"]), ("decisions", decided), ("typed", got)):
             g3[who, "right" if name is not None and name == label else "silent on a typed column" if name is None and label
                else "silent on none" if name is None else "wrong (column is none)" if label is None else "wrong type"] += 1
+            if name is not None and label is not None and name != label and implies.get(label, {}).get(name, 0.0) >= NEARLY_ALL:
+                g3[who, "its parent"] += 1                                # 'human' for a column judged athlete
         if label is None and any_type is not None and any_type not in old:
             added.append({"type": any_type, "text": written[:160]})
     report["g3"] = {" | ".join(key): value for key, value in g3.items()}
@@ -196,7 +234,8 @@ def score(exp: Path) -> dict:
         for who, name in (("head", row["head"]), ("decisions", row["decisions"]), ("typed", got)):
             g5[who] += name is None or name in row["holds"]
     report["g5"] = dict(g5)
-    (out / "evaluation.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    (out / ("evaluation_words.json" if words else "evaluation.json")).write_text(
+        json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
     def total(who):
         return sum(v.get(who, 0) for v in report["g2"].values())
@@ -218,14 +257,17 @@ def score(exp: Path) -> dict:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("step", choices=("baselines", "score"))
+    parser.add_argument("step", choices=("baselines", "memberships", "score"))
     parser.add_argument("exp", type=Path)
     parser.add_argument("--labels", type=Path)
+    parser.add_argument("--words", action="store_true", help="score with the knowledgebase's membership as second evidence")
     args = parser.parse_args(argv)
     if args.step == "baselines":
         baselines(args.exp, args.labels)
+    elif args.step == "memberships":
+        memberships(args.exp)
     else:
-        score(args.exp)
+        score(args.exp, args.words)
     return 0
 
 
