@@ -5,6 +5,24 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## What two threads of one process share is used by one of them at a time (2026-12-03)
+
+Since 2026-12-02 a question starts its tables' preparation in a thread of its own, beside its first steps
+(`engine/prepared.py` `prepare_sheets_in_background`). Two things both threads used were not safe to use at once, and
+when the question's thread lost, it answered "I couldn't reliably plan this combined analysis":
+
+- **A tokenizer takes one call at a time.** A fast tokenizer keeps its truncation and padding as state and rewrites
+  it when a call asks for another; two threads in it fail "Already borrowed" or read a text at the other call's
+  length. `engine/encoder.py` has held its tokenizer so since 2026-10; `engine/named/backbone.py` `TextBackbone` (the
+  stock bge-m3 reading) and `engine/embeddings.py` `Embedder` now hold theirs the same way, the forward pass outside
+  the lock. The embedder is also built once whatever threads ask for it first.
+- **The planner's modules are imported before a preparation thread starts.** `engine.sheet` and `engine.program`
+  import each other's modules; imported for the first time from both ends by two threads, one was handed
+  `engine.sheet.model` half initialized. The caller's thread imports them before it starts the worker.
+
+A third thing shared between threads gets the same treatment where it is owned, not a guard at its callers.
+Measured: `spider/results/RESULTS.md`, 2026-12-03.
+
 ## The key head's labels are judged on both halves and audited before promotion, and it reads what a child's header says of itself (2026-12-03)
 
 The owner asked why the key head alone had never been measured against the Decisions API alone, and ordered every

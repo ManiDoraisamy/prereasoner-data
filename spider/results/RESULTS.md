@@ -9,6 +9,28 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A process's first question beside its tables' preparation: it could not plan in 2 fresh processes of 3; with one tokenizer call at a time and the planner's modules imported first, 0 of 5 (2026-12-03)
+
+Found by the release build of a4b1a8da (Cloud Build 4726954d): its live product suite failed
+`tests.test_question_families` on its first question, "total amount in Europe in GBP" over the demo's customer
+orders (one table, no key), answered "I couldn't reliably plan this combined analysis. Please try again." The same
+question passed in e098b282's build, whose log holds one `[prepared] background preparation skipped: RuntimeError`:
+the same collision, lost by the other thread, where it is only logged.
+
+- **Reproduced** on the workstation in a fresh process (the question served once through
+  `KnowledgeReasoner.serve` on a new conversation, the probe's cause printed): 2 runs of 3 failed, one on
+  `RuntimeError: Already borrowed` from the bge-m3 tokenizer (`engine/named/backbone.py` `text_tokens`, the question's
+  thread, while the preparation thread encoded), one on `ImportError: cannot import name 'Cell' from partially
+  initialized module 'engine.sheet.model'` (both threads importing the planner for the first time); the third
+  answered, with the preparation thread's `RuntimeError` logged.
+- **With the change** (DECISIONS.md, same date): 5 fresh processes of 5 answer 1,887.528, and no preparation is
+  skipped. `tests/test_program.py` holds the three cases (a tokenizer entered by three threads: 86 calls began while
+  another was inside without the lock, none with it; the modules whole when the worker starts; one embedder built
+  for four threads).
+- **In production**: no `[prepared] background preparation skipped` line in three days of the engine's logs. The
+  question's side of the collision writes no line, so how often a first question was answered so is not known; an
+  instance that has answered a question has the modules imported, which leaves the tokenizer.
+
 ## The key head fitted on judged keys with a reading of the child's header: on the held-out halves of Spider's and BIRD's training databases, served as before (the head at 0.95, then the Decisions API), 1,458 keys right and 50 wrong over the eight readings against 1,270 and 46; alone, with no Decisions call, 1,363 and 18, against the Decisions API alone at 1,256 and 98 (2026-12-03)
 
 At the commit that lands it (`engine/relations.py`, `training/keys/`, `engine/data/key_head.json` sha256 a8219a12...,

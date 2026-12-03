@@ -3154,7 +3154,121 @@ def test_the_prior_candidate_order_reads_only_the_served_evidence():
     # parts: answer type, table, aggregate, measure (one asked); the filtered sum adds a filter and its value
     assert (ordered[0].features["parts_asked"], ordered[1].features["parts_asked"]) == (0.25, 0.1667), [c.features for c in ordered]
 
+def test_a_backbones_tokenizer_takes_one_call_at_a_time() -> None:
+    """A fast tokenizer rewrites its truncation and padding state on a call that asks for another, so two threads in it
+    at once fail "Already borrowed" or read a text at the other call's length. A workbook's preparation in the
+    background beside its first question did: the question answered that it could not plan (the release build of
+    a4b1a8da, 2026-12-03). The backbone lets one call in at a time; the forward pass stays outside."""
+    import threading
+    import time
+
+    import torch
+
+    from engine.named.backbone import TextBackbone
+
+    class Tokenizer:
+        """Counts a call that begins while another is inside, where the real one raises or truncates wrongly."""
+        def __init__(self) -> None:
+            self.inside, self.clashes = 0, 0
+
+        def __call__(self, texts, **settings):
+            self.inside += 1
+            self.clashes += self.inside > 1
+            time.sleep(0.002)
+            self.inside -= 1
+            ids = [[1] * min(len(text.split()) + 2, settings["max_length"]) for text in texts]
+            if settings.get("return_tensors") != "pt":
+                return {"input_ids": ids}
+            width = max(len(row) for row in ids)
+            return {"input_ids": torch.tensor([row + [0] * (width - len(row)) for row in ids]),
+                    "attention_mask": torch.tensor([[1] * len(row) + [0] * (width - len(row)) for row in ids])}
+
+    class Encoder(torch.nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.config = type("Config", (), {"hidden_size": 4})()
+            self.weight = torch.nn.Parameter(torch.zeros(1))
+
+        def forward(self, input_ids, attention_mask):
+            return type("Out", (), {"last_hidden_state": torch.zeros((*input_ids.shape, 4))})()
+
+    tokenizer = Tokenizer()
+    backbone = TextBackbone(Encoder(), tokenizer)
+
+    def count() -> None:
+        for _ in range(30):
+            assert backbone.text_tokens(["a b c", "d"], max_tokens=16) == [5, 3]
+
+    def encode() -> None:
+        for _ in range(30):
+            assert backbone.encode_texts(["a b c", "d"], max_tokens=8)[1].shape == (2, 4)
+
+    threads = [threading.Thread(target=count), threading.Thread(target=encode), threading.Thread(target=count)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert tokenizer.clashes == 0, f"{tokenizer.clashes} calls began while another was in the tokenizer"
+
+
+def test_the_retrieval_embedder_is_built_once_whatever_threads_ask_first() -> None:
+    """The same class of defect in the retrieval embedder's lazy singleton: two threads that both find none built two
+    models at once (a model build touches process-wide torch state). One is built; the others wait for it."""
+    import threading
+    import time
+
+    from engine.embeddings import Embedder
+
+    built = []
+
+    class Counted(Embedder):
+        _inst = None
+        _building = threading.Lock()
+
+        def __init__(self) -> None:     # no model: the build is what is counted
+            built.append(threading.get_ident())
+            time.sleep(0.05)
+
+    threads = [threading.Thread(target=Counted.get) for _ in range(4)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert len(built) == 1 and Counted._inst is not None, f"{len(built)} builds"
+
+
+def test_the_planners_modules_are_imported_before_a_preparation_thread_starts() -> None:
+    """A process's first question and its tables' preparation in the background imported the planner's modules for the
+    first time at once, engine.sheet from one end and engine.program from the other, and one thread was handed
+    engine.sheet.model half initialized: the question answered that it could not plan (the release build of a4b1a8da,
+    2026-12-03). In a fresh interpreter the modules are whole when the worker starts."""
+    script = (
+        "import sys, threading\n"
+        "import engine.prepared as prepared\n"
+        "assert 'engine.program.answer' not in sys.modules and 'engine.sheet.compiler' not in sys.modules\n"
+        "seen = {}\n"
+        "held = threading.Thread.start\n"
+        "def start(self):\n"
+        "    seen['whole'] = all(name in sys.modules and getattr(sys.modules[name].__spec__, '_initializing', False) is False\n"
+        "                        for name in ('engine.program.answer', 'engine.sheet', 'engine.sheet.model', 'engine.program.semantics'))\n"
+        "    return held(self)\n"
+        "threading.Thread.start = start\n"
+        "class Resolver:\n"
+        "    def ingest(self, tables):\n"
+        "        return [], []\n"
+        "    def end_request(self):\n"
+        "        pass\n"
+        "prepared.prepare_sheets_in_background(Resolver(), [], 'c_' + '0' * 32, vectors=False).join()\n"
+        "print('WHOLE' if seen.get('whole') else 'NOT WHOLE')\n")
+    done = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=600,
+                          env={**os.environ, "PREREASONER_HERMETIC": "1"}, cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    assert done.stdout.strip().endswith("WHOLE") and "NOT WHOLE" not in done.stdout, (done.stdout[-300:], done.stderr[-600:])
+
+
 TESTS = [
+    test_a_backbones_tokenizer_takes_one_call_at_a_time,
+    test_the_retrieval_embedder_is_built_once_whatever_threads_ask_first,
+    test_the_planners_modules_are_imported_before_a_preparation_thread_starts,
     test_the_prior_candidate_order_reads_only_the_served_evidence,
     test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column,
     test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it,

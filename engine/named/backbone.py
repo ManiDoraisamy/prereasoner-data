@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import re
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -58,6 +59,13 @@ class TextBackbone(nn.Module):
         self.tokenizer = tokenizer
         self.name = name
         self.dim = int(encoder.config.hidden_size)
+        # A fast tokenizer keeps its truncation and padding as state and rewrites it when a call asks for another
+        # (encode_texts pads at one length, text_tokens counts at another), so two threads in it at once fail
+        # "Already borrowed" or read a text at the other call's length. A workbook's preparation in the background
+        # beside its first question did: the question answered that it could not plan (the release build of
+        # a4b1a8da, 2026-12-03). One call at a time, as engine/encoder.py holds its own tokenizer; the forward pass
+        # runs outside the lock.
+        self._tokenizing = threading.Lock()
 
     def forward_tokens(self, ids: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
         return self.encoder(input_ids=ids, attention_mask=mask).last_hidden_state.float()
@@ -68,7 +76,8 @@ class TextBackbone(nn.Module):
         device = next(self.encoder.parameters()).device
         parts = []
         for start in range(0, len(distinct), batch):
-            encoded = self.tokenizer(distinct[start:start + batch], padding=True, truncation=True, max_length=max_tokens, return_tensors="pt")
+            with self._tokenizing:
+                encoded = self.tokenizer(distinct[start:start + batch], padding=True, truncation=True, max_length=max_tokens, return_tensors="pt")
             ids, mask = encoded["input_ids"].to(device), encoded["attention_mask"].to(device)
             hidden = self.forward_tokens(ids, mask)
             weight = mask.unsqueeze(-1).float()
@@ -79,7 +88,9 @@ class TextBackbone(nn.Module):
         """Each text's tokens as encode_texts reads it: special tokens included, truncated at max_tokens."""
         if not texts:
             return []
-        return [len(ids) for ids in self.tokenizer([text or " " for text in texts], truncation=True, max_length=max_tokens)["input_ids"]]
+        with self._tokenizing:
+            encoded = self.tokenizer([text or " " for text in texts], truncation=True, max_length=max_tokens)
+        return [len(ids) for ids in encoded["input_ids"]]
 
 
 def load_backbone(name: str) -> TextBackbone:
