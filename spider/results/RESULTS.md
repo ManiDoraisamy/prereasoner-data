@@ -9,6 +9,43 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A text measured by its characters: DataBench's training "lengths" questions not won, DataBench dev 272 -> 269; not kept (2026-12-03)
+
+- **The change** (a measure beside a prose column's words: a text column's number of characters, stored per line as
+  the words are, read "the number of characters of X", with LEN(TRIM()) formulas; the decoder offered it after the
+  words wherever the reading named a text column as the measure). Found on DataBench's training find questions at
+  cb9a3f2d (326 of 400): "the lengths of the headlines of the top 5 articles with the longest headlines", "the lengths
+  of the top 5 most common sub group names" read words, and DataBench's answers count characters.
+- **Measured**, recorded answers, cb9a3f2d without and with it: DataBench's training find questions 326 -> 325 (none of
+  the four lengths questions won: each also needs a reading the choice did not take; 029_NYTimes/12 lost); DataBench dev
+  272 -> 269 (three lost, none won), unwarned and wrong 12 -> 14; WikiTableQuestions dev 241 -> 240; messy 109 -> 108;
+  fresh dev 385 -> 385, unwarned 45 -> 47. The characters offered beside every text column the reading names as a
+  measure crowd the listings the choice reads. Not kept.
+
+## Release 553b6970's table: fresh dev 416 / 445 / 454 of 507, the unseen set 135 / 158 / 165 of 208, the public sets 1,113 / 1,167 / 1,199 of 1,450 (2026-12-02)
+
+- **Measured** on release 553b6970 as for 07dffa12 (fresh dev and messy: `regress.run_dev_decisions --served ...
+  --upload`; the unseen set's launch read and the judge half: `regress.run_frozen --upload`; the public sets:
+  `regress.run_public --run 2026-12-02-553b6970 --system prereasoner`). Gemini 4 Neon and Claude Opus 5.5 alone as
+  before.
+
+  | Set | Questions | 90% is | Engine alone | Retry very likely wrong (production) | Retry very likely wrong + likely wrong | Gemini 4 Neon alone | Claude Opus 5.5 alone |
+  |---|---|---|---|---|---|---|---|
+  | Fresh dev, round one | 176 | 159 | 162 (92.0%, +3) | 168 (95.5%, +9) | 169 (96.0%, +10) | 169 (96.0%, +10) | 166 (94.3%, +7) |
+  | Fresh dev, round two | 144 | 130 | 120 (83.3%, -10) | 129 (89.6%, -1) | 130 (90.3%, 0) | 133 (92.4%, +3) | 124 (86.1%, -6) |
+  | Fresh dev, round three find half | 187 | 169 | 134 (71.7%, -35) | 148 (79.1%, -21) | 155 (82.9%, -14) | 179 (95.7%, +10) | not measured |
+  | **Fresh dev, all** | 507 | 457 | 416 (82.1%, -41) | 445 (87.8%, -12) | 454 (89.5%, -3) | 481 (94.9%, +24) | not measured |
+  | Messy | 120 | 108 | 111 (92.5%, +3) | 115 (95.8%, +7) | 111 (92.5%, +3) | 109 (90.8%, +1) | 111 (92.5%, +3) |
+  | Unseen (read at the launch) | 208 | 188 | 135 (64.9%, -53) | 158 (76.0%, -30) | 165 (79.3%, -23) | 179 (86.1%, -9) | 181 (87.0%, -7) |
+  | DataBench test, within the upload limit | 450 | 405 | 351 (78.0%, -54) | 370 (82.2%, -35) | 381 (84.7%, -24) | 399 (88.7%, -6) | 404 (89.8%, -1) |
+  | WikiTableQuestions test sample | 1,000 | 900 | 762 (76.2%, -138) | 797 (79.7%, -103) | 818 (81.8%, -82) | 859 (85.9%, -41) | 841 (84.1%, -59) |
+  | **Public sets, total** | 1,450 | 1,305 | 1,113 (76.8%, -192) | 1,167 (80.5%, -138) | 1,199 (82.7%, -106) | 1,258 (86.8%, -47) | 1,245 (85.9%, -60) |
+
+  Against 07dffa12's: fresh dev 409 / 437 / 450 -> 416 / 445 / 454 (round three's find half 130 / 141 / 152 -> 134 /
+  148 / 155), the unseen set 133 / 154 / 164 -> 135 / 158 / 165, the public sets 1,111 / 1,166 / 1,201 -> 1,113 /
+  1,167 / 1,199 (the retries' written queries move by themselves). Fresh dev's third round's judge half, totals only:
+  113 / 131 / 137 of 186 (07dffa12: 111 / 130 / 138).
+
 ## A run of years from the likeliest column to any other listed, held on a family's tabs: fresh dev 384 -> 385 (FD-0438), none lost (2026-12-02)
 
 - **The change** (DECISIONS.md, same date).
