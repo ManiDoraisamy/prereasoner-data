@@ -76,7 +76,7 @@ ANSWERED, WARNED, ERRED = "answered", "warned", "erred"
 
 # ------------------------------------------------------------------------------------------- the sheet's description
 EXAMPLES, CELL_CHARS, MAX_COLUMNS = 3, 30, 60
-TITLE_CHARS = 160          # a table's title in the scale call, its unit with it ("Fiscal Years 2020 to 2024 ($000)"), clipped
+TITLE_CHARS = 160          # a table's title in the records, its unit with it ("Fiscal Years 2020 to 2024 ($000)"), clipped
 FAMILY_TABS_NAMED = 3      # a family table merging more tabs is named by its first and last
 FAMILY_TABS_LISTED = 12
 TAB_IN_VIEW_CONVENTION = ("A question that names no tab, when tables on several tabs could answer it alike, asks about "
@@ -84,8 +84,10 @@ TAB_IN_VIEW_CONVENTION = ("A question that names no tab, when tables on several 
 
 
 def sheet_state(catalog: Catalog, question: str, active_sheet: str | None = None) -> dict:
-    """STATE of both records: the question and each table's tab, line count and columns (id, header, kind, three example
-    cells). A family table is named by all the tabs it merges, as the engine's read-as names it. A workbook whose data
+    """STATE of both records: the question and each table's tab, its title where the sheet gives one (its name, as the
+    scale call reads it: "Table 3. Changes on rural arterial roads" over one of three tabs laid out alike, fresh dev
+    FD-0424), line count and columns (id, header, kind, three example cells). A family table is named by all the tabs
+    it merges, as the engine's read-as names it, with no title (its tabs have their own). A workbook whose data
     tables sit on two tabs or more also names the tab in view (the client's active sheet when it is one of them, else the
     tab of the first data table) and the convention production keeps among copies of one layout; a workbook on one tab
     is described without them. The request carries the tab in view (engine/prepared.py RequestDatabase.active_sheet)."""
@@ -100,7 +102,9 @@ def sheet_state(catalog: Catalog, question: str, active_sheet: str | None = None
                 if len(seen) >= EXAMPLES:
                     break
             columns.append({"id": f"{table.id}.{position}", "header": column.name, "kind": getattr(column, "kind", ""), "examples": seen})
-        entry = {"table": table.id, "tab": table.tab, "lines": len(table.lines), "columns": columns}
+        title = table.table.name if table.kind != KIND_FAMILY else None     # a family's tabs have titles of their own
+        entry = {"table": table.id, "tab": table.tab, **({"title": title[:TITLE_CHARS]} if title and title != table.tab else {}),
+                 "lines": len(table.lines), "columns": columns}
         tabs = list(dict.fromkeys(line.tab for line in table.lines)) if table.kind == KIND_FAMILY else []
         if len(tabs) > 1:
             entry["tab"] = " + ".join(tabs) if len(tabs) <= FAMILY_TABS_NAMED else f"{tabs[0]} to {tabs[-1]} ({len(tabs)} tabs)"

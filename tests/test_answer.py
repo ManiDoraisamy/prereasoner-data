@@ -365,6 +365,23 @@ def test_a_number_under_a_magnitude_is_read_at_its_size() -> None:
 
 
 
+def test_sheet_state_gives_each_table_its_title() -> None:
+    """The FHWA's traffic volume trends (fresh dev FD-0424..0429, 2026-12-03) lay out three tabs alike, "Page 4" to
+    "Page 6", each a different road system named only by its title line ("Table 3. Changes on rural arterial roads");
+    the records named each table by its tab, so "rural arterials" told the reading and the choice nothing. A table's
+    title goes in the state where the sheet gives one. Contrastive: a family of tabs, whose tabs have titles of their
+    own, gets none. Negative: a table named by its tab alone is described as before."""
+    def tab(name, title, rows):
+        return {"name": name, "rows": ([[title], []] if title else []) + [["State", "Stations", "Miles"], *rows]}
+    rows = [["Ohio", 5, 1000], ["Iowa", 7, 2000], ["Utah", 9, 3000], ["Maine", 2, 400]]
+    book = {"name": "w", "tabs": [tab("Page 4", "Table 3. Changes on rural arterial roads", rows),
+                                  tab("Page 5", "Table 4. Changes on urban arterial roads", [[s, a + 1, b + 7] for s, a, b in rows]), tab("Plain", None, rows)]}
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json(book)))
+    titles = {(table.kind, entry["tab"]): entry.get("title") for table, entry in zip(catalog.tables, sheet_state(catalog, "q")["workbook"])}
+    assert titles[("table", "Page 4")] == "Table 3. Changes on rural arterial roads" and titles[("table", "Page 5")] == "Table 4. Changes on urban arterial roads", titles
+    assert titles[("family", "Page 4 + Page 5 + Plain")] is None and titles[("table", "Plain")] is None, titles
+
+
 def test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in() -> None:
     """Fresh dev as the sidebar sends it, 2026-12-02: "number of general and selective sales tax lines over 100 million
     dollars in fiscal 2024" on Washington's "Fiscal Years 2020 to 2024 ($000)" compared the figures with 100,000,000
@@ -1048,7 +1065,7 @@ TESTS = [
     test_a_warmed_reader_owns_its_weights_and_reads_the_same,
     test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_ties_go_to_the_earlier_listing, test_thresholds_err_warn_and_answer,
     test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals,
-    test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
+    test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_gives_each_table_its_title, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
     test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
