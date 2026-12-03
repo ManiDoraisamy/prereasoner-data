@@ -40,6 +40,25 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 - **What the head still misses**, on G3 against what served until now: Canadian provinces named U.S. state (four
   columns; labelled by what federated state implies, U.S. state was unsaid on the best-known federated states), a
   performer column named human where the judge names musician (three), a column of town-named schools named city.
+  Run 6 labelled the best-known items by their own items (provinces are not U.S. states): SemTab 157 / 63, real
+  workbook 80 / 33, other languages 1,089; not kept.
+- **Promoted**: run 5 (kbcols-20261203-jobs), weights revision 9750446c, `kb_table_head.npz` e9a2c57b. Chosen among the
+  runs by these same sets, so they no longer measure it unseen; the serving gates below were not looked at to choose.
+- **Serving gates**, on this box, the knowledgebase read through the proxy:
+  - the demo gate (`tests.test_datasets`, every dataset's prompt and non-chat follow-ups): 92 of 92;
+  - the demo's place datasets in six other languages (`demo_variants.py`): 118 of 120 (fr, de, es, hi 20 each; ja,
+    zh 19), against 117 before; English 20 of 20;
+  - offline regression: PASS; hermetic suites: all pass (live and orchestrator suites not run);
+  - SemTab's Tough Tables as served (`regress.run_semtab --tag typed --record`, 180 tables, the knowledgebase read
+    only; 3,470 Decisions answers for cells recorded in `regress/sets/semtab/calls/2026-12-03-typed-*`): cell entities
+    precision .978 -> .998, recall .530 -> .546, F1 .688 -> .706, right 353,769 -> 364,353, wrong 7,925 -> 877; column
+    types as named F1 .203 -> .222 (precision .247 -> .267, recall .173 -> .190), 384 columns named by the head, none
+    by the Decisions API (until now 299 by the head and 79 by the Decisions API).
+- **A join's table**: read on the most specific fired type's table alone, SemTab's served cell entities fell from
+  precision .978, recall .530 to .999, .397: 73,888 city cells and 21,755 county cells whose columns fired
+  administrative territorial entity and not city or state joined nothing. A column now joins the first of its
+  candidate tables (the most specific fired type's, then those under a fired type, then the other fired types') of
+  which half its cells are words.
 
 ## The knowledgebase's types as one sigmoid per type on a single value: FAILED against the Decisions API; SQL base types by the parser: PASSED (2026-12-03)
 
