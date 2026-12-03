@@ -13,8 +13,8 @@ workbook's first question failed in the chat with the engine still answering it 
 The engine's budget is now one definition, `engine/request_deadline.py` `SECONDS` (240) and `CLEANUP_SECONDS` (10);
 every caller waits `REPLY_SECONDS` (250), and a chat turn `CHAT_TIMEOUT_SECONDS` (290: the engine's reply and the
 model's rounds around it), under both Cloud Run services' 300 s request timeout. `tests/test_orchestrator_unit.py`
-checks the four against each other and the terraform. The `ENGINE_HTTP_TIMEOUT` override, set nowhere, is removed.
-No answer changes; a question the engine answers between 180 and 250 s is served instead of failed. The column limit
+and `tests/test_release.py` (against the terraform) check the four. The `ENGINE_HTTP_TIMEOUT` override, set
+nowhere, is removed. No answer changes; a question the engine answers between 180 and 250 s is served instead of failed. The column limit
 stays 256 until a wide workbook's first question lands well inside the chat's wait, now 250 s.
 
 ## A cell's SQL type is the sheet compiler's reading of it; a column's is its family, widened (2026-12-03)

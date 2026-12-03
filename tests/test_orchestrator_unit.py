@@ -1969,15 +1969,6 @@ def test_the_tab_on_screen_reaches_every_engine_call():
     assert all(kwargs.get("active_sheet") is None for _args, kwargs in engine_calls)
 
 
-def _service_timeout(path, service):
-    """The request timeout, in seconds, of the Cloud Run service ``service`` in terraform file ``path``."""
-    import re
-    from pathlib import Path
-    text = (Path(__file__).resolve().parent.parent / path).read_text(encoding="utf-8")
-    block = text[text.index(f'resource "google_cloud_run_v2_service" "{service}"'):]
-    return int(re.search(r'^\s*timeout\s*=\s*"(\d+)s"', block, re.M).group(1))
-
-
 def test_the_chat_waits_for_the_engine_as_long_as_an_engine_reply_takes():
     """The chat waited 180 s for the engine, which works for 240 s and replies within 10 s more: a wide workbook's
     first question (161-185 s) failed in the chat while the engine was still answering it (2026-12-03)."""
@@ -1986,8 +1977,7 @@ def test_the_chat_waits_for_the_engine_as_long_as_an_engine_reply_takes():
     from orchestrator import server
     assert engine_client.DEFAULT_TIMEOUT >=request_deadline.SECONDS + request_deadline.CLEANUP_SECONDS
     assert server.CHAT_TIMEOUT_SECONDS > engine_client.DEFAULT_TIMEOUT       # the model's rounds around the engine
-    assert request_deadline.REPLY_SECONDS <= _service_timeout("infra/main.tf", "api")
-    assert server.CHAT_TIMEOUT_SECONDS <= _service_timeout("infra/orchestrator.tf", "chat")
+    # both within their services' request timeouts: tests/test_release.py, which reads the terraform
 
 
 TESTS = [
