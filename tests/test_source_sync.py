@@ -689,7 +689,101 @@ def test_embed_missing_embeds_only_the_rows_without_an_embedding():
         assert build_words.embed_missing(Connection(), Embedder(), batch=2) == 0
 
 
+def _person_facts():
+    """Items as db/sync/sync_entity.py reads them, for the person tables' cases of 2026-12-03."""
+    def item(classes, jobs, links, names, label=None):
+        return {"classes": set(classes), "jobs": set(jobs), "links": links,
+                "names": {n.casefold() for n in names}, "label": label}
+    facts = {
+        "Qcoach": item(["Q5"], ["Qfootballer"], 3, ["Steve Darby"], "Steve Darby"),
+        "Qnamesake": item(["Q5"], ["Qbanker"], 1, ["Curtis Martin"], "Curtis Martin"),
+        "Qrunner": item(["Q5"], ["Qfootballer"], 9, ["Curtis Martin"], "Curtis Martin"),
+        "Qsinger": item(["Q5"], ["Qsong"], 120, ["Céline Dion", "Celine Dion"], "Céline Dion"),
+        "Qsultan_person": item(["Q5"], [], 2, ["Sultan"], "Sultan"),
+        "Qtitle": item(["Qrank"], [], 90, ["Sultan"], "sultan"),
+        "Qpeel": item(["Q5"], ["Qpm"], 100, ["Robert Peel"], "Robert Peel"),
+        "Qathlete": item(["Q5"], ["Qfootballer"], 40, ["Mark Webber"], None),
+    }
+    reach = {"Q5": {"Q5"}, "Qrank": {"Qrank"}, "Qfootballer": {"Qfootballer", "Qathlete_type"},
+             "Qbanker": {"Qbanker"}, "Qsong": {"Qsong", "Qmusician_type"}, "Qpm": {"Qpm", "Qpolitician_type"}}
+    tables = {"athlete": "Qathlete_type", "musician": "Qmusician_type", "politician": "Qpolitician_type", "human": "Q5"}
+    return facts, reach, tables, {"athlete", "musician", "politician"}
+
+
+def test_a_person_table_keeps_its_people_and_corrects_the_rest():
+    """knowledgebase."politician" held fifteen football coaches, "athlete" Celine Dion and an obscure Curtis Martin
+    reached by a column of running backs (2026-12-03). A coach moves to athlete; the namesake is replaced by what the
+    cell most often names, the running back; the singer moves to musician; a person reached by the cell "Sultan",
+    whose best-known bearer is the title, is removed; Robert Peel stays a politician, and in the musician table, which
+    only the cell "2nd" (no name of his) had put him in, he is removed; a kept row with no name takes its item's label
+    (Wikidata's mul names had left one empty)."""
+    from db.sync.sync_entity import decide
+
+    facts, reach, tables, jobs = _person_facts()
+    bearers = {"Steve Darby": {"Qcoach"}, "Curtis Martin": {"Qnamesake", "Qrunner"}, "Celine Dion": {"Qsinger"},
+               "Sultan": {"Qsultan_person", "Qtitle"}}
+    plan, kept, unnamed = decide("politician", {"Qcoach": "Steve Darby", "Qpeel": "Robert Peel"},
+                                 {"Qcoach": {"Steve Darby"}, "Qpeel": {"Robert Peel"}}, facts, bearers, reach, tables, jobs)
+    assert plan["move"] == [("Qcoach", "Steve Darby", ["athlete"])] and plan["keep"] == [("Qpeel", "Robert Peel")]
+    assert kept == {"Qpeel"} and unnamed == {}
+    plan, _kept, _unnamed = decide("musician", {"Qpeel": "Robert Peel"}, {"Qpeel": {"2nd"}}, facts, bearers, reach,
+                                   tables, jobs)
+    assert plan["remove"] == [("Qpeel", "Robert Peel")] and not plan["move"] and not plan["replace"]
+    rows = {"Qnamesake": "Curtis Martin", "Qsinger": "Céline Dion", "Qsultan_person": "Sultan", "Qathlete": None}
+    written = {"Qnamesake": {"Curtis Martin"}, "Qsinger": {"Celine Dion"}, "Qsultan_person": {"Sultan"},
+               "Qathlete": set()}
+    plan, kept, unnamed = decide("athlete", rows, written, facts, bearers, reach, tables, jobs)
+    assert plan["keep"] == [("Qathlete", None)] and unnamed == {} and kept == {"Qathlete"}
+    assert plan["replace"] == [("Qnamesake", "Curtis Martin", "Qrunner", "Curtis Martin")]
+    assert plan["move"] == [("Qsinger", "Celine Dion", ["musician"])]
+    assert plan["remove"] == [("Qsultan_person", "Sultan")]
+    facts["Qathlete"]["label"] = "Mark Webber"
+    _plan, _kept, unnamed = decide("athlete", rows, written, facts, bearers, reach, tables, jobs)
+    assert unnamed == {"Qathlete": "Mark Webber"}
+
+
+def test_a_synced_row_with_no_label_takes_the_cell_that_named_it():
+    """Wikidata writes Timbaland's one name in mul, not English: the fetch read no name and the row was written with
+    none (2026-12-03). A fetch that finds no label names the row by the cell it was synced for."""
+    from db.sync import sync_entity
+
+    written = []
+
+    class Cursor:
+        def execute(self, sql, params=None):
+            written.append((sql, params))
+            self.result = [("musician",)] if "FROM knowledgebase.\"types\"" in sql else []
+
+        def fetchone(self):
+            return self.result[0] if self.result else None
+
+        def fetchall(self):
+            return [("qid",), ("name",)] if "information_schema.columns" in written[-1][0] else []
+
+    class Connection:
+        autocommit = False
+
+        def cursor(self):
+            return Cursor()
+
+    class Embedder:
+        def encode(self, texts):
+            return [[0.0]] * len(texts)
+
+    with patch.object(sync_entity, "_pg", lambda: Connection()), patch.object(sync_entity, "discover", lambda qid: []), \
+            patch.object(sync_entity, "fetch_one", lambda eqid, props: {"qid": eqid, "name": None}), \
+            patch.object(sync_entity.Embedder, "get", classmethod(lambda cls: Embedder())), \
+            contextlib.redirect_stdout(io.StringIO()):
+        sync_entity._PROPS_CACHE.clear()
+        sync_entity.ensure_entity("Q179257", "Q639669", "Timbaland")
+    insert = next(params for sql, params in written if sql.startswith('INSERT INTO knowledgebase."musician"'))
+    assert insert == ["Q179257", "Timbaland"], insert
+    assert "mul" in sync_entity.LABEL_LANGUAGES and "en" in sync_entity.LABEL_LANGUAGES
+
+
 TESTS = [
+    test_a_person_table_keeps_its_people_and_corrects_the_rest,
+    test_a_synced_row_with_no_label_takes_the_cell_that_named_it,
     test_embed_missing_embeds_only_the_rows_without_an_embedding,
     test_source_downloads_require_absolute_https_urls,
     test_iana_parser_preserves_source_boundaries,

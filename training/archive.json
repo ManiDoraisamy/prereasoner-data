@@ -274,6 +274,26 @@
    "restore": "repo",
    "weights": "all"
   },
+  "kb-people-20261203": {
+   "bytes": 794249,
+   "exclude": [],
+   "files": 4,
+   "note": "the knowledgebase's person tables (politician, musician, athlete, writer) and their words as they were before db/sync/sync_entity.py --verify --apply corrected them on 2026-12-03 (before.json: every column of each row, each word with its embedding), with the dry run, the apply log and the read-only plan",
+   "packed": "2026-12-03",
+   "packed_from": [
+    "prereasoner-scratch/kb-people-20261203"
+   ],
+   "parts": [
+    {
+     "bytes": 241678,
+     "path": "kb-people-20261203/part-0000.tar.zst",
+     "revision": "e80851abae870125e0c9d95a00f7ba383053d4c7",
+     "sha256": "8074917b97fbc3e65ec36b1b09e6b6067e1cd574d9e520889507a5121788ab90"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "kb-tables": {
    "bytes": 57344170,
    "exclude": [],
