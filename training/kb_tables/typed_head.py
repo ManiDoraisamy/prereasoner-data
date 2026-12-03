@@ -7,8 +7,10 @@ entry for a type it says nothing about, which then adds nothing to that type's l
 binary cross-entropy over its labelled training columns (a judged real-workbook column weighs REAL_WEIGHT drawn ones;
 positives weighed up to POSITIVE_MOST as head.py weighs them), with an L2 penalty, solved by L-BFGS from zero for each
 penalty of the grid; a type keeps the penalty whose validation loss is lowest. Its threshold is the lowest score that
-keeps PRECISION of its validation fires right, every validation column labelled for it read, a real one weighing
-REAL_WEIGHT drawn ones, with FIRES_LEAST right fires at least (``cut``).
+keeps a precision of its validation fires right, every validation column labelled for it read, a real one weighing
+REAL_WEIGHT drawn ones, with FIRES_LEAST right fires at least (``cut``). The precision, one for all types, is the one of
+PRECISIONS under which the validation columns' types (the most specific fired: typed_columns.most_specific) are right
+most often less wrong, each column by its weight (``net``).
 
 With ``--hidden H`` the named outputs sit on one hidden layer of H units (GELU) instead of the vector itself, fitted by
 AdamW for each weight decay of DECAYS, stopped on the validation loss; the decay whose validation loss is lowest is kept.
@@ -37,19 +39,21 @@ POSITIVE_MOST = 50.0
 PENALTIES = (1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6)
 DECAYS = (1e-4, 1e-3, 1e-2)                 # the hidden layer's weight decays (``--hidden``)
 EPOCHS, PATIENCE, BATCH = 80, 6, 2048
-PRECISION = 0.95
-INPUTS = ("rows.jsonl.gz", "order.json", "eval_texts.json")
+PRECISIONS = (0.95, 0.9, 0.85, 0.8)       # the precision each cut keeps, one for all types, chosen on validation
+INPUTS = ("rows.jsonl.gz", "order.json", "eval_texts.json", "implies.json")
 
 
-def cut(scores: np.ndarray, labels: np.ndarray, weights: np.ndarray) -> float:
-    """The lowest score at which PRECISION of the columns at or over it, each by its weight, are the type's, with
+def cut(scores: np.ndarray, labels: np.ndarray, weights: np.ndarray, target: float) -> float:
+    """The lowest score at which ``target`` of the columns at or over it, each by its weight, are the type's, with
     FIRES_LEAST of them right; 1.01 when none is: a type its validation shows too few columns of never fires (a cut
     read on three columns of polling organizations was 0.003, and it fired on every column of brands, 2026-12-03)."""
+    if not len(scores):
+        return 1.01
     order = np.argsort(-scores, kind="stable")
     right_weight = np.cumsum((labels * weights)[order])
     precision = right_weight / np.cumsum(weights[order])
     right = np.cumsum(labels[order])
-    ok = np.nonzero((precision >= PRECISION) & (right >= FIRES_LEAST))[0]
+    ok = np.nonzero((precision >= target) & (right >= FIRES_LEAST))[0]
     return float(scores[order[ok.max()]]) if len(ok) else 1.01
 
 
@@ -170,12 +174,33 @@ def main(argv: list[str]) -> int:
     val_labels = val_y.cpu().numpy().astype(bool)
     val_known = known[validation].cpu().numpy().astype(bool)
     val_real = real[validation].cpu().numpy()
-    thresholds, counts = {}, {}
+    from training.kb_tables.typed_columns import most_specific, under
+    below = under(json.loads((source / "implies.json").read_text(encoding="utf-8")))
+    row_weight = np.where(val_real, REAL_WEIGHT, 1.0)
+
+    def cuts(precision):
+        return {name: cut(val_scores[val_known[:, k], k], val_labels[val_known[:, k], k],
+                          np.where(val_real[val_known[:, k]], REAL_WEIGHT, 1.0), precision) for k, name in enumerate(types)}
+
+    def net(found):
+        """Right minus wrong, each column by its weight, of each validation column's type (the most specific fired)."""
+        vector, total = np.array([found[t] for t in types]), 0.0
+        for i in range(len(val_scores)):
+            fired = {t: float(val_scores[i, k]) for k, t in enumerate(types) if val_scores[i, k] >= vector[k]}
+            picked = most_specific(fired, below)
+            if picked is not None and val_known[i, types.index(picked)]:
+                total += row_weight[i] * (1.0 if val_labels[i, types.index(picked)] else -1.0)
+        return total
+
+    tried = {precision: cuts(precision) for precision in PRECISIONS}
+    nets = {precision: net(found) for precision, found in tried.items()}
+    precision = max(PRECISIONS, key=lambda p: (round(nets[p], 6), p))
+    thresholds = tried[precision]
+    print("validation right minus wrong by precision:", {p: round(v, 1) for p, v in nets.items()}, "kept", precision, flush=True)
+    counts = {}
     for k, name in enumerate(types):
         read = val_known[:, k]
         scores_k, labels_k = val_scores[read, k], val_labels[read, k]
-        weights_k = np.where(val_real[read], REAL_WEIGHT, 1.0)
-        thresholds[name] = cut(scores_k, labels_k, weights_k)
         fired = scores_k >= thresholds[name]
         counts[name] = {"positives": int(labels_k.sum()), "real_positives": int(labels_k[val_real[read]].sum()),
                         "negatives": int((~labels_k).sum()), "fired": int(fired.sum()), "right": int(labels_k[fired].sum()),
@@ -193,7 +218,8 @@ def main(argv: list[str]) -> int:
                  weight=state["2.weight"].T, bias=state["2.bias"])
     else:
         np.savez(out / "typed_head.npz", weight=weight.cpu().numpy().astype(np.float32), bias=bias.cpu().numpy().astype(np.float32))
-    meta = {"types": types, "thresholds": thresholds, "validation": counts, "precision": PRECISION, "hidden": hidden,
+    meta = {"types": types, "thresholds": thresholds, "validation": counts, "precision": precision, "hidden": hidden,
+            "precision_net": {str(p): round(v, 1) for p, v in nets.items()}, "hierarchy": below,
             "backbone": "bge-m3", "backbone_revision": BACKBONES["bge-m3"].revision, "head_tokens": 128,
             "training_rows": int((~validation).sum()), "validation_rows": int(validation.sum()), "device": device,
             "inputs": {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in INPUTS},

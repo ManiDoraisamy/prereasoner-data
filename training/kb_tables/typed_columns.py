@@ -171,6 +171,16 @@ def table_targets(table: str | None, implies: dict, asked: set[str]) -> dict[str
     return out
 
 
+def read_as_typed(header: str, cells: list[str]) -> str:
+    """A training column written as its type is read (engine/kb_columns.py typing_text's rule, every cell kept in its
+    order): each cell's head field when half its distinct cells write two or more parts."""
+    from engine.kb_columns import CELL_SHARE, head_field
+    distinct = set(cells)
+    heads = {cell: head_field(cell) for cell in distinct}
+    composite = sum(heads[cell] != cell for cell in distinct) >= CELL_SHARE * len(distinct) if distinct else False
+    return text(header, [heads[cell] for cell in cells] if composite else cells)
+
+
 def cells_of(column_text: str) -> tuple[str, list[str]]:
     """A written column's header and cells ("<header>: a; b; c")."""
     header, _mark, rest = column_text.partition(": ")
@@ -198,7 +208,7 @@ def noisy(names: list[str], draw: random.Random, held_out: set[str]) -> list[str
 
 def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path, real_path: Path | None = None,
           prominent_path: Path | None = None) -> None:
-    from engine.kb_columns import column_text
+    from engine.kb_columns import typing_text
     exp.mkdir(parents=True, exist_ok=True)
     labels = Labels(labels_dir)
     order = labels.order
@@ -222,8 +232,10 @@ def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path, real_path: Pa
     rows: list[dict] = []
 
     def add(split, source, kind, header, names, targets, real=False, written=None):
-        rows.append({"text": written if written is not None else text(header, names), "split": split, "source": source,
-                     "of": kind, "targets": targets, "real": real})
+        if written is not None:                  # a column already written: read again as its type is read
+            header, names = cells_of(written)
+        rows.append({"text": read_as_typed(header, names), "split": split, "source": source, "of": kind,
+                     "targets": targets, "real": real})
 
     for t in order:
         for split, count, key in (("train", COLUMNS, "train"), ("validation", VALIDATION_COLUMNS, "calibration")):
@@ -287,11 +299,11 @@ def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path, real_path: Pa
                 names = draw.sample(pool, min(TEST_CELLS, len(pool)))
                 confuser_columns.append({"of": kind, "values": names, "holds": sorted(t for t, v in column_targets(names, None, labels).items() if v)})
     multilingual = [json.loads(line) for line in (head_dir / "kb_heldout_multilingual.jsonl").open(encoding="utf-8") if line.strip()]
-    evaluation = {"t2": [column_text("", c["values"]) for c in tests["t2"]],
-                  "t3": [column_text(c["header"], c["values"]) for c in semtab],
-                  "confusers": [column_text("", c["values"]) for c in confuser_columns],
+    evaluation = {"t2": [typing_text("", c["values"]) for c in tests["t2"]],
+                  "t3": [typing_text(c["header"], c["values"]) for c in semtab],
+                  "confusers": [typing_text("", c["values"]) for c in confuser_columns],
                   "real": [row["text"] for row in rows if row["source"] == "real" and row["split"] == "validation"],
-                  "multilingual": [row["text"] for row in multilingual]}
+                  "multilingual": [read_as_typed(*cells_of(row["text"])) for row in multilingual]}
     with gzip.open(exp / "rows.jsonl.gz", "wt", encoding="utf-8", newline="\n") as sink:
         for row in rows:
             sink.write(json.dumps(row, ensure_ascii=False) + "\n")

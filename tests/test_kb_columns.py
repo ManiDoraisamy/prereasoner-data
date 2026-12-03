@@ -612,6 +612,26 @@ def test_a_cells_written_form_is_read_by_its_characters():
     assert parts("O'Brien") == ("P", ("O'Brien",))
 
 
+def test_a_vowel_sign_is_part_of_its_letter_not_a_separator():
+    """Devanagari, Tamil and Thai write vowels as combining marks after their letters. Read as punctuation, they split
+    one name into parts: "डानडोंग" (Dandong) was read as a composite cell whose entity was "डानड", and a column of
+    Hindi city names as a row type (2026-12-03). A mark belongs to its letter."""
+    parts = kb.cell_parts
+    assert parts("डानडोंग") == ("P", ("डानडोंग",)) and parts("ग्वांगयुआन") == ("P", ("ग्वांगयुआन",))
+    assert parts("சென்னை") == ("P", ("சென்னை",)) and parts("กรุงเทพมหานคร") == ("P", ("กรุงเทพมหานคร",))
+    assert parts("दोहा, क़तर") == ("P,P", ("दोहा", "क़तर"))
+    assert kb.head_field("Rock Island County, Illinois") == "Rock Island County" and kb.head_field("Puma[75]") == "Puma[75]"
+
+
+def test_a_composite_column_is_typed_by_the_entity_its_cells_name():
+    """A column of "Rock Island County, Illinois" is a column of counties: its type is read on each cell's head field,
+    not on the states that qualify them. Read whole, the typed head named it a state on 5 SemTab columns (2026-12-03).
+    A column most of whose cells write one part is read as it is."""
+    counties = ["Rock Island County, Illinois", "Cochise County, Arizona", "Montgomery County, Texas"]
+    assert kb.typing_text("", counties) == kb.column_text("", ["Rock Island County", "Cochise County", "Montgomery County"])
+    assert kb.typing_text("City", ["Paris", "Lyon", "Nice, France"]) == kb.column_text("City", ["Paris", "Lyon", "Nice, France"])
+
+
 class _Parts:
     """KbColumns as the split reads it: each part column's table by its header, each table's share, and the cells
     that are words of a table by meaning."""
@@ -949,6 +969,8 @@ TESTS = [
     test_a_columns_sql_type_is_its_family_widened_to_hold_every_cell,
     test_a_surrogate_key_is_no_knowledgebase_type,
     test_a_cells_written_form_is_read_by_its_characters,
+    test_a_vowel_sign_is_part_of_its_letter_not_a_separator,
+    test_a_composite_column_is_typed_by_the_entity_its_cells_name,
     test_a_composite_column_is_a_row_type_only_when_a_field_has_a_type,
     test_a_county_column_joins_the_state_table_through_its_state_field,
     test_a_composite_city_is_the_city_its_other_fields_name,

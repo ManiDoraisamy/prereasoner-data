@@ -141,8 +141,8 @@ def key_role(cells) -> str | None:
 
 def cell_parts(text) -> tuple[str, tuple[str, ...]]:
     """A cell's written form and its parts. Parts are separated by punctuation (any character that is neither a letter,
-    a digit nor a space) that does not stand between two letters or digits: "1,004,000", "BB-8" and "O'Brien" are one
-    part each. A currency symbol (Unicode category Sc) is a part of its own. Spaces never separate parts: "Peugeot 107"
+    a digit, a combining mark nor a space) that does not stand between two letters or digits: "1,004,000", "BB-8" and
+    "O'Brien" are one part each, and so is "डानडोंग", whose vowel signs are marks of its letters. A currency symbol (Unicode category Sc) is a part of its own. Spaces never separate parts: "Peugeot 107"
     and "New  Jersey" are one part each. The form writes each part as P, a currency symbol as S, between the separators:
     "Adair County, Kentucky" is ("P,P", ("Adair County", "Kentucky")) and "$1,004,000" is ("SP", ("$", "1,004,000"))."""
     text = str(text).strip()
@@ -156,7 +156,7 @@ def cell_parts(text) -> tuple[str, tuple[str, ...]]:
             parts.append(part)
 
     for at, char in enumerate(text):
-        if char.isalnum() or char.isspace():
+        if char.isalnum() or char.isspace() or unicodedata.category(char).startswith("M"):    # a mark is its letter's
             current.append(char)
         elif unicodedata.category(char) == "Sc":
             close()
@@ -169,6 +169,25 @@ def cell_parts(text) -> tuple[str, tuple[str, ...]]:
             form.append(char)
     close()
     return "".join(form), tuple(parts)
+
+
+def head_field(cell) -> str:
+    """The part of a cell that names its entity: its first part when it writes two or more (``cell_parts``: "Rock Island
+    County, Illinois" is "Rock Island County", "Liverpool (Walton)" is "Liverpool"), else the cell itself ("Puma[75]")."""
+    form, parts = cell_parts(cell)
+    kinds = [kind for kind in form if kind in "PS"]
+    return parts[kinds.index("P")] if len(kinds) >= 2 and "P" in kinds else str(cell).strip()
+
+
+def typing_text(header, cells) -> str:
+    """A column as its type is read: its text (``column_text``) over each cell's head field when CELL_SHARE of its
+    distinct cells write two or more parts, a composite cell naming the entity of its head field (``read_split``): a
+    column of "Rock Island County, Illinois" is a column of counties, not of the states that qualify them."""
+    distinct = sorted({str(cell).strip() for cell in cells if str(cell).strip()})
+    heads = {cell: head_field(cell) for cell in distinct}
+    composite = sum(heads[cell] != cell for cell in distinct)
+    return column_text(header, [heads[cell] for cell in distinct] if distinct and composite >= CELL_SHARE * len(distinct)
+                       else distinct)
 
 
 def field_types(reader, fields: list[tuple[str, list, bool]]) -> list[dict]:
