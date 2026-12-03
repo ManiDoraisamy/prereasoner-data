@@ -78,6 +78,27 @@ cell; a mark is its letter's now.
 Measured on sets frozen before any fit (spider/results/RESULTS.md, 2026-12-03); the gates of the experiment contract
 and what they showed are there, including the real-workbook gate the head does not pass against the old head.
 
+## The own-data path certifies a conversion only into a currency it could offer (2026-12-03)
+
+"Total order amount in KWD" over orders in euros and pounds was served 715, their plain sum, marked very likely wrong,
+where it must decline (tests/test_geo.py "a target outside sheet AND knowledgebase coverage declines, never a
+number"). A question that states the currency it wants goes to the routes that convert; with no rate for KWD they pass
+it to the own-data path, whose answer carries the registry's currency assessment (engine/calculations) only when the
+path could not have converted (`PoolSelection.converts` false). `converts` was true whenever the request's money
+columns can be read in some other currency, so the path trusted its own convert question, which offers only the
+currencies it can convert to (the knowledgebase's rate columns and the sheet's) and read KWD as "no conversion".
+
+- **The rule** (`engine/tables.py` `_path_converts`): the path converts when the request's money columns can be read
+  in another currency and the currency the question states, where it states one as its output
+  (`engine/currency_intent.py` `currency_conversion_target`, the registry's own rule), is among those it can offer.
+  For any other stated currency the registry's assessment is attached and decides, as for a request with no money
+  link: unmet, the answer declines. A currency the question keeps rows by ("how many orders in EUR") and a question
+  that states none read as before.
+- **How it showed.** The release builds of 8076ece6 and 3993f76c passed this check on 2026-12-03 (07:00 and 13:00
+  UTC); from about 15:00 UTC it failed on the same commits, in a fresh test conversation too: something outside the
+  code moved (the live suite asks the Decisions API and reads the knowledgebase as they are), and which was not found.
+  The rule does not depend on it.
+
 ## A total of plain records that a later line states again closes its table (2026-12-03)
 
 The EPA's national emissions tabs (fresh dev FD-0400 to FD-0405) list thirteen tier 1 source categories, their total,

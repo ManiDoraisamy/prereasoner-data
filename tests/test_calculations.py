@@ -715,7 +715,24 @@ def test_training_database_adapter_preserves_postgres_decimal():
        "training database imports must not replace PostgreSQL's exact NUMERIC caster")
 
 
+def test_a_stated_currency_the_path_cannot_offer_is_the_registrys_to_decide():
+    """"Total order amount in KWD" over orders in euros and pounds was served 715, their plain sum, marked very likely
+    wrong (tests/test_geo.py, 2026-12-03): the request's money columns could be read in some other currency, so the
+    own-data path trusted its convert question, which offers only the currencies it can convert to and read KWD as "no
+    conversion"; the registry's currency assessment, which declines, was skipped. The path certifies a conversion
+    only into a currency it could offer. Contrastive: a stated currency among its targets is its own to read.
+    Negative: a question that states no output currency (none, or a currency it keeps rows by) reads as before, and a
+    request with no money link never converts."""
+    from engine.tables import _path_converts
+    targets = ["AUD", "CAD", "CHF", "CNY", "EUR", "GBP", "INR", "JPY", "USD"]
+    assert not _path_converts("total order amount in KWD", targets)
+    assert _path_converts("total order amount in US dollars", targets) and _path_converts("total order amount in EUR", targets)
+    assert _path_converts("total order amount", targets) and _path_converts("how many orders in EUR", targets)
+    assert not _path_converts("total order amount in US dollars", ()) and not _path_converts("total order amount", [])
+
+
 TESTS = [
+    test_a_stated_currency_the_path_cannot_offer_is_the_registrys_to_decide,
     test_a_world_word_that_names_the_scope_is_not_the_answer,
     test_the_coverage_gate_reads_a_place_as_one_name,
     test_the_coverage_gate_reads_a_measure_named_in_other_words,

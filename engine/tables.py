@@ -506,7 +506,7 @@ class TableQuery:
         erred = said.kind == ERRED
         return PoolSelection(tuple(pool), ranking, None if erred else said.pick, said.mass,
                              said.pick if erred else None, said.kind == WARNED, said.uncertain, said.runner_up,
-                             said.probabilities, said.listed_programs, said.listed_rows, prepared.catalog, store, bool(targets),
+                             said.probabilities, said.listed_programs, said.listed_rows, prepared.catalog, store, _path_converts(question, targets),
                              said.alike, said.sure)
 
     @staticmethod
@@ -987,6 +987,19 @@ def owes_retry(response) -> bool:
     check = response.get("check") if isinstance(response, dict) else None
     return isinstance(check, dict) and check.get("level") == VERY_LIKELY_WRONG and check.get("state") == "erred" \
         and "retry" not in check
+
+
+def _path_converts(question, targets) -> bool:
+    """Whether the Decisions path's own convert question could read the currency the question wants its answer in
+    (PoolSelection.converts): the request's money columns can be read in another currency (``targets``), and the one
+    the question states, where it states one (engine/currency_intent.py currency_conversion_target, the registry's own
+    rule), is among them. A stated currency the path cannot offer is read "no conversion" by its convert question, and
+    the answer was served unconverted: "total order amount in KWD" over euros and pounds answered 715, their plain sum
+    (tests/test_geo.py, 2026-12-03). For those the registry's currency assessment decides, as it does for a request
+    with no money link."""
+    from engine.currency_intent import currency_conversion_target
+    stated = currency_conversion_target(question or "")
+    return bool(targets) and (stated is None or stated in set(targets))
 
 
 def erred_reason(read_as, confidence):
