@@ -5,8 +5,8 @@ TIMESTAMP, BOOLEAN, TEXT); a column's SQL type is the family most of its filled 
 all (``column_sql_type``), beside each type's share (``sql_type_shares``); a column holding TEXT that is a surrogate key is its PRIMARY KEY (``key_role``, read as serving
 reads it: never on a column of numbers, dates or booleans alone); a column that can name entities
 (``names_entities``) and is no key has the user-defined type of the knowledgebase table the typed column head
-names for it (``KbColumns.tables``, on stock bge-m3), and where its cells write several values together, the SQL row
-type ``read_split`` reads.
+names for it (``KbColumns.candidates``, on stock bge-m3: the first of its tables of which half its cells are words, as
+serving joins one), and where its cells write several values together, the SQL row type ``read_split`` reads.
 
 Deterministic and local: no Postgres and no outside model. Where serving asks the Decisions API (a cell meaning leaves
 unmatched: engine/knowledge_query.py ``_route_table``), this readout asks nothing: a row type's fields are matched to
@@ -14,7 +14,8 @@ a table's words by meaning alone (``KbColumns.nearest``).
 """
 from __future__ import annotations
 
-from engine.kb_columns import check_sample, column_sql_type, kb_columns, key_role, names_entities, read_split, sql_type, sql_type_shares
+from engine.kb_columns import (CELL_SHARE, check_sample, column_sql_type, kb_columns, key_role, names_entities, read_split,
+                               sql_type, sql_type_shares)
 
 ROWS_SHOWN = 24            # the rows whose cells the readout types one by one
 SHARE_DIGITS = 4
@@ -64,11 +65,15 @@ class DimensionModel:
         keys = [key_role(column) if share["TEXT"] else None for column, share in zip(filled, shares)]
         read = [at for at, column in enumerate(filled) if keys[at] is None and names_entities(column)]
         reader = _ByMeaning(kb_columns()) if read else None
-        named = reader.tables([(names[at], filled[at]) for at in read]) if read else []
-        types = {at: found for at, (found, _score) in zip(read, named) if found is not None}
+        named = reader.columns.candidates([(names[at], filled[at]) for at in read]) if read else []
+        likeliest = {at: found[0][0] for at, found in zip(read, named) if found}
+        # a column's type is the first of its tables of which half its cells are words, else its likeliest, as serving
+        # names it (engine/knowledge_query.py _route_table), its words read by meaning alone
+        types = {at: next((table for table, _score in found if reader.shares([(filled[at], table)])[0] >= CELL_SHARE),
+                          found[0][0]) for at, found in zip(read, named) if found}
         columns = []
         for at, name in enumerate(names):
-            split = read_split(reader, name, filled[at], types[at]) if at in types else None
+            split = read_split(reader, name, filled[at], likeliest[at]) if at in likeliest else None
             columns.append({"name": name,
                             "sql_type": column_sql_type(shares[at]) if filled[at] else None,
                             "sql_types": {kind: round(share, SHARE_DIGITS) for kind, share in shares[at].items()},

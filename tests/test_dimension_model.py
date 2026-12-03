@@ -38,6 +38,9 @@ class _Reader:
         self.read.extend(header for header, _cells in header_cells)
         return [self.named.get(header, (None, 0.9)) for header, _cells in header_cells]
 
+    def candidates(self, header_cells):
+        return [[found] if found[0] else [] for found in self.tables(header_cells)]
+
     def nearest(self, cells, table):
         return {cell: (cell, 1.0) for cell in cells if cell in self.words.get(table, ())}
 
@@ -190,10 +193,30 @@ def test_dimension_requests_run_side_by_side():
        f"two dimension requests are served at the same time (got {sent})")
 
 
+def test_a_columns_type_is_the_first_of_its_tables_whose_words_it_holds():
+    """'City: Paris; Lyon; Nice' fires administrative territorial entity first (city's cut is high) and city under it:
+    the readout names the first of its tables of which half its cells are words, city, as serving joins it; its
+    likeliest table names it where none holds half its cells."""
+    class Chain(_Reader):
+        def candidates(self, header_cells):
+            self.read.extend(header for header, _cells in header_cells)
+            return [[("administrative territorial entity", 0.97), ("city", 0.3)] if header == "City" else []
+                    for header, _cells in header_cells]
+    reader = Chain({}, {"city": {"Paris", "Lyon", "Nice"}})
+    with _Installed(reader):
+        columns = {column["name"]: column for column in dimension_module.DimensionModel().analyze(TABLE)["columns"]}
+    ok(columns["City"]["knowledgebase_type"] == "city", f"the first table whose words the column holds: {columns['City']}")
+    reader = Chain({}, {})
+    with _Installed(reader):
+        columns = {column["name"]: column for column in dimension_module.DimensionModel().analyze(TABLE)["columns"]}
+    ok(columns["City"]["knowledgebase_type"] == "administrative territorial entity", "none holds them: the likeliest")
+
+
 TESTS = [
     test_a_columns_sql_type_is_its_cells_majority_beside_each_types_share,
     test_a_surrogate_key_is_its_primary_key_and_no_knowledgebase_type,
     test_a_column_the_head_names_has_that_knowledgebase_type_and_a_silent_one_none,
+    test_a_columns_type_is_the_first_of_its_tables_whose_words_it_holds,
     test_a_composite_column_is_a_row_type_read_by_meaning_alone,
     test_a_table_with_no_column_that_names_entities_loads_no_knowledgebase_reader,
     test_dimension_requests_run_side_by_side,
