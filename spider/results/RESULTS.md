@@ -53,7 +53,11 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
     only; 3,470 Decisions answers for cells recorded in `regress/sets/semtab/calls/2026-12-03-typed-*`): cell entities
     precision .978 -> .998, recall .530 -> .546, F1 .688 -> .706, right 353,769 -> 364,353, wrong 7,925 -> 877; column
     types as named F1 .203 -> .222 (precision .247 -> .267, recall .173 -> .190), 384 columns named by the head, none
-    by the Decisions API (until now 299 by the head and 79 by the Decisions API).
+    by the Decisions API (until now 299 by the head and 79 by the Decisions API);
+  - the 12,165-row childcare file (fresh dev's six questions on it, through the served entry): six of six right, as
+    before; its first question 118.3 s (49.9 s waiting on the table's preparation) on an idle box, against 114.3 s
+    (47.9 s) for the head before it measured while the hermetic suites ran: level within this box's noise; the
+    deployed site's timing is read at the release's gate.
 - **A join's table**: read on the most specific fired type's table alone, SemTab's served cell entities fell from
   precision .978, recall .530 to .999, .397: 73,888 city cells and 21,755 county cells whose columns fired
   administrative territorial entity and not city or state joined nothing. A column now joins the first of its
