@@ -214,6 +214,42 @@
    "restore": "archive",
    "weights": "all"
   },
+  "kb-cols-20261203": {
+   "bytes": 140181947,
+   "exclude": [
+    "training/kb_tables/data/experiments/kbcols-20261203/code",
+    "training/kb_tables/data/experiments/kbcols-20261203-cuts/code",
+    "training/kb_tables/data/experiments/kbcols-20261203-heads/code",
+    "training/kb_tables/data/experiments/kbcols-20261203-items/code",
+    "training/kb_tables/data/experiments/kbcols-20261203-jobs/code",
+    "training/kb_tables/data/experiments/kbcols-20261203-prom/code",
+    "training/kb_tables/data/experiments/kbcols-20261203-real/code",
+    "training/kb_tables/data/experiments/kbcols-20261203-real-h/code"
+   ],
+   "files": 202,
+   "note": "the typed column head (2026-12-03): runs 1-6 and the hidden-layer variant (columns, fits, thresholds, scores, evaluations), the real-table and best-known-item lookups (items with sitelinks, class and occupation parents), the Decisions answers the evaluation recorded; run 5 (kbcols-20261203-jobs) promoted at weights revision 9750446c",
+   "packed": "2026-12-03",
+   "packed_from": [
+    "training/kb_tables/data/experiments/kbcols-20261203",
+    "training/kb_tables/data/experiments/kbcols-20261203-cuts",
+    "training/kb_tables/data/experiments/kbcols-20261203-heads",
+    "training/kb_tables/data/experiments/kbcols-20261203-items",
+    "training/kb_tables/data/experiments/kbcols-20261203-jobs",
+    "training/kb_tables/data/experiments/kbcols-20261203-prom",
+    "training/kb_tables/data/experiments/kbcols-20261203-real",
+    "training/kb_tables/data/experiments/kbcols-20261203-real-h"
+   ],
+   "parts": [
+    {
+     "bytes": 109507681,
+     "path": "kb-cols-20261203/part-0000.tar.zst",
+     "revision": "97570f132ad93334e3548b0d6095c54716d57886",
+     "sha256": "9e5f898fed6ee7e6ab2b812215f6a57549f1d9cb2586e222d9a157f216e317cd"
+    }
+   ],
+   "restore": "repo",
+   "weights": "all"
+  },
   "kb-tables": {
    "bytes": 57344170,
    "exclude": [],
