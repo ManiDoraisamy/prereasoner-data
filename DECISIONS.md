@@ -78,21 +78,6 @@ cell; a mark is its letter's now.
 Measured on sets frozen before any fit (spider/results/RESULTS.md, 2026-12-03); the gates of the experiment contract
 and what they showed are there, including the real-workbook gate the head does not pass against the old head.
 
-## Each table's title goes to the reading and the choice (2026-12-03)
-
-The FHWA's traffic volume trends (fresh dev FD-0424 to FD-0429) lay out three tabs alike, "Page 4" to "Page 6", each a
-different road system named only by its title line ("Table - 3. Changes on Rural Arterial Roads by Region and State",
-"Table - 4 ... Urban Arterial", "Table - 5 ... ALL Estimated Roads"). The records described each table by its tab, its
-line count and its columns, so "rural arterials" told the reading and the choice nothing; the scale call alone read
-the titles.
-
-- **The state** (`engine/program/closed.py` `sheet_state`, both records): each table's title where the sheet gives one
-  (its name, as the scale call reads it, clipped to TITLE_CHARS) beside its tab. A family of tabs has none: its tabs
-  have titles of their own, and the first one's named all of them. A table named by its tab alone is described as
-  before, so a workbook with no title line asks what it asked.
-- **Measured** (spider/results/RESULTS.md, same date): fresh dev 388 -> 395; messy, the demo, DataBench and
-  WikiTableQuestions exactly as before.
-
 ## A total of plain records that a later line states again closes its table (2026-12-03)
 
 The EPA's national emissions tabs (fresh dev FD-0400 to FD-0405) list thirteen tier 1 source categories, their total,
