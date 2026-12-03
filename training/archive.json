@@ -234,6 +234,29 @@
    "restore": "archive",
    "weights": "none"
   },
+  "kb-types-20261202": {
+   "bytes": 100196579,
+   "exclude": [
+    "training/kb_tables/data/experiments/kbdims-20261202/code",
+    "training/kb_tables/data/experiments/kbdims-20261202/inputs.tar"
+   ],
+   "files": 40,
+   "note": "the value-level knowledgebase types experiment (2026-12-02/03): Wikidata draws, bearers, subclass closures and lookups, the dataset and texts, the frozen tests, the fit (dims.npz, thresholds, scores), every evaluation's Decisions answers by body hash, T1-T6, T5 and the words arm's results",
+   "packed": "2026-12-03",
+   "packed_from": [
+    "training/kb_tables/data/experiments/kbdims-20261202"
+   ],
+   "parts": [
+    {
+     "bytes": 34160146,
+     "path": "kb-types-20261202/part-0000.tar.zst",
+     "revision": "074096bdf3999238b1c719c163195a6e0cb94d66",
+     "sha256": "5c8f89f2cfe512c6bb09b487f7c7727922d015b213de7224de3df997b3ddd76d"
+    }
+   ],
+   "restore": "repo",
+   "weights": "all"
+  },
   "keys": {
    "bytes": 116307583,
    "exclude": [],

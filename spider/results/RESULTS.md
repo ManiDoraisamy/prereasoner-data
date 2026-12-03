@@ -28,8 +28,8 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   cross-entropy, full-batch L-BFGS; the penalty chosen per type on calibration was the weakest offered (1e-6) for every
   type; each threshold the lowest score with 95% precision on calibration names, plus 0.01. Six types never reach 95%:
   city, athlete, politician, urban settlement, U.S. state, YouTube channel (they never fire). dims.npz b61b03e8.
-- **Measured** (training/kb_tables/dims_eval.py; every Decisions answer recorded by body hash in the experiment's
-  `calls`), right of n:
+- **Measured** (training/kb_tables/dims_eval.py at 22700d3a; every Decisions answer recorded by body hash in the
+  experiment's `calls`), right of n:
 
   | Set | n | Column head | Decisions API | Sigmoids |
   |---|---|---|---|---|
@@ -57,8 +57,17 @@ above Rome), and 35 of the 40 highest-scoring held-out names are cities. A perso
   ("30-10-2016 09:58", "2019-4", "12/1/2010 8:26": the parser and Decisions both read days), one column empty in the
   rows read, and StockCode ("85123A" beside "71053", read as INTEGER). Decisions read counts ("0", "79", "6892") and ids
   as TEXT and a survey's answer columns as BOOLEAN.
+- **Two more readings of the same sets, from the same records**: a value typed by knowledgebase membership alone (the
+  words check serving runs, `KbColumns.nearest`, no head and no Decisions call; only the 24 types whose tables hold
+  words can be named) is right on 1,646 single names, 116 columns, 44 of 300 SemTab columns and 493 confusers (T1 and
+  T2 flatter it: 1,102 of T1's names are knowledgebase words); the sigmoids' type where they fire and Decisions'
+  elsewhere is right on 156 SemTab columns, Decisions' own count: they win two musician columns ("Andy Kentt",
+  "Slaughter Joe") and lose two car-make columns ("Cadillac, Mercedes-Benz, Peugeot" as car model), and where they
+  differ otherwise they name human where Decisions names athlete or politician.
 - **Not kept**: no sigmoid is promoted, so nothing a served answer reads changes from them. The parser change is kept
-  (DECISIONS.md); on the 181 columns of the shipped demo datasets it routes no column differently.
+  (DECISIONS.md); on the 181 columns of the shipped demo datasets it routes no column differently; offline regression
+  PASS. The experiment's trainer, evaluator, tests and frozen sets are removed (training/kb_tables/dims*.py, lease.py,
+  tests/test_kb_dims.py, regress/sets/kb_types at 22700d3a); its data and records are in the archive.
 
 ## A run of years from the likeliest column to any other listed, held on a family's tabs: fresh dev 384 -> 385 (FD-0438), none lost (2026-12-02)
 
