@@ -5,6 +5,30 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The knowledgebase's person tables checked against Wikidata, row by row (2026-12-03)
+
+The owner's order (2026-12-03): delete the wrong rows of the person tables, or fix them. knowledgebase."politician"
+held fifteen football coaches, "musician" Ottoman sultans, their consorts and Taiwanese film directors, and "athlete"
+singers, film directors and obscure namesakes of the athletes a sheet named. None of the three is maintained
+(`knowledgebase.schedule` has no row for them): they are what serving's request-time lazy fill wrote until 2026-09-04
+(`engine/knowledge_sync.py`, removed in 23542527). It put each cell's resolved item into the table its column was
+routed to and never checked the item; the words kept the cell as written ("Malhun" for Malhun Hatun, "2nd" for Robert
+Peel, "Emine" for Eminem). The rebuild of that date replaced city and country and left these.
+
+`db/sync/sync_entity.py --label T --verify [--apply]` checks every row of knowledgebase."T" against Wikidata: a row
+stays when its item is of the type (an occupation is a human's who holds it, through subclasses); a row whose cell most
+often names another item of the type is replaced by it (an obscure Curtis Martin by the running back, "Aaron Crow" by
+the pitcher); a human that a cell names, and that is the best-known item of that name, moves to the tables of ours it
+belongs to (Celine Dion to musician, Murad II to politician, film directors to human); the rest are removed, with every
+word that is no name of its row's item. The new rows are written first and the deletes last, so a failure part way
+deletes nothing. Wikidata now writes many items' one name in the language-neutral `mul`, not in English: the sync reads
+a label in either (Timbaland's row had been written with no name). On 2026-12-03: politician 15 rows to 13 (the
+coaches to athlete; Ottoman sultans in), musician 49 to 19 (the singers from athlete in; sultans and film directors
+out), athlete 119 to 86 (nine namesakes replaced, singers and directors out, the coaches in), writer 0 to 9, human
+8,534 to 8,556; 32 people no cell named for sure removed, every word that was no name of its row gone. The tables and
+their words as they were, the dry run and the apply log are in the archive (group `kb-people-20261203`). Serving's word
+vectors (`engine/data/kb_words`) are an export of the words and change only at their next promotion.
+
 ## The typed column head's columns are labelled by their cells' own items and audited before any lease; a cut is one half at least (2026-12-03)
 
 The owner's order (2026-12-03): check every token of the head's training columns, fix everything at once, then fit.
