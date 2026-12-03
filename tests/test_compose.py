@@ -171,6 +171,30 @@ def test_values_inside_an_unrelated_key_are_no_key_by_inclusion_alone():
         assert probability < ASK_FLOOR or value >= VALUE_FLOOR, (pair, held[pair])
 
 
+def test_a_measure_inside_an_id_range_is_told_from_a_reference_by_its_header():
+    """Six order lines whose units (1 to 3) all fall inside the customers' ids (1 to 4), and the same six with a
+    customer id of the same values: by their values the two columns are one. The key head reads what the child's header
+    says of itself (engine/relations.py KeyHead.reference, the feature child_reference): the reference is a key by
+    the head alone, the measure is not, and the header reading stands lower for the measure. Before that reading the
+    head fitted on the judged keys held BIRD's sales.quantity -> customers.customerid at 0.86 and cars' data.horsepower
+    -> price.id at 0.95, and the regression suite's order_items.qty -> warehouse.wh_id at 0.98 (2026-12-03)."""
+    from engine.relations import FEATURES, key_head, key_pairs, key_probabilities
+    customers = {"name": "customers", "columns": ["id", "name"], "rows": [[1, "Holmes"], [2, "Clouseau"], [3, "Lupin"], [4, "Poirot"]]}
+    lines = [[101, 1, 100], [102, 2, 310], [103, 3, 180], [104, 1, 20], [105, 2, 5], [106, 3, 7]]
+    measure = {"name": "orders", "columns": ["order_id", "units", "amount"], "rows": lines}
+    reference = {"name": "orders", "columns": ["order_id", "customer_id", "amount"], "rows": lines}
+    threshold = key_head().threshold
+    as_measure = key_probabilities([measure, customers])[("orders", "units", "customers", "id")][0]
+    as_reference = key_probabilities([reference, customers])[("orders", "customer_id", "customers", "id")][0]
+    assert as_reference >= threshold > as_measure, (as_reference, as_measure, threshold)
+    read = {}
+    for tables in ([measure, customers], [reference, customers]):
+        pairs, matrix = key_pairs(tables)
+        for (child, _parent), row in zip(pairs, matrix):
+            read[child.name] = float(row[FEATURES.index("child_reference")])
+    assert read["units"] < 0.3 < read["customer_id"], read
+
+
 def test_tabs_with_the_same_columns_are_not_foreign_keys_of_each_other():
     # A customer's Keyword Stats workbook (2026-10-02): the Checklist and Inspection tabs are two exports of
     # one keyword-planner layout, and ingest linked Checklist."Avg. monthly searches" to the unique values of
@@ -1164,6 +1188,7 @@ TESTS = [
     test_string_fk_joins_uploaded_tables_for_a_world_query,
     test_non_unique_parent_is_not_a_spurious_foreign_key,
     test_values_inside_an_unrelated_key_are_no_key_by_inclusion_alone,
+    test_a_measure_inside_an_id_range_is_told_from_a_reference_by_its_header,
     test_tabs_with_the_same_columns_are_not_foreign_keys_of_each_other,
     test_one_table_or_copies_of_one_export_profile_no_column_for_keys,
     test_name_signaled_foreign_keys_still_resolve,

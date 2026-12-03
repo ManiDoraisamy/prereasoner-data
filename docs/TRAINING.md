@@ -62,8 +62,11 @@ can be independently recreated byte for byte.
 `training/kb_tables/` builds columns labelled by their items' Wikidata classes, fits the typed column head on stock bge-m3, and
 builds the knowledgebase's word vectors and their calibrated floors; `training/kb_tables/promote.py` is the one
 writer of `engine/data/kb_table_head.{npz,json}` and `engine/data/kb_words/`. `training/keys/` computes the key
-head's features on Spider's and BIRD's training databases in three readings, fits it and measures it served;
-`training/keys/promote.py` is the one writer of `engine/data/key_head.json`.
+head's features on Spider's and BIRD's training databases in three readings, fits it (its reading of a child header
+first, then the trees) and measures it served. A key is true when its database declares it or two judges both call it
+real (`training/keys/data/inputs/judge/`, the archive group `keys-20261203`); `training/keys/audit.py` must pass on the labels a
+head was fitted on (no fitted candidate the fit itself holds a key is left labelled none unjudged) before
+`training/keys/promote.py`, the one writer of `engine/data/key_head.json`, installs it.
 
 ### Own-data readers (`training/readers/`, removed 2026-11-20)
 

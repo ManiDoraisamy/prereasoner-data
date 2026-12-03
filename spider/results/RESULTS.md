@@ -9,6 +9,84 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The key head fitted on judged keys with a reading of the child's header: on the held-out halves of Spider's and BIRD's training databases, served as before (the head at 0.95, then the Decisions API), 1,458 keys right and 50 wrong over the eight readings against 1,270 and 46; alone, with no Decisions call, 1,363 and 18, against the Decisions API alone at 1,256 and 98 (2026-12-03)
+
+At the commit that lands it (`engine/relations.py`, `training/keys/`, `engine/data/key_head.json` sha256 a8219a12...,
+experiment k7). The owner asked why the head alone had never been measured against the Decisions API alone, and
+ordered every training label checked before any fit. No GPU: the head is trees and one logistic layer, fitted on CPU.
+
+**What was wrong with the labels.** A key was true when its database declares it; only the undeclared pairs a detector
+found on Spider's HELD-OUT half had ever been judged (375 pairs, 2026-11-30). So the fitted half taught real keys as
+none (hr_1 `departments.location_id -> locations.location_id`, car_retails `orderdetails.ordernumber ->
+orders.ordernumber`, movies_4 `movie_keywords.movie_id -> movie.movie_id`), the head held `apartment_bookings.apt_id
+-> apartments.apt_id` at 0.32 and `department.mgr_ssn -> employee.ssn` (three nine-digit numbers, all held) at 0.06,
+and BIRD's held-out "wrong" keys were mostly real ones: of the 30 the served detector was charged with, 3 are wrong.
+
+**Judging.** 819 undeclared pairs that look like keys, of both corpora and both halves, each read by two judges
+(Claude Opus 5.5 and Claude Fable 5.2, one database's tables beside each pair, `training/keys/data/inputs/judge/`
+INSTRUCTIONS.md, chunks 03 to 09): pairs the parent holds under the same header, pairs either head or the Decisions
+API takes, and, after each refit, the fitted negatives the fit itself holds a key out of fold. Both judges right 150,
+both wrong 522, 147 undecided (mostly one-to-one detail tables: mondial_geo's `politics` beside `country`), left
+out of the fit and counted apart. Sixty pairs of the 2026-11-30 judging were read again blind: the 30 wrong ones wrong
+again, 25 of the 30 right ones right and 5 undecided under the one-to-one clause, none reversed; their earlier verdicts
+stand. `training/keys/audit.py` now fails a fit that leaves a fitted candidate it holds at 0.3 or more labelled none
+unjudged, and `promote.py` refuses a head without that audit (four rounds of judging until it passed).
+
+**The header reading.** Refitted on the judged labels alone (k6), the head found more keys but held a measure whose
+few small values fall inside an id range a key: BIRD's `sales.quantity -> customers.customerid` 0.86, cars'
+`data.horsepower -> price.id` 0.95, and the regression suite's six-row `order_items.qty -> warehouse.wh_id` 0.98 (0.92
+before). Rival tables are not what it lacked (0.93 with two more tables holding the values). It lacked what the
+child's header says of itself: the feature `child_reference`, a logistic reading of the header's bge-m3 vector
+fitted on the fitted half's child columns (a key's child or not), out of fold by database for the trees. It reads
+qty 0.07, quantity 0.10, amount 0.09, customer id 0.70, store id 0.60. With it (k7): `qty -> wh_id` 0.51, a 0/1 flag
+inside a two-row lookup 0.52, and six order lines' `customer_id -> customers.id` 0.998.
+
+**Held out** (70 Spider databases, 394 true keys: declared and judged real; 35 of BIRD, 226), right / wrong, every
+reading through `python -m training.keys.measure k7` (the production head through
+`training/keys/data/k7/scripts/keys_measure_old.py`, which runs the trees of eb308f7d on the same matrix; the judged
+pairs, the fit, its audit and every report are the archive's group `keys-20261203`):
+
+| reading | production: the old head at 0.95, then the API | the Decisions API alone | the new head alone at 0.75 | the new head at 0.95, then the API (promoted) | at 0.75, then the API |
+|---|---|---|---|---|---|
+| Spider, as they are | 303 / 5 | 299 / 12 | 279 / 0 | 308 / 3 | 310 / 3 |
+| Spider, key values written another way | 300 / 3 | 281 / 11 | 276 / 0 | 303 / 4 | 304 / 4 |
+| Spider, and neutral key headers | 174 / 14 | 155 / 20 | 187 / 4 | 196 / 11 | 214 / 12 |
+| Spider, every table cut to 8 rows | 141 / 7 | 137 / 13 | 200 / 4 | 212 / 6 | 218 / 6 |
+| BIRD, as they are | 110 / 3 | 120 / 8 | 126 / 4 | 132 / 5 | 135 / 7 |
+| BIRD, key values written another way | 106 / 3 | 115 / 8 | 126 / 4 | 134 / 6 | 136 / 8 |
+| BIRD, and neutral key headers | 86 / 5 | 96 / 12 | 109 / 4 | 111 / 9 | 120 / 11 |
+| BIRD, every table cut to 8 rows | 50 / 6 | 53 / 14 | 60 / 2 | 62 / 6 | 66 / 5 |
+| all eight | 1,270 / 46 | 1,256 / 98 | 1,363 / 18 | 1,458 / 50 | 1,503 / 56 |
+
+- **The Decisions API alone** is `--head-floor 1.01 --ask-floor 0`: the head takes no key and every candidate holding
+  0.9 of the child's values is asked about (asked about every candidate, `--value-floor 0.5`: Spider as they are
+  297 / 21). The head alone finds more keys than it on six readings and makes fewer wrong ones on all eight; on
+  Spider's two readings with their own headers it finds 279 and 276 with none wrong against 299 and 281 with 12 and
+  11 (as they are at 0.30, by the fit's own sweep: 300 / 8).
+- **Served as before** (one changed variable, the head): more keys on every reading, most on small tables (8 rows:
+  141 -> 212), wrong keys level in all (46 -> 50; BIRD's three fuller readings 11 -> 20, Spider's 29 -> 24). The
+  Decisions calls of the eight readings: 596 -> 360.
+- **The head alone**, with no Decisions call for keys, finds 93 more keys than production over the eight readings
+  with 28 fewer wrong, and 24 fewer on each of Spider's two readings with their own headers. Dropping the call is a
+  change of the detector's design, not made here.
+- The operating points are read on the held-out halves, as on 2026-11-30: there is no third split. 0.95 is the
+  threshold production served; the fit's own out-of-fold choice moved between 0.65 and 0.75 across the judging rounds.
+- **Seeds.** The fit's early stopping holds a seeded tenth out: seeds 0, 1 and 2 alone at 0.75, by the fit's own
+  sweep, find 279, 281 and 282 of Spider's keys as they are with none wrong, and 127, 128 and 124 of BIRD's with 4, 3
+  and 4 (the head before, under the labels of 2026-11-30: 158 / 0 at 0.95, 265 / 4 at 0.65).
+- **What the judges saw in the sources** (kept as the databases have them): mondial_geo's and works_cycles' tables
+  with their header as a data row, mondial_geo's `geo_island` with shifted columns, composite declared keys listed a
+  column at a time (`takes.sec_id -> section.sec_id`), two pairs declared both ways (beer_factory, movie_platform),
+  cars' `data.ID -> price.ID` declared the wrong way round.
+- **As served.** `tests.test_compose` on a live Postgres 46 of 46 with the new case (six order lines: `units ->
+  customers.id` under the threshold, `customer_id -> customers.id` over it); the hermetic `tests.run_all` and
+  `regress.run_regression --offline` pass. The demo gate (`tests.test_datasets`, live): its 92 prompts and follow-ups
+  pass (14 chat follow-ups are the browser's), and its requests ask the Decisions API about a key 3 times where they
+  asked 5. The dev replay (`regress.run_dev_decisions --sets messy,freshdev`, recorded answers): messy 120 at exact
+  parity, fresh dev 507 with the one question HEAD already reads off its reference (FD-0510, its choice
+  probabilities), no call missing, so no question's records moved. Not measured: a real workbook of several
+  related tables whose keys nobody declared; neither set holds one with judged keys.
+
 ## The typed column head's training columns audited and rebuilt: on the real workbook columns, now a test no fit and no cut reads, 85 right and 35 wrong against the Decisions API's 88 and 30; as served it joins what the head in production joins; not promoted (2026-12-03)
 
 - **The audit** (the owner's order, 2026-12-03: every token of the training columns checked, everything fixed at once,

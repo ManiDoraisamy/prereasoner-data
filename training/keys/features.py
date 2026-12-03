@@ -11,10 +11,19 @@ the features are the served ones. The bge-m3 vectors of the names and text cells
 experiment's store (vectors.npz with vectors.json, float16 unit rows; engine/prepared.py WORD_ENCODER), encoded by the
 stock reader (engine/program/stock.py) for texts it does not hold yet.
 
-A label is True for a declared key and, on Spider, for one both judges call real (data/inputs/judge/); ``verdicts``
-holds the judges' agreed verdict of each judged pair ("right", "wrong" or "undecided").
+A key is true when the database declares it or both judges call it real (data/inputs/judge/: the undeclared pairs
+that look like keys, of both corpora and both halves, each read by two judges beside its database's tables); ``verdicts``
+holds the judges' agreed verdict of each judged pair ("right", "wrong" or "undecided"). The fit reads its labels from
+``truth`` and leaves an undecided pair out (training/keys/fit.py). Until 2026-12-03 only the pairs a detector found on
+Spider's held-out half were judged, so the fitted half taught real keys as none: hr_1's departments.location_id ->
+locations.location_id, car_retails' orderdetails.ordernumber -> orders.ordernumber.
 
-usage: python -m training.keys.features EXPERIMENT          (writes data/EXPERIMENT/features.npz and features.json)"""
+The feature ``child_reference`` is left empty here: it is the head's own reading of the child header's vector
+(engine/relations.py KeyHead.reference), which the fit learns. Each candidate's header vector is kept instead
+(headers.npz, the row's ``header`` its place in it), for training/keys/fit.py to fit that reading on.
+
+usage: python -m training.keys.features EXPERIMENT          (writes data/EXPERIMENT/features.npz, features.json and
+                                                             headers.npz)"""
 from __future__ import annotations
 
 import argparse
@@ -103,16 +112,26 @@ def verdicts() -> dict:
 
 
 def truth() -> dict:
-    """{(corpus, database): its true keys}: the declared ones, and on Spider the judged-real ones."""
+    """{(corpus, database): its true keys}: the declared ones and the judged-real ones (no two databases share a name)."""
     judged = verdicts()
-    out = {}
+    out, seen = {}, set()
     for corpus in CORPORA:
         for db in databases(corpus):
-            keys = {key(*declared) for declared in db["keys"]}
-            if corpus == "spider":
-                keys |= {k[1:] for k, v in judged.items() if v == "right" and k[0] == db["db"]}
-            out[(corpus, db["db"])] = keys
+            if db["db"] in seen:
+                raise ValueError(f"two databases are named {db['db']}: a judged pair names its database alone")
+            seen.add(db["db"])
+            out[(corpus, db["db"])] = ({key(*declared) for declared in db["keys"]}
+                                       | {k[1:] for k, v in judged.items() if v == "right" and k[0] == db["db"]})
     return out
+
+
+def labels_identity() -> str:
+    """The sha256 of the labels a head is fitted on and scored against: every true key and every pair the judges left
+    undecided. A fitted head records it (training/keys/fit.py), and the audit that passed must name the same one
+    (training/keys/audit.py, promote.py)."""
+    held = {"true": sorted([corpus, name, *k] for (corpus, name), keys in truth().items() for k in keys),
+            "undecided": sorted([*item] for item, verdict in verdicts().items() if verdict == "undecided")}
+    return hashlib.sha256(json.dumps(held, sort_keys=True).encode()).hexdigest()
 
 
 class Store:
@@ -156,8 +175,8 @@ def main(argv: list[str] | None = None) -> None:
     folder = DATA / args.experiment
     store = Store(folder)
     prepared.WORD_ENCODER = store                  # the request's words read from the store (no request database here)
-    labels = truth()
     rows, matrices = [], []
+    headers: dict[bytes, int] = {}                 # each distinct child header's vector -> its place in headers.npz
     started = time.time()
     for corpus in CORPORA:
         for mode in READINGS:
@@ -165,17 +184,24 @@ def main(argv: list[str] | None = None) -> None:
                 tables = reading(db, mode)
                 norm = normalize_tables([{"name": t["name"], "columns": t["columns"], "rows": t["rows"]} for t in tables])
                 index = {table["name"]: at for at, table in enumerate(norm)}
-                pairs, matrix = key_pairs(norm)
-                expected = labels[(corpus, db["db"])]
-                for child, parent in pairs:
+                read = []
+
+                def keep(vector) -> float:
+                    read.append(np.asarray(vector, dtype=np.float16).tobytes())
+                    return float("nan")
+
+                pairs, matrix = key_pairs(norm, reference=keep)
+                for (child, parent), vector in zip(pairs, read, strict=True):
                     a, b = tables[index[child.table]], tables[index[parent.table]]
                     k = key(a["name"], a["original"][child.position], b["name"], b["original"][parent.position])
-                    rows.append({"corpus": corpus, "mode": mode, "db": db["db"], "key": list(k), "label": k in expected})
+                    rows.append({"corpus": corpus, "mode": mode, "db": db["db"], "key": list(k),
+                                 "header": headers.setdefault(vector, len(headers))})
                 matrices.append(matrix)
             print(f"{corpus} {mode}: {len(rows)} pairs, {len(store.vectors)} vectors, {time.time() - started:.0f} s", flush=True)
     store.save()
     folder.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(folder / "features.npz", x=np.vstack(matrices))
+    np.savez_compressed(folder / "headers.npz", vectors=np.stack([np.frombuffer(vector, dtype=np.float16) for vector in headers]))
     (folder / "features.json").write_text(json.dumps({"features": list(FEATURES), "rows": rows}), encoding="utf-8")
     print("done", len(rows), "pairs", file=sys.stderr)
 

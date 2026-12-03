@@ -354,7 +354,7 @@ FEATURES = (
     "child_first", "parent_first", "parent_first_key", "parent_keys",
     "gram_table", "gram_column", "gram_both", "gram_in_table", "gram_in_column", "same_header", "gram_own", "gram_parent_own",
     "name_table", "name_column", "name_both", "name_own", "name_parent_own", "name_rank",
-    "rivals", "share_gap", "popularity",
+    "rivals", "share_gap", "popularity", "child_reference",
 )
 
 
@@ -398,14 +398,20 @@ def _pair(child: _Column, parent: _Column, own: frozenset, parent_table: frozens
     }
 
 
-def key_pairs(tables) -> tuple[list[tuple[_Column, _Column]], np.ndarray]:
+def key_pairs(tables, reference=None) -> tuple[list[tuple[_Column, _Column]], np.ndarray]:
     """Every candidate key of ``tables`` — a child column with two or more distinct values, a parent column of another
     table whose cells are all filled and all distinct and that holds CANDIDATE_SHARE or more of the child's values by
     format or meaning, the two tables of different layouts (tabs with one set of columns are copies of one export,
     never parent and child) — and its features (FEATURES), one row each. The names' similarities are the cosines of
     their bge-m3 vectors (engine/prepared.py input_vectors): the child's header to the parent's table name, to the parent column's header,
     to both ("<table> <header>") and to its own table's name; the parent's header to its table's name; and how far the
-    parent's table names the child's header ahead of the best other table, the child's own included. Tables of one
+    parent's table names the child's header ahead of the best other table, the child's own included. ``child_reference``
+    is what the child's header says of itself: the probability the key head's linear reading of its bge-m3 vector gives
+    that a column so headed refers to another table's rows (``KeyHead.reference``; ``reference``: another reading of
+    the vector, which training/keys/features.py passes to keep the vectors the head is fitted on). A measure's few
+    small values fall inside an unrelated table's ids as a real reference's do, and only its header tells them apart:
+    without this reading the head held sales.quantity -> customers.customerid at 0.86 and data.horsepower -> price.id at
+    0.95 (2026-12-03). Tables of one
     layout (a request of one table) hold no candidate, and no column is profiled: profiling a 12,165-row table's
     columns took 4.3 s of its first question on production (2026-12-01)."""
     layouts = [layout(table["columns"]) for table in tables]
@@ -439,8 +445,10 @@ def key_pairs(tables) -> tuple[list[tuple[_Column, _Column]], np.ndarray]:
         at = {text: i for i, text in enumerate(texts)}
         vectors = _vectors(texts)
         similarity = vectors @ vectors.T
+        reference = reference or key_head().reference
         for row, (child, parent), (a, b) in zip(rows, pairs, ends):
             header = at[child.name]
+            row["child_reference"] = float(reference(vectors[header]))
             others = [similarity[header, at[title]] for t, title in enumerate(titles) if t != b]
             row["name_table"] = float(similarity[header, at[titles[b]]])
             row["name_column"] = float(similarity[header, at[parent.name]])
@@ -468,7 +476,8 @@ def key_pairs(tables) -> tuple[list[tuple[_Column, _Column]], np.ndarray]:
 
 class KeyHead:
     """The fitted trees (engine/data/key_head.json, written by training/keys/promote.py): each tree's nodes as arrays,
-    a node going left when its feature is at most its threshold (a missing feature goes the side the fit sent it)."""
+    a node going left when its feature is at most its threshold (a missing feature goes the side the fit sent it); and
+    the linear reading of a header's vector that fills the feature ``child_reference`` (``reference``)."""
 
     def __init__(self, path=KEY_HEAD):
         held = json.loads(path.read_text(encoding="utf-8"))
@@ -476,9 +485,17 @@ class KeyHead:
             raise ValueError(f"{path.name} was fitted on other features than engine/relations.py FEATURES")
         self.threshold = float(held["threshold"])
         self.baseline = float(held["baseline"])
+        self.weights = np.asarray(held["reference"]["weights"], dtype=np.float64)
+        self.bias = float(held["reference"]["bias"])
         self.trees = [{name: np.asarray(tree[name], dtype=np.float64 if name in ("threshold", "value") else np.int64)
                        for name in ("feature", "threshold", "left", "right", "value", "missing_left")} for tree in held["trees"]]
-        self.meta = {key: value for key, value in held.items() if key != "trees"}
+        self.meta = {key: value for key, value in held.items() if key not in ("trees", "reference")}
+
+    def reference(self, vector: np.ndarray) -> float:
+        """The probability that a column whose header has this bge-m3 vector refers to another table's rows: the head's
+        linear reading of the vector, fitted on the child columns of the training databases' keys beside their other
+        candidate child columns (training/keys/fit.py)."""
+        return float(1.0 / (1.0 + np.exp(-(float(np.asarray(vector, dtype=np.float64) @ self.weights) + self.bias))))
 
     def probability(self, matrix: np.ndarray) -> np.ndarray:
         raw = np.full(len(matrix), self.baseline)

@@ -2,8 +2,10 @@
 engine/data/key_head.json, tracked in git and pinned in engine/data/weights_manifest.json's committed_artifacts: the
 one writer of engine/data/key_head.json.
 
-The candidate must hold engine/relations.py FEATURES in their order, a threshold inside (0, 1), its trees, and the
-held-out scores it was fitted with (its provenance); engine/relations.py KeyHead must load it.
+The candidate must hold engine/relations.py FEATURES in their order, a threshold inside (0, 1), its trees, its header
+reading, and the held-out scores it was fitted with (its provenance); engine/relations.py KeyHead must load it; and its
+experiment's audit (training/keys/audit.py, data/<experiment>/audit.json) must have passed on the labels it was fitted
+on.
 
 Rollback: git checkout the previous engine/data/key_head.json and weights_manifest.json together.
 
@@ -18,6 +20,7 @@ from pathlib import Path
 from engine.artifact_provenance import json_artifact_bytes, sha256_file, validate_weight_bundle
 from engine.config import DATA_DIR as RUNTIME_DIR
 from engine.relations import FEATURES, KeyHead
+from training.keys.features import DATA
 
 NAME = "key_head.json"
 
@@ -30,8 +33,17 @@ def gate(candidate: dict) -> list[str]:
         problems.append("the threshold is not inside (0, 1)")
     if not candidate.get("trees"):
         problems.append("the candidate holds no trees")
-    if not (candidate.get("provenance") or {}).get("held_out"):
+    provenance = candidate.get("provenance") or {}
+    if not provenance.get("held_out"):
         problems.append("the candidate records no held-out scores")
+    if not (candidate.get("reference") or {}).get("weights"):
+        problems.append("the candidate holds no header reading")
+    audit = DATA / str(provenance.get("experiment")) / "audit.json"
+    passed = json.loads(audit.read_text(encoding="utf-8")) if audit.exists() else {}
+    if not passed.get("ok"):
+        problems.append(f"no passed audit of its labels ({audit}): run python -m training.keys.audit")
+    elif passed.get("labels") != provenance.get("labels") or passed.get("head") != provenance.get("name"):
+        problems.append("the audit that passed read other labels, or another fit, than the candidate's")
     return problems
 
 
