@@ -42,7 +42,9 @@ from engine.trace import drain_request
 
 WEB_ROOT = Path(config.__file__).resolve().parent.parent / "web" / "public"
 MAX_BODY = 30 * 1024 * 1024
-CHAT_TIMEOUT_SECONDS = 240
+# A turn: the engine's longest reply and the model's rounds around it, within the chat service's 300 s request
+# timeout (infra/orchestrator.tf).
+CHAT_TIMEOUT_SECONDS = engine_client.DEFAULT_TIMEOUT + 40
 CHAT_GATE = RequestGate(requests=10, window_seconds=60, in_flight=8)
 # The in-flight bound is per process across all users: one let a second user's sidebar open fail
 # while any suggestion call ran (2026-10-04).
@@ -412,7 +414,7 @@ class H(BaseHTTPRequestHandler):
                     self._send(exc.status_code, json_dumps({"error": str(exc)})); return
                 body = self.rfile.read(n) if n else None
                 headers["content-type"] = self.headers.get("content-type", "application/json")
-            r = httpx.request(method, url, content=body, headers=headers, timeout=180)
+            r = httpx.request(method, url, content=body, headers=headers, timeout=engine_client.DEFAULT_TIMEOUT)
             self._send(r.status_code, r.content,
                        r.headers.get("content-type", "application/json"))
         except Exception as e:  # noqa: BLE001

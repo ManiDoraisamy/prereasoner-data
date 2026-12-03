@@ -5,6 +5,18 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The chat waits for the engine as long as an engine reply can take (2026-12-03)
+
+The chat gave up on the engine at 180 s (`mcp_server/engine_client.py` `DEFAULT_TIMEOUT`, and the `/api` proxy's own
+180 s in `orchestrator/server.py`) while the engine works for 240 s and replies within 10 s more: the hospital
+workbook's first question failed in the chat with the engine still answering it (the column limit's entry, 2026-12-02).
+The engine's budget is now one definition, `engine/request_deadline.py` `SECONDS` (240) and `CLEANUP_SECONDS` (10);
+every caller waits `REPLY_SECONDS` (250), and a chat turn `CHAT_TIMEOUT_SECONDS` (290: the engine's reply and the
+model's rounds around it), under both Cloud Run services' 300 s request timeout. `tests/test_orchestrator_unit.py`
+checks the four against each other and the terraform. The `ENGINE_HTTP_TIMEOUT` override, set nowhere, is removed.
+No answer changes; a question the engine answers between 180 and 250 s is served instead of failed. The column limit
+stays 256 until a wide workbook's first question lands well inside the chat's wait, now 250 s.
+
 ## A cell's SQL type is the sheet compiler's reading of it; a column's is its family, widened (2026-12-03)
 
 `engine/kb_columns.py` `sql_type` read a cell by a parser of its own (`parse_decimal` and an ISO date pattern) beside

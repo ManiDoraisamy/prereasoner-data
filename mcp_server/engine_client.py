@@ -20,10 +20,9 @@ from typing import Any
 
 import httpx
 
-from engine import request_timing
+from engine import request_deadline, request_timing
 
-# Read at call time so tests / the orchestrator can set these before a call (mirrors engine/config.py style).
-DEFAULT_TIMEOUT = float(os.environ.get("ENGINE_HTTP_TIMEOUT", "180"))  # cold Cloud Run can take minutes
+DEFAULT_TIMEOUT = request_deadline.REPLY_SECONDS  # the longest an engine reply takes: its budget and its cleanup
 # Stored sheets this process fetched, by (principal, conversation, source hash). A hash names one content,
 # and the principal keys the entry so a cached copy never answers a user the engine did not authorize.
 _SOURCES: OrderedDict = OrderedDict()

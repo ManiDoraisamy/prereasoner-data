@@ -115,6 +115,11 @@ above Rome), and 35 of the 40 highest-scoring held-out names are cities. A perso
   wrong 45 -> 45.
 - DataBench dev 272 -> 272, WikiTableQuestions dev 241 -> 241, messy and the demo exactly as before. References kept
   from these runs.
+- **Released** as cb9a3f2d with blank as zeros (engine prereasoner-api-00432-qeg at 100% through
+  `infra/shift_traffic.sh`, both engine jobs on its image; chat and Hosting unchanged): Chrome gate, the existing
+  conversations' 78 answers (65 word for word as 553b6970's gate, 13 currency conversions moved with the night's ECB
+  rates, within FX_TOLERANCE) and a fresh pass's 102 (86 word for word, 16 currency conversions moved with the rates;
+  101 of 102 right, as before).
 
 ## On a number column no line leaves blank, blank is its zeros: DataBench dev 270 -> 272 and fresh dev 383 -> 384, none lost (2026-12-02)
 
