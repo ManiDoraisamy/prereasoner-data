@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-from engine.embeddings import normalize_surface
+from engine.embeddings import same_name
 
 PRECISION = 0.95
 QUERIES = 400
@@ -117,7 +117,7 @@ def calibrate(words_path: Path, labels_path: Path, folder: Path) -> dict:
             vectors = np.stack([q[row].astype(np.float32) * scale[row] for row, _rows, _qid in items])
             where, best = _nearest(vectors, q, scale, [rows for _row, rows, _qid in items])
             found[kind] = [(qid is not None and qid in qids[table].get(surfaces[int(w)], ()), float(b),
-                            normalize_surface(surfaces[row]) == normalize_surface(surfaces[int(w)]))
+                            same_name(surfaces[row], surfaces[int(w)]))
                            for (row, _x, qid), w, b in zip(items, where, best)]
         if table in labels:
             from engine.program.stock import stock_reader
@@ -126,7 +126,7 @@ def calibrate(words_path: Path, labels_path: Path, folder: Path) -> dict:
             vectors = stock_reader().encode([label for label, _qid in chosen])
             where, best = _nearest(vectors, q, scale, [np.zeros(0, dtype=np.int64)] * len(chosen))
             found["labels"] = [(qid in qids[table].get(surfaces[int(w)], ()), float(b),
-                                normalize_surface(label) == normalize_surface(surfaces[int(w)]))
+                                same_name(label, surfaces[int(w)]))
                                for (label, qid), w, b in zip(chosen, where, best)]
         typos = [(misspelt(surfaces[sorted(names[qid])[0]], qid), qid)
                  for qid in _draw(list(names), QUERIES, f"typo:{table}")]
@@ -136,7 +136,7 @@ def calibrate(words_path: Path, labels_path: Path, folder: Path) -> dict:
             vectors = stock_reader().encode([text for text, _qid in typos])
             where, best = _nearest(vectors, q, scale, [np.zeros(0, dtype=np.int64)] * len(typos))
             found["typos"] = [(qid in qids[table].get(surfaces[int(w)], ()), float(b),
-                               normalize_surface(text) == normalize_surface(surfaces[int(w)]))
+                               same_name(text, surfaces[int(w)]))
                               for (text, qid), w, b in zip(typos, where, best)]
         held = [item for kind in ("present", "labels", "typos") for item in found.get(kind, ())]
         lacked = found.get("absent", [])

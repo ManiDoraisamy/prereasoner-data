@@ -223,15 +223,18 @@ def items_of_titles(titles: list[str]) -> dict[str, str | None]:
 
 
 def describe(qids: list[str]) -> dict[str, dict]:
-    """{item: its English label, classes (P31), occupations (P106), sitelinks} for one batch."""
-    from db.sync.sync_wikidata import V, qid_of, wdqs
+    """{item: its label (English, else the language-neutral one: NAME_LANGUAGES), classes (P31), occupations (P106),
+    sitelinks} for one batch."""
+    from db.sync.sync_wikidata import NAME_LANGUAGES, V, qid_of, wdqs
     values = " ".join("wd:" + q for q in qids)
     out = {q: {"label": None, "classes": set(), "occupations": set(), "links": 0} for q in qids}
-    for b in wdqs(f"SELECT ?item ?c ?o ?links ?label WHERE {{ VALUES ?item {{ {values} }} "
+    languages = ", ".join(json.dumps(language) for language in NAME_LANGUAGES)
+    for b in wdqs(f"SELECT ?item ?c ?o ?links ?label (LANG(?label) AS ?g) WHERE {{ VALUES ?item {{ {values} }} "
                   "OPTIONAL { ?item wdt:P31 ?c } OPTIONAL { ?item wdt:P106 ?o } OPTIONAL { ?item wikibase:sitelinks ?links } "
-                  "OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = \"en\") } }", timeout=90):
+                  f"OPTIONAL {{ ?item rdfs:label ?label FILTER(LANG(?label) IN ({languages})) }} }}", timeout=90):
         held = out[qid_of(V(b, "item"))]
-        held["label"] = V(b, "label") or held["label"]
+        if V(b, "label") and (held["label"] is None or V(b, "g") == NAME_LANGUAGES[0]):
+            held["label"] = V(b, "label")
         held["links"] = int(V(b, "links") or 0)
         if V(b, "c"):
             held["classes"].add(qid_of(V(b, "c")))
@@ -337,7 +340,8 @@ def draw(exp: Path, labels_dir: Path, limit: int = 3000) -> None:
     """The names of each type the labels' draws hold none of (a draw the query service refused: chemical compound on
     2026-12-02): English labels of up to ``limit`` direct instances of its class (EXP/draws.jsonl), and the items
     bearing each (EXP/bearers.jsonl), with the parents their classes need."""
-    from db.sync.sync_wikidata import V, wdqs
+    from db.sync.sync_wikidata import NAME_LANGUAGES, V, wdqs
+    languages = ", ".join(json.dumps(language) for language in NAME_LANGUAGES)
     held = json.loads((labels_dir / "types.json").read_text(encoding="utf-8"))["types"]
     drawn_of = Counter()
     for row in map(json.loads, (labels_dir / "draws.jsonl").open(encoding="utf-8")):
@@ -350,7 +354,7 @@ def draw(exp: Path, labels_dir: Path, limit: int = 3000) -> None:
             if drawn_of[kind["type"]] or kind["type"] in done:
                 continue
             rows = wdqs(f'SELECT DISTINCT ?label WHERE {{ ?item wdt:P31 wd:{kind["qid"]} . ?item rdfs:label ?label . '
-                        f'FILTER(LANG(?label) = "en") }} LIMIT {limit}', timeout=120)
+                        f'FILTER(LANG(?label) IN ({languages})) }} LIMIT {limit}', timeout=120)
             found = sorted({V(b, "label") for b in rows if V(b, "label")})
             sink.write(json.dumps({"source": "wikidata", "of": kind["type"], "names": found}, ensure_ascii=False) + "\n")
             print(f"  {kind['type']}: {len(found)} names", flush=True)
@@ -373,9 +377,10 @@ def draw(exp: Path, labels_dir: Path, limit: int = 3000) -> None:
 
 
 def bearers(names: list[str]) -> dict[str, list[list]]:
-    """{name: [[its item's classes (P31), its occupations (P106), its sitelinks], ...]} by English label."""
-    from db.sync.sync_wikidata import V, qid_of, wdqs
-    values = " ".join(json.dumps(name, ensure_ascii=False) + "@en" for name in names)
+    """{name: [[its item's classes (P31), its occupations (P106), its sitelinks], ...]} by label, English or the
+    language-neutral one (NAME_LANGUAGES): Timbaland's one label is the latter."""
+    from db.sync.sync_wikidata import NAME_LANGUAGES, V, qid_of, wdqs
+    values = " ".join(json.dumps(name, ensure_ascii=False) + "@" + language for name in names for language in NAME_LANGUAGES)
     items: dict[str, list] = {}
     for b in wdqs(f"SELECT ?label ?item ?c ?o ?links WHERE {{ VALUES ?label {{ {values} }} ?item rdfs:label ?label . "
                   "OPTIONAL { ?item wikibase:sitelinks ?links } OPTIONAL { ?item wdt:P31 ?c } OPTIONAL { ?item wdt:P106 ?o } }",
@@ -441,7 +446,8 @@ def prominent(exp: Path, labels_dir: Path) -> None:
     a table names the known ones ("Nike", "Toyota"). EXP/prominent.jsonl: {"of", "names": [[label, place or null]]};
     a type whose query the service cannot answer in time is left out (its best-known items come from the
     knowledgebase's words where it has a table)."""
-    from db.sync.sync_wikidata import V, wdqs
+    from db.sync.sync_wikidata import NAME_LANGUAGES, V, wdqs
+    languages = ", ".join(json.dumps(language) for language in NAME_LANGUAGES)
     types = json.loads(((exp / "types.json") if (exp / "types.json").exists() else labels_dir / "types.json").read_text(encoding="utf-8"))["types"]
     path = exp / "prominent.jsonl"
     done = {json.loads(line)["of"] for line in path.open(encoding="utf-8")} if path.exists() else set()
@@ -451,8 +457,8 @@ def prominent(exp: Path, labels_dir: Path) -> None:
                 continue
             query = (f"SELECT ?item ?label ?links ?place WHERE {{ {{ ?item wdt:P31 wd:{held['qid']} }} UNION "
                      f"{{ ?c wdt:P279 wd:{held['qid']} . ?item wdt:P31 ?c }} ?item wikibase:sitelinks ?links . "
-                     f"FILTER(?links >= {PROMINENT_LINKS}) ?item rdfs:label ?label FILTER(LANG(?label) = \"en\") "
-                     "OPTIONAL { ?item wdt:P131 ?p . ?p rdfs:label ?place FILTER(LANG(?place) = \"en\") } } "
+                     f"FILTER(?links >= {PROMINENT_LINKS}) ?item rdfs:label ?label FILTER(LANG(?label) IN ({languages})) "
+                     f"OPTIONAL {{ ?item wdt:P131 ?p . ?p rdfs:label ?place FILTER(LANG(?place) IN ({languages})) }} }} "
                      f"ORDER BY DESC(?links) LIMIT {PROMINENT * 2}")
             try:
                 rows = wdqs(query, timeout=120, retries=2)

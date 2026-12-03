@@ -44,7 +44,7 @@ from pathlib import Path
 import numpy as np
 
 from engine.config import DATA_DIR
-from engine.embeddings import normalize_surface
+from engine.embeddings import same_name
 from engine.sheet.names import P_DAY, P_MONTH
 from engine.sheet.values import _TIME_MARK, parse_number, parse_period
 from engine.type_order import most_specific
@@ -414,7 +414,7 @@ class KbColumns:
             return {}
         top, floor = self._top(cells, table), self.floors[table]
         return {cell: (top[cell][0][0], top[cell][0][2]) for cell in cells
-                if top[cell] and (top[cell][0][2] >= floor or normalize_surface(top[cell][0][0]) == normalize_surface(cell))}
+                if top[cell] and (top[cell][0][2] >= floor or same_name(top[cell][0][0], cell))}
 
     def match(self, cells: list[str], table: str) -> dict[str, tuple[str, float]]:
         """Each cell's word of ``table``: its nearest word by meaning (``nearest``); for a cell meaning leaves unmatched,

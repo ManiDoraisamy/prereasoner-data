@@ -97,7 +97,7 @@ def _request_batch(session: requests.Session, qids: tuple[str, ...], *, retries:
         "action": "wbgetentities",
         "ids": "|".join(qids),
         "props": "info|labels",
-        "languages": "en",
+        "languages": "en|mul",
         "format": "json",
         "formatversion": "2",
     }
@@ -177,7 +177,8 @@ def parse_snapshot(snapshot: bytes, *, minimum_resolution: float = 0.95) -> Wiki
         if qid not in requested or qid in seen:
             raise ValueError(f"Wikidata snapshot has foreign or duplicate entity {qid!r}")
         seen.add(qid)
-        label = ((entity.get("labels") or {}).get("en") or {}).get("value")
+        labels = entity.get("labels") or {}                      # an item's English name is its English label, else
+        label = ((labels.get("en") or labels.get("mul")) or {}).get("value")   # the label every language shares (mul)
         if "missing" in entity or not isinstance(label, str) or not label.strip():
             missing.append(qid)
             continue

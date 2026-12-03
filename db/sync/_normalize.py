@@ -9,4 +9,7 @@ def normalize_surface(value: str | None) -> str:
     value = (value or "").strip().lower()
     if value.startswith("the "):
         value = value[4:]
-    return re.sub(r"[^a-z0-9]+", "", value)
+    key = re.sub(r"[^a-z0-9]+", "", value)
+    # A name with no Latin letter or digit keeps its own letters: every such name had the empty key (through
+    # 2026-12-03), under which none was found and any two counted as spelled the same.
+    return key or "".join(ch for ch in value if ch.isalnum())

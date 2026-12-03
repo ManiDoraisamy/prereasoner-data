@@ -78,7 +78,8 @@ class WD:
             return self.c[qid][0], self.c[qid][1]
         e = _api({"action": "wbgetentities", "ids": qid, "props": "claims|labels", "format": "json"})
         ent = e.get("entities", {}).get(qid, {}) or {}
-        lab = ent.get("labels", {}).get("en", {}).get("value") or qid
+        labels = ent.get("labels", {})                                     # English, else the language-neutral label
+        lab = next((labels[g]["value"] for g in ("en", "mul") if labels.get(g, {}).get("value")), qid)
         ps = [c["mainsnak"]["datavalue"]["value"]["id"] for c in ent.get("claims", {}).get("P279", [])
               if c.get("mainsnak", {}).get("datavalue")]
         self.c[qid] = [ps, lab]; return ps, lab

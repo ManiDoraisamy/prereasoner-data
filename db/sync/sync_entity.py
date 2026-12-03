@@ -35,11 +35,11 @@ import urllib.request
 try:
     from _conn import connect
     from _embed import Embedder, pgvector_literal, normalize_surface
-    from sync_wikidata import wdqs, qid_of, V, ENDPOINT, UA
+    from sync_wikidata import wdqs, qid_of, V, ENDPOINT, UA, NAME_LANGUAGES
 except ImportError:
     from ._conn import connect
     from ._embed import Embedder, pgvector_literal, normalize_surface
-    from .sync_wikidata import wdqs, qid_of, V, ENDPOINT, UA
+    from .sync_wikidata import wdqs, qid_of, V, ENDPOINT, UA, NAME_LANGUAGES
 
 
 def _pg():
@@ -62,7 +62,7 @@ def ask(q):
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r).get("boolean", False)
 
-LABEL_LANGUAGES = '("en", "mul")'                                           # Wikidata moves many items' one name to mul
+LABEL_LANGUAGES = "(" + ", ".join(json.dumps(language) for language in NAME_LANGUAGES) + ")"   # a SPARQL IN list
 KEEP_TYPES = {"WikibaseItem", "Quantity", "Time", "String", "Monolingualtext", "GlobeCoordinate"}
 DROP_LABEL = re.compile(r"\b(image|category|id|logo|banner|icon|audio|gallery|template|wikimedia)\b", re.I)
 
@@ -92,12 +92,14 @@ def discover(qid, topk=16):
         return []
     vals = " ".join(f"wd:{p}" for p, _ in cand)
     q2 = (f"SELECT ?prop ?propLabel WHERE {{ VALUES ?prop {{ {vals} }} "
-          f"SERVICE wikibase:label {{ bd:serviceParam wikibase:language 'en'. }} }}")
+          f"SERVICE wikibase:label {{ bd:serviceParam wikibase:language '{','.join(NAME_LANGUAGES)}'. }} }}")
     lbls = {qid_of(V(b, "prop")): (b.get("propLabel", {}) or {}).get("value", "") for b in wdqs(q2, timeout=30)}
     out, seen = [], {"qid", "name"}                          # reserve the key columns (a prop labeled "name"
     #                                                          otherwise collides -> CREATE TABLE DuplicateColumn)
     for pid, wt in cand:
-        lbl = lbls.get(pid) or pid
+        lbl = lbls.get(pid)
+        if not lbl or lbl == pid:                            # no label in NAME_LANGUAGES: the service binds the id,
+            continue                                         # which names no column
         if DROP_LABEL.search(lbl):
             continue
         col = snake(lbl)
@@ -195,17 +197,22 @@ def ensure_entity(eqid, type_qid, value=None):
     if cur.fetchone():
         return eqid                                                          # already synced
     row = fetch_one(eqid, props) or {"qid": eqid}
-    row["name"] = row.get("name") or value or eqid                           # a fetch with no English label: the cell
+    row["name"] = row.get("name") or value                                   # a fetch with no label: the cell
+    if not row["name"]:                                                      # an id is no name: no row, no word
+        raise ValueError(f"{eqid} has no label in {NAME_LANGUAGES} and no cell names it")
     cur.execute("SELECT column_name FROM information_schema.columns WHERE table_schema='knowledgebase' AND table_name=%s", (wl,))
     existing = {r[0] for r in cur.fetchall()}                                # insert only into columns that exist
     cols = [c for c in (["qid", "name"] + [c for _p, c, _l, _t in props]) if c in existing]
     cur.execute(f'INSERT INTO knowledgebase."{wl}" ({", ".join(chr(34)+c+chr(34) for c in cols)}) '
                 f'VALUES ({", ".join(["%s"]*len(cols))}) ON CONFLICT (qid) DO NOTHING',
                 [str(row.get(c)) if row.get(c) is not None else None for c in cols])
-    nm = row.get("name") or value or eqid
-    vec = Embedder.get().encode([nm])[0]
-    cur.execute('INSERT INTO knowledgebase."words"(surface,canonical,type,norm,embedding,qid) VALUES (%s,%s,%s,%s,%s::vector,%s) '
-                'ON CONFLICT DO NOTHING', (value or nm, nm, wl, normalize_surface(nm), pgvector_literal(vec), eqid))
+    nm = row["name"]
+    surface = value or nm                                                    # the word's key and vector are its own:
+    vec = Embedder.get().encode([surface])[0]                                # those of the name found no cell written otherwise
+    cur.execute('INSERT INTO knowledgebase."words"(surface,canonical,type,norm,embedding,qid) '
+                'SELECT %s,%s,%s,%s,%s::vector,%s WHERE NOT EXISTS (SELECT 1 FROM knowledgebase."words" '
+                'WHERE type = %s AND qid = %s AND surface = %s)',
+                (surface, nm, wl, normalize_surface(surface), pgvector_literal(vec), eqid, wl, eqid, surface))
     print(f'  lazy: synced {nm!r} ({eqid}) -> knowledgebase."{wl}"', flush=True)
     return eqid
 
@@ -268,7 +275,7 @@ def _items(qids):
         for b in wdqs(f"SELECT ?x ?l (LANG(?l) AS ?g) WHERE {{ VALUES ?x {{ {part} }} ?x rdfs:label ?l "
                       f"FILTER(LANG(?l) IN {LABEL_LANGUAGES}) }}", timeout=60):
             held = out[qid_of(V(b, "x"))]
-            if held["label"] is None or V(b, "g") == "en":                   # English where it has one, else mul
+            if held["label"] is None or V(b, "g") == NAME_LANGUAGES[0]:      # English where it has one, else mul
                 held["label"] = V(b, "l")
     return out
 
@@ -279,7 +286,7 @@ def _bearers(names):
     out = {}
     names = sorted({n.strip() for n in names if n and n.strip() and len(n) <= 120})
     for at in range(0, len(names), 80):
-        values = " ".join(json.dumps(n, ensure_ascii=False) + "@" + language for n in names[at:at + 80] for language in ("en", "mul"))
+        values = " ".join(json.dumps(n, ensure_ascii=False) + "@" + language for n in names[at:at + 80] for language in NAME_LANGUAGES)
         for b in wdqs(f"SELECT ?l ?x WHERE {{ VALUES ?l {{ {values} }} ?x rdfs:label ?l }}", timeout=60):
             out.setdefault(V(b, "l"), set()).add(qid_of(V(b, "x")))
     return out

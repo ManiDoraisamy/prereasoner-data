@@ -110,7 +110,7 @@ def ref_label(st):
     dv = _dv(st)
     if isinstance(dv, dict):
         labs = dv.get("labels")
-        en = labs.get("en") if isinstance(labs, dict) else None
+        en = (labs.get("en") or labs.get("mul")) if isinstance(labs, dict) else None   # English, else language-neutral
         if isinstance(en, dict):        # top-level entity-label format {"value": ".."}
             return en.get("value")
         if isinstance(en, str):         # INLINE ref-label format (P31/P17/P30 datavalue): flat string

@@ -31,7 +31,7 @@ from engine.resolve_base import RoutedQuery
 from engine.pg import _pg
 from engine.request_state import RequestLocal
 from engine.knowledge_tables import qident, qlit
-from engine.embeddings import Embedder, demonym_stems, normalize_surface
+from engine.embeddings import Embedder, demonym_stems, normalize_surface, same_name
 from engine.prepared import current_database, knowledge
 
 # filter attr (as named in word_*.json) -> the entity `type` it is matched against in knowledgebase."words"
@@ -339,7 +339,7 @@ class EntityQuery(RoutedQuery):
             for qid, country, primary, population, canonical in rows.get(surface, ()):
                 if qid and qid not in seen:
                     seen.add(qid)
-                    own = normalize_surface(canonical or "") == normalize_surface(surface)
+                    own = same_name(canonical, surface)
                     found.append([qid, country, bool(primary) and own, int(population or 0), round(sim, 4)])
             if found:
                 out[cell] = found
@@ -353,7 +353,7 @@ class EntityQuery(RoutedQuery):
         matched, rows = self._nearest_rows(cells, wtype, "canonical, is_primary")
         out = {}
         for cell, (surface, _sim) in matched.items():
-            found = [((normalize_surface(canonical) != normalize_surface(surface), not primary), canonical)
+            found = [((not same_name(canonical, surface), not primary), canonical)
                      for canonical, primary in rows.get(surface, ()) if canonical]
             if found:
                 out[cell] = min(found, key=lambda item: item[0])[1]

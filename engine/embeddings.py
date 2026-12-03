@@ -26,7 +26,17 @@ def normalize_surface(s):
     s = (s or "").strip().lower()
     if s.startswith("the "):
         s = s[4:]
-    return re.sub(r"[^a-z0-9]+", "", s)
+    key = re.sub(r"[^a-z0-9]+", "", s)
+    # A name with no Latin letter or digit keeps its own letters: every such name had the empty key (through
+    # 2026-12-03), under which none was found and any two counted as spelled the same.
+    return key or "".join(ch for ch in s if ch.isalnum())
+
+
+def same_name(a, b):
+    """Whether two written forms are one name: one key (``normalize_surface``), and a key at all (a form of
+    punctuation alone has none, and is no name)."""
+    key = normalize_surface(a)
+    return bool(key) and key == normalize_surface(b)
 
 
 def demonym_stems(name):
