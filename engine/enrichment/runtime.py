@@ -332,7 +332,6 @@ class EnrichmentRuntime:
             ranker_config=self.identity.ranker_config,
             registry_version=REGISTRY_VERSION,
             domain_profile_version=DOMAIN_PROFILE_VERSION,
-            schema_org_version="30.0",
             model_artifact_hash=self.identity.model_artifact_hash,
             as_of=as_of or "",
             dataset_snapshots=pins,

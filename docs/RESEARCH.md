@@ -7,13 +7,12 @@ the implementation, see [ARCHITECTURE.md](ARCHITECTURE.md). For model reproducti
 [../training/README.md](../training/README.md). Each claim should point to a test, artifact, or
 source release rather than rely on product language.
 
-> **Current-status boundary.** The taxonomy re-anchor in section 6 is historical lineage, not the
-> active class vocabulary. Production uses a 90-coordinate shared Qwen/LoRA representation plus
-> the promoted URI-indexed Schema.org head, which `/api/dimension` reads. Which knowledgebase table a
-> column joins is decided by meaning (`engine/kb_columns.py`: a knowledgebase-table head on bge-m3, and half the
-> column's cells matching that table's words).
-> The shared representation retains two historical non-property coordinates for compatibility; they
-> are not part of the active Schema.org class vocabulary.
+> **Current-status boundary.** The taxonomy re-anchor in section 6 is historical lineage. Production uses
+> a 90-coordinate shared Qwen/LoRA representation for structural intent; no served code reads its
+> property-named coordinates. Datatypes are SQL's own (owner, 2026-12-01/02): a cell's SQL type read by a
+> parser, a knowledgebase table as a user-defined type, a composite cell as a row type, PRIMARY and FOREIGN
+> KEYs. Which knowledgebase table a column joins is decided by meaning (`engine/kb_columns.py`: a
+> knowledgebase-table head on bge-m3, and half the column's cells matching that table's words).
 
 ## Contents
 
@@ -33,9 +32,7 @@ source release rather than rely on product language.
 
 Reserve hidden dimensions of a model and **anchor** each one to an interpretable target (an
 entity type, a datatype, a query intent) via **mean-squared error on raw activations** — no
-sigmoid, no BCE (`training/props/train_props_gpu.py`). The separate Schema.org property head is a
-linear multi-label classifier trained with BCE on top of that representation
-(`training/schema_org/train_property_head.py`). The result is a representation that is **learned yet directly readable**: you
+sigmoid, no BCE (`training/props/train_props_gpu.py`). The result is a representation that is **learned yet directly readable**: you
 can inspect what the model believes each input is, and then *query it exactly* rather than
 approximately. Interpretability is a property *of the representation*, imposed at training time —
 not a post-hoc probe bolted on after the fact. And because the readout *is* the representation,
@@ -49,7 +46,7 @@ channels in a small language model, parsed code); those earlier proofs-of-concep
 this repository. The released incarnation is the tabular one: an uploaded spreadsheet + a
 natural-language question become **interpretable SQL** over the user's own data joined to a
 source-owned world store: Wikidata entity instances and QID bridges today, plus gated publisher
-references typed in Schema.org coordinates. The model is a small encoder with named, interpretable
+references. The model is a small encoder with named, interpretable
 dimensions; the named dims *are the product* — they drive the typing, the operator choice, and
 the entity resolution that assemble the query. Concretely, "total amount in France" over
 `customers + orders` becomes
@@ -102,8 +99,7 @@ hand-built graph prior — so we don't claim that.
 The intended factual boundary is "fetch world facts from an external store instead of generating
 them from weights" — but that is just *using a database*, which predates RAG by decades. The shared
 encoder retains historical entity-name supervision, so the stronger claim that no mutable fact
-signal exists in any weight is not justified for that compatibility artifact. The active
-Schema.org head uses evidence-visible, group-isolated multi-source instances; mutable answer facts
+signal exists in any weight is not justified for that compatibility artifact. Mutable answer facts
 still come from source releases.
 On every operative axis the two are opposites:
 
@@ -123,7 +119,7 @@ stack collapses into one exact query. RAG searches; this queries.*
 ambiguity, and orchestrate tools, but it does not own the executed query or numeric result.
 Soft engine steps include the external closed-choice model's probabilities on the own-data path
 (section 4), **type classification + entity
-resolution** — which world table a column proposes via Schema.org named-property class scores and
+resolution** — which knowledgebase table a column holds, by the knowledgebase-table head on bge-m3 and its
 calibrated thresholds, and which world entity a cell resolves to (`knowledgebase."words"` exact-norm
 match first, then a bge-small cosine nearest-neighbour above threshold). Both steps are
 interpretable, and they are *classification / resolution*, not answer-generation; once the cell
@@ -225,8 +221,8 @@ Two claims fall out of this, and both are load-bearing:
 - **The named dim is only as honest as its anchor.** A dim labelled `hospital` that fires on
   streets is *not* interpretable, whatever its name says. The discipline the method demands is
   anchoring on instances that actually instantiate the concept — and calibrating the readout's
-  firing thresholds on the *served* model (`training/calibrate/calibrate_dims.py`,
-  `calibrate_route.py`) rather than trusting stale ones.
+  firing thresholds on the *served* model (`training/calibrate/calibrate_route.py`) rather than
+  trusting stale ones.
 
 This experiment used a **93-content-dimension** taxonomy checkpoint: 9 structural, 74 Wikidata
 P279 taxonomy, and 10 intent dimensions. It established a historical result about re-anchoring a
@@ -275,9 +271,9 @@ There are three model tracks and one historical warm start:
 2. **Shared intent encoder** — `training/props/pipeline.md` maps capped Wikidata
    observations into a historical property-named basis, adds intent and calculation supervision,
    and promotes the encoder bundle consumed by serving.
-3. **Schema.org named-dimension model** — `python -m training.schema_org.corpus` builds the
-   group-disjoint multi-source corpus; `train_property_head.py` trains the URI-indexed head;
-   `promote.py` installs calibrated property and class artifacts read by `/api/dimension` (`engine/dimension.py`).
+3. **Column typing** — `training/kb_tables/` fits the knowledgebase-table head on bge-m3 and builds the
+   knowledgebase's word vectors and floors; `training/keys/` fits the key head between a request's tables.
+   Each has one promotion step (`promote.py`).
 4. **Own-data readers (removed 2026-11-20)** — their labels, examples, stage-1 and stage-2 trainers,
    re-scorer, refusal fit and promotion step are in git history before that change. The Decisions
    path that replaced them uses stock bge-m3 and an external closed-choice model, and trains no
@@ -286,26 +282,23 @@ There are three model tracks and one historical warm start:
    `training/anchor/` supply the warm-start lineage. They do not reproduce the shipped property
    model by themselves.
 
-The promoted Schema.org head carries complete machine-readable corpus, split, seed, dependency,
-encoder, and held-out metric provenance. The shared encoder's historical training source corpus is
-less completely recorded; see `TRAINING.md`, `MODEL_CARD.md`, and `DATA_CARD.md` for the release
+The shared encoder's historical training source corpus is incompletely recorded; see `TRAINING.md`, `MODEL_CARD.md`, and `DATA_CARD.md` for the release
 boundary.
 
 ---
 
 ## 9. Summary for reviewers
 
-> Prereasoner combines learned semantic signals with specified relational structure. The current
-> production class vocabulary is the multi-source Schema.org 30.0 head: named property probabilities
-> form calibrated class proposals, and exact source-key grounding authorizes a world join. The shared
-> Qwen/LoRA representation also supplies structural intent for composition and the world routes.
+> Prereasoner combines learned semantic signals with specified relational structure. Datatypes are SQL's
+> own: a cell's SQL type read by a parser, a knowledgebase table as a user-defined type, a composite cell as
+> a row type, PRIMARY and FOREIGN KEYs. The knowledgebase-table head proposes which table a column holds,
+> and the column joins it only when half or more of its distinct cells are words of that table. The shared
+> Qwen/LoRA representation supplies structural intent for composition and the world routes.
 > Own-data questions take the Decisions path: an external closed-choice model answers closed questions
 > whose options the engine built, a deterministic decoder builds the programs as typed ASTs, and one
 > more closed question chooses among those that run, per answer; an answer the engine is unsure of is
 > marked, and one it holds most likely wrong is retried with one guarded query Gemini 4 Neon writes,
 > shown with its SQL, the one place a model writes SQL. Foreign-key discovery, AST construction,
 > calculation verification, and execution are deterministic.
-> Schema.org defines the semantic vocabulary; Wikidata and publisher datasets provide observations,
-> QID bridges, and pinned facts. All ontology classes are representable, while only the calibrated
-> supported subset is servable and the rest abstain. Historical taxonomy experiments remain lineage,
-> not active model behavior.
+> Wikidata and publisher datasets provide observations, QID bridges, and pinned facts. Historical
+> taxonomy experiments remain lineage, not active model behavior.

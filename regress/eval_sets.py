@@ -19,13 +19,11 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
                               regress/run_frozen.py --set judge, never for development
   fresh_frozen(), fresh_unseen()  the frozen sets on other such workbooks, read only by regress/run_frozen.py
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
-  schema_column_verdicts()    two blind judges' verdicts on what a Schema.org property head fires on the development
-                              workbooks' tables and columns (sets/schema_columns; training/schema_org/real_sheets.py)
   semtab_2t()                 SemTab's Tough Tables, Wikidata version (180 tables, cell and column ground truth, the
                               type hierarchy), scored by semtab_cea_score and semtab_cta_score as SemTab 2020's own
                               evaluators score them; read by regress/run_semtab.py through the knowledgebase join
 
-Every set is a list of training.named.evaluate.Item: an id, the question, the workbook it reads (``load`` compiles it),
+Every set is a list of Item: an id, the question, the workbook it reads (``load`` compiles it),
 and ``grade`` over a result's rows (each row's first cell is its answer: the engine shows the answer column first).
 
 CallStore holds recorded API answers by request-body hash (sets/calls/*.jsonl.gz for the Decisions API; the public
@@ -53,9 +51,12 @@ import sys
 import threading
 import urllib.request
 import zipfile
+from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING, Callable
 
-from training.named.evaluate import Item
+if TYPE_CHECKING:
+    from engine.program.catalog import Catalog
 
 REPO = Path(__file__).resolve().parents[1]
 SETS = REPO / "regress" / "sets"
@@ -63,6 +64,23 @@ CALLS = SETS / "calls"
 SOURCES = json.loads((SETS / "sources.json").read_text(encoding="utf-8"))
 WTQ_DEV_SAMPLE, WTQ_DEV_SEED = 300, 20261110
 WTQ_TRAIN_SEED = 20261122
+
+
+@dataclass
+class Item:
+    """One question, however a set finds its workbook and grades it. label: gold, ambiguous or refusal; alternate grades
+    the second reading of an ambiguous one."""
+    id: str
+    question: str
+    book: str
+    family: str
+    form: str
+    label: str
+    load: Callable[[], Catalog]
+    grade: Callable[[list], bool]
+    alternate: Callable[[list], bool] | None
+    links: list[dict]
+    program: str = ""
 
 
 def datasets() -> Path:
@@ -230,7 +248,7 @@ def wtq_train(n: int = 600, skip: int = 0, seed: int = WTQ_TRAIN_SEED, annotated
 
 def wtq_training_tables() -> list[Item]:
     """One item with no question per WikiTableQuestions training table that no dev question reads (random-split-1-dev),
-    by the table's name: ordinary tables a model may be fitted on (training/schema_org/corpus.py), never a measure."""
+    by the table's name: ordinary tables a model may be fitted on, never a measure."""
     dev = {row["context"] for row in _wtq_rows("random-split-1-dev.tsv")}
     tables = sorted({row["context"] for row in _wtq_rows("training.tsv")} - dev)
     return [Item(f"wtq-table/{context}", "", context, context, "", "gold", _wtq_loader(context), lambda rows: False, None, [])
@@ -696,8 +714,26 @@ def fresh_unseen() -> list[Item]:
 
 
 def messy() -> list[Item]:
-    from training.named.evaluate import load_messy
-    return load_messy("dev")
+    """regress/messy_cases.py's dev split on its seeded workbooks, graded by its own grade. The frozen split is run
+    later, once, and never from here."""
+    from engine.program.catalog import Catalog
+    from engine.sheet import compile_workbook, workbook_from_json
+    from engine.tables import sheet_cell
+    from regress.messy_cases import cases, grade_case
+    from regress.messy_workbooks import workbook
+
+    def load(name: str) -> Catalog:
+        tabs = [{"name": tab["name"], "rows": [list(tab["columns"]), *[[sheet_cell(cell) for cell in row] for row in tab["rows"]]]} for tab in workbook(name)]
+        return Catalog.from_model(compile_workbook(workbook_from_json({"name": name, "tabs": tabs})))
+
+    def right(case, rows, key_alone=False) -> bool:
+        return grade_case(case, {"result": {"columns": [], "rows": rows}}, key_alone=key_alone)[0] == "right"
+
+    # the grade is the key as written, but where the review replaces it (case.instead); the alternate, the forms the
+    # review accepts beside the key (regress/messy_cases.py _reviewed): one grade by both, the key alone still reported
+    return [Item(f"messy{at}", case.question, case.workbook, case.workbook, case.family, "gold", lambda name=case.workbook: load(name),
+                 lambda rows, c=case: right(c, rows, key_alone=not c.instead), (lambda rows, c=case: right(c, rows)) if case.also and not case.instead else None, [])
+            for at, case in enumerate(cases()) if case.split == "dev"]
 
 
 # ------------------------------------------------------------------------------- SemTab: Tough Tables, Wikidata (2T_WD)
@@ -792,22 +828,6 @@ def semtab_cta_score(truth: dict, annotated: dict, ancestors: dict, descendants:
 
 
 # ------------------------------------------------------------------------------------------------------- call store
-SCHEMA_COLUMNS = SETS / "schema_columns"
-
-
-def schema_column_verdicts() -> dict[str, str]:
-    """What two blind judges say of each (real workbook text, schema.org property) a property head fired, by the pair's
-    id (training/schema_org/real_sheets.py pair_id): "right" or "wrong" where both say so, else "set aside". Each judge
-    read the text the head read and the property's schema.org definition, and nothing of which head fired it
-    (sets/schema_columns/judge_brief.md)."""
-    verdicts = {}
-    with open(SCHEMA_COLUMNS / "judgments.jsonl", encoding="utf-8") as source:
-        for row in map(json.loads, source):
-            same = row["judge_a"] == row["judge_b"] and row["judge_a"] in ("right", "wrong")
-            verdicts[row["pair"]] = row["judge_a"] if same else "set aside"
-    return verdicts
-
-
 class CallStore:
     """Recorded answers by request-body hash: every *.jsonl.gz and *.jsonl of ``folder`` (one line each: hash and the
     recorded answer), read once on first use. ``keep`` adds a new answer to this run's own batch (``batch``.jsonl in the

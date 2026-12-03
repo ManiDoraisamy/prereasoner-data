@@ -94,24 +94,15 @@ def author_plan(side: str, tabs: int, out_path: str) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------- parsing the author
-_COL = re.compile(r"^COL\s+([tfn]\d+)\.(a?\d+)\s+(\S+)\s+([1-9])(?:\s+val\s+(\S+)\s+([1-9]))?\s*$")
-
-
 def parse_author(reply: str) -> dict:
     """Lines to fields. A line that fits nothing is counted, not guessed at."""
-    out = {"role": "", "columns": [], "questions": [], "refusals": [], "junk": 0}
+    out = {"role": "", "questions": [], "refusals": [], "junk": 0}
     for raw in reply.splitlines():
         line = raw.strip().strip("`")
         if not line:
             continue
         if line.startswith("ROLE"):
             out["role"] = line[4:].strip()[:60]
-        elif line.startswith("COL"):
-            match = _COL.match(line)
-            if match:
-                out["columns"].append({"table": match[1], "at": match[2], "name": match[3], "conf": int(match[4]), "val": match[5], "val_conf": int(match[6]) if match[6] else None})
-            else:
-                out["junk"] += 1
         elif re.match(r"^Q\d+\|", line):
             parts = line.split("|")
             if len(parts) >= 4:
@@ -240,7 +231,7 @@ def execute_tab(job: tuple) -> dict:
                          "rows": [[_plain_cell(cell) for cell in row] for row in rows], "header_words": sorted(words), "overlap": overlap_words(q["question"], words)})
             counts["ran"] += 1
         counts["refusals_written"] += len(parsed["refusals"])
-        out = {"key": tab_key(tab_record), "file": tab_record["file"], "book": book, "family": str(tab_record["family"]), "tab": tab_record["tab"], "role": parsed["role"], "labels": parsed["columns"], "questions": kept, "refusals": parsed["refusals"]}
+        out = {"key": tab_key(tab_record), "file": tab_record["file"], "book": book, "family": str(tab_record["family"]), "tab": tab_record["tab"], "role": parsed["role"], "questions": kept, "refusals": parsed["refusals"]}
         with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as sink:
             json.dump(out, sink, ensure_ascii=False)
         os.replace(path + ".tmp", path)

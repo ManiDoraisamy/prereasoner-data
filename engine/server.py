@@ -6,7 +6,7 @@
                         reasoning-trace streaming to RTDB (/runs/{uid}/{jobId}) when RTDB_URL is configured.
   POST /api/knowledge     — the world path (unified-encoder world joins / hybrid semantic SQL). Same auth +
                         conversation + trace contract; both routes share ONE KnowledgeReasoner instance.
-  POST /api/dimension — the stateless per-column/per-cell taxonomy readout (no Postgres, auth required).
+  POST /api/dimension — the stateless SQL datatype readout of one table (engine/dimension.py; no Postgres, auth required).
   GET  /api/conversations       — the signed-in user's conversations (drawer list; ownership-scoped).
   GET  /api/conversation?id=…   — one conversation's opening prompt + stored tables (re-open).
   POST /api/spreadsheet/conversation/{restore,state,clear} — restore one Google Sheet's active sidebar.
@@ -1105,7 +1105,7 @@ class H(BaseHTTPRequestHandler):
             row_error = upload_row_limit_error([tbl])
             if row_error:
                 self._send(413, json_dumps({"error": row_error})); return
-            res = DIM_MODEL.analyze(tbl)                     # runs beside questions on the shared world encoder
+            res = DIM_MODEL.analyze(tbl)                     # runs beside questions on the shared knowledgebase readers
             self._send(200, json_dumps(res))
         except Exception as e:                               # noqa: BLE001
             print(f"dimension request failed: {type(e).__name__}", flush=True)
@@ -1183,8 +1183,7 @@ def main():
         startup_phase("embedding warmup", lambda: Embedder.get().encode(["warmup"]))
     except Exception as e:                              # noqa: BLE001
         print(f"startup warmup note: {type(e).__name__}", flush=True)
-    DIM_MODEL = startup_phase("dimension model (shared world encoder)",
-                              lambda: DimensionModel(shared_encoder=MODEL.qw))
+    DIM_MODEL = DimensionModel()
     # The Decisions path reads every own-data question with stock bge-m3 (engine/program/stock.py). Loaded on the
     # first question it would hold that question for its load, so an instance is ready only with it, its weights in
     # the process's own memory and its first encoding done (StockReader.warm). It loads after the world reasoner,

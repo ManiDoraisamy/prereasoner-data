@@ -66,8 +66,8 @@ def adapter_sha256(adapter_dir: str | Path) -> str:
     """Identity of a LoRA adapter: its model files, and nothing else in the directory.
 
     Hashing the whole directory made the identity depend on files that never ship. A stale local
-    README.md in engine/data/qwen_lora entered the Schema.org head's recorded encoder identity, so
-    every production container, which holds only the manifest-pinned files, refused to load that
+    README.md in engine/data/qwen_lora entered a separately trained head's recorded encoder identity,
+    so every production container, which holds only the manifest-pinned files, refused to load that
     head (seen from 2026-09-14 until 2026-09-23). For a directory holding exactly ADAPTER_FILES the
     digest equals ``sha256_tree``, so identities recorded from clean directories stay valid.
     """
@@ -80,17 +80,6 @@ def adapter_sha256(adapter_dir: str | Path) -> str:
         digest.update(name.encode("utf-8"))
         digest.update(sha256_file(root / name).encode("ascii"))
     return digest.hexdigest()
-
-
-def semantic_encoder_fingerprint(
-    adapter_dir: str | Path, base_model_id: str, base_model_revision: str
-) -> str:
-    """Identity of the encoder a separately trained head depends on: base model pin + adapter."""
-    return canonical_json_sha256({
-        "base_model_id": base_model_id,
-        "base_model_revision": base_model_revision,
-        "qwen_lora_sha256": adapter_sha256(adapter_dir),
-    })
 
 
 def _canonical_scalar(value: Any) -> Any:

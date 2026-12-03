@@ -48,8 +48,8 @@ browser ── Firebase Hosting (web/) ── /api/** rewrite ──> Cloud Run 
   project outside an organization. Hosting rewrites to Cloud Run require the **Blaze**
   (pay-as-you-go) plan.
 - A full working copy **including the model weights** in `engine/data/` (`encoder.pt`,
-  `encoder_meta.pt`, `anchor_assignment.npz`, `primitives.npz`, `qwen_lora/`,
-  `schema_property_head.pt`). They are gitignored; a bare clone builds an image that exits at
+  `encoder_meta.pt`, `anchor_assignment.npz`, `primitives.npz`, `qwen_lora/`). They are
+  gitignored; a bare clone builds an image that exits at
   startup with instructions. See `engine/data/README.md`.
 
 ## Deploy (two-step: build, then apply)

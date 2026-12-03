@@ -1290,8 +1290,6 @@ def test_a_rank_by_words_prints_the_word_counts():
     assert answer_type_of(figures, catalog.column_kind) == A_NUMBER and is_sound(figures)
     assert read_as(figures, catalog) == 'the 3 highest of the number of words of Text on "Sheet1"', read_as(figures, catalog)
     assert formula(figures, tables).startswith("=TAKE(SORT(") and cells_used(figures, tables, _answer(figures, tables))
-    from engine.named.chooser import answer_column
-    assert answer_column(figures) is None and answer_column(Rank(ENTITY_LINE, table.id, HIGHEST, (), Words(text), (author,))) == author
     decoded = [scored.program for scored in Decoder(catalog).decode(Reading({name: 1.0 for name in coordinates(figures, catalog.column_kind)}), k=50).programs]
     assert decoded[0] == figures, decoded[0]
     # contrastive: the rank showing the posts is built beside it, and its cells now read the words it ranks by
@@ -3126,7 +3124,38 @@ def test_explain_carries_the_named_contributions():
     assert CALC in FORMS and len(COMPARISONS) == 5 and cell_day(None) is None and MIN and SUM
 
 
+
+def test_the_prior_candidate_order_reads_only_the_served_evidence():
+    """The engine's prior candidate order (engine/named/chooser.py) scores each verified candidate by named evidence
+    the served reading holds: the parts the reading asks for, the verifier's flags, the form's closed head, the
+    decoder's score and rank. A candidate's logit is the bias plus its terms, and candidates are ordered by rounded
+    logit, then by the decoder's order. Datatypes are SQL's and the trained reader is retired (2026-12-02): no feature
+    reads a Schema.org type, a class signature or the reader's links, and every feature the chooser weighs is one it
+    computes."""
+    from engine.named.chooser import FEATURES, PRIOR, score_candidates
+    from engine.named.names import CLOSED_HEADS
+    from engine.named.reader import NamedReading, QuestionRead
+    from engine.program.decoder import table_reach
+    from engine.program.names import SLOT_MEASURE
+    catalog, table, tables = _setup(POSTS)
+    likes, kind = Col(table.id, 3), Col(table.id, 1)
+    assert not {"fine_type", "class_agreement", "needs_asking", "open_similarity", "words_explained", "link_mean", "rule_exact", "align_words", "reader_score"} & set(FEATURES)
+    assert set(PRIOR.weights) <= set(FEATURES), set(PRIOR.weights) - set(FEATURES)
+    closed = {head: {name: round(1.0 / len(classes), 4) for name in classes} for head, classes in CLOSED_HEADS.items()}
+    reading = Reading({coordinate(SLOT_MEASURE, likes.name): 0.9})
+    named = NamedReading(QuestionRead("total likes", closed), reading, table_reach(reading))
+    programs = [Agg(SUM, likes, table.id), Agg(SUM, likes, table.id, (Equals(kind, "reply"),))]
+    verified = verify([score_program(program, reading, catalog) for program in programs], tables, named.expected)
+    ordered = score_candidates(verified, named, catalog, PRIOR)
+    for candidate in ordered:
+        assert candidate.logit == round(PRIOR.bias + sum(term.value for term in candidate.terms), 4), candidate.terms
+        assert all(term.feature in FEATURES and term.value for term in candidate.terms)
+    assert [candidate.verified.scored.program for candidate in ordered] == programs, "the part the reading asks for first"
+    # parts: answer type, table, aggregate, measure (one asked); the filtered sum adds a filter and its value
+    assert (ordered[0].features["parts_asked"], ordered[1].features["parts_asked"]) == (0.25, 0.1667), [c.features for c in ordered]
+
 TESTS = [
+    test_the_prior_candidate_order_reads_only_the_served_evidence,
     test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column,
     test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it,
     test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,

@@ -1,71 +1,85 @@
-"""Compatibility analytics plus the active generalized Schema.org interpretation.
+"""The SQL datatype readout of one table (POST /api/dimension). No served answer reads it.
 
-The old relational readout remains available for the per-cell evolution UI. ``schema_org`` is produced by the
-URI-indexed, calibrated Schema.org property head; no served answer reads it (which knowledgebase table a column
-joins is engine/kb_columns.py's).
+Datatypes are SQL's (engine/kb_columns.py): a cell's base type by parser (``sql_type``: INTEGER, NUMERIC, DATE,
+TIMESTAMP, BOOLEAN, TEXT); a column's SQL type is the most common among its filled cells, beside each type's share
+(``sql_type_shares``); a column holding TEXT that is a surrogate key is its PRIMARY KEY (``key_role``, read as serving
+reads it: never on a column of numbers, dates or booleans alone); a column that can name entities
+(``names_entities``) and is no key has the user-defined type of the knowledgebase table the knowledgebase-table head
+names for it (``KbColumns.tables``, on stock bge-m3), and where its cells write several values together, the SQL row
+type ``read_split`` reads.
+
+Deterministic and local: no Postgres and no outside model. Where serving asks the Decisions API (a column the head
+leaves silent, a cell meaning leaves unmatched: engine/knowledge_query.py ``_route_table``), this readout asks nothing:
+a column the head is silent on has no knowledgebase type here, and a row type's fields are matched to a table's words
+by meaning alone (``KbColumns.nearest``).
 """
 from __future__ import annotations
-import json
-from pathlib import Path
 
-from engine.config import DATA_DIR
-from engine.encoder_overlay import load_encoder                 # reuse the production encoder when standalone
-from engine.tables import TableQuery
+from engine.kb_columns import SQL_TYPES, check_sample, kb_columns, key_role, names_entities, read_split, sql_type, sql_type_shares
 
-TAX_FAMS = {"struct", "taxonomy", "intent"}                     # the alloc families of the taxonomy model
+ROWS_SHOWN = 24            # the rows whose cells the readout types one by one
+SHARE_DIGITS = 4
 
 
-class DimensionModel(TableQuery):
-    """Dimension analysis over the production encoder and trained taxonomy readout.
+class _ByMeaning:
+    """The knowledgebase readers ``read_split`` reads, by meaning alone: the head's table (``KbColumns.tables``), a
+    cell's nearest word (``KbColumns.nearest``), and a column's share of drawn cells (``check_sample``) whose nearest
+    word of the table is their own name or stands at the table's floor. Serving's share (``KbColumns.shares``) also
+    asks the Decisions API about the cells meaning leaves unmatched, so this share is at most serving's."""
 
-    Production passes the already-loaded world encoder; standalone callers load the
-    same encoder bundle and nothing else.
-    """
+    def __init__(self, columns):
+        self.columns = columns
 
-    def __init__(self, deploy_dir=DATA_DIR, *, shared_encoder=None):
-        d = Path(deploy_dir)
-        TableQuery.__init__(self, d)
-        if shared_encoder is None:
-            # Dimension is a readout over the same encoder bundle. load_encoder supplies
-            # the standalone/test path.
-            load_encoder(self, d)
-        else:
-            # The world and dimension endpoints intentionally share one Qwen/LoRA and
-            # relational readout. A second AutoModel load made Cloud Run startup exceed
-            # its hard 10-minute CPU startup window and doubled resident model memory.
-            for attr in ("model_bundle_sha256", "encoder_data_dir", "alloc", "nc", "dims",
-                         "sid", "thr", "model", "nL", "tok", "qwen", "hdim"):
-                setattr(self, attr, getattr(shared_encoder, attr))
-            self.thr = dict(self.thr)
+    def tables(self, header_cells):
+        return self.columns.tables(header_cells)
 
-        dt = d / "dim_thresholds.json"                                       # OVERRIDE with thresholds calibrated on the
-        if dt.exists():                                                      # TRAINED model (calibrate_dims) — the
-            self.thr.update({str(k): float(v)                               # ridge scale mis-fits the qwen_lora+readout
-                             for k, v in json.load(open(dt)).items()})       # this model actually runs
+    def nearest(self, cells, table):
+        return self.columns.nearest(cells, table)
 
-    def _salient_evo(self, layers, ui):
-        ddims = [dd for dd in self.dims if dd["family"] in TAX_FAMS]
-        fin = layers[-1][ui]
-        fired = [dd["name"] for dd in ddims if fin[dd["dim_id"]] >= self.thr.get(dd["name"], 0.5)]
-        amax = max(ddims, key=lambda dd: fin[dd["dim_id"]])["name"]
-        salient = sorted(set(fired) | {amax})
-        return [{nm: round(float(min(1.0, max(0.0, layers[L][ui][self.sid[nm]]))), 3) for nm in salient}
-                for L in range(self.nL)]
+    def shares(self, columns):
+        out = []
+        for cells, table in columns:
+            sample = check_sample(cells)
+            out.append(len(self.columns.nearest(sample, table)) / len(sample) if sample else 0.0)
+        return out
 
-    def _schema_interpreter(self):
-        interpreter = self.__dict__.get("_schema_interp")
-        if interpreter is None:
-            from engine.schema_model import SchemaInterpreter
-            interpreter = SchemaInterpreter(shared=(self.qwen, self.tok))
-            self._schema_interp = interpreter
-        return interpreter
 
-    def analyze(self, table, max_rows=24, table_unit=False):
-        """Return compatibility evolution and the active Schema.org class decode."""
-        result = super().analyze(table, max_rows=max_rows, table_unit=table_unit)
-        bounded = {**table, "rows": list(table.get("rows") or ())[:max_rows]}
-        result["schema_org"] = self._schema_interpreter().interpret_table(bounded)
-        result["model"] = (
-            "generalized Schema.org v30 named-property head; legacy per-cell evolution retained for compatibility"
-        )
-        return result
+def _text(value) -> str:
+    """A cell as the typing reads it (engine/knowledge_query.py ``_route_table``): its text, stripped; empty for none."""
+    return "" if value is None else str(value).strip()
+
+
+class DimensionModel:
+    """The SQL datatype readout. One per process (engine/server.py DIM_MODEL); the knowledgebase-table head and word
+    vectors are the process's one KbColumns, loaded on the first table with a column that can name entities."""
+
+    def analyze(self, table: dict, max_rows: int = ROWS_SHOWN) -> dict:
+        """{"table", "columns": [{"name", "sql_type", "sql_types", "key", "knowledgebase_type", "row_type"}], "rows":
+        [{"cells": [{"col", "value", "sql_type"}]}]}: each column read over all its rows, each cell of the first
+        ``max_rows`` rows typed alone. An empty column's and an empty cell's sql_type is None."""
+        names = [str(column) for column in table["columns"]]
+        rows = list(table.get("rows") or ())
+        cells = [[_text(row[at]) if at < len(row) else "" for row in rows] for at in range(len(names))]
+        filled = [[cell for cell in column if cell] for column in cells]
+        shares = [sql_type_shares(column) for column in filled]
+        keys = [key_role(column) if share["TEXT"] else None for column, share in zip(filled, shares)]
+        read = [at for at, column in enumerate(filled) if keys[at] is None and names_entities(column)]
+        reader = _ByMeaning(kb_columns()) if read else None
+        named = reader.tables([(names[at], filled[at]) for at in read]) if read else []
+        types = {at: found for at, (found, _score) in zip(read, named) if found is not None}
+        columns = []
+        for at, name in enumerate(names):
+            split = read_split(reader, name, filled[at], types[at]) if at in types else None
+            columns.append({"name": name,
+                            "sql_type": max(SQL_TYPES, key=lambda kind: shares[at][kind]) if filled[at] else None,
+                            "sql_types": {kind: round(share, SHARE_DIGITS) for kind, share in shares[at].items()},
+                            "key": keys[at],
+                            "knowledgebase_type": types.get(at),
+                            "row_type": split["forms"] if split else None})
+        shown = [{"cells": [{"col": names[at], "value": cells[at][i], "sql_type": sql_type(cells[at][i]) if cells[at][i] else None}
+                            for at in range(len(names))]}
+                 for i in range(min(len(rows), max_rows))]
+        return {"table": str(table["name"]), "columns": columns, "rows": shown}
+
+
+__all__ = ["DimensionModel", "ROWS_SHOWN"]

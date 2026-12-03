@@ -3,10 +3,11 @@
 Prereasoner answers questions about your tables, and shows how it got each answer.
 
 Large language models store what they know in thousands of unnamed dimensions. Nobody can say which
-of them holds "France". Prereasoner's model works the other way: the dimensions it reads have names,
-taken from [Schema.org](https://schema.org/) properties, a small set of column types, and a small set
-of query intents. Facts come from [Wikidata](https://www.wikidata.org/) and other publisher releases
-stored in a database, not from model weights. The engine turns a question into a typed SQL query the
+of them holds "France". Prereasoner works the other way: its data is typed in SQL's own terms. A cell's
+type is an SQL type, a thing a column names is a row of a knowledgebase table (a user-defined type such
+as `city` or `country`), and a key is a PRIMARY or FOREIGN KEY. Facts come from
+[Wikidata](https://www.wikidata.org/) and other publisher releases stored in a database, not from model
+weights. The engine turns a question into a typed SQL query the
 database runs, so each step of an answer can be checked.
 
 [Website](https://prereasoner.com/) | [Try it](https://chat.prereasoner.com/)
@@ -33,19 +34,21 @@ The answer comes with the SQL, the resolved entities, every intermediate table, 
 release the rates came from. If a city does not resolve, or a rate is missing for a date, the answer
 says so instead of guessing.
 
-## Named Dimensions
+## Datatypes In SQL's Terms
 
 Think of colour in CSS. `rgb(165, 42, 42)` describes brown with three dimensions that everyone has
-agreed to name. Prereasoner applies the same idea to the words people use about business data. A
-Schema.org class such as `Product` is a table, its properties (`brand`, `color`, `weight`) are named
-dimensions, and Wikidata items are the rows.
+agreed to name. Prereasoner names data with the vocabulary SQL already agreed on. A cell's base type is
+an SQL type read by a parser (`INTEGER`, `NUMERIC`, `DATE`, `TIMESTAMP`, `BOOLEAN`, `TEXT`). A
+knowledgebase table such as `city` or `country` is a user-defined type, and Wikidata items are its rows.
+A cell that writes several values together ("Adair County, Kentucky") is a row type, and the keys between
+tables are PRIMARY and FOREIGN KEYs.
 
 What runs today:
 
 | Component | What it is | What it decides |
 |---|---|---|
 | Encoder | `Qwen/Qwen2.5-0.5B` used without its decoder, adapted with a LoRA and a 10-block relational readout trained to fill **90 named coordinates**: 9 column types (`is_num`, `is_time`, `currency`, ...), 71 property names (`addressCountry`, `brand`, `birthDate`, ...), and 10 query intents (`intent_agg_sum`, `intent_filter_gt`, `intent_sort_desc`, ...) | What each column is, and what a composition or world question asks for |
-| Schema.org head | A linear layer reading 80 Schema.org properties. A class score is a weighted sum of those property scores. 56 properties and 11 classes pass the release gates; the others abstain | Which world table a column may join. Joins also need exact source-key matches |
+| Column typing | Each cell's SQL type by parser (`engine/kb_columns.py`); the knowledgebase-table head on stock bge-m3 names the knowledgebase table (user-defined type) a column holds, with the Decisions API asked where the head is silent; a composite column is read as an SQL row type; a surrogate key is a PRIMARY KEY | Which knowledgebase table a column joins: half or more of its distinct cells must also be words of that table |
 | Decisions path (own data) | The sheet compiler reads each uploaded tab; stock bge-m3 and the engine's word reader shortlist what a question may mean; the Decisions API (an external closed-choice model) answers closed questions whose options the engine built, with probabilities only; and one more closed question weighs the programs that ran | Which reading is decoded into programs, and which of four marks an answer carries: very likely correct, likely correct, likely wrong, or very likely wrong (retried) |
 | Retry (own data) | Gemini 4 Neon writes one SQLite query over the workbook, in the background, for an answer the choice holds very likely wrong or one the person retries; guarded, read-only, shown with its SQL | The answer to a question the decoder's programs did not read |
 | Program decoder and typed SQL | A deterministic decoder that builds the most probable programs of the reading, each lowered to a typed syntax tree over one table | The candidate queries themselves |
@@ -69,17 +72,18 @@ results on both chat and direct-query surfaces. Explicit reference-table generat
 Named dimensions give up some of what a model could represent with unnamed ones. The current
 version pays that cost in three visible ways:
 
-- **Schema.org is lossy.** It names much less than an LLM represents. Only 56 of the 80 trained
-  properties and 11 of 926 classes pass the release gates; every other class abstains.
-- **Schema.org is mostly about business data.** It has few scientific types, and many of its types
-  have no public data source yet. Facts come from Wikidata, the ECB, GeoNames, IANA, CLDR, CDC, NLM
-  and the other releases listed in [docs/SOURCE_DATA.md](docs/SOURCE_DATA.md).
-- **Nouns, not actions.** Properties name things. Actions are covered only by fixed query forms (the
+- **A closed set of types.** A column is one of six SQL types, or holds one of the knowledgebase's
+  entity tables. Much less is named than an LLM represents; a column whose values name a kind of thing
+  the knowledgebase has no table for joins nothing.
+- **A type needs data.** A user-defined type is a knowledgebase table, so a kind of thing with no public
+  data source yet has no type. Facts come from Wikidata, the ECB, GeoNames, IANA, CLDR, CDC, NLM and the
+  other releases listed in [docs/SOURCE_DATA.md](docs/SOURCE_DATA.md).
+- **Nouns, not actions.** Types name things. Actions are covered only by fixed query forms (the
   encoder's ten intents and the program language's aggregates, conditions, groups and ranks), so Prereasoner
   handles questions over structured data such as CSV and spreadsheet files, and nothing broader.
 
 The project is open source so that this vocabulary can grow the way the periodic table did, one
-named dimension at a time. [docs/RESEARCH.md](docs/RESEARCH.md) gives the research position and its
+type at a time. [docs/RESEARCH.md](docs/RESEARCH.md) gives the research position and its
 limits. [docs/MODEL_CARD.md](docs/MODEL_CARD.md) gives the exact models, artifacts, and metrics.
 
 ## What Is Deterministic
@@ -295,8 +299,6 @@ python -m tests.test_analysis
 python -m tests.test_master_ingest
 python -m tests.test_routing
 python -m tests.test_router_evidence
-python -m tests.test_schema_decode
-python -m tests.test_schema_coverage
 python -m tests.test_enrichment
 python -m tests.test_source_sync
 python -m tests.test_app_migrations
@@ -332,7 +334,7 @@ answers derived from the CSV files; `python -m tests.test_datasets` runs them ag
 | `mcp_server/` | MCP adapter over the same engine API |
 | `sheets-addon/`, `excel-addon/` | Google Sheets and Excel add-ons; they call the hosted chat service |
 | `db/` | PostgreSQL schema, source synchronization, migrations, and grants |
-| `training/` | Encoder and Schema.org head training and calibration, and the named-reader experiments; never imported by serving |
+| `training/` | Model training and calibration (the encoder, the knowledgebase-table head, the key head, the sheet compiler) and the training-data factory; never imported by serving |
 | `tests/` | Hermetic and live integration suites |
 | `spider/` | Serving-faithful Spider evaluation and recorded results |
 | `docs/` | Architecture, developer guides, testing, research, and training |

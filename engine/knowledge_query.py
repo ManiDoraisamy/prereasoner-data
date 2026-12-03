@@ -373,7 +373,7 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
             for a in self._SHARE:
                 setattr(self.q11, a, getattr(self, a))
 
-    # ---------------- Schema.org evidence + deterministic source grounding ----------------
+    # ---------------- knowledgebase typing evidence + deterministic source grounding ----------------
     def route(self, table):
         """The table's routes, from its preparation (engine/prepared.py), and its typing evidence."""
         preparation = self._prepared(table)
@@ -864,8 +864,8 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         filter ("total deposits for banks in Switzerland", "total deposits for banks in Europe"), its
         country as the dimension of a grouped or ranked total ("total deposits by country", "which country
         has the most deposits"), and the uploaded rows ranked inside such a filter ("which bank has the
-        most deposits in Europe"). Schema.org evidence is captured when available. The actual fine type is
-        established independently by a majority of exact ``knowledgebase.words`` matches. A sheet with a
+        most deposits in Europe"). The actual fine type is established by a majority of exact
+        ``knowledgebase.words`` matches. A sheet with a
         place column answers places through that column, so there the question must also name the type
         ("for hospitals in France"): a person-name column, which grounds as some entity type, cannot hijack
         the place aggregate. Thus model abstention cannot remove deterministic coverage, and model output

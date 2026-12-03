@@ -180,9 +180,9 @@ class KnowledgeReasoner:
         return res
 
     def _attach_typing(self, res, typing):
-        """Surface the LEARNED world-grounding decision: for each column the trained model typed, WHICH
-        schema.org properties fired to decode its family and whether it grounded to a world table. Additive +
-        best-effort (mirrors _tag_present) — an own-data query types nothing, so `typing` is simply absent."""
+        """Surface the world-grounding decision: for each column the knowledgebase typing read (engine/kb_columns.py),
+        which knowledgebase table named it and whether it grounded to a world table. Additive + best-effort (mirrors
+        _tag_present) — an own-data query types nothing, so `typing` is simply absent."""
         if isinstance(res, dict) and typing:
             res["typing"] = typing
         return res

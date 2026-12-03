@@ -70,7 +70,7 @@ def _requested_qid(entity: dict) -> str:
 
 def collect_reference_qids(cur, property_ids=DEFAULT_PROPERTY_IDS,
                            *, limit: int = MAX_REQUEST_QIDS) -> tuple[str, ...]:
-    """Collect the bounded QID universe used by the audited Schema.org mappings."""
+    """Collect the bounded QID universe the given Wikidata properties reference."""
     properties = tuple(sorted(set(property_ids)))
     if not properties or any(not _PID.fullmatch(pid) for pid in properties):
         raise ValueError("Wikidata property IDs must be non-empty canonical P-ids")

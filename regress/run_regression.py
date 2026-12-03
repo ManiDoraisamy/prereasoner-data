@@ -194,8 +194,8 @@ def run_bundle_checks(eng):
     Serving loads them (engine/kb_columns.py kb_columns) when a request's table is prepared, which needs Postgres; the
     build has none, so this runs the same loader and reads one table: its country column named the country table by
     the head, and each country cell its own word by meaning (nearest, which never asks the API). Every production
-    container failed the load of its predecessor, the Schema.org class interpreter, from 2026-09-14 to 2026-09-23 (the
-    head's recorded encoder identity included a README.md that never ships) while serving swallowed the error."""
+    container failed the load of an earlier column head from 2026-09-14 to 2026-09-23 (the head's recorded encoder
+    identity included a README.md that never ships) while serving swallowed the error."""
     from engine.kb_columns import kb_columns
     print("\n=== MODEL BUNDLE (knowledgebase columns) ===")
     columns = [("city", ["Paris", "Berlin", "Madrid"]), ("country", ["France", "Germany", "Spain"])]

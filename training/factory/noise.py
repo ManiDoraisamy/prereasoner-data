@@ -1,6 +1,6 @@
 """Typos and shorthand, by script: the gold stays what it was, the words get messier, and the share is exact. Deterministic per question id. A word's position is kept, so a link still points at it.
 
-Shorthand is the general form desks write in any script: a long word cut to its first three or four letters (training/named/augment.py cuts headers the same way). No list of any trade's or language's short forms is kept."""
+Shorthand is the general form desks write in any script: a long word cut to its first three or four letters. No list of any trade's or language's short forms is kept."""
 from __future__ import annotations
 
 import hashlib

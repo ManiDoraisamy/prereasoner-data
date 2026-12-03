@@ -3,9 +3,8 @@
 Prereasoner's source code is licensed under [AGPL-3.0-only](LICENSE). That license does not replace the terms of
 models, datasets, hosted services, or Python and JavaScript packages used with the project.
 
-The principal runtime and training inputs are listed below. Schema.org defines the semantic
-coordinate system. Wikidata and the publisher datasets provide observations projected into that
-system; no source's facts are relicensed merely because they are used for training.
+The principal runtime and training inputs are listed below. Wikidata and the publisher datasets provide
+observations; no source's facts are relicensed merely because they are used for training.
 
 | Component | Use | Upstream terms |
 |---|---|---|
@@ -16,7 +15,7 @@ system; no source's facts are relicensed merely because they are used for traini
 | [Gemini on Vertex AI](https://cloud.google.com/vertex-ai/generative-ai/docs/models), called through the `google-genai` SDK (Apache-2.0) | Hosted model, always on, for the chat assistant, starter questions, and reference generation, in the operator's own Google Cloud project | The operator's Google Cloud agreement and the [Service Specific Terms](https://cloud.google.com/terms/service-terms) that apply to Vertex AI |
 | [Gemini Developer API](https://ai.google.dev/gemini-api/docs), Decisions endpoint, called over HTTPS by `engine/llm.py:decide` | Hosted closed-choice model, always on, for the engine's own-data questions: it returns probabilities over options the engine built, never text, SQL, or a program; authenticated by the deployment's API key (`GOOGLE_API_KEY`) | The [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) that apply to the operator's key and project |
 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Copyright) | Entity identifiers and the largest current set of property-labelled training observations | Structured data is CC0; other Wikidata content can have different terms |
-| [Schema.org](https://schema.org/docs/terms.html) | Versioned ontology shell: named classes, properties, and inheritance used by training and evidence | CC BY-SA 3.0 |
+| [Schema.org](https://schema.org/docs/terms.html) | Property names only: the served encoder's 71 trained `taxonomy` dimensions (`encoder_meta.pt`) are named by Schema.org properties, listed in `engine/data/alloc.json` and used by its training inputs (`training/props/`) until a retrain; no served code reads those dimensions | CC BY-SA 3.0 |
 | [SheetJS Community Edition 0.20.3](https://cdn.sheetjs.com/) | Sandboxed browser parsing for attached Excel workbooks; `web/public/vendor/xlsx-0.20.3.full.min.js` is pinned at SHA-256 `cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41` | Apache-2.0 |
 
 The database synchronizers can ingest additional publisher snapshots. Those snapshots are
@@ -51,16 +50,6 @@ no training step), [BIRD](https://bird-bench.github.io/) train (Li et al., NeurI
 [Spider-Syn](https://github.com/ygan/Spider-Syn) (Gan et al., ACL 2021; MIT), whose questions reword Spider's.
 Keep those attributions when redistributing the readers. A Spider DEV result is therefore not a held-out
 measurement of them; the Spider test set is.
-
-The Schema.org property head (`schema_property_head.pt`) is fitted, beside the publisher tables above, on tables of
-[WikiTableQuestions](https://github.com/ppasupat/WikiTableQuestions) (Pasupat and Liang, ACL 2015; CC BY-SA 4.0),
-its training tables that no dev question reads, on the tables of the training databases of
-[BIRD](https://bird-bench.github.io/) (Li et al., NeurIPS 2023; CC BY-SA 4.0), and on the training datasets of
-[DataBench](https://huggingface.co/datasets/cardiffnlp/databench) (Osés Grijalba et al., LREC-COLING 2024; MIT), as
-ordinary tables that hold few Schema.org properties. The repository holds each text's hash and labels
-(`training/schema_org/fixtures/ordinary_sheets.jsonl`), never the tables: `python -m regress.eval_sets fetch`
-downloads WikiTableQuestions and DataBench, and BIRD's `train.zip` is unpacked by hand. Keep those attributions when
-redistributing the head.
 
 Python packages installed from the requirement files and browser libraries loaded by the frontend retain their
 upstream licenses. Before publishing a model bundle or container image, preserve the notices shipped by those

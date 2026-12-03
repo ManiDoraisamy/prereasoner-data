@@ -5,6 +5,48 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Schema.org removed; datatypes in SQL only (2026-12-02)
+
+The owner standardized datatypes on SQL (2026-12-01/02): a cell's base type is an SQL type by parser (INTEGER, NUMERIC,
+DATE, TIMESTAMP, BOOLEAN, TEXT; `engine/kb_columns.py` `sql_type`), a user-defined type is a knowledgebase table (city,
+country, state ...; the knowledgebase-table head), a cell writing several values together is an SQL row type
+(`read_split`), and keys are PRIMARY KEY / FOREIGN KEY (`key_role`, `engine/relations.py`). Schema.org named nothing a
+served answer read, so it is deleted whole, with the retired trained named reader that carried its "meaning" tier:
+
+- the ontology contract and the class readout: `engine/schema_org.py`, `engine/schema_decode.py`,
+  `engine/schema_model.py`, `engine/data/schema_org_v30.json`, `schema_property_model.json`,
+  `schema_class_signatures.json`, `schema_training_manifest.json` and `schema_property_head.pt` (out of
+  `weights_manifest.json`, the image's startup gate and the props promotion's pairing check);
+- its corpus, training and promotion: `training/schema_org/`, `training/tools/run_schema_training.sh`,
+  `regress/sets/schema_columns/` (with `eval_sets.schema_column_verdicts`), `tests/test_schema_coverage.py`,
+  `tests/test_schema_decode.py`, `tests/test_schema_probes.py`;
+- the retired named reader, which no served code imported: `engine/named/{bundle,model,index,pipeline,align,links}.py`,
+  `engine/data/named_coordinates.json`, `training/named/`, `training/factory/{schema_labels,build_names}.py` (the
+  factory's author prompt no longer labels a column's property: prompt f8), `tests/test_named.py`; the evaluation
+  sets' `Item` and messy loader moved into `regress/eval_sets.py`;
+- the domain profiles' `schema_org_classes` and the enrichment manifest's `schema_org_version`.
+
+The served chooser (`engine/named/chooser.py`) keeps its order exactly: the features it dropped (`fine_type`,
+`class_agreement`, the reader's link, rule and alignment evidence, `needs_asking`, `open_similarity`, `reader_score`)
+could not be nonzero in serving, where the stock reading carries no index, book or class signatures, and `PRIOR` loses
+only the weights on them. The dev replay (`regress/run_dev_decisions.py`, recorded answers, no record) reads the same:
+messy 120, WikiTableQuestions dev 300 and DataBench dev 300 at exact parity with the committed references, fresh dev
+507 with one question off its reference (FD-0510, its choice probabilities; its listing, grades and label the same),
+which HEAD reads identically: every messy and fresh dev row, its call bodies included, equal before and after.
+
+`/api/dimension` (same route, authentication and request) is now the SQL datatype readout, `engine/dimension.py` over
+`engine/kb_columns.py`: per column its majority SQL type and each type's share, PRIMARY KEY or none, the knowledgebase
+table the head names for a column that can name entities, and its row type; per cell of the first 24 rows its SQL type.
+It is deterministic and local, no Postgres and no outside model: where serving asks the Decisions API (a column the head
+leaves silent, a cell meaning leaves unmatched) the readout asks nothing. It no longer returns `schema_org` or the
+encoder's per-cell `evolution`, so the compatibility path recorded for the MCP `describe` hints (2026-09-30, "Five paths
+remain") is gone: `describe` reads the SQL readout. `engine/data/dim_thresholds.json` and
+`training/calibrate/calibrate_dims.py`, which calibrated that evolution readout, are deleted.
+
+What remains: the served unified encoder (`encoder.pt`, `encoder_meta.pt`, its LoRA) keeps the 71 "taxonomy" dims it
+was trained on, named by schema.org properties, and its training inputs (`training/props/`, `engine/data/alloc.json`,
+`engine/data/families.json`) stay as its provenance until a retrain; no served code reads the taxonomy family.
+
 ## On a number column no line leaves blank, blank is its zeros (2026-12-02)
 
 "Are there any foods that contain no fat at all?" (DataBench dev 056_Emoji/2) reads as the lines whose Total Fat is

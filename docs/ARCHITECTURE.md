@@ -169,8 +169,8 @@ their labels. A conversion adds the exchange rates of the days its fact table na
 
 A table is prepared once per version of its content (the synthesized currency column a dataset op adds does not
 count): its routes and typing evidence, every candidate entity of each distinct cell of a routed column (a cell
-can name several Parises; the country a question names chooses among them), the Schema.org evidence and dominant
-entity type of every other column, the entity each of that column's cells names, and the knowledgebase rows and
+can name several Parises; the country a question names chooses among them), the dominant entity type of every
+other column, the entity each of that column's cells names, and the knowledgebase rows and
 labels those reach. Preparation reads PostgreSQL and the models; it starts in the background when a client syncs
 its sheets (`/api/conversation/sync`), else the first question computes it, and a question that arrives meanwhile
 waits for it instead of preparing again. It is kept in `chat.prepared_table` for the conversation (the newest 64
@@ -213,25 +213,22 @@ names it in a warning.
 
 Keep these three layers separate:
 
-1. **Schema.org is the vocabulary.** The pinned Schema.org 30.0 contract defines the classes,
-   properties, inheritance, domains, and ranges that training and serving can name. A coordinate
-   can be represented even when the current corpus has no examples for it.
-2. **Source-owned datasets supply observations.** Wikidata properties are mapped to Schema.org
-   properties, and publisher relations are exposed through explicit source mappings. Wikidata is
-   the main public entity-identity bridge; it is not the authority for facts owned by IANA, CLDR,
+1. **SQL is the type system.** A cell's base type is an SQL type read by a parser (`INTEGER`, `NUMERIC`,
+   `DATE`, `TIMESTAMP`, `BOOLEAN`, `TEXT`); each knowledgebase entity table (`city`, `country`, `state`, ...)
+   is a user-defined type; a cell that writes several values together is an SQL row type; keys are PRIMARY
+   and FOREIGN KEYs (see [Datatypes In SQL's Terms](#datatypes-in-sqls-terms)).
+2. **Source-owned datasets supply observations.** Publisher relations are exposed through explicit
+   source mappings. Wikidata is the main public entity-identity bridge; it is not the authority for facts owned by IANA, CLDR,
    GeoNames, ECB, CDC, NLM, or another publisher.
 3. **Versioned source releases supply answer facts.** Models learn how a question and a column fit
    together, not mutable values. A model may recognize an exchange-rate relation, but the dated rate
    still comes from a pinned ECB release and must pass temporal and calculation checks.
 
-There are currently two learned stages over this contract. The shared encoder uses a historical
-71-property compatibility basis derived primarily from capped Wikidata observations, plus
-structural, intent, and calculation training. The active named-dimension head uses the newer
-multi-source Schema.org corpus and emits calibrated class proposals read by `/api/dimension`
-(`engine/dimension.py`); no served answer reads it, and which knowledgebase table a column joins is the
-knowledgebase-table head's (`engine/kb_columns.py`, World Grounding And Composition). These are
-distinct artifacts, and their corpus and metric claims must remain separate. See
-[TRAINING.md](TRAINING.md) and [MODEL_CARD.md](MODEL_CARD.md).
+The shared encoder uses a historical 71-property compatibility basis derived primarily from capped Wikidata
+observations, plus structural, intent, and calculation training; no served code reads those 71 property dims.
+Which knowledgebase table a column holds is the knowledgebase-table head's (`engine/kb_columns.py`, World
+Grounding And Composition). These are distinct artifacts, and their corpus and metric claims must remain
+separate. See [TRAINING.md](TRAINING.md) and [MODEL_CARD.md](MODEL_CARD.md).
 
 ## Domain Semantics And Enrichment
 
@@ -385,7 +382,7 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/program/dates.py` | Text dates typed by one Decisions call when a workbook is prepared, and the month words of lines under a heading that names a year (the compiler gives each its heading's year) |
 | `engine/program/catalog.py`, `language.py`, `decoder.py`, `verifier.py` | The workbook's tables, the program language, the typed k-best decoder (50 programs) and the verifier's named evidence |
 | `engine/program/lowering.py`, `store.py`, `execute.py`, `output.py` | A program as a typed AST and one plan (`to_query`, `to_plan`) over the request's store tables (`_t0`, ... on the request database); its rows as the sheet spells them (`displayed`); its read-as line, answer column names and sheet formula |
-| `engine/named/` | The stock reading's backbone (`backbone.py`: bge-m3 by pinned revision) and shared reading types |
+| `engine/named/` | The stock reading's backbone (`backbone.py`: bge-m3 by pinned revision), a table's targets (`units.py`), the closed heads (`names.py`), the reading the program path carries (`reader.py`) and the engine's prior candidate order (`chooser.py`) |
 | `engine/sql_ast.py` | Immutable query nodes, type/visibility validation, rendering |
 | `engine/sql_rank.py` | The selection record (`PoolSelection`); `analyze_question` for the calculations |
 | `engine/decomposition.py` | The length rule (`ONE_QUERY_WORDS`), closed proposal validation and fusion of the leaves' programs into one shared DAG |
@@ -512,145 +509,15 @@ The Spider evaluator (`spider/probe/full_eval.py`) and the dev replay (`regress/
 disjoint checkpoints with identical code, model, data and configuration fingerprints; sharding changes scheduling
 only. The offline importer (`regress/sql_import.py`) turns test fixtures' SQL into typed ASTs; serving never uses it.
 
-## Shared Property Binding Migration
+## Shared Property Binding Migration (withdrawn)
 
-This is the owner's required target, not the current production behavior. It was written against the trained
-readers (`engine/readers`, `training/readers`), which the Decisions path replaced on 2026-11-20; the reader modules it
-names are in git history before that change. Where this section speaks in the present tense of the readers, their
-modules (`ReadingSearch`, `ASTGrammar`, `NamedSemanticModel`, `search_pool`), the re-scorer or the refusal, it
-describes the code as it stood before 2026-11-20; none of it serves today. Noun, column and
-contextualized-value meanings share a compact, selected property basis. Reuse the existing selection
-in `engine/data/alloc.json` and its provenance in `training/props/`, rather than allocating all 1,521
-ontology properties. The original basis had 67 property coordinates; the current allocation has 71
-property-named, 9 structural and 10 intent coordinates. `families.json` uses 47 distinct properties
-across its family signatures. Selection uses training support (at least 25 instances, plus explicit
-biology anchors), followed by distinctive family evidence (in-family firing at least 0.15 and at
-least three times the out-of-family mean). These are support/discriminability rules, not evidence
-that every ontology property underwent a downstream accuracy ablation.
+An earlier target of the owner's, written against the trained readers the Decisions path replaced on 2026-11-20,
+had nouns, columns and values share one selected property basis, bound by named property contributions. It is
+withdrawn: datatypes are standardized on SQL (owner, 2026-12-01/02; see
+[Semantic Contract](#semantic-contract-vocabulary-observations-and-facts)), and the modules it extended are deleted.
+Git history holds the target's text.
 
-The later URI-indexed head separately trains 81 properties and qualifies 64 for release. Its
-qualification is not a replacement for the historical basis-selection rationale. Freeze the reused
-coordinate order, resolve historical non-property names explicitly, and justify any additions by
-coverage and held-out task evidence. `engine/schema_org.py` and the pinned Schema.org 30.0 artifact
-provide vocabulary validation and inheritance; their full catalog is not the model dimension budget.
-Nouns, columns and values are different input roles with distinct identities and
-contexts, not different semantic spaces. The readers this was written against and the interrupted CLEF
-AST candidate did not expose that common interface: their opaque table/column/value scores were not
-property contributions, even when their final SQL tree could be inspected. The Decisions path's
-shortlist (stock bge-m3 similarity and the word reader) and its closed choices are not property
-contributions either.
-
-The migration extends `engine/schema_model.py` and the existing semantic encoder/reader owners.
-One trained profile interface must cover all three roles. Coordinate meaning, scale, masks and
-qualification belong to a frozen vocabulary/label contract. Expected concept-property evidence and
-observed instance-property evidence are distinct supervision sources; unknown or missing observations
-are masked, not silently labelled false. Ontology compatibility bounds possible properties and does
-not itself prove that a particular instance has them. The existing table-property head's calibration
-cannot be assumed to transfer to nouns or individual values.
-
-Semantic binding must consume these profiles and expose the exact per-property contribution,
-normalization, role/relationship gates and deterministic tie handling. Opaque encoders may read
-context upstream; opaque residuals, schema pruning or value-pointer scores must not independently
-choose a semantic binding downstream. Retained proposal retrieval must be identified and evaluated
-for recall. A property explanation added after an opaque choice does not satisfy the contract.
-
-Profiles retain physical table/column/cell pointers, dataset versions, literals and grounded
-entity/source keys. Paris and Lyon can have similar city profiles while remaining distinct values.
-Departure and arrival columns can share a type while requiring different argument/relationship
-roles. Unresolved identity or role ambiguity must abstain. Operations such as COUNT and SUM use
-separate named intent/operator coordinates, not invented Schema.org properties.
-
-```mermaid
-flowchart LR
-    N[Conversation and ACE noun spans] --> E[One semantic encoder]
-    C[Columns with schema and sample context] --> E
-    V[Values with column and conversation context] --> E
-    E --> P[Per-input profiles in one Schema.org property basis]
-    E --> I[Separate named intent and operation readings]
-    P --> B[Binding by named contributions and role/identity constraints]
-    I --> B
-    B --> R[Existing readings builder]
-    R --> A[Typed AST and validation]
-    A --> X[Deterministic SQL/Python execution]
-```
-
-As written, accepted bindings and operation readings fed the readers' builder
-(`engine/readers/readings.py:build`, deleted on 2026-11-20; the Decisions path's decoder,
-`engine/program/decoder.py`, now builds every own-data typed AST), typed AST, validation,
-deterministic SQL/Python emitters, request database and `TableQuery.select_query`. A migration must
-replace the current semantic binding callers coherently and leave one promoted bundle and selection
-path. It must inventory the property-head consumers (`engine/dimension.py`), preserve their evidence, and
-recalibrate affected consumers before promotion. No serving migration has
-occurred. An unqualified shared-head feasibility candidate has been fitted; it does not yet provide
-recursive tree decisions or qualified cross-role bindings (see `docs/MODEL_CARD.md`).
-
-Acceptance requires cross-role property calibration and alignment; schema/entity/rewording holdouts;
-identity, relationship-role and property-poor-domain cases; and property-coordinate interventions
-whose effects agree with the actual binding formula. Contribution sums must reproduce the semantic
-score. Changing a hidden residual while holding the named interface and explicit constraints fixed
-must not change the binding. These gates supplement strict answer accuracy, pool recall,
-right/asked/wrong, wins/losses, latency and memory through the one serving evaluator. A separately
-frozen experiment contract, data manifest and approved budget are required before new training.
-
-### Defined candidate interface and evidence plumbing (2026-11-06)
-
-`engine/readers/layout.py:named_coordinate_contract` (deleted with the readers) owned the candidate's
-**215 defined coordinates**: 71 selected property URIs, 64 SQL coordinates, 32 bounded ACE meaning
-frames, 32 structural/type/role coordinates and 16 dialogue controls. This is not the inherited
-90-coordinate runtime allocation. The 10 inherited intents are inside the 64 SQL coordinates; the
-nine structural signals are inside the 32. The proposal's AST-node-presence slots have become explicit
-argument roles; recursive AST node tags and scoped identity edges remain grammar fields. Every
-candidate coordinate starts uncalibrated. The frame vocabulary is an application meaning profile, not
-APE grammar production names.
-
-The property migration retires the class-named `GeoCoordinates` channel and trains the actual `geo`
-property afresh. It retires `taxonName`, projects scientific-name observations onto `name`, and adds
-`alternateName` as a separate alias target. These are new targets, not reinterpretations of old weights.
-No existing runtime allocation or promoted bundle changes.
-
-`NamedSemanticModel` and `NamedSemanticHead` in the readers' model owner (deleted 2026-11-20) used one backbone and
-one shared projection. The CLEF construction discards the stock choice head and reads prefill states;
-it does not invoke generation or export lexical/residual choice scores. `semantic_encode` places
-schema/data and static column/value items before the conversation, then query items afterward.
-Consequently CLEF's causal static profiles cannot see a changed question. Physical IDs remain return
-maps, not input features. This is a non-autoregressive use of CLEF's causal backbone, not a claim that
-its attention has become bidirectional. The candidate is not selected by the promoted runtime loader.
-
-`engine/schema_decode.py:bind_profiles` compares expected semantic profiles. Each qualified,
-known coordinate contributes `weight * (min(query, candidate) - abs(query - candidate))` in a pinned
-integer scale. The denominator is fixed from known qualified query evidence; unknown candidates
-reduce coverage. Exact score/coverage/margin gates, explicit datatype/relationship/identity constraints,
-and ambiguity refusal are replayed with every contribution. `decisions.named_choice` maps its result
-to an existing builder choice. This primitive alone does not certify other AST decisions or integrate
-the shared model into serving. Zero profiles and ties cannot choose a physical identity.
-
-Qualification is role-specific and pinned in `BindingBasis.role_qualified`; the global mask is exactly
-its union. An omitted role has no qualified coordinates. The named head cannot export a coordinate
-for that role, even if a caller supplies an all-true evidence mask. The binder independently applies
-both query and candidate role masks and records their exclusions; an explicit identity cannot bypass
-them. Unqualified five-field candidate records retain their identity. Globally qualified prototype
-records without role-calibration evidence are rejected rather than silently licensed for all roles.
-The comparison basis is the two declared roles' calibrated intersection, fixed for the candidate set;
-unknown individual observations still reduce coverage. The meaning head only exports
-`expected_concept` evidence. `observed_instance` profiles require verified source evidence and cannot
-be manufactured by relabelling that head's probabilities.
-
-The readers' `training/readers/gold.py:semantic_labels` (deleted 2026-11-20) derived all 64 SQL presence
-labels and scoped argument occurrences from the validated typed AST. `training/readers/examples.py semantic` prepares
-the original question/conversation state without inserting gold trees into input. The semantic fit
-mode in the existing trainer uses directly supervised, masked BCE; unknown coordinates have zero
-loss and gradient. Generated conversation controls require checked source-reading deltas and
-matching original turns/schema. Source readings preserve ordering history that AST optimization may
-rewrite into MIN/MAX. These annotations remain outside model input; arbitrary questions receive no
-inferred negative dialogue labels. The Schema.org signature owner estimates expected source-observation profiles
-from distinct real training groups with one annotated leaf class. These empirical priors are not
-negative facts about individual entities. Synthetic noun/column concept witnesses and held-out
-Wikidata value descriptions are labelled separately; the source relation's class-bearing prefix is
-excluded from value input. This does not establish real-column or English-to-ACE alignment accuracy.
-
-`engine/sql_ast.py` owns the recursive JSON schema and strict tree codec, derived from the same typed
-dataclasses/enums as SQL validation/rendering. Schema compliance does not establish English meaning
-or schema grounding. Historical experiment codecs are evidence, not active runtime owners.
+### Source-row provenance and DISTINCT lowering
 
 The shared workbook importer now records compact output-row-to-original-sheet-row ranges and source
 column letters, including skipped blank rows and separate summary rows. Request validation, snapshot
@@ -665,119 +532,13 @@ and records output-row digests in Python execution order. `RequestDatabase.load`
 inserted snapshot/order; `ProvenanceContext.execution_lineage` resolves those keys against the
 immutable request inputs and their importer address maps. Equal-valued duplicate rows keep separate
 identities. Unknown origins remain unknown. SQL-only execution reports unavailable provenance.
-This is positive source-row provenance, not minimal per-cell influence, negative-condition evidence,
-or proof of learned named-coordinate decisions. Model-originated Enron binding traces remain required.
+This is positive source-row provenance, not minimal per-cell influence or negative-condition evidence.
 
 The same deterministic lowering owner implements projected-tuple DISTINCT with a grouping-only
 `ReducedView`, preserving every duplicate contributor before ordering/limiting. A distinct query
 cannot rank by an unprojected expression. Integer literals compared with text/date columns receive
 SQLite's text affinity in the Python lowering, including reversed operands; numeric columns retain
 numeric comparison semantics.
-
-The unpromoted decision owner now also decodes finite SQL enum choices directly from role-qualified
-named operation coordinates, using exact weighted prototype-distance terms and confidence/margin
-gates. Enum aliases share their semantic prototype. Missing evidence refuses; replay rejects changed
-contributions. `NamedSemanticModel.read` consumes the same input-only item bank as training in one
-prefill, exporting qualified profiles without a second choice head. Scoped operator requests are
-created before targets; inactive slots retain unknown labels and zero gradient. That bounded bank remains
-an adapter for the source readings format. The joint candidate uses the recursive controller below;
-earlier candidate weights/data retain their frozen contracts and do not become qualified by this code.
-
-`engine/readers/grammar.py:ASTGrammar` traverses the SQL owner's recursive JSON schema. It constructs finite,
-input-grounded choices for sources, scoped columns, literals, lists, node forms and executable enums. Aliases
-are alpha-normalized; all join sources precede join predicates. Sources and scope mappings remain grammar
-facts, and no target/predicted AST prefix enters the encoder bank. Forced and learned choices both count
-toward the explicit position bound. `NamedSemanticModel.read_query` performs one encoder prefill, combines
-each position state with its explicit candidate states, and applies the same 215-coordinate projection.
-Only qualified conditional role/operator propositions cross that bottleneck. `decisions.named_field_choice`
-uses exact quantized values, complements for absence, and score/margin refusal; there is no pointer, lexical
-residual or independent re-scoring head. `replay_query_trace` rebuilds successful ASTs and refusals without
-an encoder and rejects changed candidate domains, contributions or inputs. `ace.encode_query/decode_query`
-expose a lossless canonical application ACE view of that same tree. This is not independent validation of
-a fluent ACE reformulation of the user's English.
-
-Offline corpus preparation and the recursive bank share `grammar.source_schema`:
-physical names, observed types, original sample values and source-hash-verified
-publisher column descriptions. Explicit recovered database manifests pin both the
-author input and the restored file; a new source version invalidates earlier
-execution witnesses even if its AST is unchanged. Small reference tables expose
-aligned ID/description rows with a 128-row/12,000-character additional evidence
-bound. Generic word-form, calendar, clock, duration, unit and observed email-domain
-candidates preserve original cells and never select a meaning by themselves.
-`Sources.question_graph` retrieves additional rows using input names, labels and
-bounded reference-description matches. Low-cardinality related values can be
-sampled through declared relationships or equal-named, data-discovered proposals;
-this does not authorize a new planner relationship. Every sampled value is part
-of a complete, actual source row. `SchemaGraph.source_rows` identifies those rows
-so the grammar can expose their cells even when a code shares no question words.
-The same row and text bounds limit these facts. Filtering a table removes its
-row markers too.
-
-The recursive literal bank retains its relevance-ranked source choices and adds
-at most three compact observed strings for each of at most nine input-overlapping
-words per source column. Rare overlaps precede frequent ones; all ordering is
-stable. This keeps repeated long labels from crowding shorter recorded spellings
-out of the bank, without inventing an alias or deciding that two names denote
-the same entity. Numeric reference keys pass to SQLite through the existing
-canonical decimal representation instead of binary-float conversion.
-
-Preparation and auditing use this owner. An unfinished optional read discards
-every newly retrieved row and retains the original input bank with an unavailable
-receipt. The grammar still rejects required literals absent from that bank;
-genuine database errors propagate. This preserves valid question-span predicates
-without turning failed lookups into facts. Preparation receipts record source
-file hashes, code hashes, lookup outcomes and unchanged-source/code checks.
-These are candidate input rules, not independent English-meaning proofs or
-measured model accuracy.
-
-The joint wire format encodes source samples once and reuses their token spans for candidate values and
-column profiles. Long source observations have explicit previews, lengths and encoded-binary descriptions;
-the immutable source cells and finite literal bindings retain complete values. Whole original question spans
-remain available, with tokenizer character offsets; source previews never shorten the conversation. Opaque
-content hashes and physical return IDs do not become model features. Complete wire inputs must meet the
-candidate bundle's recorded token bound; they are never silently cut to fit it.
-
-`ReadingSearch` loads exactly the artifact format supplied to it. An explicitly injected named candidate
-enters `TableQuery.search_pool/select_query` with observed source types and no promoted encoder or external
-reader/ranker fallback. Optional conversation turns reach the same candidate. Recursive candidates bypass
-the bounded calculation expander; the shared selection, execution and refusal owner remains authoritative.
-`served_member` retains named traces and records deterministic served-tree transforms, including identity
-transforms and the currency bindings. `replay_served_query_trace` rebuilds the model AST from named values,
-derives currencies again from the request graph, and reruns this same serving owner. Changed transforms,
-bindings or ASTs are rejected. The existing Spider
-evaluator and Enron replay accept this candidate explicitly; neither changes its gold grading rule.
-
-`examples semantic-grammar` prepares one complete input-only bank per question and labels every checked
-choice, retaining rejected source pairs separately. `train semantic` uses masked named BCE and grouped CE
-on those same axes, bounded batches, complete seeded epochs and exact resumable checkpoints. Its input
-cache retains exact frozen records on ephemeral disk with bounded decoded-row memory. Full held-out
-`semantic-evaluate` predictions can produce role-specific `semantic-qualify` evidence; this is interface
-qualification, not answer accuracy or promotion. Static expected-property targets train jointly, but the
-recursive argument readout currently consumes conditional role/operator propositions. Real noun/column/value
-property-alignment qualification, causal use of all proposed blocks, independent English meaning checks,
-generalization and served accuracy remain separate uncompleted gates.
-
-The same trainer can initialize from a hash-pinned candidate and freeze its encoder while fitting
-the single named head. Frozen prefills explicitly run in inference mode, then clone their pooled
-states for head backpropagation: freezing parameter flags alone is insufficient when PEFT retains
-an input-gradient hook. A frozen encoder stays in evaluation mode. Native construction pins FP32
-matmul and deterministic convolution settings. Optional offline pooled-state caching binds exact
-input, adapter, tokenizer, serialization, pooling and numerical-policy identities and shares this
-same projection, loss and evaluator; it supplies no additional runtime score. Training references
-and fresh native reloads must agree on quantized calibration/short/median/long inputs. Conditional
-field diagnostics exclude forced choices and reject quantized ties; they are not served SQL scores.
-
-The Runpod lifecycle owner permits an explicitly renewed owned lease only with hourly and
-whole-duration compute bounds. Ordinary resume never extends its deadline. Renewal arms and reads
-back a provider-authenticated pod-local guard before replacing its predecessor. Candidate job
-orchestration exports durable evidence and additionally arms completion cleanup; it never promotes
-weights or changes the one production selector.
-
-The CSS experiment motivates explicit supervision of readable coordinates; it does not establish
-Schema.org/SQL performance or causal downstream use. It also reports that cross-format alignment
-does not follow automatically from RGB anchoring. See its pinned
-[loss](https://github.com/ManiDoraisamy/prereasoner-css/blob/c4a345509a6176cd7e07d534ee2b633e042af718/src/loss.py)
-and [paper](https://github.com/ManiDoraisamy/prereasoner-css/blob/c4a345509a6176cd7e07d534ee2b633e042af718/docs/PAPER.md).
 
 ## World Grounding And Composition
 
@@ -861,44 +622,27 @@ name's primary city only under its own name (`_city_matches`), and a name two en
 name it is first (`_name_matches`, `_resolve_world_qids`). The typing record adds `composite`, `row_type` (each form and
 its fields' types) and `key`.
 
-## Named-Dimension Typing And Its Evidence
+## Datatypes In SQL's Terms
 
-Typing uses URI-named Schema.org coordinates, and every class decision reports the computation that
-produced it. `engine/schema_model.py` summarizes a table or column through the shared Qwen encoder and
-emits calibrated probabilities for 80 trained property URIs. `engine/schema_decode.py` computes each
-class as:
+Datatypes are standardized on SQL (owner, 2026-12-01/02). A cell's base type is an SQL type read by a parser
+(`engine/kb_columns.py` `sql_type`: `INTEGER`, `NUMERIC`, `DATE`, `TIMESTAMP`, `BOOLEAN`, `TEXT`). Each knowledgebase
+entity table (`city`, `country`, `state`, ...) is a user-defined type, named for a column by the knowledgebase-table
+head (previous section). A column whose cells write several values together is an SQL row type (`read_split`), and
+keys are a PRIMARY KEY (`key_role`: a surrogate key) and FOREIGN KEYs (`engine/relations.py`). The served encoder's
+trained property dims are its training provenance only (`training/props/`); no served code reads them.
 
-```text
-sigmoid(class_bias + sum(property_probability * signed_property_weight))
-```
+`/api/dimension` is the readout of these types for one posted table (`engine/dimension.py` over
+`engine/kb_columns.py`): deterministic, with no Postgres and no outside model. For each column it returns `sql_type`
+(the majority SQL type of its filled cells), `sql_types` (the share of each), `key` (`PRIMARY KEY` or null),
+`knowledgebase_type` (the table the knowledgebase-table head names for a column that can name entities and is no
+key, else null) and `row_type` (`read_split`'s forms for such a column, else null); for each cell of the first 24
+rows, its `sql_type` (null when empty). The readout reads by meaning alone: where serving asks the Decisions API about
+a column the head leaves silent or a cell meaning leaves unmatched, the readout does not, so a share it reads is the
+meaning-only floor of the served one. No served answer reads it.
 
-The response evidence contains the bias, class threshold, each property probability, signed weight,
-and contribution. `tests/test_schema_decode.py` independently recomputes the score and tests causal
-interventions on named coordinates. This is the actual calculation path, not a generated explanation.
-
-The compiled Schema.org 30.0 contract (`engine/schema_org.py`,
-`engine/data/schema_org_v30.json`) represents all 1,521 properties and 926 classes. The promoted head
-trains 80 property coordinates, validation-qualifies 56, and releases 11 classes after validation-only
-selection and untouched-test checks. Unsupported coordinates and classes explicitly abstain.
-
-The Schema.org head routes no column: `/api/dimension` reads it (`engine/dimension.py`). Which knowledgebase table
-a column joins is the knowledgebase-table head's (`engine/kb_columns.py`). The old 71-coordinate family consensus
-remains in the bundle only for shared-encoder compatibility and diagnostics.
-
-Two corpus invariants are enforced at build time, because a leaking corpus trains cleanly and scores *better*
-for leaking. **Splits are drawn per derivation group, never per instance:** the group is everything left of the
-first `#` in an instance id, so a table, its columns, its presentation variants and its row windows share one
-draw. `SemanticInstance.validate` re-derives the split and rejects any assigned value, which makes the previous
-"inherit the parent's split" patch — one policy with two implementations — unrepresentable. **Every labelled
-property must be evidenced in the text the encoder actually reads:** labels whose values appear nowhere, or only
-past the `max_len=128` truncation point, are wrong supervision rather than weak, so the builder drops them and
-packs wide relations into facets that each fit the budget. The build additionally refuses to write a corpus in
-which identical text spans two splits, or in which the realized split shares drift out of bounds.
-
-Mutable facts stay outside model weights. The model learns that `quote_currency + effective_date + units_per_eur`
-is an exchange-rate shape; the rate for a date still comes from the pinned `ecb.exchange_rate` release. The
-knowledgebase-table evidence of each column is captured through the typing buffer in `engine/knowledge_query.py`
-and attached to the answer by `engine/knowledge.py`.
+Mutable facts stay outside model weights: the rate for a date comes from the pinned `ecb.exchange_rate` release.
+The knowledgebase-table evidence of each column is captured through the typing buffer in
+`engine/knowledge_query.py` and attached to the answer by `engine/knowledge.py`.
 
 ## Deterministic Reference Enrichment
 
@@ -938,7 +682,7 @@ name it. `db/reference_grants.py` derives read-only relation grants from that sa
 a non-superuser serving role. Snapshot rollback uses `db/sync/releases.py` and accepts only a previously validated
 retired release.
 
-`engine/domain_profiles.py` owns seven versioned market profiles and their Schema.org mappings;
+`engine/domain_profiles.py` owns seven versioned market profiles;
 `engine/domain_typing.py` emits conservative request-local role evidence. Dataset definitions may declare
 `compatible_roles`, which is a mandatory runtime gate for domain-sensitive references. `engine/enrichment/runtime.py`
 then combines role evidence with explicit request intent, value type, activation, snapshot, exact row coverage, and
@@ -1051,8 +795,8 @@ planner implementation modules.
 `engine/config.py` is the owner for runtime environment variables. `.env.example` documents deployable defaults.
 Runtime model artifacts live under `engine/data/` and are validated by a manifest; they are not source files and are
 not duplicated under versioned names. The bundle holds the encoder (`qwen_lora/`, `encoder.pt`,
-`encoder_meta.pt`), its calibrated heads (`anchor_assignment.npz`, `primitives.npz`), the Schema.org
-property head (`schema_property_head.pt`), the knowledgebase-table head (`kb_table_head.npz`) and the knowledgebase's
+`encoder_meta.pt`), its calibrated heads (`anchor_assignment.npz`, `primitives.npz`), the knowledgebase-table head
+(`kb_table_head.npz`) and the knowledgebase's
 word vectors (`kb_words/`), the last two written only by `training/kb_tables/promote.py`. It contains no SQL model and no fitted selector. Gemini is an
 external service configured in `engine/config.py`, not a bundle artifact. Training output becomes
 serving input only through the documented promotion process in [TRAINING.md](TRAINING.md).

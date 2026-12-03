@@ -16,8 +16,8 @@ for security reports. You should receive a response within a few days.
   only after an ownership check, and private reference schemas are derived from the **verified** token
   subject, never from client input. The verification helpers in `engine/auth.py` are deliberately
   small and unforked — review them first.
-- `/api/dimension` is stateless but still requires a verified Firebase ID token before running the taxonomy
-  model; statelessness is not an authorization boundary.
+- `/api/dimension` is stateless but still requires a verified Firebase ID token before running the SQL
+  datatype readout; statelessness is not an authorization boundary.
 - Reasoning traces are written to Firebase RTDB under `/runs/{uid}/…`; `database.rules.json`
   restricts reads to the owning user.
 - `AUTH_TEST_SUB` is honored only when `APP_ENV` is explicitly `development` or `test` and must never be

@@ -54,7 +54,7 @@
     },
     "training/requirements.lock.txt": {
       "input": "training/requirements.txt",
-      "input_sha256": "d5a930bf3b917d6d0a58750f7e91700f195ab8246c651bc841a99882daef6115",
+      "input_sha256": "0ed418517f84e5304ea56a21c2eadce868488bf725279db9488a97017f336629",
       "lock_sha256": "429c99ab4d0674810a981bea78779ea92e3ec8af4facfddab0bf0a63eaccb028",
       "target": "linux-x86_64-python3.11-cpu"
     }

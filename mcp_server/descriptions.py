@@ -31,7 +31,8 @@ OUTPUT: {status: "answered"|"decompose"|"clarify"|"error", answer:{columns,rows}
 analysis:{analysis_id,slug,revision,action}}."""
 
 DESCRIBE_DESC = """\
-Report what Prereasoner believes each column of the user's tables IS (city / hospital / free-text /
-numeric …), so you know the coverage boundary before routing a question to `prereasoner_query`. Use it
-when unsure whether a question's entities are ones Prereasoner can type. It reports the model's column
-typing, not which cells resolved to specific world entities."""
+Report what Prereasoner reads each column of the user's tables as, in SQL's terms: its SQL type (INTEGER,
+NUMERIC, DATE, TIMESTAMP, BOOLEAN, TEXT), whether it is a surrogate key, and the knowledgebase type (city,
+country, hospital …) it names, so you know the coverage boundary before routing a question to
+`prereasoner_query`. Use it when unsure whether a question's entities are ones Prereasoner can type. It
+reports the column typing, not which cells resolved to specific world entities."""

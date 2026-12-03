@@ -468,7 +468,6 @@ class ExecutionManifest:
     ranker_config: str
     registry_version: str
     domain_profile_version: str = "unprofiled"
-    schema_org_version: str = "30.0"
     dataset_snapshots: Mapping[str, SnapshotPin] = field(default_factory=dict)
     private_reference_versions: Mapping[str, str] = field(default_factory=dict)
     model_artifact_hash: str = ""
@@ -476,8 +475,7 @@ class ExecutionManifest:
 
     def __post_init__(self) -> None:
         for name in ("engine_build", "request_hash", "planner_config", "ranker_config",
-                     "registry_version", "domain_profile_version", "schema_org_version",
-                     "model_artifact_hash"):
+                     "registry_version", "domain_profile_version", "model_artifact_hash"):
             _required_text(getattr(self, name), f"manifest {name}")
         if not isinstance(self.as_of, str):
             raise ValueError("manifest as_of must be a string")
@@ -495,7 +493,6 @@ class ExecutionManifest:
             "ranker_config": self.ranker_config,
             "registry_version": self.registry_version,
             "domain_profile_version": self.domain_profile_version,
-            "schema_org_version": self.schema_org_version,
             "model_artifact_hash": self.model_artifact_hash,
             "as_of": self.as_of,
             "dataset_snapshots": {

@@ -26,9 +26,7 @@ from engine.sql_ast import (
 )
 from engine.sql_schema import SchemaGraph
 from engine.tables import TableQuery, table_from_rows
-from engine.artifact_provenance import (
-    semantic_encoder_fingerprint, sha256_file, sha256_tree,
-)
+from engine.artifact_provenance import sha256_file, sha256_tree
 from engine.model_revisions import QWEN_MODEL_ID, QWEN_REVISION
 from training.props.calculation_contrastive import build_rows, write_rows
 from training.props.eval_intent import read_op_mirror, thresholds_from_score_rows
@@ -636,12 +634,6 @@ def test_model_promotion_is_atomic_and_marks_unpublished_candidates():
             },
         }
         (source / "release_report.json").write_text(json.dumps(report), encoding="utf-8")
-        head_encoder = semantic_encoder_fingerprint(
-            source / "qwen_lora_props", QWEN_MODEL_ID, QWEN_REVISION
-        )
-        (destination / "schema_property_model.json").write_text(json.dumps({
-            "encoder_artifact_sha256": head_encoder,
-        }), encoding="utf-8")
         files = {
             "encoder.pt": "",
             "encoder_meta.pt": "",
@@ -659,10 +651,8 @@ def test_model_promotion_is_atomic_and_marks_unpublished_candidates():
         ok((destination / "unified_release_report.json").is_file()
            and manifest["training_run"]["code_commit"] == "a" * 40,
            "promotion binds trainer-generated provenance into the runtime manifest")
-        ok(semantic_encoder_fingerprint(destination / "qwen_lora", QWEN_MODEL_ID, QWEN_REVISION)
-           == head_encoder,
-           "the head/adapter pairing promotion checks is the identity serving computes, "
-           "though the candidate adapter carries a README the runtime never receives")
+        ok(not (destination / "qwen_lora" / "README.md").exists(),
+           "promotion installs the adapter's model files, never the README its trainer wrote")
 
 
 def test_decimal_execution_is_exact_and_backend_compatible():

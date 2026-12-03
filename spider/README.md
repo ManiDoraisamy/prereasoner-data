@@ -59,9 +59,6 @@ That delegate has since been **replaced by the typed-AST planner**, whose readin
 condition and set operations (a self-join, a derived table or three blocks are outside its form); the
 ceilings below are the earlier route's, not the current planner's.
 
-The generalized Schema.org class head is used by the world-enrichment path for named property evidence. It
-does not change Spider routing: Spider databases are self-contained, so every example uses the AST planner.
-
 ---
 
 ## 1. Reproduction is a GATE, not step 1

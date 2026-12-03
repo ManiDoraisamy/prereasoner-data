@@ -40,7 +40,7 @@ Connection params are env-driven (`KB_PG_HOST` default `localhost`, plus `_PORT`
 `reanchor.py` (produces `encoder.pt`), `anchor_head.py`.
 
 ### `training/calibrate/` — calibration + validation gates
-`calibrate_route.py`, `calibrate_dims.py`, `validate_data.py`, `validate_route.py`.
+`calibrate_route.py`, `validate_data.py`, `validate_route.py`.
 
 ### World database
 The world DB is built by `db/sync/` (its own copy under `training/world/` was removed on
@@ -65,9 +65,8 @@ numbers are written `genN` in prose (README explains).
 4. **Training corpus** (`corpus/`): build_from_entity (reads the capped entity-instances table; run ONCE — its query has no ORDER BY, so a re-run desyncs the shipped units). Earlier-generation corpus: build_review / build_corpus / fetch_type_instances (inputs to train_taxonomy).
 5. **Encoder training** (`train/`, GPU/RunPod): train_multitask → train_unified → train_taxonomy (produces the `qwen_lora` adapter).
 6. **Readout** (`anchor/`): reanchor (produces `encoder.pt`) → anchor_head.
-7. **Calibration + gates** (`calibrate/`): calibrate_route, calibrate_dims, validate_data, validate_route.
-8. **Packaging**: today only `training/props/promote.py` and `training/schema_org/promote.py` install
-   artifacts into `engine/data/`.
+7. **Calibration + gates** (`calibrate/`): calibrate_route, validate_data, validate_route.
+8. **Packaging**: `training/props/promote.py` installs the encoder's artifacts into `engine/data/`.
 
 ## Is train_multitask still required?
 
@@ -98,7 +97,7 @@ numbers are written `genN` in prose (README explains).
 - Hardware provenance: training was done on RunPod (RTX 4090); the pod driver's GPU priority list is
   4090/A5000/L4/A4000/3090/A4500 with the `runpod/pytorch:2.4.0-py3.11-cuda12.4.1` image.
 - `DEVICE` overrides every `torch.device(...)` site; `BASE_MODEL_ID` overrides the Qwen base.
-- **The training router:** `lib/router.py` is the router calibrate_route / calibrate_dims / validate_route read the
+- **The training router:** `lib/router.py` is the router calibrate_route / validate_route read the
   71-dimension readout through. Serving routes no column with it: engine/kb_columns.py decides which knowledgebase
   table a column joins (training/kb_tables).
 - **Artifact-name coupling:** the `{alloc, cfg}` companion to `encoder.pt` is named `encoder_meta.pt`; if the

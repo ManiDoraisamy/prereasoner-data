@@ -252,7 +252,7 @@ def test_public_weight_bundle_is_manifested_and_documented():
     assert re.fullmatch(r"[0-9a-f]{40}", manifest["revision"])
     assert set(manifest["files"]) == {"anchor_assignment.npz", "encoder.pt", "encoder_meta.pt", "primitives.npz",
                                       "qwen_lora/adapter_config.json", "qwen_lora/adapter_model.safetensors",
-                                      "schema_property_head.pt", "kb_table_head.npz", "kb_words/vectors.npy",
+                                      "kb_table_head.npz", "kb_words/vectors.npy",
                                       "kb_words/scale.npy", "kb_words/words.json"}, manifest["files"]
     # The knowledgebase-table head's classes and thresholds are tracked; training/kb_tables/promote.py writes them.
     assert "kb_table_head.json" in manifest["committed_artifacts"]
@@ -269,6 +269,8 @@ def test_public_weight_bundle_is_manifested_and_documented():
     # engine built, and the decoder builds every program (CLAUDE.md, SQL planner rules).
     assert "sql_proposer/adapter_model.safetensors" not in manifest["files"]
     assert not {"xiyan_sql_proposer.json", "sql_arbiter.json"} & set(manifest["committed_artifacts"])
+    # Datatypes are SQL's (2026-12-02): no Schema.org vocabulary, property head or class signatures is shipped.
+    assert not [name for name in (*manifest["files"], *manifest["committed_artifacts"]) if name.startswith("schema_")]
 
     setup_docs = "\n".join(
         _text(path)
@@ -322,6 +324,33 @@ def test_fresh_weight_fetch_stages_committed_artifacts():
             assert "not relative and safe" in str(exc)
         else:
             raise AssertionError("committed artifact staging accepted a path escape")
+
+
+def test_an_adapters_identity_is_its_model_files():
+    """PEFT's save_pretrained writes a README.md beside the adapter. An identity of the whole directory let a stale
+    local README enter a head's recorded encoder identity, and every production container (which holds only the
+    manifest-pinned files) refused to load that head (2026-09-14 to 2026-09-23). The Spider evaluator records the
+    adapter by adapter_sha256 (spider/probe/full_eval.py)."""
+    from engine.artifact_provenance import adapter_sha256, sha256_tree
+
+    with tempfile.TemporaryDirectory() as directory:
+        adapter = Path(directory) / "qwen_lora"
+        adapter.mkdir()
+        (adapter / "adapter_config.json").write_bytes(b'{"r": 16}')
+        (adapter / "adapter_model.safetensors").write_bytes(b"weights")
+        clean = adapter_sha256(adapter)
+        assert clean == sha256_tree(adapter), "an identity recorded from a clean adapter directory stays valid"
+        (adapter / "README.md").write_text("model card", encoding="utf-8")
+        assert adapter_sha256(adapter) == clean, "a file that is not part of the adapter model changed its identity"
+        (adapter / "adapter_model.safetensors").write_bytes(b"retrained")
+        assert adapter_sha256(adapter) != clean, "changed adapter weights kept the old identity"
+        (adapter / "adapter_model.safetensors").unlink()
+        try:
+            adapter_sha256(adapter)
+        except FileNotFoundError:
+            pass
+        else:
+            raise AssertionError("an incomplete adapter produced an identity")
 
 
 def test_weight_fetch_paths_follow_manifest_and_reject_path_escape():
@@ -419,9 +448,10 @@ def test_supported_model_stack_is_security_baseline():
     assert "weights_only=False" not in model_sources
     assert "allow_pickle=True" not in model_sources
     assert "revision=MODEL_REVISION" in _text("engine/encoder_overlay.py")
+    # /api/dimension is the SQL datatype readout over engine/kb_columns.py: it loads no model of its own
     dimension = _text("engine/dimension.py")
-    assert "from engine.encoder_overlay import load_encoder" in dimension
-    assert "AutoModel.from_pretrained" not in dimension
+    assert "from engine.kb_columns import" in dimension
+    assert "AutoModel.from_pretrained" not in dimension and "load_encoder" not in dimension
     artifact_docs = _text("engine/data/README.md")
     all_docs = "\n".join(path.read_text(encoding="utf-8") for path in _repository_paths(".md"))
     assert "weights_only=False" not in all_docs
@@ -572,9 +602,8 @@ def import_without_model_stack(name, *args, **kwargs):
 builtins.__import__ = import_without_model_stack
 import engine.knowledge
 from engine.knowledge_query import KnowledgeQuery
-from training.schema_org.train_property_head import _cached_embeddings
 from training.props.eval_intent import read_op_mirror, thresholds_from_score_rows
-assert KnowledgeQuery and _cached_embeddings and read_op_mirror and thresholds_from_score_rows
+assert KnowledgeQuery and read_op_mirror and thresholds_from_score_rows
 '''
     subprocess.run([sys.executable, "-c", script], cwd=ROOT, check=True)
 
@@ -1223,12 +1252,12 @@ def test_a_retried_or_resumed_upload_does_not_nest_either():
         code_dir = Path(directory) / "code" / "engine"
         (code_dir / "named").mkdir(parents=True)
         (code_dir / "__init__.py").write_text("")
-        (code_dir / "named" / "model.py").write_text("new")
+        (code_dir / "named" / "reader.py").write_text("new")
         pod = _FakePod(Path(directory) / "pod")
-        pod.file("/workspace/engine/named/model.py", b"old")
+        pod.file("/workspace/engine/named/reader.py", b"old")
         code, terminated = _lease_on(pod, ["--upload", str(code_dir), "/workspace/engine"])
         assert (code, terminated) == (0, True), (code, terminated)
-        assert pod.path("/workspace/engine/named/model.py").read_text() == "new", "the resumed pod kept the old code"
+        assert pod.path("/workspace/engine/named/reader.py").read_text() == "new", "the resumed pod kept the old code"
         assert not pod.path("/workspace/engine/engine").exists(), "the upload nested inside the folder that exists"
         # A failed try replaced by its retry.
         pod = _FakePod(Path(directory) / "retried")
@@ -1236,7 +1265,7 @@ def test_a_retried_or_resumed_upload_does_not_nest_either():
         code, terminated = _lease_on(pod, ["--upload", str(code_dir), "/workspace/engine"])
         assert (code, terminated) == (0, True), (code, terminated)
         assert not pod.path("/workspace/engine/engine").exists(), "the retried upload nested"
-        assert pod.path("/workspace/engine/named/model.py").read_text() == "new"
+        assert pod.path("/workspace/engine/named/reader.py").read_text() == "new"
 
 
 def test_large_outputs_travel_compressed_and_come_back_whole():
@@ -1440,7 +1469,7 @@ def test_runpod_transfers_are_inside_the_owned_lease():
         source.write_text("{}\n", encoding="utf-8")
         runpod_api.run_lease(
             1,
-            ["python", "-m", "training.schema_org.train_property_head"],
+            ["python", "-m", "training.kb_tables.head"],
             uploads=((str(source), "/workspace/input.jsonl"),),
             downloads=(("/workspace/output", str(Path(directory) / "output")),),
         )
@@ -1448,7 +1477,7 @@ def test_runpod_transfers_are_inside_the_owned_lease():
         assert run.call_args_list[0].args[0][-1] == "mkdir -p -- /workspace"
         assert "input.jsonl" in run.call_args_list[1].args[0][-2]
         # The command runs detached from the session, and its exit status and output are read back.
-        assert "train_property_head" in run.call_args_list[2].args[0][-1]
+        assert "training.kb_tables.head" in run.call_args_list[2].args[0][-1]
         assert "nohup setsid" in run.call_args_list[2].args[0][-1]
         assert run.call_args_list[3].args[0][-1].startswith(f"cat {runpod_api.EXIT_FILE}")
         assert run.call_args_list[4].args[0][-1] == f"cat {runpod_api.OUTPUT_FILE}"
@@ -1871,163 +1900,9 @@ def test_gpu_training_preserves_the_runner_cuda_torch():
     gpu_lock = _without_torch(lock)
     assert "torch==" in lock
     assert "torch==" not in gpu_lock
-    runner = _text("training/tools/run_schema_training.sh")
+    runner = _text("training/kb_tables/job.sh")
     assert "python -m training.tools.install_dependencies gpu" in runner
     assert "pip install" not in runner
-
-
-def test_schema_training_selection_never_reads_test_evidence():
-    from collections import Counter
-
-    from training.schema_org.promote import _committed_blob_sha256
-    from training.schema_org.signatures import (
-        _class_data_ready,
-        _real_selection_sources,
-    )
-    from training.schema_org.train_property_head import (
-        _trainer_identity,
-        _training_properties,
-    )
-
-    support = {
-        "train": Counter({"p": 25}),
-        "validation": Counter({"p": 10}),
-        "test": Counter(),
-    }
-    groups = {"p": {"validation": set(range(10)), "test": set()}}
-    assert _training_properties(("p",), support, groups) == ("p",)
-    support["test"]["p"] = 10_000
-    groups["p"]["test"] = set(range(10_000))
-    assert _training_properties(("p",), support, groups) == ("p",)
-    assert _class_data_ready(25, 10, [1, 2], ["publisher"])
-    assert not _class_data_ready(25, 9, [1, 2], ["publisher"])
-    sources = {"publisher": Counter({"test": 100}), "product_templates": Counter({"train": 100})}
-    assert _real_selection_sources(sources) == []
-    sources["publisher"]["validation"] = 1
-    assert _real_selection_sources(sources) == ["publisher"]
-    source = _text("training/schema_org/train_property_head.py")
-    assert '"selection_data": ("train", "validation")' in source
-    assert '"evaluation_data": ("test",)' in source
-    assert '"trainer": _trainer_identity()' in source
-    assert '"runtime": _runtime_identity(torch, device, args.runner_image)' in source
-    assert '"scikit_learn": importlib.metadata.version("scikit-learn")' in source
-    assert '"--runner-image"' in source
-    assert "schema_embeddings.npz" in _text("training/tools/run_schema_training.sh")
-    trainer = _trainer_identity()
-    assert all(
-        _committed_blob_sha256(trainer["repository_commit"], relative) == expected
-        for relative, expected in trainer["source_files"].items()
-    ), "trainer provenance must hash committed Git blobs, not platform-normalized checkout bytes"
-    promotion = _text("training/schema_org/promote.py")
-    assert "trainer source does not match its recorded commit" in promotion
-    assert "does not identify its immutable runner image" in promotion
-    assert "does not satisfy untouched heldout gates" in promotion
-
-
-def test_schema_signatures_keep_named_companion_evidence_explicit():
-    from collections import Counter
-
-    from training.schema_org.signatures import _signature_candidates
-
-    candidates = _signature_candidates(
-        Counter({"currentExchangeRate": 80, "priceCurrency": 75}),
-        100,
-        Counter({"currentExchangeRate": 90, "priceCurrency": 100}),
-        10_000,
-        {"currentExchangeRate"},
-    )
-    by_property = {item["property"]: item for item in candidates}
-    assert set(by_property) == {"currentExchangeRate", "priceCurrency"}
-    assert by_property["currentExchangeRate"]["ontology_compatible"] is True
-    assert by_property["priceCurrency"]["ontology_compatible"] is False
-
-
-def test_schema_promotion_preserves_the_served_class_surface():
-    from training.schema_org.promote import _servable_class_uris
-
-    current = {"classes": [
-        {"uri": "https://schema.org/Movie", "servable": True},
-        {"uri": "https://schema.org/Place", "servable": False},
-    ]}
-    candidate = {"classes": [
-        {"uri": "https://schema.org/Movie", "servable": False},
-        {"uri": "https://schema.org/Place", "servable": True},
-    ]}
-    removed = _servable_class_uris(current) - _servable_class_uris(candidate)
-    assert removed == {"https://schema.org/Movie"}, (
-        "a candidate may add classes, but removing a currently served class must fail release"
-    )
-
-
-def test_class_model_is_a_deterministic_signed_named_dimension_superposition():
-    import numpy as np
-
-    from training.schema_org.train_property_head import _fit_continuous_class_model
-
-    signature = [
-        {"property": "diagnostic", "weight": 4.0},
-        {"property": "anti_signal", "weight": 2.0},
-        {"property": "generic", "weight": 1.0},
-    ]
-    positive = {"diagnostic": 0.95, "anti_signal": 0.05, "generic": 0.8}
-    negative = {"diagnostic": 0.05, "anti_signal": 0.95, "generic": 0.8}
-    train_profiles = [
-        *(dict(positive) for _ in range(50)),
-        *(dict(negative) for _ in range(50)),
-    ]
-    validation_profiles = [
-        *(dict(positive) for _ in range(20)),
-        *(dict(negative) for _ in range(20)),
-    ]
-    train_truth = np.array([1] * 50 + [0] * 50, dtype=np.int8)
-    validation_truth = np.array([1] * 20 + [0] * 20, dtype=np.int8)
-    property_sets = [frozenset(positive) for _ in validation_profiles]
-    args = (
-        signature, train_profiles, train_truth, validation_profiles,
-        validation_truth, property_sets,
-    )
-    first = _fit_continuous_class_model(*args)
-    second = _fit_continuous_class_model(*args)
-    fitted, bias, threshold, feasible, metrics, regularization = first
-    weights = {item["property"]: item["weight"] for item in fitted}
-    assert first == second, "fixed data and seed must produce an identical class artifact"
-    assert feasible and metrics["precision"] == 1.0 and metrics["recall"] == 1.0
-    assert metrics["evidence_coverage"] == 1.0
-    assert weights["diagnostic"] > 0 and weights["anti_signal"] < 0
-    assert abs(weights["diagnostic"]) > abs(weights["generic"])
-    assert all("ontology_weight" in item for item in fitted)
-    assert isinstance(bias, float) and 0.0 < threshold <= 1.0
-    assert regularization > 0
-
-
-def test_class_threshold_uses_the_validation_gap_without_changing_decisions():
-    import numpy as np
-
-    from training.schema_org.train_property_head import _metrics, _precision_threshold
-
-    scores = np.array([0.91, 0.81, 0.22, 0.10])
-    truth = np.array([1, 1, 0, 0], dtype=np.int8)
-    edge, feasible = _precision_threshold(scores, truth, 0.97, margin=False)
-    midpoint, midpoint_feasible = _precision_threshold(scores, truth, 0.97)
-    assert feasible and midpoint_feasible
-    assert edge == 0.81 and midpoint == (0.81 + 0.22) / 2.0
-    assert _metrics(scores, truth, edge) == _metrics(scores, truth, midpoint)
-
-
-def test_class_metrics_separate_evidence_coverage_from_accuracy():
-    import numpy as np
-
-    from training.schema_org.train_property_head import _class_metrics
-
-    metrics, scope = _class_metrics(
-        np.array([0.9, 0.1, 0.1]), np.array([1, 1, 0], dtype=np.int8),
-        [frozenset({"a", "b"}), frozenset({"a"}), frozenset({"a", "b"})],
-        [{"property": "a", "weight": 1.0}, {"property": "b", "weight": 1.0}],
-        0.8,
-    )
-    assert scope.tolist() == [True, False, True]
-    assert metrics["precision"] == 1.0 and metrics["recall"] == 1.0
-    assert metrics["evidence_coverage"] == 0.5
 
 
 def test_cpu_suite_timeouts_are_bounded_and_overridable():
@@ -2060,6 +1935,7 @@ TESTS = [
     test_spider_results_fingerprint_the_databases_they_read_and_the_model_bundle,
     test_public_weight_bundle_is_manifested_and_documented,
     test_fresh_weight_fetch_stages_committed_artifacts,
+    test_an_adapters_identity_is_its_model_files,
     test_weight_fetch_paths_follow_manifest_and_reject_path_escape,
     test_cached_weight_fetch_does_not_silently_ignore_source_override,
     test_supported_model_stack_is_security_baseline,
@@ -2113,12 +1989,6 @@ TESTS = [
     test_a_gpu_deployment_without_a_gpu_refuses_to_serve,
     test_world_evaluation_records_release_provenance,
     test_gpu_training_preserves_the_runner_cuda_torch,
-    test_schema_training_selection_never_reads_test_evidence,
-    test_schema_signatures_keep_named_companion_evidence_explicit,
-    test_schema_promotion_preserves_the_served_class_surface,
-    test_class_model_is_a_deterministic_signed_named_dimension_superposition,
-    test_class_threshold_uses_the_validation_gap_without_changing_decisions,
-    test_class_metrics_separate_evidence_coverage_from_accuracy,
     test_a_build_context_links_its_weights_when_it_can,
 ]
 

@@ -62,8 +62,6 @@ python -m tests.test_analysis
 python -m tests.test_master_ingest
 python -m tests.test_routing
 python -m tests.test_router_evidence
-python -m tests.test_schema_decode
-python -m tests.test_schema_coverage
 python -m tests.test_enrichment
 python -m tests.test_source_sync
 python -m tests.test_app_migrations
@@ -141,8 +139,6 @@ onward run last, after the orchestrator suites, unless `RUN_ENGINE_TESTS=0`:
 | `tests.test_complex_datasets` | Promoted-planner leaves, fused complex DAGs, independent gold rows, and SQL/Python stage verification on shipped fixtures |
 | `tests.test_routing` | Shared route authority and cross-process determinism |
 | `tests.test_router_evidence` | Property-family consensus and surfaced routing evidence |
-| `tests.test_schema_decode` | URI-indexed property evidence, deterministic class scoring, abstention, and artifact identity |
-| `tests.test_schema_coverage` | Ontology coverage, corpus support, split grouping, and complete bundle provenance |
 | `tests.test_compose` | Composed operations and relationship discovery |
 | `tests.test_converse` | Optional presentation/fill behavior |
 | `tests.test_master_ingest` | Private-reference validation, storage, and fixed-point selection |
@@ -152,7 +148,7 @@ onward run last, after the orchestrator suites, unless `RUN_ENGINE_TESTS=0`:
 | `tests.test_request_limits` | Canonical request validation, resource bounds, auth bypass isolation, and paid-request budgets |
 | `tests.test_request_timing` | One `[timing]` line per request: no double-counted nested spans, emitted on failure, unchanged results, no user data in the line |
 | `tests.test_request_database` | The request's SQLite database holds every value exactly, loads an unchanged table once, ends statements at the deadline, holds a table preparation's entities once, and never lets a question's country choose a cell's city |
-| `tests.test_dimension_model` | `/api/dimension` startup and encoder sharing |
+| `tests.test_dimension_model` | `/api/dimension`'s SQL datatype readout: each column's SQL type, key, knowledgebase type and row type, and each cell's SQL type |
 | `tests.test_concurrent_requests` | Questions served in parallel on the shared engine: each request keeps its own planner state, trace stream and connection; shared caches, tokenizer and warning escalation hold |
 | `tests.test_kb_memo` | Request-scoped shared-knowledge memo dedupes identical lookups without changing answers |
 | `tests.test_encode_cache` | Encoder text cache dedupes forward passes without changing any vector |
@@ -172,7 +168,6 @@ onward run last, after the orchestrator suites, unless `RUN_ENGINE_TESTS=0`:
 | `tests.test_world_joins` | Country, continent, and state world-table joins |
 | `tests.test_route_wired` | Model-driven route to SQL end to end |
 | `tests.test_geo` | Haversine, population, composition, delegation, and concurrency |
-| `tests.test_schema_probes` | Live property/class generalization and cross-process determinism |
 | `tests.test_datasets` | Every example and release-only eval prompt and direct follow-up against the seeded serving path |
 | `tests.test_question_families` | Question families over the shipped sheets (output currency vs row filter, codes that live in the upload, place nouns, multi-word places, the sheet's own name, learned rankings); golds from the CSVs and the stored ECB rate, FX to 0.5% |
 

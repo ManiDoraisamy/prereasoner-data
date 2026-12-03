@@ -21,6 +21,6 @@ numpy==1.26.4
 # world DB (Cloud SQL / any Postgres) — corpus building (capped.entity), world provisioning, route grounding
 psycopg2-binary>=2.9,<3
 
-# corpus clustering and deterministic Schema.org class calibration
+# corpus clustering (training/corpus) and the key head's fit (training/keys)
 scikit-learn==1.9.0
 sqlglot==30.18.0

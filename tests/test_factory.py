@@ -1,4 +1,4 @@
-"""The factory's own rules, each on small hand-made cases: the program text binds to the language's forms and refuses what it cannot say; the screen fires on what it must; agreement between two routes; the noise; the links; the sandbox refuses; the name set is whole and holds no fork of the closed lists. Hermetic: no Gemini, no corpus. Runs with: python -m tests.test_factory."""
+"""The factory's own rules, each on small hand-made cases: the program text binds to the language's forms and refuses what it cannot say; the screen fires on what it must; agreement between two routes; the noise; the links; the sandbox refuses. Hermetic: no Gemini, no corpus. Runs with: python -m tests.test_factory."""
 from __future__ import annotations
 
 import gzip
@@ -11,11 +11,10 @@ import tempfile
 from engine.program.catalog import Catalog
 from engine.program.execute import run
 from engine.program.language import Agg, Calc, Rank, Show, Size
-from engine.program.names import ANSWER_TYPES, FORMS
 from engine.program.store import RequestTables
 from engine.sheet import compile_workbook, workbook_from_json
 from training.factory.agree import agrees, as_day, same_scalar
-from training.factory.assemble import apply_quotas, is_subject_only, link_records, named, rule_reaches, schema_names
+from training.factory.assemble import apply_quotas, is_subject_only, link_records, rule_reaches
 from training.factory.overlap import common_words
 from training.factory.factory import parse_author
 from training.factory.grammar import Unbound, bind
@@ -113,8 +112,8 @@ def test_agree() -> None:
 
 
 def test_parse_author() -> None:
-    parsed = parse_author('ROLE gas scheduler\nCOL t0.2 schema:weight 8 val schema:Product 7\nCOL t0.1 region_trading 9\nQ1|east vol|agg sum 2 @t0 where 1="East"|east>V1;vol>2\nR1|who approved|not held\nnoise\n')
-    assert parsed["role"] == "gas scheduler" and len(parsed["columns"]) == 2 and parsed["columns"][0]["val"] == "schema:Product"
+    parsed = parse_author('ROLE gas scheduler\nQ1|east vol|agg sum 2 @t0 where 1="East"|east>V1;vol>2\nR1|who approved|not held\nnoise\n')
+    assert parsed["role"] == "gas scheduler" and set(parsed) == {"role", "questions", "refusals", "junk"}
     assert parsed["questions"][0]["program"] == 'agg sum 2 @t0 where 1="East"'
     assert parsed["refusals"][0]["question"] == "who approved"
     assert parsed["junk"] == 1
@@ -141,7 +140,7 @@ def test_common_words_are_counted_from_the_questions() -> None:
     assert {"de", "la", "región", "precio"} <= common and "volumen" not in common, "a word in at least 2% of the questions is the language's"
     q = {"program": 'agg sum 2 @t0 where 1="La Region"', "question": "la region volume", "links": "", "coordinates": ["measure:t0.2", "filter:t0.1"], "overlap": [], "used": [{"table": "t0", "position": 1, "letter": "B", "name": "Region"}]}
     columns = {"t0": {1: [1, "Region", "text", "label", "B"], 2: [2, "Volume", "number", "measure", "C"]}}
-    by_rule = link_records(q, {}, columns, {}, frozenset({"la"}))
+    by_rule = link_records(q, {}, columns, frozenset({"la"}))
     assert [(link["kind"], link["words"]) for link in by_rule] == [("value", "region")], "a common word never links by rule; a word links once"
 
 
@@ -152,13 +151,12 @@ def test_links_and_rule() -> None:
     assert rule_reaches("hh", "Henry Hub")
     q = {"program": 'agg sum 2 @t0 where 1="East"', "question": "east burn total", "links": "east>V1;burn>2;total>C;missing>3;burn>9", "coordinates": ["measure:t0.2", "filter:t0.1", "value:t0.1=east"], "overlap": []}
     columns = {"t0": {0: [0, "Counterparty", "text", "key"], 1: [1, "Region", "text", "label"], 2: [2, "Volume", "number", "measure"]}}
-    labels = {("t0", "2"): {"coordinates": ["schema:weight"], "value_coordinates": []}, ("t0", "1"): {"coordinates": ["schema:location"], "value_coordinates": ["schema:location"]}}
-    links = link_records(q, {}, columns, labels, frozenset())
+    links = link_records(q, {}, columns, frozenset())
     assert [(link["kind"], link.get("position")) for link in links] == [("value", 1), ("column", 2), ("context", None)], "a word not in the question or a column the table lacks is dropped"
     assert links[0]["target"] == "East" and links[0]["own_words"] is True and links[0]["role"] == "filter"
-    assert links[1]["coordinates"] == ["schema:weight"] and links[1]["role"] == "measure"
+    assert links[1]["role"] == "measure" and links[1]["column"] == "Volume"
     unlinked = {"program": 'agg sum 2 @t0 where 1="East"', "question": "total volume east", "links": "", "coordinates": ["measure:t0.2", "filter:t0.1"], "overlap": ["volume"], "used": [{"table": "t0", "position": 2, "letter": "C", "name": "Volume"}, {"table": "t0", "position": 1, "letter": "B", "name": "Region"}]}
-    by_rule = link_records(unlinked, {}, columns, labels, frozenset())
+    by_rule = link_records(unlinked, {}, columns, frozenset())
     assert {(link["kind"], link["words"], link["source"]) for link in by_rule} == {("column", "volume", "rule"), ("value", "east", "rule")}, "what a question says outright links by rule"
     assert is_subject_only({"program": "agg sum 2 @t0", "overlap": []}, [links[2]])
     assert not is_subject_only(q, links)
@@ -182,14 +180,6 @@ def test_overlap() -> None:
     assert overlap_of("total volume east", {"volume", "price"}) == ["volume"], "a shared word is the word"
     assert overlap_of("total volumes east", {"volume", "price"}) == [], "no language's plural is cut: a near form is no shared word"
     assert overlap_of("vol east", {"volume"}) == [], "an abbreviation does not share it"
-
-
-def test_named_coordinates() -> None:
-    schema = schema_names()
-    assert named("schema:weight", schema) == "schema:weight"
-    assert named("weight", schema) == "schema:weight"
-    assert named("schema:translationOfWork", schema) is None, "a catalogue property outside the basis names nothing"
-    assert named("schema:nosuch", schema) is None and named("biz:counterparty", schema) is None and named("counterparty", schema) is None and named("none", schema) is None, "no trade's vocabulary: schema.org's names only"
 
 
 def test_plan_carries_rare_forms_where_they_fit() -> None:
@@ -217,27 +207,6 @@ def test_sandbox_runs_and_refuses() -> None:
     assert "refused" in out["2"]["error"] and "refused" in out["3"]["error"] and "refused" in out["4"]["error"]
     assert "ZeroDivisionError" in out["5"]["error"]
     assert out["6"] == {"answer": 2}, "every row as wide as its tab"
-
-
-def test_name_set_is_whole() -> None:
-    from engine.named.names import NAME_SET_PATH
-    with open(NAME_SET_PATH, encoding="utf-8") as source:
-        document = json.load(source)
-    structure = document["tiers"]["structure"]["names"]
-    names = {row["name"] for row in structure}
-    assert 90 <= len(structure) <= 110
-    assert all(f"form:{form}" in names for form in FORMS)
-    assert all(f"answer_type:{kind}" in names for kind in ANSWER_TYPES)
-    assert all(row["definition"] for row in structure)
-    assert set(document["tiers"]) == {"structure", "meaning"}, "two tiers and nothing else"
-    meaning = document["tiers"]["meaning"]
-    assert document["schema_version"] == 3 and set(meaning) == {"basis", "properties", "classes", "fine_classes"}
-    with open(os.path.join(os.path.dirname(NAME_SET_PATH), "alloc.json"), encoding="utf-8") as source:
-        selected = sum(row["family"] == "taxonomy" for row in json.load(source)["dims"])
-    assert meaning["basis"]["source"] == "engine/data/alloc.json" and meaning["basis"]["count"] == len(meaning["properties"]) == selected < 200, "the selected basis, never the catalogue"
-    assert all(row["name"].startswith("schema:") and row["text"] for row in meaning["properties"])
-    basis = {row["name"] for row in meaning["properties"]}
-    assert all(item["property"] in basis for row in meaning["classes"] for item in row["signature"]), "classes are superpositions over the basis"
 
 
 def main() -> int:

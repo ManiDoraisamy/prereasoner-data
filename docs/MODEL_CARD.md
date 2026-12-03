@@ -5,7 +5,7 @@
 ## Summary
 
 Prereasoner is a tabular question-answering system with a learned semantic layer and a typed SQL
-layer. Learned components provide embeddings, Schema.org property probabilities, class scores, and
+layer. Learned components provide embeddings, the knowledgebase-table head's column typing, and
 structural relevance signals. Own-data questions take the Decisions path: an external closed-choice
 model answers closed questions whose options the engine built, and the engine's deterministic decoder
 builds every program it decides as a typed AST, which the engine validates, renders, and executes. An
@@ -17,42 +17,18 @@ always on, serves the chat orchestrator, starter questions and reference generat
 answers the engine's own-data closed choices on the Decisions API with probabilities over options the
 engine built, and writes the retry's query ([Gemini](#gemini-external-always-on)).
 
-Schema.org 30.0 is the required common semantic coordinate system. The current implementation uses it
-for property/class evidence and world-resolution proposals, but own-data noun/column/value bindings
-use the Decisions path's shortlist (stock bge-m3 similarity and the engine's word reader) and closed
-choices, not Schema.org property profiles. The required shared interface is not implemented
-across those roles. Wikidata and publisher-owned releases provide observations projected into the
-vocabulary; they do not define it. Mutable facts remain in
-versioned database releases and are not intended to be memorized in model weights.
+Datatypes are standardized on SQL (owner, 2026-12-01/02): a cell's base type is an SQL type read by a
+parser, a knowledgebase table is a user-defined type, a composite cell is an SQL row type, and keys are
+PRIMARY and FOREIGN KEYs ([ARCHITECTURE.md](ARCHITECTURE.md#datatypes-in-sqls-terms)). Wikidata and
+publisher-owned releases provide observations. Mutable facts remain in versioned database releases and are
+not intended to be memorized in model weights.
 
-## Required shared semantic interface and current gap
+## Shared semantic-interface experiments (historical)
 
-ACE noun meanings, column meanings and contextualized values must be weighted profiles over the same
-ordered, selected Schema.org **property** URIs. Reuse the compact basis selected by `training/props/`:
-67 original property coordinates, expanded to 71 in the current 90-coordinate allocation. The 1,521
-ontology properties are a vocabulary catalog, not a requirement for 1,521 learned outputs. Historical
-non-property names require explicit migration before calling the selected basis URI-valid. A coordinate
-must have the same meaning and calibrated scale in
-all three roles. Profiles must participate causally in semantic binding, with their actual contributions
-reported. SQL operation/intent coordinates remain explicit and separate from the property vocabulary.
-Physical table/column/cell pointers, literal values, entity/source keys and relationship roles remain
-explicit: similar city profiles cannot identify Paris as Lyon, or distinguish departure from arrival
-without their roles. Unsupported meanings or insufficient evidence require calibrated abstention.
-
-Neither the Decisions path nor the readers it replaced meets this semantic-interface requirement.
-The interrupted CLEF generic-AST trial also does not: its inputs contain names, SQL types and
-samples, and its head combines opaque contextual/lexical projections and residual scores under
-AST/action supervision. There are no shared property-profile targets or cross-role evidence masks.
-Valid ACE program renderings, AST schemas and inspectable SQL decisions do not repair that gap. That
-trial is historical evidence, not a shared-Schema.org model or a promoted replacement.
-
-The existing 80-property head is a useful vocabulary and artifact reference, but its 896-dimensional
-Qwen inputs and table-property calibration are not a drop-in CLEF interface. Missing observed facts
-must not become negative labels for expected concept meanings. A migration needs explicit contextual
-supervision for every role, held-out schema/entity/rewording tests, and interventions showing that the
-binding computation actually uses the named coordinates. No opaque residual semantic score may choose
-the binding independently. The migration contract and current owner boundaries are in
-[ARCHITECTURE.md](ARCHITECTURE.md#shared-property-binding-migration).
+An earlier requirement had ACE noun meanings, column meanings and contextualized values share one selected
+property basis, bound by named property contributions. It is withdrawn: datatypes are standardized on SQL
+(owner, 2026-12-01/02). The experiments below were run toward it with the trained readers the Decisions path
+replaced on 2026-11-20; they are historical evidence, not a served model.
 
 ### Recursive shared-head candidate (2026-11-07)
 
@@ -223,18 +199,17 @@ resolve this source-label ambiguity.
   `engine/data/qwen_lora/`) trained jointly with `engine.encoder_model.RelationalModel`: one
   896→384 projection and 10 relational-attention blocks (6 heads, 384 wide). Both are frozen at
   serving. No decoder is used.
-- Named coordinates: 90 output coordinates carry names (`encoder_meta.pt["alloc"]`; on this branch
-  `engine/data/alloc.json` holds only the new reader's 83 schema.org properties): 9 structural
+- Named coordinates: 90 output coordinates carry names (`encoder_meta.pt["alloc"]`; `engine/data/alloc.json`
+  lists 83 property names and is read by no engine module): 9 structural
   types (`is_str`, `is_num`, `is_time`, `is_key`, `currency`, ...), 71 property names such as
   `addressCountry`, `birthDate`, `brand`, and `postalCode`, and 10 query intents (`intent_agg_sum`,
   `intent_filter_gt`, `intent_sort_desc`, `intent_limit`, ...).
 - Active uses: structural intent for composition and the world routes (the operator from
-  `read_op_model`, the primitive head), column typing, and the representation consumed by the
-  Schema.org property head. The own-data path does not use it; those questions take the
-  [Decisions path](#own-data-decisions-path).
-- Historical compatibility output: `alloc.json` still exposes 71 property-named coordinates. Two
-  labels in that old basis are not valid Schema.org 30.0 properties (`GeoCoordinates` is a class;
-  `taxonName` is absent). They are not the active class-routing vocabulary.
+  `read_op_model`, the primitive head) and its structural signals. The own-data path does not use it;
+  those questions take the [Decisions path](#own-data-decisions-path).
+- Historical compatibility output: the 71 property-named coordinates stay in the checkpoint until a
+  retrain (their training inputs are in `training/props/`); no served code reads them. Which
+  knowledgebase table a column holds is the knowledgebase-table head's (`engine/kb_columns.py`).
 - Limitation: the historical encoder/LoRA training run predates the current immutable corpus
   manifest. Its exact runtime bytes and base revision are pinned, but its original source corpus and
   split provenance are incomplete. Do not claim a from-scratch reproduction of that checkpoint.
@@ -265,31 +240,6 @@ resolve this source-label ambiguity.
   schema-item model, four stage-2 reading models, two re-scorers and a choice that ranked and refused).
   They are in git history before that change; their files are not in the manifest and do not ship.
 
-### Generalized Schema.org named-dimension model
-
-- Head: a linear multi-label classifier over 81 named Schema.org property URIs using the frozen
-  shared encoder representation.
-- Corpus: 53,944 semantic instances; 41,790 train, 5,070 validation, and 7,084 untouched test.
-- Property release: 64 of 81 trained properties pass validation qualification. All 1,521 ontology
-  properties remain representable; untrained or unqualified properties abstain.
-- Class computation: `sigmoid(bias + sum(property_probability * signed_weight))`. The bias, weights,
-  property probabilities, thresholds, and individual contributions are surfaced as the actual
-  computation path.
-- Class release: all 926 Schema.org 30.0 classes are represented in the signature artifact. Thirteen
-  pass validation-only selection and untouched-test release gates:
-  `DefinedTerm`, `Event`, `ExchangeRateSpecification`, `GeoCoordinates`, `MedicalCode`, `Movie`,
-  `MusicRecording`, `Periodical`, `PostalAddress`, `Product`, `PropertyValueSpecification`,
-  `Taxon`, and `UnitPriceSpecification`. Every other class explicitly abstains.
-- Serving use: `/api/dimension` (`engine/dimension.py`) reports the class decode. No served answer reads it:
-  which knowledgebase table a column joins is the knowledgebase-table head's (`engine/kb_columns.py`,
-  docs/ARCHITECTURE.md, World Grounding And Composition).
-- Boundary: class evidence does not invent SQL, source facts, arithmetic, or joins. Typed planners
-  and deterministic guards own those decisions.
-
-The exact per-property and per-class support, thresholds, precision, recall, F1, and confusion
-counts are in `engine/data/schema_property_model.json`. Training identity, dependencies, source
-releases, split policy, seed, and metrics are in `engine/data/schema_training_manifest.json`.
-
 ### Gemini (external, always on)
 
 - Model: Gemini on Vertex AI (`GEMINI_MODEL`, default `gemini-3.8-flash`), and on the Gemini
@@ -316,15 +266,14 @@ releases, split policy, seed, and metrics are in `engine/data/schema_training_ma
 ## Artifact Identity
 
 `engine/data/weights_manifest.json` pins every external runtime file by SHA-256 and binds the
-committed Schema.org artifacts. Runtime validation rejects missing or mismatched files.
+committed artifacts (`committed_artifacts`). Runtime validation rejects missing or mismatched files.
 
 The public bundle is
 [`prereasoner/prereasoner-weights`](https://huggingface.co/prereasoner/prereasoner-weights) at
-immutable revision `67b224d882544806d9cfdbe0002da55c64270a4a`. The promoted property-head SHA-256 is
-`3ee0b2ec6cff10aade41c3720b8f6e40092c6790d6a07e8887ffa583385108ad`.
+immutable revision `67b224d882544806d9cfdbe0002da55c64270a4a`.
 `python -m engine.fetch_weights` downloads that revision without a token and verifies every digest.
 The manifest lists the encoder (`encoder.pt`, `encoder_meta.pt`, `qwen_lora/`), its heads
-(`anchor_assignment.npz`, `primitives.npz`), `schema_property_head.pt`, and the knowledgebase-table head and
+(`anchor_assignment.npz`, `primitives.npz`), and the knowledgebase-table head and
 the knowledgebase's word vectors (`kb_table_head.npz`, `kb_words/`: see docs/ARCHITECTURE.md, World Grounding And
 Composition); the fetcher downloads only those files. That revision also holds the retired own-data readers' files (`readers/`), which the
 manifest does not list, the fetcher does not download and no code loads. Stock bge-m3 is pinned
@@ -340,24 +289,23 @@ Prereasoner loads no local SQL-writing model; the retry's query is written by an
 
 ## Out-Of-Scope Uses
 
-- Treating a class score as an authoritative factual classification.
+- Treating a knowledgebase-table score as an authoritative factual classification.
 - Generating mutable factual answers from model weights.
 - High-stakes medical, legal, tax, financial, or safety decisions without source-specific review.
 - Inferring private identity or joining unrelated user data.
-- Claiming service support for every representable Schema.org class.
 
 ## Evaluation And Limitations
 
 Determinism removes sampling variance; it does not guarantee correctness. Remaining error classes
 include misread questions, shapes the program language cannot hold, a wrong choice served without a
-mark, a wrong retry, incomplete entity resolution, source gaps, and unsupported Schema.org coordinates.
+mark, a wrong retry, incomplete entity resolution, source gaps, and kinds of thing the knowledgebase has no
+table for.
 On the 896 development questions, 757 (84.5%) are served right, 66 (7.4%) are wrong without a mark,
 and 2 are asked back. Recorded accuracy and latency are in `spider/results/RESULTS.md`.
 
-The Schema.org head has group-disjoint validation and untouched-test metrics. The shared historical
-encoder does not have equivalent original-training provenance, so their metrics must not be merged.
-SQL accuracy belongs in `spider/results/RESULTS.md`, and source-backed behavior belongs in
-`world_eval/RESULTS.md`; neither is implied by the class-head metrics. Spider results recorded before
+The shared historical encoder does not have complete original-training provenance, so its metrics must not
+be merged with another artifact's. SQL accuracy belongs in `spider/results/RESULTS.md`, and source-backed
+behavior belongs in `world_eval/RESULTS.md`; neither is implied by a typing head's metrics. Spider results recorded before
 2026-11-20 measured the readers, whose training sources included Spider's dev questions, so those DEV
 results are not held-out measurements; the Spider test set appeared in no readers training step.
 
@@ -370,6 +318,8 @@ results are not held-out measurements; the Spider test set appeared in no reader
 5. Record generator and trainer commits, dependency versions, model fingerprints, seed, splits,
    corpus hash, artifact hashes, and metrics in one manifest.
 6. Publish the exact weight bundle at an immutable revision.
-7. Promote through `training.schema_org.promote`, which verifies the bundle and updates the runtime
-   artifacts atomically.
+7. Promote through the artifact's one promotion owner (`training/props/promote.py` for the encoder,
+   `training/kb_tables/promote.py` for the knowledgebase-table head and word vectors, `training/keys/promote.py`
+   for the key head, `training/sheet/promote.py` for the sheet line model), which verifies the bundle and
+   updates the runtime artifacts atomically.
 8. Run serving-faithful probes and release regression tests before tagging the source commit.

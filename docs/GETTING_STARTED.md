@@ -77,8 +77,6 @@ python -m tests.test_calculations
 python -m tests.test_master_ingest
 python -m tests.test_routing
 python -m tests.test_router_evidence
-python -m tests.test_schema_decode
-python -m tests.test_schema_coverage
 python -m tests.test_enrichment
 python -m tests.test_source_sync
 python -m tests.test_app_migrations

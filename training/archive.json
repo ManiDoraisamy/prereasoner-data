@@ -400,7 +400,7 @@
    "bytes": 3636997732,
    "exclude": [],
    "files": 36172,
-   "note": "the retired readers' records, evaluations, candidates, factory and training data (read by training/factory, training/named)",
+   "note": "the retired readers' records, evaluations, candidates, factory and training data (read by training/factory)",
    "packed": "2026-11-23",
    "packed_from": [
     "prereasoner-readers-artifacts"

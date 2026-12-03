@@ -1,4 +1,4 @@
-"""The one score of a program: bias + the sum, over the coordinates it fills, of weight(slot) x reading(coordinate). The additive formula of engine/schema_decode.py, its contributions surfaced.
+"""The one score of a program: bias + the sum, over the coordinates it fills, of weight(slot) x reading(coordinate), its contributions surfaced.
 
 A Reading is data: coordinate name -> score. A coordinate no one scored reads 0. Today question words fill it (words.py); the encoders plug in by filling the same names. Weights are data too, one per slot, 1 until the chooser fits them, so nothing
 here changes when they do. Moving a coordinate's score by d moves the score of every program that fills it by exactly d x its slot's weight.

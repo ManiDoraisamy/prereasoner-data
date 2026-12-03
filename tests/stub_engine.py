@@ -134,13 +134,16 @@ class H(BaseHTTPRequestHandler):
         if path in ("/api/reason", "/api/knowledge"):
             self._send(200, _answer(req.get("question", "")))
         elif path == "/api/dimension":
+            shares = {"INTEGER": 0.0, "NUMERIC": 0.0, "DATE": 0.0, "TIMESTAMP": 0.0, "BOOLEAN": 0.0, "TEXT": 0.0}
             self._send(200, {
+                "table": req.get("table") or "data",
                 "columns": [
-                    {"name": "city", "evolution": [{"populated_place": 0.71, "city": 0.93}]},
-                    {"name": "amount", "evolution": [{"is_num": 0.96}]},
+                    {"name": "city", "sql_type": "TEXT", "sql_types": {**shares, "TEXT": 1.0}, "key": None,
+                     "knowledgebase_type": "city", "row_type": None},
+                    {"name": "amount", "sql_type": "NUMERIC", "sql_types": {**shares, "NUMERIC": 1.0}, "key": None,
+                     "knowledgebase_type": None, "row_type": None},
                 ],
-                "rows": [], "cols": ["city", "amount"], "n_layers": 1,
-                "model": "engine - dimension readout (STUB)",
+                "rows": [],
             })
         else:
             self._send(404, {"error": "POST /api/reason | /api/knowledge | /api/dimension"})

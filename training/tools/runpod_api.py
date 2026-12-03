@@ -1,6 +1,5 @@
-"""Cost-bounded RunPod client for the repository's GPU training: the Schema.org
-property head (training/schema_org) and the named-reader experiments (training/named,
-whose jobs run through ``training.readers.lease``, the one lease loop on this client).
+"""Cost-bounded RunPod client for the repository's GPU training, whose jobs run through
+``training.readers.lease``, the one lease loop on this client.
 
 The default ``lease`` command owns the complete pod lifecycle and terminates in
 ``finally``. A pod can outlive this process only when the operator explicitly

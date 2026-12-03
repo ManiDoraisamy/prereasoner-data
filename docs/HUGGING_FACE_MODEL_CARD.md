@@ -6,7 +6,6 @@ library_name: peft
 tags:
   - text-to-sql
   - table-question-answering
-  - schema.org
   - lora
 ---
 
@@ -15,7 +14,7 @@ tags:
 This repository contains the public, manifest-pinned runtime weights for
 [Prereasoner](https://github.com/ManiDoraisamy/prereasoner-data), an interpretable
 table-question-answering system. The bundle's learned components produce semantic evidence: named
-coordinates for columns and question words, and Schema.org property and class scores. Deterministic
+coordinates for columns and question words, and the knowledgebase-table head's table scores. Deterministic
 code owns query construction, joins, calculation verification, rendering, and execution. No model in
 this bundle writes SQL, and the bundle is not a standalone text-to-SQL model.
 
@@ -43,11 +42,10 @@ the complete bundle, and only then installs it.
 | `qwen_lora/adapter_config.json` | PEFT adapter configuration |
 | `anchor_assignment.npz` | Calibrated named-dimension thresholds |
 | `primitives.npz` | Learned primitive-composition head |
-| `schema_property_head.pt` | Calibrated Schema.org named-property evidence head |
 | `kb_table_head.npz` | Knowledgebase-table head: which knowledgebase table a column holds, on stock bge-m3 |
 | `kb_words/vectors.npy`, `kb_words/scale.npy`, `kb_words/words.json` | bge-m3 vectors (int8) of every distinct knowledgebase word, a block a table, with each table's calibrated floor |
 
-The source repository contains the small ontology, calibration, taxonomy, and manifest artifacts.
+The source repository contains the small calibration, taxonomy, and manifest artifacts.
 The base Qwen model is downloaded separately from its publisher. `python -m engine.fetch_weights`
 downloads only the files the source manifest lists. Revisions published while the trained own-data
 readers served, including the one the current manifest pins, also hold their files under `readers/`
@@ -58,10 +56,10 @@ adapter (`sql_proposer/`) was removed from this repository on 2026-10-02 and rem
 
 ## Model Boundary
 
-The encoder adapter emits named Schema.org property probabilities, calibrated class proposals, and
-embeddings for column typing and the structural intent of composition and world questions. A released
-class may propose a coarse resolver family, but no score can authorize a table, join, calculation, or
-answer. Own-data questions take the Decisions path, which uses no file in this bundle: stock bge-m3
+The encoder adapter emits embeddings and named coordinates for the structural intent of composition and
+world questions; no served code reads its 71 property-named coordinates. The knowledgebase-table head names
+the knowledgebase table a column may hold, but no score can authorize a table, join, calculation, or answer:
+a column joins only when half or more of its distinct cells are words of that table. Own-data questions take the Decisions path, which uses no file in this bundle: stock bge-m3
 (pinned by hash in the source manifest) and the engine's word reader shortlist what a question may mean,
 Gemini's Decisions API answers closed questions whose options the engine built with probabilities only,
 and the engine's deterministic decoder builds every query it decides as a typed AST. An answer the
@@ -69,12 +67,12 @@ engine holds most likely wrong is retried with one SQLite query that Gemini 4 Ne
 run read-only and shown with its SQL; that is the one place a model writes SQL. Gemini also serves the
 chat orchestrator, starter questions and reference generation. The Gemini models are external services
 and are not part of this bundle.
-Deterministic code applies ontology mapping, exact source grounding, typed constraints, abstention
-rules, and execution checks.
+Deterministic code applies SQL typing, source grounding, typed constraints, abstention rules, and
+execution checks.
 
-Schema.org 30.0 supplies the named semantic coordinate system. Wikidata and publisher datasets
-supply observations mapped into those coordinates; mutable source facts are not intended to be
-memorized as answers.
+Datatypes are SQL's own: a cell's SQL type read by a parser, a knowledgebase table as a user-defined type,
+a composite cell as a row type, and PRIMARY and FOREIGN KEYs. Wikidata and publisher datasets supply
+observations; mutable source facts are not intended to be memorized as answers.
 
 ## Evaluation And Provenance
 
@@ -84,11 +82,9 @@ See the source repository's
 [Spider results](https://github.com/ManiDoraisamy/prereasoner-data/blob/main/spider/results/RESULTS.md)
 for component boundaries, denominators, and limitations.
 
-The bytes in this bundle are immutable and hash-verified. The promoted Schema.org head has a
-machine-readable corpus, split, seed, dependency, encoder, and held-out metric manifest. The shared
-encoder's historical training run has less completely recorded source-corpus provenance; do not combine metrics from the two
-tracks. All 926 Schema.org classes are representable, but only the released calibrated subset is
-servable. Unsupported and under-calibrated coordinates abstain.
+The bytes in this bundle are immutable and hash-verified. The shared encoder's historical training run has
+incompletely recorded source-corpus provenance; do not combine its metrics with another artifact's. A column
+the knowledgebase-table head names no table for joins nothing.
 
 ## Intended Use
 

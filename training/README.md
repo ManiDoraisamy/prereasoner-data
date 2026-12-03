@@ -1,21 +1,21 @@
 # Training
 
 This directory contains the model lineage and the active training and promotion paths. Start with
-[`../docs/TRAINING.md`](../docs/TRAINING.md) for the architecture, then use
-[`schema_org/README.md`](schema_org/README.md) for the runnable generalized Schema.org pipeline.
+[`../docs/TRAINING.md`](../docs/TRAINING.md) for the architecture and each artifact's one promotion owner.
 
 ## What Ships
 
 Serving uses one bundle:
 
 - a Qwen2.5-0.5B LoRA encoder and relational readout from `props/`;
-- an 80-URI Schema.org property head from `schema_org/`;
-- deterministic class superposition, calibration thresholds, and source-grounding gates; and
+- the knowledgebase-table head and the knowledgebase's word vectors from `kb_tables/`;
+- the key head from `keys/` and the sheet compiler's line model from `sheet/`; and
 - one hash manifest that binds the public artifacts to an immutable Hugging Face revision.
 
-The encoder's 71 older property-named coordinates remain for compatibility. They are not the active
-class vocabulary. The promoted Schema.org head represents all 1,521 properties and 926 classes,
-releases only classes that pass evidence and heldout gates, and abstains on the rest.
+The encoder's 71 older property-named coordinates stay in the checkpoint until a retrain; no served code
+reads them. Datatypes are SQL's own (a cell's SQL type read by a parser, a knowledgebase table as a
+user-defined type, a composite cell as a row type, PRIMARY and FOREIGN KEYs); nothing here trains a type
+vocabulary.
 
 Nothing here trains a model that writes SQL. Own-data questions take the Decisions path
 (`engine/program`): stock bge-m3, untrained here, shortlists the options, and Gemini's Decisions API, an
@@ -24,31 +24,25 @@ this directory serves it. The trained readers it replaced (2026-11-20) are in gi
 
 ## Current Pipeline
 
-From the repository root, after building the synchronized source corpus:
+From the repository root:
 
 ```powershell
 pip install --require-hashes -r training/requirements.lock.txt
-python -m training.schema_org.corpus
-python -m training.schema_org.train_property_head
-python -m training.schema_org.promote <corpus-prefix> --revision <immutable-hf-commit>
-python -m tests.test_schema_coverage
-python -m tests.test_schema_decode
-python -m tests.test_route_wired
 ```
 
-Training writes candidates under `training/schema_org/data/experiments/`. Only `promote.py` may write
-the serving artifacts in `engine/data/`. Promotion validates corpus isolation, validation-only model
-selection, untouched heldout evidence, source and runtime fingerprints, and every artifact hash.
+Each artifact has one promotion owner, the only writer of its files in `engine/data/`:
+`props/promote.py` (the encoder), `kb_tables/promote.py`, `keys/promote.py` and `sheet/promote.py`.
+Training writes candidates to ignored experiment directories; promotion verifies them by hash.
 
 `training/readers/data/experiments/<id>/` holds every measured run, the readers' and the Decisions path's
-(gitignored), and `training/readers/lease.py` the one GPU lease loop `training/named` uses
+(gitignored), and `training/readers/lease.py` the one GPU lease loop a training package's job builds on
 ([`readers/README.md`](readers/README.md)).
 
 ## CPU And GPU Environments
 
 `training/requirements.txt` is the maintained CPU input. `training/requirements.lock.txt` is its
-Linux, Python 3.11, hash-locked closure. The property-head optimizer and calibration run on CPU; the
-expensive encoder pass can use a GPU.
+Linux, Python 3.11, hash-locked closure. Fits and calibration run on CPU; the expensive encoder passes
+can use a GPU.
 
 GPU runs go through `training/tools/runpod_api.py lease`. It creates a time-bounded pod from the
 digest-pinned runner image, verifies the image's CUDA-enabled Torch version, installs every other
@@ -68,7 +62,10 @@ Never create an unowned training pod or train directly into `engine/data/`.
 
 | Path | Responsibility |
 |---|---|
-| `schema_org/` | Active corpus, URI property head, class calibration, and promotion |
+| `kb_tables/` | The knowledgebase-table head, the knowledgebase's word vectors and floors, and their promotion |
+| `keys/` | The key head between a request's tables: features, fit, served measurement, promotion |
+| `sheet/` | The sheet compiler's line model and its promotion |
+| `factory/` | The training-data factory (questions, programs and links over real tabs) |
 | `readers/` | The experiments folder and the one GPU lease loop; the readers' pipeline went with the readers |
 | `props/` | Shared encoder lineage and historical property-router pipeline |
 | `tools/` | Bounded remote execution and reproducible dependency installation |
@@ -76,7 +73,7 @@ Never create an unowned training pod or train directly into `engine/data/`.
 | `train/`, `corpus/`, `taxonomy/`, `anchor/`, `calibrate/` | Historical gen20 warm-start lineage; not a second serving path |
 
 The historical directories are retained because they produced the shared encoder inputs. Their old
-`genN` names and taxonomy procedures do not describe the active Schema.org class model. Maintainer
+`genN` names and taxonomy procedures do not describe a served model. Maintainer
 history is in [`../docs/notes/training.md`](../docs/notes/training.md); it is not the runtime contract.
 
 ## Required External Inputs

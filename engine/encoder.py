@@ -1,6 +1,6 @@
 """The LoRA-Qwen encoder of the trained metric space, as a STANDALONE import-light module.
 
-Used by BOTH training and serving (engine.dimension, engine.schema_model). It deliberately imports only torch +
+Used by BOTH training and serving (engine.encoder_overlay). It deliberately imports only torch +
 transformers + peft (no training-pipeline deps), so the serving image bundles cleanly without dragging the offline
 training stack.
 """
@@ -76,7 +76,7 @@ class LiveQwen(nn.Module):
     """LoRA-wrapped Qwen used AS an encoder (tokenize -> last_hidden_state -> mean-pool -> per-unit vector, grad
     through the adapters). warm_lora warm-starts the adapter from a saved LoRA (the trained metric space).
 
-    serving=True is the INFERENCE path (engine.dimension / engine.schema_model): the adapter is loaded non-trainable and
+    serving=True is the INFERENCE path (engine.encoder_overlay): the adapter is loaded non-trainable and
     the module is put in .eval() so LoRA DROPOUT is OFF -> deterministic, reproducible scores that match the
     calibrated thresholds. Training (serving=False) keeps dropout + gradient checkpointing + input-require-grads."""
     def __init__(self, dev, lora_r=16, warm_lora=None, serving=True, shared_qwen=None, shared_tok=None):

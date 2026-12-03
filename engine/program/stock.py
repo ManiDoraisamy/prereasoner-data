@@ -8,7 +8,7 @@ Two parts, added on each coordinate:
     three-word phrases and to the whole question. Of a table's values, lines and bands only the VALUE_TOP most similar
     are kept.
 Every closed head offers every class at its uniform share, and each head's classes stand on the reading at 0.0, so the
-closed questions (engine/program/closed.py) can read them; the word roles say nothing.
+closed questions (engine/program/closed.py) can read them.
 
 This reading is a shortlist: it decides which options the reading record offers the Decisions API, and keeps its
 scores on the slots the API is not asked. The vectors of texts read before are kept (CACHE_MOST, float16), so a
@@ -24,8 +24,8 @@ import torch
 
 from engine import request_timing
 from engine.named.backbone import TextBackbone, load_backbone, question_words
-from engine.named.names import CALC_SIDES, CLOSED_HEADS, NONE, WORD_ROLE_CLASSES
-from engine.named.reader import MODE_NAMED_PLUS_OPEN, VALUE_TOP, NamedReading, QuestionRead
+from engine.named.names import CLOSED_HEADS, NONE
+from engine.named.reader import NamedReading, QuestionRead
 from engine.named.units import T_BAND, T_LINE, T_TABLE, T_VALUE, Target, UnitsConfig, bounded_targets
 from engine.program.catalog import Catalog
 from engine.program.decoder import Decoder, table_reach
@@ -34,6 +34,7 @@ from engine.program.scoring import Reading
 from engine.program.words import read_question
 
 STOCK_BACKBONE = "bge-m3"
+VALUE_TOP = 64             # a table's values, lines and bands a reading keeps, the most similar first
 PHRASE_WORDS = 3           # a question's phrases: every run of one to this many of its words
 CACHE_MOST = 400_000       # vectors kept by text; past this the cache is cleared
 KEEP_CHUNK = 256           # texts a background encoding reads at a time, so a question's encoding waits for one chunk
@@ -170,11 +171,8 @@ class StockReader:
             for c in classes:
                 if c != silent:
                     scores.setdefault(coordinate(head, coarse_type(c) if head == SLOT_ANSWER_TYPE else c), 0.0)
-        roles = np.zeros((len(words), len(WORD_ROLE_CLASSES)))
-        roles[:, WORD_ROLE_CLASSES.index(NONE)] = 1.0
-        read = QuestionRead(question, words, np.zeros((len(words), 0), np.int16), roles, np.zeros((len(words), len(CALC_SIDES))), closed, np.zeros((len(words), 0), np.int8))
         reading = Reading(scores)
-        return NamedReading(read, reading, {}, MODE_NAMED_PLUS_OPEN, {}, None, None, table_reach(reading))
+        return NamedReading(QuestionRead(question, closed), reading, table_reach(reading))
 
 
 def stock_reader() -> StockReader:

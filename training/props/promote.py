@@ -13,9 +13,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from engine.artifact_provenance import (
-    semantic_encoder_fingerprint, sha256_file, sha256_tree, validate_weight_bundle,
-)
+from engine.artifact_provenance import sha256_file, sha256_tree, validate_weight_bundle
 from engine.model_revisions import QWEN_MODEL_ID, QWEN_REVISION
 
 
@@ -95,18 +93,6 @@ def promote(source: Path, destination: Path, *, revision: str | None, local_only
         raise ValueError("release report encoder metadata hash differs from candidate")
     if artifacts.get("qwen_lora_props") != sha256_tree(source / "qwen_lora_props"):
         raise ValueError("release report LoRA hash differs from candidate")
-    # The identity serving computes after this promotion installs the adapter's model files.
-    expected_encoder = semantic_encoder_fingerprint(
-        source / "qwen_lora_props", QWEN_MODEL_ID, QWEN_REVISION
-    )
-    schema_meta_path = destination / "schema_property_model.json"
-    if not schema_meta_path.is_file():
-        raise ValueError("runtime Schema.org head metadata is missing")
-    schema_meta = json.loads(schema_meta_path.read_text(encoding="utf-8"))
-    if schema_meta.get("encoder_artifact_sha256") != expected_encoder:
-        raise ValueError(
-            "unified encoder candidate is not paired with a Schema.org head trained on that adapter"
-        )
     thresholds = json.loads((source / "props_thr.json").read_text(encoding="utf-8"))
     if not isinstance(thresholds, dict) or not thresholds:
         raise ValueError("props_thr.json must contain calibrated property thresholds")

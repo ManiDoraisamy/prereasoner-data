@@ -393,10 +393,10 @@ async def call_describe(tables: list[dict], *, base_url: str | None = None,
                         token: str | None = None, timeout: float | None = None,
                         request_id: str | None = None,
                         client: httpx.AsyncClient | None = None) -> dict[str, Any]:
-    """Per-table coverage hint via the engine's stateless /api/dimension.
+    """Per-table coverage hint via the engine's stateless /api/dimension, its SQL datatype readout.
 
-    Honest scope limit (docs/MCP.md): this reports what the model TYPES each column as, not which cells
-    actually resolved to world entities. Returns one readout per table.
+    Honest scope limit (docs/MCP.md): this reports each column's SQL type, its key and the knowledgebase type the
+    engine reads it as, not which cells actually resolved to world entities. Returns one readout per table.
     """
     base = (base_url or _engine_base_url()).rstrip("/")
     headers = _headers(token, request_id)
@@ -419,29 +419,12 @@ async def call_describe(tables: list[dict], *, base_url: str | None = None,
             if j.get("error"):
                 out.append({"table": name, "error": j["error"]})
                 continue
-            # columns[].name + a compact top-dimension-per-column summary from the readout.
-            cols = []
-            for c in (j.get("columns") or []):
-                evo = c.get("evolution") or []
-                top = {}
-                if evo:
-                    last = evo[-1] if isinstance(evo[-1], dict) else {}
-                    # highest-scoring named dim at the final layer = the model's best read of the column.
-                    if last:
-                        top = max(last.items(), key=lambda kv: kv[1] if isinstance(kv[1], (int, float)) else -1)
-                        top = {"dim": top[0], "score": top[1]}
-                cols.append({"name": c.get("name"), "reads_as": top})
-            schema = j.get("schema_org") or {}
+            cols = [{key: c.get(key) for key in ("name", "sql_type", "key", "knowledgebase_type", "row_type")}
+                    for c in (j.get("columns") or []) if isinstance(c, dict)]
             out.append({
                 "table": name,
                 "columns": cols,
-                "schema_org": {
-                    "classes": schema.get("classes") or [],
-                    "properties": [p for p in (schema.get("properties") or []) if p.get("fired")],
-                    "abstained": bool(schema.get("abstained", True)),
-                    "ontology_version": schema.get("ontology_version"),
-                    "model_artifact_sha256": schema.get("model_artifact_sha256"),
-                },
-                "model": j.get("model"),
+                # the columns the engine can join to the knowledgebase: the coverage hint
+                "knowledgebase_columns": [c["name"] for c in cols if c.get("knowledgebase_type")],
             })
     return {"tables": out}

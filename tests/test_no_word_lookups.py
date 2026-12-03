@@ -7,8 +7,8 @@ come back unnoticed.
 Allowed, and named here with the reason: the program language's own identifiers (names.py files and the factory's
 grammar: what a coordinate or an operator is called, never compared with a question or a cell); the spreadsheet file
 format's own codes (Excel's error values and number-format tokens), which the file stores the same in every language;
-the reply format the factory's own prompts define and parse; one public source's URL layout; and the factory's privacy
-screen, which decides what is never sent to an external model, not what anything means.
+one public source's URL layout; and the factory's privacy screen, which decides what is never sent to an external model,
+not what anything means.
 usage: python -m tests.test_no_word_lookups"""
 from __future__ import annotations
 
@@ -18,15 +18,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = ("engine/program", "engine/named", "engine/sheet", "training/named", "training/factory")
-_REPLY_FORMAT = r"^COL\s+([tfn]\d+)\.(a?\d+)\s+(\S+)\s+([1-9])(?:\s+val\s+(\S+)\s+([1-9]))?\s*$"
-# what the docstring allows: the file format's own codes, the program grammar, the factory's reply format, a source's URL layout, the privacy screen
+PACKAGES = ("engine/program", "engine/named", "engine/sheet", "training/factory")
+# what the docstring allows: the file format's own codes, the program grammar, a source's URL layout, the privacy screen
 FORMAT_GRAMMAR = {
     ("engine/sheet/values.py", r"^#(?:NULL!|DIV/0!|VALUE!|REF!|NAME\?|NUM!|N/A|ERROR!|GETTING_DATA)$"),
     ("engine/sheet/grid.py", None),
     ("training/factory/grammar.py", None),
-    ("training/factory/factory.py", _REPLY_FORMAT),
-    ("training/factory/schema_labels.py", r"^([tfn]\d+)\.(\d+)\s+(\S+)(?:\s+([1-9]))?(?:\s+val\s+(\S+)\s+([1-9]))?\s*$"),
     ("training/factory/public.py", r"edgar/data/(\d+)/(\d{10}-\d{2}-\d{6})\.txt"),
     ("training/factory/screen.py", None),
 }

@@ -56,8 +56,8 @@ None class collapsed 0.769 → 0.138 — spurious fires), on a question-text-spl
    `python -m training.props.calibrate_props` (Youden-J thresholds for the 4 new dims).
 8. Install the Stage-3 outputs with `python -m training.props.promote --local-only`. It atomically copies
    `training/props/data/{encoder_props.pt, encoder_props_meta.pt, qwen_lora_props/, props_thr.json}` into
-   `engine/data/` under the engine's names (`encoder.pt`, `encoder_meta.pt`, `qwen_lora/`, `props_thr.json`),
-   refuses an encoder that the runtime Schema.org head was not trained on, and rewrites the manifest hashes
+   `engine/data/` under the engine's names (`encoder.pt`, `encoder_meta.pt`, `qwen_lora/`, `props_thr.json`)
+   and rewrites the manifest hashes
    (`--source`/`--destination` override the defaults). `families.json` is already staged by step 7. Then run
    `python -m tests.test_world` + `test_geo` (software must pass) **and**
    `python -m tests.test_route_wired` (the COUNT world-join must still answer — the French-customer count,

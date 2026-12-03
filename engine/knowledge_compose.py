@@ -184,8 +184,8 @@ class ComposedKnowledgeQuery:
         "city":    ("Cities",    "qid",  [("country", "country"), ("population", "population")]),
         "state":   ("States",    "name", [("country", "country"), ("population", "population"), ("level", "level")]),
         # ``currency`` is the ISO-4217 code.  ``Countries`` also stores a display
-        # name, but grouping and Schema.org priceCurrency semantics need the stable
-        # code; callers can join the CLDR currency dimension for localization.
+        # name, but grouping and conversion need the stable code; callers can join
+        # the CLDR currency dimension for localization.
         "country": ("Countries", "name", [("continent", "continent"), ("currency", "currency")]),
         "element": ("Elements",  "name", [("symbol", "symbol"), ("atomic_number", "atomic_number"), ("mass", "mass")]),
         "place":   ("Places",    "name", [("kind", "kind"), ("hemisphere", "hemisphere"), ("population", "population")]),

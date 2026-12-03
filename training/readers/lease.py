@@ -8,8 +8,8 @@ with --resume pulls. A lease also refuses to start for an experiment whose out/ 
 The pod's /workspace/out comes back to <experiments>/<id>/out (a failed attempt's recovered out/ is moved aside to
 out.<cloud>, and one an earlier lease left to out.earlier, so the next attempt's files never mix with them); each
 attempt's log is <id>/lease_<cloud>.log and the code that ran is <id>/code. The lease's state file is
-~/.cache/prereasoner/<state>_<id>.json, so parallel leases never share one. training/named/lease.py builds its jobs on
-it; the readers' jobs went with the readers (DECISIONS.md, 2026-11-20).
+~/.cache/prereasoner/<state>_<id>.json, so parallel leases never share one. A training package's job builds on it; the
+readers' jobs went with the readers (DECISIONS.md, 2026-11-20).
 """
 import os
 import re
@@ -53,8 +53,7 @@ def stage_code(directory, code):
 
 def lease(args, job, remote, uploads, gpus, *, code, experiments=None, state="runpod_readers"):
     """Run the lease on each cloud in turn until one succeeds; the exit code of the last attempt. ``code``: the
-    repository files the pod imports; the keywords are what a training package (training/named/lease.py) brings to
-    this one lease loop."""
+    repository files the pod imports; the keywords are what a training package's job brings to this one lease loop."""
     experiment = (experiments or EXPERIMENTS_DIR) / args.experiment
     out = experiment / "out"
     code_dir = experiment / "code"

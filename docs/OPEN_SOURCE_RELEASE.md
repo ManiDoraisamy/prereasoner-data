@@ -39,8 +39,6 @@ These are intentionally not source files:
 | Artifact | Public status | Reproduction path |
 |---|---|---|
 | Runtime encoder/LoRA weights | Public, immutable bundle | Download anonymously with `python -m engine.fetch_weights`; see `engine/data/README.md` |
-| Schema.org property head | Public in the same pinned bundle | `schema_property_head.pt` is required by the manifest and container startup gate |
-| Schema.org semantic corpus JSONL | Generated, not committed | Rebuild from the exact synchronized releases with `python -m training.schema_org.corpus`; the committed semantic manifest preserves identity |
 | Unified-router training inputs | Not committed | `columns.csv`, `type_table_map.csv`, databases, and warm-start inputs are documented in `training/props/pipeline.md` |
 | Community seed database | Public minimal seed dump (`community-seed-v4.dump`), SHA-256-pinned | Restored by the guided deployment; see `deploy/gcp/README.md` and `deploy/gcp/deploy.sh` |
 | Hosted production database | Not distributed | Build serving data from publisher artifacts with `db/README.md` and `docs/SOURCE_DATA.md` |
@@ -81,13 +79,12 @@ streaming is enabled. Those are code-level guarantees until a plan against the i
 reviewed and applied. Before a hosted rollout, verify the public model bundle in the release image, browser-key
 restrictions, live auth/isolation behavior, and a seeded release-database regression.
 
-Schema.org should be described as the semantic vocabulary. Wikidata and publisher datasets supply
-training observations and runtime facts under their own terms; Wikidata is not the primary ontology.
-The current multi-source Schema.org head is the active ontology-validated class vocabulary and can
-propose resolver families. The shared historical encoder was trained primarily from mapped Wikidata
-observations and still supplies intent, ranking, and calculation signals. Do not merge their corpus
-or metric claims, and do not describe a learned class proposal as authorization for a join: exact
-source-key grounding remains mandatory.
+Datatypes should be described in SQL's terms: SQL types, knowledgebase tables as user-defined types, row
+types, and PRIMARY and FOREIGN KEYs. Wikidata and publisher datasets supply training observations and runtime
+facts under their own terms. The shared historical encoder was trained primarily from mapped Wikidata
+observations and still supplies intent, ranking, and calculation signals. Do not describe a learned table
+proposal as authorization for a join: a column joins a knowledgebase table only when half or more of its
+distinct cells are words of that table (`engine/kb_columns.py`).
 
 ## Release Checklist
 

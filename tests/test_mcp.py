@@ -201,6 +201,10 @@ def run_integration(base):
                                                 base_url=base))
     ok("tables" in d and d["tables"], "describe returns per-table readout")
     ok(d["tables"][0].get("columns") is not None, "describe reports columns")
+    ok([(c["name"], c["sql_type"], c["knowledgebase_type"]) for c in d["tables"][0]["columns"]]
+       == [("city", "TEXT", "city"), ("amount", "NUMERIC", None)],
+       "describe reports each column's SQL type and knowledgebase type")
+    ok(d["tables"][0]["knowledgebase_columns"] == ["city"], "describe's coverage hint is the knowledgebase-typed columns")
 
     # unreachable engine -> a clean error, never a raised exception
     bad = asyncio.run(engine_client.call_query("x", tables, "jobD",

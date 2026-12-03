@@ -8,7 +8,7 @@ import hashlib
 import random
 
 
-PROMPT_VERSION = "f7"
+PROMPT_VERSION = "f8"
 
 COMMON = {
     "sum_filter": "agg sum, one filter", "sum_all": "agg sum over the whole table", "avg": "agg avg, one filter", "minmax": "agg min or max", "count_filter": "agg count, one filter", "count_all": "agg count of the lines",
@@ -31,7 +31,6 @@ Decide who uses this tab day to day. For each slot write what that person would 
 
 Reply with lines only, nothing else, in this order:
 ROLE <2 to 4 words>
-COL <table>.<position> <name> <1-9> [val <name> <1-9>]    one per column a question could read; peers once, as <table>.a0. name says what the column means: the schema.org property whose values it holds, as schema:property, or none. 1-9 is how sure. val names what its text values are when that adds something.
 Q<slot>|<question>|<program>|<links>
 R<n>|<question>|<why>    a question this tab cannot answer, which that person might well type
 

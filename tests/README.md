@@ -20,8 +20,6 @@ runtime bundle, or without the Decisions API's key (`GOOGLE_API_KEY`) for the ca
 | `python -m tests.test_complex_datasets` | Promoted-planner leaves, fused complex DAGs, and SQL/Python stage verification against independent gold rows; its model-backed cases report SKIP without the runtime bundle |
 | `python -m tests.test_routing` | The one shared serving/evaluation route decision |
 | `python -m tests.test_router_evidence` | Property-family consensus and inspectable route evidence |
-| `python -m tests.test_schema_decode` | Schema.org property/class evidence and deterministic abstention |
-| `python -m tests.test_schema_coverage` | Ontology/corpus coverage, split discipline, and bundle provenance |
 | `python -m tests.test_compose` | Composition DAG and explicit world-dependency records |
 | `python -m tests.test_converse` | Reference autofill/presentation parsing and the presentation prompt with a faked Gemini call |
 | `python -m tests.test_master_ingest` | Reference validation, direct/multi-hop selection, caps, and failure disclosure |
@@ -31,7 +29,7 @@ runtime bundle, or without the Decisions API's key (`GOOGLE_API_KEY`) for the ca
 | `python -m tests.test_request_limits` | Canonical request validation, resource bounds, auth bypass isolation, and paid-request budgets |
 | `python -m tests.test_request_timing` | One `[timing]` line per request: no double-counted nested spans, emitted on failure, unchanged results, no user data in the line |
 | `python -m tests.test_request_database` | The request's SQLite database holds every value exactly, loads an unchanged table once, ends statements at the deadline, holds a table preparation's entities once, and picks a city's namesake by the question's country |
-| `python -m tests.test_dimension_model` | `/api/dimension` startup and encoder sharing |
+| `python -m tests.test_dimension_model` | `/api/dimension`'s SQL datatype readout: each column's SQL type, key, knowledgebase type and row type, and each cell's SQL type |
 | `python -m tests.test_concurrent_requests` | Questions served in parallel on the shared engine: each request keeps its own planner state, trace stream and connection; shared caches, tokenizer and warning escalation hold |
 | `python -m tests.test_kb_memo` | Request-scoped shared-knowledge memo dedupes identical lookups without changing answers |
 | `python -m tests.test_encode_cache` | Encoder text cache dedupes forward passes without changing any vector |
@@ -68,7 +66,6 @@ These require the manifest-pinned runtime artifacts and a seeded PostgreSQL know
 | `python -m tests.test_world_joins` | Join coverage for routable world tables |
 | `python -m tests.test_route_wired` | Trained model driving routing end to end |
 | `python -m tests.test_geo` | Geo SQL oracles and concurrency regression |
-| `python -m tests.test_schema_probes` | Live property/class generalization and deterministic evidence |
 | `python -m tests.test_datasets` | Every dataset directory's `prompt.txt` and non-`chat:` `eval.txt` follow-ups |
 | `python -m tests.test_question_families` | Question families over the shipped datasets (output currency vs row filter, codes in the upload, place nouns, multi-word places, the sheet's own name, learned rankings) |
 

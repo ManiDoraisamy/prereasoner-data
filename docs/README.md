@@ -60,7 +60,8 @@ offline: source ETL -> versioned releases -> explicit activation
 offline: corpus -> training/calibration -> one promoted artifact bundle
 ```
 
-Schema.org supplies shared names for classes and properties. Wikidata and publisher datasets supply
+Datatypes are SQL's own: a cell's SQL type, a knowledgebase table as a user-defined type, a composite cell
+as a row type, and keys as PRIMARY and FOREIGN KEYs. Wikidata and publisher datasets supply
 observations and versioned facts. The model recognizes useful shapes; mutable answer facts stay in source-owned
 database releases.
 
@@ -93,7 +94,7 @@ schema-linking mistakes, selection mistakes, source gaps, or entity-resolution e
 | Browser XLSX upload | **Current** | Version-pinned parser in a bounded Web Worker; release-journey tested |
 | Wikidata-backed entity grounding | **Current** | Uses legacy `public` and `knowledgebase` storage names pending migration |
 | ECB dated currency conversion | **Current** | Uses a release-labelled daily projection |
-| Schema.org named-dimension interpretation | **Current** | See the model and data cards for current trained and servable coverage |
+| SQL datatype readout (`/api/dimension`) | **Current** | Deterministic: SQL types by parser, the knowledgebase-table head for a column's knowledgebase type, no Postgres and no outside model |
 | IANA country enrichment | **Current in guided Community deploy** | Raw Terraform remains opt-in; the guided deployment applies grants and activates it |
 | Other synchronized publisher datasets | **Current storage, not serving** | Planner activation remains gated |
 | Firebase trace streaming | **Opt-in** | Completed HTTP responses still render when RTDB is disabled |
@@ -131,7 +132,8 @@ canonical documents above define the current contract.
 
 ## Terms That Must Stay Distinct
 
-- **Schema.org ontology:** the versioned vocabulary of classes, properties, inheritance, domains, and ranges.
+- **SQL datatype:** a cell's SQL type (`INTEGER`, `NUMERIC`, `DATE`, `TIMESTAMP`, `BOOLEAN`, `TEXT`), a knowledgebase
+  table as a user-defined type, a composite cell as a row type, a PRIMARY or FOREIGN KEY.
 - **PostgreSQL schema:** a storage and ownership namespace such as `iana`, `chat`, or `c_<id>`.
 - **Source release:** one immutable, validated publisher snapshot selected by release ID.
 - **Logical dataset:** a registry policy that can expose bounded source rows to a request.

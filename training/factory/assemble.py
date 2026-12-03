@@ -1,7 +1,7 @@
-"""The last stage: what the two routes agree on is gold, what they disagree on is "ambiguous, should ask" with both readings, what the author marked unanswerable and the second route also asked about is a refusal. Then the noise by script, the quotas per family by script, and each question's links with the named coordinates of what they point at.
+"""The last stage: what the two routes agree on is gold, what they disagree on is "ambiguous, should ask" with both readings, what the author marked unanswerable and the second route also asked about is a refusal. Then the noise by script, the quotas per family by script, and each question's links to what they point at.
 
 usage: python -m training.factory.assemble --side train|val [--source enron]
-Output: FACTORY/out/<side>.jsonl, FACTORY/out/<side>.labels.jsonl, FACTORY/out/<side>.counts.json. Prints counts, never a cell or a question.
+Output: FACTORY/out/<side>.jsonl, FACTORY/out/<side>.columns.jsonl, FACTORY/out/<side>.counts.json. Prints counts, never a cell or a question.
 """
 from __future__ import annotations
 
@@ -20,24 +20,9 @@ from training.factory.paths import OUT, pin
 from training.factory.prompts import PROMPT_VERSION
 from training.factory.split import mailbox
 
-THRESHOLD = 6                  # a label's 1-9 at or above this counts as named
 SHORT_WORDS = 6
 _REF_TOKEN = re.compile(r"[^\W_]+")
 ROLE_OF = {"measure": "measure", "key": "key", "shown": "key", "peers": "key", "filter": "filter", "value": "filter", "contains": "filter", "line": "filter", "section": "filter", "period": "filter", "number": "filter", "blank": "filter", "table": "context"}
-
-
-def schema_names() -> set[str]:
-    """The names a label may carry: the basis properties of the reader's name set (engine/data/named_coordinates.json), never the catalogue."""
-    from engine.named.names import meaning_names
-    return {name.split(":", 1)[1] for name in meaning_names()}
-
-
-def named(name: str | None, schema: set[str]) -> str | None:
-    """A label's name as a schema.org name of the contract, or None: the meaning tier holds schema.org's names and nothing else."""
-    if not name or name.lower() == "none":
-        return None
-    text = name.strip().strip(",;").removeprefix("schema:")
-    return f"schema:{text}" if text in schema else None
 
 
 def words_in(text: str) -> list[str]:
@@ -73,7 +58,7 @@ def band_or_line(program: str, word: str) -> str | None:
     return match[1].replace('""', '"') if match else None
 
 
-def link_records(q: dict, tab: dict, columns: dict, labels: dict, common: frozenset[str]) -> list[dict]:
+def link_records(q: dict, tab: dict, columns: dict, common: frozenset[str]) -> list[dict]:
     """Parse the author's links against the question and program. A link whose words are not in the question, or whose reference names nothing the program reads, is dropped and counted."""
     program, default = q["program"], _first_table(q["program"])
     slots = defaultdict(set)
@@ -120,27 +105,19 @@ def link_records(q: dict, tab: dict, columns: dict, labels: dict, common: frozen
                     record["role"] = "filter"
                     if head == "V":
                         record["target"] = value_of(program, table, position)
-                label = labels.get((table, str(position)))
-                if label:
-                    record["coordinates"] = label["coordinates"]
-                    if head == "V" and label.get("value_coordinates"):
-                        record["coordinates"] = label["value_coordinates"]
-            elif match := re.fullmatch(r"A(\d+)", one):
+            elif re.fullmatch(r"A\d+", one):
                 record["kind"] = "axis"
                 record["role"] = "key"
-                label = labels.get((table, f"a{match[1]}"))
-                if label:
-                    record["coordinates"] = label["coordinates"]
             else:
                 continue
             target = record.get("target") or record.get("column") or ""
             record["own_words"] = rule_reaches(words, target) if target else False
             out.append(record)
-    out.extend(_rule_links(q, tokens, out, columns, labels, default, slots, common))
+    out.extend(_rule_links(q, tokens, out, columns, default, slots, common))
     return out
 
 
-def _rule_links(q: dict, tokens: list[str], have: list[dict], columns: dict, labels: dict, default: str, slots: dict, common: frozenset[str]) -> list[dict]:
+def _rule_links(q: dict, tokens: list[str], have: list[dict], columns: dict, default: str, slots: dict, common: frozenset[str]) -> list[dict]:
     """Links no model wrote: a word of a condition's value or of a used column's header standing in the question, where the author left it unlinked, other than the side's common words (overlap.common_words). By rule, so marked."""
     covered = {at for link in have for at in link["span"]}
     out = []
@@ -149,9 +126,8 @@ def _rule_links(q: dict, tokens: list[str], have: list[dict], columns: dict, lab
         column = columns.get(table, {}).get(position)
         if column is None:
             continue
-        label = labels.get((table, str(position))) or {}
         value = value_of(q["program"], table, str(position))
-        for kind, target, coordinates in (("value", value, label.get("value_coordinates")), ("column", column[1], label.get("coordinates"))):
+        for kind, target in (("value", value), ("column", column[1])):
             if not target:
                 continue
             wanted = set(words_in(target)) - common
@@ -160,7 +136,7 @@ def _rule_links(q: dict, tokens: list[str], have: list[dict], columns: dict, lab
                 continue
             covered.update(span)
             roles = {ROLE_OF[slot] for slot in slots.get(f"{table}.{position}", ()) if slot in ROLE_OF}
-            out.append({"words": " ".join(tokens[at] for at in span), "span": span, "ref": ("V" if kind == "value" else "") + str(position), "table": table, "position": position, "column": column[1], "kind": kind, "role": "filter" if kind == "value" else (sorted(roles)[0] if roles else "filter"), "target": target if kind == "value" else None, "coordinates": coordinates or [], "own_words": True, "source": "rule"})
+            out.append({"words": " ".join(tokens[at] for at in span), "span": span, "ref": ("V" if kind == "value" else "") + str(position), "table": table, "position": position, "column": column[1], "kind": kind, "role": "filter" if kind == "value" else (sorted(roles)[0] if roles else "filter"), "target": target if kind == "value" else None, "own_words": True, "source": "rule"})
     return out
 
 
@@ -178,15 +154,8 @@ def agreement_kind(q: dict, answer: object) -> str:
     return "exact"
 
 
-def assemble_tab(tab: dict, route: dict, schema: set[str], record: dict, side: str, source: str, teacher: str, commit: str, counts: Counter, common: frozenset[str]) -> tuple[list[dict], dict]:
-    """(rows, labels) of one tab."""
-    labels = {}
-    for label in tab["labels"]:
-        coordinate = named(label["name"], schema) if label["conf"] >= THRESHOLD else None
-        value = named(label["val"], schema) if label.get("val") and (label.get("val_conf") or 0) >= THRESHOLD else None
-        counts["label_lines"] += 1
-        counts["label_unknown_name"] += 1 if label["name"].lower() != "none" and named(label["name"], schema) is None else 0
-        labels[(label["table"], label["at"])] = {"coordinates": [coordinate] if coordinate else [], "value_coordinates": [value] if value else ([coordinate] if coordinate else []), "raw": label["name"], "conf": label["conf"]}
+def assemble_tab(tab: dict, route: dict, record: dict, side: str, source: str, teacher: str, commit: str, counts: Counter, common: frozenset[str]) -> tuple[list[dict], dict]:
+    """(rows, the tab's columns) of one tab."""
     columns = {table: {row[0]: row for row in rows} for table, rows in record["columns"].items()}
     rows = []
     base = {"source": source, "side": side, "family": tab["family"], "mailbox": mailbox(tab["file"]) if source == "enron" else source, "file": tab["file"], "book": tab["book"], "tab": tab["tab"], "role": tab["role"], "teacher": teacher, "prompt_version": PROMPT_VERSION, "engine_commit": commit}
@@ -195,7 +164,7 @@ def assemble_tab(tab: dict, route: dict, schema: set[str], record: dict, side: s
         result = route["results"].get(str(at))
         ask = route["asks"].get(str(at))
         qid = f"{tab['book']}.{safe_name(tab['tab'])[:6]}.{q['slot']}"
-        links = link_records(q, tab, columns, labels, common)
+        links = link_records(q, tab, columns, common)
         typed, change = messy(qid, q["question"])
         row = dict(base, id=qid, question=typed, written=q["question"], first_written=q.get("first_written"), noise=change, form=q["form"], program=q["program"], used=q.get("used"), coordinates=q["coordinates"], answer_type=q["answer_type"], answer=q["rows"], links=links,
                    words=len(words_in(typed)), short=len(words_in(typed)) <= SHORT_WORDS, no_header_word=not q["overlap"], subject_only=is_subject_only(q, links), header_words=q["header_words"], route_program=route["programs"].get(str(at)))
@@ -222,7 +191,7 @@ def assemble_tab(tab: dict, route: dict, schema: set[str], record: dict, side: s
         qid = f"{tab['book']}.{safe_name(tab['tab'])[:6]}.r{at}"
         rows.append(dict(base, id=qid, question=refusal["question"], written=refusal["question"], label="refusal", why=refusal["why"], second_reading={"asks": ask}, words=len(words_in(refusal["question"])), short=len(words_in(refusal["question"])) <= SHORT_WORDS))
         counts["refusal"] += 1
-    return rows, {"key": tab["key"], "family": tab["family"], "labels": {f"{t}.{a}": v for (t, a), v in labels.items()}, "columns": record["columns"]}
+    return rows, {"key": tab["key"], "family": tab["family"], "columns": record["columns"]}
 
 
 def apply_quotas(rows: list[dict], counts: Counter) -> tuple[list[dict], list[dict]]:
@@ -300,12 +269,11 @@ def main() -> None:
     commit = pin()
     side, source = args.side, args.source
     os.makedirs(OUT, exist_ok=True)
-    schema = schema_names()
     records = {tab_key(r): r for r in load_tabs(side)}
     rewrites = read_journal(f"rewrite_{side}")
     teacher = "gemini-3.8-flash"
     counts: Counter = Counter()
-    rows, labels = [], []
+    rows, tab_columns = [], []
     route_dir = stage_dir(side, "route")
     paths = sorted(glob.glob(stage_dir(side, "cand") + "*.json"))
     common = common_words(question for path in paths for question in _questions(path))
@@ -315,13 +283,13 @@ def main() -> None:
             tab = final_tab(json.load(handle), rewrites)
         if not os.path.exists(route_dir + name):
             counts["tabs_without_route"] += 1
-            labels.append(None)
+            tab_columns.append(None)
             continue
         with open(route_dir + name, encoding="utf-8") as handle:
             route = json.load(handle)
-        tab_rows, tab_labels = assemble_tab(tab, route, schema, records[tab["key"]], side, source, teacher, commit[:7], counts, common)
+        tab_rows, columns_of_tab = assemble_tab(tab, route, records[tab["key"]], side, source, teacher, commit[:7], counts, common)
         rows.extend(tab_rows)
-        labels.append(tab_labels)
+        tab_columns.append(columns_of_tab)
         counts["tabs"] += 1
     before = sum(1 for r in rows if r["label"] == "gold")
     kept, over = apply_quotas(rows, counts)
@@ -332,8 +300,8 @@ def main() -> None:
     with open(f"{OUT}{side}.over_quota.jsonl", "w", encoding="utf-8", newline="\n") as sink:
         for row in sorted(over, key=lambda r: r["id"]):
             sink.write(json.dumps(row, ensure_ascii=False) + "\n")
-    with open(f"{OUT}{side}.labels.jsonl", "w", encoding="utf-8", newline="\n") as sink:
-        for row in labels:
+    with open(f"{OUT}{side}.columns.jsonl", "w", encoding="utf-8", newline="\n") as sink:
+        for row in tab_columns:
             if row is not None:
                 sink.write(json.dumps(row, ensure_ascii=False) + "\n")
     summary = {"counts": dict(counts), "labels_kept": dict(Counter(r["label"] for r in kept)), "shares": shares(kept)}

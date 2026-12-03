@@ -1,12 +1,16 @@
-"""Hermetic startup and encoder-sharing tests for /api/dimension."""
+"""Hermetic tests for /api/dimension: the SQL datatype readout of one table (engine/dimension.py).
+
+A fake knowledgebase reader stands in for the knowledgebase-table head and word vectors (engine/kb_columns.py
+KbColumns); the readout must never reach an outside model, so the Decisions API's entry points raise if called.
+"""
 from __future__ import annotations
 
 import json
 import sys
-import tempfile
-from pathlib import Path
 from types import SimpleNamespace
 
+import engine.kb_columns as kb
+import engine.llm as llm
 from engine import dimension as dimension_module
 
 P = 0
@@ -23,68 +27,134 @@ def ok(condition, message):
         print(f"  FAIL  {message}")
 
 
-def _shared_encoder():
-    return SimpleNamespace(
-        model_bundle_sha256="bundle-hash",
-        encoder_data_dir="/models/encoder",
-        alloc={"n_content": 1},
-        nc=1,
-        dims=[{"name": "taxonomy", "dim_id": 0, "family": "taxonomy"}],
-        sid={"taxonomy": 0},
-        thr={"taxonomy": 0.5},
-        model=object(),
-        nL=2,
-        tok=object(),
-        qwen=object(),
-        hdim=8,
-    )
+class _Reader:
+    """KbColumns as the readout reads it: the head's table by header, and a cell's nearest word when it is one of a
+    table's words. Serving's own share and cell match ask the Decisions API: here they fail the test if called."""
+
+    def __init__(self, named, words):
+        self.named, self.words, self.read = named, words, []
+
+    def tables(self, header_cells):
+        self.read.extend(header for header, _cells in header_cells)
+        return [self.named.get(header, (None, 0.9)) for header, _cells in header_cells]
+
+    def nearest(self, cells, table):
+        return {cell: (cell, 1.0) for cell in cells if cell in self.words.get(table, ())}
+
+    def shares(self, columns):
+        raise AssertionError("the readout read serving's share, which asks the Decisions API")
+
+    def match(self, cells, table):
+        raise AssertionError("the readout matched cells through the Decisions API")
 
 
-def test_dimension_reuses_world_encoder_and_copies_thresholds():
-    shared = _shared_encoder()
-    with tempfile.TemporaryDirectory() as directory:
-        deploy_dir = Path(directory)
-        (deploy_dir / "dim_thresholds.json").write_text(
-            json.dumps({"taxonomy": 0.7}), encoding="utf-8"
-        )
-        dimension = dimension_module.DimensionModel(deploy_dir, shared_encoder=shared)
-
-    ok(dimension.qwen is shared.qwen, "dimension endpoint reuses the world Qwen")
-    ok(dimension.tok is shared.tok, "dimension endpoint reuses the world tokenizer")
-    ok(dimension.model is shared.model, "dimension endpoint reuses the world readout")
-    ok(dimension.dims is shared.dims, "dimension endpoint reuses immutable dimension metadata")
-    ok(dimension.thr == {"taxonomy": 0.7}, "dimension calibration overrides are applied")
-    ok(dimension.thr is not shared.thr, "dimension overrides cannot mutate world thresholds")
-    ok(shared.thr == {"taxonomy": 0.5}, "world calibration remains unchanged")
+def _no_outside_model(*_args, **_kwargs):
+    raise AssertionError("the readout asked an outside model")
 
 
-def test_dimension_standalone_loads_only_the_encoder():
-    """The dimension endpoint is a readout over the encoder bundle: standalone, it loads that bundle once and
-    nothing else."""
-    calls = []
-    original = dimension_module.load_encoder
+class _Installed:
+    """The fake reader installed as the process's KbColumns, the Decisions API's entry points made to fail."""
 
-    def fake_load_encoder(model, deploy_dir):
-        calls.append((model, deploy_dir))
-        model.thr = {"taxonomy": 0.5}
+    def __init__(self, reader):
+        self.reader = reader
 
-    dimension_module.load_encoder = fake_load_encoder
+    def __enter__(self):
+        self.held = (dimension_module.kb_columns, llm.decide, kb.decide_tables, kb.decide_cells)
+        dimension_module.kb_columns = lambda: self.reader
+        llm.decide = kb.decide_tables = kb.decide_cells = _no_outside_model
+        return self.reader
+
+    def __exit__(self, *exc):
+        dimension_module.kb_columns, llm.decide, kb.decide_tables, kb.decide_cells = self.held
+
+
+COUNTIES = ["Adair County, Kentucky", "Abbeville County, South Carolina", "Gila County, Arizona", "Nez Perce County, Idaho"]
+TABLE = {"name": "sales",
+         "columns": ["Order", "City", "Amount", "Day", "County", "Paid"],
+         "rows": [["ORD1001", "Paris", 12, "2026-01-05", COUNTIES[0], "true"],
+                  ["ORD1002", "Lyon", "13.50", "2026-01-06", COUNTIES[1], "false"],
+                  ["ORD1003", "Paris", None, "2026-01-07 10:30:00", COUNTIES[2], "true"],
+                  ["ORD1004", "Nice", "7", "2026-01-08", COUNTIES[3], ""]]}
+
+
+def test_a_columns_sql_type_is_its_cells_majority_beside_each_types_share():
+    """Each cell's base type is its SQL type by parser; a column's is the most common among its filled cells, beside
+    the share of each; an empty cell has none. A column of numbers, dates or booleans is never read for a
+    knowledgebase type, and the head reads only the columns that can name entities."""
+    reader = _Reader({"City": ("city", 0.97), "County": ("county", 0.9)}, {"state": {"Kentucky", "South Carolina", "Arizona", "Idaho"}})
+    with _Installed(reader):
+        readout = dimension_module.DimensionModel().analyze(TABLE)
+    columns = {column["name"]: column for column in readout["columns"]}
+    ok(readout["table"] == "sales" and [column["name"] for column in readout["columns"]] == TABLE["columns"],
+       "every column, in the table's order")
+    ok(columns["Amount"]["sql_type"] == "INTEGER" and columns["Amount"]["sql_types"]["INTEGER"] == round(2 / 3, 4)
+       and columns["Amount"]["sql_types"]["NUMERIC"] == round(1 / 3, 4), "a column's type is its majority, beside its shares")
+    ok(columns["Day"]["sql_type"] == "DATE" and columns["Day"]["sql_types"]["TIMESTAMP"] == 0.25, "dates and timestamps by parser")
+    ok(columns["Paid"]["sql_type"] == "BOOLEAN" and columns["City"]["sql_type"] == "TEXT", "booleans and text")
+    ok(reader.read[:2] == ["City", "County"] and not {"Order", "Amount", "Day", "Paid"} & set(reader.read),
+       f"the head reads only the columns that can name entities, then a named composite column's fields (read {reader.read})")
+    cells = readout["rows"][2]["cells"]
+    ok([cell["sql_type"] for cell in cells] == ["TEXT", "TEXT", None, "TIMESTAMP", "TEXT", "BOOLEAN"]
+       and cells[2] == {"col": "Amount", "value": "", "sql_type": None}, "each cell typed alone; an empty cell has no type")
+    ok(len(readout["rows"]) == 4 and set(readout) == {"table", "columns", "rows"}, "the readout carries no other field")
+    json.dumps(readout)
+
+
+def test_a_surrogate_key_is_its_primary_key_and_no_knowledgebase_type():
+    """A column of distinct codes is a PRIMARY KEY and is never read for a knowledgebase type; a column of repeated
+    names is no key. A column of distinct amounts (12, 13.50, 7) is no key: as serving reads it, a column with no TEXT
+    cell is never read for one (a readout of orders called their amounts the PRIMARY KEY, 2026-12-02)."""
+    reader = _Reader({"Order": ("country", 0.99)}, {})
+    with _Installed(reader):
+        columns = {column["name"]: column for column in dimension_module.DimensionModel().analyze(TABLE)["columns"]}
+    ok(columns["Order"]["key"] == "PRIMARY KEY" and columns["Order"]["knowledgebase_type"] is None, "a surrogate key")
+    ok("Order" not in reader.read and columns["City"]["key"] is None, "a key is never read by the head; repeated names are no key")
+    ok(columns["Amount"]["key"] is None and columns["Day"]["key"] is None, "distinct amounts or days are no key")
+
+
+def test_a_column_the_head_names_has_that_knowledgebase_type_and_a_silent_one_none():
+    """The user-defined type of a column is the knowledgebase table the head names; where the head is silent, the
+    readout asks nothing else and the column has none."""
+    reader = _Reader({"City": ("city", 0.97)}, {})
+    with _Installed(reader):
+        columns = {column["name"]: column for column in dimension_module.DimensionModel().analyze(TABLE)["columns"]}
+    ok(columns["City"]["knowledgebase_type"] == "city" and columns["City"]["row_type"] is None, "the head's table")
+    ok(columns["County"]["knowledgebase_type"] is None and columns["County"]["row_type"] is None,
+       "a silent head: no type, no Decisions call, no row type")
+
+
+def test_a_composite_column_is_a_row_type_read_by_meaning_alone():
+    """A county column whose second field is a state is an SQL row type: its fields' types, each state field matched
+    to the state table's words by meaning (KbColumns.nearest), never through the Decisions API."""
+    reader = _Reader({"County": ("county", 0.9), "County 2": ("state", 0.99)}, {"state": {"Kentucky", "South Carolina", "Arizona", "Idaho"}})
+    with _Installed(reader):
+        columns = {column["name"]: column for column in dimension_module.DimensionModel().analyze(TABLE)["columns"]}
+    ok(columns["County"]["knowledgebase_type"] == "county", "the column's own type")
+    ok(columns["County"]["row_type"] == [{"form": "P,P", "cells": 4, "fields": [{"type": "TEXT"}, {"type": "state", "share": 1.0}]}],
+       f"its row type and each field's type (got {columns['County']['row_type']})")
+    unmatched = _Reader({"County": ("county", 0.9), "County 2": ("state", 0.99)}, {"state": {"Kentucky"}})
+    with _Installed(unmatched):
+        columns = {column["name"]: column for column in dimension_module.DimensionModel().analyze(TABLE)["columns"]}
+    ok(columns["County"]["row_type"] is None, "a field under half of whose values are its type's words holds no row type")
+
+
+def test_a_table_with_no_column_that_names_entities_loads_no_knowledgebase_reader():
+    """A table of figures and dates is typed by parser alone: the knowledgebase readers are not loaded."""
+    held = dimension_module.kb_columns
+    dimension_module.kb_columns = _no_outside_model
     try:
-        with tempfile.TemporaryDirectory() as directory:
-            deploy_dir = Path(directory)
-            model = dimension_module.DimensionModel(deploy_dir)
+        readout = dimension_module.DimensionModel().analyze({"name": "t", "columns": ["Day", "Amount"],
+                                                             "rows": [["2026-01-05", 1], ["2026-01-06", 2.5]]})
     finally:
-        dimension_module.load_encoder = original
-
-    ok(len(calls) == 1, "standalone dimension loads the shared encoder bundle once")
-    ok(calls[0][0] is model, "standalone loader initializes the dimension model")
-    ok(calls[0][1] == deploy_dir, "standalone loader receives the selected bundle directory")
+        dimension_module.kb_columns = held
+    ok([(column["sql_type"], column["knowledgebase_type"]) for column in readout["columns"]] == [("DATE", None), ("INTEGER", None)],
+       "typed by parser, no reader loaded")
 
 
 def test_dimension_requests_run_side_by_side():
     """The dimension route queued behind every question on one process-wide lock and answered 503
-    "busy" after 15 s. Requests now run in parallel on the shared encoder: two requests meet inside
-    the model at once, which a lock between them would make impossible."""
+    "busy" after 15 s. Requests now run in parallel: two requests meet inside the readout at once,
+    which a lock between them would make impossible."""
     import threading
     from engine import server
 
@@ -118,11 +188,23 @@ def test_dimension_requests_run_side_by_side():
        f"two dimension requests are served at the same time (got {sent})")
 
 
+TESTS = [
+    test_a_columns_sql_type_is_its_cells_majority_beside_each_types_share,
+    test_a_surrogate_key_is_its_primary_key_and_no_knowledgebase_type,
+    test_a_column_the_head_names_has_that_knowledgebase_type_and_a_silent_one_none,
+    test_a_composite_column_is_a_row_type_read_by_meaning_alone,
+    test_a_table_with_no_column_that_names_entities_loads_no_knowledgebase_reader,
+    test_dimension_requests_run_side_by_side,
+]
+
+
 def main():
-    print("[dimension] shared model startup contract")
-    test_dimension_reuses_world_encoder_and_copies_thresholds()
-    test_dimension_standalone_loads_only_the_encoder()
-    test_dimension_requests_run_side_by_side()
+    print("[dimension] the SQL datatype readout")
+    for test in TESTS:
+        try:
+            test()
+        except Exception as error:  # noqa: BLE001 - report every failure
+            ok(False, f"{test.__name__}: {type(error).__name__}: {error}")
     print(f"\ntest_dimension_model: {P} passed, {F} failed")
     sys.exit(1 if F else 0)
 

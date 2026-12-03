@@ -550,9 +550,11 @@ def test_source_adapter_enforces_row_render_policy():
 
 def test_domain_profile_registry_and_typing_are_conservative():
     assert len(PROFILES) == 7 and DOMAIN_PROFILE_VERSION.startswith("sha256:")
-    assert "Patient" in PROFILES["healthcare_intake"].schema_org_classes
-    assert "Order" in PROFILES["food_commerce"].schema_org_classes
-    assert "DigitalDocument" in PROFILES["signature_approval"].schema_org_classes
+    assert "patient" in {role.name for role in PROFILES["healthcare_intake"].roles}
+    assert {"order", "order_item"} <= {role.name for role in PROFILES["food_commerce"].roles}
+    assert "document" in {role.name for role in PROFILES["signature_approval"].roles}
+    # datatypes are SQL's (2026-12-02): neither a profile nor its roles carry a Schema.org class
+    assert not any(hasattr(item, "schema_org_classes") for profile in PROFILES.values() for item in (profile, *profile.roles))
     tables = [
         _t("orders", ["order_id", "customer_id", "total"], [[1, 2, 3], [2, 3, 4]]),
         _t("order_items", ["order_item_id", "order_id", "product_id", "quantity"],
@@ -642,6 +644,7 @@ def test_runtime_is_noop_until_activation_and_emits_complete_manifest_in_evaluat
     assert evaluation.explicit_fks[0].from_columns == ("currency",)
     record = evaluation.manifest.record()
     assert record["domain_profile_version"] == DOMAIN_PROFILE_VERSION
+    assert "schema_org_version" not in record, "a replay manifest pins no Schema.org version: datatypes are SQL's"
     assert record["dataset_snapshots"]["currency_iso4217"]["source_schema"] == "embedded"
     assert record["private_reference_versions"]["catalog"].startswith("sha256:")
     assert record["digest"] == evaluation.manifest.digest()

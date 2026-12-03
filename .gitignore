@@ -33,18 +33,10 @@ training/props/data/*
 training/rank/
 training/proposer/
 
-# training/schema_org scratch — the regenerable semantic corpus + embedding cache (rebuild:
-# python -m training.schema_org.corpus). semantic_manifest.json IS committed: it is the corpus
-# identity/provenance record the model meta and class signatures hash-reference.
-training/schema_org/data/*
-!training/schema_org/data/.gitkeep
 training/data/pod_id.txt
-!training/schema_org/data/semantic_manifest.json
 
 # training/sheet scratch: line model candidates (installed only by training/sheet/promote.py)
 training/sheet/data/
-# training/named scratch: reader candidates (promotion is separate), examples, caches
-training/named/data/
 
 # Logs & local state
 *.log

@@ -58,7 +58,6 @@ class RoleEvidence:
     table: str
     score: float
     evidence: tuple[str, ...]
-    schema_org_classes: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -129,7 +128,6 @@ def detect_roles(tables) -> tuple[RoleEvidence, ...]:
                 if score >= 0.80:
                     table_found.append(RoleEvidence(
                         profile_name, role.name, table_name, round(score, 4), evidence,
-                        role.schema_org_classes,
                     ))
         if any(any(item.startswith("table-exact:") for item in role.evidence)
                for role in table_found):

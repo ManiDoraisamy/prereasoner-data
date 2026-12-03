@@ -150,7 +150,7 @@ alone removes all service data.
 
 ## Public Reference Data and Model Training
 
-Public Schema.org, Wikidata, and publisher datasets are documented in `THIRD_PARTY.md`,
+Public Wikidata and publisher datasets are documented in `THIRD_PARTY.md`,
 `docs/SOURCE_DATA.md`, and `docs/DATA_CARD.md`. Customer rows are not part of the released training
 corpora. Consent-bound private evaluation metadata remains in ignored local paths and must not be
 published or used for training without explicit permission from the data owner.

@@ -15,7 +15,7 @@ the modules, the env-var contract, and the data files the serving path opens.
 
 | module | classes / responsibility |
 |---|---|
-| `server.py` | ONE ThreadingHTTPServer. `POST /api/reason`, `POST /api/knowledge` (Firebase auth + RTDB streaming, shared `KnowledgeReasoner`), `POST /api/dimension` (authenticated stateless readout on the shared world encoder), `POST /api/converse` (deterministic answer rendering), `GET /healthz`. Exact-origin CORS, body/rate/row limits. Requests run in parallel; Cloud Run bounds how many an instance serves. |
+| `server.py` | ONE ThreadingHTTPServer. `POST /api/reason`, `POST /api/knowledge` (Firebase auth + RTDB streaming, shared `KnowledgeReasoner`), `POST /api/dimension` (authenticated stateless SQL datatype readout, `dimension.py`), `POST /api/converse` (deterministic answer rendering), `GET /healthz`. Exact-origin CORS, body/rate/row limits. Requests run in parallel; Cloud Run bounds how many an instance serves. |
 | `auth.py` | `_verify_principal`, `_bearer` (security-critical). Test bypass via `AUTH_TEST_SUB`. |
 | `config.py` | the ONE env-var reader (see contract below). |
 | `tables.py` | `TableQuery`; the one own-data selection (`select_query`), canonical `table_name`, `csv_table` / `table_from_rows` and the request table's grid (`table_grid`), SQL quoting and table parsing. `TableQuery.__init__` defers encoder loading (the encoder overlay supplies the model at serve time). |
@@ -30,9 +30,8 @@ the modules, the env-var contract, and the data files the serving path opens.
 | `kb_columns.py` | The knowledgebase-table head, the knowledgebase's word vectors, each cell's word of a table (`KbColumns.match`) and the Decisions API's choices where meaning leaves one. |
 | `knowledge_compose.py` | `ComposedKnowledgeQuery`; also the tone detector (`_human_tone`). |
 | `knowledge.py` | `KnowledgeReasoner` (geo NEARBY wrapper; the shared serving entry point for reason/knowledge; present-tagging). |
-| `dimension.py` | `DimensionModel`. |
+| `dimension.py` | `DimensionModel`: the SQL datatype readout of `/api/dimension` (each column's SQL type, key, knowledgebase type and row type, each cell's SQL type) over `kb_columns.py`. |
 | `encoder.py` | `LiveQwen`; base model id from `BASE_MODEL_ID`. |
-| `router.py` | `Router` — schema.org-property superposition-decode column typing (see docs/TRAINING.md); device from `DEVICE`. |
 | `trace.py` | RTDB streaming. `RTDB_URL` is OPTIONAL — unset ⇒ `emitter()` is a no-op and `ensure_app()` initializes firebase-admin without a databaseURL (auth still works). |
 | `bridge.py` | `Bridge` + the shared `STOP` predicate stopwords. |
 | `fk_edges.py` | `edges()`; `N_EDGE`, `fam_dims_map`. |
@@ -81,7 +80,7 @@ The engine is a proper package run from the repo root (no `sys.path` hacks).
 
 The serving path opens: `qwen_lora/` (PEFT adapter for the Qwen base), `encoder.pt`
 (the relational-content readout state_dict) + `encoder_meta.pt` (`{"alloc", "cfg"}`),
-`taxonomy.csv`, `anchor_assignment.npz`, `dim_thresholds.json`, `primitives.npz`, and the
+`taxonomy.csv`, `anchor_assignment.npz`, `primitives.npz`, and the
 `word_*.json` world-table metadata. The own-data path's stock bge-m3 loads from `NAMED_BACKBONE_DIR/bge-m3` or the
 hub cache at its pinned revision (`engine/named/backbone.py`), which the image bakes. `alloc.json`, `families.json`, and `props_thr.json` are training
 outputs kept beside the bundle; no `engine/` module reads them (see engine/data/README.md). The `*.pt`, `*.npz`, and `qwen_lora/` weights are gitignored (a fresh clone
@@ -109,8 +108,8 @@ layout.
    public-IP deployments.
 4. RTDB streaming is a no-op unless `RTDB_URL` is set.
 5. Server host default is `0.0.0.0:8080` (container-friendly).
-6. `/api/reason` and `/api/knowledge` share ONE `KnowledgeReasoner`, and `/api/dimension` its
-   world encoder. Questions run in parallel on it: what describes one request (its conversation
+6. `/api/reason` and `/api/knowledge` share ONE `KnowledgeReasoner`; `/api/dimension` reads no encoder
+   of its own (the knowledgebase-table head on the process's stock bge-m3). Questions run in parallel on it: what describes one request (its conversation
    schema, connections, question text, typing evidence, trace stream) is request-local
    (`engine/request_state.py`, `engine/trace.py:request_stream`), and the shared tokenizer and
    encode cache take short locks.

@@ -34,9 +34,9 @@ True opted-in held-out data and application of grants to the production runtime 
 open. Raw Terraform keeps ordinary production answers unchanged; the guided Community profile
 explicitly enables the reviewed `iana_country` path.
 
-Schema.org is pinned to **v30.0 (2026-03-19)**. A vocabulary upgrade is a reviewed
-registry change and must update this document, registry hashes, fixtures, and compatibility
-tests together.
+Datatypes are standardized on SQL (owner, 2026-12-01/02): a cell's base type is an SQL type read by a
+parser, a knowledgebase table is a user-defined type, a composite cell is an SQL row type, and keys are
+PRIMARY and FOREIGN KEYs. Domain profiles carry internal table roles, not an outside class vocabulary.
 
 ## 1. Product-market scope
 
@@ -64,11 +64,10 @@ must not determine enrichment priorities.
 
 ## 2. Terms and storage boundaries
 
-Three meanings of "schema" must remain separate:
+Two meanings of "schema" must remain separate:
 
-1. **Schema.org** names interoperable classes and properties.
-2. A **PostgreSQL schema** is a storage and ownership namespace.
-3. A **dataset schema** is a typed column contract for one materialized source.
+1. A **PostgreSQL schema** is a storage and ownership namespace.
+2. A **dataset schema** is a typed column contract (SQL types) for one materialized source.
 
 There is no active PostgreSQL schema named `wikipedia`; the source is **Wikidata**, not
 Wikipedia. The current `public` and `knowledgebase` names are legacy implementation names,
@@ -131,8 +130,8 @@ ICD-10. There is still no generic `tax`, `holiday`, `assessment`, or `healthcare
 
 Physical shared schemas are source-owned. Domain labels such as `finance`, `healthcare`,
 `food`, `retail`, and `geo` belong to dataset metadata and planner roles, not PostgreSQL
-namespaces. Do not create one schema or table per Schema.org class, product, or customer, and
-do not add `world`, `wikipedia`, `schema_org`, or an empty source schema. Private operational
+namespaces. Do not create one schema or table per class of thing, product, or customer, and
+do not add `world`, `wikipedia`, or an empty source schema. Private operational
 records remain in the authorized request or user namespace.
 
 ### 2.2 One physical owner per semantic contract
@@ -218,15 +217,15 @@ ambiguous relationship unique; it only makes an incorrect policy repeatable.
 
 The engine separates three meanings with different ownership:
 
-- **Schema.org shell** defines interoperable class/property coordinates, inheritance, and permitted
-  mappings. It is the semantic authority, not an instance or factual source.
+- **SQL datatypes** type every column: a cell's SQL type, a knowledgebase table as a user-defined type, a
+  composite cell as a row type, PRIMARY and FOREIGN KEYs. They are not an instance or factual source.
 - **Domain roles** describe private operational tables such as orders, patients, signers,
   leads, and inspections. They guide joins, typed AST expansion, and ranking. They do not
   create global reference data.
 - **Reference and instance sources** add deterministic public facts such as country, postal area,
-  timezone, unit, or currency metadata. Facts remain in their source schema; domain and
-  Schema.org meaning lives in the registry. Wikidata supplies the largest current training
-  instance pool and QID bridge but does not define the vocabulary. Every used source release is
+  timezone, unit, or currency metadata. Facts remain in their source schema; domain meaning
+  lives in the registry. Wikidata supplies the largest current training instance pool and QID
+  bridge but does not define the type system. Every used source release is
   manifest-pinned.
 
 `engine/domain_profiles.py` is the sole registry for domain profiles and internal
@@ -234,27 +233,24 @@ roles. `engine/enrichment/registry.py` remains the sole registry for external re
 datasets. Neither registry owns compose routing. `engine/routing.py:route()` remains
 unchanged.
 
-### 3.2 Domain profiles and permitted Schema.org mappings
+### 3.2 Domain profiles and their table roles
 
 The following inventory is exhaustive for the initial market-led semantic exercise.
-Classes may appear in more than one profile and are counted only as vocabulary mappings,
-not as required physical tables.
+A role may appear in more than one profile; a role is not a required physical table.
 
-| Domain profile | Private table roles | Permitted Schema.org classes |
-|---|---|---|
-| `common_party_location` | people, customers, contacts, organizations, businesses, addresses, locations, services | [`Person`](https://schema.org/Person), [`Organization`](https://schema.org/Organization), [`LocalBusiness`](https://schema.org/LocalBusiness), [`ContactPoint`](https://schema.org/ContactPoint), [`PostalAddress`](https://schema.org/PostalAddress), [`Place`](https://schema.org/Place), [`Country`](https://schema.org/Country), [`AdministrativeArea`](https://schema.org/AdministrativeArea), [`City`](https://schema.org/City), [`GeoCoordinates`](https://schema.org/GeoCoordinates), [`Service`](https://schema.org/Service) |
-| `food_commerce` | merchants, products, product groups, variants, offers, menus, menu items, orders, order items, invoices, payments, deliveries | [`Product`](https://schema.org/Product), [`ProductGroup`](https://schema.org/ProductGroup), [`Offer`](https://schema.org/Offer), [`Order`](https://schema.org/Order), [`OrderItem`](https://schema.org/OrderItem), [`Invoice`](https://schema.org/Invoice), [`PriceSpecification`](https://schema.org/PriceSpecification), [`UnitPriceSpecification`](https://schema.org/UnitPriceSpecification), [`PaymentChargeSpecification`](https://schema.org/PaymentChargeSpecification), [`DeliveryChargeSpecification`](https://schema.org/DeliveryChargeSpecification), [`QuantitativeValue`](https://schema.org/QuantitativeValue), [`MonetaryAmount`](https://schema.org/MonetaryAmount), [`ParcelDelivery`](https://schema.org/ParcelDelivery), [`Menu`](https://schema.org/Menu), [`MenuItem`](https://schema.org/MenuItem), [`FoodEstablishment`](https://schema.org/FoodEstablishment), [`Restaurant`](https://schema.org/Restaurant), [`Bakery`](https://schema.org/Bakery), [`GroceryStore`](https://schema.org/GroceryStore) |
-| `registration_booking` | events, sessions, courses, schedules, registrations, reservations, memberships, schools, hotels | [`Event`](https://schema.org/Event), [`EducationEvent`](https://schema.org/EducationEvent), [`Course`](https://schema.org/Course), [`CourseInstance`](https://schema.org/CourseInstance), [`Schedule`](https://schema.org/Schedule), [`Reservation`](https://schema.org/Reservation), [`EventReservation`](https://schema.org/EventReservation), [`FoodEstablishmentReservation`](https://schema.org/FoodEstablishmentReservation), [`LodgingReservation`](https://schema.org/LodgingReservation), [`ProgramMembership`](https://schema.org/ProgramMembership), [`EducationalOrganization`](https://schema.org/EducationalOrganization), [`School`](https://schema.org/School), [`CollegeOrUniversity`](https://schema.org/CollegeOrUniversity), [`NGO`](https://schema.org/NGO), [`LodgingBusiness`](https://schema.org/LodgingBusiness), [`Hotel`](https://schema.org/Hotel) |
-| `lead_crm` | leads, inquiries, campaigns, customer records, service requests | Reuses `Person`, `Organization`, `ContactPoint`, `Service`, `Offer`, and `PostalAddress` |
-| `signature_approval` | documents, signature requests, signers, approval steps, consent and authorization records | [`DigitalDocument`](https://schema.org/DigitalDocument), [`DigitalDocumentPermission`](https://schema.org/DigitalDocumentPermission), [`AuthorizeAction`](https://schema.org/AuthorizeAction), plus `Person` and `Organization` |
-| `healthcare_intake` | patients, providers, practices, intake forms, assessments, conditions, medications, procedures, tests | [`Patient`](https://schema.org/Patient), [`MedicalOrganization`](https://schema.org/MedicalOrganization), [`MedicalClinic`](https://schema.org/MedicalClinic), [`Physician`](https://schema.org/Physician), [`Hospital`](https://schema.org/Hospital), [`MedicalCondition`](https://schema.org/MedicalCondition), [`Drug`](https://schema.org/Drug), [`MedicalProcedure`](https://schema.org/MedicalProcedure), [`MedicalTest`](https://schema.org/MedicalTest), plus `DigitalDocument` and `AuthorizeAction` |
-| `safety_compliance` | employees, sites, equipment, vehicles, inspections, incidents, findings, corrective actions, reports | [`Report`](https://schema.org/Report), [`Vehicle`](https://schema.org/Vehicle), plus `Person`, `Organization`, `Place`, `Product`, and `DigitalDocument` |
+| Domain profile | Private table roles |
+|---|---|
+| `common_party_location` | people, customers, contacts, organizations, businesses, addresses, locations, services |
+| `food_commerce` | merchants, products, product groups, variants, offers, menus, menu items, orders, order items, invoices, payments, deliveries |
+| `registration_booking` | events, sessions, courses, schedules, registrations, reservations, memberships, schools, hotels |
+| `lead_crm` | leads, inquiries, campaigns, customer records, service requests |
+| `signature_approval` | documents, signature requests, signers, approval steps, consent and authorization records |
+| `healthcare_intake` | patients, providers, practices, intake forms, assessments, conditions, medications, procedures, tests |
+| `safety_compliance` | employees, sites, equipment, vehicles, inspections, incidents, findings, corrective actions, reports |
 
-### 3.3 Internal roles without exact Schema.org classes
+### 3.3 Internal roles
 
-Schema.org is a web interoperability vocabulary, not an operational form, clinical, ERP,
-or safety ontology. The following are first-class internal roles and must not be forced into
-an approximate class:
+The following are first-class internal roles; each is a planner contract of its own:
 
 `FormTemplate`, `FormSubmission`, `Lead`, `Application`, `Registration`, `Booking`,
 `SignatureRequest`, `Signer`, `ApprovalStep`, `ConsentRecord`, `PatientIntake`,
@@ -262,84 +258,70 @@ an approximate class:
 `CorrectiveAction`, `MenuItemVariant`, `Fulfillment`, `PaymentRecord`, `DeliveryZone`, and
 `TaxRule`.
 
-An internal role may declare an exact Schema.org mapping where one exists, but the internal
-role remains the planner contract. For example, `Booking` may map to a subtype of
-`Reservation`, while `SignatureRequest` has no exact Schema.org class.
+### 3.4 Exhaustive role-to-storage index
 
-### 3.4 Exhaustive class-to-storage index
-
-`Request-private` means rows remain in `c_<32hex>` or `m_<md5(sub)>`; the class is a
+`Request-private` means rows remain in `c_<32hex>` or `m_<md5(sub)>`; the role is a
 semantic role, not a shared catalog table. A listed domain table supplies optional public
 attributes and never becomes the owner of the customer's operational record.
 
-| Schema.org class | Domain owner | Internal table role | Storage owner or optional shared augmentation |
-|---|---|---|---|
-| `AdministrativeArea` | common | `administrative_area` | request-private; Wikidata may resolve entities; no subdivision-code source is approved yet |
-| `AuthorizeAction` | signature, healthcare | `consent_authorization` | request-private only |
-| `Bakery` | food commerce | `merchant` | request-private only |
-| `City` | common | `city` | request-private; Wikidata may resolve entities; `geonames` may supply exact-key locality metadata |
-| `CollegeOrUniversity` | registration | `education_provider` | request-private; legacy Wikidata table may resolve identity |
-| `ContactPoint` | common, lead | `contact_point` | request-private; `google_libphonenumber` may supply possible-number and formatting metadata only |
-| `Country` | common | `country` | request-private; `wikidata."country"` resolves entities, `iana.country_code` and `cldr.territory_code` supply code metadata |
-| `Course` | registration | `course` | request-private only |
-| `CourseInstance` | registration | `course_session` | request-private only |
-| `DeliveryChargeSpecification` | food commerce | `delivery_charge` | request-private; a future approved tax source may augment calculation |
-| `DigitalDocument` | signature, healthcare, safety | `document` | request-private only |
-| `DigitalDocumentPermission` | signature | `document_permission` | request-private only |
-| `Drug` | healthcare | `medication` | request-private only; no remote lookup |
-| `EducationalOrganization` | registration | `education_provider` | request-private only |
-| `EducationEvent` | registration | `education_event` | request-private only |
-| `Event` | registration | `event` | request-private only |
-| `EventReservation` | registration | `registration` | request-private only |
-| `FoodEstablishment` | food commerce | `merchant` | request-private only |
-| `FoodEstablishmentReservation` | registration, food commerce | `booking` | request-private only |
-| `GeoCoordinates` | common | `coordinates` | request-private; `geonames.postal_code` may augment coordinates with source accuracy retained |
-| `GroceryStore` | food commerce | `merchant` | request-private only |
-| `Hospital` | healthcare | `provider_organization` | request-private; legacy Wikidata table may resolve identity |
-| `Hotel` | registration | `lodging_provider` | request-private only |
-| `Invoice` | food commerce | `invoice` | request-private; a future approved tax source may augment calculation |
-| `LocalBusiness` | common, food commerce | `business` | request-private only |
-| `LodgingBusiness` | registration | `lodging_provider` | request-private only |
-| `LodgingReservation` | registration | `booking` | request-private only |
-| `MedicalClinic` | healthcare | `provider_organization` | request-private only |
-| `MedicalCondition` | healthcare | `condition` | request-private; `cdc.icd10cm_code` may resolve an explicit code, never infer a diagnosis |
-| `MedicalOrganization` | healthcare | `provider_organization` | request-private only |
-| `MedicalProcedure` | healthcare | `procedure` | request-private only; no remote lookup |
-| `MedicalTest` | healthcare | `assessment_or_test` | request-private; `nlm_cde` can resolve explicit public CDE/form ids subject to rights flags |
-| `Menu` | food commerce | `menu` | request-private only |
-| `MenuItem` | food commerce | `menu_item` | request-private only |
-| `MonetaryAmount` | food commerce | `money` | request-private; `cldr.currency_code` and `cldr.currency_fraction` supply metadata |
-| `NGO` | registration, lead | `organization` | request-private; legacy Wikidata table may resolve identity |
-| `Offer` | food commerce, lead | `offer` | request-private; a future approved tax source may augment calculation |
-| `Order` | food commerce | `order` | request-private; a future approved tax source may augment calculation |
-| `OrderItem` | food commerce | `order_item` | request-private only |
-| `Organization` | common | `organization` | request-private; legacy Wikidata table may resolve identity |
-| `ParcelDelivery` | food commerce | `fulfillment` | request-private only |
-| `Patient` | healthcare | `patient` | request-private only; PHI boundary applies |
-| `PaymentChargeSpecification` | food commerce | `payment_charge` | request-private; a future approved tax source may augment calculation |
-| `Person` | common | `person` | request-private; legacy Wikidata table is not used for private identity |
-| `Physician` | healthcare | `provider_person` | request-private only |
-| `Place` | common, safety | `location_or_site` | request-private; `geonames` may augment exact postal/place keys with ambiguity checks |
-| `PostalAddress` | common | `address` | request-private; `geonames.postal_code` may augment locality with country context |
-| `PriceSpecification` | food commerce | `price_specification` | request-private; a future approved tax source may augment calculation |
-| `Product` | food commerce, safety | `product_or_equipment` | request-private; gated `openfoodfacts.product` may augment exact GTINs |
-| `ProductGroup` | food commerce | `product_group` | request-private only |
-| `ProgramMembership` | registration | `membership` | request-private only |
-| `QuantitativeValue` | food commerce | `quantity` | request-private; CLDR unit quantity, conversion, and preference tables supply unit metadata |
-| `Report` | safety | `report` | request-private only |
-| `Reservation` | registration | `booking` | request-private only |
-| `Restaurant` | food commerce | `merchant` | request-private only |
-| `Schedule` | registration | `schedule` | request-private; calendar and timezone references may augment dates |
-| `School` | registration | `education_provider` | request-private; legacy Wikidata table may resolve identity |
-| `Service` | common, lead | `service` | request-private only |
-| `UnitPriceSpecification` | food commerce | `unit_price` | request-private; currency and unit references may augment metadata |
-| `Vehicle` | safety | `equipment` | request-private; legacy Wikidata table may resolve public vehicle models |
+| Internal table role | Domain owner | Storage owner or optional shared augmentation |
+|---|---|---|
+| `address` | common | request-private; `geonames.postal_code` may augment locality with country context |
+| `administrative_area` | common | request-private; Wikidata may resolve entities; no subdivision-code source is approved yet |
+| `assessment_or_test` | healthcare | request-private; `nlm_cde` can resolve explicit public CDE/form ids subject to rights flags |
+| `booking` | registration, food commerce | request-private only |
+| `business` | common, food commerce | request-private only |
+| `city` | common | request-private; Wikidata may resolve entities; `geonames` may supply exact-key locality metadata |
+| `condition` | healthcare | request-private; `cdc.icd10cm_code` may resolve an explicit code, never infer a diagnosis |
+| `consent_authorization` | signature, healthcare | request-private only |
+| `contact_point` | common, lead | request-private; `google_libphonenumber` may supply possible-number and formatting metadata only |
+| `coordinates` | common | request-private; `geonames.postal_code` may augment coordinates with source accuracy retained |
+| `country` | common | request-private; `wikidata."country"` resolves entities, `iana.country_code` and `cldr.territory_code` supply code metadata |
+| `course_session` | registration | request-private only |
+| `course` | registration | request-private only |
+| `delivery_charge` | food commerce | request-private; a future approved tax source may augment calculation |
+| `document_permission` | signature | request-private only |
+| `document` | signature, healthcare, safety | request-private only |
+| `education_event` | registration | request-private only |
+| `education_provider` | registration | request-private; legacy Wikidata table may resolve identity |
+| `equipment` | safety | request-private; legacy Wikidata table may resolve public vehicle models |
+| `event` | registration | request-private only |
+| `fulfillment` | food commerce | request-private only |
+| `invoice` | food commerce | request-private; a future approved tax source may augment calculation |
+| `location_or_site` | common, safety | request-private; `geonames` may augment exact postal/place keys with ambiguity checks |
+| `lodging_provider` | registration | request-private only |
+| `medication` | healthcare | request-private only; no remote lookup |
+| `membership` | registration | request-private only |
+| `menu_item` | food commerce | request-private only |
+| `menu` | food commerce | request-private only |
+| `merchant` | food commerce | request-private only |
+| `money` | food commerce | request-private; `cldr.currency_code` and `cldr.currency_fraction` supply metadata |
+| `offer` | food commerce, lead | request-private; a future approved tax source may augment calculation |
+| `order_item` | food commerce | request-private only |
+| `order` | food commerce | request-private; a future approved tax source may augment calculation |
+| `organization` | registration, lead, common | request-private; legacy Wikidata table may resolve identity |
+| `patient` | healthcare | request-private only; PHI boundary applies |
+| `payment_charge` | food commerce | request-private; a future approved tax source may augment calculation |
+| `person` | common | request-private; legacy Wikidata table is not used for private identity |
+| `price_specification` | food commerce | request-private; a future approved tax source may augment calculation |
+| `procedure` | healthcare | request-private only; no remote lookup |
+| `product_group` | food commerce | request-private only |
+| `product_or_equipment` | food commerce, safety | request-private; gated `openfoodfacts.product` may augment exact GTINs |
+| `provider_organization` | healthcare | request-private; legacy Wikidata table may resolve identity |
+| `provider_person` | healthcare | request-private only |
+| `quantity` | food commerce | request-private; CLDR unit quantity, conversion, and preference tables supply unit metadata |
+| `registration` | registration | request-private only |
+| `report` | safety | request-private only |
+| `schedule` | registration | request-private; calendar and timezone references may augment dates |
+| `service` | common, lead | request-private only |
+| `unit_price` | food commerce | request-private; currency and unit references may augment metadata |
 
 ### 3.5 Legacy Wikidata mappings
 
-The 27 mappings in `engine/data/families.json` remain supported by the entity resolver and
-migrate from legacy `knowledgebase` to `wikidata` as one coordinated caller migration. They
-are a separate legacy capability, not part of the market-led domain-profile acceptance gate.
+The 27 Wikidata type mappings in `engine/data/families.json` are the encoder's training input only
+(`training/props/`); no served code reads them. The entity tables migrate from legacy `knowledgebase`
+to `wikidata` as one coordinated caller migration, a separate legacy capability, not part of the
+market-led domain-profile acceptance gate.
 Operational code maps link to those entities by QID where available; they do not replace the
 entity tables. There must never be two independently writable or planner-visible owners for
 the same semantic contract.
@@ -356,24 +338,24 @@ the Wikidata entity graph. The source-fitness baseline in section 2.3 determines
 existing fields can be retained. Wikidata QIDs are optional bridges and never decide
 membership in an ISO, CLDR, or IANA code set.
 
-| Priority | Physical source table | Key | Payload | Schema.org interpretation |
+| Priority | Physical source table | Key | Payload | Interpretation |
 |---|---|---|---|---|
-| M1 | `iana.country_code` | `(release_id, alpha2)` | IANA country name | `DefinedTerm`; bridge to `Country` |
-| M1 | `iana.zone` | `(release_id, timezone_id)` | canonical timezone identifier | `DefinedTerm` |
+| M1 | `iana.country_code` | `(release_id, alpha2)` | IANA country name | code; bridge to `country` |
+| M1 | `iana.zone` | `(release_id, timezone_id)` | canonical timezone identifier | code |
 | M1 | `iana.zone_alias` | `(release_id, alias_id)` | target timezone identifier | alias bridge |
 | M1 | `iana.zone_location` | `(release_id, timezone_id)` | representative coordinates and comment from `zone1970.tab` | timezone location metadata |
-| M1 | `iana.country_zone` | `(release_id, country_alpha2, timezone_id)` | complete exploded country-zone membership | bridge from `Country` to representative zones |
-| M1 | `cldr.territory_code` | `(release_id, territory_code)` | numeric, alpha-3, and FIPS mappings where published | `DefinedTerm`; bridge to `Country` only after operational filtering |
+| M1 | `iana.country_zone` | `(release_id, country_alpha2, timezone_id)` | complete exploded country-zone membership | bridge from `country` to representative zones |
+| M1 | `cldr.territory_code` | `(release_id, territory_code)` | numeric, alpha-3, and FIPS mappings where published | code; bridge to `country` only after operational filtering |
 | M1 | `cldr.territory_alias` | `(release_id, territory_code)` | replacement and reason | historical/deprecated alias bridge |
 | M1 | `cldr.territory_name` | `(release_id, locale, territory_code, alt)` | localized name and draft state | localized place/territory label |
-| M1 | `cldr.currency_code` | `(release_id, currency_code)` | current numeric mapping | `DefinedTerm`; metadata for `MonetaryAmount` |
-| M1 | `cldr.currency_name` | `(release_id, locale, currency_code, plural_count, alt)` | localized singular/plural name and draft state | display metadata for `MonetaryAmount` |
+| M1 | `cldr.currency_code` | `(release_id, currency_code)` | current numeric mapping | code; metadata for `money` |
+| M1 | `cldr.currency_name` | `(release_id, locale, currency_code, plural_count, alt)` | localized singular/plural name and draft state | display metadata for `money` |
 | M1 | `cldr.currency_symbol` | `(release_id, locale, currency_code, alt)` | localized symbol and draft state | display metadata; never an identity key |
-| M1 | `cldr.currency_fraction` | `(release_id, currency_code)` | standard/cash digits and rounding | calculation metadata for `MonetaryAmount` |
+| M1 | `cldr.currency_fraction` | `(release_id, currency_code)` | standard/cash digits and rounding | calculation metadata for `money` |
 | M1 | `cldr.territory_currency` | `(release_id, territory_code, source_order)` | currency, validity bounds, and tender flag | temporal territory-currency relation |
 | M1 | `cldr.unit_prefix` | `(release_id, prefix)` | symbol and base-10/base-2 power expressions | unit construction metadata |
 | M1 | `cldr.unit_constant` | `(release_id, constant)` | exact source expression, status, and description | conversion expression input |
-| M1 | `cldr.unit_quantity` | `(release_id, base_unit)` | quantity and status | `DefinedTerm`, `QuantitativeValue` |
+| M1 | `cldr.unit_quantity` | `(release_id, base_unit)` | quantity and status | code, `quantity` |
 | M1 | `cldr.unit_conversion` | `(release_id, source_unit)` | base unit, factor/offset expressions, special function, and systems | typed conversion metadata |
 | M1 | `cldr.unit_alias` | `(release_id, unit_code)` | replacement and reason | unit alias bridge |
 | M1 | `cldr.unit_preference` | `(release_id, category, usage, source_order)` | regions, threshold, skeleton, and preferred unit | locale-independent regional unit preference |
@@ -719,8 +701,7 @@ pass review. GTIN remains independently demand-gated.
 ### M5 - Registration, booking, lead, and membership profiles
 
 Support event/session/course/schedule/reservation/member/application/lead relationships.
-Keep applications, leads, and form submissions as internal roles rather than inventing
-Schema.org classes.
+Keep applications, leads, and form submissions as internal roles.
 
 ### M6 - Safety and compliance profile
 
@@ -742,8 +723,8 @@ licensed, but planner use still requires explicit-code intent, privacy, and harm
 ## 8. Versioning, testing, and release
 
 Before enrichment affects candidate construction, `ExecutionManifest` records the request
-hash, engine build, planner/ranker configuration hashes, model artifact hash, Schema.org
-and registry versions, domain-profile version, selected snapshot IDs, selected private-
+hash, engine build, planner/ranker configuration hashes, model artifact hash, registry
+version, domain-profile version, selected snapshot IDs, selected private-
 reference hashes, and the supplied `as_of` value (empty when no temporal constraint was
 requested). Source rows are immutable and release-qualified, so replay uses those exact
 snapshot pins rather than an unrepeatable live transaction identifier.
@@ -781,8 +762,7 @@ This exercise is complete only when:
 5. Requested intent, value type, domain role, eligibility, key coverage, explicit edge,
    candidate-pool, and top-1 tests pass.
 6. The full suite and required Spider evaluation pass on the final code and artifacts.
-7. Documentation lists deployed profiles, internal roles, Schema.org version and mappings,
-   active tables, source contracts, privacy boundaries, and abstention behavior.
+7. Documentation lists deployed profiles, internal roles, active tables, source contracts, privacy boundaries, and abstention behavior.
 8. No duplicate registry, alternate planner, alternate router, stale embedded dataset,
    duplicate writable semantic contract, request-time connector, or unpinned generated model
    remains. Entity tables and linked code maps have distinct tested roles; any temporary
