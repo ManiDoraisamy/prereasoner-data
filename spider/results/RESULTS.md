@@ -107,6 +107,13 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   losses: FD-0147 and FD-0462 among 65 changed listings), unwarned and wrong 45 -> 47; FD-0430 itself went to the
   quarterly table's total over the lines "oct-dec", wrong and no longer warned. Not kept; the other sets were not run.
 
+## The table closing and the column numbering as the Sheets sidebar sends each workbook: their 16 questions 10 -> 11 picked right, unwarned and wrong 3 -> 2 (2026-12-03)
+
+- **Measured**, recorded answers, `--upload sidebar` (each tab as the browser importer's CSV, the mode that serves) on the
+  16 questions of the three workbooks the two rules change (the VA's, the EPA's tier 1 tabs, the IRS's excise taxes),
+  c971bed7 without and 43749b3e with them: picked right 10 -> 11 (FD-0419 by the numbering; the closing changes no
+  answer of the EPA's or the VA's as the sidebar sends them), none lost; unwarned and wrong 3 -> 2. Both kept.
+
 ## A total of plain records closes its table where a later line repeats it: fresh dev 385 -> 387, unwarned and wrong 45 -> 44 (2026-12-03)
 
 - **Measured**, recorded answers, c971bed7 without and with it. The compiled tables of every dev and
