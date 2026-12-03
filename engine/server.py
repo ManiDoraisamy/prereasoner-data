@@ -1042,7 +1042,7 @@ class H(BaseHTTPRequestHandler):
             stream_final(emit, res)                          # terminal state -> RTDB (decoupled from this response)
             self._send(200, json_dumps(res, default=_json_safe))
         except request_deadline.RequestTimedOut as exc:
-            cleanup_token = request_deadline.begin(10)
+            cleanup_token = request_deadline.begin(request_deadline.CLEANUP_SECONDS)
             try:
                 discard_analysis()
             finally:

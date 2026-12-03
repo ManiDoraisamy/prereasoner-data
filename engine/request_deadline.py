@@ -9,7 +9,16 @@ class RequestTimedOut(TimeoutError):
     pass
 
 
-def begin(seconds=240):
+# A request's budget; one that runs out replies within CLEANUP_SECONDS more (engine/server.py discards its analysis
+# under its own CLEANUP_SECONDS deadline). REPLY_SECONDS, the longest an engine reply can take, is how long every
+# caller waits for one (mcp_server/engine_client.py, orchestrator/server.py): a shorter wait failed a wide workbook's
+# first question the engine was still answering (2026-12-03).
+SECONDS = 240
+CLEANUP_SECONDS = 10
+REPLY_SECONDS = SECONDS + CLEANUP_SECONDS
+
+
+def begin(seconds=SECONDS):
     return _DEADLINE.set(time.monotonic() + seconds)
 
 

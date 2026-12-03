@@ -42,6 +42,50 @@ cell; a mark is its letter's now.
 Measured on sets frozen before any fit (spider/results/RESULTS.md, 2026-12-03); the gates of the experiment contract
 and what they showed are there, including the real-workbook gate the head does not pass against the old head.
 
+## A total of plain records that a later line states again closes its table (2026-12-03)
+
+The EPA's national emissions tabs (fresh dev FD-0400 to FD-0405) list thirteen tier 1 source categories, their total,
+then a summary of the same categories: wildfires, the total without them, "Miscellaneous without wildfires", the four
+sectors (stationary fuel combustion, industrial processes, transportation, miscellaneous) and the total again. A
+total closed its table only by tying to the printed lines above it, and no printed line stood above this one, so the
+summary's lines stayed records of the categories' table: "how many tier 1 categories produced over 100 thousand tons"
+counted 8 where the sheet holds 5.
+
+- **The rule** (`engine/sheet/compiler.py` `_closes_table`, `_ties_records`, `_repeats`): with no printed line above
+  it, a total that ties to the sum of every record above (exact, of four digits, two records at least) closes its
+  table where a later line states the same figures again: the lines between re-cut the same records (the EPA's
+  sectors; a VA state's counties, its total, its congressional districts and the total again). Records after it are
+  another table on the same header, as for a closing total already. A total no later line repeats is a section's: a
+  balance sheet's "Total supply" over its use lines (the ERS's sugar tables) stays one table; the first form, which
+  closed at any such total, split those and lost FD-0437 and FD-0438.
+- **Measured** (spider/results/RESULTS.md, same date): two fresh dev workbooks change (EPA tier 1, VA), no messy,
+  DataBench or WikiTableQuestions table.
+
+## A line that numbers a header's columns names none of them (2026-12-03)
+
+The IRS's excise taxes by fiscal year (fresh dev FD-0418 to FD-0423) print 1, 2, 3 ... 42 under the header, a number
+per column, and the numbers joined the columns' names: "2015 32", "2020 37". No year column read as its year, so "from
+fy 2020 to fy 2024" found no run of years.
+
+- **The rule** (`engine/sheet/compiler.py` `_numbers_columns`, `_without_numbering`): a header line of at least five
+  whole numbers, each one more per column further right, names no column where the lines above already name every
+  column it numbers apart; where they leave columns alike ("Week" over 1, 2, 3) the numbers are the names. Yesterday's
+  carried-label test now expects the names without their numbers.
+- **Measured** (spider/results/RESULTS.md, same date): one fresh dev workbook changes, no messy, DataBench or
+  WikiTableQuestions table.
+
+## The chat waits for the engine as long as an engine reply can take (2026-12-03)
+
+The chat gave up on the engine at 180 s (`mcp_server/engine_client.py` `DEFAULT_TIMEOUT`, and the `/api` proxy's own
+180 s in `orchestrator/server.py`) while the engine works for 240 s and replies within 10 s more: the hospital
+workbook's first question failed in the chat with the engine still answering it (the column limit's entry, 2026-12-02).
+The engine's budget is now one definition, `engine/request_deadline.py` `SECONDS` (240) and `CLEANUP_SECONDS` (10);
+every caller waits `REPLY_SECONDS` (250), and a chat turn `CHAT_TIMEOUT_SECONDS` (290: the engine's reply and the
+model's rounds around it), under both Cloud Run services' 300 s request timeout. `tests/test_orchestrator_unit.py`
+and `tests/test_release.py` (against the terraform) check the four. The `ENGINE_HTTP_TIMEOUT` override, set
+nowhere, is removed. No answer changes; a question the engine answers between 180 and 250 s is served instead of failed. The column limit
+stays 256 until a wide workbook's first question lands well inside the chat's wait, now 250 s.
+
 ## A cell's SQL type is the sheet compiler's reading of it; a column's is its family, widened (2026-12-03)
 
 `engine/kb_columns.py` `sql_type` read a cell by a parser of its own (`parse_decimal` and an ISO date pattern) beside

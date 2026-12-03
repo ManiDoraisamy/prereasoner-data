@@ -1924,7 +1924,23 @@ def test_cpu_suite_timeouts_are_bounded_and_overridable():
             raise AssertionError("unbounded timeout accepted")
 
 
+def _service_timeout(path: str, service: str) -> int:
+    """The request timeout, in seconds, of the Cloud Run service ``service`` in terraform file ``path``."""
+    block = _text(path).split(f'resource "google_cloud_run_v2_service" "{service}"', 1)[1]
+    return int(re.search(r'(?m)^\s*timeout\s*=\s*"(\d+)s"', block)[1])
+
+
+def test_each_service_holds_an_engine_reply_and_a_chat_turn():
+    """The engine's longest reply fits its service's request timeout, and a chat turn, which waits for that reply and
+    the model's rounds around it, fits the chat service's (tests/test_orchestrator_unit.py checks the waits themselves)."""
+    from engine import request_deadline
+    from orchestrator import server
+    assert request_deadline.REPLY_SECONDS <= _service_timeout("infra/main.tf", "api")
+    assert server.CHAT_TIMEOUT_SECONDS <= _service_timeout("infra/orchestrator.tf", "chat")
+
+
 TESTS = [
+    test_each_service_holds_an_engine_reply_and_a_chat_turn,
     test_cpu_suite_timeouts_are_bounded_and_overridable,
     test_public_artifact_boundary,
     test_spacy_warmup_does_not_block_model_readiness,

@@ -60,6 +60,61 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   candidate tables (the most specific fired type's, then those under a fired type, then the other fired types') of
   which half its cells are words.
 
+## A total of plain records closes its table where a later line repeats it: fresh dev 385 -> 387, unwarned and wrong 45 -> 44 (2026-12-03)
+
+- **Measured**, recorded answers, c971bed7 without and with it. The compiled tables of every dev and
+  WikiTableQuestions workbook compared before and after: two fresh dev workbooks change (the EPA's national tier 1
+  tabs, the VA's geographic distribution), nothing else. On their ten questions, picked right 3 -> 5 (FD-0400 "how
+  many tier 1 categories produced over 100 thousand tons of SO2" now counts the thirteen categories alone, likely
+  wrong; FD-0403, their total under 100 thousand tons, and FD-0404, the year of the wildfires' highest ammonia, right
+  but very likely wrong; FD-0144 lost, the same family read with its comparison turned round; FD-0401 still wrong),
+  built 4 -> 7, unwarned and wrong 3 -> 2. Messy and the demo exactly as before.
+- The first form (any total over plain records closed its table) changed six workbooks and 5 WikiTableQuestions
+  tables and lost the ERS's balance sheets (FD-0437, FD-0438: "Total supply" split the supply lines from the use
+  lines) and FD-0396: fresh dev 385 -> 384. Not kept in that form.
+
+## A line numbering a header's columns names none: fresh dev 385 -> 386, unwarned and wrong 45 -> 47 (2026-12-03)
+
+- **Measured**, recorded answers, c971bed7 without and with it: one workbook changes (the IRS's excise taxes); on
+  fresh dev picked right 385 -> 386 (FD-0419 "average annual firearms and ammunition tax liability from fy 2020 to fy
+  2024" now the average of the cells in 2020 to 2024 on its line), none lost; FD-0420 and FD-0422 now read the years
+  as years and are wrong unwarned (the threshold 500,000 on 2022 under one category of the six; the years 2015, 2016
+  and 2019 of a line of collections), where before they read "2022 39 above 6" and were warned. Messy and the demo exactly as before.
+
+## A rank's stated count left out of its conditions in the search: DataBench dev 272 -> 269; not kept, as on 2026-11-25 (2026-12-03)
+
+- **The change** (`engine/program/decoder.py`: a frame that keeps as many lines or groups as the question states took
+  no condition on that number, the condition slots kept by the number they left out). The 2026-11-25 entry below made
+  such a rank unsound; this one only stopped the search from building it, so the fifty programs the choice reads held
+  other readings in its place. Found on DataBench's training find questions ("the 6 least viewed talks" read with
+  "views is above 6") and fresh dev's third round (FD-0357, FD-0380, FD-0454, FD-0480).
+- **Measured**, recorded answers on c971bed7 without and with it: DataBench's training find questions 326 -> 327 of
+  400 (037_Ted/19, 012_Heart/18 and 035_Billboard/18 won; 032_Delicatessen/19 and 035_Billboard/17 lost, the choice
+  taking "the different Recency below 2" and "the last 4 lines where Rank is 4"); DataBench dev 272 -> 269 (no win,
+  three losses: 053_Patents/16 and /19, 054_Joe/18), built 282 -> 281, 93 listings changed. The same as 11-25: where
+  the doubled threshold was harmless the doubled reading was right, and without it the choice took another wrong
+  reading. Not kept; the messy, demo, WikiTableQuestions and fresh dev runs were stopped.
+
+## Every figure over the lines before or after a named line built, not the total alone: the family 144 -> 144 of 209, fresh dev unwarned and wrong 45 -> 49; not kept (2026-12-03)
+
+- **The defect** (`engine/program/decoder.py` `_Search.condition_slot`): the decoder keeps one slot of condition sets
+  per table and number of conditions; a show's and a rank's frames, which leave out the lines listed before or after
+  a named line, filled it first, and a figure's frames were served the same slot, so the highest, lowest and average
+  over such lines ("previous to July 6, 2004, what is the highest prize money?", WikiTableQuestions nt-4745) were never
+  built; only a total, kept under its own key, was.
+- **Tried**: the slot kept by the list of conditions it was built from (and a table's conditions listed once per
+  search). Measured, recorded answers on c971bed7 without and with it: WikiTableQuestions' training questions that
+  ask a figure before or after something (209, by their words) 144 -> 144 right, built 175 -> 176; WikiTableQuestions
+  dev 241 -> 241, DataBench dev, messy and the demo exactly as before; fresh dev 385 -> 385 (FD-0419 won, FD-0523
+  lost), unwarned and wrong 45 -> 49 (29 listings changed and four wrong answers lost their warning). No answer gained
+  for the listings it moves. Not kept.
+
+## Chat release c971bed7: the chat waits 250 s for the engine; Chrome gate 78 of 78 existing and 102 of 102 fresh (2026-12-03)
+
+- `prereasoner-chat-00264-qew` at 100% through `infra/shift_traffic.sh` (engine 00432-qeg and Hosting unchanged): the
+  existing conversations' 78 answers and a fresh pass's 102 word for word as the last gate's (cb9a3f2d). No answer
+  changes by the wait itself: a question the engine answers between 180 and 250 s is now served instead of failed.
+
 ## The knowledgebase's types as one sigmoid per type on a single value: FAILED against the Decisions API; SQL base types by the parser: PASSED (2026-12-03)
 
 - **The experiment** (the owner's, 2026-12-02: a column's datatype, SQL's base type and the knowledgebase's
@@ -166,6 +221,11 @@ above Rome), and 35 of the 40 highest-scoring held-out names are cities. A perso
   wrong 45 -> 45.
 - DataBench dev 272 -> 272, WikiTableQuestions dev 241 -> 241, messy and the demo exactly as before. References kept
   from these runs.
+- **Released** as cb9a3f2d with blank as zeros (engine prereasoner-api-00432-qeg at 100% through
+  `infra/shift_traffic.sh`, both engine jobs on its image; chat and Hosting unchanged): Chrome gate, the existing
+  conversations' 78 answers (65 word for word as 553b6970's gate, 13 currency conversions moved with the night's ECB
+  rates, within FX_TOLERANCE) and a fresh pass's 102 (86 word for word, 16 currency conversions moved with the rates;
+  101 of 102 right, as before).
 
 ## On a number column no line leaves blank, blank is its zeros: DataBench dev 270 -> 272 and fresh dev 383 -> 384, none lost (2026-12-02)
 
