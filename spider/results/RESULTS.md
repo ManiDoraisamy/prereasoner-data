@@ -92,8 +92,9 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   table closing and column numbering) without and with it: fresh dev 388 -> 395 (14 wins, 7 losses), built 422 -> 425,
   unwarned and wrong 46 -> 45; the FHWA's rural arterial questions (FD-0425, FD-0428) now read Page 4, among the wins.
   References kept from that run. On main with it (997099a4's typed column head beside it), fresh dev, DataBench,
-  WikiTableQuestions and messy replay at parity; the demo misses 81 of its 91 recorded answers, its requests moved by
-  the typed column head (its link typing), whose demo reference was not kept (reported to that session).
+  WikiTableQuestions and messy replay at parity. The demo was replayed here with live links, which read today's
+  knowledgebase (81 of its 91 recorded answers missed); its reference is kept with `--demo-maps` (production's request
+  databases of 2026-11-18), and 553b6970's keep of it from a live-links run is corrected in its own entry.
 
 ## Numbers that name lines (years, a few repeated codes) left out of the columns added across: fresh dev 385 -> 384, unwarned and wrong 45 -> 47; not kept (2026-12-03)
 
