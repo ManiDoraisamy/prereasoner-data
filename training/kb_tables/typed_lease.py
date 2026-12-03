@@ -32,6 +32,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--cuda", default="")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--hidden", type=int, default=0, help="the hidden layer's units (training/kb_tables/typed_head.py)")
     args = parser.parse_args(argv)
     experiment = EXPERIMENTS / args.experiment
     archive = experiment / "inputs.tar"
@@ -40,6 +41,7 @@ def main(argv: list[str]) -> int:
             sink.add(experiment / name, arcname=f"exp/{name}")
     remote = (f"cd /workspace && mkdir -p out && tar -xf inputs.tar && {PIP}; {CUDA_CHECK}; "
               f"{ALLOC} NAMED_BACKBONE_ONLINE=1 python -m training.kb_tables.typed_head exp out "
+              f"{f'--hidden {args.hidden} ' if args.hidden else ''}"
               f"> out/fit.log 2>&1 || {{ tail -20 out/fit.log; exit 4; }}; tail -3 out/fit.log; ls -la out")
     return lease(args, "kbcols", remote, [(str(archive), "/workspace/inputs.tar")], LARGE_GPUS, code=list(CODE),
                  experiments=EXPERIMENTS, state="runpod_kbcols")

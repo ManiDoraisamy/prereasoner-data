@@ -195,7 +195,7 @@ def noisy(names: list[str], draw: random.Random, held_out: set[str]) -> list[str
     return out
 
 
-def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path) -> None:
+def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path, real_path: Path | None = None) -> None:
     from engine.kb_columns import column_text
     exp.mkdir(parents=True, exist_ok=True)
     labels = Labels(labels_dir)
@@ -248,6 +248,11 @@ def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path) -> None:
                 continue
             table = TABLE_TYPE.get(row["table"], row["table"])
             add("train", "knowledgebase", table, header, kept, table_targets(table, implies, set(order)))
+    if real_path is not None:                    # real table columns labelled by their cells' items (typed_real.py)
+        with real_path.open(encoding="utf-8") as source:
+            for row in map(json.loads, source):
+                split = "validation" if int(hashlib.sha256(f"wtq:{row['table']}".encode()).hexdigest(), 16) % 7 == 0 else "train"
+                add(split, "real-table", row["type"], None, None, row["targets"], real=True, written=row["text"])
     with (head_dir / "train_judged.jsonl").open(encoding="utf-8") as source:
         for row in map(json.loads, source):
             group = f"wb:{row['set']}:{row['book']}"
@@ -270,7 +275,7 @@ def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path) -> None:
     evaluation = {"t2": [column_text("", c["values"]) for c in tests["t2"]],
                   "t3": [column_text(c["header"], c["values"]) for c in semtab],
                   "confusers": [column_text("", c["values"]) for c in confuser_columns],
-                  "real": [row["text"] for row in rows if row["real"] and row["split"] == "validation"],
+                  "real": [row["text"] for row in rows if row["source"] == "real" and row["split"] == "validation"],
                   "multilingual": [row["text"] for row in multilingual]}
     with gzip.open(exp / "rows.jsonl.gz", "wt", encoding="utf-8", newline="\n") as sink:
         for row in rows:
@@ -280,7 +285,7 @@ def build(exp: Path, labels_dir: Path, head_dir: Path, sets: Path) -> None:
         (exp / name).write_text(json.dumps(value, ensure_ascii=False, indent=1 if name == "implies.json" else None),
                                 encoding="utf-8", newline="\n")
     for name, held in (("real_validation.jsonl", [{"text": row["text"], "label": row["of"]} for row in rows
-                                                  if row["real"] and row["split"] == "validation"]),
+                                                  if row["source"] == "real" and row["split"] == "validation"]),
                        ("multilingual.jsonl", multilingual)):
         with (exp / name).open("w", encoding="utf-8", newline="\n") as sink:
             for row in held:
@@ -305,8 +310,9 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--labels", type=Path, required=True)
     parser.add_argument("--head", type=Path, required=True)
     parser.add_argument("--sets", type=Path, default=Path(__file__).resolve().parents[2] / "regress" / "sets" / "kb_types")
+    parser.add_argument("--real", type=Path, help="real table columns labelled by typed_real.py (real_columns.jsonl)")
     args = parser.parse_args(argv)
-    build(args.exp, args.labels, args.head, args.sets)
+    build(args.exp, args.labels, args.head, args.sets, args.real)
     return 0
 
 

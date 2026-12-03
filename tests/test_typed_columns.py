@@ -101,7 +101,34 @@ def test_a_written_column_is_read_back_as_its_header_and_cells():
     assert tc.cells_of(": Paris; Lyon") == ("", ["Paris", "Lyon"])
 
 
+def test_a_real_column_is_labelled_by_what_its_cells_mean_together():
+    """Real cells name several items each ('Georgia' a country and a state; 'London' a city and a film). The type most
+    known cells have an item of is the column's; each cell then means its item of that type, and a type is 1 when half
+    the known cells hold it on every such item, 0 when almost none hold it on any. Occupations say nothing on a real
+    column: 'Mark Smith' names a footballer and a writer alike. A column most of whose cells nothing names is left out:
+    unknown is not no."""
+    from training.kb_tables.typed_real import bare, column_labels
+    cities = ["Paris", "Lyon", "Nice", "Rome", "Oslo", "Bern", "Kyiv", "Riga", "Lima", "Bonn", "Graz"]
+    bearers = {"London": [[CITY, [], 300], [FILM, [], 4]], **{city: [[CITY, [], 200], [FILM, [], 1]] for city in cities[:1]},
+               **{city: [[CITY, [], 150]] for city in cities[1:]},
+               "Mark Smith": [[HUMAN, ["Q2066131"], 12], [HUMAN, ["Q82955"], 9]], "Jo Bloggs": [[HUMAN, [], 5]],
+               "Ann Lee": [[HUMAN, ["Q82955"], 30]], "Brennan": [[[], [], 40], [CITY, [], 1]],
+               "Kehoe": [[[], [], 25]], "Moran": [[[], [], 33]]}
+    labels = _labels({})
+    top, targets, known = column_labels(["London", "Paris", "Lyon[3]", *cities[2:9], "Unheard Of"], bearers, labels)
+    assert top == "city" and known == 10 and targets["city"] == 1 and targets["human"] == 0
+    assert "film" not in targets            # London and Paris each name a film too, two cells in ten: neither yes nor no
+    _top, targets, _known = column_labels(["London", *cities[1:]], bearers, labels)
+    assert targets["film"] == 0             # one cell in eleven with a film of its name: no
+    top, targets, _known = column_labels(["Mark Smith", "Jo Bloggs", "Ann Lee"], bearers, labels)
+    assert top == "human" and targets["human"] == 1 and "athlete" not in targets and "politician" not in targets
+    assert column_labels(["Brennan", "Kehoe", "Moran"], bearers, labels) == "no type of ours"   # surnames, not hamlets
+    assert column_labels(["Zork", "Blarg", "Quux", "London"], bearers, labels) == "under half its cells known"
+    assert bare('"... Baby One More Time"') == "... Baby One More Time" and bare("Puma[93]") == "Puma"
+
+
 TESTS = [
+    test_a_real_column_is_labelled_by_what_its_cells_mean_together,
     test_a_drawn_columns_types_are_those_half_its_items_hold,
     test_a_column_of_humans_is_no_politicians_column_when_one_in_eight_is_one,
     test_a_type_lies_under_another_when_most_of_its_items_are_the_others,

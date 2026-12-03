@@ -7,13 +7,17 @@ entry for a type it says nothing about, which then adds nothing to that type's l
 binary cross-entropy over its labelled training columns (a judged real-workbook column weighs REAL_WEIGHT drawn ones;
 positives weighed up to POSITIVE_MOST as head.py weighs them), with an L2 penalty, solved by L-BFGS from zero for each
 penalty of the grid; a type keeps the penalty whose validation loss is lowest. Its threshold is the lowest score that
-keeps PRECISION of its validation fires right, read on the real-workbook validation columns when MIN_REAL of them are
-its own, else on every validation column labelled for it (head.py's rule).
+keeps PRECISION of its validation fires right, every validation column labelled for it read, a real one weighing
+REAL_WEIGHT drawn ones, with FIRES_LEAST right fires at least (``cut``).
 
-Writes OUT_DIR/typed_head.npz (weight, bias), typed_head.json (types, thresholds, each type's penalty and validation
-counts, the inputs' hashes) and scores.npz (every evaluation text's sigmoids, IN_DIR/eval_texts.json's groups).
+With ``--hidden H`` the named outputs sit on one hidden layer of H units (GELU) instead of the vector itself, fitted by
+AdamW for each weight decay of DECAYS, stopped on the validation loss; the decay whose validation loss is lowest is kept.
 
-usage (a GPU pod): python -m training.kb_tables.typed_head IN_DIR OUT_DIR"""
+Writes OUT_DIR/typed_head.npz (weight, bias; hidden_weight, hidden_bias with ``--hidden``), typed_head.json (types,
+thresholds, each type's penalty and validation counts, the inputs' hashes) and scores.npz (every evaluation text's
+sigmoids, IN_DIR/eval_texts.json's groups).
+
+usage (a GPU pod): python -m training.kb_tables.typed_head IN_DIR OUT_DIR [--hidden H]"""
 from __future__ import annotations
 
 import gzip
@@ -28,24 +32,30 @@ import torch
 from engine.named.backbone import BACKBONES, load_backbone
 
 REAL_WEIGHT = 4.0
-MIN_REAL = 5
+FIRES_LEAST = 10           # right validation columns a type's cut must hold
 POSITIVE_MOST = 50.0
-PENALTIES = (1e-9, 1e-8, 3e-8, 1e-7, 3e-7, 1e-6, 3e-6)
+PENALTIES = (1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6)
+DECAYS = (1e-4, 1e-3, 1e-2)                 # the hidden layer's weight decays (``--hidden``)
+EPOCHS, PATIENCE, BATCH = 80, 6, 2048
 PRECISION = 0.95
 INPUTS = ("rows.jsonl.gz", "order.json", "eval_texts.json")
 
 
-def cut(scores: np.ndarray, labels: np.ndarray) -> float:
-    """The lowest score at which PRECISION of the columns at or over it are the type's; 1.01 when none is."""
+def cut(scores: np.ndarray, labels: np.ndarray, weights: np.ndarray) -> float:
+    """The lowest score at which PRECISION of the columns at or over it, each by its weight, are the type's, with
+    FIRES_LEAST of them right; 1.01 when none is: a type its validation shows too few columns of never fires (a cut
+    read on three columns of polling organizations was 0.003, and it fired on every column of brands, 2026-12-03)."""
     order = np.argsort(-scores, kind="stable")
+    right_weight = np.cumsum((labels * weights)[order])
+    precision = right_weight / np.cumsum(weights[order])
     right = np.cumsum(labels[order])
-    precision = right / np.arange(1, len(order) + 1)
-    ok = np.nonzero((precision >= PRECISION) & (right > 0))[0]
+    ok = np.nonzero((precision >= PRECISION) & (right >= FIRES_LEAST))[0]
     return float(scores[order[ok.max()]]) if len(ok) else 1.01
 
 
 def main(argv: list[str]) -> int:
     source, out = Path(argv[0]), Path(argv[1])
+    hidden = int(argv[argv.index("--hidden") + 1]) if "--hidden" in argv else 0
     out.mkdir(parents=True, exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     types = json.loads((source / "order.json").read_text(encoding="utf-8"))
@@ -103,37 +113,87 @@ def main(argv: list[str]) -> int:
             loss = (each * val_w).sum(0) / val_w.sum(0).clamp(min=1.0)
         return weight.detach(), bias.detach(), loss.cpu().numpy()
 
-    fitted = {}
-    for penalty in PENALTIES:
-        fitted[penalty] = solve(penalty)
-        print(f"penalty {penalty:.0e}: mean validation loss {float(fitted[penalty][2].mean()):.5f}", flush=True)
-    chosen = [min(PENALTIES, key=lambda p: (fitted[p][2][k], p)) for k in range(len(types))]
-    weight = torch.stack([fitted[chosen[k]][0][:, k] for k in range(len(types))], dim=1)
-    bias = torch.stack([fitted[chosen[k]][1][k] for k in range(len(types))])
+    def solve_hidden(decay):
+        """One hidden layer of ``hidden`` units under the named outputs, AdamW from a seeded start, stopped when the
+        validation loss has not fallen for PATIENCE epochs; the best epoch's weights."""
+        torch.manual_seed(0)
+        model = torch.nn.Sequential(torch.nn.Linear(x.shape[1], hidden), torch.nn.GELU(),
+                                    torch.nn.Linear(hidden, len(types))).to(device)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=decay)
+        best, best_state, stale = None, None, 0
+        order = torch.Generator(device="cpu").manual_seed(0)
+        for epoch in range(EPOCHS):
+            model.train()
+            for batch in torch.randperm(len(fit_x), generator=order).split(BATCH):
+                batch = batch.to(device)
+                optimizer.zero_grad()
+                each = torch.nn.functional.binary_cross_entropy_with_logits(model(fit_x[batch]), fit_y[batch], reduction="none",
+                                                                            pos_weight=positive_weight)
+                loss = (each * share[batch]).sum() * (len(fit_x) / len(batch)) / len(types)
+                loss.backward()
+                optimizer.step()
+            model.eval()
+            with torch.no_grad():
+                each = torch.nn.functional.binary_cross_entropy_with_logits(model(val_x), val_y, reduction="none")
+                per_type = ((each * val_w).sum(0) / val_w.sum(0).clamp(min=1.0)).cpu().numpy()
+            if best is None or per_type.mean() < best.mean() - 1e-5:
+                best, best_state, stale = per_type, {k: v.detach().clone() for k, v in model.state_dict().items()}, 0
+            else:
+                stale += 1
+                if stale >= PATIENCE:
+                    break
+        model.load_state_dict(best_state)
+        print(f"hidden {hidden}, decay {decay:g}: stopped at epoch {epoch + 1}, mean validation loss {best.mean():.5f}", flush=True)
+        return model, best
+
+    if hidden:
+        fitted = {decay: solve_hidden(decay) for decay in DECAYS}
+        decay = min(DECAYS, key=lambda d: (fitted[d][1].mean(), d))
+        model = fitted[decay][0].eval()
+        chosen = [decay] * len(types)
+
+        def logits(inputs):
+            return model(inputs)
+    else:
+        fitted = {}
+        for penalty in PENALTIES:
+            fitted[penalty] = solve(penalty)
+            print(f"penalty {penalty:.0e}: mean validation loss {float(fitted[penalty][2].mean()):.5f}", flush=True)
+        chosen = [min(PENALTIES, key=lambda p: (fitted[p][2][k], p)) for k in range(len(types))]
+        weight = torch.stack([fitted[chosen[k]][0][:, k] for k in range(len(types))], dim=1)
+        bias = torch.stack([fitted[chosen[k]][1][k] for k in range(len(types))])
+
+        def logits(inputs):
+            return inputs @ weight + bias
     with torch.no_grad():
-        val_scores = torch.sigmoid(val_x @ weight + bias).cpu().numpy()
+        val_scores = torch.sigmoid(logits(val_x)).cpu().numpy()
     val_labels = val_y.cpu().numpy().astype(bool)
     val_known = known[validation].cpu().numpy().astype(bool)
     val_real = real[validation].cpu().numpy()
     thresholds, counts = {}, {}
     for k, name in enumerate(types):
-        own_real = val_known[:, k] & val_real
-        read = own_real if val_labels[own_real, k].sum() >= MIN_REAL else val_known[:, k]
+        read = val_known[:, k]
         scores_k, labels_k = val_scores[read, k], val_labels[read, k]
-        thresholds[name] = cut(scores_k, labels_k)
+        weights_k = np.where(val_real[read], REAL_WEIGHT, 1.0)
+        thresholds[name] = cut(scores_k, labels_k, weights_k)
         fired = scores_k >= thresholds[name]
-        counts[name] = {"read_on": "real" if read is own_real else "all", "positives": int(labels_k.sum()),
+        counts[name] = {"positives": int(labels_k.sum()), "real_positives": int(labels_k[val_real[read]].sum()),
                         "negatives": int((~labels_k).sum()), "fired": int(fired.sum()), "right": int(labels_k[fired].sum()),
                         "penalty": chosen[k], "training_positives": int(labelled_positives[k].item())}
     print("thresholds", {k: round(v, 3) for k, v in thresholds.items()}, flush=True)
     groups = {}
     with torch.no_grad():
         for group, texts in evaluation.items():
-            groups[group] = torch.sigmoid(encode(texts) @ weight + bias).cpu().numpy().astype(np.float16) if texts \
+            groups[group] = torch.sigmoid(logits(encode(texts))).cpu().numpy().astype(np.float16) if texts \
                 else np.zeros((0, len(types)), dtype=np.float16)
     np.savez_compressed(out / "scores.npz", **groups)
-    np.savez(out / "typed_head.npz", weight=weight.cpu().numpy().astype(np.float32), bias=bias.cpu().numpy().astype(np.float32))
-    meta = {"types": types, "thresholds": thresholds, "validation": counts, "precision": PRECISION,
+    if hidden:
+        state = {name: value.cpu().numpy().astype(np.float32) for name, value in model.state_dict().items()}
+        np.savez(out / "typed_head.npz", hidden_weight=state["0.weight"].T, hidden_bias=state["0.bias"],
+                 weight=state["2.weight"].T, bias=state["2.bias"])
+    else:
+        np.savez(out / "typed_head.npz", weight=weight.cpu().numpy().astype(np.float32), bias=bias.cpu().numpy().astype(np.float32))
+    meta = {"types": types, "thresholds": thresholds, "validation": counts, "precision": PRECISION, "hidden": hidden,
             "backbone": "bge-m3", "backbone_revision": BACKBONES["bge-m3"].revision, "head_tokens": 128,
             "training_rows": int((~validation).sum()), "validation_rows": int(validation.sum()), "device": device,
             "inputs": {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in INPUTS},
