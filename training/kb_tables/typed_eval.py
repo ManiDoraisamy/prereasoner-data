@@ -83,6 +83,7 @@ def baselines(exp: Path, labels: Path) -> None:
         return [found for batch in answers for found in batch]
 
     found = {group: heads(texts[group]) for group in GROUPS}
+    live = llm.DECISIONS_TRANSPORT                    # the API's own transport, which the recording replay below sends to
     llm.DECISIONS_TRANSPORT = Replay(eval_sets.CallStore(labels / "calls", "dims-eval"), exp / "calls-misses", False)
     t2 = decisions("columns of names", [("", c["values"]) for c in tests["t2"]])
     by_table = defaultdict(list)
@@ -93,6 +94,7 @@ def baselines(exp: Path, labels: Path) -> None:
         for col, answer in zip(columns, decisions(table, [(c["header"], c["values"]) for c in columns])):
             t3[(table, col["position"])] = answer
     (exp / "calls").mkdir(exist_ok=True)
+    llm.DECISIONS_TRANSPORT = live
     llm.DECISIONS_TRANSPORT = Replay(eval_sets.CallStore(exp / "calls", "typed-eval"), exp / "calls-misses", True)
     g5 = decisions("columns of names", [("", c["values"]) for c in confusers])
     real = [json.loads(line) for line in (exp / "real_validation.jsonl").open(encoding="utf-8")]
