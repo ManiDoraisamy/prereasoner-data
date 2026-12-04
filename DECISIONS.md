@@ -53,6 +53,63 @@ held-out keys with 4 wrong, the Decisions API alone 299 with 12, the two togethe
 
 Measured: `spider/results/RESULTS.md`, 2026-12-03.
 
+## A knowledgebase row is named by a label, never by its id; a word is keyed to its own row, once (2026-12-03)
+
+The owner's order (2026-12-03), before serving's word vectors were rebuilt: find every mistake of the three kinds the
+person tables' repair had made and correct them first. The three were a lookup made with a name written otherwise than
+its source writes it, a lookup word that was no name of its row, and a row written with no name because Wikidata keeps
+its one name under the language-neutral `mul`, not English. Each was a class, found again across the knowledgebase:
+
+* **A row named by its own id.** `db/sync/sync_wikidata.py` asked the label service for English alone and stored what
+  it binds for an item without an English label, the item's id. 25,676 of 200,886 settlements were named so ("Q22905"
+  for Bradford, "Q1636" for Antipolo, "Q4035" for Osasco, "Q189074" for Harlem), in `public.settlement`,
+  `knowledgebase."city"`, `"Cities"`, `"Places"` and their words, and 12,003 settlements carried their administrative
+  entity's id as its name. `engine/knowledge.py` had been taught to pass such names over; the source was never
+  corrected. A name is now an item's English label, else its `mul` label (`NAME_LANGUAGES`, the one definition every
+  label read of `db/sync` and `training/kb_tables/typed_real.py` uses); an id is never stored as a name (`L`); an item
+  neither names takes the label most of its languages write, read first among Latin-script labels that carry no
+  bracketed qualifier (`name_of`); an item no language names is no row. `--names --apply` named the stored rows:
+  25,673 (1,757 by an English label, 1,300 by `mul`, 4,230 by another language's Latin-script label, 18,386 in their
+  own script: Russian rural settlements, Telugu villages, Arabic ones), 3 removed, 8,425 administrative entities.
+* **A lookup word keyed to another row, or to none.** City words were keyed to settlements by name, country and
+  population where the row's own id was at hand: of two settlements alike in all three, both words took one's id (207
+  cities, whose `"Cities"` rows carried the namesake's id too), and 199 settlements had no word. The union territory
+  and the former state of Jammu and Kashmir shared one id for the same reason. The override that named the Kingdom of
+  the Netherlands (Q29999) "Netherlands" gave it the name of the Netherlands' own row (Q55): one name, two rows, and
+  the Kingdom had no word. "IRI" stood under Eritrea, where Wikidata gives it to Iran. Serving's request-time fill
+  (removed 2026-09-04) had left 180 copies of city names and 26 of country names with no country, population or
+  primary mark, two under names no country row has ("Czech Republic", "People's Republic of China"), and four words of
+  a type with no table ("Lin" for Linz). Nearly every hospital's word was stored twice (22,967 of 48,753).
+  `db/sync/sync_entity.py` registered a cell as a word with the key and vector of the row's name, not its own. A city's
+  word now takes the id its `"Cities"` row carries; `build_words.py --refresh-cities` brings the stored city words in
+  line with `"Cities"` in place (`city_changes`) and `--drop-copies` removes every word that repeats another; a
+  registered word carries its own key and vector, and is written once. A name is its own row's before it is another
+  row's alias: "Denmark" was stored as Denmark's name and as an alias of the Kingdom of Denmark (so "Congo" under DR
+  Congo, "Bosnia" under Bosnia and Herzegovina), a key naming two countries, which the question reader passes over as
+  ambiguous (`engine/entities.py _resolve`); `country_altlabel_rows` leaves such an alias out and the three were
+  removed.
+* **A key that is not the name's.** `normalize_surface` kept Latin letters and digits alone, so every name in another
+  script had the empty key: none was found by its key, and any two counted as one name spelled otherwise, which for a
+  table whose floor admits only a cell's own name (city) made any Cyrillic cell its nearest Cyrillic word. Such a name
+  now keeps its own letters as its key (the three copies agree; every key that was not empty stands), and one
+  definition, `engine/embeddings.py same_name`, is what serving and the floors' calibration call a cell's own name.
+
+`build_world.py` replaces its tables in one transaction (they were truncated and committed empty before their rows were
+written) and rebuilds named tables alone (`--only`). `training/kb_tables/export.py` audits the words before it writes
+an export (a word that is its own item's id, a word stored twice, a word with no key) and writes none while one fails,
+so the vectors are never again built from words nobody read. `training/kb_tables/promote.py installed …` publishes
+and installs the vectors alone under the installed head. The rows as they were, the names written and every log are in
+the archive (group `kb-names-20261203`). After the repair a read of every class finds none left
+(`verify_after.py` in that group, 28 checks): 200,883 settlements, each with one name word keyed to it; 616,222 words
+where there were 639,410 (city 213,169 to 212,986, country 1,204 to 1,170, hospital 48,753 to 25,786). Four names made
+of punctuation alone (the band "!!!") have no key and are reached by meaning.
+
+Not corrected here, found by the same reading: the typed tables are arbitrary samples of their classes
+(`sync_entity.py fetch` takes the first rows the query service returns, with no order), so `"film"` lacks 296 of the
+400 best-known films (Titanic, The Godfather, The Matrix; 181 of them because their one name is under `mul`) and
+`"musical group"` 146 of its 291 (The Beatles, ABBA, U2). The community seed still holds the id-named rows until it is
+published again, which is why `engine/knowledge.py` keeps passing id-shaped names over.
+
 ## The knowledgebase's person tables checked against Wikidata, row by row (2026-12-03)
 
 The owner's order (2026-12-03): delete the wrong rows of the person tables, or fix them. knowledgebase."politician"

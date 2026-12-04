@@ -941,6 +941,29 @@ def test_city_words_follow_the_cities_table():
     assert city_changes(cities, settled) == ([], [], [], []), city_changes(cities, settled)
 
 
+def test_a_name_is_its_own_countrys_before_it_is_anothers_alias():
+    """'Denmark' is the name of Denmark and an alias of the Kingdom of Denmark. Stored as both, the key named two
+    countries and the question reader passed it over as ambiguous (so 'Congo', 'Bosnia'; 2026-12-03). An alias that
+    is another country's own name is not registered; every other alias is."""
+    from db.sync import build_words
+
+    class Cursor:
+        def execute(self, sql, params=None):
+            pass
+
+        def fetchall(self):
+            return [("Q35", "Denmark"), ("Q756617", "Kingdom of Denmark"), ("Q55", "Netherlands")]
+
+    entity = "http://www.wikidata.org/entity/"
+    aliases = [("Q756617", "Denmark"), ("Q756617", "Danish Realm"), ("Q35", "Danmark"), ("Q55", "Holland"), ("Q55", "the Netherlands")]
+    with patch.object(build_words, "wdqs", lambda query, **kw: [{"c": {"value": entity + qid}, "alias": {"value": alias}}
+                                                              for qid, alias in aliases]):
+        rows = build_words.country_altlabel_rows(Cursor())
+    assert [(alias, name) for alias, name, _type, _props in rows] == [
+        ("Danish Realm", "Kingdom of Denmark"), ("Danmark", "Denmark"), ("Holland", "Netherlands"),
+        ("the Netherlands", "Netherlands")], rows
+
+
 def test_world_tables_are_replaced_in_one_transaction():
     """The world tables were truncated and committed empty before their rows were written, so a question asked during a
     rebuild read no city (through 2026-12-03). A rebuild deletes and refills each table in one transaction, the tables
@@ -1004,6 +1027,7 @@ TESTS = [
     test_an_item_is_named_in_english_then_the_language_neutral_label_never_by_its_id,
     test_a_name_in_no_latin_script_keeps_its_own_key,
     test_city_words_follow_the_cities_table,
+    test_a_name_is_its_own_countrys_before_it_is_anothers_alias,
     test_world_tables_are_replaced_in_one_transaction,
     test_embed_missing_embeds_only_the_rows_without_an_embedding,
     test_source_downloads_require_absolute_https_urls,

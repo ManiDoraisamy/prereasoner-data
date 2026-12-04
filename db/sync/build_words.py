@@ -118,9 +118,13 @@ def canonical_rows(cur, type_, table, label_col):
 
 
 def country_altlabel_rows(cur):
-    """Wikidata English altLabels for our countries, mapped to OUR canonical name by QID (public.country.qid)."""
+    """Wikidata English altLabels for our countries, mapped to OUR canonical name by QID (public.country.qid). A
+    name is its own country's before it is another's alias: 'Denmark' is an alias of the Kingdom of Denmark and the
+    name of Denmark, and stored as both it named two countries, which the question reader passes over as ambiguous
+    (engine/entities.py ``_resolve``; so with 'Congo' and 'Bosnia', through 2026-12-03). Such an alias is left out."""
     cur.execute("SELECT qid, name FROM public.country WHERE qid IS NOT NULL AND name IS NOT NULL")
     qid2name = {(q if str(q).startswith("Q") else "Q" + str(q)): n for q, n in cur.fetchall()}
+    own = {normalize_surface(n): n for n in qid2name.values()}
     qids, rows, seen = list(qid2name), [], set()
     for i in range(0, len(qids), 60):
         vals = " ".join("wd:" + q for q in qids[i:i + 60])
@@ -130,7 +134,8 @@ def country_altlabel_rows(cur):
             qid = b["c"]["value"].rsplit("/", 1)[-1]
             nm = qid2name.get(qid)
             alias = b["alias"]["value"].strip()
-            if nm and alias and normalize_surface(alias) and (alias.lower(), nm) not in seen:
+            mine = own.get(normalize_surface(alias), nm) == nm        # no other country's own name
+            if nm and alias and normalize_surface(alias) and mine and (alias.lower(), nm) not in seen:
                 seen.add((alias.lower(), nm)); rows.append((alias, nm, "country", {"alias_of": nm}))
     return rows
 
