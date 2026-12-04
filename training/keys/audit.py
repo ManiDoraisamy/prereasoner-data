@@ -26,7 +26,7 @@ from collections import Counter
 
 import numpy as np
 
-from training.keys.features import DATA, INPUTS, databases, held_out, labels_identity, truth, verdicts
+from training.keys.features import CORPORA, DATA, INPUTS, TESTS, databases, held_out, labels_identity, truth, verdicts
 
 JUDGE_FLOOR = 0.3          # the out-of-fold probability at which an unjudged negative must be judged
 LOW_FLOOR = 0.05           # a declared key under this out of fold is listed
@@ -69,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
                     defects["half judged"] += 1
                     examples["half judged"].append([path.name, pair])
     seen: dict[str, str] = {}
-    for corpus in ("spider", "bird"):
+    for corpus in (*CORPORA, *TESTS):
         for db in databases(corpus):
             if seen.setdefault(db["db"], corpus) != corpus:
                 defects["two corpora"] += 1

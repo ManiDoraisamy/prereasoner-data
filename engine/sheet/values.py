@@ -16,13 +16,16 @@ from functools import lru_cache
 
 from engine.sheet.names import (F_CURRENCY, F_DATE, F_DURATION, F_GENERAL, F_NUMBER, F_PERCENT, F_TEXT, F_TIME, P_DAY, P_MONTH, P_RANGE, P_YEAR)
 
-_NUMBER = re.compile(r"^(?P<open>\(?)\s*(?P<lead>[-+−]?)\s*(?P<money>[$€£¥]?)\s*(?P<sign>[-+−]?)\s*(?P<body>\d[\d,]*(?:\.\d*)?|\.\d+)(?:[eE](?P<exp>[-+]?\d+))?\s*"
+_NUMBER = re.compile(r"^(?P<open>\(?)\s*(?P<lead>[-+−–]?)\s*(?P<money>[$€£¥]?)\s*(?P<sign>[-+−–]?)\s*(?P<body>\d[\d,]*(?:\.\d*)?|\.\d+)(?:[eE](?P<exp>[-+]?\d+))?\s*"
                      r"(?P<pct>%?)\s*(?P<trail>-?)\s*(?P<close>\)?)$")
 _THOUSANDS_OK = re.compile(r"^\d{1,3}(?:,\d{3})+(?:\.\d*)?$")
 _ERROR = re.compile(r"^#(?:NULL!|DIV/0!|VALUE!|REF!|NAME\?|NUM!|N/A|ERROR!|GETTING_DATA)$", re.I)     # the file format's own error codes
 _MARKERS = frozenset({"-", "--", "---", "?", "??", "*", "**", "."})     # marks, not words: a filled cell saying there is no value
 _LETTER = r"[^\W\d_]"     # a letter of any script
 MINUS_SIGN = "−"     # the minus sign itself (U+2212), as typeset tables print a negative number
+EN_DASH = "–"        # the dash typeset tables as often print for it ("–6" under a golf table's "To par")
+_MINUS = ("-", MINUS_SIGN, EN_DASH)
+_SIGN_OPENS = frozenset("([,;:/")     # after one of these a minus that touches a figure is its sign, as at a cell's opening
 _WITH_WORD = re.compile(rf"^(?P<number>\(?[-+$]?\s*\d[\d,]*(?:\.\d+)?\)?%?)\s+\(?{_LETTER}[\w /.-]*\)?$")
 
 
@@ -35,11 +38,16 @@ class NumberReading:
 
 
 def parse_number(text: str) -> NumberReading | None:
-    """A cell's text as a number, or None. "1,23" and "12,34,5" are not numbers: thousands must group by three."""
+    """A cell's text as a number, or None. "1,23" and "12,34,5" are not numbers: thousands must group by three. An en
+    dash writes a minus as the minus sign does ("–6", "–0.4%"), except before a bare year, where it opens a span whose
+    start is unwritten ("–1954": until 1954)."""
     m = _NUMBER.match(text.strip())
     if m is None:
         return None
     body = m.group("body")
+    if EN_DASH in (m.group("lead"), m.group("sign")) and body.isdigit() and year_number(float(body)) and not (
+            m.group("money") or m.group("pct") or m.group("open")):
+        return None
     if "," in body and not _THOUSANDS_OK.match(body):
         return None
     if bool(m.group("open")) != bool(m.group("close")):
@@ -48,7 +56,7 @@ def parse_number(text: str) -> NumberReading | None:
     percent = bool(m.group("pct"))
     if percent:
         value /= 100.0
-    negative = bool(m.group("open")) ^ any(mark in (m.group("lead"), m.group("sign"), m.group("trail")) for mark in ("-", MINUS_SIGN))
+    negative = bool(m.group("open")) ^ any(mark in (m.group("lead"), m.group("sign"), m.group("trail")) for mark in _MINUS)
     if not math.isfinite(value):
         return None
     return NumberReading(-value if negative else value, percent, m.group("money"))
@@ -201,8 +209,11 @@ FIGURE_SHARE = 0.3                 # a cell is figures, not prose that holds one
 
 def figures_of(text: str) -> tuple[float, ...]:
     """The figures a text cell writes, in order, read by digits and marks only: "3–2" is (3, 2), "W 55-7" (55, 7),
-    "12.9 (55.2)" (12.9, 55.2), "1st" (1,), "1,370" (1370,). A minus is a sign only where a figure opens the cell or a
-    bracket; between two figures it joins them. A span written short ("1996–97", "2010/11") reads its second figure
+    "12.9 (55.2)" (12.9, 55.2), "1st" (1,), "1,370" (1370,). A minus (the hyphen, the minus sign or an en dash) that
+    touches a figure is its sign where nothing touches the minus on its left: at the cell's opening, after a bracket, a
+    comma, a semicolon, a colon or a slash, or after a space that follows no figure ("268 (–12)" is (268, -12),
+    "(40.88, -73.88)" (40.88, -73.88)); between two figures it joins them, and an en dash before a bare year at the
+    cell's opening opens a span ("–1954" is (1954,)). A span written short ("1996–97", "2010/11") reads its second figure
     whole (1997, 2011), as a later year of the same century. A time ("2:05.19") holds no figures here: its reading is
     a duration's (engine/program/semantics.py duration_seconds). A figure a bound mark opens ("<500", "> 20") is no
     figure: it says on which side the cell's values lie, not one of them; read as 500, a size class of "02: <500
@@ -217,8 +228,12 @@ def figures_of(text: str) -> tuple[float, ...]:
             continue
         value = float(body.replace(",", ""))
         before = text[start - 1] if start else ""
-        if before in ("-", MINUS_SIGN) and (start == 1 or text[:start - 1].rstrip() == "" or text[start - 2] == "("):
-            value = -value
+        if before in _MINUS:
+            left = text[:start - 1]
+            bare = left.rstrip()
+            opens_span = before == EN_DASH and bare == "" and body.isdigit() and year_number(value)
+            if not opens_span and (bare == "" or bare[-1] in _SIGN_OPENS or (left != bare and not bare[-1].isdigit())):
+                value = -value
         if previous is not None and len(out) == 1:
             first, between = previous, text[previous.end(1):start].strip()
             whole = first.group(1)
@@ -230,7 +245,7 @@ def figures_of(text: str) -> tuple[float, ...]:
     return tuple(out)
 
 
-_OPENING = re.compile(r"^[\s(]*[-−]?\s*\d")
+_OPENING = re.compile(r"^[\s(]*[-−–]?\s*\d")
 
 
 def cell_figures(text: str) -> tuple[float, ...]:

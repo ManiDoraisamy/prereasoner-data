@@ -26,7 +26,7 @@ import engine.prepared as prepared
 import engine.relations as relations
 from engine.tables import normalize_tables
 from training.keys import MEASURED
-from training.keys.features import DATA, Store, databases, held_out, key, reading, truth, verdicts
+from training.keys.features import CORPORA, DATA, TESTS, UNDECLARED, Store, databases, held_out, key, reading, truth, verdicts
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> None:
                                                              "(engine/relations.py DECIDE_FLOOR) for this measurement")
     parser.add_argument("--ask-floor", type=float, help="the head's probability a candidate needs for the Decisions API to be asked "
                                                           "about it (engine/relations.py ASK_FLOOR) for this measurement")
+    parser.add_argument("--corpora", nargs="*", default=[], help="only these corpora (default: every fitted corpus and test)")
     parser.add_argument("--head-floor", type=float, help="the head's probability at which it takes a key without the API (the "
                                                            "head's own threshold) for this measurement")
     parser.add_argument("--value-floor", type=float, help="the share of a child's values a parent must hold for the Decisions API "
@@ -85,9 +86,11 @@ def main(argv: list[str] | None = None) -> None:
     llm.DECISIONS_TRANSPORT = transport
     labels, judged = truth(), verdicts()
     report = {}
-    for corpus in ("spider", "bird"):
-        names = [db for db in databases(corpus) if held_out(db["db"])]
-        for mode in MEASURED:
+    for corpus in (*CORPORA, *TESTS):     # the held-out half of each fitted corpus, and the test workbooks whole
+        if args.corpora and corpus not in args.corpora:
+            continue
+        names = [db for db in databases(corpus) if corpus in TESTS or held_out(db["db"])]
+        for mode in (("clean",) if corpus in UNDECLARED else MEASURED):
             counts = Counter()
             for db in names:
                 tables = reading(db, mode)
@@ -100,17 +103,19 @@ def main(argv: list[str] | None = None) -> None:
                                   tables[b]["name"], tables[b]["original"][norm[b]["columns"].index(edge["to_col"])]))
                 expected = labels[(corpus, db["db"])]
                 for k in found:
-                    counts["right" if k in expected else "undecided" if judged.get((db["db"], *k)) == "undecided" else "wrong"] += 1
+                    counts["right" if k in expected else "undecided" if judged.get((db["db"], *k)) == "undecided"
+                           else "unjudged" if corpus in UNDECLARED and (db["db"], *k) not in judged else "wrong"] += 1
                 counts["missed"] += len(expected - found)
             total = sum(len(labels[(corpus, db["db"])]) for db in names)
             report[f"{corpus}:{mode}"] = {**dict(counts), "of": total}
-            print(f"{corpus:6s} {mode:8s} right {counts['right']:3d} wrong {counts['wrong']:3d} undecided {counts['undecided']:3d} "
-                  f"missed {counts['missed']:3d} of {total}   (Decisions calls: {dict(sent)})", flush=True)
+            print(f"{corpus:8s} {mode:8s} right {counts['right']:3d} wrong {counts['wrong']:3d} undecided {counts['undecided']:3d} "
+                  f"never read {counts['unjudged']:3d} missed {counts['missed']:3d} of {total}   (Decisions calls: {dict(sent)})", flush=True)
     if prepared.WORD_ENCODER.added:
         prepared.WORD_ENCODER.save()
     name = (f"measure-{Path(args.head).stem if args.head else 'promoted'}-{relations.DECIDE_FLOOR:g}-ask{relations.ASK_FLOOR:g}"
             f"{'' if args.head_floor is None else f'-head{args.head_floor:g}'}"
-            f"{'' if args.value_floor is None else f'-value{args.value_floor:g}'}{'-question' if args.question else ''}.json")
+            f"{'' if args.value_floor is None else f'-value{args.value_floor:g}'}{'-question' if args.question else ''}"
+            f"{''.join('-' + corpus for corpus in args.corpora)}.json")
     (folder / name).write_text(json.dumps({"head": str(args.head or relations.KEY_HEAD), "head_floor": relations.key_head().threshold,
                                            "decide_floor": relations.DECIDE_FLOOR, "ask_floor": relations.ASK_FLOOR,
                                            "value_floor": relations.VALUE_FLOOR, "report": report, "calls": dict(sent)}, indent=1),

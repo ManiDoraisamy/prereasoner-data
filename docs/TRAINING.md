@@ -64,7 +64,8 @@ builds the knowledgebase's word vectors and their calibrated floors; `training/k
 writer of `engine/data/kb_table_head.{npz,json}` and `engine/data/kb_words/`. `training/keys/` computes the key
 head's features on Spider's and BIRD's training databases in three readings, fits it (its reading of a child header
 first, then the trees) and measures it served. A key is true when its database declares it or two judges both call it
-real (`training/keys/data/inputs/judge/`, the archive group `keys-20261203`); `training/keys/audit.py` must pass on the labels a
+real (`training/keys/data/inputs/judge/`, the archive groups `keys-20261203` and `keys-20261204`); its corpora hold real
+workbooks too (`training/keys/sheets.py`), of which only a judged pair is a label; `training/keys/audit.py` must pass on the labels a
 head was fitted on (no fitted candidate the fit itself holds a key is left labelled none unjudged) before
 `training/keys/promote.py`, the one writer of `engine/data/key_head.json`, installs it.
 

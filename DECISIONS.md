@@ -5,6 +5,45 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The key head's corpora hold real workbooks, where only a pair two judges read is a label; a head is promoted on what the person gets, not on its count of wrong keys (2026-12-04)
+
+The key head was fitted and measured on relational databases alone and serves spreadsheets. What `training/keys/`
+does since:
+
+- **A third corpus and a test.** `training/keys/sheets.py` reads real workbooks as the web upload sends them (the
+  Enron-derived workbooks, a deterministic sample) into the corpus `sheets`, and the fresh dev set's workbooks of two
+  tables or more into a test no fit reads (`features.py` `CORPORA`, `TESTS`).
+- **A workbook declares no key.** Of such a corpus (`UNDECLARED`) a pair teaches and scores only where two judges read
+  it; one nobody read is left out of the fit and counted apart in a measurement, never taken as none. Every candidate
+  a head gives 0.05 or more is judged, since serving takes or asks about exactly those, and the audit's rule holds
+  for it as for the databases (`audit.py`).
+- **The threshold stays 0.95 and the Decisions API is asked from 0.05.** Asked only from 0.5 it takes far fewer wrong
+  keys between a workbook's tabs, and loses the demo's own key (`orders.customer -> customers.name`, 0.13 from the
+  head); a threshold of 0.75 takes known non-keys of the regression suite. Both were measured and not kept.
+- **A head is promoted on served questions beside its keys.** The refit with the workbooks' judged pairs (k8) took 9
+  fewer wrong keys on them and answered none more of the questions asked of those workbooks, so the head in
+  production stays. Where the two measures disagree, the questions decide.
+
+Measured: `spider/results/RESULTS.md`, 2026-12-04.
+
+## A minus that touches a figure is its sign where nothing touches the minus on its left; an en dash writes a minus (2026-12-03)
+
+`engine/sheet/values.py` read a minus as a sign only where a figure opened the cell or directly followed "(", and an
+en dash never. So a typeset table's negative numbers were no numbers (a golf table's "To par" of "–6"), an aside's
+sign was lost ("268 (–12)" read 12), and the second figure of a pair lost its sign ("(40.880512, -73.881538)": every
+longitude of New York read east).
+
+- **The rule.** A minus (the hyphen, the minus sign U+2212 or the en dash) that touches a figure is its sign where
+  nothing touches the minus on its left: at the cell's opening, after a bracket, a comma, a semicolon, a colon or a
+  slash, or after a space that follows no figure. Between two figures it joins them, as before ("3–2", "W 55-7",
+  "10 -20", "1996–97"). A whole cell written so is a number (`parse_number`: "–6", "–0.4%").
+- **A dash before a bare year opens a span.** "–1954" (until 1954) is no negative number and reads its year: the one
+  cell of 104 the rule would have read wrong across WikiTableQuestions' tables.
+- It is a rule of marks, read the same in every schema and language; no word is consulted. What a word decides ("£210.8
+  million", "T6") and what a column decides (a decimal comma, a "#" before a rank or a colour code) are not in it.
+
+Measured with the first measurement of how composite cells are read: `spider/results/RESULTS.md`, 2026-12-03.
+
 ## What two threads of one process share is used by one of them at a time (2026-12-03)
 
 Since 2026-12-02 a question starts its tables' preparation in a thread of its own, beside its first steps

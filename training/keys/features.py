@@ -27,6 +27,7 @@ usage: python -m training.keys.features EXPERIMENT          (writes data/EXPERIM
 from __future__ import annotations
 
 import argparse
+import decimal
 import gzip
 import hashlib
 import json
@@ -44,7 +45,12 @@ from training.keys import FEW_ROWS, READINGS
 
 DATA = Path(__file__).resolve().parent / "data"
 INPUTS = DATA / "inputs"
-CORPORA = {"spider": "spider_train.json.gz", "bird": "bird_train.json.gz"}
+CORPORA = {"spider": "spider_train.json.gz", "bird": "bird_train.json.gz", "sheets": "sheets_train.json.gz"}
+# workbooks no fit reads: a head is scored on their judged pairs (training/keys/sheets.py --test)
+TESTS = {"freshdev": "freshdev_sheets.json.gz"}
+# A workbook declares no key. Of these corpora a pair is a key or none only where two judges read it: one nobody read
+# teaches nothing and is counted apart, and they are read as they are alone (the other readings rewrite declared keys).
+UNDECLARED = frozenset({"sheets", "freshdev"})
 
 
 def held_out(name: str) -> bool:
@@ -85,7 +91,12 @@ def reading(db: dict, mode: str) -> list[dict]:
 
 
 def databases(corpus: str) -> list[dict]:
-    return json.load(gzip.open(INPUTS / CORPORA[corpus], "rt", encoding="utf-8"))
+    """A corpus' databases as its file holds them; a workbook's number cells read back as the server holds them
+    (training/keys/sheets.py writes a Decimal as {"$decimal": "1.50"})."""
+    def read(held: dict):
+        return decimal.Decimal(held["$decimal"]) if len(held) == 1 and "$decimal" in held else held
+    with gzip.open(INPUTS / {**CORPORA, **TESTS}[corpus], "rt", encoding="utf-8") as source:
+        return json.load(source, object_hook=read)
 
 
 def key(child_table, child_column, parent_table, parent_column) -> tuple[str, str, str, str]:
@@ -112,10 +123,11 @@ def verdicts() -> dict:
 
 
 def truth() -> dict:
-    """{(corpus, database): its true keys}: the declared ones and the judged-real ones (no two databases share a name)."""
+    """{(corpus, database): its true keys}: the declared ones and the judged-real ones (no two databases share a name),
+    of the fitted corpora and the test workbooks."""
     judged = verdicts()
     out, seen = {}, set()
-    for corpus in CORPORA:
+    for corpus in (*CORPORA, *TESTS):
         for db in databases(corpus):
             if db["db"] in seen:
                 raise ValueError(f"two databases are named {db['db']}: a judged pair names its database alone")
@@ -179,7 +191,7 @@ def main(argv: list[str] | None = None) -> None:
     headers: dict[bytes, int] = {}                 # each distinct child header's vector -> its place in headers.npz
     started = time.time()
     for corpus in CORPORA:
-        for mode in READINGS:
+        for mode in (("clean",) if corpus in UNDECLARED else READINGS):
             for db in databases(corpus):
                 tables = reading(db, mode)
                 norm = normalize_tables([{"name": t["name"], "columns": t["columns"], "rows": t["rows"]} for t in tables])

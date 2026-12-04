@@ -48,6 +48,143 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   their one name under `mul`); `"musical group"` lacks 146 of its 291 best-known (The Beatles, ABBA, The Rolling
   Stones, U2); `"street"` 7 of 8 (Broadway, Downing Street); `"car model"` 4 of 35 (Tesla Model S).
 
+## Release 01b161f3: the key head refitted on judged keys and the thread fix its build found; gate in the desktop app's browser (2026-12-03)
+
+- Engine `prereasoner-api-00450-peq` (`engine@sha256:0ad30589...`, Cloud Build 08c6fbe4: build, regress-offline,
+  runtime smoke, live product suite), 100% of traffic through `infra/shift_traffic.sh`, its smoke job passed, both
+  engine jobs on the image; chat and Hosting unchanged. The build of a4b1a8da before it (4726954d) failed its live
+  product suite on the thread collision of the entry below; 01b161f3 holds the fix.
+- The gate account was signed out of the site in Chrome, so both passes were driven in the desktop app's own
+  browser, signed in as the owner, with the same stored controller and reference captures (each script's sha256
+  equal to Chrome's). The existing conversations' 78 answers: 78 word for word as e098b282's gate. Fresh
+  conversations on all 24 datasets, 102 answers, none failed: 86 word for word as 8076ece6's fresh pass, 16 currency
+  conversions within 1% of it (the ECB rates refreshed at 16:31 UTC), and the 24 answers e098b282's partial fresh
+  pass holds, word for word.
+- The 12,165-row childcare file uploaded on the deployed site and asked its question at once: 627, right, 214 s after
+  Ask on the instance's first encounter with it (`[timing] reason`: total 193 s, prepare_wait 130 s, the probe 162 s);
+  uploaded again in a new conversation, 25 s. The same first question took 135 s on 997099a4 (prepare_wait 70 s,
+  2026-12-03 09:46 UTC) and 243 s on 2026-12-02: one cold run a release, which cannot tell whether this one is slower
+  on it. The tokenizer's lock is not the cause: the question served in a fresh local process took 224.6 and 229.9 s
+  with the lock, 220.8 and 231.7 s without it.
+
+## Keys between a real workbook's tabs, measured for the first time: 6 true keys among 416 candidates, and every setting that asks the Decisions API takes 19 to 28 wrong ones; the head released the day before answers the affected questions better than the one before it (22 of 34 against 17); a refit with the workbooks' judged pairs takes fewer wrong keys and answers no more questions, and is not promoted (2026-12-04)
+
+The other session found, on the served fresh dev misses, keys between a workbook's own tabs (Louisiana's nonpublic
+schools: `2006.Site Code -> 2010.Site Code`; Utah's enrollment: `By School.LEA Name -> By LEA.LEA Name`), each adding
+the other tab's columns to the reading. The key head had been fitted and measured on Spider's and BIRD's databases
+alone, where 60 of 7,034 table pairs are two views of the same records; no measurement held a workbook.
+
+**The workbooks.** `training/keys/sheets.py`: 267 workbooks of two tables or more among 604 files of the Enron
+workbooks (every 25th by its name's sha256), each as the web upload sends it (the browser's importer, one table a
+worksheet; 1,132 tables), 122 of them held out by the same rule as the databases; and, as a test no fit reads, the
+fresh dev set's 33 workbooks of two tables or more (170 tables, 162 questions). A workbook declares no key, so a
+pair is a key or none only where two judges read it (Claude Opus 5.5 and Claude Fable 5.2,
+`data/inputs/judge/INSTRUCTIONS_sheets.md`: a tab that repeats or adds up the child's own records is no parent; two
+tabs that list the same things once each with different facts are left undecided).
+
+- Every candidate either head gives 0.05 or more, which is what serving takes or asks about: 267 of the Enron
+  workbooks' 934 candidates, 149 of the fresh dev workbooks' 276. Judged: Enron 3 right (a contract list, a product
+  list twice), 243 wrong, 21 undecided; fresh dev 3 right (three flag columns against the Census sheet's table of
+  flag definitions), 69 wrong, 77 undecided.
+
+**Keys found, right / wrong** (`python -m training.keys.measure k8 --corpora sheets freshdev`; the databases'
+eight readings as on 2026-12-03, 620 true keys a pass):
+
+| | databases, eight readings | Enron workbooks held out (3 true) | fresh dev workbooks (3 true) |
+|---|---|---|---|
+| the head of 2026-11-30 at 0.95, then the API (production until 01b161f3) | 1,270 / 46 | 1 / 8 | 3 / 11 |
+| the head of 2026-12-03 (k7) at 0.95, then the API (production) | 1,458 / 50 | 2 / 11 | 3 / 17 |
+| k7 alone | 1,363 / 18 at 0.75 | 2 / 5 at 0.95 | 0 / 2 at 0.95 |
+| refitted with the workbooks' pairs (k8) at 0.95, then the API | 1,449 / 42 | 1 / 5 | 3 / 14 |
+| k8 at 0.95, the API asked from 0.5 instead of 0.05 | 1,357 / 18 | 1 / 0 | 3 / 2 |
+| k8 at 0.75, the API asked from 0.5 | 1,403 / 27 | 2 / 1 | 3 / 2 |
+| k8 alone at 0.95; at 0.75 | | 0 / 0; 1 / 1 | 0 / 1; 2 / 2 |
+
+- Most wrong keys on workbooks are the Decisions API's: asked about every candidate from 0.05, it takes a count
+  column of one tab against the same count in another (0.87), a site code of 2006 against 2010's (0.83). Both heads
+  also take, alone, a rank against the same rank and a discharge count against a discharge count.
+- **Asking the API only from 0.5, and a threshold of 0.75, fail the regression suite** (`tests.test_compose`, live):
+  the demo's own shape `orders.customer -> customers.name` gets 0.13 from either head and is found only because the
+  API is asked; `5_by_premium.State Name -> 2_by_enrollment_status.State Name`, which a case of that suite expects,
+  0.46; and at 0.75 the head takes `users.is_active -> bit_lookup.bit_id` (0.78) and `Products.parent_product_id ->
+  Customers.customer_id` (0.88). The junk the API accepts and the real key by name stand in the same range of the
+  head's probability, so no floor separates them. Not kept.
+
+**What the person gets** (`regress.run_dev_decisions --served --upload web`, the 34 fresh dev questions on the 7
+workbooks whose keys differ between the two heads; right at the first answer / after the retry a mark owes / with
+every offered Retry clicked): the head of 2026-11-30, 17 / 21 / 22; k7, in production, 22 / 23 / 25; k8 at 0.95,
+21 / 23 / 24. Release 01b161f3 gained on these questions, and the refit, with 9 fewer wrong keys, gained none. The
+one question between k7 and k8 is FD-0174, asked of the FAA workbook's tab T5 and right only under k7, which takes
+`t3.CLASS OF CERTIFICATE -> t4.CLASS OF CERTIFICATE`: a key between two other tabs, so what moved the answer is what
+the reading was shown beside its tab, not the key's merit. The count of wrong keys does not predict these answers.
+
+**Kept**: the workbooks as the pipeline's third corpus and its test, the judged pairs, and the measurement on them
+(`training/keys/sheets.py`, `features.py` `UNDECLARED`, `measure.py --corpora`); the audit passes on k8's labels after
+21 more database pairs were judged (all wrong, both judges). **Not promoted**: k8; `engine/data/key_head.json` stays
+k7's. Records: the archive's group `keys-20261204` (the inputs with both corpora of workbooks and every judge file,
+experiment k8 with its measurements, the scripts that pooled the pairs and ran the served comparison).
+
+**The limit this shows.** The head is weak where a small table refers to another by a name (0.13 for the demo's
+key) and has nothing that tells a second view of the same records from a list that describes them; the API covers
+the first and causes most of the second. A head that could replace the call needs fitted examples of both: small
+tables keyed by names (the 8-row reading is measured and not fitted), and workbooks' tabs labelled by whether a
+question needs the join, not by what the join is.
+
+## Composite cells measured for the first time, and the sign of a figure: a minus that touches a figure and an en dash are read as signs; 104 cells of 18 WikiTableQuestions columns and five fresh dev coordinate columns change, the dev sets' labels do not (2026-12-03)
+
+The owner asked why the reading of composite cells ("$120", "268 (–12)") had never been measured.
+
+**How the sheet compiler reads them** (`engine/sheet/values.py`, the part columns of `engine/sheet/compiler.py`). 503
+real cells that hold a digit beside something else, sampled by column from WikiTableQuestions' training tables (377)
+and the fresh dev workbooks (126), each read by two readers (Claude Opus 5.5 and Claude Fable 5.2: is it a value, a
+name or a date, and which figures or day); they agree on 480, graded as compiled (a part is offered where the
+column's typical cell is figures and four cells in five hold the place):
+
+| what the cell is | cells | read |
+|---|---|---|
+| a value | 285 | every figure right 146; the first figures right and the rest not read 67; no reading 63; wrong 9 |
+| a name or a code | 102 | left alone 76; read as a value 26 (phone and serial numbers, "3ª", "189 Total") |
+| a date in words | 93 | 37 by rule; 56 left to the Decisions round at a workbook's load |
+
+The 9 wrong: a sign lost after a bracket or a comma ("(40.880512, -73.881538)" read 73.88 east, "268 (–12)" read 12),
+a decimal comma ("1,94 m" read 1), a multiplier word ("£210.8 million" read 210.8). The 63 unread: a mark before the
+figure ("#4", "=4", "T6", "≈ 20 mm", "+7:14.5"), a figure after a name ("Leal (6-7)"), clock times, an ordinal with
+a word, and columns whose typical cell is prose.
+
+**What rides on it** (the public WikiTableQuestions test sample, 1,000 questions): the questions a frontier model's
+right query computes on a composite value column are 52 (the engine alone 34 right, as served 39, Gemini 4 Neon 49,
+Claude Fable 5.2 51), on a column of dates in words 55 (the engine 38, Neon 51). The engine's misses there are
+mostly operations it does not build (the gap between two figures of a cell, a span's length, days between two
+dates, ties), not the reading of the cell.
+
+**The sign rule** (this commit). A minus (hyphen, minus sign or en dash) that touches a figure is its sign where
+nothing touches the minus on its left: at the cell's opening, after a bracket, a comma, a semicolon, a colon or a
+slash, or after a space that follows no figure; a whole cell "–6" is the number -6; an en dash before a bare year
+opens a span ("–1954": until 1954). Every cell of the sets read both ways (`sign_scan.py`):
+
+- all 2,108 WikiTableQuestions tables, 60,647 text cells: 104 change, in 18 columns. Seventeen are corrections: nine
+  golf "To par" columns ("–6", no number before), goal difference and "+/–", an inflation rate, "274 (–18)",
+  coordinates, "−10 pts / −15 pts". The eighteenth, a "Years" cell "–1954", is the span the rule now leaves a year.
+  14,152 training questions: 112 sit on those tables; the 4,344 of the test split: 29.
+- fresh dev: 7,512 cells in five columns, all coordinates of New York and United States places whose longitude was
+  read east. Messy: none. DataBench dev: 17 cells inside addresses of web pages and prose, in columns no part is
+  offered for.
+- The dev replay (`regress.run_dev_decisions --record --keep`, then again with no record): 24 questions' records move
+  (fresh dev 22 on the coordinate workbooks, WikiTableQuestions dev 2, none of them asks for the changed column) and
+  every label is the same: messy 106 right of 120, fresh dev 378 of 507, WikiTableQuestions dev 236 of 300, DataBench
+  dev 264 of 300, no win, no loss, unwarned wrong 2, 46, 27 and 12 as before. Two more rows are rewritten that were
+  off their references before this change, with and without it: fresh dev FD-0510 and DataBench 057_Spain/0 (choice
+  probabilities; the second's mark very likely correct to likely correct), both right.
+
+A correctness change with no measured gain on the dev sets: the questions that need a golf score to par or a
+longitude are in the training and test splits, not in the samples.
+
+**Measured and not applied**: a mark that opens a figure ("#", "=", "≈", "~", "±", "+"), 735 WikiTableQuestions
+cells in 139 columns: ranks "#14" and margins "± 4.3%" read right, but also "#21 Missouri", car numbers and colour
+codes "#80DAEB"; it needs a rule for which columns, and its own replay. The decimal comma and the multiplier word
+need the column's or the word's reading, not a mark's. Working files: the archive's group `composite-20261203`
+(`prereasoner-scratch/composite`).
+
 ## A process's first question beside its tables' preparation: it could not plan in 2 fresh processes of 3; with one tokenizer call at a time and the planner's modules imported first, 0 of 5 (2026-12-03)
 
 Found by the release build of a4b1a8da (Cloud Build 4726954d): its live product suite failed

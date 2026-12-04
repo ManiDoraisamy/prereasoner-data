@@ -1,5 +1,25 @@
 {
  "groups": {
+  "composite-20261203": {
+   "bytes": 7102045,
+   "exclude": [],
+   "files": 38,
+   "note": "the first measurement of how the sheet compiler reads composite cells (2026-12-03): the survey of the dev sets' columns, the 503 sampled cells with the two readers' readings and the grading (cells/, grade.py, grade.log), the stake on the public WikiTableQuestions test sample (effect.py, misses.py), the sign rule's scans of every cell (sign_scan.py and its outputs), the marks scan not applied (marks_scan.py), the dev replays' logs and the drafted entries",
+   "packed": "2026-12-04",
+   "packed_from": [
+    "prereasoner-scratch/composite"
+   ],
+   "parts": [
+    {
+     "bytes": 354819,
+     "path": "composite-20261203/part-0000.tar.zst",
+     "revision": "fa851aa912e7c83105d59a2db0c380e49d4ec049",
+     "sha256": "803d7498272873458578ee2ffa881e4a2b4f559789ca88aae7b954877a33773c"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "corpus-audit": {
    "bytes": 53093827568,
    "exclude": [],
@@ -394,6 +414,27 @@
      "path": "keys-20261203/part-0000.tar.zst",
      "revision": "bb52d445966302e7af8cc90b383d10ab4da3fe0e",
      "sha256": "85ae124df513a626e5a7a021d59dc68e30fd2673074752a9fede3a8c9c3c63e1"
+    }
+   ],
+   "restore": "repo",
+   "weights": "all"
+  },
+  "keys-20261204": {
+   "bytes": 144134094,
+   "exclude": [],
+   "files": 125,
+   "note": "training/keys with real workbooks (2026-12-04): the inputs with the corpus of 267 Enron workbooks as the web upload sends them (sheets_train.json.gz), the fresh dev test workbooks (freshdev_sheets.json.gz), the two judges' verdicts on the 267 and 149 workbook pairs (judge/ INSTRUCTIONS_sheets.md, chunks s01-s04 and f01-f02) and on 21 more database pairs (chunk 10); and experiment k8 (features of the three corpora, vector store, the refitted heads, out-of-fold probabilities, the audit, every measurement on the databases and the workbooks with the Decisions answers recorded, scripts/ that pooled the pairs and compared the heads as served, logs/ with the served comparison's records); not promoted",
+   "packed": "2026-12-04",
+   "packed_from": [
+    "training/keys/data/inputs",
+    "training/keys/data/k8"
+   ],
+   "parts": [
+    {
+     "bytes": 125659160,
+     "path": "keys-20261204/part-0000.tar.zst",
+     "revision": "ed239332e0dd059cfe73e5afcd5b114b849dc50f",
+     "sha256": "db897b7c201fb402438a5502d0acb02624a191d0580644502f3d0ca2da36bce3"
     }
    ],
    "restore": "repo",

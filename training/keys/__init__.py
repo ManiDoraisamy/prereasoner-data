@@ -1,8 +1,11 @@
 """The key head (engine/relations.py): which column of one table holds keys of another's rows. The one writer of
 engine/data/key_head.json.
 
-1. ``features``: every candidate key of Spider's and BIRD's training databases (data/inputs/, the archive group
-   ``keys``), in each reading (``READINGS``: as the database has it; its key values written another way; and its key
+0. ``sheets``: the corpus of real workbooks as the web upload sends them, and the test workbooks no fit reads
+   (data/inputs/sheets_train.json.gz, freshdev_sheets.json.gz). A workbook declares no key: of these a pair is a label
+   only where two judges read it (training/keys/features.py UNDECLARED).
+1. ``features``: every candidate key of Spider's and BIRD's training databases and of the workbooks (data/inputs/, the
+   archive groups ``keys``, ``keys-20261203`` and ``keys-20261204``), in each reading (``READINGS``: as the database has it; its key values written another way; and its key
    headers neutral too), its features as engine/relations.py key_pairs computes them for a served
    request, with each candidate child header's vector. A key is true when its database declares it or two judges
    both call it real (data/inputs/judge/: the undeclared pairs that look like keys, of both corpora and both halves).
@@ -13,7 +16,7 @@ engine/data/key_head.json.
    hash of the database's name), the threshold chosen on that half, scored on the held-out halves; both written as
    engine/relations.py KeyHead reads them.
 3. ``measure``: the detector as served (the head, then the Decisions API with the value check) on the held-out halves,
-   in MEASURED, the API's answers recorded by body.
+   in MEASURED, and on the test workbooks, the API's answers recorded by body.
 4. ``audit``: the labels the fit read, before any promotion: no fitted candidate the fit itself holds a key is left
    labelled none without two judges having read it, and no judged pair is half judged.
 5. ``promote``: the fitted head into engine/data/key_head.json, pinned in engine/data/weights_manifest.json; it refuses
