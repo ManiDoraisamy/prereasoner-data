@@ -9,6 +9,45 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The knowledgebase's names and keys repaired and its word vectors rebuilt: 25,673 cities named by their id are named, 0 rows or words fail the audit; the city table takes a floor; serving gates level (2026-12-04)
+
+- **What was wrong** (a read of production on 2026-12-03, before any write; DECISIONS.md, same date). Of 200,886
+  settlements, 25,676 were named by their own Wikidata id, in `public.settlement`, `knowledgebase."city"`, `"Cities"`,
+  `"Places"` and the words ("Q22905" for Bradford, population 293,277; 111 of them hold 100,000 people or more); 12,003
+  carried their administrative entity's id as its name; 207 cities' `"Cities"` rows and words carried a namesake's id
+  and 199 settlements had no word; 180 city words and 26 country words were copies with no country, population or
+  primary mark; 22,967 of 48,753 hospital words were stored twice; 53 words in no Latin script had the empty key; two
+  country rows shared the name "Netherlands", and "Denmark", "Congo" and "Bosnia" each named two countries.
+- **After** (`verify_after.py` in the archive group `kb-names-20261203`, 28 checks, each 0): 200,883 settlements (3 no
+  language names removed), each named, each with one name word keyed to it; 25,673 named from Wikidata's labels (1,757
+  English, 1,300 `mul`, 4,230 another language's Latin-script label, 18,386 in their own script); `"Places"` 167,781
+  rows to 165,081 (names the renamed cities now share); words 639,410 to 616,222 (city 213,169 to 212,986, country
+  1,204 to 1,170, hospital 48,753 to 25,786, the four words of a type with no table gone).
+- **The vectors** (`training.kb_tables.export`, which now audits the words and passed; `vectors grow` from the promoted
+  vectors, 22,903 place surfaces and 16 others encoded; `calibrate`; `promote installed`): 560,471 rows to 557,733 over
+  26 tables (city 179,186 to 176,485; `writer` new, 9; `geographical_feature` gone), weights revision ea3cf823,
+  `kb_words/vectors.npy` 803064d4. Floors as before except city 1.01 (no floor held 95%) to 0.99, athlete 0.82 to 0.79,
+  musician 0.89 to 0.90 (19 entities, the default), writer 0.90 (the default). The city table had no floor because
+  an id's nearest word was another id: among cities' names no longer.
+- **Serving gates**, on this box, the knowledgebase read through the proxy, the head as installed (run 5):
+  - the demo gate (`tests.test_datasets`, every dataset's prompt and non-chat follow-ups): 92 of 92, as before;
+  - the demo's place datasets in six other languages (`demo_variants.py`): 118 of 120 (fr, de, es, hi 20 each; ja, zh
+    19), as before; English 20 of 20;
+  - live suites: `test_world` 87 of 87, `test_geo` 71 of 71, `test_world_joins` 6 of 6, `test_question_families` 34 of
+    34, `test_pg_deadline_live` 4 of 4, `test_nongeo`, `test_route_wired`, `test_request_replay_live` and `test_scale`
+    pass;
+  - offline regression: PASS; hermetic suites: all pass;
+  - SemTab's Tough Tables as served (`regress.run_semtab --tag names --record`, 180 tables): cell entities
+    right 364,396 against 364,353 with the vectors before, wrong 888 against 877, precision .998, recall .546, F1 .706,
+    each as before; column types as named F1 .222 as before (the head is the same); the Decisions answers it recorded
+    are in `regress/sets/semtab/calls/2026-12-04-names-*`.
+- **Not measured**: the dev replay (`regress.run_dev_decisions`): the Decisions path's records and the code it runs did
+  not change (the name key changed for names in no Latin script alone, which the path does not read).
+- **Found and left open**: the typed tables are arbitrary samples of their classes. Of the 400 best-known films by
+  sitelinks, `"film"` (39,462 rows) lacks 296 (Titanic, Forrest Gump, The Godfather, The Matrix; 181 of them have
+  their one name under `mul`); `"musical group"` lacks 146 of its 291 best-known (The Beatles, ABBA, The Rolling
+  Stones, U2); `"street"` 7 of 8 (Broadway, Downing Street); `"car model"` 4 of 35 (Tesla Model S).
+
 ## A process's first question beside its tables' preparation: it could not plan in 2 fresh processes of 3; with one tokenizer call at a time and the planner's modules imported first, 0 of 5 (2026-12-03)
 
 Found by the release build of a4b1a8da (Cloud Build 4726954d): its live product suite failed
