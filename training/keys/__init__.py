@@ -33,3 +33,4 @@ READINGS = ("clean", "values", "headers")
 # that key to 0.98 and lost the 8-row reading, and with both the head found 27 more keys by name and 16 fewer of the
 # others, and answered two fewer of the 34 served workbook questions (2026-12-04, experiments k9 and k10).
 MEASURED = (*READINGS, "few", "named")
+FEW_ROWS = 8
