@@ -9,6 +9,24 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release dfc6a379: the US counties in the knowledgebase with the word vectors rebuilt from their words; gate in the desktop app's browser, every answer as before but the day's exchange rates (2026-12-04)
+
+- Engine `prereasoner-api-00461-hin` (`engine@sha256:b83f324b...`, Cloud Build 30ea695a of dfc6a379: build,
+  regress-offline, runtime smoke, live product suite, in 56 min; weights revision 6b13f1f2), 100% of traffic through
+  `infra/shift_traffic.sh` (the tag of 00458-reb removed), its smoke job passed, both engine jobs on the image; chat
+  and Hosting unchanged. Against 9e0cf300 the image changes the word vectors (`kb_words`) and the tests; the county
+  rows were written to the knowledgebase before it (the entry below).
+- Driven in the desktop app's own browser. The existing conversations' 78 answers: none failed, 65 word for word as
+  9e0cf300's, 13 currency conversions different in their figures alone, by at most 0.24% (the ECB rates refreshed at
+  16:30 UTC, after that gate). Fresh conversations: 24 of 24 datasets, 102 answers, none failed, 86 word for word as
+  9e0cf300's fresh pass and 16 currency conversions the same way.
+- The real 2.0 MB file (fresh dev's `nydoh_child_adult_care_food_program.csv`) uploaded on the deployed site and asked
+  "How many participating sites statewide are certified as breastfeeding-friendly?": 627, right; the engine's total
+  170 s on a first encounter (preparation wait 127 s), against 147 s at 9e0cf300's gate and 193 s at 01b161f3's.
+- Before the gate the gate account held 265.9 of 268.4 MB; at the owner's word the 147 gate conversations of
+  2026-12-02 and 2026-12-03 were deleted (138.3 MB after, 162.0 MB after the gate).
+- Records: the archive's group `gate-dfc6a379` (README, each pass's answers, the comparison).
+
 ## The US counties in the knowledgebase: 40 County columns join the county table instead of a same-named city or nothing; the 99 fresh dev questions on their 19 workbooks level, first answers 78 -> 77, after the owed retry 84 -> 84, every Retry clicked 88 -> 89 (2026-12-04)
 
 What changed (DECISIONS.md, same date): `db/sync/sync_counties.py` wrote 3,227 US counties and equivalents into
@@ -58,7 +76,7 @@ retry its mark owes / every Retry clicked):
 **Gates on the new vectors:** every hermetic suite (45, `tests.run_all`); live, `tests.test_world` 88 of 88 (with the
 new case: most of a column of Texas counties are the table's words), `tests.test_datasets` PASS, `tests.test_compose`
 47 of 47, `tests.test_nongeo` PASS, `tests.test_world_joins` 6 of 6, `tests.test_route_wired` PASS,
-`regress.run_regression --offline` PASS; the dev replay's cache-hit parity on messy (120), WikiTableQuestions
+`tests.test_geo` 71 of 71, `regress.run_regression --offline` PASS; the dev replay's cache-hit parity on messy (120), WikiTableQuestions
 (300) and DataBench (300) with no miss and no mismatch (the own-data selection reads no word vector). Fresh dev's
 replay was stopped at 175 of 507 for a production gate, one miss among them (FD-0057, a mortality workbook with no
 county): replayed alone it has none and matches its reference.

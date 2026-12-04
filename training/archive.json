@@ -259,6 +259,28 @@
    "restore": "archive",
    "weights": "none"
   },
+  "gate-dfc6a379": {
+   "bytes": 159801,
+   "exclude": [
+    "RESULTS_entry.md"
+   ],
+   "files": 8,
+   "note": "the Chrome-gate record of release dfc6a379 (2026-12-04), driven in the desktop app's browser: the README, each pass's answers (relay/KX.json existing, relay/KF.json fresh: question, columns, rows, reply, currency, status, mark, seconds), the comparison with 9e0cf300's passes and the real file's turn (relay/compare.json), the worker-timer script that kept a hidden pane's gate at speed (fast_timers.js), and the relay and its pages that carried them; the real file asked is regress/sets/fresh_dev/workbooks/nydoh_child_adult_care_food_program.csv",
+   "packed": "2026-12-04",
+   "packed_from": [
+    "prereasoner-scratch/gate-dfc6a379"
+   ],
+   "parts": [
+    {
+     "bytes": 13612,
+     "path": "gate-dfc6a379/part-0000.tar.zst",
+     "revision": "effa3d3dc9ddb9d64c4eb55f8608c2b327c3b722",
+     "sha256": "c85c94b55402b6421788312b0812b11192a3ca44816442a3b6dbed0887d661ba"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "injection-test": {
    "bytes": 407535027,
    "exclude": [],
