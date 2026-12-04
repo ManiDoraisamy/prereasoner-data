@@ -9,6 +9,24 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release 9e0cf300: the knowledgebase's names and keys with its rebuilt word vectors, no key between two tables of one schema, a hyphenated run of years; gate in the desktop app's browser, every answer as before (2026-12-04)
+
+- Engine `prereasoner-api-00458-reb` (Cloud Build 474e5286 of 9e0cf300 = 3936cf85 + c5ee2661, weights revision
+  ea3cf823), 100% of traffic through `infra/shift_traffic.sh`, its smoke job passed, both engine jobs on the image;
+  chat and Hosting unchanged. One release carried both changes: the build of 3936cf85 alone (11c27889) passed all four
+  stages and was deployed without traffic and its tag removed. The build before it, of 67e6b766 (dfc49a53), failed the
+  live product suite on `tests.test_nongeo`: the community seed stores "Charite" under the key "charit", which the new
+  vectors no longer record (fixed in 3936cf85; DECISIONS.md, 2026-12-03).
+- Driven in the desktop app's own browser (Claude in Chrome disconnected). The existing conversations' 78 answers:
+  78 word for word as 6c796a33's. Fresh conversations: 24 of 24 datasets, 102 answers, 102 word for word as
+  01b161f3's fresh pass, 97 of them also as 6c796a33's (whose 24th dataset did not run; its five answers here are
+  01b161f3's). None failed.
+- The real 2.0 MB file (fresh dev's `nydoh_child_adult_care_food_program.csv`) uploaded on the deployed site and asked
+  "How many participating sites statewide are certified as breastfeeding-friendly?": 627, right; the engine's total
+  147 s on a first encounter (preparation wait 78 s), against 193 s at 01b161f3's gate.
+- The gate account's storage after the gate: 265.9 of 268.4 MB; the next fresh pass needs room made first.
+- Records: the archive's group `gate-9e0cf300` (README, each pass's answers, the comparison).
+
 ## Release 6c796a33: the sign of a figure; gate in the desktop app's browser, the fresh pass one dataset short at the gate account's storage limit (2026-12-04)
 
 - Engine `prereasoner-api-00453-rej` (`engine@sha256:5458cfd7...`, Cloud Build ebb23094: build, regress-offline,
