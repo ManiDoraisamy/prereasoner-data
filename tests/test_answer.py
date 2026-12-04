@@ -305,6 +305,11 @@ def test_the_hitab_grader_reads_the_gold_list_at_its_decimals() -> None:
     assert eval_sets.hitab_grader([1.8])([[1.8461, "ratio"]])
     pair = eval_sets.hitab_grader(["Africa", 34.8])
     assert pair([[34.8], ["africa"]]) and not pair([["africa"], ["africa"]])
+    # "the percentages of women and of those aged 85 and over ... respectively": both values in one row, as a written
+    # query gives them, or after the row's label; one of the two, or a single value, is still wrong
+    both = eval_sets.hitab_grader([69.0, 67.9])
+    assert both([["69.0", "67.9"]]) and both([["positive", 69, 67.9]]) and not both([["69"]]) and not both([[69.0, 12.0]])
+    assert not eval_sets.hitab_grader([52.1])([["eastern ontario", 52.1]])
 
 
 def test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form() -> None:

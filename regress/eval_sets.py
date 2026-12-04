@@ -330,8 +330,7 @@ def hitab_grader(answer: list):
             return round(number, decimals) == round(target, decimals)
         return str(value).strip().lower() == str(truth).strip().lower()
 
-    def grade(rows) -> bool:
-        predicted = [row[0] for row in rows if row and row[0] not in (None, "")]
+    def matches(predicted) -> bool:
         if len(predicted) != len(gold):
             return False
         left = list(predicted)
@@ -341,6 +340,16 @@ def hitab_grader(answer: list):
                 return False
             left.pop(match)
         return True
+
+    def grade(rows) -> bool:
+        rows = [row for row in rows if row]
+        if matches([row[0] for row in rows if row[0] not in (None, "")]):
+            return True
+        # a gold of several values ("respectively") given in one row: its first or its last cells, as many as the gold
+        if len(gold) > 1 and len(rows) == 1:
+            cells = [cell for cell in rows[0] if cell not in (None, "")]
+            return matches(cells[:len(gold)]) or matches(cells[-len(gold):])
+        return False
     return grade
 
 

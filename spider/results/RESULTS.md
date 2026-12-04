@@ -30,6 +30,13 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   (70.4%), with every likely-wrong answer's Retry clicked 344 (68.8%): the written retry loses on these headers. A right
   reading is listed for 394 (78.8%) and none for 106. Haiku writing SQL 248 (49.6%), answering 375 (75.0%): the tables
   are small (a few hundred tokens) and their header lines defeat a written query, not a reading of the whole table.
+- **The grader corrected** (2026-12-04): a gold of several values ("the percentages of women and of those aged 85 and
+  over ... respectively") given in one row, as a written query gives it, was graded wrong; it is now read from the
+  row's first or last cells (`eval_sets.hitab_grader`, `tests/test_answer.py`), and every gold answer still grades
+  right (1,286 of 1,286). Haiku writing SQL replayed from its recorded calls, records
+  `regress/sets/public/records/2026-12-04-hitab-graded/`: 248 -> 256. The engine's records regraded on the 25
+  multi-value questions (its code has moved since, so no rerun): 5 first answers right that were graded wrong, all
+  likely correct with no retry: 343 / 357 / 349 of 500.
 
 ## Release 9e0cf300: the knowledgebase's names and keys with its rebuilt word vectors, no key between two tables of one schema, a hyphenated run of years; gate in the desktop app's browser, every answer as before (2026-12-04)
 
