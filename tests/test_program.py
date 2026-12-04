@@ -1748,6 +1748,29 @@ def test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column():
         assert coordinate("period", "2020") not in read_question(question, catalog, Decoder(catalog)).scores, question
 
 
+def test_two_years_joined_by_a_hyphen_are_the_ends_of_a_run_of_years():
+    """"average constant-dollar federal intramural r&d spending 2015-2019", "supply across 2022-2024" (fresh dev,
+    2026-12-04): a year with a hyphen beside it is read as no year, so the run's first year alone was read, as an
+    amount, and the reading held every year from it on. Two years joined by a hyphen, the second more than one after
+    the first, are both read as years, as the same run written with a dash or with "to" is, and the stated period
+    offers the run between them. Contrast: one year after the first is one school or fiscal year's name ("2025-2026"),
+    and a year and two digits ("2020-21") or a date's part is no year, all read as before."""
+    from engine.program.closed import stated_period_question
+    rows = [["Calendar Year", "Benefit payments"]] + [[float(1966 + i), 50000.5 + i] for i in range(60)]
+    catalog, table, _tables = _setup(rows)
+    for question, first, last in (("average benefit payments 2015-2019", "2015", "2019"),
+                                  ("total paid across 2022 - 2024", "2022", "2024")):
+        reading = read_question(question, catalog, Decoder(catalog))
+        assert reading.scores.get(coordinate("period", first)) == 0.9 and reading.scores.get(coordinate("period", last)) == 0.9, question
+        assert not any(name.startswith("number:") for name in reading.scores), "the run's years state no amount"
+        offered = set(stated_period_question({}, reading.scores, catalog, question).values())
+        assert coordinate("period", f"{first}-01-01..{last}-12-31") in offered, (question, sorted(offered))
+    for question in ("payments in 2025-2026", "paid in fiscal 2020-21", "paid on 2024-05-01", "payments 2019-2015"):
+        scores = read_question(question, catalog, Decoder(catalog)).scores
+        assert not any(name in scores for name in (coordinate("period", "2025"), coordinate("period", "2026"), coordinate("period", "2020"),
+                                                   coordinate("period", "2024"), coordinate("period", "2019"), coordinate("period", "2015"))), question
+
+
 def test_a_number_condition_may_be_an_equality():
     """"Are there any foods with zero calories?", "teams with exactly 3 wins" (DataBench dev yes/no): a number column of
     many values held no equality, so a stated number could only bound it. Equality is a number condition (COMPARE_OPS; the
@@ -3271,6 +3294,7 @@ TESTS = [
     test_the_planners_modules_are_imported_before_a_preparation_thread_starts,
     test_the_prior_candidate_order_reads_only_the_served_evidence,
     test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column,
+    test_two_years_joined_by_a_hyphen_are_the_ends_of_a_run_of_years,
     test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it,
     test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
     test_every_name_is_from_a_closed_list, test_forms_refuse_what_they_cannot_say, test_signs, test_printed_lines_are_read_by_label_and_never_added, test_shortest_label_first_and_unlabelled_printed_lines, test_a_column_filled_only_on_printed_lines_reads_them,

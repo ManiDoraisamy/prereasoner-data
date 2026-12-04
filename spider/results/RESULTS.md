@@ -9,6 +9,110 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A run of years written with a hyphen is read as its two years: fresh dev's five such questions 2 -> 5 right, as served and on the dev replay (2026-12-04)
+
+- **Was**: "average constant-dollar federal intramural r&d spending 2015-2019" was served the average of every year
+  from 2015 on, "likely correct"; "avg nurse anesthetist supply in alameda ccc region 2022-2033" and "... across
+  2022-2024" every year after 2022. The word reader reads no year that stands beside a hyphen (a date's part), so the
+  run's first year was read alone, as an amount, and the reading chose a comparison for it. The same run written with
+  a dash or with "to" was read as two years and offered as a period.
+- **Now** (`engine/program/words.py` `_YEAR_RUN`; DECISIONS.md, same date): two years joined by a hyphen, the second
+  more than one after the first, are both read as years. One year after the first is one school or fiscal year's name
+  ("2025-2026") and reads as before: 13 of fresh dev's 507 questions join two years with a hyphen that are no such run.
+- **Measured** on 01b161f3 without and with the rule. The five fresh dev questions that write such a run, as served as
+  the sidebar sends them (`regress/sets/dev_decisions/served_runs/2026-12-04-year-run/`): first answers, as served and
+  with every Retry clicked 2 -> 5 of 5 (FD-0442, FD-0529, FD-0531 won; all three were wrong under a correct mark;
+  FD-0101 and FD-0102, whose sheet holds the period "2005-2007" as a value, stay right). On the dev replay of the same
+  five: right 2 -> 5, a right reading listed for 3 -> 5; the set's reference holds their new rows (calls
+  `regress/sets/calls/2026-12-04-yearrun-freshdev.jsonl.gz`). The whole replay of fresh dev and messy on the commit:
+  every other row at parity but two. FD-0510's reference row was one recorded under the two threads' tokenizer race
+  (entries below name it): the same listing and the same question asked back, the choice's
+  probability 0.38 where two runs now give 0.26; its row holds that record. messy31 differed in its listing in the
+  whole run and matches its reference asked alone, as it does on 01b161f3; its row is left. No
+  question of messy, of the WikiTableQuestions and DataBench dev sets or of the demo set writes such a run; of
+  WikiTableQuestions' training find questions one does ("... in the period 1972-1979?") and stays right, its reading
+  the same. WikiTableQuestions writes one in 36 of 14,149 training questions and 11 of 4,344 test questions.
+
+## No key between two tables of one schema: the 37 fresh dev questions of the seven workbooks holding such tabs 28 -> 30 first answers, 31 -> 32 as served; 4 of 17 wrong keys gone and no right one (2026-12-04)
+
+- **Was**, on 01b161f3 as the sidebar sends each workbook: Louisiana's nonpublic school enrollment workbook (a tab a
+  year, 2005 to 2012, three columns added in 2010) took 2006's and 2008's site code as keys into 2010's tab; Utah's
+  fall enrollment workbook took its tab by school as keyed to its tab by district (31 of 32 header names the same);
+  the EPA's emissions workbook keyed one pollutant's tab to another's. Each key added the other tab's columns under
+  the tab's own names ("Site Code → Total Enrolled", 28 columns a tab), and readings took them: "the average of Total
+  Enrolled plus Site Code → Total Enrolled" (FD-0483 on e098b282). The sheet compiler already reads such tabs as one
+  family.
+- **Now** (`engine/relations.py` `_discover_fks`, `engine/sheet/families.py` `one_schema`; DECISIONS.md, same date): no
+  key is taken or asked about between two tables whose header names are one schema's by the compiler's family test.
+- **Measured** on 01b161f3 without and with the rule, the 37 fresh dev questions of the seven workbooks that hold two
+  such tabs, as served as the sidebar sends them (`regress/sets/dev_decisions/served_runs/2026-12-04-one-schema/`):
+  first answers 28 -> 30, as served 31 -> 32, every Retry clicked 32 -> 32; wrong under a correct mark 5 -> 5. Won:
+  FD-0475 (the three largest districts, read on the district's name again) and FD-0486; lost as served: FD-0470,
+  wrong first both times, very likely wrong and retried rightly before, likely correct and wrong after (its reading
+  names a third county). Messy as served, whose subscriptions workbook holds two exports 21 of 23 names alike: 110 /
+  112 / 110 of 120 both times, no answer or mark changed.
+- **Keys**: the key head as served on the held-out halves of Spider's and BIRD's training databases, eight readings
+  (`python -m training.keys.measure k8`): 1,458 right and 50 wrong, unchanged; on the real workbooks
+  (`--corpora sheets freshdev`): the Enron workbooks 2 right and 11 wrong, unchanged; fresh dev's workbooks 3 right,
+  17 -> 13 wrong, none unjudged. Of the 1,097 true keys between two tables of Spider's and BIRD's training databases
+  one lies between two tables of one schema (works_cycles' product subcategory and category, four of five names) and
+  four between two of one layout, which held no candidate before; 60 of their 7,034 table pairs are of one schema.
+  Spider's dev and test databases hold no such pair, nor does a demo dataset.
+- **Tried first, not kept**: the same test where the candidates are built (`key_pairs`, in place of its test of one
+  layout). The head counts a child's rival parents, and without the yearly tabs as rivals the HUD veterans workbook's
+  seven yearly tabs each became a key into its "change" tab, where only 2024's was: 6 keys no judge had read, and a
+  right answer's mark moved from likely correct to likely wrong (FD-0177). As served on the 37 questions it gave the
+  same 30 / 32 / 32.
+
+## The accuracy table as served on e098b282; fresh dev and messy on 01b161f3; as served, a request's links lose fresh dev 13 first answers its linkless replay gets and win 7 (2026-12-04)
+
+- **Measured** on release e098b282 (fresh dev as the sidebar sends it and messy: `regress.run_dev_decisions --served
+  --upload`, records `regress/sets/dev_decisions/served_runs/2026-12-03-e098b282/`; the unseen set's launch read,
+  `regress/sets/frozen_reads/2026-12-03-launch-e098b282.json`, totals only; the public sets, `regress.run_public
+  --run 2026-12-03-e098b282 --system prereasoner`, records `regress/sets/public/records/2026-12-03-e098b282/`).
+  Right, of the questions; the percentage and the distance from ninety percent in brackets. Gemini 4 Neon and Claude
+  Opus 5.5 alone as before. Messy, the public sets and the judge half were read while the knowledgebase's place rows
+  were being repaired (22:10 on 12-03 to 00:20 on 12-04, the entry below), fresh dev mostly before and the unseen
+  set wholly before.
+
+  | Set | Questions | 90% is | Engine alone | Retry very likely wrong (production) | Retry very likely wrong + likely wrong | Gemini 4 Neon alone | Claude Opus 5.5 alone |
+  |---|---|---|---|---|---|---|---|
+  | Fresh dev, round one | 176 | 159 | 162 (92.0%, +3) | 168 (95.5%, +9) | 169 (96.0%, +10) | 169 (96.0%, +10) | 166 (94.3%, +7) |
+  | Fresh dev, round two | 144 | 130 | 119 (82.6%, -11) | 129 (89.6%, -1) | 130 (90.3%, 0) | 133 (92.4%, +3) | 124 (86.1%, -6) |
+  | Fresh dev, round three find half | 187 | 169 | 135 (72.2%, -34) | 148 (79.1%, -21) | 154 (82.4%, -15) | 179 (95.7%, +10) | not measured |
+  | **Fresh dev, all** | 507 | 457 | 416 (82.1%, -41) | 445 (87.8%, -12) | 453 (89.3%, -4) | 481 (94.9%, +24) | not measured |
+  | Messy | 120 | 108 | 110 (91.7%, +2) | 113 (94.2%, +5) | 111 (92.5%, +3) | 109 (90.8%, +1) | 111 (92.5%, +3) |
+  | Unseen (read at the launch) | 208 | 188 | 137 (65.9%, -51) | 158 (76.0%, -30) | 165 (79.3%, -23) | 179 (86.1%, -9) | 181 (87.0%, -7) |
+  | DataBench test, within the upload limit | 450 | 405 | 351 (78.0%, -54) | 370 (82.2%, -35) | 381 (84.7%, -24) | 399 (88.7%, -6) | 404 (89.8%, -1) |
+  | WikiTableQuestions test sample | 1,000 | 900 | 762 (76.2%, -138) | 797 (79.7%, -103) | 818 (81.8%, -82) | 859 (85.9%, -41) | 841 (84.1%, -59) |
+  | **Public sets, total** | 1,450 | 1,305 | 1,113 (76.8%, -192) | 1,167 (80.5%, -138) | 1,199 (82.7%, -106) | 1,258 (86.8%, -47) | 1,245 (85.9%, -60) |
+
+  The public sets are where 553b6970 left them: a right reading is listed for 1,254 of the 1,450 (86.5%) and chosen
+  for 1,113 of those. Fresh dev's round three judge half, totals only
+  (`regress/sets/frozen_reads/2026-12-04-judge-e098b282.json`): 113 / 131 / 137 of 186. Against 8076ece6: fresh dev
+  411 / 438 / 445, the unseen set 132 / 158 / 169, the judge half 113 / 126 / 135.
+- **On 01b161f3** (the key head refitted on judged keys; records
+  `regress/sets/dev_decisions/served_runs/2026-12-04-01b161f3/`, after the knowledgebase's repair): fresh dev 418 /
+  445 / 455 (round one 162 / 167 / 169, round two 119 / 129 / 130, the find half 137 / 149 / 156), messy 110 / 112 /
+  110. Against e098b282, as served: FD-0480 and FD-0484 won, FD-0186 and FD-0486 lost; wrong under a correct mark 33
+  both times. Its other rows were not read: a release with the knowledgebase's rebuilt word vectors superseded it
+  within hours, and the next full table is read on the release that carries the two entries above.
+- **What a request's links cost.** Fresh dev's first answers on e098b282 as served, beside the dev replay of the same
+  workbooks as the sidebar sends them, which registers no link (`--upload sidebar` on 3993f76c's code, records
+  `regress/sets/dev_decisions/records/sidebar_3993f76c/`): right in both 409, in the replay alone 13, as served alone
+  7, in neither 78. The 13 are readings that took a column a link added or lost a condition beside one: a key between
+  two tabs of one schema (the entry above); a county column linked to the knowledgebase as a city, which adds the
+  city's population and country (Texas's expenditures by county, 147 of 254 cells matched; New York's births by
+  county, 58 of 65; Colorado's building permits by area, 198 of 359), after which "County is Collin, Dallas or
+  Denton" was read as County holds "and" (FD-0314), "in Allegany County" was dropped (FD-0506) and "jurisdictions
+  over 50,000 residents" was read on the knowledgebase's population in place of the sheet's own (FD-0493). The county
+  columns are the typed column head's to read and are not changed here.
+- **The 62 fresh dev questions not right as served on e098b282**, by the linkless sidebar replay's listing: a right
+  reading listed and not chosen for 21, none listed for 41, six of those the hospital workbook's, whose tab passes the
+  upload's 256 columns and is refused. About sixteen ask for the lines under a line that totals or averages them
+  (the states of a census division, the fields of a group, the categories under a tax) and are answered with that
+  line or with lines of two levels.
+
 ## The knowledgebase's names and keys repaired and its word vectors rebuilt: 25,673 cities named by their id are named, 0 rows or words fail the audit; the city table takes a floor; serving gates level (2026-12-04)
 
 - **What was wrong** (a read of production on 2026-12-03, before any write; DECISIONS.md, same date). Of 200,886

@@ -42,6 +42,7 @@ import numpy as np
 
 from engine.config import DATA_DIR
 from engine.numeric import canonical_decimal, parse_decimal, stored_as_numbers
+from engine.sheet.families import one_schema
 
 # One served question derives the same tables up to ten times (the decomposition probe, compose, the
 # delegate and its fallbacks): a 6-tab, 34,500-row subscriptions workbook spent 52 s of a request on FK
@@ -546,7 +547,10 @@ def discover_fks(tables, min_incl=0.9):
     """The tables' many-to-one keys: each child column's most probable parent at the key head's threshold or more; for a
     child with none, the parent the Decisions API chooses among its candidates at ASK_FLOOR or more that hold VALUE_FLOOR
     of its values (``decide_keys``). A key is ``mapped`` when fewer than ``min_incl`` of the child's distinct values equal a
-    parent value as the executed join compares them (its join reads ``key_mapping``)."""
+    parent value as the executed join compares them (its join reads ``key_mapping``). No key is taken, and none asked
+    about, between two tables of one schema (engine/sheet/families.py one_schema: the header names alike as the sheet
+    compiler's family test reads them): they are one export kept again, a tab a year or the same measures by school
+    and by district, and a key between them offers each tab every figure a second time as another tab's."""
     found = memoized("fks", lambda: (min_incl, content_key(tables)), lambda: _discover_fks(tables, min_incl),
                      table_cells(tables))
     return [dict(fk) for fk in found]
@@ -555,7 +559,10 @@ def discover_fks(tables, min_incl=0.9):
 def _discover_fks(tables, min_incl):
     threshold = key_head().threshold
     best, asks = {}, {}
-    held = key_probabilities(tables)
+    layouts = {table["name"]: layout(table["columns"]) for table in tables}
+    # The head weighs every candidate as it was fitted (a tab of the same schema is a rival parent of a third table's
+    # key); none between two tables of one schema is taken or asked about.
+    held = {pair: value for pair, value in key_probabilities(tables).items() if not one_schema(layouts[pair[0]], layouts[pair[2]])}
     for (child_table, child, parent_table, parent), (p, exact, _value) in held.items():
         slot = (child_table, child)
         if p >= threshold and (slot not in best or (p, parent_table, parent) > (best[slot][0], best[slot][1], best[slot][2])):

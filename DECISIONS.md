@@ -5,6 +5,41 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Two tables of one schema are one export kept again: no key is taken between them (2026-12-04)
+
+A workbook keeps one export again and again: a tab a year, a tab a month, the same measures by school, by district
+and by county. The sheet compiler reads such tabs as one family (`engine/sheet/families.py`: their header names alike
+at 0.8 or better, digits masked). The keys between a request's tables read only whether two layouts were equal, so a
+tab that gained a column was a candidate parent of the others, and the key head, taught on databases that "the same
+header, every value held" is a key, took it: Louisiana's nonpublic schools workbook, three columns added in its sixth
+year, had 2006's and 2008's site code keyed to 2010's tab, and each of those tabs was offered 28 columns named as its
+own ("Site Code → Total Enrolled").
+
+- **One definition.** `engine/sheet/families.py` `one_schema` is the family test over two sets of header names;
+  `engine/relations.py` `_discover_fks` reads it: a candidate between two tables of one schema is neither taken at
+  the head's threshold nor put to the Decisions API.
+- **At the decision, not at the candidates.** `key_pairs` still builds such a candidate and the head still weighs it:
+  the head counts the other parents that hold a child's values, and it was fitted with a tab of the same schema among
+  them. Leaving the candidates out was tried first and made keys elsewhere (seven yearly tabs each keyed to a summary
+  tab, where one was before, none of the six judged); spider/results/RESULTS.md, same date.
+- **What it gives up.** A question across two such tabs through a key ("the sites whose enrollment grew from 2005 to
+  2010") is not answered by a join; the family the compiler builds of the tabs, with the tab as a column, is where
+  that reading belongs. A true key between two tables of one schema is rare in databases: one of the 1,097 between
+  two tables of Spider's and BIRD's training databases.
+
+## Two years joined by a hyphen are the ends of a run of years (2026-12-04)
+
+The word reader (`engine/program/words.py`) reads no year that stands beside a hyphen: a hyphen beside four digits is a
+date's ("2024-05-01") or a fiscal year's ("2020-21"). So of "spending 2015-2019" the second year was read by nothing
+and the first as an amount, and the reading held "from 2015 on". Dates are generic semantics of the reader, as a
+pinned column and a list's marks are, and this is one more of their forms:
+
+- **A run.** Two years a hyphen joins, the second more than one after the first, are both read as years
+  (`_YEAR_RUN`, `_year_runs`), and neither as an amount; the stated period question then offers the run between them,
+  as it does for two years written with "to" or with a dash.
+- **Not a run.** One year after the first is one school, fiscal or season year's name ("2025-2026", "the 2023-2024
+  school year"), which a sheet holds as one value: read as before. So is a second year not later than the first.
+
 ## The key head's corpora hold real workbooks, where only a pair two judges read is a label; a head is promoted on what the person gets, not on its count of wrong keys (2026-12-04)
 
 The key head was fitted and measured on relational databases alone and serves spreadsheets. What `training/keys/`
