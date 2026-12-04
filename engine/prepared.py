@@ -1554,8 +1554,11 @@ def prepare_sheets_in_background(resolver, tables, conversation, vectors=True):
     # worker and by the question at once (engine.sheet from one end, engine.program from the other, each importing
     # the other's), one thread was handed engine.sheet.model half initialized and a process's first question
     # answered that it could not plan (the release build of a4b1a8da, 2026-12-03).
-    import engine.program.answer  # noqa: F401
-    import engine.sheet  # noqa: F401
+    try:
+        import engine.program.answer  # noqa: F401
+        import engine.sheet  # noqa: F401
+    except ModuleNotFoundError:     # no stock reader here (the public CI's environment installs no torch): nothing to race on
+        pass
 
     worker = threading.Thread(target=run, name="prepare-sheets", daemon=True)
     worker.start()
