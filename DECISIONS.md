@@ -5,6 +5,37 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A county is a row of the knowledgebase's administrative-entity table (2026-12-04)
+
+A column headed County fires the typed column head's `administrative territorial entity`; none of its 54 types is a
+county. That type's table was an arbitrary sample of its class (`db/sync/sync_entity.py fetch` keeps the first rows
+the query service returns) and held one of the 3,228 US counties, so none of a County column's cells was its word,
+`engine/kb_columns.py KbColumns.candidates` went on to the tables under the fired type, and the column joined the city
+table by the names counties share with cities (147 of Texas' 254). What the join then offered was a same-named city's
+figure: "County → population".
+
+- **The rows, not a rule** (the owner's choice, 2026-12-04, over a county type fitted into the head).
+  `db/sync/sync_counties.py` writes every US county and county-equivalent Wikidata holds into that table: an item of
+  the class "county or county-equivalent" or "county-equivalent", or of a class under one, that holds a FIPS 6-4 code
+  and is not dissolved (3,227 added; parishes, boroughs, independent cities and Puerto Rico's municipalities among
+  them), with its country, the state it lies in and its inception, and registers its word. The word vectors are
+  rebuilt from the words (weights revision `6b13f1f2`); the table's floor for a match by meaning moved from 0.92 to
+  0.95, no other table's moved. Trying a table under the fired type only when the head gives it one half, measured
+  the same day, stays unapplied: it dropped right joins where the head is as blind ("County Seat" read as a city at
+  0.005).
+- **What a County column is now.** Its cells are words of the table the head names, so `_route_table` joins it there
+  before it tries the city table. A bare county name ("BELL" for Bell County) is not the word's spelling and stands
+  below the floor by meaning; the Decisions API chooses among its nearest entities, as for every cell meaning leaves.
+  A name counties share ("Washington County", thirty of them) is one word: beside a routed state column the row's own
+  state picks the county (`_row_context`, as it picks a city), else the words' order does, as for any table.
+- **What the join reaches.** A non-place table reaches its country and that country's continent
+  (`engine/program/connected.py entity_world`), and the table holds no population. The join stops offering a city's
+  population as a county's; it does not offer the county's.
+- **What it leaves.** A full run of `sync_entity` for the type drops the table and writes its own sample again:
+  `sync_counties --apply` is run after one. The community seed holds no county rows until it is published again; an
+  install with these vectors and an older seed matches a County cell to a word its database has no row for, and the
+  column joins nothing, as it joined nothing right before.
+
 ## Two tables of one schema are one export kept again: no key is taken between them (2026-12-04)
 
 A workbook keeps one export again and again: a tab a year, a tab a month, the same measures by school, by district

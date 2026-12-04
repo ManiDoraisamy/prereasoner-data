@@ -829,6 +829,102 @@ def test_a_registered_word_carries_its_own_key_and_vector():
     assert word[:4] == ("Selim the Grim", "Selim I", "musician", "selimthegrim") and encoded == ["Selim the Grim"], (word, encoded)
 
 
+def _county(qid, name=None, **items):
+    """One county as the query service binds it: ``items`` are its country, state, within (entity ids) and inception."""
+    entity = "http://www.wikidata.org/entity/"
+    binding = {"x": {"value": entity + qid}}
+    if name is not None:
+        binding["name"] = {"value": name}
+    for key, value in items.items():
+        binding[key] = {"value": value if key == "inception" else entity + value}
+    return binding
+
+
+def test_a_county_row_is_its_name_its_country_and_the_state_it_lies_in():
+    """The administrative-entity table held one of the 3,228 US counties, so a column headed County joined the
+    city table by the names counties share with cities (24 columns of the fresh dev workbooks, 2026-12-04).
+    db/sync/sync_counties.py reads every county: its row is its label (an item with none is no row, and an id is no
+    name), its country and the U.S. state among the entities it lies in (another entity only where none is a state),
+    in the order of its id."""
+    from db.sync import sync_counties
+
+    found = [_county("Q487704", "Juneau", country="Q30", within="Q797"),
+             _county("Q108618", "Harris County ", country="Q30", state="Q1439", within="Q16861", inception="1836-01-01T00:00:00Z"),
+             _county("Q16861", "Q16861", country="Q30", within="Q99"),
+             _county("Q500", country="Q30")]
+    with patch.object(sync_counties, "wdqs", lambda query, **_how: found):
+        rows = sync_counties.counties()
+    assert rows == [{"qid": "Q108618", "name": "Harris County", "country": "Q30", "within": "Q1439", "inception": "1836-01-01T00:00:00Z"},
+                    {"qid": "Q487704", "name": "Juneau", "country": "Q30", "within": "Q797", "inception": None}], rows
+    for needed in ("wdt:P882", "wd:Q13360155", "wd:Q1188782", "wdt:P576"):      # a county's code, both classes, not dissolved
+        assert needed in sync_counties.QUERY, needed
+
+
+def test_the_county_sync_adds_the_counties_the_table_lacks_into_the_columns_it_has():
+    """A dry run reads and writes nothing. ``--apply`` writes the counties the table does not hold, into the columns the
+    table has (this one has none for the state), commits the rows, then registers their words; a row already there is
+    left as it is, so a second run and a run after a stopped one write only what is missing."""
+    import psycopg2.extras
+
+    from db.sync import sync_counties
+
+    counties = [{"qid": "Q108618", "name": "Harris County", "country": "Q30", "within": "Q1439", "inception": None},
+                {"qid": "Q110412", "name": "Travis County", "country": "Q30", "within": "Q1439", "inception": None}]
+    events = []
+
+    class Cursor:
+        def execute(self, sql, params=None):
+            events.append(sql.split(" ", 1)[0])
+            if "information_schema.columns" in sql:
+                self.rows = [("qid",), ("name",), ("country",), ("inception",)]
+            elif sql.startswith("SELECT qid"):
+                self.rows = [("Q108618",)]
+            else:
+                self.rows = [(2, 2)]
+
+        def fetchall(self):
+            return self.rows
+
+        def fetchone(self):
+            return self.rows[0]
+
+    class Connection:
+        autocommit = False
+
+        def cursor(self):
+            return Cursor()
+
+        def commit(self):
+            events.append("COMMIT")
+
+        def close(self):
+            events.append("CLOSE")
+
+    def execute_values(_cursor, sql, rows):
+        events.append(("INSERT", sql, rows))
+
+    def register_words(_cursor, table):
+        events.append(("WORDS", table))
+        return 1
+
+    def run(*arguments):
+        del events[:]
+        with patch.object(sync_counties, "counties", lambda: counties), patch.object(sync_counties, "connect", Connection), \
+                patch.object(sync_counties, "register_words", register_words), \
+                patch.object(psycopg2.extras, "execute_values", execute_values), \
+                patch.object(sys, "argv", ["sync_counties", *arguments]), contextlib.redirect_stdout(io.StringIO()):
+            assert sync_counties.main() == 0
+        return list(events)
+
+    assert run() == ["SELECT", "SELECT", "CLOSE"], events                       # the table's columns, its rows: no write
+    applied = run("--apply")
+    inserts = [event for event in applied if event[0] == "INSERT"]
+    assert len(inserts) == 1 and inserts[0][2] == [["Q110412", "Travis County", "Q30", None]], inserts
+    assert '("qid", "name", "country", "inception")' in inserts[0][1] and "ON CONFLICT (qid) DO NOTHING" in inserts[0][1]
+    words = ("WORDS", "administrative territorial entity")
+    assert applied.index(inserts[0]) < applied.index("COMMIT") < applied.index(words), applied   # the rows are kept first
+
+
 def test_an_item_is_named_in_english_then_the_language_neutral_label_never_by_its_id():
     """Wikidata keeps a name every language writes alike under ``mul`` and drops the English copy. The settlement sync
     read English alone and stored the id the label service binds for an item without one: 25,676 of 200,886
@@ -1024,6 +1120,8 @@ TESTS = [
     test_a_person_table_keeps_its_people_and_corrects_the_rest,
     test_a_synced_row_with_no_label_takes_the_cell_that_named_it,
     test_a_registered_word_carries_its_own_key_and_vector,
+    test_a_county_row_is_its_name_its_country_and_the_state_it_lies_in,
+    test_the_county_sync_adds_the_counties_the_table_lacks_into_the_columns_it_has,
     test_an_item_is_named_in_english_then_the_language_neutral_label_never_by_its_id,
     test_a_name_in_no_latin_script_keeps_its_own_key,
     test_city_words_follow_the_cities_table,

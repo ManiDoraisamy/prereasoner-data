@@ -100,6 +100,31 @@
    "restore": "repo",
    "weights": "none"
   },
+  "counties-20261204": {
+   "bytes": 49890444,
+   "exclude": [
+    "parts",
+    "parts_after",
+    "bundle",
+    "dry"
+   ],
+   "files": 30,
+   "note": "US counties into the knowledgebase, 2026-12-04: the Wikidata read (counties.json, counties_fetch.py), the words exported before the write, in the trial and after (words*.jsonl.gz), the rebuild and publish logs, the County columns' scans under the trial and the final vectors (counties_scan.py, scan.json, scan_final.json), the 99 fresh dev questions served before and after (served/, county_ids.txt), the FD-0270 trace, the gates' logs; the vectors themselves are weights revision 6b13f1f2 on the Hub, the trial's and the parts not packed",
+   "packed": "2026-12-04",
+   "packed_from": [
+    "prereasoner-scratch/counties-20261204"
+   ],
+   "parts": [
+    {
+     "bytes": 48533881,
+     "path": "counties-20261204/part-0000.tar.zst",
+     "revision": "c764fc51b425af44051c7deac223cdad4a4fb531",
+     "sha256": "ebe438b4f8eec86a1da984aea9286aea3dfba9c5494437dc753ad75f0f367b37"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "enron-derived": {
    "bytes": 2908894536,
    "exclude": [
@@ -481,6 +506,28 @@
    ],
    "restore": "repo",
    "weights": "all"
+  },
+  "keysapi-20261204": {
+   "bytes": 728403,
+   "exclude": [
+    "kb_words_before_ea3cf823"
+   ],
+   "files": 18,
+   "note": "the Decisions API in a table's preparation, 2026-12-04: keys with and without the API (training.keys.measure logs, test_compose and the demo gate without it, the served 34 questions with it and 12 without), the cell-value calls counted over demo and fresh dev (cell_calls.py, cell_calls.json), with_ask_floor.py; kb_words_before_ea3cf823 (weights revision 9750446c, on the Hub) not packed",
+   "packed": "2026-12-04",
+   "packed_from": [
+    "prereasoner-scratch/keys-api-off"
+   ],
+   "parts": [
+    {
+     "bytes": 106670,
+     "path": "keysapi-20261204/part-0000.tar.zst",
+     "revision": "044d98d5894d42aa3a0dec8427884c13bd0a3641",
+     "sha256": "3f5654c05d69809a7037eb330b5ca43b0d8475cdb0903fe1bd7ed7aa958063eb"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
   },
   "local-code": {
    "bytes": 18576005,

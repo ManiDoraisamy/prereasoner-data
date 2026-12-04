@@ -9,6 +9,118 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The US counties in the knowledgebase: 40 County columns join the county table instead of a same-named city or nothing; the 99 fresh dev questions on their 19 workbooks level, first answers 78 -> 77, after the owed retry 84 -> 84, every Retry clicked 88 -> 89 (2026-12-04)
+
+What changed (DECISIONS.md, same date): `db/sync/sync_counties.py` wrote 3,227 US counties and equivalents into
+production's `knowledgebase."administrative territorial entity"` (7,625 -> 10,852 rows; it held one of them) with their
+words, and the word vectors were rebuilt from the words (weights revision 6b13f1f2: 559,692 rows over 26 tables, the
+table's distinct surfaces 7,594 -> 9,553; its floor 0.92 -> 0.95, every other table's as it was).
+
+**Which columns' joins change** (`counties_scan.py`: every text column of the sets' workbooks, as serving reads them,
+whose candidate tables include that table, joined as `engine/knowledge_query.py _route_table` joins it, under the
+vectors in production and under the new ones; the Decisions API asked about the cells meaning leaves, live):
+
+| set | columns read | the table a candidate | change | from the city table | from no join | unchanged: state / city / country / none |
+|---|---|---|---|---|---|---|
+| fresh dev | 575 | 128 | 36 (19 workbooks) | 23 | 13 | 75 / 8 / 1 / 8 |
+| WikiTableQuestions | 710 | 106 | 4 | 3 | 1 | 5 / 44 / 27 / 26 |
+| demo | 94 | 12 | 0 | | | 0 / 10 / 2 / 0 |
+| messy | 128 | 6 | 0 | | | 2 / 0 / 3 / 1 |
+| DataBench | 154 | 8 | 0 | | | 1 / 4 / 2 / 1 |
+
+Every change is to the county table: Texas' "ANGELINA, ATASCOSA, BASTROP" (city at a share of 0.55 before, the county
+table at 0.83 now), California's "Alameda" columns, New York's, Pennsylvania's, Washington's and Utah's County
+columns, Florida's "Alachua County, Baker County", Alaska's boroughs and census areas. No column leaves the state or
+country table, and none of the demo's.
+
+**What the person gets**, the 99 fresh dev questions on the 19 workbooks with a changed column, as the web upload sends
+them, served on the live knowledgebase (`regress.run_dev_decisions --served --upload web`; first answer / after the
+retry its mark owes / every Retry clicked):
+
+| | first | after the owed retry | every Retry clicked |
+|---|---|---|---|
+| the vectors in production (ea3cf823) | 78 | 84 | 88 |
+| with the counties (6b13f1f2) | 77 | 84 | 89 |
+
+- First answers: 73 right both times, 4 won, 5 lost. A county filter is read where it was not: FD-0314 (the Senate's
+  salaries in Collin, Dallas and Denton counties: County is "COLLIN" or "DALLAS" or "DENTON", where "County holds" a
+  fragment was read before) and FD-0506 (Allegany County's fertility rate: County is "Allegany", no county before).
+- The other flips are the Decisions API choosing differently on requests that changed with their workbook's links,
+  not a reading of a county: FD-0144 asks whether Florida had more unique patients than California and was read the
+  other way round, on the VA workbook whose County/ Congressional District column now joins the county table.
+- FD-0270 (Kennewick or Pasco) was not planned once ("I couldn't reliably plan this combined analysis"): the reading
+  failed while another run asked the Decisions API on the same key. Served again on the same records it is answered
+  right (Kennewick, 89,220), as before the change; the measurement counts it lost.
+- No answer of the 99 read a column a link reached, before or after: no fresh dev question asks for a knowledgebase
+  fact (0 of 507 declare a link). The change stops a County column offering "County → population" of a same-named
+  city; it is a correctness hardening, not an accuracy gain.
+
+**Gates on the new vectors:** every hermetic suite (45, `tests.run_all`); live, `tests.test_world` 88 of 88 (with the
+new case: most of a column of Texas counties are the table's words), `tests.test_datasets` PASS, `tests.test_compose`
+47 of 47, `tests.test_nongeo` PASS, `tests.test_world_joins` 6 of 6, `tests.test_route_wired` PASS,
+`regress.run_regression --offline` PASS; the dev replay's cache-hit parity on messy (120), WikiTableQuestions
+(300) and DataBench (300) with no miss and no mismatch (the own-data selection reads no word vector). Fresh dev's
+replay was stopped at 175 of 507 for a production gate, one miss among them (FD-0057, a mortality workbook with no
+county): replayed alone it has none and matches its reference.
+
+What the join still lacks: the table holds no population, and a non-place table reaches its country and continent
+alone (`engine/program/connected.py entity_world`); a county's population is not offered.
+
+Records: the served runs' records, `regress/sets/dev_decisions/served_runs/2026-12-04-counties/`; the archive's group
+`counties-20261204` (the Wikidata read, the words exported before and after, both scans, the logs).
+
+## The Decisions API in a table's preparation, measured: without it the keys lose 241 of 1,458 held-out keys, the demo's own key and 7 live compose cases for 41 fewer wrong keys; about cell values it is asked 16,428 tokens a workbook at the mean, 91% of them in the column check (2026-12-04)
+
+The owner asked what keeping the API for keys costs against deleting it, which steps of a table's preparation ask the
+trained heads and which the API, and what the questions about cell values cost. Nothing served changed: the API stays
+where it is (the owner, the same day: keep it).
+
+**Which step asks whom** (`engine/relations.py`, `engine/kb_columns.py`, `engine/program/dates.py`):
+
+| step | trained head | Decisions API |
+|---|---|---|
+| a key between two request tables | the key head scores every candidate; taken at 0.95 | asked only about a candidate the head leaves between 0.05 and 0.95 whose parent holds 0.9 of the child's values; taken at 0.65 |
+| which knowledgebase table a column joins | the typed column head alone | never |
+| which knowledgebase row a cell is | its own name, then its nearest word by meaning at the table's floor | asked only about a cell both leave, among its 5 nearest entities; taken at 0.8 |
+| a date written in words, a table's scale | none | asked directly |
+
+The two are never asked at once about one thing: the head decides first and the API is asked about what it leaves.
+Production's timing lines over three days (2,567 requests): the key head 215 ms at the median where it ran (p90 1.3
+s), the keys' API call 374 ms where one was sent (153 requests; p90 0.9 s); the typed head 683 ms (p90 3.9 s), the
+cells' match by meaning 1.0 s (p90 1.8 s), the cells' API call 196 ms (p90 0.4 s); a whole request 2.6 s at the median.
+
+**Keys with and without the API** (the head in production, k7, taken at 0.95; without: `ASK_FLOOR` above 1 through
+`with_ask_floor.py`, nothing else changed), right / wrong:
+
+| | with the API | without |
+|---|---|---|
+| held-out halves of Spider and BIRD, the eight readings of 2026-12-03 (`training.keys.measure`) | 1,458 / 50 | 1,217 / 9 |
+| the same keys written by the parent's name (620) | 371 / 34 | 133 / 19 |
+| real workbooks (6 true keys) | 5 / 24 | 2 / 6 |
+| `tests.test_compose`, live | 47 passed | 40 passed, 7 failed |
+| the demo gate (`tests.test_datasets`, live) | passes | customers-orders finds no key between orders and customers; payment-commissions answers 1,059.90 for 1,082.41 |
+
+The head alone gives the demo's `orders.customer → customers.name` 0.14: a key a workbook writes by name is found
+only because the API is asked. Deleting the call trades 241 right keys of the databases, 238 of the name keys and
+three of a workbook's five for 41, 15 and 18 fewer wrong ones. The 34 fresh dev questions of the entry on keys written
+by name (below: the seven workbooks whose keys differ) were served with the API (first / after the owed retry / every
+Retry clicked: 23 / 24 / 25); the run without it was stopped at 12 of 34 for a production gate and not repeated, the
+decision being taken.
+
+**What the API is asked about cell values** (`cell_calls.py`: every request table of the 24 demo datasets and of
+fresh dev's 103 workbooks through `prepare_table`, each Decisions call counted with the tokens the API reports):
+
+| | workbooks that ask | calls | cells | tokens |
+|---|---|---|---|---|
+| the column check: are half of a column's cells the table's words (`KbColumns.shares`, 32 cells of a column, 128 when unsettled) | 89 of 127 | 800 | 9,119 | 1,902,731 |
+| every distinct value read for the join's mapping (`_resolve_world_qids`, the place resolvers) | 23 | 54 | 930 | 183,572 |
+
+A workbook costs 16,428 tokens at the mean, 3,666 at the median and 234,697 at the most (a station-count workbook of 75
+column checks); 38 workbooks ask nothing. The column check is 91% of the tokens and decides whether the column joins
+at all, so it runs before any question; the reading of every value, 9%, serves only a query that uses the join.
+
+Records: the archive's group `keysapi-20261204` (the logs, `cell_calls.json`, the scripts).
+
 ## The frontier models as black boxes, Haiku 5.5 as their stand-in, and HiTab's statistics tables: on HiTab the engine 338 / 352 / 344 of 500, Haiku answering 375 and writing SQL 248 (2026-11-30 to 2026-12-03)
 
 - **Black boxes** (owner, 2026-11-30: compare with the frontier asked for the answer, not only for SQL;

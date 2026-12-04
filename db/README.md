@@ -158,11 +158,13 @@ better city coverage.
 ```bash
 python db/sync/sync_entity.py --qid Q6256 --label country --max 1000   # bulk one type
 python db/sync/sync_entity.py --qid Q515 --label city --lazy "Kyoto"   # one entity for a maintainer
+python -m db.sync.sync_counties --apply                                  # every US county into "administrative territorial entity"
 ```
 
 These commands are sync/maintenance tools. They are never imported by the serving request
 path. After a per-type sync, rebuild `words` and any qid projections that depend on it before
-serving the new snapshot.
+serving the new snapshot. A bulk `sync_entity` run of the administrative territorial entity type
+writes its own sample of the class again: run `sync_counties --apply` after it.
 
 ### Source-owned reference sync
 

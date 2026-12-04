@@ -51,6 +51,13 @@ def main():
     ok("head: a column of hospitals is the hospital table", named[0][0] == "hospital", f"got={named[0]}")
     ok("head: a column of software names no knowledgebase table", named[1][0] is None, f"got={named[1]}")
     ok("words: most of the hospitals have a nearest hospital word", kb_columns().shares([(hospitals, "hospital")])[0] >= 0.5)
+    # A county is a row of the administrative-entity table (db/sync/sync_counties.py). The table held one of 3,228, so
+    # none of these cells, the County column of Texas' expenditures workbook (regress/sets/fresh_dev), was its word,
+    # and the column was joined to the city table by the names counties share with cities (2026-12-04).
+    counties = ["ANGELINA", "ATASCOSA", "BASTROP", "BELL", "BEXAR", "BRAZORIA", "BRAZOS", "CALDWELL", "CAMERON", "CHEROKEE",
+                "CHILDRESS", "COLLIN", "COMAL", "COOKE", "DALLAS", "DENTON"]
+    share = kb_columns().shares([(counties, "administrative territorial entity")])[0]
+    ok("words: most of a column of counties are administrative-entity words", share >= 0.5, f"share={share}")
 
     from regress.live_schema import live_schema, served
     sub = live_schema().name
