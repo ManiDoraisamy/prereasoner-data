@@ -736,6 +736,28 @@
    "restore": "archive",
    "weights": "only"
   },
+  "scratch-20261204": {
+   "bytes": 4131188,
+   "exclude": [],
+   "files": 178,
+   "note": "working records of 2026-12-03/04: the typed column head's audit notes and the key head's judging and fit logs (typed-audit, with FINDINGS.md), the gates on releases 01b161f3 and 6c796a33 driven in the desktop app's browser (READMEs, the relay that carried the gate's scripts and captures between browsers, its bundle), the thread collision's reproduction and timing scripts, the served comparison of key heads on fresh dev workbooks, the County columns' probe and scan (county_probe.py, below_scan.py and its result), and the drafted entries",
+   "packed": "2026-12-04",
+   "packed_from": [
+    "prereasoner-scratch/gate-a4b1a8da",
+    "prereasoner-scratch/gate-6c796a33",
+    "prereasoner-scratch/typed-audit"
+   ],
+   "parts": [
+    {
+     "bytes": 567797,
+     "path": "scratch-20261204/part-0000.tar.zst",
+     "revision": "ad76c4c309fd24ef9ba484962bcba458de05947b",
+     "sha256": "63eb15fce4cd4a377752d412c111ad8f24006e0d5721e4b78b080d6111b00d18"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "scratch-records": {
    "bytes": 323057396,
    "exclude": [
