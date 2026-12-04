@@ -294,6 +294,26 @@
    "restore": "repo",
    "weights": "all"
   },
+  "kb-names-20261203": {
+   "bytes": 96940153,
+   "exclude": [],
+   "files": 75,
+   "note": "the repair of the knowledgebase's names and keys, 2026-12-03/04 (DECISIONS.md, RESULTS.md): every row and word it changed as they were (before/: the id-named settlements, the country tables, Cities, Places, the city, country, state and hospital words; a word's stored vector is bge-small of its surface), the read-only scans that found each class, the names Wikidata gave (names_applied.json, with every label of the items it named from another language), each step's dry run and apply log, the one-off correction scripts, the 28-check verification after (verify_after.py, verify_after.txt), the words export the vectors were built from with its calibration and publish logs, and the serving gates' outputs (gates/)",
+   "packed": "2026-12-04",
+   "packed_from": [
+    "prereasoner-scratch/kb-names-20261203"
+   ],
+   "parts": [
+    {
+     "bytes": 46898937,
+     "path": "kb-names-20261203/part-0000.tar.zst",
+     "revision": "c2665b3fa1c8d3d6060c0f3c584fcd2cf0a5aac8",
+     "sha256": "b8901ac1cf155019e963dda277fb58ef547c1af03eb68e756d64fce303574f0c"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "kb-people-20261203": {
    "bytes": 794249,
    "exclude": [],

@@ -34,6 +34,12 @@ _YEAR = re.compile(r"(?<![\w/:-])(?<!\d[.,])((?:19|20)\d{2})(?![\w/:-]|[.,]\d)")
 # A year ending in 0 written with letters glued on ("the 1970s", "1800's", "1970er", "1970年代"): the ten or hundred years
 # it begins, which the stated period question offers (engine/program/closed.py); its digits are no amount.
 YEARS_FROM = re.compile(r"(?<![\w.,/:-])((?:1\d|20)\d0)['’]?(?=[^\W\d_])")
+# Two years joined by a hyphen, the second more than one after the first ("2015-2019", "2022 - 2033"): the two ends of a
+# run of years, each read as a year, as the same run written with a dash or with "to" is. A hyphen beside a year
+# otherwise leaves it unread (a date's part, "fiscal 2020-21"), and one year after the first is one school or fiscal
+# year's name ("2025-2026"), read as before. Until 2026-12-04 the run's first year alone was read, as an amount, and
+# the reading held every year from it on ("average spending 2015-2019": fresh dev, three questions of 507).
+_YEAR_RUN = re.compile(r"(?<![\w/:.,-])((?:19|20)\d{2})\s?-\s?((?:19|20)\d{2})(?![\w/:-]|[.,]\d)")
 _DATE_FORMS = re.compile(r"(?<![\w/.-])(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})|\d{4}[-/]\d{1,2}|\d{1,2}/\d{4})(?![\w/.-])")
 _NUMBER = re.compile(r"(?<![\w/.-])[$€£¥]?\d[\d,]*(?:\.\d+)?\s*%?")
 _TIME_STATED = re.compile(r"(?<![\w.:])" + DURATION.pattern + r"(?![\w:])")
@@ -67,6 +73,14 @@ def _periods(low: str, out: dict[str, float]) -> None:
             _span_score(period, out, 1.0)
     for match in (*_YEAR.finditer(low), *YEARS_FROM.finditer(low)):
         out.setdefault(coordinate(SLOT_PERIOD, match.group(1)), 0.9)
+    for match in _year_runs(low):
+        for year in match.groups():
+            out.setdefault(coordinate(SLOT_PERIOD, year), 0.9)
+
+
+def _year_runs(low: str) -> list:
+    """The runs of years the question writes with a hyphen (_YEAR_RUN): the second year more than one after the first."""
+    return [match for match in _YEAR_RUN.finditer(low) if int(match.group(2)) > int(match.group(1)) + 1]
 
 
 def _span_score(period, out: dict[str, float], score: float) -> None:
@@ -76,7 +90,7 @@ def _span_score(period, out: dict[str, float], score: float) -> None:
 
 def _numbers(low: str, out: dict[str, float]) -> None:
     """Numbers and times the question writes in digits. A date's digits and a year state no amount."""
-    taken = [match.span() for match in (*_DATE_FORMS.finditer(low), *_YEAR.finditer(low), *YEARS_FROM.finditer(low))]
+    taken = [match.span() for match in (*_DATE_FORMS.finditer(low), *_YEAR.finditer(low), *YEARS_FROM.finditer(low), *_year_runs(low))]
     for match in _TIME_STATED.finditer(low):     # "35:00": a time, read as a sheet's time cells are
         taken.append(match.span())
         out[coordinate(SLOT_NUMBER, number_text(duration_seconds(match.group(0))))] = NUMBER_ALONE

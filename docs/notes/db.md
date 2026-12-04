@@ -150,9 +150,9 @@ The bulk-population pipeline. Run order and per-script detail are in
 | `_conn.py` | the ONE Postgres connection helper (env-driven; see §6) |
 | `_embed.py` | bge-small embedder + `normalize_surface` + `pgvector_literal` (shared by the sync scripts) |
 | `import_dump.py` | imports the raw Wikidata world into `public.*` from the HF parquet dump (legacy); `ensure_schema` applies `db/init.sql`; resumable via `import_ckpt` |
-| `sync_wikidata.py` | imports the raw Wikidata world into `public.*` from WDQS as an offline release step; `--reset` applies `db/init.sql` first |
-| `build_world.py` | transforms `public.*` → the friendly `knowledgebase."Cities"/"Countries"/…` tables (TRUNCATE+INSERT; `init.sql` owns the DDL) |
-| `build_words.py` | builds the `knowledgebase."words"` resolution index (HNSW dropped during bulk load, rebuilt after) |
+| `sync_wikidata.py` | imports the raw Wikidata world into `public.*` from WDQS as an offline release step; `--reset` applies `db/init.sql` first. A name is an item's English label, else its language-neutral one (`mul`), never its id; `--names [--apply]` names the stored settlements that carry their id |
+| `build_world.py` | transforms `public.*` → the friendly `knowledgebase."Cities"/"Countries"/…` tables, each replaced in one transaction (a served read never sees one empty); `--only T …` rebuilds the named tables alone; `init.sql` owns the DDL |
+| `build_words.py` | builds the `knowledgebase."words"` resolution index (HNSW dropped during bulk load, rebuilt after); `--refresh-cities [--apply]` brings the city words in line with `"Cities"` in place, `--drop-copies [--apply]` removes the words that repeat another |
 | `build_u_s_state.py` | builds the aggregate qid-keyed `knowledgebase."u_s_state"` from `"States"` + `words` (no WDQS calls; see docs/notes/naming.md) |
 | `sync_types.py` | builds `knowledgebase."types"` from `db/sync/data/taxonomy.csv` (minimal P279 walker, cache at `db/sync/data/p279_cache.json`); sets `resolver_type` |
 | `sync_entity.py` | standalone offline Wikidata per-type/entity sync for maintainers; never imported by serving |

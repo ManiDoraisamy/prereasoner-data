@@ -17,8 +17,10 @@ seed the words index.
 Run:
   export KB_PG_HOST=... KB_PG_PASSWORD=...        # see db/sync/_conn.py
   python db/sync/build_world.py
+  python -m db.sync.build_world --only Cities Places     # only these tables, after a change to their staging rows
 """
 from __future__ import annotations
+import argparse
 from datetime import date
 
 try:
@@ -27,11 +29,6 @@ except ImportError:
     from ._conn import connect                    # imported as a package module
 
 SRC = "Wikidata synchronized snapshot"
-
-TRUNCATE = '''
-TRUNCATE knowledgebase."Cities", knowledgebase."Countries", knowledgebase."Places",
-         knowledgebase."Elements", knowledgebase."Continents", knowledgebase."States", knowledgebase."Country Aliases";
-'''
 
 # one row per settlement; is_primary = 1 where its population is the max for that (lowercased) name;
 # qid carried through so world grounding can join Cities by the stable key.
@@ -53,14 +50,14 @@ SELECT name, COALESCE(currency_code, ''), lower(COALESCE(currency_name, '')), CO
 FROM public.country WHERE name IS NOT NULL;
 '''
 
-# the canonical (most-populous) settlement per name, kind='city'
+# the canonical (most-populous) settlement per name, kind='city'; of two as populous, the lower qid
 POP_PLACES_CITIES = '''
 INSERT INTO knowledgebase."Places" (name, kind, lat, lng, hemisphere, population, updated_at, source)
 SELECT DISTINCT ON (lower(s.name)) s.name, 'city', s.lat, s.lng,
        CASE WHEN COALESCE(s.lat, 0) >= 0 THEN 'northern' ELSE 'southern' END,
        COALESCE(s.population, 0), %(stamp)s, %(src)s
 FROM public.settlement s WHERE s.name IS NOT NULL
-ORDER BY lower(s.name), COALESCE(s.population, 0) DESC;
+ORDER BY lower(s.name), COALESCE(s.population, 0) DESC, s.qid;
 '''
 # + country names that aren't already a place (centroid unknown -> 0,0), kind='country'
 POP_PLACES_COUNTRIES = '''
@@ -103,27 +100,59 @@ COUNTRY_ALIASES = [
 ]
 
 
-def main():
-    cn = connect(); cur = cn.cursor()
-    p = {"stamp": date.today().isoformat(), "src": SRC}
-    cur.execute(TRUNCATE); cn.commit()
-    cur.execute(POP_CITIES, p)
-    cur.execute(POP_COUNTRIES, p)
-    cur.execute(POP_PLACES_CITIES, p)
-    cur.execute(POP_PLACES_COUNTRIES, p)
-    cur.execute(POP_ELEMENTS, p)
-    cur.execute(POP_CONTINENTS, p)
-    cur.execute(POP_STATES, p)
+def _fill_aliases(cur, p):
     cur.execute(POP_ALIASES_SELF)
     cur.execute('SELECT name FROM knowledgebase."Countries"')
     have = {r[0] for r in cur.fetchall()}
     cur.executemany('INSERT INTO knowledgebase."Country Aliases" (alias, name) VALUES (%s, %s)',
                     [(a, n) for a, n in COUNTRY_ALIASES if n in have])   # only aliases whose canonical PK exists
-    cn.commit()
-    for t in ("Cities", "Countries", "Places", "Elements", "Continents", "States", "Country Aliases"):
-        cur.execute(f'SELECT count(*) FROM knowledgebase."{t}"')
-        print(f'  knowledgebase."{t}": {cur.fetchone()[0]}')
-    cn.close()
+
+
+# What fills each world table, in build order: Places reads the countries, the aliases read "Countries".
+FILL = {
+    "Cities": lambda cur, p: cur.execute(POP_CITIES, p),
+    "Countries": lambda cur, p: cur.execute(POP_COUNTRIES, p),
+    "Places": lambda cur, p: (cur.execute(POP_PLACES_CITIES, p), cur.execute(POP_PLACES_COUNTRIES, p)),
+    "Elements": lambda cur, p: cur.execute(POP_ELEMENTS, p),
+    "Continents": lambda cur, p: cur.execute(POP_CONTINENTS, p),
+    "States": lambda cur, p: cur.execute(POP_STATES, p),
+    "Country Aliases": _fill_aliases,
+}
+
+
+def rebuild(cn, tables=None):
+    """Replace the named world tables (all of them when none is named) from the staging tables, in one transaction:
+    a served read sees each table as it was until the commit, never empty or half filled (the tables were truncated
+    and committed empty before their rows were written, through 2026-12-03). Rows are deleted, not truncated, so no
+    read waits on the rebuild. Returns {table: rows}."""
+    tables = [t for t in FILL if tables is None or t in tables]
+    cur = cn.cursor()
+    p = {"stamp": date.today().isoformat(), "src": SRC}
+    try:
+        for t in tables:
+            cur.execute(f'DELETE FROM knowledgebase."{t}"')                 # nosec B608: a name of FILL
+            FILL[t](cur, p)
+        counts = {}
+        for t in tables:
+            cur.execute(f'SELECT count(*) FROM knowledgebase."{t}"')        # nosec B608: a name of FILL
+            counts[t] = cur.fetchone()[0]
+        cn.commit()
+    except Exception:
+        cn.rollback()
+        raise
+    return counts
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="+", choices=list(FILL), help="rebuild only these tables")
+    a = ap.parse_args()
+    cn = connect()
+    try:
+        for t, n in rebuild(cn, a.only).items():
+            print(f'  knowledgebase."{t}": {n}')
+    finally:
+        cn.close()
     print('world schema populated (tables + "... in the World" views).')
 
 

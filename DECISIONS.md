@@ -5,6 +5,41 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Two tables of one schema are one export kept again: no key is taken between them (2026-12-04)
+
+A workbook keeps one export again and again: a tab a year, a tab a month, the same measures by school, by district
+and by county. The sheet compiler reads such tabs as one family (`engine/sheet/families.py`: their header names alike
+at 0.8 or better, digits masked). The keys between a request's tables read only whether two layouts were equal, so a
+tab that gained a column was a candidate parent of the others, and the key head, taught on databases that "the same
+header, every value held" is a key, took it: Louisiana's nonpublic schools workbook, three columns added in its sixth
+year, had 2006's and 2008's site code keyed to 2010's tab, and each of those tabs was offered 28 columns named as its
+own ("Site Code → Total Enrolled").
+
+- **One definition.** `engine/sheet/families.py` `one_schema` is the family test over two sets of header names;
+  `engine/relations.py` `_discover_fks` reads it: a candidate between two tables of one schema is neither taken at
+  the head's threshold nor put to the Decisions API.
+- **At the decision, not at the candidates.** `key_pairs` still builds such a candidate and the head still weighs it:
+  the head counts the other parents that hold a child's values, and it was fitted with a tab of the same schema among
+  them. Leaving the candidates out was tried first and made keys elsewhere (seven yearly tabs each keyed to a summary
+  tab, where one was before, none of the six judged); spider/results/RESULTS.md, same date.
+- **What it gives up.** A question across two such tabs through a key ("the sites whose enrollment grew from 2005 to
+  2010") is not answered by a join; the family the compiler builds of the tabs, with the tab as a column, is where
+  that reading belongs. A true key between two tables of one schema is rare in databases: one of the 1,097 between
+  two tables of Spider's and BIRD's training databases.
+
+## Two years joined by a hyphen are the ends of a run of years (2026-12-04)
+
+The word reader (`engine/program/words.py`) reads no year that stands beside a hyphen: a hyphen beside four digits is a
+date's ("2024-05-01") or a fiscal year's ("2020-21"). So of "spending 2015-2019" the second year was read by nothing
+and the first as an amount, and the reading held "from 2015 on". Dates are generic semantics of the reader, as a
+pinned column and a list's marks are, and this is one more of their forms:
+
+- **A run.** Two years a hyphen joins, the second more than one after the first, are both read as years
+  (`_YEAR_RUN`, `_year_runs`), and neither as an amount; the stated period question then offers the run between them,
+  as it does for two years written with "to" or with a dash.
+- **Not a run.** One year after the first is one school, fiscal or season year's name ("2025-2026", "the 2023-2024
+  school year"), which a sheet holds as one value: read as before. So is a second year not later than the first.
+
 ## The key head's corpora hold real workbooks, where only a pair two judges read is a label; a head is promoted on what the person gets, not on its count of wrong keys (2026-12-04)
 
 The key head was fitted and measured on relational databases alone and serves spreadsheets. What `training/keys/`
@@ -91,6 +126,72 @@ held-out keys with 4 wrong, the Decisions API alone 299 with 12, the two togethe
   measures inside id ranges as keys (`order_items.qty -> warehouse.wh_id` 0.98, over its threshold).
 
 Measured: `spider/results/RESULTS.md`, 2026-12-03.
+
+## A knowledgebase row is named by a label, never by its id; a word is keyed to its own row, once (2026-12-03)
+
+The owner's order (2026-12-03), before serving's word vectors were rebuilt: find every mistake of the three kinds the
+person tables' repair had made and correct them first. The three were a lookup made with a name written otherwise than
+its source writes it, a lookup word that was no name of its row, and a row written with no name because Wikidata keeps
+its one name under the language-neutral `mul`, not English. Each was a class, found again across the knowledgebase:
+
+* **A row named by its own id.** `db/sync/sync_wikidata.py` asked the label service for English alone and stored what
+  it binds for an item without an English label, the item's id. 25,676 of 200,886 settlements were named so ("Q22905"
+  for Bradford, "Q1636" for Antipolo, "Q4035" for Osasco, "Q189074" for Harlem), in `public.settlement`,
+  `knowledgebase."city"`, `"Cities"`, `"Places"` and their words, and 12,003 settlements carried their administrative
+  entity's id as its name. `engine/knowledge.py` had been taught to pass such names over; the source was never
+  corrected. A name is now an item's English label, else its `mul` label (`NAME_LANGUAGES`, the one definition every
+  label read of `db/sync` and `training/kb_tables/typed_real.py` uses); an id is never stored as a name (`L`); an item
+  neither names takes the label most of its languages write, read first among Latin-script labels that carry no
+  bracketed qualifier (`name_of`); an item no language names is no row. `--names --apply` named the stored rows:
+  25,673 (1,757 by an English label, 1,300 by `mul`, 4,230 by another language's Latin-script label, 18,386 in their
+  own script: Russian rural settlements, Telugu villages, Arabic ones), 3 removed, 8,425 administrative entities.
+* **A lookup word keyed to another row, or to none.** City words were keyed to settlements by name, country and
+  population where the row's own id was at hand: of two settlements alike in all three, both words took one's id (207
+  cities, whose `"Cities"` rows carried the namesake's id too), and 199 settlements had no word. The union territory
+  and the former state of Jammu and Kashmir shared one id for the same reason. The override that named the Kingdom of
+  the Netherlands (Q29999) "Netherlands" gave it the name of the Netherlands' own row (Q55): one name, two rows, and
+  the Kingdom had no word. "IRI" stood under Eritrea, where Wikidata gives it to Iran. Serving's request-time fill
+  (removed 2026-09-04) had left 180 copies of city names and 26 of country names with no country, population or
+  primary mark, two under names no country row has ("Czech Republic", "People's Republic of China"), and four words of
+  a type with no table ("Lin" for Linz). Nearly every hospital's word was stored twice (22,967 of 48,753).
+  `db/sync/sync_entity.py` registered a cell as a word with the key and vector of the row's name, not its own. A city's
+  word now takes the id its `"Cities"` row carries; `build_words.py --refresh-cities` brings the stored city words in
+  line with `"Cities"` in place (`city_changes`) and `--drop-copies` removes every word that repeats another; a
+  registered word carries its own key and vector, and is written once. A name is its own row's before it is another
+  row's alias: "Denmark" was stored as Denmark's name and as an alias of the Kingdom of Denmark (so "Congo" under DR
+  Congo, "Bosnia" under Bosnia and Herzegovina), a key naming two countries, which the question reader passes over as
+  ambiguous (`engine/entities.py _resolve`); `country_altlabel_rows` leaves such an alias out and the three were
+  removed.
+* **A key that is not the name's.** `normalize_surface` kept Latin letters and digits alone, so every name in another
+  script had the empty key: none was found by its key, and any two counted as one name spelled otherwise, which for a
+  table whose floor admits only a cell's own name (city) made any Cyrillic cell its nearest Cyrillic word. Such a name
+  now keeps its own letters as its key (the three copies agree; every key that was not empty stands), and one
+  definition, `engine/embeddings.py same_name`, is what serving and the floors' calibration call a cell's own name.
+
+`build_world.py` replaces its tables in one transaction (they were truncated and committed empty before their rows were
+written) and rebuilds named tables alone (`--only`). `training/kb_tables/export.py` audits the words before it writes
+an export (a word that is its own item's id, a word stored twice, a word with no key) and writes none while one fails,
+so the vectors are never again built from words nobody read. `training/kb_tables/promote.py installed …` publishes
+and installs the vectors alone under the installed head. The rows as they were, the names written and every log are in
+the archive (group `kb-names-20261203`). After the repair a read of every class finds none left
+(`verify_after.py` in that group, 28 checks): 200,883 settlements, each with one name word keyed to it; 616,222 words
+where there were 639,410 (city 213,169 to 212,986, country 1,204 to 1,170, hospital 48,753 to 25,786). Four names made
+of punctuation alone (the band "!!!") have no key and are reached by meaning.
+
+A word's rows are read by more than the key the vectors record for it (`engine/kb_columns.py norms`: that key, the
+surface's own, and its canonical name's). The first release build of this change failed its product suite on one
+cell: five words registered under their row's name's key ("Charite" under "charit") had been given their own key in
+production and in the new vectors, and the build's database is the community seed, which still stores "charit"; for the
+same reason production, serving the vectors exported before, missed those five words from 00:20 to 03:55 on
+2026-12-04, when their keys were put back. The vectors and the database a serving process reads are not always one
+export (an install's seed is older; a corrected key is newer until the next vectors), so the read no longer depends on
+their agreeing. The five keys stay as the seed has them until the seed is published again.
+
+Not corrected here, found by the same reading: the typed tables are arbitrary samples of their classes
+(`sync_entity.py fetch` takes the first rows the query service returns, with no order), so `"film"` lacks 296 of the
+400 best-known films (Titanic, The Godfather, The Matrix; 181 of them because their one name is under `mul`) and
+`"musical group"` 146 of its 291 (The Beatles, ABBA, U2). The community seed still holds the id-named rows until it is
+published again, which is why `engine/knowledge.py` keeps passing id-shaped names over.
 
 ## The knowledgebase's person tables checked against Wikidata, row by row (2026-12-03)
 

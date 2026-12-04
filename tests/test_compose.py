@@ -242,6 +242,49 @@ def test_one_table_or_copies_of_one_export_profile_no_column_for_keys():
         relations._profile = real
 
 
+def test_tabs_of_one_schema_hold_no_key_between_them():
+    """Two tabs whose header names are one schema's (engine/sheet/families.py one_schema, the sheet compiler's family
+    test: a later year's tab with a column added) are one export kept again, never parent and child: no key between
+    them is taken, and the Decisions API is asked about none, however probable the head holds it. Fresh dev's nonpublic
+    schools workbook, a tab a year with three columns added in 2010, took 2006's and 2008's site code as keys into
+    2010's, and each tab was offered every figure a second time ("Site Code → Total Enrolled"); the enrollment
+    workbook's tab by school was keyed to its tab by district, 31 of 32 columns the same (2026-12-04). The head still
+    weighs such a candidate, as it was fitted. Contrast: each tab's county is still keyed to the table of counties."""
+    from engine import relations
+    columns = ["Site", "County", "Meals", "Snacks", "Suppers"]
+    sites = {"name": "sites", "columns": columns,
+             "rows": [[f"S{n:02d}", ("Kings", "Queens", "Bronx")[n % 3], 10 + n, n, 2 * n] for n in range(9)]}
+    later = {"name": "sites 2025", "columns": [*columns, "Breakfasts"],
+             "rows": [[f"S{n:02d}", ("Kings", "Queens", "Bronx")[n % 3], 20 + n, n, 3 * n, 5] for n in range(11)]}
+    counties = {"name": "counties", "columns": ["County", "Region"],
+                "rows": [["Kings", "NYC"], ["Queens", "NYC"], ["Bronx", "NYC"]]}
+    tables = [sites, later, counties]
+    asked = []
+    real = relations.key_probabilities, relations.decide_keys
+
+    def decide(_tables, asks):
+        asked.append(dict(asks))
+        return {}
+
+    def found(held):
+        relations.key_probabilities, relations.decide_keys = (lambda _tables: held), decide
+        try:
+            return {(fk["from_table"], fk["from_col"], fk["to_table"], fk["to_col"]) for fk in relations._discover_fks(tables, 0.9)}
+        finally:
+            relations.key_probabilities, relations.decide_keys = real
+
+    county_keys = {("sites", "County", "counties", "County"), ("sites 2025", "County", "counties", "County")}
+    held = {key: (0.97, 1.0, 1.0) for key in county_keys}
+    assert found({**held, ("sites", "Site", "sites 2025", "Site"): (0.99, 1.0, 1.0)}) == county_keys
+    # below the head's threshold it is a candidate the API would be asked about: it is not asked
+    assert found({**held, ("sites", "Site", "sites 2025", "Site"): (0.5, 1.0, 1.0)}) == county_keys
+    assert not any(asks for asks in asked), asked
+    # contrast: the same probability between tables of two schemas is taken, or asked about
+    assert ("sites", "Site", "counties", "County") in found({("sites", "Site", "counties", "County"): (0.99, 1.0, 1.0)})
+    found({("sites", "Site", "counties", "County"): (0.5, 1.0, 1.0)})
+    assert asked[-1] == {("sites", "Site"): [("counties", "County")]}, asked[-1]
+
+
 def test_name_signaled_foreign_keys_still_resolve():
     # Contrastive: the name-signal requirement must NOT over-reject real FKs. An id-named FK (shops.city_id ->
     # cities.id) and the relationship-named STRING FK (orders.customer -> customers.name) both carry name evidence.
@@ -1191,6 +1234,7 @@ TESTS = [
     test_a_measure_inside_an_id_range_is_told_from_a_reference_by_its_header,
     test_tabs_with_the_same_columns_are_not_foreign_keys_of_each_other,
     test_one_table_or_copies_of_one_export_profile_no_column_for_keys,
+    test_tabs_of_one_schema_hold_no_key_between_them,
     test_name_signaled_foreign_keys_still_resolve,
     test_foreign_key_names_keep_the_referenced_entity_namespace,
     test_explicit_relationship_prevents_a_competing_inferred_parent,

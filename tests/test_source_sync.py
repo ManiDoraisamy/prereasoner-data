@@ -776,14 +776,259 @@ def test_a_synced_row_with_no_label_takes_the_cell_that_named_it():
             contextlib.redirect_stdout(io.StringIO()):
         sync_entity._PROPS_CACHE.clear()
         sync_entity.ensure_entity("Q179257", "Q639669", "Timbaland")
-    insert = next(params for sql, params in written if sql.startswith('INSERT INTO knowledgebase."musician"'))
-    assert insert == ["Q179257", "Timbaland"], insert
-    assert "mul" in sync_entity.LABEL_LANGUAGES and "en" in sync_entity.LABEL_LANGUAGES
+        insert = next(params for sql, params in written if sql.startswith('INSERT INTO knowledgebase."musician"'))
+        assert insert == ["Q179257", "Timbaland"], insert
+        assert "mul" in sync_entity.LABEL_LANGUAGES and "en" in sync_entity.LABEL_LANGUAGES
+        # No label and no cell: an id is no name, so no row and no word are written.
+        del written[:]
+        try:
+            sync_entity.ensure_entity("Q1", "Q639669")
+            raise AssertionError("a row was named by its id")
+        except ValueError:
+            pass
+        assert not any(sql.startswith("INSERT") for sql, _params in written), written
+
+
+def test_a_registered_word_carries_its_own_key_and_vector():
+    """A row synced for the cell 'Selim i' was registered under that surface with the key and vector of the row's
+    name, 'Bayezid II' (2026-12-03): a lookup by the cell's own key missed the word its surface spelled. A word's
+    key and vector are its surface's."""
+    from db.sync import sync_entity
+
+    written, encoded = [], []
+
+    class Cursor:
+        def execute(self, sql, params=None):
+            written.append((sql, params))
+            self.result = [("musician",)] if "FROM knowledgebase.\"types\"" in sql else []
+
+        def fetchone(self):
+            return self.result[0] if self.result else None
+
+        def fetchall(self):
+            return [("qid",), ("name",)] if "information_schema.columns" in written[-1][0] else []
+
+    class Connection:
+        autocommit = False
+
+        def cursor(self):
+            return Cursor()
+
+    class Embedder:
+        def encode(self, texts):
+            encoded.extend(texts)
+            return [[0.0]] * len(texts)
+
+    with patch.object(sync_entity, "_pg", lambda: Connection()), patch.object(sync_entity, "discover", lambda qid: []), \
+            patch.object(sync_entity, "fetch_one", lambda eqid, props: {"qid": eqid, "name": "Selim I"}), \
+            patch.object(sync_entity.Embedder, "get", classmethod(lambda cls: Embedder())), \
+            contextlib.redirect_stdout(io.StringIO()):
+        sync_entity._PROPS_CACHE.clear()
+        sync_entity.ensure_entity("Q134817", "Q639669", "Selim the Grim")
+    word = next(params for sql, params in written if 'INTO knowledgebase."words"' in sql)
+    assert word[:4] == ("Selim the Grim", "Selim I", "musician", "selimthegrim") and encoded == ["Selim the Grim"], (word, encoded)
+
+
+def test_an_item_is_named_in_english_then_the_language_neutral_label_never_by_its_id():
+    """Wikidata keeps a name every language writes alike under ``mul`` and drops the English copy. The settlement sync
+    read English alone and stored the id the label service binds for an item without one: 25,676 of 200,886
+    settlements, Bradford (Q22905) among them, were named by their id, and 12,003 carried their administrative
+    entity's id as its name (2026-12-03). A label is read in English, then mul; an id is never a name; a settlement
+    neither names takes the name most of its languages write, in Latin script where any does; one no language names
+    is no row."""
+    from db.sync import sync_wikidata as sw
+
+    assert sw.name_of({"en": "Bradford", "mul": "Bradford City"}) == "Bradford"
+    assert sw.name_of({"mul": "Bradford", "ru": "Брэдфорд"}) == "Bradford"
+    assert sw.name_of({"en-gb": "Hull", "ru": "Халл"}) == "Hull"
+    assert sw.name_of({"ru": "Старые Турдаки", "de": "Staryje Turdaki", "nl": "Staryje Turdaki", "fr": "Starye Tourdaki"}) \
+        == "Staryje Turdaki"
+    assert sw.name_of({"ru": "Ивановка", "uk": "Іванівка", "tt": "Ивановка"}) == "Ивановка"
+    assert sw.name_of({"ceb": "Ivanovka", "sv": "Iwanowka"}) == "Ivanovka"          # a tie: the first language
+    # a label that carries a page title's bracketed qualifier is passed over while another carries none
+    assert sw.name_of({"ca": "Volodino (Tomsk)", "ce": "Володино", "nb": "Volodino"}) == "Volodino"
+    assert sw.name_of({"ceb": "Huangcun (kapital sa baranggay)", "gan": "黄村镇", "ja": "黄村鎮", "wuu": "黄村镇"}) == "黄村镇"
+    assert sw.name_of({"te": "చెన్నారం (కోస్గి)"}) == "చెన్నారం (కోస్గి)"
+    assert sw.name_of({}) is None
+    for template in (sw.COUNTRY_Q, sw.CURRENCY_Q, sw.ELEMENT_Q, sw.SETTLE_TMPL, sw.SETTLE_C_TMPL):
+        assert 'wikibase:language "en,mul"' in sw._query(template), template
+    assert "Kingdom of the Netherlands" not in sw.NAME_FIX            # it took the name of the Netherlands' own row
+
+    entity = "http://www.wikidata.org/entity/"
+
+    def binding(qid, label, admin, admin_label):
+        return {"s": {"value": entity + qid}, "sLabel": {"value": label}, "pop": {"value": "293277"},
+                "country": {"value": entity + "Q145"}, "countryLabel": {"value": "United Kingdom"},
+                "admin": {"value": entity + admin}, "adminLabel": {"value": admin_label}}
+
+    rows = sw.settlements_from([binding("Q22905", "Q22905", "Q163", "Q163"), binding("Q84", "London", "Q23306", "Greater London"),
+                                binding("Q999", "Q999", "Q23306", "Greater London")], set())
+    assert [(r["qid"], r["name"], r["admin"]) for r in rows] == [
+        ("Q22905", None, None), ("Q84", "London", "Greater London"), ("Q999", None, "Greater London")], rows
+    asked = []
+
+    def labels_of(qids):
+        asked.append(sorted(qids))
+        return {"Q22905": {"mul": "Bradford", "ru": "Брэдфорд"}, "Q163": {"de": "Yorkshire", "fr": "Yorkshire", "ru": "Йоркшир"},
+                "Q999": {}}
+
+    with patch.object(sw, "labels_of", labels_of):
+        named = sw.name_rows(rows)
+        assert sw.name_rows([dict(named[1])]) == [named[1]]                 # every row named: Wikidata is not asked
+    assert asked == [["Q163", "Q22905", "Q999"]], asked
+    assert [(r["qid"], r["name"], r["admin"]) for r in named] == [
+        ("Q22905", "Bradford", "Yorkshire"), ("Q84", "London", "Greater London")], named
+
+
+def test_a_name_in_no_latin_script_keeps_its_own_key():
+    """The key kept Latin letters and digits alone, so every name in another script had the empty key: none was found
+    by its key, and any two counted as one name spelled otherwise (53 stored words, 2026-12-03). Such a name keeps
+    its own letters; every other key stands as it was. The three copies of the key agree."""
+    from db.sync._normalize import normalize_surface as sync_key
+    from engine.embeddings import normalize_surface as engine_key, same_name
+    from training.lib.embedder import normalize_surface as training_key
+
+    for written, key in (("The U.S.", "us"), ("New York", "newyork"), ("São Paulo", "sopaulo"), ("Charité", "charit"),
+                         ("Москва", "москва"), ("МОСКВА", "москва"), ("東京", "東京"), ("Москва 2", "2"), ("—", ""), (None, "")):
+        assert sync_key(written) == engine_key(written) == training_key(written) == key, (written, engine_key(written))
+    assert same_name("МОСКВА", "Москва") and same_name("U.S.A.", "usa")
+    assert not same_name("Москва", "Казань") and not same_name("—", "…") and not same_name("", "")
+
+
+def test_city_words_follow_the_cities_table():
+    """The city words are brought in line with "Cities" without a rebuild: a city renamed in staging (Bradford, stored
+    as 'Q22905') has its name word renamed and its other words pointed at the new name; of two cities alike in name,
+    country and population, both words carried one qid and the other city had no word (207 cities): the second
+    name word goes and the wordless city gains its own; a copy the request-time fill left with no country or
+    population goes; a word of no city goes; a city whose words stand is not written."""
+    from db.sync.build_words import city_changes
+
+    def row(qid, name, country, population, primary):
+        return name, {"qid": qid, "name": name, "country": country, "population": population, "is_primary": primary}
+
+    cities = dict([("Q22905", row("Q22905", "Bradford", "United Kingdom", 293277, 1)),
+                   ("QA", row("QA", "Arlington", "United States", 46308, 1)),
+                   ("QB", row("QB", "Arlington", "United States", 46308, 1)),
+                   ("Q1156", row("Q1156", "Mumbai", "India", 15414288, 1)),
+                   ("Qtown", row("Qtown", "Bradford", "United States", 8000, 0))])
+    name = lambda country, population, primary, named: {"name": named, "country": country, "population": population,
+                                                        "is_primary": primary}
+    stored = [
+        (1, "Q22905", "Q22905", "Q22905", "United Kingdom", True, name("United Kingdom", 293277, 1, "Q22905")),
+        (2, "Bradford, Yorkshire", "Q22905", "Q22905", "United Kingdom", True,
+         {"country": "United Kingdom", "population": 293277, "alias_of": "Q22905"}),
+        (3, "Arlington", "Arlington", "QA", "United States", True, name("United States", 46308, 1, "Arlington")),
+        (4, "Arlington", "Arlington", "QA", "United States", True, name("United States", 46308, 1, "Arlington")),
+        (5, "Mumbai", "Mumbai", "Q1156", "India", True, name("India", 15414288, 1, "Mumbai")),
+        (6, "Bombay", "Mumbai", "Q1156", "India", True, {"country": "India", "population": 15414288, "alias_of": "Mumbai"}),
+        (7, "Mumbai", "Mumbai", "Q1156", None, None, None),
+        (8, "Atlantis", "Atlantis", "Qgone", "Greece", True, name("Greece", 1, 1, "Atlantis")),
+        (9, "Bradford", "Bradford", "Qtown", "United States", True, name("United States", 8000, 1, "Bradford")),
+    ]
+    drop, rename, rekey, add = city_changes(cities, stored)
+    assert sorted(drop) == [4, 7, 8], drop
+    assert rename == [(1, "Bradford", cities["Q22905"][1])], rename
+    assert rekey == [(2, "Bradford", "United Kingdom", True, {"country": "United Kingdom", "population": 293277, "alias_of": "Bradford"}),
+                     (9, "Bradford", "United States", False, cities["Qtown"][1])], rekey
+    assert add == [("Arlington", cities["QB"][1])], add
+    settled = [(1, "Bradford", "Bradford", "Q22905", "United Kingdom", True, cities["Q22905"][1]),
+               (2, "Bradford, Yorkshire", "Bradford", "Q22905", "United Kingdom", True, rekey[0][4]),
+               (3, "Arlington", "Arlington", "QA", "United States", True, cities["QA"][1]),
+               (10, "Arlington", "Arlington", "QB", "United States", True, cities["QB"][1]),
+               (5, "Mumbai", "Mumbai", "Q1156", "India", True, cities["Q1156"][1]),
+               (6, "Bombay", "Mumbai", "Q1156", "India", True, stored[5][6]),
+               (9, "Bradford", "Bradford", "Qtown", "United States", False, cities["Qtown"][1])]
+    assert city_changes(cities, settled) == ([], [], [], []), city_changes(cities, settled)
+
+
+def test_a_name_is_its_own_countrys_before_it_is_anothers_alias():
+    """'Denmark' is the name of Denmark and an alias of the Kingdom of Denmark. Stored as both, the key named two
+    countries and the question reader passed it over as ambiguous (so 'Congo', 'Bosnia'; 2026-12-03). An alias that
+    is another country's own name is not registered; every other alias is."""
+    from db.sync import build_words
+
+    class Cursor:
+        def execute(self, sql, params=None):
+            pass
+
+        def fetchall(self):
+            return [("Q35", "Denmark"), ("Q756617", "Kingdom of Denmark"), ("Q55", "Netherlands")]
+
+    entity = "http://www.wikidata.org/entity/"
+    aliases = [("Q756617", "Denmark"), ("Q756617", "Danish Realm"), ("Q35", "Danmark"), ("Q55", "Holland"), ("Q55", "the Netherlands")]
+    with patch.object(build_words, "wdqs", lambda query, **kw: [{"c": {"value": entity + qid}, "alias": {"value": alias}}
+                                                              for qid, alias in aliases]):
+        rows = build_words.country_altlabel_rows(Cursor())
+    assert [(alias, name) for alias, name, _type, _props in rows] == [
+        ("Danish Realm", "Kingdom of Denmark"), ("Danmark", "Denmark"), ("Holland", "Netherlands"),
+        ("the Netherlands", "Netherlands")], rows
+
+
+def test_world_tables_are_replaced_in_one_transaction():
+    """The world tables were truncated and committed empty before their rows were written, so a question asked during a
+    rebuild read no city (through 2026-12-03). A rebuild deletes and refills each table in one transaction, the tables
+    named alone, and writes nothing when a statement fails."""
+    from db.sync import build_world
+
+    class Cursor:
+        def __init__(self, log, fail):
+            self.log, self.fail = log, fail
+
+        def execute(self, sql, params=None):
+            sql = " ".join(sql.split())
+            if self.fail and self.fail in sql:
+                raise RuntimeError("no such table")
+            self.log.append(sql[:60])
+
+        def executemany(self, sql, rows):
+            self.log.append(" ".join(sql.split())[:60])
+
+        def fetchone(self):
+            return (7,)
+
+        def fetchall(self):
+            return []
+
+    class Connection:
+        def __init__(self, fail=None):
+            self.log, self.fail = [], fail
+
+        def cursor(self):
+            return Cursor(self.log, self.fail)
+
+        def commit(self):
+            self.log.append("COMMIT")
+
+        def rollback(self):
+            self.log.append("ROLLBACK")
+
+    cn = Connection()
+    assert build_world.rebuild(cn, ["Places", "Cities"]) == {"Cities": 7, "Places": 7}
+    assert cn.log.count("COMMIT") == 1 and cn.log[-1] == "COMMIT" and not any("TRUNCATE" in sql for sql in cn.log), cn.log
+    assert [sql.split(" (")[0] for sql in cn.log if sql.startswith(("DELETE", "INSERT"))] == [
+        'DELETE FROM knowledgebase."Cities"', 'INSERT INTO knowledgebase."Cities"',
+        'DELETE FROM knowledgebase."Places"', 'INSERT INTO knowledgebase."Places"', 'INSERT INTO knowledgebase."Places"'], cn.log
+    assert "s.qid" in build_world.POP_PLACES_CITIES.split("ORDER BY")[1]         # of two as populous, one, always the same
+    whole = Connection()
+    assert list(build_world.rebuild(whole)) == list(build_world.FILL)
+    failing = Connection(fail='"Country Aliases"')
+    try:
+        build_world.rebuild(failing)
+        raise AssertionError("a failed rebuild was committed")
+    except RuntimeError:
+        pass
+    assert failing.log[-1] == "ROLLBACK" and "COMMIT" not in failing.log, failing.log
 
 
 TESTS = [
     test_a_person_table_keeps_its_people_and_corrects_the_rest,
     test_a_synced_row_with_no_label_takes_the_cell_that_named_it,
+    test_a_registered_word_carries_its_own_key_and_vector,
+    test_an_item_is_named_in_english_then_the_language_neutral_label_never_by_its_id,
+    test_a_name_in_no_latin_script_keeps_its_own_key,
+    test_city_words_follow_the_cities_table,
+    test_a_name_is_its_own_countrys_before_it_is_anothers_alias,
+    test_world_tables_are_replaced_in_one_transaction,
     test_embed_missing_embeds_only_the_rows_without_an_embedding,
     test_source_downloads_require_absolute_https_urls,
     test_iana_parser_preserves_source_boundaries,

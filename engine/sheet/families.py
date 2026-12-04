@@ -39,6 +39,13 @@ def _alike(a: set[str], b: set[str]) -> bool:
     return bool(a) and bool(b) and len(a & b) / len(a | b) >= _MATCH
 
 
+def one_schema(a, b) -> bool:
+    """Whether two tables' header names are one schema's: alike at _MATCH or better with digits masked, the test that
+    merges tabs into a family. The keys between a request's tables read it too (engine/relations.py discover_fks): two
+    tables of one schema are one record kept again, by year or by level, never parent and child."""
+    return _alike({_mask(str(name)) for name in a}, {_mask(str(name)) for name in b})
+
+
 def _member_cell(line: Line, name: str) -> Cell:
     """The member's name as a cell of the merged table; column 0 says it comes from the tab, not from a cell on it."""
     period = parse_period(name)

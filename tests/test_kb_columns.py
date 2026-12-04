@@ -126,6 +126,68 @@ def test_a_cell_reaches_its_nearest_word_by_meaning():
     assert found["INDIA!"][1] < 0.9 and found["Inde"][1] >= 0.9, found
 
 
+def test_a_cell_in_no_latin_script_is_no_other_names_spelling():
+    """Every name in no Latin script had one key, the empty one, so a cell counted as its nearest such word spelled
+    otherwise and reached it under the floor: 'Казань' reached 'Москва' (2026-12-03). Each keeps its own letters as
+    its key: 'МОСКВА' is Москва spelled otherwise and reaches it under the floor, 'Казань' is not and does not, and
+    the word's rows are read by that key."""
+    from unittest.mock import patch
+    with patch.dict(WORDS, {"city": ["Lyon", "Paris", "Москва"]}), patch.dict(AXES, {"Москва": 1}),             patch.dict(CELLS, {"Казань": _unit([0.3, 1.0, 0.3, 0.0]), "МОСКВА": _unit([0.2, 1.0, 0.4, 0.0])}),             tempfile.TemporaryDirectory() as folder, _Installed():
+        columns = kb.KbColumns(_data(Path(folder)))
+        found = columns.nearest(["Казань", "МОСКВА", "—"], "city")
+        assert columns.norms("city", ["Москва"]) == ["москва"]
+    assert {cell: surface for cell, (surface, _sim) in found.items()} == {"МОСКВА": "Москва"}, found
+    assert found["МОСКВА"][1] < 0.97, found
+
+
+def test_the_word_vectors_are_promoted_alone_under_the_installed_head():
+    """After the knowledgebase's words change, their vectors are published and installed alone (HEAD_DIR
+    ``installed``): no head file moves, every table must have a floor, and every table the installed head joins must
+    still have words."""
+    from unittest.mock import patch
+
+    from training.kb_tables import promote
+    with tempfile.TemporaryDirectory() as installed, tempfile.TemporaryDirectory() as candidate:
+        _data(Path(installed))
+        folder = _data(Path(candidate))
+        with patch.object(promote, "RUNTIME_DIR", Path(installed)):
+            assert promote.gate(promote.INSTALLED, folder) == []
+            assert sorted(promote._sources(promote.INSTALLED, folder)) == [
+                "kb_words/scale.npy", "kb_words/vectors.npy", "kb_words/words.json"]
+            words = json.loads((folder / "kb_words" / "words.json").read_text(encoding="utf-8"))
+            del words["floors"]["city"]
+            words["tables"]["nation"] = words["tables"].pop("country")
+            words["floors"]["nation"] = words["floors"].pop("country")
+            (folder / "kb_words" / "words.json").write_text(json.dumps(words), encoding="utf-8")
+            assert promote.gate(promote.INSTALLED, folder) == [
+                "'city' has no floor (training.kb_tables.calibrate)",
+                "the installed head joins tables the vectors do not hold: country"], promote.gate(promote.INSTALLED, folder)
+
+
+def test_the_words_export_is_audited_before_the_vectors_are_built():
+    """The vectors serve what the words hold. On 2026-12-03 the words held 25,676 cities named by their own item id
+    ('Q22905' for Bradford), nearly every hospital's word twice, and names in no Latin script under the empty key;
+    the vectors had been built from them unread. The export names each kind and writes nothing while one stands. A
+    name that reads like an id but is none ('Q5', a band) passes."""
+    from training.kb_tables.export import audit
+
+    def word(surface, canonical, kind, qid, norm):
+        return {"surface": surface, "canonical": canonical, "type": kind, "qid": qid, "norm": norm}
+
+    sound = [word("Bradford", "Bradford", "city", "Q22905", "bradford"), word("Q5", "Q5", "musical group", "Q3926181", "q5"),
+             word("Москва", "Moscow", "city", "Q649", "москва"), word("Bombay", "Mumbai", "city", "Q1156", "bombay"),
+             word("Bradford", "Bradford", "city", "Q49198", "bradford"), word("—", "—", "type", None, None)]
+    assert audit(sound) == [], audit(sound)
+    failing = sound + [word("Q22905", "Q22905", "city", "Q22905", "q22905"), word("Yorkshire", "Q163", "state", "Q163", "yorkshire"),
+                       word("Bombay", "Mumbai", "city", "Q1156", "bombay"), word("Казань", "Kazan", "city", "Q900", None),
+                       word(None, "Kazan", "city", "Q900", None)]
+    assert audit(failing) == [
+        "a word has no key though its surface has one: 1 (e.g. ('city', 'Казань', 'Q900'))",
+        "a word has no surface: 1 (e.g. ('city', None, 'Q900'))",
+        "a word is stored twice for one item: 1 (e.g. ('city', 'Bombay', 'Q1156'))",
+        "a word, or the name it stands for, is its own item's id: 2 (e.g. ('city', 'Q22905', 'Q22905'))"], audit(failing)
+
+
 def test_a_floor_is_its_tables_own():
     """The same cell meets one table's floor and misses a higher one: each table's floor is calibrated on its own
     words (training/kb_tables/calibrate.py)."""
@@ -433,14 +495,19 @@ class _Nearest:
 def test_a_words_rows_are_read_by_their_stored_key():
     """'Charite' is stored under the key 'charit', not what today's normalizer makes of it ('charite'), so a lookup by
     the normalized surface missed the row its own name matched and reported Charité unmatched (2026-11-30): a word's
-    rows are read by the keys the index stores for it."""
+    rows are read by the keys the index stores for it. The database need not be the export the vectors were built
+    from: vectors that record 'charite' missed a seed's row still under 'charit', its name's key (2026-12-04). A
+    surface's rows are read by its recorded keys, its own key and its canonical name's."""
     with tempfile.TemporaryDirectory() as folder, _Installed():
         data = _data(Path(folder))
         words = json.loads((data / "kb_words" / "words.json").read_text(encoding="utf-8"))
         words["norms"] = ["charit" if s == "India" else s.lower() for s in words["surfaces"]]
         (data / "kb_words" / "words.json").write_text(json.dumps(words), encoding="utf-8")
         columns = kb.KbColumns(data)
-        assert columns.norms("country", ["India", "Germany", "Atlantis"]) == ["charit", "germany"]
+        assert columns.norms("country", ["India", "Germany", "Atlantis"]) == ["charit", "germany", "india"]
+        words["canonicals"] = ["Bharat" if s == "India" else s for s in words["surfaces"]]
+        (data / "kb_words" / "words.json").write_text(json.dumps(words), encoding="utf-8")
+        assert kb.KbColumns(data).norms("country", ["India"]) == ["bharat", "charit", "india"]
 
 
 def test_a_city_cell_names_the_cities_of_its_nearest_name():
@@ -985,6 +1052,9 @@ TESTS = [
     test_semtab_scores_as_semtab_publishes_them,
     test_semtab_scores_a_pinned_city_column_row_by_row,
     test_a_cell_reaches_its_nearest_word_by_meaning,
+    test_a_cell_in_no_latin_script_is_no_other_names_spelling,
+    test_the_word_vectors_are_promoted_alone_under_the_installed_head,
+    test_the_words_export_is_audited_before_the_vectors_are_built,
     test_a_floor_is_its_tables_own,
     test_a_cells_nearest_word_is_computed_once,
     test_the_head_names_a_table_only_at_its_threshold,

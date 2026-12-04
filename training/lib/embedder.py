@@ -27,7 +27,10 @@ def normalize_surface(s):
     s = (s or "").strip().lower()
     if s.startswith("the "):
         s = s[4:]
-    return re.sub(r"[^a-z0-9]+", "", s)
+    key = re.sub(r"[^a-z0-9]+", "", s)
+    # A name with no Latin letter or digit keeps its own letters: every such name had the empty key (through
+    # 2026-12-03), under which none was found and any two counted as spelled the same.
+    return key or "".join(ch for ch in s if ch.isalnum())
 
 
 class Embedder:
