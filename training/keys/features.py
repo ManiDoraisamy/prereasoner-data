@@ -6,6 +6,7 @@ gives them, with the keys the database declares) is read in each reading of trai
   values    each text value of a declared child key column written another way (its case, a separator, spaces);
   headers   as ``values``, and each declared child key column's header replaced by a neutral one ("Column C");
   few       (training/keys/measure.py only) as the database has it, each table cut to its first FEW_ROWS rows.
+  named     (training/keys/measure.py only) each declared key written by the parent's name column (``named``).
 The tables go through engine/tables.py normalize_tables and engine/relations.py key_pairs as a served request's do, so
 the features are the served ones. The bge-m3 vectors of the names and text cells key_pairs reads come from the
 experiment's store (vectors.npz with vectors.json, float16 unit rows; engine/prepared.py WORD_ENCODER), encoded by the
@@ -71,8 +72,65 @@ def messy(value, draw):
     return value.title() if value != value.title() else value.lower()
 
 
+def name_column(table: dict, key: int) -> int | None:
+    """The column of text that names the table's rows, or None: the first column other than ``key`` whose filled values
+    are text, every one distinct, on nine rows in ten at least."""
+    rows = table["rows"]
+    for i in range(len(table["columns"])):
+        if i == key:
+            continue
+        filled = [row[i] for row in rows if i < len(row) and row[i] not in (None, "")]
+        if (len(filled) >= 2 and len(filled) * 10 >= len(rows) * 9 and all(isinstance(value, str) and any(c.isalpha() for c in value) for value in filled)
+                and len(set(filled)) == len(filled)):
+            return i
+    return None
+
+
+def named(db: dict) -> list[dict]:
+    """The database with its declared keys written by name: where a parent table holds a column of text that names its
+    rows (``name_column``), each child column of a key to it holds that name in place of the key's value, and the key
+    runs to the name column (``original`` gives the name column the key column's name and the key column the other's,
+    so the pair reads back as the declared key). It is the shape of a sheet's key: an orders tab holding the customers'
+    names, which no database of the corpora writes. A parent keyed by two columns, or one with no name column, keeps
+    its keys as they are."""
+    tables = [{"name": table["name"], "columns": list(table["columns"]), "original": list(table["columns"]),
+               "rows": [list(row) for row in table["rows"]]} for table in db["tables"]]
+    by_name = {table["name"].lower(): table for table in tables}
+    keyed: dict[str, set[str]] = {}
+    for child_table, child_column, parent_table, parent_column in db["keys"]:
+        if child_table.lower() != parent_table.lower():
+            keyed.setdefault(parent_table.lower(), set()).add(parent_column.lower())
+    for parent_name, key_columns in sorted(keyed.items()):
+        parent = by_name.get(parent_name)
+        if parent is None or len(key_columns) != 1:
+            continue
+        lowered = [column.lower() for column in parent["columns"]]
+        if next(iter(key_columns)) not in lowered:
+            continue
+        at = lowered.index(next(iter(key_columns)))
+        name_at = name_column(parent, at)
+        if name_at is None:
+            continue
+        names = {row[at]: row[name_at] for row in parent["rows"] if at < len(row) and name_at < len(row) and row[name_at] not in (None, "")}
+        parent["original"][at], parent["original"][name_at] = parent["original"][name_at], parent["original"][at]
+        for child_table, child_column, parent_table, _parent_column in db["keys"]:
+            child = by_name.get(child_table.lower())
+            if parent_table.lower() != parent_name or child is None or child is parent:
+                continue
+            columns = [column.lower() for column in child["columns"]]
+            if child_column.lower() not in columns:
+                continue
+            ci = columns.index(child_column.lower())
+            for row in child["rows"]:
+                if ci < len(row) and row[ci] in names:
+                    row[ci] = names[row[ci]]
+    return tables
+
+
 def reading(db: dict, mode: str) -> list[dict]:
     """The database's tables in ``mode``, each with its original column names (``original``)."""
+    if mode == "named":
+        return named(db)
     children = {(child_table, child_column) for child_table, child_column, _t, _c in db["keys"]}
     draw = random.Random(db["db"])
     tables = []

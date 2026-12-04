@@ -420,6 +420,28 @@
    "restore": "repo",
    "weights": "all"
   },
+  "keys-20261204b": {
+   "bytes": 339304314,
+   "exclude": [],
+   "files": 138,
+   "note": "training/keys, keys written by name (2026-12-04): the judges' folder with the two judges' verdicts on 21 and 92 more database pairs (chunks 10 and 11) and on the workbooks' pairs; experiments k9 (fitted on the named reading too) and k10 (named and 8-row readings) with their features, heads, out-of-fold probabilities, k10's audit, the measurements as served with the Decisions answers recorded, and logs (the served comparison's records, the small-table probe) and vector stores; neither promoted",
+   "packed": "2026-12-04",
+   "packed_from": [
+    "training/keys/data/inputs/judge",
+    "training/keys/data/k9",
+    "training/keys/data/k10"
+   ],
+   "parts": [
+    {
+     "bytes": 294162310,
+     "path": "keys-20261204b/part-0000.tar.zst",
+     "revision": "97aad6301f4880d246d81cd42fe8d6fe5abf7290",
+     "sha256": "618d9c2c9c0b84c6ea9151ad7dc8d90d56adc8015f4b1ecfda9c0ece7481576a"
+    }
+   ],
+   "restore": "repo",
+   "weights": "all"
+  },
   "local-code": {
    "bytes": 18576005,
    "exclude": [],

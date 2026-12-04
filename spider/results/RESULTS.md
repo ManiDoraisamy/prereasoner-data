@@ -9,6 +9,39 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Keys written by name, measured: the head in production finds 371 of 620 with the Decisions API and gives the demo's own key 0.14 alone; fitted on such keys it gives 0.98 and finds 27 more, loses 16 of the others and answers two fewer of the served workbook questions; not kept (2026-12-04)
+
+Why the Decisions API cannot yet be asked less about keys: the demo's `orders.customer -> customers.name` gets 0.14
+from the head and is found only because the API is asked from 0.05, the range where it also takes a workbook's junk
+(the entry on a workbook's tabs, same date). No database of Spider or BIRD writes a key by the parent's name.
+
+**A reading that does** (`training/keys/features.py` `named`, measured by `training.keys.measure` beside the others):
+each declared key whose parent table holds a column of text naming its rows (every filled value distinct) is
+written by that name, 434 parent tables of the 209 databases; the pair reads back as the declared key, so the labels
+are the databases' own.
+
+**Fitted on it** (CPU; `training/keys/data/k9`, `k10`; one changed variable each), as served, the head at 0.95 and
+then the API asked from 0.05, right / wrong on the held-out halves:
+
+| | the eight readings of 2026-12-03 | keys by name (620) | real workbooks (6 true) | the demo's name key, head alone |
+|---|---|---|---|---|
+| the head in production (k7) | 1,458 / 50 | 371 / 34 | 5 / 28 | 0.14 |
+| fitted on names too (k9) | 1,370 / 50 | 402 / 29 | 4 / 17 | 0.99 |
+| fitted on names and on 8-row tables (k10) | 1,442 / 51 | 398 / 30 | 4 / 22 | 0.98 |
+
+- k9 learned the name key and lost the 8-row reading (Spider's 212 keys to 149); k10 got it back (214) and keeps the
+  name key. `tests.test_compose` passes live with k10 in place (46 of 46).
+- **What the person gets** (the 34 fresh dev questions on the 7 workbooks whose keys differ, as the web upload sends
+  them; first answer / after the owed retry / every Retry clicked): k7 22 / 23 / 25, k10 20 / 21 / 22. Two questions
+  fewer, on the FAA and the Louisiana workbooks. By the rule that entry set, a head is promoted on these, so k10
+  is not; `READINGS` is as it was and `named` stays a measured reading.
+- k10's audit sent 92 more database pairs to the two judges: 73 wrong, 1 undecided, and 18 real keys BIRD's
+  mondial_geo never declared (`economy.Country -> country.Code` and seventeen like it), which every later fit now
+  reads as keys. Three more pairs the refit holds stand unjudged; they are judged before any head of these labels is
+  promoted.
+
+Records: the archive's group `keys-20261204b` (the judges' files, k9 and k10, the logs).
+
 ## Release 01b161f3: the key head refitted on judged keys and the thread fix its build found; gate in the desktop app's browser (2026-12-03)
 
 - Engine `prereasoner-api-00450-peq` (`engine@sha256:0ad30589...`, Cloud Build 08c6fbe4: build, regress-offline,

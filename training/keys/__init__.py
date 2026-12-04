@@ -25,7 +25,11 @@ engine/data/key_head.json.
 Every step writes under training/keys/data/ (gitignored) until ``promote``."""
 
 READINGS = ("clean", "values", "headers")
-# ``measure`` reads one more: every table cut to its first FEW_ROWS rows, where a few small numbers fall inside another
-# table's ids by chance, as on a sheet of a few rows (fitted on too, it cost held-out keys and fixed none: 2026-11-30).
-MEASURED = (*READINGS, "few")
-FEW_ROWS = 8
+# ``measure`` reads two more. "few": every table cut to its first FEW_ROWS rows, where a few small numbers fall inside
+# another table's ids by chance, as on a sheet of a few rows. "named": each declared key written by the parent's name
+# column (training/keys/features.py named), the shape of a sheet's key, which no database of the corpora writes: the
+# head of 2026-12-03 gives the demo's orders.customer -> customers.name 0.14 and finds it only through the Decisions
+# API. Fitted on too, neither was kept: "few" alone cost held-out keys and fixed none (2026-11-30); "named" raised
+# that key to 0.98 and lost the 8-row reading, and with both the head found 27 more keys by name and 16 fewer of the
+# others, and answered two fewer of the 34 served workbook questions (2026-12-04, experiments k9 and k10).
+MEASURED = (*READINGS, "few", "named")
