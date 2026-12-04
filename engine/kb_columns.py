@@ -44,7 +44,7 @@ from pathlib import Path
 import numpy as np
 
 from engine.config import DATA_DIR
-from engine.embeddings import same_name
+from engine.embeddings import normalize_surface, same_name
 from engine.sheet.names import P_DAY, P_MONTH
 from engine.sheet.values import _TIME_MARK, parse_number, parse_period
 from engine.type_order import most_specific
@@ -473,14 +473,20 @@ class KbColumns:
             stock_reader().encode(missing)
 
     def norms(self, table: str, surfaces) -> list[str]:
-        """The stored keys (``norm``) the knowledgebase's rows of ``table``'s ``surfaces`` are read by
-        (knowledgebase."words", its index on norm and type): a row's stored key need not be what today's normalizer
-        makes of its surface ('Charite' is stored as 'charit')."""
+        """The keys (``norm``) the knowledgebase's rows of ``table``'s ``surfaces`` are read by (knowledgebase."words",
+        its index on norm and type): each surface's stored keys as the vectors record them, its own key, and its
+        canonical name's. A row's stored key need not be what today's normalizer makes of its surface ('Charite' was
+        stored as 'charit', its name's key), and the database read need not be the export the vectors were built
+        from: an install's seed is older, and a key corrected in the knowledgebase is newer until the next vectors
+        (the image built with 'charite' recorded missed the seed's row under 'charit', 2026-12-04). The read is still
+        of these surfaces alone; the keys only reach them through the index."""
         rows = self._row_of.get(table)
         if rows is None:
             rows = self._row_of[table] = {surface: at for at, surface in enumerate(self.words[table][0])}
-        keys = self.keys[table]
-        return sorted({key for surface in surfaces if surface in rows for key in keys[rows[surface]].split()})
+        keys, canonical = self.keys[table], self.canonical[table]
+        return sorted({key for surface in surfaces if surface in rows
+                       for key in (*keys[rows[surface]].split(), normalize_surface(surface),
+                                   normalize_surface(canonical[rows[surface]])) if key})
 
     def warm(self) -> KbColumns:
         """Load the head and the word vectors before an instance takes questions (kb_columns)."""

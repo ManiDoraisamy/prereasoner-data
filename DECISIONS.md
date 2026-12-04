@@ -143,6 +143,15 @@ the archive (group `kb-names-20261203`). After the repair a read of every class 
 where there were 639,410 (city 213,169 to 212,986, country 1,204 to 1,170, hospital 48,753 to 25,786). Four names made
 of punctuation alone (the band "!!!") have no key and are reached by meaning.
 
+A word's rows are read by more than the key the vectors record for it (`engine/kb_columns.py norms`: that key, the
+surface's own, and its canonical name's). The first release build of this change failed its product suite on one
+cell: five words registered under their row's name's key ("Charite" under "charit") had been given their own key in
+production and in the new vectors, and the build's database is the community seed, which still stores "charit"; for the
+same reason production, serving the vectors exported before, missed those five words from 00:20 to 03:55 on
+2026-12-04, when their keys were put back. The vectors and the database a serving process reads are not always one
+export (an install's seed is older; a corrected key is newer until the next vectors), so the read no longer depends on
+their agreeing. The five keys stay as the seed has them until the seed is published again.
+
 Not corrected here, found by the same reading: the typed tables are arbitrary samples of their classes
 (`sync_entity.py fetch` takes the first rows the query service returns, with no order), so `"film"` lacks 296 of the
 400 best-known films (Titanic, The Godfather, The Matrix; 181 of them because their one name is under `mul`) and
