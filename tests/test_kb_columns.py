@@ -495,14 +495,19 @@ class _Nearest:
 def test_a_words_rows_are_read_by_their_stored_key():
     """'Charite' is stored under the key 'charit', not what today's normalizer makes of it ('charite'), so a lookup by
     the normalized surface missed the row its own name matched and reported Charité unmatched (2026-11-30): a word's
-    rows are read by the keys the index stores for it."""
+    rows are read by the keys the index stores for it. The database need not be the export the vectors were built
+    from: vectors that record 'charite' missed a seed's row still under 'charit', its name's key (2026-12-04). A
+    surface's rows are read by its recorded keys, its own key and its canonical name's."""
     with tempfile.TemporaryDirectory() as folder, _Installed():
         data = _data(Path(folder))
         words = json.loads((data / "kb_words" / "words.json").read_text(encoding="utf-8"))
         words["norms"] = ["charit" if s == "India" else s.lower() for s in words["surfaces"]]
         (data / "kb_words" / "words.json").write_text(json.dumps(words), encoding="utf-8")
         columns = kb.KbColumns(data)
-        assert columns.norms("country", ["India", "Germany", "Atlantis"]) == ["charit", "germany"]
+        assert columns.norms("country", ["India", "Germany", "Atlantis"]) == ["charit", "germany", "india"]
+        words["canonicals"] = ["Bharat" if s == "India" else s for s in words["surfaces"]]
+        (data / "kb_words" / "words.json").write_text(json.dumps(words), encoding="utf-8")
+        assert kb.KbColumns(data).norms("country", ["India"]) == ["bharat", "charit", "india"]
 
 
 def test_a_city_cell_names_the_cities_of_its_nearest_name():
