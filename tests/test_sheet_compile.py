@@ -14,7 +14,7 @@ from engine.sheet.names import (AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, CO
                                 MEASURE, NOTE, P_MONTH, P_YEAR, PEER, ROW_TOTAL, S_AUTOFILTER_TOP, S_FORMULA_TOTAL, S_FROZEN_LAST, S_SPANNED_KEY, SECTION_LABEL, SHEET_CHART, STRAY_ERROR,
                                 STRAY_LABEL, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TAB_NAME, TITLE, TOTAL, V_NUMBER, V_TEXT)
 from engine.sheet.payload import tab_from_json, workbook_from_json
-from engine.sheet.values import format_kind, parse_number, parse_period
+from engine.sheet.values import cell_figures, figures_of, format_kind, parse_number, parse_period
 
 
 def _tab(rows, name="Sheet1", **more):
@@ -49,6 +49,31 @@ def test_number_parser():
     assert parse_number("1.5e3").value == 1500
     for text in ("1,23", "12,34,5", "abc", "12 apples", "(5", "", "3-4", "1/2"):
         assert parse_number(text) is None, text
+
+
+def test_a_minus_that_touches_a_figure_is_its_sign_where_nothing_touches_it_on_the_left():
+    """An en dash writes a minus as typeset tables print it, and a minus after a bracket or a comma signs its figure.
+    Before, a golf table's "To par" of "–6" was no number, "268 (–12)" read 12 and a coordinate pair
+    "(40.880512, -73.881538)" read its longitude east (WikiTableQuestions csv/203-csv/134.csv, csv/203-csv/531.csv;
+    the fresh dev set's georeferenced columns; 2026-12-03)."""
+    assert parse_number("–6").value == -6 and parse_number("–0.4%").value == -0.004
+    assert parse_number("−7").value == -7 and parse_number("+2").value == 2
+    assert figures_of("268 (–12)") == (268.0, -12.0)
+    assert figures_of("(40.880512, -73.881538)") == (40.880512, -73.881538)
+    assert figures_of("Texas (31.827233, -99.423022)") == (31.827233, -99.423022)
+    assert figures_of("−10 pts\n−15 pts") == (-10.0, -15.0) and figures_of("+12/-5") == (12.0, -5.0)
+    # the same marks between two figures join them
+    assert figures_of("3–2") == (3.0, 2.0) and figures_of("W 55-7") == (55.0, 7.0) and figures_of("10 -20") == (10.0, 20.0)
+    assert figures_of("1996–97") == (1996.0, 1997.0) and figures_of("1913–1973") == (1913.0, 1973.0)
+    assert figures_of("3 – 2") == (3.0, 2.0)
+    # a dash before a bare year opens a span whose start is unwritten: no negative number
+    assert parse_number("–1954") is None and cell_figures("–1954") == (1954.0,)
+    # a code that only ends in a figure still measures nothing, and a lone dash is no number
+    assert cell_figures("A-123") == () and parse_number("–") is None
+    model = _tab([["Player", "To par"], ["Ann", "–6"], ["Bob", "–3"], ["Cal", "+2"], ["Dee", "–1"]])
+    column = model.tables[0].columns[1]
+    assert [line.cells[1].value for line in model.tables[0].lines] == [-6, -3, 2, -1], "the dashes are minus signs"
+    assert all(line.cells[1].kind == V_NUMBER for line in model.tables[0].lines), column
 
 
 def test_period_parser():
@@ -1631,7 +1656,7 @@ def test_xlsx_reader_builds_the_wire_payload():
 
 
 TESTS = [
-    test_number_parser, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges, test_a_label_carried_right_stops_where_the_group_above_it_ends,
+    test_number_parser, test_a_minus_that_touches_a_figure_is_its_sign_where_nothing_touches_it_on_the_left, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges, test_a_label_carried_right_stops_where_the_group_above_it_ends,
     test_total_lines_are_printed_and_never_records, test_total_word_inside_a_name_stays_a_record, test_total_word_in_prose_is_no_mark,
     test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,

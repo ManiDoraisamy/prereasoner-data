@@ -5,6 +5,24 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A minus that touches a figure is its sign where nothing touches the minus on its left; an en dash writes a minus (2026-12-03)
+
+`engine/sheet/values.py` read a minus as a sign only where a figure opened the cell or directly followed "(", and an
+en dash never. So a typeset table's negative numbers were no numbers (a golf table's "To par" of "–6"), an aside's
+sign was lost ("268 (–12)" read 12), and the second figure of a pair lost its sign ("(40.880512, -73.881538)": every
+longitude of New York read east).
+
+- **The rule.** A minus (the hyphen, the minus sign U+2212 or the en dash) that touches a figure is its sign where
+  nothing touches the minus on its left: at the cell's opening, after a bracket, a comma, a semicolon, a colon or a
+  slash, or after a space that follows no figure. Between two figures it joins them, as before ("3–2", "W 55-7",
+  "10 -20", "1996–97"). A whole cell written so is a number (`parse_number`: "–6", "–0.4%").
+- **A dash before a bare year opens a span.** "–1954" (until 1954) is no negative number and reads its year: the one
+  cell of 104 the rule would have read wrong across WikiTableQuestions' tables.
+- It is a rule of marks, read the same in every schema and language; no word is consulted. What a word decides ("£210.8
+  million", "T6") and what a column decides (a decimal comma, a "#" before a rank or a colour code) are not in it.
+
+Measured with the first measurement of how composite cells are read: `spider/results/RESULTS.md`, 2026-12-03.
+
 ## What two threads of one process share is used by one of them at a time (2026-12-03)
 
 Since 2026-12-02 a question starts its tables' preparation in a thread of its own, beside its first steps

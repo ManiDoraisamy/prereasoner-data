@@ -1,5 +1,25 @@
 {
  "groups": {
+  "composite-20261203": {
+   "bytes": 7102045,
+   "exclude": [],
+   "files": 38,
+   "note": "the first measurement of how the sheet compiler reads composite cells (2026-12-03): the survey of the dev sets' columns, the 503 sampled cells with the two readers' readings and the grading (cells/, grade.py, grade.log), the stake on the public WikiTableQuestions test sample (effect.py, misses.py), the sign rule's scans of every cell (sign_scan.py and its outputs), the marks scan not applied (marks_scan.py), the dev replays' logs and the drafted entries",
+   "packed": "2026-12-04",
+   "packed_from": [
+    "prereasoner-scratch/composite"
+   ],
+   "parts": [
+    {
+     "bytes": 354819,
+     "path": "composite-20261203/part-0000.tar.zst",
+     "revision": "fa851aa912e7c83105d59a2db0c380e49d4ec049",
+     "sha256": "803d7498272873458578ee2ffa881e4a2b4f559789ca88aae7b954877a33773c"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "corpus-audit": {
    "bytes": 53093827568,
    "exclude": [],

@@ -9,6 +9,61 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Composite cells measured for the first time, and the sign of a figure: a minus that touches a figure and an en dash are read as signs; 104 cells of 18 WikiTableQuestions columns and five fresh dev coordinate columns change, the dev sets' labels do not (2026-12-03)
+
+The owner asked why the reading of composite cells ("$120", "268 (–12)") had never been measured.
+
+**How the sheet compiler reads them** (`engine/sheet/values.py`, the part columns of `engine/sheet/compiler.py`). 503
+real cells that hold a digit beside something else, sampled by column from WikiTableQuestions' training tables (377)
+and the fresh dev workbooks (126), each read by two readers (Claude Opus 5.5 and Claude Fable 5.2: is it a value, a
+name or a date, and which figures or day); they agree on 480, graded as compiled (a part is offered where the
+column's typical cell is figures and four cells in five hold the place):
+
+| what the cell is | cells | read |
+|---|---|---|
+| a value | 285 | every figure right 146; the first figures right and the rest not read 67; no reading 63; wrong 9 |
+| a name or a code | 102 | left alone 76; read as a value 26 (phone and serial numbers, "3ª", "189 Total") |
+| a date in words | 93 | 37 by rule; 56 left to the Decisions round at a workbook's load |
+
+The 9 wrong: a sign lost after a bracket or a comma ("(40.880512, -73.881538)" read 73.88 east, "268 (–12)" read 12),
+a decimal comma ("1,94 m" read 1), a multiplier word ("£210.8 million" read 210.8). The 63 unread: a mark before the
+figure ("#4", "=4", "T6", "≈ 20 mm", "+7:14.5"), a figure after a name ("Leal (6-7)"), clock times, an ordinal with
+a word, and columns whose typical cell is prose.
+
+**What rides on it** (the public WikiTableQuestions test sample, 1,000 questions): the questions a frontier model's
+right query computes on a composite value column are 52 (the engine alone 34 right, as served 39, Gemini 4 Neon 49,
+Claude Fable 5.2 51), on a column of dates in words 55 (the engine 38, Neon 51). The engine's misses there are
+mostly operations it does not build (the gap between two figures of a cell, a span's length, days between two
+dates, ties), not the reading of the cell.
+
+**The sign rule** (this commit). A minus (hyphen, minus sign or en dash) that touches a figure is its sign where
+nothing touches the minus on its left: at the cell's opening, after a bracket, a comma, a semicolon, a colon or a
+slash, or after a space that follows no figure; a whole cell "–6" is the number -6; an en dash before a bare year
+opens a span ("–1954": until 1954). Every cell of the sets read both ways (`sign_scan.py`):
+
+- all 2,108 WikiTableQuestions tables, 60,647 text cells: 104 change, in 18 columns. Seventeen are corrections: nine
+  golf "To par" columns ("–6", no number before), goal difference and "+/–", an inflation rate, "274 (–18)",
+  coordinates, "−10 pts / −15 pts". The eighteenth, a "Years" cell "–1954", is the span the rule now leaves a year.
+  14,152 training questions: 112 sit on those tables; the 4,344 of the test split: 29.
+- fresh dev: 7,512 cells in five columns, all coordinates of New York and United States places whose longitude was
+  read east. Messy: none. DataBench dev: 17 cells inside addresses of web pages and prose, in columns no part is
+  offered for.
+- The dev replay (`regress.run_dev_decisions --record --keep`, then again with no record): 24 questions' records move
+  (fresh dev 22 on the coordinate workbooks, WikiTableQuestions dev 2, none of them asks for the changed column) and
+  every label is the same: messy 106 right of 120, fresh dev 378 of 507, WikiTableQuestions dev 236 of 300, DataBench
+  dev 264 of 300, no win, no loss, unwarned wrong 2, 46, 27 and 12 as before. Two more rows are rewritten that were
+  off their references before this change, with and without it: fresh dev FD-0510 and DataBench 057_Spain/0 (choice
+  probabilities; the second's mark very likely correct to likely correct), both right.
+
+A correctness change with no measured gain on the dev sets: the questions that need a golf score to par or a
+longitude are in the training and test splits, not in the samples.
+
+**Measured and not applied**: a mark that opens a figure ("#", "=", "≈", "~", "±", "+"), 735 WikiTableQuestions
+cells in 139 columns: ranks "#14" and margins "± 4.3%" read right, but also "#21 Missouri", car numbers and colour
+codes "#80DAEB"; it needs a rule for which columns, and its own replay. The decimal comma and the multiplier word
+need the column's or the word's reading, not a mark's. Working files: the archive's group `composite-20261203`
+(`prereasoner-scratch/composite`).
+
 ## A process's first question beside its tables' preparation: it could not plan in 2 fresh processes of 3; with one tokenizer call at a time and the planner's modules imported first, 0 of 5 (2026-12-03)
 
 Found by the release build of a4b1a8da (Cloud Build 4726954d): its live product suite failed
