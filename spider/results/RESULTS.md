@@ -9,6 +9,28 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The frontier models as black boxes, Haiku 5.5 as their stand-in, and HiTab's statistics tables: on HiTab the engine 338 / 352 / 344 of 500, Haiku answering 375 and writing SQL 248 (2026-11-30 to 2026-12-03)
+
+- **Black boxes** (owner, 2026-11-30: compare with the frontier asked for the answer, not only for SQL;
+  `regress/run_public.py` systems `neon-answer`, `opus-answer`, `fable-answer`, `sonnet-answer`, `haiku-answer`): each
+  question's whole tables in the prompt as CSV, the answer back as values, no query; a table estimated past 900,000
+  tokens is not sent and counts wrong. Opus 5.5 answering: WikiTableQuestions test 884 of 1,000, DataBench test 356 of
+  450 (58 too long), fresh dev 425 of 507 (58 too long, 6 refused by the client's limits). Records
+  `regress/sets/public/records/2026-11-30-answer/`; Neon's and Fable's are seeded samples (the Anthropic credit and the
+  run's $240 cap stopped them), and Opus's messy rerun is mostly unread (credit).
+- **Haiku 5.5 as the stand-in** (owner, 2026-11-30: progress checks read Haiku and multiply by each model's ratio; the
+  real models are read at go-live). On the seeded samples (`regress/sets/public/samples/calibration/`) Haiku agrees with
+  the frontier models on 79 to 95% of questions; the frontier's ratio to Haiku is about 1.2 writing SQL (WikiTableQuestions,
+  DataBench, fresh dev), about 1.0 on messy, and 1.03 to 1.14 answering. Haiku whole sets, records
+  `regress/sets/public/records/2026-11-30-haiku/`: writing SQL 1,035 of the public 1,450, answering 1,139. Estimated so,
+  Opus writing SQL on the public total is 1,236 against its measured 1,245, and answering 1,243 against 1,240.
+- **HiTab** (f3ef3cb3; `--set hitab-test`: 500 seeded test questions of the 1,286 on Statistics Canada and NSF tables,
+  each table as its tab with its title, hierarchical header and merged regions; graded at the gold's decimals). On main
+  as of cb9a3f2d, records `regress/sets/public/records/2026-12-02-hitab/`: the engine alone 338 (67.6%), as served 352
+  (70.4%), with every likely-wrong answer's Retry clicked 344 (68.8%): the written retry loses on these headers. A right
+  reading is listed for 394 (78.8%) and none for 106. Haiku writing SQL 248 (49.6%), answering 375 (75.0%): the tables
+  are small (a few hundred tokens) and their header lines defeat a written query, not a reading of the whole table.
+
 ## Release 9e0cf300: the knowledgebase's names and keys with its rebuilt word vectors, no key between two tables of one schema, a hyphenated run of years; gate in the desktop app's browser, every answer as before (2026-12-04)
 
 - Engine `prereasoner-api-00458-reb` (Cloud Build 474e5286 of 9e0cf300 = 3936cf85 + c5ee2661, weights revision
