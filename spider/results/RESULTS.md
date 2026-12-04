@@ -9,6 +9,18 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release 6c796a33: the sign of a figure; gate in the desktop app's browser, the fresh pass one dataset short at the gate account's storage limit (2026-12-04)
+
+- Engine `prereasoner-api-00453-rej` (`engine@sha256:5458cfd7...`, Cloud Build ebb23094: build, regress-offline,
+  runtime smoke, live product suite), 100% of traffic through `infra/shift_traffic.sh`, its smoke job passed, both
+  engine jobs on the image; chat and Hosting unchanged. Against 01b161f3 the image changes `engine/sheet/values.py`
+  alone (5047d0f0).
+- Driven in the desktop app's own browser as 01b161f3's gate was. The existing conversations' 78 answers: 78 word
+  for word as 01b161f3's. Fresh conversations: 23 of 24 datasets, 97 answers, 97 word for word as 01b161f3's fresh
+  pass. The 24th dataset's upload was refused twice with "conversation storage limit reached" (`POST
+  /api/conversation/sync` 413): the gate account is at its storage cap after the day's gates. Its existing
+  conversation is among the 78. No conversation was deleted to make room.
+
 ## Keys written by name, measured: the head in production finds 371 of 620 with the Decisions API and gives the demo's own key 0.14 alone; fitted on such keys it gives 0.98 and finds 27 more, loses 16 of the others and answers two fewer of the served workbook questions; not kept (2026-12-04)
 
 Why the Decisions API cannot yet be asked less about keys: the demo's `orders.customer -> customers.name` gets 0.14
