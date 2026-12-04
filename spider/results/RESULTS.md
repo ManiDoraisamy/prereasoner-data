@@ -9,6 +9,69 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Keys between a real workbook's tabs, measured for the first time: 6 true keys among 416 candidates, and every setting that asks the Decisions API takes 19 to 28 wrong ones; the head released the day before answers the affected questions better than the one before it (22 of 34 against 17); a refit with the workbooks' judged pairs takes fewer wrong keys and answers no more questions, and is not promoted (2026-12-04)
+
+The other session found, on the served fresh dev misses, keys between a workbook's own tabs (Louisiana's nonpublic
+schools: `2006.Site Code -> 2010.Site Code`; Utah's enrollment: `By School.LEA Name -> By LEA.LEA Name`), each adding
+the other tab's columns to the reading. The key head had been fitted and measured on Spider's and BIRD's databases
+alone, where 60 of 7,034 table pairs are two views of the same records; no measurement held a workbook.
+
+**The workbooks.** `training/keys/sheets.py`: 267 workbooks of two tables or more among 604 files of the Enron
+workbooks (every 25th by its name's sha256), each as the web upload sends it (the browser's importer, one table a
+worksheet; 1,132 tables), 122 of them held out by the same rule as the databases; and, as a test no fit reads, the
+fresh dev set's 33 workbooks of two tables or more (170 tables, 162 questions). A workbook declares no key, so a
+pair is a key or none only where two judges read it (Claude Opus 5.5 and Claude Fable 5.2,
+`data/inputs/judge/INSTRUCTIONS_sheets.md`: a tab that repeats or adds up the child's own records is no parent; two
+tabs that list the same things once each with different facts are left undecided).
+
+- Every candidate either head gives 0.05 or more, which is what serving takes or asks about: 267 of the Enron
+  workbooks' 934 candidates, 149 of the fresh dev workbooks' 276. Judged: Enron 3 right (a contract list, a product
+  list twice), 243 wrong, 21 undecided; fresh dev 3 right (three flag columns against the Census sheet's table of
+  flag definitions), 69 wrong, 77 undecided.
+
+**Keys found, right / wrong** (`python -m training.keys.measure k8 --corpora sheets freshdev`; the databases'
+eight readings as on 2026-12-03, 620 true keys a pass):
+
+| | databases, eight readings | Enron workbooks held out (3 true) | fresh dev workbooks (3 true) |
+|---|---|---|---|
+| the head of 2026-11-30 at 0.95, then the API (production until 01b161f3) | 1,270 / 46 | 1 / 8 | 3 / 11 |
+| the head of 2026-12-03 (k7) at 0.95, then the API (production) | 1,458 / 50 | 2 / 11 | 3 / 17 |
+| k7 alone | 1,363 / 18 at 0.75 | 2 / 5 at 0.95 | 0 / 2 at 0.95 |
+| refitted with the workbooks' pairs (k8) at 0.95, then the API | 1,449 / 42 | 1 / 5 | 3 / 14 |
+| k8 at 0.95, the API asked from 0.5 instead of 0.05 | 1,357 / 18 | 1 / 0 | 3 / 2 |
+| k8 at 0.75, the API asked from 0.5 | 1,403 / 27 | 2 / 1 | 3 / 2 |
+| k8 alone at 0.95; at 0.75 | | 0 / 0; 1 / 1 | 0 / 1; 2 / 2 |
+
+- Most wrong keys on workbooks are the Decisions API's: asked about every candidate from 0.05, it takes a count
+  column of one tab against the same count in another (0.87), a site code of 2006 against 2010's (0.83). Both heads
+  also take, alone, a rank against the same rank and a discharge count against a discharge count.
+- **Asking the API only from 0.5, and a threshold of 0.75, fail the regression suite** (`tests.test_compose`, live):
+  the demo's own shape `orders.customer -> customers.name` gets 0.13 from either head and is found only because the
+  API is asked; `5_by_premium.State Name -> 2_by_enrollment_status.State Name`, which a case of that suite expects,
+  0.46; and at 0.75 the head takes `users.is_active -> bit_lookup.bit_id` (0.78) and `Products.parent_product_id ->
+  Customers.customer_id` (0.88). The junk the API accepts and the real key by name stand in the same range of the
+  head's probability, so no floor separates them. Not kept.
+
+**What the person gets** (`regress.run_dev_decisions --served --upload web`, the 34 fresh dev questions on the 7
+workbooks whose keys differ between the two heads; right at the first answer / after the retry a mark owes / with
+every offered Retry clicked): the head of 2026-11-30, 17 / 21 / 22; k7, in production, 22 / 23 / 25; k8 at 0.95,
+21 / 23 / 24. Release 01b161f3 gained on these questions, and the refit, with 9 fewer wrong keys, gained none. The
+one question between k7 and k8 is FD-0174, asked of the FAA workbook's tab T5 and right only under k7, which takes
+`t3.CLASS OF CERTIFICATE -> t4.CLASS OF CERTIFICATE`: a key between two other tabs, so what moved the answer is what
+the reading was shown beside its tab, not the key's merit. The count of wrong keys does not predict these answers.
+
+**Kept**: the workbooks as the pipeline's third corpus and its test, the judged pairs, and the measurement on them
+(`training/keys/sheets.py`, `features.py` `UNDECLARED`, `measure.py --corpora`); the audit passes on k8's labels after
+21 more database pairs were judged (all wrong, both judges). **Not promoted**: k8; `engine/data/key_head.json` stays
+k7's. Records: the archive's group `keys-20261204` (the inputs with both corpora of workbooks and every judge file,
+experiment k8 with its measurements, the scripts that pooled the pairs and ran the served comparison).
+
+**The limit this shows.** The head is weak where a small table refers to another by a name (0.13 for the demo's
+key) and has nothing that tells a second view of the same records from a list that describes them; the API covers
+the first and causes most of the second. A head that could replace the call needs fitted examples of both: small
+tables keyed by names (the 8-row reading is measured and not fitted), and workbooks' tabs labelled by whether a
+question needs the join, not by what the join is.
+
 ## Composite cells measured for the first time, and the sign of a figure: a minus that touches a figure and an en dash are read as signs; 104 cells of 18 WikiTableQuestions columns and five fresh dev coordinate columns change, the dev sets' labels do not (2026-12-03)
 
 The owner asked why the reading of composite cells ("$120", "268 (–12)") had never been measured.

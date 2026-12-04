@@ -31,7 +31,7 @@ import numpy as np
 
 from engine.relations import FEATURES, KeyHead
 from training.keys import READINGS
-from training.keys.features import DATA, held_out, labels_identity, truth, verdicts
+from training.keys.features import CORPORA, DATA, UNDECLARED, held_out, labels_identity, truth, verdicts
 
 PARAMS = {"max_iter": 300, "learning_rate": 0.05, "max_leaf_nodes": 15, "min_samples_leaf": 20, "l2_regularization": 1.0,
           "random_state": 0}
@@ -87,6 +87,8 @@ def score(found, corpus, mode, names, labels, judged) -> Counter:
                 counts["right"] += 1
             elif judged.get((name, *k)) == "undecided":
                 counts["undecided"] += 1
+            elif corpus in UNDECLARED and (name, *k) not in judged:
+                counts["unjudged"] += 1
             else:
                 counts["wrong"] += 1
         counts["missed"] += len(expected - got)
@@ -129,7 +131,9 @@ def main(argv: list[str] | None = None) -> None:
         x[:, FEATURES.index(name)] = 0.0                  # a dropped feature reads one value everywhere
     labels, judged = truth(), verdicts()
     y = np.array([tuple(row["key"]) in labels[(row["corpus"], row["db"])] for row in rows])
-    said = np.array([judged.get((row["db"], *row["key"])) != "undecided" for row in rows])
+    # what teaches: a pair the judges did not leave undecided; of a corpus that declares no key, a pair they read
+    said = np.array([judged.get((row["db"], *row["key"])) in ("right", "wrong") if row["corpus"] in UNDECLARED
+                     else judged.get((row["db"], *row["key"])) != "undecided" for row in rows])
     fitted = np.array([not held_out(row["db"]) for row in rows])
     fold_of = {name: i % FOLDS for i, name in enumerate(sorted({row["db"] for row, f in zip(rows, fitted) if f}))}
     fold = np.array([fold_of.get(row["db"], -1) for row in rows])
@@ -142,9 +146,10 @@ def main(argv: list[str] | None = None) -> None:
         x[:, REFERENCE] = 0.0
     model = HistGradientBoostingClassifier(**params).fit(x[fitted & said], y[fitted & said])
     print(f"fitted on {int((fitted & said).sum())} pairs ({int(y[fitted & said].sum())} keys), "
-          f"{int((fitted & ~said).sum())} undecided left out", flush=True)
+          f"{int((fitted & ~said).sum())} undecided or never read left out", flush=True)
     fit_rows = [row for row, f in zip(rows, fitted) if f]
-    names = {corpus: sorted(db["db"] for db in databases(corpus)) for corpus in ("spider", "bird")}
+    names = {corpus: sorted(db["db"] for db in databases(corpus)) for corpus in CORPORA}
+    modes = {corpus: [mode for mode in READINGS if mode == "clean" or corpus not in UNDECLARED] for corpus in names}
     calibration = {corpus: [n for n in names[corpus] if not held_out(n)] for corpus in names}
     held = {corpus: [n for n in names[corpus] if held_out(n)] for corpus in names}
     folds = fold[fitted]
@@ -162,11 +167,11 @@ def main(argv: list[str] | None = None) -> None:
     for t in grid:
         found = detect(fit_rows, oof, t)
         oof_counts[t] = sum((score(found, corpus, mode, calibration[corpus], labels, judged)
-                             for corpus in names for mode in READINGS), Counter())
+                             for corpus in names for mode in modes[corpus]), Counter())
     print("held-out sweep (right/wrong):")
     for t in grid:
         found = detect(test_rows, p_test, t)
-        cells = [f"{corpus} {mode} {k['right']}/{k['wrong']}" for corpus in names for mode in READINGS
+        cells = [f"{corpus} {mode} {k['right']}/{k['wrong']}" for corpus in names for mode in modes[corpus]
                  for k in (score(found, corpus, mode, held[corpus], labels, judged),)]
         print(f"  {t:.2f}  " + " | ".join(cells))
     chosen = [(max(grid, key=lambda t: (oof_counts[t]["right"] - cost * oof_counts[t]["wrong"], -t)), f"cost{cost:g}", {"cost": cost})
@@ -179,12 +184,12 @@ def main(argv: list[str] | None = None) -> None:
               f"{oof_counts[at]['wrong']} wrong)")
         report = {}
         for corpus in names:
-            for mode in READINGS:
+            for mode in modes[corpus]:
                 k = score(found, corpus, mode, held[corpus], labels, judged)
                 total = sum(len(labels[(corpus, n)]) for n in held[corpus])
                 report[f"{corpus}:{mode}"] = {**dict(k), "of": total}
                 print(f"  {corpus:6s} {mode:8s} right {k['right']:3d} wrong {k['wrong']:3d} undecided {k['undecided']:3d} "
-                      f"missed {k['missed']:3d} of {total}", flush=True)
+                      f"never read {k['unjudged']:3d} missed {k['missed']:3d} of {total}", flush=True)
         head = {**export(model, threshold), "reference": {"weights": [float(w) for w in reading.coef_[0]],
                                                           "bias": float(reading.intercept_[0])}}
         path = folder / f"{args.name}_{label}.json"
