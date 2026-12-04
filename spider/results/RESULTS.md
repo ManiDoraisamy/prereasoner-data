@@ -9,6 +9,25 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release 01b161f3: the key head refitted on judged keys and the thread fix its build found; gate in the desktop app's browser (2026-12-03)
+
+- Engine `prereasoner-api-00450-peq` (`engine@sha256:0ad30589...`, Cloud Build 08c6fbe4: build, regress-offline,
+  runtime smoke, live product suite), 100% of traffic through `infra/shift_traffic.sh`, its smoke job passed, both
+  engine jobs on the image; chat and Hosting unchanged. The build of a4b1a8da before it (4726954d) failed its live
+  product suite on the thread collision of the entry below; 01b161f3 holds the fix.
+- The gate account was signed out of the site in Chrome, so both passes were driven in the desktop app's own
+  browser, signed in as the owner, with the same stored controller and reference captures (each script's sha256
+  equal to Chrome's). The existing conversations' 78 answers: 78 word for word as e098b282's gate. Fresh
+  conversations on all 24 datasets, 102 answers, none failed: 86 word for word as 8076ece6's fresh pass, 16 currency
+  conversions within 1% of it (the ECB rates refreshed at 16:31 UTC), and the 24 answers e098b282's partial fresh
+  pass holds, word for word.
+- The 12,165-row childcare file uploaded on the deployed site and asked its question at once: 627, right, 214 s after
+  Ask on the instance's first encounter with it (`[timing] reason`: total 193 s, prepare_wait 130 s, the probe 162 s);
+  uploaded again in a new conversation, 25 s. The same first question took 135 s on 997099a4 (prepare_wait 70 s,
+  2026-12-03 09:46 UTC) and 243 s on 2026-12-02: one cold run a release, which cannot tell whether this one is slower
+  on it. The tokenizer's lock is not the cause: the question served in a fresh local process took 224.6 and 229.9 s
+  with the lock, 220.8 and 231.7 s without it.
+
 ## Keys between a real workbook's tabs, measured for the first time: 6 true keys among 416 candidates, and every setting that asks the Decisions API takes 19 to 28 wrong ones; the head released the day before answers the affected questions better than the one before it (22 of 34 against 17); a refit with the workbooks' judged pairs takes fewer wrong keys and answers no more questions, and is not promoted (2026-12-04)
 
 The other session found, on the served fresh dev misses, keys between a workbook's own tabs (Louisiana's nonpublic
