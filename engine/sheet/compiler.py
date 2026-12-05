@@ -136,12 +136,30 @@ def _fits_body(grid: Grid, r: int, region: _Region, roles: dict[int, tuple[str, 
     return fit >= _FIT_SHARE * len(own)
 
 
+def _names_no_column(grid: Grid, block: list[int]) -> bool:
+    """A later header block says the same thing down adjacent columns, on most of the columns past the first it fills: a
+    header names each column apart from the one beside it (a line over the names repeats across the columns it spans,
+    and the names under it differ), so lines that repeat one word across a record's figures ("f" where each figure is
+    withheld, "yes" and "no" under each model's columns) are lines of the table above."""
+    columns = sorted({c for r in block for c in grid.rows[r]})[1:]
+    paths = {c: tuple(_label_of(grid.rows[r][c]).lower() if c in grid.rows[r] else "" for r in block) for c in columns}
+    beside = sum(1 for c in columns if any(paths.get(c + step) == paths[c] for step in (-1, 1)))
+    return len(columns) >= 2 and beside * 2 > len(columns)
+
+
 def _names_its_columns(grid: Grid, header: list[int], block: list[int]) -> bool:
     """The header lines name at least two columns, and nearly every column the block's lines fill among them (a code line
     may name one column more: "INDEX" beside the codes of the columns named above it)."""
     named = {c for r in header for c in grid.rows[r]}
     filled = {c for r in block for c in grid.rows[r]}
     return len(named) >= 2 and len(filled & named) >= max(1, _FIT_SHARE * len(filled))
+
+
+def _merged_down_to(grid: Grid, block: list[int], r: int) -> bool:
+    """A cell of the block's lines is merged down to line r: one header cell written over every line it stands for
+    ("characteristic" merged over the four lines of a header whose last holds "from" and "to"), so the lines it leaves
+    blank between do not part them."""
+    return any(grid.spans.get((r, c), (r, c))[0] in block for c in range(1, grid.width + 1))
 
 
 def _regions(grid: Grid, roles: dict[int, tuple[str, tuple[str, ...]]]) -> list[_Region]:
@@ -156,7 +174,7 @@ def _regions(grid: Grid, roles: dict[int, tuple[str, tuple[str, ...]]]) -> list[
         role = roles[r][0]
         if role == HEADER:
             block = [r]
-            while i + 1 < len(filled) and roles[filled[i + 1]][0] == HEADER and filled[i + 1] - block[-1] <= 2:
+            while i + 1 < len(filled) and roles[filled[i + 1]][0] == HEADER and (filled[i + 1] - block[-1] <= 2 or _merged_down_to(grid, block, filled[i + 1])):
                 i += 1
                 block.append(filled[i])
             repeated = _repeated_lines(grid, block, current, roles) if current is not None and current.header_rows else 0
@@ -172,7 +190,8 @@ def _regions(grid: Grid, roles: dict[int, tuple[str, tuple[str, ...]]]) -> list[
                 for x in block[repeated:]:
                     roles[x] = (RECORD, (S_DATA_LINE,))
                     current.body.append(x)
-            elif current is not None and (len(block) == 1 or all(spanned_columns(grid.rows[x]) for x in block)) and all(_fits_body(grid, x, current, roles) for x in block):
+            elif current is not None and ((len(block) == 1 or all(spanned_columns(grid.rows[x]) for x in block)) and all(_fits_body(grid, x, current, roles) for x in block)
+                                          or current.header_rows and any(roles[x][0] == RECORD for x in current.body) and _names_no_column(grid, block)):
                 for x in block:
                     roles[x] = (RECORD, (S_DATA_LINE,))
                     current.body.append(x)

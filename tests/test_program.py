@@ -616,6 +616,21 @@ def test_the_lines_directly_under_a_band_are_its_level():
     assert _one(_answer(Agg(SUM, amount, table.id, (InSection(table.id, "northeast"),)), tables)) == 793.0
     assert coordinates(Agg(AVG, amount, table.id, (direct,))) == coordinates(Agg(AVG, amount, table.id, (InSection(table.id, "census region and division"),)))
     assert TableIndex(table).nested_bands == {"census region and division"}, "the band holds a level of subtotals"
+    # the decoder lists it beside another condition (fresh dev FD-0380, 2026-12-05: "the top two census regions", the
+    # two read as a number too): every line directly under the band is printed over its divisions, and the decoder
+    # checked a set of conditions against the data lines alone, so the set never occurred
+    over = Compare(amount, ">", 500.0)
+    ranked = Rank(ENTITY_GROUP, table.id, HIGHEST, (over, direct), amount, (), key=name, function=MAX, count=2)
+    assert [row[0] for row in _answer(ranked, tables)] == ["Midwest", "South"]
+    listed = [scored.program for scored in Decoder(catalog).decode(Reading({n: 1.0 for n in coordinates(ranked, catalog.column_kind)}), k=50).programs]
+    assert any(isinstance(program, Rank) and {over, direct} <= set(program.where) for program in listed), listed[:5]
+    # contrastive: the band read whole (every line under it, the divisions) is listed beside it
+    assert any(isinstance(program, Rank) and {over, InSection(table.id, "census region and division")} <= set(program.where) for program in listed)
+    # negative: a set the lines never hold together is still no reading ("over 5,000" holds no region)
+    none_over = Compare(amount, ">", 5000.0)
+    never = Rank(ENTITY_GROUP, table.id, HIGHEST, (none_over, direct), amount, (), key=name, function=MAX, count=2)
+    listed = [scored.program for scored in Decoder(catalog).decode(Reading({n: 1.0 for n in coordinates(never, catalog.column_kind)}), k=50).programs]
+    assert not any(isinstance(program, Rank) and {none_over, direct} <= set(program.where) for program in listed)
     # negative (fresh dev FD-0232): bands nested in a band ("Table 5b" over its years) are no level of subtotals; the
     # lines directly under the outer band are its odd lines, and "directly under" is not offered for it
     nested = [["Period", "Units"], ["Table 5b"], ["2025 Annual", 1000], ["2025"], ["July", 100], ["August", 110], ["2026"], ["July", 120], ["August", 130]]

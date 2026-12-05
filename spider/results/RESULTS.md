@@ -9,6 +9,37 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## One table is not read as two, and the lines directly under a band are listed beside another condition: fresh dev 389 -> 391 of 507 as the xlsx and FD-0380 right as the Sheets sidebar sends it; HiTab dev 215 -> 214 of 300, WikiTableQuestions, DataBench, messy and the demo level; correctness hardenings, not an accuracy gain (2026-12-05)
+
+DECISIONS.md, same date, two entries: a doubled mark is no value, a later header block that repeats one word across
+the figures names no column and header lines one merged cell joins are one header (`engine/sheet/values.py`
+`is_marker`, `engine/sheet/compiler.py` `_names_no_column`, `_merged_down_to`); and the decoder checks a set of
+conditions that address printed lines against every line (`engine/program/decoder.py` `_occurring`, as execution and
+the decoder's other checks read them, `language.addresses_printed`).
+
+- **Dev replays** (`regress.run_dev_decisions --record --keep`, every set, on 1c3a0f37 with the change): fresh dev
+  389 -> 391 right of 507 (pick 398 -> 402: won FD-0109, FD-0379, FD-0380 and two more picks, lost FD-0377; unwarned
+  wrong 44 -> 45), WikiTableQuestions dev 236 -> 236 of 300, DataBench dev 262 -> 262 of 300, messy 106 -> 106 of
+  120, the demo 87 -> 86 of 91 on the day's live knowledgebase, as the released code reads it the same day (88818d57:
+  86, the same one wrong, "total amount in Europe in GBP", whose reading calls carry the converted figures, so the
+  day's exchange rates moved the choice to a reading that also keeps the GBP orders alone).
+- **FD-0377** (CBECS building characteristics, as the xlsx): the table the "Q" header block had split from the first
+  is one table again (195 + 88 -> 286 lines), and the choice over its new listing picked a reading with a period over
+  a figure; the right reading is listed.
+- **HiTab dev** (`regress.run_public --set hitab-dev --system engine`): 215 -> 214 of 300; won "people of which sex
+  were more likely to have strong family networks at age 65 or older?" (book 292, one table of 15 lines where two
+  were read: the women's ".." no longer opens a second table), lost the same book's "how much metis aged 45 or older
+  had strong family networks?" (54 was right on the two-line table by accident: no line holds "45 or older") and
+  "how many times the missed rate of immigrants who settled in 2011 is the entire rrc sample?" (book 2401, the choice
+  over the same listing).
+- **Fresh dev as the Sheets sidebar sends it, served** (`--served --upload sidebar`, with the retry each mark owes,
+  on a live Postgres): first answers 428 -> 429 right of 507, after the owed retry 454 -> 455, with every Retry
+  clicked 465 -> 465; won FD-0380 ("of the top two census regions", first and final), lost none, the same 7 errors.
+- **Records**: `regress/sets/dev_decisions/served_runs/2026-12-05-land4/freshdev.served.jsonl.gz`,
+  `regress/sets/public/records/2026-12-05-hitab-dev-land4/hitab-dev/engine.jsonl.gz`; the recorded calls
+  `regress/sets/calls/2026-12-05-{land4-freshdev_wtq_databench_messy_demo-33488,land4-sidebar-freshdev-17136,hitab-dev-land4-hitab-dev-engine-30400}.jsonl.gz`
+  and `regress/sets/retry_calls/2026-12-05-land4-sidebar-freshdev-17136.jsonl.gz`.
+
 ## Releases 43ffd4b3 and 88818d57: HiTab's indented labels, peers, pairs and totals, and the column limit tried at 1,000 and taken back; gate in the desktop app's browser, every answer as before; the accuracy table on them: HiTab test 343 / 357 / 349 -> 379 / 392 / 380 of 500, fresh dev 416 / 445 / 453 -> 428 / 454 / 465 of 507, WikiTableQuestions and DataBench test level (2026-12-05)
 
 - **Release 43ffd4b3** (f99994c9's reading of HiTab-like tables and the column limit at 1,000): engine

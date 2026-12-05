@@ -1855,6 +1855,64 @@ def test_xlsx_reader_builds_the_wire_payload():
     assert book.tabs[0].tables[0].columns[1].role == DATE and book.tabs[0].lines[0].role == HEADER
 
 
+def _merge(r1, c1, r2, c2):
+    """A merged region by its first and last cells, 1-based as the sheet counts, in the payload's 0-based form."""
+    return {"s": {"r": r1 - 1, "c": c1 - 1}, "e": {"r": r2 - 1, "c": c2 - 1}}
+
+
+def test_a_doubled_mark_is_no_value():
+    # HiTab's tables (Statistics Canada) print ".." where a figure is not available; read as text, a line of them beside
+    # one group's figures was taken for a header, and its figures named the columns of a second table ("59.5", "55").
+    assert all(names.V_MARKER == _tab([["Name", "Rate"], ["a", mark], ["b", 2.0]]).tables[0].lines[0].cells[1].kind
+               for mark in ("-", "--", "---", ".", "..", "...", "?", "??", "*", "**", "***"))
+    head = ["", "%", "95% confidence interval", "", "%", "95% confidence interval", "", "%", "95% confidence interval", ""]
+    rows = [["Prevalence of strong family network"], ["characteristics", "both sexes", "", "", "men", "", "", "women", "", ""], head,
+            ["", "", "from", "to", "", "from", "to", "", "from", "to"], ["total", 54.0, 50.8, 57.2, 47.7, 43.3, 52.1, 59.5, 55.0, 63.7], ["sex"],
+            ["men", 47.7, 43.3, 52.1] + [".."] * 6, ["women", 59.5, 55.0, 63.7] + [".."] * 6, ["age group"],
+            ["45 to 54", 51.5, 46.4, 56.5, 44.8, 37.9, 52.0, 56.9, 50.2, 63.3], ["55 to 64", 50.7, 45.2, 56.2, 48.6, 41.2, 56.0, 52.7, 45.0, 60.3],
+            ["65 or older", 65.6, 59.3, 71.4, 52.5, 43.2, 61.6, 77.6, 70.4, 83.4], ["aboriginal language"],
+            ["speaks and/or understands well", 59.8, 47.2, 71.3, 58.4, 39.1, 75.4, 60.9, 44.7, 75.1], ["does not speak or understand well", 53.4, 50.0, 56.8, 47.0, 42.4, 51.7, 59.0, 54.3, 63.6]]
+    merges = [_merge(*m) for m in ((1, 1, 1, 10), (2, 1, 4, 1), (2, 2, 2, 4), (2, 5, 2, 7), (2, 8, 2, 10), (3, 2, 4, 2), (3, 3, 3, 4), (3, 5, 4, 5), (3, 6, 3, 7),
+                                   (3, 8, 4, 8), (3, 9, 3, 10), (6, 2, 6, 10), (9, 2, 9, 10), (13, 2, 13, 10))]
+    indents = [[r, 3] for r in (6, 7, 9, 10, 11, 13, 14)]
+    tables = _tab(rows, merges=merges, rowIndents=indents).tables
+    assert len(tables) == 1 and [line.row for line in tables[0].lines if line.row in (7, 8, 10)] == [7, 8, 10], [(t.header_rows, [c.name for c in t.columns]) for t in tables]
+    # A mark written four times, or two marks, is text.
+    assert _tab([["Name", "Note"], ["a", "...."], ["b", "-?"]]).tables[0].lines[0].cells[1].kind == names.V_TEXT
+
+
+def test_a_line_that_repeats_one_word_across_the_figures_is_a_record():
+    # A line under a band whose every figure is withheld ("f", too unreliable to publish) read as a header, and opened a
+    # second table whose columns were named "f", "f [C]", ...: the rest of the table lost its header.
+    rows = [["Persons who reported driving"], ["selected characteristics", "on-road vehicle", "", "off-road vehicle", "", "all types", ""],
+            ["", "number", "percent", "number", "percent", "number", "percent"], ["sex"], ["male", 483438, 7.5, 166899, 7.4, 579682, 8.8],
+            ["female", 46904, 0.8, 16164, 1.1, 60721, 1.0], ["age group"], ["15 to 17 years", "f", "f", "f", "f", "f", "f"],
+            ["18 to 24 years", 71788, 5.3, 31577, 6.2, 95466, 6.8], ["25 to 34 years", 134081, 6.4, 58864, 8.1, 166482, 7.8],
+            ["35 to 44 years", 84856, 3.7, 33868, 4.9, 101548, 4.4], ["45 to 54 years", 103795, 4.6, 27539, 4.1, 124368, 5.5]]
+    merges = [_merge(1, 1, 1, 7), _merge(2, 2, 2, 3), _merge(2, 4, 2, 5), _merge(2, 6, 2, 7), _merge(2, 1, 3, 1), _merge(4, 2, 4, 7), _merge(7, 2, 7, 7)]
+    indents = [[r, 3] for r in (4, 5, 7, 8, 9, 10, 11)]     # the payload's rows count from 0
+    tables = _tab(rows, merges=merges, rowIndents=indents).tables
+    assert len(tables) == 1, [(t.header_rows, [c.name for c in t.columns]) for t in tables]
+    table = tables[0]
+    assert table.header_rows == (2, 3) and 8 in [line.row for line in table.lines] and "f" not in [c.name for c in table.columns]
+    # Header lines under a first header that name each column apart still open a table of their own.
+    second = [["Region", "Sales"], ["East", 10.0], ["West", 20.0], ["North", 30.0], [], ["Product", "Units", "Price"], ["pen", 3.0, 1.5], ["ink", 4.0, 2.5]]
+    assert len(_tab_heads(second, {1, 6}).tables) == 2
+
+
+def test_header_lines_one_merged_cell_joins_are_one_header():
+    # A header whose first cell ("characteristic") is merged down over four lines, with "from" and "to" on the last under
+    # "95% confidence interval": the two blank lines the merge covers parted the header, and the table had no line.
+    rows = [["Prevalence of multiple sclerosis"], ["characteristic", "prevalence per 100,000", "95% confidence interval", ""], [], [], ["", "", "from", "to"],
+            ["households"], ["total", 290.0, 258.0, 325.0], ["with children", 92.0, 71.0, 119.0], ["without children", 197.0, 175.0, 223.0],
+            ["sex"], ["males", 159.0, 125.0, 201.0], ["females", 418.0, 367.0, 477.0]]
+    merges = [_merge(1, 1, 1, 4), _merge(2, 1, 5, 1), _merge(2, 2, 5, 2), _merge(2, 3, 4, 4), _merge(6, 2, 6, 4), _merge(10, 2, 10, 4)]
+    indents = [[6, 3], [7, 6], [8, 6], [9, 3], [10, 6], [11, 6]]
+    tables = _tab(rows, merges=merges, rowIndents=indents).tables
+    assert len(tables) == 1 and tables[0].header_rows == (2, 5), [(t.header_rows, len(t.lines)) for t in tables]
+    assert [c.name for c in tables[0].columns][2:] == ["95% confidence interval from", "95% confidence interval to"]
+
+
 TESTS = [
     test_number_parser, test_a_minus_that_touches_a_figure_is_its_sign_where_nothing_touches_it_on_the_left, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges, test_a_label_carried_right_stops_where_the_group_above_it_ends,
     test_total_lines_are_printed_and_never_records, test_total_word_inside_a_name_stays_a_record, test_total_word_in_prose_is_no_mark,
@@ -1872,6 +1930,8 @@ TESTS = [
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,
     test_a_label_and_value_the_records_hold_in_their_column_is_no_note, test_a_header_set_apart_from_its_units_line_by_blank_lines_is_one_header, test_a_value_spanning_columns_is_a_record_not_a_header, test_short_last_lines_under_their_records_are_records, test_a_chart_tab_and_empty_tabs_do_not_crash,
     test_origin_shifts_addresses, test_compile_is_deterministic, test_every_fact_traces_to_a_cell, test_header_decision_is_a_sum_over_named_features, test_xlsx_reader_builds_the_wire_payload,
+    test_a_doubled_mark_is_no_value, test_a_line_that_repeats_one_word_across_the_figures_is_a_record,
+    test_header_lines_one_merged_cell_joins_are_one_header,
 ]
 
 if __name__ == "__main__":

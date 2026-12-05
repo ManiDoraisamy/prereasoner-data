@@ -20,7 +20,7 @@ _NUMBER = re.compile(r"^(?P<open>\(?)\s*(?P<lead>[-+−–]?)\s*(?P<money>[$€�
                      r"(?P<pct>%?)\s*(?P<trail>-?)\s*(?P<close>\)?)$")
 _THOUSANDS_OK = re.compile(r"^\d{1,3}(?:,\d{3})+(?:\.\d*)?$")
 _ERROR = re.compile(r"^#(?:NULL!|DIV/0!|VALUE!|REF!|NAME\?|NUM!|N/A|ERROR!|GETTING_DATA)$", re.I)     # the file format's own error codes
-_MARKERS = frozenset({"-", "--", "---", "?", "??", "*", "**", "."})     # marks, not words: a filled cell saying there is no value
+_MARKER = re.compile(r"^([-.?*])\1{0,2}$")     # one mark written once to three times ("-", "..", "***"), never a word: a filled cell saying there is no value
 _LETTER = r"[^\W\d_]"     # a letter of any script
 MINUS_SIGN = "−"     # the minus sign itself (U+2212), as typeset tables print a negative number
 EN_DASH = "–"        # the dash typeset tables as often print for it ("–6" under a golf table's "To par")
@@ -68,7 +68,7 @@ def is_error(text: str) -> bool:
 
 def is_marker(text: str) -> bool:
     """A filled cell that says there is no value: a mark such as "-" or "?"."""
-    return text.strip() in _MARKERS
+    return bool(_MARKER.match(text.strip()))
 
 
 def number_with_word(text: str) -> NumberReading | None:

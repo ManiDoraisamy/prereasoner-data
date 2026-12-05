@@ -5,6 +5,43 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## One table is not read as two: a doubled mark is no value, a line that repeats one word across the figures is a record, and header lines one merged cell joins are one header (2026-12-05)
+
+Seven of HiTab's 155 dev tables compiled as two tables, with 11 of the 300 dev questions on them. In each, a line of
+the table opened a second table whose header was that line: "women" with its own figures and ".." (not available) in
+every other column (the ".." was text, so the line model read the line as names); "15 to 17 years" with "f" (too
+unreliable to publish) in every figure's place; "none, very little" over ".." again; and a header whose first cell
+("characteristic") is merged down over four lines, its "from" and "to" on the last, parted by the two blank lines the
+merge covers. The second table took the first one's lines under names such as "59.5", "f [C]" and "to", and the first
+was left with no line or a few.
+
+- **A mark written once to three times is no value** (`engine/sheet/values.py` `is_marker`): "-", "--", "---", ".",
+  "..", "...", "?", "??", "???", "*", "**", "***", one mark repeated, never a word; a cell of four marks, or of two
+  different marks, is text as before.
+- **A later header block that says the same thing down adjacent columns names no column** (`engine/sheet/compiler.py`
+  `_names_no_column`): a header names each column apart from the one beside it, so a block whose cells repeat one word
+  across most of the columns past its first ("f", "yes" and "no" under each model's pair of columns) is lines of the
+  table above, which already has its header and records.
+- **Header lines one merged cell joins are one header block** (`_merged_down_to`), whatever blank lines the merge
+  leaves between them.
+- **Measured**: spider/results/RESULTS.md, same date. Of the dev replays' workbooks, five fresh dev workbooks (18
+  questions) compile differently, each a split table read whole; WikiTableQuestions, DataBench and messy compile as
+  before.
+
+## Conditions that address printed lines are checked against every line (2026-12-05)
+
+"Of the top two census regions" (fresh dev FD-0380) asks for the regions: the lines directly under the band "census
+region and division", each printed over its divisions. A ranking over them beside a second condition was never
+listed. The decoder lists a set of conditions only where they hold together on at least one line
+(`engine/program/decoder.py` `_occurring`), and it checked that against the data lines unless a condition named a
+printed line's label; the lines directly under a band are printed lines too, so the set never occurred there, though
+execution reads them.
+
+- **`_occurring` checks a set against every line where its conditions address printed lines as execution reads them**
+  (`engine/program/language.py` `addresses_printed`: a printed line's label, or the lines directly under a band), so
+  the decoder and execution agree on which lines a condition reaches. A set no line holds together is still no
+  reading.
+
 ## The column limit stays 256: at 1,000 a wide workbook's first question still runs past the engine's deadline on an instance (2026-12-05)
 
 The limit went back to 256 on 2026-12-02 (entry below) because the hospital workbook's first question ran past the

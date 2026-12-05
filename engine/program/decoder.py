@@ -1542,10 +1542,14 @@ def _number_or_none(text: str) -> float | None:
 
 
 def _occurring(index: TableIndex, table: CatalogTable, atoms: Sequence[Atom], any_line: bool = False) -> bool:
-    """Conditions on distinct columns that sit together on at least one line: a data line, unless a condition addresses printed lines or the form reads any line, as a show does."""
+    """Conditions on distinct columns that sit together on at least one line: a data line, unless the conditions
+    address printed lines (language.addresses_printed, as execution reads them: a printed line's label, or the lines
+    directly under a band) or the form reads any line, as a show does. The census regions directly under their band
+    are printed over their divisions: checked against the data lines alone, "the top two census regions" was never
+    listed (fresh dev FD-0380, 2026-12-05)."""
     if len({atom.group for atom in atoms}) != len(atoms):
         return False
-    mask = table.all_mask if any_line or any(isinstance(atom.condition, OnLine) for atom in atoms) else table.data_mask
+    mask = table.all_mask if any_line or addresses_printed(tuple(atom.condition for atom in atoms)) else table.data_mask
     for atom in atoms:
         mask &= index.mask(atom.condition)
         if not mask:
