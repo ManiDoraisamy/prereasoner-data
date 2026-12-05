@@ -22,7 +22,8 @@ neon-answer|opus-answer: the model reads the workbook's whole tables and answers
 the row of the accuracy table a launch fills (owner, 2026-11-29). Its report holds counts alone too (right, and what
 each question came to: right, wrong, called unanswerable, failed, refused by the clients' limits), with the run's spend;
 --cap stops it at a dollar amount. A run's own progress file (regress/results/frozen/<tag>/progress.jsonl:
-an id and its outcome per question, for --resume) stays on the machine that ran it and is not for reading.
+an id and its outcome per question, for --resume) stays on the machine that ran it and is not for reading; the keep
+gate (regress/run_public.py --gate --judge) counts two reads' files against each other, counts alone.
 
 Needs a live Postgres (KB_PG_*) and the deployment's GOOGLE_API_KEY: the bodies the recorded answers lack are sent to
 the Decisions API and kept in regress/sets/calls, and the retry model's answers in regress/sets/retry_calls, so the

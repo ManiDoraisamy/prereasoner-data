@@ -63,7 +63,9 @@ An answer served likely wrong offers a Retry: a served record also holds what a 
 clicked_right), and the run's counts the set with every such answer clicked (clicked_right).
 
 usage: python -X utf8 -m regress.run_dev_decisions [--sets messy,freshdev] [--limit N] [--tag NAME] [--threads 4] [--resume]
-                                                   [--record] [--keep] [--upload [web|sidebar] | --unstyled] [--sets demo [--demo-maps [DIR]]] [--retry]
+                                                   [--record] [--keep [--gate RECORD]] [--upload [web|sidebar] | --unstyled] [--sets demo [--demo-maps [DIR]]] [--retry]
+       --keep where the engine's files differ from HEAD's needs --gate: the keep gate's record (regress/run_public.py
+       --gate) for these very files with a verdict that keeps them. These sets are kept at parity; they decide no keep.
                                                    [--served]
 """
 from __future__ import annotations
@@ -747,6 +749,8 @@ def main() -> int:
     parser.add_argument("--unstyled", action="store_true", help="each tab whole but with no row styles, as a client that parses the file could send it today (a new measurement, not parity)")
     parser.add_argument("--record", action="store_true", help="a body the recorded answers lack is sent to the Decisions API and kept in regress/sets/calls")
     parser.add_argument("--keep", action="store_true", help="the run's records become each measured set's reference (a kept change)")
+    parser.add_argument("--gate", type=Path, help="with --keep, where the engine's files differ from HEAD's: the keep gate's record for these files "
+                                                  "(python -m regress.run_public --gate; a change is kept only on questions never read)")
     parser.add_argument("--demo-maps", type=Path, nargs="?", const=DEMO_MAPS, help="the demo set on the request databases built for it on 2026-11-18 (default regress/sets/demo_maps)")
     parser.add_argument("--retry", action="store_true", help="retry each erred question as serving does; the retry model's answers are kept in regress/sets/retry_calls")
     parser.add_argument("--served", action="store_true", help="each question through the served entry and the retry its mark owes (a new measurement, not parity; needs a live Postgres)")
@@ -756,6 +760,9 @@ def main() -> int:
         raise SystemExit(f"sets are {SETS}")
     if args.keep and (args.limit or args.resume):
         raise SystemExit("a reference is a whole set measured in one run: --keep takes neither --limit nor --resume")
+    if args.keep:     # a change to the engine is kept only by the keep gate (regress/run_public.py gate), never by these sets
+        import regress.run_public as public
+        public.check_gate(args.gate, ROOT)
     if args.served and ("demo" in names or args.demo_maps):
         raise SystemExit("--served measures the dev sets (the demo gate's served run is tests.test_datasets)")
     if args.upload and "demo" in names:

@@ -42,7 +42,8 @@ What each host must add to what it reads today (nothing here changes an add-on y
     frozenRows      worksheet.freezePanes.getLocationOrNullObject, 1.7.
     autofilter      worksheet.autoFilter.getRangeOrNullObject, 1.9.
     hiddenRows      getRowProperties and getColumnProperties, 1.9. hidden: worksheet.visibility. Chart sheets are not in worksheets: sheetType stays "grid".
-    rowIndents      getCellProperties({format:{indentLevel}}), ExcelApi 1.9, of each row's first filled cell; not read yet, so the pane's labels are indented by their spaces alone.
+    rowIndents      getCellProperties({format:{indentLevel}}), ExcelApi 1.9: the pane reads each cell's indent in a tab's first INDENT_COLUMNS columns and sends them as the
+                    grid's indents (web/public/office/excel/host.js indentOf; none on a right-aligned cell).
   A client that sends a sheet as CSV text (every client today): engine/tables.py table_grid counts the spaces a line's first cell begins with and adds the cell indent an uploaded
     file's import record carries (indentLevels, web/public/lib/workbook-import.js cellIndents: an .xlsx cell's alignment indent).
 Absent optional fields mean "not read", which the compiler treats as no signal, never as an error. Only name and rows are required (a chart tab needs only name and sheetType).

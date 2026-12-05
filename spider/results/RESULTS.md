@@ -9,6 +9,42 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The keep rule in the harness: a change to the engine is kept only on questions never read; HiTab test with the indents not sent 378 -> 381 of 500 engine alone (7 won, 4 lost), production 393 both ways; the chat in front of the engine counted from the records (at most 3 of 901 real-workbook questions); HiTab dev's misses by class (2026-12-05)
+
+- **The keep gate** (owner, 2026-12-05: "go ahead with the final plan"; `regress/run_public.py` `gate`, `check_gate`;
+  `tests/test_keep_gate.py`). A candidate is compared with its base on questions no one read while writing it:
+  WikiTableQuestions' `wtq-fresh3` (1,000), `databench-unread` (DataBench training's 368 after the find set's 400, on
+  the same 38 datasets), `hitab-judge` (every HiTab dev question on a table HiTab's find sample holds none of: 296 on
+  108 tables; `regress/sets/public/samples/hitab-judge.json`) and round three's judge half through the served entry
+  (186). Kept when it loses no more first answers than it wins and gives no more unmarked wrong answers; an accuracy
+  gain only when, kept, it wins more than it loses at a sign test's p < 0.05. Its record (`regress/sets/gates/`, counts
+  alone, the hash of the engine's files measured) is what `regress.run_dev_decisions --keep` now asks for wherever the
+  engine's files differ from HEAD's. Fresh dev, the dev replay's sets and HiTab's find sample decide no keep.
+- **HiTab test with the indents not sent** (`regress/eval_sets.py` `_hitab_grid` sends HiTab's annotated row hierarchy
+  as each line's indent since f99994c9, as a client that read the report's file would; run again on 605293b5's engine
+  with no indent, `regress.run_public --run 2026-12-05-hitab-noindent --set hitab-test --system prereasoner`, records
+  `regress/sets/public/records/2026-12-05-hitab-noindent/`): engine alone 378 -> 381 of 500 (7 won, 4 lost, sign test
+  p 0.55), production 393 -> 393 (5 won, 5 lost), every Retry clicked 380 -> 385; unmarked and wrong 45 -> 42. The
+  structural reading the HiTab work added does not hang on the indents: a client that sends none (the Sheets sidebar,
+  which holds a label's spaces only) gets the row. The Excel pane reads cell indents (`web/public/office/excel/host.js`
+  `indentOf`); `engine/sheet/payload.py` said it did not, corrected in this commit.
+- **The chat in front of the engine.** Every row of the accuracy table asks the engine's served entry. A person asks
+  through the chat (`orchestrator/`), which passes a standalone question to the engine in the person's own words
+  (`orchestrator/orchestrator.py` `_verbatim_standalone`; `orchestrator/system_prompt.py`) and splits a question into
+  parts only when the engine answers `status: decompose`. The engine asked that of 1 fresh dev question of 507
+  (`regress/sets/dev_decisions/served_runs/2026-12-05-land4/`), 2 unseen questions of 208 (e098b282's launch read) and
+  none of the judge half's 186 (`regress/sets/frozen_reads/2026-12-04-judge-e098b282.json`): the chat can move those
+  three rows by three questions at most, so no run through it was made.
+- **HiTab dev's misses by class** (the find sample, `regress/sets/public/records/2026-12-05-hitab-dev-land4/`, 300
+  questions, by HiTab's own computation label): a cell as written 191 (147 right, 29 with a right reading listed and
+  not chosen, 15 never built); which of two 27 (22, 1, 4); a part over a whole 21 (8, 1, 12); the highest 15 (10, 3, 2);
+  the opposite 10 (6, 2, 2); the lowest of two 8 (7, 1, 0); a sum 6 (2, 0, 4); a difference 4 (0, 0, 4); a sum over a
+  whole 3 (0, 0, 3); others 15 (8 right). Of the 29 cells listed and not chosen, about five ask a figure with no line
+  named and mean the table's total line ("how many percentage points did cases result in acquittal?": the total
+  offences line, the choice took violent offences); the rest are near ties between two columns or two lines of the
+  listing (adjusted or not, 2004 or 2012), or a right reading listed by accident. The part over a whole is the share
+  measured and not kept on 2026-12-05 (the release entry's "Not kept").
+
 ## Release 605293b5's table: no row never read moved (WikiTableQuestions and DataBench test no answer won or lost, HiTab test engine alone 379 -> 378, 2 won and 3 lost); fresh dev 429 / 455 / 465 of 507; what round three's work carried to questions never read; which count an entry quotes (2026-12-05)
 
 - **The rows.** Fresh dev as the Sheets sidebar sends it is the release's own served run

@@ -17,11 +17,15 @@ Sets (regress/eval_sets.py loads them; a sample is a committed list of ids, regr
   hitab-dev        a seeded 300 of HiTab's dev questions on the same reports' tables (samples/hitab-dev.json, seed
                    20261204; HiTab splits by table, so no table of it is a test table): the find set, read for
                    diagnosis, never a gate
+  hitab-judge      every HiTab dev question on a table that holds none of hitab-dev's (samples/hitab-judge.json; 296 on
+                   108 tables): read in totals only, by the keep gate
   wtq-train        seeded WikiTableQuestions training questions SQUALL annotates, with SQUALL's human-written query (the
                    find set, read for diagnosis; --skip and --size choose which); never a gate
   wtq-train-open   seeded training questions SQUALL does not annotate (a fifth of training, the questions its SQL did not
                    write; test questions are not screened so): read for diagnosis, never a gate
   databench-train  DataBench train 001-049 (at most 60,000 rows), 400 seeded questions; never a gate
+  databench-unread the same seeded order's questions after those 400 (368 on the same 38 datasets): read in totals only,
+                   by the keep gate
   freshdev, messy  our own dev sets (regress/run_dev_decisions.py serves them), read here by the models that write every
                    query only: each workbook as a client sends it (fresh dev as the Sheets sidebar reads it, messy as a
                    client's upload), every worksheet one table under its first line, so that the table of accuracy holds
@@ -64,12 +68,24 @@ run's own batch; python -m regress.eval_sets pack compresses them before they ar
 (regress/results/public/<run>/spend/), and no new call is sent once it reaches --cap dollars.
 Records: regress/results/public/<run>/<set>/<system>.jsonl; --keep packs them into regress/sets/public/records/<run>/.
 
+The keep rule (owner, 2026-12-05): a change to the engine is judged on questions no one read while writing it, never
+on the sets its rules were written from. --gate compares a candidate's runs with its base's on the GATE sets
+(WikiTableQuestions' fresh3 sample, databench-unread, hitab-judge: each run whole, engine alone) and on round three's
+judge half through the served entry (regress/run_frozen.py --set judge --upload, BASE_TAG and CANDIDATE_TAG its two
+reads), counts alone. The change is kept when it loses no more first answers than it wins there and its answers given
+unmarked and wrong do not rise; it is an accuracy gain only when, kept, it wins more than it loses at a sign test's
+p < GATE_P. The record (regress/sets/gates/<date>-<candidate>.json: the counts, the verdict, the commit and the hash of
+the engine's files measured) is what regress/run_dev_decisions.py --keep asks for (--gate) wherever the engine's files
+differ from HEAD's. Fresh dev, the dev replay's sets and HiTab's find sample decide no keep.
+
 usage: python -X utf8 -m regress.run_public --run NAME --set SET --system SYSTEM [--limit N] [--threads N] [--cap 30] [--skip N --size N]
        python -X utf8 -m regress.run_public --new-sample NAME --size 1000 --seed S      (a fresh WikiTableQuestions test sample)
        python -X utf8 -m regress.run_public --compare RUN_A RUN_B --set SET [--system engine]
                    (right, built and the marks of each run, wins and losses; the engine system reads a served
                    run for the engine's own answers, so a release's served run compares with the engine before it)
        python -X utf8 -m regress.run_public --summary RUN
+       python -X utf8 -m regress.run_public --gate BASE_RUN CANDIDATE_RUN --judge BASE_TAG CANDIDATE_TAG
+                   (the keep rule: a change to the engine is kept only on questions never read; see gate())
        python -X utf8 -m regress.run_public --census RUN          (wtq-train: the misses by SQUALL query family)
        python -X utf8 -m regress.run_public --oracle RUN [--boost 4]   (wtq-train: what a reading naming SQUALL's columns builds)
        python -X utf8 -m regress.run_public --run NAME --set wtq-train --size 2100 --squall "max .* - min"   (one SQUALL family)
@@ -87,6 +103,7 @@ import argparse
 import collections
 import contextlib
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -127,6 +144,9 @@ PRICES = {"decisions": (0.10, 0.0), "retry": (3.0, 15.0), "neon": (3.0, 15.0), "
           # Claude Haiku 5.5: 0.10 / 0.50 up to a 100K-token prompt, 0.50 / 2.50 beyond (a whole table is read at the latter)
           "haiku": (0.10, 0.50), "haiku-answer": (0.50, 2.50)}
 DATABENCH_TRAIN, DATABENCH_TRAIN_SEED = 400, 20261122
+GATE = ("wtq-fresh3", "databench-unread", "hitab-judge")     # the public sets a kept change is judged on: read in totals only
+GATE_P = 0.05     # a kept change is an accuracy gain only below this sign test p
+GATES = eval_sets.SETS / "gates"
 
 
 class BudgetStop(RuntimeError):
@@ -441,10 +461,21 @@ def sample(name: str) -> dict:
 
 
 def new_sample(name: str, size: int, seed: int) -> dict:
-    """A fresh seeded sample of WikiTableQuestions test ids, every committed sample's ids left out."""
+    """A fresh seeded sample of WikiTableQuestions test ids, every committed sample's ids left out. hitab-judge, drawn
+    once with no seed: every HiTab dev question on a table that holds no question of the committed HiTab dev samples."""
     target = SAMPLES / f"{name}.json"
     if target.exists():
         raise SystemExit(f"{target} exists: a sample is drawn once")
+    if name == "hitab-judge":
+        held = sorted(path.stem for path in SAMPLES.glob("hitab-dev*.json"))
+        read = {key for other in held for key in sample(other)["ids"]}
+        dev = eval_sets.hitab("dev")
+        tables = {item.book for item in dev if item.id in read}
+        ids = sorted(item.id for item in dev if item.book not in tables)
+        record = {"set": name, "from": len(dev), "exclude": held, "rule": "every dev question on a table none of the excluded samples' questions is on",
+                  "tables": len({item.book for item in dev if item.id in set(ids)}), "ids": ids}
+        target.write_text(json.dumps(record, indent=0) + "\n", encoding="utf-8", newline="\n")
+        return record
     held = sorted(path.stem for path in SAMPLES.glob("wtq-*.json"))
     exclude = {key for other in held for key in sample(other)["ids"]}
     ids = eval_sets.wtq_test_sample(size, seed, exclude)
@@ -463,10 +494,12 @@ def items_of(name: str, size: int | None, skip: int) -> tuple[list, dict, dict]:
             if rows > MAX_UPLOAD_ROWS or columns > MAX_UPLOAD_COLUMNS or rows * columns > MAX_UPLOAD_CELLS:
                 limits[book] = f"{rows:,} rows x {columns} columns"
         return items, limits, {}
-    if name == "databench-train":
+    if name in ("databench-train", "databench-unread"):
         import random
         items = sorted((item for item in eval_sets.databench("train", max_rows=60000) if item.label == "gold"), key=lambda item: item.id)
         random.Random(DATABENCH_TRAIN_SEED).shuffle(items)
+        if name == "databench-unread":     # every question after the find set's 400: a gate set, whole
+            return sorted(items[DATABENCH_TRAIN:], key=lambda item: (item.book, item.id)), {}, {}
         return sorted(items[skip:skip + (size or DATABENCH_TRAIN)], key=lambda item: (item.book, item.id)), {}, {}
     if name in ("wtq-train", "wtq-train-open"):
         items, sql = eval_sets.wtq_train(size or 600, skip, annotated=name == "wtq-train")
@@ -474,8 +507,8 @@ def items_of(name: str, size: int | None, skip: int) -> tuple[list, dict, dict]:
     if name in DEV_SAMPLES:
         import regress.run_dev_decisions as dev
         return dev.items_of(DEV_SAMPLES[name], None), {}, {}
-    if name in ("hitab-test", "hitab-dev"):
-        return eval_sets.hitab(name.split("-")[1], sample(name)["ids"]), {}, {}
+    if name in ("hitab-test", "hitab-dev", "hitab-judge"):
+        return eval_sets.hitab("test" if name == "hitab-test" else "dev", sample(name)["ids"]), {}, {}
     if name.startswith("wtq-"):
         return eval_sets.wtq_test(sample(name)["ids"]), {}, {}
     if name in OWN_SETS:
@@ -817,6 +850,97 @@ def compare(run_a: str, run_b: str, name: str, system: str) -> dict:
     losses = sum(verdict(a[i], system) and not verdict(b[i], system) for i in ids)
     out.update(wins=wins, losses=losses, sign_test_p=round(sign_test(wins, losses), 4))
     return out
+
+
+def engine_hash(root: Path = eval_sets.REPO) -> str:
+    """sha256 of the engine's files as a checkout holds them (tracked and untracked; ignored files, the weights the
+    manifest pins, left out): the code a gate record was measured on."""
+    import subprocess
+    names = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "engine"], cwd=root, capture_output=True, text=True, check=True).stdout
+    digest = hashlib.sha256()
+    for name in sorted(filter(None, names.splitlines())):
+        path = root / name
+        if path.is_file():
+            digest.update(name.encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
+    return digest.hexdigest()
+
+
+def judge_counts(base: Path, candidate: Path) -> dict:
+    """Round three's judge half read twice through the served entry (regress/run_frozen.py --set judge --upload): the
+    engine's first answers right in each, wins and losses of the candidate, and the first answers given unmarked (a
+    correct mark) and wrong. Counts alone, from each read's progress file: the ids are matched, never printed."""
+    from engine.tables import LIKELY_CORRECT, VERY_LIKELY_CORRECT
+
+    def rows(path: Path) -> dict:
+        return {row["id"]: row for row in map(json.loads, filter(str.strip, path.read_text(encoding="utf-8").splitlines()))}
+
+    def unmarked_wrong(row: dict) -> bool:
+        return row.get("first") == "answer" and row.get("level") in (LIKELY_CORRECT, VERY_LIKELY_CORRECT) and not row.get("first_right")
+
+    a, b = rows(base), rows(candidate)
+    ids = sorted(set(a) & set(b))
+    return {"questions": len(ids), "read": [len(a), len(b)], "right": [sum(bool(a[i]["first_right"]) for i in ids), sum(bool(b[i]["first_right"]) for i in ids)],
+            "served right": [sum(bool(a[i]["final_right"]) for i in ids), sum(bool(b[i]["final_right"]) for i in ids)],
+            "wins": sum(bool(b[i]["first_right"]) and not a[i]["first_right"] for i in ids),
+            "losses": sum(bool(a[i]["first_right"]) and not b[i]["first_right"] for i in ids),
+            "unmarked wrong": [sum(unmarked_wrong(a[i]) for i in ids), sum(unmarked_wrong(b[i]) for i in ids)]}
+
+
+def gate_verdict(sets: dict) -> dict:
+    """The keep rule over the gate's counts (each set: questions, expected, wins, losses, unmarked wrong [base,
+    candidate]): kept when every set was read whole by both, the candidate loses no more first answers than it wins and
+    gives no more unmarked wrong answers; an accuracy gain when, kept, it wins more than it loses at p < GATE_P."""
+    whole = all(held["questions"] == held["expected"] for held in sets.values())
+    wins, losses = sum(held["wins"] for held in sets.values()), sum(held["losses"] for held in sets.values())
+    before, after = sum(held["unmarked wrong"][0] for held in sets.values()), sum(held["unmarked wrong"][1] for held in sets.values())
+    p = sign_test(wins, losses)
+    kept = whole and losses <= wins and after <= before
+    verdict = "an accuracy gain" if kept and wins > losses and p < GATE_P else "kept, no accuracy gain claimed" if kept else "not kept"
+    return {"wins": wins, "losses": losses, "sign_test_p": round(p, 4), "unmarked wrong": [before, after], "every set whole": whole, "verdict": verdict}
+
+
+def gate(base: str, candidate: str, judge: tuple[str, str]) -> dict:
+    """The keep rule's record of a candidate against its base: each GATE set's counts (compare, engine alone) and the
+    judge half's (judge_counts), the verdict, the commit and the engine's files measured; written to
+    regress/sets/gates/<date>-<candidate>.json. Counts alone: no question, answer or id."""
+    import datetime
+    import subprocess
+
+    import regress.run_dev_decisions as dev
+    sets = {}
+    for name in GATE:
+        held = compare(base, candidate, name, "engine")
+        sets[name] = {"questions": held["questions"], "expected": len(items_of(name, None, 0)[0]),
+                      "right": [held[base]["right"], held[candidate]["right"]], "wins": held["wins"], "losses": held["losses"],
+                      "unmarked wrong": [held[base]["unmarked wrong"], held[candidate]["unmarked wrong"]]}
+    reads = [Path(tag) if Path(tag).suffix == ".jsonl" else dev.ROOT / "regress" / "results" / "frozen" / tag / "progress.jsonl" for tag in judge]
+    half = judge_counts(*reads)
+    sets["judge half"] = {**half, "expected": len(eval_sets.fresh_judge())}
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=eval_sets.REPO, capture_output=True, text=True).stdout.strip()
+    dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=eval_sets.REPO, capture_output=True, text=True).stdout.strip())
+    record = {"date": datetime.date.today().isoformat(), "base": base, "candidate": candidate, "judge": list(judge), "commit": commit, "dirty": dirty,
+              "engine_hash": engine_hash(), "sets": sets, **gate_verdict(sets)}
+    GATES.mkdir(parents=True, exist_ok=True)
+    target = GATES / f"{record['date']}-{candidate}.json"
+    target.write_bytes((json.dumps(record, indent=1) + "\n").encode("utf-8"))
+    print(f"-> {target}", flush=True)
+    return record
+
+
+def check_gate(path: Path | None, root: Path = eval_sets.REPO) -> None:
+    """Refuse to keep an engine change no gate kept: where the engine's files differ from HEAD's, a kept change needs
+    the record --gate wrote for these very files, with a verdict that keeps them."""
+    import subprocess
+    if not subprocess.run(["git", "status", "--porcelain", "--", "engine"], cwd=root, capture_output=True, text=True, check=True).stdout.strip():
+        return
+    if path is None:
+        raise SystemExit("the engine's files differ from HEAD's: a kept change needs --gate RECORD "
+                         "(python -m regress.run_public --gate BASE_RUN CANDIDATE_RUN --judge BASE_TAG CANDIDATE_TAG)")
+    record = json.loads(Path(path).read_text(encoding="utf-8"))
+    if record.get("engine_hash") != engine_hash(root):
+        raise SystemExit(f"{path} was measured on other engine files than these")
+    if record.get("verdict") not in ("an accuracy gain", "kept, no accuracy gain claimed"):
+        raise SystemExit(f"{path}: {record.get('verdict')}")
 
 
 def summary(run: str) -> dict:
@@ -1236,6 +1360,8 @@ def main() -> int:
     parser.add_argument("--new-sample")
     parser.add_argument("--compare", nargs=2, metavar=("RUN_A", "RUN_B"))
     parser.add_argument("--summary")
+    parser.add_argument("--gate", nargs=2, metavar=("BASE_RUN", "CANDIDATE_RUN"), help="the keep rule: a candidate's runs of the GATE sets against its base's")
+    parser.add_argument("--judge", nargs=2, metavar=("BASE_TAG", "CANDIDATE_TAG"), help="with --gate: the two reads of round three's judge half (regress/run_frozen.py --tag), or their progress files")
     parser.add_argument("--census")
     parser.add_argument("--show")
     parser.add_argument("--keep", help="pack a run's records into regress/sets/public/records")
@@ -1247,13 +1373,19 @@ def main() -> int:
     args = parser.parse_args()
     if args.new_sample:
         record = new_sample(args.new_sample, args.size or 1000, args.seed)
-        print(f"{args.new_sample}: {len(record['ids'])} of {record['from']} test questions, seed {record['seed']}, leaving out {record['exclude']}")
+        print(f"{args.new_sample}: {len(record['ids'])} of {record['from']} questions, seed {record.get('seed')}, leaving out {record['exclude']}")
         return 0
     if args.compare:
         print(json.dumps(compare(*args.compare, args.set, args.system), indent=1))
         return 0
     if args.summary:
         print(json.dumps(summary(args.summary), indent=1))
+        return 0
+    if args.gate:
+        if not args.judge:
+            parser.error("--gate needs --judge BASE_TAG CANDIDATE_TAG: the judge half is one of the gate's sets")
+        record = gate(*args.gate, tuple(args.judge))
+        print(json.dumps({key: record[key] for key in ("sets", "wins", "losses", "sign_test_p", "unmarked wrong", "verdict")}, indent=1))
         return 0
     if args.census:
         census(args.census, args.show)
@@ -1295,8 +1427,8 @@ def main() -> int:
         books = {line.strip() for line in args.books.read_text(encoding="utf-8").splitlines() if line.strip()}
         items = [item for item in items if item.book in books]
     if args.order_read or args.ids:
-        if args.set.startswith("wtq-fresh"):
-            parser.error("--order-read and --ids read no fresh sample: those are read in totals")
+        if args.set.startswith("wtq-fresh") or args.set in GATE:
+            parser.error("--order-read and --ids read no fresh sample or gate set: those are read in totals")
     if args.order_read:
         items = order_read(items, args.order_read, Decisions(ledger, f"{args.run}-{args.set}-order-{os.getpid()}"))
     if args.ids:
