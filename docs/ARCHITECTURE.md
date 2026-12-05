@@ -304,7 +304,10 @@ replay. The legacy Wikidata schema migration is still pending.
    similarities of their names and what the child's header says of itself (the head's own linear reading of the
    header's bge-m3 vector: does a column so headed refer to another table's rows; it tells a quantity whose few
    values fall inside an id range from a reference), and decide a key alone at 0.95 or more; for a child column they leave undecided, one
-   closed Decisions question among its candidates holding 90% of its values, taken at 0.65. A key whose values equal
+   closed Decisions question among its candidates holding 90% of its values, taken at 0.65. No candidate between two
+   tables of one schema is taken or asked about, nor one that pairs every row of both tables one to one where a column
+   standing before it in its table already pairs them so (`_side_by_side`: tabs that list the same states, each with
+   its total, are not keyed by the totals). A key whose values equal
    the parent's only once their format or meaning is read is `mapped`: the equi-joins (planning, compose, saved
    references) do not take it, and the request's links join it through its mapping (`key_mapping`). `relate` merges
    declared keys with it: a discovered parent never stands beside a declaration the head weighs. `engine.relations.join_keys`

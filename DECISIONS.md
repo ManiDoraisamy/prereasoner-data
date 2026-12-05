@@ -5,6 +5,33 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Tabs that list the same things side by side are not keyed by their figures; tables under a fired type stay tried whatever the head gives them (2026-12-05)
+
+The ledger of links (`regress/link_ledger.py`: each workbook's joined columns, keys and linked answers beside the
+answers without links, recorded calls only) read on ed738fec found two families of wrong links.
+
+- **Keys between side-by-side tabs** (`engine/relations.py` `_side_by_side`). The CMS workbook's tabs each list the 51
+  states with the state's total of consumers; the totals matched tab to tab, so the head and the Decisions API keyed
+  the tabs by them. A candidate key that pairs every filled row of both tables one to one, where a column standing
+  before it in its table already pairs the same rows so, describes the same things twice and is neither taken nor
+  asked about; the state names, first in each tab, stay the key. Measured on the key head's corpora (`training/keys`,
+  experiment k10's recorded calls): fresh dev's wrong keys 13 -> 8, its 3 right and 9 undecided kept; Spider, BIRD
+  and the sheets corpus unchanged in every reading. Asking the Decisions API only about a child that repeats a value,
+  tried first, lost 11 of Spider's 308 right keys (a one-to-one key such as `head.head_id` repeats nothing) and was
+  dropped.
+- **Tables under a fired type stay as they are** (`engine/kb_columns.py` `KbColumns.candidates`). A column whose own
+  type's table fails the words check tries every table under a fired type, so Colorado's "area" (city 0.015) joins
+  city, "Jurisdiction of Occurrence" joins country and Florida's county "Area" joins city. Trying such a table only
+  where the head's sigmoid for its type is one half or more was measured again and is not applied: it removed 7 fresh
+  dev joins (4 wrong, 2 right in part, Washington's cities and counties, and 1 right, "y1_state_name" at U.S. state
+  0.031), 12 WikiTableQuestions and 3 DataBench joins, but SemTab's served cells fell 351,554 -> 347,932
+  right, every lost cell on a headerless column of misspelled city names ("Abiline", "Albuqerque", "Cambridgee") the
+  head reads as an administrative territorial entity and as a city at 0.016 to 0.47, and served as the Sheets
+  sidebar sends it the judge half of fresh dev lost one first answer (Washington's "Jurisdiction", cities and counties,
+  no longer joined city). No sigmoid parts those columns from the wrong joins: the head is blind on both, so the rule
+  waits for a head that reads misspelled and headerless columns (the run-3 head reads one of the ten as a city).
+  Measured: spider/results/RESULTS.md, same date.
+
 ## One table is not read as two: a doubled mark is no value, a line that repeats one word across the figures is a record, and header lines one merged cell joins are one header (2026-12-05)
 
 Seven of HiTab's 155 dev tables compiled as two tables, with 11 of the 300 dev questions on them. In each, a line of

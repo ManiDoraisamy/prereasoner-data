@@ -562,7 +562,10 @@ def _discover_fks(tables, min_incl):
     layouts = {table["name"]: layout(table["columns"]) for table in tables}
     # The head weighs every candidate as it was fitted (a tab of the same schema is a rival parent of a third table's
     # key); none between two tables of one schema is taken or asked about.
-    held = {pair: value for pair, value in key_probabilities(tables).items() if not one_schema(layouts[pair[0]], layouts[pair[2]])}
+    # Nor is one between two tables that describe the same things side by side (``_side_by_side``).
+    held = {pair: (p, exact, value) for pair, (p, exact, value) in key_probabilities(tables).items()
+            if not one_schema(layouts[pair[0]], layouts[pair[2]])
+            and not ((p >= threshold or (p >= ASK_FLOOR and value >= VALUE_FLOOR)) and _side_by_side(tables, *pair))}
     for (child_table, child, parent_table, parent), (p, exact, _value) in held.items():
         slot = (child_table, child)
         if p >= threshold and (slot not in best or (p, parent_table, parent) > (best[slot][0], best[slot][1], best[slot][2])):
@@ -591,6 +594,56 @@ def _row_pairing(tables, child_table, child, parent_table, parent) -> set:
     rows_of.pop(None, None)
     return {(x, rows_of[k]) for x, cell in enumerate(cells(named[child_table], named[child_table]["columns"].index(child)))
             if (k := format_key(cell)) in rows_of}
+
+
+SIDE_BY_SIDE_FIRST = 16   # the paired rows every column is read on before the columns that agree there are read on all
+
+
+def _side_by_side(tables, child_table, child, parent_table, parent) -> bool:
+    """Whether a candidate key restates a pairing its table's rows already have by name: it pairs every row of its table
+    with a row of the other, one to one, every row of the other paired (``_row_pairing``, the filled cells of both
+    columns), and a column standing before it in its table holds on every paired row the cell another column of the other
+    table holds, a different cell on each row (format_key). The two tables describe the same things side by side, named
+    first: a workbook's tabs of per-state statistics each hold the state's name and then its total consumers, unique in its
+    tab, and the Decisions API took the totals for keys between the tabs where no key on the names stood between the same
+    two tabs for ``_one_relation_per_pairing`` to drop them beside (fresh dev's CMS marketplace workbook); the name, standing
+    first, is kept for the relation. A database's table that extends another (advisor.s_id -> student.id, checking.custid
+    -> accounts.custid) holds no column of the other, and a key into a part of the other table's rows (department.mgr_ssn
+    -> employee.ssn, its department beside it) pairs no side by side. training/keys/measure.py, 2026-12-05: fresh dev's
+    workbooks' wrong keys 13 -> 8, their 3 right keys kept; no key of Spider's or BIRD's held-out databases changed in any
+    reading. Asking the API only about a child that repeats a value lost 11 of Spider's 308 right keys in the clean reading
+    (a table that extends another). Each column is read on the first SIDE_BY_SIDE_FIRST paired rows, and the columns that
+    agree there on all of them."""
+    named = {table["name"]: table for table in tables}
+    pairing = sorted(_row_pairing(tables, child_table, child, parent_table, parent))
+    filled = [sum(key is not None for key in map(format_key, cells(named[name], named[name]["columns"].index(column))))
+              for name, column in ((child_table, child), (parent_table, parent))]
+    if len(pairing) < 2 or len(pairing) != filled[0] or len({y for _x, y in pairing}) != filled[1]:
+        return False
+    before = set(named[child_table]["columns"][:named[child_table]["columns"].index(child)])
+    if not before:
+        return False
+
+    def agreeing(name, columns, rows):
+        table = named[name]
+        out = {}
+        for at, column in enumerate(table["columns"]):
+            if column in columns:
+                column_cells = cells(table, at)
+                keys = tuple(format_key(column_cells[row]) for row in rows)
+                if None not in keys and len(set(keys)) == len(keys):
+                    out[column] = keys
+        return out
+
+    first = pairing[:SIDE_BY_SIDE_FIRST]
+    own = agreeing(child_table, before, [x for x, _y in first])
+    other = agreeing(parent_table, set(named[parent_table]["columns"]) - {parent}, [y for _x, y in first])
+    shared = set(own.values()) & set(other.values())
+    if not shared or len(pairing) == len(first):
+        return bool(shared)
+    own = agreeing(child_table, {column for column, keys in own.items() if keys in shared}, [x for x, _y in pairing])
+    other = agreeing(parent_table, {column for column, keys in other.items() if keys in shared}, [y for _x, y in pairing])
+    return bool(set(own.values()) & set(other.values()))
 
 
 def _one_relation_per_pairing(tables, best: dict, order: dict) -> dict:

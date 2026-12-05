@@ -415,6 +415,47 @@ def test_keys_that_pair_the_same_rows_are_one_relation():
     assert _one_relation_per_pairing(tables, best, order) == best
 
 
+def test_a_figure_named_first_by_a_column_of_both_tabs_is_no_key():
+    """engine/relations.py _side_by_side: the CMS workbook's tab by week held each state's total consumers, as its tab by
+    premium did, and the Decisions API took the total for a key between them (fresh dev, 2026-12-05: 28 of the workbook's
+    reads' 36 keys, all judged wrong or undecided) while each tab's State Name was keyed to the tab by enrollment status, so
+    no key on the names stood between the two to drop the total beside (``_one_relation_per_pairing``). The total pairs the
+    tabs' rows one to one, every row of both, and State Name, standing before it, pairs them the same: it is neither taken
+    nor asked about. Contrasts: State Name itself, which nothing stands before, is still asked about; a table that extends
+    another (savings.custid -> accounts.custid) holds no column of it; a key into a part of the other table's rows
+    (department.mgr_ssn -> employee.ssn, its department beside it) pairs no side by side."""
+    from engine import relations
+    enrollment, premium = _state_tabs()
+    week = {"name": "4_by_week", "columns": ["State Name", "Number of Consumers", "Week 1"],
+            "rows": [[state, total, total // 9] for state, total in zip(STATES, CONSUMERS)]}
+    tables = [enrollment, week, premium]
+    asked = []
+    real = relations.key_probabilities, relations.decide_keys
+
+    def decide(_tables, asks):
+        asked.append(dict(asks))
+        return {}
+
+    def ask(held):
+        relations.key_probabilities, relations.decide_keys = (lambda _tables: held), decide
+        try:
+            relations._discover_fks(tables, 0.9)
+        finally:
+            relations.key_probabilities, relations.decide_keys = real
+        return asked[-1]
+
+    total = ("4_by_week", "Number of Consumers", "5_by_premium", "Number of Consumers")
+    state = ("4_by_week", "State Name", "2_by_enrollment_status", "State Name")
+    assert ask({total: (0.35, 1.0, 1.0), state: (0.06, 1.0, 1.0)}) == {("4_by_week", "State Name"): [("2_by_enrollment_status", "State Name")]}
+    assert relations._side_by_side(tables, *total) and not relations._side_by_side(tables, *state)
+    accounts = {"name": "accounts", "columns": ["custid", "name"], "rows": [[n, f"Customer {n}"] for n in range(1, 8)]}
+    savings = {"name": "savings", "columns": ["balance", "custid"], "rows": [[100 * n + 7, n] for n in range(1, 8)]}
+    assert not relations._side_by_side([accounts, savings], "savings", "custid", "accounts", "custid")
+    employee = {"name": "employee", "columns": ["ssn", "dno"], "rows": [[100 + n, n] for n in range(1, 9)]}
+    department = {"name": "department", "columns": ["dnumber", "mgr_ssn"], "rows": [[n, 100 + n] for n in (1, 4, 5)]}
+    assert not relations._side_by_side([employee, department], "department", "mgr_ssn", "employee", "ssn")
+
+
 def test_a_figure_two_tabs_repeat_is_no_key_between_them():
     """The repeated totals of two tabs about the same states, through discover_fks: the state relates the tabs (a key
     between two columns of distinct values is listed both ways, and relate keeps one) and no total is a key (on
@@ -1243,6 +1284,7 @@ TESTS = [
     test_keys_compare_once_their_format_is_set_aside,
     test_a_keys_mapping_names_each_cells_parent_by_value_format_and_meaning,
     test_keys_that_pair_the_same_rows_are_one_relation,
+    test_a_figure_named_first_by_a_column_of_both_tabs_is_no_key,
     test_a_figure_two_tabs_repeat_is_no_key_between_them,
 ]
 

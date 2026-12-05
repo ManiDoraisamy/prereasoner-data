@@ -1,0 +1,143 @@
+{
+ "calls_batch": "2026-12-06-gate-sidebyside-freshjudge-27356",
+ "commit": "d9c20995485a1f1787217218c913a7c1be830a63",
+ "date": "2026-12-06",
+ "dirty": false,
+ "questions": 186,
+ "retry_tokens_sent": [
+  0,
+  0
+ ],
+ "seconds": 1678.1,
+ "set": "fresh_judge",
+ "tag": "gate-sidebyside",
+ "totals": {
+  "clicked_right": 141,
+  "domain": {
+   "health": {
+    "n": 40,
+    "right": 30
+   },
+   "other": {
+    "n": 146,
+    "right": 100
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 177,
+    "right": 130
+   },
+   "asked": {
+    "n": 3,
+    "right": 0
+   },
+   "error": {
+    "n": 6,
+    "right": 0
+   }
+  },
+  "final_right": 130,
+  "first": {
+   "answer": {
+    "n": 178,
+    "right": 116
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 7,
+    "right": 0
+   }
+  },
+  "first_right": 116,
+  "form": {
+   "average": {
+    "n": 36,
+    "right": 24
+   },
+   "comparison": {
+    "n": 14,
+    "right": 9
+   },
+   "date_period": {
+    "n": 10,
+    "right": 10
+   },
+   "filtered_count": {
+    "n": 33,
+    "right": 21
+   },
+   "filtered_sum": {
+    "n": 56,
+    "right": 37
+   },
+   "group_by": {
+    "n": 3,
+    "right": 3
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 15,
+    "right": 12
+   },
+   "yes_no": {
+    "n": 18,
+    "right": 13
+   }
+  },
+  "level": {
+   "None": {
+    "n": 7,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 104,
+    "right": 74
+   },
+   "likely_wrong": {
+    "n": 22,
+    "right": 8
+   },
+   "very_likely_correct": {
+    "n": 33,
+    "right": 32
+   },
+   "very_likely_wrong": {
+    "n": 20,
+    "right": 2
+   }
+  },
+  "n": 186,
+  "retried": {
+   "False": {
+    "n": 166,
+    "right": 114
+   },
+   "True": {
+    "n": 20,
+    "right": 16
+   }
+  },
+  "route": {
+   "None": {
+    "n": 6,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 179,
+    "right": 116
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}

@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-06",
+ "base": "2026-12-05-gate-605293b5",
+ "candidate": "2026-12-05-gate-sidebyside",
+ "judge": [
+  "C:/work/prereasoner-scratch/worktrees/gatebase/regress/results/frozen/gate-605293b5/progress.jsonl",
+  "C:/work/prereasoner-data/.claude/worktrees/elastic-kepler-a2352e/regress/results/frozen/gate-sidebyside/progress.jsonl"
+ ],
+ "commit": "d9c20995485a1f1787217218c913a7c1be830a63",
+ "dirty": true,
+ "engine_hash": "8ed1336673342ba9e236208ac7d52fa738cf47f3dba9d2a028a9fef6e9ac497d",
+ "sets": {
+  "wtq-fresh3": {
+   "questions": 1000,
+   "expected": 1000,
+   "right": [
+    742,
+    742
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    129,
+    129
+   ]
+  },
+  "databench-unread": {
+   "questions": 368,
+   "expected": 368,
+   "right": [
+    284,
+    284
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    50,
+    50
+   ]
+  },
+  "hitab-judge": {
+   "questions": 296,
+   "expected": 296,
+   "right": [
+    220,
+    220
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    30,
+    30
+   ]
+  },
+  "judge half": {
+   "questions": 186,
+   "read": [
+    186,
+    186
+   ],
+   "right": [
+    116,
+    116
+   ],
+   "served right": [
+    130,
+    130
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    31,
+    31
+   ],
+   "expected": 186
+  }
+ },
+ "wins": 0,
+ "losses": 0,
+ "sign_test_p": 1.0,
+ "unmarked wrong": [
+  240,
+  240
+ ],
+ "every set whole": true,
+ "verdict": "kept, no accuracy gain claimed"
+}

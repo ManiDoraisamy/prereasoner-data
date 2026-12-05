@@ -9,6 +9,76 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The ledger of links, and keys between side-by-side tabs: fresh dev's wrong keys 13 -> 8, no right key lost on any corpus, served answers unchanged; the floor on tables under a fired type measured and not applied: SemTab's served cells 351,554 -> 347,932 right; readings a SQL readout would forbid counted and left as they are: 1 answer won, 2 lost of 1,169 dev questions (2026-12-05)
+
+DECISIONS.md, same date. Recorded calls only unless a run says it recorded.
+
+- **The ledger** (`regress/link_ledger.py`, new: each workbook of a dev set read as served, its joined columns with the
+  head's reading, its keys with the judges' verdicts, and each question answered with its links and without, from
+  the recorded calls), on ed738fec: fresh dev 143 workbooks, 282 joined columns, 61 key edges (judged 27 wrong, 18
+  undecided, 3 right, 13 unjudged), 6 answers through a link (1 right; 2 right without links and wrong with them);
+  WikiTableQuestions dev 75 joined, no keys, 7 answers through a link (5 right); DataBench dev 7 joined, none
+  through a link; messy 5 joined, 4 keys, 2 through a link (1 right, 1 right without links); the demo 19 joined, 12
+  keys, 30 through a link (25 right).
+- **Keys between side-by-side tabs** (`engine/relations.py` `_side_by_side`), on the key head's held-out corpora with
+  experiment k10's recorded calls (`training/keys`): fresh dev right 3 / wrong 13 / undecided 9 -> 3 / 8 / 9 (the five
+  dropped keys are the CMS workbook's totals keyed tab to tab); Spider (clean, values, headers, few, named), BIRD (the
+  same five readings) and the sheets corpus: no key added or dropped. The ledger's fresh dev key edges 61 -> 46, the
+  15 dropped all judged wrong. Asking the Decisions API only about a child that repeats a value, tried first, lost 11
+  of Spider's 308 right keys (clean) and was not kept.
+- **A code and its name in one table, counted before building**: a table holding a code beside its name, one name per
+  code, and a second code column, unnamed, whose values are the first's, so its names are read only through that
+  pairing (the IRS inflow workbook: y2_statefips, the state moved into, named only through y1_statefips ->
+  y1_state_name). Scanned on every table the five dev sets serve (`code_name.py`, the archive's group
+  links-20261205), and read by hand past the figures a loose scan takes for codes: the IRS workbook alone, fresh
+  dev's FD-0412 to FD-0417, none of the six right on ed738fec (2 asked, 2 wrong, 2 flagged wrong); none in
+  WikiTableQuestions dev's 182 workbooks, DataBench dev's 15, messy's 10 or the demo's 24. One workbook is no class:
+  nothing is built for it.
+- **Dev replays** (`regress.run_dev_decisions --record`, every set, three threads): every label as the reference,
+  messy 106 of 120, WikiTableQuestions dev 236 of 300, DataBench dev 262 of 300, fresh dev 391 of 507, the demo 86 of
+  91; no record's listing or choice moved but two: messy31, whose reference listing ed738fec no longer reproduces
+  either (the same listing on both), and FD-0510, whose choice moved only in the threaded run (alone it replays as
+  the reference). The references are left as they were.
+- **Served** (`regress.run_dev_decisions --served --upload sidebar`, as the Sheets sidebar sends it): the CMS
+  workbook's four questions, the only ones whose keys moved, are in the judge half (totals only): 3 of 4 right first
+  and after the owed retry, each the same answer as 605293b5's served record
+  (`regress/sets/dev_decisions/served_runs/2026-12-05-keys`).
+- **The keep gate** (`regress.run_public --gate`, against release 605293b5's run `2026-12-05-gate-605293b5`, whose
+  recorded calls are committed with this entry; the candidate made no new call): kept, no accuracy gain claimed.
+  wtq-fresh3 742 of 1,000 both, DataBench training's unread 284 of 368 both, hitab-judge 220 of 296 both, round
+  three's judge half through the served entry 116 first and 130 after the owed retry of 186 both; no answer won or
+  lost, unmarked wrong 240 both (`regress/sets/gates/2026-12-06-2026-12-05-gate-sidebyside.json`,
+  `regress/sets/frozen_reads/2026-12-06-gate-sidebyside.json`).
+- **The floor on tables under a fired type, not applied** (`KbColumns.candidates` trying a table under a fired type
+  only at the head's one half). The ledger: fresh dev joined 282 -> 275 (lost: Colorado's "area" and Florida's county
+  "Area" as city, "Hospital County" as city, "Jurisdiction of Occurrence" as country, Washington's "Jurisdiction" on
+  two tabs as city, "y1_state_name" as U.S. state), answers through a link 6 -> 3 (1 right), none lost that was right
+  without links; WikiTableQuestions dev 75 -> 63 (12 city joins: three County columns, County Seat, Parish, District,
+  High School, Location, Electorate, Opposition, Winners, Runners-up), its 7 linked answers unchanged; DataBench dev
+  7 -> 4 (user_location, prov, Region); messy and the demo unchanged. Served on the 36 fresh dev questions on the
+  workbooks whose links moved (`served_runs/2026-12-05-floor`, the calls recorded where new in
+  `regress/sets/calls/2026-12-05-ruleA2-served-freshdev-2208.jsonl.gz`):
+  first answers 26 -> 27, after the owed retry 28 -> 29 (the find half won FD-0493 and FD-0496; the judge half, in
+  totals only, lost one first answer, 17 -> 16). SemTab's Tough Tables served (`regress.run_semtab --record`, on ed738fec and with the floor; the calls new to
+  each in `regress/sets/semtab/calls/2026-12-05-base-ed738fec-28664` and `2026-12-05-rule-A3-16192`): cells
+  annotated 364,581 -> 360,844, right 351,554 -> 347,932 of 667,244 (precision 96.4% both), columns joined 211 -> 201
+  (CTA score 40.98 -> 39.18); every lost cell is on one of ten columns, nine of them headerless misspelled city names
+  the head reads as an administrative territorial entity at 0.92 to 1.0 and as a city at 0.016 to 0.47 (the run-3
+  head of 2026-12-04 reads one of the ten as a city). The demo gate (`tests.test_datasets`) 92 of 92 and the six
+  languages 118 of 120 with it. Not applied: the head is as blind on the right joins it removes as on the wrong ones.
+- **Readings a SQL readout would forbid, counted, none forbidden**: every reading the dev replay lists, on
+  ed738fec's recorded calls, classed as a total or an average of a key, a code or a year, a comparison between two
+  columns of unlike kinds (a year beside a figure, text beside a number), or a magnitude condition on a key or a code
+  (the census and its prize script are in the archive's group links-20261205). Fresh dev's find half (449 questions,
+  the judge half's 58 left out) lists 19,718 readings, 797 forbidden (514 unlike, 305 a total of a key or a year);
+  WikiTableQuestions dev 422 of 14,435; DataBench dev 16 of 11,933; messy 139 of 5,881; no magnitude condition on a
+  key is listed anywhere. The choice picks a forbidden reading on 7 fresh dev questions (4 right, 3 wrong) and 4
+  WikiTableQuestions dev questions (1 right, 3 wrong), on none of DataBench dev's or messy's. Forbidden, the
+  likeliest remaining answer by the choice's own probabilities would win nt-1458 and lose nt-8887 (the years a
+  building stood tallest, a span the census counts as a total of a year) and FD-0388 (states whose emissions fell
+  since 1970, counted right by comparing the absolute change with the percent change): 1 won and 2 lost of 1,169
+  questions, so no readout is served.
+
 ## The keep rule in the harness: a change to the engine is kept only on questions never read; HiTab test with the indents not sent 378 -> 381 of 500 engine alone (7 won, 4 lost), production 393 both ways; the chat in front of the engine counted from the records (at most 3 of 901 real-workbook questions); HiTab dev's misses by class (2026-12-05)
 
 - **The keep gate** (owner, 2026-12-05: "go ahead with the final plan"; `regress/run_public.py` `gate`, `check_gate`;

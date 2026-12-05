@@ -591,6 +591,29 @@
    "restore": "archive",
    "weights": "none"
   },
+  "links-20261205": {
+   "bytes": 16095047,
+   "exclude": [
+    "base-tree",
+    "bundle-run3"
+   ],
+   "files": 45,
+   "note": "working records of 2026-12-05/06 (NOTE.md): the keep gate's candidate runs for the side-by-side key rule, the key head's corpora read with and without it, the floor on tables under a fired type (diffs, SemTab, the demo, the six languages), the census of readings a SQL readout would forbid with its replay records and prize script, and the code-and-name scan",
+   "packed": "2026-12-06",
+   "packed_from": [
+    "prereasoner-scratch/links-20261205"
+   ],
+   "parts": [
+    {
+     "bytes": 1873341,
+     "path": "links-20261205/part-0000.tar.zst",
+     "revision": "55085d4588053f16045a7fa17ee7bb6cb9a1a746",
+     "sha256": "49bdc1e82f00ab1b1878d77f23e982c9dce3b93be83c8f2c63709b62d51fd433"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "local-code": {
    "bytes": 18576005,
    "exclude": [],
