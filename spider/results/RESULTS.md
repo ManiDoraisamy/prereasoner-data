@@ -9,6 +9,107 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release 605293b5's table: no row never read moved (WikiTableQuestions and DataBench test no answer won or lost, HiTab test engine alone 379 -> 378, 2 won and 3 lost); fresh dev 429 / 455 / 465 of 507; what round three's work carried to questions never read; which count an entry quotes (2026-12-05)
+
+- **The rows.** Fresh dev as the Sheets sidebar sends it is the release's own served run
+  (`regress/sets/dev_decisions/served_runs/2026-12-05-land4/`; the rounds by id: one to FD-0208, two FD-0209 to
+  FD-0352, three's find half from FD-0353); messy served on 605293b5 (`regress.run_dev_decisions --served --sets messy
+  --upload sidebar`, records `regress/sets/dev_decisions/served_runs/2026-12-05-605293b5/`); the public sets and
+  HiTab's test sample on 605293b5 (`regress.run_public --run 2026-12-05-605293b5 --system prereasoner`, records
+  `regress/sets/public/records/2026-12-05-605293b5/`; 174 new Decisions bodies on HiTab, 4 on WikiTableQuestions, none
+  on DataBench). The unseen set is read only at a launch and was not read; its row is e098b282's launch read. Gemini 4
+  Neon and Claude Opus 5.5 alone as before; on HiTab, Haiku 5.5 stands in for them.
+
+  | Set | Questions | 90% is | Engine alone | Retry very likely wrong (production) | Retry very likely wrong + likely wrong | Gemini 4 Neon alone | Claude Opus 5.5 alone |
+  |---|---|---|---|---|---|---|---|
+  | Fresh dev, round one | 176 | 159 | 163 (92.6%, +4) | 167 (94.9%, +8) | 168 (95.5%, +9) | 169 (96.0%, +10) | 166 (94.3%, +7) |
+  | Fresh dev, round two | 144 | 130 | 121 (84.0%, -9) | 131 (91.0%, +1) | 132 (91.7%, +2) | 133 (92.4%, +3) | 124 (86.1%, -6) |
+  | Fresh dev, round three find half | 187 | 169 | 145 (77.5%, -24) | 157 (84.0%, -12) | 165 (88.2%, -4) | 179 (95.7%, +10) | not measured |
+  | **Fresh dev, all** | 507 | 457 | 429 (84.6%, -28) | 455 (89.7%, -2) | 465 (91.7%, +8) | 481 (94.9%, +24) | not measured |
+  | Messy | 120 | 108 | 110 (91.7%, +2) | 112 (93.3%, +4) | 111 (92.5%, +3) | 109 (90.8%, +1) | 111 (92.5%, +3) |
+  | Unseen (e098b282's launch read) | 208 | 188 | 137 (65.9%, -51) | 158 (76.0%, -30) | 165 (79.3%, -23) | 179 (86.1%, -9) | 181 (87.0%, -7) |
+  | DataBench test, within the upload limit | 450 | 405 | 354 (78.7%, -51) | 371 (82.4%, -34) | 382 (84.9%, -23) | 399 (88.7%, -6) | 404 (89.8%, -1) |
+  | WikiTableQuestions test sample | 1,000 | 900 | 764 (76.4%, -136) | 796 (79.6%, -104) | 816 (81.6%, -84) | 859 (85.9%, -41) | 841 (84.1%, -59) |
+  | **Public sets, total** | 1,450 | 1,305 | 1,118 (77.1%, -187) | 1,167 (80.5%, -138) | 1,198 (82.6%, -107) | 1,258 (86.8%, -47) | 1,245 (85.9%, -60) |
+  | HiTab test sample | 500 | 450 | 378 (75.6%, -72) | 393 (78.6%, -57) | 380 (76.0%, -70) | not measured (Haiku 5.5 answering: 375) | not measured |
+
+- **Against 43ffd4b3's table** (`regress.run_public --compare 2026-12-05-43ffd4b3 2026-12-05-605293b5 --set SET
+  --system engine`, the engine's first answers): WikiTableQuestions test 764 -> 764, no answer won or lost (a right
+  reading listed 865, unmarked and wrong 112, both as before); DataBench test 354 -> 354, none won or lost; HiTab test
+  379 -> 378, 2 won and 3 lost (a right reading listed 437 -> 437, unmarked and wrong 46 -> 45, warned and wrong
+  25 -> 28, marked very likely wrong 71 -> 68). Fresh dev's first answers 428 -> 429 and messy level are in the
+  release's own entry below ("One table is not read as two"). On 90% of a row: it is above what Gemini 4 Neon and
+  Claude Opus 5.5 answer alone on WikiTableQuestions test (859 and 841, 90% is 900), DataBench test (399 and 404, 90%
+  is 405) and the unseen set (179 and 181, 90% is 188).
+- **What round three's work carried to questions never read.** Between 722048ae (2026-11-30) and e098b282
+  (2026-12-03), the find half of round three, whose questions were read for every change, went from 103 of 187 first
+  answers (722048ae's baselines) to 134 on 553b6970 (2026-12-02) and 135 on 01b161f3 (2026-12-03), the releases
+  either side of e098b282; the judge half, read in totals only, 102 -> 113 of 186
+  (`regress/sets/frozen_reads/2026-11-30-judge-722048ae.json`, `2026-12-04-judge-e098b282.json`; as served
+  128 -> 131, with every Retry 138 -> 137); the unseen set 128 -> 137 of 208 between d6d95bc6 (2026-11-29) and
+  e098b282 (`2026-11-29-launch-d6d95bc6.json`, `2026-12-03-launch-e098b282.json`; as served 153 -> 158). About 17
+  points on the questions read came with 5.9 on the judge half and 4.3 on the unseen set: about one answer in three.
+  The find half has since gone to 145 with no read of either unread set.
+- **Which count an entry quotes.** The dev replay prints two counts of right first answers, and the entries have
+  quoted both: the label (`right` + `flagged_right`: the served answer graded) and the gate's pick (the choice's
+  likeliest listing graded, whatever its mark). On 605293b5's references: fresh dev label 391, pick 402;
+  WikiTableQuestions dev 236, 241; DataBench dev 262, 270; messy 106, 109; the demo 86, 86. The 2026-12-03 entries
+  that give DataBench dev as 272 and WikiTableQuestions dev as 241 quote the pick; the entries from 2026-12-04 on
+  quote the label. No fall of ten questions happened between them.
+
+## Four rules, each written from one fresh dev question, stacked: 6 answers won and 9 lost over the five dev sets' 1,318 questions, fresh dev's unwarned wrong 45 -> 52; not kept as a stack (2026-12-05)
+
+- **The rules** (worktree `stack4`, on 605293b5): a named group head counts beside named lines and never the table's
+  total (`OneOf.printed`, written from FD-0228); the column runs of bins headed by numbers (FD-0536); a value set
+  offers only the numbers the question writes, and one value more where it names four or more (FD-0210); the summary
+  lines after a total split from the records above them (`line_facts.regrouping`, FD-0400 and FD-0401).
+- **The dev replay** (`regress.run_dev_decisions --record`, against 605293b5's references; the label is the served
+  answer graded, the pick the choice's likeliest listing graded):
+
+  | set | questions | label right | pick right (won / lost) | records changed | unwarned wrong |
+  |---|---|---|---|---|---|
+  | fresh dev | 507 | 391 -> 390 | 402 -> 398 (3 / 7) | 103 | 45 -> 52 |
+  | WikiTableQuestions dev | 300 | 236 -> 235 | 241 -> 240 (0 / 1) | 76 | 27 -> 26 |
+  | DataBench dev | 300 | 262 -> 260 | 270 -> 269 (0 / 1) | 36 | 13 -> 14 |
+  | messy | 120 | 106 -> 107 | 109 -> 109 | 11 | 2 -> 2 |
+  | demo (the gate's recorded maps) | 91 | 86 -> 86 | 86 -> 86 | 9 | 1 -> 1 |
+
+  By label: fresh dev won FD-0211, FD-0427, FD-0536, FD-0537 and lost FD-0297, FD-0437, FD-0470, FD-0500, FD-0525;
+  WikiTableQuestions dev won nt-11349 and lost nt-12039, nt-12433; DataBench dev lost `db/050_ING/0` and
+  `db/055_German/18`; messy won messy140.
+- **A rule written from one sheet misfired on another.** The split written for the EPA workbook's summary lines also
+  cut the FHWA workbook's pages 7 and 8 in two: a running index repeated in five blocks counted as five ties with a
+  total. FD-0427's win above is in that workbook and came with the wrong split. The fix (the ties count distinct
+  figures; worktree `regroup`, with its test) leaves the rule changing one workbook as the Sheets sidebar sends it,
+  the EPA one, six questions.
+- **Not kept as a stack**: more answers lost than won on every set but messy, and seven more fresh dev answers wrong
+  under a correct mark. Which rule lost the WikiTableQuestions and DataBench answers is not separated. The
+  measurement's HiTab dev and served steps were not run.
+- Diff, the drafted DECISIONS entries, records, log and recorded calls: the archive's group `notkept-20261205`
+  (`stack4/`).
+
+## A question word a cell holds only inside a longer word made no "holds" condition, measured: fresh dev 391 -> 393 of 507 as the xlsx, WikiTableQuestions dev 236 -> 238, DataBench dev 262 -> 263, but HiTab dev 214 -> 210 of 300 and, served as the Sheets sidebar sends it, 2 lost and none won on the first 179 fresh dev questions; not kept (2026-12-05)
+
+The change (worktree `words`, on 605293b5's references): the word reader (`engine/program/words.py` `_table_words`)
+offered a "holds" coordinate for a question word only where every cell holding it holds it where a word starts, since
+execution keeps a cell that holds the text anywhere: "and" in "maryland", "for" in "california", "the" in "northeast"
+(233 of fresh dev's 507 questions read such a condition). Every dev set replayed with its own recorded calls
+(`regress.run_dev_decisions --record`; the label, as the entry above defines it):
+
+| Set | 605293b5 | words |
+|---|---|---|
+| Fresh dev, xlsx (507) | 391 | 393 |
+| WikiTableQuestions dev (300) | 236 | 238 |
+| DataBench dev (300) | 262 | 263 |
+| Messy (120) | 106 | 106 |
+| Demo (91) | 86 | 86 |
+| HiTab dev (300) | 214 | 210 |
+
+Served as the Sheets sidebar sends it (`--served --upload sidebar`), stopped at 179 of 507 questions once it was behind:
+first answers 164 -> 162, after the owed retry 168 -> 166 (lost FD-0059 and FD-0152, won none). Not kept: the served
+comparison decides, and HiTab dev lost four. Diff, records and recorded calls: the archive's group `notkept-20261205`
+(`words/`).
+
 ## Release 605293b5: one table is not read as two, printed lines checked against every line; gate in the desktop app's browser, every answer as before (2026-12-05)
 
 - Engine `prereasoner-api-00470-ley` (Cloud Build 6823b5b9 of 605293b5: build, regress-offline, runtime smoke, live

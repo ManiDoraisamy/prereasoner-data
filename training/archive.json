@@ -732,6 +732,26 @@
    "restore": "archive",
    "weights": "only"
   },
+  "notkept-20261205": {
+   "bytes": 11338475,
+   "exclude": [],
+   "files": 26,
+   "note": "two measurements of 2026-12-05 that were not kept (RESULTS.md, same date): words/ (a question word a cell holds only inside a longer word makes no holds condition: the diff on 605293b5, the dev replay's records, HiTab dev's, the served run as the Sheets sidebar sends fresh dev stopped at 179 questions, and the calls they recorded) and stack4/ (four rules written from one fresh dev question each, stacked: the diff on 605293b5, the drafted DECISIONS entries, the dev replay's records and log, its recorded calls, and the fix of the split that misfired on the FHWA workbook)",
+   "packed": "2026-12-05",
+   "packed_from": [
+    "prereasoner-scratch/patches/notkept-20261205"
+   ],
+   "parts": [
+    {
+     "bytes": 3483421,
+     "path": "notkept-20261205/part-0000.tar.zst",
+     "revision": "14667b6fa807cad169d4f9ad6f155b5ca4a51714",
+     "sha256": "ce3053c641784c3d1da92faf0857fcb24005b833c233d5a246c6bb007c3574f0"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "readers-artifacts": {
    "bytes": 3636997732,
    "exclude": [],
