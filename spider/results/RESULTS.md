@@ -9,6 +9,64 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Releases 43ffd4b3 and 88818d57: HiTab's indented labels, peers, pairs and totals, and the column limit tried at 1,000 and taken back; gate in the desktop app's browser, every answer as before; the accuracy table on them: HiTab test 343 / 357 / 349 -> 379 / 392 / 380 of 500, fresh dev 416 / 445 / 453 -> 428 / 454 / 465 of 507, WikiTableQuestions and DataBench test level (2026-12-05)
+
+- **Release 43ffd4b3** (f99994c9's reading of HiTab-like tables and the column limit at 1,000): engine
+  `prereasoner-api-00464-ver` (Cloud Build 7c336cb8: build, regress-offline, runtime smoke, live product suite),
+  smoke job execution `prereasoner-api-release-smoke-f9dc9` succeeded, 100% through `infra/shift_traffic.sh` (tag
+  `counties` on 00461-hin removed), both engine jobs on the image; chat `prereasoner-chat-00267-mac` (Cloud Build
+  d91a2ae1: the chat checks a request's tables against `MAX_UPLOAD_COLUMNS`); Hosting deployed.
+- **Its gate**, driven in the desktop app's browser on the gate account (the archive's group `gate-43ffd4b3`):
+  existing pass over the 24 conversations of `__convs`, 78 turns, none failed, 78 of 78 as dfc6a379's (rows, replies
+  and currency figures: the ECB rates had not refreshed between the two); fresh pass on all 24 datasets, 102 turns,
+  none failed, 102 of 102 as dfc6a379's; the real 2.0 MB file (`nydoh_child_adult_care_food_program.csv`) uploaded and
+  asked: 627, right, the engine 195 s (dfc6a379's gate 170 s). The hospital workbook's first question, the condition
+  of the 1,000-column limit, ran to the engine's deadline unanswered (the entry below), and the limit went back to 256.
+- **Release 88818d57** (the limit at 256 again; the code otherwise 43ffd4b3's): engine `prereasoner-api-00467-zir` (Cloud Build 5cea1a6b:
+  build, regress-offline, runtime smoke, live product suite), smoke job execution `prereasoner-api-release-smoke-g86zl`
+  succeeded, 100% through `infra/shift_traffic.sh` (tag `r43ffd4b3` on 00464-ver removed), both engine jobs on the image;
+  chat `prereasoner-chat-00270-jow` (Cloud Build 1b3f07eb); Hosting deployed (`upload-limits.js` columns 256). Its check
+  on the deployed site, the code otherwise 43ffd4b3's and gated: a CSV of 300 columns attached and asked, "wide_300_columns
+  has too many columns; maximum is 256" (a worksheet wider than 256 is refused by the importer before it is sent); the
+  orders demo's prompt, 1,047.70 USD, as the gate's.
+- **The accuracy table** on these releases. Fresh dev as the Sheets sidebar sends it is f99994c9's served run
+  (`regress/sets/dev_decisions/served_runs/2026-12-05-indents-pairs/`; the six hospital questions are errors at 256);
+  messy served on 43ffd4b3 (`regress.run_dev_decisions --served --sets messy --upload sidebar`, records
+  `regress/sets/dev_decisions/served_runs/2026-12-05-43ffd4b3/`); the public sets and HiTab's test sample on 43ffd4b3
+  (`regress.run_public --run 2026-12-05-43ffd4b3 --system prereasoner`, records
+  `regress/sets/public/records/2026-12-05-43ffd4b3/`), whose tables are inside 256 columns. The unseen set is read only
+  at a launch and was not read; its row is e098b282's launch read. Gemini 4 Neon and Claude Opus 5.5 alone as before;
+  on HiTab, Haiku 5.5 stands in for them (2026-11-30 to 2026-12-03 entry: answering 375, writing SQL 256 of 500).
+
+  | Set | Questions | 90% is | Engine alone | Retry very likely wrong (production) | Retry very likely wrong + likely wrong | Gemini 4 Neon alone | Claude Opus 5.5 alone |
+  |---|---|---|---|---|---|---|---|
+  | Fresh dev, round one | 176 | 159 | 163 (92.6%, +4) | 167 (94.9%, +8) | 168 (95.5%, +9) | 169 (96.0%, +10) | 166 (94.3%, +7) |
+  | Fresh dev, round two | 144 | 130 | 121 (84.0%, -9) | 131 (91.0%, +1) | 132 (91.7%, +2) | 133 (92.4%, +3) | 124 (86.1%, -6) |
+  | Fresh dev, round three find half | 187 | 169 | 144 (77.0%, -25) | 156 (83.4%, -13) | 165 (88.2%, -4) | 179 (95.7%, +10) | not measured |
+  | **Fresh dev, all** | 507 | 457 | 428 (84.4%, -29) | 454 (89.5%, -3) | 465 (91.7%, +8) | 481 (94.9%, +24) | not measured |
+  | Messy | 120 | 108 | 110 (91.7%, +2) | 112 (93.3%, +4) | 111 (92.5%, +3) | 109 (90.8%, +1) | 111 (92.5%, +3) |
+  | Unseen (e098b282's launch read) | 208 | 188 | 137 (65.9%, -51) | 158 (76.0%, -30) | 165 (79.3%, -23) | 179 (86.1%, -9) | 181 (87.0%, -7) |
+  | DataBench test, within the upload limit | 450 | 405 | 354 (78.7%, -51) | 371 (82.4%, -34) | 382 (84.9%, -23) | 399 (88.7%, -6) | 404 (89.8%, -1) |
+  | WikiTableQuestions test sample | 1,000 | 900 | 764 (76.4%, -136) | 796 (79.6%, -104) | 816 (81.6%, -84) | 859 (85.9%, -41) | 841 (84.1%, -59) |
+  | **Public sets, total** | 1,450 | 1,305 | 1,118 (77.1%, -187) | 1,167 (80.5%, -138) | 1,198 (82.6%, -107) | 1,258 (86.8%, -47) | 1,245 (85.9%, -60) |
+  | HiTab test sample | 500 | 450 | 379 (75.8%, -71) | 392 (78.4%, -58) | 380 (76.0%, -70) | not measured (Haiku 5.5 answering: 375) | not measured |
+
+  Against e098b282's table (2026-12-04 entry) and HiTab's of 2026-12-02 (graded as since 11f0ce13): fresh dev 416 /
+  445 / 453 -> 428 / 454 / 465; messy 110 / 113 / 111 -> 110 / 112 / 111; DataBench test 351 / 370 / 381 -> 354 / 371 /
+  382 (engine alone 3 won, none lost); WikiTableQuestions test 762 / 797 / 818 -> 764 / 796 / 816 (engine alone 2 won,
+  none lost; the retry's columns move with Gemini 4 Neon's own answers); HiTab test 343 / 357 / 349 -> 379 / 392 / 380
+  (engine alone, on the records as stored, 59 won and 18 lost; a right reading listed 394 -> 437; wrong under a correct
+  mark 70 -> 46). With every Retry clicked HiTab loses 12 of the production column: of the likely-wrong answers,
+  Gemini 4 Neon's written query replaces more right ones than it rights.
+- **What stays out of reach on HiTab, by its own labels.** Of HiTab dev's 50 questions with no right reading listed
+  after f99994c9, 15 are its `div` and `sum, div` questions, whose gold is a fraction HiTab computed from the cells
+  (0.4375 for "what was the percentage of females accused among youth", the sheet printing 43.8): HiTab's published
+  scorer (`qa/table/utils.py` `hmt_score`) compares numbers to within 1e-5 with no percent and fraction alike, so our
+  grader (`regress/eval_sets.py` `hitab_grader`, which rounds to the gold's places) matches it, and an answer in the
+  sheet's percent is wrong by both. The others: 15 single readings of a cell (five of them several values at once,
+  "respectively"), 5 comparisons of two named headers, 4 sums of named lines, 4 differences (three with a constant:
+  1 - x, x - 1, 100 - x), 3 maxima or minima, 2 falls asked by their size, an average and a top two.
+
 ## The column limit 256 -> 1,000 tried and taken back: the hospital workbook's six fresh dev questions, no answer -> 2 right first, 4 after the owed retry, 6 with every Retry on this workstation (its first question 184 s), but its first question on the deployed site ran to the engine's deadline, 242 s, and answered nothing (2026-12-05)
 
 DECISIONS.md, same date. FD-0278..0283 as the Sheets sidebar sends them (`regress.run_dev_decisions --served --upload

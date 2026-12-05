@@ -239,6 +239,26 @@
    "restore": "repo",
    "weights": "only"
   },
+  "gate-43ffd4b3": {
+   "bytes": 170310,
+   "exclude": [],
+   "files": 7,
+   "note": "the Chrome-gate record of release 43ffd4b3 (2026-12-05), driven in the desktop app's browser: the README (the passes, the real file's turn, the hospital workbook's first question that ran to the engine's deadline and took the column limit back to 256), each pass's captures (relay/LX.json existing, relay/LF.json fresh: conversation, records, thread), the worker-timer script (fast_timers.js), and the relay and its pages that carried the files; the files asked are regress/sets/fresh_dev/workbooks/nydoh_child_adult_care_food_program.csv and ca_hcai_hospital_annual_utilization_2025.xlsx",
+   "packed": "2026-12-05",
+   "packed_from": [
+    "prereasoner-scratch/gate-43ffd4b3"
+   ],
+   "parts": [
+    {
+     "bytes": 13277,
+     "path": "gate-43ffd4b3/part-0000.tar.zst",
+     "revision": "546643f72cc1dcb5a179477f2c08150d881d136f",
+     "sha256": "d8af0fe714c93e84840ab222d952b3abb2be95751c644c70b6aa84ba8f133945"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "gate-9e0cf300": {
    "bytes": 43729,
    "exclude": [],
