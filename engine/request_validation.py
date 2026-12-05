@@ -21,11 +21,12 @@ MAX_TABLES = 8
 MAX_UPLOAD_ROWS = 50_000
 # Each of a table's columns is a column of every copy the request database holds of it (engine/prepared.py's load, the
 # searched copy with its key, compose's views with the columns they join), and SQLite holds at most 2,000: half that
-# would leave a copy its room (tests/test_request_limits.py pins it). It stays 256 until a wide workbook's first
-# question lands well inside the chat's wait for the engine (engine/request_deadline.py REPLY_SECONDS): at 1,000 the
-# hospital workbook's tab of 354 columns was read, and its first question on production ran past the chat's wait, then
-# 180 s, while the workbook was prepared (release efc24592's check, 2026-12-02; its second question answered in 73 s).
-MAX_UPLOAD_COLUMNS = 256
+# leaves a copy its room (tests/test_request_limits.py pins it). A wide workbook's first question has to land inside
+# the chat's wait for the engine (engine/request_deadline.py REPLY_SECONDS): the hospital workbook's tab of 354
+# columns ran its first question past the wait when that was 180 s (release efc24592's check, 2026-12-02; the limit
+# stood at 256 until the wait was the engine's own deadline and a question's tables were prepared beside its first
+# steps: 161 s at an instance's speed against a wait of 250 s).
+MAX_UPLOAD_COLUMNS = 1_000
 MAX_UPLOAD_CELLS = 1_000_000
 MAX_TABLE_DISPLAY_NAME_CHARS = 128
 MAX_TABLE_CHARS = 8_000_000

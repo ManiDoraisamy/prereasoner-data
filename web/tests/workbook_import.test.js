@@ -330,7 +330,7 @@ assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',22091
   const long=file(XLSX.utils.aoa_to_sheet([['n'],...Array.from({length:UPLOAD_LIMITS.rows+1},(_,i)=>[i])]));
   assert.equal(long.error,'Sheet "Counts": each worksheet may contain at most 50,000 data rows');
   const wide=file(XLSX.utils.aoa_to_sheet([Array.from({length:UPLOAD_LIMITS.columns+1},(_,i)=>'c'+i),Array.from({length:UPLOAD_LIMITS.columns+1},(_,i)=>i)]));
-  assert.equal(wide.error,'Sheet "Counts": each worksheet may contain at most 256 columns');
+  assert.equal(wide.error,'Sheet "Counts": each worksheet may contain at most 1,000 columns');
   const full=file(XLSX.utils.aoa_to_sheet([['n'],...Array.from({length:UPLOAD_LIMITS.rows},(_,i)=>[i])]));
   assert.equal(full.ok,true,full.error);
   assert.equal(full.sheets[0].import.dataRows,UPLOAD_LIMITS.rows);

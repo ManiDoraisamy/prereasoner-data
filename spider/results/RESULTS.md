@@ -9,6 +9,19 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The column limit 256 -> 1,000 again: the hospital workbook's six fresh dev questions, no answer -> 2 right first, 4 after the owed retry, 6 with every Retry; its first question 184 s on this workstation against the chat's 250 s wait (2026-12-05)
+
+DECISIONS.md, same date. FD-0278..0283 as the Sheets sidebar sends them (`regress.run_dev_decisions --served --upload
+sidebar --threads 8 --ids FD-0278,...`, an instance's eight threads; the landing code before f99994c9 with the limit at
+1,000): the first question 184 s (its preparation of the tab of 354 columns inside it), the others 6.6, 10.6, 10.7,
+5.6 and 30.5 s. First answers 2 right (both under a correct mark), 2 likely wrong and 2 very likely wrong; the owed
+retry rights both of the latter, a click on Retry the two likely wrong. At 256 every client refuses the workbook, and
+the six are errors in the served fresh dev run (f99994c9's entry). The release's check asks the first question on
+the deployed site.
+
+Records: `regress/sets/dev_decisions/served_runs/2026-12-05-columns/`, its calls
+`regress/sets/calls/2026-12-05-cols1000-work10-freshdev-29888.jsonl.gz`.
+
 ## A label indented under another stands under it, columns one header cell tells apart are peers, a fall asked by its size, a figure asked as times another, blocks that share their line labels, and totals that close blocks under heads: HiTab dev 185 -> 215 of 300 (a right reading listed 225 -> 250); fresh dev 381 -> 389 of 507 (served as the sidebar sends it 423 -> 428 first, 450 -> 454 after the owed retry), WikiTableQuestions dev 236 -> 236, DataBench dev 264 -> 262, messy 106 -> 106, the demo's 87 as before (2026-12-05)
 
 What changed (DECISIONS.md, 2026-12-04, four entries). **Batch 1**: a line's indent goes with the grid (the spaces its

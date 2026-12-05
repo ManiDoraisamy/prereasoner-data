@@ -301,9 +301,9 @@ for (const [stored, pathname, want, why] of [
   assert(reader.includes('worker.postMessage({buffer,leaveOut:true},[buffer])'), 'an upload leaves a worksheet past a limit out');
   assert.strictEqual(root.XLSX_READER.leftOutNote([]), '');
   assert.strictEqual(root.XLSX_READER.leftOutNote([
-    {name: 'Wide', reason: 'each worksheet may contain at most 256 columns'},
+    {name: 'Wide', reason: 'each worksheet may contain at most 1,000 columns'},
     {name: 'T9', reason: 'a question reads 8 worksheets'}, {name: 'T10', reason: 'a question reads 8 worksheets'}]),
-    'Worksheets left out: “Wide” (each worksheet may contain at most 256 columns); “T9”, “T10” (a question reads 8 worksheets).');
+    'Worksheets left out: “Wide” (each worksheet may contain at most 1,000 columns); “T9”, “T10” (a question reads 8 worksheets).');
   const many = Array.from({length: 15}, (_, at) => ({name: 'S' + at, reason: 'a question reads 8 worksheets'}));
   assert(root.XLSX_READER.leftOutNote(many).endsWith('“S11” and 3 more (a question reads 8 worksheets).'), 'a dozen names at most');
   assert(html.includes('id=upnote') && html.includes("w.startsWith(XLSX_READER.LEFT_OUT)"), 'the page says which worksheets were left out');
