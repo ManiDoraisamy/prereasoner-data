@@ -259,6 +259,26 @@
    "restore": "archive",
    "weights": "none"
   },
+  "gate-605293b5": {
+   "bytes": 158037,
+   "exclude": [],
+   "files": 7,
+   "note": "the Chrome-gate record of release 605293b5 (2026-12-05), driven in the desktop app's browser: the README (the passes, the slow procurement turn, the real file's turn), each pass's captures (relay/MX.json existing, relay/MF.json fresh: conversation, records, thread), the worker-timer script (fast_timers.js), and the relay and its pages that carried the files; the file asked is regress/sets/fresh_dev/workbooks/nydoh_child_adult_care_food_program.csv",
+   "packed": "2026-12-05",
+   "packed_from": [
+    "prereasoner-scratch/gate-605293b5"
+   ],
+   "parts": [
+    {
+     "bytes": 12478,
+     "path": "gate-605293b5/part-0000.tar.zst",
+     "revision": "fe05a92d0f8643fac72b6054fdf2049ca2b559a9",
+     "sha256": "1779e24f9614d446b1f5e23399713593d88b07df5d7cfd28653092b92bbdfccc"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "gate-9e0cf300": {
    "bytes": 43729,
    "exclude": [],

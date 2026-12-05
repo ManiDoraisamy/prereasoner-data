@@ -9,6 +9,22 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release 605293b5: one table is not read as two, printed lines checked against every line; gate in the desktop app's browser, every answer as before (2026-12-05)
+
+- Engine `prereasoner-api-00470-ley` (Cloud Build 6823b5b9 of 605293b5: build, regress-offline, runtime smoke, live
+  product suite), 100% of traffic through `infra/shift_traffic.sh`, its smoke job `prereasoner-api-release-smoke-nbh6m`
+  passed, both engine jobs on the image; chat (`prereasoner-chat-00270-jow`, 88818d57's) and Hosting unchanged.
+- Driven in the desktop app's own browser. The existing conversations' 78 answers: none failed, 78 of 78 as 43ffd4b3's.
+  Fresh conversations: 24 of 24 datasets, 102 answers, none failed, 102 of 102 as 43ffd4b3's fresh pass. One slow turn:
+  the procurement workbook's third question took the engine 104.7 s, 83.5 s of it waiting on the preparation of the
+  conversation's second tab.
+- The real 2.0 MB file (fresh dev's `nydoh_child_adult_care_food_program.csv`) uploaded on the deployed site and asked
+  "How many participating sites statewide are certified as breastfeeding-friendly?": 627, right; the engine's total
+  203 s (preparation wait 143 s), against 195 s at 43ffd4b3's gate.
+- Its measurements before release are the entry below: served as the Sheets sidebar sends it, fresh dev 429 of 507
+  first, 455 after the owed retry, 465 with every Retry.
+- Records: the archive's group `gate-605293b5` (README, each pass's captures).
+
 ## One table is not read as two, and the lines directly under a band are listed beside another condition: fresh dev 389 -> 391 of 507 as the xlsx and FD-0380 right as the Sheets sidebar sends it; HiTab dev 215 -> 214 of 300, WikiTableQuestions, DataBench, messy and the demo level; correctness hardenings, not an accuracy gain (2026-12-05)
 
 DECISIONS.md, same date, two entries: a doubled mark is no value, a later header block that repeats one word across
