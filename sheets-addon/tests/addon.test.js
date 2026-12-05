@@ -209,7 +209,7 @@ assert.throws(() => load(book([blank])).getSidebarContext(), /header row and at 
 const dense = [Array.from({length: 26}, (_, i) => 'c' + i)].concat(Array.from({length: 40000}, () => Array(26).fill(1)));
 const over = addon.GRID_LIMITS.columns + 1;
 const wide = sheet(5, 'Wide', [Array.from({length: over}, (_, i) => 'c' + i), Array.from({length: over}, () => 1)]);
-for (const [tab, reason] of [[sheet(9, 'Long', rows(50001)), 'it has more than 50,000 data rows'], [wide, 'it has more than 1,000 columns'],
+for (const [tab, reason] of [[sheet(9, 'Long', rows(50001)), 'it has more than 50,000 data rows'], [wide, 'it has more than 256 columns'],
   [sheet(15, 'Dense', dense), 'it has more than 1,000,000 cells']]) {
   const alone = load(book([tab]));
   equal(alone.getSidebarContext().tabs, [tab.getName()], 'the plan does not refuse it, and holds up no token looking at its cells');

@@ -16,7 +16,7 @@ var FIREBASE_API_KEY = 'AIzaSyAC_Kiqj3lqd52ufpqYDAO17G6T7wfBd9Q';
 var FIREBASE_TOKEN_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=' + FIREBASE_API_KEY;
 // The upload's worksheet limits (web/public/lib/upload-limits.js; tests pin this copy to it), checked
 // before any cell is read, plus a cell cap that bounds what one sidebar call reads and sends.
-var GRID_LIMITS = {sheets: 8, rows: 50000, columns: 1000, cells: 1000000};
+var GRID_LIMITS = {sheets: 8, rows: 50000, columns: 256, cells: 1000000};
 // The most one execution reads of a tab past those limits to find out whether what it holds fits them.
 var TRIM_READ_CELLS = 2000000;
 var REQUEST_LIMITS = {questionChars: 20000, historyItems: 24, historyChars: 80000};

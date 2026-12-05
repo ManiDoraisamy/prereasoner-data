@@ -9,7 +9,7 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
-## The column limit 256 -> 1,000 again: the hospital workbook's six fresh dev questions, no answer -> 2 right first, 4 after the owed retry, 6 with every Retry; its first question 184 s on this workstation against the chat's 250 s wait (2026-12-05)
+## The column limit 256 -> 1,000 tried and taken back: the hospital workbook's six fresh dev questions, no answer -> 2 right first, 4 after the owed retry, 6 with every Retry on this workstation (its first question 184 s), but its first question on the deployed site ran to the engine's deadline, 242 s, and answered nothing (2026-12-05)
 
 DECISIONS.md, same date. FD-0278..0283 as the Sheets sidebar sends them (`regress.run_dev_decisions --served --upload
 sidebar --threads 8 --ids FD-0278,...`, an instance's eight threads; the landing code before f99994c9 with the limit at
@@ -18,6 +18,13 @@ sidebar --threads 8 --ids FD-0278,...`, an instance's eight threads; the landing
 retry rights both of the latter, a click on Retry the two likely wrong. At 256 every client refuses the workbook, and
 the six are errors in the served fresh dev run (f99994c9's entry). The release's check asks the first question on
 the deployed site.
+
+- **On the deployed site** (release 43ffd4b3, after its gate, the workbook uploaded through the web app's file input,
+  a first encounter): the engine's `[timing] reason` line total_ms=242456, prepare_wait_ms=105978,
+  encode_ms=103678 (390 of 750 texts encoded), prepare_workbook_wait_ms=20882, decompose_probe_ms=209969, then
+  `analysis cleanup failed: RequestTimedOut`: the request's deadline came before the reading finished, and the reply
+  asked the person to try again. Asked again in that conversation it answered 10, right, under a correct mark, the
+  engine 71.5 s with the tab prepared. The limit is 256 again (DECISIONS.md), and the six stay errors.
 
 Records: `regress/sets/dev_decisions/served_runs/2026-12-05-columns/`, its calls
 `regress/sets/calls/2026-12-05-cols1000-work10-freshdev-29888.jsonl.gz`.

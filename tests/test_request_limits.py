@@ -1198,11 +1198,12 @@ def test_a_blank_column_between_two_tables_reaches_the_compiler_as_a_gap():
 
 def test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_refused():
     """The hospital workbook's tab of 354 columns (fresh dev FD-0278 to FD-0283) was refused by every client at 256
-    columns, though the engine reads a table of any width (8c0c805d). The limit is MAX_UPLOAD_COLUMNS, half the 2,000
-    columns SQLite holds, so every copy the request database keeps of a table, with the columns it adds, fits: a sheet
-    of the limit is parsed with its import map, passes the engine's checks, is held by the request database and joined
-    to itself (twice its columns). One column more is refused, as the clients refuse it
-    (web/public/lib/upload-limits.js holds the same number)."""
+    columns, though the engine reads a table of any width (8c0c805d). The limit is MAX_UPLOAD_COLUMNS, at most half the
+    2,000 columns SQLite holds, so every copy the request database keeps of a table, with the columns it adds, fits: a
+    sheet of the limit is parsed with its import map, passes the engine's checks, is held by the request database and
+    joined to itself (twice its columns). One column more is refused, as the clients refuse it
+    (web/public/lib/upload-limits.js holds the same number). It stays 256 while a wide workbook's first question takes
+    longer than the chat waits for it (request_validation's comment)."""
     import sqlite3
     from engine import server
     from engine.column_names import column_letter

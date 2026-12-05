@@ -5,20 +5,22 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
-## The column limit is 1,000 again: a wide workbook's first question lands inside the chat's wait (2026-12-05)
+## The column limit stays 256: at 1,000 a wide workbook's first question still runs past the engine's deadline on an instance (2026-12-05)
 
 The limit went back to 256 on 2026-12-02 (entry below) because the hospital workbook's first question ran past the
 chat's 180 s wait while the engine prepared the workbook. Since then the chat waits the engine's own deadline
-(`engine/request_deadline.py` `REPLY_SECONDS`, 250 s), and a question's tables are prepared beside its first steps
-(`prepare_sheets_in_background`): the first question took 161 s at an instance's speed. Every copy of the limit is
-1,000 again (`engine/request_validation.py` `MAX_UPLOAD_COLUMNS`, `web/public/lib/upload-limits.js`, the Sheets
-add-on's `GRID_LIMITS`, the clients' messages, `web/public/support.html`); the Sheets add-on's copy takes effect with
-its Apps Script deploy.
+(`engine/request_deadline.py` `REPLY_SECONDS`, 250 s) and a question's tables are prepared beside its first steps
+(`prepare_sheets_in_background`), so release 43ffd4b3 opened every copy of the limit to 1,000 again on the condition
+that the workbook's first question answer on the deployed site. It did not, and every copy is 256 again
+(`engine/request_validation.py` `MAX_UPLOAD_COLUMNS`, `web/public/lib/upload-limits.js`, the Sheets add-on's
+`GRID_LIMITS`, the clients' messages, `web/public/support.html`; the add-on's Apps Script was never deployed at 1,000).
 
-- **Measured** (spider/results/RESULTS.md, same date): FD-0278..0283 as the Sheets sidebar sends them, eight threads
-  (an instance's speed): no answer -> 2 right first, 4 after the owed retry, 6 with every Retry clicked; the first
-  question 184 s on this workstation, which runs two to three times slower than an instance. The release's check asks
-  the hospital workbook's first question on the deployed site; the limit stays open only if it answers there.
+- **Measured** (spider/results/RESULTS.md, same date): on this workstation at eight threads, FD-0278..0283 as the Sheets
+  sidebar sends them went from no answer to 2 right first, 4 after the owed retry, 6 with every Retry clicked, the
+  first question in 184 s. On the deployed site (an instance of 4 vCPUs) the first question took the engine 242 s, 106
+  of them waiting on the tab's preparation (bge-m3 encoding 104 s), reached the request's deadline before the reading
+  finished, and the person was told to try again. The workstation's eight threads are not an instance's speed for a
+  wide workbook's preparation; the limit opens when that preparation fits the deadline on an instance.
 
 ## A total printed under groups whose totals head them is a total, and a total a later line adds up is a level, not an end (2026-12-04)
 
