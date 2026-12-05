@@ -51,7 +51,7 @@ from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.decoder import table_reach
 from engine.program.index import index_of
 from engine.program.language import SECTION, Col, PeriodSpan, peers_name, period_from_name
-from engine.program.names import (BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
+from engine.program.names import (OVER, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, coordinate)
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
@@ -709,7 +709,8 @@ def section_scores(scores: Mapping[str, float], record: ReadingRecord, fields: M
     return out
 
 
-NAMED_PEERS_LEAST = 3      # two named columns are row arithmetic's own; from three they are a set
+NAMED_PEERS_LEAST = 3      # two named columns are row arithmetic's own; from three they are a set, and two that one
+                           # cell of their headers tells apart are a set too (TableIndex.header_sets)
 NAMED_PEERS_SHARE = 1 / 3  # each column of a named set is read at no less than this share of the likeliest column
 NAMED_PEERS_MASS = 0.5     # and together they hold at least this much of the measure answer
 NAMED_RUN_MASS = 1 / 3     # a run between two named columns of an ordered axis: its columns hold this much of the answer
@@ -725,7 +726,9 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
     And the columns the question lists one by one ("across ages 1-4, 5-14 and 15-24"), at the sum of their terms: the
     answer's columns read at NAMED_PEERS_SHARE of its likeliest or more, when they are NAMED_PEERS_LEAST or more number
     columns of one table's peer set, short of the whole set, and together hold NAMED_PEERS_MASS of the answer. A measure
-    answer spread thin over lookalike columns lists none.
+    answer spread thin over lookalike columns lists none. Two listed columns are a set where one cell of their headers
+    tells them apart, alone or among others ("senior women or senior men" under one age group: the two a question
+    asks to compare; TableIndex.header_sets).
     And the run between two columns of an ordered axis (periods or a sequence across) the answer reads as its two
     likeliest, at the sum of their terms, where a column stands between them: "average annual beet sugar production
     from 2016/17 through 2020/21" reads the two years it names, and the years between them are the run it asks; read
@@ -768,9 +771,10 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
                     hold(table.id, run, term)
                     for member, members_run in _member_runs(catalog, table, run):
                         hold(member, members_run, term)
-        if len(held) < max(NAMED_PEERS_LEAST, len(listed)) or sum(read[names[position]] for position in held) < NAMED_PEERS_MASS:
+        paired = len(held) == 2 and any(set(held) <= set(peers) for peers in index.header_sets)
+        if len(held) < max(2 if paired else NAMED_PEERS_LEAST, len(listed)) or sum(read[names[position]] for position in held) < NAMED_PEERS_MASS:
             continue
-        if any(set(held) < set(peers) for peers in index.peer_sets):
+        if paired or any(set(held) < set(peers) for peers in index.peer_sets):
             hold(table.id, held, sum(scores.get(names[position], 0.0) for position in held))
     return out
 
@@ -1048,6 +1052,23 @@ NTH_QUESTION = ("Does the question ask for the one item that stands second, thir
                 "the top 3), or names a place with no figure to rank by (who finished second, the third row).")
 NTH_OPTIONS = {"n02": "the second", "n03": "the third", "n04": "the fourth", "n05": "the fifth"}
 NTH_OF = {"n02": 2, "n03": 3, "n04": 4, "n05": 5}
+# A fall asked by its size: "by what percentage did the number of data entry clerks decline between 1996 and 2016" on
+# a sheet that writes the change as -59 was answered -59 (HiTab's dev find sample, 2026-12-04: ten such questions, none
+# right). The decoder builds a figure stated by its size already (a total, a difference); no closed question read
+# whether the question asks for one, so those readings stood at the stock reading's score, listed at places 8 to 32
+# for seven of the ten and never chosen. The API says whether the question names a fall and asks how large it is.
+SIZE_QUESTION = ("Does the question itself name a fall (it decreased, declined, dropped, receded, was lower, was lost) and "
+                 "ask how large that fall is, so that its answer is an amount written with no minus sign even where the "
+                 "sheet writes the figure below zero? none if it asks for a figure as the sheet writes it (the change, the "
+                 "growth, the balance, the difference), or names no fall.")
+SIZE_OPTIONS = {"z00": "how large the fall is: the figure's size, with no minus sign"}
+# One figure asked as so many times another: "what is the times that women are more likely to have ms than men" was
+# answered with their difference, which the reading call's calculation question reads from "more ... than".
+RATIO_QUESTION = ("Does the question ask how many times as large one figure is as another (how many times higher, how many "
+                  "times more likely, twice as many, the ratio between two figures), so that its answer is one figure "
+                  "divided by the other? none if it asks for a difference, for one figure, or for a share or a rate the "
+                  "sheet itself may hold.")
+RATIO_OPTIONS = {"q00": "how many times as large: one figure divided by the other"}
 
 
 # A number written under a magnitude: the word reader reads "one million" as nothing and the stated number as 1, and
@@ -1144,7 +1165,8 @@ def order_record(question: str) -> tuple[dict, dict]:
     it writes a number under a magnitude ("one million", "40k"), which the word reader reads at its digits; and whether
     it asks about figures by their sign ("a negative change", "a net loss"), which states no number; and how it asks
     its figure stated: rounded to a number of decimal places, in billions or in trillions; and whether it asks for
-    the one item at a place of a ranking below its top ("the second highest"). It is a call of
+    the one item at a place of a ranking below its top ("the second highest"); whether it names a fall and asks how
+    large it is ("by what percentage did it decline"); and whether it asks how many times one figure is another. It is a call of
     its own, so the reading call's body is the same whether it is asked or not; the endpoint answers each question of
     a call by itself (a question added here moved no other answer on 40 questions, 2026-11-26)."""
     return {"question": question}, {"line_order": {"instructions": ORDER_QUESTION, "criteria": {**ORDER_OPTIONS, NONE: "neither"}},
@@ -1155,7 +1177,9 @@ def order_record(question: str) -> tuple[dict, dict]:
                                     "figure_sign": {"instructions": SIGN_QUESTION, "criteria": {**SIGN_OPTIONS, NONE: "neither"}},
                                     "answer_places": {"instructions": PLACES_QUESTION, "criteria": {**PLACES_OPTIONS, NONE: "no rounding is asked"}},
                                     "answer_unit": {"instructions": UNIT_QUESTION, "criteria": {**UNIT_OPTIONS, NONE: "neither"}},
-                                    "rank_place": {"instructions": NTH_QUESTION, "criteria": {**NTH_OPTIONS, NONE: "none of these"}}}
+                                    "rank_place": {"instructions": NTH_QUESTION, "criteria": {**NTH_OPTIONS, NONE: "none of these"}},
+                                    "figure_size": {"instructions": SIZE_QUESTION, "criteria": {**SIZE_OPTIONS, NONE: "no"}},
+                                    "figure_ratio": {"instructions": RATIO_QUESTION, "criteria": {**RATIO_OPTIONS, NONE: "no"}}}
 
 
 def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
@@ -1167,7 +1191,9 @@ def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, 
     the decoder offers only where set. A sign it holds likelier than neither joins as the number 0 under below or
     above ("a negative change" keeps the figures below 0, "a net loss" checks a total against 0). A rounding or a unit
     it holds likelier than none joins as places:<n> or unit:<power of ten>, which state a one-number program, and a
-    place of a ranking it holds likelier than none as nth:<n>, which a rank of one answers."""
+    place of a ranking it holds likelier than none as nth:<n>, which a rank of one answers. A fall asked by its size
+    joins as size:stated (a total or a difference stated by its size, the decoder's own readings) and a figure asked as
+    so many times another as the calculation "/", each at that term unless the reading already holds it higher."""
     out = dict(scores)
     for field, slot, read in (("line_order", SLOT_ORDER, ORDER_ENDS_OF), ("line_run", SLOT_ORDER, {"r00": RUN}),
                               ("series_figure", SLOT_AGGREGATE, FIGURES_OF), ("number_range", SLOT_COMPARISON, {"b00": BETWEEN}),
@@ -1191,6 +1217,12 @@ def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, 
             if term > 0:
                 for name in (coordinate(SLOT_NUMBER, number_text(0)), coordinate(SLOT_COMPARISON, op)):
                     out[name] = max(out.get(name, term), term)
+    for field, key, name in (("figure_size", "z00", coordinate(SLOT_SIZE, STATED_BY_SIZE)), ("figure_ratio", "q00", coordinate(SLOT_CALC_OP, OVER))):
+        probabilities = fields.get(field) or {}
+        if probabilities:
+            term = round(W * (_log(probabilities.get(key, 0.0)) - math.log(max(probabilities.get(NONE, 0.0), P_FLOOR))), SCORE_DIGITS)
+            if term > 0:
+                out[name] = max(out.get(name, term), term)
     return out
 
 

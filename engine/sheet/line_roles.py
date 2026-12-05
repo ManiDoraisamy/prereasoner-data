@@ -5,9 +5,10 @@ from __future__ import annotations
 from engine.sheet.grid import Grid
 from engine.sheet.line_facts import LABEL_VALUE, OVER_TIE_FIGURES, LineFacts, _no_chance, line_facts, places, sums_to, unit_of
 from engine.sheet.line_model import final_scores, line_features, load_model
-from engine.sheet.names import (BAND, HEADER, NOTE, RECORD, S_ABOVE_TABLE, S_ALONE_AFTER_GAP, S_ALONE_AFTER_TOTAL, S_ALONE_BEFORE_HEADER, S_ALONE_LIKE_BAND, S_ALONE_OVER_PARTS, S_ALONE_OVER_REPEATS, S_ALONE_STYLED, S_ARITHMETIC_TIE, S_AUTOFILTER_TOP, S_BELOW_TABLE, S_FIGURES, S_FORMULA_CLOSES_BLOCK,
+from engine.sheet.names import (BAND, HEADER, NOTE, RECORD, S_ABOVE_TABLE, S_ALONE_AFTER_GAP, S_ALONE_AFTER_TOTAL, S_ALONE_BEFORE_HEADER, S_ALONE_LIKE_BAND, S_ALONE_OVER_INDENTED, S_ALONE_OVER_PARTS, S_ALONE_OVER_REPEATS, S_ALONE_STYLED, S_ARITHMETIC_TIE, S_AUTOFILTER_TOP, S_BELOW_TABLE, S_FIGURES, S_FORMULA_CLOSES_BLOCK,
                                 S_FORMULA_COMPUTED, S_FORMULA_TOTAL, S_FROZEN_LAST, S_GROUP_TIE, S_JOINED_ABOVE, S_JOINED_BELOW, S_LABEL_VALUE, S_MERGED_OVER_COLUMNS, S_MODEL, S_NAMES_BODY, S_SPANNED_KEY, S_STYLE_OF_HEADER, S_TEXT_LINE, TITLE, TOTAL,
                                 V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
+from engine.sheet.payload import INDENT_STEP
 from engine.sheet.values import year_number
 
 
@@ -340,6 +341,26 @@ def _over_parts(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[s
     return found
 
 
+def _over_indented(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[str]]) -> set[int]:
+    """Lone labels the next line is indented under (the row indents a host sends, engine/sheet/payload.py): the sheet's
+    own statement that the lines after it stand under it, with no gap, style, repetition or total to say so, and
+    whatever the label's length. A survey's table sets each question over its answers ("feel safe and not fearful of
+    who they are or are perceived to be" over "agree or strongly agree", "neither agree nor disagree" ...): five
+    questions were bands by their repeated answers, the sixth, past the length a lone label is read to, was a line
+    of the fifth's, and its answers stood under the wrong question (HiTab dev, 2026-12-04). The next line begins in
+    the label's own column, INDENT_STEP characters or more to its right."""
+    indents = grid.tab.row_indents
+    if not indents:
+        return set()
+    found = set()
+    for r, f in facts.items():
+        if r in heads or f.filled != 1 or f.text != 1 or f.next is None or f.next in heads:
+            continue
+        if facts[f.next].first_col == f.first_col and indents.get(f.next, 0) >= indents.get(r, 0) + INDENT_STEP:
+            found.add(r)
+    return found
+
+
 def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[str]], printed: dict[int, list[str]]) -> dict[int, tuple[str, tuple[str, ...]]]:
     """Every line's role given its header and printed lines: bands, notes, titles and records follow from where each line sits."""
     rows = sorted(facts)
@@ -352,6 +373,7 @@ def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[
     leftmost = min(f.first_col for f in facts.values())
     panels = _over_repeated_labels(grid, facts, heads, leftmost)
     breakdowns = _over_parts(grid, facts, heads, printed, leftmost)
+    indented = _over_indented(grid, facts, heads)
     roles: dict[int, tuple[str, tuple[str, ...]]] = {}
     lone_records: list[int] = []
     for r in rows:
@@ -388,6 +410,9 @@ def assign_roles(grid: Grid, facts: dict[int, LineFacts], heads: dict[int, list[
             else:
                 # Far from the top, lines above a late header are no title: a list with no header of its own.
                 roles[r] = (RECORD, (S_FIGURES if f.number else S_TEXT_LINE,))
+            continue
+        if r in indented and last_figures is not None and r < last_figures:
+            roles[r] = (BAND, (S_ALONE_OVER_INDENTED,))
             continue
         before_head = f.next in heads
         short_band = f.filled <= 3 and figures == 0 and f.longest <= 60 and styled

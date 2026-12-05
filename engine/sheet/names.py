@@ -125,6 +125,7 @@ S_FORMULA_CLOSES_BLOCK = "formula_closes_block"
 S_ARITHMETIC_TIE = "arithmetic_tie"            # adds up by arithmetic, set apart by style
 S_GROUP_TIE = "group_tie"                      # its figures are the sums of the other lines holding one of its texts in the same column: a group's subtotal
 S_KEY_TIE = "key_tie"                          # a long table's line whose figures are the sums of the lines agreeing with it on every other key: their subtotal
+S_LEVEL_TIE = "level_tie"                      # its figures are the sums of the lines indented under it: their subtotal
 S_AUTOFILTER_TOP = "autofilter_top"
 S_FROZEN_LAST = "frozen_last"
 S_JOINED_ABOVE = "joined_above"                # a name line joined to the header under it
@@ -154,6 +155,8 @@ S_SPANNED_KEY = "spanned_key"                  # its first text written across t
 S_ALONE_OVER_REPEATS = "alone_over_repeats"    # a lone label over lines of figures whose labels repeat, in order, those under another lone label: a panel's name
 S_ALONE_OVER_PARTS = "alone_over_parts"        # a lone label over lines of figures that add up to a printed line of the table: the whole broken down by one characteristic
 S_ALONE_LIKE_BAND = "alone_like_band"          # a lone label over figures in the column where a lone label the sheet sets apart as a band stands: that band's sibling
+S_ALONE_OVER_INDENTED = "alone_over_indented"  # a lone label the next line is indented under: the sheet's own statement that the lines after it stand under it
 LINE_SIGNALS =(S_TOTAL_WORD, S_FORMULA_TOTAL, S_FORMULA_COMPUTED, S_FORMULA_CLOSES_BLOCK, S_ARITHMETIC_TIE, S_GROUP_TIE, S_KEY_TIE, S_AUTOFILTER_TOP, S_FROZEN_LAST, S_JOINED_ABOVE, S_JOINED_BELOW, S_MERGED_OVER_COLUMNS, S_ALONE_STYLED,
                 S_ALONE_BEFORE_HEADER, S_ALONE_AFTER_GAP, S_ABOVE_TABLE, S_BELOW_TABLE, S_LABEL_VALUE, S_FIGURES, S_TEXT_LINE, S_NAMES_BODY, S_MODEL, S_RULE_LINE, S_TOTAL_WORD_IN_KEY, S_TOTAL_OTHER_BLOCK, S_STRAY_KEY,
-                S_DATA_LINE, S_FILLED_DOWN, S_REPEATED_HEADER, S_ALONE_AFTER_TOTAL, S_KEY_OVER_KEYS, S_STYLE_OF_HEADER, S_SPANNED_KEY, S_ALONE_OVER_REPEATS, S_ALONE_OVER_PARTS, S_ALONE_LIKE_BAND)
+                S_DATA_LINE, S_FILLED_DOWN, S_REPEATED_HEADER, S_ALONE_AFTER_TOTAL, S_KEY_OVER_KEYS, S_STYLE_OF_HEADER, S_SPANNED_KEY, S_ALONE_OVER_REPEATS, S_ALONE_OVER_PARTS, S_ALONE_LIKE_BAND,
+                S_LEVEL_TIE, S_ALONE_OVER_INDENTED)

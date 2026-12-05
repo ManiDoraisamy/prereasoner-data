@@ -17,6 +17,8 @@ Tab JSON, every row and column index 0-based and relative to the sheet's A1 unle
   rowStyles        array    [[row, filled, bold, fill, underline], ...] sparse, only rows where any count is nonzero: of the row's filled cells, how many there are, how many are bold,
                             have a fill other than white or none, are underlined. Read whole or not at all (below).
   styleRead        bool     false: the host read no style for this tab, whatever rowStyles holds. Omitted: rowStyles being present says it was read.
+  rowIndents       array    [[row, indent], ...] sparse, only rows whose first filled cell is indented: how far, in characters: the spaces its text begins with, and INDENT_LEVEL for each level
+                            of the host's cell indent (Excel's alignment indent). A label indented under another stands under it. Absent: no indent was read, which is no indent.
   frozenRows       int      rows frozen from the top; 0 if none
   frozenColumns    int      columns frozen from the left; 0 if none
   autofilter       object   {"s":{"r","c"}, "e":{"r","c"}} or null
@@ -32,6 +34,7 @@ What each host must add to what it reads today (nothing here changes an add-on y
     hiddenRows      Sheet.isRowHiddenByUser and isRowHiddenByFilter are per-row calls: batch through the Sheets API or skip on long tabs; absent means none known.
     hiddenColumns   Sheet.isColumnHiddenByUser, per column.
     hidden          Sheet.isSheetHidden. sheetType: Sheet.getType (OBJECT is "chart").
+    rowIndents      Sheets holds no cell indent: a label's indent is the spaces its value begins with, which rows already carry.
   Excel (web/public/office/excel/host.js). Already sends rows, merges, date1904; sends `formats` and `errors` matrices, which must compact to columnFormats and errorCells as Sheets does.
     origin          used.rowIndex, used.columnIndex.
     formulas        range.load('formulas'), kept sparse.
@@ -39,6 +42,9 @@ What each host must add to what it reads today (nothing here changes an add-on y
     frozenRows      worksheet.freezePanes.getLocationOrNullObject, 1.7.
     autofilter      worksheet.autoFilter.getRangeOrNullObject, 1.9.
     hiddenRows      getRowProperties and getColumnProperties, 1.9. hidden: worksheet.visibility. Chart sheets are not in worksheets: sheetType stays "grid".
+    rowIndents      getCellProperties({format:{indentLevel}}), ExcelApi 1.9, of each row's first filled cell; not read yet, so the pane's labels are indented by their spaces alone.
+  A client that sends a sheet as CSV text (every client today): engine/tables.py table_grid counts the spaces a line's first cell begins with and adds the cell indent an uploaded
+    file's import record carries (indentLevels, web/public/lib/workbook-import.js cellIndents: an .xlsx cell's alignment indent).
 Absent optional fields mean "not read", which the compiler treats as no signal, never as an error. Only name and rows are required (a chart tab needs only name and sheetType).
 
 An unchanged sheet must keep its model, and style moves header and band decisions (read without style, 11 of 25 reviewed tabs compile differently). So a host never stops reading style when a clock runs out: the rule is the tab's size, not time. At most STYLE_CELL_LIMIT filled cells, a host reads a tab's style whole, retrying across calls if it must, and sends no model until it has; above it, the compiler ignores style whatever is sent, so every host gets the same model. A host that truly read nothing says styleRead: false; TabModel.style_read and tab_hash carry that, so a model built without style is known and replaced, not silently kept.
@@ -55,6 +61,12 @@ from dataclasses import dataclass, field
 
 from engine.sheet.formulas import classify
 from engine.sheet.names import FX_VOLATILE, SHEET_CHART, SHEET_GRID
+
+# One level of a host's cell indent, in characters: Excel draws a level about three characters wide.
+INDENT_LEVEL = 3
+# A label stands under another when it begins at least this many characters to its right: one space before a label is
+# typing, no level.
+INDENT_STEP = 2
 
 # Above this many filled cells a tab's style is not read. Not yet timed on a live host (sheet_signals.txt section 7 marks those calls unverified); Phase 6 sets it from a measure.
 STYLE_CELL_LIMIT = 500_000
@@ -74,6 +86,7 @@ class TabPayload:
     date1904: bool = False
     formulas: dict[tuple[int, int], str] = field(default_factory=dict)
     row_styles: dict[int, tuple[int, int, int, int]] = field(default_factory=dict)   # row -> (filled, bold, fill, underline)
+    row_indents: dict[int, int] = field(default_factory=dict)         # row -> how far its first filled cell is indented, in characters; rows not indented are absent
     frozen_rows: int = 0
     frozen_columns: int = 0
     autofilter: tuple[int, int, int, int] | None = None
@@ -128,6 +141,7 @@ def tab_from_json(raw: dict) -> TabPayload:
         formulas={(int(r) + r0 + 1, int(c) + c0 + 1): str(text) for r, c, text in raw.get("formulas") or ()},
         row_styles={int(row[0]) + r0 + 1: (int(row[1]), int(row[2]), int(row[3]), int(row[4])) for row in raw.get("rowStyles") or ()} if style_read else {},
         style_read=style_read,
+        row_indents={int(row) + r0 + 1: int(indent) for row, indent in raw.get("rowIndents") or () if int(indent) > 0},
         frozen_rows=int(raw.get("frozenRows") or 0),
         frozen_columns=int(raw.get("frozenColumns") or 0),
         autofilter=_area(raw["autofilter"], r0, c0) if raw.get("autofilter") else None,
@@ -149,7 +163,9 @@ def tab_hash(tab: TabPayload) -> str:
                     error_cells=sorted(tab.error_cells), merges=sorted(tab.merges), formulas=sorted(tab.formulas.items()), row_styles=sorted(tab.row_styles.items()), frozen=(tab.frozen_rows, tab.frozen_columns),
                     autofilter=tab.autofilter, hidden_rows=sorted(tab.hidden_rows), hidden_columns=sorted(tab.hidden_columns), style_read=tab.style_read,
                     units=sorted(tab.units.items()))
+    if tab.row_indents:     # named only where a tab holds any, so a tab without indent keeps the identity it had
+        identity["row_indents"] = sorted(tab.row_indents.items())
     return hashlib.sha256(json.dumps(identity, separators=(",", ":"), default=str).encode("utf-8")).hexdigest()
 
 
-__all__ = ["SHEET_CHART", "SHEET_GRID", "STYLE_CELL_LIMIT", "TabPayload", "WorkbookPayload", "tab_from_json", "tab_hash", "workbook_from_json"]
+__all__ = ["INDENT_LEVEL", "INDENT_STEP", "SHEET_CHART", "SHEET_GRID", "STYLE_CELL_LIMIT", "TabPayload", "WorkbookPayload", "tab_from_json", "tab_hash", "workbook_from_json"]

@@ -19,9 +19,9 @@ from engine.sheet.line_facts import block_spans, places, sums_to, unit_of
 from engine.sheet.line_roles import read_roles, repeats_line, spanned_columns
 from engine.sheet.model import Axis, Cell, Column, Context, Line, Note, Stray, TabModel, Table
 from engine.sheet.names import (AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, BLANK, DATE, DERIVED, F_CURRENCY, F_DATE, F_GENERAL, F_NUMBER, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_ROW_ARITH, FX_VOLATILE, HEADER, KEY, LABEL, MEASURE, MIXED, NOTE,
-                                P_DAY, P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_KEY_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
+                                P_DAY, P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_KEY_TIE, S_LEVEL_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
                                 STRAY_ERROR, STRAY_LABEL, STRAY_MARKER, STRAY_NOTE, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TITLE, TOTAL, V_BLANK, V_BOOL, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
-from engine.sheet.payload import TabPayload
+from engine.sheet.payload import INDENT_STEP, TabPayload
 from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, digit_period, figure_share, number_with_word, parse_period, quantity_of, section_year, split_year, year_number
 
 _UNIT_IN_NAME = re.compile(r"\(([^()]{1,12})\)\s*$")
@@ -201,7 +201,8 @@ def _regions(grid: Grid, roles: dict[int, tuple[str, tuple[str, ...]]]) -> list[
 
 
 def _closes_table(grid: Grid, r: int, printed: list[int], later_printed: list[int], records: list[int] = (), later: list[int] = ()) -> bool:
-    """A printed line that totals every printed line above it, in a table no later printed line adds it into, closes its table: its formula reads them all, or it ties to their sum. One printed line closes nothing: it may be the first section's. A total some later line reads is a level of the same table.
+    """A printed line that totals every printed line above it, in a table no later printed line adds it into, closes its table: its formula reads them all, or it ties to their sum. One printed line closes nothing: it may be the first section's. A total some later line reads is a level of the same table: by its formula, or by
+    its figures, the sum of this total and the printed lines between them (_read_on).
     With no printed line above it, a total that ties to the sum of every record above closes its table too where a
     later printed line states it again: the lines between re-cut the same records (the EPA's national totals sum their
     thirteen tier 1 categories, and under them wildfires, the total without them and the four sectors end at the same
@@ -214,6 +215,8 @@ def _closes_table(grid: Grid, r: int, printed: list[int], later_printed: list[in
             shape = grid.shapes.get((x, c))
             if shape is not None and shape.kind == FX_AGG_COLUMN and shape.span and shape.span[0] <= r <= shape.span[1]:
                 return False
+    if _read_on(grid, r, later_printed):
+        return False
     for c, cell in grid.rows[r].items():
         shape = grid.shapes.get((r, c))
         if printed and shape is not None and shape.kind == FX_AGG_COLUMN and shape.span and all(shape.span[0] <= p <= shape.span[1] for p in printed):
@@ -224,6 +227,14 @@ def _closes_table(grid: Grid, r: int, printed: list[int], later_printed: list[in
             if len(cells) >= 2 and abs(sum(x.value for x in cells) - cell.value) < 0.01:
                 return True
     return False
+
+
+def _read_on(grid: Grid, r: int, later_printed: list[int]) -> bool:
+    """Whether a later printed line adds total r into its own sum, with the printed lines between them (_ties): a court
+    table's "criminal code" sums the four offence groups above it, and "total criminal code offences" under it is the
+    criminal code and the traffic offences after it, so the criminal code is a level of the table, not its end; cut
+    there, "total offences" stood in another table from the offences it adds up (HiTab dev, 2026-12-04)."""
+    return any(_ties(grid, x, c, [r, *later_printed[:at]]) for at, x in enumerate(later_printed) for c in grid.rows[x])
 
 
 def _ties(grid: Grid, r: int, c: int, rows: list[int]) -> bool:
@@ -376,8 +387,13 @@ def _column_groups(grid: Grid, region: _Region, roles: dict[int, tuple[str, tupl
         at += 1
     if len(merged) >= 2 and has_own_key(merged[0]):
         return [*(_Block(g[0], g[-1]) for g in merged), *apart]
+    # Blocks that share the key columns left of them hold the same lines. Where the header names them apart ("women"
+    # and "men", each over sample size, % and a confidence interval), its names are a level of one table's header,
+    # which tells its columns apart (engine/program/index.py TableIndex.header_sets), not tables of their own. Blocks
+    # each with a key column of its own (COB PURCHASES and COB SALES, each listing its deals) are lists of their own,
+    # and blocks nothing names apart stay blocks (a family by their number, families.py).
     if titled := _blocks_under_titles(grid, region, columns):
-        return [*titled, *apart]
+        return whole if titled[0].shared else [*titled, *apart]
     names = _names_of(grid, region.header_rows)
     named = sorted(names)
     texts = [names[c] for c in named]
@@ -387,8 +403,18 @@ def _column_groups(grid: Grid, region: _Region, roles: dict[int, tuple[str, tupl
             starts = [named[k] for k in range(0, len(named), size)]
             ends = [nxt - 1 for nxt in starts[1:]] + [columns[-1]]
             left = tuple(c for c in columns if c < starts[0])
+            if left and _named_apart(grid, region.header_rows, starts, ends):
+                return whole
             return [*(_Block(first, last, left) for first, last in zip(starts, ends)), *apart]
     return whole
+
+
+def _named_apart(grid: Grid, header_rows: list[int], starts: list[int], ends: list[int]) -> bool:
+    """A line of the header above the names each block repeats tells every block apart: their columns' header paths
+    differ block from block ("women" over one run of sample size and %, "men" over the next)."""
+    paths = _header_paths(grid, header_rows, list(range(starts[0], ends[-1] + 1)))
+    runs = {tuple(tuple(paths[c][0]) for c in range(first, last + 1)) for first, last in zip(starts, ends)}
+    return len(runs) == len(starts)
 
 
 _NUMBERED_COLUMNS = 5     # a numbering line numbers at least this many columns
@@ -1013,7 +1039,9 @@ def _lines_of_subtotals(records: list[Line], printed: list[Line], grid: Grid) ->
     Region" reads them; no band says so, the subtotal does; "Northeast" printed over New England and Middle Atlantic
     in the band "Census region and division": each division stands under the band, then under Northeast). A total of
     blocks names the printed lines it adds, and the lines under them stand under it too ("Appalachia Total" over
-    "Appalachia Central", "Northern" and "Southern", each over its states). These are the levels of the sheet's
+    "Appalachia Central", "Northern" and "Southern", each over its states), as do the loose lines it adds beside them
+    ("West" over "Mountain", itself over its two halves, and "Pacific": its parts are the lines of its span that stand
+    in no block of a total under it). These are the levels of the sheet's
     hierarchy: "the census regions" are the lines directly under the band, "the sub-regions of Appalachia" those
     directly under its total (engine/program/language.py Under). The names a subtotal gives are counted in Line.summed:
     a condition names them, but none is a heading an answer shows for the line ("which state" is not "United States,
@@ -1028,6 +1056,7 @@ def _lines_of_subtotals(records: list[Line], printed: list[Line], grid: Grid) ->
     printed_rows = {line.row for line in printed}
     by_row = {line.row: line for line in (*records, *printed)}
     named: list[tuple[int, int, Line, list[Line], bool]] = []
+    spanned: dict[int, tuple[int, int]] = {}
     for line in subtotals:
         span = line.scope
         if span is None:
@@ -1038,15 +1067,118 @@ def _lines_of_subtotals(records: list[Line], printed: list[Line], grid: Grid) ->
         inside = [by_row[r] for r in range(span[0], span[1] + 1) if r in by_row and r != line.row]
         blocks = any(member.row in printed_rows for member in inside)
         named.append((span[1] - span[0], line.row, line, inside, blocks))
+        spanned[line.row] = span
     for _, _, line, inside, blocks in sorted(named, key=lambda item: (item[0], item[1])):     # the innermost first
         bands = _bands_of(line)
         members = [member for member in inside if _bands_of(member) == bands and (blocks or member.row not in printed_rows)]
         heads = [member for member in members if member.row in printed_rows]
-        if (len(heads) if blocks else len(members)) < _SUBTOTAL_LINES:
+        inner = [spanned[member.row] for member in heads if member.row in spanned]
+        parts = [member for member in members if not any(first <= member.row <= last for first, last in inner)]
+        if (max(len(heads), len(parts)) if blocks else len(members)) < _SUBTOTAL_LINES:
             continue
         for member in members:
             at = len(member.section) - int(member.summed)
             member.section, member.summed = (*member.section[:at], line.label, *member.section[at:]), int(member.summed) + 1
+
+
+_LEVEL_LINES = 2      # a line adds up the lines indented under it when at least this many of them hold a figure in its column
+
+
+def _indent_of(grid: Grid, line: Line) -> int:
+    """How far a table's line is indented (engine/sheet/payload.py rowIndents): its row's, where the line's own first
+    cell is the row's first filled cell. A block set beside another holds none of its own: the row's indent is the
+    first block's label's."""
+    own = [cell.col for cell in line.cells.values() if cell.row == line.row]
+    return grid.tab.row_indents.get(line.row, 0) if own and min(own) == min(grid.rows[line.row]) else 0
+
+
+def _level_name(line: Line) -> str:
+    """What a line names the lines indented under it: its first cell, the label that carries the indent."""
+    cells = sorted((cell for cell in line.cells.values() if cell.row == line.row), key=lambda cell: cell.col)
+    return _label_of(cells[0]) if cells else ""
+
+
+def _leads_with_number(line: Line) -> bool:
+    cells = sorted((cell for cell in line.cells.values() if cell.row == line.row), key=lambda cell: cell.col)
+    return bool(cells) and cells[0].kind == V_NUMBER
+
+
+def _adds_lines(total: Line, lines: list[Line]) -> bool:
+    """Whether a line's figures are the sums of the lines indented under it: each to the cent, or within what rounding
+    each published cell to its unit can move the sum (half a unit a cell, the figure's own included), on half of its
+    nonzero figures or more. The sheet says which lines it stands over, so two lines are enough and a figure of any
+    size ties: the caps that keep a chance tie out of a blind reading (line_facts.sums_to) guard nothing here
+    ("Health care" 137 over 9 and 129 thousand buildings, each rounded)."""
+    own = {position: cell.value for position, cell in total.cells.items() if cell.kind == V_NUMBER and cell.value}
+    hits = 0
+    for position, value in own.items():
+        held = [line.cells[position].value for line in lines if position in line.cells and line.cells[position].kind == V_NUMBER]
+        if len(held) < _LEVEL_LINES:
+            continue
+        unit = unit_of(max(places(figure) for figure in (*held, value)))
+        gap = abs(sum(held) - value)
+        hits += gap < 0.005 or gap <= (len(held) + 1) / 2 * unit * (1 + 1e-9)
+    return hits > 0 and hits * 2 >= len(own)
+
+
+def _levels_by_indent(records: list[Line], printed: list[Line], grid: Grid) -> tuple[list[Line], list[Line]]:
+    """The sheet's own statement of its hierarchy: a label indented under another stands under it (the row indents a
+    host sends, engine/sheet/payload.py). Under one band, a line stands under the nearest line above it that begins
+    INDENT_STEP characters or more to its left, and under every line that one stands under: "West" over "Mountain"
+    and "Pacific", "Mountain" over "Mountain North" and "Mountain South". Each names the lines under it as a subtotal
+    names the lines it adds (_lines_of_subtotals, Line.summed): "the divisions of the West" reads them, and "the census
+    regions" are the lines directly under the band, the West's divisions no longer among them. The figures say which
+    lines add up only where they tie, and a total of one total and one loose line (the West), figures rounded past a
+    tie, or a breakdown printed among the fields it is broken down by ties nothing a blind reading finds; the indent
+    says it of every line. A line a subtotal outside this chain already names keeps that reading. A number under a
+    number is no level: a column of numbers set flush right with spaces ("100" over "  9") is indented by its digits.
+
+    A record whose figures are the sums of the lines directly under it (_adds_lines: all of them, or those that head
+    lines of their own, or those that head none) is their subtotal: printed, never added with them. One whose figures
+    are not (lines that are some of it, "of which"; choices of which more than one applies; a rate) stays a record.
+    Where the lines that head lines of their own add up to it and so do those that head none, it is printed over its
+    parts and over its breakdown both ("Science and engineering" over its three citizenship lines and over its fields,
+    each over its own three): the breakdown's lines are sums over the parts, printed as it is, or a sum of the
+    table's records counted every doctorate once a level."""
+    lines = sorted((*records, *printed), key=lambda line: line.row)
+    indents = {line.row: _indent_of(grid, line) for line in lines}
+    if not any(indents.values()):
+        return records, printed
+    over: dict[int, list[Line]] = {}        # a line's row -> the lines it stands under, the outermost first
+    stack: list[tuple[int, Line]] = []
+    bands: tuple[str, ...] | None = None
+    for line in lines:
+        if _bands_of(line) != bands:
+            stack, bands = [], _bands_of(line)
+        while stack and stack[-1][0] + INDENT_STEP > indents[line.row]:
+            stack.pop()
+        over[line.row] = [] if stack and _leads_with_number(line) and _leads_with_number(stack[-1][1]) else [parent for _, parent in stack]
+        stack.append((indents[line.row], line))
+    under: dict[int, list[Line]] = {}       # a line's row -> the lines directly under it
+    for line in lines:
+        chain = over[line.row]
+        if not chain or not all(_level_name(parent) for parent in chain):
+            continue
+        under.setdefault(chain[-1].row, []).append(line)
+        at = len(line.section) - int(line.summed)
+        known = {text for parent in chain for text in (parent.label, _level_name(parent))}
+        if all(text in known for text in line.section[at:]):
+            line.section, line.summed = (*line.section[:at], *(_level_name(parent) for parent in chain)), len(chain)
+    moved: set[int] = set()
+    for line in lines:
+        direct = under.get(line.row)
+        if not direct:
+            continue
+        heads = [member for member in direct if member.row in under]
+        loose = [member for member in direct if member.row not in under]
+        both = bool(heads) and bool(loose) and _adds_lines(line, heads) and _adds_lines(line, loose)
+        for member in ([line] if both or _adds_lines(line, direct) or _adds_lines(line, heads) or _adds_lines(line, loose) else []) + (loose if both else []):
+            if member.role == RECORD:
+                member.role, member.signals = SUBTOTAL, (*member.signals, S_LEVEL_TIE)
+                moved.add(member.row)
+    if not moved:
+        return records, printed
+    return [line for line in records if line.row not in moved], sorted([*printed, *(line for line in records if line.row in moved)], key=lambda line: line.row)
 
 
 _KEY_NUMBERS = 100        # a column of whole numbers holding at most this many distinct values may be a key (a year, a code)
@@ -1341,6 +1473,9 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
     titled = section if titled_repeat else ()
     repeat_rows = {r for rows in region.repeats for r in rows}
     key_heads = _keys_over_keys(grid, region, block, roles) if block_number else set()
+    # The bands open over the line being read, each with how far it is indented: a band indented under another stands
+    # under it though lines came between ("Fuels:" over its lines, then "Alternative fuels:" indented under it).
+    open_bands: list[tuple[int, str]] = []
     for r in sorted({*region.body, *repeat_rows} - own_header):
         if r in repeat_rows:
             # A repeated block's differing words open its section, unless a band directly above it already did: its words are then only a column's other name.
@@ -1349,7 +1484,7 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
                 bands.append((r, section[0]))
             if titled_repeat and (previous_band or r in repeat_sections):
                 section = titled = section[-1:]
-            previous_band = False
+            previous_band, open_bands = False, []
             continue
         role, signals = roles[r]
         cut = {position[c]: cell for c, cell in grid.rows[r].items() if holds(c)}
@@ -1369,11 +1504,17 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
             text = _text_of([cell for _, cell in sorted(cut.items()) if cell.kind == V_TEXT and cell.col not in block.shared])
             section = (text,)
             bands.append((r, text))
-            previous_band = False
+            previous_band, open_bands = False, []
             continue
         if role == BAND:
             text = " ".join(_label_of(cell) for _, cell in sorted(cut.items()))
-            section = section + (text,) if previous_band else (*titled, text)
+            indent = grid.tab.row_indents.get(r, 0) if cut and min(cell.col for cell in cut.values()) == min(grid.rows[r]) else 0
+            if not previous_band:     # the bands this one is not indented under are closed: all of them, where no label is indented
+                while open_bands and open_bands[-1][0] + INDENT_STEP > indent:
+                    open_bands.pop()
+                section = (*titled, *(name for _, name in open_bands))
+            section = (*section, text)
+            open_bands.append((indent, text))
             bands.append((r, text))
             previous_band = True
             continue
@@ -1388,7 +1529,7 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
                 line.scope = (min(s[0] for s in spans), max(s[1] for s in spans))
             printed.append(line)
             if section and re.search(rf"\b{re.escape(section[-1])}\b", line.label, re.I):
-                section = section[:-1]
+                section, open_bands = section[:-1], open_bands[:-1]
         else:
             records.append(line)
     stray_keys = _stray_key_lines(columns, records)
@@ -1434,6 +1575,7 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
     last_record = records[-1].row if records else 0
     _printed_kinds(printed, last_record)
     _lines_of_subtotals(records, printed, grid)
+    records, printed = _levels_by_indent(records, printed, grid)
     if not records and not printed and not header_rows:
         return None
     rows_seen = [line.row for line in records] + [line.row for line in printed]

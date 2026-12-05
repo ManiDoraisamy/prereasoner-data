@@ -252,6 +252,8 @@ def read_as(program: Program, catalog: Catalog) -> str:
             return f"the different combinations of {pairs} {place}" + (f" where {where}" if where else "")
         if program.listing:
             return f"the different {shown} {place}" + (f" where {where}" if where else "") + _absent_words(program, catalog)
+        if program.magnitude:
+            shown = f"the size of {shown}"
         if program.step is not None:
             return f"{shown} {place} on the line {program.step} the line where {where}"
         return f"{shown} {place} where {where}"
@@ -646,6 +648,8 @@ def formula(program: Program, tables: RequestTables) -> str:
     if isinstance(program, Show):
         if not program.listing:
             cells = cells_used(program, tables, ())
+            if program.magnitude:
+                return f"=ABS({cells[0]})" if cells else "=NA()"
             return f"={cells[0]}" if len(cells) == 1 else "={" + ",".join(cells) + "}" if cells else "=NA()"
         if program.every:     # every kept line: the table's columns side by side, filtered by the conditions
             tests = _filter_array(catalog, program.where)

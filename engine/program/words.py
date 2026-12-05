@@ -43,6 +43,8 @@ _YEAR_RUN = re.compile(r"(?<![\w/:.,-])((?:19|20)\d{2})\s?-\s?((?:19|20)\d{2})(?
 _DATE_FORMS = re.compile(r"(?<![\w/.-])(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})|\d{4}[-/]\d{1,2}|\d{1,2}/\d{4})(?![\w/.-])")
 _NUMBER = re.compile(r"(?<![\w/.-])[$€£¥]?\d[\d,]*(?:\.\d+)?\s*%?")
 _TIME_STATED = re.compile(r"(?<![\w.:])" + DURATION.pattern + r"(?![\w:])")
+# Zeros alone: how a sheet and a question write the unit their figures count in ("($000)", "in 000s"), no amount.
+_ZEROS_ALONE = re.compile(r"0{2,}")
 
 # A column's name in a question says little about a condition on it until a value is read there too.
 FILTER_NAME_SHARE = 0.2
@@ -89,7 +91,9 @@ def _span_score(period, out: dict[str, float], score: float) -> None:
 
 
 def _numbers(low: str, out: dict[str, float]) -> None:
-    """Numbers and times the question writes in digits. A date's digits and a year state no amount."""
+    """Numbers and times the question writes in digits. A date's digits and a year state no amount, and neither do
+    zeros alone: "collections exceeding 100 million dollars ($000)" names thousands as its sheet's title does, and
+    read as the amount 0 the question kept every line above 0 (FD-0453, 2026-12-04)."""
     taken = [match.span() for match in (*_DATE_FORMS.finditer(low), *_YEAR.finditer(low), *YEARS_FROM.finditer(low), *_year_runs(low))]
     for match in _TIME_STATED.finditer(low):     # "35:00": a time, read as a sheet's time cells are
         taken.append(match.span())
@@ -99,7 +103,7 @@ def _numbers(low: str, out: dict[str, float]) -> None:
             continue
         text = match.group(0).strip()
         value = stated_number(text)
-        if value is None:
+        if value is None or _ZEROS_ALONE.fullmatch(text.strip("$€£¥% ")):
             continue
         out[coordinate(SLOT_NUMBER, number_text(value))] = NUMBER_ALONE
         if text.endswith("%"):
@@ -200,6 +204,14 @@ def _table_words(table_id: str, index: TableIndex, question_words: set[str], raw
         share = sum(bool((name - common_names) & question_words) for name in names) / max(1, len(names))
         if share:
             out[coordinate(SLOT_PEERS, table_id, peers_name(tuple(axis.positions)))] = round(share, 4)
+    # columns one cell of their headers tells apart: those cells' words in the question
+    for held in index.header_sets:
+        level = table.header_level(held)
+        cells = [frozenset(words_of(table.columns[position].path[level])) for position in held]
+        share = sum(bool(cell & question_words) for cell in cells) / len(cells)
+        if share:
+            name = coordinate(SLOT_PEERS, table_id, peers_name(held))
+            out[name] = max(out.get(name, 0.0), round(share, 4))
     # values: every value holding a telling question word, by how much of it the question covers; a whole value always reads
     seen: set[tuple[int, str]] = set()
     value_words = index.value_words

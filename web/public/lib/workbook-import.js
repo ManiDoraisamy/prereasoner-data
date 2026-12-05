@@ -13,6 +13,28 @@
     const ms=date.getTime()-(date1904?Date.UTC(1904,0,1):Date.UTC(1899,11,30));
     return (!date1904&&ms<61*DAY?ms-DAY:ms)/DAY;
   }
+  // A number as the file holds it, in plain digits. Left to SheetJS, the CSV gave a number as Excel's General format
+  // shows it in a narrow cell, eleven characters wide: 2209131137.42 went out as 2209131137, 0.123456789012 as
+  // 0.123456789, and the thirteen digits 1234567890123 as 1.23457E+12, six of them. A tax table's lines no longer
+  // added up to its total (Illinois' monthly collections, 2026-12-04) and every answer was computed from rounded
+  // figures: 56,748 of the 413,490 numbers in the fresh dev workbooks went out rounded. The digits are Excel's own
+  // precision, fifteen significant ones, which every number typed into a sheet comes back from exactly and which
+  // drop the binary error a file stores (39459.99999999999 for 39460, 0.30000000000000004 for 0.3); a whole number
+  // is whole (a sixteen-digit code a program wrote keeps its last digit). Never an exponent (engine/tables.py
+  // sheet_cell takes plain digits for a number), and at most the twenty decimal places the engine's numbers keep
+  // (engine/numeric.py MAX_DECIMAL_SCALE): past them a cell would be no number there.
+  const SIGNIFICANT=15,MAX_FRACTION=20;
+  function numberText(stored){
+    const value=Number.isInteger(stored)||!Number.isFinite(stored)?stored:Number(stored.toPrecision(SIGNIFICANT));
+    const shortest=String(value),at=shortest.indexOf('e');
+    if(at<0&&(shortest.split('.')[1]||'').length<=MAX_FRACTION)return shortest;
+    if(at>=0&&shortest[at+1]==='+'){
+      const [whole,fraction='']=shortest.slice(0,at).split('.');
+      return whole+fraction+'0'.repeat(Number(shortest.slice(at+2))-fraction.length);
+    }
+    const fixed=value.toFixed(MAX_FRACTION).replace(/0+$/,'').replace(/\.$/,'');
+    return fixed==='-0'?'0':fixed;
+  }
   function normalize(sheet,XLSX,options){
     if(!sheet['!ref'])return null;
     const date1904=Boolean(options&&options.date1904);
@@ -298,6 +320,13 @@
       }
     }
     const data=[]; const skipped=[]; const summaryRows=[];
+    // Each data line's cell indent, where the file holds one (cellIndents): that of the line's first filled cell, as
+    // runs [line, level, lines] over the lines the CSV gives under its header line, its blank lines counted. A sheet
+    // says which line stands under which by it ("West" over "Mountain" over "Mountain North"), and the engine reads
+    // that from these levels and from the spaces a label begins with, which the CSV keeps (engine/tables.py
+    // table_grid).
+    const indentLevels=[];
+    const indent=options&&options.indent;
     // The lines as the CSV gives them: the data lines with the sheet's blank lines between them kept as blank lines.
     // A blank line is how a sheet sets a block apart ("1964", a blank line, five regions, a blank line, "1965"): the
     // engine reads its tables' lines from this text with blank lines kept (engine/tables.py table_grid) and reads
@@ -330,6 +359,7 @@
       // without a word (2026-10-04).
       const summary=data.length&&typeof values[0]==='string'&&/^(grand total|sub[ -]?total|total)\s*:?$/i.test(values[0].trim());
       const normalizedRow=keep.map(c=>row[c]).map(v=>{
+        if(typeof v==='number')return numberText(v);
         if(!(v instanceof Date))return v;
         const iso=v.toISOString();
         // Excel dates carry no timezone. Preserve non-midnight time components
@@ -337,7 +367,14 @@
         return iso.endsWith('T00:00:00.000Z')?iso.slice(0,10):iso.slice(0,-1);
       });
       if(summary){summaryRows.push(normalizedRow);summarySourceRows.push(i+bounds.s.r+1);}
-      else{data.push(normalizedRow);dataSourceRows.push(i+bounds.s.r+1);lines.push(normalizedRow);}
+      else{
+        data.push(normalizedRow);dataSourceRows.push(i+bounds.s.r+1);lines.push(normalizedRow);
+        const first=indent?keep.find(c=>filled(row[c])):undefined;
+        const level=first===undefined?0:indent(i+bounds.s.r,first+bounds.s.c);
+        const last=indentLevels[indentLevels.length-1];
+        if(level&&last&&last[1]===level&&last[0]+last[2]===lines.length-1)last[2]++;
+        else if(level)indentLevels.push([lines.length-1,level,1]);
+      }
     }
     if(summaryRows.length)warnings.push('Explicit total/subtotal rows were separated into a summaries table to avoid counting them twice.');
     if(!data.length)return null;
@@ -347,6 +384,7 @@
     return {csv:XLSX.utils.sheet_to_csv(normalized,{blankrows:true}),
       summaryCsv:summaryRows.length?XLSX.utils.sheet_to_csv(XLSX.utils.aoa_to_sheet([header,...summaryRows]),{blankrows:false}):null,import:{
       version:2,method:'deterministic-layout',headerRow:start<0?null:start+bounds.s.r+1,...(titles.length?{titles}:{}),
+      ...(indentLevels.length?{indentLevels}:{}),
       dataRows:data.length,columns:keep.length,leftOutColumns:[],skippedBlankRows:skipped,warnings,
       columnBindings:keep.map((c,i)=>({name:bound[i],column:letter(c),originalHeader:start>=0?headers[c]:null})),
       sourceRange:sheet['!ref'],sourceRows:sourceRows(dataSourceRows),summarySourceRows:sourceRows(summarySourceRows),
@@ -410,6 +448,64 @@
     if(lastRow<range.s.r||lastColumn<range.s.c)return null;
     return {s:range.s,e:{r:lastRow,c:lastColumn}};
   }
+  // The cell indent an .xlsx file holds. Excel sets a label under another by its cell's alignment indent ("West" over
+  // "Mountain" over "Mountain North", no space typed), which no cell's value holds, and the EIA's housing units by
+  // region and division came through as one flat list of thirteen areas (fresh dev, 2026-12-04). SheetJS reads each
+  // cell format's indent (Styles.CellXf) and not which format a cell has, so the worksheet's own XML is read for the
+  // cells whose format indents (bookFiles keeps it). An indent from the right (a right-aligned figure's) sets no
+  // label under another. -> worksheet name => ((row, column) => level, both from 0 on the sheet) or null; null
+  // where no cell format of the file indents, as in most.
+  const MAX_INDENT=250;   // Excel's own
+  function cellIndents(workbook,XLSX){
+    const formats=workbook.Styles&&workbook.Styles.CellXf,files=workbook.files;
+    const part=workbook.Directory&&workbook.Directory.workbooks&&workbook.Directory.workbooks[0];
+    if(!formats||!files||!part)return null;
+    const levels=formats.map(format=>format&&format.alignment&&format.alignment.horizontal!=='right'
+      ?Math.min(MAX_INDENT,Math.max(0,Math.floor(Number(format.alignment.indent)||0))):0);
+    if(!levels.some(Boolean))return null;
+    // Only the ASCII of a tag's attributes is read, and no byte of a longer UTF-8 character is ASCII.
+    const read=path=>{
+      const bytes=files[path.replace(/^\//,'')]?.content;
+      let out='';
+      if(bytes&&bytes.subarray)for(let at=0;at<bytes.length;at+=32768)out+=String.fromCharCode.apply(null,bytes.subarray(at,at+32768));
+      return out;
+    };
+    const folder=part.slice(0,part.lastIndexOf('/')+1);
+    const targets=new Map();
+    for(const tag of read(folder+'_rels/'+part.slice(folder.length)+'.rels').match(/<(?:\w+:)?Relationship\s[^>]*>/g)||[]){
+      const id=/\sId="([^"]*)"/.exec(tag),target=/\sTarget="([^"]*)"/.exec(tag);
+      if(id&&target)targets.set(id[1],target[1][0]==='/'?target[1]:folder+target[1]);
+    }
+    const paths=new Map((workbook.Workbook&&workbook.Workbook.Sheets||[]).map(sheet=>[sheet.name,targets.get(sheet.id)]));
+    return name=>{
+      const xml=paths.get(name)?read(paths.get(name)):'';
+      const cells=new Map();
+      const tags=/<(?:\w+:)?c\s[^>]*>/g;
+      for(let tag=tags.exec(xml);tag;tag=tags.exec(xml)){
+        const format=/\ss="(\d+)"/.exec(tag[0]);
+        if(!format||!levels[format[1]])continue;
+        const at=/\sr="([A-Z]+)(\d+)"/.exec(tag[0]);
+        if(at)cells.set((Number(at[2])-1)*16384+XLSX.utils.decode_col(at[1]),levels[format[1]]);
+      }
+      return cells.size?(row,column)=>cells.get(row*16384+column)||0:null;
+    };
+  }
+  // The cell indent a live host sends with a grid (the Excel task pane, office/excel/host.js): [row, column, level] of
+  // each cell it indents from the left, both from 0 at the grid's first cell, which gridWorkbook writes at the
+  // worksheet's first cell. -> worksheet name => ((row, column) => level) or null, as cellIndents.
+  function gridIndents(grids){
+    const byName=new Map();
+    grids.forEach((grid,index)=>{
+      const cells=new Map();
+      for(const cell of Array.isArray(grid.indents)?grid.indents:[]){
+        const [r,c,level]=Array.isArray(cell)?cell:[];
+        const kept=Math.min(MAX_INDENT,Math.max(0,Math.floor(Number(level)||0)));
+        if(Number.isInteger(r)&&Number.isInteger(c)&&r>=0&&c>=0&&c<16384&&kept)cells.set(r*16384+c,kept);
+      }
+      if(cells.size)byName.set(String(grid.name||'Sheet'+(index+1)).slice(0,31),(row,column)=>cells.get(row*16384+column)||0);
+    });
+    return byName.size?name=>byName.get(name)||null:null;
+  }
   // The whole conversion: file bytes ({buffer}) or live cells ({grids}) -> {ok, sheets, leftOut} or {ok:false,
   // error}, within the upload limits. The upload worker (lib/xlsx-worker.js) runs it off the page; the
   // Google Sheets add-on's sidebar runs it on its page. One tab past the limits refuses the workbook,
@@ -427,7 +523,11 @@
       const workbook=XLSX.read(bytes,{
         type:'array',dense:true,sheetRows:limits.rows+2,
         cellFormula:true,cellDates:true,cellHTML:false,cellNF:true,cellStyles:false,bookVBA:false,
+        bookFiles:!Array.isArray(data.grids),
       });
+      // A file's cells hold an indent its values do not (cellIndents); a live host sends the indent of its label cells
+      // beside their values (gridIndents).
+      const indents=Array.isArray(data.grids)?gridIndents(data.grids):cellIndents(workbook,XLSX);
       // Number formats are kept (cellNF) so an elapsed duration can be told from a date.
       const date1904=Boolean(workbook.Workbook&&workbook.Workbook.WBProps&&workbook.Workbook.WBProps.date1904);
       // A question reads limits.sheets worksheets. A workbook that holds more is read by its first ones, in its own
@@ -451,7 +551,7 @@
           if(range&&range.e.r-range.s.r+1>limits.rows+1)throw new Error('each worksheet may contain at most '+limits.rows.toLocaleString('en-US')+' data rows');
           if(range&&range.e.c-range.s.c+1>limits.columns)throw new Error('each worksheet may contain at most '+limits.columns.toLocaleString('en-US')+' columns');
           if(range)sheet['!ref']=XLSX.utils.encode_range(range);
-          normalized=range?normalize(sheet,XLSX,{date1904,titles:limits.titles}):null;
+          normalized=range?normalize(sheet,XLSX,{date1904,titles:limits.titles,indent:indents&&indents(name)}):null;
           if(normalized&&normalized.csv.length>limits.tableChars)throw new Error('an expanded worksheet is too large');
         }catch(error){leaving(name,(error&&error.message)||String(error));continue;}
         if(!normalized)continue;
@@ -466,7 +566,8 @@
           total+=normalized.summaryCsv.length;
           const base=name+' summaries';let summaryName=base;
           while(workbook.SheetNames.includes(summaryName)||sheets.some(s=>s.name===summaryName))summaryName+=' summary';
-          sheets.push({name:summaryName,csv:normalized.summaryCsv,import:{...normalized.import,section:'summaries',warnings:[],
+          const {indentLevels:_ofTheDataLines,...record}=normalized.import;
+          sheets.push({name:summaryName,csv:normalized.summaryCsv,import:{...record,section:'summaries',warnings:[],
             sourceRows:normalized.import.summarySourceRows,summarySourceRows:{encoding:'ranges',count:0,ranges:[]},
             dataRows:normalized.import.summarySourceRows.count}});
         }

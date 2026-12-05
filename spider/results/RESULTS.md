@@ -9,6 +9,113 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A label indented under another stands under it, columns one header cell tells apart are peers, a fall asked by its size, a figure asked as times another, blocks that share their line labels, and totals that close blocks under heads: HiTab dev 185 -> 215 of 300 (a right reading listed 225 -> 250); fresh dev 381 -> 389 of 507 (served as the sidebar sends it 423 -> 428 first, 450 -> 454 after the owed retry), WikiTableQuestions dev 236 -> 236, DataBench dev 264 -> 262, messy 106 -> 106, the demo's 87 as before (2026-12-05)
+
+What changed (DECISIONS.md, 2026-12-04, four entries). **Batch 1**: a line's indent goes with the grid (the spaces its
+first cell begins with, an uploaded file's cell indent in the import record's `indentLevels`, the Excel pane's
+`getCellProperties` indent), the compiler reads it as which line stands under which, columns whose header paths differ
+in one cell are a peer set a rank answers with that cell, a rank of several needs more than one kept line, and an
+average, lowest or highest for each group needs a group of two lines. **Batch 2**: the order call asks whether the
+question names a fall and asks how large it is, and whether it asks how many times one figure is another; where the
+reading holds the size, every program of one number is stated by its size (`_by_its_size`); a peer set the reading
+names is shown whole on one line (`Show.across`). **Blocks**: blocks of one tab that share their line labels and are
+named apart by a line over them are one table. **Totals**: a total under blocks whose own totals its head ties is the
+total of those blocks, each head standing for its block (`_totals_under_heads`), and a total a later printed line adds
+up is a level, not the table's end (`_read_on`). **Pairs**: a pair of columns only its headers make a set
+(`TableIndex.header_pairs`) is compared and shown side by side, and no figure is taken across it (`across_options`).
+
+**The find set**: HiTab's dev split had no sample; `regress/sets/public/samples/hitab-dev.json` is 300 of its questions
+(seed in the file), read for diagnosis as WikiTableQuestions' training set is. HiTab's tables give each line's indent
+level (`_hitab_indents`), which the loader now sends as a sheet does, in both splits. Graded strictly, as HiTab's own
+evaluator grades (a number right when it equals the gold at the gold's decimals).
+
+| HiTab dev, 300 | right | a right reading listed | picked of listed |
+|---|---|---|---|
+| before (11f0ce13, the loader's indents not sent) | 185 (61.7%) | 225 | 185 / 225 |
+| batch 1 | 198 (66.0%) | 242 | 198 / 242 |
+| batch 1 + 2 | 205 (68.3%) | 244 | 205 / 244 |
+| + blocks | 209 (69.7%) | 249 | 209 / 249 |
+| + totals | 210 (70.0%) | 249 | 210 / 249 |
+| + every one-number program by its size where the size is asked | 212 (70.7%) | 249 | 212 / 249 |
+| + no figure across a pair only its headers make (this commit) | 215 (71.7%) | 250 | 215 / 250 |
+| Haiku 5.5 answering from the table, alone | 215 (71.7%) | | |
+
+On this commit the first answers' marks: under a correct mark 158 right and 29 wrong, likely wrong 45 right and 20
+wrong, very likely wrong (retried) 12 right and 36 wrong. By HiTab's own label of the gold's computation: a value as
+written 148 of 191 (15 never built), which of two 21 of 27 and 7 of 8, a part over a whole 9 of 21 (12 never built),
+the highest 10 of 15, a fall by its size 6 of 10, a sum 2 of 6, a difference 0 of 4, a sum over a whole 0 of 3. The
+losses: 35 built and not chosen, 50 never built. The size rule, measured on the 38 questions that name a fall: 25 ->
+27, none lost ("how many percentage points did gdp of sport industries in new brunswick recede in 2013" read -1.2, now
+1.2).
+
+**What the part over a whole lacks** (`prereasoner-scratch/share/dbg_scores.py`, a 600-deep decode with every "cell
+over cell of one column" reading built by hand and scored as the decoder scores any program): on four of the twelve
+("of all cases involving a female accused disposed of in adult criminal court, what was the percentage of property
+crimes?": 20,172 on the line "property offences" over 60,085 on "total offences", beside a percent column that is
+each offence's share of women) the existing forms build the right reading and it scores 14 to 17 below the fiftieth
+listed (13.99 against 28.44; two of the four readings hold the calculation below zero); the other eight need several
+named lines added up over a total ("five states: new york, california, ...", "the top two income quintiles"). It is
+not a missing form for those four: the reading's score is.
+
+**The dev replay** (`regress.run_dev_decisions --record --keep`, first answers on the recorded path, against the
+committed reference; right = right + flagged right):
+
+| set | questions | reference | this commit | won / lost | listings changed | a right reading listed | unwarned wrong |
+|---|---|---|---|---|---|---|---|
+| WikiTableQuestions dev | 300 | 236 | 236 | 0 / 0 | 26 | 265 -> 265 | 27 -> 27 |
+| DataBench dev | 300 | 264 | 262 | 0 / 2 | 62 | 282 -> 282 | 12 -> 13 |
+| messy | 120 | 106 | 106 | 0 / 0 | 5 | 117 -> 117 | 2 -> 2 |
+| fresh dev | 507 | 381 | 389 | 9 / 1 | 187 | 424 -> 433 | 44 -> 44 |
+| demo (the gate's recorded maps) | 91 | 87 | 87 | 0 / 0 | 9 | 87 -> 87 | 0 -> 0 |
+
+DataBench's two (`db/053_Patents/19`, `db/062_Trump/17`) are flips of the choice between the same
+listed answers after their listings moved; the reading that takes them spends the count twice ("the 4 lowest ... at
+most 4"), and leaving it out lost DataBench's dev questions twice before (2026-11-25, 2026-12-03). Fresh dev's one
+loss, FD-0523, is the choice taking "under ma subtotal" on a listing that still holds the right reading; its wins
+FD-0112, 0226, 0237, 0317, 0357, 0435, 0439, 0454, 0488. Before the pair rule the same code read fresh dev 387 (9
+won, 3 lost: FD-0217, "senior women or senior men", lost thirty places of its listing to sums across pairs; right
+again). On the demo every served answer is the reference's; three first answers that were already very likely wrong
+(retried) read differently, and one right answer's mark is likely correct where it was very likely correct.
+
+**Fresh dev as the Sheets sidebar sends it, served** (first / after the owed retry / every Retry clicked):
+
+| | first | owed retry | every Retry |
+|---|---|---|---|
+| release 9e0cf300 | 423 | 450 | 459 |
+| this commit | 428 | 454 | 465 |
+
+The six questions on the hospital workbook (FD-0278 to 0283) are refused in both, its sheet wider than 256 columns.
+
+**Not kept**: a heading rule (no listing of answers their own conditions state: § headings, group ranks of one group),
+HiTab dev 209 -> 209 (2 won, 2 lost; one loss an accidental right, one the choice's noise); the overall-line wording 205
+-> 204. The choice reading a small workbook whole (every line of a workbook of 600 cells or fewer, with its headings,
+beside the listed answers; `prereasoner-scratch/whole/edit36_whole.py` on this commit): HiTab dev 215 -> 214 (5 won, 6
+lost), answers under a correct mark 158 right and 29 wrong -> 188 right and 34 wrong: the marks grow surer both ways,
+and the wrong answers shown with no warning rise; its WikiTableQuestions and demo replays were not run. A share of a
+whole stated over the line that totals it (the order call asks whether the question asks a share; where it does, each
+figure of counts or amounts is listed again over the head of its group and over the table's total line, never over a
+share the line prints; `prereasoner-scratch/share/`, `w11/`): HiTab dev 215 -> 214 (2 won, 3 lost), a right reading
+listed 250 -> 255, wrong answers under a correct mark 29 -> 33. The share is built for five of the twelve and chosen for
+one ("the percentage of property crimes": 20,172 over 60,085); for three the choice keeps the printed percent beside it,
+which is another share (the women's share of each offence). Two losses are the order call asked again with a question
+more ("the percentage of male immigrants who were refugees" read as a fall by its size); the third and one win are a
+compile change measured apart (one table no longer read as two). A first form summed a column's figures where no total
+is printed and divided shares the sheet prints (215 -> 213), and was corrected before this measure.
+
+**Gates**: `tests.run_all` hermetic (every hermetic suite passed; the ten live engine suites run apart on the local
+proxy, each passed: `test_world` 88 of 88, `test_geo` 71 of 71, `test_world_joins` 6 of 6, `test_question_families` 34
+of 34, `test_pg_deadline_live` 4 of 4, `test_nongeo`, `test_route_wired`, `test_scale`, `test_datasets` (its `chat:`
+follow-ups left to the browser gate), `test_request_replay_live`; `test_complex_datasets` 6 of 6),
+`regress.run_regression --offline` PASS, `npm run test:web` passed (Sheets add-on 119 checks), ruff `F,E9`, bandit
+`-lll`, `deploy.dependency_locks`, compileall on 3.11 and 3.14, `tests.test_program` and `tests.test_sheet_compile`
+without torch.
+
+Records: `regress/sets/public/records/2026-12-05-hitab-dev-land/` (each HiTab dev question's listing and answer on this
+commit), `2026-12-04-hitab-dev-base/` (11f0ce13) and `2026-12-04-hitab-dev-haiku/` (Haiku 5.5 answering from the table),
+`regress/sets/dev_decisions/reference/` (the kept replays), the recorded calls under `regress/sets/calls/`
+(`hitab-dev-*`, `2026-12-04-*`, `2026-12-05-*`), the served run's record
+`regress/sets/dev_decisions/served_runs/2026-12-05-indents-pairs/`.
+
 ## Release dfc6a379: the US counties in the knowledgebase with the word vectors rebuilt from their words; gate in the desktop app's browser, every answer as before but the day's exchange rates (2026-12-04)
 
 - Engine `prereasoner-api-00461-hin` (`engine@sha256:b83f324b...`, Cloud Build 30ea695a of dfc6a379: build,

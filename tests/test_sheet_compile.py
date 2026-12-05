@@ -932,6 +932,185 @@ def test_a_subtotal_under_a_band_heads_its_lines_one_level_down():
     assert all(len(line.section) <= 1 for line in table.lines), [(line.label, line.section) for line in table.lines]
 
 
+def test_a_label_indented_under_another_stands_under_it():
+    """The EIA's housing units by census region and division indent each division under its region, and the Mountain
+    division's two halves under it: "West" over "Mountain" (over "Mountain North" and "Mountain South") and "Pacific".
+    The indent a host sends (rowIndents) says who stands under whom at every level; a line whose figures the lines
+    under it add up to is their subtotal, rounded past a blind tie or not ("Health care" 137 over 9 and 129 thousand
+    buildings: read by its figures alone, it heads nothing)."""
+    rows = [["Area", "Homes", "Rooms"],
+            ["West", 27.72, 16.97], ["Mountain", 9.22, 6.06], ["Mountain North", 4.62, 3.10], ["Mountain South", 4.60, 2.96], ["Pacific", 18.51, 10.91],
+            ["South", 46.84, 30.29], ["South Atlantic", 24.84, 15.25], ["East South Central", 7.38, 5.17], ["West South Central", 14.62, 9.87],
+            ["Health care", 137, 4018], ["Inpatient", 9, 2259], ["Outpatient", 129, 1760]]
+    indents = [[2, 3], [3, 6], [4, 6], [5, 3], [7, 3], [8, 3], [9, 3], [11, 3], [12, 3]]
+    table = _tab_heads(rows, {1}, rowIndents=indents).tables[0]
+    read = {line.label: (line.section, int(line.summed), line.role) for line in [*table.lines, *table.printed]}
+    assert read["Pacific"] == (("West",), 1, names.RECORD), read
+    assert read["Mountain"] == (("West",), 1, names.SUBTOTAL), read
+    assert read["Mountain North"] == (("West", "Mountain"), 2, names.RECORD) and read["Mountain South"][0] == ("West", "Mountain"), read
+    assert read["West"] == ((), 0, names.SUBTOTAL) and read["South"] == ((), 0, names.SUBTOTAL), read
+    assert read["Health care"] == ((), 0, names.SUBTOTAL) and read["Inpatient"] == (("Health care",), 1, names.RECORD), read
+    assert sorted(line.label for line in table.lines) == sorted(["Mountain North", "Mountain South", "Pacific", "South Atlantic", "East South Central", "West South Central", "Inpatient", "Outpatient"])
+    # the same sheet with no indent read: what its figures tie says the same of the West, and nothing of "Health care"
+    flat = _tab_heads(rows, {1}).tables[0]
+    plain = {line.label: (line.section, line.role) for line in [*flat.lines, *flat.printed]}
+    assert plain["Pacific"] == (("West",), names.RECORD) and plain["Inpatient"] == ((), names.RECORD), plain
+    assert plain["Health care"] == ((), names.RECORD), "the indent is what says it"
+    # one space before a label is typing, no level
+    stray = _tab_heads(rows, {1}, rowIndents=[[row, 1] for row, _ in indents]).tables[0]
+    assert {line.label: (line.section, line.role) for line in [*stray.lines, *stray.printed]} == plain
+
+
+def test_a_total_over_a_total_and_loose_lines_names_them():
+    """The EIA's housing units by census region and division as a host that reads no indent sends them (the Sheets
+    sidebar): "West" is printed over "Mountain", itself over its two halves, and "Pacific", which heads none. The West
+    tied their sum and was given no block, as a total of totals has none of its own: "Pacific" and "Mountain" stood
+    beside the four regions, and "the average across the 4 census regions" took six lines (fresh dev FD-0372,
+    2026-12-04). A total over totals and loose lines names them all: its parts are the totals under it and the lines
+    in no block of theirs. A total of totals alone names nothing, as before
+    (test_a_total_over_its_block_is_read_by_the_lines_under_it: "All regions" over two regions' totals)."""
+    rows = [["Area", "Homes", "Rooms"],
+            ["West", 27.72, 16.97], ["Mountain", 9.22, 6.06], ["Mountain North", 4.62, 3.10], ["Mountain South", 4.60, 2.96], ["Pacific", 18.51, 10.91],
+            ["South", 46.84, 30.29], ["South Atlantic", 24.84, 15.25], ["East South Central", 7.38, 5.17], ["West South Central", 14.62, 9.87]]
+    table = _tab_heads(rows, {1}).tables[0]
+    read = {line.label: (line.section, int(line.summed), line.role) for line in [*table.lines, *table.printed]}
+    assert read["Pacific"] == (("West",), 1, names.RECORD) and read["Mountain"] == (("West",), 1, names.SUBTOTAL), read
+    assert read["Mountain North"] == (("West", "Mountain"), 2, names.RECORD) and read["West"] == ((), 0, names.SUBTOTAL), read
+    assert read["South Atlantic"] == (("South",), 1, names.RECORD), read
+    # a line after the last the West adds up is under nothing: no total printed over it ties with it
+    apart = _tab_heads([*rows[:6], ["Islands", 1.11, 2.22], *rows[6:]], {1}).tables[0]
+    sections = {line.label: line.section for line in apart.lines}
+    assert sections["Islands"] == () and sections["Pacific"] == ("West",), sections
+
+
+def test_a_total_under_blocks_their_totals_head_is_a_total():
+    """HiTab's court tables (dev, 2026-12-04): each offence group's total heads its offences, then "criminal code" sums
+    the groups, "total criminal code offences" sums the criminal code and the traffic offences after it, and "total
+    offences" that and the federal statutes. Read downward, each head counted beside its own lines and no total under
+    them tied: the three totals were lines like any offence, so "the most common charge" was a total and "the
+    percentage of all cases" divided by a whole that held them. Read with each head standing for its block, they are
+    totals; and a total a later printed line adds up with the printed lines between them is a level of the same table,
+    not its end (cut there, "total offences" stood in another table from the offences it adds up). Contrastive: a
+    total no later line adds into still closes its table, and the records after it are another table on the same
+    header (test_a_closing_total_ends_its_table_when_records_resume)."""
+    rows = [["Offence", "Females", "Males", "Total"],
+            ["Violent offences", 600, 1400, 2000], ["Homicide", 100, 300, 400], ["Robbery", 200, 400, 600], ["Assault", 300, 700, 1000],
+            ["Property offences", 6000, 10000, 16000], ["Theft", 1000, 2000, 3000], ["Fraud", 2000, 3000, 5000], ["Mischief", 3000, 5000, 8000],
+            ["Administration of justice", 900, 2100, 3000], ["Failure to appear", 200, 500, 700], ["Breach of probation", 300, 600, 900], ["Failure to comply", 400, 1000, 1400],
+            ["Criminal code", 7500, 13500, 21000],
+            ["Traffic offences", 1200, 1800, 3000], ["Impaired driving", 300, 500, 800], ["Dangerous driving", 400, 600, 1000], ["Other traffic", 500, 700, 1200],
+            ["Total criminal code offences", 8700, 15300, 24000],
+            ["Federal statutes", 12000, 24000, 36000], ["Drug possession", 4000, 9000, 13000], ["Other drug offences", 2000, 4000, 6000], ["Other federal", 6000, 11000, 17000],
+            ["Total offences", 20700, 39300, 60000]]
+    indents = [[r, 3] for r, row in enumerate(rows) if row[0] in ("Homicide", "Robbery", "Assault", "Theft", "Fraud", "Mischief", "Failure to appear", "Breach of probation", "Failure to comply", "Impaired driving",
+                                                                  "Dangerous driving", "Other traffic", "Drug possession", "Other drug offences", "Other federal")]
+    model = _tab_heads(rows, {1}, rowIndents=indents)
+    assert len(model.tables) == 1, [[line.label for line in t.lines] for t in model.tables]
+    table = model.tables[0]
+    printed = {line.label: line.role for line in table.printed}
+    assert {"Criminal code", "Total criminal code offences", "Total offences"} <= set(printed), printed
+    assert printed["Total offences"] == names.TOTAL, printed
+    assert sorted(line.label for line in table.lines) == sorted(row[0] for r, row in enumerate(rows) if [r, 3] in indents), [line.label for line in table.lines]
+    # the same table with no group heading its offences: the downward reading ties the same totals, as it did
+    flat = [row for row in rows if row[0] not in ("Violent offences", "Property offences", "Administration of justice", "Traffic offences", "Federal statutes")]
+    read = _tab_heads(flat, {1})
+    assert len(read.tables) == 1 and {"Criminal code", "Total criminal code offences", "Total offences"} <= {line.label for line in read.tables[0].printed}, [[line.label for line in t.lines] for t in read.tables]
+    # negative: a line after the groups whose figures are not their sum stays a line
+    odd = [["Criminal code", 7501, 13533, 21034] if row[0] == "Criminal code" else row for row in rows]
+    read = _tab_heads(odd, {1}, rowIndents=indents)
+    assert "Criminal code" in {line.label for t in read.tables for line in t.lines}, [[line.label for line in t.printed] for t in read.tables]
+
+
+def test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record():
+    """A third of the lines a real workbook indents others under are no sum of them (115 of 316 across fresh dev's
+    workbooks, 2026-12-04): choices of which more than one applies ("Any renovation" over its kinds), some of a whole
+    ("of which"), a rate. The indent still says who stands under whom, so "the kinds of renovation" reads them; the line
+    stays a record, and nothing printed is made of figures that do not tie."""
+    rows = [["Renovation", "Buildings", "Floorspace"],
+            ["Any renovation", 100, 5000], ["Roof replacement", 60, 3100], ["Window replacement", 70, 3900],
+            ["No renovation", 40, 1500],
+            ["Exports", 90, 400], ["of which to Canada", 30, 100]]
+    table = _tab_heads(rows, {1}, rowIndents=[[2, 3], [3, 3], [6, 3]]).tables[0]
+    read = {line.label: (line.section, int(line.summed), line.role) for line in [*table.lines, *table.printed]}
+    assert read["Any renovation"] == ((), 0, names.RECORD) and read["Exports"] == ((), 0, names.RECORD), read
+    assert read["Roof replacement"] == (("Any renovation",), 1, names.RECORD) and read["of which to Canada"] == (("Exports",), 1, names.RECORD), read
+    assert read["No renovation"] == ((), 0, names.RECORD) and not table.printed, read
+
+
+def test_numbers_set_flush_right_with_spaces_are_no_levels():
+    """A text file's column of numbers is often set flush right with spaces ("100", "  9", "120", "  7"): each shorter
+    number begins to the right of the longer one over it, as a label indented under another does. A number under a
+    number is no level, or every short code would stand under the long one before it. A number under a label is one:
+    the years under "Coal"."""
+    rows = [["Code", "Amount", "Units"], [100, 5, 1], [9, 6, 2], [120, 7, 3], [7, 8, 4]]
+    table = _tab_heads(rows, {1}, rowIndents=[[2, 2], [4, 2]]).tables[0]
+    assert all(line.section == () for line in table.lines) and not table.printed, [(line.label, line.section) for line in table.lines]
+    rows = [["Fuel and year", "Mined", "Burned"], ["Coal", 110, 85], [2015, 50, 40], [2016, 60, 45], ["Gas", 150, 65], [2015, 70, 30], [2016, 80, 35]]
+    table = _tab_heads(rows, {1}, rowIndents=[[2, 2], [3, 2], [5, 2], [6, 2]]).tables[0]
+    assert [line.section for line in table.lines] == [("Coal",), ("Coal",), ("Gas",), ("Gas",)], [(line.label, line.section) for line in table.lines]
+    assert [line.label for line in table.printed] == ["Coal", "Gas"], table.printed
+
+
+def test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level():
+    """The NSF's doctorates by field and citizenship print, under each total, its three citizenship lines and then its
+    fields, each field over its own three: "Science and engineering" stands over a breakdown and over its parts, and
+    each adds up to it. Read by figures, every field named its three lines and nothing said a field stands under
+    "Science and engineering"; the breakdown's lines under a total were records beside the fields' own, and a sum of
+    the table's records counted every doctorate once a level (fresh dev FD-0167, 2026-12-04)."""
+    rows = [["Field and citizenship", "2022", "2023"],
+            ["All fields", 300, 330], ["Citizen", 200, 220], ["Visa holder", 100, 110],
+            ["Science", 180, 200], ["Citizen", 110, 120], ["Visa holder", 70, 80],
+            ["Biology", 100, 110], ["Citizen", 60, 65], ["Visa holder", 40, 45],
+            ["Physics", 80, 90], ["Citizen", 50, 55], ["Visa holder", 30, 35],
+            ["Humanities", 120, 130], ["Citizen", 90, 100], ["Visa holder", 30, 30]]
+    indents = [[2, 3], [3, 3], [4, 3], [5, 6], [6, 6], [7, 6], [8, 9], [9, 9], [10, 6], [11, 9], [12, 9], [13, 3], [14, 6], [15, 6]]
+    table = _tab_heads(rows, {1}, rowIndents=indents).tables[0]
+    by_row = {line.row: line for line in [*table.lines, *table.printed]}
+    assert by_row[8].section == ("All fields", "Science") and by_row[8].role == names.SUBTOTAL, by_row[8]
+    assert by_row[9].section == ("All fields", "Science", "Biology") and by_row[9].role == names.RECORD, by_row[9]
+    assert [by_row[r].role for r in (3, 4, 6, 7)] == [names.SUBTOTAL] * 4, "a breakdown printed among the parts it sums over is printed"
+    assert sorted(line.row for line in table.lines) == [9, 10, 12, 13, 15, 16], sorted(line.row for line in table.lines)
+    assert sum(line.cells[2].value for line in table.lines) == 330, "the records add up to the total once"
+
+
+def test_a_band_indented_under_a_band_stands_under_it():
+    """A heading indented under another heads a part of it though lines came between: "Fuels" over its lines, then
+    "Alternative fuels" indented under it over its own. Read without the indent a band after lines closes every band
+    before it, and the alternative fuels stood under no "Fuels"."""
+    rows = [["Tax", "Collected", "Refunded"],
+            ["Fuels"], ["Gasoline", 500, 10], ["Diesel", 300, 20],
+            ["Alternative fuels"], ["Biodiesel", 5, 1], ["Hydrogen", 2, 1],
+            ["Tobacco"], ["Cigars", 40, 2], ["Cigarettes", 60, 3]]
+    styles = [[1, 1, 1, 0, 0], [4, 1, 1, 0, 0], [7, 1, 1, 0, 0]]
+    table = _tab_heads(rows, {1}, rowStyles=styles, rowIndents=[[2, 3], [3, 3], [4, 3], [5, 6], [6, 6], [8, 3], [9, 3]]).tables[0]
+    sections = {line.label: line.section for line in table.lines}
+    assert sections["Gasoline"] == ("Fuels",) and sections["Biodiesel"] == ("Fuels", "Alternative fuels"), sections
+    assert sections["Cigars"] == ("Tobacco",), sections
+    flat = _tab_heads(rows, {1}, rowStyles=styles).tables[0]
+    assert {line.label: line.section for line in flat.lines}["Biodiesel"] == ("Alternative fuels",), "with no indent read, as before"
+
+
+def test_a_lone_label_the_next_line_is_indented_under_is_a_band():
+    """A survey's table sets each question over its answers, the answers indented (HiTab dev, Statistics Canada,
+    2026-12-04). With no style, gap or total, a question was a band where its answers repeated another's and its
+    label was short; "feel safe and not fearful of who they are or are perceived to be" (66 characters) was read a
+    line of the question before it, and its answers stood under that one. The indent says it of every label: a lone
+    label the next line is indented under heads the lines after it. With no indent read the long label is read as
+    before."""
+    long = "feel safe and not fearful of who they are or are perceived to be"
+    rows = [["belief", "percent", "from", "to"],
+            ["feel safe on school campus"], ["agree", 82, 67, 91], ["disagree", 9, 4, 18],
+            [long], ["agree", 70, 54, 82], ["neither", 11, 5, 22], ["disagree", 19, 10, 31]]
+    indents = [[2, 3], [3, 3], [5, 3], [6, 3], [7, 3]]
+    table = _tab_heads(rows, {1}, rowIndents=indents).tables[0]
+    sections = [(line.label, line.section) for line in table.lines]
+    assert sections == [("agree", ("feel safe on school campus",)), ("disagree", ("feel safe on school campus",)),
+                            ("agree", (long,)), ("neither", (long,)), ("disagree", (long,))], sections
+    assert long not in {line.label for line in table.lines}, "the question is a band, no line"
+    flat = _tab_heads(rows, {1}).tables[0]
+    assert long in {line.label for line in flat.lines}, "with no indent read, as before"
+
+
 def test_one_long_tie_is_a_total_among_figures_that_do_not_add():
     """The Economic Research Service prints, under thirty-one pathogens, a subtotal of their cases beside a mean total
     cost and a cost per case, which add up to nothing: one figure of three ties. "The three pathogens with the
@@ -1190,6 +1369,27 @@ def test_titles_with_one_cell_a_block_part_side_by_side_blocks():
     assert [text for _, text in left.bands] == ["COB PURCHASES", "MIDC PURCHASES", "PV PURCHASES"]
     assert [text for _, text in right.bands] == ["COB SALES", "MIDC SALES", "PV SALES"]
     assert left.lines[-1].section == ("PV PURCHASES",) and right.lines[0].section == ("COB SALES",) and left.columns[1].path == ("MW",)
+
+
+def test_titles_over_blocks_that_share_the_line_labels_are_a_header_level():
+    """HiTab's tables by sex (dev, 2026-12-04): "women" and "men" each over sample size, % and a confidence interval,
+    the characteristic on the left of both. The title rule cut them into two tables, a table of women and one of men,
+    and "which gender were more likely to ..." compared nothing: 8 of the 21 dev misses on such tables asked which of
+    two titled blocks is higher. Blocks that share the line labels left of them hold the same lines, so the titles are
+    a level of one table's header. Contrastive: blocks each with a key column of its own stay two lists
+    (test_titles_with_one_cell_a_block_part_side_by_side_blocks). Negative: blocks nothing names apart stay blocks."""
+    rows = [["", "women", "", "", "men", "", ""], ["", "number", "%", "rate", "number", "%", "rate"],
+            ["hypertensive", 1720, 21.5, 3.1, 1832, 24.5, 3.4], ["diabetic", 900, 8.1, 1.2, 950, 9.2, 1.5], ["smoker", 1100, 13.2, 2.0, 1300, 16.4, 2.2]]
+    merges = [{"s": {"r": 0, "c": 1}, "e": {"r": 0, "c": 3}}, {"s": {"r": 0, "c": 4}, "e": {"r": 0, "c": 6}}]
+    model = _tab_heads(rows, {1, 2}, merges=merges)
+    assert len(model.tables) == 1, [[c.name for c in t.columns] for t in model.tables]
+    table = model.tables[0]
+    assert [c.name for c in table.columns][1:] == ["women number", "women %", "women rate", "men number", "men %", "men rate"], [c.name for c in table.columns]
+    assert table.columns[2].path == ("women", "%") and table.columns[5].path == ("men", "%")
+    assert [line.cells[0].value for line in table.lines if line.cells] == ["hypertensive", "diabetic", "smoker"]
+    # Negative: the same blocks with nothing above them naming them apart stay blocks.
+    model = _tab_heads(rows[1:], {1})
+    assert len(model.tables) == 2, [[c.name for c in t.columns] for t in model.tables]
 
 
 def test_each_side_by_side_list_has_its_own_bands():
@@ -1661,8 +1861,8 @@ TESTS = [
     test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
-    test_a_closing_total_ends_its_table_when_records_resume, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
-    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
+    test_a_closing_total_ends_its_table_when_records_resume, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_titles_over_blocks_that_share_the_line_labels_are_a_header_level, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
+    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_lone_label_the_next_line_is_indented_under_is_a_band, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_a_label_indented_under_another_stands_under_it, test_a_total_over_a_total_and_loose_lines_names_them, test_a_total_under_blocks_their_totals_head_is_a_total, test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record, test_numbers_set_flush_right_with_spaces_are_no_levels, test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level, test_a_band_indented_under_a_band_stands_under_it, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,

@@ -182,13 +182,13 @@ DIM_ROUTE = "/api/dimension"
 def sheet_table(sheet):
     """The planner table of one uploaded sheet ({"name", "data", "import"}): its CSV read (csv_table), its import record
     validated against what the CSV holds (engine/request_validation.py validate_import_metadata), and its grid holding
-    the record's title lines over the header (engine/tables.py table_grid)."""
+    the record's title lines over the header and its lines' cell indent (engine/tables.py table_grid)."""
     table = csv_table(sheet["data"], sheet["name"])
     imported = validate_import_metadata(sheet.get("import"), row_count=len(table["rows"]),
                                         column_names=table["columns"] if table["columns"] else None)
     if imported is not None:
         table["import"] = imported
-        if imported.get("titles"):
+        if imported.get("titles") or imported.get("indentLevels"):
             table["grid"] = table_grid(sheet["name"], sheet["data"], imported=imported)
     return table
 

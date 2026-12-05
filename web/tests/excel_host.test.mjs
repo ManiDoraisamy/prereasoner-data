@@ -50,13 +50,21 @@ function sheet(name, visibility, grid, options = {}) {
         typeof cell(value) === 'number' ? (Number.isInteger(cell(value)) ? types.integer : types.double) :
         value?.type === 'error' ? types.error : types.string));
       const numberFormat = values.map(row => row.map(value => value?.format || 'General'));
-      return {values: values.map(row => row.map(cell)), valueTypes, numberFormat, load() {}};
+      const indents = options.indents || [];
+      const getCellProperties = loadOptions => {
+        assert.deepEqual(loadOptions, {format: {indentLevel: true, horizontalAlignment: true}});
+        return {value: values.map((row, r) => row.map((_, c) => {
+          const held = indents.find(([ir, ic]) => ir === firstRow - rowIndex + r && ic === firstColumn - columnIndex + c);
+          return {format: {indentLevel: held ? held[2] : 0, horizontalAlignment: held?.[3] || 'General'}};
+        }))};
+      };
+      return {values: values.map(row => row.map(cell)), valueTypes, numberFormat, load() {}, getCellProperties};
     }
   };
 }
 
-async function runWorkbook(sheets, name = 'Book1', date1904 = false, merges = false) {
-  globalThis.Office.context.requirements = {isSetSupported: (set, version) => merges && set === 'ExcelApi' && version === '1.13'};
+async function runWorkbook(sheets, name = 'Book1', date1904 = false, merges = false, indents = false) {
+  globalThis.Office.context.requirements = {isSetSupported: (set, version) => set === 'ExcelApi' && ((merges && version === '1.13') || (indents && version === '1.9'))};
   globalThis.Excel.run = callback => callback({
     workbook: {
       name, use1904DateSystem: date1904,
@@ -97,7 +105,9 @@ assert.equal(date1904Epoch.tables[0].data, 'date\n1904-01-01');
 const elapsedDuration = await runWorkbook([sheet('Durations', 'Visible', [
   ['elapsed'], [{value: 1.1458333333, format: '[h]:mm'}]
 ])]);
-assert.equal(elapsedDuration.tables[0].data, 'elapsed\n1.145833333',
+// 27 hours 30 minutes, to the millisecond SheetJS reads an elapsed time at, as the day count Excel stores, at its
+// fifteen significant digits.
+assert.equal(elapsedDuration.tables[0].data, 'elapsed\n1.14583333333333',
   'elapsed hours remain a day count instead of becoming an 1899 calendar timestamp');
 
 // Only real date/time codes make a date: colours, currencies, conditions, padding and escapes are
@@ -114,7 +124,7 @@ const formats = await runWorkbook([sheet('Formats', 'Visible', [
 ])]);
 assert.equal(formats.tables[0].data,
   'red,accounting,currency,condition,escaped,minutes,localeDate\n' +
-  '1234.5,1234.5,1234.5,150,12,0.001736111,2024-01-01');
+  '1234.5,1234.5,1234.5,150,12,0.00173611111111111,2024-01-01');
 
 // The same forgiving importer preserves malformed headers and errors across hosts.
 const shifted = await runWorkbook([sheet('sales', 'Visible', [
@@ -134,6 +144,17 @@ const grouped = await runWorkbook([sheet('Grouped', 'Visible', [
   ['Order', 'Amounts', ''], ['ID', 'Net', 'Tax'], [1, 10, 2]
 ], {merges: [[0, 1, 1, 2]]})], 'Grouped', false, true);
 assert.match(grouped.tables[0].data, /^"?Order ID"?,Amounts Net,Amounts Tax\n1,10,2$/);
+
+// Hosts with ExcelApi 1.9 send each label cell's indent: "Mountain" indented under "West" is read as standing under
+// it, as an uploaded .xlsx's cell indent is (lib/workbook-import.js); an indent from the right sets nothing, and a
+// host without 1.9 sends none.
+const areas = [['Area', 'Homes'], ['West', 27.7], ['Mountain', 9.2], ['Mountain North', 4.6], ['Pacific', 18.5], ['South', 46.8]];
+const areaIndents = [[2, 0, 1], [3, 0, 2], [4, 0, 1], [1, 1, 2, 'Right']];
+const indentedAreas = await runWorkbook([sheet('Areas', 'Visible', areas, {indents: areaIndents})], 'Areas', false, false, true);
+assert.deepEqual(JSON.parse(JSON.stringify(indentedAreas.tables[0].import.indentLevels)), [[1, 1, 1], [2, 2, 1], [3, 1, 1]]);
+const olderHost = await runWorkbook([sheet('Areas', 'Visible', areas, {indents: areaIndents})], 'Areas');
+assert.equal(olderHost.tables[0].import.indentLevels, undefined);
+assert.equal(olderHost.tables[0].data, indentedAreas.tables[0].data);
 
 // The upload's worksheet limits hold per tab before any cell is read: two 6,000-row tabs are read, as their
 // uploaded .xlsx would be; a tab past 50,000 data rows or 256 columns is refused by name.
@@ -176,4 +197,4 @@ assert.deepEqual(merged.sheets[0].columns,['Amount [column A]','Amount [column B
 assert.deepEqual(merge({...raw,sheets:[{name:'Orders',columns:['Amount','Amount']},raw.sheets[1]]},normalized),merged,
   'a late raw header read cannot overwrite normalized names');
 assert.deepEqual(header('"Column, one","Column\n two"\nPRIVATE,VALUES'),['Column, one','Column\n two']);
-console.log('Excel workbook reader and shared metadata: 27 checks passed');
+console.log('Excel workbook reader and shared metadata: 30 checks passed');

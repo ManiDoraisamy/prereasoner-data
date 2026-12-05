@@ -357,6 +357,10 @@ class Decoder:
         # ranks of one answering that place; only where the order call's question reads a place
         frames.extend(_Frame(frame.base + score, frame.slots, lambda options, b=frame.build, n=nth: _nth_ranked(b(options), n))
                       for nth, score in search.nth_ways() for frame in plain)
+        # a fall asked by its size: where the reading holds it above zero (the order call's question, closed.SIZE_QUESTION),
+        # every program of one number states it by its size, in place of the figure as written (_by_its_size)
+        if search.s(coordinate(SLOT_SIZE, STATED_BY_SIZE)) > 0:
+            frames = [_Frame(frame.base, frame.slots, lambda options, b=frame.build: _by_its_size(b(options), self.indexes)) for frame in frames]
         return _best(frames, k, self.policy, lambda program: _without_held_places(program, self.indexes))
 
 
@@ -981,7 +985,7 @@ class _Search:
             options.extend(self.percent_options(top, [option for option in columns if option.payload.position in index.rate_columns], index))
             if coordinate(SLOT_ROW_OP, PLUS) in self.reading.scores:
                 weight = self.s(coordinate(SLOT_ROW_OP, PLUS))
-                for peers in self.peer_options(table, index):
+                for peers in self.across_options(table, index):
                     options.append(_Option(peers.score + weight, Across(tuple(Col(table.id, position) for position in peers.payload))))
         if dates:
             options.extend(_Option(self.s(coordinate(SLOT_MEASURE, Col(table.id, position).name)), DateOf(Col(table.id, position))) for position in index.date_columns)
@@ -1104,6 +1108,15 @@ class _Search:
         form = s(coordinate(SLOT_FORM, SHOW)) + table_score
         shown = self.shown_options(table, all_positions + ([SECTION] if any(table.section_texts) else []))
         frames += self.condition_frames(form, (shown,), lambda options, where: Show(table.id, options[0], where), table, index, atoms, min_conditions=1, any_line=True)
+        # the columns of a peer set the reading names, side by side on the line the conditions keep: "the percentages
+        # of those aged 55 to 64, 65 to 74 and 75 and over engaged in unpaid household work respectively" asks one
+        # line's cell in each, and the columns shown one by one combine three at most, each only where the reading
+        # names it firmly. As many as a question lists by name (NAMED_VALUES_MOST); the set's own score stands for it.
+        across = [_Option(option.score + self.type_score(answer_type_of(Show(table.id, tuple(Col(table.id, position) for position in option.payload), across=True), self.decoder.catalog.column_kind)),
+                          tuple(Col(table.id, position) for position in option.payload))
+                  for option in self.peer_options(table, index) if option.score > 0 and 2 <= len(option.payload) <= NAMED_VALUES_MOST]
+        if across:
+            frames += self.condition_frames(form, (across,), lambda options, where: Show(table.id, options[0], where, across=True), table, index, atoms, min_conditions=1, any_line=True)
         # the line after or before the one the conditions keep ("who finished after Bo?"): spent only when a reading
         # names a neighbour, as CLEF's can and the small reader's cannot
         for step in NEIGHBOURS:
@@ -1140,7 +1153,7 @@ class _Search:
         # an average, a lowest or a highest of peer columns cell by cell ("the average across the ten years" of one line,
         # a tenth of their sum; Agg.cells): only where the reading holds that figure, over each peer set it offers, and
         # not where the lines name their currency, whose figures are given per currency
-        cell_sets = [_Option(option.score, Across(tuple(Col(table.id, position) for position in option.payload))) for option in self.peer_options(table, index)] if unit is None else []
+        cell_sets = [_Option(option.score, Across(tuple(Col(table.id, position) for position in option.payload))) for option in self.across_options(table, index)] if unit is None else []
         for function in CELL_AGGREGATES if cell_sets else ():
             read = s(coordinate(SLOT_AGGREGATE, function))
             if read > 0:
@@ -1207,16 +1220,16 @@ class _Search:
                 frames += self.condition_frames(summed_by, (dated_keys, measures), lambda options, where, d=direction, g=grain: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, grain=g), table, index, atoms, rank=True, max_policy=2)
             for n, stated in counts:     # "the 5 oldest", "the 2 most common": exactly that many, scored by the stated number
                 many = s(stated)
-                frames += self.condition_frames(line + many, (shown, rank_measures), lambda options, where, d=direction, n=n: Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n), table, index, atoms, rank=True)
+                frames += self.condition_frames(line + many, (shown, rank_measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[1], options[0], count=n)), table, index, atoms, rank=True)
                 worded = [option for option in rank_measures if isinstance(option.payload, Words)]
                 if worded:     # "the word counts of the 3 longest posts": the figures themselves, which no column shows
-                    frames += self.condition_frames(line + many + self.type_score(A_NUMBER), (worded,), lambda options, where, d=direction, n=n: Rank(ENTITY_LINE, table.id, d, where, options[0], (), count=n), table, index, atoms, rank=True)
-                frames += self.condition_frames(counted + many, (group_keys,), lambda options, where, d=direction, n=n: Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n), table, index, atoms, rank=True, max_policy=2)
+                    frames += self.condition_frames(line + many + self.type_score(A_NUMBER), (worded,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_LINE, table.id, d, where, options[0], (), count=n)), table, index, atoms, rank=True)
+                frames += self.condition_frames(counted + many, (group_keys,), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, None, key=options[0], function=COUNT, count=n)), table, index, atoms, rank=True, max_policy=2)
                 summed = group + s(coordinate(SLOT_AGGREGATE, SUM)) + many
-                frames += self.condition_frames(summed, (group_keys, measures), lambda options, where, d=direction, n=n: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, count=n), table, index, atoms, rank=True, max_policy=2)
+                frames += self.condition_frames(summed, (group_keys, measures), lambda options, where, d=direction, n=n: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=SUM, count=n)), table, index, atoms, rank=True, max_policy=2)
                 for function in (AVG, MIN, MAX):     # "the bottom 2 branches by average rating"
                     figured = group + s(coordinate(SLOT_AGGREGATE, function)) + many
-                    frames += self.condition_frames(figured, (group_keys, plain), lambda options, where, d=direction, n=n, f=function: Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, count=n), table, index, atoms, rank=True, max_policy=2)
+                    frames += self.condition_frames(figured, (group_keys, plain), lambda options, where, d=direction, n=n, f=function: _several(table, index, Rank(ENTITY_GROUP, table.id, d, where, options[1], key=options[0], function=f, count=n)), table, index, atoms, rank=True, max_policy=2)
             peer_sets = self.peer_options(table, index)
             end = FIRST if direction == LOWEST else LAST
             if s(coordinate(SLOT_ORDER, end)) > 0:     # the first or last lines as listed: only where the order question reads it
@@ -1261,7 +1274,7 @@ class _Search:
         for function in NUMBER_AGGREGATES:     # "monthly vs yearly": a choice among named values keeps those groups
             base = each + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER)
             figures = measures if function == SUM else plain
-            frames += self.condition_frames(base, (grouped, figures), lambda options, where, f=function: _per_unit(Breakdown(f, options[1], table.id, (options[0],), where), unit, index), table, index, atoms, max_policy=2, choices=True)
+            frames += self.condition_frames(base, (grouped, figures), lambda options, where, f=function: _figure_of_groups(table, index, _per_unit(Breakdown(f, options[1], table.id, (options[0],), where), unit, index)), table, index, atoms, max_policy=2, choices=True)
         counted = each + s(coordinate(SLOT_AGGREGATE, COUNT)) + self.type_score(A_COUNT)
         frames += self.condition_frames(counted, (keys,), lambda options, where: Breakdown(COUNT, None, table.id, (options[0],), where), table, index, atoms, max_policy=2, choices=True)
         # a date key grouped by its month or year ("orders per month", "hires per year"): offered beside the day's own
@@ -1420,6 +1433,12 @@ class _Search:
         order = sorted(range(len(options)), key=lambda at: (round(-options[at].score, _ROUND), options[at].payload not in index.stated_sets, sorted(table.column_rank[position] for position in options[at].payload)))
         self.slots[key] = [options[at] for at in order]
         return self.slots[key]
+
+    def across_options(self, table: CatalogTable, index: TableIndex) -> list[_Option]:
+        """The peer sets a figure is taken across (their sum line by line, their average, lowest or highest cell by
+        cell): every set but a pair only its headers make, which a rank compares and a show reads side by side
+        (TableIndex.header_pairs)."""
+        return [option for option in self.peer_options(table, index) if option.payload not in index.header_pairs]
 
     def contrast_groups(self, table: CatalogTable, atoms: list[_Option]) -> list[tuple]:
         """Per column, two of its conditions to set against each other (two lines, or two sets of lines): a calc's a - b,
@@ -1604,6 +1623,31 @@ def _line_rank(table, index, direction, where, measure, shown):
     return program
 
 
+def _several(table, index, program: Rank) -> Rank | None:
+    """A rank by a measure that keeps several lines or groups ("the 3 highest"), or None where its conditions keep one
+    line: among one line there is nothing to rank, as for a rank that keeps one (_line_rank). "The top 3 sources of
+    other state taxes" was read as "the 3 lines with the highest Fiscal Year 2024 on the line 'other state taxes'" and
+    answered that one line, its list of 23 candidates holding two answers; the four such readings the references chose
+    were all wrong (fresh dev FD-0155, FD-0167, FD-0454, FD-0480, 2026-12-04). Lines taken by place are no rank: the
+    first of the lines a condition keeps is an answer, were it one line."""
+    return None if program.where and _kept_lines(index, table, program.where) <= 1 else program
+
+
+def _figure_of_groups(table, index, program: Agg | Breakdown) -> Agg | Breakdown | None:
+    """An average, a lowest or a highest for each group, or None where no group holds two of the lines its conditions
+    keep: one line's average is its own figure, and the question asked the figure over the lines. "Average homeless ED
+    encounters per age group in 2023-2024", four lines, one an age group, was answered with the four figures (fresh
+    dev FD-0488), "the average number of nonfaculty researchers in health fields each year from 2018 through 2022"
+    with the five years' (FD-0258, 2026-12-04). A total keeps its groups of one line: "the total for each" names each
+    line's own figure, a list one may ask for."""
+    if not isinstance(program, Breakdown) or program.function == SUM or len(program.keys) != 1 or program.grain is not None:
+        return program
+    mask = table.all_mask if addresses_printed(program.where) else table.data_mask
+    for condition in program.where:
+        mask &= index.mask(condition)
+    return None if mask and index.groups_of_one(program.keys[0].position, mask) else program
+
+
 def _kept_lines(index: TableIndex, table: CatalogTable, where: tuple) -> int:
     """How many lines the conditions keep: data lines, or any line where one addresses a printed one."""
     mask = table.all_mask if addresses_printed(where) else table.data_mask
@@ -1647,6 +1691,40 @@ def _nth_ranked(program, nth: int):
         return replace(program, nth=nth)
     except ValueError:
         return None
+
+
+def _by_its_size(program, indexes: Mapping[str, TableIndex]):
+    """A program of one number stated by its size, for a question that asks how large a fall is: "how many percentage
+    points did gdp of sport industries in new brunswick recede in 2013" of a cell the sheet writes as -1.2 asks 1.2, and
+    "by what percentage did the number of data entry clerks decline" of -59 asks 59. Each such program is stated so in
+    place of the figure as written, not listed beside it: listed together, the readings of the figure as written
+    returned one answer between them, and its summed probability took the choice from the size, the likeliest reading
+    of the four falls of HiTab's dev questions that missed so (closed.choose_answer, 2026-12-04). A show of one cell of
+    a column of numbers, a total, an average, a lowest or a highest, a calc, and such a figure stated in a unit or
+    rounded; every other program as it is, and a figure of no sign answers as before."""
+    if isinstance(program, Stated):
+        figure = _by_its_size(program.figure, indexes)
+        if figure is program.figure:
+            return program
+        try:
+            return replace(program, figure=figure)
+        except ValueError:     # a stated calc reads the calc as it is
+            return program
+    if isinstance(program, Show):
+        shown = program.shown[0]
+        if program.magnitude or len(program.shown) != 1 or not isinstance(shown, Col) or shown.position not in indexes[program.table].number_columns:
+            return program
+    elif isinstance(program, Agg):
+        if program.magnitude or program.function not in NUMBER_AGGREGATES:
+            return program
+    elif not isinstance(program, Calc) or program.magnitude:
+        return program
+    elif program.op == MINUS and repr(program.left) > repr(program.right):     # the size of a difference, once per pair (_contrast_show)
+        program = Calc(program.right, MINUS, program.left)
+    try:
+        return replace(program, magnitude=True)
+    except ValueError:
+        return program
 
 
 def _stated_figure(program, power: int, places: int | None):

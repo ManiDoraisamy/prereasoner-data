@@ -34,6 +34,7 @@ MAX_TABLE_TOTAL_CHARS = 20_000_000
 # lines, the cells a line holds, the characters a cell keeps. web/public/lib/upload-limits.js holds the same
 # (tests/test_request_limits.py pins it).
 MAX_IMPORT_TITLE_LINES = 8
+MAX_IMPORT_INDENT_LINE = 1_048_576     # a sheet holds no line past this one
 MAX_IMPORT_TITLE_CELLS = 16
 MAX_IMPORT_TITLE_CHARS = 300
 _SOURCE_HASH_RE = re.compile(r"[0-9a-f]{64}")
@@ -151,7 +152,25 @@ def validate_import_metadata(value, *, row_count=None, column_names=None):
         out["headerRow"] = header
     if "titles" in value:
         out["titles"] = _import_titles(value["titles"], {b["column"] for b in bindings})
+    if "indentLevels" in value:
+        out["indentLevels"] = _import_indent_levels(value["indentLevels"])
     return out
+
+
+def _import_indent_levels(levels):
+    """The cell indent of a sheet's lines an import record carries (engine/tables.py table_grid gives it to the sheet
+    compiler): runs [[line, level, lines], ...] in order, none over another; a line is counted from 0 at the first
+    line under the CSV's header line, its blank lines counted, and the level is the host's cell indent of each
+    line's first filled cell (Excel's, 1 to 250)."""
+    if not isinstance(levels, list) or not 1 <= len(levels) <= MAX_UPLOAD_ROWS:
+        raise RequestValidationError("table import indent levels are invalid")
+    end = 0
+    for entry in levels:
+        if (not isinstance(entry, list) or len(entry) != 3 or any(type(i) is not int for i in entry)
+                or entry[0] < end or not 1 <= entry[1] <= 250 or not 1 <= entry[2] <= MAX_IMPORT_INDENT_LINE - entry[0]):
+            raise RequestValidationError("table import indent levels are invalid")
+        end = entry[0] + entry[2]
+    return [[entry[0], entry[1], entry[2]] for entry in levels]
 
 
 def _import_titles(titles, columns):

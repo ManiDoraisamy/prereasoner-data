@@ -272,6 +272,25 @@ assert.equal(rateFile.ok,true,rateFile.error);
 assert.equal(rateFile.sheets[0].csv,'item,tax_percent,discount\nA,20%,0.2\nB,7.5%,-0.05\nC,-5%,0.333');
 const [rateGrid]=normalizeGrids([{name:'Rates',rows:rates,formats:rateFormats}]);
 assert.equal(rateGrid.csv,rateFile.sheets[0].csv,'a host grid reads percentages like a file');
+// A number goes out whole, in plain digits, through a file and a host grid alike: the CSV gave it as Excel's General
+// format shows it in a narrow cell (2209131137.42 as 2209131137, thirteen digits as 1.23457E+12, a third as
+// 0.333333333), so lines no longer added up to their total and a long code kept six of its digits (2026-12-04).
+// It goes out at Excel's fifteen significant digits, which drop the binary error a file stores (39459.99999999999
+// is 39460, 0.1+0.2 is 0.3), a whole number whole; never an exponent, and at most the twenty decimal places the
+// engine's numbers keep.
+const long=[['tax','collected','code','rate'],['Sales',2209131137.42,1234567890123,0.000012345678912],['Fuel',254109004.13,98765432109876,1/3],
+  ['Big',1e21,-1.5e22,1e-7],['Small',1.2345678901234567e-7,-1e-25,0.1+0.2],['Plain',-12.5,0,2024],
+  ['Stored',39459.99999999999,1234567890123456,450.78603999999996]];
+const longCsv='tax,collected,code,rate\nSales,2209131137.42,1234567890123,0.000012345678912\nFuel,254109004.13,98765432109876,0.333333333333333\n'
+  +'Big,1000000000000000000000,-15000000000000000000000,0.0000001\nSmall,0.00000012345678901235,0,0.3\nPlain,-12.5,0,2024\n'
+  +'Stored,39460,1234567890123456,450.78604';
+assert.equal(normalize(long).csv,longCsv);
+const longBook=XLSX.utils.book_new();XLSX.utils.book_append_sheet(longBook,XLSX.utils.aoa_to_sheet(long),'Taxes');
+const longFile=WORKBOOK_IMPORT.convert({buffer:Buffer.from(XLSX.write(longBook,{type:'array',bookType:'xlsx'}))},XLSX,UPLOAD_LIMITS);
+assert.equal(longFile.ok,true,longFile.error);
+assert.equal(longFile.sheets[0].csv,longCsv,'a file gives its numbers whole');
+assert.equal(normalizeGrids([{name:'Taxes',rows:long}])[0].csv,longCsv,'a host grid gives its numbers whole');
+assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',2209131137.92]]).summaryCsv,'id,amount\nTotal,2209131137.92');
 // One tab past the limits refuses the workbook, unless the caller has no picker to choose again from: the Sheets sidebar
 // names it and goes on with the others.
 {
@@ -360,4 +379,50 @@ assert.equal(rateGrid.csv,rateFile.sheets[0].csv,'a host grid reads percentages 
   const [plain]=normalizeGrids([{name:'plain',rows:[['id','amount'],[1,2]]}]);
   assert.equal(plain.import.titles,undefined);
 }
-console.log('workbook layout: checks passed (including source-row lineage, 3 downloaded originals, 3 timezones, 2 date systems and host grids)');
+// A file's cell indent goes with the table in its import record. Excel sets a label under another by the cell's
+// alignment indent, which no value holds: the EIA's housing units by region and division ("West" over "Mountain" over
+// "Mountain North") reached the engine as one flat list (fresh dev, 2026-12-04). Each data line's level is that of its
+// first filled cell, in runs [line, level, lines] over the CSV's lines under its header, blank lines counted; an
+// indent from the right (a figure's) is none, a total line set aside takes no line, the summaries table carries
+// none, and a workbook no cell of which indents has no levels at all.
+{
+  const indented=(rows,cells)=>{
+    const book=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet(rows),'data');
+    const zip=XLSX.CFB.read(XLSX.write(book,{type:'buffer',bookType:'xlsx'}),{type:'buffer'});
+    const part=name=>zip.FileIndex[zip.FullPaths.findIndex(path=>path.endsWith(name))];
+    const format=(level,side)=>'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="'+side+'" indent="'+level+'"/></xf>';
+    const styles=part('xl/styles.xml'),sheet=part('xl/worksheets/sheet1.xml');
+    styles.content=Buffer.from(Buffer.from(styles.content).toString('utf8').replace(/<cellXfs[^>]*>([\s\S]*?)<\/cellXfs>/,
+      (all,first)=>'<cellXfs count="4">'+first+format(1,'left')+format(2,'left')+format(1,'right')+'</cellXfs>'));
+    let xml=Buffer.from(sheet.content).toString('utf8');
+    for(const [address,style] of cells){
+      assert.ok(xml.includes('<c r="'+address+'"'),address);
+      xml=xml.replace('<c r="'+address+'"','<c r="'+address+'" s="'+style+'"');
+    }
+    sheet.content=Buffer.from(xml);
+    return WORKBOOK_IMPORT.convert({buffer:XLSX.CFB.write(zip,{fileType:'zip',type:'buffer'})},XLSX,UPLOAD_LIMITS);
+  };
+  const rows=[['Housing units by area'],['Area','Homes','Rooms'],['West',27.72,16.97],['Mountain',9.22,6.06],['Mountain North',4.62,3.1],
+    ['Mountain South',4.6,2.96],['Pacific',18.51,10.91],[],['South',46.84,30.29],['South Atlantic',24.84,15.25],['Total',74.56,47.26],
+    ['East South Central',7.38,5.17]];
+  const read=indented(rows,[['A4',1],['A5',2],['A6',2],['A7',1],['A10',1],['A11',1],['A12',1],['B3',3],['B9',3]]);
+  assert.equal(read.ok,true,read.error);
+  assert.equal(read.sheets[0].csv.split('\n')[3],'Mountain North,4.62,3.1');
+  assert.deepEqual(JSON.parse(JSON.stringify(read.sheets[0].import.indentLevels)),[[1,1,1],[2,2,2],[4,1,1],[7,1,2]]);
+  assert.equal(read.sheets[1].import.section,'summaries');
+  assert.equal(read.sheets[1].import.indentLevels,undefined);
+  const flat=indented(rows,[['B3',3],['B9',3]]);
+  assert.equal(flat.ok,true,flat.error);
+  assert.equal(flat.sheets[0].import.indentLevels,undefined);
+  assert.equal(flat.sheets[0].csv,read.sheets[0].csv);
+  const [live]=normalizeGrids([{name:'data',rows}]);
+  assert.equal(live.import.indentLevels,undefined);
+  // The Excel task pane sends the same indents with its grid (office/excel/host.js): the same levels, the same CSV.
+  const [hosted]=normalizeGrids([{name:'data',rows,indents:[[3,0,1],[4,0,2],[5,0,2],[6,0,1],[9,0,1],[10,0,1],[11,0,1]]}]);
+  assert.deepEqual(JSON.parse(JSON.stringify(hosted.import.indentLevels)),[[1,1,1],[2,2,2],[4,1,1],[7,1,2]]);
+  assert.equal(hosted.csv,read.sheets[0].csv);
+  const [junk]=normalizeGrids([{name:'data',rows,indents:[[3,0,0],[-1,0,2],['4',0,2],[4,0,'x'],null]}]);
+  assert.equal(junk.import.indentLevels,undefined);
+}
+console.log('workbook layout: checks passed (including source-row lineage, 3 downloaded originals, 3 timezones, 2 date systems, host grids and the cell indent of a file and of the Excel pane)');

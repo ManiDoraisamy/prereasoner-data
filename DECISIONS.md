@@ -5,6 +5,110 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A total printed under groups whose totals head them is a total, and a total a later line adds up is a level, not an end (2026-12-04)
+
+Statistical tables print each group's total over its lines ("violent offences" over homicide, robbery ...), then a
+total of the groups ("criminal code"), a wider one ("total criminal code offences": the criminal code and the traffic
+offences after it) and the grand total. The compiler's downward reading (`engine/sheet/line_facts.py`
+`_ties_one_way`) sums every line since the last total, so each group's head and its own lines were both in the sum and
+no total under them tied: the three totals were lines like any offence. "The most common charge" ranked them with the
+offences, and "of all cases involving a female accused, what percentage were property offences" divided by a whole
+that held them. Of HiTab's 155 dev tables, 5 held such lines, with 19 of the 300 dev questions.
+
+- **Each head stands for its block** (`engine/sheet/line_facts.py` `_totals_under_heads`): read downward again with the
+  lines each head adds up (`_heads_over`'s spans) taken out, a line whose figures tie the heads' and loose lines' sums
+  is a total; the whole sum runs on, so a wider total after it ties too. Lines the other readings tied keep their
+  reading.
+- **A total a later printed line adds up is a level of the same table** (`engine/sheet/compiler.py` `_read_on`): as a
+  total a later line's formula reads stays a level, so does one whose figures, with the printed lines between them,
+  tie a later printed line's (`_ties`: exact, four digits). Without it the criminal code closed its table and "total
+  offences" stood in another table from the offences it adds up. A total no later line adds into still closes its
+  table.
+- **Measured**: spider/results/RESULTS.md, same date.
+
+## Blocks that share the line labels and that the header names apart are one table (2026-12-04)
+
+A statistics table by sex prints "women" and "men" over the same columns (sample size, %, a confidence interval), the
+characteristic on the left of both. The compiler cut such blocks into a table of their own each wherever their lowest
+header names repeated in order, so "which gender were more likely to ..." compared two tables, which no program does,
+and "how many times more likely were women than men" needed a figure from each: of HiTab's 300 dev questions, 53 sit
+on 24 such tables and 21 were missed, 8 of them asking which of two blocks is higher. The cut was meant for lists set
+side by side (COB PURCHASES and COB SALES, each block listing its own deals under a key column of its own).
+
+- **Shared line labels and names apart make one table** (`engine/sheet/compiler.py` `_column_groups`, `_named_apart`):
+  where the blocks share the key columns left of them they hold the same lines, and where a header line above the
+  repeated names tells every block apart ("women", "men"), those names are a level of one table's header. Its columns
+  keep their paths (`("women", "%")`, `("men", "%")`), so a rank across them answers with the cell that tells them
+  apart (`TableIndex.header_sets`, `execute.told_apart`) and a figure of each is a calc on one line. Blocks each with a
+  key column of their own stay lists of their own; blocks nothing names apart stay blocks (a family by their number).
+- **Measured**: spider/results/RESULTS.md, same date.
+
+## A fall asked by its size is stated without its sign, a figure asked as times another is a ratio, a peer set the question lists is shown on one line (2026-12-04)
+
+"By what percentage did the number of data entry clerks decline between 1996 and 2016" was answered -59, as the sheet
+writes the change; ten such questions of HiTab's 300 dev questions and none right. The reading held "stated by its
+size" as one of the size slot's classes, but the only program stated by its size was a total (or a difference), and a
+question that asks one cell reads the show's form: the sized total stood at places 12 to 32 of the list. "What is the
+times that women are more likely to have MS than men" was answered with the difference of the two rates, and "the
+percentages of those aged 55 to 64, 65 to 74 and 75 and over, respectively" with the last one's.
+
+- **Two more questions in the order call** (`engine/program/closed.py` `SIZE_QUESTION`, `RATIO_QUESTION`, asked over
+  the question alone with the call's other questions): whether the question names a fall and asks how large it is,
+  and whether it asks how many times one figure is another. Each joins the reading only where the API holds it
+  likelier than not (`order_scores`: `size:stated`, `calc_op:/`) and never lowers a score the reading holds higher.
+- **A shown cell is stated by its size** (`engine/program/language.py` `Show.magnitude`, as `Agg.magnitude` and
+  `Calc.magnitude` state a total and a calc): one number cell of one line, its sign dropped, read as "the size of
+  ...", `=ABS(cell)`. Where the reading holds the size above zero, every program of one number is stated by its size
+  in place of the figure as written (`engine/program/decoder.py` `_by_its_size`: a shown cell of a number column, a
+  total, an average, a lowest, a highest, a calc, and such a figure stated in a unit or rounded; a difference once per
+  pair). Built beside the cell as written, the size lost the choice: the written figure's readings (the cell, its
+  total, average, lowest and highest) returned one answer between them, and the choice pools each answer's
+  probability over its readings (`closed.choose_answer`), so the size, the likeliest single reading of four of the dev
+  questions, was outweighed. Where the reading holds no size, nothing is stated by it but the difference by its size
+  the contrast builders list beside the signed one.
+- **A peer set the reading names is shown whole on one line** (`Show.across`): its columns side by side on the line the
+  conditions keep, named by the set's one coordinate (`peers`), as many as a question lists by name
+  (`NAMED_VALUES_MOST`). Columns shown one by one still combine three at most.
+- **Measured**: spider/results/RESULTS.md, same date.
+
+## A label indented under another stands under it, and columns one header cell tells apart are peers (2026-12-04)
+
+A statistical table says its hierarchy by indentation: "West" over "Mountain" and "Pacific", a survey's question over
+its answers, "Fuels:" over its lines. The compiler read which line stands under which from what a blind reading finds
+(a gap, a style, a repeated label, figures that tie to a sum), and every client dropped the indentation before the
+engine saw the sheet: a CSV reader strips a cell's leading spaces, and an Excel cell's alignment indent is in no text.
+A question about "the divisions of the West", or about one survey question's answers, was read on lines of two levels
+or under the wrong question. The same tables set one group of figures under each header cell ("women" and "men" under
+each age group), and a question that asks which of two such columns is higher was answered with a column's whole name
+or with a line.
+
+- **The indent goes with the grid** (`engine/sheet/payload.py` `rowIndents`: per line, how far its first filled cell
+  is indented, in characters; `INDENT_LEVEL` 3 characters for a level of a host's cell indent). `engine/tables.py`
+  `table_grid` counts the spaces a CSV line's first cell begins with and adds the cell indent the import record carries
+  (`indentLevels`: runs `[line, level, lines]` under the header line, written by the browser's importer from an .xlsx
+  cell's alignment, validated by `engine/request_validation.py` `_import_indent_levels`); the workbook reader
+  (`engine/sheet/xlsx_reader.py`) reads the same from a file. A tab with no indent keeps the identity it had. The
+  Sheets sidebar sends a label's spaces in its values already; the Excel task pane reads each label cell's indent
+  where the host offers it (ExcelApi 1.9, `getCellProperties`, a tab's first eight columns) and sends it with the
+  grid, which the importer turns into the same `indentLevels` (`web/public/lib/workbook-import.js` `gridIndents`).
+- **The compiler reads it as the sheet's own statement** (`engine/sheet/compiler.py` `_levels_by_indent`,
+  `engine/sheet/line_roles.py` `_over_indented`): a lone label the next line is indented under is a band over those
+  lines whatever its length; a band indented under another stands under it; under one band a line stands under the
+  nearest line above it that begins `INDENT_STEP` (2) characters or more to its left, and is the subtotal of the
+  lines directly under it only where its figures are their sums. A number under a number is no level, and an indent
+  from the right sets no label under another.
+- **Columns one header cell tells apart are peers** (`engine/program/index.py` `TableIndex.header_sets`,
+  `engine/program/catalog.py` `CatalogTable.header_level`): number columns whose header paths are the same but for
+  one level, two or more of them. The word reading scores such a set by the share of its cells the question holds,
+  the fused reading names a pair of them as it names three listed one by one, and a rank across them answers with
+  the cell that tells them apart (`engine/program/execute.py` `told_apart`: "women", "15 to 19"), as a rank across a
+  run of periods answers with the period. A pair only its headers make (`TableIndex.header_pairs`) is compared and
+  shown side by side and no figure is taken across it (`Decoder` `across_options`): a set to add or average across
+  takes three columns, an axis, or the sheet's own number columns, and the sum of two is row arithmetic's. Offered
+  as sets to average, the five pairs of a sheet of sectors over two years put thirty figures over "the average of
+  Industrial Year 2025 under Middle Atlantic", which left the fifty readings the choice sees (fresh dev FD-0217).
+- **Measured**: spider/results/RESULTS.md, same date.
+
 ## A county is a row of the knowledgebase's administrative-entity table (2026-12-04)
 
 A column headed County fires the typed column head's `administrative territorial entity`; none of its 54 types is a

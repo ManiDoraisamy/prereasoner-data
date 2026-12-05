@@ -393,7 +393,12 @@ class Show:
     absent a listing keeps only the lines whose key no line holding its conditions holds (Absent).
     every  a listing of every data line the conditions keep itself, in sheet order, each shown cell as the sheet wrote
            it and a blank cell blank, no line merged with another: "show all rows", shown being every one of the
-           table's own columns, which its coordinates name as listing:every."""
+           table's own columns, which its coordinates name as listing:every.
+    across the shown columns are one set of peer columns the question lists, side by side on the line the conditions
+           keep ("the percentages of those aged 55 to 64, 65 to 74 and 75 and over, respectively"): its coordinates
+           name the set as one (peers), not a shown column each.
+    magnitude states the one shown cell, a number, by its size, as a total or a calc is ("by what percentage did the
+           number of data entry clerks decline" of a cell the sheet writes as -59 answers 59)."""
     table: str
     shown: tuple[Col, ...]
     where: tuple[Condition, ...] = ()
@@ -401,6 +406,8 @@ class Show:
     step: str | None = None
     absent: Absent | None = None
     every: bool = False
+    across: bool = False
+    magnitude: bool = False
 
     def __post_init__(self):
         if not self.shown:
@@ -413,6 +420,11 @@ class Show:
             raise ValueError("an absence keeps the data lines of a listing by their own key")
         if self.every and (not self.listing or self.absent is not None or addresses_printed(self.where) or any(column.table != self.table or column.position == SECTION for column in self.shown)):
             raise ValueError("every column is a listing of its own table's data lines")
+        if self.across and (len(set(self.shown)) < 2 or len(set(self.shown)) != len(self.shown) or self.listing or self.step is not None
+                            or any(not isinstance(column, Col) or column.table != self.table or column.position < 0 for column in self.shown)):
+            raise ValueError("columns shown across are two or more of the table's own, each once, on one line")
+        if self.magnitude and (len(self.shown) != 1 or self.listing or self.across or not isinstance(self.shown[0], Col) or self.shown[0].position < 0):
+            raise ValueError("a cell stated by its size is one cell of one of the table's columns")
 
 
 @dataclass(frozen=True, slots=True)
@@ -875,9 +887,13 @@ def _body_coordinates(program: Program) -> list[str]:
     if isinstance(program, Show):
         if program.every:     # every column, named as one: no column of it is one the question names
             names.append(coordinate(SLOT_LISTING, EVERY_COLUMN))
+        elif program.across:  # a peer set, named as one, as a rank across it names it
+            names.append(coordinate(SLOT_PEERS, program.table, peers_name(tuple(column.position for column in program.shown))))
         else:
             names.extend(coordinate(SLOT_SHOWN, column.name) for column in program.shown)
             names.extend(shown_together(program.shown))
+        if program.magnitude:
+            names.append(coordinate(SLOT_SIZE, STATED_BY_SIZE))
         if program.listing:
             names.append(coordinate(SLOT_LISTING, "yes"))
         if program.step is not None:

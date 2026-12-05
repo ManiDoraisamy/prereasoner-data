@@ -138,6 +138,7 @@ def _blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
         over = _over_a_foot(grid, under, spans, axes)
     over = {**_heads_over(grid, {**under, **over}, spans, axes), **over}
     ties = {**over, **under}
+    ties.update(_totals_under_heads(grid, filled, ties, spans))
     ties.update(_near_ties(grid, ties, spans, axes))
     return ties, spans
 
@@ -215,8 +216,11 @@ def _heads_over(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, i
     OVER_TIE_FIGURES sums whose size makes them no chance while the line's other figures are its means, medians or
     shares (a census region over its two divisions: buildings and floorspace add up, the mean size and the share do
     not; fresh dev FD-0378..FD-0381, 2026-12-01, read only the region of three divisions as their total). A total already found under it stands for
-    its whole block, so a total of totals ties their sum; it adds up no block of its own and gets no span
-    (block_spans). A line the other readings took (taken) closes whatever stands over it. Where the line's largest
+    its whole block, so a total of totals ties their sum: alone, it adds up no block of its own and gets no span
+    (block_spans). With loose lines beside them ("West" over "Mountain", itself over its two halves, and "Pacific",
+    which heads none) its span is every line down to the last it adds up, and the compiler names its totals and loose
+    lines under it (engine/sheet/compiler.py _lines_of_subtotals): given no span, "Pacific" and "Mountain" stood beside
+    the four regions they are parts of (fresh dev FD-0372, 2026-12-04). A line the other readings took (taken) closes whatever stands over it. Where the line's largest
     figure is passed by a sum of figures none of which is negative, no later line can tie it and the reading stops.
     A tie a table of this length would hold by chance is none (_no_chance)."""
     shapes = grid.shapes or {}
@@ -238,7 +242,7 @@ def _heads_over(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, i
         total: dict[int, float] = {}
         counted: dict[int, int] = {}
         written: dict[int, int] = {c: places(v) for c, v in own.items()}     # the most decimal places each column is written with
-        members, over_totals, signed, j = 0, False, own[largest] < 0, at + 1
+        members, loose, signed, j = 0, False, own[largest] < 0, at + 1
         under: list[int] = []
         while j < len(rows) and members < HEAD_BLOCK_MOST:
             r = rows[j]
@@ -252,7 +256,7 @@ def _heads_over(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, i
                     written[c] = max(written.get(c, 0), places(v))
             signed = signed or numbers[r].get(largest, 0.0) < 0
             members += 1
-            over_totals = over_totals or r in heads
+            loose = loose or r not in heads     # a line under it that heads no block of its own
             last = ends.get(r, r)
             j = place[last] + 1
             if members >= 2:
@@ -265,12 +269,29 @@ def _heads_over(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, i
                     hits = len(tied)     # a pair's sums on several figures, the rest means or shares: no chance by their size
                 if hits >= OVER_TIE_FIGURES and hits * 2 >= figures and _no_chance(len(rows), [abs(own[c]) / (unit_of(written[c]) or 1.0) for c in tied]):
                     heads[head], ends[head] = hits, last
-                    if not over_totals:
+                    if loose:
                         spans[head] = (rows[at + 1], last)
                     break
             if not signed and total.get(largest, 0.0) > own[largest] * (1 + ROUNDED_SHARE) + 0.5:
                 break
     return heads
+
+
+def _totals_under_heads(grid: Grid, filled: list[int], ties: dict[int, int], spans: dict[int, tuple[int, int]]) -> dict[int, int]:
+    """Totals printed under blocks that their own totals head: "violent offences" over its offences, "property
+    offences" over its, then "criminal code", their sum, "total criminal code offences" the criminal code and the
+    traffic offences, "total offences" that and the federal statutes. Read downward (_ties_one_way), each head entered
+    the running sum beside the lines it heads, so every figure was counted twice and no total under them tied: the
+    court tables of HiTab's dev questions answered "the most common charge" with a total and "the percentage of all
+    cases" over a whole that held the totals among its lines (2026-12-04). Read again with each head standing for its
+    block (_heads_over: a head over the lines of its span), the lines that tie the heads' and loose lines' sums are
+    totals. Lines the other readings tied keep their reading; a total of several blocks adds up no block of its own and
+    gets no span (block_spans)."""
+    headed = {r for head, (first, last) in spans.items() if head in ties and head < first for r in filled if first <= r <= last}
+    if not headed:
+        return {}
+    found = _ties_one_way(grid, filled, dict.fromkeys(headed, 1), 1)
+    return {r: hits for r, hits in found.items() if r not in ties}
 
 
 def _near_ties(grid: Grid, ties: dict[int, int], spans: dict[int, tuple[int, int]], axes: frozenset[int] = frozenset()) -> dict[int, int]:
@@ -308,7 +329,8 @@ def _near_ties(grid: Grid, ties: dict[int, int], spans: dict[int, tuple[int, int
 def block_spans(grid: Grid) -> dict[int, tuple[int, int]]:
     """For each line whose figures tie the block of lines beside it (_block_ties: the lines since the last such line,
     under it or over it), the first and last row of that block. A line that ties only the whole sum since the top, a
-    total of several blocks, has none: it adds up no block of its own."""
+    total of several blocks, has none: it adds up no block of its own. A total printed over totals and loose lines
+    beside them (_heads_over) spans every line under it down to the last it adds up."""
     return _blocks(grid)[1]
 
 

@@ -13,7 +13,7 @@ from functools import cached_property
 import numpy as np
 
 from engine.program.catalog import CatalogTable
-from engine.program.language import Between, Col, Compare, CompareLine, Condition, LineOrder, Contains, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, OnLine, OneOf, PercentOf, RowArithmetic, Size, condition_coordinates
+from engine.program.language import SECTION, Between, Col, Compare, CompareLine, Condition, LineOrder, Contains, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, OnLine, OneOf, PercentOf, RowArithmetic, Size, condition_coordinates
 from engine.program.names import ENDS, EQ, GE, GT, LE, LT, MINUS, NE, PLUS, STARTS
 from engine.program.semantics import CURRENCY_CODES, fold
 from engine.program.spelling import SHORTEST, edits_allowed, near_spellings
@@ -81,6 +81,24 @@ class TableIndex:
     def __init__(self, table: CatalogTable):
         self.table = table
         self._masks: dict[Condition, int] = {}
+        self._lone_groups: dict[tuple[int, int], bool] = {}
+
+    def groups_of_one(self, position: int, mask: int) -> bool:
+        """Whether no value of a column, or no section (position SECTION), stands on two of the lines a mask keeps:
+        grouped by it, every group is one line."""
+        key = (position, mask)
+        if key not in self._lone_groups:
+            folds = self.table.section_folds if position == SECTION else self.table.folds[position]
+            lone = 0 < mask.bit_count() <= len(set(folds)) + 1     # more lines than values: some value holds two
+            rest, seen = mask, set()
+            while lone and rest:
+                low = rest & -rest
+                value = folds[low.bit_length() - 1]
+                lone = value not in seen
+                seen.add(value)
+                rest ^= low
+            self._lone_groups[key] = lone
+        return self._lone_groups[key]
 
     @cached_property
     def value_lines(self) -> dict[int, dict[str, list[int]]]:
@@ -442,9 +460,24 @@ class TableIndex:
 
     @cached_property
     def peer_sets(self) -> tuple[tuple[int, ...], ...]:
-        """The peer column sets a number is read across, stated ones first: each axis of figures; the number columns that are not row totals; each run of adjacent number columns, row totals and columns named total left out; and columns sharing a word of their names. An axis named only by a total beside it is read when a question asks for it (totalled_sets), and a flag axis counts marks (flag_sets)."""
+        """The peer column sets a number is read across, stated ones first: each axis of figures; the columns one cell of their headers tells apart (header_sets); the number columns that are not row totals; each run of adjacent number columns, row totals and columns named total left out; and columns sharing a word of their names. An axis named only by a total beside it is read when a question asks for it (totalled_sets), and a flag axis counts marks (flag_sets)."""
+        return self._peer_sets[0]
+
+    @cached_property
+    def header_pairs(self) -> frozenset[tuple[int, ...]]:
+        """The header sets of two that no other reading of the sheet makes a set: a pair a question compares ("senior
+        women or senior men") or reads side by side. No figure is taken across one: a run of adjacent columns and a
+        shared word make a set from three, the sum of two columns is row arithmetic's, and an average across
+        "Industrial > Year 2025" and "Industrial > Year 2024" is no reading of "the average industrial sales in 2025"
+        (fresh dev FD-0217, 2026-12-04: five such pairs put thirty figures over the right reading, which left the
+        fifty the choice reads)."""
+        return self._peer_sets[1]
+
+    @cached_property
+    def _peer_sets(self) -> tuple[tuple[tuple[int, ...], ...], frozenset[tuple[int, ...]]]:
         columns = self.table.columns
-        out: list[tuple[int, ...]] = [tuple(axis.positions) for axis in self.table.table.axes if axis.kind not in (AXIS_FLAG, AXIS_TOTALLED)]
+        axes = [tuple(axis.positions) for axis in self.table.table.axes if axis.kind not in (AXIS_FLAG, AXIS_TOTALLED)]
+        out: list[tuple[int, ...]] = []
         rest = tuple(position for position in self.number_columns if columns[position].role != ROW_TOTAL)
         if len(rest) >= 2:
             out.append(rest)
@@ -467,7 +500,24 @@ class TableIndex:
             if len(sharing[word]) >= 3:
                 out.append(tuple(sharing[word]))
         apart = {tuple(axis.positions) for axis in self.table.table.axes if axis.kind in (AXIS_FLAG, AXIS_TOTALLED)}
-        return tuple(held for held in dict.fromkeys(out) if held not in apart)
+        pairs = frozenset(held for held in self.header_sets if len(held) == 2 and held not in axes and held not in out)
+        return tuple(held for held in dict.fromkeys([*axes, *self.header_sets, *out]) if held not in apart), pairs
+
+    @cached_property
+    def header_sets(self) -> tuple[tuple[int, ...], ...]:
+        """The number columns one cell of their headers tells apart (CatalogTable.header_level), row totals left out:
+        "women > percent", "men > percent" under two groups, or "65 to 74 years > women", "65 to 74 years > men" under
+        one. Two are a set: a question asks which of the two holds more, and the answer names the cell that tells them
+        apart. In sheet order, by their first column and then the level."""
+        columns = self.table.columns
+        held: dict[tuple, list[int]] = {}
+        for position in self.number_columns:
+            column = columns[position]
+            if column.col < 0 or column.role == ROW_TOTAL or len(column.path) < 2:
+                continue
+            for level in range(len(column.path)):
+                held.setdefault((len(column.path), level, tuple(fold(cell) for at, cell in enumerate(column.path) if at != level)), []).append(position)
+        return tuple(tuple(positions) for positions in held.values() if self.table.header_level(positions) is not None)
 
     @cached_property
     def added_sets(self) -> dict[int, tuple[int, ...]]:

@@ -127,6 +127,20 @@ class CatalogTable:
     def section_folds(self) -> list[str | None]:
         return [None if text is None else fold(text) for text in self.section_texts]
 
+    def header_level(self, positions) -> int | None:
+        """The level of their headers that alone tells these columns apart, or None. Each header is a path of two or
+        more cells, one under another, all of one length, holding the same cells but at one level, where every column
+        holds its own: "women > percent" beside "men > percent" (level 0), "65 to 74 years > women" beside "65 to 74
+        years > men" (level 1). A column the sheet does not hold (a section's period, a link's fact) has no header."""
+        columns = [self.columns[position] for position in positions if position < len(self.columns)]
+        paths = [column.path for column in columns if column.col >= 0]
+        if len(paths) != len(tuple(positions)) or len(paths) < 2 or len(paths[0]) < 2 or any(len(path) != len(paths[0]) for path in paths):
+            return None
+        levels = [level for level in range(len(paths[0])) if len({fold(path[level]) for path in paths}) > 1]
+        if len(levels) != 1 or len({fold(path[levels[0]]) for path in paths}) != len(paths):
+            return None
+        return levels[0]
+
     @cached_property
     def prose_columns(self) -> tuple[int, ...]:
         """Text columns of prose: at least PROSE_LINES filled text cells, half of them PROSE_WORDS words or more (a post,
@@ -376,15 +390,15 @@ class Catalog:
 
     def peers_kind(self, table_id: str, peers: tuple[int, ...]) -> str:
         """What a rank across these columns answers with: a date where each is called by a period, its name written in
-        digits ("1978") or the period that tells it apart from the others ("2023" of "2023 Production",
-        engine/program/execute.py period_apart); else a name."""
-        from engine.program.execute import period_apart
+        digits ("1978") or what tells it apart from the others ("2023" of "2023 Production", "2005/2006" over "number
+        of completed cases"; engine/program/execute.py told_apart); else a name."""
+        from engine.program.execute import told_apart
         from engine.program.names import A_DATE, A_NAME
         from engine.sheet.values import parse_period
         table = self.table(table_id)
-        apart = period_apart(table, peers)
+        apart = told_apart(table, peers)
         named = [table.columns[position].name for position in peers if position < len(table.columns)]
-        return A_DATE if named and all(name in apart or parse_period(name) is not None for name in named) else A_NAME
+        return A_DATE if named and all(parse_period(apart.get(name, name)) is not None for name in named) else A_NAME
 
     def reached(self, column: Col) -> bool:
         """Whether ``column`` is one the request's links reach in the knowledgebase ("city → country", "amount →

@@ -287,9 +287,31 @@ def _hitab_root() -> Path:
     return datasets() / SOURCES["hitab"]["folder"]
 
 
+def _hitab_indents(table: dict) -> list[list[int]]:
+    """[[line, indent]] of a HiTab table's lines whose label stands under another label of its own column: one level
+    (engine/sheet/payload.py INDENT_LEVEL) for each such label above it in the table's row hierarchy (``left_root``).
+    The reports' own files show that hierarchy as indentation, HiTab's annotators read it from there, and the texts
+    HiTab ships hold no leading space, so the tab says it as a client that read the report's file would: its row
+    indents. A label in a further header column stands under no label of its own column, and is told by its merges."""
+    from engine.sheet.payload import INDENT_LEVEL
+    indents: dict[int, int] = {}
+
+    def walk(node: dict, above: tuple[int, ...]) -> None:
+        for child in node.get("children") or ():
+            row, column = int(child["row_index"]), int(child["column_index"])
+            depth = sum(1 for other in above if other == column)
+            if row >= 0 and depth:
+                indents[row] = max(indents.get(row, 0), depth)
+            walk(child, above + ((column,) if row >= 0 else ()))
+
+    walk(table.get("left_root") or {}, ())
+    return [[row + 1, INDENT_LEVEL * depth] for row, depth in sorted(indents.items())]     # the title is line 0
+
+
 def _hitab_grid(table_id: str) -> dict:
     """A HiTab table as the tab a client sends: its title on the first line over the table's cells (HiTab's ``texts``,
-    each merged region's text in its first cell), the merged regions as the tab's merges, numbers as numbers."""
+    each merged region's text in its first cell), the merged regions as the tab's merges, numbers as numbers, and its
+    row hierarchy as the lines' indents (_hitab_indents)."""
     table = json.loads(_need(_hitab_root() / "tables" / "raw" / f"{table_id}.json").read_text(encoding="utf-8"))
     texts = table["texts"]
     width = max(len(row) for row in texts)
@@ -298,7 +320,7 @@ def _hitab_grid(table_id: str) -> dict:
     merges += [{"s": {"r": int(m["first_row"]) + 1, "c": int(m["first_column"])}, "e": {"r": int(m["last_row"]) + 1, "c": int(m["last_column"])}}
                for m in table.get("merged_regions") or ()
                if (int(m["first_row"]), int(m["first_column"])) != (int(m["last_row"]), int(m["last_column"]))]
-    return {"name": "table", "rows": rows, "merges": merges}
+    return {"name": "table", "rows": rows, "merges": merges, "rowIndents": _hitab_indents(table)}
 
 
 def _hitab_loader(table_id: str):
@@ -369,9 +391,9 @@ def hitab(split: str = "test", ids=None) -> list[Item]:
     return sorted(items, key=lambda item: (item.book, item.id))
 
 
-def hitab_sample(n: int, seed: int) -> list[str]:
-    """A seeded sample of n test ids on the statistical reports' tables."""
-    return sorted(random.Random(seed).sample(sorted(item.id for item in hitab("test")), n))
+def hitab_sample(n: int, seed: int, split: str = "test") -> list[str]:
+    """A seeded sample of n of a split's ids on the statistical reports' tables."""
+    return sorted(random.Random(seed).sample(sorted(item.id for item in hitab(split)), n))
 
 
 # ---------------------------------------------------------------------------------------------------------- DataBench

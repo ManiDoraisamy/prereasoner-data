@@ -29,6 +29,7 @@ from engine.numeric import parse_decimal, wire_decimal, observed_numeric_affinit
 from engine.relations import relate
 from engine.request_validation import canonical_table_name
 from engine.column_names import canonical_columns
+from engine.sheet.payload import INDENT_LEVEL
 
 MAX_ROWS, MAX_LEN = 12, 48
 _ENCODE_CACHE_LOCK = threading.Lock()                    # TableQuery._encode: concurrent questions share the caches
@@ -237,6 +238,31 @@ def sheet_cell(value):
     return value
 
 
+_INDENT_MARKS = ("\n ", ", ", '" ', "\n\u00a0", ",\u00a0", '"\u00a0')
+
+
+def _line_indents(csv_text, cells, imported):
+    """{a CSV line's index: how far its first filled cell is indented, in characters}, the sheet compiler's row indents
+    (engine/sheet/payload.py rowIndents): the spaces its text begins with, which every reader of the cells' values
+    drops ("  OECD Americas" under "OECD" is a cell "OECD Americas"), and INDENT_LEVEL for each level of the cell
+    indent the import record carries for the line (``indentLevels``, web/public/lib/workbook-import.js: an Excel
+    cell's alignment indent, which no text holds). The spaces are counted on the CSV read with its spaces kept, line
+    by line beside the reading the grid is built from (``cells``); where the two split a line differently (a space
+    before a quoted cell) the line's spaces are not read."""
+    out = {}
+    if csv_text.startswith((" ", "\u00a0")) or any(mark in csv_text for mark in _INDENT_MARKS):
+        spaced = list(_csv.reader(io.StringIO(csv_text)))
+        if len(spaced) == len(cells):
+            for at, (row, kept) in enumerate(zip(spaced, cells)):
+                first = next((value for value in row if value.strip()), None) if len(row) == len(kept) else None
+                if first is not None and first[0] in " \u00a0":
+                    out[at] = len(first) - len(first.lstrip(" \u00a0"))
+    for line, level, run in (imported or {}).get("indentLevels") or ():
+        for at in range(line + 1, min(line + 1 + run, len(cells))):      # the record counts the lines under the header line
+            out[at] = out.get(at, 0) + INDENT_LEVEL * level
+    return out
+
+
 def table_grid(name, csv_text=None, header=None, rows=None, imported=None):
     """The sheet the own-data path reads for one request table (engine/program/answer.py), as the sheet compiler's wire
     form of a tab (engine/sheet/payload.py), named as the table is: {"name", "rows"}. A table's own rows are not it:
@@ -247,7 +273,8 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None):
     trims them; over its header line, the title lines its import record carries (``imported``, validated:
     engine/request_validation.py validate_import_metadata), each as far over it as on the sheet and each cell in its
     column's place, so the compiler reads the table's name, period and unit as it reads them on the whole sheet
-    ("Fiscal Years 2020 to 2024 ($000)", web/public/lib/workbook-import.js). A table built from rows (``header`` and
+    ("Fiscal Years 2020 to 2024 ($000)", web/public/lib/workbook-import.js), and how far each line's first cell is
+    indented (_line_indents), by which the compiler reads which line stands under which. A table built from rows (``header`` and
     ``rows``: a saved reference, an enrichment table, a Spider database table, a host's rows): its header as written and
     its rows, each text cell as ``sheet_cell`` gives it: what ``normalize_tables`` gives a table that carries no grid. A
     unit the conversation states for a column (dataset semantics) rides on the grid as its "units"
@@ -257,7 +284,9 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None):
     cells = list(_csv.reader(io.StringIO(csv_text or ""), skipinitialspace=True))
     width = max((index + 1 for row in cells for index, value in enumerate(row) if value.strip()), default=0)
     grid = [[sheet_cell(_unquote(value)) for value in row[:width]] for row in cells]
+    indents = _line_indents(csv_text or "", cells, imported)
     titles = (imported or {}).get("titles") or []
+    over = 0
     if titles:
         place = {binding["column"]: at for at, binding in enumerate(imported["columnBindings"])}
         lines = [[] for _ in range(titles[-1][0])]
@@ -266,8 +295,10 @@ def table_grid(name, csv_text=None, header=None, rows=None, imported=None):
             for column, text in line:
                 row.extend([""] * (place[column] + 1 - len(row)))
                 row[place[column]] = sheet_cell(text)
-        grid = [*lines, *grid]
-    return {"name": str(name), "rows": grid}
+        grid, over = [*lines, *grid], len(lines)
+    if not indents:
+        return {"name": str(name), "rows": grid}
+    return {"name": str(name), "rows": grid, "rowIndents": [[at + over, indent] for at, indent in sorted(indents.items())]}
 
 
 def csv_table(csv_text, name):

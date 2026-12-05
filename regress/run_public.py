@@ -11,8 +11,12 @@ Sets (regress/eval_sets.py loads them; a sample is a committed list of ids, regr
   wtq-<name>       any further sample made with --new-sample (its seed and the samples it leaves out are recorded)
   hitab-test       HiTab's test questions on the statistical reports' tables (Statistics Canada, NSF; 1,286), a seeded
                    500 (samples/hitab-test.json, seed 20261202), each table as its tab: its title over its hierarchical
-                   header and cells, its merged regions merged; graded by eval_sets.hitab_grader (the gold list, a
-                   number at the gold's decimals)
+                   header and cells, its merged regions merged, its row hierarchy as the lines' indents (from
+                   2026-12-04; eval_sets._hitab_indents); graded by eval_sets.hitab_grader (the gold list, a number at
+                   the gold's decimals)
+  hitab-dev        a seeded 300 of HiTab's dev questions on the same reports' tables (samples/hitab-dev.json, seed
+                   20261204; HiTab splits by table, so no table of it is a test table): the find set, read for
+                   diagnosis, never a gate
   wtq-train        seeded WikiTableQuestions training questions SQUALL annotates, with SQUALL's human-written query (the
                    find set, read for diagnosis; --skip and --size choose which); never a gate
   wtq-train-open   seeded training questions SQUALL does not annotate (a fifth of training, the questions its SQL did not
@@ -470,8 +474,8 @@ def items_of(name: str, size: int | None, skip: int) -> tuple[list, dict, dict]:
     if name in DEV_SAMPLES:
         import regress.run_dev_decisions as dev
         return dev.items_of(DEV_SAMPLES[name], None), {}, {}
-    if name == "hitab-test":
-        return eval_sets.hitab("test", sample(name)["ids"]), {}, {}
+    if name in ("hitab-test", "hitab-dev"):
+        return eval_sets.hitab(name.split("-")[1], sample(name)["ids"]), {}, {}
     if name.startswith("wtq-"):
         return eval_sets.wtq_test(sample(name)["ids"]), {}, {}
     if name in OWN_SETS:

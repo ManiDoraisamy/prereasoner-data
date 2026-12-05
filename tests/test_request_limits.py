@@ -1272,6 +1272,49 @@ def test_title_lines_over_a_header_reach_the_sheet_the_compiler_reads():
         raise AssertionError(f"import titles accepted: {wrong!r:.120}")
 
 
+def test_a_labels_indent_reaches_the_sheet_the_compiler_reads():
+    """A sheet says which line stands under which by indenting its labels: "  OECD Americas" under "OECD", "    Canada"
+    under that. The CSV every client sends keeps the spaces a label begins with, and every reader of its cells dropped
+    them, so the sheet compiler was given a flat list (the EIA's energy consumption by region, fresh dev, 2026-12-04).
+    The grid carries each line's indent (engine/tables.py table_grid, rowIndents): the spaces its first filled cell
+    begins with, and three characters for each level of the cell indent an import record carries (an Excel cell's
+    alignment indent, which no text holds). The planner's table is the same with them or without; the record's levels
+    are bounded and stored with the snapshot."""
+    from engine import server
+    from engine.conversations import _store_tables
+    from engine.request_validation import RequestValidationError, validate_import_metadata, validate_tables
+    from engine.sheet import compile_workbook, workbook_from_json
+    from engine.tables import table_grid
+
+    text = "Region,2015,2020\nOECD,,\n  OECD Americas,121.9,124.4\n    United States,97.5,100.2\n    Canada,24.4,24.2\n  OECD Europe,79.8,80.5\n,,\nNon-OECD,,\n  Africa,22.7,24.2\n"
+    grid = table_grid("energy", text)
+    assert grid["rowIndents"] == [[2, 2], [3, 4], [4, 4], [5, 2], [8, 2]], grid
+    assert grid["rows"][3] == ["United States", 97.5, 100.2], "the cells are read as before"
+    assert "rowIndents" not in table_grid("flat", "a,b\nx,1\ny,2\n")
+    assert table_grid("quoted", 'a,b\n"  x, y",1\nz, "p,q"\n').get("rowIndents") == [[1, 2]], "a space before a quoted cell is no indent of the line"
+    compiled = compile_workbook(workbook_from_json({"name": "", "tabs": [grid]}))
+    table = compiled.tabs[0].tables[0]
+    sections = {line.label: line.section for line in [*table.lines, *table.printed]}
+    assert sections["Canada"][-1] == "OECD Americas" and sections["United States"][-1] == "OECD Americas", sections
+    levels = [[0, 1, 1], [1, 2, 1]]
+    sheet = {"name": "Data", "data": "id,amount\n1,2\n3,4", "import": {**_physical_import_metadata(), "indentLevels": levels}}
+    sheet["import"]["sourceRows"] = {"encoding": "ranges", "count": 2, "ranges": [[0, 2, 2]]}
+    table = server.sheet_table(sheet)
+    plain = server.sheet_table({**sheet, "import": {key: value for key, value in sheet["import"].items() if key != "indentLevels"}})
+    assert (table["columns"], table["rows"]) == (plain["columns"], plain["rows"])
+    assert table["grid"]["rowIndents"] == [[1, 3], [2, 6]] and "rowIndents" not in plain["grid"], table["grid"]
+    assert _store_tables(validate_tables([sheet]))[0]["import"]["indentLevels"] == levels
+    run = {**sheet, "import": {**sheet["import"], "indentLevels": [[0, 2, 5]]}}      # a run past the sheet's last line ends with it
+    assert server.sheet_table(run)["grid"]["rowIndents"] == [[1, 6], [2, 6]]
+    for wrong in ([], [[0, 0, 1]], [[0, 251, 1]], [[1, 1, 1], [0, 1, 1]], [[0, 1, 2], [1, 2, 1]], [[-1, 1, 1]], [[0, 1]], [[0, 1, 0]],
+                  [["0", 1, 1]], [[0, 1.5, 1]], [[0, 1, True]], [[1_048_576, 1, 1]], [[0, 1, 1_048_577]], "levels"):
+        try:
+            validate_import_metadata({**sheet["import"], "indentLevels": wrong})
+        except RequestValidationError:
+            continue
+        raise AssertionError(f"import indent levels accepted: {wrong!r:.120}")
+
+
 def test_the_clients_upload_limits_are_the_engines():
     """web/public/lib/upload-limits.js holds the limits every client applies (the web importer, its worker, the Excel
     task pane; the Sheets add-on pins its copy to it): the worksheet's columns and the titles an import record carries
@@ -1308,6 +1351,7 @@ def test_physical_columns_obey_excel_bounds_even_without_a_declared_range():
 
 TESTS = [
     test_an_answer_leaves_nothing_to_settle,
+    test_a_labels_indent_reaches_the_sheet_the_compiler_reads,
     test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_refused,
     test_physical_columns_obey_excel_bounds_even_without_a_declared_range,
     test_title_lines_over_a_header_reach_the_sheet_the_compiler_reads,

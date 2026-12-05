@@ -9,6 +9,8 @@ import datetime as dt
 import re
 from collections import Counter
 
+from engine.sheet.payload import INDENT_LEVEL
+
 _WHITE = {"rFFFFFFFF", "r00FFFFFF", "i9", "i65", "t0"}
 _REF = re.compile(r"\$?([A-Z]{1,3})\$?(\d+)(?::\$?([A-Z]{1,3})\$?(\d+))?$")
 
@@ -53,22 +55,22 @@ def _color_key(color) -> str | None:
 
 
 class _Styles:
-    """(bold, fill, underline, number format) of a cell's style array, read once per distinct array."""
+    """(bold, fill, underline, number format, indent level) of a cell's style array, read once per distinct array."""
 
     def __init__(self, wb, builtin: dict):
         self.wb = wb
         self.builtin = builtin
-        self.seen: dict[tuple, tuple[bool, bool, bool, str]] = {}
+        self.seen: dict[tuple, tuple[bool, bool, bool, str, int]] = {}
 
-    def of(self, cell) -> tuple[bool, bool, bool, str]:
+    def of(self, cell) -> tuple[bool, bool, bool, str, int]:
         array = cell._style
         key = tuple(array) if array is not None else ()
         got = self.seen.get(key)
         if got is None:
-            got = self.seen[key] = self._read(array) if key else (False, False, False, "General")
+            got = self.seen[key] = self._read(array) if key else (False, False, False, "General", 0)
         return got
 
-    def _read(self, array) -> tuple[bool, bool, bool, str]:
+    def _read(self, array) -> tuple[bool, bool, bool, str, int]:
         wb = self.wb
         font, fill = wb._fonts[array.fontId], wb._fills[array.fillId]
         idx = array.numFmtId
@@ -78,7 +80,10 @@ class _Styles:
             fmt = wb._number_formats[idx - 164] if idx - 164 < len(wb._number_formats) else "General"
         kind = getattr(fill, "fill_type", None)
         filled = bool(kind) and (kind != "solid" or _color_key(getattr(fill, "fgColor", None)) not in _WHITE)
-        return (bool(font.b), filled, bool(font.u), fmt)
+        alignment = wb._alignments[array.alignmentId] if array.alignmentId < len(wb._alignments) else None
+        # an indent from the right (a right-aligned figure's) sets no label under another
+        level = 0 if getattr(alignment, "horizontal", None) == "right" else int(getattr(alignment, "indent", 0) or 0)
+        return (bool(font.b), filled, bool(font.u), fmt, level)
 
 
 def _serial(value, to_excel, epoch) -> float | str:
@@ -101,6 +106,7 @@ def _tab(ws, styles: _Styles, cached, to_excel, epoch, date1904: bool) -> dict:
     grid: dict[int, dict[int, object]] = {}
     formulas: list[list] = []
     style_counts: dict[int, list[int]] = {}
+    indents: dict[int, int] = {}
     format_counts: dict[int, Counter] = {}
     number_formats: dict[tuple[int, int], str] = {}
     for (r, c), cell in sorted(ws._cells.items()):
@@ -111,11 +117,15 @@ def _tab(ws, styles: _Styles, cached, to_excel, epoch, date1904: bool) -> dict:
             value = cached.get((r, c))
         if value is None or (isinstance(value, str) and not value.strip()):
             continue
-        bold, fill, under, fmt = styles.of(cell)
+        bold, fill, under, fmt, level = styles.of(cell)
         if isinstance(value, (dt.datetime, dt.date, dt.time, dt.timedelta)):
             value = _serial(value, to_excel, epoch)
             if value == "":
                 continue
+        if r not in grid:     # the line's first filled cell: how far it is indented (engine/sheet/payload.py rowIndents)
+            indent = INDENT_LEVEL * level + (len(value) - len(value.lstrip(" \u00a0")) if isinstance(value, str) else 0)
+            if indent:
+                indents[r] = indent
         grid.setdefault(r, {})[c] = value
         counts = style_counts.setdefault(r, [0, 0, 0, 0])
         counts[0] += 1
@@ -162,6 +172,7 @@ def _tab(ws, styles: _Styles, cached, to_excel, epoch, date1904: bool) -> dict:
         "date1904": date1904,
         "formulas": formulas,
         "rowStyles": [[r - 1, *counts] for r, counts in sorted(style_counts.items()) if any(counts[1:])],
+        "rowIndents": [[r - 1, indent] for r, indent in sorted(indents.items())],
         "frozenRows": frozen_rows,
         "frozenColumns": frozen_columns,
         "autofilter": autofilter,

@@ -681,8 +681,10 @@ def test_the_difference_between_two_figures_is_how_far_apart_they_are():
     """"What is the difference in tonnes between the Malabar class and the UT507 class?" (WikiTableQuestions' training
     find set, nt-11888, 2026-12-02: Malabar minus UT507, -60, served; the gold 60): the decoder listed a difference only
     with its sign, both orders, and the choice took the first. A difference is read by its size too, once per pair: the
-    two figures however they stand. Negative: a sum and a ratio are never read by size, and a signed difference keeps
-    both orders."""
+    two figures however they stand. Where the reading holds the size (a fall asked by its size), the signed
+    difference is not listed: the size stands in its place (_by_its_size); where it holds none, the signed difference
+    keeps both orders beside it. Negative: a sum and a ratio are never read by size."""
+    from engine.program.names import SLOT_SIZE
     rows = [["Class", "Displacement"], ["Malabar class", 300.0], ["UT507 class", 360.0], ["Kilo class", 2300.0]]
     catalog, table, tables = _setup(rows)
     t = table.id
@@ -695,6 +697,10 @@ def test_the_difference_between_two_figures_is_how_far_apart_they_are():
     sized = apart if apart in listed else swapped
     assert _one(_answer(sized, tables)) == 60.0 and listed.index(sized) == 0, listed[:6]
     signed = [Calc(Show(t, (tonnes,), (a,)), MINUS, Show(t, (tonnes,), (b,))) for a, b in ((malabar, ut507), (ut507, malabar))]
+    assert not any(program in listed for program in signed), listed[:6]
+    silent = {name: 1.0 for name in coordinates(apart, catalog.column_kind) if not name.startswith(SLOT_SIZE + ":")}
+    listed = [p.program for p in Decoder(catalog).decode(Reading(silent), k=200).programs]
+    assert (apart in listed) != (swapped in listed), listed[:6]
     assert all(program in listed for program in signed) and sorted(_one(_answer(program, tables)) for program in signed) == [-60.0, 60.0]
     # negative: a sum or a ratio is never stated by its size
     for op in (PLUS, OVER):
@@ -926,6 +932,64 @@ def test_a_rank_among_one_line_is_no_rank():
     listed = [item.program for item in Decoder(catalog).decode(reading, k=300).programs]
     assert one not in listed and two in listed
     assert float(_answer(two, tables)[0][0]) == 300.0
+
+
+def test_an_average_for_each_group_needs_a_group_of_two_lines():
+    """Fresh dev as the sidebar sends it, 2026-12-04: "average homeless ED encounters per age group in 2023-2024" was
+    read as "the average of Homeless for each DemographicValue" over four lines, one an age group, and answered with
+    the four figures where their average was asked (FD-0488; FD-0258 the same over five years). One line's average is
+    its own figure: the decoder builds no average, lowest or highest for each group where no group holds two of the
+    lines the conditions keep. The average over those lines stays, so does the breakdown where a group holds two, and
+    a total for each line (a list of the lines' own figures)."""
+    rows = [["Period", "Group", "Age", "Homeless"], ["first", "age", "0 to 18", 10.0], ["first", "age", "19 to 39", 30.0], ["first", "age", "40 to 59", 50.0],
+            ["second", "age", "0 to 18", 20.0], ["second", "age", "19 to 39", 40.0], ["second", "sex", "male", 70.0], ["second", "sex", "female", 80.0]]
+    catalog, table, tables = _setup(rows)
+    t = table.id
+    year, group, age, homeless = (Col(t, at) for at in range(4))
+    one_year = (Equals(year, "first"),)
+    lone = Breakdown(AVG, homeless, t, (age,), one_year)
+    over = Agg(AVG, homeless, t, one_year)
+    several = Breakdown(AVG, homeless, t, (age,), (Equals(group, "age"),))
+    totals = Breakdown(SUM, homeless, t, (age,), one_year)
+    reading = Reading({name: 1.0 for program in (lone, over, several, totals) for name in coordinates(program, catalog.column_kind)})
+    listed = [item.program for item in Decoder(catalog).decode(reading, k=500).programs]
+    assert lone not in listed and over in listed and several in listed and totals in listed, [program in listed for program in (lone, over, several, totals)]
+    assert float(_answer(over, tables)[0][0]) == 30.0
+    assert Breakdown(MAX, homeless, t, (age,), one_year) not in listed and Breakdown(MIN, homeless, t, (age,), one_year) not in listed
+    # the groups of a section are read as a column's: HiTab's dev question 0f3bd007 raised KeyError: -1 (2026-12-04)
+    banded = [["Item", "Amount"], ["Steel", ""], ["a", 1.0], ["b", 2.0], ["Concrete", ""], ["c", 3.0], ["d", 4.0]]
+    from engine.program.index import index_of
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": banded, "rowStyles": [[1, 1, 1, 0, 0], [4, 1, 1, 0, 0]]}]})))
+    table = catalog.tables[0]
+    assert table.section_folds == ["steel", "steel", "concrete", "concrete"], table.section_folds
+    index, section = index_of(table), Col(table.id, SECTION)
+    assert not index.groups_of_one(SECTION, table.data_mask)
+    one_each = index.mask(Equals(Col(table.id, 0), "a")) | index.mask(Equals(Col(table.id, 0), "c"))
+    assert index.groups_of_one(SECTION, one_each) and not index.groups_of_one(SECTION, 0)
+    by_section = Breakdown(AVG, Col(table.id, 1), table.id, (section,))
+    reading = Reading({name: 1.0 for name in coordinates(by_section, catalog.column_kind)})
+    assert by_section in [item.program for item in Decoder(catalog).decode(reading, k=200).programs]
+
+
+def test_a_rank_of_several_ranges_over_several_lines():
+    """Fresh dev as the sidebar sends it, 2026-12-04: "top 3 sources of other state taxes in fiscal 2024" was read as
+    "the 3 lines with the highest Fiscal Year 2024 where on the line 'other state taxes' ..." (FD-0454): three lines
+    asked of the one line a label pins. The decoder builds no rank of several among one line, as for a rank that
+    keeps one; a rank among several lines stays, and so do lines taken by place (the first of the lines a condition
+    keeps is an answer, were it one line). The count read again as a comparison ("... and Fiscal Year 2024 is above
+    3") stays too: leaving it out lost DataBench's dev questions twice (RESULTS 2026-11-25, 2026-12-03)."""
+    rows = [["Source", "Kind", "2024"], ["Sales", "tax", 50.0], ["Use", "tax", 30.0], ["Fuel", "tax", 20.0], ["Estate", "tax", 4.0], ["Fees", "other", 2.0]]
+    catalog, table, tables = _setup(rows)
+    t = table.id
+    source, kind, year = (Col(t, at) for at in range(3))
+    one = Rank(ENTITY_LINE, t, HIGHEST, (Equals(kind, "other"),), year, (source,), count=3)
+    several = Rank(ENTITY_LINE, t, HIGHEST, (Equals(kind, "tax"),), year, (source,), count=3)
+    group = Rank(ENTITY_GROUP, t, HIGHEST, (Equals(kind, "other"),), year, key=source, function=SUM, count=3)
+    placed = Rank(ENTITY_LINE, t, LOWEST, (Equals(kind, "other"),), LineOrder(t), (source,), count=3)
+    reading = Reading({name: 1.0 for program in (one, several, group, placed) for name in coordinates(program, catalog.column_kind)})
+    listed = [item.program for item in Decoder(catalog).decode(reading, k=500).programs]
+    assert one not in listed and group not in listed and several in listed and placed in listed, [program in listed for program in (one, group, several, placed)]
+    assert [row[0] for row in _answer(several, tables)] == ["Sales", "Use", "Fuel"]
 
 
 def test_a_check_sets_the_lines_of_one_value_against_another():
@@ -1894,6 +1958,172 @@ def test_a_compared_column_is_named_by_the_period_that_tells_it_apart():
     assert answered(Rank(ENTITY_PEER, table.id, peers=(1, 2)), (("2024 Production", 12.0),), catalog) == (("2024 Production", 12.0),)
 
 
+def test_columns_one_header_cell_tells_apart_are_peers_named_by_it():
+    """HiTab's dev questions, 2026-12-04: "which is more about volunteer activities involving office work, senior women
+    or senior men" asks which of two columns of one line holds more, and names the header cell that tells them apart
+    (16 of 300 dev questions; the engine answered none of the first eleven). The headers are paths ("65 and over >
+    women > percentage"): columns whose paths hold the same cells but at one level are peers, two of them too, the
+    one a rank names is called by its cell at that level, and a question whose words hold those cells reads the set."""
+    from engine.program.execute import answered, told_apart
+    from engine.program.index import index_of
+    from engine.program.language import peers_name
+    from engine.program.names import SLOT_PEERS
+    rows = [["Activity", "65 and over", "", "65 to 74", "", "75 and over", ""], ["", "women", "men", "women", "men", "women", "men"],
+            ["office work", 21.0, 14.0, 22.0, 15.0, 19.0, 12.0], ["advice", 26.0, 35.0, 27.0, 37.0, 24.0, 31.0], ["coaching", 3.0, 9.0, 4.0, 10.0, 2.0, 6.0]]
+    merges = [{"s": {"r": 0, "c": at}, "e": {"r": 0, "c": at + 1}} for at in (1, 3, 5)] + [{"s": {"r": 0, "c": 0}, "e": {"r": 1, "c": 0}}]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Volunteers", "rows": rows, "merges": merges}]})))
+    table = catalog.tables[0]
+    assert [column.path for column in table.columns[1:3]] == [("65 and over", "women"), ("65 and over", "men")], [column.path for column in table.columns]
+    index = index_of(table)
+    assert set(index.header_sets) == {(1, 2), (3, 4), (5, 6), (1, 3, 5), (2, 4, 6)} and set(index.header_sets) <= set(index.peer_sets)
+    assert table.header_level((1, 2)) == 1 and table.header_level((1, 3, 5)) == 0
+    assert table.header_level((1, 4)) is None and table.header_level((1,)) is None and table.header_level((0, 1)) is None
+    assert told_apart(table, (1, 2)) == {"65 and over women": "women", "65 and over men": "men"}
+    assert told_apart(table, (2, 4, 6)) == {"65 and over men": "65 and over", "65 to 74 men": "65 to 74", "75 and over men": "75 and over"}
+    tables = RequestTables(catalog)
+    line = (Equals(Col(table.id, 0), "office work"),)
+    pair = Rank(ENTITY_PEER, table.id, where=line, peers=(1, 2))
+    assert answered(pair, _answer(pair, tables), catalog) == (("women", 21.0),)
+    lowest = Rank(ENTITY_PEER, table.id, LOWEST, (Equals(Col(table.id, 0), "advice"),), peers=(1, 2))
+    assert answered(lowest, _answer(lowest, tables), catalog)[0][0] == "women"
+    assert catalog.peers_kind(table.id, (1, 2)) == A_NAME
+    reading = read_question("which is more about office work, women or men", catalog, Decoder(catalog))
+    assert reading.score(coordinate(SLOT_PEERS, table.id, peers_name((1, 2)))) == 1.0 and reading.score(coordinate(SLOT_PEERS, table.id, peers_name((1, 3, 5)))) == 0.0
+    listed = [item.program for item in Decoder(catalog).decode(Reading({name: 1.0 for name in coordinates(pair, catalog.column_kind)}), k=50).programs]
+    assert pair in listed
+    # headers of one row are no path: the columns keep their names, and the period among a name's words still tells
+    flat = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Flat", "rows": [["Activity", "women", "men"], ["office work", 21.0, 14.0], ["advice", 26.0, 35.0]]}]})))
+    assert index_of(flat.tables[0]).header_sets == () and told_apart(flat.tables[0], (1, 2)) == {}
+
+
+def test_no_figure_is_taken_across_a_pair_only_its_headers_make():
+    """Fresh dev, 2026-12-04: "among the states in the Middle Atlantic division, what was the average industrial
+    electricity sales in 2025" on a sheet of sectors over two years each. The pairs one header cell tells apart
+    ("Industrial > Year 2025", "Industrial > Year 2024") were offered as sets to add and to average across, five
+    pairs under each pair of conditions, and thirty such figures stood over the average of the one column under the
+    division, which left the fifty readings the choice sees (FD-0217; right at place 34 before the pairs, 62 with
+    them). A pair is compared and shown side by side; a figure across a set takes a set of three, an axis, or the
+    sheet's own number columns."""
+    from engine.program.index import index_of
+    from engine.program.language import Across
+    rows = [["State", "Residential", "", "Industrial", "", "All Sectors", ""], ["", "Year 2025", "Year 2024", "Year 2025", "Year 2024", "Year 2025", "Year 2024"],
+            ["New York", 5.0, 4.0, 16.0, 15.0, 21.0, 19.0], ["New Jersey", 3.0, 2.0, 6.0, 7.0, 9.0, 9.0], ["Ohio", 4.0, 4.0, 30.0, 29.0, 34.0, 33.0]]
+    merges = [{"s": {"r": 0, "c": at}, "e": {"r": 0, "c": at + 1}} for at in (1, 3, 5)] + [{"s": {"r": 0, "c": 0}, "e": {"r": 1, "c": 0}}]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Sales", "rows": rows, "merges": merges}]})))
+    table = catalog.tables[0]
+    index = index_of(table)
+    assert index.header_pairs == {(1, 2), (3, 4), (5, 6)} and set(index.header_pairs) < set(index.header_sets) <= set(index.peer_sets), index.header_pairs
+    line = (Equals(Col(table.id, 0), "new york"),)
+    pair = tuple(Col(table.id, position) for position in (3, 4))
+    years = tuple(Col(table.id, position) for position in (1, 3, 5))
+    compared = Rank(ENTITY_PEER, table.id, where=line, peers=(3, 4))
+    averaged, added = Agg(AVG, Across(pair), table.id, line, cells=True), Agg(SUM, Across(pair), table.id, line)
+    over_three = Agg(AVG, Across(years), table.id, line, cells=True)
+    names = {name for program in (compared, averaged, added, over_three) for name in coordinates(program, catalog.column_kind)}
+    listed = [item.program for item in Decoder(catalog).decode(Reading({name: 1.0 for name in names}), k=500).programs]
+    assert compared in listed and over_three in listed, [program in listed for program in (compared, over_three)]
+    assert not [program for program in listed if isinstance(program, Agg) and isinstance(program.measure, Across) and len(program.measure.columns) == 2], "a figure across a pair"
+    # two number columns under one header are the sheet's own number columns: a set by that reading, read across as before
+    two = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Two", "rows": [["State", "Industrial", ""], ["", "Year 2025", "Year 2024"], ["New York", 16.0, 15.0], ["Ohio", 30.0, 29.0]],
+                                                                                         "merges": [{"s": {"r": 0, "c": 1}, "e": {"r": 0, "c": 2}}, {"s": {"r": 0, "c": 0}, "e": {"r": 1, "c": 0}}]}]})))
+    assert index_of(two.tables[0]).header_pairs == frozenset() and (1, 2) in index_of(two.tables[0]).peer_sets
+
+
+def test_a_peer_set_the_reading_names_is_shown_side_by_side_on_one_line():
+    """HiTab's dev questions, 2026-12-04: "what were the percentages of those aged 55 to 64, aged 65 to 74 and aged 75
+    and over engaged in unpaid household work respectively" asks one line's cell in each of three columns their
+    header tells apart, and was answered with the last one's (18 of 300 dev questions ask several values; Haiku
+    answered 14, the engine 6 of the first 14). Columns shown one by one combine three at most, each only where the
+    reading names it firmly; a peer set the reading names is shown whole, as one coordinate, on the line the
+    conditions keep."""
+    from engine.program.language import peers_name
+    from engine.program.names import SLOT_PEERS
+    rows = [["Activity", "65 and over", "", "65 to 74", "", "75 and over", ""], ["", "women", "men", "women", "men", "women", "men"],
+            ["office work", 21.0, 14.0, 22.0, 15.0, 19.0, 12.0], ["advice", 26.0, 35.0, 27.0, 37.0, 24.0, 31.0], ["coaching", 3.0, 9.0, 4.0, 10.0, 2.0, 6.0]]
+    merges = [{"s": {"r": 0, "c": at}, "e": {"r": 0, "c": at + 1}} for at in (1, 3, 5)] + [{"s": {"r": 0, "c": 0}, "e": {"r": 1, "c": 0}}]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Volunteers", "rows": rows, "merges": merges}]})))
+    table = catalog.tables[0]
+    line = (Equals(Col(table.id, 0), "advice"),)
+    women = Show(table.id, (Col(table.id, 1), Col(table.id, 3), Col(table.id, 5)), line, across=True)
+    names = coordinates(women, catalog.column_kind)
+    assert coordinate(SLOT_PEERS, table.id, peers_name((1, 3, 5))) in names and not any(name.startswith("shown:") for name in names), names
+    assert _answer(women, RequestTables(catalog)) == (("26", "27", "24"),), "each cell as the sheet wrote it"
+    reading = Reading({name: 1.0 for name in names})
+    decoded = Decoder(catalog).decode(reading, k=50).programs
+    held = next(item for item in decoded if item.program == women)
+    assert abs(held.score - sum(reading.score(name) for name in names)) < 1e-9, "the one score: the set's, with no shown term"
+    assert decoded[0].program == women, decoded[0].program
+    # a set the reading does not name is not shown across, and neither is one of more columns than a question lists by name
+    assert not any(isinstance(item.program, Show) and item.program.across for item in Decoder(catalog).decode(Reading({name: 1.0 for name in names if not name.startswith("peers:")}), k=50).programs)
+    for bad in (dict(shown=(Col(table.id, 1),)), dict(shown=(Col(table.id, 1), Col(table.id, 1))), dict(shown=(Col(table.id, 1), Col(table.id, 3)), listing=True)):
+        try:
+            Show(table.id, bad.pop("shown"), line, across=True, **bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"shown across: {bad}")
+
+
+def test_a_cell_asked_by_its_size_is_shown_without_its_sign():
+    """HiTab's dev questions, 2026-12-04: "by what percentage did the number of data entry clerks decline between 1996
+    and 2016" on a table that writes the change as -59 was answered -59, ten such questions and none right. The only
+    reading stated by its size was a total's, which a question asking one cell ranks far below the cell (places 12 to
+    29 of the list), so the size the order call read moved nothing to the top. The cell itself is stated by its size
+    where the reading holds the size above zero, and in place of the cell as written: listed beside it, the readings of
+    the figure as written ("how many percentage points did gdp of sport industries in new brunswick recede", -1.2)
+    returned one answer between them and their summed probability took the choice from the size, the likeliest single
+    reading (HiTab dev, four falls, 2026-12-04). Every program of one number is stated so; a rank, a count of lines and
+    a listing are as they were."""
+    from engine.program.decoder import _by_its_size
+    from engine.program.index import index_of
+    from engine.program.language import Stated
+    from engine.program.names import SLOT_SIZE, STATED_BY_SIZE
+    grid = [["Occupation", "Percent change"], ["data entry clerks", -59.0], ["sewing machine operators", -73.0], ["nurses", 12.0]]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "w", "tabs": [{"name": "Sheet1", "rows": grid}]})))
+    tables = RequestTables(catalog)
+    table = catalog.tables[0]
+    change, clerks = Col(table.id, 1), (Equals(Col(table.id, 0), "data entry clerks"),)
+    signed, sized = Show(table.id, (change,), clerks), Show(table.id, (change,), clerks, magnitude=True)
+    assert _one(_answer(sized, tables)) == 59.0 and _answer(signed, tables) == (("-59",),)
+    assert _one(_answer(Show(table.id, (change,), (Equals(Col(table.id, 0), "nurses"),), magnitude=True), tables)) == 12.0
+    size = coordinate(SLOT_SIZE, STATED_BY_SIZE)
+    assert sorted(coordinates(sized, catalog.column_kind)) == sorted([*coordinates(signed, catalog.column_kind), size])
+    assert read_as(sized, catalog) == "the size of " + read_as(signed, catalog), read_as(sized, catalog)
+    assert formula(sized, tables) == "=ABS('Sheet1'!B2)" and formula(signed, tables) == "='Sheet1'!B2", formula(sized, tables)
+    names = coordinates(sized, catalog.column_kind)
+    reading = Reading({name: 1.0 for name in names})
+    decoded = Decoder(catalog).decode(reading, k=50).programs
+    held = next(item for item in decoded if item.program == sized)
+    assert abs(held.score - sum(reading.score(name) for name in names)) < 1e-9
+    listed = [item.program for item in decoded]
+    assert listed[0] == sized and signed not in listed, listed[:4]
+    numbers = [program for program in listed if isinstance(program, (Show, Agg, Calc)) and not (isinstance(program, Show) and (program.listing or len(program.shown) != 1 or program.shown[0] != change))
+               and not (isinstance(program, Agg) and program.function in (COUNT, COUNT_DISTINCT))]
+    assert numbers and all(program.magnitude for program in numbers), [program for program in numbers if not program.magnitude][:3]
+    # a total, a calc and a figure stated in a unit are stated by their size; a rank and a count of lines as they were
+    indexes = {table.id: index_of(table)}
+    total = Agg(SUM, change, table.id, clerks)
+    assert _by_its_size(total, indexes) == Agg(SUM, change, table.id, clerks, magnitude=True)
+    apart = Calc(signed, MINUS, Show(table.id, (change,), (Equals(Col(table.id, 0), "nurses"),)))
+    assert _by_its_size(apart, indexes) == Calc(apart.left, MINUS, apart.right, magnitude=True)
+    assert _by_its_size(Stated(signed, places=0), indexes) == Stated(sized, places=0)
+    assert _by_its_size(Stated(apart, places=0), indexes) == Stated(apart, places=0)
+    fell = Rank(ENTITY_LINE, table.id, LOWEST, (), change, (Col(table.id, 0),))
+    count = Agg(COUNT, None, table.id, (Compare(change, LT, 0.0),))
+    labels = Show(table.id, (Col(table.id, 0),), clerks)
+    for kept in (fell, count, labels, sized, None):
+        assert _by_its_size(kept, indexes) is kept, kept
+    # a reading that holds no size shows no cell by its size
+    for silent in (0.0, -1.0):
+        listed = [item.program for item in Decoder(catalog).decode(Reading({**{name: 1.0 for name in names}, size: silent}), k=50).programs]
+        assert signed in listed and not any(isinstance(program, Show) and program.magnitude for program in listed), silent
+    for bad in (dict(shown=(change, Col(table.id, 0))), dict(shown=(change,), listing=True), dict(shown=(Col(table.id, SECTION),))):
+        try:
+            Show(table.id, bad.pop("shown"), clerks, magnitude=True, **bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"a size of: {bad}")
+
+
 FILMS = [["Year", "Title", "Prize"], [2001.0, "Rain", 10.0], [2003.0, "Vampire Family", 40.0], [2003.0, "Sand", 30.0],
          [2005.0, "Glass", 20.0], [2002.0, "Snow", 50.0]]
 
@@ -2552,6 +2782,19 @@ def test_an_ordinal_is_not_a_stated_number():
     assert cardinal.get(coordinate("number", "3"), 0) > 0
     programs, _, _, _ = decoder.enumerate(read_question("Who are the 3 oldest in region x?", catalog, decoder), k=500)
     assert any(isinstance(p, Rank) and p.count == 3 for p in programs)
+
+
+def test_zeros_alone_in_a_question_state_no_amount():
+    """Fresh dev as the sidebar sends it, 2026-12-04: "total fy 2024 collections for other state taxes exceeding 100
+    million dollars ($000)" (FD-0453) writes its sheet's unit as the sheet's title does. Its zeros were read as the
+    amount 0, and the answer kept every line above 0: the whole subtotal. Zeros alone state no amount; the 100 beside
+    them does, and so does a zero the question writes ("above 0"), or a number that holds zeros ("over 1000")."""
+    catalog, table, _ = _setup(AGES)
+    decoder = Decoder(catalog)
+    held = lambda question: {name.split(":", 1)[1] for name in read_question(question, catalog, decoder).scores if name.startswith("number:")}     # noqa: E731
+    assert held("total collections exceeding 100 million dollars ($000)") == {"100"}
+    assert held("sales in 000s over 250") == {"250"} and held("how many are above (000) 40") == {"40"}
+    assert held("how many are above 0") == {"0"} and held("how many are over 1000 and under $2,000") == {"1000", "2000"}
 
 
 def test_words_alone_read_a_question():
@@ -3299,9 +3542,9 @@ TESTS = [
     test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
     test_every_name_is_from_a_closed_list, test_forms_refuse_what_they_cannot_say, test_signs, test_printed_lines_are_read_by_label_and_never_added, test_shortest_label_first_and_unlabelled_printed_lines, test_a_column_filled_only_on_printed_lines_reads_them,
     test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_any_of_a_column_no_line_leaves_blank_is_not_zero, test_none_of_a_column_no_line_leaves_blank_is_zero, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_the_lines_directly_under_a_band_are_its_level, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
-    test_calc_shapes, test_the_difference_between_two_figures_is_how_far_apart_they_are, test_rank_across_peer_columns, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_run_of_bins_from_a_named_value, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_figure_is_stated_in_a_unit_and_rounded, test_a_rank_answers_the_place_asked, test_a_section_the_other_conditions_hold_is_no_condition, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
+    test_calc_shapes, test_the_difference_between_two_figures_is_how_far_apart_they_are, test_rank_across_peer_columns, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_columns_one_header_cell_tells_apart_are_peers_named_by_it, test_no_figure_is_taken_across_a_pair_only_its_headers_make, test_a_peer_set_the_reading_names_is_shown_side_by_side_on_one_line, test_a_cell_asked_by_its_size_is_shown_without_its_sign, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_an_average_for_each_group_needs_a_group_of_two_lines, test_a_rank_of_several_ranges_over_several_lines, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_run_of_bins_from_a_named_value, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_figure_is_stated_in_a_unit_and_rounded, test_a_rank_answers_the_place_asked, test_a_section_the_other_conditions_hold_is_no_condition, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
     test_scores_come_in_as_data_and_nothing_else_moves_the_list, test_contributions_are_named_and_sum_to_the_score, test_intervention_a_named_coordinate_moves_the_score_by_its_weight, test_policy_prunes_values_only_where_it_says, test_conditions_stay_on_distinct_columns,
-    test_a_value_of_a_few_valued_number_column_is_named, test_a_number_condition_may_be_an_equality, test_a_breakdown_gives_a_figure_for_each_group, test_amounts_in_several_currencies_are_given_per_currency, test_a_column_stating_its_currency_is_not_split_by_currency, test_a_rate_column_gives_a_percent_share_of_a_measure, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
+    test_a_value_of_a_few_valued_number_column_is_named, test_a_number_condition_may_be_an_equality, test_a_breakdown_gives_a_figure_for_each_group, test_amounts_in_several_currencies_are_given_per_currency, test_a_column_stating_its_currency_is_not_split_by_currency, test_a_rate_column_gives_a_percent_share_of_a_measure, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
     test_cells_are_the_exact_addresses_used, test_formula_a_user_can_check, test_explain_carries_the_named_contributions,
 ]
 

@@ -377,7 +377,7 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/prepared.py` | The workbook's preparation, once per content (`prepared_workbook`), and once per what a request's links reach (`connected_workbook`); the request's links (`RequestLinks`, built by the linker the world layer registers, `RequestDatabase.link_with` and `links`); the request database's program tables (`RequestDatabase.program_tables`), the request's answer to a question, once (`RequestDatabase.answered`) and the tab in view (`RequestDatabase.active_sheet`) |
 | `engine/program/connected.py` | The connected catalog: the request's links placed on the workbook (`links_on`), what each reaches on the request's database (`reach`) and the columns it adds (`connect`) |
 | `engine/knowledge_bridges.py` | The request's links (`request_links`: routes and their mappings, entity columns, keys and their mappings, money columns and their rates) and their registration per served request (`link_request`) |
-| `engine/sheet/` | The sheet compiler: tabs to tables (headers, sections, printed lines, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`), the wire form a host sends (`payload.py`) |
+| `engine/sheet/` | The sheet compiler: tabs to tables (headers, sections, printed lines, a label indented under another as the level it stands under, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`), the wire form a host sends (`payload.py`: a tab's rows, and how far each line's first cell is indented, `rowIndents`) |
 | `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision |
 | `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`; `T_ERR` 0.42, `T_FLAG` 0.575, `T_SURE` 0.95: the four levels of an answer's mark) |
 | `engine/program/stock.py` | The stock reading: the word reader plus stock bge-m3 similarity (the shortlist of options) |
@@ -390,7 +390,14 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/decomposition.py` | The length rule (`ONE_QUERY_WORDS`), closed proposal validation and fusion of the leaves' programs into one shared DAG |
 
 1. Each request table carries its grid: an uploaded sheet's CSV as plain rows (blank rows kept, cells typed as the
-   planner types them, trailing blank columns trimmed), else its header and rows. A currency a conversation states is
+   planner types them, trailing blank columns trimmed), else its header and rows. Each line's indent goes with the
+   grid (`tables._line_indents`: the spaces its first cell's text begins with, and three characters for each level of
+   the cell indent an uploaded file's import record carries, `indentLevels`, which the browser's importer reads from
+   an .xlsx cell's alignment or from the indents the Excel task pane sends with a live grid): the sheet's own statement of which line stands under which. The compiler reads a lone
+   label the next line is indented under as a band over those lines, and a band indented under another as standing
+   under it (`line_roles._over_indented`); under one band a line stands under the nearest line above it that begins
+   two characters or more to its left, which names the lines under it as a subtotal names the lines it adds, and is
+   their subtotal, printed and never added with them, where its figures are their sums (`compiler._levels_by_indent`). A currency a conversation states is
    the grid's unit for its column (`dataset_semantics.apply`; the compiler gives the column that unit), never a column
    the grid gains. The workbook is one tab per table, named as the
    table is, in the request's order.
@@ -422,11 +429,18 @@ Only the retry (step 8 below) runs a query a model wrote.
    question's own words name a comparison's two outcomes; a fourth, beside them too, whether the question takes lines
    by where they stand in a table, the first ones or the last, whether it counts the most lines in a row, whether it
    asks for a median or a standard deviation, whether it keeps rows whose number lies between two numbers it
-   states, and whether it writes a number under a magnitude ("one million", "40k"; read in the unit each table writes
-   its figures in, "100 million dollars" as 100,000 in a table of thousands): what the reading call's
-   questions do not offer). The shown and key questions offer a table's section among its columns where its lines
+   states, whether it writes a number under a magnitude ("one million", "40k"; read in the unit each table writes
+   its figures in, "100 million dollars" as 100,000 in a table of thousands), whether it names a fall and asks how
+   large it is ("by what percentage did the number of clerks decline": a cell, a total or a difference the sheet
+   writes below zero is stated by its size, `Show.magnitude` beside `Agg.magnitude` and `Calc.magnitude`: where the
+   reading holds it, every program of one number is stated so in place of the figure as written, `_by_its_size`), and whether it asks how many times one figure is another (one over the other):
+   what the reading call's questions do not offer). The shown and key questions offer a table's section among its columns where its lines
    stand under sections, and the fused reading names the peer sets the measure answer's columns stand for (the
-   columns a row total adds up; three or more listed one by one). The fused reading feeds the
+   columns a row total adds up; three or more listed one by one; two or more that one cell of their header paths
+   tells apart, "women" and "men" under one age group, `TableIndex.header_sets`: a rank across them answers with that
+   cell, `execute.told_apart`, and no figure is taken across a pair only its headers make, `header_pairs`). A peer set the reading names is also shown whole on the line the conditions keep
+   (`Show.across`: "the percentages of those aged 55 to 64, 65 to 74 and 75 and over, respectively"), where columns
+   shown one by one combine three at most. The fused reading feeds the
    decoder's 50 most probable
    programs, each run by the verifier on the request's store tables. Lines taken by where they stand answer with
    their cells (a rank by `LineOrder`) or, where the question states how many and the reading holds a figure, with

@@ -32,6 +32,24 @@ function mergesSupported() {
   return Boolean(requirements && requirements.isSetSupported('ExcelApi', '1.13'));
 }
 
+// A label set under another by its cell's indent ("West" over "Mountain" over "Mountain North", no space typed),
+// which no value holds: each cell's indent in a tab's first INDENT_COLUMNS columns, where its labels stand, read where
+// the host can say it (ExcelApi 1.9), as an uploaded .xlsx's is read from its worksheet (lib/workbook-import.js
+// cellIndents). An indent from the right (a right-aligned figure's) sets no label under another.
+const INDENT_COLUMNS = 8;
+const MAX_INDENT = 250;   // Excel's own
+
+function indentsSupported() {
+  const requirements = Office.context && Office.context.requirements;
+  return Boolean(requirements && requirements.isSetSupported('ExcelApi', '1.9'));
+}
+
+function indentOf(cell) {
+  const format = cell && cell.format;
+  if (!format || format.horizontalAlignment === 'Right') return 0;
+  return Math.min(MAX_INDENT, Math.max(0, Math.floor(Number(format.indentLevel) || 0)));
+}
+
 function cellValue(value, type) {
   if (value == null) return null;
   if (typeof value === 'number' && !Number.isFinite(value)) return null;
@@ -117,6 +135,7 @@ export async function readWorkbook(normalize = normalizeInWorker) {
     }
     const date1904 = Boolean(workbook.use1904DateSystem);
     const readMerges = mergesSupported();
+    const readIndents = indentsSupported();
     const grids = [];
     for (const {sheet, used} of candidates) {
       // Fetch bounded chunks so a wide worksheet cannot exceed Excel on the web's
@@ -124,12 +143,19 @@ export async function readWorkbook(normalize = normalizeInWorker) {
       const rows = [];
       const formats = [];
       const errors = [];
+      const indents = [];
       let hasValues = false;
       for (let offset = 0; offset < used.rowCount; offset += VALUE_CHUNK_ROWS) {
         const count = Math.min(VALUE_CHUNK_ROWS, used.rowCount - offset);
         const range = sheet.getRangeByIndexes(used.rowIndex + offset, used.columnIndex, count, used.columnCount);
         range.load('values,valueTypes,numberFormat');
+        const labels = readIndents ? sheet.getRangeByIndexes(used.rowIndex + offset, used.columnIndex, count, Math.min(INDENT_COLUMNS, used.columnCount))
+          .getCellProperties({format: {indentLevel: true, horizontalAlignment: true}}) : null;
         await context.sync();
+        (labels?.value || []).forEach((row, r) => row.forEach((cell, c) => {
+          const level = indentOf(cell);
+          if (level) indents.push([offset + r, c, level]);
+        }));
         range.values.forEach((row, r) => {
           const types = range.valueTypes?.[r] || [];
           rows.push(row.map((value, c) => {
@@ -154,7 +180,7 @@ export async function readWorkbook(normalize = normalizeInWorker) {
           }
         }
       }
-      grids.push({name: sheet.name, rows, formats, errors, merges, date1904});
+      grids.push({name: sheet.name, rows, formats, errors, merges, date1904, ...(indents.length ? {indents} : {})});
     }
     return {grids, name: workbook.name || 'Excel workbook', activeSheet: active.name,
       sheetNames: worksheets.items.map(sheet=>sheet.name)};

@@ -185,7 +185,9 @@ def _show_query(program: Show, *, scalar: bool = False) -> SelectQuery:
         where = _where(None if addresses_printed(program.where) else _data_lines(program.table), *map(_condition, program.where), *(_is_null(key, negated=True) for key in keys), *_absent(program.absent))
         select = (SelectItem(keys[0], VALUE),) if len(keys) == 1 else tuple(SelectItem(key, f"{KEY}_{at}") for at, key in enumerate(keys))
         return SelectQuery(select, sql_table(program.table), where=where, group_by=keys, order_by=(OrderTerm(Aggregate("MIN", ColumnRef(sql_table(program.table), LINE, SQLType.INTEGER))),))
-    columns = [_number(program.shown[0])] if scalar else [_shown(column) for column in program.shown]
+    columns = [_number(program.shown[0])] if scalar or program.magnitude else [_shown(column) for column in program.shown]
+    if program.magnitude:     # the cell's number, its sign dropped
+        columns = [Abs(column) for column in columns]
     select = tuple(SelectItem(column, f"shown_{at}") for at, column in enumerate(columns))
     line = ColumnRef(sql_table(program.table), LINE, SQLType.INTEGER)
     if program.step is not None:

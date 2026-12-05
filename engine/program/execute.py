@@ -148,22 +148,33 @@ def period_apart(table: CatalogTable, positions) -> dict[str, str]:
     return {name: text for name, text in own.items() if text and parse_period(text) is not None and list(own.values()).count(text) == 1}
 
 
+def told_apart(table: CatalogTable, positions) -> dict[str, str]:
+    """{a compared column's name -> what tells it apart from the others compared}: its own cell of the header where
+    one level of the headers alone tells the columns apart (CatalogTable.header_level: "women" of "women > percent"
+    beside "men > percent", the group "which of the two was more likely" asks for; HiTab's dev questions, 2026-12-04:
+    16 of 300 ask it of two columns and name that cell), else the period among its name's words (period_apart)."""
+    positions = tuple(positions)
+    level = table.header_level(positions)
+    if level is None:
+        return period_apart(table, positions)
+    return {table.columns[position].name: table.columns[position].path[level] for position in positions}
+
+
 def answered(program: Program, rows, catalog) -> tuple[tuple, ...]:
     """The rows as the answer gives them, the choice having read them as shown (_displayed): a verdict says Yes or No,
     a cell the answer takes from a column of numbers or days (a shown cell, the top line's, a column's lowest or
     highest) reads as the sheet writes it ("£5.00", "April 27, 1966") where the column writes that value one way, and
-    the column a rank across columns names is called by the period that tells it apart from the others compared
-    (period_apart)."""
+    the column a rank across columns names is called by what tells it apart from the others compared (told_apart)."""
     rows = tuple(tuple(row) for row in rows)
     if not rows:
         return rows
     if isinstance(program, Rank) and program.entity == ENTITY_PEER:
-        periods = period_apart(catalog.table(program.table), program.peers)
-        return tuple((periods.get(row[0], row[0]), *row[1:]) for row in rows) if periods else rows
+        apart = told_apart(catalog.table(program.table), program.peers)
+        return tuple((apart.get(row[0], row[0]), *row[1:]) for row in rows) if apart else rows
     if isinstance(program, Check) and program.said is None:
         return tuple((("Yes" if row[0] == "True" else "No" if row[0] == "False" else row[0]), *row[1:]) for row in rows)
     sources: tuple = ()
-    if isinstance(program, Show) and not program.every:
+    if isinstance(program, Show) and not program.every and not program.magnitude:     # a size is a number, in no cell's writing
         sources = program.shown
     elif isinstance(program, Rank) and program.entity == ENTITY_LINE:
         sources = program.shown + ((program.measure,) if isinstance(program.measure, Col) else ())
