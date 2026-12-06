@@ -400,6 +400,36 @@ def test_chat_rounds_are_bounded_and_sent_once_more():
     assert options.retry_options.attempts == 2
     assert {429, 503, 504} <= set(options.retry_options.http_status_codes)
 
+def test_a_retry_after_that_is_no_decimal_number_waits_the_clients_own_pause():
+    """A Retry-After the server writes is read as a number of seconds only when written in decimal digits: "²" is a
+    digit to str.isdigit that float cannot read, and raised ValueError out of the call instead of a pause (2026-12-06,
+    the same test that failed a rule's float('²') on DataBench's ING workbook). The call waits its own pause, sent
+    again, and answers; "2" is still waited as written."""
+    import email.message
+    import io
+    import urllib.error
+
+    def busy(after):
+        headers = email.message.Message()
+        headers["Retry-After"] = after
+        return urllib.error.HTTPError("https://example.invalid", 429, "busy", headers, io.BytesIO(b""))
+
+    for after, waited in (("²", 1.0), ("2", 2.0)):
+        replies = [busy(after), io.BytesIO(b'{"ok": true}')]
+        pauses = []
+
+        def urlopen(request, timeout):
+            reply = replies.pop(0)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+
+        with patch.object(config, "decisions_key", lambda: "test-key"), \
+                patch("urllib.request.urlopen", urlopen), patch.object(llm.time, "sleep", pauses.append):
+            assert llm._post_developer("https://example.invalid", b"{}", 5.0, 2, "decisions") == {"ok": True}
+        assert pauses == [waited], (after, pauses)
+
+
 def test_external_calls_share_the_request_deadline():
     from engine import request_deadline
     token = request_deadline.begin(2)
@@ -424,6 +454,7 @@ TESTS = [
     test_chat_facade_maps_tool_choice_to_function_calling_modes,
     test_chat_facade_passes_the_thinking_level,
     test_chat_rounds_are_bounded_and_sent_once_more,
+    test_a_retry_after_that_is_no_decimal_number_waits_the_clients_own_pause,
 ]
 
 

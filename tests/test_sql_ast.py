@@ -517,6 +517,25 @@ def test_a_duration_is_how_long_rows_lasted_not_a_quantity_and_an_interval():
                                              for row in subscriptions["rows"]),)] == [(3,)]
 
 
+def test_a_superscript_is_no_number_to_the_date_and_duration_readers():
+    """A superscript is a digit to str.isdigit that int cannot read: "the last ² days" and "20 m ² sold on 2024-03-05"
+    raised ValueError (invalid literal for int(): '²') in the duration and date readers, and the question failed
+    (2026-12-06; the same test let a rule's float('²') fail every question on DataBench's ING workbook). A number the
+    readers convert is written in decimal digits; the same question in decimal digits reads as before."""
+    from engine.sql_dates import date_phrases
+    from engine.sql_durations import duration_phrases
+    from engine.sql_expansion import tokens
+
+    def durations(question):
+        return [(found.operator, found.amount, found.unit) for found in duration_phrases(question, tokens(question))]
+
+    assert durations("orders in the last ² days") == []
+    assert durations("orders that lasted more than ² days") == []
+    assert durations("orders that lasted more than 2 days") == [(">", 2, "day")]
+    question = "rooms of 20 m ² sold on 2024-03-05"
+    assert [(found.year, found.month, found.day) for found in date_phrases(question, tokens(question))] == [(2024, 3, 5)]
+
+
 # complex-unsold-products: 'Lyon' occurs only in purchases.city.
 PURCHASES = {
     "name": "purchases",
@@ -2680,6 +2699,7 @@ TESTS = [
     test_star_is_only_a_projection_or_count_operand,
     test_pool_oracle_counts_only_eligible_denotation_hits_and_validates_checkpoints,
     test_a_duration_is_how_long_rows_lasted_not_a_quantity_and_an_interval,
+    test_a_superscript_is_no_number_to_the_date_and_duration_readers,
     test_proposal_import_rejects_malformed_model_text,
     test_decoded_sql_normalizer_preserves_multiline_statements_and_strips_fences,
     test_a_text_column_is_an_aggregate_operand_only_where_it_ends_the_aggregate_phrase,

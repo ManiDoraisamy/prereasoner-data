@@ -54,11 +54,12 @@ class DurationPhrase:
 
 
 def _amount(tokens: Sequence[str], index: int) -> tuple[int | None, int]:
-    """The whole number at ``index`` (digits, "a", "one" ... "twelve") and the index after it."""
+    """The whole number at ``index`` (digits, "a", "one" ... "twelve") and the index after it. Decimal digits only: a
+    superscript ("m ²") is a digit to ``str.isdigit`` that ``int`` cannot read."""
     if index >= len(tokens):
         return None, index
     token = tokens[index]
-    if token.isdigit():
+    if token.isdecimal():
         return int(token), index + 1
     return _NUMBERS.get(token), index + 1
 

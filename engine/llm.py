@@ -127,7 +127,7 @@ def _post_developer(url: str, payload: bytes, timeout_seconds: float, attempts: 
             if exc.code not in DECISIONS_RETRY_STATUS_CODES or attempt + 1 == attempts:
                 raise LLMUnavailable(f"{label} call failed ({exc.code})") from None
             after = exc.headers.get("Retry-After") if exc.headers else None
-            pause = float(after) if after and after.replace(".", "", 1).isdigit() else wait
+            pause = float(after) if after and after.replace(".", "", 1).isdecimal() else wait
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, ValueError) as exc:
             if attempt + 1 == attempts:
                 raise LLMUnavailable(f"{label} call failed ({type(exc).__name__})") from None

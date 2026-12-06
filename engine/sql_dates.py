@@ -168,7 +168,7 @@ def _mentions(question: str, tokens: tuple[str, ...]) -> list[_Mention]:
             continue
         parts = tuple(str(int(part)) if len(part) < 4 else part for part in match.groups())
         for index in range(len(tokens) - 2):
-            if (index not in claimed and tuple(str(int(t)) if t.isdigit() and len(t) < 4 else t
+            if (index not in claimed and tuple(str(int(t)) if t.isdecimal() and len(t) < 4 else t
                                                for t in tokens[index:index + 3]) == parts):
                 found.append(_Mention(index, index + 3, month, year, day, month, match.group(0)))
                 claimed.update(range(index, index + 3))
