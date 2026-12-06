@@ -17,9 +17,19 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
 - The dev replay with the find half recorded (`python -m regress.run_dev_decisions --sets freshdev --record --keep`,
   engine files at HEAD): the 507 earlier questions 0 won, 0 lost (picked 402 of 507 both, unwarned wrong 45 both);
   the 115 new are the reference's first outcomes for them. Calls
-  `regress/sets/calls/2026-12-06-round4-record-freshdev-25228.jsonl.gz`. The find half's first read through the served
-  entry, as the Sheets sidebar sends it, follows; the judge half's 110 are read only through the keep gate and at a
-  launch, totals only.
+  `regress/sets/calls/2026-12-06-round4-record-freshdev-25228.jsonl.gz`. The judge half's 110 are read only through
+  the keep gate and at a launch, totals only.
+- The find half's first read through the served entry, as the Sheets sidebar sends it (main's engine at 37220bf0,
+  `measure.py --sets freshdev --served --upload sidebar`, the 115 ids): **71 of 115 right first (61.7%), 86 after the
+  owed retry (74.8%), 93 with every Retry clicked (80.9%)**; 3 asked back after the retry. By mark: very likely right
+  22 of 24, likely right 43 of 55, likely wrong 5 of 16, very likely wrong 1 of 20, so 14 of the 79 answers marked
+  right are wrong (17.7%). The dev replay as the xlsx picks 73. Calls
+  `regress/sets/calls/2026-12-06-round4-find-freshdev-448.jsonl.gz` and `regress/sets/retry_calls/` (same name).
+  One class of the 44 first misses spans four workbooks: a count or a top few of one line's columns ("for how many
+  household sizes does the limit exceed $40,000", FD-0564; "how many grades had public enrollment over 130,000",
+  FD-0641, FD-0642; "how many years did Medicaid shortfalls top 900 million", FD-0648; "the top 3 family sizes",
+  FD-0566; "which two child count categories", FD-0548), answered with the lines counted or the one top column. The
+  program language had neither form; they are built and go through the keep gate.
 
 ## A review of the work since 2026-11-26: on questions never read the flat-table rows did not move (wtq-fresh3 748 -> 742, DataBench training's unread 368 284 -> 284) while the rows read rose (WikiTableQuestions test 742 -> 764, DataBench test 339 -> 354); statistical sheets carried (HiTab test 338 -> 378); the 2026-12-05 "never read" corrected; the keep gate keeps no churn and certifies the engine and data its runs measured (2026-12-06)
 
