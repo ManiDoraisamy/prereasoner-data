@@ -239,6 +239,28 @@
    "restore": "repo",
    "weights": "only"
   },
+  "gate-20261206": {
+   "bytes": 1699285,
+   "exclude": [
+    "prereasoner-scratch/gate/pack"
+   ],
+   "files": 64,
+   "note": "2026-12-06: the keep gate's four rule runs (regroup, named, colruns, ranksone): diffs, chains, logs, records; colruns and ranksone not kept",
+   "packed": "2026-12-06",
+   "packed_from": [
+    "prereasoner-scratch/gate"
+   ],
+   "parts": [
+    {
+     "bytes": 468152,
+     "path": "gate-20261206/part-0000.tar.zst",
+     "revision": "0465889a4b20d49b81db9009df26678c73a05539",
+     "sha256": "bd5a47246e5fad93abcb3f91a63a0cebb564872e927a351bd36f4c39ae1cef4f"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "gate-43ffd4b3": {
    "bytes": 170310,
    "exclude": [],

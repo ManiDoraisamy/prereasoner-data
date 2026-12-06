@@ -9,6 +9,68 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A review of the work since 2026-11-26: on questions never read the flat-table rows did not move (wtq-fresh3 748 -> 742, DataBench training's unread 368 284 -> 284) while the rows read rose (WikiTableQuestions test 742 -> 764, DataBench test 339 -> 354); statistical sheets carried (HiTab test 338 -> 378); the 2026-12-05 "never read" corrected; the keep gate keeps no churn and certifies the engine and data its runs measured (2026-12-06)
+
+- **The engine's first answers, read and never read** (`regress/sets/reviews/2026-12-06/scripts/never_read.py`; the keep
+  gate's base `2026-12-05-gate-605293b5` is read in totals only and its records are not committed: its calls are, in
+  ff630e45, and the script says how to replay it):
+
+  | Set | Then -> 605293b5 | Won / lost | Read while the rules were written |
+  |---|---|---|---|
+  | WikiTableQuestions test sample (1,000) | 742 -> 764 (2026-11-26-s3a) | 32 / 10 | yes, the diagnosis set since 2026-11-25 |
+  | wtq-fresh3 (1,000; 902 on the test sample's tables) | 748 -> 742 (2026-11-26-fresh3-base) | 20 / 26, p 0.46 | no |
+  | DataBench test (522) | 339 -> 354 (2026-11-26-readings) | 18 / 3 | yes, its misses read on 2026-11-26 |
+  | DataBench training's unread 368 | 284 -> 284 (2026-11-27-parts-unread-before) | 9 / 9 | no |
+  | HiTab test sample (500) | 338 -> 378 (2026-12-02-hitab) | 61 / 21 | no; its rules were found on HiTab dev |
+  | Round three's judge half (186), first / served | 102 / 128 -> 116 / 130 (2026-11-30 -> 2026-12-05) | totals only | no |
+
+  Built (a right reading listed): wtq-fresh3 851 -> 860, DataBench's unread 310 -> 311. What carried to questions never
+  read is the sheet-structure work on statistical tables (indented labels, peers, pairs, totals: HiTab, the judge
+  half); the readings written from read flat-table questions did not.
+- **Correction.** Release 605293b5's entry below calls the WikiTableQuestions and DataBench test rows "never read"; they
+  were read (WikiTableQuestions test since the stage map of 2026-11-25, DataBench test's misses one by one on
+  2026-11-26), and their gains since are on questions read while the rules were written. The rows never read are
+  wtq-fresh3's questions, DataBench training's unread 368, the HiTab test sample, the judge half and the unseen set.
+  The unseen set has been read seven times (first answers 128, 132, 120, 126, 133, 132, 137; on 2026-12-01 three reads
+  compared three commits), so its 137 holds that choice. The judge half's served answers peaked on 2026-12-01 (128,
+  133, 135, 131, 130) while its first answers rose (102, 108, 111, 113, 116).
+- **Unmarked and wrong on questions never read**, 605293b5: wtq-fresh3 129 of 1,000, DataBench's unread 50 of 368,
+  hitab-judge 30 of 296, the judge half 31 of 186.
+- **The keep gate** (`regress/run_public.py` `gate_verdict`, `gate`, `engine_hash`, `stamp_run`; `regress/run_frozen.py`;
+  `tests/test_keep_gate.py`): a change that moves first answers both ways and wins no more than it loses is churn and
+  is not kept (colruns, 2 won and 2 lost, all on hitab-judge, had been kept; it is dropped. Regroup and named moved no
+  first answer, 0 won and 0 lost each, named's unmarked wrong 240 -> 239: they land as hardenings, not gains. Not kept:
+  a rank or a grouping whose conditions leave one answer is not built (decoder `_one_answer`, from HiTab dev's
+  "single men or married men", FD-0509 and nt-13381), 10 won and 13 lost of 1,850, wtq-fresh3 4 / 8, unmarked wrong
+  240 -> 235: `gate/ranksone.diff` in the archive's group gate-20261206); the record reports what
+  production serves after the owed retry (the judge half's), never deciding on it, the retry not being repeatable;
+  each run and read stamps the engine it is measured on as it begins (`stamp.json`) and is refused if the engine
+  changes under it, and the record carries the candidate runs' stamp rather than the hash as the record is written
+  (the side-by-side record names `d9c20995`, which main's history does not hold); the hash covers the bytes of every
+  data file the weights manifest pins, from the folder the engine loads (main's `engine/data/kb_words/words.json` is
+  d2d4c49c where the manifest pins 279da3a5; the measurement wrapper loads the pinned files from a release folder, so
+  no gate measured the wrong words). Three of the gate's four sets ask about one table: a key between tables can move
+  only the judge half's 186 questions.
+- **Fresh dev's keys**, re-derived blind (every ninth of round four's 115, FD-0544 to FD-0652, and the five round-two
+  questions both written models miss): 18 of 18 hold; FD-0616 has a second reading on another tab (1,100.8 unrounded
+  against 1,090). Of the five both models miss, three are the models adding the Grand Total line (FD-0327 to FD-0329)
+  and two the grader refusing an answer's form (FD-0235's "March" for a month of a stated year, FD-0293's "202411");
+  the engine's FD-0235 answer "March" is graded wrong the same way, the only one of fresh dev's 11 month questions.
+  The keys are written and checked by one model (gemini-3.8-flash, temperature 0) reading one text rendering that
+  drops indents, number formats, hidden columns, merged spans after the first 40 and cell text past 90 characters,
+  and samples a large sheet: a question that turns on those is dropped or keyed alike twice, which leans the set to
+  questions a flat rendering answers. 0 wrong of 13 bounds round four's wrong keys under about 21% only; ten keys the
+  pipeline flagged are to be checked (FD-0110, 0172, 0274, 0437, 0438, 0439, 0482, 0484, 0528, 0529).
+- **The tail of WikiTableQuestions' queries** (`scripts/squall_shapes.py`, SQUALL's 11,276 training queries): 916 shapes
+  with columns alike, 2,006 counting the part of a cell a column is read as; nine queries in ten need the 176 commonest
+  shapes (879). Held out by table, a question's shape is held three times or more by the other tables' queries for
+  91.1% (79.2%). The never-built training questions of 2026-12-03 spread over 187 shapes, none above 5 of 3,000.
+- **Links** (the keys and joins work reviewed, its defects sent to its thread): read in 15 of 927 served dev answers (7
+  right); against the replays without links 2 won and 3 lost. The typed column head in production has 24 of its 54
+  cuts under the 0.5 floor `training/kb_tables/promote.py` now refuses, five under 1e-7; `engine/kb_columns.py`
+  `candidates` tries every table under a fired type whatever that table's score; a Decisions call that fails while
+  keys or cells are read leaves an empty result that is kept (`engine/relations.py` `ask`, the prepared table).
+
 ## The ledger of links, and keys between side-by-side tabs: fresh dev's wrong keys 13 -> 8, no right key lost on any corpus, served answers unchanged; the floor on tables under a fired type measured and not applied: SemTab's served cells 351,554 -> 347,932 right; readings a SQL readout would forbid counted and left as they are: 1 answer won, 2 lost of 1,169 dev questions (2026-12-05)
 
 DECISIONS.md, same date. Recorded calls only unless a run says it recorded.
@@ -115,7 +177,7 @@ DECISIONS.md, same date. Recorded calls only unless a run says it recorded.
   listing (adjusted or not, 2004 or 2012), or a right reading listed by accident. The part over a whole is the share
   measured and not kept on 2026-12-05 (the release entry's "Not kept").
 
-## Release 605293b5's table: no row never read moved (WikiTableQuestions and DataBench test no answer won or lost, HiTab test engine alone 379 -> 378, 2 won and 3 lost); fresh dev 429 / 455 / 465 of 507; what round three's work carried to questions never read; which count an entry quotes (2026-12-05)
+## Release 605293b5's table: no public row moved (WikiTableQuestions and DataBench test no answer won or lost, both rows read while rules were written: the 2026-12-06 review above; HiTab test engine alone 379 -> 378, 2 won and 3 lost); fresh dev 429 / 455 / 465 of 507; what round three's work carried to questions never read; which count an entry quotes (2026-12-05)
 
 - **The rows.** Fresh dev as the Sheets sidebar sends it is the release's own served run
   (`regress/sets/dev_decisions/served_runs/2026-12-05-land4/`; the rounds by id: one to FD-0208, two FD-0209 to

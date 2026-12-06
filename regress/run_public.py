@@ -853,8 +853,10 @@ def compare(run_a: str, run_b: str, name: str, system: str) -> dict:
 
 
 def engine_hash(root: Path = eval_sets.REPO) -> str:
-    """sha256 of the engine's files as a checkout holds them (tracked and untracked; ignored files, the weights the
-    manifest pins, left out): the code a gate record was measured on."""
+    """sha256 of what the engine reads as a checkout runs it: its files (tracked and untracked, ignored ones left out)
+    and the bytes of each data file its weights manifest pins, as the folder the engine loads them from holds them
+    (PREREASONER_DATA_DIR, else the checkout's engine/data; engine/config.py DATA_DIR). The manifest's hashes alone are
+    not the files: on 2026-12-06 main's engine/data held word vectors the manifest does not pin."""
     import subprocess
     names = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "engine"], cwd=root, capture_output=True, text=True, check=True).stdout
     digest = hashlib.sha256()
@@ -862,7 +864,53 @@ def engine_hash(root: Path = eval_sets.REPO) -> str:
         path = root / name
         if path.is_file():
             digest.update(name.encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
+    manifest = root / "engine" / "data" / "weights_manifest.json"
+    if manifest.exists():
+        data = Path(os.environ.get("PREREASONER_DATA_DIR") or root / "engine" / "data")
+        for name in sorted(json.loads(manifest.read_text(encoding="utf-8")).get("files", {})):
+            digest.update(name.encode("utf-8") + b"\0" + (_file_sha(data / name) if (data / name).is_file() else "absent").encode("ascii") + b"\0")
     return digest.hexdigest()
+
+
+def _file_sha(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1 << 22), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+STAMP = "stamp.json"     # beside a run's records: the engine_hash, commit and dirt it was measured on
+
+
+def stamp_run(folder: Path, root: Path = eval_sets.REPO) -> dict:
+    """Write (or confirm) the stamp of a run measured in ``folder``: the engine as it is loaded now. A run resumed on
+    other engine files than it began on is refused: its records would mix two engines."""
+    import subprocess
+    now = {"engine_hash": engine_hash(root),
+           "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip(),
+           "dirty": bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root, capture_output=True, text=True).stdout.strip())}
+    path = folder / STAMP
+    if path.exists():
+        held = json.loads(path.read_text(encoding="utf-8"))
+        if held["engine_hash"] != now["engine_hash"]:
+            raise SystemExit(f"{folder} was begun on other engine files or data than these: measure it under a new run name")
+        return held
+    folder.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(now, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return now
+
+
+def confirm_stamp(folder: Path, root: Path = eval_sets.REPO) -> None:
+    """At a run's end: the engine is still the one it began on (no file edited, no weights promoted under it)."""
+    held = json.loads((folder / STAMP).read_text(encoding="utf-8"))
+    if held["engine_hash"] != engine_hash(root):
+        raise SystemExit(f"{folder}: the engine's files or data changed while it ran; its records mix two engines")
+
+
+def run_stamp(folder: Path) -> str | None:
+    path = folder / STAMP
+    return json.loads(path.read_text(encoding="utf-8"))["engine_hash"] if path.exists() else None
 
 
 def judge_counts(base: Path, candidate: Path) -> dict:
@@ -888,15 +936,20 @@ def judge_counts(base: Path, candidate: Path) -> dict:
 
 def gate_verdict(sets: dict) -> dict:
     """The keep rule over the gate's counts (each set: questions, expected, wins, losses, unmarked wrong [base,
-    candidate]): kept when every set was read whole by both, the candidate loses no more first answers than it wins and
-    gives no more unmarked wrong answers; an accuracy gain when, kept, it wins more than it loses at p < GATE_P."""
+    candidate]): kept when every set was read whole by both, the candidate gives no more unmarked wrong answers, and it
+    either moves no first answer or wins more than it loses; an accuracy gain when, kept, it wins more than it loses at
+    p < GATE_P. A change that moves answers both ways and wins no more than it loses is churn and is not kept (review of
+    2026-12-06: a rule that won 2 and lost 2 had been kept). What production serves after the owed retry is reported
+    beside it (``served right``, the sets that hold it), never decided on: the retry is not repeatable."""
     whole = all(held["questions"] == held["expected"] for held in sets.values())
     wins, losses = sum(held["wins"] for held in sets.values()), sum(held["losses"] for held in sets.values())
     before, after = sum(held["unmarked wrong"][0] for held in sets.values()), sum(held["unmarked wrong"][1] for held in sets.values())
     p = sign_test(wins, losses)
-    kept = whole and losses <= wins and after <= before
+    kept = whole and after <= before and (wins > losses or wins + losses == 0)
     verdict = "an accuracy gain" if kept and wins > losses and p < GATE_P else "kept, no accuracy gain claimed" if kept else "not kept"
-    return {"wins": wins, "losses": losses, "sign_test_p": round(p, 4), "unmarked wrong": [before, after], "every set whole": whole, "verdict": verdict}
+    served = [held["served right"] for held in sets.values() if "served right" in held]
+    return {"wins": wins, "losses": losses, "sign_test_p": round(p, 4), "unmarked wrong": [before, after],
+            "served right": [sum(pair[0] for pair in served), sum(pair[1] for pair in served)], "every set whole": whole, "verdict": verdict}
 
 
 def gate(base: str, candidate: str, judge: tuple[str, str]) -> dict:
@@ -916,10 +969,22 @@ def gate(base: str, candidate: str, judge: tuple[str, str]) -> dict:
     reads = [Path(tag) if Path(tag).suffix == ".jsonl" else dev.ROOT / "regress" / "results" / "frozen" / tag / "progress.jsonl" for tag in judge]
     half = judge_counts(*reads)
     sets["judge half"] = {**half, "expected": len(eval_sets.fresh_judge())}
+    # the engine each side was measured on, from the stamps its runs wrote as they began (stamp_run); a side whose runs
+    # disagree mixes two engines. Runs from before the stamps (2026-12-06) have none: the record then hashes the engine
+    # as it is when the record is written, and says so.
+    stamps = {side: {run_stamp(WORK / run / name) for name in GATE} | {run_stamp(read.parent)}
+              for side, run, read in (("base", base, reads[0]), ("candidate", candidate, reads[1]))}
+    for side, held in stamps.items():
+        if len(held - {None}) > 1:
+            raise SystemExit(f"the {side}'s runs were measured on different engines: {sorted(held - {None})}")
+    measured = next(iter(stamps["candidate"] - {None}), None)
+    if measured is not None and None in stamps["candidate"]:
+        raise SystemExit("some of the candidate's runs carry no stamp: measure them again under new run names")
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=eval_sets.REPO, capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=eval_sets.REPO, capture_output=True, text=True).stdout.strip())
     record = {"date": datetime.date.today().isoformat(), "base": base, "candidate": candidate, "judge": list(judge), "commit": commit, "dirty": dirty,
-              "engine_hash": engine_hash(), "sets": sets, **gate_verdict(sets)}
+              "engine_hash": measured or engine_hash(), "hashed": "as its runs began" if measured else "as the record was written (its runs carry no stamp)",
+              "base_engine_hash": next(iter(stamps["base"] - {None}), None), "sets": sets, **gate_verdict(sets)}
     GATES.mkdir(parents=True, exist_ok=True)
     target = GATES / f"{record['date']}-{candidate}.json"
     target.write_bytes((json.dumps(record, indent=1) + "\n").encode("utf-8"))
@@ -1452,6 +1517,8 @@ def main() -> int:
           f"spend so far ${ledger.total():.2f} of ${args.cap:g}", flush=True)
     if (args.set in OWN_SETS or args.set in DEV_SAMPLES) and args.system not in FRONTIER + READERS:
         raise SystemExit(f"{args.set} is served by regress/run_dev_decisions.py --served; here only {', '.join(FRONTIER + READERS)} read it")
+    if args.system in ("engine", "prereasoner"):
+        stamp_run(target.parent)     # the engine this run reads with, before its first question
     with open(target, "a", encoding="utf-8", newline="\n") as sink:
         if args.system in ("engine", "prereasoner"):
             run_engine(args.system, items, limits, sql, sink, done, ledger, batch, args.threads)
@@ -1459,6 +1526,8 @@ def main() -> int:
             run_reader(args.system, items, sink, done, ledger, batch, args.threads, rows=args.set in READ_ROWS_SETS)
         else:
             run_frontier(args.system, items, sink, done, ledger, batch, args.threads)
+    if args.system in ("engine", "prereasoner"):
+        confirm_stamp(target.parent)
     print(("STOPPED at the cap; " if ledger.stopped else "") + f"done {args.run} {args.set} {args.system}, spend ${ledger.total():.2f}", flush=True)
     return 0
 

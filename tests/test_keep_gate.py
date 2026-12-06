@@ -30,6 +30,19 @@ def test_a_level_change_is_kept_without_claiming_a_gain():
     assert (verdict["wins"], verdict["losses"], verdict["unmarked wrong"]) == (3, 2, [45, 44])
 
 
+def test_churn_is_not_kept():
+    # review of 2026-12-06: a rule that won 2 and lost 2 on the gate's sets had been kept; answers moved both ways with
+    # no net win are noise, and each such change lands code that moves answers at random
+    assert public.gate_verdict({"a": held(2, 2, 40, 40)})["verdict"] == "not kept"
+    assert public.gate_verdict({"a": held(0, 0, 40, 39)})["verdict"] == "kept, no accuracy gain claimed"
+    assert public.gate_verdict({"a": held(0, 0, 40, 40)})["verdict"] == "kept, no accuracy gain claimed"
+
+
+def test_what_production_serves_is_reported():
+    verdict = public.gate_verdict({"a": held(1, 0, 40, 40), "judge half": {**held(0, 0, 30, 30), "served right": [130, 128]}})
+    assert verdict["served right"] == [130, 128] and verdict["verdict"] == "kept, no accuracy gain claimed", verdict
+
+
 def test_an_accuracy_gain_needs_the_sign_test():
     assert public.gate_verdict({"a": held(9, 1, 40, 40)})["verdict"] == "an accuracy gain"
     assert public.gate_verdict({"a": held(4, 1, 40, 40)})["verdict"] == "kept, no accuracy gain claimed"
@@ -80,9 +93,67 @@ def test_keeping_changed_engine_files_needs_their_gate_record():
                 assert refused, record
 
 
+def _checkout(folder):
+    root = Path(folder) / "repo"
+    (root / "engine" / "data").mkdir(parents=True)
+    (root / "engine" / "rule.py").write_text("RULE = 1\n", encoding="utf-8")
+    (root / "engine" / "data" / "weights_manifest.json").write_text(json.dumps({"files": {"words.json": "pinned"}}), encoding="utf-8")
+    (root / ".gitignore").write_text("engine/data/words.json\n", encoding="utf-8")
+    (root / "engine" / "data" / "words.json").write_text("[1]", encoding="utf-8")
+    _git(root, "init", "-q")
+    _git(root, "add", ".")
+    _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+    return root
+
+
+def test_the_hash_covers_the_data_files_the_engine_loads():
+    # 2026-12-06: main's engine/data held word vectors the manifest does not pin; the code's hash could not tell
+    import os
+    with tempfile.TemporaryDirectory() as folder:
+        root = _checkout(folder)
+        held_env = os.environ.pop("PREREASONER_DATA_DIR", None)
+        try:
+            before = public.engine_hash(root)
+            (root / "engine" / "data" / "words.json").write_text("[2]", encoding="utf-8")
+            assert public.engine_hash(root) != before
+            other = Path(folder) / "release"
+            other.mkdir()
+            (other / "words.json").write_text("[1]", encoding="utf-8")
+            os.environ["PREREASONER_DATA_DIR"] = str(other)
+            assert public.engine_hash(root) == before     # the folder the engine loads from is the one hashed
+        finally:
+            os.environ.pop("PREREASONER_DATA_DIR", None)
+            if held_env is not None:
+                os.environ["PREREASONER_DATA_DIR"] = held_env
+
+
+def test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes():
+    import os
+    with tempfile.TemporaryDirectory() as folder:
+        root = _checkout(folder)
+        held_env = os.environ.pop("PREREASONER_DATA_DIR", None)
+        try:
+            run = Path(folder) / "run"
+            stamp = public.stamp_run(run, root)
+            assert public.run_stamp(run) == stamp["engine_hash"] == public.engine_hash(root)
+            public.confirm_stamp(run, root)
+            (root / "engine" / "rule.py").write_text("RULE = 2\n", encoding="utf-8")
+            for step in (lambda: public.confirm_stamp(run, root), lambda: public.stamp_run(run, root)):
+                try:
+                    step()
+                    raise AssertionError("a run measured on two engines was accepted")
+                except SystemExit:
+                    pass
+        finally:
+            if held_env is not None:
+                os.environ["PREREASONER_DATA_DIR"] = held_env
+
+
 TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
-         test_the_judge_half_is_counted_from_two_reads, test_keeping_changed_engine_files_needs_their_gate_record]
+         test_the_judge_half_is_counted_from_two_reads, test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
+         test_what_production_serves_is_reported, test_the_hash_covers_the_data_files_the_engine_loads,
+         test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes]
 
 
 def main():

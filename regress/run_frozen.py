@@ -4,8 +4,8 @@ KnowledgeReasoner.serve inside an analysis execution context on its own request 
 KnowledgeReasoner.settled). --set unseen reads regress/sets/fresh_unseen (208 questions on 52 workbooks from sites the
 other sets do not draw on, each key reached again by a blind check); --set frozen reads regress/sets/fresh_frozen (the
 212 its review found right, read on 2026-11-28 and spent). A launch gate reads a set once; neither is read for
-development. --set judge reads regress/sets/fresh_judge (the judge half of fresh dev's third round, 186 questions on 32
-workbooks): the totals a change written from the find half is judged by, read for every such change and never
+development. --set judge reads regress/sets/fresh_judge (the judge halves of fresh dev's third and fourth rounds, 296 questions on
+52 workbooks): the totals a change written from a find half is judged by, read for every such change and never
 for development. --upload sends each workbook as a client does (run_dev_decisions.uploaded_tables): sidebar, the Google
 Sheets sidebar's payload, the tab the question was written on first and eight tabs at most; web, the web upload's,
 which refuses a workbook of more than eight worksheets. Without it the engine is given the whole file.
@@ -152,6 +152,10 @@ def main() -> int:
     with dev.capturing():
         items = load()
     progress = out / "progress.jsonl"
+    from regress.run_public import confirm_stamp, stamp_run
+    if not args.resume and (out / "stamp.json").exists():
+        (out / "stamp.json").unlink()     # a read begun again from its first question is measured on the engine loaded now
+    stamp = stamp_run(out)     # the engine this read is measured on, before its first question (the keep gate reads it)
     measured = []
     if args.resume and progress.exists():
         measured = [json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -181,8 +185,9 @@ def main() -> int:
             measured.append(row)
             if (at + 1) % 20 == 0:     # progress without outcomes
                 print(f"{at + 1}/{len(items)} {round(time.time() - started)}s", flush=True)
+    confirm_stamp(out)
     report = {"set": folder, "questions": len(items), "tag": args.tag, "date": datetime.date.today().isoformat(),
-              "upload": args.upload, "commit": commit, "dirty": dirty,
+              "upload": args.upload, "commit": commit, "dirty": dirty, "engine_hash": stamp["engine_hash"],
               "calls_batch": batch, "retry_tokens_sent": list(query_replay.tokens), "seconds": round(time.time() - started, 1),
               "totals": totals(measured)}
     READS.mkdir(parents=True, exist_ok=True)
