@@ -9,6 +9,30 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Releases 61449995 and b046dc57: a small workbook shown whole, served; 61449995's gate lost two answers to a long follow-up revising a decomposed analysis, b046dc57 took them back; every gate answer as 605293b5's but one, now right (2026-12-06)
+
+- **d7fa92b3** (the whole tables, entry below) did not deploy: Cloud Build eacd649a failed its live product suite, which
+  asked back "how many transfers in Canada?" on the hospital-transfers dataset. A reading that asks only whether a
+  linked column is blank now takes nothing from the world (61449995, DECISIONS).
+- **61449995**: engine `prereasoner-api-00473-qem` (Cloud Build 1b607fb6: build, regress-offline, runtime smoke, live
+  product suite), smoke job `prereasoner-api-release-smoke-7hbzt`, 100% through `infra/shift_traffic.sh`. Chrome gate
+  in the desktop app's browser: existing conversations 75 of 78 answers as 605293b5's, fresh 99 of 102, none failed.
+  One answer won in both passes: complex-unsold-products, "how about customers from Lyon?", Alpha, Beta, Delta,
+  Omega, right where 605293b5 answered Omega alone. Two lost in both: complex-promotions and its xlsx twin, "use the
+  top 3 products instead", eight product/customer pairs where eval.txt's three are right. The chat restates that
+  follow-up as the whole 39-word compound question revising the analysis a decomposition built; a long question was
+  decomposed only when the one selection held its answer very likely wrong, and the choice, shown the small workbook
+  whole, held its one reading likely wrong (48%).
+- **b046dc57**: a long question revising an analysis a decomposition built is decomposed again (DECISIONS). Engine
+  `prereasoner-api-00476-qal` (Cloud Build 491a6847, all its gates passed), smoke job
+  `prereasoner-api-release-smoke-l5ntk`, 100% through `infra/shift_traffic.sh`, both engine jobs on the image; chat
+  and Hosting unchanged. Chrome gate: existing 77 of 78 answers as 605293b5's, fresh 101 of 102, none failed; the one
+  moved answer in each pass is Lyon, right. The real 2.0 MB file (fresh dev's
+  `nydoh_child_adult_care_food_program.csv`) asked "How many participating sites statewide are certified as
+  breastfeeding-friendly?": 627, right; the engine's total 177.0 s (preparation wait 131.4 s), against 203 s at
+  605293b5's gate.
+- Records: the archive's groups `gate-61449995` and `gate-b046dc57` (README, each pass's captures).
+
 ## A small workbook shown whole to the reading and the choice: an accuracy gain on questions never read, 68 won and 38 lost (p 0.0046; wtq-fresh3 742 -> 763, hitab-judge 220 -> 229, DataBench training's unread 284 -> 284, the judge half's first answers 116 -> 116), unmarked wrong 240 -> 221 (2026-12-06)
 
 - **The change** (DECISIONS, same date): where a workbook's data tables hold at most 600 cells together, the reading

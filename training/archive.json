@@ -301,6 +301,26 @@
    "restore": "archive",
    "weights": "none"
   },
+  "gate-61449995": {
+   "bytes": 167148,
+   "exclude": [],
+   "files": 7,
+   "note": "the Chrome-gate record of release 61449995 (2026-12-06), driven in the desktop app's browser: the README (the passes, the two answers lost to a long follow-up revising a decomposed analysis, and Lyon won), each pass's captures (relay/NX.json existing, relay/NF.json fresh: conversation, records, thread), the worker-timer script (fast_timers.js), and the relay and its pages that carried the files",
+   "packed": "2026-12-06",
+   "packed_from": [
+    "prereasoner-scratch/gate-61449995"
+   ],
+   "parts": [
+    {
+     "bytes": 12751,
+     "path": "gate-61449995/part-0000.tar.zst",
+     "revision": "ee35f0ab09a4a2e3e48d0871b83048f298b97f21",
+     "sha256": "297a02dd5ffadef764adc4f467b117ca44bcc00e28799b9748910af389c1e6b9"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "gate-9e0cf300": {
    "bytes": 43729,
    "exclude": [],
@@ -320,6 +340,26 @@
    ],
    "restore": "archive",
    "weights": "none"
+  },
+  "gate-b046dc57": {
+   "bytes": 173759,
+   "exclude": [],
+   "files": 7,
+   "note": "the Chrome-gate record of release b046dc57 (2026-12-06), driven in the desktop app's browser: the README (the passes, every answer as 605293b5's but Lyon now right, the real file's turn), each pass's captures (relay/OX.json existing, relay/OF.json fresh: conversation, records, thread), the worker-timer script (fast_timers.js), and the relay and its pages that carried the files; the file asked is regress/sets/fresh_dev/workbooks/nydoh_child_adult_care_food_program.csv",
+   "packed": "2026-12-06",
+   "packed_from": [
+    "prereasoner-scratch/gate-b046dc57"
+   ],
+   "parts": [
+    {
+     "bytes": 12718,
+     "path": "gate-b046dc57/part-0000.tar.zst",
+     "revision": "a7a8ffd73a1164618e588274b8d141d087554f94",
+     "sha256": "0e3a98ea04033398a1912e5a83a89bf6a6469ca50a34096d640733d3205faf7a"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
   },
   "gate-dfc6a379": {
    "bytes": 159801,
