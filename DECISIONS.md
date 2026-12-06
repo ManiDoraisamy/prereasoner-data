@@ -5,6 +5,23 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A reading that asks only whether a linked column is blank takes nothing from the world (2026-12-06)
+
+Release d7fa92b3's live product suite failed one demo follow-up: "how many transfers in Canada?" over the hospital
+transfers sheet was asked back ("No rows in your data match this question"). Shown the sheet whole, the choice read it
+as the total on Toronto General's line where the hospital's country is blank (the knowledgebase matches two of the
+three hospitals, not Toronto General): 8, right. But the reading names `hospital → country`, a column the request's
+links reach, so the serving host did not take it as the upload's answer (`engine/routing.py upload_answers_alone`) and
+consulted the world route, which filtered on Canada, met the same blank and kept no line.
+
+- **Read by value** (`engine/program/language.py` `columns_of(by_value=True)`, `engine/sql_rank.py`
+  `PoolSelection.reaches_world`): a reached column a reading asks only whether a cell is blank (`IsBlank`, either way)
+  takes no world value: it reads where the links found none. The reading reaches the world when it reads a value of a
+  reached column anywhere, as before.
+- Routing only (`upload_answers_alone` is `reaches_world`'s one reader): the Decisions path's records do not change. Of
+  the 1,433 dev questions' decided readings (the references' read-as), this one alone reads a linked column only as
+  blank. A correctness hardening, not an accuracy gain.
+
 ## A small workbook is shown whole to the reading and the choice (2026-12-06)
 
 The Decisions path's reading and choice saw a workbook as its columns' headers and three example cells each

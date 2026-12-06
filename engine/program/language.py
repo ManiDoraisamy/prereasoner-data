@@ -794,12 +794,15 @@ def form_of(program: Program) -> str:
     return SHOW if isinstance(program, Show) else AGG if isinstance(program, Agg) else RANK if isinstance(program, Rank) else CHECK if isinstance(program, Check) else CALC
 
 
-def columns_of(program: Program) -> frozenset[Col]:
+def columns_of(program: Program, *, by_value: bool = False) -> frozenset[Col]:
     """Every column a program names, wherever it names it: its figure, its keys, its conditions, its order, either
-    side of a calc or a check."""
+    side of a calc or a check. by_value: only the columns it reads a value of, not one it asks only whether a cell is
+    blank (IsBlank reads no value of its column)."""
     found: set[Col] = set()
 
     def walk(node) -> None:
+        if by_value and isinstance(node, IsBlank):
+            return
         if isinstance(node, Col):
             found.add(node)
         elif is_dataclass(node) and not isinstance(node, type):

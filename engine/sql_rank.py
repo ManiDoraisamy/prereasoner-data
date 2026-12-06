@@ -350,14 +350,18 @@ class PoolSelection:
         return to_plan(self.programs[index], self.catalog, slug)
 
     def reaches_world(self, index: int) -> bool:
-        """Whether pool member ``index``'s program reads a column the request's links reach in the knowledgebase
-        (engine/program/catalog.py Catalog.reached), rather than the upload's own cells alone. A selection that holds
-        no workbook reaches nothing."""
+        """Whether pool member ``index``'s program reads a value of a column the request's links reach in the
+        knowledgebase (engine/program/catalog.py Catalog.reached), rather than the upload's own cells alone. A reached
+        column it asks only whether a cell is blank (columns_of by_value) takes no world value: it reads where the
+        links found none, and a world route meets the same blank ("how many transfers in Canada?" read as Toronto
+        General's line whose hospital has no country in the knowledgebase was sent to the world route, which filtered
+        on Canada, kept no line and asked back: release d7fa92b3's live product suite). A selection that holds no
+        workbook reaches nothing."""
         from engine.program.language import columns_of
 
         if self.catalog is None:
             return False
-        return any(self.catalog.reached(column) for column in columns_of(self.programs[index]))
+        return any(self.catalog.reached(column) for column in columns_of(self.programs[index], by_value=True))
 
     def own_names(self) -> list[dict]:
         """The compiled workbook's own columns as the planner's column records ({"table", "name"}): each tab's columns

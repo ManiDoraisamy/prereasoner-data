@@ -512,7 +512,7 @@ def test_a_reading_of_the_uploads_own_columns_takes_nothing_from_the_world() -> 
     an amount in another currency), anywhere in it and through a key too, does. Until 2026-11-28 the world routes took
     any question whose words named a place or a world type before the upload was read ("how many orders came from
     Paris" over a sheet whose City cells say Paris was joined to the knowledgebase)."""
-    from engine.program.language import Agg, Calc, Col, Equals, columns_of
+    from engine.program.language import Agg, Calc, Col, Equals, IsBlank, columns_of
     from engine.program.names import MINUS, SUM
     from engine.routing import upload_answers_alone
     from engine.sql_candidate import ScoredQuery
@@ -534,7 +534,11 @@ def test_a_reading_of_the_uploads_own_columns_takes_nothing_from_the_world() -> 
     filtered = Agg(SUM, amount, "t0", (Equals(country, "france"),))
     converted = Agg(SUM, usd, "t0")
     one_side = Calc(Agg(SUM, amount, "t0"), MINUS, filtered)
-    programs = (own, filtered, converted, one_side)
+    # a reached column asked only whether it is blank takes no world value: where the links found no country, a world
+    # route filtering on one keeps no line ("how many transfers in Canada?" over Toronto General's line, d7fa92b3)
+    unmatched = Agg(SUM, amount, "t0", (Equals(city, "toronto"), IsBlank(country)))
+    unmatched_or_valued = Agg(SUM, amount, "t0", (IsBlank(country), Equals(country, "canada")))
+    programs = (own, filtered, converted, one_side, unmatched, unmatched_or_valued)
     schema = [{"name": name, "table": "orders"} for name in ORDERS["columns"]]
 
     def selection(selected, warned=False):
@@ -543,6 +547,9 @@ def test_a_reading_of_the_uploads_own_columns_takes_nothing_from_the_world() -> 
     question = "total amount for gold customers in Paris"
     assert not selection(0).reaches_world(0)
     assert all(selection(index).reaches_world(index) for index in (1, 2, 3))
+    assert not selection(4).reaches_world(4) and upload_answers_alone(question, selection(4), schema), "a reached column read only as blank"
+    assert selection(5).reaches_world(5), "a reached column read as blank and by its value elsewhere still takes the value"
+    assert columns_of(unmatched) == {amount, city, country} and columns_of(unmatched, by_value=True) == {amount, city}
     assert upload_answers_alone(question, selection(0), schema)
     assert upload_answers_alone(question, selection(0, warned=True), schema), "a warned reading is still the reader's"
     assert not any(upload_answers_alone(question, selection(index), schema) for index in (1, 2, 3))
