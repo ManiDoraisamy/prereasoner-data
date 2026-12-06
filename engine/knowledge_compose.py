@@ -646,7 +646,7 @@ class ComposedKnowledgeQuery:
         dataset_semantics=(),
     ):
         """Fuse planner-selected leaf ASTs and execute one dual-emitter snapshot."""
-        from engine.decomposition import build_decomposed_plan, shown_output
+        from engine.decomposition import DECOMPOSED_MODEL, build_decomposed_plan, shown_output
         from engine.deterministic.context import (
             current_analysis_context,
             current_execution_record,
@@ -682,7 +682,7 @@ class ComposedKnowledgeQuery:
             "question": question,
             "as_of": as_of,
             "error": None,
-            "model": "engine - decomposed typed AST",
+            "model": DECOMPOSED_MODEL,
             "decomposition": decomposition,
             "deterministic": {
                 key: value

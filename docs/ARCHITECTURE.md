@@ -464,7 +464,9 @@ Only the retry (step 8 below) runs a query a model wrote.
    coordinates the runner-up answer reads differently), `sure` (at `T_SURE` or more), or `erred` (the likeliest, when
    it is very likely wrong: nothing is decided, so compose or a world join may answer it). A question longer than
    `decomposition.ONE_QUERY_WORDS` (30) words whose answer is very likely wrong asks, in an analysis, for the
-   decomposition proposal (`decomposition.declined_compound`); one it answers is answered.
+   decomposition proposal (`decomposition.declined_compound`); one it answers is answered. One that revises an
+   analysis a decomposition built asks for its decomposition again, and nothing is read for it
+   (`decomposition.revises_decomposition`).
 8. Any other erred answer is owed its retry (`engine/retry.py`): Gemini 4 Neon (`engine/llm.py:write_query`, the
    Developer API, low thinking) reads the workbook the Decisions path reads (`TableQuery.workbook`: each compiled
    table with the columns the request's links reach, `retry.workbook_tables`; columns typed by their cells, row

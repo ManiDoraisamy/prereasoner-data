@@ -136,6 +136,10 @@ def validate_decomposition(value: object) -> dict[str, Any] | None:
 # is answered: three of the 896 dev questions (31, 32 and 36 words) are, two of them right; the multi-goal prompts
 # the shipped complex datasets ask have 39 to 44.
 ONE_QUERY_WORDS = 30
+# The model a decomposed answer is served under (``ComposedKnowledgeQuery._serve_decomposition``), kept with the
+# analysis revision it answers (engine/conversations.py begin_analysis reads it back).
+DECOMPOSED_MODEL = "engine - decomposed typed AST"
+_COMPOUND = {"reason": "a question this long is read as a compound question, never as one query"}
 
 
 def one_query_length(question) -> bool:
@@ -143,16 +147,32 @@ def one_query_length(question) -> bool:
     return len(re.findall(r"[^\W_]+", str(question))) <= ONE_QUERY_WORDS
 
 
+def revises_decomposition(question) -> bool:
+    """Whether ``question`` is longer than one query answers and revises an analysis a decomposition built (the
+    request's analysis context, engine/deterministic/context.py ``decomposed``). The chat restates a follow-up to a
+    compound analysis ("use the top 3 products instead") as the whole compound question; it is the decomposition's
+    revision and is decomposed again, never replaced by one reading, whatever that reading's mark: shown a small
+    workbook whole, the choice held the restated question's one reading likely wrong (48%) where it had held it very
+    likely wrong, and the compound workbook was replaced by a wrong list (release 61449995's gate, 2026-12-06)."""
+    from engine.deterministic.context import current_analysis_context
+
+    context = current_analysis_context()
+    return context is not None and context.decomposed and not one_query_length(question)
+
+
 def declined_compound(selection, question) -> dict[str, Any] | None:
     """The decomposition a long question needs, or None.
 
     A question longer than ``ONE_QUERY_WORDS`` words whose answer the one own-data selection
     (engine/tables.py:TableQuery.select_query) holds very likely wrong is read as the bounded subquestions of a
-    decomposition proposal instead, each short enough to read; one it answers is answered. A short one is retried
-    (engine/retry.py), never asked about."""
+    decomposition proposal instead, each short enough to read; one it answers is answered. A long question that
+    revises a decomposed analysis needs its decomposition whatever the selection (``revises_decomposition``). A
+    short one is retried (engine/retry.py), never asked about."""
+    if revises_decomposition(question):
+        return dict(_COMPOUND)
     if selection is None or selection.selected is not None or one_query_length(question):
         return None
-    return {"reason": "a question this long is read as a compound question, never as one query"}
+    return dict(_COMPOUND)
 
 
 def leaf_candidates(selection):
@@ -183,6 +203,8 @@ def search_probe(planner, tables, question) -> SearchProbe:
     try:
         norm, inferred_fks = planner.ingest(tables)
         schema, _, _tablemap = planner.schema(norm, inferred_fks)
+        if revises_decomposition(question):
+            return SearchProbe(declined_compound(None, question), None, tuple(schema))
         selection = planner.select_query(question, norm)
         required = declined_compound(selection, question)
         return SearchProbe(required, None if required is not None else selection, tuple(schema))

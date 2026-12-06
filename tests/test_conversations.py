@@ -745,6 +745,56 @@ def test_modify_reclaims_abandoned_pending_rows_without_reusing_failed_numbers()
                for statement, _ in cursor.statements)
 
 
+def test_modify_says_whether_a_decomposition_built_the_revision_it_revises():
+    """Release 61449995's Chrome gate (2026-12-06): a long follow-up revising a decomposed compound analysis was
+    answered by one reading in its place. The reservation reads the model the revised revision was answered under, so
+    the server can have that question decomposed again (engine/decomposition.py revises_decomposition); a create, and
+    a modify of an analysis one reading answered, are not."""
+    from engine.decomposition import DECOMPOSED_MODEL
+    from engine.tables import PROGRAM_MODEL
+
+    def reserve(spec, model):
+        class Cursor:
+            def __init__(self):
+                self.one = None
+                self.rows = []
+
+            def execute(self, statement, params=None):
+                text = str(statement)
+                if 'SELECT c.source_hash, c.dataset_version' in text:
+                    self.one = ("7" * 64, 3)
+                elif "SELECT a.slug" in text:
+                    self.one = ("top_pairs", "the top pairs", 22, False)
+                elif "SELECT response->>%s" in text:
+                    assert params == ("model", "a_" + "1" * 32, 22, "complete"), params
+                    self.one = (model,) if model is not None else None
+                elif "SELECT COUNT(*)" in text and 'FROM "chat"."analysis_revision"' in text:
+                    self.one = (22, 22)
+                elif 'SELECT COUNT(*) FROM "chat"."analysis"' in text:
+                    self.one = (0,)
+                elif 'SELECT slug FROM "chat"."analysis"' in text:
+                    self.rows = []
+
+            def fetchone(self):
+                return self.one
+
+            def fetchall(self):
+                return self.rows
+
+        with patch.object(conversations, "_pg", return_value=_Connection(Cursor())), \
+                patch.object(conversations, "_new_analysis_id", return_value="a_" + "3" * 32):
+            return conversations.begin_analysis(
+                "user", "c_" + "2" * 32, spec, "use the top 3 products instead",
+                request_input_hash="8" * 64, request_source_hash="7" * 64,
+            )
+
+    modify = {"action": "modify", "slug": "top_pairs", "analysis_id": "a_" + "1" * 32}
+    assert reserve(modify, DECOMPOSED_MODEL)["decomposed"] is True
+    assert reserve(modify, PROGRAM_MODEL)["decomposed"] is False
+    assert reserve(modify, None)["decomposed"] is False
+    assert reserve({"action": "create", "slug": "top_pairs"}, DECOMPOSED_MODEL)["decomposed"] is False
+
+
 def test_modify_renames_the_analysis_in_place_without_its_dropped_filter():
     """Chrome gate, 2026-10-02: 25 of 60 follow-ups in older conversations showed a name holding an
     older filter ("orders in paris" over a Lyon answer). A modify may carry the stored name less some
@@ -966,6 +1016,7 @@ TESTS = [
     test_analysis_reservation_uses_the_effective_request_input_hash,
     test_analysis_reservation_rejects_a_superseded_source_snapshot,
     test_modify_reclaims_abandoned_pending_rows_without_reusing_failed_numbers,
+    test_modify_says_whether_a_decomposition_built_the_revision_it_revises,
     test_modify_renames_the_analysis_in_place_without_its_dropped_filter,
     test_failed_modify_keeps_a_zero_payload_revision_tombstone,
     test_decomposition_probe_cancels_its_empty_revision_without_a_gap,

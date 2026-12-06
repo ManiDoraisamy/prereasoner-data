@@ -31,6 +31,7 @@ from decimal import Decimal
 
 from engine import config
 from engine.auth import is_api_principal
+from engine.decomposition import DECOMPOSED_MODEL
 from engine.analysis import (
     MAX_ANALYSIS_SNAPSHOT_BYTES,
     AnalysisConflict,
@@ -442,7 +443,9 @@ def _renamed_analysis(cur, conversation_id, analysis_id, stored, requested):
 
 def begin_analysis(user_id, conversation_id, spec, question, *, request_input_hash,
                    request_source_hash):
-    """Reserve one create/modify revision and return its server-owned descriptor."""
+    """Reserve one create/modify revision and return its server-owned descriptor, with ``decomposed``: whether the
+    answered revision a modify revises was built by a decomposition (engine/decomposition.py DECOMPOSED_MODEL). The
+    server takes ``decomposed`` off before the descriptor reaches the client (engine/server.py)."""
     action = spec["action"]
     if action not in {"create", "modify"}:
         raise AnalysisError("only create or modify starts an analysis revision")
@@ -494,9 +497,17 @@ def begin_analysis(user_id, conversation_id, spec, question, *, request_input_ha
                 (analysis_id, conversation_id, slug),
             )
             revision = 1
+            decomposed = False
         else:
             analysis_id = spec.get("analysis_id")
             row = _owned_analysis(cur, user_id, conversation_id, analysis_id, lock=True)
+            # Whether a decomposition built the answered revision this one revises: a long question revising it is
+            # decomposed again (engine/decomposition.py revises_decomposition).
+            cur.execute('SELECT response->>%s FROM "chat"."analysis_revision" '
+                        'WHERE analysis_id = %s AND revision = %s AND status = %s',
+                        ("model", analysis_id, int(row[2] or 0), "complete"))
+            answered = cur.fetchone()
+            decomposed = answered is not None and answered[0] == DECOMPOSED_MODEL
             slug = str(row[0])
             requested = canonical_analysis_slug(spec["slug"])
             if requested != slug:
@@ -519,7 +530,7 @@ def begin_analysis(user_id, conversation_id, spec, question, *, request_input_ha
         )
         conn.commit()
         return {"analysis_id": analysis_id, "slug": slug, "revision": revision,
-                "dataset_version": dataset_version, "action": action, "stale": False}
+                "dataset_version": dataset_version, "action": action, "stale": False, "decomposed": decomposed}
     except Exception:
         conn.rollback()
         raise

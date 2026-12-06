@@ -923,6 +923,7 @@ class H(BaseHTTPRequestHandler):
                 enrichment=enrichment, dataset_semantics=semantics,
             )
             emit = provenance_context.wrap_emitter(emitter(uid, req.get("jobId")))
+            decomposed = False
             if analysis_spec:
                 try:
                     analysis = begin_analysis(
@@ -943,6 +944,8 @@ class H(BaseHTTPRequestHandler):
                     self._send(404, json_dumps({"error": "analysis not found"})); return
                 except AnalysisError as exc:
                     self._send(400, json_dumps({"error": str(exc)})); return
+                # The server's own: a long question revising a decomposed analysis is decomposed again.
+                decomposed = bool(analysis.pop("decomposed", False))
                 analysis_user = sub
                 analysis_conversation = conv
                 emit = analysis_emitter(emit, analysis)
@@ -959,7 +962,7 @@ class H(BaseHTTPRequestHandler):
                     analysis_execution_context, enforce_execution_response,
                 )
                 with analysis_execution_context(
-                    analysis, conv, execution_mode=req.get("use")
+                    analysis, conv, execution_mode=req.get("use"), decomposed=decomposed,
                 ), request_timing.span("serve"):
                     active = table_name(req["active_sheet"]) if req.get("active_sheet") else None
                     if req.get("retry"):

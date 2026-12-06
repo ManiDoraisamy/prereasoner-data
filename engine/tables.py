@@ -825,9 +825,13 @@ class TableQuery:
         sch, colidx, tablemap = self.schema(norm, fks)
         graph = SchemaGraph.from_planner(sch, fks)
         declined = check = None
+        from engine.decomposition import revises_decomposition
+
         with scratch_database():
             try:
-                candidate, result, err, selection = self._serve_ast(question, norm, tablemap)
+                # A long question revising a decomposed analysis is decomposed again, never read as one query.
+                candidate, result, err, selection = ((None, None, None, None) if revises_decomposition(question)
+                                                     else self._serve_ast(question, norm, tablemap))
             except LLMUnavailable:
                 raise                                # the path does not answer from a reading the API did not make
             except Exception as exc:

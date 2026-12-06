@@ -5,6 +5,28 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A long question that revises a decomposed analysis is decomposed again (2026-12-06)
+
+Release 61449995's Chrome gate, both passes: after "Find the top 2 products by revenue and the top 3 customers by
+total spend, then list each customer-product pair where that customer has never bought that product ..." (answered by
+its decomposition, right), the follow-up "use the top 3 products instead" reached the engine restated by the chat as
+the whole 39-word compound question, revising that analysis. A long question is decomposed only when the one own-data
+selection holds its answer very likely wrong (`engine/decomposition.py declined_compound`). Shown the small workbook
+whole, the choice held the question's one reading ("the different combinations of product name and customer name
+where product_id is other than 3") likely wrong, 48%, where it had held it very likely wrong; so that reading was
+served, a wrong list of eight pairs, in place of the decomposition's workbook (complex-promotions and its xlsx twin;
+right on 605293b5).
+
+- **Revised as it was built** (`engine/decomposition.py` `revises_decomposition`, `DECOMPOSED_MODEL`): a question
+  longer than `ONE_QUERY_WORDS` words that revises an analysis whose answered revision a decomposition built asks for
+  its decomposition again, whatever its one reading's mark, and nothing is read for it (`engine/tables.py`
+  `TableQuery.serve`, `search_probe`). The reservation reads the model the revised revision was answered under
+  (`engine/conversations.py begin_analysis`, `decomposed`); the server passes it to the analysis context
+  (`engine/deterministic/context.py`) and keeps it from the client's descriptor (`engine/server.py`).
+- A short revision, a new analysis, and a revision of an analysis one reading answered are read as before. No dev
+  question revises an analysis: the Decisions path's records do not change. A correctness hardening, not an accuracy
+  gain.
+
 ## A reading that asks only whether a linked column is blank takes nothing from the world (2026-12-06)
 
 Release d7fa92b3's live product suite failed one demo follow-up: "how many transfers in Canada?" over the hospital

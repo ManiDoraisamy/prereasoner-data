@@ -76,7 +76,8 @@ read-as line as evidence), ranked by that probability; the decided candidate as 
 `warned`, and the coordinates the runner-up answer reads differently as `uncertain`); the likeliest one as
 `erred` when its answer is most likely wrong. A question longer than 30 words
 ([`engine/decomposition.py:ONE_QUERY_WORDS`](../engine/decomposition.py)) whose answer is most likely wrong asks, in
-an analysis, for the decomposition proposal; one it answers is answered.
+an analysis, for the decomposition proposal; one it answers is answered. One that revises an analysis a
+decomposition built asks for its decomposition again, and nothing is read for it.
 
 ## Stage 5 - serve, warn or ask
 

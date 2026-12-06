@@ -2479,6 +2479,33 @@ def test_a_long_question_the_path_asks_back_asks_for_the_decomposition():
     assert short["check"]["state"] == "erred" and "clarify" not in short and not short.get("decomposition_required"), short
 
 
+def test_a_long_question_revising_a_decomposed_analysis_is_decomposed_again():
+    """Release 61449995's Chrome gate (2026-12-06): "use the top 3 products instead", after a decomposed compound answer,
+    reached the engine restated as the whole 39-word compound question. Shown the small workbook whole, the choice held
+    its one reading likely wrong (48%) where it had held it very likely wrong, so the path served that reading, a wrong
+    list, in place of the decomposition's workbook (right on 605293b5). A long question revising an analysis a
+    decomposition built asks for its decomposition again, however its one reading would be marked, and nothing is read
+    for it. Contrasts: the same question revising an analysis one reading built is answered, and a short question
+    revising a decomposed analysis is answered."""
+    from engine.decomposition import ONE_QUERY_WORDS, search_probe
+    from engine.deterministic.context import analysis_execution_context
+
+    long_question = " ".join(["the total amount for East"] * (ONE_QUERY_WORDS // 5 + 1))
+    planner = _hermetic_planner()
+    with analysis_execution_context(None, "c_" + "3" * 32, decomposed=True):
+        revised, transport = _decided(_choice(0.9), lambda: planner.serve(_orders_request(), long_question))
+        probe = search_probe(planner, _orders_request(), long_question)
+    assert not transport.bodies, "a revised compound question is read as its decomposition, not as one query"
+    assert revised["decomposition_required"] and revised["error"] is None and revised["result"] is None, revised
+    assert probe.decomposition_required and probe.selection is None, probe
+    with analysis_execution_context(None, "c_" + "4" * 32):
+        answered, _ = _decided(_choice(0.9), lambda: planner.serve(_orders_request(), long_question))
+    assert answered["valid"] and answered["result"]["rows"] and not answered.get("decomposition_required"), answered
+    with analysis_execution_context(None, "c_" + "5" * 32, decomposed=True):
+        short, _ = _decided(_choice(0.9), lambda: planner.serve(_orders_request(), "total amount for East"))
+    assert short["valid"] and short["result"]["rows"] and not short.get("decomposition_required"), short
+
+
 def test_the_decisions_paths_reading_certifies_its_calculation_but_a_conversion_it_could_not_make():
     """The calculation registry reads the request's schema and the Decisions path's programs read its store tables, so
     the registry never found a commission, a ratio or a currency filter in the path's query: every answer it detected
@@ -2641,6 +2668,7 @@ TESTS = [
     test_an_answer_is_served_with_its_mark_one_of_four_levels,
     test_an_analysis_runs_the_chosen_program_on_both_emitters,
     test_a_long_question_the_path_asks_back_asks_for_the_decomposition,
+    test_a_long_question_revising_a_decomposed_analysis_is_decomposed_again,
     test_the_decisions_paths_reading_certifies_its_calculation_but_a_conversion_it_could_not_make,
     test_the_store_shares_the_request_database_with_a_table_named_like_its_own,
     test_the_guard_reads_keywords_outside_quoted_names_and_literals,
@@ -2740,6 +2768,7 @@ NEEDS_TORCH = (
     test_an_answer_is_served_with_its_mark_one_of_four_levels,
     test_an_analysis_runs_the_chosen_program_on_both_emitters,
     test_a_long_question_the_path_asks_back_asks_for_the_decomposition,
+    test_a_long_question_revising_a_decomposed_analysis_is_decomposed_again,
     test_the_decisions_paths_reading_certifies_its_calculation_but_a_conversion_it_could_not_make,
     test_the_store_shares_the_request_database_with_a_table_named_like_its_own,
     test_one_question_is_answered_once_per_request,

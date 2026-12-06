@@ -15,6 +15,9 @@ class AnalysisExecutionContext:
     revision: int
     dataset_version: str | None
     execution_mode: str | None = None
+    # The revision revises an analysis whose answered revision a decomposition built (engine/conversations.py
+    # begin_analysis, engine/decomposition.py revises_decomposition).
+    decomposed: bool = False
 
 
 _CURRENT: ContextVar[AnalysisExecutionContext | None] = ContextVar(
@@ -47,6 +50,7 @@ def analysis_execution_context(
     conversation_id: str,
     *,
     execution_mode: str | None = None,
+    decomposed: bool = False,
 ) -> Iterator[AnalysisExecutionContext | None]:
     # Direct requests have no workbook catalog entry. Give every direct request a
     # transient slug so the deployment's auto policy can prefer Python for small,
@@ -64,6 +68,7 @@ def analysis_execution_context(
             else None
         ),
         execution_mode=execution_mode,
+        decomposed=decomposed,
     )
     token = _CURRENT.set(context)
     record_token = _EXECUTION_RECORD.set(None)
