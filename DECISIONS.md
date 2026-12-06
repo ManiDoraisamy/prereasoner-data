@@ -5,6 +5,26 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A small workbook is shown whole to the reading and the choice (2026-12-06)
+
+The Decisions path's reading and choice saw a workbook as its columns' headers and three example cells each
+(`engine/program/closed.py` `sheet_state`). Readings whose answers only the lines tell apart read alike to the choice:
+two lines under one heading or another, a score written "3-1", a team's totals line beside its players, the line a
+superlative lands on. A person who checks an answer against the sheet reads its lines.
+
+- **Shown whole** (`engine/program/closed.py` `whole_tables`, `WHOLE_CELLS`, `WHOLE_CELL_CHARS`): where a workbook's
+  data tables hold at most 600 cells together (each table's lines times its columns, at most `MAX_COLUMNS`), STATE
+  carries `lines`: each table line by line, each cell as the sheet wrote it (to 40 characters), and each line with the
+  headings it stands under where the sheet prints any. Both the reading record (`reading_record`) and the choice
+  record (`choice_record`) carry it, and the choice's instruction says STATE gives each table whole
+  (`CHOICE_INSTRUCTION_WHOLE`). A larger workbook keeps its examples and is asked as before.
+- The workbook is counted whole: it is shown whole or by its examples, never one table of it whole.
+- Nothing else changes: the engine builds every candidate, the Decisions API returns probabilities over them, the
+  answer's mark is the choice's own probability.
+- Cost: on WikiTableQuestions-sized tables a Decisions call's input grows by about a sixth (wtq-fresh3: 3,331 -> 3,918
+  tokens a call).
+- **Measured** (the keep gate, questions never read: an accuracy gain): spider/results/RESULTS.md, same date.
+
 ## Tabs that list the same things side by side are not keyed by their figures; tables under a fired type stay tried whatever the head gives them (2026-12-05)
 
 The ledger of links (`regress/link_ledger.py`: each workbook's joined columns, keys and linked answers beside the

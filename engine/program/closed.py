@@ -520,8 +520,12 @@ class ReadingRecord:
 def reading_record(question: str, named: NamedReading, catalog: Catalog, active_sheet: str | None = None) -> ReadingRecord:
     """The reading record of a question over the stock reading (engine/program/stock.py): one question per slot with two
     options or more, the stock reading's best first (at most OPTIONS_MOST; VALUE_OPTIONS_MOST for the value slot), then the
-    added questions. Options are keyed o00, o01, ... in that order. active_sheet: the client's tab in view (sheet_state)."""
+    added questions. Options are keyed o00, o01, ... in that order. active_sheet: the client's tab in view (sheet_state).
+    A small workbook is shown whole, line by line (whole_tables), as the choice is shown it."""
     state = sheet_state(catalog, question, active_sheet)
+    whole = whole_tables(catalog)
+    if whole:
+        state = {**state, "lines": whole}
     # every column by its header, the ones STATE leaves out of a wide table (MAX_COLUMNS) too: an option names its column
     columns = {**{f"{table.id}.{position}": {"header": column.name} for table in catalog.tables for position, column in enumerate(table.columns)},
                **{c["id"]: c for t in state["workbook"] for c in t["columns"]}, **_section_columns(catalog)}
@@ -1256,6 +1260,14 @@ CHOICE_INSTRUCTION = ("STATE describes the person's spreadsheet. Each option is 
                       "returns. Choose the reading whose answer answers the question exactly as asked, keeping every filter, "
                       "period and grouping it states. Choose none when no reading does.")
 CHOICE_NONE = "None of these readings answers the question as asked."
+# The choice saw each column's header and three example cells, so readings whose answers only the lines tell apart read
+# alike to it ("which game had the greatest score difference", a line standing under one heading or another). A small
+# workbook is shown to it whole (whole_tables), and STATE says so; a choice over a larger one is asked as before.
+CHOICE_INSTRUCTION_WHOLE = CHOICE_INSTRUCTION.replace(
+    "STATE describes the person's spreadsheet.",
+    "STATE describes the person's spreadsheet and, under \"lines\", gives each of its tables whole: every line's cells in its "
+    "columns' order, with the headings a line stands under where the sheet prints any.", 1)
+WHOLE_CELLS, WHOLE_CELL_CHARS = 600, 40      # a workbook whose tables hold at most this many cells together is shown whole
 READ_AS_CHARS = 300
 PREVIEW_ROWS, PREVIEW_CELL, PREVIEW_CHARS = 3, 40, 160
 
@@ -1274,7 +1286,30 @@ def choice_record(catalog: Catalog, question: str, listed: Sequence[tuple[str, S
     r00 is the first, at most CHOOSE_K, and none. active_sheet: the client's tab in view (sheet_state)."""
     criteria = {f"r{at:02d}": f"{read_as[:READ_AS_CHARS]} -> answer: {preview(rows)}" for at, (read_as, rows) in enumerate(listed[:CHOOSE_K])}
     criteria[NONE] = CHOICE_NONE
-    return sheet_state(catalog, question, active_sheet), {"reading": {"instructions": CHOICE_INSTRUCTION, "criteria": criteria}}
+    state = sheet_state(catalog, question, active_sheet)
+    whole = whole_tables(catalog)
+    if whole:
+        state = {**state, "lines": whole}
+    return state, {"reading": {"instructions": CHOICE_INSTRUCTION_WHOLE if whole else CHOICE_INSTRUCTION, "criteria": criteria}}
+
+
+def whole_tables(catalog: Catalog) -> dict[str, list]:
+    """Each data table line by line, every cell as the sheet wrote it (to WHOLE_CELL_CHARS), where the workbook's tables
+    hold at most WHOLE_CELLS cells together: the choice checks an answer against the lines, as a reader of the sheet
+    would. A table whose lines stand under headings gives each line as its headings, outermost first, and its cells,
+    since a reading names them ("under ..."). Empty for a larger workbook, which keeps its examples only."""
+    data = [table for table in catalog.tables if table.kind in (KIND_TABLE, KIND_FAMILY) and table.lines]
+    widths = {table.id: min(len(table.columns), MAX_COLUMNS) for table in data}
+    if not data or sum(len(table.lines) * widths[table.id] for table in data) > WHOLE_CELLS:
+        return {}
+    out: dict[str, list] = {}
+    for table in data:
+        cells = [[(table.written[position][at] or "")[:WHOLE_CELL_CHARS] for position in range(widths[table.id])] for at in range(len(table.lines))]
+        if any(line.section for line in table.lines):
+            out[table.id] = [{"under": [" ".join(band.split())[:WHOLE_CELL_CHARS] for band in line.section], "cells": row} for line, row in zip(table.lines, cells)]
+        else:
+            out[table.id] = cells
+    return out
 
 
 def answer_key(rows: Sequence[Sequence]) -> str:

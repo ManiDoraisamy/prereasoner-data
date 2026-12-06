@@ -748,12 +748,40 @@ def test_value_sets_ask_about_the_likeliest_values() -> None:
     assert fused.reading.scores[names[0]] > 0 and fused.reading.scores[names[1]] > 0
 
 
+def test_the_reading_and_the_choice_read_a_small_workbook_whole() -> None:
+    """The choice saw each column's header and three example cells, so two readings whose answers only the lines tell
+    apart ("which game had the greatest score difference", a line under one heading or another) read alike to it. A
+    workbook whose tables hold at most WHOLE_CELLS cells together is shown to the choice line by line, each line with the
+    headings it stands under where the sheet prints any (the reading call keeps its examples); a larger one keeps its
+    examples only and is asked as before."""
+    from engine.program.closed import CHOICE_INSTRUCTION, CHOICE_INSTRUCTION_WHOLE, WHOLE_CELLS, whole_tables
+    small = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Games", "rows": [["Game", "Score", "Note"], ["A", "3-1", None], ["B", "7-0", "away"]]}]})))
+    state, questions = choice_record(small, "which game had the greatest score difference", [("r", [("B",)])])
+    assert state["lines"] == {small.tables[0].id: [["A", "3-1", ""], ["B", "7-0", "away"]]} and "lines" not in sheet_state(small, "q"), "a blank cell reads empty"
+    assert questions["reading"]["instructions"] == CHOICE_INSTRUCTION_WHOLE != CHOICE_INSTRUCTION
+    banded = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Rates", "rows": [
+        ["Group", "Rate"], ["Age", None], ["15 to 24", 12.5], ["25 to 44", 9.0], ["Sex", None], ["Men", 10.0], ["Women", 11.0]]}]})))
+    lines, table = whole_tables(banded)[banded.tables[0].id], banded.tables[0]
+    sectioned = any(line.section for line in table.lines)
+    assert len(lines) == len(table.lines) and all(isinstance(entry, dict) == sectioned for entry in lines), lines
+    record = reading_record("which game had the greatest score difference", _stock_reading("which game had the greatest score difference", small), small)
+    assert record.state["lines"] == state["lines"], "the reading is shown the lines the choice is shown"
+    wide = [["Key"] + [f"c{at}" for at in range(30)]] + [[f"k{line}"] + [line] * 30 for line in range(WHOLE_CELLS // 31 + 2)]
+    large = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Big", "rows": wide}]})))
+    state, questions = choice_record(large, "q", [("r", [(1,)])])
+    assert "lines" not in state and questions["reading"]["instructions"] == CHOICE_INSTRUCTION, "a larger workbook keeps its examples, and the choice is asked as before"
+    two = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Big", "rows": wide}, {"name": "Games", "rows": [["Game", "Score"], ["A", "3-1"], ["B", "7-0"]]}]})))
+    assert whole_tables(two) == {}, "the cells are counted over the workbook: it is shown whole or by its examples"
+
+
 def test_choice_record_lists_each_candidate_with_its_answer_and_none() -> None:
     catalog = _catalog()
     listed = [(f"reading {at}", [(at, "x")] * (at + 1)) for at in range(CHOOSE_K + 5)]
     state, questions = choice_record(catalog, "q", listed)
     criteria = questions["reading"]["criteria"]
-    assert state == sheet_state(catalog, "q") and len(criteria) == CHOOSE_K + 1 and criteria[NONE] == CHOICE_NONE
+    from engine.program.closed import whole_tables
+    whole = whole_tables(catalog)
+    assert state == ({**sheet_state(catalog, "q"), "lines": whole} if whole else sheet_state(catalog, "q")) and len(criteria) == CHOOSE_K + 1 and criteria[NONE] == CHOICE_NONE
     assert criteria["r00"] == "reading 0 -> answer: 0, x" and criteria["r04"] == f"reading 4 -> answer: {preview([(4, 'x')] * 5)}"
     assert preview([(4, "x")] * 5) == "4, x | 4, x | 4, x (and 2 more rows)"
 
@@ -1090,6 +1118,7 @@ def test_a_warmed_reader_owns_its_weights_and_reads_the_same() -> None:
 
 
 TESTS = [
+    test_the_reading_and_the_choice_read_a_small_workbook_whole,
     test_a_warmed_reader_owns_its_weights_and_reads_the_same,
     test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_ties_go_to_the_earlier_listing, test_thresholds_err_warn_and_answer,
     test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals,

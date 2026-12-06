@@ -9,6 +9,47 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A small workbook shown whole to the reading and the choice: an accuracy gain on questions never read, 68 won and 38 lost (p 0.0046; wtq-fresh3 742 -> 763, hitab-judge 220 -> 229, DataBench training's unread 284 -> 284, the judge half's first answers 116 -> 116), unmarked wrong 240 -> 221 (2026-12-06)
+
+- **The change** (DECISIONS, same date): where a workbook's data tables hold at most 600 cells together, the reading
+  and the choice are given each table line by line (`engine/program/closed.py` `whole_tables`); a larger workbook is
+  asked as before. Step 5 of the owner's order of 2026-12-06: its first measurement on questions never read.
+- **The keep gate** (`regress/run_public.py --gate 2026-12-05-gate-605293b5 2026-12-06-gate-whole`, the judge half by
+  `regress/run_frozen.py --set judge --upload`, totals only; record
+  `regress/sets/gates/2026-12-06-2026-12-06-gate-whole.json`, engine_hash 442942..., the same engine files as main's
+  a9054eab with the change): the engine's first answers
+
+  | Set, never read | 605293b5 | whole | Won / lost | Unmarked and wrong |
+  |---|---|---|---|---|
+  | wtq-fresh3 (1,000) | 742 | 763 | 46 / 25 | 129 -> 118 |
+  | DataBench training's unread (368) | 284 | 284 | 1 / 1 | 50 -> 50 |
+  | hitab-judge (296) | 220 | 229 | 21 / 12 | 30 -> 23 |
+  | Round three's judge half (186), first / served | 116 / 130 | 116 / 131 | 0 / 0 | 31 -> 30 |
+  | **All** | | | **68 / 38, p 0.0046** | **240 -> 221** |
+
+  DataBench's tables and the judge half's workbooks are nearly all larger than 600 cells: on them the change shows
+  nothing and moves nothing. The judge half's 110 questions of round four were added after the base was read; the
+  gate holds round three's 186.
+- **What it fixes** (WikiTableQuestions dev nt-1702, "total number of assists and turnovers combined"): shown a
+  column's three example cells, the choice took the sum of both columns down every line, the team's totals line among
+  them, and marked it likely wrong; shown the table whole, it took the totals line's two figures, right, marked likely
+  correct. The demo's customer-orders question 1 (the orders' total in GBP for Europe) had a stray "currency is GBP"
+  condition picked and marked likely correct, a wrong answer unwarned; it is now picked without it, very likely correct.
+- **Cost**: a Decisions call on wtq-fresh3 carries 3,918 input tokens where it carried 3,331 (2,859 and 2,918 live
+  calls), $1.12 a thousand questions where $0.97. Seconds a question on this box, at six at once, are within its noise
+  (wtq-fresh3 median 1.9 -> 2.3, hitab-judge 4.2 -> 2.9).
+- **The landing replay** (read sets, not a measure of the gain; `python -m regress.run_dev_decisions --sets
+  freshdev,wtq,databench,messy,demo --record --keep --gate ...`, calls `regress/sets/calls/2026-12-06-land-whole-*`):
+  fresh dev 463 -> 466 of 622 right (6 won, 3 lost; a right reading listed 515 -> 516; unmarked wrong 59 -> 58);
+  WikiTableQuestions dev 236 -> 238 of 300 (12 won, 10 lost; listed 265 -> 270; unmarked wrong 27 -> 22); DataBench
+  dev 262 of 300 and messy 106 of 120 unchanged, no answer moved; the demo 86 -> 87 of 91 (unmarked wrong 1 -> 0).
+- **Where the misses sit by size** (read sets, the reference before the change; `prereasoner-scratch/round4/sizes.py`,
+  archive group round4-20261206): WikiTableQuestions dev 284 of 300 questions on workbooks of at most 600 cells; fresh
+  dev 115 of 622, with 98 more up to 1,500 cells, 23 up to 3,000, 73 up to 6,000, 313 larger; DataBench dev 40 of 300
+  up to 3,000; messy none under 6,000. Of fresh dev's questions with a right reading listed and not picked, 9 are on
+  workbooks shown whole, 17 between 600 and 6,000 cells, 26 larger. A workbook of up to 6,000 cells shown whole goes
+  on the keep gate after the hardenings' gate.
+
 ## Fresh dev's fourth round: 40 workbooks the owner approved by name, split by workbook into a find half of 115 questions (FD-0540 to FD-0654, fresh dev 507 -> 622) and a judge half of 110 (FJ-0187 to FJ-0296, the judge half 186 -> 296) before any question was read; the dev replay's reference holds the 622 and the old 507 are at parity (2026-12-06)
 
 - Built as the third round was (`regress/sets/fresh_dev/scripts`, `fresh_judge/scripts/check_split.py` checks both

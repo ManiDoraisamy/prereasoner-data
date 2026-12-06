@@ -930,6 +930,27 @@
    "restore": "archive",
    "weights": "only"
   },
+  "round4-20261206": {
+   "bytes": 81134127,
+   "exclude": [],
+   "files": 237,
+   "note": "2026-12-06: fresh dev round four's build and find-half scripts and scans (sizes.py: dev questions by workbook size; lines, loneyears, numbered, span_scan, stacked, withheld, titledrepeats, dots), fingerprint runs, misses; w11: the DECISIONS and RESULTS drafts of the night's changes",
+   "packed": "2026-12-06",
+   "packed_from": [
+    "prereasoner-scratch/round4",
+    "prereasoner-scratch/w11"
+   ],
+   "parts": [
+    {
+     "bytes": 4822118,
+     "path": "round4-20261206/part-0000.tar.zst",
+     "revision": "f9a4835625e6257ffc5ce64151a5ca6fd365c69a",
+     "sha256": "28eac23634b8f91518707c4436a50cbff996b2e7af1dc2a15e3751471f7fc28b"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "scratch-20261204": {
    "bytes": 4131188,
    "exclude": [],

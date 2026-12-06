@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-06",
+ "base": "2026-12-05-gate-605293b5",
+ "candidate": "2026-12-06-gate-whole",
+ "judge": [
+  "C:/work/prereasoner-scratch/worktrees/gatebase/regress/results/frozen/gate-605293b5/progress.jsonl",
+  "C:/work/prereasoner-scratch/worktrees/gate-whole/regress/results/frozen/gate-whole/progress.jsonl"
+ ],
+ "commit": "a31fc42e24d7fccaf727188a46ba633dce7ef03e",
+ "dirty": true,
+ "engine_hash": "442942214a5f9ca19b298f034c96e4d6bcac01f6e3bff493254d7938865b2701",
+ "hashed": "as its runs began",
+ "base_engine_hash": null,
+ "sets": {
+  "wtq-fresh3": {
+   "questions": 1000,
+   "expected": 1000,
+   "right": [
+    742,
+    763
+   ],
+   "wins": 46,
+   "losses": 25,
+   "unmarked wrong": [
+    129,
+    118
+   ]
+  },
+  "databench-unread": {
+   "questions": 368,
+   "expected": 368,
+   "right": [
+    284,
+    284
+   ],
+   "wins": 1,
+   "losses": 1,
+   "unmarked wrong": [
+    50,
+    50
+   ]
+  },
+  "hitab-judge": {
+   "questions": 296,
+   "expected": 296,
+   "right": [
+    220,
+    229
+   ],
+   "wins": 21,
+   "losses": 12,
+   "unmarked wrong": [
+    30,
+    23
+   ]
+  },
+  "judge half": {
+   "questions": 186,
+   "read": [
+    186,
+    186
+   ],
+   "right": [
+    116,
+    116
+   ],
+   "served right": [
+    130,
+    131
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    31,
+    30
+   ],
+   "expected": 186
+  }
+ },
+ "wins": 68,
+ "losses": 38,
+ "sign_test_p": 0.0046,
+ "unmarked wrong": [
+  240,
+  221
+ ],
+ "served right": [
+  130,
+  131
+ ],
+ "every set whole": true,
+ "verdict": "an accuracy gain"
+}

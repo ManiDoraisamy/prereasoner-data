@@ -1,0 +1,144 @@
+{
+ "calls_batch": "2026-12-06-gate-whole-freshjudge-27780",
+ "commit": "a31fc42e24d7fccaf727188a46ba633dce7ef03e",
+ "date": "2026-12-06",
+ "dirty": true,
+ "engine_hash": "442942214a5f9ca19b298f034c96e4d6bcac01f6e3bff493254d7938865b2701",
+ "questions": 186,
+ "retry_tokens_sent": [
+  1482,
+  856
+ ],
+ "seconds": 1832.1,
+ "set": "fresh_judge",
+ "tag": "gate-whole",
+ "totals": {
+  "clicked_right": 142,
+  "domain": {
+   "health": {
+    "n": 40,
+    "right": 31
+   },
+   "other": {
+    "n": 146,
+    "right": 100
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 177,
+    "right": 131
+   },
+   "asked": {
+    "n": 3,
+    "right": 0
+   },
+   "error": {
+    "n": 6,
+    "right": 0
+   }
+  },
+  "final_right": 131,
+  "first": {
+   "answer": {
+    "n": 178,
+    "right": 116
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 7,
+    "right": 0
+   }
+  },
+  "first_right": 116,
+  "form": {
+   "average": {
+    "n": 36,
+    "right": 25
+   },
+   "comparison": {
+    "n": 14,
+    "right": 9
+   },
+   "date_period": {
+    "n": 10,
+    "right": 10
+   },
+   "filtered_count": {
+    "n": 33,
+    "right": 21
+   },
+   "filtered_sum": {
+    "n": 56,
+    "right": 37
+   },
+   "group_by": {
+    "n": 3,
+    "right": 3
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 15,
+    "right": 12
+   },
+   "yes_no": {
+    "n": 18,
+    "right": 13
+   }
+  },
+  "level": {
+   "None": {
+    "n": 7,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 103,
+    "right": 74
+   },
+   "likely_wrong": {
+    "n": 22,
+    "right": 8
+   },
+   "very_likely_correct": {
+    "n": 33,
+    "right": 32
+   },
+   "very_likely_wrong": {
+    "n": 21,
+    "right": 2
+   }
+  },
+  "n": 186,
+  "retried": {
+   "False": {
+    "n": 165,
+    "right": 114
+   },
+   "True": {
+    "n": 21,
+    "right": 17
+   }
+  },
+  "route": {
+   "None": {
+    "n": 6,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 179,
+    "right": 116
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}
