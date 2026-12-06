@@ -1,0 +1,35 @@
+{
+ "id": "or_oha_hospital_financial_summary_2025",
+ "answers": [
+  {
+   "id": "or_oha_hospital_financial_summary_2025#5",
+   "answer": "[\"St. Charles Medical Center - Bend\", \"Willamette Valley Medical Center\", \"Kaiser Sunnyside Medical Center\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\n# Filter out total row if present\ndf = df[df['Hospital Name'].notna() & (df['Hospital Name'] != 'Total')]\ndf['Net Income'] = pd.to_numeric(df['Net Income'], errors='coerce')\ntop3 = df.sort_values(by='Net Income', ascending=False).head(3)\nresult = top3['Hospital Name'].tolist()"
+  },
+  {
+   "id": "or_oha_hospital_financial_summary_2025#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['Hospital Name'].notna()]\nohsu_exp = df[df['Hospital Name'] == 'Oregon Health & Science University Hospital']['Total Operating Expense'].values[0]\nsalem_exp = df[df['Hospital Name'] == 'Salem Hospital']['Total Operating Expense'].values[0]\nresult = 'yes' if float(ohsu_exp) > float(salem_exp) else 'no'"
+  },
+  {
+   "id": "or_oha_hospital_financial_summary_2025#7",
+   "answer": "27",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\n# Filter out the total row\ndf_hosp = df[df['AHA ID'].notna() & (df['Hospital Name'] != 'Total')]\nresult = int((df_hosp['Operating Income'] > 0).sum())"
+  },
+  {
+   "id": "or_oha_hospital_financial_summary_2025#8",
+   "answer": "439366113.88",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf_cah = df[df['Critical Access Hospital'] == True]\nresult = float(df_cah['Inpatient Revenue'].sum())"
+  },
+  {
+   "id": "or_oha_hospital_financial_summary_2025#10",
+   "answer": "6860012028.1",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf_drg = df[df['Hospital Type'] == 'DRG']\nresult = float(df_drg['Medicaid Contractuals'].sum())"
+  },
+  {
+   "id": "or_oha_hospital_financial_summary_2025#11",
+   "answer": "DRG",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf_hosp = df[df['AHA ID'].notna() & (df['Hospital Name'] != 'Total')]\ngrouped = df_hosp.groupby('Hospital Type')['Net Patient Revenue'].sum()\nresult = str(grouped.idxmax())"
+  }
+ ]
+}

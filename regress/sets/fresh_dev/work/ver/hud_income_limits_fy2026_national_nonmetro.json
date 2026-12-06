@@ -1,0 +1,35 @@
+{
+ "id": "hud_income_limits_fy2026_national_nonmetro",
+ "answers": [
+  {
+   "id": "hud_income_limits_fy2026_national_nonmetro#1",
+   "answer": "43431.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'median'].index[0]\ncols = df.iloc[header_row].tolist()\ndata_row = df.iloc[header_row + 1]\nperson_cols = [i for i, c in enumerate(cols) if 'person' in str(c).lower()]\nvalues = pd.to_numeric(data_row.iloc[person_cols])\nresult = float(values.mean())"
+  },
+  {
+   "id": "hud_income_limits_fy2026_national_nonmetro#2",
+   "answer": "144050",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'median'].index[0]\ncols = df.iloc[header_row].tolist()\ndata_row = df.iloc[header_row + 1]\ntarget_cols = [i for i, c in enumerate(cols) if any(f'{n} person' in str(c).lower() for n in range(1, 5))]\nvalues = pd.to_numeric(data_row.iloc[target_cols])\nresult = int(values.sum())"
+  },
+  {
+   "id": "hud_income_limits_fy2026_national_nonmetro#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'median'].index[0]\ncols = df.iloc[header_row].tolist()\ndata_row = df.iloc[header_row + 1]\nperson_cols = [i for i, c in enumerate(cols) if 'person' in str(c).lower()]\nvalues = pd.to_numeric(data_row.iloc[person_cols])\nresult = int((values > 40000).sum())"
+  },
+  {
+   "id": "hud_income_limits_fy2026_national_nonmetro#4",
+   "answer": "50850",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'median'].index[0]\ncols = df.iloc[header_row].tolist()\ndata_row = df.iloc[header_row + 1]\ntarget_cols = [i for i, c in enumerate(cols) if any(f'{n} person' in str(c).lower() for n in range(5, 9))]\nvalues = pd.to_numeric(data_row.iloc[target_cols])\nresult = float(values.mean())"
+  },
+  {
+   "id": "hud_income_limits_fy2026_national_nonmetro#5",
+   "answer": "[\"8 Person\", \"7 Person\", \"6 Person\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'median'].index[0]\ncols = df.iloc[header_row].tolist()\ndata_row = df.iloc[header_row + 1]\nperson_dict = {cols[i]: pd.to_numeric(data_row.iloc[i]) for i in range(len(cols)) if 'person' in str(cols[i]).lower()}\nsorted_persons = sorted(person_dict.keys(), key=lambda k: person_dict[k], reverse=True)\nresult = sorted_persons[:3]"
+  },
+  {
+   "id": "hud_income_limits_fy2026_national_nonmetro#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'median'].index[0]\ncols = [str(c).strip().lower() for c in df.iloc[header_row].tolist()]\ndata_row = df.iloc[header_row + 1]\nmedian_val = float(data_row.iloc[cols.index('median')])\nfour_person_col = [i for i, c in enumerate(cols) if '4 person' in c][0]\nfour_person_val = float(data_row.iloc[four_person_col])\nresult = 'yes' if four_person_val == median_val / 2 else 'no'"
+  }
+ ]
+}

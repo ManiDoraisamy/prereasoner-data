@@ -1,0 +1,54 @@
+{
+ "file": "hi_dbedt_monthly_economic_indicators_2026_10.xlsx",
+ "sheets": [
+  {
+   "name": "MEI 2026-10  ADA2 TOC",
+   "rows": 10,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "MEI 2026-10 ADA2 SA",
+   "rows": 50,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "MEI 2026-10 ADA2 State",
+   "rows": 67,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "MEI 2026-10 ADA2 Hono",
+   "rows": 67,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "MEI 2026-10 ADA2 Hawaii",
+   "rows": 67,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "MEI 2026-10 ADA2 Maui",
+   "rows": 67,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "MEI 2026-10 ADA2 Kauai",
+   "rows": 67,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "MEI 2026-10 ADA2 FY",
+   "rows": 49,
+   "cols": 8,
+   "shown_whole": true
+  }
+ ],
+ "chars": 48355
+}

@@ -1,0 +1,35 @@
+{
+ "id": "ma_chia_hospital_financial_performance_databook_hfy2025",
+ "answers": [
+  {
+   "id": "ma_chia_hospital_financial_performance_databook_hfy2025#1",
+   "answer": "611969167",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_hospital_financial_performance_databook_hfy2025.xlsx', sheet_name='Non Acute Hospital Financials')\nrehab_df = df[df['Hospital Type'] == 'Rehabilitation Hospital']\nresult = float(rehab_df['Total Revenue'].sum())"
+  },
+  {
+   "id": "ma_chia_hospital_financial_performance_databook_hfy2025#2",
+   "answer": "70861596",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_hospital_financial_performance_databook_hfy2025.xlsx', sheet_name='Non Acute Hospital Financials')\nrehab_df = df[df['Hospital Type'] == 'Rehabilitation Hospital']\nresult = float(rehab_df['Net Patient Service Revenue'].mean())"
+  },
+  {
+   "id": "ma_chia_hospital_financial_performance_databook_hfy2025#3",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_hospital_financial_performance_databook_hfy2025.xlsx', sheet_name='Non Acute Hospital Financials')\nbh_df = df[df['Hospital Type'] == 'Behavioral Health Hospital']\nresult = int((bh_df['Net Patient Service Revenue'] > 40000000).sum())"
+  },
+  {
+   "id": "ma_chia_hospital_financial_performance_databook_hfy2025#4",
+   "answer": "302438149",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_hospital_financial_performance_databook_hfy2025.xlsx', sheet_name='Non Acute Hospital Financials')\nspec_df = df[df['Hospital Type'] == 'Specialty Hospital']\nresult = float(spec_df['Total Expenses'].sum())"
+  },
+  {
+   "id": "ma_chia_hospital_financial_performance_databook_hfy2025#5",
+   "answer": "Behavioral Health Hospital",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_hospital_financial_performance_databook_hfy2025.xlsx', sheet_name='Non Acute Hospital Financials')\nclean_df = df.dropna(subset=['Hospital Type', 'Total Revenue'])\nresult = str(clean_df.groupby('Hospital Type')['Total Revenue'].sum().idxmax())"
+  },
+  {
+   "id": "ma_chia_hospital_financial_performance_databook_hfy2025#6",
+   "answer": "[\"McLean Hospital\", \"Spaulding Rehabilitation Hospital - Boston\", \"Hebrew Rehabilitation Center\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_hospital_financial_performance_databook_hfy2025.xlsx', sheet_name='Non Acute Hospital Financials')\nclean_df = df.dropna(subset=['Entity', 'Total Revenue'])\ntop_3 = clean_df.sort_values(by='Total Revenue', ascending=False).head(3)\nresult = top_3['Entity'].tolist()"
+  }
+ ]
+}

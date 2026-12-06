@@ -1,0 +1,30 @@
+{
+ "id": "ma_dese_chapter70_fy2027_regional_districts",
+ "answers": [
+  {
+   "id": "ma_dese_chapter70_fy2027_regional_districts#1",
+   "answer": "1446203",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'LEA'].index[0]\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\n\nfrontier = data[(data['District'].astype(str).str.strip().str.lower() == 'frontier') & (data['Member city or town'].astype(str).str.strip().str.lower() != 'total')]\nresult = frontier['Required contribution'].astype(float).mean()\nif result.is_integer():\n    result = int(result)"
+  },
+  {
+   "id": "ma_dese_chapter70_fy2027_regional_districts#2",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'LEA'].index[0]\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\n\nmohawk = data[(data['District'].astype(str).str.strip().str.lower() == 'mohawk trail') & (data['Member city or town'].astype(str).str.strip().str.lower() != 'total')]\nresult = int((mohawk['Foundation budget'].astype(float) >= 1000000).sum())"
+  },
+  {
+   "id": "ma_dese_chapter70_fy2027_regional_districts#3",
+   "answer": "10995074",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'LEA'].index[0]\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\n\ncb = data[(data['District'].astype(str).str.strip().str.lower() == 'central berkshire') & (data['Member city or town'].astype(str).str.strip().str.lower() != 'total')]\ncontribs = cb['Required contribution'].astype(float)\nresult = int(contribs[contribs > 1000000].sum())"
+  },
+  {
+   "id": "ma_dese_chapter70_fy2027_regional_districts#4",
+   "answer": "292",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'LEA'].index[0]\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\n\ntantasqua = data[(data['District'].astype(str).str.strip().str.lower() == 'tantasqua') & (data['Member city or town'].astype(str).str.strip().str.lower() != 'total')]\nresult = tantasqua['Foundation enrollment'].astype(float).mean()\nif result.is_integer():\n    result = int(result)"
+  },
+  {
+   "id": "ma_dese_chapter70_fy2027_regional_districts#5",
+   "answer": "[\"Holden\", \"Rutland\", \"Sterling\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'LEA'].index[0]\ndf.columns = [str(c).strip().replace('\\n', ' ') for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\n\nwachusett = data[(data['District'].astype(str).str.strip().str.lower() == 'wachusett') & (data['Member city or town'].astype(str).str.strip().str.lower() != 'total')].copy()\nwachusett['Required contribution'] = wachusett['Required contribution'].astype(float)\nresult = wachusett.sort_values(by='Required contribution', ascending=False)['Member city or town'].head(3).tolist()"
+  }
+ ]
+}

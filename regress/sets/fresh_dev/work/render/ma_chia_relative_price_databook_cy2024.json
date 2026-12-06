@@ -1,0 +1,42 @@
+{
+ "file": "ma_chia_relative_price_databook_cy2024.xlsx",
+ "sheets": [
+  {
+   "name": "Cover Page",
+   "rows": 0,
+   "cols": 0,
+   "shown_whole": true
+  },
+  {
+   "name": "Table of Contents",
+   "rows": 21,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "A - S-RP",
+   "rows": 60,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "B - Inpatient S-RP Quartile",
+   "rows": 13,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "C - Hospital RP",
+   "rows": 7544,
+   "cols": 18,
+   "shown_whole": false
+  },
+  {
+   "name": "D - Physician Group RP",
+   "rows": 2613,
+   "cols": 11,
+   "shown_whole": false
+  }
+ ],
+ "chars": 56499
+}

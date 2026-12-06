@@ -9,6 +9,18 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Fresh dev's fourth round: 40 workbooks the owner approved by name, split by workbook into a find half of 115 questions (FD-0540 to FD-0654, fresh dev 507 -> 622) and a judge half of 110 (FJ-0187 to FJ-0296, the judge half 186 -> 296) before any question was read; the dev replay's reference holds the 622 and the old 507 are at parity (2026-12-06)
+
+- Built as the third round was (`regress/sets/fresh_dev/scripts`, `fresh_judge/scripts/check_split.py` checks both
+  rounds' splits); `regress/sets/README.md` rows `fresh_dev/` and `fresh_judge/`. The keys were checked as in the
+  review below (every ninth find-half key re-derived from the cells: all hold).
+- The dev replay with the find half recorded (`python -m regress.run_dev_decisions --sets freshdev --record --keep`,
+  engine files at HEAD): the 507 earlier questions 0 won, 0 lost (picked 402 of 507 both, unwarned wrong 45 both);
+  the 115 new are the reference's first outcomes for them. Calls
+  `regress/sets/calls/2026-12-06-round4-record-freshdev-25228.jsonl.gz`. The find half's first read through the served
+  entry, as the Sheets sidebar sends it, follows; the judge half's 110 are read only through the keep gate and at a
+  launch, totals only.
+
 ## A review of the work since 2026-11-26: on questions never read the flat-table rows did not move (wtq-fresh3 748 -> 742, DataBench training's unread 368 284 -> 284) while the rows read rose (WikiTableQuestions test 742 -> 764, DataBench test 339 -> 354); statistical sheets carried (HiTab test 338 -> 378); the 2026-12-05 "never read" corrected; the keep gate keeps no churn and certifies the engine and data its runs measured (2026-12-06)
 
 - **The engine's first answers, read and never read** (`regress/sets/reviews/2026-12-06/scripts/never_read.py`; the keep
@@ -59,8 +71,11 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   The keys are written and checked by one model (gemini-3.8-flash, temperature 0) reading one text rendering that
   drops indents, number formats, hidden columns, merged spans after the first 40 and cell text past 90 characters,
   and samples a large sheet: a question that turns on those is dropped or keyed alike twice, which leans the set to
-  questions a flat rendering answers. 0 wrong of 13 bounds round four's wrong keys under about 21% only; ten keys the
-  pipeline flagged are to be checked (FD-0110, 0172, 0274, 0437, 0438, 0439, 0482, 0484, 0528, 0529).
+  questions a flat rendering answers. 0 wrong of 13 bounds round four's wrong keys under about 21% only. The ten keys
+  the pipeline flagged (FD-0110, 0172, 0274, 0437, 0438, 0439, 0482, 0484, 0528, 0529), re-derived from the cells the
+  same way, all hold: each flag was the writing model's own arithmetic by eye (FD-0110's 14 counts the United States
+  line with the 13 states; FD-0437's 2,325.259 leaves out Louisiana's 1,428.089; FD-0529's 68.83 is 826 / 12 where
+  the twelve months sum to 828). 28 keys re-derived, none wrong, one with a second reading (FD-0616).
 - **The tail of WikiTableQuestions' queries** (`scripts/squall_shapes.py`, SQUALL's 11,276 training queries): 916 shapes
   with columns alike, 2,006 counting the part of a cell a column is read as; nine queries in ten need the 176 commonest
   shapes (879). Held out by table, a question's shape is held three times or more by the other tables' queries for

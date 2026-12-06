@@ -1,0 +1,163 @@
+FILE hrsa_star_lrp_applicant_metrics_fy2025.xlsx (Excel workbook) with 2 sheet(s): ["Applicant Information", "Applicant Site Information"]
+
+### Sheet "Applicant Information": 98 rows x 10 columns (Excel rows 1..98, columns A..J)
+(whole sheet shown; Excel row numbers)
+r1: A=FY2025 STAR LRP Applicant Information | G=FY2025 STAR LRP Applicant Demographic Information
+r2: A=Applicant Information Category | B=Applicant Information Subcategory | C=Total STAR LRP Submitted-Eligible | D=Total STAR LRP  Awarded | E=STAR LRP Category Percent Awarded (Total Awarded/Total Submitted) | G=Applicant Information Category | H=Total STAR LRP Submitted-Eligible | I=Total STAR LRP  Awarded | J=STAR LRP Category Percent Awarded (Total Awarded/Total Submitted)
+r3: A=Total Program Counts | G=Race
+r4: A=Total | C=1930 | D=304 | E=0.1575129534 | G=White or Caucasian | H=1256 | I=182 | J=0.1449044586
+r5: A=By Provider Type | G=Black or African-American | H=438 | I=95 | J=0.2168949772
+r6: A=Mental Health | C=1930 | D=304 | E=0.1575129534 | G=Asian | H=45 | I=2 | J=0.04444444444
+r7: A=By Discipline & Specialty | G=American Indian | H=17 | I=0 | J=0
+r8: A=Discipline | B=Specialty | G=Pacific Islander | H=2 | I=1 | J=0.5
+r9: A=Allopathic Physician | G=Other Race | H=45 | I=4 | J=0.08888888889
+r10: B=Discipline Total | C=20 | D=2 | E=0.1 | G=Two or More Races | H=48 | I=9 | J=0.1875
+r11: B=Addiction Medicine | C=17 | D=5 | E=0.2941176471 | G=Does Not Wish to Disclose | H=79 | I=11 | J=0.1392405063
+r12: B=Addiction Psychiatry | C=4 | D=1 | E=0.25 | G=Ethnicity
+r13: B=Family Practice | C=8 | D=3 | E=0.375 | G=Not Hispanic or Latino | H=1693 | I=277 | J=0.1636148848
+r14: B=Internal Medicine | C=3 | D=1 | E=0.3333333333 | G=Hispanic or Latino | H=141 | I=11 | J=0.0780141844
+r15: B=Other | C=2 | D=1 | E=0.5 | G=Does Not Wish to Disclose | H=96 | I=16 | J=0.1666666667
+r16: B=Pediatrics | C=1 | D=1 | E=1 | G=Sex
+r17: B=Psychiatry | C=5 | D=1 | E=0.2 | G=Female | H=1480 | I=227 | J=0.1533783784
+r18: A=Case Managers | G=Male | H=426 | I=73 | J=0.1713615023
+r19: B=Discipline Total | C=32 | D=5 | E=N/A | G=Does Not Wish to Disclose | H=24 | I=4 | J=0.1666666667
+r20: B=None | C=32 | D=5 | E=N/A | G=Disadvantaged Background
+r21: A=Certified Medical Assistants | G=Yes | H=N/A | I=N/A | J=N/A
+r22: B=Discipline Total | C=12 | D=2 | E=N/A | G=No | H=N/A | I=N/A | J=N/A
+r23: B=None | C=12 | D=2 | E=N/A
+r24: A=Certified Nursing Assistant (CNA)
+r25: B=Discipline Total | C=1 | D=0 | E=N/A
+r26: B=None | C=1 | D=0 | E=N/A
+r27: A=Certified Registered Nurse Anesthetists
+r28: B=Discipline Total | C=1 | D=1 | E=1
+r29: B=None | C=1 | D=1 | E=1
+r30: A=Clinical Nurse Specialist (CNS)
+r31: B=Discipline Total | C=2 | D=0 | E=0
+r32: B=None | C=2 | D=0 | E=0
+r33: A=Community Health Workers
+r34: B=Discipline Total | C=23 | D=3 | E=N/A
+r35: B=None | C=23 | D=3 | E=N/A
+r36: A=Health Navigators
+r37: B=Discipline Total | C=5 | D=2 | E=N/A
+r38: B=None | C=5 | D=2 | E=N/A
+r39: A=Licensed Clinical Social Worker
+r40: B=Discipline Total | C=88 | D=11 | E=0.125
+r41: B=None | C=88 | D=11 | E=0.125
+r42: A=Licensed or Certified Master's Level Social Workers
+r43: B=Discipline Total | C=200 | D=36 | E=0.18
+r44: B=None | C=200 | D=36 | E=0.18
+r45: A=Licensed Practical Nurse (LPN)
+r46: B=Discipline Total | C=71 | D=14 | E=0.1971830986
+r47: B=None | C=71 | D=14 | E=0.1971830986
+r48: A=Licensed Professional Counselor
+r49: B=Discipline Total | C=186 | D=25 | E=0.1344086022
+r50: B=None | C=186 | D=25 | E=0.1344086022
+r51: A=Marriage and Family Therapist
+r52: B=Discipline Total | C=14 | D=0 | E=0
+r53: B=None | C=14 | D=0 | E=0
+r54: A=Nurse Practitioner
+r55: B=Discipline Total | C=407 | D=69 | E=0.1695331695
+r56: B=Adult | C=22 | D=4 | E=0.1818181818
+r57: B=Family Practice | C=150 | D=22 | E=0.1466666667
+r58: B=Geriatrics | C=2 | D=0 | E=0
+r59: B=Pediatrics | C=3 | D=0 | E=0
+r60: B=Psychiatry | C=221 | D=43 | E=0.1945701357
+r61: B=Women's Health | C=9 | D=0 | E=0
+r62: A=Osteopathic Physician
+r63: B=Discipline Total | C=18 | D=1 | E=0.05555555556
+r64: B=Addiction Medicine | C=9 | D=2 | E=0.2222222222
+r65: B=Addiction Psychiatry | C=1 | D=1 | E=1
+r66: B=Family Practice | C=5 | D=2 | E=0.4
+r67: B=Internal Medicine | C=2 | D=1 | E=0.5
+r68: B=Other | C=2 | D=1 | E=0.5
+r69: B=Psychiatry | C=4 | D=0 | E=0
+r70: A=Peer Recovery Specialists
+r71: B=Discipline Total | C=31 | D=6 | E=N/A
+r72: B=None | C=31 | D=6 | E=N/A
+r73: A=Pharmacist
+r74: B=Discipline Total | C=64 | D=14 | E=0.21875
+r75: B=None | C=64 | D=14 | E=0.21875
+r76: A=Physician Assistant
+r77: B=Discipline Total | C=45 | D=8 | E=0.1777777778
+r78: B=Addiction Medicine | C=21 | D=6 | E=0.2857142857
+r79: B=Addiction Psychiatry | C=5 | D=0 | E=0
+r80: B=Adult | C=3 | D=0 | E=0
+r81: B=Family Practice | C=10 | D=2 | E=0.2
+r82: B=None | C=3 | D=0 | E=0
+r83: B=Psychiatry | C=3 | D=0 | E=0
+r84: A=Psychiatric Nurse Specialist
+r85: B=Discipline Total | C=3 | D=1 | E=0.3333333333
+r86: B=Adult | C=3 | D=1 | E=0.3333333333
+r87: A=Psychologist
+r88: B=Discipline Total | C=17 | D=1 | E=0.05882352941
+r89: B=None | C=17 | D=1 | E=0.05882352941
+r90: A=Psychology Doctoral Interns
+r91: B=Discipline Total | C=2 | D=0 | E=0
+r92: B=None | C=2 | D=0 | E=0
+r93: A=Registered Nurse
+r94: B=Discipline Total | C=155 | D=27 | E=0.1741935484
+r95: B=None | C=155 | D=27 | E=0.1741935484
+r96: A=SUD Counselor
+r97: B=Discipline Total | C=517 | D=59 | E=0.1141199226
+r98: B=None | C=517 | D=59 | E=0.1141199226
+
+### Sheet "Applicant Site Information": 58 rows x 9 columns (Excel rows 1..58, columns A..I)
+(whole sheet shown; Excel row numbers)
+r1: A=FY2025 STAR LRP Applicant Site Attribute Information | F=FY2025 STAR LRP Applicant Site Location Information
+r2: A=Applicant Site Attribute Category | B=Total STAR LRP Submitted-Eligible | C=Total STAR LRP Awarded | D=STAR LRP Category Percent Awarded (Total Awarded/Total Submitted) | F=Applicant Site Location Category | G=Total STAR LRP Submitted-Eligible | H=Total STAR LRP Awarded | I=STAR LRP Category Percent Awarded (Total Awarded/Total Submitted)
+r3: A=By Site HPSA Score | F=By State
+r4: A=26 | B=0 | C=0 | D=N/A | F=AK | G=8 | H=0 | I=0
+r5: A=25 | B=0 | C=0 | D=N/A | F=AL | G=16 | H=2 | I=0.125
+r6: A=24 | B=1 | C=1 | D=N/A | F=AR | G=10 | H=0 | I=0
+r7: A=23 | B=5 | C=1 | D=0.2 | F=AZ | G=55 | H=0 | I=0
+r8: A=22 | B=13 | C=4 | D=0.3076923077 | F=CA | G=69 | H=8 | I=0.115942029
+r9: A=21 | B=45 | C=2 | D=0.04444444444 | F=CO | G=32 | H=0 | I=0
+r10: A=20 | B=49 | C=8 | D=0.1632653061 | F=CT | G=38 | H=18 | I=0.4736842105
+r11: A=19 | B=149 | C=45 | D=0.3020134228 | F=DC | G=9 | H=8 | I=0.8888888889
+r12: A=18 | B=233 | C=39 | D=0.1673819742 | F=DE | G=26 | H=0 | I=0
+r13: A=17 | B=288 | C=49 | D=0.1701388889 | F=FL | G=67 | H=1 | I=0.01492537313
+r14: A=16 | B=211 | C=37 | D=0.1753554502 | F=GA | G=19 | H=0 | I=0
+r15: A=15 | B=99 | C=16 | D=0.1616161616 | F=GU | G=0 | H=0 | I=N/A
+r16: A=14 | B=48 | C=2 | D=0.04166666667 | F=HI | G=1 | H=0 | I=0
+r17: A=13 | B=84 | C=14 | D=0.1666666667 | F=IA | G=9 | H=0 | I=0
+r18: A=12 | B=81 | C=7 | D=0.08641975309 | F=ID | G=11 | H=0 | I=0
+r19: A=11 | B=34 | C=6 | D=0.1764705882 | F=IL | G=44 | H=0 | I=0
+r20: A=10 | B=17 | C=0 | D=0 | F=IN | G=50 | H=8 | I=0.16
+r21: A=9 | B=37 | C=4 | D=0.1081081081 | F=KS | G=9 | H=0 | I=0
+r22: A=8 | B=37 | C=0 | D=0 | F=KY | G=146 | H=40 | I=0.2739726027
+r23: A=7 | B=10 | C=0 | D=0 | F=LA | G=42 | H=9 | I=0.2142857143
+r24: A=6 | B=14 | C=2 | D=0.1428571429 | F=MA | G=32 | H=0 | I=0
+r25: A=5 | B=4 | C=0 | D=N/A | F=MD | G=76 | H=33 | I=0.4342105263
+r26: A=4 | B=0 | C=0 | D=N/A | F=ME | G=18 | H=5 | I=0.2777777778
+r27: A=3 | B=1 | C=0 | D=N/A | F=MI | G=48 | H=0 | I=0
+r28: A=2 | B=0 | C=0 | D=N/A | F=MN | G=29 | H=0 | I=0
+r29: A=1 | B=0 | C=0 | D=N/A | F=MO | G=70 | H=5 | I=0.07142857143
+r30: A=0 | B=62 | C=16 | D=0.2580645161 | F=MP | G=0 | H=0 | I=N/A
+r31: A=No HPSA | B=326 | C=51 | D=0.1564417178 | F=MS | G=8 | H=0 | I=N/A
+r32: A=By Site Rural Status | F=MT | G=9 | H=0 | I=0
+r33: A=Rural | B=440 | C=71 | D=0.1613636364 | F=NC | G=89 | H=8 | I=0.08988764045
+r34: A=Not Rural | B=1408 | C=223 | D=0.1583806818 | F=ND | G=6 | H=0 | I=0
+r35: A=By Site Type | F=NE | G=1 | H=0 | I=0
+r36: A=American Indian Health Facility | B=36 | C=0 | D=0 | F=NH | G=12 | H=0 | I=0
+r37: A=Certified Community Behavioral Health Center | B=26 | C=6 | D=0.2307692308 | F=NJ | G=51 | H=13 | I=0.2549019608
+r38: A=CMS Certified Rural Health Clinic (RHC) | B=20 | C=7 | D=0.35 | F=NM | G=8 | H=0 | I=0
+r39: A=Community Outpatient Facility | B=331 | C=49 | D=0.1480362538 | F=NV | G=16 | H=0 | I=0
+r40: A=Correctional Facility | B=69 | C=3 | D=0.04347826087 | F=NY | G=86 | H=4 | I=0.04651162791
+r41: A=Federally Qualified Health Center (FQHC) | B=194 | C=33 | D=0.1701030928 | F=OH | G=233 | H=56 | I=0.2403433476
+r42: A=Federally Qualified Health Center (FQHC) Look-Alike | B=9 | C=3 | D=0.3333333333 | F=OK | G=28 | H=0 | I=0
+r43: A=Hospital/Inpatient | B=123 | C=16 | D=0.1300813008 | F=OR | G=23 | H=8 | I=0.347826087
+r44: A=Health Department | B=15 | C=2 | D=0.1333333333 | F=PA | G=129 | H=23 | I=0.1782945736
+r45: A=Long Term Care Facility | B=5 | C=2 | D=0.4 | F=PR | G=7 | H=0 | I=0
+r46: A=Other | B=57 | C=19 | D=0.3333333333 | F=RI | G=11 | H=0 | I=0
+r47: A=Private Practice | B=138 | C=18 | D=0.1304347826 | F=SC | G=25 | H=3 | I=0.12
+r48: A=Substance Use Disorder Facility | B=893 | C=146 | D=0.163493841 | F=SD | G=3 | H=0 | I=0
+r49: A=Telehealth Platform | B=2 | C=0 | D=0 | F=TN | G=53 | H=21 | I=0.3962264151
+r50: A=None | B=12 | C=0 | D=0 | F=TX | G=38 | H=0 | I=0
+r51: F=UT | G=12 | H=0 | I=0
+r52: F=VA | G=72 | H=10 | I=0.1388888889
+r53: F=VI | G=0 | H=0 | I=N/A
+r54: F=VT | G=2 | H=1 | I=N/A
+r55: F=WA | G=25 | H=0 | I=0
+r56: F=WI | G=20 | H=6 | I=0.3
+r57: F=WV | G=27 | H=14 | I=0.5185185185
+r58: F=WY | G=2 | H=0 | I=0

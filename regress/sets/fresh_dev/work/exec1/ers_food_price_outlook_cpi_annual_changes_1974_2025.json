@@ -1,0 +1,90 @@
+{
+ "id": "ers_food_price_outlook_cpi_annual_changes_1974_2025",
+ "file": "ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx",
+ "questions": [
+  {
+   "question": "number of meat, poultry, and fish categories (beef and veal, pork, other meats, poultry, fish and seafood) with 2022 price increase over 10%",
+   "sheet": "CPI Percent Changes",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\n\ncol_2022 = None\nfor col_idx in df.columns:\n    val = df.iloc[1, col_idx]\n    try:\n        if int(float(str(val).strip())) == 2022:\n            col_2022 = col_idx\n            break\n    except (ValueError, TypeError):\n        continue\n\nitems = ['Beef and veal', 'Pork', 'Other meats', 'Poultry', 'Fish and seafood']\nsub = df[df[0].astype(str).str.strip().isin(items)]\nvals = pd.to_numeric(sub[col_2022], errors='coerce')\nresult = int((vals > 10).sum())",
+   "qid": "ers_food_price_outlook_cpi_annual_changes_1974_2025#1",
+   "pass1": true,
+   "result": 2,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "sum of positive 2024 price changes across beef and veal, pork, other meats, poultry, and fish and seafood",
+   "sheet": "CPI Percent Changes",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\n\ncol_2024 = None\nfor col_idx in df.columns:\n    val = df.iloc[1, col_idx]\n    try:\n        if int(float(str(val).strip())) == 2024:\n            col_2024 = col_idx\n            break\n    except (ValueError, TypeError):\n        continue\n\nitems = ['Beef and veal', 'Pork', 'Other meats', 'Poultry', 'Fish and seafood']\nsub = df[df[0].astype(str).str.strip().isin(items)]\nvals = pd.to_numeric(sub[col_2024], errors='coerce')\nresult = float(round(vals[vals > 0].sum(), 2))",
+   "qid": "ers_food_price_outlook_cpi_annual_changes_1974_2025#2",
+   "pass1": true,
+   "result": 7.8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average annual percent change in 2022 across the three meat components: beef and veal, pork, and other meats?",
+   "sheet": "CPI Percent Changes",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\n\ncol_2022 = None\nfor col_idx in df.columns:\n    val = df.iloc[1, col_idx]\n    try:\n        if int(float(str(val).strip())) == 2022:\n            col_2022 = col_idx\n            break\n    except (ValueError, TypeError):\n        continue\n\nitems = ['Beef and veal', 'Pork', 'Other meats']\nsub = df[df[0].astype(str).str.strip().isin(items)]\nvals = pd.to_numeric(sub[col_2022], errors='coerce')\nresult = float(round(vals.mean(), 2))",
+   "qid": "ers_food_price_outlook_cpi_annual_changes_1974_2025#3",
+   "pass1": true,
+   "result": 9.4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average annual percent change in 2023 across fresh fruits, fresh vegetables, and processed fruits and vegetables?",
+   "sheet": "CPI Percent Changes",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\n\ncol_2023 = None\nfor col_idx in df.columns:\n    val = df.iloc[1, col_idx]\n    try:\n        if int(float(str(val).strip())) == 2023:\n            col_2023 = col_idx\n            break\n    except (ValueError, TypeError):\n        continue\n\nitems = ['Fresh fruits', 'Fresh vegetables', 'Processed fruits and vegetables']\nsub = df[df[0].astype(str).str.strip().isin(items)]\nvals = pd.to_numeric(sub[col_2023], errors='coerce')\nresult = float(round(vals.mean(), 2))",
+   "qid": "ers_food_price_outlook_cpi_annual_changes_1974_2025#4",
+   "pass1": true,
+   "result": 3.2,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which year between 2000 and 2024 did egg prices record their highest annual percent increase?",
+   "sheet": "CPI Percent Changes",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\n\negg_row = df[df[0].astype(str).str.strip() == 'Eggs'].iloc[0]\n\nyear_cols = {}\nfor col_idx in df.columns:\n    val = df.iloc[1, col_idx]\n    try:\n        yr = int(float(str(val).strip()))\n        if 2000 <= yr <= 2024:\n            year_cols[yr] = col_idx\n    except (ValueError, TypeError):\n        continue\n\negg_series = {yr: pd.to_numeric(egg_row[col_idx]) for yr, col_idx in year_cols.items()}\nbest_year = max(egg_series, key=egg_series.get)\nresult = str(best_year)",
+   "qid": "ers_food_price_outlook_cpi_annual_changes_1974_2025#5",
+   "pass1": true,
+   "result": "2022",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did food away from home increase faster than food at home in 2024?",
+   "sheet": "CPI Percent Changes",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\n\ncol_2024 = None\nfor col_idx in df.columns:\n    val = df.iloc[1, col_idx]\n    try:\n        if int(float(str(val).strip())) == 2024:\n            col_2024 = col_idx\n            break\n    except (ValueError, TypeError):\n        continue\n\nfah_val = float(pd.to_numeric(df[df[0].astype(str).str.strip() == 'Food away from home'][col_2024].iloc[0]))\nfah_home_val = float(pd.to_numeric(df[df[0].astype(str).str.strip() == 'Food at home'][col_2024].iloc[0]))\n\nresult = 'yes' if fah_val > fah_home_val else 'no'",
+   "qid": "ers_food_price_outlook_cpi_annual_changes_1974_2025#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

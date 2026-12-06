@@ -1,0 +1,57 @@
+FILE eia_umar_2025_table_3_purchases_by_origin_country.xlsx (Excel workbook) with 1 sheet(s): ["Table 3 and Figure 5"]
+
+### Sheet "Table 3 and Figure 5": 52 rows x 11 columns (Excel rows 1..52, columns A..K)
+merged cells: D8:E8, A6:K6, B8:C8, A35:K35, A38:K38, H8:I8, J8:K8, A5:K5, A36:K36, F8:G8
+(whole sheet shown; Excel row numbers)
+r1: A=2025 Uranium Marketing Annual Report
+r2: A=Release Date: July 2026
+r3: A=Next Release Date: June 2027
+r4: (blank)
+r5: A=Table 3. Uranium purchased by owners and operators of U.S. civilian nuclear power reactors...
+r6: A=thousand pounds U3O8 equivalent; dollars per pound U3O8 equivalent
+r7: (blank)
+r8: B=Deliveries in 2021 | D=Deliveries in 2022 | F=Deliveries in 2023 | H=Deliveries in 2024 | J=Deliveries in 2025
+r9: A=Origin country | B=Purchases | C=Weighted-average price | D=Purchases | E=Weighted-average price | F=Purchases | G=Weighted-average price | H=Purchases | I=Weighted-average price | J=Purchases | K=Weighted-average price
+r10: A=Australia | B=6712 | C=36.88 | D=3620 | E=42.08 | F=10605 | G=51.15 | H=8577 | I=54.07 | J=7077 | K=64.24
+r11: A=Austria | B=W | C=W | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r12: A=Canada | B=6908 | C=35.09 | D=11110 | E=37.22 | F=13162 | G=43.73 | H=18600 | I=54.54 | J=15207 | K=56.95
+r13: A=China | B=0 | C=0 | D=0 | E=0 | F=417 | G=72 | H=0 | I=0 | J=0 | K=0
+r14: A=Czech Republic | B=24 | C=27.35 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r15: A=European Union | B=W | C=W | D=W | E=W | F=W | G=W | H=W | I=W | J=0 | K=0
+r16: A=France | B=W | C=W | D=W | E=W | F=W | G=W | H=W | I=W | J=0 | K=0
+r17: A=Gambia | B=W | C=W | D=W | E=W | F=W | G=W | H=W | I=W | J=0 | K=0
+r18: A=Germany | B=0 | C=0 | D=100 | E=45.68 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r19: A=Japan | B=W | C=W | D=W | E=W | F=W | G=W | H=W | I=W | J=W | K=W
+r20: A=Kazakhstan | B=16557 | C=34.16 | D=10019 | E=39.05 | F=10622 | G=43.64 | H=12375 | I=50.81 | J=13331 | K=57.92
+r21: A=Malawi | B=60 | C=52.25 | D=451 | E=50.98 | F=123 | G=30.57 | H=270 | I=68.1 | J=73 | K=88.32
+r22: A=Namibia | B=3214 | C=36.01 | D=1961 | E=41.96 | F=1546 | G=47.67 | H=2206 | I=61.54 | J=1652 | K=64.39
+r23: A=Niger | B=1773 | C=39.08 | D=1187 | E=34.55 | F=1418 | G=38.57 | H=1382 | I=53.12 | J=213 | K=40.37
+r24: A=Nigeria | B=W | C=W | D=W | E=W | F=W | G=W | H=W | I=W | J=W | K=W
+r25: A=Russia | B=6314 | C=22.76 | D=4781 | E=35.2 | F=6042 | G=30.86 | H=2031 | I=50.89 | J=W | K=W
+r26: A=Saudi Arabia | B=0 | C=0 | D=W | E=W | F=W | G=W | H=W | I=W | J=0 | K=0
+r27: A=South Africa | B=1 | C=31.04 | D=358 | E=39.65 | F=306 | G=47.82 | H=660 | I=53.22 | J=W | K=W
+r28: A=Ukraine | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=1056 | K=55.34
+r29: A=United Kingdom | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=W | K=W
+r30: A=Uzbekistan | B=2499 | C=33.74 | D=4438 | E=39.21 | F=4887 | G=44.2 | H=4503 | I=55.2 | J=3258 | K=61.44
+r31: A=unknown | B=81 | C=29.7 | D=17 | E=31.4 | F=54 | G=33.11 | H=W | I=W | J=W | K=W
+r32: A=Total Foreign | B=44263 | C=33.4 | D=38467 | E=38.45 | F=49239 | G=43.95 | H=51590 | I=53.6 | J=43495 | K=59.51
+r33: A=United States | B=2474 | C=43.04 | D=2052 | E=50.96 | F=2386 | G=40.63 | H=4331 | I=42.17 | J=3376 | K=44.97
+r34: A=Total Purchases | B=46736 | C=33.91 | D=40519 | E=39.08 | F=51625 | G=43.8 | H=55921 | I=52.71 | J=46871 | K=58.46
+r35: A=Data Source: U.S. Energy Information Administration, Form EIA-858, Uranium Marketing Annua...
+r36: A=Notes: Totals may not equal sum of components because of independent rounding. Weighted-av...
+r37: (blank)
+r38: A=Figure 5. Uranium purchased by owners and operators of U.S. civilian nuclear power reactor...
+r39: A=thousand pounds U3O8 equivalent
+r40: (blank)
+r41: (blank)
+r42: (blank)
+r43: (blank)
+r44: B=Data
+r45: A=Origin country | B=2021 | C=2022 | D=2023 | E=2024 | F=2025
+r46: A=Australia | B=6712 | C=3620 | D=10605 | E=8577 | F=7077
+r47: A=Canada | B=6908 | C=11110 | D=13162 | E=18600 | F=15207
+r48: A=Kazakhstan | B=16557 | C=10019 | D=10622 | E=12375 | F=13331
+r49: A=Namibia | B=3214 | C=1961 | D=1546 | E=2206 | F=1652
+r50: A=United States | B=2474 | C=2052 | D=2386 | E=4331 | F=3376
+r51: A=Uzbekistan | B=2499 | C=4438 | D=4887 | E=4503 | F=3258
+r52: A=Grand Total | B=38364 | C=33200 | D=43208 | E=50592 | F=43901

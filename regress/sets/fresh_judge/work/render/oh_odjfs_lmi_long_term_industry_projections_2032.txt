@@ -1,0 +1,336 @@
+FILE oh_odjfs_lmi_long_term_industry_projections_2032.xlsx (Excel workbook) with 4 sheet(s): ["Industry Division", "Industry Growth", "Industry New Jobs", "Industry Detail"]
+
+### Sheet "Industry Division": 27 rows x 5 columns (Excel rows 1..27, columns A..E)
+merged cells: A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=Ohio Employment Projections Report by Major Industry, 2022-2032
+r2: A=Industry | B=2022 \nAnnual Employment | C=2032 \nProjected Employment | D=Change in Employment 2022-2032 | E=Percent Change \n2022-2032
+r3: A=Total | B=5831296 | C=5889965 | D=58669 | E=0.0101
+r4: A=Goods Producing Industries | B=1019918 | C=1000050 | D=-19868 | E=-0.0195
+r5: A=Agriculture, Forestry, Fishing, and Hunting | B=95798 | C=92127 | D=-3671 | E=-0.0383
+r6: A=Mining | B=8610 | C=8520 | D=-90 | E=-0.0105
+r7: A=Construction | B=232980 | C=236586 | D=3606 | E=0.0155
+r8: A=Manufacturing | B=682530 | C=662817 | D=-19713 | E=-0.0289
+r9: A=Services Providing Industries | B=4539381 | C=4616287 | D=76906 | E=0.0169
+r10: A=Wholesale Trade | B=237780 | C=237967 | D=187 | E=0.0008
+r11: A=Retail Trade | B=552780 | C=532518 | D=-20262 | E=-0.0367
+r12: A=Transportation and Warehousing | B=253350 | C=267756 | D=14406 | E=0.0569
+r13: A=Utilities | B=17710 | C=16892 | D=-818 | E=-0.0462
+r14: A=Information | B=68600 | C=70292 | D=1692 | E=0.0247
+r15: A=Finance and Insurance | B=252231 | C=260769 | D=8538 | E=0.0338
+r16: A=Real Estate and Rental and Leasing | B=66600 | C=66226 | D=-374 | E=-0.0056
+r17: A=Professional and Technical Services | B=283110 | C=296304 | D=13194 | E=0.0466
+r18: A=Management of Companies and Enterprises | B=139120 | C=148655 | D=9535 | E=0.0685
+r19: A=Administrative and Waste Services | B=321430 | C=315384 | D=-6046 | E=-0.0188
+r20: A=Educational Services | B=420760 | C=430194 | D=9434 | E=0.0224
+r21: A=Health Care and Social Assistance | B=817890 | C=859920 | D=42030 | E=0.0514
+r22: A=Arts, Entertainment, and Recreation | B=79860 | C=81975 | D=2115 | E=0.0265
+r23: A=Accommodation and Food Services | B=460800 | C=466028 | D=5228 | E=0.0113
+r24: A=Other Services (except Government) | B=221690 | C=222184 | D=494 | E=0.0022
+r25: A=Government | B=345670 | C=343223 | D=-2447 | E=-0.0071
+r26: A=Self-Employed and Unpaid Family Workers | B=271997 | C=273628 | D=1631 | E=0.006
+r27: A=Source: Ohio Department of Job and Family Services, Bureau of Labor Market Information, Fe...
+
+### Sheet "Industry Growth": 34 rows x 6 columns (Excel rows 1..34, columns A..F)
+merged cells: A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=Ohio's Top 30 Industries* with the Fastest Job Growth, 2022-2032
+r2: A=NAICS | B=Industry | C=2022 \nAnnual Employment | D=2032 \nProjected Employment | E=Change in Employment 2022-2032 | F=Percent Change \n2022-2032
+r3: A=3359 | B=Other Electrical Equipment and Component Manufacturing | C=7030 | D=9495 | E=2465 | F=0.3506
+r4: A=6117 | B=Educational Support Services | C=24600 | D=30971 | E=6371 | F=0.259
+r5: A=4922 | B=Local Messengers and Local Delivery | C=5680 | D=7087 | E=1407 | F=0.2477
+r6: A=5182 | B=Data Processing, Hosting, and Related Services | C=11890 | D=14714 | E=2824 | F=0.2375
+r7: A=3344 | B=Semiconductor and Other Electronic Component Manufacturing | C=8680 | D=10506 | E=1826 | F=0.2104
+r8: A=8113 | B=Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repai... | C=10490 | D=12155 | E=1665 | F=0.1587
+r9: A=6241 | B=Individual and Family Services | C=64670 | D=74812 | E=10142 | F=0.1568
+r10: A=6216 | B=Home Health Care Services | C=57740 | D=66021 | E=8281 | F=0.1434
+r11: A=6214 | B=Outpatient Care Centers | C=36340 | D=41099 | E=4759 | F=0.131
+r12: A=6213 | B=Offices of Other Health Practitioners | C=35590 | D=39806 | E=4216 | F=0.1185
+r13: A=8129 | B=Other Personal Services | C=11200 | D=12466 | E=1266 | F=0.113
+r14: A=5415 | B=Computer Systems Design and Related Services | C=70600 | D=78287 | E=7687 | F=0.1089
+r15: A=5621 | B=Waste Collection | C=6740 | D=7442 | E=702 | F=0.1042
+r16: A=5611 | B=Office Administrative Services | C=22260 | D=24543 | E=2283 | F=0.1026
+r17: A=5419 | B=Other Professional, Scientific, and Technical Services | C=26210 | D=28869 | E=2659 | F=0.1014
+r18: A=5416 | B=Management, Scientific, and Technical Consulting Services | C=38100 | D=41854 | E=3754 | F=0.0985
+r19: A=3119 | B=Other Food Manufacturing | C=11110 | D=12096 | E=986 | F=0.0887
+r20: A=6223 | B=Specialty (except Psychiatric and Substance Abuse) Hospitals | C=8710 | D=9467 | E=757 | F=0.0869
+r21: A=3250A2 | B=Chemical Manufacturing (3255 and 3256 only) | C=20320 | D=22073 | E=1753 | F=0.0863
+r22: A=5629 | B=Remediation and Other Waste Management Services | C=7070 | D=7660 | E=590 | F=0.0835
+r23: A=5417 | B=Scientific Research and Development Services | C=21500 | D=23199 | E=1699 | F=0.079
+r24: A=7113 | B=Promoters of Performing Arts, Sports, and Similar Events | C=5730 | D=6154 | E=424 | F=0.074
+r25: A=6243 | B=Vocational Rehabilitation Services | C=10790 | D=11582 | E=792 | F=0.0734
+r26: A=6233 | B=Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly | C=32580 | D=34879 | E=2299 | F=0.0706
+r27: A=6222 | B=Psychiatric and Substance Abuse Hospitals | C=5720 | D=6123 | E=403 | F=0.0705
+r28: A=5511 | B=Management of Companies and Enterprises | C=139120 | D=148655 | E=9535 | F=0.0685
+r29: A=4885 | B=Freight Transportation Arrangement | C=9720 | D=10372 | E=652 | F=0.0671
+r30: A=6215 | B=Medical and Diagnostic Laboratories | C=7400 | D=7819 | E=419 | F=0.0566
+r31: A=3254 | B=Pharmaceutical and Medicine Manufacturing | C=6340 | D=6696 | E=356 | F=0.0562
+r32: A=5242 | B=Agencies, Brokerages, and Other Insurance Related Activities | C=48532 | D=51196 | E=2664 | F=0.0549
+r33: A=* Industries with 5,000 or more workers.
+r34: A=Source: Ohio Department of Job and Family Services, Bureau of Labor Market Information, Fe...
+
+### Sheet "Industry New Jobs": 34 rows x 6 columns (Excel rows 1..34, columns A..F)
+merged cells: A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=Ohio's Top 30 Industries with the Most New Jobs, 2022-2032
+r2: A=NAICS | B=Industry | C=2022 \nAnnual Employment | D=2032 \nProjected Employment | E=Change in Employment 2022-2032 | F=Percent Change \n2022-2032
+r3: A=6241 | B=Individual and Family Services | C=64670 | D=74812 | E=10142 | F=0.1568
+r4: A=5511 | B=Management of Companies and Enterprises | C=139120 | D=148655 | E=9535 | F=0.0685
+r5: A=6216 | B=Home Health Care Services | C=57740 | D=66021 | E=8281 | F=0.1434
+r6: A=5415 | B=Computer Systems Design and Related Services | C=70600 | D=78287 | E=7687 | F=0.1089
+r7: A=6221 | B=General Medical and Surgical Hospitals | C=265750 | D=272813 | E=7063 | F=0.0266
+r8: A=6117 | B=Educational Support Services* | C=24600 | D=30971 | E=6371 | F=0.259
+r9: A=6214 | B=Outpatient Care Centers | C=36340 | D=41099 | E=4759 | F=0.131
+r10: A=7225 | B=Restaurants and Other Eating Places | C=395330 | D=400044 | E=4714 | F=0.0119
+r11: A=6213 | B=Offices of Other Health Practitioners | C=35590 | D=39806 | E=4216 | F=0.1185
+r12: A=6211 | B=Offices of Physicians | C=99040 | D=102833 | E=3793 | F=0.0383
+r13: A=5416 | B=Management, Scientific, and Technical Consulting Services | C=38100 | D=41854 | E=3754 | F=0.0985
+r14: A=5182 | B=Data Processing, Hosting, and Related Services | C=11890 | D=14714 | E=2824 | F=0.2375
+r15: A=5242 | B=Agencies, Brokerages, and Other Insurance Related Activities | C=48532 | D=51196 | E=2664 | F=0.0549
+r16: A=5419 | B=Other Professional, Scientific, and Technical Services | C=26210 | D=28869 | E=2659 | F=0.1014
+r17: A=3359 | B=Other Electrical Equipment and Component Manufacturing* | C=7030 | D=9495 | E=2465 | F=0.3506
+r18: A=6233 | B=Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly | C=32580 | D=34879 | E=2299 | F=0.0706
+r19: A=5611 | B=Office Administrative Services | C=22260 | D=24543 | E=2283 | F=0.1026
+r20: A=5220A1 | B=Credit Intermediation and Related Activities (5221 and 5223 only) | C=77480 | D=79750 | E=2270 | F=0.0293
+r21: A=7139 | B=Other Amusement and Recreation Industries | C=44700 | D=46806 | E=2106 | F=0.0471
+r22: A=6111 | B=Elementary and Secondary Schools | C=275890 | D=277879 | E=1989 | F=0.0072
+r23: A=3344 | B=Semiconductor and Other Electronic Component Manufacturing | C=8680 | D=10506 | E=1826 | F=0.2104
+r24: A=3250A2 | B=Chemical Manufacturing (3255 and 3256 only) | C=20320 | D=22073 | E=1753 | F=0.0863
+r25: A=5417 | B=Scientific Research and Development Services | C=21500 | D=23199 | E=1699 | F=0.079
+r26: A=8113 | B=Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repai... | C=10490 | D=12155 | E=1665 | F=0.1587
+r27: A=4234 | B=Professional and Commercial Equipment and Supplies Merchant Wholesalers | C=30380 | D=32002 | E=1622 | F=0.0534
+r28: A=2382 | B=Building Equipment Contractors | C=77360 | D=78833 | E=1473 | F=0.019
+r29: A=4922 | B=Local Messengers and Local Delivery | C=5680 | D=7087 | E=1407 | F=0.2477
+r30: A=4230A1 | B=Merchant Wholesalers, Durable Goods (4232, 4233, 4235, 4236, 4237, and 4239 only) | C=61810 | D=63100 | E=1290 | F=0.0209
+r31: A=8129 | B=Other Personal Services | C=11200 | D=12466 | E=1266 | F=0.113
+r32: A=6113 | B=Colleges, Universities, and Professional Schools | C=85990 | D=87223 | E=1233 | F=0.0143
+r33: A=*Industries expected to have the most new jobs and growth rates of at least 25%.
+r34: A=Source: Ohio Department of Job and Family Services, Bureau of Labor Market Information, Fe...
+
+### Sheet "Industry Detail": 224 rows x 6 columns (Excel rows 1..224, columns A..F)
+merged cells: A1:F1, A5:B5
+(whole sheet shown; Excel row numbers)
+r1: A=Ohio's Industry* Employment Projections Report, 2022-2032
+r2: C=2022* | D=2032* | E=Change in | F=Percent
+r3: A=NAICS | C=Annual | D=Projected | E=Employment | F=Change
+r4: A=Code | B=Industry Title | C=Employment | D=Employment | E=2022-2032 | F=2022-2032
+r5: A=Total All Industries | C=5831296 | D=5889965 | E=58669 | F=0.0101
+r6: B=Agriculture, Forestry, Fishing, and Hunting | C=95798 | D=92127 | E=-3671 | F=-0.0383
+r7: B=Mining | C=8610 | D=8520 | E=-90 | F=-0.0105
+r8: B=Construction | C=232980 | D=236586 | E=3606 | F=0.0155
+r9: A=236 | B=Construction of Buildings | C=52250 | D=52789 | E=539 | F=0.0103
+r10: A=2361 | B=Residential Building Construction | C=23060 | D=23263 | E=203 | F=0.0088
+r11: A=2362 | B=Nonresidential Building Construction | C=29190 | D=29526 | E=336 | F=0.0115
+r12: A=237 | B=Heavy and Civil Engineering Construction | C=29610 | D=30582 | E=972 | F=0.0328
+r13: A=2371 | B=Utility System Construction | C=15790 | D=16041 | E=251 | F=0.0159
+r14: A=2373 | B=Highway, Street, and Bridge Construction | C=11130 | D=11678 | E=548 | F=0.0492
+r15: A=238 | B=Specialty Trade Contractors | C=151120 | D=153215 | E=2095 | F=0.0139
+r16: A=2381 | B=Foundation, Structure, and Building Exterior Contractors | C=29390 | D=29620 | E=230 | F=0.0078
+r17: A=2382 | B=Building Equipment Contractors | C=77360 | D=78833 | E=1473 | F=0.019
+r18: A=2383 | B=Building Finishing Contractors | C=22010 | D=22170 | E=160 | F=0.0073
+r19: A=2389 | B=Other Specialty Trade Contractors | C=22360 | D=22592 | E=232 | F=0.0104
+r20: B=Manufacturing | C=682530 | D=662817 | E=-19713 | F=-0.0289
+r21: A=311 | B=Food Manufacturing | C=62170 | D=63537 | E=1367 | F=0.022
+r22: A=3114 | B=Fruit and Vegetable Preserving and Specialty Manufacturing | C=11910 | D=11936 | E=26 | F=0.0022
+r23: A=3115 | B=Dairy Product Manufacturing | C=8340 | D=8517 | E=177 | F=0.0212
+r24: A=3116 | B=Animal Slaughtering and Processing | C=11320 | D=11610 | E=290 | F=0.0256
+r25: A=3118 | B=Bakeries and Tortilla Manufacturing | C=12600 | D=12526 | E=-74 | F=-0.0059
+r26: A=3119 | B=Other Food Manufacturing | C=11110 | D=12096 | E=986 | F=0.0887
+r27: A=312 | B=Beverage and Tobacco Product Manufacturing | C=11680 | D=12183 | E=503 | F=0.0431
+r28: A=321 | B=Wood Product Manufacturing | C=13880 | D=13686 | E=-194 | F=-0.014
+r29: A=3219 | B=Other Wood Product Manufacturing | C=10670 | D=10539 | E=-131 | F=-0.0123
+r30: A=322 | B=Paper Manufacturing | C=21920 | D=21239 | E=-681 | F=-0.0311
+r31: A=3222 | B=Converted Paper Product Manufacturing | C=19650 | D=19492 | E=-158 | F=-0.008
+r32: A=323 | B=Printing and Related Support Activities | C=19100 | D=16124 | E=-2976 | F=-0.1558
+r33: A=324 | B=Petroleum and Coal Products Manufacturing | C=4940 | D=5072 | E=132 | F=0.0267
+r34: A=325 | B=Chemical Manufacturing | C=48710 | D=50371 | E=1661 | F=0.0341
+r35: A=3250A1 | B=Chemical Manufacturing (3251, 3252, 3253, and 3259 only) | C=22050 | D=21602 | E=-448 | F=-0.0203
+r36: A=3250A2 | B=Chemical Manufacturing (3255 and 3256 only) | C=20320 | D=22073 | E=1753 | F=0.0863
+r37: A=3254 | B=Pharmaceutical and Medicine Manufacturing | C=6340 | D=6696 | E=356 | F=0.0562
+r38: A=326 | B=Plastics and Rubber Products Manufacturing | C=57540 | D=53898 | E=-3642 | F=-0.0633
+r39: A=3261 | B=Plastics Product Manufacturing | C=45030 | D=42406 | E=-2624 | F=-0.0583
+r40: A=3262 | B=Rubber Product Manufacturing | C=12510 | D=11492 | E=-1018 | F=-0.0814
+r41: A=327 | B=Nonmetallic Mineral Product Manufacturing | C=26530 | D=25878 | E=-652 | F=-0.0246
+r42: A=331 | B=Primary Metal Manufacturing | C=35200 | D=31737 | E=-3463 | F=-0.0984
+r43: A=3311 | B=Iron and Steel Mills and Ferroalloy Manufacturing | C=9620 | D=8994 | E=-626 | F=-0.0651
+r44: A=3312 | B=Steel Product Manufacturing from Purchased Steel | C=7480 | D=6947 | E=-533 | F=-0.0713
+r45: A=3315 | B=Foundries | C=9660 | D=8361 | E=-1299 | F=-0.1345
+r46: A=332 | B=Fabricated Metal Product Manufacturing | C=96580 | D=95423 | E=-1157 | F=-0.012
+r47: A=3320A1 | B=Fabricated Metal Product Manufacturing (3321, 3322, 3325, 3326, and 3329 only) | C=32520 | D=30915 | E=-1605 | F=-0.0494
+r48: A=3320A2 | B=Fabricated Metal Product Manufacturing (3323 and 3324 only) | C=28160 | D=29208 | E=1048 | F=0.0372
+r49: A=3327 | B=Machine Shops; Turned Product; and Screw, Nut, and Bolt Manufacturing | C=23750 | D=23861 | E=111 | F=0.0047
+r50: A=3328 | B=Coating, Engraving, Heat Treating, and Allied Activities | C=12150 | D=11439 | E=-711 | F=-0.0585
+r51: A=333 | B=Machinery Manufacturing | C=77490 | D=77422 | E=-68 | F=-0.0009
+r52: A=3330A1 | B=Machinery Manufacturing (3331, 3332, 3334, and 3339 only) | C=49460 | D=50424 | E=964 | F=0.0195
+r53: A=3335 | B=Metalworking Machinery Manufacturing | C=20400 | D=19438 | E=-962 | F=-0.0472
+r54: A=334 | B=Computer and Electronic Product Manufacturing | C=21210 | D=22458 | E=1248 | F=0.0588
+r55: A=3344 | B=Semiconductor and Other Electronic Component Manufacturing | C=8680 | D=10506 | E=1826 | F=0.2104
+r56: A=3345 | B=Navigational, Measuring, Electromedical, and Control Instruments Manufacturing | C=9990 | D=9855 | E=-135 | F=-0.0135
+r57: A=335 | B=Electrical Equipment, Appliance, and Component Manufacturing | C=26360 | D=27507 | E=1147 | F=0.0435
+r58: A=3353 | B=Electrical Equipment Manufacturing | C=7270 | D=7134 | E=-136 | F=-0.0187
+r59: A=3359 | B=Other Electrical Equipment and Component Manufacturing | C=7030 | D=9495 | E=2465 | F=0.3506
+r60: A=336 | B=Transportation Equipment Manufacturing | C=114660 | D=104739 | E=-9921 | F=-0.0865
+r61: A=3361 | B=Motor Vehicle Manufacturing | C=21400 | D=21653 | E=253 | F=0.0118
+r62: A=3362 | B=Motor Vehicle Body and Trailer Manufacturing | C=9380 | D=9712 | E=332 | F=0.0354
+r63: A=3363 | B=Motor Vehicle Parts Manufacturing | C=65440 | D=54316 | E=-11124 | F=-0.17
+r64: A=3364 | B=Aerospace Product and Parts Manufacturing | C=16790 | D=17700 | E=910 | F=0.0542
+r65: A=337 | B=Furniture and Related Product Manufacturing | C=15550 | D=14382 | E=-1168 | F=-0.0751
+r66: A=3370A1 | B=Furniture and Related Product Manufacturing (3371 and 3372 only) | C=14810 | D=13786 | E=-1024 | F=-0.0691
+r67: A=339 | B=Miscellaneous Manufacturing | C=22090 | D=20724 | E=-1366 | F=-0.0618
+r68: A=3391 | B=Medical Equipment and Supplies Manufacturing | C=9130 | D=8257 | E=-873 | F=-0.0956
+r69: A=3399 | B=Other Miscellaneous Manufacturing | C=12960 | D=12467 | E=-493 | F=-0.038
+r70: B=Wholesale Trade | C=237780 | D=237967 | E=187 | F=0.0008
+r71: A=423 | B=Merchant Wholesalers, Durable Goods | C=145200 | D=147549 | E=2349 | F=0.0162
+r72: A=4230A1 | B=Merchant Wholesalers, Durable Goods (4232, 4233, 4235, 4236, 4237, and 4239 only) | C=61810 | D=63100 | E=1290 | F=0.0209
+r73: A=4231 | B=Motor Vehicle and Motor Vehicle Parts and Supplies Merchant Wholesalers | C=17280 | D=17477 | E=197 | F=0.0114
+r74: A=4234 | B=Professional and Commercial Equipment and Supplies Merchant Wholesalers | C=30380 | D=32002 | E=1622 | F=0.0534
+r75: A=4238 | B=Machinery, Equipment, and Supplies Merchant Wholesalers | C=35730 | D=34970 | E=-760 | F=-0.0213
+r76: A=424 | B=Merchant Wholesalers, Nondurable Goods | C=75270 | D=73339 | E=-1931 | F=-0.0257
+r77: A=4240A1 | B=Merchant Wholesalers, Nondurable Goods (4244 and 4248 only) | C=32670 | D=32791 | E=121 | F=0.0037
+r78: A=4240A2 | B=Merchant Wholesalers, Nondurable Goods (4242 and 4246 only) | C=20710 | D=19901 | E=-809 | F=-0.0391
+r79: A=4240A3 | B=Merchant Wholesalers, Nondurable Goods (4241, 4247, and 4249 only) | C=17760 | D=16774 | E=-986 | F=-0.0555
+r80: A=425 | B=Wholesale Electronic Markets and Agents and Brokers | C=17310 | D=17079 | E=-231 | F=-0.0133
+r81: B=Retail Trade | C=552780 | D=532518 | E=-20262 | F=-0.0367
+r82: A=441 | B=Motor Vehicle and Parts Dealers | C=76150 | D=76597 | E=447 | F=0.0059
+r83: A=4411 | B=Automobile Dealers | C=47820 | D=48139 | E=319 | F=0.0067
+r84: A=4413 | B=Automotive Parts, Accessories, and Tire Stores | C=23430 | D=23511 | E=81 | F=0.0035
+r85: A=444 | B=Building Material and Garden Equipment and Supplies Dealers | C=57950 | D=58690 | E=740 | F=0.0128
+r86: A=4441 | B=Building Material and Supplies Dealers | C=49800 | D=50316 | E=516 | F=0.0104
+r87: A=4442 | B=Lawn and Garden Equipment and Supplies Stores | C=8150 | D=8374 | E=224 | F=0.0275
+r88: A=445 | B=Food and Beverage Stores | C=101560 | D=98570 | E=-2990 | F=-0.0294
+r89: A=4450A1 | B=Food and Beverage Stores (4451 and 4452 only) | C=97350 | D=94415 | E=-2935 | F=-0.0301
+r90: A=449 | B=Furniture, Home Furnishings, Electronics, and Appliance Retailers | C=27700 | D=23502 | E=-4198 | F=-0.1516
+r91: A=4491 | B=Furniture and Home Furnishings Retailers | C=13610 | D=12958 | E=-652 | F=-0.0479
+r92: A=4492 | B=Electronics and Appliance Retailers | C=14090 | D=10544 | E=-3546 | F=-0.2517
+r93: A=455 | B=General Merchandise Retailers | C=115770 | D=111763 | E=-4007 | F=-0.0346
+r94: A=456 | B=Health and Personal Care Retailers | C=36580 | D=35316 | E=-1264 | F=-0.0346
+r95: A=457 | B=Gasoline Stations and Fuel Dealers | C=37470 | D=35080 | E=-2390 | F=-0.0638
+r96: A=4571 | B=Gasoline Stations | C=35570 | D=33275 | E=-2295 | F=-0.0645
+r97: A=458 | B=Clothing, Clothing Accessories, Shoe, and Jewelry Retailers | C=38880 | D=37084 | E=-1796 | F=-0.0462
+r98: A=4581 | B=Clothing and Clothing Accessories Retailers | C=29020 | D=27564 | E=-1456 | F=-0.0502
+r99: A=4582 | B=Shoe Retailers | C=6520 | D=6357 | E=-163 | F=-0.025
+r100: A=459 | B=Sporting Goods, Hobby, Musical Instrument, Book, and Miscellaneous Retailers | C=60720 | D=55916 | E=-4804 | F=-0.0791
+r101: A=4590A1 | B=Miscellaneous Store Retailers (4594 and 4595 Only) | C=21170 | D=18939 | E=-2231 | F=-0.1054
+r102: A=4591 | B=Sporting Goods, Hobby, and Musical Instrument Retailers | C=17220 | D=16016 | E=-1204 | F=-0.0699
+r103: A=4599 | B=Other Miscellaneous Retailers | C=17290 | D=17064 | E=-226 | F=-0.0131
+r104: B=Transportation and Warehousing | C=253350 | D=267756 | E=14406 | F=0.0569
+r105: A=481 | B=Truck Transportation | C=11150 | D=10885 | E=-265 | F=-0.0238
+r106: A=4812 | B=Nonscheduled Air Transportation | C=7330 | D=7731 | E=401 | F=0.0547
+r107: A=484 | B=Truck Transportation | C=73110 | D=74581 | E=1471 | F=0.0201
+r108: A=485 | B=Transit and Ground Passenger Transportation | C=8930 | D=9760 | E=830 | F=0.0929
+r109: A=488 | B=Support Activities for Transportation | C=23280 | D=24425 | E=1145 | F=0.0492
+r110: A=4881 | B=Support Activities for Air Transportation | C=5390 | D=5574 | E=184 | F=0.0341
+r111: A=4885 | B=Freight Transportation Arrangement | C=9720 | D=10372 | E=652 | F=0.0671
+r112: A=492 | B=Couriers and Messengers | C=38000 | D=39775 | E=1775 | F=0.0467
+r113: A=4921 | B=Couriers | C=32320 | D=32688 | E=368 | F=0.0114
+r114: A=4922 | B=Local Messengers and Local Delivery | C=5680 | D=7087 | E=1407 | F=0.2477
+r115: A=493 | B=Warehousing and Storage | C=92200 | D=101615 | E=9415 | F=0.1021
+r116: B=Utilities | C=17710 | D=16892 | E=-818 | F=-0.0462
+r117: A=2211 | B=Electric Power Generation, Transmission and Distribution | C=11060 | D=10604 | E=-456 | F=-0.0412
+r118: A=2212 | B=Natural Gas Distribution | C=5360 | D=4997 | E=-363 | F=-0.0677
+r119: B=Information | C=68600 | D=70292 | E=1692 | F=0.0247
+r120: A=512 | B=Motion Picture and Sound Recording Industries | C=4940 | D=5667 | E=727 | F=0.1472
+r121: A=5121 | B=Motion Picture and Video Industries | C=4810 | D=5540 | E=730 | F=0.1518
+r122: A=513 | B=Publishing Industries | C=21610 | D=20283 | E=-1327 | F=-0.0614
+r123: A=516 | B=Broadcasting and Content Providers | C=8380 | D=7276 | E=-1104 | F=-0.1317
+r124: A=517 | B=Telecommunications | C=19860 | D=20420 | E=560 | F=0.0282
+r125: A=518 | B=Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services | C=11890 | D=14714 | E=2824 | F=0.2375
+r126: B=Finance and Insurance | C=252231 | D=260769 | E=8538 | F=0.0338
+r127: A=522 | B=Credit Intermediation and Related Activities | C=97540 | D=99675 | E=2135 | F=0.0219
+r128: A=5220A1 | B=Credit Intermediation and Related Activities (5221 and 5223 only) | C=77480 | D=79750 | E=2270 | F=0.0293
+r129: A=5222 | B=Nondepository Credit Intermediation | C=20060 | D=19925 | E=-135 | F=-0.0067
+r130: A=523 | B=Securities, Commodity Contracts, and Other Financial Investments and Related Activities | C=21620 | D=24575 | E=2955 | F=0.1367
+r131: A=524 | B=Insurance Carriers and Related Activities | C=131511 | D=134689 | E=3178 | F=0.0242
+r132: A=5241 | B=Insurance Carriers | C=82979 | D=83493 | E=514 | F=0.0062
+r133: A=5242 | B=Agencies, Brokerages, and Other Insurance Related Activities | C=48532 | D=51196 | E=2664 | F=0.0549
+r134: B=Real Estate and Rental and Leasing | C=66600 | D=66226 | E=-374 | F=-0.0056
+r135: A=531 | B=Real Estate | C=48500 | D=49437 | E=937 | F=0.0193
+r136: A=532 | B=Rental and Leasing Services | C=17460 | D=16214 | E=-1246 | F=-0.0714
+r137: A=5320A1 | B=Rental and Leasing Services (5322, 5323, and 5324 only) | C=10260 | D=8932 | E=-1328 | F=-0.1294
+r138: A=5321 | B=Automotive Equipment Rental and Leasing | C=7200 | D=7282 | E=82 | F=0.0114
+r139: B=Professional, Scientific, and Technical Services | C=283110 | D=296304 | E=13194 | F=0.0466
+r140: A=5411 | B=Legal Services | C=31430 | D=28778 | E=-2652 | F=-0.0844
+r141: A=5412 | B=Accounting, Tax Preparation, Bookkeeping, and Payroll Services | C=31660 | D=31513 | E=-147 | F=-0.0046
+r142: A=5413 | B=Architectural, Engineering, and Related Services | C=44840 | D=45429 | E=589 | F=0.0131
+r143: A=5414 | B=Specialized Design Services | C=6530 | D=6715 | E=185 | F=0.0283
+r144: A=5415 | B=Computer Systems Design and Related Services | C=70600 | D=78287 | E=7687 | F=0.1089
+r145: A=5416 | B=Management, Scientific, and Technical Consulting Services | C=38100 | D=41854 | E=3754 | F=0.0985
+r146: A=5417 | B=Scientific Research and Development Services | C=21500 | D=23199 | E=1699 | F=0.079
+r147: A=5418 | B=Advertising, Public Relations, and Related Services | C=12240 | D=11660 | E=-580 | F=-0.0474
+r148: A=5419 | B=Other Professional, Scientific, and Technical Services | C=26210 | D=28869 | E=2659 | F=0.1014
+r149: B=Management of Companies and Enterprises | C=139120 | D=148655 | E=9535 | F=0.0685
+r150: B=Administrative and Support and Waste Management and Remediation Services | C=321430 | D=315384 | E=-6046 | F=-0.0188
+r151: A=561 | B=Administrative and Support Services | C=302580 | D=295146 | E=-7434 | F=-0.0246
+r152: A=5611 | B=Office Administrative Services | C=22260 | D=24543 | E=2283 | F=0.1026
+r153: A=5613 | B=Employment Services | C=139620 | D=132937 | E=-6683 | F=-0.0479
+r154: A=5614 | B=Business Support Services | C=24260 | D=21206 | E=-3054 | F=-0.1259
+r155: A=5616 | B=Investigation and Security Services | C=24120 | D=24197 | E=77 | F=0.0032
+r156: A=5617 | B=Services to Buildings and Dwellings | C=73610 | D=72761 | E=-849 | F=-0.0115
+r157: A=5619 | B=Other Support Services | C=12300 | D=12688 | E=388 | F=0.0315
+r158: A=562 | B=Waste Management and Remediation Service | C=18850 | D=20238 | E=1388 | F=0.0736
+r159: A=5621 | B=Waste Collection | C=6740 | D=7442 | E=702 | F=0.1042
+r160: A=5622 | B=Waste Treatment and Disposal | C=5040 | D=5136 | E=96 | F=0.019
+r161: A=5629 | B=Remediation and Other Waste Management Services | C=7070 | D=7660 | E=590 | F=0.0835
+r162: B=Educational Services | C=420760 | D=430194 | E=9434 | F=0.0224
+r163: A=6111 | B=Elementary and Secondary Schools | C=275890 | D=277879 | E=1989 | F=0.0072
+r164: A=6112 | B=Junior Colleges | C=17020 | D=16967 | E=-53 | F=-0.0031
+r165: A=6113 | B=Colleges, Universities, and Professional Schools | C=85990 | D=87223 | E=1233 | F=0.0143
+r166: A=6116 | B=Other Schools and Instruction | C=12160 | D=12236 | E=76 | F=0.0062
+r167: A=6117 | B=Educational Support Services | C=24600 | D=30971 | E=6371 | F=0.259
+r168: B=Health Care and Social Assistance | C=817890 | D=859920 | E=42030 | F=0.0514
+r169: A=621 | B=Ambulatory Health Care Services | C=279140 | D=302078 | E=22938 | F=0.0822
+r170: A=6211 | B=Offices of Physicians | C=99040 | D=102833 | E=3793 | F=0.0383
+r171: A=6212 | B=Offices of Dentists | C=32200 | D=33255 | E=1055 | F=0.0328
+r172: A=6213 | B=Offices of Other Health Practitioners | C=35590 | D=39806 | E=4216 | F=0.1185
+r173: A=6214 | B=Outpatient Care Centers | C=36340 | D=41099 | E=4759 | F=0.131
+r174: A=6215 | B=Medical and Diagnostic Laboratories | C=7400 | D=7819 | E=419 | F=0.0566
+r175: A=6216 | B=Home Health Care Services | C=57740 | D=66021 | E=8281 | F=0.1434
+r176: A=6219 | B=Other Ambulatory Health Care Services | C=10830 | D=11245 | E=415 | F=0.0383
+r177: A=622 | B=Hospitals | C=280180 | D=288403 | E=8223 | F=0.0293
+r178: A=6221 | B=General Medical and Surgical Hospitals | C=265750 | D=272813 | E=7063 | F=0.0266
+r179: A=6222 | B=Psychiatric and Substance Abuse Hospitals | C=5720 | D=6123 | E=403 | F=0.0705
+r180: A=6223 | B=Specialty (except Psychiatric and Substance Abuse) Hospitals | C=8710 | D=9467 | E=757 | F=0.0869
+r181: A=623 | B=Nursing and Residential Care Facilities | C=144120 | D=144151 | E=31 | F=0.0002
+r182: A=6231 | B=Nursing Care Facilities (Skilled Nursing Facilities) | C=79020 | D=76235 | E=-2785 | F=-0.0352
+r183: A=6232 | B=Residential Intellectual & Developmental Disability, Mental Health, and Substance Abuse Fa... | C=28800 | D=29428 | E=628 | F=0.0218
+r184: A=6233 | B=Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly | C=32580 | D=34879 | E=2299 | F=0.0706
+r185: A=624 | B=Social Assistance | C=114450 | D=125288 | E=10838 | F=0.0947
+r186: A=6241 | B=Individual and Family Services | C=64670 | D=74812 | E=10142 | F=0.1568
+r187: A=6242 | B=Community Food and Housing, and Emergency and Other Relief Services | C=6950 | D=7290 | E=340 | F=0.0489
+r188: A=6243 | B=Vocational Rehabilitation Services | C=10790 | D=11582 | E=792 | F=0.0734
+r189: A=6244 | B=Child Day Care Services | C=32040 | D=31604 | E=-436 | F=-0.0136
+r190: B=Arts, Entertainment, and Recreation | C=79860 | D=81975 | E=2115 | F=0.0265
+r191: A=711 | B=Performing Arts, Spectator Sports, and Related Industries | C=14440 | D=14978 | E=538 | F=0.0373
+r192: A=7113 | B=Promoters of Performing Arts, Sports, and Similar Events | C=5730 | D=6154 | E=424 | F=0.074
+r193: A=712 | B=Museums, Historical Sites, and Similar Institutions | C=7300 | D=7520 | E=220 | F=0.0301
+r194: A=713 | B=Amusement, Gambling, and Recreation Industries | C=58120 | D=59477 | E=1357 | F=0.0233
+r195: A=7131 | B=Amusement Parks and Arcades | C=7330 | D=7509 | E=179 | F=0.0244
+r196: A=7132 | B=Gambling Industries | C=6090 | D=5162 | E=-928 | F=-0.1524
+r197: A=7139 | B=Other Amusement and Recreation Industries | C=44700 | D=46806 | E=2106 | F=0.0471
+r198: B=Accommodation and Food Services | C=460800 | D=466028 | E=5228 | F=0.0113
+r199: A=721 | B=Accommodation, including Hotels and Motels | C=32500 | D=33032 | E=532 | F=0.0164
+r200: A=7211 | B=Traveler Accommodation | C=30430 | D=30935 | E=505 | F=0.0166
+r201: A=722 | B=Food Services and Drinking Places | C=428300 | D=432996 | E=4696 | F=0.011
+r202: A=7223 | B=Special Food Services | C=17830 | D=17844 | E=14 | F=0.0008
+r203: A=7224 | B=Drinking Places (Alcoholic Beverages) | C=15140 | D=15108 | E=-32 | F=-0.0021
+r204: A=7225 | B=Restaurants and Other Eating Places | C=395330 | D=400044 | E=4714 | F=0.0119
+r205: B=Other Services (Except Government) | C=221690 | D=222184 | E=494 | F=0.0022
+r206: A=811 | B=Repair and Maintenance | C=51870 | D=54398 | E=2528 | F=0.0487
+r207: A=8111 | B=Automotive Repair and Maintenance | C=34830 | D=35226 | E=396 | F=0.0114
+r208: A=8113 | B=Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repai... | C=10490 | D=12155 | E=1665 | F=0.1587
+r209: A=812 | B=Personal and Laundry Services | C=51810 | D=51063 | E=-747 | F=-0.0144
+r210: A=8121 | B=Personal Care Services | C=24540 | D=23172 | E=-1368 | F=-0.0557
+r211: A=8122 | B=Death Care Services | C=6680 | D=6497 | E=-183 | F=-0.0274
+r212: A=8123 | B=Drycleaning and Laundry Services | C=9390 | D=8928 | E=-462 | F=-0.0492
+r213: A=8129 | B=Other Personal Services | C=11200 | D=12466 | E=1266 | F=0.113
+r214: A=813 | B=Religious, Grantmaking, Civic, Professional, and Similar Organizations | C=104130 | D=104043 | E=-87 | F=-0.0008
+r215: A=8131 | B=Religious Organizations | C=64450 | D=65248 | E=798 | F=0.0124
+r216: A=8134 | B=Civic and Social Organizations | C=16920 | D=16775 | E=-145 | F=-0.0086
+r217: A=8139 | B=Business, Professional, Labor, Political, and Similar Organizations | C=13140 | D=11986 | E=-1154 | F=-0.0878
+r218: A=814 | B=Private Households | C=13880 | D=12680 | E=-1200 | F=-0.0865
+r219: B=Government | C=345670 | D=343223 | E=-2447 | F=-0.0071
+r220: B=State Government, Excluding Education and Hospitals | C=54090 | D=52181 | E=-1909 | F=-0.0353
+r221: B=Local Government, Excluding Education and Hospitals | C=211880 | D=212557 | E=677 | F=0.0032
+r222: B=Self-Employed and Unpaid Family Workers, All Jobs | C=271997 | D=273628 | E=1631 | F=0.006
+r223: A=*Industries with 5,000 or more workers.
+r224: A=Source: Ohio Department of Job and Family Services, Bureau of Labor Market Information, Fe...

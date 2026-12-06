@@ -14,52 +14,52 @@
  },
  "questions_file": {
   "path": "questions.jsonl",
-  "sha256": "1df5e1d5349609eb13d6a9c6aa8d3df9444e6e16c9d30501ca1568107490352b",
-  "count": 539
+  "sha256": "36681712876e33487689f116fd6a9f2746a9da780ecc7f47fe334bf084f6796a",
+  "count": 654
  },
  "counts": {
-  "workbooks": 111,
+  "workbooks": 131,
   "workbooks_by_domain": {
-   "health": 41,
-   "other": 70
+   "health": 45,
+   "other": 86
   },
-  "workbooks_with_questions": 111,
+  "workbooks_with_questions": 131,
   "questions_by_domain": {
-   "health": 190,
-   "other": 349
+   "health": 213,
+   "other": 441
   },
   "questions_by_answer_type": {
-   "date": 39,
-   "list": 75,
-   "name": 71,
-   "number": 297,
-   "yes_no": 57
+   "date": 40,
+   "list": 89,
+   "name": 83,
+   "number": 376,
+   "yes_no": 66
   },
   "questions_by_kind": {
-   "average": 61,
-   "comparison": 64,
-   "date_period": 40,
-   "filtered_count": 75,
-   "filtered_sum": 92,
-   "group_by": 17,
+   "average": 85,
+   "comparison": 75,
+   "date_period": 41,
+   "filtered_count": 96,
+   "filtered_sum": 126,
+   "group_by": 20,
    "lookup": 65,
-   "top_n": 74,
-   "yes_no": 51
+   "top_n": 88,
+   "yes_no": 58
   },
   "pipeline": {
-   "generated": 678,
-   "pass_program_vs_stated": 650,
-   "pass_independent_check": 634,
-   "kept": 539,
+   "generated": 828,
+   "pass_program_vs_stated": 774,
+   "pass_independent_check": 754,
+   "kept": 654,
    "reject_reasons_first": {
-    "kept": 650,
-    "disagrees with stated answer": 15,
-    "program failed": 12,
-    "no result": 1
+    "kept": 774,
+    "disagrees with stated answer": 28,
+    "program failed": 24,
+    "no result": 2
    },
    "reject_reasons_second": {
-    "kept": 634,
-    "check disagrees with gold": 9,
+    "kept": 754,
+    "check disagrees with gold": 13,
     "check program failed": 6,
     "checker says ambiguous": 1
    }
@@ -100,7 +100,7 @@
  "second_round": {
   "date": "2026-11-29",
   "why": "fresh workbooks of other publications, read once by the engine before any rule is written against them: a development set's honest first read on workbooks no rule was written for; and the forms the first round barely held (8 sums, 3 averages of 208)",
-  "sources": "from eia_epa_summary_statistics to the end of scripts/sources.py",
+  "sources": "from eia_epa_summary_statistics up to census_susb_enterprise_employment_size_2022 in scripts/sources.py",
   "workbooks": 27,
   "candidates": "6 per workbook, each a different kind; a filtered_sum, an average and a filtered_count among them (gen.py SECOND_ROUND_KINDS_RULE)",
   "kept_per_workbook_max": 6,
@@ -158,7 +158,7 @@
  "third_round": {
   "date": "2026-11-30",
   "why": "many more workbook layouts no rule was written for, weighted to the forms the engine misses on new workbooks (sums, averages and counts over a set of lines), and split by workbook: this find half is free to study; the judge half (regress/sets/fresh_judge) is read for totals only, so a fix is judged on sheets it was not written for",
-  "sources": "from census_susb_enterprise_employment_size_2022 to the end of scripts/sources.py",
+  "sources": "from census_susb_enterprise_employment_size_2022 up to eia_umar_2025_table_3_purchases_by_origin_country in scripts/sources.py",
   "workbooks": 32,
   "workbooks_by_domain": {
    "health": 9,
@@ -239,6 +239,97 @@
    "judge_half": "regress/sets/fresh_judge (its ids, sources and files are held there alone)"
   },
   "overlap": "every source differs from both earlier rounds' by publication and passes check_overlap.py against the frozen set. The unseen set's folder is not read: each candidate's url and landing page were put to a blind test against its work/used_sources.json (collides or clear, nothing else). The verdicts match, on 71 of the 72 candidates and 206 of 211 federal hosts tried, whether the host is one the first round or the frozen set draws on, and a site the unseen set is known to draw on (www.uscourts.gov, work/rejected_downloads.json) tests clear: the file lists the hosts the unseen set kept away from, not its own, so a collision marks a host the unseen set did not use and a clear verdict does not rule one out. Colliding candidates were therefore kept, and the round draws only on state sites (the unseen set is federal workbooks) and on federal hosts the first two rounds draw on (which the unseen set, by its README, does not; the second round's were checked by its owner), and on no other federal host"
+ },
+ "fourth_round": {
+  "date": "2026-12-05",
+  "why": "more workbook layouts no rule was written for, split by workbook before any question was read: a mechanism is built only for a failure seen on three workbooks or more of this find half, and judged on the judge half (regress/sets/fresh_judge), read for totals only",
+  "sources": "from eia_umar_2025_table_3_purchases_by_origin_country to the end of scripts/sources.py",
+  "approved": "the owner approved the 40 files by name before any was downloaded (2026-12-05)",
+  "workbooks": 20,
+  "workbooks_by_domain": {
+   "health": 4,
+   "other": 16
+  },
+  "candidates": "as the third round's (gen.py THIRD_ROUND_KINDS_RULE), logged apart",
+  "kept_per_workbook_max": 6,
+  "selection": "as the third round's (select_third)",
+  "dropped": "a workbook with fewer than three questions that passed both checks (work/rejected_downloads.json)",
+  "independent_check": "none by hand",
+  "questions": 115,
+  "first_id": "FD-0540",
+  "questions_by_kind": {
+   "average": 24,
+   "comparison": 11,
+   "date_period": 1,
+   "filtered_count": 21,
+   "filtered_sum": 34,
+   "group_by": 3,
+   "top_n": 14,
+   "yes_no": 7
+  },
+  "questions_by_answer_type": {
+   "date": 1,
+   "list": 14,
+   "name": 12,
+   "number": 79,
+   "yes_no": 9
+  },
+  "questions_by_style": {
+   "full": 56,
+   "terse": 59
+  },
+  "questions_by_domain": {
+   "health": 23,
+   "other": 92
+  },
+  "gemini_usage": {
+   "calls": 53,
+   "failed_calls": 0,
+   "prompt_tokens": 1680950,
+   "output_tokens": 75865,
+   "thinking_tokens": 363667,
+   "by_step": {
+    "generate": {
+     "calls": 20,
+     "prompt_tokens": 606103,
+     "output_plus_thinking_tokens": 264564
+    },
+    "verify": {
+     "calls": 28,
+     "prompt_tokens": 916737,
+     "output_plus_thinking_tokens": 117108
+    },
+    "generate_more": {
+     "calls": 5,
+     "prompt_tokens": 158110,
+     "output_plus_thinking_tokens": 57860
+    }
+   },
+   "model": "gemini-3.8-flash",
+   "client": "engine/llm.py generate_text (temperature 0, seed 0)",
+   "assumed_price_usd_per_million": {
+    "input": 1.0,
+    "output_and_thinking": 6.0
+   },
+   "estimated_cost_usd": 4.32,
+   "note": "Estimate from usage_metadata token counts at assumed prices above Flash-class list prices; not a billing figure."
+  },
+  "gemini_usage_covers": "both halves' calls and those of the workbooks the round dropped, made as one list before the split",
+  "split": {
+   "date": "2026-12-05",
+   "rule": "the fourth round's surviving sources sorted by the sha256 hex of their id; even positions (0, 2, 4, ...) the find half, odd positions the judge half; where the halves' health workbooks differ by more than three, adjacent pairs (positions 2k, 2k+1) with one health workbook on the heavier side are swapped, lowest position first, until they do not",
+   "survivors": 40,
+   "find": 20,
+   "judge": 20,
+   "health": {
+    "find": 4,
+    "judge": 5
+   },
+   "swaps": [],
+   "dropped": {},
+   "judge_half": "regress/sets/fresh_judge (its ids, sources and files are held there alone)"
+  },
+  "overlap": "every source differs by publication from fresh dev's first three rounds, the judge half and the frozen set (no same url, view, landing page of a publication, file name or sha256), and was put to the blind test against the unseen set's work/used_sources.json (collides or clear): as in the third round, every federal source on a host fresh dev's first round draws on collides, the two on second-round hosts are clear, and every state site is clear. The owner approved all 40, the federal ones on hosts the unseen set also draws from among them, knowing it"
  },
  "independent_check": {
   "method": "20 kept questions drawn with random.Random(20261112).sample over the sorted candidate ids; each gold recomputed from the workbook with separate pandas code (work/independent_check/recompute.py), written without reading the pipeline's programs; a question is dropped when its gold is not reproduced",
@@ -1954,6 +2045,306 @@
    "sha256": "2aa6655068748101e85b15f15c06dc936c3f370fee350f93c76875ecab172ac2",
    "retrieved_utc": "2026-11-30T09:11:46Z",
    "questions_kept": 6
+  },
+  {
+   "id": "eia_umar_2025_table_3_purchases_by_origin_country",
+   "file": "workbooks/eia_umar_2025_table_3_purchases_by_origin_country.xlsx",
+   "domain": "other",
+   "publisher": "U.S. Energy Information Administration (2025 Uranium Marketing Annual Report, table 3)",
+   "url": "https://www.eia.gov/uranium/marketing/xls/umartable3figure5.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.eia.gov/uranium/marketing/",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 32575,
+   "sha256": "0f054e92ab7bcdac287d78a6f3cea5cbc9c66345b8771474c3cfe0ca9659edb7",
+   "retrieved_utc": "2026-12-05T21:18:41Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "census_cps_fertility_2022_table_1",
+   "file": "workbooks/census_cps_fertility_2022_table_1.xlsx",
+   "domain": "other",
+   "publisher": "U.S. Census Bureau (Fertility of Women in the United States: 2022, CPS table 1)",
+   "url": "https://www2.census.gov/programs-surveys/demo/tables/fertility/2022/am-women-fertility/t1.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.census.gov/data/tables/2022/demo/fertility/women-fertility.html",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 41179,
+   "sha256": "33a5d257367ec9e2b64211ec6bcdfa06b6d91fae5dfc1236948b3dbec4ae2deb",
+   "retrieved_utc": "2026-12-05T21:18:44Z",
+   "questions_kept": 4
+  },
+  {
+   "id": "ers_food_price_outlook_cpi_annual_changes_1974_2025",
+   "file": "workbooks/ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx",
+   "domain": "other",
+   "publisher": "USDA Economic Research Service (Food Price Outlook, annual percent changes in selected Consumer Price Indexes)",
+   "url": "https://www.ers.usda.gov/media/6461/annual-percent-changes-in-selected-consumer-price-indexes-1974-through-2025.xlsx?v=90220",
+   "zip_member": null,
+   "landing_page": "https://www.ers.usda.gov/data-products/food-price-outlook",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 19945,
+   "sha256": "393b88430f6c9798c89d5c832aaca296e519759fdd63eaeb34f2a2306496a0f1",
+   "retrieved_utc": "2026-12-05T21:18:46Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "ers_fruit_and_vegetable_prices_apples",
+   "file": "workbooks/ers_fruit_and_vegetable_prices_apples.xlsx",
+   "domain": "other",
+   "publisher": "USDA Economic Research Service (Fruit and Vegetable Prices, apples)",
+   "url": "https://www.ers.usda.gov/media/6211/apples-average-retail-price-per-pound-or-pint-and-per-cup-equivalent.xlsx?v=65947",
+   "zip_member": null,
+   "landing_page": "https://www.ers.usda.gov/data-products/fruit-and-vegetable-prices",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 14692,
+   "sha256": "3ba9782783931e8b6de2de1e2de39e51023bcaeda7cdc67f9e72d9702d21886b",
+   "retrieved_utc": "2026-12-05T21:18:47Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "hud_income_limits_fy2026_national_nonmetro",
+   "file": "workbooks/hud_income_limits_fy2026_national_nonmetro.xlsx",
+   "domain": "other",
+   "publisher": "HUD (FY 2026 Income Limits, national and non-metropolitan very low income limits)",
+   "url": "https://www.huduser.gov/portal/datasets/il/il26/FY2026-National-Non-Met-Very-Low-Income-Limits.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.huduser.gov/portal/datasets/il.html",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 14928,
+   "sha256": "d9e690ae6fae16169090a8771ffc39b36774775f61eefb154b294f88b28da848",
+   "retrieved_utc": "2026-12-05T21:18:49Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "nsf_research_facilities_fy2023_table_1",
+   "file": "workbooks/nsf_research_facilities_fy2023_table_1.xlsx",
+   "domain": "other",
+   "publisher": "NSF NCSES (Survey of Science and Engineering Research Facilities FY 2023, table 1)",
+   "url": "https://ncses.nsf.gov/pubs/nsf25319/assets/data-tables/tables/nsf25319-tab001.xlsx",
+   "zip_member": null,
+   "landing_page": "https://ncses.nsf.gov/surveys/science-engineering-research-facilities",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 7507,
+   "sha256": "63bd87347c12e48ce7aeadf9e919611df10f285b68ee2cbcdf02db6c53dd512e",
+   "retrieved_utc": "2026-12-05T21:18:53Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "irs_soi_estate_tax_filing_year_2024_table_1",
+   "file": "workbooks/irs_soi_estate_tax_filing_year_2024_table_1.xlsx",
+   "domain": "other",
+   "publisher": "IRS Statistics of Income (Estate Tax Filing Year Tables 2024, table 1)",
+   "url": "https://www.irs.gov/pub/irs-soi/24es01fy.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.irs.gov/statistics/soi-tax-stats-estate-tax-filing-year-tables",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 34819,
+   "sha256": "1999dc8eacebef4ef3c35d46ffb2c5db8e49903256fb13cf83787effe5e0f5e0",
+   "retrieved_utc": "2026-12-05T21:18:55Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "treasury_rates_of_exchange_2018_on",
+   "file": "workbooks/treasury_rates_of_exchange_2018_on.csv",
+   "domain": "other",
+   "publisher": "U.S. Treasury Bureau of the Fiscal Service (Treasury Reporting Rates of Exchange, from 2018)",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=csv&filter=record_date:gte:2018-01-01&page[size]=10000",
+   "zip_member": null,
+   "landing_page": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 712757,
+   "sha256": "2e4181a412810e660046d9b0a92660e3cce7bc097719885b36a11b4e3ef99d6e",
+   "retrieved_utc": "2026-12-05T21:18:58Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024",
+   "file": "workbooks/cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx",
+   "domain": "health",
+   "publisher": "CMS (Marketplace data resources, Navigator funding and enrollment data 2016-2024)",
+   "url": "https://www.cms.gov/marketplace/resources/data/2016-2024_navigator_funding_and_enrollment_data.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.cms.gov/marketplace/resources/data",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 76799,
+   "sha256": "3c795bf463329108ccebf6572e879b1ca503a253e9299f02678793996b35a94f",
+   "retrieved_utc": "2026-12-05T21:19:03Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "hi_tax_ge_liability_by_district_2026_05",
+   "file": "workbooks/hi_tax_ge_liability_by_district_2026_05.xlsx",
+   "domain": "other",
+   "publisher": "Hawaii Department of Taxation (monthly tax collection reports, general excise and use tax liability by district, May 2026)",
+   "url": "https://files.hawaii.gov/tax/stats/monthly/202605liab-by-d_ge.xlsx",
+   "zip_member": null,
+   "landing_page": "https://tax.hawaii.gov/stats/a5_3txcolrpt/",
+   "license": "State of Hawaii government work (no license named)",
+   "license_url": "https://tax.hawaii.gov/",
+   "bytes": 18153,
+   "sha256": "c47e597d81d4c33b5a1aa53f3d5fad2b28462570aceb5249ba001eac7ad4fa4c",
+   "retrieved_utc": "2026-12-05T21:19:08Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "ia_dor_retail_sales_and_use_tax_annual_fy2025",
+   "file": "workbooks/ia_dor_retail_sales_and_use_tax_annual_fy2025.xlsx",
+   "domain": "other",
+   "publisher": "Iowa Department of Revenue (Retail Sales and Use Tax Annual Report FY 2025, data tables)",
+   "url": "https://revenue.iowa.gov/media/4461/download?inline",
+   "zip_member": null,
+   "landing_page": "https://revenue.iowa.gov/resources/reports?field_topic_target_id=59",
+   "license": "State of Iowa government work (no license named)",
+   "license_url": "https://revenue.iowa.gov/",
+   "bytes": 267511,
+   "sha256": "996ca13fac0b31f75925cba69e4ac8bb7ff3950f595e4632355eb52403617f0f",
+   "retrieved_utc": "2026-12-05T21:19:11Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "ia_doe_district_enrollment_projections_2027_2031",
+   "file": "workbooks/ia_doe_district_enrollment_projections_2027_2031.xlsx",
+   "domain": "other",
+   "publisher": "Iowa Department of Education (district certified enrollment projections 2026-27 to 2030-31)",
+   "url": "https://educate.iowa.gov/media/12762/download?inline",
+   "zip_member": null,
+   "landing_page": "https://educate.iowa.gov/pk-12/data/education-statistics",
+   "license": "State of Iowa government work (no license named)",
+   "license_url": "https://educate.iowa.gov/",
+   "bytes": 51946,
+   "sha256": "0f83e2cd1c2859638ee1136fc8537b29609ab6a5f1e4480b08f99d32d69b8b6c",
+   "retrieved_utc": "2026-12-05T21:19:12Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024",
+   "file": "workbooks/ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx",
+   "domain": "other",
+   "publisher": "Oklahoma State Department of Education (enrollment totals SY 2023-24, state totals by ethnicity and gender)",
+   "url": "https://oklahoma.gov/content/dam/ok/en/osde/documents/services/student-information/state-public-enrollment-totals/State%20Total%20by%20Ethnicity%20and%20Gender%20SY2024.xlsx",
+   "zip_member": null,
+   "landing_page": "https://oklahoma.gov/education/services/student-information/achieved-years-enrollment-totals.html",
+   "license": "State of Oklahoma government work (no license named)",
+   "license_url": "https://oklahoma.gov/education.html",
+   "bytes": 20030,
+   "sha256": "0be8cbbaa92470f6e96180b4c722ff3e84ecb9ad2354296728143939ed849c35",
+   "retrieved_utc": "2026-12-05T21:19:13Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "mt_dli_lmi_job_projections",
+   "file": "workbooks/mt_dli_lmi_job_projections.xlsx",
+   "domain": "other",
+   "publisher": "Montana Department of Labor and Industry, Labor Market Information (job projections)",
+   "url": "https://lmi.mt.gov/_docs/Spreadsheets/DisclosableProjections.xlsx",
+   "zip_member": null,
+   "landing_page": "https://lmi.mt.gov/Publications/",
+   "license": "State of Montana government work (no license named)",
+   "license_url": "https://dli.mt.gov/",
+   "bytes": 357553,
+   "sha256": "921b7fdda3beb54e820c5557c9e118fa1d2ace9b88d54c671b6397a732069184",
+   "retrieved_utc": "2026-12-05T21:19:25Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "ma_chia_hospital_financial_performance_databook_hfy2025",
+   "file": "workbooks/ma_chia_hospital_financial_performance_databook_hfy2025.xlsx",
+   "domain": "health",
+   "publisher": "Massachusetts Center for Health Information and Analysis (hospital and health system financial performance databook, HFY 2025)",
+   "url": "https://www.chiamass.gov/wp-content/uploads/2026-annual-hospital-financial-performance-databook-hfy-2025.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.chiamass.gov/insights-analysis/provider-financial-data/hospital-and-hospital-health-system-annual-performance/",
+   "license": "Commonwealth of Massachusetts government work (no license named)",
+   "license_url": "https://www.chiamass.gov/",
+   "bytes": 233148,
+   "sha256": "b81f5ad91ee1e1b59ab7ef91f6e6f6b852ee1660684df7c84462d0e9c5fb3942",
+   "retrieved_utc": "2026-12-05T21:19:29Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "ma_chia_relative_price_databook_cy2024",
+   "file": "workbooks/ma_chia_relative_price_databook_cy2024.xlsx",
+   "domain": "health",
+   "publisher": "Massachusetts Center for Health Information and Analysis (relative price and provider price variation databook, CY 2024)",
+   "url": "https://www.chiamass.gov/wp-content/uploads/2026-relative-price-databook-cy-2024.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.chiamass.gov/relative-price-and-provider-price-variation/",
+   "license": "Commonwealth of Massachusetts government work (no license named)",
+   "license_url": "https://www.chiamass.gov/",
+   "bytes": 1136992,
+   "sha256": "032738ba9a29901355fa3653823f70d82c507d508f4e3db819c8c20d8a7c5d17",
+   "retrieved_utc": "2026-12-05T21:19:31Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "ma_dese_chapter70_fy2027_regional_districts",
+   "file": "workbooks/ma_dese_chapter70_fy2027_regional_districts.xlsx",
+   "domain": "other",
+   "publisher": "Massachusetts Department of Elementary and Secondary Education (Chapter 70 FY 2027, summary for regional districts)",
+   "url": "https://www.doe.mass.edu/finance/chapter70/fy2027/chapter-2027-reg.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.doe.mass.edu/finance/chapter70/fy2027/chapter-2027.html",
+   "license": "Commonwealth of Massachusetts government work (no license named)",
+   "license_url": "https://www.doe.mass.edu/",
+   "bytes": 75099,
+   "sha256": "4097c5bf25135fbe0a8da8aa45c30bf5d54de72f921e130b3ef45f518b844780",
+   "retrieved_utc": "2026-12-05T21:19:32Z",
+   "questions_kept": 5
+  },
+  {
+   "id": "pa_pde_statewide_enrollment_projections_2024_25",
+   "file": "workbooks/pa_pde_statewide_enrollment_projections_2024_25.xlsx",
+   "domain": "other",
+   "publisher": "Pennsylvania Department of Education (statewide enrollment projections, 2024-25)",
+   "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/enrollment/enrollment-projections/statewide%20enrollment%20projections.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.pa.gov/agencies/education/data-and-reporting/enrollment",
+   "license": "Commonwealth of Pennsylvania government work (no license named)",
+   "license_url": "https://www.pa.gov/agencies/education",
+   "bytes": 17414,
+   "sha256": "b883973d40f118c1ae49c703b7ec0eec109e9de24122a005835b53594ccda78c",
+   "retrieved_utc": "2026-12-05T21:19:34Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "or_oha_community_benefit_supplemental_tables_fy2024",
+   "file": "workbooks/or_oha_community_benefit_supplemental_tables_fy2024.xlsx",
+   "domain": "health",
+   "publisher": "Oregon Health Authority (hospital community benefit report FY 2024, supplemental data tables)",
+   "url": "https://www.oregon.gov/oha/HPA/ANALYTICS/HospitalReporting/FY24%20CB%20Supplemental%20Data%20Tables.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.oregon.gov/oha/HPA/ANALYTICS/Pages/Hospital-Community-Benefit-Reporting.aspx",
+   "license": "State of Oregon government work (no license named)",
+   "license_url": "https://www.oregon.gov/oha",
+   "bytes": 111674,
+   "sha256": "7ae91c5f9a171509a211a2e9252e2f3bad668d12edc8aed8d0aeef2bdbcb2910",
+   "retrieved_utc": "2026-12-05T21:19:36Z",
+   "questions_kept": 5
+  },
+  {
+   "id": "ar_dese_annual_statistical_report_2024_25",
+   "file": "workbooks/ar_dese_annual_statistical_report_2024_25.xlsx",
+   "domain": "other",
+   "publisher": "Arkansas Division of Elementary and Secondary Education (Annual Statistical Report 2024-25, Excel grid)",
+   "url": "https://dese-admin.ade.arkansas.gov/Files/Annual_Statistics_Report_Excel_Grid_(actual_Budget)_2024_25_10_21_2025_FAS.xlsx",
+   "zip_member": null,
+   "landing_page": "https://dese.ade.arkansas.gov/Offices/fiscal-and-administrative-services/publication-and-reports/annual-statistical-reports",
+   "license": "State of Arkansas government work (no license named)",
+   "license_url": "https://dese.ade.arkansas.gov/",
+   "bytes": 406349,
+   "sha256": "1997909e28ce679f997ca2d567628f602e197b6251da20ac859ee4fdd25a2e27",
+   "retrieved_utc": "2026-12-05T21:20:14Z",
+   "questions_kept": 5
   }
  ],
  "excluded_sources": "every source of fresh-frozen-20261110 (its url, sha256, and other editions of the same table; work/overlap_check.json); UK OGL / data.gov.uk, SEC, Enron, Kaggle, DataBench, WikiTableQuestions"

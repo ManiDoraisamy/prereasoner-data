@@ -1,0 +1,66 @@
+{
+ "id": "census_cps_fertility_2022_table_1",
+ "file": "census_cps_fertility_2022_table_1.xlsx",
+ "questions": [
+  {
+   "question": "What was the total number of ever-married women aged 20 to 39 in June 2022, in thousands?",
+   "sheet": "T1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "20569",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_fertility_2022_table_1.xlsx', sheet_name='T1', header=None)\never_idx = df[df[0].astype(str).str.contains('Ever Married', case=False, na=False)].index[0]\nnever_idx = df[df[0].astype(str).str.contains('Never Married', case=False, na=False)].index[0]\nsub_df = df.iloc[ever_idx + 1:never_idx].copy()\ntarget_ages = ['20 to 24', '25 to 29', '30 to 34', '35 to 39']\nmask = sub_df[0].astype(str).apply(lambda x: any(age in x for age in target_ages))\nresult = int(pd.to_numeric(sub_df.loc[mask, 1]).sum())",
+   "qid": "census_cps_fertility_2022_table_1#1"
+  },
+  {
+   "question": "average childless percentage across five-year age groups from 20 to 44 for all women",
+   "sheet": "T1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "44.1",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_fertility_2022_table_1.xlsx', sheet_name='T1', header=None)\nstart_idx = df[df[0].astype(str).str.contains('All Marital Statuses', case=False, na=False)].index[0]\nend_idx = df[df[0].astype(str).str.contains('Ever Married', case=False, na=False)].index[0]\nsub_df = df.iloc[start_idx + 1:end_idx].copy()\ntarget_ages = ['20 to 24', '25 to 29', '30 to 34', '35 to 39', '40 to 44']\nmask = sub_df[0].astype(str).apply(lambda x: any(age in x for age in target_ages))\nresult = round(float(pd.to_numeric(sub_df.loc[mask, 2]).mean()), 1)",
+   "qid": "census_cps_fertility_2022_table_1#2"
+  },
+  {
+   "question": "count of 5-year age groups between 15 and 44 where childless rate exceeds 50% among never-married women",
+   "sheet": "T1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_fertility_2022_table_1.xlsx', sheet_name='T1', header=None)\nstart_idx = df[df[0].astype(str).str.contains('Never Married', case=False, na=False)].index[0]\nsub_df = df.iloc[start_idx + 1:].copy()\ntarget_ages = ['15 to 19', '20 to 24', '25 to 29', '30 to 34', '35 to 39', '40 to 44']\nmask = sub_df[0].astype(str).apply(lambda x: any(age in x for age in target_ages))\nvals = pd.to_numeric(sub_df.loc[mask, 2], errors='coerce')\nresult = int((vals > 50).sum())",
+   "qid": "census_cps_fertility_2022_table_1#3"
+  },
+  {
+   "question": "total never-married women aged 20 to 44 across five-year age groups, in thousands",
+   "sheet": "T1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "25082",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_fertility_2022_table_1.xlsx', sheet_name='T1', header=None)\nstart_idx = df[df[0].astype(str).str.contains('Never Married', case=False, na=False)].index[0]\nsub_df = df.iloc[start_idx + 1:].copy()\ntarget_ages = ['20 to 24', '25 to 29', '30 to 34', '35 to 39', '40 to 44']\nmask = sub_df[0].astype(str).apply(lambda x: any(age in x for age in target_ages))\nresult = int(pd.to_numeric(sub_df.loc[mask, 1]).sum())",
+   "qid": "census_cps_fertility_2022_table_1#4"
+  },
+  {
+   "question": "For ever-married women aged 45 to 50, which two child count categories had the highest percentages in June 2022?",
+   "sheet": "T1",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Two\", \"One\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_fertility_2022_table_1.xlsx', sheet_name='T1', header=None)\never_idx = df[df[0].astype(str).str.contains('Ever Married', case=False, na=False)].index[0]\nnever_idx = df[df[0].astype(str).str.contains('Never Married', case=False, na=False)].index[0]\nsub_df = df.iloc[ever_idx + 1:never_idx]\nrow_45_50 = sub_df[sub_df[0].astype(str).str.contains('45 to 50', na=False)].iloc[0]\ncategories = [df.iloc[6, col] for col in range(2, 8)]\nvalues = [pd.to_numeric(row_45_50[col], errors='coerce') for col in range(2, 8)]\ns = pd.Series(values, index=categories)\nresult = list(s.nlargest(2).index)",
+   "qid": "census_cps_fertility_2022_table_1#5"
+  },
+  {
+   "question": "Among ever-married women aged 35 to 39 in June 2022, did a majority have two or more children?",
+   "sheet": "T1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('census_cps_fertility_2022_table_1.xlsx', sheet_name='T1', header=None)\never_idx = df[df[0].astype(str).str.contains('Ever Married', case=False, na=False)].index[0]\nnever_idx = df[df[0].astype(str).str.contains('Never Married', case=False, na=False)].index[0]\nsub_df = df.iloc[ever_idx + 1:never_idx]\nrow_35_39 = sub_df[sub_df[0].astype(str).str.contains('35 to 39', na=False)].iloc[0]\npct_two_or_more = pd.to_numeric(row_35_39.iloc[4:8]).sum()\nresult = 'yes' if pct_two_or_more > 50 else 'no'",
+   "qid": "census_cps_fertility_2022_table_1#6"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "file": "acf_ccdf_fy2023_data_tables_final.xlsx",
+ "sheets": [
+  {
+   "name": "1. Children Served",
+   "rows": 67,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "2. Types of Payments",
+   "rows": 64,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "3. Care by Type",
+   "rows": 68,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "4. Regulated vs Non-Regulated",
+   "rows": 68,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "5. Relative Care",
+   "rows": 68,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "6. Setting Detail",
+   "rows": 68,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "7. Provider Summary",
+   "rows": 65,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "8. Consumer Education",
+   "rows": 65,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "9. Age of Children",
+   "rows": 67,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "10. Reasons for Care",
+   "rows": 70,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "11. Children by Racial Group",
+   "rows": 69,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "12. Children by Latino",
+   "rows": 67,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "12a. Children by Race & Ethnic",
+   "rows": 66,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "13. Care by Age & Care Type",
+   "rows": 17,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "14. Avg Hrs by Age & Care Type",
+   "rows": 20,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "15. Avg Sub by Age & Care Type",
+   "rows": 21,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "16. TANF Source Income",
+   "rows": 66,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "17. Copayment as % Fam Income",
+   "rows": 71,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "18. Head of Household",
+   "rows": 66,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "19. Family Homeless Status",
+   "rows": 71,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "20. Language Spoken at Home",
+   "rows": 70,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "21. Children with Disability",
+   "rows": 72,
+   "cols": 5,
+   "shown_whole": true
+  }
+ ],
+ "chars": 108862
+}

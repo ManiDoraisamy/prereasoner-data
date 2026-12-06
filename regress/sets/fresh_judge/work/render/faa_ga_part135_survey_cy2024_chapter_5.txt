@@ -1,0 +1,22 @@
+FILE faa_ga_part135_survey_cy2024_chapter_5.xlsx (Excel workbook) with 2 sheet(s): ["Chart 13", "5.1"]
+
+### Sheet "5.1": 18 rows x 13 columns (Excel rows 1..18, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: A=Table 5.1 - 2024 GENERAL AVIATION AND PART 135 TOTAL FUEL CONSUMED AND AVERAGE FUEL CONSUM...
+r2: A=FUEL TYPE | B=Jet Fuel:  Turbine | C=Jet Fuel:  Turbine | D=Jet Fuel:  Turbine | E=Aviation Fuel: 100-Low Lead | F=Aviation Fuel: 100-Low Lead | G=Aviation Fuel: 100-Low Lead | H=Automotive Gasoline | I=Automotive Gasoline | J=Automotive Gasoline | K=Total Fuel Use | L=Total Fuel Use | M=Total Fuel Use
+r3: A=AIRCRAFT TYPE | B=Average Rate GPH | C=Estimated Fuel Use (thousand gal) | D=Percent Standard Error | E=Average Rate GPH | F=Estimated Fuel Use (thous gal) | G=Percent Standard Error | H=Average Rate GPH | I=Estimated Fuel Use (thous gal) | J=Percent Standard Error | K=Average Rate GPH | L=Estimated Fuel Use (thous gal) | M=Percent Standard Error
+r4: A=Fixed Wing: Piston | B=13.50290728 | C=2216.52459 | D=6.379452801 | E=12.97159206 | F=202138.5492 | G=2.511743129 | H=8.835574709 | I=2754.476416 | J=17.18270493 | K=12.87530583 | L=208065.7423 | M=2.452146867
+r5: A=Fixed Wing: Turboprop | B=83.08625369 | C=224018.0436 | D=1.992283532 | E=19.33156856 | F=2612.94946 | G=4.807935302 | H=0 | I=0 | K=80.01523443 | L=226689.606 | M=2.025050081
+r6: A=Fixed Wing: Turbojet | B=293.2942327 | C=1530452.404 | D=1.3750512 | E=* | F=* | H=0 | I=0 | K=293.2910526 | L=1530488.786 | M=1.375495959
+r7: A=Rotorcraft: Piston | B=0 | C=0 | E=14.03249899 | F=9515.612834 | G=3.760304643 | H=* | I=* | K=14.01457076 | L=9606.945584 | M=3.740474087
+r8: A=Rotorcraft: Turbine | B=53.01171763 | C=116395.272 | D=1.565161556 | E=* | F=* | H=0 | I=0 | K=53.1143967 | L=117084.3211 | M=1.573701406
+r9: A=Other Aircraft | B=0 | C=0 | E=* | F=* | H=* | I=* | K=21.31422874 | L=2178.116536 | M=8.734491696
+r10: A=Experimental | B=* | C=* | E=12.38274035 | F=9627.82955 | G=14.12815814 | H=7.031869433 | I=2638.331418 | J=6.71301554 | K=18.80498497 | L=23763.30971 | M=23.23806744
+r11: A=Special Light-sport | B=0 | C=0 | E=5.321628241 | F=1086.364128 | G=6.070386864 | H=3.829868929 | I=799.4960343 | J=4.245963374 | K=4.62265813 | L=2025.456351 | M=3.746779299
+r12: A=Total All Aircraft | B=182.234153 | C=1883810.07 | D=1.224869127 | E=12.97470139 | F=225839.8774 | G=2.19654478 | H=6.911378054 | I=6240.359068 | J=6.00897089 | K=73.33939977 | L=2119902.284 | M=2.880142812
+r13: A=Table Notes:
+r14: A=Columns may not add to totals due to rounding.
+r15: A="Total Fuel Use" includes consumption of other fuel types not reported separately.
+r16: A=Experimental aircraft includes experimental light-sport and light-sport aircraft for which...
+r17: A=*Estimates are suppressed when there are too few survey observations to support reliable e...
+r18: A=End of worksheet

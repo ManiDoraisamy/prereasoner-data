@@ -1,0 +1,35 @@
+{
+ "id": "irs_soi_estate_tax_filing_year_2024_table_1",
+ "answers": [
+  {
+   "id": "irs_soi_estate_tax_filing_year_2024_table_1#1",
+   "answer": "23071240",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name=0, header=None)\n# Taxable returns rows: 14 to 17 (0-indexed: rows 15, 16, 17 are >= $10M)\n# Col 90 is CM (Net estate tax Amount)\nresult = int(df.iloc[15:18, 90].astype(float).sum())"
+  },
+  {
+   "id": "irs_soi_estate_tax_filing_year_2024_table_1#2",
+   "answer": "1133",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name=0, header=None)\n# Nontaxable brackets are rows 19 to 22 (0-indexed)\n# Col 1 is Col B (Number of returns)\nreturns = df.iloc[19:23, 1].astype(float)\nresult = float(returns.mean())"
+  },
+  {
+   "id": "irs_soi_estate_tax_filing_year_2024_table_1#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name=0, header=None)\n# Taxable categories are rows 14 to 17 (0-indexed)\n# Gross estate amount is Col C (index 2), in thousands of dollars ($10 billion = 10,000,000 thousands)\ngross_estates = df.iloc[14:18, 2].astype(float)\nresult = int((gross_estates > 10_000_000).sum())"
+  },
+  {
+   "id": "irs_soi_estate_tax_filing_year_2024_table_1#4",
+   "answer": "37510658",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name=0, header=None)\n# Col BS is index 70 (Charitable deduction Amount)\n# Across the four size categories of all returns: rows 9 to 12 (0-indexed)\nresult = int(df.iloc[9:13, 70].astype(float).sum())"
+  },
+  {
+   "id": "irs_soi_estate_tax_filing_year_2024_table_1#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name=0, header=None)\n# Col E is index 4 (Net worth Amount)\n# Row 13 (0-indexed) = All taxable returns, Row 18 = All nontaxable returns\ntaxable_nw = float(df.iloc[13, 4])\nnontaxable_nw = float(df.iloc[18, 4])\nresult = 'yes' if taxable_nw > nontaxable_nw else 'no'"
+  },
+  {
+   "id": "irs_soi_estate_tax_filing_year_2024_table_1#6",
+   "answer": "[\"$50 million or more\", \"$20 million < $50 million\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name=0, header=None)\n# Taxable categories: rows 14 to 17 (0-indexed)\ntaxable_cats = df.iloc[14:18, [0, 90]].copy()\ntaxable_cats.columns = ['Category', 'NetEstateTax']\ntaxable_cats['NetEstateTax'] = taxable_cats['NetEstateTax'].astype(float)\ntop2 = taxable_cats.nlargest(2, 'NetEstateTax')['Category'].tolist()\nresult = [c.strip() for c in top2]"
+  }
+ ]
+}

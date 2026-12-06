@@ -1,0 +1,35 @@
+{
+ "id": "nc_dor_sales_and_use_tax_monthly_2026_09",
+ "answers": [
+  {
+   "id": "nc_dor_sales_and_use_tax_monthly_2026_09#1",
+   "answer": "24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='County Report', header=None)\nstart_idx = df[df[0] == 'County'].index[0] + 1\nforeign_idx = df[df[0] == 'Foreign'].index[0]\ncounties_df = df.iloc[start_idx:foreign_idx].copy()\ncounties_df[1] = pd.to_numeric(counties_df[1])\nresult = int((counties_df[1] > 10000000).sum())"
+  },
+  {
+   "id": "nc_dor_sales_and_use_tax_monthly_2026_09#2",
+   "answer": "954423.19",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='County Report', header=None)\nstart_idx = df[df[0] == 'County'].index[0] + 1\nforeign_idx = df[df[0] == 'Foreign'].index[0]\ncounties_df = df.iloc[start_idx:foreign_idx].copy()\ncounties_df[1] = pd.to_numeric(counties_df[1])\ncounties_df[2] = pd.to_numeric(counties_df[2])\nresult = float(counties_df[counties_df[2] < 10000000][1].sum())"
+  },
+  {
+   "id": "nc_dor_sales_and_use_tax_monthly_2026_09#3",
+   "answer": "3089464.47",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='Business Report', header=None)\nfurn_mask = (df[0] == 'Furniture - 4.75%') & (df[1] != 'Group Total')\nfurniture_types = df[furn_mask].copy()\nfurniture_types[2] = pd.to_numeric(furniture_types[2])\nresult = round(float(furniture_types[2].mean()), 2)"
+  },
+  {
+   "id": "nc_dor_sales_and_use_tax_monthly_2026_09#4",
+   "answer": "8374419611.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='County Report', header=None)\nstart_idx = df[df[0] == 'County'].index[0] + 1\nforeign_idx = df[df[0] == 'Foreign'].index[0]\ncounties_df = df.iloc[start_idx:foreign_idx].copy()\ncounties_df[1] = pd.to_numeric(counties_df[1])\ncounties_df[2] = pd.to_numeric(counties_df[2])\nresult = float(counties_df[counties_df[1] > 40000000][2].sum())"
+  },
+  {
+   "id": "nc_dor_sales_and_use_tax_monthly_2026_09#5",
+   "answer": "[\"Mecklenburg\", \"Wake\", \"Durham\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='County Report', header=None)\nstart_idx = df[df[0] == 'County'].index[0] + 1\nforeign_idx = df[df[0] == 'Foreign'].index[0]\ncounties_df = df.iloc[start_idx:foreign_idx].copy()\ncounties_df[1] = pd.to_numeric(counties_df[1])\ntop3 = counties_df.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nc_dor_sales_and_use_tax_monthly_2026_09#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='County Report', header=None)\nwake_row = df[df[0] == 'Wake']\nwake_gross = float(wake_row[1].values[0])\nresult = \"yes\" if wake_gross > 150000000 else \"no\""
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "id": "or_oha_hospital_financial_summary_2025",
+ "file": "or_oha_hospital_financial_summary_2025.xlsx",
+ "questions": [
+  {
+   "question": "How many Oregon hospitals were designated as Critical Access Hospitals in the FY25 financial reporting dataset?",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "19",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\n# Filter out total row\ndf = df[df['Fiscal Year'] != 'Total']\ncah_count = df['Critical Access Hospital'].apply(lambda x: str(x).strip().lower() == 'true').sum()\nresult = int(cah_count)",
+   "qid": "or_oha_hospital_financial_summary_2025#1"
+  },
+  {
+   "question": "total charity care for type A hospitals in fy25",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "28108425.77",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['Fiscal Year'] != 'Total']\nresult = float(df[df['Hospital Type'] == 'A']['Charity Care'].sum())",
+   "qid": "or_oha_hospital_financial_summary_2025#2"
+  },
+  {
+   "question": "What was the average net patient revenue across all DRG facilities in Oregon for fiscal year 2025?",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "766020583.4739131",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['Fiscal Year'] != 'Total']\ndrg_df = df[df['Hospital Type'] == 'DRG']\nresult = float(drg_df['Net Patient Revenue'].mean())",
+   "qid": "or_oha_hospital_financial_summary_2025#3"
+  },
+  {
+   "question": "sum of bad debt in fy25 for hospitals with negative operating income",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "86642733.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['Fiscal Year'] != 'Total']\nneg_op = df[df['Operating Income'] < 0]\nresult = float(neg_op['Bad Debt'].sum())",
+   "qid": "or_oha_hospital_financial_summary_2025#4"
+  },
+  {
+   "question": "top 3 hospitals by net income in fy25",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"St. Charles Medical Center - Bend\", \"Willamette Valley Medical Center\", \"Kaiser Sunnyside Medical Center\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['Fiscal Year'] != 'Total']\ntop3 = df.sort_values(by='Net Income', ascending=False).head(3)['Hospital Name'].tolist()\nresult = top3",
+   "qid": "or_oha_hospital_financial_summary_2025#5"
+  },
+  {
+   "question": "Did Oregon Health & Science University Hospital have a higher total operating expense than Salem Hospital in fiscal year 2025?",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['Fiscal Year'] != 'Total']\nohsu_exp = df[df['Hospital Name'] == 'Oregon Health & Science University Hospital']['Total Operating Expense'].values[0]\nsalem_exp = df[df['Hospital Name'] == 'Salem Hospital']['Total Operating Expense'].values[0]\nresult = 'yes' if ohsu_exp > salem_exp else 'no'",
+   "qid": "or_oha_hospital_financial_summary_2025#6"
+  },
+  {
+   "question": "hospitals with positive operating income in fy25",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "28",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['AHA ID'].notna()]\nresult = int((df['Operating Income'] > 0).sum())",
+   "qid": "or_oha_hospital_financial_summary_2025#7"
+  },
+  {
+   "question": "total inpatient revenue for critical access hospitals in fy25",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "655407946.87",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['AHA ID'].notna()]\ncah = df[df['Critical Access Hospital'] == True]\nresult = float(cah['Inpatient Revenue'].sum())",
+   "qid": "or_oha_hospital_financial_summary_2025#8"
+  },
+  {
+   "question": "What was the average total operating expense for Type B hospitals in fiscal year 2025?",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "109584216.36",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['AHA ID'].notna()]\ntype_b = df[df['Hospital Type'] == 'B']\nresult = round(float(type_b['Total Operating Expense'].mean()), 2)",
+   "qid": "or_oha_hospital_financial_summary_2025#9"
+  },
+  {
+   "question": "What was the total Medicaid contractual allowance across all DRG hospitals in fiscal year 2025?",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6837245286.16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['AHA ID'].notna()]\ndrg = df[df['Hospital Type'] == 'DRG']\nresult = round(float(drg['Medicaid Contractuals'].sum()), 2)",
+   "qid": "or_oha_hospital_financial_summary_2025#10"
+  },
+  {
+   "question": "Which hospital type generated the highest total net patient revenue in fiscal year 2025?",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "DRG",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['AHA ID'].notna()]\ngrouped = df.groupby('Hospital Type')['Net Patient Revenue'].sum()\nresult = str(grouped.idxmax())",
+   "qid": "or_oha_hospital_financial_summary_2025#11"
+  },
+  {
+   "question": "did st. charles medical center - bend have positive net income in fy25",
+   "sheet": "FY25 FR-3 Data",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_hospital_financial_summary_2025.xlsx', sheet_name='FY25 FR-3 Data')\ndf = df[df['AHA ID'].notna()]\nrow = df[df['Hospital Name'].str.contains('Bend', case=False, na=False)]\nresult = 'yes' if float(row['Net Income'].values[0]) > 0 else 'no'",
+   "qid": "or_oha_hospital_financial_summary_2025#12"
+  }
+ ],
+ "rounds": 2
+}

@@ -1,0 +1,66 @@
+{
+ "id": "eia_umar_2025_table_3_purchases_by_origin_country",
+ "file": "eia_umar_2025_table_3_purchases_by_origin_country.xlsx",
+ "questions": [
+  {
+   "question": "Which three foreign supplier countries provided the largest volumes of uranium delivered to U.S. civilian nuclear power reactors in 2024?",
+   "sheet": "Table 3 and Figure 5",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Canada\", \"Kazakhstan\", \"Australia\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\nstart_idx = df[df[0] == 'Australia'].index[0]\nend_idx = df[df[0] == 'Total Foreign'].index[0]\ntable = df.iloc[start_idx:end_idx].copy()\ntable = table[table[0] != 'unknown']\ntable[7] = pd.to_numeric(table[7], errors='coerce')\ntop3 = table.sort_values(by=7, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "eia_umar_2025_table_3_purchases_by_origin_country#1"
+  },
+  {
+   "question": "number of foreign countries with published 2024 uranium deliveries over 1,000 thousand pounds U3O8",
+   "sheet": "Table 3 and Figure 5",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\nstart_idx = df[df[0] == 'Australia'].index[0]\nend_idx = df[df[0] == 'Total Foreign'].index[0]\ntable = df.iloc[start_idx:end_idx].copy()\ntable = table[table[0] != 'unknown']\npurchases_2024 = pd.to_numeric(table[7], errors='coerce')\nresult = int((purchases_2024 > 1000).sum())",
+   "qid": "eia_umar_2025_table_3_purchases_by_origin_country#2"
+  },
+  {
+   "question": "In 2021, what was the total volume of uranium delivered from foreign countries with individual purchases exceeding 5,000 thousand pounds U3O8 equivalent?",
+   "sheet": "Table 3 and Figure 5",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "36491",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\nstart_idx = df[df[0] == 'Australia'].index[0]\nend_idx = df[df[0] == 'Total Foreign'].index[0]\ntable = df.iloc[start_idx:end_idx].copy()\ntable = table[table[0] != 'unknown']\npurchases_2021 = pd.to_numeric(table[1], errors='coerce')\nresult = int(purchases_2021[purchases_2021 > 5000].sum())",
+   "qid": "eia_umar_2025_table_3_purchases_by_origin_country#3"
+  },
+  {
+   "question": "mean 2025 delivery volume in thousand pounds U3O8 across foreign countries with published non-zero purchases",
+   "sheet": "Table 3 and Figure 5",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5233.375",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\nstart_idx = df[df[0] == 'Australia'].index[0]\nend_idx = df[df[0] == 'Total Foreign'].index[0]\ntable = df.iloc[start_idx:end_idx].copy()\ntable = table[table[0] != 'unknown']\npurchases_2025 = pd.to_numeric(table[9], errors='coerce')\nvalid = purchases_2025[purchases_2025 > 0]\nresult = float(valid.mean())",
+   "qid": "eia_umar_2025_table_3_purchases_by_origin_country#4"
+  },
+  {
+   "question": "What was the total volume of uranium delivered in 2023 from foreign countries where the weighted-average price exceeded $45 per pound U3O8 equivalent?",
+   "sheet": "Table 3 and Figure 5",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "12874",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\nstart_idx = df[df[0] == 'Australia'].index[0]\nend_idx = df[df[0] == 'Total Foreign'].index[0]\ntable = df.iloc[start_idx:end_idx].copy()\ntable = table[table[0] != 'unknown']\npurchases_2023 = pd.to_numeric(table[5], errors='coerce')\nprice_2023 = pd.to_numeric(table[6], errors='coerce')\nmask = price_2023 > 45\nresult = int(purchases_2023[mask].sum())",
+   "qid": "eia_umar_2025_table_3_purchases_by_origin_country#5"
+  },
+  {
+   "question": "larger uranium supplier to us reactors in 2022, canada or kazakhstan",
+   "sheet": "Table 3 and Figure 5",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Canada",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\nstart_idx = df[df[0] == 'Australia'].index[0]\nend_idx = df[df[0] == 'Total Purchases'].index[0]\ntable = df.iloc[start_idx:end_idx].copy()\ncanada_val = pd.to_numeric(table[table[0] == 'Canada'][3].values[0])\nkazakh_val = pd.to_numeric(table[table[0] == 'Kazakhstan'][3].values[0])\nresult = 'Canada' if canada_val > kazakh_val else 'Kazakhstan'",
+   "qid": "eia_umar_2025_table_3_purchases_by_origin_country#6"
+  }
+ ]
+}

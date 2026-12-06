@@ -1,0 +1,54 @@
+{
+ "file": "nv_tax_general_distribution_statistics_fy2026.xlsx",
+ "sheets": [
+  {
+   "name": "New Taxes",
+   "rows": 32,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Sales 2%",
+   "rows": 34,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "LSST",
+   "rows": 21,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "LSST PRIOR FY",
+   "rows": 41,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Stadium",
+   "rows": 26,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Unitary Secured",
+   "rows": 33,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Unit Unsecured | Carlines",
+   "rows": 34,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "NPM",
+   "rows": 33,
+   "cols": 8,
+   "shown_whole": true
+  }
+ ],
+ "chars": 22300
+}

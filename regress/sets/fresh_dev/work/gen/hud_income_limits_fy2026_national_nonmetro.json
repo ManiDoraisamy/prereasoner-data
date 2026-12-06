@@ -1,0 +1,66 @@
+{
+ "id": "hud_income_limits_fy2026_national_nonmetro",
+ "file": "hud_income_limits_fy2026_national_nonmetro.xlsx",
+ "questions": [
+  {
+   "question": "mean non-metro very low income limit across all 8 family sizes",
+   "sheet": "Sheet 1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "43431.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('1 Person', na=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_row].astype(str).str.strip()\nvals = pd.to_numeric(df.iloc[header_row + 1], errors='coerce')\ns = pd.Series(vals.values, index=headers.values)\nperson_cols = [c for c in s.index if 'Person' in str(c)]\nresult = float(s[person_cols].mean())",
+   "qid": "hud_income_limits_fy2026_national_nonmetro#1"
+  },
+  {
+   "question": "sum of very low income limits for family sizes 1 through 4",
+   "sheet": "Sheet 1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "144050",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('1 Person', na=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_row].astype(str).str.strip()\nvals = pd.to_numeric(df.iloc[header_row + 1], errors='coerce')\ns = pd.Series(vals.values, index=headers.values)\ntarget_cols = [f'{i} Person' for i in range(1, 5)]\nresult = int(s[target_cols].sum())",
+   "qid": "hud_income_limits_fy2026_national_nonmetro#2"
+  },
+  {
+   "question": "For how many household sizes does the FY 2026 non-metropolitan very low-income limit exceed $40,000?",
+   "sheet": "Sheet 1",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('1 Person', na=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_row].astype(str).str.strip()\nvals = pd.to_numeric(df.iloc[header_row + 1], errors='coerce')\ns = pd.Series(vals.values, index=headers.values)\nperson_cols = [c for c in s.index if 'Person' in str(c)]\nresult = int((s[person_cols] > 40000).sum())",
+   "qid": "hud_income_limits_fy2026_national_nonmetro#3"
+  },
+  {
+   "question": "What is the average very low-income limit for households with 5 to 8 members in non-metropolitan areas?",
+   "sheet": "Sheet 1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "50850",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('1 Person', na=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_row].astype(str).str.strip()\nvals = pd.to_numeric(df.iloc[header_row + 1], errors='coerce')\ns = pd.Series(vals.values, index=headers.values)\ntarget_cols = [f'{i} Person' for i in range(5, 9)]\nresult = int(s[target_cols].mean())",
+   "qid": "hud_income_limits_fy2026_national_nonmetro#4"
+  },
+  {
+   "question": "top 3 family sizes with highest income limits",
+   "sheet": "Sheet 1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"8 Person\", \"7 Person\", \"6 Person\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('1 Person', na=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_row].astype(str).str.strip()\nvals = pd.to_numeric(df.iloc[header_row + 1], errors='coerce')\ns = pd.Series(vals.values, index=headers.values)\nperson_cols = [c for c in s.index if 'Person' in str(c)]\nresult = s[person_cols].nlargest(3).index.tolist()",
+   "qid": "hud_income_limits_fy2026_national_nonmetro#5"
+  },
+  {
+   "question": "Does the non-metropolitan very low-income limit for a four-person household equal exactly half of the median family income?",
+   "sheet": "Sheet 1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hud_income_limits_fy2026_national_nonmetro.xlsx', sheet_name='Sheet 1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('1 Person', na=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_row].astype(str).str.strip()\nvals = pd.to_numeric(df.iloc[header_row + 1], errors='coerce')\ns = pd.Series(vals.values, index=headers.values)\nresult = 'yes' if s['4 Person'] == (s['Median'] * 0.5) else 'no'",
+   "qid": "hud_income_limits_fy2026_national_nonmetro#6"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "file": "nc_dor_sales_and_use_tax_monthly_2026_09.xlsx",
+ "sheets": [
+  {
+   "name": "Table of Contents",
+   "rows": 8,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "County Report",
+   "rows": 114,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Business Report",
+   "rows": 99,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Notes",
+   "rows": 11,
+   "cols": 2,
+   "shown_whole": true
+  }
+ ],
+ "chars": 17254
+}

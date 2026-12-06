@@ -1,0 +1,90 @@
+{
+ "id": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024",
+ "file": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx",
+ "questions": [
+  {
+   "question": "grades 9 through 12 total enrollment",
+   "sheet": "State Total RaceGender",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "207773",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\nsub = df[df['Grade'].astype(str).isin(['9', '10', '11', '12'])]\nresult = int(sub['Total'].sum())",
+   "qid": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#1",
+   "pass1": true,
+   "result": 207773,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many grade levels had over 50,000 total students enrolled",
+   "sheet": "State Total RaceGender",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\nresult = int((df['Total'] > 50000).sum())",
+   "qid": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#2",
+   "pass1": true,
+   "result": 9,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average enrollment of White female students across high school grades 9 through 12 in the 2023-24 school year?",
+   "sheet": "State Total RaceGender",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "11575",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\nsub = df[df['Grade'].astype(str).isin(['9', '10', '11', '12'])]\nresult = int(sub['White F'].mean())",
+   "qid": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#3",
+   "pass1": true,
+   "result": 11575,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across grades 6 through 8, what was the total enrollment of Hispanic female students in the 2023-24 school year?",
+   "sheet": "State Total RaceGender",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "15061",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\nsub = df[df['Grade'].astype(str).isin(['6', '7', '8'])]\nresult = int(sub['His F'].sum())",
+   "qid": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#4",
+   "pass1": true,
+   "result": 15061,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "which kindergarten grade code had lower total enrollment",
+   "sheet": "State Total RaceGender",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "KGH",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\nsub = df[df['Grade'].isin(['KGH', 'KGF'])]\nresult = str(sub.loc[sub['Total'].idxmin(), 'Grade'])",
+   "qid": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#5",
+   "pass1": true,
+   "result": "KGH",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did 9th grade have a higher total enrollment than 10th grade in the 2023-24 school year?",
+   "sheet": "State Total RaceGender",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\nt9 = df.loc[df['Grade'].astype(str) == '9', 'Total'].values[0]\nt10 = df.loc[df['Grade'].astype(str) == '10', 'Total'].values[0]\nresult = 'yes' if t9 > t10 else 'no'",
+   "qid": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

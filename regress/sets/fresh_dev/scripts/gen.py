@@ -13,7 +13,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from sources import records, second_round, third_round  # noqa: E402
+from sources import aggregate_round, fourth_round, records, second_round, third_round  # noqa: E402
 
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
@@ -58,10 +58,12 @@ PRICE_IN, PRICE_OUT = 1.00, 6.00
 BUDGET_STOP = 9.5     # the owner's cap for this set is $10
 SECOND_ROUND_STOP = 5.0   # the second round's own stop (2026-11-29), logged apart
 THIRD_ROUND_STOP = 14.0   # the third round's own stop (2026-11-30), logged apart
+FOURTH_ROUND_STOP = 11.0   # the fourth round's own stop (2026-12-05; about $9 told the owner for its 40 workbooks), logged apart
 N_QUESTIONS = 6
 USAGE = os.path.join(ROOT, "work", "usage.jsonl")
 SECOND_ROUND_USAGE = os.path.join(ROOT, "work", "usage_second_round.jsonl")
 THIRD_ROUND_USAGE = os.path.join(ROOT, "work", "usage_third_round.jsonl")
+FOURTH_ROUND_USAGE = os.path.join(ROOT, "work", "usage_fourth_round.jsonl")
 
 _last_usage = {}
 
@@ -84,6 +86,8 @@ def _install_usage_hook():
 
 
 def _usage(sid):
+    if fourth_round(sid):
+        return FOURTH_ROUND_USAGE
     if third_round(sid):
         return THIRD_ROUND_USAGE
     return SECOND_ROUND_USAGE if second_round(sid) else USAGE
@@ -91,6 +95,8 @@ def _usage(sid):
 
 def _stop(sid):
     """The spend at which a source's round stops asking."""
+    if fourth_round(sid):
+        return FOURTH_ROUND_STOP
     if third_round(sid):
         return THIRD_ROUND_STOP
     return SECOND_ROUND_STOP if second_round(sid) else BUDGET_STOP
@@ -263,23 +269,23 @@ _KIND_FIELD = '"kind": "...", '
 def kinds_rule(sid, n):
     """The first round's rule 4 as it was written, or the second round's: six kinds, a sum, an average and a count
     among them (the forms the first round barely held); or the third round's: four aggregates over a set of lines the
-    question describes, and three of the six worded tersely."""
-    if third_round(sid):
+    question describes, and three of the six worded tersely (the fourth round's too)."""
+    if aggregate_round(sid):
         return THIRD_ROUND_KINDS_RULE.format(n=n)
     return (SECOND_ROUND_KINDS_RULE if second_round(sid) else KINDS_RULE).format(n=n)
 
 
 def gen_prompt(sid):
     """The question writer's prompt: GEN_PROMPT as written, and in the third round with "style" among the fields each
-    question returns."""
-    if not third_round(sid):
+    question returns (and in the fourth)."""
+    if not aggregate_round(sid):
         return GEN_PROMPT
     assert GEN_PROMPT.count(_KIND_FIELD) == 1
     return GEN_PROMPT.replace(_KIND_FIELD, _KIND_FIELD + '"style": "terse or full", ')
 
 
 def gen_schema(sid):
-    return THIRD_ROUND_GEN_SCHEMA if third_round(sid) else GEN_SCHEMA
+    return THIRD_ROUND_GEN_SCHEMA if aggregate_round(sid) else GEN_SCHEMA
 
 
 def load(sid):
@@ -396,6 +402,8 @@ if __name__ == "__main__":
     cost, pin, pout = spent(USAGE)
     cost2, pin2, pout2 = spent(SECOND_ROUND_USAGE)
     cost3, pin3, pout3 = spent(THIRD_ROUND_USAGE)
+    cost4, pin4, pout4 = spent(FOURTH_ROUND_USAGE)
+    print(f"fourth round est ${cost4:.2f}: {pin4} prompt tokens, {pout4} output+thinking tokens")
     print(f"third round est ${cost3:.2f}: {pin3} prompt tokens, {pout3} output+thinking tokens")
     print(f"second round est ${cost2:.2f}: {pin2} prompt tokens, {pout2} output+thinking tokens")
     print(f"first round total est ${cost:.2f}: {pin} prompt tokens, {pout} output+thinking tokens")

@@ -1,5 +1,5 @@
-"""Select up to 4 doubly-checked questions per workbook (6 in the second round and in the third) and write
-questions.jsonl, manifest.json, verify.html. A third-round question also carries its "style" (terse or full).
+"""Select up to 4 doubly-checked questions per workbook (6 in the second, third and fourth rounds) and write
+questions.jsonl, manifest.json, verify.html. A third- or fourth-round question also carries its "style" (terse or full).
 Questions listed as dropped in work/independent_check.json (a hand recomputation that could not confirm the gold) are
 left out after selection, so the other selections do not move.
 Usage: python -I scripts/build_outputs.py   (prints counts only)"""
@@ -12,13 +12,15 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import ROOT  # noqa: E402
-from sources import SECOND_ROUND_FROM, THIRD_ROUND_FROM, records, second_round, third_round  # noqa: E402
+from sources import (FOURTH_ROUND_FROM, SECOND_ROUND_FROM, THIRD_ROUND_FROM, aggregate_round, fourth_round,  # noqa: E402
+                     records, second_round, third_round)
 
 PER_WORKBOOK = 4
 SECOND_ROUND_PER_WORKBOOK = 6   # the second round keeps every candidate that passed both checks: its six kinds
 SECOND_ROUND_DATE = "2026-11-29"
 THIRD_ROUND_PER_WORKBOOK = 6    # the third round too: at most six a workbook
 THIRD_ROUND_DATE = "2026-11-30"
+FOURTH_ROUND_DATE = "2026-12-05"
 AGGREGATES = ("filtered_sum", "average", "filtered_count")   # the kinds over a set of lines the third round is weighted to
 UNSEEN_OVERLAP = (
     "every source differs from both earlier rounds' by publication and passes check_overlap.py against the frozen set. "
@@ -30,6 +32,12 @@ UNSEEN_OVERLAP = (
     "does not rule one out. Colliding candidates were therefore kept, and the round draws only on state sites (the "
     "unseen set is federal workbooks) and on federal hosts the first two rounds draw on (which the unseen set, by its "
     "README, does not; the second round's were checked by its owner), and on no other federal host")
+FOURTH_OVERLAP = (
+    "every source differs by publication from fresh dev's first three rounds, the judge half and the frozen set (no same "
+    "url, view, landing page of a publication, file name or sha256), and was put to the blind test against the unseen "
+    "set's work/used_sources.json (collides or clear): as in the third round, every federal source on a host fresh "
+    "dev's first round draws on collides, the two on second-round hosts are clear, and every state site is clear. The "
+    "owner approved all 40, the federal ones on hosts the unseen set also draws from among them, knowing it")
 PRICE_IN, PRICE_OUT = 1.00, 6.00   # same assumption as gen.py
 MODEL = "gemini-3.8-flash"
 DATE = "2026-11-12"
@@ -144,7 +152,7 @@ def main():
                 stats["reject_reasons_second"][r2] = stats["reject_reasons_second"].get(r2, 0) + 1
         passed = [q for q in qs if q.get("pass2")]
         stats["pass_independent_check"] += len(passed)
-        chosen = select_third(passed) if third_round(sid) else \
+        chosen = select_third(passed) if aggregate_round(sid) else \
             select(passed, SECOND_ROUND_PER_WORKBOOK if second_round(sid) else PER_WORKBOOK)
         for q in chosen:
             rows.append({
@@ -157,7 +165,7 @@ def main():
                 "independent_check_value": clean(q.get("check_result")),
                 "independent_check_stated_answer": q.get("check_stated"),
                 "independent_check_program": q.get("check_program"), "candidate_id": q["qid"]})
-            if third_round(sid):
+            if aggregate_round(sid):
                 rows[-1]["style"] = q.get("style") or "full"
         src_list.append({"id": sid, "file": "workbooks/" + d["file"], "domain": rec["domain"],
                          "publisher": rec["publisher"], "url": rec["url"], "zip_member": rec["member"],
@@ -193,6 +201,11 @@ def main():
     third_rows = [r for r in rows if r["candidate_id"].split("#")[0] in third_ids]
     split_path = os.path.join(ROOT, "work", "third_round_split.json")
     split = json.load(open(split_path, encoding="utf-8")) if os.path.exists(split_path) else None
+    fourth_usage = usage_of(os.path.join(ROOT, "work", "usage_fourth_round.jsonl"))
+    fourth_ids = {s["id"] for s in src_list if fourth_round(s["id"])}
+    fourth_rows = [r for r in rows if r["candidate_id"].split("#")[0] in fourth_ids]
+    fourth_split_path = os.path.join(ROOT, "work", "fourth_round_split.json")
+    fourth_split = json.load(open(fourth_split_path, encoding="utf-8")) if os.path.exists(fourth_split_path) else None
 
     def count(key, among=None):
         out = {}
@@ -229,7 +242,7 @@ def main():
             "why": "fresh workbooks of other publications, read once by the engine before any rule is written against "
                    "them: a development set's honest first read on workbooks no rule was written for; and the forms the "
                    "first round barely held (8 sums, 3 averages of 208)",
-            "sources": f"from {SECOND_ROUND_FROM} to the end of scripts/sources.py",
+            "sources": f"from {SECOND_ROUND_FROM} up to {THIRD_ROUND_FROM} in scripts/sources.py",
             "workbooks": len(second_ids),
             "candidates": "6 per workbook, each a different kind; a filtered_sum, an average and a filtered_count among "
                           "them (gen.py SECOND_ROUND_KINDS_RULE)",
@@ -250,7 +263,7 @@ def main():
                    "workbooks (sums, averages and counts over a set of lines), and split by workbook: this find half is "
                    "free to study; the judge half (regress/sets/fresh_judge) is read for totals only, so a fix is "
                    "judged on sheets it was not written for",
-            "sources": f"from {THIRD_ROUND_FROM} to the end of scripts/sources.py",
+            "sources": f"from {THIRD_ROUND_FROM} up to {FOURTH_ROUND_FROM} in scripts/sources.py",
             "workbooks": len(third_ids),
             "workbooks_by_domain": {d: sum(1 for s in src_list if s["id"] in third_ids and s["domain"] == d)
                                     for d in sorted({s["domain"] for s in src_list if s["id"] in third_ids})},
@@ -273,6 +286,30 @@ def main():
             "split": split,
             "overlap": UNSEEN_OVERLAP,
         },
+        "fourth_round": {
+            "date": FOURTH_ROUND_DATE,
+            "why": "more workbook layouts no rule was written for, split by workbook before any question was read: a "
+                   "mechanism is built only for a failure seen on three workbooks or more of this find half, and judged "
+                   "on the judge half (regress/sets/fresh_judge), read for totals only",
+            "sources": f"from {FOURTH_ROUND_FROM} to the end of scripts/sources.py",
+            "approved": "the owner approved the 40 files by name before any was downloaded (2026-12-05)",
+            "workbooks": len(fourth_ids),
+            "workbooks_by_domain": {d: sum(1 for s in src_list if s["id"] in fourth_ids and s["domain"] == d)
+                                    for d in sorted({s["domain"] for s in src_list if s["id"] in fourth_ids})},
+            "candidates": "as the third round's (gen.py THIRD_ROUND_KINDS_RULE), logged apart",
+            "kept_per_workbook_max": THIRD_ROUND_PER_WORKBOOK,
+            "selection": "as the third round's (select_third)",
+            "dropped": "a workbook with fewer than three questions that passed both checks (work/rejected_downloads.json)",
+            "independent_check": "none by hand",
+            "questions": len(fourth_rows), "first_id": fourth_rows[0]["id"] if fourth_rows else None,
+            "questions_by_kind": count("kind", fourth_rows), "questions_by_answer_type": count("answer_type", fourth_rows),
+            "questions_by_style": count("style", fourth_rows), "questions_by_domain": count("domain", fourth_rows),
+            "gemini_usage": fourth_usage,
+            "gemini_usage_covers": "both halves' calls and those of the workbooks the round dropped, made as one list "
+                                   "before the split",
+            "split": fourth_split,
+            "overlap": FOURTH_OVERLAP,
+        },
         "independent_check": {k: check.get(k) for k in ("method", "sample_seed", "checked", "confirmed", "dropped")}
         if check else None,
         "sources": src_list,
@@ -284,6 +321,8 @@ def main():
         json.dump(manifest, f, indent=1, ensure_ascii=False)
     write_html(rows)
     print(json.dumps({"kept": len(rows), "second_round": len(second_rows), "third_round": len(third_rows),
+                      "fourth_round": len(fourth_rows), "fourth_round_by_kind": count("kind", fourth_rows),
+                      "fourth_round_est_cost": fourth_usage["estimated_cost_usd"],
                       "third_round_by_kind": count("kind", third_rows), "third_round_by_style": count("style", third_rows),
                       "third_round_est_cost": third_usage["estimated_cost_usd"], "by_domain": count("domain"),
                       "by_type": count("answer_type"), "workbooks_by_domain": wb_by_domain,

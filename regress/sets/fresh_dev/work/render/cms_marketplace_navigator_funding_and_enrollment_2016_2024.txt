@@ -1,0 +1,580 @@
+FILE cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx (Excel workbook) with 9 sheet(s): ["Data Notes", "2016-2017 Data", "2017-2018 Data", "2018-2019 Data ", "2019-2020 Data", "2020-2021 Data", "2021-2022 Data", "2022-2023 Data ", "2023-2024 Data "]
+
+### Sheet "Data Notes": 20 rows x 2 columns (Excel rows 1..20, columns A..B)
+merged cells: B5:B8, A20:B20, A19:B19, A11:B11, A1:B1, A17:B17, A18:B18, A3:B3
+(whole sheet shown; Excel row numbers)
+r1: A=Notes Regarding Data Collection and Methodology
+r2: (blank)
+r3: A=The data contained in this data set are compiled from the following sources:
+r4: A=QHP Data (Count of Enrolled Consumers) | B=This data is pulled from applications submitted to the Marketplace via Healthcare.gov on w...
+r5: A=Medicaid/CHIP Enrollments | B=Data for these elements (defined below) are self-reported by Navigator grantee organizatio...
+r6: A=Post-Enrollment Assistance
+r7: A=Health Insurance Assistance and Literacy
+r8: A=Referrals to Other Health Insurance Providers
+r9: (blank)
+r10: (blank)
+r11: A=Data Element Definitions
+r12: A=Medicaid/CHIP Enrollments | B=Navigator assistance in enrolling in Medicaid/CHIP (level of Navigator assistance varies b...
+r13: A=Post-Enrollment Assistance | B=Navigator assistance provided on one of the following post-enrollment topics: Marketplace ...
+r14: A=Health Insurance Assistance and Literacy | B=Responding to general inquiries from consumers, educating consumers on health insurance li...
+r15: A=Referrals to Other Health Insurance Providers | B=Referrals made by a Navigator to another entity, either at the request of the consumer or ...
+r16: (blank)
+r17: A=Data Collection Time Frames
+r18: A=Navigator grantees receive funding for a 12-month budget period that must be used to perfo...
+r19: A=As a condition of the grant, Navigator grantees are required to perform Navigator function...
+r20: A=All data covers a 12-month period (typically from about September to August of the followi...
+
+### Sheet "2016-2017 Data": 107 rows x 11 columns (Excel rows 1..107, columns A..K)
+merged cells: K4:M4, K5:M5, J2:M2, K3:M3, A1:A2
+(whole sheet shown; Excel row numbers)
+r1: A=2016-2017 Grant Year (OE4/PY17) | B=Total # of Navigator Grantee Organizations | C=2016-2017 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=# of Trained Navigators | F=Average # of QHP Enrollments per Nav
+r2: B=98 | C=63000000 | D=83495 | E=2472 | F=33.7762945 | J=Key
+r3: J=Post-Enrollment Assistance | K=Navigator assistance provided on one of the following post-enrollment topics: Marketplace ...
+r4: A=Navigator Grantee Organization | B=State | C=2016-2017 Funding | D=Count of Enrolled Consumers (QHP) | E=Medicaid/CHIP Enrollments | F=Post-Enrollment Assistance | G=Health Insurance Assistance and Literacy | H=Referrals to Other Health Insurance Providers | J=Health Insurance Assistance and Literacy | K=Responding to general inquiries from consumers, educating consumers on health insurance li...
+r5: A=Alaska Primary Care Association | B=AK | C=327859 | D=533 | E=712 | F=464 | G=3019 | H=108.75 | J=Referrals to Other Health Insurance Providers | K=Referrals made by a Navigator to another entity, either at the request of the consumer or ...
+r6: A=United Way of Anchorage | B=AK | C=272141 | D=357 | E=806 | F=266 | G=5057 | H=134
+r7: A=Tombigbee Healthcare Authority | B=AL | C=528391 | D=430 | E=1207 | F=565 | G=17880 | H=57
+r8: A=AIDS Alabama, Inc. | B=AL | C=809944 | D=605 | E=38 | F=346 | G=7603 | H=206.5
+r9: A=Arizona Association of Community Health Centers | B=AZ | C=1091321 | D=2454 | E=16280 | F=1424 | G=32339 | H=1021.75
+r10: A=Arizona Board of Regents, University of Arizona | B=AZ | C=537916 | D=225 | E=814 | F=142 | G=17436 | H=229.25
+r11: A=Westside Family Healthcare, Inc. | B=DE | C=260904 | D=810 | E=444 | F=459 | G=5872 | H=139.25
+r12: A=Chatman, LLC | B=DE | C=339096 | D=459 | E=124 | F=161 | G=2263 | H=67.5
+r13: A=The Public Health Trust dba Jackson Health System | B=FL | C=278910 | D=581 | E=77 | F=871 | G=5516 | H=34.25
+r14: A=Pinellas County Board of County Commissioners | B=FL | C=580000 | D=1085 | E=89 | F=326 | G=4160 | H=95.5
+r15: A=University of South Florida | B=FL | C=5813294 | D=9789 | E=3307 | F=7881 | G=47997 | H=1232
+r16: A=Epilepsy Foundation of Florida, Inc. | B=FL | C=1753494 | D=1868 | E=1486 | F=1470 | G=81596 | H=155.25
+r17: A=Community Health Interventions & Sickle Cell Agency, Inc. | B=FL | C=489170 | D=217 | E=578 | F=281 | G=610 | H=4
+r18: A=Meridian Behavioral Healthcare, Inc. | B=FL | C=549800 | D=78 | E=340 | F=908 | G=9030 | H=635.75
+r19: A=Georgia Refugee Health and Mental Health | B=GA | C=307088 | D=770 | E=455 | F=467 | G=6726 | H=502
+r20: A=Georgia Association for Primary Health Care, Inc. | B=GA | C=941522 | D=723 | E=703 | F=327 | G=63400 | H=790.75
+r21: A=Health Care Central Georgia dba Community Health Works | B=GA | C=2288988 | D=815 | E=673 | F=1590 | G=7651 | H=194.75
+r22: A=Boat People SOS, Inc. | B=GA | C=145134 | D=10 | E=200 | F=918 | G=3062 | H=116.5
+r23: A=Legal Aid Society Hawaii | B=HI | C=450000 | D=557 | E=1711 | F=2815 | G=7579 | H=260.25
+r24: A=Visiting Nurse Services of Iowa | B=IA | C=180891 | D=191 | E=122 | F=105 | G=628 | H=11
+r25: A=Planned Parenthood of the Heartland | B=IA | C=304373 | D=192 | E=306 | F=386 | G=3870 | H=44
+r26: A=Genesis Health | B=IA | C=118631 | D=54 | E=126 | F=16 | G=742 | H=9
+r27: A=Southern Illinois Healthcare Foundation | B=IL | C=294372 | D=925 | E=1967 | F=623 | G=6082 | H=161.5
+r28: A=United Way of Metropolitan Chicago | B=IL | C=713514 | D=2234 | E=2344 | F=2315 | G=21889 | H=823.5
+r29: A=Patient Innovation Center NFP | B=IL | C=1052854 | D=1756 | E=3862 | F=3694 | G=50444 | H=756.25
+r30: A=Pekin Memorial Hospital | B=IL | C=260850 | D=137 | E=345 | F=181 | G=3974 | H=12.25
+r31: A=Sarah Bush Lincoln Health Center | B=IL | C=186076 | D=39 | E=286 | F=805 | G=4333 | H=176.75
+r32: A=Genesis Health | B=IL | C=79181 | D=7 | E=51 | F=10 | G=720 | H=5.75
+r33: A=Affiliated Service Providers of Indiana, Inc. | B=IN | C=906987 | D=458 | E=4040 | F=487 | G=4152 | H=12
+r34: A=Indiana Primary Health Care Association | B=IN | C=506987 | D=157 | E=2418 | F=598 | G=21686 | H=704.25
+r35: A=Community Action of Southern Indiana, Inc. | B=IN | C=221987 | D=25 | E=262 | F=22 | G=4350 | H=40.25
+r36: A=Kansas Association for the Medically Underserved, Inc. | B=KS | C=516061 | D=5729 | E=2082 | F=2825 | G=4714 | H=478.75
+r37: A=Ascension Health | B=KS | C=215471 | D=350 | E=22 | F=221 | G=3132 | H=48.25
+r38: A=Southwest Louisiana Area Health Education Center | B=LA | C=1073462 | D=846 | E=978 | F=712 | G=14466 | H=131.75
+r39: A=Family Road of Greater Baton Rouge | B=LA | C=461870 | D=23 | E=107 | F=103 | G=6077 | H=27.25
+r40: A=Fishing Partnership Health Plan | B=ME | C=79000 | D=366 | E=0 | F=20 | G=505 | H=27.75
+r41: A=Western Maine Community Action, Inc. | B=ME | C=521000 | D=1826 | E=239 | F=989 | G=4959 | H=174
+r42: A=Midwest Asian Health Association (MAHA) | B=MI | C=135581 | D=509 | E=223 | F=1277 | G=6114 | H=51
+r43: A=Arab Community Center for Economic and Social Services | B=MI | C=555711 | D=1263 | E=4149 | F=228 | G=5277 | H=18.5
+r44: A=Michigan Consumers for Healthcare | B=MI | C=1200000 | D=1340 | E=687 | F=57 | G=3346 | H=75.5
+r45: A=City of Garden City | B=MI | C=300000 | D=86 | E=199 | F=107 | G=2431 | H=102.5
+r46: A=Forest County Potawatomi Community | B=MI | C=37400 | D=1 | E=0 | F=8 | G=59 | H=3
+r47: A=Missouri Alliance of Area Agencies on Aging | B=MO | C=919902 | D=1068 | E=427 | F=1522 | G=8833 | H=379.25
+r48: A=Planned Parenthood of St. Louis | B=MO | C=349908 | D=359 | E=138 | F=223 | G=3315 | H=32
+r49: A=St. Louis Effort for AIDS, Inc | B=MO | C=545704 | D=201 | E=427 | F=1030 | G=8418 | H=163
+r50: A=The University of Southern Mississippi | B=MS | C=359712 | D=363 | E=250 | F=258 | G=13555 | H=81.25
+r51: A=Oak Hill Missionary Baptist Church Ministries, Incorporated | B=MS | C=547867 | D=337 | E=1340 | F=519 | G=11276 | H=131.5
+r52: A=Rural Health Development dba Montana Health Network | B=MT | C=158146 | D=181 | E=621 | F=420 | G=3769 | H=779
+r53: A=Intermountain Planned Parenthood, Inc. | B=MT | C=337555 | D=197 | E=1013 | F=312 | G=5371 | H=29.5
+r54: A=Mountain Projects, Inc | B=NC | C=396215 | D=994 | E=208 | F=2659 | G=8896 | H=232.75
+r55: A=Legal Aid of North Carolina, Inc. | B=NC | C=2444703 | D=4198 | E=359 | F=2395 | G=36986 | H=159.75
+r56: A=Randolph Hospital, Incorporated | B=NC | C=265036 | D=420 | E=88 | F=248 | G=1436 | H=42.75
+r57: A=Alcohol/Drug Council of North Carolina | B=NC | C=300000 | D=32 | E=72 | F=277 | G=78937 | H=133.75
+r58: A=Family HealthCare Center | B=ND | C=186524 | D=183 | E=979 | F=134 | G=1867 | H=440
+r59: A=Minot State University | B=ND | C=300000 | D=129 | E=662 | F=1005 | G=8179 | H=292
+r60: A=Great Plains Tribal Chairmen's Health Board | B=ND | C=150124 | D=1 | E=602 | F=408 | G=41070 | H=91
+r61: A=Community Action of Nebraska | B=NE | C=455000 | D=939 | E=191 | F=718 | G=2800 | H=105.5
+r62: A=HRS/Erase, Inc. dba Resolute | B=NE | C=145000 | D=54 | E=364 | F=49 | G=6941 | H=13.75
+r63: A=Bi-State Primary Care Association | B=NH | C=354512 | D=485 | E=766 | F=1096 | G=5050 | H=304.5
+r64: A=Bhutanese Community of New Hampshire | B=NH | C=245488 | D=137 | E=1045 | F=383 | G=9681 | H=92.75
+r65: A=Wendy Sykes/The Oranges ACA Navigator Project (OACANP) | B=NJ | C=325008 | D=617 | E=587 | F=402 | G=17193 | H=120.5
+r66: A=Jewish Renaissance Medical Center | B=NJ | C=124797 | D=93 | E=141 | F=27 | G=3814 | H=10.25
+r67: A=The Family Resource Network Inc | B=NJ | C=347327 | D=180 | E=472 | F=148 | G=4314 | H=44
+r68: A=Center For Family Services, Inc. | B=NJ | C=805000 | D=402 | E=845 | F=529 | G=7371 | H=179.25
+r69: A=The FoodBank of Monmouth and Ocean Counties | B=NJ | C=300000 | D=130 | E=625 | F=243 | G=6481 | H=13
+r70: A=Ohio Association of Foodbanks | B=OH | C=1697029 | D=1563 | E=4364 | F=931 | G=37245 | H=304
+r71: A=HRS/Erase, Inc. dba Resolute | B=OH | C=274392 | D=74 | E=59 | F=124 | G=2877 | H=2.5
+r72: A=Oklahoma Community Health Centers, Inc. | B=OK | C=669230 | D=837 | E=2254 | F=974 | G=99097 | H=139.5
+r73: A=Little Dixie Community Action Agency, Inc. | B=OK | C=493133 | D=278 | E=262 | F=316 | G=3061 | H=75
+r74: A=Penn Asian Senior Services | B=PA | C=291844 | D=492 | E=973 | F=311 | G=3179 | H=60.25
+r75: A=Consumer Health Coalition | B=PA | C=728902 | D=1003 | E=4171 | F=470 | G=3371 | H=70
+r76: A=Pennsylvania Association of Community Health Centers | B=PA | C=948432 | D=1116 | E=1124 | F=897 | G=7518 | H=134.25
+r77: A=Public Health Management Corporation | B=PA | C=392691 | D=315 | E=391 | F=263 | G=10467 | H=93.5
+r78: A=Pennsylvania Mental Health Consumers' Association | B=PA | C=453383 | D=238 | E=240 | F=366 | G=2307 | H=54.75
+r79: A=Young Women's Christian Association of Pittsburgh | B=PA | C=257864 | D=103 | E=202 | F=44 | G=1278 | H=7
+r80: A=Palmetto Project, Inc. | B=SC | C=1092798 | D=951 | E=4337 | F=1077 | G=60454 | H=226
+r81: A=Beaufort County Black Chamber of Commerce | B=SC | C=424985 | D=75 | E=23 | F=188 | G=5088 | H=47
+r82: A=South Dakota Community Action Partnership | B=SD | C=400000 | D=1107 | E=260 | F=1683 | G=34107 | H=246.25
+r83: A=Great Plains Tribal Chairmen's Health Board | B=SD | C=200000 | D=68 | E=437 | F=74 | G=13727 | H=35.5
+r84: A=Wellmont Foundation, Inc. | B=TN | C=132000 | D=193 | E=15 | F=175 | G=1557 | H=30
+r85: A=Family & Children's Service | B=TN | C=1640618 | D=1996 | E=3964 | F=1293 | G=23417 | H=183
+r86: A=Light and Salt Association | B=TX | C=448606 | D=2403 | E=2470 | F=1343 | G=13134 | H=303.75
+r87: A=South Plains Community Action Association, Inc. | B=TX | C=1140806 | D=1543 | E=624 | F=1362 | G=287599 | H=334.25
+r88: A=MHP Salud | B=TX | C=707066 | D=1735 | E=5807 | F=2285 | G=25498 | H=601.75
+r89: A=Sacred Heart Health System, Inc. | B=TX | C=1503391 | D=3083 | E=577 | F=1746 | G=21727 | H=187.25
+r90: A=Latino HealthCare Forum | B=TX | C=254053 | D=315 | E=185 | F=33 | G=17406 | H=3.5
+r91: A=Brazos Valley Economic Development Council | B=TX | C=150869 | D=163 | E=78 | F=218 | G=1642 | H=84.75
+r92: A=Community Council of Greater Dallas | B=TX | C=2279507 | D=1701 | E=7063 | F=2449 | G=50331 | H=321
+r93: A=Change Happens | B=TX | C=1330000 | D=987 | E=2625 | F=2555 | G=44602 | H=1224.5
+r94: A=Coastal Bend Center for Independent Living | B=TX | C=375277 | D=258 | E=69 | F=160 | G=13877 | H=96.75
+r95: A=East Texas Behavioral Healthcare Network (ETBHN) | B=TX | C=1027660 | D=650 | E=1065 | F=854 | G=15421 | H=380.25
+r96: A=Utah Health Policy Project | B=UT | C=740090 | D=788 | E=1136 | F=1471 | G=13834 | H=331.25
+r97: A=Urban Indian Center of Salt Lake | B=UT | C=162591 | D=39 | E=212 | F=219 | G=2834 | H=126
+r98: A=Boat People SOS, Inc. | B=VA | C=205398 | D=709 | E=185 | F=889 | G=3041 | H=134.5
+r99: A=Virginia Poverty Law Center, Inc. | B=VA | C=1846210 | D=2899 | E=1269 | F=3037 | G=13230 | H=421.5
+r100: A=Wellmont Foundation, Inc. | B=VA | C=136263 | D=92 | E=28 | F=135 | G=1368 | H=45
+r101: A=Northwest Wisconsin Concentrated Employment Program Inc. | B=WI | C=306227 | D=685 | E=227 | F=833 | G=4123 | H=114.25
+r102: A=The Board of Regents of the University of Wisconsin System | B=WI | C=998960 | D=1308 | E=1009 | F=2569 | G=12020 | H=366
+r103: A=Forest County Potawatomi Community | B=WI | C=33119 | D=21 | E=12 | F=36 | G=142 | H=19
+r104: A=First Choice Services, Inc. | B=WV | C=242319 | D=581 | E=309 | F=960 | G=1865 | H=82.75
+r105: A=West Virginia University Research Corp. | B=WV | C=357681 | D=229 | E=223 | F=720 | G=1973 | H=85.5
+r106: A=Wyoming Health Council | B=WY | C=178561 | D=198 | E=565 | F=569 | G=7903 | H=100.5
+r107: A=Memorial Hospital of Laramie County dba WY Inst Pop Health | B=WY | C=427286 | D=119 | E=730 | F=2140 | G=14488 | H=5940
+
+### Sheet "2017-2018 Data": 94 rows x 11 columns (Excel rows 1..94, columns A..K)
+merged cells: K4:M4, K5:M5, J2:M2, K3:M3, A1:A2
+(whole sheet shown; Excel row numbers)
+r1: A=2017-2018 Grant Year (OE5/PY18) | B=Total # of Navigator Grantee Organizations | C=2017-2018 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=# of Trained Navigators | F=Average # of QHP Enrollments per Nav
+r2: B=86 | C=36236003 | D=104095 | E=1920 | F=54.21614583 | J=Key
+r3: J=Post-Enrollment Assistance | K=Navigator assistance provided on one of the following post-enrollment topics: Marketplace ...
+r4: A=Navigator Grantees Organization | B=State | C=2017-2018 Grant Award Amount | D=Count of Enrolled Consumers | E=Total Medicaid/CHIP Enrollments | F=Post-Enrollment Assistance | G=Health Insurance Assistance and Literacy | H=Referrals to Other Health Insurance Providers | J=Health Insurance Assistance and Literacy | K=Responding to general inquiries from consumers, educating consumers on health insurance li...
+r5: A=Alaska Primary Care Association | B=AK | C=249231 | D=879 | E=1161 | F=672 | G=8763 | H=902 | J=Referrals to Other Health Insurance Providers | K=Referrals made by a Navigator to another entity, either at the request of the consumer or ...
+r6: A=United Way of Anchorage | B=AK | C=197574 | D=572 | E=1139 | F=521 | G=5303 | H=449
+r7: A=Tombigbee Healthcare Authority | B=AL | C=228265 | D=604 | E=1047 | F=224 | G=37357 | H=32
+r8: A=AIDS Alabama | B=AL | C=808594 | D=479 | E=8 | F=148 | G=4290 | H=303
+r9: A=Arizona Association of Community Health Centers | B=AZ | C=707136 | D=2208 | E=19046 | F=2207 | G=36009 | H=4760
+r10: A=Arizona Board of Regents, University of Arizona | B=AZ | C=460456 | D=449 | E=1043 | F=159 | G=26994 | H=871
+r11: A=Chatman, LLC | B=DE | C=300000 | D=786 | E=106 | F=584 | G=3622 | H=353
+r12: A=Westside Family Healthcare,Inc. | B=DE | C=300000 | D=721 | E=219 | F=477 | G=5928 | H=907
+r13: A=The Public Health Trust dba Jackson Health System | B=FL | C=205696 | D=669 | E=292 | F=1575 | G=5347 | H=15
+r14: A=Epilepsy Foundation of Florida | B=FL | C=720491 | D=2305 | E=1229 | F=1193 | G=25204 | H=346
+r15: A=University of South Florida | B=FL | C=4929252 | D=13640 | E=5773 | F=15170 | G=61539 | H=9874
+r16: A=Pinellas County Board of County Commissioners | B=FL | C=580000 | D=1195 | E=204 | F=521 | G=5399 | H=454
+r17: A=Community Health Interventions & Sickle Cell Agency, Inc. | B=FL | C=146751 | D=162 | E=224 | F=38 | G=580 | H=15
+r18: A=Boat People SOS, Inc. | B=GA | C=10000 | D=300 | E=62 | F=176 | G=629 | H=226
+r19: A=Georgia Refugee Health and Mental Health | B=GA | C=153544 | D=819 | E=1023 | F=608 | G=6829 | H=3053
+r20: A=Health Care Central Georgia dba Community Health Works | B=GA | C=456653 | D=980 | E=663 | F=2382 | G=27124 | H=1579
+r21: A=Georgia Association for Primary Health Care, Inc. | B=GA | C=941522 | D=1429 | E=410 | F=132 | G=44668 | H=2678
+r22: A=Legal Aid Society Of Hawaii | B=HI | C=185143 | D=427 | E=2012 | F=1892 | G=5128 | H=695
+r23: A=Genesis Health | B=IA | C=10000 | D=180 | E=41 | F=17 | G=389 | H=24
+r24: A=Visiting Nurse Services of Iowa | B=IA | C=171304 | D=238 | E=99 | F=91 | G=294 | H=24
+r25: A=Pekin Memorial Hospital | B=IL | C=51425 | D=234 | E=176 | F=66 | G=444 | H=76
+r26: A=Genesis Health | B=IL | C=10000 | D=33 | E=20 | F=22 | G=199 | H=11
+r27: A=Southern Illinois Health Foundation | B=IL | C=270233 | D=859 | E=2924 | F=471 | G=7662 | H=1168
+r28: A=United Way of Metropolitan Chicago | B=IL | C=713514 | D=1371 | E=1692 | F=387 | G=21557 | H=2301
+r29: A=Patient Innovation Center NFP | B=IL | C=736998 | D=1100 | E=195 | F=85 | G=949 | H=113
+r30: A=Affiliated Service Providers of Indiana, Inc. | B=IN | C=168565 | D=555 | E=3105 | F=285 | G=4453 | H=174
+r31: A=Community Action of Southern Indiana, Inc. | B=IN | C=61950 | D=171 | E=212 | F=20 | G=2507 | H=144
+r32: A=Indiana Primary Health Care Association | B=IN | C=66189 | D=98 | E=240 | F=97 | G=2817 | H=253
+r33: A=Kansas Association for the Medically Underserved | B=KS | C=516061 | D=5687 | E=1800 | F=4676 | G=11077 | H=3361
+r34: A=Ascension Health | B=KS | C=215471 | D=430 | E=21 | F=240 | G=3700 | H=196
+r35: A=Southwest Louisiana Area Health Center | B=LA | C=297349 | D=969 | E=512 | F=566 | G=2627 | H=273
+r36: A=Western Maine Community Action, Inc. | B=ME | C=451750 | D=1924 | E=314 | F=1229 | G=7536 | H=1768
+r37: A=Fishing Partnership Health Plan | B=ME | C=100000 | D=192 | E=0 | F=47 | G=326 | H=71
+r38: A=Midwest Asian Health Association | B=MI | C=135581 | D=1465 | E=1087 | F=86 | G=4907 | H=767
+r39: A=Michigan Consumers for Healthcare | B=MI | C=129899 | D=1294 | E=3813 | F=2038 | G=16634 | H=2096
+r40: A=Arab Community Center for Economic & Social Services | B=MI | C=352478 | D=1941 | E=6003 | F=842 | G=7505 | H=27
+r41: A=City of Garden City | B=MI | C=10000 | D=25 | E=47 | F=9 | G=360 | H=98
+r42: A=St. Louis Effort for AIDS, Inc | B=MO | C=43033 | D=147 | E=137 | F=275 | G=3776 | H=187
+r43: A=Missouri Alliance for Area Agencies on Aging | B=MO | C=349251 | D=1024 | E=245 | F=1507 | G=8655 | H=1667
+r44: A=Planned Parenthood of St. Louis | B=MO | C=337293 | D=451 | E=68 | F=415 | G=4196 | H=166
+r45: A=Oak Hill Missionary Baptist Church, Inc. | B=MS | C=54943 | D=325 | E=210 | F=638 | G=6019 | H=277
+r46: A=The University of Southern Mississippi | B=MS | C=327338 | D=323 | E=140 | F=161 | G=10442 | H=200
+r47: A=Intermountain Planned Parenthood, Inc. | B=MT | C=374750 | D=388 | E=1706 | F=506 | G=13443 | H=236
+r48: A=Mountain Projects, Inc. | B=NC | C=317962 | D=1555 | E=347 | F=4987 | G=10975 | H=2523
+r49: A=Legal Aid of North Carolina, Inc. | B=NC | C=2444703 | D=7369 | E=834 | F=5870 | G=85561 | H=1427
+r50: A=Randolph Hospital, Inc. | B=NC | C=265036 | D=557 | E=64 | F=1036 | G=1871 | H=407
+r51: A=Alcohol/Drug Council of North Carolina | B=NC | C=33333 | D=38 | E=50 | F=91 | G=1181 | H=231
+r52: A=Minot State University | B=ND | C=12000 | D=79 | E=78 | F=245 | G=913 | H=199
+r53: A=Family HealthCare Center | B=ND | C=186524 | D=303 | E=1627 | F=3215 | G=12504 | H=7529
+r54: A=Great Plains Tribal Chairmen's Health Board | B=ND | C=10000 | D=1 | E=30 | F=0 | G=76 | H=5
+r55: A=Community Action of Nebraska | B=NE | C=76192 | D=837 | E=61 | F=257 | G=891 | H=126
+r56: A=HRS/Erase, Inc. dba Resolute | B=NE | C=39512 | D=51 | E=54 | F=57 | G=5413 | H=38
+r57: A=Bhutanese Community of New Hampshire | B=NH | C=101702 | D=540 | E=461 | F=0 | G=5976 | H=19
+r58: A=Bi-State Primary Care Association, Inc. | B=NH | C=354512 | D=529 | E=1013 | F=962 | G=7162 | H=1641
+r59: A=The Family Resource Network  Inc. | B=NJ | C=50813 | D=127 | E=118 | F=416 | G=1794 | H=55
+r60: A=The FoodBank of Monmouth and Ocean Counties | B=NJ | C=268966 | D=474 | E=1144 | F=103 | G=11285 | H=115
+r61: A=Center for Family Services, Inc. | B=NJ | C=291995 | D=384 | E=1120 | F=733 | G=4116 | H=1347
+r62: A=HRS/Erase, Inc. dba Resolute | B=OH | C=82360 | D=147 | E=161 | F=89 | G=10059 | H=29
+r63: A=Oklahoma Community Health Center | B=OK | C=497312 | D=884 | E=602 | F=853 | G=82858 | H=600
+r64: A=Little Dixie Community Action Agency | B=OK | C=300688 | D=241 | E=1318 | F=1072 | G=12310 | H=2399
+r65: A=Penn Asian Senior Services | B=PA | C=131054 | D=572 | E=613 | F=574 | G=3183 | H=397
+r66: A=Pennsylvania Association of Community Health Centers | B=PA | C=612674 | D=1799 | E=1136 | F=865 | G=10593 | H=320
+r67: A=Consumer Health Coalition | B=PA | C=592527 | D=1161 | E=4208 | F=448 | G=4614 | H=785
+r68: A=Public Health Management Corporation | B=PA | C=254230 | D=340 | E=541 | F=54 | G=7348 | H=155
+r69: A=Pennsylvania Mental Health Consumers Association | B=PA | C=165938 | D=204 | E=177 | F=159 | G=1206 | H=166
+r70: A=Young Women's Christian Association of Pittsburgh | B=PA | C=232078 | D=156 | E=717 | F=38 | G=2844 | H=88
+r71: A=Beaufort County Black Chamber of Commerce | B=SC | C=10000 | D=60 | E=10 | F=19 | G=510 | H=29
+r72: A=Palmetto Project, Inc. | B=SC | C=501048 | D=1006 | E=4572 | F=1578 | G=86395 | H=2350
+r73: A=SD Community Action Partnership | B=SD | C=226947 | D=1213 | E=261 | F=1370 | G=5357 | H=771
+r74: A=Great Plains Tribal Chairmen's Health Board | B=SD | C=10000 | D=12 | E=2 | F=0 | G=215 | H=0
+r75: A=Family & Children's Service | B=TN | C=1497410 | D=8980 | E=10434 | F=2802 | G=33086 | H=2016
+r76: A=Light and Salt Association | B=TX | C=448606 | D=2655 | E=2956 | F=3245 | G=26996 | H=2280
+r77: A=Brazos Valley Economic Development Council | B=TX | C=37064 | D=168 | E=134 | F=219 | G=1979 | H=608
+r78: A=Migrant Health Promotion/MHP Salud | B=TX | C=707066 | D=2275 | E=98 | F=405 | G=5825 | H=31
+r79: A=South Plains Community Action Association, Inc. | B=TX | C=427595 | D=1331 | E=223 | F=784 | G=118341 | H=1490
+r80: A=Sacred Heart Health System, Inc. | B=TX | C=1428221 | D=4229 | E=635 | F=2528 | G=51477 | H=1021
+r81: A=Change Happens | B=TX | C=488722 | D=1067 | E=1346 | F=1442 | G=34373 | H=4007
+r82: A=Community Council of Greater Dallas | B=TX | C=1863440 | D=2996 | E=17381 | F=2616 | G=94358 | H=1020
+r83: A=East TX Behavioral Health Network | B=TX | C=415243 | D=564 | E=436 | F=381 | G=11513 | H=757
+r84: A=Coastal Bend Center for Independent Living | B=TX | C=280927 | D=231 | E=59 | F=117 | G=8404 | H=229
+r85: A=UT Health Policy Project | B=UT | C=289584 | D=828 | E=860 | F=308 | G=5877 | H=337
+r86: A=Urban Indian Center of Salt Lake | B=UT | C=105278 | D=88 | E=483 | F=292 | G=2037 | H=667
+r87: A=Virginia Poverty Law Center | B=VA | C=902791 | D=3530 | E=2616 | F=3874 | G=24511 | H=2605
+r88: A=Boat People SOS, Inc. | B=VA | C=205398 | D=650 | E=283 | F=1099 | G=3276 | H=1110
+r89: A=Northwest Wisconsin Concentrated Employment Program | B=WI | C=173018 | D=780 | E=0 | F=0 | G=0 | H=0
+r90: A=The Board of Regents of the University of Wisconsin System | B=WI | C=576197 | D=1540 | E=1580 | F=5949 | G=17402 | H=2283
+r91: A=First Choice Services, Inc. | B=WV | C=300000 | D=629 | E=369 | F=1631 | G=2122 | H=557
+r92: A=West Virginia University Research Corp. | B=WV | C=300000 | D=354 | E=269 | F=849 | G=2819 | H=273
+r93: A=Wyoming Health Council | B=WY | C=17012 | D=160 | E=161 | F=235 | G=1878 | H=216
+r94: A=Memorial Hospital of Laramie County d.b.a. Cheyenne Regional Medical Center WY | B=WY | C=166642 | D=353 | E=1394 | F=3943 | G=11149 | H=5012
+
+### Sheet "2018-2019 Data ": 44 rows x 11 columns (Excel rows 1..44, columns A..K)
+merged cells: K4:M4, K5:M5, J2:M2, K3:M3, A1:A2
+(whole sheet shown; Excel row numbers)
+r1: A=2018-2019 Grant Year (OE6/PY19) | B=Total # of Navigator Grantee Organizations | C=2018-2019 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=# of Trained Navigators | F=Average # of QHP Enrollments per Nav
+r2: B=39 | C=10000000 | D=47423 | E=864 | F=54.88773148 | J=Key
+r3: J=Post-Enrollment Assistance | K=Navigator assistance provided on one of the following post-enrollment topics: Marketplace ...
+r4: A=Navigator Grantee Organization | B=State | C=2018-2019 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=Total Medicaid/CHIP Enrollments | F=Post-Enrollment Assistance | G=Health Insurance Assistance and Literacy | H=Referrals to Other Health Insurance Providers | J=Health Insurance Assistance and Literacy | K=Responding to general inquiries from consumers, educating consumers on health insurance li...
+r5: A=United Way of Anchorage | B=AK | C=100000 | D=402 | E=841 | F=867 | G=9405 | H=559 | J=Referrals to Other Health Insurance Providers | K=Referrals made by a Navigator to another entity, either at the request of the consumer or ...
+r6: A=Montgomery Area Community Wellness Coalition | B=AL | C=103219 | D=326 | E=26 | F=11252 | G=47415 | H=30458
+r7: A=AIDS Alabama, Inc. | B=AL | C=200000 | D=343 | E=47 | F=485 | G=1615 | H=460
+r8: A=Arizona Association of Community Health Centers | B=AZ | C=300000 | D=1428 | E=10734 | F=1273 | G=17246 | H=3782
+r9: A=Westside Family Healthcare, Inc. | B=DE | C=100000 | D=240 | E=180 | F=25 | G=4291 | H=7
+r10: A=University of South Florida | B=FL | C=1250000 | D=7892 | E=1326 | F=1096 | G=3295 | H=986
+r11: A=Georgia Refugee Health and Mental Health | B=GA | C=499995 | D=2343 | E=944 | F=101 | G=5077 | H=20
+r12: A=Legal Aid Society Hawaii | B=HI | C=100000 | D=433 | E=1183 | F=68 | G=580945 | H=23
+r13: A=Southern Illinois Healthcare Foundation (SIHF) | B=IL | C=180689 | D=586 | E=2044 | F=1365 | G=28590 | H=2072
+r14: A=Planned Parenthood of Illinois (PPIL) | B=IL | C=208527 | D=58 | E=1144 | F=816 | G=1769 | H=442
+r15: A=Affiliated Service Providers of Indiana, Inc. | B=IN | C=300000 | D=428 | E=4134 | F=573 | G=3286 | H=263
+r16: A=Kansas Association for the Medically Underserved, Inc. | B=KS | C=200000 | D=4455 | E=787 | F=265 | G=5020 | H=152
+r17: A=Via Christi Hospitals Wichita, Inc. | B=KS | C=112260 | D=126 | E=5 | F=570 | G=4265 | H=860
+r18: A=Southwest Louisiana Area Health Education Center | B=LA | C=300000 | D=584 | E=631 | F=12 | G=22452 | H=47
+r19: A=Western Maine Community Action, Inc. | B=ME | C=100000 | D=1233 | E=341 | F=447 | G=16258 | H=2226
+r20: A=Eastern Michigan University | B=MI | C=140718 | D=3117 | E=1533 | F=64 | G=2071 | H=36
+r21: A=Arab Community Center for Economic and Social Services | B=MI | C=168392 | D=2312 | E=5886 | F=2221 | G=8992 | H=149
+r22: A=Missouri Alliance for Area Agencies on Aging | B=MO | C=300000 | D=753 | E=166 | F=1541 | G=7201 | H=1099
+r23: A=Oak Hill Missionary Baptist Church Ministries, Incorporated | B=MS | C=87849 | D=276 | E=107 | F=445 | G=4568 | H=42
+r24: A=My Brother's Keeper, Inc. | B=MS | C=100000 | D=159 | E=175 | F=385 | G=6780 | H=1555
+r25: A=Legal Aid of North Carolina, Inc. | B=NC | C=500000 | D=4118 | E=740 | F=1021 | G=4587 | H=1930
+r26: A=Family HealthCare Center | B=ND | C=85000 | D=197 | E=614 | F=159 | G=3413 | H=123
+r27: A=HRS/Erase Inc. | B=NE | C=100000 | D=54 | E=78 | F=129 | G=223 | H=35
+r28: A=Center for Family Services, Inc. | B=NJ | C=400000 | D=374 | E=1480 | F=4694 | G=17359 | H=5904
+r29: A=Southeast Community Mental Health Center Inc | B=OH | C=79380 | D=52 | E=350 | F=192 | G=2148 | H=490
+r30: A=HRS/Erase Inc. | B=OH | C=237438 | D=86 | E=141 | F=1580 | G=11742 | H=789
+r31: A=Latino Community Development Agency | B=OK | C=120000 | D=776 | E=394 | F=213 | G=8498 | H=747
+r32: A=Little Dixie Community Action Agency, Inc. | B=OK | C=131422 | D=164 | E=1627 | F=5381 | G=15032 | H=2559
+r33: A=Pennsylvania Association of Community Health Centers | B=PA | C=400000 | D=1447 | E=972 | F=1648 | G=2378 | H=333
+r34: A=DECO Recovery Management LLC | B=SC | C=300000 | D=18 | E=11328 | F=441 | G=3661 | H=307
+r35: A=Western SD Community Action Agency Inc | B=SD | C=100000 | D=402 | E=159 | F=4120 | G=35651 | H=850
+r36: A=Family & Children's Service | B=TN | C=300000 | D=3247 | E=2853 | F=1008 | G=6190 | H=2127
+r37: A=MHP Salud | B=TX | C=950000 | D=2282 | E=60 | F=262 | G=637 | H=37
+r38: A=Change Happens | B=TX | C=406297 | D=851 | E=1178 | F=721 | G=8177 | H=623
+r39: A=Urban Indian Center of Salt Lake | B=UT | C=113814 | D=38 | E=359 | F=490 | G=4627 | H=1039
+r40: A=Virginia Poverty Law Center, Inc. | B=VA | C=400000 | D=2447 | E=2756 | F=1790 | G=4820 | H=2382
+r41: A=Boat People SOS, Inc. | B=VA | C=125000 | D=665 | E=457 | F=1010 | G=1772 | H=269
+r42: A=The Board of Regents of the University of Wisconsin System | B=WI | C=200000 | D=1631 | E=1223 | F=152735 | G=16728 | H=2030
+r43: A=First Choice Services, Inc. | B=WV | C=100000 | D=651 | E=110 | F=208 | G=12329 | H=899
+r44: A=Memorial Hospital of Laramie County dba WY Inst Pop Health | B=WY | C=100000 | D=429 | E=717 | F=3477 | G=6904 | H=2104
+
+### Sheet "2019-2020 Data": 44 rows x 10 columns (Excel rows 1..44, columns A..J)
+merged cells: J6:L7, I8:I9, I6:I7, J8:L8, J9:L9, I5:L5, A1:A2
+(whole sheet shown; Excel row numbers)
+r1: A=2019-2020 Grant Year (OE7/PY20) | B=Total # of Navigator Grantee Organizations | C=2019-2020 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=# of Trained Navigators | F=Average # of QHP Enrollments per Nav
+r2: B=34 | C=10000000 | D=33068 | E=636 | F=51.99371069
+r3: (blank)
+r4: (blank)
+r5: A=Navigator Grantee Organization | B=State | C=2019-2020 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=Total Medicaid/CHIP Enrollments | F=Total 1:1 Consumer Assistance | G=Post-Enrollment Assistance (Optional) | I=Key
+r6: A=AIDS Alabama Inc. | B=AL | C=200000 | D=997 | E=93 | F=2386 | G=1163 | I=Total 1:1 Consumer Assistance | J=All 1:1 assistance provided to consumers by Navigators, excluding QHP enrollments and Medi...
+r7: A=United Way of Anchorage | B=AK | C=100000 | D=657 | E=1079 | F=5270 | G=3209
+r8: A=Arizona Association of Community Health Centers | B=AZ | C=300000 | D=781 | E=8041 | F=14258 | G=3872 | I=(Optional)             Post-Enrollment Assistance | J=Regulatory changes finalized in the 2019 Payment Notice made assistance by Navigators with...
+r9: A=Westside Family Healthcare | B=DE | C=100000 | D=266 | E=1108 | F=4972 | G=1507 | J=Navigator assistance provided on one of the following post-enrollment topics: Marketplace ...
+r10: A=University of South Florida/Florida Covering Kids and Families (FLCKF) | B=FL | C=1300000 | D=6411 | E=2099 | F=21432 | G=14844
+r11: A=Georgia Association for Primary Health Care, Inc. | B=GA | C=550000 | D=1084 | E=3033 | F=63267 | G=27355
+r12: A=Legal Aid Society of Hawaii | B=HI | C=100000 | D=232 | E=1845 | F=4574 | G=3175
+r13: A=Midwest Asian Health Association | B=IL | C=157348 | D=745 | E=321 | F=6938 | G=5141
+r14: A=Heartland Community Health Clinic | B=IL | C=211457 | D=49 | E=176 | F=2689 | G=1692
+r15: A=Affiliated Service Providers of Indiana, Inc. (ASPIN) | B=IN | C=300000 | D=290 | E=2740 | F=4408 | G=1661
+r16: A=First Choice Services, Inc | B=IA | C=100000 | D=46 | E=82 | F=272 | G=144
+r17: A=Via Christi Hospitals Wichita, Inc. | B=KS | C=97621 | D=294 | E=17 | F=2532 | G=874
+r18: A=HRS Erase Inc. DBA Resolute | B=KS | C=115696 | D=18 | E=61 | F=2488 | G=749
+r19: A=Southwest Louisiana Area Health Education Center | B=LA | C=200000 | D=339 | E=377 | F=1958 | G=639
+r20: A=Western Maine Community Action | B=ME | C=100000 | D=432 | E=249 | F=4223 | G=1580
+r21: A=Arab Community Center for Economic and Social Services | B=MI | C=196464 | D=2424 | E=3618 | F=7475 | G=4816
+r22: A=Genesee Health Plan | B=MI | C=92988 | D=238 | E=755 | F=4087 | G=1346
+r23: A=Oak Hill Regional Community Development Corporation | B=MS | C=199761 | D=240 | E=129 | F=4660 | G=996
+r24: A=My Brother's Keeper, Inc. | B=MS | C=100000 | D=97 | E=170 | F=2738 | G=1645
+r25: A=Missouri Alliance of Area Agencies on Aging | B=MO | C=300000 | D=1162 | E=233 | F=9417 | G=5749
+r26: A=First Choice Services, Inc | B=MT | C=100000 | D=146 | E=86 | F=4487 | G=504
+r27: A=HRS Erase Inc. DBA Resolute | B=NE | C=100000 | D=51 | E=99 | F=5453 | G=1657
+r28: A=First Choice Services, Inc | B=NH | C=100000 | D=133 | E=25 | F=1494 | G=442
+r29: A=Legal Aid of North Carolina | B=NC | C=550000 | D=4640 | E=939 | F=31063 | G=10638
+r30: A=Family HealthCare Center | B=ND | C=100000 | D=208 | E=728 | F=14437 | G=10389
+r31: A=Horizon Housing Community Development for Ohio | B=OH | C=77091 | D=214 | E=180 | F=2932 | G=1820
+r32: A=Southeast Community Mental Health Center Inc | B=OH | C=145276 | D=127 | E=378 | F=3439 | G=1984
+r33: A=HRS Erase Inc. DBA Resolute | B=OH | C=261604 | D=112 | E=126 | F=22197 | G=1467
+r34: A=Legal Aid Services of Oklahoma | B=OK | C=300000 | D=669 | E=163 | F=3446 | G=2138
+r35: A=DECO Recovery Management LLC | B=SC | C=300000 | D=19 | E=22638 | F=77706 | G=9109
+r36: A=Western SD Community Action, Inc | B=SD | C=100000 | D=500 | E=156 | F=2943 | G=1302
+r37: A=Family & Children's Services | B=TN | C=300000 | D=1074 | E=904 | F=4860 | G=2966
+r38: A=Change Happens | B=TX | C=406297 | D=990 | E=1835 | F=23465 | G=9721
+r39: A=MHP Salud | B=TX | C=1188414 | D=2197 | E=356 | F=24935 | G=5721
+r40: A=Virginia Poverty Law Center | B=VA | C=450000 | D=1636 | E=1203 | F=9225 | G=5197
+r41: A=Boat People SOS, Inc. | B=VA | C=300000 | D=740 | E=708 | F=10522 | G=5824
+r42: A=First Choice Services, Inc | B=WV | C=100000 | D=829 | E=217 | F=3409 | G=2832
+r43: A=The Board of Regents of the University of Wisconsin System | B=WI | C=199983 | D=1528 | E=1139 | F=18652 | G=11309
+r44: A=Memorial Hospital of Laramie County dba Cheyenne Regional | B=WY | C=100000 | D=453 | E=697 | F=9995 | G=4344
+
+### Sheet "2020-2021 Data": 39 rows x 10 columns (Excel rows 1..39, columns A..J)
+merged cells: J6:L7, I8:I9, I6:I7, J8:L8, J9:L9, I5:L5, A1:A2
+(whole sheet shown; Excel row numbers)
+r1: A=2020-2021 Grant Year (OE8/PY21) | B=Total # of Navigator Grantee Organizations | C=2020-2021 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=# of Trained Navigators | F=Average # of QHP Enrollments per Nav
+r2: B=32 | C=9900000 | D=39318 | E=514 | F=76.49416342
+r3: (blank)
+r4: (blank)
+r5: A=Navigator Grantee Organization | B=State | C=2020-2021 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=Total Medicaid/CHIP Enrollments | F=Total 1:1 Consumer Assistance | G=Post-Enrollment Assistance                (Optional) | I=Key
+r6: A=Affiliated Service Providers of Indiana, Inc. (ASPIN) | B=IN | C=300000 | D=429 | E=2582 | F=5622 | G=242 | I=Total 1:1 Consumer Assistance | J=All 1:1 assistance provided to consumers by Navigators, excluding QHP enrollments and Medi...
+r7: A=AIDS Alabama Inc. | B=AL | C=200000 | D=1374 | E=7 | F=593 | G=15
+r8: A=Arab Community Center for Economic and Social Services | B=MI | C=246464 | D=2003 | E=2307 | F=7847 | G=887 | I=(Optional)             Post-Enrollment Assistance | J=Regulatory changes finalized in the 2019 Payment Notice made assistance by Navigators with...
+r9: A=Arizona Association of Community Health Centers | B=AZ | C=373424 | D=856 | E=8514 | F=15830 | G=241 | J=Navigator assistance provided on one of the following post-enrollment topics: Marketplace ...
+r10: A=Change Happens | B=TX | C=556297 | D=2192 | E=3232 | F=34316 | G=5657
+r11: A=Family & Children's Services | B=TN | C=373424 | D=1561 | E=1272 | F=4763 | G=1584
+r12: A=Family HealthCare Center | B=ND | C=100000 | D=183 | E=411 | F=12911 | G=1247
+r13: A=First Choice Services, Inc | B=MT | C=100000 | D=127 | E=39 | F=861 | G=36
+r14: A=First Choice Services, Inc | B=NH | C=100000 | D=227 | E=44 | F=1077 | G=49
+r15: A=First Choice Services, Inc | B=WV | C=100000 | D=854 | E=473 | F=4079 | G=305
+r16: A=Genesee Health Plan | B=MI | C=92988 | D=63 | E=769 | F=5639 | G=17
+r17: A=Georgia Association for Primary Health Care, Inc. | B=GA | C=700000 | D=4749 | E=8061 | F=299803 | G=42830
+r18: A=Heartland Community Health Clinic | B=IL | C=148020 | D=74 | E=0 | F=0 | G=0
+r19: A=Horizon Housing Community Development for Ohio | B=OH | C=70000 | D=236 | E=103 | F=2001 | G=1080
+r20: A=HRS Erase Inc. DBA Resolute | B=KS | C=115696 | D=8 | E=6 | F=3113 | G=24
+r21: A=HRS Erase Inc. DBA Resolute | B=NE | C=100000 | D=4 | E=26 | F=3833 | G=8
+r22: A=HRS Erase Inc. DBA Resolute | B=OH | C=261604 | D=139 | E=43 | F=294745 | G=527
+r23: A=Legal Aid of North Carolina | B=NC | C=700000 | D=5544 | E=1251 | F=33812 | G=4781
+r24: A=Legal Aid Services of Oklahoma | B=OK | C=373424 | D=949 | E=581 | F=3523 | G=1401
+r25: A=Legal Aid Society of Hawaii | B=HI | C=100000 | D=199 | E=1350 | F=1622 | G=1118
+r26: A=Memorial Hospital of Laramie County dba Cheyenne Regional | B=WY | C=100000 | D=495 | E=264 | F=7320 | G=476
+r27: A=MHP Salud | B=TX | C=1338414 | D=2661 | E=1047 | F=86655 | G=3316
+r28: A=Midwest Asian Health Association | B=IL | C=157348 | D=704 | E=401 | F=11821 | G=36
+r29: A=Missouri Alliance of Area Agencies on Aging | B=MO | C=350000 | D=884 | E=430 | F=11218 | G=1353
+r30: A=My Brother's Keeper, Inc. | B=MS | C=100000 | D=86 | E=76 | F=1320 | G=0
+r31: A=Oak Hill Regional Community Development Corporation | B=MS | C=200000 | D=295 | E=267 | F=4722 | G=114
+r32: A=Southeast Community Mental Health Center Inc | B=OH | C=145276 | D=117 | E=347 | F=1693 | G=573
+r33: A=Southwest Louisiana Area Health Education Center | B=LA | C=200000 | D=286 | E=168 | F=650 | G=162
+r34: A=The Board of Regents of the University of Wisconsin System | B=WI | C=200000 | D=2005 | E=725 | F=8570 | G=2595
+r35: A=United Way of Anchorage | B=AK | C=100000 | D=759 | E=829 | F=5187 | G=442
+r36: A=University of South Florida/Florida Covering Kids and Families (FLCKF) | B=FL | C=1600000 | D=8616 | E=1549 | F=29209 | G=5299
+r37: A=Via Christi Hospitals Wichita, Inc. | B=KS | C=97621 | D=144 | E=1 | F=669 | G=98
+r38: A=Western SD Community Action, Inc | B=SD | C=100000 | D=236 | E=153 | F=2760 | G=678
+r39: A=Westside Family Healthcare | B=DE | C=100000 | D=259 | E=337 | F=7032 | G=311
+
+### Sheet "2021-2022 Data": 67 rows x 10 columns (Excel rows 1..67, columns A..J)
+merged cells: I10:K10, J6:L7, I8:I9, I6:I7, H6:H7, J8:L8, J9:L9, H8:H10, I5:L5, A1:A2
+(whole sheet shown; Excel row numbers)
+r1: A=2021-2022 Grant Year (OE9/PY22) | B=Total # of Navigator Grantee Organizations | C=2021-2022 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=# of Trained Navigators | F=Average # of QHP Enrollments per Nav
+r2: B=62 | C=89579231.2 | D=56055 | E=2081 | F=26.93656896
+r3: (blank)
+r4: (blank)
+r5: A=Navigator Grantee Organization | B=State | C=2021-2022 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=Total Medicaid/CHIP Enrollments | F=Total 1:1 Consumer Assistance | G=Post-Enrollment Assistance                (Optional) | I=Key
+r6: A=Affiliated Service Providers of Indiana, Inc. (ASPIN) | B=IN | C=1259974 | D=435 | E=3009 | F=4058 | G=361 | I=Total 1:1 Consumer Assistance | J=All 1:1 assistance provided to consumers by Navigators, excluding QHP enrollments and Medi...
+r7: A=AIDS Alabama Inc. | B=AL | C=2092245 | D=1611 | E=96 | F=3532 | G=56
+r8: A=Arab Community Center for Economic and Social Services | B=MI | C=2640159 | D=1778 | E=2922 | F=28256 | G=705 | I=(Optional)             Post-Enrollment Assistance | J=Regulatory changes finalized in the 2019 Payment Notice made assistance by Navigators with...
+r9: A=Arizona Association of Community Health Centers | B=AZ | C=2590145 | D=1148 | E=18451 | F=49410 | G=217 | J=Navigator assistance provided on one of the following post-enrollment topics: Marketplace ...
+r10: A=Ascension Health Alliance | B=IN | C=435430 | D=163 | E=584 | F=10626 | G=155
+r11: A=Bexar County Community Health Collaborative | B=TX | C=1927438 | D=1621 | E=650 | F=106109 | G=829
+r12: A=Boat People SOS-Houston Inc. | B=TX | C=208334 | D=1119 | E=540 | F=5236 | G=124
+r13: A=Change Happens | B=TX | C=1926881 | D=2100 | E=3072 | F=77345 | G=4154
+r14: A=Coastal Bend Center for Independent Living | B=TX | C=624251.25 | D=130 | E=192 | F=32085 | G=409
+r15: A=Community HealthCare Association of the Dakotas | B=SD | C=1250000 | D=577 | E=161 | F=4604 | G=582
+r16: A=DeKalb County Health Department | B=IL | C=158005 | D=113 | E=145 | F=558 | G=19
+r17: A=Eastern Michigan University | B=MI | C=544730 | D=788 | E=880 | F=7113 | G=366
+r18: A=El Centro Del Barrio dba CentroMed | B=TX | C=750000 | D=1704 | E=3853 | F=34793 | G=1458
+r19: A=Equitas Health | B=OH | C=386901 | D=7 | E=161 | F=4575 | G=1
+r20: A=Family & Children's Services | B=TN | C=2702030 | D=2058 | E=3279 | F=12287 | G=976
+r21: A=First Choice Services, Inc | B=IA | C=287015 | D=101 | E=66 | F=839 | G=14
+r22: A=First Choice Services, Inc | B=NH | C=688080 | D=327 | E=220 | F=1925 | G=52
+r23: A=First Choice Services, Inc | B=WV | C=1125000 | D=889 | E=937 | F=4266 | G=159
+r24: A=Foundation Communities Inc. | B=TX | C=1257854 | D=4794 | E=156 | F=42339 | G=4204
+r25: A=Genesee Health Plan | B=MI | C=274365 | D=42 | E=778 | F=4872 | G=18
+r26: A=Georgia Association for Primary Health Care, Inc. | B=GA | C=2195303 | D=2075 | E=10674 | F=591971 | G=7435
+r27: A=Georgia Legal Services Program (Georgia ENROLL) | B=GA | C=485310 | D=53 | E=29 | F=5185 | G=20
+r28: A=Great Plains Tribal Chairmen's Health Board | B=SD | C=562500 | D=32 | E=73 | F=2233 | G=7
+r29: A=Health Center Association of Nebraska (HCAN) | B=NE | C=1250000 | D=547 | E=2831 | F=17765 | G=187
+r30: A=Health Market Connect | B=NH | C=1250000 | D=139 | E=638 | F=6947 | G=173
+r31: A=Illinois Primary Health Care Association | B=IL | C=3468700 | D=1074 | E=14832 | F=109926 | G=1578
+r32: A=Jefferson Franklin Community Action Corporation (JFCAC) | B=MO | C=230432.5 | D=31 | E=9 | F=1102 | G=16
+r33: A=Kansas Association for the Medically Underserved, Inc./Community Care of Kansas | B=KS | C=875000 | D=712 | E=140 | F=2023 | G=198
+r34: A=Legal Aid of North Carolina | B=NC | C=5201640 | D=5168 | E=1490 | F=74999 | G=4903
+r35: A=Legal Aid Services of Oklahoma | B=OK | C=2134390 | D=561 | E=3785 | F=24863 | G=1135
+r36: A=Legal Aid Society of Hawaii | B=HI | C=245347 | D=134 | E=1782 | F=4049 | G=893
+r37: A=Lifespring Inc. dba LifeSpring Health Systems | B=IN | C=446818.75 | D=6 | E=286 | F=8083 | G=3
+r38: A=Light and Salt Association | B=TX | C=574535 | D=1807 | E=177 | F=6008 | G=484
+r39: A=Marillac Community Health Centers | B=LA | C=466300 | D=795 | E=534 | F=48002 | G=429
+r40: A=Memorial Hospital of Laramie County dba WY Inst Pop Health | B=WY | C=1249707 | D=697 | E=1063 | F=27254 | G=1184
+r41: A=MHM Support Services (Mississippi Health Advocacy Program (MHAP) Voluntarily withdrew from... | B=MS | C=464662
+r42: A=MHP Salud | B=TX | C=2870016 | D=2307 | E=1239 | F=75437 | G=2773
+r43: A=Midwest Asian Health Association | B=IL | C=790535 | D=594 | E=1149 | F=12432 | G=53
+r44: A=Minot State University | B=ND | C=1249340 | D=346 | E=520 | F=8826 | G=275
+r45: A=Missouri Alliance of Area Agencies on Aging | B=MO | C=803737.5 | D=564 | E=1302 | F=11769 | G=896
+r46: A=Missouri Coalition for Primary Health Care | B=MO | C=1850000 | D=630 | E=8664 | F=94864 | G=922
+r47: A=Montana Primary Care Association, Inc. | B=MT | C=1250000 | D=393 | E=1337 | F=8237 | G=366
+r48: A=Oak Hill Regional Community Development Corporation | B=MS | C=1130010 | D=300 | E=1946 | F=45034 | G=282
+r49: A=Ohio Association of Foodbanks | B=OH | C=2178061 | D=252 | E=5281 | F=22989 | G=1048
+r50: A=Planned Parenthood of the Heartland | B=IA | C=216909 | D=0 | E=4 | F=204 | G=2
+r51: A=Quality Insights Inc. | B=DE | C=1070962.5 | D=17 | E=22 | F=379 | G=44
+r52: A=South Carolina Primary Health Care Association | B=SC | C=1179401 | D=297 | E=613 | F=5099 | G=303
+r53: A=South Plains Community Action Association, Inc. | B=TX | C=1787175 | D=752 | E=434 | F=117702 | G=99
+r54: A=Southeast Community Mental Health Center Inc | B=OH | C=333563.2 | D=70 | E=571 | F=2922 | G=876
+r55: A=Southwest Louisiana Area Health Education Center | B=LA | C=1513570 | D=434 | E=395 | F=11168 | G=166
+r56: A=Southwest Utah Community Health Center Inc. dba Family Healthcare (FHC) | B=UT | C=1125000 | D=360 | E=2375 | F=18492 | G=155
+r57: A=St. Joseph's Mercy Care Services | B=GA | C=206722 | D=65 | E=238 | F=2075 | G=14
+r58: A=Structured Employment Economic Development Corporation (SEEDCO) | B=TN | C=1280123 | D=168 | E=28 | F=16902 | G=92
+r59: A=Swope Health Services | B=MO | C=221356.25 | D=89 | E=836 | F=2515 | G=15
+r60: A=The Board of Regents of the University of Wisconsin System | B=WI | C=2151875 | D=2264 | E=3182 | F=31481 | G=9435
+r61: A=Thrive Allen County (Kansas Cares) | B=KS | C=1233491.25 | D=824 | E=217 | F=4378 | G=179
+r62: A=United Language Group Inc. | B=NC | C=471390 | D=48 | E=33 | F=559 | G=36
+r63: A=United Way of Anchorage | B=AK | C=1250000 | D=1079 | E=2091 | F=14482 | G=670
+r64: A=United Way of Metropolitan Dallas Inc. | B=TX | C=3028196 | D=573 | E=3106 | F=112784 | G=162
+r65: A=University of South Florida/Florida Covering Kids and Families (FLCKF) | B=FL | C=12158382 | D=7859 | E=4439 | F=44786 | G=5717
+r66: A=Urban League of Broward County  Inc. | B=FL | C=2749933 | D=116 | E=10 | F=11003 | G=63
+r67: A=Westside Family Healthcare | B=DE | C=1250000 | D=318 | E=639 | F=5395 | G=225
+
+### Sheet "2022-2023 Data ": 66 rows x 11 columns (Excel rows 1..66, columns A..K)
+merged cells: K8:M8, K6:M6, J5:M5, K7:M7, A1:A2
+(whole sheet shown; Excel row numbers)
+r1: A=2022-2023 Grant Year (OE10/PY23) | B=Total # of Navigator Grantee Organizations | C=2022-2023 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=# of Trained Navigators | F=Average # of QHP Enrollments per Nav
+r2: B=61 | C=98431813 | D=76550 | E=2316 | F=33.05267703
+r3: (blank)
+r4: (blank)
+r5: A=Navigator Grantee Organization | B=State | C=2022-2023 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=Total Medicaid/CHIP Enrollments | F=Post-Enrollment Assistance | G=Health Insurance Assistance and Literacy | H=Referrals to Other Health Insurance Providers | J=Key
+r6: A=Affiliated Service Providers of Indiana, Inc. (ASPIN) | B=IN | C=605055 | D=622 | E=3881 | F=658 | G=21900 | H=267 | J=Post-Enrollment Assistance | K=Navigator assistance provided on one of the following post-enrollment topics: Marketplace ...
+r7: A=AIDS Alabama Inc. | B=AL | C=2342245 | D=1451 | E=204 | F=22 | G=13062 | H=69 | J=Health Insurance Assistance and Literacy | K=Responding to general inquiries from consumers, educating consumers on health insurance li...
+r8: A=Arab Community Center for Economic and Social Services | B=MI | C=2940159 | D=2079 | E=6053 | F=409 | G=34845 | H=3248 | J=Referrals to Other Health Insurance Providers | K=Referrals made by a Navigator to another entity, either at the request of the consumer or ...
+r9: A=Arizona Association of Community Health Centers | B=AZ | C=3040145 | D=1771 | E=23921 | F=246 | G=60073 | H=7470
+r10: A=Ascension Health Alliance | B=IN | C=1609974 | D=244 | E=1874 | F=102 | G=14610 | H=148
+r11: A=Bexar County Community Health Collaborative | B=TX | C=1877438 | D=2636 | E=816 | F=1437 | G=141136 | H=426
+r12: A=Boat People SOS-Houston Inc. | B=TX | C=216667 | D=1432 | E=934 | F=142 | G=10062 | H=945
+r13: A=Change Happens | B=TX | C=2628413 | D=1768 | E=3628 | F=3117 | G=266077 | H=2439
+r14: A=Coastal Bend Center for Independent Living | B=TX | C=749251 | D=142 | E=65 | F=119 | G=37229 | H=65
+r15: A=Community HealthCare Association of the Dakotas | B=SD | C=1100000 | D=1155 | E=759 | F=747 | G=6479 | H=548
+r16: A=DeKalb County Health Department | B=IL | C=233005 | D=60 | E=147 | F=18 | G=580 | H=49
+r17: A=Eastern Michigan University | B=MI | C=794730 | D=1428 | E=951 | F=187 | G=7856 | H=627
+r18: A=El Centro Del Barrio dba CentroMed | B=TX | C=1290000 | D=1863 | E=7563 | F=441 | G=51332 | H=1634
+r19: A=Equitas Health | B=OH | C=305176 | D=69 | E=328 | F=10 | G=10746 | H=0
+r20: A=Family & Children's Services | B=TN | C=3052030 | D=2841 | E=14204 | F=1979 | G=25131 | H=3754
+r21: A=First Choice Services, Inc | B=IA | C=295350 | D=228 | E=76 | F=4 | G=1125 | H=10
+r22: A=First Choice Services, Inc | B=NH | C=654745 | D=860 | E=484 | F=116 | G=3628 | H=166
+r23: A=First Choice Services, Inc | B=WV | C=1050000 | D=1282 | E=1532 | F=169 | G=6411 | H=85
+r24: A=Foundation Communities Inc. | B=TX | C=1407854 | D=5083 | E=446 | F=1854 | G=25415 | H=6166
+r25: A=Genesee Health Plan | B=MI | C=324365 | D=107 | E=508 | F=49 | G=2117 | H=1603
+r26: A=Georgia Association for Primary Health Care, Inc. | B=GA | C=2545303 | D=2482 | E=20445 | F=11076 | G=959731 | H=15592
+r27: A=Georgia Legal Services Program (Georgia ENROLL) | B=GA | C=488248 | D=140 | E=379 | F=24 | G=7437 | H=109
+r28: A=Great Plains Tribal Chairmen's Health Board | B=SD | C=407500 | D=239 | E=984 | F=31 | G=8570 | H=1018
+r29: A=Health Center Association of Nebraska (HCAN) | B=NE | C=925000 | D=523 | E=5189 | F=195 | G=33102 | H=773
+r30: A=Health Market Connect | B=NH | C=875000 | D=756 | E=4136 | F=262 | G=20104 | H=674
+r31: A=Illinois Primary Health Care Association | B=IL | C=3618700 | D=1570 | E=35140 | F=1615 | G=206082 | H=10420
+r32: A=Jefferson Franklin Community Action Corporation (JFCAC) | B=MO | C=209346 | D=3 | E=7 | F=3 | G=1968 | H=14
+r33: A=Kansas Association for the Medically Underserved, Inc./Community Care of Kansas | B=KS | C=1175000 | D=798 | E=548 | F=238 | G=1417 | H=125
+r34: A=Legal Aid of North Carolina | B=NC | C=6444386 | D=6151 | E=1520 | F=4666 | G=93635 | H=2317
+r35: A=Legal Aid Services of Oklahoma | B=OK | C=2767049 | D=461 | E=2303 | F=814 | G=19380 | H=667
+r36: A=Legal Aid Society of Hawaii | B=HI | C=270347 | D=284 | E=1891 | F=1726 | G=3496 | H=65
+r37: A=Lifespring Inc. dba LifeSpring Health Systems | B=IN | C=283091 | D=2 | E=53 | F=0 | G=6144 | H=0
+r38: A=Light and Salt Association | B=TX | C=774535 | D=2078 | E=1227 | F=554 | G=10482 | H=62
+r39: A=Marillac Community Health Centers | B=LA | C=466300 | D=2481 | E=1469 | F=667 | G=61091 | H=286
+r40: A=Memorial Hospital of Laramie County dba WY Inst Pop Health | B=WY | C=1349707 | D=1404 | E=4069 | F=9187 | G=43439 | H=7226
+r41: A=MHP Salud | B=TX | C=3713018 | D=2881 | E=2335 | F=2250 | G=62891 | H=527
+r42: A=Midwest Asian Health Association | B=IL | C=1040535 | D=763 | E=1422 | F=43 | G=18211 | H=602
+r43: A=Minot State University | B=ND | C=1049472 | D=517 | E=759 | F=176 | G=11528 | H=2236
+r44: A=Missouri Alliance of Area Agencies on Aging | B=MO | C=1203737 | D=702 | E=1539 | F=1025 | G=13226 | H=3105
+r45: A=Missouri Coalition for Primary Health Care | B=MO | C=2590000 | D=1068 | E=19817 | F=3013 | G=130707 | H=3950
+r46: A=Montana Primary Care Association, Inc. | B=MT | C=1150000 | D=1745 | E=21333 | F=378 | G=16676 | H=649
+r47: A=Oak Hill Regional Community Development Corporation | B=MS | C=1884742 | D=269 | E=4617 | F=139 | G=70812 | H=1229
+r48: A=Ohio Association of Foodbanks | B=OH | C=2328061 | D=830 | E=8789 | F=1791 | G=48356 | H=1583
+r49: A=Planned Parenthood of the Heartland | B=IA | C=177682 | D=2 | E=8 | F=0 | G=236 | H=2
+r50: A=Quality Insights Inc. | B=DE | C=881770 | D=36 | E=56 | F=116 | G=838 | H=10
+r51: A=South Carolina Primary Health Care Association | B=SC | C=1102491 | D=491 | E=1342 | F=403 | G=13852 | H=363
+r52: A=South Plains Community Action Association, Inc. | B=TX | C=1737175 | D=1177 | E=1689 | F=330 | G=134803 | H=706
+r53: A=Southeast Community Mental Health Center Inc | B=OH | C=385887 | D=155 | E=770 | F=1354 | G=4381 | H=1011
+r54: A=Southwest Louisiana Area Health Education Center | B=LA | C=1813570 | D=1954 | E=2424 | F=249 | G=29365 | H=738
+r55: A=Southwest Utah Community Health Center Inc. dba Family Healthcare (FHC) | B=UT | C=1050000 | D=847 | E=1428 | F=375 | G=20055 | H=360
+r56: A=St. Joseph's Mercy Care Services | B=GA | C=170042 | D=69 | E=196 | F=12 | G=792 | H=44
+r57: A=Structured Employment Economic Development Corporation (SEEDCO) | B=TN | C=975605 | D=144 | E=76 | F=14 | G=29955 | H=37
+r58: A=Swope Health Services | B=MO | C=271356 | D=83 | E=961 | F=26 | G=2949 | H=141
+r59: A=The Board of Regents of the University of Wisconsin System | B=WI | C=2887156 | D=2775 | E=4788 | F=7772 | G=32667 | H=9228
+r60: A=Thrive Allen County (Kansas Cares) | B=KS | C=1681510 | D=1468 | E=442 | F=152 | G=4408 | H=736
+r61: A=United Language Group Inc. | B=NC | C=452108 | D=53 | E=281 | F=272 | G=3656 | H=47
+r62: A=United Way of Anchorage | B=AK | C=1500000 | D=1208 | E=2774 | F=618 | G=15642 | H=1970
+r63: A=United Way of Metropolitan Dallas Inc. | B=TX | C=2661467 | D=957 | E=6602 | F=185 | G=200353 | H=413
+r64: A=University of South Florida/Florida Covering Kids and Families (FLCKF) | B=FL | C=12908382 | D=9266 | E=8078 | F=8575 | G=64234 | H=13759
+r65: A=Urban League of Broward County  Inc. | B=FL | C=2624933 | D=229 | E=73 | F=201 | G=21771 | H=63
+r66: A=Westside Family Healthcare | B=DE | C=1075000 | D=368 | E=431 | F=303 | G=13501 | H=1241
+
+### Sheet "2023-2024 Data ": 62 rows x 11 columns (Excel rows 1..62, columns A..K)
+merged cells: A62:H62, K8:M8, K6:M6, J5:M5, K7:M7, A1:A2
+(whole sheet shown; Excel row numbers)
+r1: A=2023-2024 Grant Year (OE11/PY24) | B=Total # of Navigator Grantee Organizations | C=2023-2024 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=# of Trained Navigators | F=Average # of QHP Enrollments per Nav
+r2: B=56 | C=97687240 | D=92091 | E=2405 | F=38.29147609
+r3: (blank)
+r4: (blank)
+r5: A=Navigator Grantee Organization | B=State | C=2023-2024 Grant Award Amount | D=Count of Enrolled Consumers (QHP) | E=Total Medicaid/CHIP Enrollments | F=Post-Enrollment Assistance | G=Health Insurance Assistance and Literacy | H=Referrals to Other Health Insurance Providers | J=Key
+r6: A=United Way of Anchorage | B=AK | C=1640000 | D=1190 | E=2645 | F=1179 | G=17164 | H=2527 | J=Post-Enrollment Assistance | K=Navigator assistance provided on one of the following post-enrollment topics: Marketplace ...
+r7: A=AIDS Alabama Inc. | B=AL | C=2551470 | D=849 | E=209 | F=47 | G=20225 | H=27 | J=Health Insurance Assistance and Literacy | K=Responding to general inquiries from consumers, educating consumers on health insurance li...
+r8: A=Arizona Association of Community Health Centers | B=AZ | C=3299160 | D=2220 | E=33053 | F=557 | G=94945 | H=10112 | J=Referrals to Other Health Insurance Providers | K=Referrals made by a Navigator to another entity, either at the request of the consumer or ...
+r9: A=Quality Insights Inc. | B=DE | C=667577 | D=220 | E=89 | F=170 | G=993 | H=12
+r10: A=Westside Family Healthcare | B=DE | C=925000 | D=529 | E=1178 | F=898 | G=14351 | H=2564
+r11: A=University of South Florida | B=FL | C=12908382 | D=10047 | E=14484 | F=3007 | G=180727 | H=7003
+r12: A=Urban League of Broward County  Inc. | B=FL | C=2249943 | D=542 | E=253 | F=477 | G=88544 | H=0
+r13: A=Legal Aid Society of Hawaii | B=HI | C=294882 | D=255 | E=2598 | F=2750 | G=3556 | H=69
+r14: A=First Choice Services, Inc | B=IA | C=270815 | D=449 | E=170 | F=12 | G=1818 | H=30
+r15: A=Illinois Primary Health Care Association | B=IL | C=3940570 | D=2468 | E=43982 | F=1731 | G=254370 | H=9287
+r16: A=Midwest Asian Health Association | B=IL | C=1119589 | D=970 | E=2708 | F=190 | G=22480 | H=808
+r17: A=DeKalb County Health Department | B=IL | C=233005 | D=69 | E=137 | F=22 | G=872 | H=54
+r18: A=Ascension Health Alliance | B=IN | C=605055 | D=279 | E=2641 | F=169 | G=14843 | H=134
+r19: A=Affiliated Service Providers of Indiana, Inc. (ASPIN) | B=IN | C=1609974 | D=1015 | E=4418 | F=1407 | G=30861 | H=332
+r20: A=Community Care Network of Kansas | B=KS | C=1262500 | D=632 | E=347 | F=263 | G=1851 | H=105
+r21: A=Thrive Allen County (Kansas Cares) | B=KS | C=1819661 | D=1445 | E=808 | F=129 | G=3764 | H=517
+r22: A=Marillac Community Health Centers | B=LA | C=502930 | D=2775 | E=1885 | F=682 | G=96653 | H=380
+r23: A=Southwest Louisiana Area Health Education Center | B=LA | C=1964927 | D=2367 | E=2970 | F=354 | G=29016 | H=605
+r24: A=Arab Community Center for Economic and Social Services | B=MI | C=2542135 | D=3617 | E=10125 | F=351 | G=37625 | H=3540
+r25: A=Eastern Michigan University | B=MI | C=849203 | D=3952 | E=2159 | F=1786 | G=21874 | H=1441
+r26: A=Genesee Health Plan | B=MI | C=324365 | D=339 | E=655 | F=89 | G=3055 | H=1513
+r27: A=Jefferson Franklin Community Action Corporation (JFCAC) | B=MO | C=117173 | D=19 | E=13 | F=0 | G=4469 | H=8
+r28: A=Missouri Alliance of Area Agencies on Aging | B=MO | C=1284110 | D=449 | E=723 | F=448 | G=11777 | H=1403
+r29: A=Missouri Coalition for Primary Health Care | B=MO | C=2903500 | D=1558 | E=24677 | F=3498 | G=249658 | H=10588
+r30: A=Swope Health Services | B=MO | C=249221 | D=70 | E=2065 | F=31 | G=10191 | H=254
+r31: A=Oak Hill Regional Community Development Corporation | B=MS | C=2046609 | D=292 | E=8968 | F=601 | G=97974 | H=1801
+r32: A=Montana Primary Care Association, Inc. | B=MT | C=1250000 | D=3570 | E=20201 | F=2915 | G=24144 | H=2236
+r33: A=Legal Aid of North Carolina | B=NC | C=7038826 | D=6666 | E=4443 | F=5463 | G=84348 | H=2870
+r34: A=United Language Group Inc. | B=NC | C=395542 | D=94 | E=2075 | F=1120 | G=10677 | H=255
+r35: A=Minot State University | B=ND | C=1149419 | D=461 | E=1223 | F=153 | G=26836 | H=2186
+r36: A=Health Center Association of Nebraska (HCAN) | B=NE | C=840000 | D=870 | E=5940 | F=506 | G=37200 | H=1305
+r37: A=First Choice Services, Inc | B=NH | C=654745 | D=644 | E=636 | F=38 | G=2251 | H=124
+r38: A=Health Market Connect | B=NH | C=747500 | D=1058 | E=11191 | F=570 | G=45856 | H=1703
+r39: A=Equitas Health | B=OH | C=276159 | D=144 | E=3053 | F=0 | G=21609 | H=1
+r40: A=Ohio Association of Foodbanks | B=OH | C=2520867 | D=1595 | E=10608 | F=2598 | G=74973 | H=1786
+r41: A=Southeast Community Mental Health Center Inc | B=OH | C=385887 | D=135 | E=834 | F=1549 | G=4251 | H=887
+r42: A=Legal Aid Services of Oklahoma | B=OK | C=3008754 | D=681 | E=4406 | F=1133 | G=24262 | H=575
+r43: A=South Carolina Primary Health Care Association | B=SC | C=952116 | D=545 | E=5397 | F=8350 | G=82827 | H=5819
+r44: A=Community HealthCare Association of the Dakotas | B=SD | C=1200000 | D=840 | E=1758 | F=458 | G=9507 | H=585
+r45: A=Great Plains Tribal Chairmen's Health Board | B=SD | C=407500 | D=566 | E=3526 | F=114 | G=12187 | H=3890
+r46: A=Family & Children's Services | B=TN | C=3322233 | D=566 | E=3526 | F=114 | G=12187 | H=3890
+r47: A=Structured Employment Economic Development Corporation (SEEDCO) | B=TN | C=888045 | D=211 | E=206 | F=77 | G=31624 | H=367
+r48: A=Bexar County Community Health Collaborative | B=TX | C=2045182 | D=4856 | E=2245 | F=4068 | G=179377 | H=1621
+r49: A=Boat People SOS-Houston Inc. | B=TX | C=233334 | D=2003 | E=1029 | F=60 | G=12504 | H=716
+r50: A=Change Happens | B=TX | C=2628413 | D=1941 | E=5802 | F=5354 | G=193073 | H=2757
+r51: A=Coastal Bend Center for Independent Living | B=TX | C=437126 | D=88 | E=271 | F=307 | G=28464 | H=326
+r52: A=El Centro Del Barrio dba CentroMed | B=TX | C=1374000 | D=1963 | E=12335 | F=571 | G=45401 | H=2188
+r53: A=Foundation Communities Inc. | B=TX | C=1833639 | D=6853 | E=2120 | F=3653 | G=47361 | H=7327
+r54: A=Light and Salt Association | B=TX | C=831989 | D=2130 | E=1402 | F=357 | G=12979 | H=42
+r55: A=MHP Salud | B=TX | C=3939320 | D=3514 | E=2366 | F=3825 | G=42216 | H=452
+r56: A=South Plains Community Action Association, Inc. | B=TX | C=1890893 | D=1681 | E=2880 | F=1697 | G=140957 | H=1529
+r57: A=United Way of Metropolitan Dallas Inc. | B=TX | C=2307247 | D=1504 | E=8099 | F=667 | G=251669 | H=293
+r58: A=Southwest Utah Community Health Center Inc. dba Family Healthcare (FHC) | B=UT | C=1290207 | D=774 | E=42 | F=0 | G=354 | H=5
+r59: A=The Board of Regents of the University of Wisconsin System | B=WI | C=3131871 | D=3534 | E=6077 | F=13932 | G=42591 | H=8904
+r60: A=First Choice Services, Inc | B=WV | C=1050000 | D=2922 | E=3139 | F=87 | G=8887 | H=196
+r61: A=Memorial Hospital of Laramie County dba WY Inst Pop Health | B=WY | C=1474670 | D=1065 | E=1378 | F=5090 | G=25350 | H=2323
+r62: A=*The state of Georgia transitioned to an SBM-FP for PY24, effective 11/1/23. Budget Y3 ($9...

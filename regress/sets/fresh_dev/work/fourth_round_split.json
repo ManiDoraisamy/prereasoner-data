@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-05",
+ "rule": "the fourth round's surviving sources sorted by the sha256 hex of their id; even positions (0, 2, 4, ...) the find half, odd positions the judge half; where the halves' health workbooks differ by more than three, adjacent pairs (positions 2k, 2k+1) with one health workbook on the heavier side are swapped, lowest position first, until they do not",
+ "survivors": 40,
+ "find": 20,
+ "judge": 20,
+ "health": {
+  "find": 4,
+  "judge": 5
+ },
+ "swaps": [],
+ "dropped": {},
+ "judge_half": "regress/sets/fresh_judge (its ids, sources and files are held there alone)"
+}

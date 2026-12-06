@@ -1,0 +1,66 @@
+{
+ "id": "ms_dor_gross_retail_sales_by_county_2026_10",
+ "file": "ms_dor_gross_retail_sales_by_county_2026_10.xlsx",
+ "questions": [
+  {
+   "question": "Which three Mississippi counties generated the highest net sales through October of fiscal year 2027?",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"MADISON\", \"HINDS\", \"DESOTO\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ms_dor_gross_retail_sales_by_county_2026_10.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nexclude = ['OUT OF STATE', 'COUNTY NOT AVAILABLE', 'OUT-OF-STATE', 'TOTAL FOR STATE']\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\n\ndef clean_num(val):\n    return float(str(val).replace('$', '').replace(',', '').strip())\n\ndata['net'] = data[6].apply(clean_num)\ndata['county'] = data[0].astype(str).str.strip()\ntop3 = data.sort_values(by='net', ascending=False).head(3)\nresult = top3['county'].tolist()",
+   "qid": "ms_dor_gross_retail_sales_by_county_2026_10#1"
+  },
+  {
+   "question": "Between Harrison County and Hinds County, which had higher net sales through October of fiscal year 2027?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "HINDS",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ms_dor_gross_retail_sales_by_county_2026_10.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nexclude = ['OUT OF STATE', 'COUNTY NOT AVAILABLE', 'OUT-OF-STATE', 'TOTAL FOR STATE']\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\n\ndef clean_num(val):\n    return float(str(val).replace('$', '').replace(',', '').strip())\n\ndata['net'] = data[6].apply(clean_num)\ndata['county'] = data[0].astype(str).str.strip()\n\nharrison = data.loc[data['county'] == 'HARRISON', 'net'].values[0]\nhinds = data.loc[data['county'] == 'HINDS', 'net'].values[0]\nresult = 'HINDS' if hinds > harrison else 'HARRISON'",
+   "qid": "ms_dor_gross_retail_sales_by_county_2026_10#2"
+  },
+  {
+   "question": "count of counties with gross sales exceeding 1 billion",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ms_dor_gross_retail_sales_by_county_2026_10.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nexclude = ['OUT OF STATE', 'COUNTY NOT AVAILABLE', 'OUT-OF-STATE', 'TOTAL FOR STATE']\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\n\ndef clean_num(val):\n    return float(str(val).replace('$', '').replace(',', '').strip())\n\ndata['gross'] = data[2].apply(clean_num)\nresult = int((data['gross'] > 1e9).sum())",
+   "qid": "ms_dor_gross_retail_sales_by_county_2026_10#3"
+  },
+  {
+   "question": "average gross sales for counties exceeding 4 billion in gross sales",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4833895276",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ms_dor_gross_retail_sales_by_county_2026_10.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nexclude = ['OUT OF STATE', 'COUNTY NOT AVAILABLE', 'OUT-OF-STATE', 'TOTAL FOR STATE']\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\n\ndef clean_num(val):\n    return float(str(val).replace('$', '').replace(',', '').strip())\n\ndata['gross'] = data[2].apply(clean_num)\nresult = int(data.loc[data['gross'] > 4e9, 'gross'].mean())",
+   "qid": "ms_dor_gross_retail_sales_by_county_2026_10#4"
+  },
+  {
+   "question": "total net sales for counties with over 2 billion in gross sales",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "14744252626",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ms_dor_gross_retail_sales_by_county_2026_10.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nexclude = ['OUT OF STATE', 'COUNTY NOT AVAILABLE', 'OUT-OF-STATE', 'TOTAL FOR STATE']\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\n\ndef clean_num(val):\n    return float(str(val).replace('$', '').replace(',', '').strip())\n\ndata['gross'] = data[2].apply(clean_num)\ndata['net'] = data[6].apply(clean_num)\nresult = int(data.loc[data['gross'] > 2e9, 'net'].sum())",
+   "qid": "ms_dor_gross_retail_sales_by_county_2026_10#5"
+  },
+  {
+   "question": "What were the combined deductions for all Mississippi counties that had net sales greater than $2 billion through October of fiscal year 2027?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9003582763",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ms_dor_gross_retail_sales_by_county_2026_10.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nexclude = ['OUT OF STATE', 'COUNTY NOT AVAILABLE', 'OUT-OF-STATE', 'TOTAL FOR STATE']\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\n\ndef clean_num(val):\n    return float(str(val).replace('$', '').replace(',', '').strip())\n\ndata['ded'] = data[4].apply(clean_num)\ndata['net'] = data[6].apply(clean_num)\nresult = int(data.loc[data['net'] > 2e9, 'ded'].sum())",
+   "qid": "ms_dor_gross_retail_sales_by_county_2026_10#6"
+  }
+ ]
+}

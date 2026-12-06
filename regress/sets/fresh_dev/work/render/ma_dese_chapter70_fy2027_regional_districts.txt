@@ -1,0 +1,553 @@
+FILE ma_dese_chapter70_fy2027_regional_districts.xlsx (Excel workbook) with 1 sheet(s): ["regional summary"]
+
+### Sheet "regional summary": 549 rows x 10 columns (Excel rows 1..549, columns A..J)
+(whole sheet shown; Excel row numbers)
+r1: B=FY27 Chapter 70 Regional District Summary
+r2: B=Massachusetts Department of Elementary and Secondary Education
+r3: (blank)
+r4: A=Lookup | B=LEA | C=District | D=Town ID | E=Member city or town | F=Foundation enrollment | G=Foundation budget | H=Required contribution | I=Chapter 70 \nAid | J=Required net school spending
+r5: A=406210 | B=406 | C=Northampton Smith | D=210 | E=Northampton | F=126 | G=4055138.36 | H=3345489 | I=N/A | J=N/A
+r6: A=406999 | B=406 | C=Northampton Smith | D=999 | E=Total | F=126 | G=4055138.36 | H=3345489 | I=983931 | J=4329420
+r7: A=600002 | B=600 | C=Acton Boxborough | D=2 | E=Acton | F=4002.968162 | G=57509134.07 | H=47303894 | I=N/A | J=N/A
+r8: A=600037 | B=600 | C=Acton Boxborough | D=37 | E=Boxborough | F=874.0318382 | G=12556885.82 | H=9739459 | I=N/A | J=N/A
+r9: A=600999 | B=600 | C=Acton Boxborough | D=999 | E=Total | F=4877 | G=70066019.9 | H=57043353 | I=17981291 | J=75024644
+r10: A=603004 | B=603 | C=Hoosac Valley | D=4 | E=Adams | F=815.2727273 | G=14354337.04 | H=4497272 | I=N/A | J=N/A
+r11: A=603058 | B=603 | C=Hoosac Valley | D=58 | E=Cheshire | F=305.7272727 | G=5382876.39 | H=2604870 | I=N/A | J=N/A
+r12: A=603999 | B=603 | C=Hoosac Valley | D=999 | E=Total | F=1121 | G=19737213.43 | H=7102142 | I=12635071 | J=19737213
+r13: A=605008 | B=605 | C=Amherst Pelham | D=8 | E=Amherst | F=1009 | G=15947980.84 | H=12594684 | I=N/A | J=N/A
+r14: A=605154 | B=605 | C=Amherst Pelham | D=154 | E=Leverett | F=94.99999999 | G=1501544.281 | H=1198764 | I=N/A | J=N/A
+r15: A=605230 | B=605 | C=Amherst Pelham | D=230 | E=Pelham | F=80 | G=1264458.342 | H=853045 | I=N/A | J=N/A
+r16: A=605272 | B=605 | C=Amherst Pelham | D=272 | E=Shutesbury | F=90 | G=1422515.635 | H=959536 | I=N/A | J=N/A
+r17: A=605999 | B=605 | C=Amherst Pelham | D=999 | E=Total | F=1274 | G=20136499.1 | H=15606029 | I=10276651 | J=25882680
+r18: A=610011 | B=610 | C=Ashburnham Westminster | D=11 | E=Ashburnham | F=982.1132075 | G=14044455.83 | H=6566084 | I=N/A | J=N/A
+r19: A=610328 | B=610 | C=Ashburnham Westminster | D=328 | E=Westminster | F=1201.886792 | G=17187271.13 | H=9811789 | I=N/A | J=N/A
+r20: A=610999 | B=610 | C=Ashburnham Westminster | D=999 | E=Total | F=2184 | G=31231726.96 | H=16377873 | I=16612077 | J=32989950
+r21: A=615015 | B=615 | C=Athol Royalston | D=15 | E=Athol | F=1664.958403 | G=29707191.69 | H=4517830 | I=N/A | J=N/A
+r22: A=615255 | B=615 | C=Athol Royalston | D=255 | E=Royalston | F=105.0415973 | G=1874215.513 | H=768468 | I=N/A | J=N/A
+r23: A=615999 | B=615 | C=Athol Royalston | D=999 | E=Total | F=1770 | G=31581407.2 | H=5286298 | I=26295109 | J=31581407
+r24: A=616019 | B=616 | C=Ayer Shirley | D=19 | E=Ayer | F=952.9371697 | G=14328146.85 | H=11283655 | I=N/A | J=N/A
+r25: A=616270 | B=616 | C=Ayer Shirley | D=270 | E=Shirley | F=741.0628303 | G=11142452.41 | H=6672346 | I=N/A | J=N/A
+r26: A=616999 | B=616 | C=Ayer Shirley | D=999 | E=Total | F=1694 | G=25470599.26 | H=17956001 | I=9264373 | J=27220374
+r27: A=618113 | B=618 | C=Berkshire Hills | D=113 | E=Great Barrington | F=652.7190266 | G=11414551.68 | H=9417005 | I=N/A | J=N/A
+r28: A=618283 | B=618 | C=Berkshire Hills | D=283 | E=Stockbridge | F=120.9823009 | G=2115701.656 | H=1745454 | I=N/A | J=N/A
+r29: A=618333 | B=618 | C=Berkshire Hills | D=333 | E=West Stockbridge | F=108.2986726 | G=1893894.225 | H=1562463 | I=N/A | J=N/A
+r30: A=618999 | B=618 | C=Berkshire Hills | D=999 | E=Total | F=882 | G=15424147.56 | H=12724922 | I=3675288 | J=16400210
+r31: A=620028 | B=620 | C=Berlin Boylston | D=28 | E=Berlin | F=402.8630394 | G=5524540.981 | H=4199822 | I=N/A | J=N/A
+r32: A=620039 | B=620 | C=Berlin Boylston | D=39 | E=Boylston | F=660.1369606 | G=9052589.429 | H=7365862 | I=N/A | J=N/A
+r33: A=620999 | B=620 | C=Berlin Boylston | D=999 | E=Total | F=1063 | G=14577130.41 | H=11565684 | I=3320001 | J=14885685
+r34: A=622032 | B=622 | C=Blackstone Millville | D=32 | E=Blackstone | F=1195.526616 | G=18461158.02 | H=9535478 | I=N/A | J=N/A
+r35: A=622188 | B=622 | C=Blackstone Millville | D=188 | E=Millville | F=367.473384 | G=5674473.592 | H=2965826 | I=N/A | J=N/A
+r36: A=622999 | B=622 | C=Blackstone Millville | D=999 | E=Total | F=1563 | G=24135631.61 | H=12501304 | I=12330088 | J=24831392
+r37: A=625042 | B=625 | C=Bridgewater Raynham | D=42 | E=Bridgewater | F=3479.076348 | G=51300554.53 | H=30753438 | I=N/A | J=N/A
+r38: A=625245 | B=625 | C=Bridgewater Raynham | D=245 | E=Raynham | F=2115.923652 | G=31200251.39 | H=18851951 | I=N/A | J=N/A
+r39: A=625999 | B=625 | C=Bridgewater Raynham | D=999 | E=Total | F=5595 | G=82500805.92 | H=49605389 | I=35105190 | J=84710579
+r40: A=632060 | B=632 | C=Chesterfield Goshen | D=60 | E=Chesterfield | F=63.31896552 | G=913862.7539 | H=729668 | I=N/A | J=N/A
+r41: A=632108 | B=632 | C=Chesterfield Goshen | D=108 | E=Goshen | F=49.68103448 | G=717030.7761 | H=454069 | I=N/A | J=N/A
+r42: A=632999 | B=632 | C=Chesterfield Goshen | D=999 | E=Total | F=113 | G=1630893.53 | H=1183737 | I=814702 | J=1998439
+r43: A=635022 | B=635 | C=Central Berkshire | D=22 | E=Becket | F=172.3666211 | G=2774431.662 | H=2288906 | I=N/A | J=N/A
+r44: A=635069 | B=635 | C=Central Berkshire | D=69 | E=Cummington | F=50.23255814 | G=808548.6558 | H=578323 | I=N/A | J=N/A
+r45: A=635070 | B=635 | C=Central Berkshire | D=70 | E=Dalton | F=822.4350205 | G=13238002.5 | H=6294439 | I=N/A | J=N/A
+r46: A=635132 | B=635 | C=Central Berkshire | D=132 | E=Hinsdale | F=209.7948016 | G=3376879.68 | H=2411729 | I=N/A | J=N/A
+r47: A=635233 | B=635 | C=Central Berkshire | D=233 | E=Peru | F=82.73597812 | G=1331727.198 | H=671970 | I=N/A | J=N/A
+r48: A=635313 | B=635 | C=Central Berkshire | D=313 | E=Washington | F=45.30779754 | G=729279.1798 | H=601655 | I=N/A | J=N/A
+r49: A=635345 | B=635 | C=Central Berkshire | D=345 | E=Windsor | F=57.12722299 | G=919525.9224 | H=740305 | I=N/A | J=N/A
+r50: A=635999 | B=635 | C=Central Berkshire | D=999 | E=Total | F=1440 | G=23178394.8 | H=13587327 | I=10311337 | J=23898664
+r51: A=640051 | B=640 | C=Concord Carlisle | D=51 | E=Carlisle | F=300.2070796 | G=4533893.228 | H=3692983 | I=N/A | J=N/A
+r52: A=640067 | B=640 | C=Concord Carlisle | D=67 | E=Concord | F=881.7929204 | G=13317324.01 | H=10986792 | I=N/A | J=N/A
+r53: A=640999 | B=640 | C=Concord Carlisle | D=999 | E=Total | F=1182 | G=17851217.24 | H=14679775 | I=3799593 | J=18479368
+r54: A=645075 | B=645 | C=Dennis Yarmouth | D=75 | E=Dennis | F=977.6993345 | G=17649105.59 | H=14560512 | I=N/A | J=N/A
+r55: A=645351 | B=645 | C=Dennis Yarmouth | D=351 | E=Yarmouth | F=2264.300665 | G=40874408.03 | H=30048939 | I=N/A | J=N/A
+r56: A=645999 | B=645 | C=Dennis Yarmouth | D=999 | E=Total | F=3242 | G=58523513.62 | H=44609451 | I=14475005 | J=59084456
+r57: A=650076 | B=650 | C=Dighton Rehoboth | D=76 | E=Dighton | F=1087.287564 | G=15714826.15 | H=8671263 | I=N/A | J=N/A
+r58: A=650247 | B=650 | C=Dighton Rehoboth | D=247 | E=Rehoboth | F=1450.712436 | G=20967492.39 | H=17298181 | I=N/A | J=N/A
+r59: A=650999 | B=650 | C=Dighton Rehoboth | D=999 | E=Total | F=2538 | G=36682318.54 | H=25969444 | I=14411508 | J=40380952
+r60: A=655078 | B=655 | C=Dover Sherborn | D=78 | E=Dover | F=586.1948529 | G=8303175.456 | H=6850119 | I=N/A | J=N/A
+r61: A=655269 | B=655 | C=Dover Sherborn | D=269 | E=Sherborn | F=528.8051471 | G=7490277.16 | H=6179478 | I=N/A | J=N/A
+r62: A=655999 | B=655 | C=Dover Sherborn | D=999 | E=Total | F=1115 | G=15793452.62 | H=13029597 | I=3121252 | J=16150849
+r63: A=658054 | B=658 | C=Dudley Charlton | D=54 | E=Charlton | F=1745.55685 | G=26987451.68 | H=17196924 | I=N/A | J=N/A
+r64: A=658080 | B=658 | C=Dudley Charlton | D=80 | E=Dudley | F=1505.44315 | G=23275136.7 | H=9037239 | I=N/A | J=N/A
+r65: A=658999 | B=658 | C=Dudley Charlton | D=999 | E=Total | F=3251 | G=50262588.38 | H=26234163 | I=26343197 | J=52577360
+r66: A=660041 | B=660 | C=Nauset | D=41 | E=Brewster | F=510.9323583 | G=8188944.178 | H=6755879 | I=N/A | J=N/A
+r67: A=660085 | B=660 | C=Nauset | D=85 | E=Eastham | F=218.3985375 | G=3500372.217 | H=2887807 | I=N/A | J=N/A
+r68: A=660224 | B=660 | C=Nauset | D=224 | E=Orleans | F=240.4387569 | G=3853620.79 | H=3179237 | I=N/A | J=N/A
+r69: A=660318 | B=660 | C=Nauset | D=318 | E=Wellfleet | F=126.2303474 | G=2023150.915 | H=1669100 | I=N/A | J=N/A
+r70: A=660999 | B=660 | C=Nauset | D=999 | E=Total | F=1096 | G=17566088.1 | H=14492023 | I=4176089 | J=18668112
+r71: A=662225 | B=662 | C=Farmington River | D=225 | E=Otis | F=113.4213198 | G=1741602.496 | H=1436822 | I=N/A | J=N/A
+r72: A=662260 | B=662 | C=Farmington River | D=260 | E=Sandisfield | F=82.5786802 | G=1268008.834 | H=1046107 | I=N/A | J=N/A
+r73: A=662999 | B=662 | C=Farmington River | D=999 | E=Total | F=196 | G=3009611.33 | H=2482929 | I=799554 | J=3282483
+r74: A=665102 | B=665 | C=Freetown Lakeville | D=102 | E=Freetown | F=1128.670615 | G=15897762.99 | H=11648144 | I=N/A | J=N/A
+r75: A=665146 | B=665 | C=Freetown Lakeville | D=146 | E=Lakeville | F=1478.329385 | G=20822842.25 | H=15688333 | I=N/A | J=N/A
+r76: A=665999 | B=665 | C=Freetown Lakeville | D=999 | E=Total | F=2607 | G=36720605.24 | H=27336477 | I=12750459 | J=40086936
+r77: A=670068 | B=670 | C=Frontier | D=68 | E=Conway | F=66 | G=1004657.802 | H=828843 | I=N/A | J=N/A
+r78: A=670074 | B=670 | C=Frontier | D=74 | E=Deerfield | F=214 | G=3257526.814 | H=2687460 | I=N/A | J=N/A
+r79: A=670289 | B=670 | C=Frontier | D=289 | E=Sunderland | F=136 | G=2070203.956 | H=1644059 | I=N/A | J=N/A
+r80: A=670337 | B=670 | C=Frontier | D=337 | E=Whately | F=54 | G=821992.7474 | H=624450 | I=N/A | J=N/A
+r81: A=670999 | B=670 | C=Frontier | D=999 | E=Total | F=470 | G=7154381.32 | H=5784812 | I=3128227 | J=8913039
+r82: A=672033 | B=672 | C=Gateway | D=33 | E=Blandford | F=104.1428571 | G=1740548.035 | H=1189320 | I=N/A | J=N/A
+r83: A=672059 | B=672 | C=Gateway | D=59 | E=Chester | F=117.6428571 | G=1966174.632 | H=984431 | I=N/A | J=N/A
+r84: A=672143 | B=672 | C=Gateway | D=143 | E=Huntington | F=253.6071429 | G=4238556.789 | H=1775129 | I=N/A | J=N/A
+r85: A=672183 | B=672 | C=Gateway | D=183 | E=Middlefield | F=18.32142857 | G=306207.5247 | H=252621 | I=N/A | J=N/A
+r86: A=672194 | B=672 | C=Gateway | D=194 | E=Montgomery | F=67.5 | G=1128132.986 | H=840940 | I=N/A | J=N/A
+r87: A=672256 | B=672 | C=Gateway | D=256 | E=Russell | F=194.7857143 | G=3255469.473 | H=1367972 | I=N/A | J=N/A
+r88: A=672999 | B=672 | C=Gateway | D=999 | E=Total | F=756 | G=12635089.44 | H=6410413 | I=6461790 | J=12872203
+r89: A=673081 | B=673 | C=Groton Dunstable | D=81 | E=Dunstable | F=529.9287912 | G=7151503.491 | H=5752429 | I=N/A | J=N/A
+r90: A=673115 | B=673 | C=Groton Dunstable | D=115 | E=Groton | F=1674.071209 | G=22591952.53 | H=18543664 | I=N/A | J=N/A
+r91: A=673999 | B=673 | C=Groton Dunstable | D=999 | E=Total | F=2204 | G=29743456.02 | H=24296093 | I=12183943 | J=36480036
+r92: A=674106 | B=674 | C=Gill Montague | D=106 | E=Gill | F=115.7435321 | G=2069899.493 | H=1188591 | I=N/A | J=N/A
+r93: A=674192 | B=674 | C=Gill Montague | D=192 | E=Montague | F=756.2564679 | G=13524512.79 | H=6660658 | I=N/A | J=N/A
+r94: A=674999 | B=674 | C=Gill Montague | D=999 | E=Total | F=872 | G=15594412.28 | H=7849249 | I=8209343 | J=16058592
+r95: A=675119 | B=675 | C=Hamilton Wenham | D=119 | E=Hamilton | F=1096.751329 | G=14906699.87 | H=11895520 | I=N/A | J=N/A
+r96: A=675320 | B=675 | C=Hamilton Wenham | D=320 | E=Wenham | F=591.248671 | G=8036066.384 | H=6268277 | I=N/A | J=N/A
+r97: A=675999 | B=675 | C=Hamilton Wenham | D=999 | E=Total | F=1688 | G=22942766.25 | H=18163797 | I=4778969 | J=22942766
+r98: A=680120 | B=680 | C=Hampden Wilbraham | D=120 | E=Hampden | F=567.9571114 | G=8187895.835 | H=6507250 | I=N/A | J=N/A
+r99: A=680339 | B=680 | C=Hampden Wilbraham | D=339 | E=Wilbraham | F=2155.042889 | G=31067956.25 | H=20639885 | I=N/A | J=N/A
+r100: A=680999 | B=680 | C=Hampden Wilbraham | D=999 | E=Total | F=2723 | G=39255852.09 | H=27147135 | I=13479210 | J=40626345
+r101: A=683060 | B=683 | C=Hampshire | D=60 | E=Chesterfield | F=33 | G=486072.3008 | H=388101 | I=N/A | J=N/A
+r102: A=683108 | B=683 | C=Hampshire | D=108 | E=Goshen | F=34 | G=500801.7645 | H=317139 | I=N/A | J=N/A
+r103: A=683275 | B=683 | C=Hampshire | D=275 | E=Southampton | F=319 | G=4698698.908 | H=3516248 | I=N/A | J=N/A
+r104: A=683327 | B=683 | C=Hampshire | D=327 | E=Westhampton | F=77 | G=1134168.702 | H=935689 | I=N/A | J=N/A
+r105: A=683340 | B=683 | C=Hampshire | D=340 | E=Williamsburg | F=116 | G=1708617.785 | H=1306356 | I=N/A | J=N/A
+r106: A=683999 | B=683 | C=Hampshire | D=999 | E=Total | F=579 | G=8528359.46 | H=6463533 | I=3603057 | J=10066590
+r107: A=685053 | B=685 | C=Hawlemont | D=53 | E=Charlemont | F=69.36585366 | G=1153047.319 | H=695808 | I=N/A | J=N/A
+r108: A=685129 | B=685 | C=Hawlemont | D=129 | E=Hawley | F=9.634146341 | G=160145.461 | H=112452 | I=N/A | J=N/A
+r109: A=685999 | B=685 | C=Hawlemont | D=999 | E=Total | F=79 | G=1313192.78 | H=808260 | I=682610 | J=1490870
+r110: A=690208 | B=690 | C=King Philip | D=208 | E=Norfolk | F=680.2001082 | G=9894445.353 | H=7919468 | I=N/A | J=N/A
+r111: A=690238 | B=690 | C=King Philip | D=238 | E=Plainville | F=488.5803137 | G=7107072.105 | H=5818829 | I=N/A | J=N/A
+r112: A=690350 | B=690 | C=King Philip | D=350 | E=Wrentham | F=686.2195782 | G=9982006.817 | H=8165644 | I=N/A | J=N/A
+r113: A=690999 | B=690 | C=King Philip | D=999 | E=Total | F=1855 | G=26983524.27 | H=21903941 | I=8675978 | J=30579919
+r114: A=695157 | B=695 | C=Lincoln Sudbury | D=157 | E=Lincoln | F=189.6343919 | G=2745796.278 | H=2265282 | I=N/A | J=N/A
+r115: A=695288 | B=695 | C=Lincoln Sudbury | D=288 | E=Sudbury | F=1217.365608 | G=17626749.67 | H=14542068 | I=N/A | J=N/A
+r116: A=695999 | B=695 | C=Lincoln Sudbury | D=999 | E=Total | F=1407 | G=20372545.95 | H=16807350 | I=4450937 | J=21258287
+r117: A=698092 | B=698 | C=Manchester Essex | D=92 | E=Essex | F=457.8403756 | G=6445716.885 | H=5317717 | I=N/A | J=N/A
+r118: A=698166 | B=698 | C=Manchester Essex | D=166 | E=Manchester | F=602.1596244 | G=8477518.946 | H=6993953 | I=N/A | J=N/A
+r119: A=698999 | B=698 | C=Manchester Essex | D=999 | E=Total | F=1060 | G=14923235.83 | H=12311670 | I=3684266 | J=15995936
+r120: A=700062 | B=700 | C=Marthas Vineyard | D=62 | E=Chilmark | F=32 | G=624508.3736 | H=515220 | I=N/A | J=N/A
+r121: A=700089 | B=700 | C=Marthas Vineyard | D=89 | E=Edgartown | F=210 | G=4098336.202 | H=3381127 | I=N/A | J=N/A
+r122: A=700104 | B=700 | C=Marthas Vineyard | D=104 | E=Aquinnah | F=13 | G=253706.5268 | H=209308 | I=N/A | J=N/A
+r123: A=700221 | B=700 | C=Marthas Vineyard | D=221 | E=Oak Bluffs | F=192 | G=3747050.242 | H=3091316 | I=N/A | J=N/A
+r124: A=700296 | B=700 | C=Marthas Vineyard | D=296 | E=Tisbury | F=170 | G=3317700.735 | H=2737103 | I=N/A | J=N/A
+r125: A=700334 | B=700 | C=Marthas Vineyard | D=334 | E=West Tisbury | F=132 | G=2576097.041 | H=2125280 | I=N/A | J=N/A
+r126: A=700999 | B=700 | C=Marthas Vineyard | D=999 | E=Total | F=749 | G=14617399.12 | H=12059354 | I=3869228 | J=15928582
+r127: A=705038 | B=705 | C=Masconomet | D=38 | E=Boxford | F=566.1180739 | G=8101672.854 | H=6523205 | I=N/A | J=N/A
+r128: A=705184 | B=705 | C=Masconomet | D=184 | E=Middleton | F=481.951847 | G=6897176.358 | H=5690170 | I=N/A | J=N/A
+r129: A=705298 | B=705 | C=Masconomet | D=298 | E=Topsfield | F=470.9300791 | G=6739444.674 | H=5435263 | I=N/A | J=N/A
+r130: A=705999 | B=705 | C=Masconomet | D=999 | E=Total | F=1519 | G=21738293.89 | H=17648638 | I=6085593 | J=23734231
+r131: A=710179 | B=710 | C=Mendon Upton | D=179 | E=Mendon | F=819.4164484 | G=11266799.19 | H=9295109 | I=N/A | J=N/A
+r132: A=710303 | B=710 | C=Mendon Upton | D=303 | E=Upton | F=1083.583552 | G=14899039.8 | H=11998726 | I=N/A | J=N/A
+r133: A=710999 | B=710 | C=Mendon Upton | D=999 | E=Total | F=1903 | G=26165838.99 | H=21293835 | I=13557074 | J=34850909
+r134: A=712055 | B=712 | C=Monomoy | D=55 | E=Chatham | F=341.0442708 | G=5482159.841 | H=4522782 | I=N/A | J=N/A
+r135: A=712126 | B=712 | C=Monomoy | D=126 | E=Harwich | F=1172.955729 | G=18854827.2 | H=15555232 | I=N/A | J=N/A
+r136: A=712999 | B=712 | C=Monomoy | D=999 | E=Total | F=1514 | G=24336987.04 | H=20078014 | I=4866955 | J=24944969
+r137: A=715148 | B=715 | C=Mount Greylock | D=148 | E=Lanesborough | F=353.9417745 | G=5081858.252 | H=3054039 | I=N/A | J=N/A
+r138: A=715341 | B=715 | C=Mount Greylock | D=341 | E=Williamstown | F=701.0582255 | G=10065719.24 | H=8155261 | I=N/A | J=N/A
+r139: A=715999 | B=715 | C=Mount Greylock | D=999 | E=Total | F=1055 | G=15147577.49 | H=11209300 | I=5302346 | J=16511646
+r140: A=717013 | B=717 | C=Mohawk Trail | D=13 | E=Ashfield | F=131.7272727 | G=2170190.074 | H=1700087 | I=N/A | J=N/A
+r141: A=717047 | B=717 | C=Mohawk Trail | D=47 | E=Buckland | F=150.8181818 | G=2484710.374 | H=1427701 | I=N/A | J=N/A
+r142: A=717053 | B=717 | C=Mohawk Trail | D=53 | E=Charlemont | F=31.5 | G=518958.4959 | H=313166 | I=N/A | J=N/A
+r143: A=717066 | B=717 | C=Mohawk Trail | D=66 | E=Colrain | F=148.9090909 | G=2453258.344 | H=1262391 | I=N/A | J=N/A
+r144: A=717129 | B=717 | C=Mohawk Trail | D=129 | E=Hawley | F=10.5 | G=172986.1653 | H=121468 | I=N/A | J=N/A
+r145: A=717130 | B=717 | C=Mohawk Trail | D=130 | E=Heath | F=68.72727273 | G=1132273.082 | H=401206 | I=N/A | J=N/A
+r146: A=717237 | B=717 | C=Mohawk Trail | D=237 | E=Plainfield | F=60.13636364 | G=990738.9467 | H=602240 | I=N/A | J=N/A
+r147: A=717268 | B=717 | C=Mohawk Trail | D=268 | E=Shelburne | F=132.6818182 | G=2185916.089 | H=1760043 | I=N/A | J=N/A
+r148: A=717999 | B=717 | C=Mohawk Trail | D=999 | E=Total | F=735 | G=12109031.57 | H=7588302 | I=6489734 | J=14078036
+r149: A=720235 | B=720 | C=Narragansett | D=235 | E=Phillipston | F=189.8218967 | G=2959728.775 | H=1685634 | I=N/A | J=N/A
+r150: A=720294 | B=720 | C=Narragansett | D=294 | E=Templeton | F=1099.178103 | G=17138534.16 | H=6249688 | I=N/A | J=N/A
+r151: A=720999 | B=720 | C=Narragansett | D=999 | E=Total | F=1289 | G=20098262.94 | H=7935322 | I=13247157 | J=21182479
+r152: A=725034 | B=725 | C=Nashoba | D=34 | E=Bolton | F=990.6883333 | G=13914177.27 | H=11263144 | I=N/A | J=N/A
+r153: A=725147 | B=725 | C=Nashoba | D=147 | E=Lancaster | F=992.6796667 | G=13942145.47 | H=9532918 | I=N/A | J=N/A
+r154: A=725286 | B=725 | C=Nashoba | D=286 | E=Stow | F=1003.632 | G=14095970.54 | H=11629175 | I=N/A | J=N/A
+r155: A=725999 | B=725 | C=Nashoba | D=999 | E=Total | F=2987 | G=41952293.28 | H=32425237 | I=11025818 | J=43451055
+r156: A=728206 | B=728 | C=New Salem Wendell | D=206 | E=New Salem | F=38.75 | G=646417.7583 | H=424927 | I=N/A | J=N/A
+r157: A=728319 | B=728 | C=New Salem Wendell | D=319 | E=Wendell | F=54.25 | G=904984.8617 | H=361058 | I=N/A | J=N/A
+r158: A=728999 | B=728 | C=New Salem Wendell | D=999 | E=Total | F=93 | G=1551402.62 | H=785985 | I=953720 | J=1739705
+r159: A=730213 | B=730 | C=Northboro Southboro | D=213 | E=Northborough | F=755.2844336 | G=11162541.88 | H=9018124 | I=N/A | J=N/A
+r160: A=730276 | B=730 | C=Northboro Southboro | D=276 | E=Southborough | F=478.7155664 | G=7075059.832 | H=5632113 | I=N/A | J=N/A
+r161: A=730999 | B=730 | C=Northboro Southboro | D=999 | E=Total | F=1234 | G=18237601.71 | H=14650237 | I=3871056 | J=18521293
+r162: A=735012 | B=735 | C=North Middlesex | D=12 | E=Ashby | F=352.6644737 | G=5167873.484 | H=3041676 | I=N/A | J=N/A
+r163: A=735232 | B=735 | C=North Middlesex | D=232 | E=Pepperell | F=1404.697368 | G=20584149.6 | H=12896303 | I=N/A | J=N/A
+r164: A=735299 | B=735 | C=North Middlesex | D=299 | E=Townsend | F=1111.638158 | G=16289719.52 | H=8601982 | I=N/A | J=N/A
+r165: A=735999 | B=735 | C=North Middlesex | D=999 | E=Total | F=2869 | G=42041742.6 | H=24539961 | I=22082919 | J=46622880
+r166: A=740169 | B=740 | C=Old Rochester | D=169 | E=Marion | F=296 | G=4485512.103 | H=3700548 | I=N/A | J=N/A
+r167: A=740173 | B=740 | C=Old Rochester | D=173 | E=Mattapoisett | F=305 | G=4621895.917 | H=3813064 | I=N/A | J=N/A
+r168: A=740250 | B=740 | C=Old Rochester | D=250 | E=Rochester | F=342 | G=5182584.93 | H=3787240 | I=N/A | J=N/A
+r169: A=740999 | B=740 | C=Old Rochester | D=999 | E=Total | F=943 | G=14289992.95 | H=11300852 | I=3861601 | J=15162453
+r170: A=745116 | B=745 | C=Pentucket | D=116 | E=Groveland | F=903.6892533 | G=12281273.42 | H=9175614 | I=N/A | J=N/A
+r171: A=745180 | B=745 | C=Pentucket | D=180 | E=Merrimac | F=814.11653 | G=11063966.58 | H=8394703 | I=N/A | J=N/A
+r172: A=745329 | B=745 | C=Pentucket | D=329 | E=West Newbury | F=588.1942167 | G=7993648.225 | H=6345608 | I=N/A | J=N/A
+r173: A=745999 | B=745 | C=Pentucket | D=999 | E=Total | F=2306 | G=31338888.22 | H=23915925 | I=14470950 | J=38386875
+r174: A=750029 | B=750 | C=Pioneer | D=29 | E=Bernardston | F=229.5585413 | G=3424454.341 | H=1984405 | I=N/A | J=N/A
+r175: A=750156 | B=750 | C=Pioneer | D=156 | E=Leyden | F=66.87140115 | G=997558.4386 | H=518902 | I=N/A | J=N/A
+r176: A=750216 | B=750 | C=Pioneer | D=216 | E=Northfield | F=223.5700576 | G=3335120.75 | H=2688580 | I=N/A | J=N/A
+r177: A=750999 | B=750 | C=Pioneer | D=999 | E=Total | F=520 | G=7757133.53 | H=5191887 | I=4235099 | J=9426986
+r178: A=753021 | B=753 | C=Quabbin | D=21 | E=Barre | F=723.822655 | G=11126553.71 | H=4441127 | I=N/A | J=N/A
+r179: A=753124 | B=753 | C=Quabbin | D=124 | E=Hardwick | F=304.6652998 | G=4683294.727 | H=1958382 | I=N/A | J=N/A
+r180: A=753140 | B=753 | C=Quabbin | D=140 | E=Hubbardston | F=540.4413121 | G=8307627.906 | H=4661123 | I=N/A | J=N/A
+r181: A=753202 | B=753 | C=Quabbin | D=202 | E=New Braintree | F=97.99743722 | G=1506410.087 | H=1039439 | I=N/A | J=N/A
+r182: A=753222 | B=753 | C=Quabbin | D=222 | E=Oakham | F=226.0732958 | G=3475183.667 | H=1957252 | I=N/A | J=N/A
+r183: A=753999 | B=753 | C=Quabbin | D=999 | E=Total | F=1893 | G=29099070.1 | H=14057323 | I=17724542 | J=31781865
+r184: A=755206 | B=755 | C=Ralph C Mahar | D=206 | E=New Salem | F=31 | G=572360.9003 | H=376245 | I=N/A | J=N/A
+r185: A=755223 | B=755 | C=Ralph C Mahar | D=223 | E=Orange | F=455 | G=8400780.955 | H=2253642 | I=N/A | J=N/A
+r186: A=755234 | B=755 | C=Ralph C Mahar | D=234 | E=Petersham | F=63 | G=1163185.055 | H=645567 | I=N/A | J=N/A
+r187: A=755319 | B=755 | C=Ralph C Mahar | D=319 | E=Wendell | F=39 | G=720066.939 | H=287282 | I=N/A | J=N/A
+r188: A=755999 | B=755 | C=Ralph C Mahar | D=999 | E=Total | F=588 | G=10856393.85 | H=3562736 | I=7293658 | J=10856394
+r189: A=760118 | B=760 | C=Silver Lake | D=118 | E=Halifax | F=543.2379009 | G=8937254.025 | H=5142132 | I=N/A | J=N/A
+r190: A=760145 | B=760 | C=Silver Lake | D=145 | E=Kingston | F=960.8087464 | G=15807055.84 | H=10771184 | I=N/A | J=N/A
+r191: A=760240 | B=760 | C=Silver Lake | D=240 | E=Plympton | F=192.9533528 | G=3174434.49 | H=2168119 | I=N/A | J=N/A
+r192: A=760999 | B=760 | C=Silver Lake | D=999 | E=Total | F=1697 | G=27918744.36 | H=18081435 | I=11068178 | J=29149613
+r193: A=763027 | B=763 | C=Somerset Berkley | D=27 | E=Berkley | F=229.7727784 | G=3690552.398 | H=2288409 | I=N/A | J=N/A
+r194: A=763273 | B=763 | C=Somerset Berkley | D=273 | E=Somerset | F=662.2272216 | G=10636526.56 | H=6037241 | I=N/A | J=N/A
+r195: A=763999 | B=763 | C=Somerset Berkley | D=999 | E=Total | F=892 | G=14327078.96 | H=8325650 | I=7346821 | J=15672471
+r196: A=765006 | B=765 | C=Southern Berkshire | D=6 | E=Alford | F=18.30414013 | G=290012.7282 | H=239261 | I=N/A | J=N/A
+r197: A=765090 | B=765 | C=Southern Berkshire | D=90 | E=Egremont | F=80.92356688 | G=1282161.535 | H=1057783 | I=N/A | J=N/A
+r198: A=765193 | B=765 | C=Southern Berkshire | D=193 | E=Monterey | F=75.1433121 | G=1190578.569 | H=982227 | I=N/A | J=N/A
+r199: A=765205 | B=765 | C=Southern Berkshire | D=205 | E=New Marlborough | F=107.8980892 | G=1709548.714 | H=1410378 | I=N/A | J=N/A
+r200: A=765267 | B=765 | C=Southern Berkshire | D=267 | E=Sheffield | F=322.7308917 | G=5113382.314 | H=4098744 | I=N/A | J=N/A
+r201: A=765999 | B=765 | C=Southern Berkshire | D=999 | E=Total | F=605 | G=9585683.86 | H=7788393 | I=2340395 | J=10128788
+r202: A=766279 | B=766 | C=Southwick Tolland | D=279 | E=Southwick | F=1012.150814 | G=15916207.51 | H=11028016 | I=N/A | J=N/A
+r203: A=766297 | B=766 | C=Southwick Tolland | D=297 | E=Tolland | F=18.20051413 | G=286205.5296 | H=236120 | I=N/A | J=N/A
+r204: A=766112 | B=766 | C=Southwick Tolland Granville | D=112 | E=Granville | F=149.6486718 | G=2353245.467 | H=1618844 | I=N/A | J=N/A
+r205: A=766999 | B=766 | C=Southwick Tolland Granville | D=999 | E=Total | F=1180 | G=18555658.51 | H=12882980 | I=10358346 | J=23241326
+r206: A=767084 | B=767 | C=Spencer East Brookfield | D=84 | E=East Brookfield | F=256.1127869 | G=4396671.069 | H=2264903 | I=N/A | J=N/A
+r207: A=767280 | B=767 | C=Spencer East Brookfield | D=280 | E=Spencer | F=1251.887213 | G=21491063.99 | H=9851695 | I=N/A | J=N/A
+r208: A=767999 | B=767 | C=Spencer East Brookfield | D=999 | E=Total | F=1508 | G=25887735.06 | H=12116598 | I=14547460 | J=26664058
+r209: A=770043 | B=770 | C=Tantasqua | D=43 | E=Brimfield | F=257 | G=4396921.647 | H=2464140 | I=N/A | J=N/A
+r210: A=770045 | B=770 | C=Tantasqua | D=45 | E=Brookfield | F=199 | G=3404620.264 | H=1616247 | I=N/A | J=N/A
+r211: A=770135 | B=770 | C=Tantasqua | D=135 | E=Holland | F=140 | G=2395210.236 | H=1457743 | I=N/A | J=N/A
+r212: A=770287 | B=770 | C=Tantasqua | D=287 | E=Sturbridge | F=747 | G=12780157.47 | H=7831278 | I=N/A | J=N/A
+r213: A=770306 | B=770 | C=Tantasqua | D=306 | E=Wales | F=117 | G=2001711.411 | H=790771 | I=N/A | J=N/A
+r214: A=770999 | B=770 | C=Tantasqua | D=999 | E=Total | F=1460 | G=24978621.03 | H=14160179 | I=11921949 | J=26082128
+r215: A=773203 | B=773 | C=Triton | D=203 | E=Newbury | F=595.9827834 | G=8840295.549 | H=7293244 | I=N/A | J=N/A
+r216: A=773254 | B=773 | C=Triton | D=254 | E=Rowley | F=706.2395983 | G=10475750.23 | H=8591769 | I=N/A | J=N/A
+r217: A=773259 | B=773 | C=Triton | D=259 | E=Salisbury | F=774.7776184 | G=11492384.21 | H=9481217 | I=N/A | J=N/A
+r218: A=773999 | B=773 | C=Triton | D=999 | E=Total | F=2077 | G=30808429.99 | H=25366230 | I=9977405 | J=35343635
+r219: A=774062 | B=774 | C=Upisland | D=62 | E=Chilmark | F=70.81887755 | G=1032800.163 | H=852060 | I=N/A | J=N/A
+r220: A=774104 | B=774 | C=Upisland | D=104 | E=Aquinnah | F=44.88520408 | G=654591.6528 | H=540038 | I=N/A | J=N/A
+r221: A=774334 | B=774 | C=Upisland | D=334 | E=West Tisbury | F=275.2959184 | G=4014828.804 | H=3312234 | I=N/A | J=N/A
+r222: A=774999 | B=774 | C=Upisland | D=999 | E=Total | F=391 | G=5702220.62 | H=4704332 | I=1126972 | J=5831304
+r223: A=775134 | B=775 | C=Wachusett | D=134 | E=Holden | F=3033.936634 | G=41749546.43 | H=25635573 | I=N/A | J=N/A
+r224: A=775228 | B=775 | C=Wachusett | D=228 | E=Paxton | F=597.6237624 | G=8223810.853 | H=5456275 | I=N/A | J=N/A
+r225: A=775241 | B=775 | C=Wachusett | D=241 | E=Princeton | F=446.2257426 | G=6140445.437 | H=4648274 | I=N/A | J=N/A
+r226: A=775257 | B=775 | C=Wachusett | D=257 | E=Rutland | F=1592.667327 | G=21916455.92 | H=10102963 | I=N/A | J=N/A
+r227: A=775282 | B=775 | C=Wachusett | D=282 | E=Sterling | F=868.5465346 | G=11951938.44 | H=9860349 | I=N/A | J=N/A
+r228: A=775999 | B=775 | C=Wachusett | D=999 | E=Total | F=6539 | G=89982197.08 | H=55703434 | I=38607953 | J=94311387
+r229: A=778311 | B=778 | C=Quaboag | D=311 | E=Warren | F=611.6135266 | G=10514130.75 | H=3393207 | I=N/A | J=N/A
+r230: A=778324 | B=778 | C=Quaboag | D=324 | E=West Brookfield | F=409.3864734 | G=7037684.295 | H=4223509 | I=N/A | J=N/A
+r231: A=778999 | B=778 | C=Quaboag | D=999 | E=Total | F=1021 | G=17551815.05 | H=7616716 | I=10763375 | J=18380091
+r232: A=780123 | B=780 | C=Whitman Hanson | D=123 | E=Hanson | F=1329.740556 | G=20113158.85 | H=12892071 | I=N/A | J=N/A
+r233: A=780338 | B=780 | C=Whitman Hanson | D=338 | E=Whitman | F=2069.259444 | G=31298845.24 | H=15201716 | I=N/A | J=N/A
+r234: A=780999 | B=780 | C=Whitman Hanson | D=999 | E=Total | F=3399 | G=51412004.09 | H=28093787 | I=26731986 | J=54825773
+r235: A=801028 | B=801 | C=Assabet Valley | D=28 | E=Berlin | F=38 | G=960201.6602 | H=729957 | I=N/A | J=N/A
+r236: A=801141 | B=801 | C=Assabet Valley | D=141 | E=Hudson | F=187 | G=4725202.907 | H=3102618 | I=N/A | J=N/A
+r237: A=801170 | B=801 | C=Assabet Valley | D=170 | E=Marlborough | F=670 | G=16929871.38 | H=8331012 | I=N/A | J=N/A
+r238: A=801174 | B=801 | C=Assabet Valley | D=174 | E=Maynard | F=58 | G=1465570.955 | H=1082149 | I=N/A | J=N/A
+r239: A=801213 | B=801 | C=Assabet Valley | D=213 | E=Northborough | F=66 | G=1667718.673 | H=1347336 | I=N/A | J=N/A
+r240: A=801276 | B=801 | C=Assabet Valley | D=276 | E=Southborough | F=30 | G=758053.9423 | H=603450 | I=N/A | J=N/A
+r241: A=801321 | B=801 | C=Assabet Valley | D=321 | E=Westborough | F=79 | G=1996208.715 | H=1646872 | I=N/A | J=N/A
+r242: A=801999 | B=801 | C=Assabet Valley | D=999 | E=Total | F=1128 | G=28502828.23 | H=16843394 | I=11659434 | J=28502828
+r243: A=805025 | B=805 | C=Blackstone Valley | D=25 | E=Bellingham | F=77 | G=1607945.744 | H=1098162 | I=N/A | J=N/A
+r244: A=805032 | B=805 | C=Blackstone Valley | D=32 | E=Blackstone | F=60 | G=1252944.735 | H=647166 | I=N/A | J=N/A
+r245: A=805077 | B=805 | C=Blackstone Valley | D=77 | E=Douglas | F=132 | G=2756478.418 | H=1859022 | I=N/A | J=N/A
+r246: A=805110 | B=805 | C=Blackstone Valley | D=110 | E=Grafton | F=92 | G=1921181.928 | H=1363298 | I=N/A | J=N/A
+r247: A=805138 | B=805 | C=Blackstone Valley | D=138 | E=Hopedale | F=65 | G=1357356.797 | H=801305 | I=N/A | J=N/A
+r248: A=805179 | B=805 | C=Blackstone Valley | D=179 | E=Mendon | F=74 | G=1545298.507 | H=1274871 | I=N/A | J=N/A
+r249: A=805185 | B=805 | C=Blackstone Valley | D=185 | E=Milford | F=204 | G=4260012.1 | H=1655694 | I=N/A | J=N/A
+r250: A=805186 | B=805 | C=Blackstone Valley | D=186 | E=Millbury | F=77 | G=1607945.744 | H=1084378 | I=N/A | J=N/A
+r251: A=805188 | B=805 | C=Blackstone Valley | D=188 | E=Millville | F=22 | G=459413.0696 | H=240117 | I=N/A | J=N/A
+r252: A=805214 | B=805 | C=Blackstone Valley | D=214 | E=Northbridge | F=167 | G=3487362.847 | H=1976202 | I=N/A | J=N/A
+r253: A=805290 | B=805 | C=Blackstone Valley | D=290 | E=Sutton | F=72 | G=1503533.682 | H=1240415 | I=N/A | J=N/A
+r254: A=805303 | B=805 | C=Blackstone Valley | D=303 | E=Upton | F=94 | G=1962946.752 | H=1580831 | I=N/A | J=N/A
+r255: A=805304 | B=805 | C=Blackstone Valley | D=304 | E=Uxbridge | F=114 | G=2380594.997 | H=1861710 | I=N/A | J=N/A
+r256: A=805999 | B=805 | C=Blackstone Valley | D=999 | E=Total | F=1250 | G=26103015.32 | H=16683171 | I=9795822 | J=26478993
+r257: A=806018 | B=806 | C=Blue Hills | D=18 | E=Avon | F=67.07258938 | G=1610894.564 | H=946050 | I=N/A | J=N/A
+r258: A=806040 | B=806 | C=Blue Hills | D=40 | E=Braintree | F=143.1549296 | G=3438177.95 | H=2687182 | I=N/A | J=N/A
+r259: A=806050 | B=806 | C=Blue Hills | D=50 | E=Canton | F=91.09859155 | G=2187931.423 | H=1761641 | I=N/A | J=N/A
+r260: A=806073 | B=806 | C=Blue Hills | D=73 | E=Dedham | F=83.08992416 | G=1995585.803 | H=1646358 | I=N/A | J=N/A
+r261: A=806133 | B=806 | C=Blue Hills | D=133 | E=Holbrook | F=125.135428 | G=3005400.306 | H=1370754 | I=N/A | J=N/A
+r262: A=806189 | B=806 | C=Blue Hills | D=189 | E=Milton | F=38.0411701 | G=913641.693 | H=730968 | I=N/A | J=N/A
+r263: A=806220 | B=806 | C=Blue Hills | D=220 | E=Norwood | F=112.1213434 | G=2692838.674 | H=1923829 | I=N/A | J=N/A
+r264: A=806244 | B=806 | C=Blue Hills | D=244 | E=Randolph | F=260.2816901 | G=6251232.636 | H=3098886 | I=N/A | J=N/A
+r265: A=806335 | B=806 | C=Blue Hills | D=335 | E=Westwood | F=4.00433369 | G=96172.80969 | H=78894 | I=N/A | J=N/A
+r266: A=806999 | B=806 | C=Blue Hills | D=999 | E=Total | F=924 | G=22191875.86 | H=14244562 | I=7947314 | J=22191876
+r267: A=810027 | B=810 | C=Bristol Plymouth | D=27 | E=Berkley | F=99.2907489 | G=2142525.167 | H=1328520 | I=N/A | J=N/A
+r268: A=810042 | B=810 | C=Bristol Plymouth | D=42 | E=Bridgewater | F=176.5168869 | G=3808933.631 | H=2283363 | I=N/A | J=N/A
+r269: A=810076 | B=810 | C=Bristol Plymouth | D=76 | E=Dighton | F=102.2995595 | G=2207450.172 | H=1218046 | I=N/A | J=N/A
+r270: A=810102 | B=810 | C=Bristol Plymouth | D=102 | E=Freetown | F=95.27900147 | G=2055958.494 | H=1506382 | I=N/A | J=N/A
+r271: A=810182 | B=810 | C=Bristol Plymouth | D=182 | E=Middleborough | F=184.5403818 | G=3982066.977 | H=2166427 | I=N/A | J=N/A
+r272: A=810245 | B=810 | C=Bristol Plymouth | D=245 | E=Raynham | F=193.5668135 | G=4176841.993 | H=2523749 | I=N/A | J=N/A
+r273: A=810247 | B=810 | C=Bristol Plymouth | D=247 | E=Rehoboth | F=56.16446402 | G=1211933.428 | H=999845 | I=N/A | J=N/A
+r274: A=810293 | B=810 | C=Bristol Plymouth | D=293 | E=Taunton | F=458.3421439 | G=9890242.439 | H=3136870 | I=N/A | J=N/A
+r275: A=810999 | B=810 | C=Bristol Plymouth | D=999 | E=Total | F=1366 | G=29475952.3 | H=15163202 | I=14884729 | J=30047931
+r276: A=815020 | B=815 | C=Cape Cod | D=20 | E=Barnstable | F=199 | G=4475561.816 | H=3478801 | I=N/A | J=N/A
+r277: A=815041 | B=815 | C=Cape Cod | D=41 | E=Brewster | F=63 | G=1416886.404 | H=1168931 | I=N/A | J=N/A
+r278: A=815055 | B=815 | C=Cape Cod | D=55 | E=Chatham | F=19 | G=427314.9472 | H=352535 | I=N/A | J=N/A
+r279: A=815075 | B=815 | C=Cape Cod | D=75 | E=Dennis | F=76 | G=1709259.789 | H=1410139 | I=N/A | J=N/A
+r280: A=815085 | B=815 | C=Cape Cod | D=85 | E=Eastham | F=27 | G=607237.0302 | H=500971 | I=N/A | J=N/A
+r281: A=815126 | B=815 | C=Cape Cod | D=126 | E=Harwich | F=62 | G=1394396.144 | H=1150377 | I=N/A | J=N/A
+r282: A=815172 | B=815 | C=Cape Cod | D=172 | E=Mashpee | F=49 | G=1102022.759 | H=909169 | I=N/A | J=N/A
+r283: A=815224 | B=815 | C=Cape Cod | D=224 | E=Orleans | F=16 | G=359844.1661 | H=296871 | I=N/A | J=N/A
+r284: A=815242 | B=815 | C=Cape Cod | D=242 | E=Provincetown | F=6.000000003 | G=134941.5624 | H=111327 | I=N/A | J=N/A
+r285: A=815300 | B=815 | C=Cape Cod | D=300 | E=Truro | F=9.000000001 | G=202412.3435 | H=166990 | I=N/A | J=N/A
+r286: A=815318 | B=815 | C=Cape Cod | D=318 | E=Wellfleet | F=9.999999998 | G=224902.6038 | H=185545 | I=N/A | J=N/A
+r287: A=815351 | B=815 | C=Cape Cod | D=351 | E=Yarmouth | F=174 | G=3913305.306 | H=2876878 | I=N/A | J=N/A
+r288: A=815999 | B=815 | C=Cape Cod | D=999 | E=Total | F=710 | G=15968084.87 | H=12608534 | I=3692990 | J=16301524
+r289: A=817030 | B=817 | C=Essex North Shore | D=30 | E=Beverly | F=224 | G=4948390.195 | H=3942607 | I=N/A | J=N/A
+r290: A=817038 | B=817 | C=Essex North Shore | D=38 | E=Boxford | F=40 | G=883641.1062 | H=711479 | I=N/A | J=N/A
+r291: A=817071 | B=817 | C=Essex North Shore | D=71 | E=Danvers | F=236 | G=5213482.527 | H=4301123 | I=N/A | J=N/A
+r292: A=817092 | B=817 | C=Essex North Shore | D=92 | E=Essex | F=11.99999999 | G=265092.3318 | H=218701 | I=N/A | J=N/A
+r293: A=817107 | B=817 | C=Essex North Shore | D=107 | E=Gloucester | F=107 | G=2363739.959 | H=1856382 | I=N/A | J=N/A
+r294: A=817119 | B=817 | C=Essex North Shore | D=119 | E=Hamilton | F=24 | G=530184.6639 | H=423086 | I=N/A | J=N/A
+r295: A=817164 | B=817 | C=Essex North Shore | D=164 | E=Lynnfield | F=45.99999999 | G=1016187.272 | H=812681 | I=N/A | J=N/A
+r296: A=817166 | B=817 | C=Essex North Shore | D=166 | E=Manchester | F=7.999999996 | G=176728.2212 | H=145801 | I=N/A | J=N/A
+r297: A=817168 | B=817 | C=Essex North Shore | D=168 | E=Marblehead | F=35 | G=773185.968 | H=637878 | I=N/A | J=N/A
+r298: A=817184 | B=817 | C=Essex North Shore | D=184 | E=Middleton | F=56 | G=1237097.549 | H=1020605 | I=N/A | J=N/A
+r299: A=817196 | B=817 | C=Essex North Shore | D=196 | E=Nahant | F=5.999999997 | G=132546.1659 | H=109351 | I=N/A | J=N/A
+r300: A=817229 | B=817 | C=Essex North Shore | D=229 | E=Peabody | F=486 | G=10736239.44 | H=6648675 | I=N/A | J=N/A
+r301: A=817252 | B=817 | C=Essex North Shore | D=252 | E=Rockport | F=19.00000001 | G=419729.5256 | H=346277 | I=N/A | J=N/A
+r302: A=817258 | B=817 | C=Essex North Shore | D=258 | E=Salem | F=174 | G=3843838.813 | H=2343749 | I=N/A | J=N/A
+r303: A=817291 | B=817 | C=Essex North Shore | D=291 | E=Swampscott | F=31 | G=684821.8574 | H=544149 | I=N/A | J=N/A
+r304: A=817298 | B=817 | C=Essex North Shore | D=298 | E=Topsfield | F=29 | G=640639.8021 | H=516667 | I=N/A | J=N/A
+r305: A=817320 | B=817 | C=Essex North Shore | D=320 | E=Wenham | F=17.00000001 | G=375547.4703 | H=292934 | I=N/A | J=N/A
+r306: A=817999 | B=817 | C=Essex North Shore | D=999 | E=Total | F=1550 | G=34241092.87 | H=24872145 | I=9368948 | J=34241093
+r307: A=818029 | B=818 | C=Franklin County | D=29 | E=Bernardston | F=23 | G=538220.8161 | H=311889 | I=N/A | J=N/A
+r308: A=818047 | B=818 | C=Franklin County | D=47 | E=Buckland | F=23 | G=538220.8161 | H=309259 | I=N/A | J=N/A
+r309: A=818066 | B=818 | C=Franklin County | D=66 | E=Colrain | F=28 | G=655225.3412 | H=337164 | I=N/A | J=N/A
+r310: A=818068 | B=818 | C=Franklin County | D=68 | E=Conway | F=4.000000002 | G=93603.62021 | H=77223 | I=N/A | J=N/A
+r311: A=818074 | B=818 | C=Franklin County | D=74 | E=Deerfield | F=29 | G=678626.2463 | H=559867 | I=N/A | J=N/A
+r312: A=818091 | B=818 | C=Franklin County | D=91 | E=Erving | F=20 | G=468018.1009 | H=386115 | I=N/A | J=N/A
+r313: A=818106 | B=818 | C=Franklin County | D=106 | E=Gill | F=14 | G=327612.6705 | H=188124 | I=N/A | J=N/A
+r314: A=818114 | B=818 | C=Franklin County | D=114 | E=Greenfield | F=129 | G=3018716.751 | H=1347823 | I=N/A | J=N/A
+r315: A=818130 | B=818 | C=Franklin County | D=130 | E=Heath | F=19 | G=444617.1958 | H=157544 | I=N/A | J=N/A
+r316: A=818156 | B=818 | C=Franklin County | D=156 | E=Leyden | F=12 | G=280810.8605 | H=146070 | I=N/A | J=N/A
+r317: A=818192 | B=818 | C=Franklin County | D=192 | E=Montague | F=88 | G=2059279.644 | H=1014170 | I=N/A | J=N/A
+r318: A=818206 | B=818 | C=Franklin County | D=206 | E=New Salem | F=10 | G=234009.0505 | H=153827 | I=N/A | J=N/A
+r319: A=818216 | B=818 | C=Franklin County | D=216 | E=Northfield | F=58 | G=1357252.492 | H=1094138 | I=N/A | J=N/A
+r320: A=818223 | B=818 | C=Franklin County | D=223 | E=Orange | F=78 | G=1825270.593 | H=489658 | I=N/A | J=N/A
+r321: A=818268 | B=818 | C=Franklin County | D=268 | E=Shelburne | F=11 | G=257409.9554 | H=207260 | I=N/A | J=N/A
+r322: A=818289 | B=818 | C=Franklin County | D=289 | E=Sunderland | F=9 | G=210608.1454 | H=167255 | I=N/A | J=N/A
+r323: A=818312 | B=818 | C=Franklin County | D=312 | E=Warwick | F=4.000000002 | G=93603.62021 | H=58766 | I=N/A | J=N/A
+r324: A=818319 | B=818 | C=Franklin County | D=319 | E=Wendell | F=7.000000002 | G=163806.3353 | H=65353 | I=N/A | J=N/A
+r325: A=818337 | B=818 | C=Franklin County | D=337 | E=Whately | F=13 | G=304211.7656 | H=231103 | I=N/A | J=N/A
+r326: A=818999 | B=818 | C=Franklin County | D=999 | E=Total | F=579 | G=13549124.02 | H=7302608 | I=6291558 | J=13594166
+r327: A=821095 | B=821 | C=Greater Fall River | D=95 | E=Fall River | F=1102 | G=26063888.63 | H=4115155 | I=N/A | J=N/A
+r328: A=821273 | B=821 | C=Greater Fall River | D=273 | E=Somerset | F=152 | G=3595019.122 | H=2040515 | I=N/A | J=N/A
+r329: A=821292 | B=821 | C=Greater Fall River | D=292 | E=Swansea | F=145 | G=3429459.031 | H=2327586 | I=N/A | J=N/A
+r330: A=821331 | B=821 | C=Greater Fall River | D=331 | E=Westport | F=109 | G=2578007.134 | H=2063368 | I=N/A | J=N/A
+r331: A=821999 | B=821 | C=Greater Fall River | D=999 | E=Total | F=1508 | G=35666373.92 | H=10546624 | I=25119750 | J=35666374
+r332: A=823009 | B=823 | C=Greater Lawrence | D=9 | E=Andover | F=49.00000001 | G=1354537.78 | H=1117494 | I=N/A | J=N/A
+r333: A=823149 | B=823 | C=Greater Lawrence | D=149 | E=Lawrence | F=1303 | G=36019647.48 | H=1764291 | I=N/A | J=N/A
+r334: A=823181 | B=823 | C=Greater Lawrence | D=181 | E=Methuen | F=487 | G=13462446.91 | H=5617853 | I=N/A | J=N/A
+r335: A=823211 | B=823 | C=Greater Lawrence | D=211 | E=North Andover | F=57 | G=1575686.805 | H=1299942 | I=N/A | J=N/A
+r336: A=823999 | B=823 | C=Greater Lawrence | D=999 | E=Total | F=1896 | G=52412318.98 | H=9799580 | I=42612739 | J=52412319
+r337: A=825072 | B=825 | C=Greater New Bedford | D=72 | E=Dartmouth | F=284 | G=7119336.038 | H=5873452 | I=N/A | J=N/A
+r338: A=825094 | B=825 | C=Greater New Bedford | D=94 | E=Fairhaven | F=174 | G=4361846.727 | H=2825944 | I=N/A | J=N/A
+r339: A=825201 | B=825 | C=Greater New Bedford | D=201 | E=New Bedford | F=1718 | G=43066969.41 | H=5923262 | I=N/A | J=N/A
+r340: A=825999 | B=825 | C=Greater New Bedford | D=999 | E=Total | F=2176 | G=54548152.18 | H=14622658 | I=39925494 | J=54548152
+r341: A=828079 | B=828 | C=Greater Lowell | D=79 | E=Dracut | F=513 | G=12323680.31 | H=6508642 | I=N/A | J=N/A
+r342: A=828081 | B=828 | C=Greater Lowell | D=81 | E=Dunstable | F=13.00000001 | G=312295.9926 | H=251200 | I=N/A | J=N/A
+r343: A=828160 | B=828 | C=Greater Lowell | D=160 | E=Lowell | F=1682 | G=40406296.86 | H=8460425 | I=N/A | J=N/A
+r344: A=828301 | B=828 | C=Greater Lowell | D=301 | E=Tyngsborough | F=130 | G=3122959.924 | H=2204478 | I=N/A | J=N/A
+r345: A=828999 | B=828 | C=Greater Lowell | D=999 | E=Total | F=2338 | G=56165233.09 | H=17424745 | I=38740488 | J=56165233
+r346: A=829014 | B=829 | C=South Middlesex | D=14 | E=Ashland | F=75.24972253 | G=1893245.653 | H=1372171 | I=N/A | J=N/A
+r347: A=829100 | B=829 | C=South Middlesex | D=100 | E=Framingham | F=673.2341842 | G=16938237.77 | H=8406999 | I=N/A | J=N/A
+r348: A=829136 | B=829 | C=South Middlesex | D=136 | E=Holliston | F=65.21642619 | G=1640812.899 | H=1305459 | I=N/A | J=N/A
+r349: A=829139 | B=829 | C=South Middlesex | D=139 | E=Hopkinton | F=28.09322975 | G=706811.7104 | H=571368 | I=N/A | J=N/A
+r350: A=829198 | B=829 | C=South Middlesex | D=198 | E=Natick | F=62.20643729 | G=1565083.073 | H=1281355 | I=N/A | J=N/A
+r351: A=829999 | B=829 | C=South Middlesex | D=999 | E=Total | F=904 | G=22744191.11 | H=12937352 | I=10058369 | J=22995721
+r352: A=830002 | B=830 | C=Minuteman | D=2 | E=Acton | F=71 | G=1606932.647 | H=1321776 | I=N/A | J=N/A
+r353: A=830010 | B=830 | C=Minuteman | D=10 | E=Arlington | F=190 | G=4300242.294 | H=3280570 | I=N/A | J=N/A
+r354: A=830034 | B=830 | C=Minuteman | D=34 | E=Bolton | F=31 | G=701618.4795 | H=567941 | I=N/A | J=N/A
+r355: A=830067 | B=830 | C=Minuteman | D=67 | E=Concord | F=42 | G=950579.8754 | H=784228 | I=N/A | J=N/A
+r356: A=830078 | B=830 | C=Minuteman | D=78 | E=Dover | F=3.999999999 | G=90531.4167 | H=74688 | I=N/A | J=N/A
+r357: A=830147 | B=830 | C=Minuteman | D=147 | E=Lancaster | F=63 | G=1425869.813 | H=974936 | I=N/A | J=N/A
+r358: A=830155 | B=830 | C=Minuteman | D=155 | E=Lexington | F=101 | G=2285918.272 | H=1885883 | I=N/A | J=N/A
+r359: A=830199 | B=830 | C=Minuteman | D=199 | E=Needham | F=63 | G=1425869.813 | H=1176343 | I=N/A | J=N/A
+r360: A=830286 | B=830 | C=Minuteman | D=286 | E=Stow | F=54 | G=1222174.126 | H=1008294 | I=N/A | J=N/A
+r361: A=830999 | B=830 | C=Minuteman | D=999 | E=Total | F=619 | G=14009736.74 | H=11074659 | I=3241069 | J=14315728
+r362: A=832011 | B=832 | C=Montachusett | D=11 | E=Ashburnham | F=62 | G=1342196.066 | H=627505 | I=N/A | J=N/A
+r363: A=832012 | B=832 | C=Montachusett | D=12 | E=Ashby | F=33 | G=714394.6803 | H=420474 | I=N/A | J=N/A
+r364: A=832015 | B=832 | C=Montachusett | D=15 | E=Athol | F=106 | G=2294722.307 | H=348978 | I=N/A | J=N/A
+r365: A=832021 | B=832 | C=Montachusett | D=21 | E=Barre | F=44 | G=952526.2403 | H=380198 | I=N/A | J=N/A
+r366: A=832097 | B=832 | C=Montachusett | D=97 | E=Fitchburg | F=391 | G=8464494.545 | H=1845260 | I=N/A | J=N/A
+r367: A=832103 | B=832 | C=Montachusett | D=103 | E=Gardner | F=147 | G=3182303.576 | H=922888 | I=N/A | J=N/A
+r368: A=832125 | B=832 | C=Montachusett | D=125 | E=Harvard | F=9 | G=194834.9128 | H=156992 | I=N/A | J=N/A
+r369: A=832134 | B=832 | C=Montachusett | D=134 | E=Holden | F=170 | G=3680215.02 | H=2259771 | I=N/A | J=N/A
+r370: A=832140 | B=832 | C=Montachusett | D=140 | E=Hubbardston | F=35 | G=757691.3275 | H=425114 | I=N/A | J=N/A
+r371: A=832162 | B=832 | C=Montachusett | D=162 | E=Lunenburg | F=104 | G=2251425.659 | H=1378326 | I=N/A | J=N/A
+r372: A=832234 | B=832 | C=Montachusett | D=234 | E=Petersham | F=7.999999995 | G=173186.5891 | H=96118 | I=N/A | J=N/A
+r373: A=832235 | B=832 | C=Montachusett | D=235 | E=Phillipston | F=22.00000001 | G=476263.1203 | H=271243 | I=N/A | J=N/A
+r374: A=832241 | B=832 | C=Montachusett | D=241 | E=Princeton | F=28.00000001 | G=606153.0622 | H=458854 | I=N/A | J=N/A
+r375: A=832255 | B=832 | C=Montachusett | D=255 | E=Royalston | F=10.00000001 | G=216483.2366 | H=88763 | I=N/A | J=N/A
+r376: A=832282 | B=832 | C=Montachusett | D=282 | E=Sterling | F=60 | G=1298899.419 | H=1071592 | I=N/A | J=N/A
+r377: A=832294 | B=832 | C=Montachusett | D=294 | E=Templeton | F=77 | G=1666920.921 | H=607854 | I=N/A | J=N/A
+r378: A=832328 | B=832 | C=Montachusett | D=299 | E=Townsend | F=0 | G=0 | H=0 | I=N/A | J=N/A
+r379: A=832343 | B=832 | C=Montachusett | D=328 | E=Westminster | F=79.00000001 | G=1710217.568 | H=976321 | I=N/A | J=N/A
+r380: A=832999 | B=832 | C=Montachusett | D=343 | E=Winchendon | F=80 | G=1731865.892 | H=588921 | I=N/A | J=N/A
+r381: A=851004 | B=832 | C=Montachusett | D=999 | E=Total | F=1465 | G=31714794.14 | H=12925172 | I=18997205 | J=31922377
+r382: A=851058 | B=851 | C=Northern Berkshire | D=4 | E=Adams | F=136 | G=3216666.737 | H=1007795 | I=N/A | J=N/A
+r383: A=851063 | B=851 | C=Northern Berkshire | D=58 | E=Cheshire | F=47 | G=1111642.181 | H=537944 | I=N/A | J=N/A
+r384: A=851098 | B=851 | C=Northern Berkshire | D=63 | E=Clarksburg | F=53 | G=1253553.949 | H=355366 | I=N/A | J=N/A
+r385: A=851148 | B=851 | C=Northern Berkshire | D=98 | E=Florida | F=24 | G=567647.0712 | H=374567 | I=N/A | J=N/A
+r386: A=851190 | B=851 | C=Northern Berkshire | D=148 | E=Lanesborough | F=29 | G=685906.8776 | H=412209 | I=N/A | J=N/A
+r387: A=851209 | B=851 | C=Northern Berkshire | D=190 | E=Monroe | F=4.000000001 | G=94607.84522 | H=32903 | I=N/A | J=N/A
+r388: A=851263 | B=851 | C=Northern Berkshire | D=209 | E=North Adams | F=147 | G=3476838.311 | H=962421 | I=N/A | J=N/A
+r389: A=851341 | B=851 | C=Northern Berkshire | D=263 | E=Savoy | F=15 | G=354779.4195 | H=260319 | I=N/A | J=N/A
+r390: A=851999 | B=851 | C=Northern Berkshire | D=341 | E=Williamstown | F=15 | G=354779.4195 | H=287443 | I=N/A | J=N/A
+r391: A=852019 | B=851 | C=Northern Berkshire | D=999 | E=Total | F=470 | G=11116421.81 | H=4230967 | I=7181352 | J=11412319
+r392: A=852056 | B=852 | C=Nashoba Valley | D=19 | E=Ayer | F=60 | G=1319139.123 | H=1038844 | I=N/A | J=N/A
+r393: A=852115 | B=852 | C=Nashoba Valley | D=56 | E=Chelmsford | F=216 | G=4748900.842 | H=3802794 | I=N/A | J=N/A
+r394: A=852158 | B=852 | C=Nashoba Valley | D=115 | E=Groton | F=46 | G=1011339.994 | H=830116 | I=N/A | J=N/A
+r395: A=852232 | B=852 | C=Nashoba Valley | D=158 | E=Littleton | F=42 | G=923397.3861 | H=760934 | I=N/A | J=N/A
+r396: A=852270 | B=852 | C=Nashoba Valley | D=232 | E=Pepperell | F=145 | G=3187919.547 | H=1997283 | I=N/A | J=N/A
+r397: A=852299 | B=852 | C=Nashoba Valley | D=270 | E=Shirley | F=47 | G=1033325.646 | H=618778 | I=N/A | J=N/A
+r398: A=852326 | B=852 | C=Nashoba Valley | D=299 | E=Townsend | F=116 | G=2550335.638 | H=1346735 | I=N/A | J=N/A
+r399: A=852999 | B=852 | C=Nashoba Valley | D=326 | E=Westford | F=98 | G=2154593.901 | H=1691348 | I=N/A | J=N/A
+r400: A=853057 | B=852 | C=Nashoba Valley | D=999 | E=Total | F=770 | G=16928952.08 | H=12086832 | I=5124864 | J=17211696
+r401: A=853165 | B=853 | C=Northeast Metropolitan | D=57 | E=Chelsea | F=242 | G=6258662.386 | H=1062641 | I=N/A | J=N/A
+r402: A=853178 | B=853 | C=Northeast Metropolitan | D=165 | E=Malden | F=219 | G=5663830.837 | H=2742882 | I=N/A | J=N/A
+r403: A=853217 | B=853 | C=Northeast Metropolitan | D=178 | E=Melrose | F=74.99999999 | G=1939668.095 | H=1563416 | I=N/A | J=N/A
+r404: A=853246 | B=853 | C=Northeast Metropolitan | D=217 | E=North Reading | F=34.99999999 | G=905178.4442 | H=744017 | I=N/A | J=N/A
+r405: A=853248 | B=853 | C=Northeast Metropolitan | D=246 | E=Reading | F=47.00000001 | G=1215525.34 | H=977143 | I=N/A | J=N/A
+r406: A=853262 | B=853 | C=Northeast Metropolitan | D=248 | E=Revere | F=286 | G=7396601.002 | H=2561137 | I=N/A | J=N/A
+r407: A=853284 | B=853 | C=Northeast Metropolitan | D=262 | E=Saugus | F=121 | G=3129331.193 | H=2264419 | I=N/A | J=N/A
+r408: A=853305 | B=853 | C=Northeast Metropolitan | D=284 | E=Stoneham | F=72 | G=1862081.371 | H=1457264 | I=N/A | J=N/A
+r409: A=853344 | B=853 | C=Northeast Metropolitan | D=305 | E=Wakefield | F=103 | G=2663810.85 | H=2143921 | I=N/A | J=N/A
+r410: A=853346 | B=853 | C=Northeast Metropolitan | D=344 | E=Winchester | F=15 | G=387933.619 | H=314666 | I=N/A | J=N/A
+r411: A=853347 | B=853 | C=Northeast Metropolitan | D=346 | E=Winthrop | F=61.00000001 | G=1577596.717 | H=1082754 | I=N/A | J=N/A
+r412: A=853999 | B=853 | C=Northeast Metropolitan | D=347 | E=Woburn | F=140 | G=3620713.777 | H=2987089 | I=N/A | J=N/A
+r413: A=855003 | B=853 | C=Northeast Metropolitan | D=999 | E=Total | F=1416 | G=36620933.63 | H=19901349 | I=16719585 | J=36620934
+r414: A=855052 | B=855 | C=Old Colony | D=3 | E=Acushnet | F=207 | G=4353163.641 | H=2631486 | I=N/A | J=N/A
+r415: A=855146 | B=855 | C=Old Colony | D=52 | E=Carver | F=98 | G=2060918.052 | H=1219115 | I=N/A | J=N/A
+r416: A=855173 | B=855 | C=Old Colony | D=146 | E=Lakeville | F=135 | G=2839019.766 | H=2138973 | I=N/A | J=N/A
+r417: A=855250 | B=855 | C=Old Colony | D=173 | E=Mattapoisett | F=37 | G=778101.7136 | H=641934 | I=N/A | J=N/A
+r418: A=855999 | B=855 | C=Old Colony | D=250 | E=Rochester | F=79 | G=1661352.307 | H=1214054 | I=N/A | J=N/A
+r419: A=860024 | B=855 | C=Old Colony | D=999 | E=Total | F=556 | G=11692555.48 | H=7845562 | I=4401625 | J=12247187
+r420: A=860111 | B=860 | C=Pathfinder | D=24 | E=Belchertown | F=97 | G=2249867.767 | H=1258060 | I=N/A | J=N/A
+r421: A=860124 | B=860 | C=Pathfinder | D=111 | E=Granby | F=28 | G=649446.3657 | H=457230 | I=N/A | J=N/A
+r422: A=860191 | B=860 | C=Pathfinder | D=124 | E=Hardwick | F=26 | G=603057.3396 | H=252176 | I=N/A | J=N/A
+r423: A=860202 | B=860 | C=Pathfinder | D=191 | E=Monson | F=104 | G=2412229.358 | H=1399175 | I=N/A | J=N/A
+r424: A=860222 | B=860 | C=Pathfinder | D=202 | E=New Braintree | F=14 | G=324723.1829 | H=224062 | I=N/A | J=N/A
+r425: A=860227 | B=860 | C=Pathfinder | D=222 | E=Oakham | F=17 | G=394306.7221 | H=222077 | I=N/A | J=N/A
+r426: A=860309 | B=860 | C=Pathfinder | D=227 | E=Palmer | F=196 | G=4546124.56 | H=1871608 | I=N/A | J=N/A
+r427: A=860311 | B=860 | C=Pathfinder | D=309 | E=Ware | F=110 | G=2551396.437 | H=812341 | I=N/A | J=N/A
+r428: A=860999 | B=860 | C=Pathfinder | D=311 | E=Warren | F=48 | G=1113336.627 | H=359305 | I=N/A | J=N/A
+r429: A=871023 | B=860 | C=Pathfinder | D=999 | E=Total | F=640 | G=14844488.36 | H=6856034 | I=7988454 | J=14844488
+r430: A=871031 | B=871 | C=Shawsheen Valley | D=23 | E=Bedford | F=53 | G=1127719.033 | H=930368 | I=N/A | J=N/A
+r431: A=871048 | B=871 | C=Shawsheen Valley | D=31 | E=Billerica | F=478 | G=10170749.01 | H=8144307 | I=N/A | J=N/A
+r432: A=871295 | B=871 | C=Shawsheen Valley | D=48 | E=Burlington | F=143 | G=3042713.617 | H=2469946 | I=N/A | J=N/A
+r433: A=871342 | B=871 | C=Shawsheen Valley | D=295 | E=Tewksbury | F=350 | G=7447201.161 | H=6019277 | I=N/A | J=N/A
+r434: A=871999 | B=871 | C=Shawsheen Valley | D=342 | E=Wilmington | F=269 | G=5723706.035 | H=4722058 | I=N/A | J=N/A
+r435: A=872044 | B=871 | C=Shawsheen Valley | D=999 | E=Total | F=1293 | G=27512088.86 | H=22285956 | I=7202253 | J=29488209
+r436: A=872083 | B=872 | C=Southeastern | D=44 | E=Brockton | F=1136.658551 | G=26978464.03 | H=4961594 | I=N/A | J=N/A
+r437: A=872088 | B=872 | C=Southeastern | D=83 | E=East Bridgewater | F=94.05449275 | G=2232372.904 | H=1280562 | I=N/A | J=N/A
+r438: A=872099 | B=872 | C=Southeastern | D=88 | E=Easton | F=83.04811594 | G=1971137.777 | H=1622482 | I=N/A | J=N/A
+r439: A=872167 | B=872 | C=Southeastern | D=99 | E=Foxborough | F=44.02550725 | G=1044940.508 | H=862076 | I=N/A | J=N/A
+r440: A=872218 | B=872 | C=Southeastern | D=167 | E=Mansfield | F=81.04695652 | G=1923640.481 | H=1544705 | I=N/A | J=N/A
+r441: A=872266 | B=872 | C=Southeastern | D=218 | E=Norton | F=87.05043478 | G=2066132.368 | H=1658493 | I=N/A | J=N/A
+r442: A=872285 | B=872 | C=Southeastern | D=266 | E=Sharon | F=16.00927536 | G=379978.3667 | H=309179 | I=N/A | J=N/A
+r443: A=872323 | B=872 | C=Southeastern | D=285 | E=Stoughton | F=117.0678261 | G=2778591.806 | H=1566101 | I=N/A | J=N/A
+r444: A=872999 | B=872 | C=Southeastern | D=323 | E=West Bridgewater | F=67.03884058 | G=1591159.41 | H=978094 | I=N/A | J=N/A
+r445: A=873001 | B=872 | C=Southeastern | D=338 | E=Whitman | F=0 | G=0 | H=0 | I=N/A | J=N/A
+r446: A=873065 | B=872 | C=Southeastern | D=999 | E=Total | F=1726 | G=40966417.65 | H=14783286 | I=26183132 | J=40966418
+r447: A=873122 | B=873 | C=South Shore | D=1 | E=Abington | F=94 | G=2053390.744 | H=1190175 | I=N/A | J=N/A
+r448: A=873123 | B=873 | C=South Shore | D=65 | E=Cohasset | F=15 | G=327668.7357 | H=270327 | I=N/A | J=N/A
+r449: A=873171 | B=873 | C=South Shore | D=122 | E=Hanover | F=86 | G=1878634.085 | H=1548683 | I=N/A | J=N/A
+r450: A=873219 | B=873 | C=South Shore | D=123 | E=Hanson | F=74 | G=1616499.096 | H=1036139 | I=N/A | J=N/A
+r451: A=873251 | B=873 | C=South Shore | D=171 | E=Marshfield | F=67 | G=1463587.02 | H=1207459 | I=N/A | J=N/A
+r452: A=873264 | B=873 | C=South Shore | D=219 | E=Norwell | F=24 | G=524269.9772 | H=432523 | I=N/A | J=N/A
+r453: A=873338 | B=873 | C=South Shore | D=251 | E=Rockland | F=129 | G=2817951.127 | H=1364927 | I=N/A | J=N/A
+r454: A=873999 | B=873 | C=South Shore | D=264 | E=Scituate | F=65 | G=1419897.855 | H=1171416 | I=N/A | J=N/A
+r455: A=876017 | B=873 | C=South Shore | D=338 | E=Whitman | F=134 | G=2927174.039 | H=1421716 | I=N/A | J=N/A
+r456: A=876054 | B=873 | C=South Shore | D=999 | E=Total | F=688 | G=15029072.68 | H=9643365 | I=6073177 | J=15716542
+r457: A=876080 | B=876 | C=Southern Worcester | D=17 | E=Auburn | F=144 | G=3185160.787 | H=1811957 | I=N/A | J=N/A
+r458: A=876215 | B=876 | C=Southern Worcester | D=54 | E=Charlton | F=169 | G=3738140.091 | H=2382015 | I=N/A | J=N/A
+r459: A=876226 | B=876 | C=Southern Worcester | D=80 | E=Dudley | F=119 | G=2632181.484 | H=1022020 | I=N/A | J=N/A
+r460: A=876228 | B=876 | C=Southern Worcester | D=215 | E=North Brookfield | F=45 | G=995362.746 | H=441432 | I=N/A | J=N/A
+r461: A=876257 | B=876 | C=Southern Worcester | D=226 | E=Oxford | F=123 | G=2720658.172 | H=1476544 | I=N/A | J=N/A
+r462: A=876277 | B=876 | C=Southern Worcester | D=228 | E=Paxton | F=47.00000001 | G=1039601.09 | H=689747 | I=N/A | J=N/A
+r463: A=876280 | B=876 | C=Southern Worcester | D=257 | E=Rutland | F=84 | G=1858010.459 | H=856499 | I=N/A | J=N/A
+r464: A=876316 | B=876 | C=Southern Worcester | D=277 | E=Southbridge | F=209 | G=4622906.976 | H=1041889 | I=N/A | J=N/A
+r465: A=876999 | B=876 | C=Southern Worcester | D=280 | E=Spencer | F=135 | G=2986088.238 | H=1368849 | I=N/A | J=N/A
+r466: A=878101 | B=876 | C=Southern Worcester | D=316 | E=Webster | F=162 | G=3583305.886 | H=1368101 | I=N/A | J=N/A
+r467: A=878175 | B=876 | C=Southern Worcester | D=999 | E=Total | F=1237 | G=27361415.93 | H=12459053 | I=14902363 | J=27361416
+r468: A=878177 | B=878 | C=Tri County | D=101 | E=Franklin | F=186 | G=4097334.015 | H=3278827 | I=N/A | J=N/A
+r469: A=878187 | B=878 | C=Tri County | D=175 | E=Medfield | F=16 | G=352458.84 | H=290779 | I=N/A | J=N/A
+r470: A=878208 | B=878 | C=Tri County | D=177 | E=Medway | F=91 | G=2004609.652 | H=1510058 | I=N/A | J=N/A
+r471: A=878212 | B=878 | C=Tri County | D=187 | E=Millis | F=39 | G=859118.4224 | H=708773 | I=N/A | J=N/A
+r472: A=878238 | B=878 | C=Tri County | D=208 | E=Norfolk | F=51 | G=1123462.553 | H=899214 | I=N/A | J=N/A
+r473: A=878265 | B=878 | C=Tri County | D=212 | E=North Attleborough | F=227 | G=5000509.792 | H=3561425 | I=N/A | J=N/A
+r474: A=878269 | B=878 | C=Tri County | D=238 | E=Plainville | F=100 | G=2202867.75 | H=1803571 | I=N/A | J=N/A
+r475: A=878307 | B=878 | C=Tri County | D=265 | E=Seekonk | F=89 | G=1960552.297 | H=1489475 | I=N/A | J=N/A
+r476: A=878350 | B=878 | C=Tri County | D=269 | E=Sherborn | F=5.000000003 | G=110143.3876 | H=90868 | I=N/A | J=N/A
+r477: A=878999 | B=878 | C=Tri County | D=307 | E=Walpole | F=105 | G=2313011.137 | H=1874810 | I=N/A | J=N/A
+r478: A=879036 | B=878 | C=Tri County | D=350 | E=Wrentham | F=84 | G=1850408.91 | H=1513702 | I=N/A | J=N/A
+r479: A=879096 | B=878 | C=Tri County | D=999 | E=Total | F=993 | G=21874476.76 | H=17021502 | I=6259646 | J=23281148
+r480: A=879169 | B=879 | C=Upper Cape Cod | D=36 | E=Bourne | F=218.4898876 | G=4997923.404 | H=4123287 | I=N/A | J=N/A
+r481: A=879261 | B=879 | C=Upper Cape Cod | D=96 | E=Falmouth | F=208.4674157 | G=4768660.862 | H=3934145 | I=N/A | J=N/A
+r482: A=879310 | B=879 | C=Upper Cape Cod | D=169 | E=Marion | F=38.08539326 | G=871197.6575 | H=718738 | I=N/A | J=N/A
+r483: A=879999 | B=879 | C=Upper Cape Cod | D=261 | E=Sandwich | F=167.3752809 | G=3828684.442 | H=3158665 | I=N/A | J=N/A
+r484: A=885007 | B=879 | C=Upper Cape Cod | D=310 | E=Wareham | F=259.5820225 | G=5937899.824 | H=3723336 | I=N/A | J=N/A
+r485: A=885105 | B=879 | C=Upper Cape Cod | D=999 | E=Total | F=892 | G=20404366.19 | H=15658171 | I=4862780 | J=20520951
+r486: A=885116 | B=885 | C=Whittier | D=7 | E=Amesbury | F=108 | G=2430865.833 | H=1797032 | I=N/A | J=N/A
+r487: A=885128 | B=885 | C=Whittier | D=105 | E=Georgetown | F=65 | G=1463021.103 | H=1201019 | I=N/A | J=N/A
+r488: A=885144 | B=885 | C=Whittier | D=116 | E=Groveland | F=33 | G=742764.56 | H=554936 | I=N/A | J=N/A
+r489: A=885180 | B=885 | C=Whittier | D=128 | E=Haverhill | F=876 | G=19717022.87 | H=7448429 | I=N/A | J=N/A
+r490: A=885203 | B=885 | C=Whittier | D=144 | E=Ipswich | F=34 | G=765272.5771 | H=631350 | I=N/A | J=N/A
+r491: A=885204 | B=885 | C=Whittier | D=180 | E=Merrimac | F=39.00000001 | G=877812.662 | H=666034 | I=N/A | J=N/A
+r492: A=885254 | B=885 | C=Whittier | D=203 | E=Newbury | F=24 | G=540192.4073 | H=445659 | I=N/A | J=N/A
+r493: A=885259 | B=885 | C=Whittier | D=204 | E=Newburyport | F=26 | G=585208.4412 | H=482797 | I=N/A | J=N/A
+r494: A=885329 | B=885 | C=Whittier | D=254 | E=Rowley | F=19.00000001 | G=427652.3226 | H=350742 | I=N/A | J=N/A
+r495: A=885999 | B=885 | C=Whittier | D=259 | E=Salisbury | F=53 | G=1192924.899 | H=984163 | I=N/A | J=N/A
+r496: A=910003 | B=885 | C=Whittier | D=329 | E=West Newbury | F=11 | G=247588.1867 | H=196543 | I=N/A | J=N/A
+r497: A=910016 | B=885 | C=Whittier | D=999 | E=Total | F=1288 | G=28990325.86 | H=14758704 | I=14231622 | J=28990326
+r498: A=910027 | B=910 | C=Bristol County | D=3 | E=Acushnet | F=23 | G=504220.1496 | H=304801 | I=N/A | J=N/A
+r499: A=910072 | B=910 | C=Bristol County | D=16 | E=Attleboro | F=25 | G=548065.38 | H=243815 | I=N/A | J=N/A
+r500: A=910076 | B=910 | C=Bristol County | D=27 | E=Berkley | F=21 | G=460374.9192 | H=285466 | I=N/A | J=N/A
+r501: A=910088 | B=910 | C=Bristol County | D=72 | E=Dartmouth | F=17 | G=372684.4584 | H=307465 | I=N/A | J=N/A
+r502: A=910094 | B=910 | C=Bristol County | D=76 | E=Dighton | F=33 | G=723446.3016 | H=399189 | I=N/A | J=N/A
+r503: A=910095 | B=910 | C=Bristol County | D=88 | E=Easton | F=7.999999999 | G=175380.9216 | H=144360 | I=N/A | J=N/A
+r504: A=910102 | B=910 | C=Bristol County | D=94 | E=Fairhaven | F=27 | G=591910.6105 | H=383486 | I=N/A | J=N/A
+r505: A=910167 | B=910 | C=Bristol County | D=95 | E=Fall River | F=56 | G=1227666.451 | H=193833 | I=N/A | J=N/A
+r506: A=910201 | B=910 | C=Bristol County | D=102 | E=Freetown | F=28 | G=613833.2256 | H=449750 | I=N/A | J=N/A
+r507: A=910212 | B=910 | C=Bristol County | D=167 | E=Mansfield | F=7.999999999 | G=175380.9216 | H=140833 | I=N/A | J=N/A
+r508: A=910218 | B=910 | C=Bristol County | D=201 | E=New Bedford | F=55 | G=1205743.836 | H=165833 | I=N/A | J=N/A
+r509: A=910245 | B=910 | C=Bristol County | D=212 | E=North Attleborough | F=9.999999999 | G=219226.152 | H=156136 | I=N/A | J=N/A
+r510: A=910247 | B=910 | C=Bristol County | D=218 | E=Norton | F=13 | G=284993.9976 | H=228766 | I=N/A | J=N/A
+r511: A=910265 | B=910 | C=Bristol County | D=245 | E=Raynham | F=17 | G=372684.4584 | H=225185 | I=N/A | J=N/A
+r512: A=910273 | B=910 | C=Bristol County | D=247 | E=Rehoboth | F=44 | G=964595.0688 | H=795791 | I=N/A | J=N/A
+r513: A=910292 | B=910 | C=Bristol County | D=265 | E=Seekonk | F=9.999999999 | G=219226.152 | H=166551 | I=N/A | J=N/A
+r514: A=910293 | B=910 | C=Bristol County | D=273 | E=Somerset | F=30 | G=657678.456 | H=373295 | I=N/A | J=N/A
+r515: A=910331 | B=910 | C=Bristol County | D=292 | E=Swansea | F=20 | G=438452.304 | H=297579 | I=N/A | J=N/A
+r516: A=910999 | B=910 | C=Bristol County | D=293 | E=Taunton | F=48 | G=1052285.53 | H=333752 | I=N/A | J=N/A
+r517: A=915018 | B=910 | C=Bristol County | D=331 | E=Westport | F=30 | G=657678.456 | H=526388 | I=N/A | J=N/A
+r518: A=915025 | B=910 | C=Bristol County | D=999 | E=Total | F=523 | G=11465527.75 | H=6122274 | I=5343254 | J=11465528
+r519: A=915040 | B=915 | C=Norfolk County | D=18 | E=Avon | F=4 | G=92505.204 | H=54327 | I=N/A | J=N/A
+r520: A=915046 | B=915 | C=Norfolk County | D=25 | E=Bellingham | F=15 | G=346894.5151 | H=236915 | I=N/A | J=N/A
+r521: A=915050 | B=915 | C=Norfolk County | D=40 | E=Braintree | F=21 | G=485652.3211 | H=379572 | I=N/A | J=N/A
+r522: A=915065 | B=915 | C=Norfolk County | D=46 | E=Brookline | F=0 | G=0 | H=0 | I=N/A | J=N/A
+r523: A=915073 | B=915 | C=Norfolk County | D=50 | E=Canton | F=9.999999999 | G=231263.01 | H=186204 | I=N/A | J=N/A
+r524: A=915078 | B=915 | C=Norfolk County | D=65 | E=Cohasset | F=0 | G=0 | H=0 | I=N/A | J=N/A
+r525: A=915099 | B=915 | C=Norfolk County | D=73 | E=Dedham | F=13 | G=300641.913 | H=248030 | I=N/A | J=N/A
+r526: A=915101 | B=915 | C=Norfolk County | D=78 | E=Dover | F=3 | G=69378.903 | H=57238 | I=N/A | J=N/A
+r527: A=915133 | B=915 | C=Norfolk County | D=99 | E=Foxborough | F=9.999999999 | G=231263.01 | H=190792 | I=N/A | J=N/A
+r528: A=915175 | B=915 | C=Norfolk County | D=101 | E=Franklin | F=17 | G=393147.1171 | H=314610 | I=N/A | J=N/A
+r529: A=915177 | B=915 | C=Norfolk County | D=133 | E=Holbrook | F=8.999999999 | G=208136.709 | H=94931 | I=N/A | J=N/A
+r530: A=915187 | B=915 | C=Norfolk County | D=175 | E=Medfield | F=3 | G=69378.903 | H=57238 | I=N/A | J=N/A
+r531: A=915189 | B=915 | C=Norfolk County | D=177 | E=Medway | F=12 | G=277515.612 | H=209050 | I=N/A | J=N/A
+r532: A=915199 | B=915 | C=Norfolk County | D=187 | E=Millis | F=11 | G=254389.311 | H=209871 | I=N/A | J=N/A
+r533: A=915208 | B=915 | C=Norfolk County | D=189 | E=Milton | F=7.999999999 | G=185010.408 | H=148019 | I=N/A | J=N/A
+r534: A=915220 | B=915 | C=Norfolk County | D=199 | E=Needham | F=0.9999999999 | G=23126.301 | H=19079 | I=N/A | J=N/A
+r535: A=915238 | B=915 | C=Norfolk County | D=208 | E=Norfolk | F=14 | G=323768.2141 | H=259143 | I=N/A | J=N/A
+r536: A=915243 | B=915 | C=Norfolk County | D=220 | E=Norwood | F=17 | G=393147.1171 | H=280874 | I=N/A | J=N/A
+r537: A=915244 | B=915 | C=Norfolk County | D=238 | E=Plainville | F=6.999999999 | G=161884.107 | H=132541 | I=N/A | J=N/A
+r538: A=915266 | B=915 | C=Norfolk County | D=243 | E=Quincy | F=9.999999999 | G=231263.01 | H=181061 | I=N/A | J=N/A
+r539: A=915285 | B=915 | C=Norfolk County | D=244 | E=Randolph | F=9.999999999 | G=231263.01 | H=114643 | I=N/A | J=N/A
+r540: A=915307 | B=915 | C=Norfolk County | D=266 | E=Sharon | F=9.999999999 | G=231263.01 | H=188173 | I=N/A | J=N/A
+r541: A=915317 | B=915 | C=Norfolk County | D=285 | E=Stoughton | F=6.999999999 | G=161884.107 | H=91243 | I=N/A | J=N/A
+r542: A=915335 | B=915 | C=Norfolk County | D=307 | E=Walpole | F=19 | G=439399.7191 | H=356155 | I=N/A | J=N/A
+r543: A=915336 | B=915 | C=Norfolk County | D=317 | E=Wellesley | F=2 | G=46252.602 | H=38158 | I=N/A | J=N/A
+r544: A=915350 | B=915 | C=Norfolk County | D=335 | E=Westwood | F=4 | G=92505.204 | H=75886 | I=N/A | J=N/A
+r545: A=915999 | B=915 | C=Norfolk County | D=336 | E=Weymouth | F=25 | G=578157.5251 | H=439624 | I=N/A | J=N/A
+r546: B=915 | C=Norfolk County | D=350 | E=Wrentham | F=8.999999999 | G=208136.709 | H=170263 | I=N/A | J=N/A
+r547: B=915 | C=Norfolk County | D=999 | E=Total | F=271 | G=6267227.572 | H=4733640 | I=1574815 | J=6308455
+r548: (blank)
+r549: B=End of Worksheet

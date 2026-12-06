@@ -1,0 +1,25 @@
+{
+ "id": "oh_odjfs_lmi_long_term_industry_projections_2032",
+ "answers": [
+  {
+   "id": "oh_odjfs_lmi_long_term_industry_projections_2032#1",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('oh_odjfs_lmi_long_term_industry_projections_2032.xlsx', sheet_name='Industry Growth', header=None)\n# Header is in row index 1 (Excel row 2)\ndf.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[1]]\ndata = df.iloc[2:32].copy()  # 30 industries\nchange_col = [c for c in data.columns if 'Change in Employment' in c][0]\ndata[change_col] = pd.to_numeric(data[change_col], errors='coerce')\nresult = int((data[change_col] >= 2000).sum())"
+  },
+  {
+   "id": "oh_odjfs_lmi_long_term_industry_projections_2032#2",
+   "answer": "57880",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('oh_odjfs_lmi_long_term_industry_projections_2032.xlsx', sheet_name='Industry Growth', header=None)\ndf.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[1]]\ndata = df.iloc[2:32].copy()\npct_col = [c for c in data.columns if 'Percent Change' in c][0]\nemp_col = [c for c in data.columns if '2022' in c and 'Annual' in c][0]\ndata[pct_col] = pd.to_numeric(data[pct_col], errors='coerce')\ndata[emp_col] = pd.to_numeric(data[emp_col], errors='coerce')\nresult = int(data[data[pct_col] >= 0.20][emp_col].sum())"
+  },
+  {
+   "id": "oh_odjfs_lmi_long_term_industry_projections_2032#4",
+   "answer": "49079",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('oh_odjfs_lmi_long_term_industry_projections_2032.xlsx', sheet_name='Industry New Jobs', header=None)\ndf.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[1]]\ndata = df.iloc[2:32].copy()\nchange_col = [c for c in data.columns if 'Change in Employment' in c][0]\ndata[change_col] = pd.to_numeric(data[change_col], errors='coerce')\nresult = int(data[data[change_col] >= 5000][change_col].sum())"
+  },
+  {
+   "id": "oh_odjfs_lmi_long_term_industry_projections_2032#5",
+   "answer": "[\"Other Electrical Equipment and Component Manufacturing\", \"Educational Support Services\", \"Local Messengers and Local Delivery\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('oh_odjfs_lmi_long_term_industry_projections_2032.xlsx', sheet_name='Industry Growth', header=None)\ndf.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[1]]\ndata = df.iloc[2:32].copy()\nind_col = [c for c in data.columns if 'Industry' in c][0]\npct_col = [c for c in data.columns if 'Percent Change' in c][0]\ndata[pct_col] = pd.to_numeric(data[pct_col], errors='coerce')\ntop_3 = data.sort_values(by=pct_col, ascending=False).head(3)\nresult = [str(x).strip() for x in top_3[ind_col].tolist()]"
+  }
+ ]
+}

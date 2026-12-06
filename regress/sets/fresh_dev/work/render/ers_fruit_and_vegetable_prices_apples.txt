@@ -1,0 +1,16 @@
+FILE ers_fruit_and_vegetable_prices_apples.xlsx (Excel workbook) with 1 sheet(s): ["Apples "]
+
+### Sheet "Apples ": 12 rows x 7 columns (Excel rows 1..12, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=Apples—Average retail price per pound or pint and per cup equivalent, 2023 (U.S. dollars)
+r2: A=Form | B=Average retail price | C=Average retail price unit of measure | D=Preparation yield factor | E=Size of a cup equivalent | F=Cup equivalent unit of measure | G=Average price per cup equivalent
+r3: A=Fresh1 | B=1.86093095 | C=per pound | D=0.9 | E=0.2425084884 | F=Pounds | G=0.5014350575
+r4: A=Applesauce2 | B=1.208099427 | C=per pound | D=1 | E=0.5401325424 | F=Pounds | G=0.6525338151
+r5: A=Juice, ready to drink3 | B=0.9511150638 | C=per pint (16 fluid ounces ready to drink) | D=1 | E=0.5 | F=Pints | G=0.4755575319
+r6: A=Juice, frozen4 | B=2.668334171 | C=per pint (16 fluid ounces concentrate) | D=4 | E=0.5 | F=Pints | G=0.3335417714
+r7: A=1USDA, Agricultural Research Service’s (ARS) National Nutrient Database for Standard Refer...
+r8: A=2Excludes applesauce packed in individual containers that are 4 ounces in size or smaller....
+r9: A=3Includes refrigerated and unrefrigerated juice.
+r10: A=4Includes juice sold as frozen concentrate. The consumer reconstitutes this juice after pu...
+r11: A=Source: USDA, Economic Research Service calculations using 2023 Circana OmniMarket Core Ou...
+r12: A=Contact: Hayden Stewart or Jeffrey Hyman.

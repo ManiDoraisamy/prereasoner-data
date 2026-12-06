@@ -1,0 +1,94 @@
+{
+ "id": "eia_refinery_capacity_by_refinery_2026",
+ "file": "eia_refinery_capacity_by_refinery_2026.xlsx",
+ "questions": [
+  {
+   "question": "how many capacity listings are reported for padd 1?",
+   "sheet": "refcap26",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "204",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\nresult = int((df['PADD'].astype(str) == '1').sum())",
+   "qid": "eia_refinery_capacity_by_refinery_2026#1",
+   "pass1": true,
+   "result": 204,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total current year downstream charge capacity in stream day barrels for american refining group",
+   "sheet": "refcap26",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10900",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\nsub = df[(df['CORPORATION'] == 'AMERICAN REFINING GROUP INC') &\n         (df['SUPPLY'] == 'Downstream Charge Capacity, Current Year (barrels per stream day)')]\nresult = int(sub['QUANTITY'].sum())",
+   "qid": "eia_refinery_capacity_by_refinery_2026#2",
+   "pass1": true,
+   "result": 10900,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average current year stream-day charge capacity of desulfurization units at american refining group",
+   "sheet": "refcap26",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4350",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\nsub = df[(df['CORPORATION'] == 'AMERICAN REFINING GROUP INC') &\n         (df['PRODUCT'].str.contains('DESULFURIZATION', na=False)) &\n         (df['SUPPLY'] == 'Downstream Charge Capacity, Current Year (barrels per stream day)')]\nresult = int(sub['QUANTITY'].mean())",
+   "qid": "eia_refinery_capacity_by_refinery_2026#3",
+   "pass1": true,
+   "result": 4350,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total current-year production capacity in barrels per stream day across all reported products for American Refining Group's Bradford refinery?",
+   "sheet": "refcap26",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4285",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\nsub = df[(df['CORPORATION'] == 'AMERICAN REFINING GROUP INC') &\n         (df['SUPPLY'].str.startswith('Production Capacity, Current Year'))]\nresult = int(sub['QUANTITY'].sum())",
+   "qid": "eia_refinery_capacity_by_refinery_2026#4",
+   "pass1": true,
+   "result": 4285,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three states have the largest number of refinery capacity listings in the report?",
+   "sheet": "refcap26",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Texas\", \"Louisiana\", \"California\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\nresult = df['STATE_NAME'].value_counts().nlargest(3).index.tolist()",
+   "qid": "eia_refinery_capacity_by_refinery_2026#5",
+   "pass1": true,
+   "result": [
+    "Texas",
+    "Louisiana",
+    "California"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Oklahoma and Illinois, which state has a higher number of refinery capacity entries?",
+   "sheet": "refcap26",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Oklahoma",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\nok = (df['STATE_NAME'] == 'Oklahoma').sum()\nil = (df['STATE_NAME'] == 'Illinois').sum()\nresult = 'Oklahoma' if ok > il else 'Illinois'",
+   "qid": "eia_refinery_capacity_by_refinery_2026#6",
+   "pass1": true,
+   "result": "Oklahoma",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

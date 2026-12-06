@@ -1,0 +1,24 @@
+{
+ "file": "nv_tax_taxable_sales_2026_09.xlsx",
+ "sheets": [
+  {
+   "name": "SEPT 2026 COUNTY SUMMARY",
+   "rows": 20,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "SEPT 2026 NAICS SUMMARY",
+   "rows": 98,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "SEPT 2026 NAICS BY COUNTY",
+   "rows": 1508,
+   "cols": 9,
+   "shown_whole": false
+  }
+ ],
+ "chars": 30401
+}

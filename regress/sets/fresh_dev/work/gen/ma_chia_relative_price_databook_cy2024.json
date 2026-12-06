@@ -1,0 +1,66 @@
+{
+ "id": "ma_chia_relative_price_databook_cy2024",
+ "file": "ma_chia_relative_price_databook_cy2024.xlsx",
+ "questions": [
+  {
+   "question": "What was the total number of commercial inpatient discharges in 2024 across all acute hospitals affiliated with Mass General Brigham?",
+   "sheet": "A - S-RP",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "44916",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='A - S-RP')\ncol_sys = [c for c in df.columns if 'Hospital System' in str(c)][0]\ncol_dis = [c for c in df.columns if 'Inpatient Discharges' in str(c)][0]\nresult = int(df[df[col_sys] == 'Mass General Brigham'][col_dis].sum())",
+   "qid": "ma_chia_relative_price_databook_cy2024#1"
+  },
+  {
+   "question": "mean statewide relative price for teaching hospitals in 2024",
+   "sheet": "A - S-RP",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "0.955",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='A - S-RP')\ncol_cohort = [c for c in df.columns if 'Cohort' in str(c)][0]\ncol_srp = [c for c in df.columns if c == 'Statewide (Cross-Payer) RP'][0]\nteaching = df[df[col_cohort] == 'Teaching Hospital']\nresult = round(float(teaching[col_srp].mean()), 3)",
+   "qid": "ma_chia_relative_price_databook_cy2024#2"
+  },
+  {
+   "question": "count of acute hospitals in the beth israel lahey health system in 2024",
+   "sheet": "A - S-RP",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='A - S-RP')\ncol_sys = [c for c in df.columns if 'Hospital System' in str(c)][0]\nresult = int((df[col_sys] == 'Beth Israel Lahey Health').sum())",
+   "qid": "ma_chia_relative_price_databook_cy2024#3"
+  },
+  {
+   "question": "What was the total number of commercial acute hospital inpatient discharges across all relative price quartiles in 2024?",
+   "sheet": "B - Inpatient S-RP Quartile",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "195069",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='B - Inpatient S-RP Quartile')\ncol_yr = [c for c in df.columns if 'Year' in str(c)][0]\ncol_dis = [c for c in df.columns if 'Discharges' in str(c)][0]\nresult = int(df[df[col_yr] == 2024][col_dis].sum())",
+   "qid": "ma_chia_relative_price_databook_cy2024#4"
+  },
+  {
+   "question": "Which three acute hospitals had the highest commercial statewide relative prices in Massachusetts in 2024?",
+   "sheet": "A - S-RP",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Nantucket Cottage Hospital\", \"Dana-Farber Cancer Institute\", \"Martha's Vineyard Hospital\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='A - S-RP')\ncol_hosp = [c for c in df.columns if c == 'Hospital'][0]\ncol_srp = [c for c in df.columns if c == 'Statewide (Cross-Payer) RP'][0]\ntop3 = df.sort_values(by=col_srp, ascending=False).head(3)\nresult = top3[col_hosp].tolist()",
+   "qid": "ma_chia_relative_price_databook_cy2024#5"
+  },
+  {
+   "question": "in 2024, which had a higher commercial statewide relative price, falmouth hospital or cape cod hospital",
+   "sheet": "A - S-RP",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Falmouth Hospital",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='A - S-RP')\ncol_hosp = [c for c in df.columns if c == 'Hospital'][0]\ncol_srp = [c for c in df.columns if c == 'Statewide (Cross-Payer) RP'][0]\nsub = df[df[col_hosp].isin(['Falmouth Hospital', 'Cape Cod Hospital'])]\nresult = str(sub.sort_values(by=col_srp, ascending=False).iloc[0][col_hosp])",
+   "qid": "ma_chia_relative_price_databook_cy2024#6"
+  }
+ ]
+}

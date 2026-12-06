@@ -1,0 +1,94 @@
+{
+ "id": "ia_doe_district_enrollment_projections_2027_2031",
+ "file": "ia_doe_district_enrollment_projections_2027_2031.xlsx",
+ "questions": [
+  {
+   "question": "number of districts with 2025-26 certified enrollment over 10,000",
+   "sheet": "Dist_Proj_27to31",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if 'District Name' in [str(x).strip() for x in row.values]:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['District Name'].notna() & (data['District Name'] != 'State Total')]\ncol_2025 = [c for c in data.columns if '2025-26' in c][0]\ndata[col_2025] = pd.to_numeric(data[col_2025], errors='coerce')\nresult = int((data[col_2025] > 10000).sum())",
+   "qid": "ia_doe_district_enrollment_projections_2027_2031#1",
+   "pass1": true,
+   "result": 8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total 2025-26 certified enrollment for black hawk county",
+   "sheet": "Dist_Proj_27to31",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "17933.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if 'District Name' in [str(x).strip() for x in row.values]:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['District Name'].notna() & (data['District Name'] != 'State Total')]\ncol_2025 = [c for c in data.columns if '2025-26' in c][0]\ncol_county = [c for c in data.columns if 'County Name' in c][0]\ndata[col_2025] = pd.to_numeric(data[col_2025], errors='coerce')\nbh = data[data[col_county].str.strip() == 'Black Hawk']\nresult = round(float(bh[col_2025].sum()), 1)",
+   "qid": "ia_doe_district_enrollment_projections_2027_2031#2",
+   "pass1": true,
+   "result": 17933.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average certified enrollment in 2025-26 across public school districts located in Buena Vista County?",
+   "sheet": "Dist_Proj_27to31",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "914.76",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if 'District Name' in [str(x).strip() for x in row.values]:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['District Name'].notna() & (data['District Name'] != 'State Total')]\ncol_2025 = [c for c in data.columns if '2025-26' in c][0]\ncol_county = [c for c in data.columns if 'County Name' in c][0]\ndata[col_2025] = pd.to_numeric(data[col_2025], errors='coerce')\nbv = data[data[col_county].str.strip() == 'Buena Vista']\nresult = round(float(bv[col_2025].mean()), 2)",
+   "qid": "ia_doe_district_enrollment_projections_2027_2031#3",
+   "pass1": true,
+   "result": 914.76,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total projected certified enrollment for the 2030-31 school year across all public school districts in Dallas County?",
+   "sheet": "Dist_Proj_27to31",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "25919.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if 'District Name' in [str(x).strip() for x in row.values]:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['District Name'].notna() & (data['District Name'] != 'State Total')]\ncol_2030 = [c for c in data.columns if '2030-31' in c][0]\ncol_county = [c for c in data.columns if 'County Name' in c][0]\ndata[col_2030] = pd.to_numeric(data[col_2030], errors='coerce')\ndallas = data[data[col_county].str.strip() == 'Dallas']\nresult = round(float(dallas[col_2030].sum()), 1)",
+   "qid": "ia_doe_district_enrollment_projections_2027_2031#4",
+   "pass1": true,
+   "result": 25919.2,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 districts by projected 2030-31 enrollment",
+   "sheet": "Dist_Proj_27to31",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Des Moines Independent Comm School District\", \"Waukee Comm School District\", \"Cedar Rapids Comm School District\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if 'District Name' in [str(x).strip() for x in row.values]:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['District Name'].notna() & (data['District Name'] != 'State Total')]\ncol_2030 = [c for c in data.columns if '2030-31' in c][0]\ndata[col_2030] = pd.to_numeric(data[col_2030], errors='coerce')\ntop3 = data.sort_values(by=col_2030, ascending=False).head(3)\nresult = top3['District Name'].tolist()",
+   "qid": "ia_doe_district_enrollment_projections_2027_2031#5",
+   "pass1": true,
+   "result": [
+    "Des Moines Independent Comm School District",
+    "Waukee Comm School District",
+    "Cedar Rapids Comm School District"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Waukee Comm School District and Cedar Rapids Comm School District, which had higher certified enrollment in 2025-26?",
+   "sheet": "Dist_Proj_27to31",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Cedar Rapids Comm School District",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if 'District Name' in [str(x).strip() for x in row.values]:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ncol_2025 = [c for c in data.columns if '2025-26' in c][0]\ndata[col_2025] = pd.to_numeric(data[col_2025], errors='coerce')\nd1 = data[data['District Name'] == 'Waukee Comm School District'][col_2025].values[0]\nd2 = data[data['District Name'] == 'Cedar Rapids Comm School District'][col_2025].values[0]\nresult = 'Cedar Rapids Comm School District' if d2 > d1 else 'Waukee Comm School District'",
+   "qid": "ia_doe_district_enrollment_projections_2027_2031#6",
+   "pass1": true,
+   "result": "Cedar Rapids Comm School District",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

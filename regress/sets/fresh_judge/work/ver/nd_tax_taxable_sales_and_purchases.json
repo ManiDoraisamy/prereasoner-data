@@ -1,0 +1,40 @@
+{
+ "id": "nd_tax_taxable_sales_and_purchases",
+ "answers": [
+  {
+   "id": "nd_tax_taxable_sales_and_purchases#4",
+   "answer": "1669948047",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nd_tax_taxable_sales_and_purchases.xlsx', sheet_name='County Detail', header=None)\n\n# Find the column for 2026 Q2 Taxable Sales\nq_col = None\nfor col in range(df.shape[1]):\n    val_r0 = str(df.iloc[0, col]).strip()\n    val_r1 = str(df.iloc[1, col]).strip()\n    if ('2026 Q2' in val_r0 or '2026 Q2' in str(df.iloc[0, col-1] if col > 0 else '')) and 'Taxable Sales' in val_r1:\n        q_col = col\n        break\n\nif q_col is None:\n    q_col = 1\n\ncounties = ['CASS', 'BURLEIGH', 'GRAND FORKS']\nmask = df[0].astype(str).str.strip().str.upper().isin(counties)\nresult = int(pd.to_numeric(df.loc[mask, q_col]).sum())"
+  },
+  {
+   "id": "nd_tax_taxable_sales_and_purchases#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nd_tax_taxable_sales_and_purchases.xlsx', sheet_name='County Overview', header=None)\n\ncol_2026_q1 = None\nfor c in range(df.shape[1]):\n    if '2026 Q1' in str(df.iloc[0, c]):\n        col_2026_q1 = c\n        break\n\ncass_total = float(df[df[0].astype(str).str.strip().str.upper() == 'CASS'][col_2026_q1].iloc[0])\nburleigh_total = float(df[df[0].astype(str).str.strip().str.upper() == 'BURLEIGH'][col_2026_q1].iloc[0])\n\nresult = 'yes' if cass_total > burleigh_total else 'no'"
+  },
+  {
+   "id": "nd_tax_taxable_sales_and_purchases#6",
+   "answer": "[\"FARGO\", \"BISMARCK\", \"WILLISTON\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nd_tax_taxable_sales_and_purchases.xlsx', sheet_name='City Overview', header=None)\n\ncol_2026_q2 = None\nfor c in range(df.shape[1]):\n    if '2026 Q2' in str(df.iloc[0, c]):\n        col_2026_q2 = c\n        break\n\nexclude = ['CONSOLIDATED', 'OUT-OF-STATE', 'REMAINING CITIES', 'CITY / GROUP', 'FILING QUARTER']\nmask = ~df[0].astype(str).str.strip().str.upper().isin(exclude)\ncities_df = df[mask].copy()\ncities_df = cities_df[pd.to_numeric(cities_df[col_2026_q2], errors='coerce').notnull()]\ncities_df['val'] = pd.to_numeric(cities_df[col_2026_q2])\n\ntop3 = cities_df.sort_values(by='val', ascending=False).head(3)\nresult = top3[0].astype(str).str.strip().tolist()"
+  },
+  {
+   "id": "nd_tax_taxable_sales_and_purchases#7",
+   "answer": "24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nd_tax_taxable_sales_and_purchases.xlsx', sheet_name='County % Change Annual', header=None)\ncol_2024 = None\nfor c in range(len(df.columns)):\n    if str(df.iloc[0, c]).strip() in ['2024', '2024.0']:\n        col_2024 = c\n        break\n\ncounties_df = df.iloc[2:].copy()\nexclude = ['CONSOLIDATED', 'OUT-OF-STATE', 'TOTAL', 'COUNTY / GROUP']\ncounties_df = counties_df[~counties_df[0].astype(str).str.strip().str.upper().isin(exclude)]\ncounties_df[col_2024] = pd.to_numeric(counties_df[col_2024], errors='coerce')\nresult = int((counties_df[col_2024] > 50000000).sum())"
+  },
+  {
+   "id": "nd_tax_taxable_sales_and_purchases#8",
+   "answer": "2804618226",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nd_tax_taxable_sales_and_purchases.xlsx', sheet_name='City Overview', header=None)\ncol_2026_q2 = None\nfor c in range(len(df.columns)):\n    if str(df.iloc[0, c]).strip() == '2026 Q2':\n        col_2026_q2 = c\n        break\n\ncities_df = df.iloc[2:].copy()\nexclude = ['CONSOLIDATED', 'OUT-OF-STATE', 'REMAINING CITIES', 'TOTAL', 'CITY / GROUP']\ncities_df = cities_df[~cities_df[0].astype(str).str.strip().str.upper().isin(exclude)]\ncities_df[col_2026_q2] = pd.to_numeric(cities_df[col_2026_q2], errors='coerce')\nresult = int(cities_df[cities_df[col_2026_q2] > 100000000][col_2026_q2].sum())"
+  },
+  {
+   "id": "nd_tax_taxable_sales_and_purchases#9",
+   "answer": "266814725",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nd_tax_taxable_sales_and_purchases.xlsx', sheet_name='County % Change Annual', header=None)\ncol_2024 = None\nfor c in range(len(df.columns)):\n    if str(df.iloc[0, c]).strip() in ['2024', '2024.0']:\n        col_2024 = c\n        break\n\ncounties_df = df.iloc[2:].copy()\nexclude = ['CONSOLIDATED', 'OUT-OF-STATE', 'TOTAL', 'COUNTY / GROUP']\ncounties_df = counties_df[~counties_df[0].astype(str).str.strip().str.upper().isin(exclude)]\ncounties_df[col_2024] = pd.to_numeric(counties_df[col_2024], errors='coerce')\nresult = int(round(counties_df[col_2024].mean()))"
+  },
+  {
+   "id": "nd_tax_taxable_sales_and_purchases#10",
+   "answer": "2707222558",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nd_tax_taxable_sales_and_purchases.xlsx', sheet_name='County Detail', header=None)\ncol_target = None\ncurrent_qtr = None\nfor c in range(len(df.columns)):\n    val0 = df.iloc[0, c]\n    if pd.notna(val0) and str(val0).strip() != '':\n        current_qtr = str(val0).strip()\n    val1 = str(df.iloc[1, c]).strip()\n    if current_qtr == '2025 Q1' and val1 == 'Taxable Sales':\n        col_target = c\n        break\n\ncounties_df = df.iloc[2:].copy()\nexclude = ['CONSOLIDATED', 'OUT-OF-STATE', 'TOTAL', 'COUNTY / GROUP']\ncounties_df = counties_df[~counties_df[0].astype(str).str.strip().str.upper().isin(exclude)]\ncounties_df[col_target] = pd.to_numeric(counties_df[col_target], errors='coerce')\nresult = int(counties_df[col_target].sum())"
+  }
+ ]
+}

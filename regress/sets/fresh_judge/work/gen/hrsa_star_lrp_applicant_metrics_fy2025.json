@@ -1,0 +1,66 @@
+{
+ "id": "hrsa_star_lrp_applicant_metrics_fy2025",
+ "file": "hrsa_star_lrp_applicant_metrics_fy2025.xlsx",
+ "questions": [
+  {
+   "question": "How many states or territories had at least 10 STAR LRP awards in FY 2025?",
+   "sheet": "Applicant Site Information",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hrsa_star_lrp_applicant_metrics_fy2025.xlsx', sheet_name='Applicant Site Information', header=None)\n# State data starts at row index 3 (Excel row 4) to 57 (Excel row 58)\n# Column F (index 5) is state code, Column H (index 7) is awarded\nstate_df = df.iloc[3:58, [5, 7]].dropna()\nstate_df.columns = ['state', 'awarded']\nstate_df['awarded'] = pd.to_numeric(state_df['awarded'], errors='coerce')\nresult = int((state_df['awarded'] >= 10).sum())",
+   "qid": "hrsa_star_lrp_applicant_metrics_fy2025#1"
+  },
+  {
+   "question": "total eligible star lrp applications from states that received zero awards",
+   "sheet": "Applicant Site Information",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "489",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hrsa_star_lrp_applicant_metrics_fy2025.xlsx', sheet_name='Applicant Site Information', header=None)\nstate_df = df.iloc[3:58, [5, 6, 7]].dropna()\nstate_df.columns = ['state', 'submitted', 'awarded']\nstate_df['submitted'] = pd.to_numeric(state_df['submitted'], errors='coerce')\nstate_df['awarded'] = pd.to_numeric(state_df['awarded'], errors='coerce')\nresult = int(state_df[state_df['awarded'] == 0]['submitted'].sum())",
+   "qid": "hrsa_star_lrp_applicant_metrics_fy2025#2"
+  },
+  {
+   "question": "Among all specialties listed under Nurse Practitioner, what was the average number of submitted eligible applicants?",
+   "sheet": "Applicant Information",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "67.83333333333333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hrsa_star_lrp_applicant_metrics_fy2025.xlsx', sheet_name='Applicant Information', header=None)\n# Nurse Practitioner specialties are rows 56 to 61 (index 55 to 60)\nnp_specs = df.iloc[55:61, [1, 2]]\nnp_specs.columns = ['specialty', 'submitted']\nnp_specs['submitted'] = pd.to_numeric(np_specs['submitted'], errors='coerce')\nresult = float(np_specs['submitted'].mean())",
+   "qid": "hrsa_star_lrp_applicant_metrics_fy2025#3"
+  },
+  {
+   "question": "total awards across site types with more than 100 eligible applications",
+   "sheet": "Applicant Site Information",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "262",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hrsa_star_lrp_applicant_metrics_fy2025.xlsx', sheet_name='Applicant Site Information', header=None)\n# Site types are rows 36 to 50 (index 35 to 49)\nsite_types = df.iloc[35:50, [0, 1, 2]].dropna()\nsite_types.columns = ['site_type', 'submitted', 'awarded']\nsite_types['submitted'] = pd.to_numeric(site_types['submitted'], errors='coerce')\nsite_types['awarded'] = pd.to_numeric(site_types['awarded'], errors='coerce')\nresult = int(site_types[site_types['submitted'] > 100]['awarded'].sum())",
+   "qid": "hrsa_star_lrp_applicant_metrics_fy2025#4"
+  },
+  {
+   "question": "Which three states had the highest number of STAR LRP awards in FY 2025?",
+   "sheet": "Applicant Site Information",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"OH\", \"KY\", \"MD\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hrsa_star_lrp_applicant_metrics_fy2025.xlsx', sheet_name='Applicant Site Information', header=None)\nstate_df = df.iloc[3:58, [5, 7]].dropna()\nstate_df.columns = ['state', 'awarded']\nstate_df['awarded'] = pd.to_numeric(state_df['awarded'], errors='coerce')\ntop3 = state_df.sort_values(by='awarded', ascending=False).head(3)\nresult = top3['state'].tolist()",
+   "qid": "hrsa_star_lrp_applicant_metrics_fy2025#5"
+  },
+  {
+   "question": "more awards for rural sites or non-rural sites?",
+   "sheet": "Applicant Site Information",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Not Rural",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hrsa_star_lrp_applicant_metrics_fy2025.xlsx', sheet_name='Applicant Site Information', header=None)\nrural_row = df[df[0] == 'Rural'].iloc[0]\nnot_rural_row = df[df[0] == 'Not Rural'].iloc[0]\nresult = 'Rural' if float(rural_row[2]) > float(not_rural_row[2]) else 'Not Rural'",
+   "qid": "hrsa_star_lrp_applicant_metrics_fy2025#6"
+  }
+ ]
+}

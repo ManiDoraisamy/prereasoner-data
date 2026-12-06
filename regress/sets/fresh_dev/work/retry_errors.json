@@ -19,5 +19,9 @@
  "nsf_sed_doctorates_by_field_and_citizenship#8": "IndexError: list index out of range",
  "nsf_sed_doctorates_by_field_and_citizenship#10": "IndexError: list index out of range",
  "nsf_sed_doctorates_by_field_and_citizenship#11": "IndexError: list index out of range",
- "nsf_sed_doctorates_by_field_and_citizenship#12": "IndexError: list index out of range"
+ "nsf_sed_doctorates_by_field_and_citizenship#12": "IndexError: list index out of range",
+ "cms_marketplace_navigator_funding_and_enrollment_2016_2024#1": "TypeError: argument of type 'float' is not a container or iterable",
+ "cms_marketplace_navigator_funding_and_enrollment_2016_2024#4": "TypeError: argument of type 'float' is not a container or iterable",
+ "cms_marketplace_navigator_funding_and_enrollment_2016_2024#6": "TypeError: argument of type 'float' is not a container or iterable",
+ "ia_dor_retail_sales_and_use_tax_annual_fy2025#6": "TypeError: argument of type 'float' is not a container or iterable"
 }

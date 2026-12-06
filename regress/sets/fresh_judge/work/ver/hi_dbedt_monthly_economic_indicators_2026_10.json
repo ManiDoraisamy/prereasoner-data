@@ -1,0 +1,30 @@
+{
+ "id": "hi_dbedt_monthly_economic_indicators_2026_10",
+ "answers": [
+  {
+   "id": "hi_dbedt_monthly_economic_indicators_2026_10#1",
+   "answer": "500",
+   "program": "import pandas as pd\n\ncounties = ['MEI 2026-10 ADA2 Hono', 'MEI 2026-10 ADA2 Hawaii', 'MEI 2026-10 ADA2 Maui', 'MEI 2026-10 ADA2 Kauai']\ntotal_resales = 0\n\nfor sheet in counties:\n    df = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name=sheet, header=None)\n    row = df[df[0].astype(str).str.contains('Single-family home resales', case=False, na=False)]\n    total_resales += int(row.iloc[0, 2])\n\nresult = total_resales"
+  },
+  {
+   "id": "hi_dbedt_monthly_economic_indicators_2026_10#2",
+   "answer": "12510.59925",
+   "program": "import pandas as pd\n\ncounties = ['MEI 2026-10 ADA2 Hono', 'MEI 2026-10 ADA2 Hawaii', 'MEI 2026-10 ADA2 Maui', 'MEI 2026-10 ADA2 Kauai']\nsurcharges = []\n\nfor sheet in counties:\n    df = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name=sheet, header=None)\n    row = df[df[0].astype(str).str.contains('County surcharges', case=False, na=False)]\n    surcharges.append(float(row.iloc[0, 2]))\n\nresult = sum(surcharges) / len(surcharges)"
+  },
+  {
+   "id": "hi_dbedt_monthly_economic_indicators_2026_10#4",
+   "answer": "277268.25252",
+   "program": "import pandas as pd\n\ncounties = ['MEI 2026-10 ADA2 Hono', 'MEI 2026-10 ADA2 Hawaii', 'MEI 2026-10 ADA2 Maui', 'MEI 2026-10 ADA2 Kauai']\ntotal_permits = 0.0\n\nfor sheet in counties:\n    df = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name=sheet, header=None)\n    row = df[df[0].astype(str).str.contains('Private Building Permits', case=False, na=False)]\n    total_permits += float(row.iloc[0, 2])\n\nresult = total_permits"
+  },
+  {
+   "id": "hi_dbedt_monthly_economic_indicators_2026_10#5",
+   "answer": "[\"Arts, Entert. Recreation (Level 4)\", \"Educational Services (Level 4)\", \"Health Care/Social Assist. (Level 4)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name='MEI 2026-10 ADA2 State', header=None)\n\n# Private sector is rows 11 to 24 (Excel rows 11 to 24)\n# Filter rows between 'Private sector' and 'Government' that contain '(Level 4)'\npriv_idx = df[df[0].astype(str).str.contains('Private sector', case=False, na=False)].index[0]\ngov_idx = df[df[0].astype(str).str.contains('Government', case=False, na=False)].index[0]\n\nsub_df = df.iloc[priv_idx + 1:gov_idx].copy()\nsub_df = sub_df[sub_df[0].astype(str).str.contains(r'\\(Level 4\\)', regex=True)]\nsub_df[3] = pd.to_numeric(sub_df[3], errors='coerce')\ntop3 = sub_df.sort_values(by=3, ascending=False).head(3)\n\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "hi_dbedt_monthly_economic_indicators_2026_10#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf_hono = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name='MEI 2026-10 ADA2 Hono', header=None)\ndf_kauai = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name='MEI 2026-10 ADA2 Kauai', header=None)\n\nhono_rate = float(df_hono[df_hono[0].astype(str).str.contains('Unemployment rate NSA', case=False, na=False)].iloc[0, 2])\nkauai_rate = float(df_kauai[df_kauai[0].astype(str).str.contains('Unemployment rate NSA', case=False, na=False)].iloc[0, 2])\n\nresult = 'yes' if hono_rate > kauai_rate else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "nc_dhhs_medicaid_annual_report_tables_sfy2025",
+ "file": "nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx",
+ "questions": [
+  {
+   "question": "how many counties had over 100,000 medicaid eligibles in sfy 2025",
+   "sheet": "Table 7 Elig. & Prgm Payments",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 7 Elig. & Prgm Payments', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.strip().str.lower().str.startswith(('state total', 'source', 'note'))]\neligibles = pd.to_numeric(data[2], errors='coerce')\nresult = int((eligibles > 100000).sum())",
+   "qid": "nc_dhhs_medicaid_annual_report_tables_sfy2025#1",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total unduplicated count of enrolled providers across provider types that each had more than 10,000 NPIs in state fiscal year 2025?",
+   "sheet": "Table 3 Providers",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "76152",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 3 Providers', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Provider', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.strip().str.lower().str.startswith(('note', 'distinct', 'run', 'source'))]\ncounts = pd.to_numeric(data[1], errors='coerce')\nresult = int(counts[counts > 10000].sum())",
+   "qid": "nc_dhhs_medicaid_annual_report_tables_sfy2025#2",
+   "pass1": true,
+   "result": 76152,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average annual unduplicated total Medicaid enrollment over the five state fiscal years from 2020-21 through 2024-25?",
+   "sheet": "Table 6 Eligibility History",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3096903.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 6 Eligibility History', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Fiscal Year', case=False, na=False)].index[0]\ntotal_col_idx = 15\nfor col in df.columns:\n    if 'Unduplicated Total' in str(df.iloc[header_idx, col]):\n        total_col_idx = col\n        break\ndata = df.iloc[header_idx + 1:].copy()\nyears = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25']\nsubset = data[data[0].astype(str).str.strip().isin(years)]\nresult = float(pd.to_numeric(subset[total_col_idx]).mean())",
+   "qid": "nc_dhhs_medicaid_annual_report_tables_sfy2025#3",
+   "pass1": true,
+   "result": 3096903.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total medicaid spending in sfy 2025 for counties with population 300,000 or greater",
+   "sheet": "Table 7 Elig. & Prgm Payments",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8662654571.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 7 Elig. & Prgm Payments', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.strip().str.lower().str.startswith(('state total', 'source', 'note'))]\npop = pd.to_numeric(data[1], errors='coerce')\nexp = pd.to_numeric(data[3], errors='coerce')\nresult = float(exp[pop >= 300000].sum())",
+   "qid": "nc_dhhs_medicaid_annual_report_tables_sfy2025#4",
+   "pass1": true,
+   "result": 8662654572.267227,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three North Carolina counties had the highest per capita Medicaid expenditure in state fiscal year 2025?",
+   "sheet": "Table 7 Elig. & Prgm Payments",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Swain\", \"Robeson\", \"Vance\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 7 Elig. & Prgm Payments', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.strip().str.lower().str.startswith(('state total', 'source', 'note'))]\ndata['per_capita'] = pd.to_numeric(data[5], errors='coerce')\ntop3 = data.sort_values(by='per_capita', ascending=False).head(3)\nresult = top3[0].str.strip().tolist()",
+   "qid": "nc_dhhs_medicaid_annual_report_tables_sfy2025#5",
+   "pass1": true,
+   "result": [
+    "Swain",
+    "Robeson",
+    "Vance"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "which county had more medicaid eligibles in sfy 2025, mecklenburg or wake?",
+   "sheet": "Table 7 Elig. & Prgm Payments",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Mecklenburg",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 7 Elig. & Prgm Payments', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna()]\ncounties = data[data[0].str.strip().isin(['Mecklenburg', 'Wake'])].set_index(0)\nmeck_elig = pd.to_numeric(counties.loc['Mecklenburg', 2])\nwake_elig = pd.to_numeric(counties.loc['Wake', 2])\nresult = 'Mecklenburg' if meck_elig > wake_elig else 'Wake'",
+   "qid": "nc_dhhs_medicaid_annual_report_tables_sfy2025#6",
+   "pass1": true,
+   "result": "Mecklenburg",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

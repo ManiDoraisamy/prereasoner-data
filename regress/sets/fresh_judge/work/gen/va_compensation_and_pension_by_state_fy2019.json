@@ -1,0 +1,66 @@
+{
+ "id": "va_compensation_and_pension_by_state_fy2019",
+ "file": "va_compensation_and_pension_by_state_fy2019.xlsx",
+ "questions": [
+  {
+   "question": "states or territories with at least 5,000 disability pension recipients in fy 2019",
+   "sheet": "FY 2019 Disability Pension Reci",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16",
+   "program": "import pandas as pd; df = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None); h_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]; data = df.iloc[h_idx + 1:].copy(); data.columns = ['State', 'Total', 'Male', 'Female']; data = data[data['State'].notna()]; data['Total'] = pd.to_numeric(data['Total'], errors='coerce'); result = int((data['Total'] >= 5000).sum())",
+   "qid": "va_compensation_and_pension_by_state_fy2019#1"
+  },
+  {
+   "question": "average total disability pension recipients for states with over 10,000 recipients in fy 2019",
+   "sheet": "FY 2019 Disability Pension Reci",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16841.4",
+   "program": "import pandas as pd; df = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None); h_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]; data = df.iloc[h_idx + 1:].copy(); data.columns = ['State', 'Total', 'Male', 'Female']; data = data[data['State'].notna()]; data['Total'] = pd.to_numeric(data['Total'], errors='coerce'); result = float(data[data['Total'] > 10000]['Total'].mean())",
+   "qid": "va_compensation_and_pension_by_state_fy2019#2"
+  },
+  {
+   "question": "Among all states that had between 2,000 and 3,000 total disability pension recipients in FY 2019, how many female recipients were there in total?",
+   "sheet": "FY 2019 Disability Pension Reci",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1248",
+   "program": "import pandas as pd; df = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None); h_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]; data = df.iloc[h_idx + 1:].copy(); data.columns = ['State', 'Total', 'Male', 'Female']; data = data[data['State'].notna()]; data['Total'] = pd.to_numeric(data['Total'], errors='coerce'); data['Female'] = pd.to_numeric(data['Female'], errors='coerce'); result = int(data[(data['Total'] >= 2000) & (data['Total'] <= 3000)]['Female'].sum())",
+   "qid": "va_compensation_and_pension_by_state_fy2019#3"
+  },
+  {
+   "question": "What was the total number of male disability pension recipients in FY 2019 across all states that had at least 8,000 total recipients?",
+   "sheet": "FY 2019 Disability Pension Reci",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "105526",
+   "program": "import pandas as pd; df = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None); h_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]; data = df.iloc[h_idx + 1:].copy(); data.columns = ['State', 'Total', 'Male', 'Female']; data = data[data['State'].notna()]; data['Total'] = pd.to_numeric(data['Total'], errors='coerce'); data['Male'] = pd.to_numeric(data['Male'], errors='coerce'); result = int(data[data['Total'] >= 8000]['Male'].sum())",
+   "qid": "va_compensation_and_pension_by_state_fy2019#4"
+  },
+  {
+   "question": "Which three states had the largest number of total disability pension recipients in FY 2019?",
+   "sheet": "FY 2019 Disability Pension Reci",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"California\", \"Florida\", \"Texas\"]",
+   "program": "import pandas as pd; df = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None); h_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]; data = df.iloc[h_idx + 1:].copy(); data.columns = ['State', 'Total', 'Male', 'Female']; data = data[data['State'].notna()]; data['Total'] = pd.to_numeric(data['Total'], errors='coerce'); result = data.sort_values(by='Total', ascending=False).head(3)['State'].tolist()",
+   "qid": "va_compensation_and_pension_by_state_fy2019#5"
+  },
+  {
+   "question": "more female disability pension recipients in fy 2019, california or florida",
+   "sheet": "FY 2019 Disability Pension Reci",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "California",
+   "program": "import pandas as pd; df = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None); h_idx = df[df[0].astype(str).str.strip() == 'State'].index[0]; data = df.iloc[h_idx + 1:].copy(); data.columns = ['State', 'Total', 'Male', 'Female']; data = data[data['State'].notna()]; data['Female'] = pd.to_numeric(data['Female'], errors='coerce'); ca = data.loc[data['State'].str.strip() == 'California', 'Female'].values[0]; fl = data.loc[data['State'].str.strip() == 'Florida', 'Female'].values[0]; result = 'California' if ca > fl else 'Florida'",
+   "qid": "va_compensation_and_pension_by_state_fy2019#6"
+  }
+ ]
+}

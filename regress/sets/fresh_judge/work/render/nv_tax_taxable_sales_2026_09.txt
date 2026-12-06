@@ -1,0 +1,213 @@
+FILE nv_tax_taxable_sales_2026_09.xlsx (Excel workbook) with 3 sheet(s): ["SEPT 2026 COUNTY SUMMARY", "SEPT 2026 NAICS SUMMARY", "SEPT 2026 NAICS BY COUNTY"]
+
+### Sheet "SEPT 2026 COUNTY SUMMARY": 20 rows x 8 columns (Excel rows 1..20, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=County | B=9/30/2026 Taxable Sales | C=9/30/2025 Taxable Sales | D=% Change Period | E=Fiscal YTD Taxable Sales | F=Prior Fiscal YTD Taxable Sales | G=% Change Fiscal YTD | H=Filing
+r2: A=WHITE PINE | B=65255909.01 | C=30797691.34 | D=111.8857167 | E=177967694.7 | F=98418861.98 | G=80.82681623 | H=4492
+r3: A=WASHOE | B=1242933706 | C=1108816784 | D=12.09549892 | E=3668739681 | F=3354363238 | G=9.372164558 | H=25809
+r4: A=STOREY | B=959356860 | C=171623168.6 | D=458.990297 | E=2314375473 | F=556569325.1 | G=315.828787 | H=5253
+r5: A=PERSHING | B=27232582.86 | C=28651470.85 | D=-4.952234381 | E=74345734.71 | F=70236469.32 | G=5.850614972 | H=3214
+r6: A=NYE | B=120889786 | C=110508364.5 | D=9.394240516 | E=322976134 | F=309125403.1 | G=4.480618804 | H=8692
+r7: A=MINERAL | B=37520956.01 | C=5484509.67 | D=584.1259888 | E=102104994.3 | F=15439758.09 | G=561.3121381 | H=2816
+r8: A=LYON | B=120275212.7 | C=91953865.61 | D=30.79951762 | E=360935253.7 | F=285277116.1 | G=26.52092765 | H=10290
+r9: A=LINCOLN | B=5493726.31 | C=4711691.26 | D=16.59775666 | E=14394665.43 | F=13258020.76 | G=8.573260599 | H=3047
+r10: A=LANDER | B=36015218.09 | C=28671210.35 | D=25.61457173 | E=99983242.98 | F=78783738.05 | G=26.90847814 | H=3587
+r11: A=HUMBOLDT | B=172173901.2 | C=86503373.01 | D=99.03721113 | E=506340901 | F=231553368.2 | G=118.6713607 | H=6715
+r12: A=EUREKA | B=52625985.06 | C=46929852.71 | D=12.13754576 | E=162880295.7 | F=124622718.7 | G=30.69871799 | H=2595
+r13: A=ESMERALDA | B=7360568.11 | C=3567922.9 | D=106.2984071 | E=24050856.54 | F=10330602.34 | G=132.8117543 | H=1715
+r14: A=ELKO | B=207751596.2 | C=175531278.3 | D=18.35588401 | E=588910981.9 | F=497518382.1 | G=18.3696931 | H=10254
+r15: A=DOUGLAS | B=111468804 | C=112419275.2 | D=-0.8454699587 | E=336211669.7 | F=330418994.7 | G=1.753130145 | H=11597
+r16: A=CLARK | B=5996736704 | C=5400041351 | D=11.04982934 | E=1.709868281e+10 | F=1.56941837e+10 | G=8.949169593 | H=43550
+r17: A=CHURCHILL | B=39125056.15 | C=38498997.75 | D=1.626168047 | E=125713989.7 | F=118541399.3 | G=6.050705074 | H=7425
+r18: A=CARSON CITY | B=152643326.4 | C=144258320.3 | D=5.812493895 | E=451249309.4 | F=429784173 | G=4.994398985 | H=11711
+r19: B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=18093
+r20: B=9354859898 | C=7588969127 | D=0 | E=2.642986369e+10 | F=2.221842526e+10 | G=0 | H=180855
+
+### Sheet "SEPT 2026 NAICS SUMMARY": 98 rows x 8 columns (Excel rows 1..98, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=NAICS | B=9/30/2026 Taxable Sales | C=9/30/2025 Taxable Sales | D=% Change Period | E=Fiscal YTD Taxable Sales | F=Prior Fiscal YTD Taxable Sales | G=% Change Fiscal YTD | H=Filing
+r2: A=000 - Missing NAICS Code | B=4369407.85 | C=4526182.66 | D=-3.4637314 | E=15475579.82 | F=18585044.74 | G=-16.73100584 | H=218
+r3: A=111 - Crop Production | B=12673669 | C=8969180.49 | D=41.30241904 | E=34508886.82 | F=20209381.51 | G=70.7567686 | H=328
+r4: A=112 - Animal Production and Aquaculture | B=261573.34 | C=319131.265 | D=-18.03581514 | E=705293.59 | F=708184.815 | G=-0.4082585419 | H=188
+r5: A=113 - Forestry and Logging | B=78104.04 | C=0 | D=100 | E=415631.42 | F=2997.65 | G=13765.24177 | H=22
+r6: A=114 - Fishing, Hunting and Trapping | B=176.64 | C=0 | D=100 | E=176.64 | F=0 | G=100 | H=12
+r7: A=115 - Support Activities for Agriculture and Forestry | B=1169321.69 | C=1654872.67 | D=-29.34068517 | E=4650490.39 | F=4738615.41 | G=-1.859720876 | H=107
+r8: A=211 - Oil and Gas Extraction | B=43480.33 | C=206569.9 | D=-78.95127509 | E=151321.7 | F=702863.71 | G=-78.470691 | H=11
+r9: A=212 - Mining (except Oil and Gas) | B=83363813.04 | C=26855398.64 | D=210.417336 | E=254615658.4 | F=67585207.82 | G=276.7328186 | H=137
+r10: A=213 - Support Activities for Mining | B=7991409.88 | C=7988176.94 | D=0.04047156221 | E=25330100.99 | F=20110883.41 | G=25.95220445 | H=170
+r11: A=221 - Utilities | B=61199376.97 | C=30183752.93 | D=102.7560228 | E=165559772 | F=120553367.8 | G=37.33317868 | H=555
+r12: A=236 - Construction of Buildings | B=19377244.89 | C=16111651.51 | D=20.26852044 | E=53294910.38 | F=46681948.78 | G=14.16599301 | H=1013
+r13: A=237 - Heavy and Civil Engineering Construction | B=84232361.95 | C=42330199.23 | D=98.98881527 | E=196993118.3 | F=112958598.2 | G=74.39408898 | H=536
+r14: A=238 - Specialty Trade Contractors | B=180669200 | C=141453500.2 | D=27.72338593 | E=464099396.8 | F=400520348.4 | G=15.87411194 | H=3945
+r15: A=311 - Food Manufacturing | B=14539404.28 | C=13712576.77 | D=6.029701958 | E=42813797.21 | F=39791665.93 | G=7.594885033 | H=1744
+r16: A=312 - Beverage and Tobacco Product Manufacturing | B=8040560.16 | C=7321329.67 | D=9.823768665 | E=18784360.81 | F=17310889.01 | G=8.511820503 | H=2308
+r17: A=313 - Textile Mills | B=764621.65 | C=767771.67 | D=-0.4102808326 | E=2050037.57 | F=2228704.83 | G=-8.016640768 | H=167
+r18: A=314 - Textile Product Mills | B=3099346.69 | C=1919146.84 | D=61.49606822 | E=7902772.55 | F=5144269.41 | G=53.62283582 | H=384
+r19: A=315 - Apparel Manufacturing | B=8077670.33 | C=6599228.64 | D=22.40325 | E=20125309.98 | F=15875993.64 | G=26.76567172 | H=1078
+r20: A=316 - Leather and Allied Product Manufacturing | B=1145596.76 | C=983492.33 | D=16.48253119 | E=2982020.55 | F=2659553.96 | G=12.12483728 | H=413
+r21: A=321 - Wood Product Manufacturing | B=7464223.61 | C=8909330.32 | D=-16.22014964 | E=25410402.31 | F=28204212.5 | G=-9.905648633 | H=424
+r22: A=322 - Paper Manufacturing | B=17959773.14 | C=1475267.6 | D=1117.390875 | E=21487738.57 | F=3981422.48 | G=439.7000363 | H=408
+r23: A=323 - Printing and Related Support Activities | B=19602371.49 | C=18700728.43 | D=4.821432836 | E=52109614.66 | F=51017734.02 | G=2.140198231 | H=1834
+r24: A=324 - Petroleum and Coal Products Manufacturing | B=3192692.4 | C=2833369.88 | D=12.68180771 | E=8985921.27 | F=9095730.17 | G=-1.207257669 | H=128
+r25: A=325 - Chemical Manufacturing | B=55834606.24 | C=42505227.4 | D=31.3593872 | E=149910994.8 | F=123183454.6 | G=21.69734593 | H=2763
+r26: A=326 - Plastics and Rubber Products Manufacturing | B=11372595.31 | C=9383897.35 | D=21.19266533 | E=53385338.95 | F=29555688.09 | G=80.6262767 | H=863
+r27: A=327 - Nonmetallic Mineral Product Manufacturing | B=87178468.99 | C=92204940.63 | D=-5.451412479 | E=256288669.5 | F=282206091.7 | G=-9.183863468 | H=566
+r28: A=331 - Primary Metal Manufacturing | B=11181350.54 | C=12883480.67 | D=-13.21172573 | E=30623406.89 | F=31842831.25 | G=-3.829509852 | H=245
+r29: A=332 - Fabricated Metal Product Manufacturing | B=86836884.91 | C=63715922.1 | D=36.28757467 | E=211587066.9 | F=206706213.3 | G=2.361251518 | H=2338
+r30: A=333 - Machinery Manufacturing | B=134000418.6 | C=43174668.32 | D=210.3681484 | E=254968192.8 | F=112220072.8 | G=127.2037315 | H=2513
+r31: A=334 - Computer and Electronic Product Manufacturing | B=32925212.73 | C=27681452.8 | D=18.94322515 | E=108032799.7 | F=63615689.99 | G=69.82099812 | H=2054
+r32: A=335 - Electrical Equipment, Appliance, and Component Manufacturing | B=145521841.9 | C=83625556.72 | D=74.01599172 | E=311914511.6 | F=225901638.6 | G=38.07536478 | H=997
+r33: A=336 - Transportation Equipment Manufacturing | B=18349410.69 | C=10313133.38 | D=77.92275164 | E=35152445.76 | F=30273145.16 | G=16.1175873 | H=1173
+r34: A=337 - Furniture and Related Product Manufacturing | B=14853617.34 | C=33605432.12 | D=-55.79995137 | E=43058032.57 | F=78833784.83 | G=-45.38124402 | H=684
+r35: A=339 - Miscellaneous Manufacturing | B=80993104.67 | C=56968214.53 | D=42.17244711 | E=192884870.4 | F=149736781 | G=28.81595893 | H=4204
+r36: A=423 - Merchant Wholesalers, Durable Goods | B=806400705.5 | C=709655388.4 | D=13.63271789 | E=2354020464 | F=2112710885 | G=11.42179842 | H=17641
+r37: A=424 - Merchant Wholesalers, Nondurable Goods | B=108538201.7 | C=107502583 | D=0.9633430201 | E=313236031.3 | F=298577053.1 | G=4.90961314 | H=8036
+r38: A=425 - Wholesale Trade Agents and Brokers | B=23230881.84 | C=18499358.81 | D=25.57668662 | E=73864264.34 | F=67792369.54 | G=8.956605059 | H=1502
+r39: A=441 - Motor Vehicle and Parts Dealers | B=818482387.9 | C=763807895.8 | D=7.158147024 | E=2523711891 | F=2261097007 | G=11.61448992 | H=3312
+r40: A=444 - Building Material and Garden Equipment and Supplies Dealers | B=344926522.1 | C=329975378.3 | D=4.530987708 | E=1039576122 | F=989274616.2 | G=5.08468574 | H=2100
+r41: A=445 - Food and Beverage Retailers | B=204906213.8 | C=199165174.7 | D=2.882551736 | E=609284154.5 | F=611258386.6 | G=-0.3229783122 | H=2281
+r42: A=449 - Furniture, Home Furnishings, Electronics, and Appliance Retailers | B=243497368.9 | C=235750968 | D=3.285840542 | E=622958593.2 | F=655343204.6 | G=-4.941626186 | H=4128
+r43: A=455 - General Merchandise Retailers | B=1120697373 | C=1042376727 | D=7.513660268 | E=3401682473 | F=3226335748 | G=5.434856734 | H=27220
+r44: A=456 - Health and Personal Care Retailers | B=117487883.5 | C=112820439.4 | D=4.137055443 | E=331973404.4 | F=331671109.1 | G=0.09114308775 | H=8837
+r45: A=457 - Gasoline Stations and Fuel Dealers | B=71444618.54 | C=65895322.65 | D=8.421380558 | E=219910150.7 | F=190470721.6 | G=15.45614405 | H=533
+r46: A=458 - Clothing, Clothing Accessories, Shoe, and Jewelry Retailers | B=456639762.1 | C=426739921.7 | D=7.006572116 | E=1306485469 | F=1216497616 | G=7.397289751 | H=9972
+r47: A=459 - Sporting Goods, Hobby, Musical Instrument, Book, and Miscellaneou | B=358768206.4 | C=307432717.8 | D=16.69812144 | E=1060368620 | F=922815679.6 | G=14.90578706 | H=16373
+r48: A=481 - Air Transportation | B=1692344.68 | C=1622656.53 | D=4.29469507 | E=6855906.11 | F=7341642.89 | G=-6.616186421 | H=50
+r49: A=482 - Rail Transportation | B=445611.73 | C=847764.88 | D=-47.43687306 | E=1490970.01 | F=1621676.3 | G=-8.059949449 | H=12
+r50: A=483 - Water Transportation | B=9395 | C=15292 | D=-38.56264714 | E=80378.27 | F=172296.88 | G=-53.34896952 | H=3
+r51: A=484 - Truck Transportation | B=1959375.6 | C=2518275.59 | D=-22.19375799 | E=6491432.98 | F=7216091.58 | G=-10.04225891 | H=191
+r52: A=485 - Transit and Ground Passenger Transportation | B=460752.17 | C=354840.66 | D=29.84762513 | E=965912.41 | F=798024.21 | G=21.0379833 | H=63
+r53: A=486 - Pipeline Transportation | B=49447.06 | C=8457.89 | D=484.6264257 | E=341932.91 | F=219087.39 | G=56.07146993 | H=8
+r54: A=487 - Scenic and Sightseeing Transportation | B=764631.28 | C=951359.46 | D=-19.62751072 | E=2024925.05 | F=1816632.82 | G=11.46584096 | H=21
+r55: A=488 - Support Activities for Transportation | B=7225162.71 | C=7975400.41 | D=-9.406896976 | E=22235798.77 | F=22550084.06 | G=-1.393721146 | H=386
+r56: A=491 - Postal Service | B=59688.32 | C=34072.96 | D=75.17797104 | E=84416.65 | F=52708.1 | G=60.15878015 | H=10
+r57: A=492 - Couriers and Messengers | B=58662853.05 | C=50802151.1 | D=15.47316753 | E=180276347.5 | F=156909834.6 | G=14.89168152 | H=109
+r58: A=493 - Warehousing and Storage | B=9971735 | C=25798483.23 | D=-61.34759198 | E=31475265.54 | F=45492393.06 | G=-30.81202499 | H=396
+r59: A=512 - Motion Picture and Sound Recording Industries | B=7034385.63 | C=9610076.87 | D=-26.80198374 | E=29027271.96 | F=26501627.84 | G=9.530147111 | H=307
+r60: A=513 - Publishing Industries | B=7944800.78 | C=5236239.57 | D=51.72722091 | E=44507454.57 | F=14180840.74 | G=213.8562472 | H=2778
+r61: A=516 - Broadcasting and Content Providers | B=3605468.67 | C=3067633.5 | D=17.53257584 | E=10525138.91 | F=9735307.79 | G=8.113057512 | H=159
+r62: A=517 - Telecommunications | B=293646203 | C=86072171.22 | D=241.1627694 | E=670883872.8 | F=244983248.8 | G=173.8488759 | H=1418
+r63: A=518 - Computing Infrastructure Providers, Data Processing, Web Hosting, | B=760522789.4 | C=72847530.63 | D=943.9925455 | E=1673741319 | F=295734604.4 | G=465.9605923 | H=873
+r64: A=519 - Web Search Portals, Libraries, Archives, and Other Information Se | B=709338.74 | C=431683.41 | D=64.31920328 | E=2336737.35 | F=2040103.15 | G=14.54015695 | H=294
+r65: A=521 - Monetary Authorities-Central Bank | B=114.07 | C=0 | D=100 | E=114.07 | F=0 | G=100 | H=3
+r66: A=522 - Credit Intermediation and Related Activities | B=30427222.23 | C=33221023.94 | D=-8.409739914 | E=90114483.6 | F=82548914.46 | G=9.164952912 | H=868
+r67: A=523 - Securities, Commodity Contracts, and Other Financial Investments | B=2890320.3 | C=1202166.52 | D=140.425952 | E=3286734.47 | F=1533283.92 | G=114.359156 | H=180
+r68: A=524 - Insurance Carriers and Related Activities | B=345916.13 | C=279895.85 | D=23.58744512 | E=935589.64 | F=576461.79 | G=62.29863908 | H=256
+r69: A=525 - Funds, Trusts, and Other Financial Vehicles | B=5047362.99 | C=4369148.11 | D=15.52281733 | E=14615366.05 | F=11633865.32 | G=25.62777416 | H=59
+r70: A=531 - Real Estate | B=33102192.09 | C=35704936.59 | D=-7.289592837 | E=157472348.8 | F=99217841.88 | G=58.7137412 | H=943
+r71: A=532 - Rental and Leasing Services | B=232632158.3 | C=215216865.3 | D=8.09197411 | E=683716003.4 | F=622465281.1 | G=9.840022278 | H=2994
+r72: A=533 - Lessors of Nonfinancial Intangible Assets (except Copyrighted Wor | B=151897.41 | C=226774.34 | D=-33.01825506 | E=425488.47 | F=460363.58 | G=-7.575557997 | H=82
+r73: A=541 - Professional, Scientific, and Technical Services | B=241105891.1 | C=161252585.2 | D=49.52063613 | E=741693175.1 | F=417650996.8 | G=77.58683225 | H=8843
+r74: A=551 - Management of Companies and Enterprises | B=13495368.55 | C=8623504.38 | D=56.49517824 | E=47219044.77 | F=25693810.59 | G=83.77595104 | H=479
+r75: A=561 - Administrative and Support Services | B=95394400.98 | C=85187397.35 | D=11.98182354 | E=277944460.9 | F=210795625.6 | G=31.85494726 | H=4853
+r76: A=562 - Waste Management and Remediation Services | B=3096398.28 | C=3598562.39 | D=-13.95457562 | E=8243527.73 | F=7855677.98 | G=4.93719003 | H=264
+r77: A=611 - Educational Services | B=3888460.36 | C=4721842.77 | D=-17.64951631 | E=10469547.87 | F=11700227.51 | G=-10.51842487 | H=1137
+r78: A=621 - Ambulatory Health Care Services | B=9560296.19 | C=9751416.8 | D=-1.959926582 | E=25916851.7 | F=25747422.68 | G=0.6580426403 | H=1724
+r79: A=622 - Hospitals | B=4851688.37 | C=4246754.56 | D=14.24461436 | E=14244435.82 | F=10755830.13 | G=32.43455547 | H=54
+r80: A=623 - Nursing and Residential Care Facilities | B=215355.42 | C=185049.95 | D=16.37691337 | E=453452.29 | F=504634.57 | G=-10.14244426 | H=78
+r81: A=624 - Social Assistance | B=567160.06 | C=455773.79 | D=24.43893713 | E=1592921.61 | F=1313164.96 | G=21.303999 | H=114
+r82: A=711 - Performing Arts, Spectator Sports, and Related Industries | B=23423137.71 | C=18637922.53 | D=25.67461675 | E=62477534.61 | F=54734341.71 | G=14.14686403 | H=959
+r83: A=712 - Museums, Historical Sites, and Similar Institutions | B=2266351.99 | C=2068079.24 | D=9.587289798 | E=7389961.7 | F=7098090.66 | G=4.111965513 | H=40
+r84: A=713 - Amusement, Gambling, and Recreation Industries | B=36887927.95 | C=34154402.1 | D=8.0034364 | E=118694249.3 | F=108508168.3 | G=9.387386361 | H=730
+r85: A=721 - Accommodation | B=216842709.3 | C=205266738.7 | D=5.63947708 | E=610027398.9 | F=600910914.9 | G=1.517110747 | H=253
+r86: A=722 - Food Services and Drinking Places | B=1249165913 | C=1265709387 | D=-1.307051516 | E=3659883163 | F=3610056020 | G=1.380231863 | H=6518
+r87: A=811 - Repair and Maintenance | B=83384579.16 | C=70964347.71 | D=17.50207231 | E=239595659.7 | F=218170975.1 | G=9.820135155 | H=3208
+r88: A=812 - Personal and Laundry Services | B=15148468.72 | C=13997195.21 | D=8.225030034 | E=37993256.79 | F=36598925.05 | G=3.809761456 | H=1937
+r89: A=813 - Religious, Grantmaking, Civic, Professional, and Similar Organiza | B=2119113.57 | C=1873396.52 | D=13.1161261 | E=6268587.02 | F=6026848.05 | G=4.011034756 | H=640
+r90: A=814 - Private Households | B=220 | C=0 | D=100 | E=220 | F=0 | G=100 | H=7
+r91: A=921 - Executive, Legislative, and Other General Government Suppor | B=8958.48 | C=38075.89 | D=-76.47204044 | E=24914.56 | F=60624.15 | G=-58.90324235 | H=8
+r92: A=922 - Justice, Public Order, and Safety Activities | B=198974.17 | C=128942.88 | D=54.3118705 | E=766812.49 | F=733788.42 | G=4.500489392 | H=45
+r93: A=923 - Administration of Human Resource Programs | B=26131.68 | C=33373.45 | D=-21.69919502 | E=154720.19 | F=142817.88 | G=8.333907491 | H=17
+r94: A=924 - Administration of Environmental Quality Programs | B=346442.24 | C=55302.81 | D=526.445998 | E=1157163.24 | F=661046.15 | G=75.05029566 | H=7
+r95: A=926 - Administration of Economic Programs | B=0 | C=5145 | D=-100 | E=0 | F=29649.77 | G=-100 | H=8
+r96: A=927 - Space Research and Technology | B=121746.36 | C=94369.54 | D=29.01022936 | E=411140.98 | F=286042.36 | G=43.73429865 | H=2
+r97: A=928 - National Security and International Affairs | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=2
+r98: B=9354859898 | C=7588969127 | D=0 | E=2.642986369e+10 | F=2.221842526e+10 | G=0 | H=180855
+
+### Sheet "SEPT 2026 NAICS BY COUNTY": 1508 rows x 9 columns (Excel rows 1..1508, columns A..I)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=County | B=NAICS | C=9/30/2026 Taxable Sales | D=9/30/2025 Taxable Sales | E=% Change Period | F=Fiscal YTD Taxable Sales | G=Prior Fiscal YTD Taxable Sales | H=% Change Fiscal YTD | I=Filing
+r2: A=CARSON CITY | B=000 - Missing NAICS Code | C=745372.04 | D=68700.04 | E=984.9659476 | F=799886.68 | G=87481.01 | H=814.3546468 | I=14
+r3: A=CARSON CITY | B=111 - Crop Production | C=30877.52 | D=83690.03 | E=-63.10490031 | F=100407.54 | G=130666.89 | H=-23.15762624 | I=27
+r4: A=CARSON CITY | B=112 - Animal Production and Aquaculture | C=986.62 | D=1448.86 | E=-31.9037036 | F=2157.88 | G=2723.53 | H=-20.76900199 | I=9
+r5: A=CARSON CITY | B=113 - Forestry and Logging | C=46130.26 | D=0 | E=100 | F=312343.12 | G=0 | H=100 | I=2
+r6: A=CARSON CITY | B=114 - Fishing, Hunting and Trapping | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=1
+r7: A=CARSON CITY | B=115 - Support Activities for Agriculture and Forestry | C=2688.82 | D=582.32 | E=361.7426844 | F=8510.53 | G=9152.63 | H=-7.01546987 | I=5
+r8: A=CARSON CITY | B=211 - Oil and Gas Extraction | C=0 | D=4080 | E=-100 | F=0 | G=4080 | H=-100 | I=1
+r9: A=CARSON CITY | B=212 - Mining (except Oil and Gas) | C=701193 | D=0 | E=100 | F=2234397.43 | G=8263.91 | H=26938.01748 | I=4
+r10: A=CARSON CITY | B=213 - Support Activities for Mining | C=17789.91 | D=2088.55 | E=751.7828158 | F=42380.01 | G=13698.03 | H=209.3876273 | I=4
+r11: A=CARSON CITY | B=221 - Utilities | C=669478.56 | D=1148875.14 | E=-41.72747441 | F=1620823.31 | G=2182081.01 | H=-25.7212128 | I=24
+r12: A=CARSON CITY | B=236 - Construction of Buildings | C=25772.04 | D=182785.63 | E=-85.90040147 | F=157706.11 | G=277085.48 | H=-43.08395012 | I=56
+r13: A=CARSON CITY | B=237 - Heavy and Civil Engineering Construction | C=2322914.04 | D=1408497.8 | E=64.9213822 | F=7021014.62 | G=6574541.89 | H=6.790932927 | I=31
+r14: A=CARSON CITY | B=238 - Specialty Trade Contractors | C=3357475.27 | D=962361.42 | E=248.8788308 | F=6465545.22 | G=2863142.32 | H=125.8199034 | I=212
+r15: A=CARSON CITY | B=311 - Food Manufacturing | C=141236.3 | D=140091.95 | E=0.8168563576 | F=380058.77 | G=448926.02 | H=-15.34044518 | I=107
+r16: A=CARSON CITY | B=312 - Beverage and Tobacco Product Manufacturing | C=85035.91 | D=99054.85 | E=-14.15270428 | F=138645.13 | G=200605.04 | H=-30.88651711 | I=147
+r17: A=CARSON CITY | B=313 - Textile Mills | C=7802.34 | D=3925.27 | E=98.77205899 | F=111757.97 | G=9447.24 | H=1082.969523 | I=14
+r18: A=CARSON CITY | B=314 - Textile Product Mills | C=18528.9 | D=11206.39 | E=65.34227347 | F=59980.08 | G=47694 | H=25.76022141 | I=25
+r19: A=CARSON CITY | B=315 - Apparel Manufacturing | C=56550.09 | D=41427.04 | E=36.50526323 | F=149136.68 | G=148164.73 | H=0.6559928264 | I=87
+r20: A=CARSON CITY | B=316 - Leather and Allied Product Manufacturing | C=19798.27 | D=19921.58 | E=-0.6189770089 | F=57302.38 | G=58780.63 | H=-2.514859062 | I=36
+r21: A=CARSON CITY | B=321 - Wood Product Manufacturing | C=139498.46 | D=396098.06 | E=-64.7818371 | F=649031.18 | G=602518.5 | H=7.719709851 | I=28
+r22: A=CARSON CITY | B=322 - Paper Manufacturing | C=22612.78 | D=29084.39 | E=-22.25114572 | F=62467.09 | G=67216.32 | H=-7.065590618 | I=30
+r23: A=CARSON CITY | B=323 - Printing and Related Support Activities | C=419752.56 | D=321213.459 | E=30.67713953 | F=1072098.09 | G=874671.399 | H=22.571527 | I=134
+r24: A=CARSON CITY | B=324 - Petroleum and Coal Products Manufacturing | C=8823.34 | D=8122.01 | E=8.634931501 | F=15462.54 | G=16989.51 | H=-8.987722424 | I=6
+r25: A=CARSON CITY | B=325 - Chemical Manufacturing | C=155531.96 | D=190333.78 | E=-18.28462609 | F=399064.09 | G=522388.35 | H=-23.6077738 | I=202
+r26: A=CARSON CITY | B=326 - Plastics and Rubber Products Manufacturing | C=74890.61 | D=48182.23 | E=55.43201301 | F=219446.02 | G=194053.73 | H=13.08518522 | I=51
+r27: A=CARSON CITY | B=327 - Nonmetallic Mineral Product Manufacturing | C=1296626.49 | D=889332.06 | E=45.79779009 | F=3683733.49 | G=2710376.65 | H=35.9122353 | I=43
+r28: A=CARSON CITY | B=331 - Primary Metal Manufacturing | C=68017.72 | D=106619.26 | E=-36.20503463 | F=623459.58 | G=811745.05 | H=-23.19514853 | I=12
+r29: A=CARSON CITY | B=332 - Fabricated Metal Product Manufacturing | C=493332.03 | D=817676.64 | E=-39.66661075 | F=1294763.57 | G=1816106.2 | H=-28.70661584 | I=140
+r30: A=CARSON CITY | B=333 - Machinery Manufacturing | C=894747.73 | D=948630.98 | E=-5.680106505 | F=2789630.88 | G=1872299.91 | H=48.99487337 | I=138
+r31: A=CARSON CITY | B=334 - Computer and Electronic Product Manufacturing | C=264226.28 | D=284189.84 | E=-7.024726852 | F=1471008.88 | G=1793903.45 | H=-17.9995512 | I=130
+r32: A=CARSON CITY | B=335 - Electrical Equipment, Appliance, and Component Manufacturing | C=100151.12 | D=294363.34 | E=-65.97704048 | F=289598.73 | G=422382.54 | H=-31.43686053 | I=59
+r33: A=CARSON CITY | B=336 - Transportation Equipment Manufacturing | C=350019.91 | D=79131.73 | E=342.3256133 | F=1439825.83 | G=612602.58 | H=135.0342419 | I=80
+r34: A=CARSON CITY | B=337 - Furniture and Related Product Manufacturing | C=20566.41 | D=212819.84 | E=-90.33623463 | F=64144.69 | G=319370.05 | H=-79.91524565 | I=37
+r35: A=CARSON CITY | B=339 - Miscellaneous Manufacturing | C=1155107.34 | D=1168587.76 | E=-1.153565052 | F=3106172.34 | G=3995952.79 | H=-22.2670411 | I=308
+... sampled rows:
+r323: A=DOUGLAS | B=518 - Computing Infrastructure Providers, Data Processing, Web Hosting, | C=82725.9 | D=66532.03 | E=24.33996077 | F=305065.8 | G=211776.48 | H=44.05084077 | I=51
+r392: A=ELKO | B=445 - Food and Beverage Retailers | C=5626237.89 | D=5640208.66 | E=-0.2476995239 | F=16466199.88 | G=17428390.77 | H=-5.520824629 | I=94
+r393: A=ELKO | B=449 - Furniture, Home Furnishings, Electronics, and Appliance Retailers | C=2754327.95 | D=2007180.96 | E=37.22369855 | F=7498149.79 | G=5973650.57 | H=25.52039498 | I=220
+r404: A=ELKO | B=492 - Couriers and Messengers | C=767680.87 | D=549391.12 | E=39.73303209 | F=2307462.1 | G=1674124.82 | H=37.8309474 | I=7
+r457: A=ESMERALDA | B=321 - Wood Product Manufacturing | C=13194 | D=0 | E=100 | F=13194 | G=0 | H=100 | I=4
+r492: A=ESMERALDA | B=518 - Computing Infrastructure Providers, Data Processing, Web Hosting, | C=262.5 | D=90.53 | E=189.9591296 | F=1067.5 | G=141.69 | H=653.4053215 | I=15
+r504: A=ESMERALDA | B=611 - Educational Services | C=118.98 | D=0 | E=100 | F=928.76 | G=0 | H=100 | I=14
+r648: A=HUMBOLDT | B=513 - Publishing Industries | C=95409.54 | D=73262.2 | E=30.23024152 | F=131486.57 | G=100102.17 | H=31.35236729 | I=112
+r689: A=LANDER | B=236 - Construction of Buildings | C=0 | D=95936.62 | E=-100 | F=6890.28 | G=181801.66 | H=-96.2100016 | I=11
+r706: A=LANDER | B=332 - Fabricated Metal Product Manufacturing | C=492465.62 | D=125539.8 | E=292.2784806 | F=1167049.06 | G=464977.78 | H=150.990286 | I=36
+r707: A=LANDER | B=333 - Machinery Manufacturing | C=544727.84 | D=204261.89 | E=166.6810926 | F=2624079.53 | G=643545.5 | H=307.7535357 | I=55
+r756: A=LANDER | B=813 - Religious, Grantmaking, Civic, Professional, and Similar Organiza | C=770.95 | D=21969.99 | E=-96.49089508 | F=1021.07 | G=58282.83 | H=-98.24807752 | I=17
+r800: A=LINCOLN | B=458 - Clothing, Clothing Accessories, Shoe, and Jewelry Retailers | C=72657.87 | D=42001.22 | E=72.98990363 | F=185558.58 | G=143606.52 | H=29.21320007 | I=196
+r856: A=LYON | B=316 - Leather and Allied Product Manufacturing | C=31022.68 | D=36747.19 | E=-15.5780891 | F=77075.03 | G=100959.64 | H=-23.65758238 | I=28
+r860: A=LYON | B=324 - Petroleum and Coal Products Manufacturing | C=13469.22 | D=27083.82 | E=-50.26838902 | F=91615.68 | G=114788.95 | H=-20.18771842 | I=12
+r953: A=MINERAL | B=337 - Furniture and Related Product Manufacturing | C=486.72 | D=0 | E=100 | F=1061.76 | G=0 | H=100 | I=6
+r1001: A=NYE | B=112 - Animal Production and Aquaculture | C=23406.88 | D=14614.8 | E=60.15874319 | F=125209.76 | G=52832.66 | H=136.9931024 | I=13
+r1053: A=NYE | B=513 - Publishing Industries | C=49903.19 | D=37007.72 | E=34.84535119 | F=117906.59 | G=92454.35 | H=27.52952133 | I=156
+r1124: A=PERSHING | B=455 - General Merchandise Retailers | C=1016239.85 | D=904606.49 | E=12.34054379 | F=3231102.86 | G=2856749.37 | H=13.10417686 | I=599
+r1128: A=PERSHING | B=459 - Sporting Goods, Hobby, Musical Instrument, Book, and Miscellaneou | C=586613.29 | D=276045.01 | E=112.5063916 | F=1922259.15 | G=879592.64 | H=118.5397038 | I=285
+r1145: A=PERSHING | B=532 - Rental and Leasing Services | C=857101.58 | D=652633.72 | E=31.32964996 | F=2192470.25 | G=2098664.7 | H=4.46977309 | I=70
+r1152: A=PERSHING | B=621 - Ambulatory Health Care Services | C=14.36 | D=35 | E=-58.97142857 | F=47.79 | G=1078.05 | H=-95.56699596 | I=10
+r1182: A=STOREY | B=323 - Printing and Related Support Activities | C=92329.69 | D=24774.82 | E=272.675523 | F=177902.57 | G=41101.6 | H=332.8361183 | I=63
+r1192: A=STOREY | B=336 - Transportation Equipment Manufacturing | C=7027250.4 | D=608336.43 | E=1055.158569 | F=7174303.05 | G=1114375.65 | H=543.7957479 | I=34
+r1195: A=STOREY | B=423 - Merchant Wholesalers, Durable Goods | C=33020693.06 | D=32135085.37 | E=2.755890267 | F=93375185.88 | G=114633993 | H=-18.54494162 | I=622
+r1251: A=WASHOE | B=237 - Heavy and Civil Engineering Construction | C=10936891.38 | D=8266054.81 | E=32.31089838 | F=37182432.14 | G=28211720.93 | H=31.79781635 | I=53
+r1356: A=WHITE PINE | B=326 - Plastics and Rubber Products Manufacturing | C=9213.27 | D=2699.56 | E=241.2878395 | F=191451.45 | G=22459.22 | H=752.4403341 | I=19
+r1390: A=WHITE PINE | B=524 - Insurance Carriers and Related Activities | C=2130.85 | D=733.11 | E=190.6589734 | F=2371.62 | G=988.52 | H=139.9162384 | I=5
+r1438: B=331 - Primary Metal Manufacturing | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=30
+r1469: B=512 - Motion Picture and Sound Recording Industries | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=50
+... last rows:
+r1501: B=921 - Executive, Legislative, and Other General Government Suppor | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=2
+r1502: B=922 - Justice, Public Order, and Safety Activities | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=8
+r1503: B=923 - Administration of Human Resource Programs | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=1
+r1504: B=924 - Administration of Environmental Quality Programs | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r1505: B=926 - Administration of Economic Programs | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=3
+r1506: B=927 - Space Research and Technology | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=1
+r1507: B=928 - National Security and International Affairs | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=1
+r1508: C=9354859898 | D=7588969127 | E=0 | F=2.642986369e+10 | G=2.221842526e+10 | H=0 | I=180855
+... column profiles (data rows below Excel row 1):
+  A [County]: {"non_empty": 1410, "distinct": 17, "value_counts": {"CLARK": 96, "WASHOE": 93, "CARSON CITY": 87, "ELKO": 87, "HUMBOLDT": 86, "NYE": 86, "DOUGLAS": 85, "LYON": 85, "CHURCHILL": 83, "LINCOLN": 80, "LANDER": 79, "WHITE PINE": 79, "EUREKA": 78, "PERSHING": 78, "STOREY": 77, "MINERAL": 76, "ESMERALDA": 75}}
+  B [NAICS]: {"non_empty": 1506, "distinct": 96, "top_values": {"000 - Missing NAICS Code": 18, "111 - Crop Production": 18, "112 - Animal Production and Aquaculture": 18, "113 - Forestry and Logging": 18, "115 - Support Activities for Agriculture and Forestry": 18, "213 - Support Activities for Mining": 18}}
+  C [9/30/2026 Taxable Sales]: {"non_empty": 1507, "numeric": 1507, "min": "-7574.87", "max": "9354859898", "sum": "1.87097198e+10", "distinct": 1268, "top_values": {"0": 238, "217.17": 2, "69": 2, "-277.9": 1, "-7574.87": 1, "100": 1}}
+  D [9/30/2025 Taxable Sales]: {"non_empty": 1507, "numeric": 1507, "min": "-4271.53", "max": "7588969127", "sum": "1.517793825e+10", "distinct": 1267, "top_values": {"0": 239, "140": 2, "68.95": 2, "-103.65": 1, "-2836": 1, "-4271.53": 1}}
+  E [% Change Period]: {"non_empty": 1507, "numeric": 1507, "min": "-5235.505085", "max": "219094.2188", "sum": "662691.9716", "distinct": 1218, "top_values": {"0": 195, "100": 49, "-100": 48, "-0.01479099253": 1, "-0.1539221223": 1, "-0.2476995239": 1}}
+  F [Fiscal YTD Taxable Sales]: {"non_empty": 1507, "numeric": 1507, "min": "0", "max": "2.642986369e+10", "sum": "5.285972738e+10", "distinct": 1310, "top_values": {"0": 198, "100": 1, "1001304.15": 1, "1002939.44": 1, "10036.5": 1, "1003736.07": 1}}
+  G [Prior Fiscal YTD Taxable Sales]: {"non_empty": 1507, "numeric": 1507, "min": "-4271.53", "max": "2.221842526e+10", "sum": "4.443685053e+10", "distinct": 1307, "top_values": {"0": 200, "30": 2, "-30.21": 1, "-4271.53": 1, "1.99": 1, "100066.51": 1}}
+  H [% Change Fiscal YTD]: {"non_empty": 1507, "numeric": 1507, "min": "-1399.503476", "max": "104601.2066", "sum": "530143.4256", "distinct": 1270, "top_values": {"0": 164, "100": 39, "-100": 37, "-0.04383089586": 1, "-0.08186173717": 1, "-0.1083264833": 1}}
+  I [Filing]: {"non_empty": 1507, "numeric": 1507, "min": "0", "max": "180855", "sum": "361710", "distinct": 336, "top_values": {"1": 129, "2": 66, "3": 58, "0": 49, "6": 42, "4": 41}}

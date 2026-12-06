@@ -1,0 +1,12 @@
+{
+ "file": "ers_fruit_and_vegetable_prices_apples.xlsx",
+ "sheets": [
+  {
+   "name": "Apples ",
+   "rows": 12,
+   "cols": 7,
+   "shown_whole": true
+  }
+ ],
+ "chars": 1464
+}

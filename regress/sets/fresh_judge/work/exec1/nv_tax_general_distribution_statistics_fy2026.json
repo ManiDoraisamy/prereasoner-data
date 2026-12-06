@@ -1,0 +1,94 @@
+{
+ "id": "nv_tax_general_distribution_statistics_fy2026",
+ "file": "nv_tax_general_distribution_statistics_fy2026.xlsx",
+ "questions": [
+  {
+   "question": "How many counties received more than five million dollars in total net proceeds of minerals tax distributions in fiscal year 2026?",
+   "sheet": "NPM",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='NPM', header=None)\ncounty_rows = df.iloc[6:23]\ntotals = pd.to_numeric(county_rows[7], errors='coerce')\nresult = int((totals > 5000000).sum())",
+   "qid": "nv_tax_general_distribution_statistics_fy2026#1",
+   "pass1": false,
+   "result": 6,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "fy26 2% sales tax total for counties taking in over $50M across the year",
+   "sheet": "Sales 2%",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1442089119.26",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='Sales 2%', header=None)\ncounties = df.iloc[10:27]\ntotals = pd.to_numeric(counties[13], errors='coerce')\nresult = float(totals[totals > 50000000].sum())",
+   "qid": "nv_tax_general_distribution_statistics_fy2026#2",
+   "pass1": true,
+   "result": 1442089119.1299999,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average monthly collection of the retail cannabis tax across the twelve months of fiscal year 2026?",
+   "sheet": "New Taxes",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5864092.809166666",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='New Taxes', header=None)\nrow = df[df[0] == 'RETAIL CANNABIS'].iloc[0]\nmonthly = pd.to_numeric(row[1:13], errors='coerce')\nresult = float(monthly.mean())",
+   "qid": "nv_tax_general_distribution_statistics_fy2026#3",
+   "pass1": true,
+   "result": 5864092.809166666,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "avg county secured unitary distribution across all 17 nevada counties in fy2026",
+   "sheet": "Unitary Secured",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7593693.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='Unitary Secured', header=None)\ncounty_rows = df.iloc[7:24]\ntotals = pd.to_numeric(county_rows[10], errors='coerce')\nresult = float(totals.mean())",
+   "qid": "nv_tax_general_distribution_statistics_fy2026#4",
+   "pass1": true,
+   "result": 7593693.798823531,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 counties by total unsecured centrally assessed tax distribution in fy26",
+   "sheet": "Unit Unsecured | Carlines",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"CLARK\", \"WASHOE\", \"STOREY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='Unit Unsecured | Carlines', header=None)\ncounty_rows = df.iloc[7:24].copy()\ncounty_rows['total'] = pd.to_numeric(county_rows[9], errors='coerce')\ntop3 = county_rows.sort_values(by='total', ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nv_tax_general_distribution_statistics_fy2026#5",
+   "pass1": true,
+   "result": [
+    "CLARK",
+    "WASHOE",
+    "STOREY"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did in-state collections generate more local school support tax revenue than out-of-state collections in every single month of fiscal year 2026?",
+   "sheet": "LSST",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='LSST', header=None)\nin_state = pd.to_numeric(df[df[0] == 'IN STATE'].iloc[0, 1:13], errors='coerce')\nout_state = pd.to_numeric(df[df[0] == 'OUT OF STATE'].iloc[0, 1:13], errors='coerce')\nresult = 'yes' if (in_state > out_state).all() else 'no'",
+   "qid": "nv_tax_general_distribution_statistics_fy2026#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

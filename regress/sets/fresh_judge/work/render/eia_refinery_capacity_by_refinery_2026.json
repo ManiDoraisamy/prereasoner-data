@@ -1,0 +1,12 @@
+{
+ "file": "eia_refinery_capacity_by_refinery_2026.xlsx",
+ "sheets": [
+  {
+   "name": "refcap26",
+   "rows": 3337,
+   "cols": 11,
+   "shown_whole": false
+  }
+ ],
+ "chars": 20606
+}

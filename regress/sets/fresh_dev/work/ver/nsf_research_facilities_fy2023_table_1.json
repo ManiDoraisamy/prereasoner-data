@@ -1,0 +1,35 @@
+{
+ "id": "nsf_research_facilities_fy2023_table_1",
+ "answers": [
+  {
+   "id": "nsf_research_facilities_fy2023_table_1#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('FY 2023').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx+1:]\nfield_col = df.columns[0]\ncol_2023 = [c for c in df.columns if 'FY 2023' in str(c)][0]\nstart = data[data[field_col].astype(str).str.contains('All research space', case=False)].index[0]\nend = data[data[field_col].astype(str).str.contains('Medical school space', case=False)].index[0]\nfields = data.loc[start+1:end-1].copy()\nfields[col_2023] = pd.to_numeric(fields[col_2023])\nresult = int((fields[col_2023] >= 20).sum())"
+  },
+  {
+   "id": "nsf_research_facilities_fy2023_table_1#2",
+   "answer": "40.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('FY 2023').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx+1:]\nfield_col = df.columns[0]\ncol_2023 = [c for c in df.columns if 'FY 2023' in str(c)][0]\nstart = data[data[field_col].astype(str).str.contains('All research space', case=False)].index[0]\nend = data[data[field_col].astype(str).str.contains('Medical school space', case=False)].index[0]\nfields = data.loc[start+1:end-1].copy()\nfields[col_2023] = pd.to_numeric(fields[col_2023])\nresult = round(float(fields[fields[col_2023] < 10][col_2023].sum()), 2)"
+  },
+  {
+   "id": "nsf_research_facilities_fy2023_table_1#3",
+   "answer": "20.02",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('FY 2023').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx+1:]\nfield_col = df.columns[0]\ncol_2023 = [c for c in df.columns if 'FY 2023' in str(c)][0]\nstart = data[data[field_col].astype(str).str.contains('All research space', case=False)].index[0]\nend = data[data[field_col].astype(str).str.contains('Medical school space', case=False)].index[0]\nfields = data.loc[start+1:end-1].copy()\nfields[col_2023] = pd.to_numeric(fields[col_2023])\nresult = round(float(fields[col_2023].mean()), 2)"
+  },
+  {
+   "id": "nsf_research_facilities_fy2023_table_1#4",
+   "answer": "174.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('FY 2023').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx+1:]\nfield_col = df.columns[0]\ncol_2023 = [c for c in df.columns if 'FY 2023' in str(c)][0]\nstart = data[data[field_col].astype(str).str.contains('All research space', case=False)].index[0]\nend = data[data[field_col].astype(str).str.contains('Medical school space', case=False)].index[0]\nfields = data.loc[start+1:end-1].copy()\nfields[col_2023] = pd.to_numeric(fields[col_2023])\nresult = round(float(fields[fields[col_2023] > 30][col_2023].sum()), 2)"
+  },
+  {
+   "id": "nsf_research_facilities_fy2023_table_1#5",
+   "answer": "[\"Biological and biomedical sciences\", \"Engineering\", \"Health sciences\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('FY 2023').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx+1:]\nfield_col = df.columns[0]\ncol_2023 = [c for c in df.columns if 'FY 2023' in str(c)][0]\nstart = data[data[field_col].astype(str).str.contains('All research space', case=False)].index[0]\nend = data[data[field_col].astype(str).str.contains('Medical school space', case=False)].index[0]\nfields = data.loc[start+1:end-1].copy()\nfields[col_2023] = pd.to_numeric(fields[col_2023])\nresult = fields.sort_values(by=col_2023, ascending=False).head(3)[field_col].tolist()"
+  },
+  {
+   "id": "nsf_research_facilities_fy2023_table_1#6",
+   "answer": "Engineering",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('FY 2023').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx+1:]\nfield_col = df.columns[0]\ncol_2023 = [c for c in df.columns if 'FY 2023' in str(c)][0]\neng_row = data[data[field_col].astype(str).str.strip().str.lower() == 'engineering'].iloc[0]\nhealth_row = data[data[field_col].astype(str).str.strip().str.lower() == 'health sciences'].iloc[0]\nresult = eng_row[field_col] if float(eng_row[col_2023]) > float(health_row[col_2023]) else health_row[field_col]"
+  }
+ ]
+}

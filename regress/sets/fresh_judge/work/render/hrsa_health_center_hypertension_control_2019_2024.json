@@ -1,0 +1,42 @@
+{
+ "file": "hrsa_health_center_hypertension_control_2019_2024.xlsx",
+ "sheets": [
+  {
+   "name": "2019",
+   "rows": 1386,
+   "cols": 6,
+   "shown_whole": false
+  },
+  {
+   "name": "2020",
+   "rows": 1376,
+   "cols": 6,
+   "shown_whole": false
+  },
+  {
+   "name": "2021",
+   "rows": 1374,
+   "cols": 6,
+   "shown_whole": false
+  },
+  {
+   "name": "2022",
+   "rows": 1371,
+   "cols": 6,
+   "shown_whole": false
+  },
+  {
+   "name": "2023",
+   "rows": 1364,
+   "cols": 6,
+   "shown_whole": false
+  },
+  {
+   "name": "2024",
+   "rows": 1360,
+   "cols": 6,
+   "shown_whole": false
+  }
+ ],
+ "chars": 47460
+}

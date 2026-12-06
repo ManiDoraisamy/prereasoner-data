@@ -1,4 +1,5 @@
-"""The source list of the judge half of the third round (2026-11-30): one entry per workbook, in the format of
+"""The source list of the judge half of the third round (2026-11-30) and of the fourth (2026-12-05), split and moved
+here as the third round's was: one entry per workbook, in the format of
 regress/sets/fresh_dev/scripts/sources.py. The third round's sources were found, downloaded, rendered and questioned as
 one list in fresh_dev (its scripts are copied here unchanged), then split by workbook: the sources sorted by the sha256
 of their id, the odd positions here (work/split.json). Imported by download.py, gen.py, exec_step.py and
@@ -18,6 +19,10 @@ def soc(domain, view_id):
 
 def page(domain, view_id):
     return f"https://{domain}/d/{view_id}"
+
+
+def state(name, home):
+    return (f"State of {name} government work (no license named)", home)
 
 
 # (id, domain, publisher, kind, url, zip member or None, landing page, license, license_url)
@@ -136,9 +141,72 @@ SOURCES = [
     ("census_cps_educational_attainment_2024_table_3", "other", "U.S. Census Bureau (Educational Attainment in the United States: 2024, CPS detailed table 3)", "direct",
      CENSUS + "demo/tables/educational-attainment/2024/cps-detailed-tables/attain03_2024.xlsx", None,
      "https://www.census.gov/topics/education/educational-attainment.html", *FED),
+    # ---------------- fourth round (2026-12-05): its judge half, split from fresh dev's fourth round by workbook (work/fourth_round_split.json) ----------------
+    ("eia_refinery_capacity_by_refinery_2026", "other", "U.S. Energy Information Administration (Refinery Capacity Report 2026, capacity by individual refinery)", "direct",
+     "https://www.eia.gov/petroleum/refinerycapacity/refcap26.xlsx", None,
+     "https://www.eia.gov/petroleum/refinerycapacity/", *FED),
+    ("epa_smm_facts_and_figures_historical_1960_2018", "other", "U.S. EPA (Advancing Sustainable Materials Management: Facts and Figures, summary data 1960-2018)", "direct",
+     "https://www.epa.gov/sites/default/files/2021-01/historical_ff_data_1960-2018_12312020.xlsx", None,
+     "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/studies-summary-tables-and-data-related", *FED),
+    ("faa_ga_part135_survey_cy2024_chapter_5", "other", "FAA (General Aviation and Part 135 Activity Survey CY 2024, chapter 5: fuel consumption)", "direct",
+     "https://www.faa.gov/data_research/aviation_data_statistics/general_aviation/cy2024/2024GASurveyCh5.xlsx", None,
+     "https://www.faa.gov/data_research/aviation_data_statistics/general_aviation/cy2024", *FED),
+    ("nsf_fss_fy2024_table_17", "other", "NSF NCSES (Survey of Federal Science and Engineering Support to Universities, Colleges, and Nonprofit Institutions FY 2024, table 17)", "direct",
+     "https://ncses.nsf.gov/pubs/nsf26320/assets/data-tables/tables/nsf26320-tab017.xlsx", None,
+     "https://ncses.nsf.gov/surveys/federal-support-survey", *FED),
+    ("doe_afdc_crude_oil_imports_by_country", "other", "U.S. Department of Energy (Alternative Fuels Data Center, U.S. crude oil imports by country of origin)", "direct",
+     "https://afdc.energy.gov/files/u/data/data_source/10621/10621_crude_imports_2-3-26.xlsx", None,
+     "https://afdc.energy.gov/data/10621", *FED),
+    ("hrsa_health_center_hypertension_control_2019_2024", "health", "HRSA (data.hrsa.gov, Health Center Hypertension Control Data 2019-2024, UDS)", "direct",
+     "https://data.hrsa.gov/DataDownload/StaticDocuments/Hypertension_NHCI_UDS_2019-2024.xlsx", None,
+     "https://data.hrsa.gov/data/download", *FED),
+    ("hrsa_star_lrp_applicant_metrics_fy2025", "health", "HRSA (data.hrsa.gov, STAR Loan Repayment Program applicant metrics FY 2025)", "direct",
+     "https://data.hrsa.gov/DataDownload/StaticDocuments/FY2025%20STAR%20LRP%20Program%20Applicant%20Metrics.xlsx", None,
+     "https://data.hrsa.gov/data/download", *FED),
+    ("va_compensation_and_pension_by_state_fy2019", "other", "U.S. Department of Veterans Affairs (NCVAS special reports, Compensation and Pension by State FY 2019)", "direct",
+     "https://www.va.gov/vetdata/docs/SpecialReports/Comp_n_Pen_by_State_2019.xlsx", None,
+     "https://www.va.gov/vetdata/report.asp", *FED),
+    ("acf_ccdf_fy2023_data_tables_final", "other", "HHS ACF Office of Child Care (FY 2023 CCDF Data Tables, final)", "direct",
+     "https://acf.gov/system/files/documents/occ/FY2023-ccdf-data-tables-final.xlsx", None,
+     "https://acf.gov/occ/data/fy-2023-ccdf-data-tables-final", *FED),
+    ("hi_dbedt_monthly_economic_indicators_2026_10", "other", "Hawaii Department of Business, Economic Development and Tourism (Monthly Economic Indicators, data tables through October 2026)", "direct",
+     "https://files.hawaii.gov/dbedt/economic/data_reports/mei/mei-10p-2026.xlsx", None,
+     "https://dbedt.hawaii.gov/economic/mei/", *state("Hawaii", "https://dbedt.hawaii.gov/")),
+    ("nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025", "health", "North Carolina Department of Health and Human Services, NC Medicaid (enrollment reports, SFY 2025 annual unduplicated enrollment by county and budget group)", "direct",
+     "https://medicaid.ncdhhs.gov/sfy2025annualunduplicatedenrollmentcountsbycountyandbudgetgroupver0xlsx/download?attachment", None,
+     "https://medicaid.ncdhhs.gov/reports/nc-medicaid-enrollment-reports", *state("North Carolina", "https://medicaid.ncdhhs.gov/")),
+    ("nc_dhhs_medicaid_annual_report_tables_sfy2025", "health", "North Carolina Department of Health and Human Services, NC Medicaid (annual report tables, SFY 2025)", "direct",
+     "https://medicaid.ncdhhs.gov/state-fiscal-year-2025-annual-report-tablesjuly-1-2024-june-30-2025/download?attachment", None,
+     "https://medicaid.ncdhhs.gov/reports/annual-reports-and-tables", *state("North Carolina", "https://medicaid.ncdhhs.gov/")),
+    ("nc_dor_sales_and_use_tax_monthly_2026_09", "other", "North Carolina Department of Revenue (monthly state sales and use tax gross collections and taxable sales, September 2026)", "direct",
+     "https://www.ncdor.gov/documents/reports/monthly-report-state-sales-and-use-tax-gross-collections-and-taxable-sales-september-2026xlsx/open", None,
+     "https://www.ncdor.gov/news/reports-and-statistics/monthly-sales-and-use-tax-statistics/monthly-state-sales-and-use-tax-statistics-september-2026",
+     *state("North Carolina", "https://www.ncdor.gov/")),
+    ("nj_taxation_directors_ratio_history", "other", "New Jersey Department of the Treasury, Division of Taxation (local property tax, Director's ratio history)", "direct",
+     "https://www.nj.gov/treasury/taxation/lpt/tev/DirRatios.xlsx", None,
+     "https://www.nj.gov/treasury/taxation/lpt/statdata.shtml", *state("New Jersey", "https://www.nj.gov/treasury/taxation/")),
+    ("oh_odjfs_lmi_long_term_industry_projections_2032", "other", "Ohio Department of Job and Family Services, Labor Market Information (Ohio Job Outlook 2022-2032, long-term industry tables)", "direct",
+     "https://ohiolmi.com/_docs/PROJ/Ohio/IndOH32.xlsx", None,
+     "https://ohiolmi.com/", *state("Ohio", "https://jfs.ohio.gov/")),
+    ("nv_tax_taxable_sales_2026_09", "other", "Nevada Department of Taxation (taxable sales statistics, September 2026)", "direct",
+     "https://tax.nv.gov/wp-content/uploads/2026/11/Sept2026-Taxable-Sales-Statistics_Snapshot-1.xlsx", None,
+     "https://tax.nv.gov/news-publications/statistics/", *state("Nevada", "https://tax.nv.gov/")),
+    ("nv_tax_general_distribution_statistics_fy2026", "other", "Nevada Department of Taxation (general distribution statistics 2026)", "direct",
+     "https://tax.nv.gov/wp-content/uploads/2026/07/Statistical_26_WEB.xlsx", None,
+     "https://tax.nv.gov/news-publications/statistics/", *state("Nevada", "https://tax.nv.gov/")),
+    ("nd_tax_taxable_sales_and_purchases", "other", "North Dakota Office of State Tax Commissioner (sales and use tax statistics, taxable sales and purchases)", "direct",
+     "https://www.tax.nd.gov/sites/default/files/documents/Data/taxable-sales-and-purchases-excel.xlsx", None,
+     "https://www.tax.nd.gov/data", *state("North Dakota", "https://www.tax.nd.gov/")),
+    ("or_oha_hospital_financial_summary_2025", "health", "Oregon Health Authority (hospital audited financials, 2025 FR-3 summary)", "direct",
+     "https://www.oregon.gov/oha/HPA/ANALYTICS/HospitalReporting/2025%20FR-3%20Summary.xlsx", None,
+     "https://www.oregon.gov/oha/HPA/ANALYTICS/Pages/Hospital-Audited-Financials.aspx", *state("Oregon", "https://www.oregon.gov/oha")),
+    ("ms_dor_gross_retail_sales_by_county_2026_10", "other", "Mississippi Department of Revenue (gross retail sales by county totals, October 2026)", "direct",
+     "https://www.dor.ms.gov/sites/default/files/statistics/stats_172summary1026_3COL.xlsx", None,
+     "https://www.dor.ms.gov/forms-resources/statistics-publications/gross-retail-sales-county-totals", *state("Mississippi", "https://www.dor.ms.gov/")),
 ]
 
 KEYS = ("id", "domain", "publisher", "kind", "url", "member", "landing_page", "license", "license_url")
+FOURTH_ROUND_FROM = "eia_refinery_capacity_by_refinery_2026"     # the first source of the fourth round's judge half (2026-12-05)
 
 
 def records():
@@ -151,6 +219,12 @@ def second_round(sid: str) -> bool:
 
 
 def third_round(sid: str) -> bool:
-    """Every source here is of the third round: six candidates a workbook, four of them aggregates over a set of
-    lines, three worded tersely."""
-    return True
+    """Whether a source is of the third round's judge half: six candidates a workbook, four of them aggregates over a
+    set of lines, three worded tersely. The fourth round's took the same shape (fresh dev's gen.py aggregate_round)."""
+    return not fourth_round(sid)
+
+
+def fourth_round(sid: str) -> bool:
+    """Whether a source is of the fourth round's judge half (2026-12-05)."""
+    ids = [s[0] for s in SOURCES]
+    return ids.index(sid) >= ids.index(FOURTH_ROUND_FROM)

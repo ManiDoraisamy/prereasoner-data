@@ -1,0 +1,35 @@
+{
+ "id": "acf_ccdf_fy2023_data_tables_final",
+ "answers": [
+  {
+   "id": "acf_ccdf_fy2023_data_tables_final#1",
+   "answer": "[\"California\", \"Texas\", \"Florida\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='1. Children Served', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('State/Territory')].index[0]\ndf_data = df.iloc[header_idx+1:].copy()\ndf_data = df_data[~df_data.iloc[:, 0].astype(str).str.contains('National|Notes', case=False, na=False)]\ndf_data['children'] = pd.to_numeric(df_data.iloc[:, 2], errors='coerce')\ntop3 = df_data.dropna(subset=['children']).sort_values(by='children', ascending=False).head(3)\nresult = top3.iloc[:, 0].tolist()"
+  },
+  {
+   "id": "acf_ccdf_fy2023_data_tables_final#2",
+   "answer": "New York",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='1. Children Served', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('State/Territory')].index[0]\ndf_data = df.iloc[header_idx+1:].copy()\ndf_data = df_data[df_data.iloc[:, 0].isin(['New York', 'Pennsylvania'])]\ndf_data['children'] = pd.to_numeric(df_data.iloc[:, 2])\nresult = str(df_data.sort_values(by='children', ascending=False).iloc[0, 0])"
+  },
+  {
+   "id": "acf_ccdf_fy2023_data_tables_final#3",
+   "answer": "37",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='8. Consumer Education', header=None)\ntotal_yes_row = df[df.iloc[:, 0].astype(str).str.contains('Total Yes')]\nresult = int(total_yes_row.iloc[0, 3])"
+  },
+  {
+   "id": "acf_ccdf_fy2023_data_tables_final#4",
+   "answer": "681000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='1. Children Served', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('State/Territory')].index[0]\ndf_data = df.iloc[header_idx+1:].copy()\ndf_data = df_data[~df_data.iloc[:, 0].astype(str).str.contains('National|Notes', case=False, na=False)]\nfamilies = pd.to_numeric(df_data.iloc[:, 1], errors='coerce')\nchildren = pd.to_numeric(df_data.iloc[:, 2], errors='coerce')\nresult = int(children[families >= 50000].sum())"
+  },
+  {
+   "id": "acf_ccdf_fy2023_data_tables_final#6",
+   "answer": "21900",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='1. Children Served', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('State/Territory')].index[0]\ndf_data = df.iloc[header_idx+1:].copy()\ndf_data = df_data[~df_data.iloc[:, 0].astype(str).str.contains('National|Notes', case=False, na=False)]\nfamilies = pd.to_numeric(df_data.iloc[:, 1], errors='coerce')\nchildren = pd.to_numeric(df_data.iloc[:, 2], errors='coerce')\nmask = (children < 5000) & children.notna()\nresult = int(families[mask].sum())"
+  },
+  {
+   "id": "acf_ccdf_fy2023_data_tables_final#5",
+   "answer": "183.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='14. Avg Hrs by Age & Care Type', header=None)\n\n# Find header row\nheader_idx = None\nfor idx, row in df.iterrows():\n    row_str = row.astype(str).str.lower().tolist()\n    if any('age group' in cell for cell in row_str):\n        header_idx = idx\n        break\n\ndf.columns = [str(col).strip() for col in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\n\n# Target age groups under 5 years old\ntarget_age_groups = [\n    '0 to < 1 yr',\n    '1 to < 2 yrs',\n    '2 to < 3 yrs',\n    '3 to < 4 yrs',\n    '4 to < 5 yrs'\n]\n\nage_col = [col for col in data.columns if 'age group' in col.lower()][0]\ncenter_col = [col for col in data.columns if 'center' in col.lower()][0]\n\nsub = data[data[age_col].astype(str).str.strip().isin(target_age_groups)]\ncenter_hours = pd.to_numeric(sub[center_col], errors='coerce')\nresult = float(center_hours.mean())\n"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025",
+ "answers": [
+  {
+   "id": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\n# Exclude GRAND TOTAL row\ncounties_df = df[df['COUNTY NAME'].str.strip() != 'GRAND TOTAL'].copy()\ncounties_df['COUNTY TOTAL'] = pd.to_numeric(counties_df['COUNTY TOTAL'], errors='coerce')\nresult = int((counties_df['COUNTY TOTAL'] >= 100000).sum())"
+  },
+  {
+   "id": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#2",
+   "answer": "[\"MECKLENBURG\", \"WAKE\", \"GUILFORD\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\ncounties_df = df[df['COUNTY NAME'].str.strip() != 'GRAND TOTAL'].copy()\ncounties_df['COUNTY TOTAL'] = pd.to_numeric(counties_df['COUNTY TOTAL'], errors='coerce')\ntop3 = counties_df.nlargest(3, 'COUNTY TOTAL')['COUNTY NAME'].str.strip().tolist()\nresult = top3"
+  },
+  {
+   "id": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#3",
+   "answer": "7700.33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\ncounties_df = df[df['COUNTY NAME'].str.strip() != 'GRAND TOTAL'].copy()\ncounties_df['MEDICAID EXPANSION'] = pd.to_numeric(counties_df['MEDICAID EXPANSION'], errors='coerce')\nresult = float(counties_df['MEDICAID EXPANSION'].mean())"
+  },
+  {
+   "id": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#4",
+   "answer": "253479",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\ncounties_df = df[df['COUNTY NAME'].str.strip() != 'GRAND TOTAL'].copy()\ncounties_df['COUNTY TOTAL'] = pd.to_numeric(counties_df['COUNTY TOTAL'], errors='coerce')\ncounties_df['MEDICAID EXPANSION'] = pd.to_numeric(counties_df['MEDICAID EXPANSION'], errors='coerce')\nresult = int(counties_df[counties_df['COUNTY TOTAL'] >= 100000]['MEDICAID EXPANSION'].sum())"
+  },
+  {
+   "id": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#5",
+   "answer": "3668",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\ncounties_df = df[df['COUNTY NAME'].str.strip() != 'GRAND TOTAL'].copy()\ncounties_df['COUNTY TOTAL'] = pd.to_numeric(counties_df['COUNTY TOTAL'], errors='coerce')\ncounties_df['AGED'] = pd.to_numeric(counties_df['AGED'], errors='coerce')\nresult = int(counties_df[counties_df['COUNTY TOTAL'] < 5000]['AGED'].sum())"
+  },
+  {
+   "id": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#6",
+   "answer": "CUMBERLAND",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\ntwo_counties = df[df['COUNTY NAME'].str.strip().isin(['CUMBERLAND', 'DURHAM'])].copy()\ntwo_counties['INFANTS AND CHILDREN'] = pd.to_numeric(two_counties['INFANTS AND CHILDREN'], errors='coerce')\nresult = two_counties.loc[two_counties['INFANTS AND CHILDREN'].idxmax(), 'COUNTY NAME'].strip()"
+  }
+ ]
+}

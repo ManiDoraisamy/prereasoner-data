@@ -1,0 +1,35 @@
+{
+ "id": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024",
+ "answers": [
+  {
+   "id": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#1",
+   "answer": "207773",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\nhigh_school_grades = [9, 10, 11, 12, '9', '10', '11', '12']\nhs_df = df[df['Grade'].isin(high_school_grades)]\nresult = int(hs_df['Total'].sum())"
+  },
+  {
+   "id": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#2",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\nresult = int((df['Total'] > 50000).sum())"
+  },
+  {
+   "id": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#3",
+   "answer": "11575",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\nhigh_school_grades = [9, 10, 11, 12, '9', '10', '11', '12']\nhs_df = df[df['Grade'].isin(high_school_grades)]\nresult = float(hs_df['White F'].mean())"
+  },
+  {
+   "id": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#4",
+   "answer": "15061",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\ngrades = [6, 7, 8, '6', '7', '8']\nresult = int(df[df['Grade'].isin(grades)]['His F'].sum())"
+  },
+  {
+   "id": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#5",
+   "answer": "KGH",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\nkg_df = df[df['Grade'].astype(str).str.startswith('KG')]\nresult = str(kg_df.sort_values(by='Total').iloc[0]['Grade'])"
+  },
+  {
+   "id": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx', sheet_name='State Total RaceGender')\ng9_total = df[df['Grade'].isin([9, '9'])]['Total'].values[0]\ng10_total = df[df['Grade'].isin([10, '10'])]['Total'].values[0]\nresult = 'yes' if g9_total > g10_total else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "pa_pde_statewide_enrollment_projections_2024_25",
+ "answers": [
+  {
+   "id": "pa_pde_statewide_enrollment_projections_2024_25#2",
+   "answer": "115712.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('pa_pde_statewide_enrollment_projections_2024_25.xlsx', sheet_name='Actual Enrollments', header=None)\nk_col = [c for c in df.columns if str(df.iloc[2, c]).strip() == 'K'][0]\npublic_k = pd.to_numeric(df[df[0] == 'Public'][k_col])\nresult = float(public_k.mean())"
+  },
+  {
+   "id": "pa_pde_statewide_enrollment_projections_2024_25#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('pa_pde_statewide_enrollment_projections_2024_25.xlsx', sheet_name='Projected Enrollments', header=None)\ntotal_col = [c for c in df.columns if str(df.iloc[2, c]).strip() == 'Total'][0]\nyear_idx = df[df[0].astype(str).str.contains('2029', na=False)].index[0]\npublic_idx = df.loc[year_idx:][df.loc[year_idx:, 0] == 'Public'].index[0]\nenrollment = float(df.iloc[public_idx, total_col])\nresult = 'yes' if enrollment < 1650000 else 'no'"
+  },
+  {
+   "id": "pa_pde_statewide_enrollment_projections_2024_25#7",
+   "answer": "90465",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('pa_pde_statewide_enrollment_projections_2024_25.xlsx', sheet_name='Actual Enrollments', header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if 'K' in [str(val).strip() for val in row.values]:\n        header_row_idx = idx\n        break\n\nk_col_idx = None\nfor c_idx, val in enumerate(df.iloc[header_row_idx]):\n    if str(val).strip() == 'K':\n        k_col_idx = c_idx\n        break\n\npnpe_vals = []\nfor idx in range(header_row_idx + 1, len(df)):\n    val_a = str(df.iloc[idx, 0]).strip()\n    if val_a == 'PNPE':\n        val_k = df.iloc[idx, k_col_idx]\n        if pd.notna(val_k):\n            pnpe_vals.append(float(val_k))\n\nresult = int(sum(pnpe_vals))"
+  },
+  {
+   "id": "pa_pde_statewide_enrollment_projections_2024_25#9",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('pa_pde_statewide_enrollment_projections_2024_25.xlsx', sheet_name='Actual Enrollments', header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if 'K' in [str(val).strip() for val in row.values]:\n        header_row_idx = idx\n        break\n\ngrade_cols = []\nfor c_idx, val in enumerate(df.iloc[header_row_idx]):\n    val_str = str(val).strip()\n    if val_str and val_str not in ['Total', 'nan']:\n        grade_cols.append(c_idx)\n\ntarget_row_idx = None\nfor idx in range(len(df)):\n    val = str(df.iloc[idx, 0]).strip()\n    if '2024' in val and '2025' in val:\n        for offset in [1, 2]:\n            if idx + offset < len(df) and str(df.iloc[idx + offset, 0]).strip() == 'Public':\n                target_row_idx = idx + offset\n                break\n        if target_row_idx is not None:\n            break\n\ncount = 0\nfor c in grade_cols:\n    val = df.iloc[target_row_idx, c]\n    if pd.notna(val) and float(val) > 130000:\n        count += 1\n\nresult = count"
+  },
+  {
+   "id": "pa_pde_statewide_enrollment_projections_2024_25#15",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('pa_pde_statewide_enrollment_projections_2024_25.xlsx', sheet_name='Actual Enrollments', header=None)\n\n# Header is at row index 2 (Excel row 3)\ngrades = df.iloc[2, 1:14].values  # K through 012\n\n# 2020-2021 Public row is at row index 4 (Excel row 5)\npublic_2020_21 = df.iloc[4, 1:14].astype(float)\n\nresult = int((public_2020_21 > 135000).sum())"
+  },
+  {
+   "id": "pa_pde_statewide_enrollment_projections_2024_25#17",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('pa_pde_statewide_enrollment_projections_2024_25.xlsx', sheet_name='Actual Enrollments', header=None)\n\n# Public totals are in column index 14 ('Total')\n# 2020-21 Public is row index 4, 2021-22 Public is row index 9\ntotal_2020_21 = float(df.iloc[4, 14])\ntotal_2021_22 = float(df.iloc[9, 14])\n\nresult = 'yes' if total_2021_22 < total_2020_21 else 'no'"
+  },
+  {
+   "id": "pa_pde_statewide_enrollment_projections_2024_25#18",
+   "answer": "Public",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('pa_pde_statewide_enrollment_projections_2024_25.xlsx', sheet_name='Actual Enrollments', header=None)\n\n# Kindergarten column is index 1 (column B)\n# 2024 - 2025: Public is row index 24, PNPE is row index 25\npublic_k = float(df.iloc[24, 1])\npnpe_k = float(df.iloc[25, 1])\n\nresult = str(df.iloc[24, 0]) if public_k > pnpe_k else str(df.iloc[25, 0])"
+  }
+ ]
+}

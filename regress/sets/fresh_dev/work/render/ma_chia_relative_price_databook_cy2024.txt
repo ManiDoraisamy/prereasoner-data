@@ -1,0 +1,295 @@
+FILE ma_chia_relative_price_databook_cy2024.xlsx (Excel workbook) with 6 sheet(s): ["Cover Page", "Table of Contents", "A - S-RP", "B - Inpatient S-RP Quartile", "C - Hospital RP", "D - Physician Group RP"]
+
+### Sheet "Cover Page": 0 rows x 0 columns (Excel rows 1..0, columns A..A)
+(whole sheet shown; Excel row numbers)
+
+
+### Sheet "Table of Contents": 21 rows x 2 columns (Excel rows 1..21, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Center for Health Information and Analysis
+r2: A=Provider Price Variation in the Commonwealth
+r3: A=September 2026
+r4: (blank)
+r5: A=Analytic File
+r6: (blank)
+r7: A=Appendix A - Acute Hospital Statewide (Cross-Payer) Relative Prices (CY 2024 Data)
+r8: A=- | B=Commercial Plan Data Only
+r9: A=* | B=Inpatient Discharges source from CHIA Hospital Cost Reports
+r10: (blank)
+r11: A=Appendix B - Three Years Acute Hospital Inpatient Statewide (Cross-Payer) Relative Price Q...
+r12: A=- | B=Commercial Plan Data Only
+r13: A=* | B=Inpatient Discharges source from CHIA Hospital Cost Reports
+r14: (blank)
+r15: A=Appendix C - Hospital Relative Prices (CY 2024 Data)
+r16: A=- | B=Acute Hospitals
+r17: A=- | B=Behavioral Health Hospitals and Acute Hospital Behavioral Health Units
+r18: A=- | B=Rehabilitation Hospitals
+r19: A=- | B=Chronic Care Hosptials
+r20: (blank)
+r21: A=Appendix D - Physician Group Relative Prices (CY 2024 Data)
+
+### Sheet "A - S-RP": 60 rows x 15 columns (Excel rows 1..60, columns A..O)
+(whole sheet shown; Excel row numbers)
+r1: A=Data Year | B=Hospital | C=Hospital OrgID | D=Hospital Cohort | E=Hospital System | F=Insurance Category | G=Statewide (Cross-Payer) RP | H=Cohort Median SRP | I=Percent of Statewide Payments | J=SRP Percentile | K=SRP Quartile | L=Statewide Inpatient RP | M=Inpatient SRP Percentile | N=Inpatient SRP Quartile | O=Inpatient Discharges *
+r2: A=2024 | B=Anna Jaques Hospital | C=1 | D=Community-High Public Payer Hospital | E=Beth Israel Lahey Health | F=Commercial (self and fully insured) | G=0.71 | H=0.93 | I=0.003541718771 | J=0 | K=1 | L=0.795367844 | M=12 | N=1 | O=1691
+r3: A=2024 | B=Athol Memorial Hospital | C=2 | D=Community-High Public Payer Hospital | E=Heywood Healthcare | F=Commercial (self and fully insured) | G=0.96 | H=0.93 | I=0.0004827729364 | J=57 | K=3 | L=0.7146232686 | M=5 | N=1 | O=15
+r4: A=2024 | B=Lowell General Hospital | C=85 | D=Community-High Public Payer Hospital | E=Tufts Medicine | F=Commercial (self and fully insured) | G=0.84 | H=0.93 | I=0.01243692938 | J=21 | K=1 | L=0.9188858146 | M=33 | N=2 | O=4373
+r5: A=2024 | B=Baystate Franklin Medical Center | C=5 | D=Community-High Public Payer Hospital | E=Baystate Health | F=Commercial (self and fully insured) | G=0.86 | H=0.93 | I=0.002900845079 | J=24 | K=1 | L=0.9796833118 | M=50 | N=3 | O=987
+r6: A=2024 | B=New England Baptist Hospital | C=103 | D=Specialty Hospital | E=Beth Israel Lahey Health | F=Commercial (self and fully insured) | G=0.86 | H=0.86 | I=0.006173204395 | J=26 | K=2 | L=0.9049333927 | M=28 | N=2 | O=766
+r7: A=2024 | B=Lahey Hospital and Medical Center | C=6546 | D=Teaching Hospital | E=Beth Israel Lahey Health | F=Commercial (self and fully insured) | G=1.01 | H=0.96 | I=0.03340512162 | J=71 | K=3 | L=1.063752656 | M=74 | N=3 | O=5288
+r8: A=2024 | B=Baystate Medical Center | C=4 | D=Teaching Hospital | E=Baystate Health | F=Commercial (self and fully insured) | G=0.93 | H=0.96 | I=0.02762872678 | J=45 | K=2 | L=1.040348291 | M=67 | N=3 | O=9584
+r9: A=2024 | B=Baystate Noble Hospital | C=106 | D=Community-High Public Payer Hospital | E=Baystate Health | F=Commercial (self and fully insured) | G=0.72 | H=0.93 | I=0.001587688136 | J=2 | K=1 | L=0.7070053423 | M=3 | N=1 | O=499
+r10: A=2024 | B=Emerson Hospital | C=57 | D=Community Hospital | E=Emerson Health System Inc. and Subsid. | F=Commercial (self and fully insured) | G=0.92 | H=0.91 | I=0.01083555699 | J=43 | K=2 | L=0.9060035564 | M=29 | N=2 | O=4735
+r11: A=2024 | B=Baystate Wing Hospital | C=139 | D=Community-High Public Payer Hospital | E=Baystate Health | F=Commercial (self and fully insured) | G=0.77 | H=0.93 | I=0.002000696833 | J=5 | K=1 | L=0.6988200939 | M=2 | N=1 | O=738
+r12: A=2024 | B=Beth Israel Deaconess Hospital - Plymouth | C=79 | D=Community-High Public Payer Hospital | E=Beth Israel Lahey Health | F=Commercial (self and fully insured) | G=0.9 | H=0.93 | I=0.008876565363 | J=36 | K=2 | L=0.9430512178 | M=41 | N=2 | O=3150
+r13: A=2024 | B=Berkshire Medical Center | C=6309 | D=Community-High Public Payer Hospital | E=Berkshire Health Systems | F=Commercial (self and fully insured) | G=1.1 | H=0.93 | I=0.01313472996 | J=83 | K=4 | L=1.038599869 | M=66 | N=3 | O=2063
+r14: A=2024 | B=South Shore Hospital | C=122 | D=Community-High Public Payer Hospital | E=South Shore Health System | F=Commercial (self and fully insured) | G=1 | H=0.93 | I=0.02213282564 | J=69 | K=3 | L=1.037075872 | M=64 | N=3 | O=11111
+r15: A=2024 | B=Beth Israel Deaconess Hospital - Milton | C=98 | D=Community Hospital | E=Beth Israel Lahey Health | F=Commercial (self and fully insured) | G=0.8 | H=0.91 | I=0.004439206858 | J=9 | K=1 | L=0.8425802026 | M=17 | N=1 | O=1158
+r16: A=2024 | B=Beth Israel Deaconess Hospital - Needham | C=53 | D=Community Hospital | E=Beth Israel Lahey Health | F=Commercial (self and fully insured) | G=0.91 | H=0.91 | I=0.004789006193 | J=38 | K=2 | L=0.7881826847 | M=10 | N=1 | O=953
+r17: A=2024 | B=Fairview Hospital | C=8 | D=Community-High Public Payer Hospital | E=Berkshire Health Systems | F=Commercial (self and fully insured) | G=1.29 | H=0.93 | I=0.001865579655 | J=88 | K=4 | L=0.9347297051 | M=38 | N=2 | O=228
+r18: A=2024 | B=Newton-Wellesley Hospital | C=105 | D=Community Hospital | E=Mass General Brigham | F=Commercial (self and fully insured) | G=0.93 | H=0.91 | I=0.03050860486 | J=52 | K=3 | L=0.9930210451 | M=55 | N=3 | O=7603
+r19: A=2024 | B=Beth Israel Deaconess Medical Center | C=8702 | D=Academic Medical Center | E=Beth Israel Lahey Health | F=Commercial (self and fully insured) | G=1.04 | H=1.1 | I=0.06490675522 | J=76 | K=4 | L=1.174630759 | M=86 | N=4 | O=14819
+r20: A=2024 | B=Boston Children's Hospital | C=46 | D=Specialty Hospital | E=Boston Children's Hospital and Subsid. | F=Commercial (self and fully insured) | G=1.5 | H=0.86 | I=0.07612366998 | J=95 | K=4 | L=1.481230009 | M=98 | N=4 | O=8348
+r21: A=2024 | B=Boston Medical Center | C=3107 | D=Academic Medical Center | E=Boston Medical Center Health System | F=Commercial (self and fully insured) | G=0.93 | H=1.1 | I=0.02001861071 | J=48 | K=2 | L=0.991738413 | M=53 | N=3 | O=4145
+r22: A=2024 | B=Falmouth Hospital | C=40 | D=Community-High Public Payer Hospital | E=Cape Cod Healthcare | F=Commercial (self and fully insured) | G=1.36 | H=0.93 | I=0.004942494144 | J=93 | K=4 | L=1.301424576 | M=91 | N=4 | O=602
+r23: A=2024 | B=Brigham and Women's Faulkner Hospital | C=59 | D=Teaching Hospital | E=Mass General Brigham | F=Commercial (self and fully insured) | G=0.98 | H=0.96 | I=0.01255351599 | J=66 | K=3 | L=1.049550758 | M=72 | N=3 | O=1547
+r24: A=2024 | B=Heywood Hospital | C=73 | D=Community-High Public Payer Hospital | E=Heywood Healthcare | F=Commercial (self and fully insured) | G=0.83 | H=0.93 | I=0.003082816919 | J=16 | K=1 | L=0.7556157475 | M=9 | N=1 | O=586
+r25: A=2024 | B=Brigham and Women's Hospital | C=22 | D=Academic Medical Center | E=Mass General Brigham | F=Commercial (self and fully insured) | G=1.3 | H=1.1 | I=0.1156038618 | J=90 | K=4 | L=1.403091723 | M=95 | N=4 | O=15851
+r26: A=2024 | B=Boston Medical Center - Brighton | C=126 | D=Teaching Hospital | E=Steward Health Care | F=Commercial (self and fully insured) | G=1.07 | H=0.96 | I=0.006286987103 | J=81 | K=4 | L=1.197516277 | M=88 | N=4 | O=1886
+r27: A=2024 | B=Cambridge Health Alliance | C=3108 | D=Teaching Hospital | E=Cambridge Health Alliance | F=Commercial (self and fully insured) | G=0.81 | H=0.96 | I=0.007760826907 | J=12 | K=1 | L=0.8787761254 | M=22 | N=1 | O=2021
+r28: A=2024 | B=North Shore Medical Center | C=345 | D=Community-High Public Payer Hospital | E=Mass General Brigham | F=Commercial (self and fully insured) | G=0.94 | H=0.93 | I=0.01391221607 | J=53 | K=3 | L=1.016652205 | M=59 | N=3 | O=3318
+r29: A=2024 | B=Cape Cod Hospital | C=39 | D=Community-High Public Payer Hospital | E=Cape Cod Healthcare | F=Commercial (self and fully insured) | G=1.28 | H=0.93 | I=0.01514613362 | J=86 | K=4 | L=1.143185335 | M=84 | N=4 | O=3041
+r30: A=2024 | B=Cooley Dickinson Hospital | C=50 | D=Community-High Public Payer Hospital | E=Mass General Brigham | F=Commercial (self and fully insured) | G=0.96 | H=0.93 | I=0.008134879892 | J=59 | K=3 | L=1.013900145 | M=57 | N=3 | O=1004
+r31: A=2024 | B=Dana-Farber Cancer Institute | C=51 | D=Specialty Hospital | E=Dana-Farber Cancer Institute and Subsid. | F=Commercial (self and fully insured) | G=1.82 | H=0.86 | I=0.07165485269 | J=98 | K=4 | L=1.353992746 | M=93 | N=4 | O=519
+r32: A=2024 | B=Sturdy Memorial Hospital | C=129 | D=Community-High Public Payer Hospital | E=Sturdy Memorial Foundation | F=Commercial (self and fully insured) | G=0.97 | H=0.93 | I=0.007300905461 | J=60 | K=3 | L=0.9325195481 | M=36 | N=2 | O=2133
+r33: A=2024 | B=Nantucket Cottage Hospital | C=101 | D=Community Hospital | E=Mass General Brigham | F=Commercial (self and fully insured) | G=1.86 | H=0.91 | I=0.002353431225 | J=100 | K=4 | L=1.67439315 | M=100 | N=4 | O=151
+r34: A=2024 | B=Martha's Vineyard Hospital | C=88 | D=Community Hospital | E=Mass General Brigham | F=Commercial (self and fully insured) | G=1.52 | H=0.91 | I=0.003711716151 | J=97 | K=4 | L=1.126145622 | M=81 | N=4 | O=233
+r35: A=2024 | B=Northeast Hospital | C=3112 | D=Community-High Public Payer Hospital | E=Beth Israel Lahey Health | F=Commercial (self and fully insured) | G=0.8 | H=0.93 | I=0.01155673192 | J=10 | K=1 | L=0.8702335335 | M=21 | N=1 | O=5332
+r36: A=2024 | B=Harrington Memorial Hospital | C=68 | D=Community-High Public Payer Hospital | E=UMass Memorial Health Care | F=Commercial (self and fully insured) | G=0.95 | H=0.93 | I=0.003946891392 | J=55 | K=3 | L=0.8282509094 | M=14 | N=1 | O=549
+r37: A=2024 | B=HealthAlliance-Clinton Hospital (formerly HealthAlliance Hospital) | C=14496 | D=Community-High Public Payer Hospital | E=UMass Memorial Health Care | F=Commercial (self and fully insured) | G=0.91 | H=0.93 | I=0.00487759552 | J=40 | K=2 | L=0.9557042951 | M=45 | N=2 | O=1112
+r38: A=2024 | B=Holyoke Medical Center | C=77 | D=Community-High Public Payer Hospital | E=Valley Health System | F=Commercial (self and fully insured) | G=0.76 | H=0.93 | I=0.003001652325 | J=3 | K=1 | L=0.9702250077 | M=48 | N=2 | O=911
+r39: A=2024 | B=Massachusetts Eye and Ear Infirmary | C=89 | D=Specialty Hospital | E=Mass General Brigham | F=Commercial (self and fully insured) | G=0.84 | H=0.86 | I=0.01224726364 | J=17 | K=1 | L=1.041383978 | M=69 | N=3 | O=537
+r40: A=2024 | B=Saint Anne's Hospital | C=114 | D=Community-High Public Payer Hospital | E=Steward Health Care | F=Commercial (self and fully insured) | G=1.06 | H=0.93 | I=0.00616584311 | J=78 | K=4 | L=1.032971951 | M=62 | N=3 | O=1217
+r41: A=2024 | B=Lawrence General Hospital | C=83 | D=Community-High Public Payer Hospital | E=Lawrence General Hospital and Affiliates | F=Commercial (self and fully insured) | G=0.88 | H=0.93 | I=0.004941530414 | J=29 | K=2 | L=0.9392904983 | M=40 | N=2 | O=1881
+r42: A=2024 | B=Signature Healthcare Brockton Hospital | C=25 | D=Community-High Public Payer Hospital | E=Signature Healthcare Corporation | F=Commercial (self and fully insured) | G=0.87 | H=0.93 | I=0.004022830661 | J=28 | K=2 | L=0.9093974573 | M=31 | N=2 | O=97
+r43: A=2024 | B=Tufts Medical Center | C=104 | D=Academic Medical Center | E=Tufts Medicine | F=Commercial (self and fully insured) | G=1.06 | H=1.1 | I=0.02919128242 | J=79 | K=4 | L=1.141874391 | M=83 | N=4 | O=6033
+r44: A=2024 | B=Marlborough Hospital | C=133 | D=Community-High Public Payer Hospital | E=UMass Memorial Health Care | F=Commercial (self and fully insured) | G=1.01 | H=0.93 | I=0.002738915492 | J=72 | K=3 | L=0.9664584753 | M=47 | N=2 | O=435
+r45: A=2024 | B=Mercy Medical Center | C=6547 | D=Community-High Public Payer Hospital | E=Trinity Health | F=Commercial (self and fully insured) | G=0.81 | H=0.93 | I=0.005221682973 | J=14 | K=1 | L=1.04941411 | M=71 | N=3 | O=1472
+r46: A=2024 | B=Holy Family Hospital | C=75 | D=Community-High Public Payer Hospital | E=Steward Health Care | F=Commercial (self and fully insured) | G=0.92 | H=0.93 | I=0.003250428472 | J=41 | K=2 | L=0.9444790604 | M=43 | N=2 | O=1372
+r47: A=2024 | B=Saint Vincent Hospital | C=127 | D=Teaching Hospital | E=Tenet Healthcare | F=Commercial (self and fully insured) | G=1.04 | H=0.96 | I=0.01001765238 | J=74 | K=3 | L=1.083729811 | M=78 | N=4 | O=3624
+r48: A=2024 | B=Massachusetts General Hospital | C=91 | D=Academic Medical Center | E=Mass General Brigham | F=Commercial (self and fully insured) | G=1.32 | H=1.1 | I=0.149431809 | J=91 | K=4 | L=1.464028398 | M=97 | N=4 | O=14672
+r49: A=2024 | B=MelroseWakefield Healthcare (formerly Hallmark Health) | C=3111 | D=Community-High Public Payer Hospital | E=Tufts Medicine | F=Commercial (self and fully insured) | G=0.97 | H=0.93 | I=0.006569204885 | J=62 | K=3 | L=0.8524642957 | M=19 | N=1 | O=2397
+r50: A=2024 | B=UMass Memorial Medical Center | C=3115 | D=Academic Medical Center | E=UMass Memorial Health Care | F=Commercial (self and fully insured) | G=1.14 | H=1.1 | I=0.05584533904 | J=84 | K=4 | L=1.217223155 | M=90 | N=4 | O=13024
+r51: A=2024 | B=MetroWest Medical Center | C=3110 | D=Community-High Public Payer Hospital | E=Tenet Healthcare | F=Commercial (self and fully insured) | G=0.97 | H=0.93 | I=0.003042721554 | J=64 | K=3 | L=0.7471990398 | M=7 | N=1 | O=1194
+r52: A=2024 | B=Shriners Hospitals for Children - Boston | C=6963 | D=Specialty Hospital | E=Shriners Hospital for Children | F=Commercial (self and fully insured) | G=0.79 | H=0.86 | I=7.433298246e-05 | J=7 | K=1 | L=0.4782467442 | M=0 | N=1 | O=20
+r53: A=2024 | B=Milford Regional Medical Center | C=97 | D=Community Hospital | E=Milford Regional Medical Ctr, Inc. & Affil. | F=Commercial (self and fully insured) | G=0.84 | H=0.91 | I=0.008660566331 | J=19 | K=1 | L=0.8285907375 | M=16 | N=1 | O=2922
+r54: A=2024 | B=Morton Hospital | C=99 | D=Community-High Public Payer Hospital | E=Steward Health Care | F=Commercial (self and fully insured) | G=0.93 | H=0.93 | I=0.002996084548 | J=50 | K=3 | L=0.9799899452 | M=52 | N=3 | O=908
+r55: A=2024 | B=Carney Hospital | C=42 | D=Teaching Hospital | E=Steward Health Care | F=Commercial (self and fully insured) | G=0.9 | H=0.96 | I=0.0007989080466 | J=34 | K=2 | L=0.8926975371 | M=26 | N=2 | O=184
+r56: A=2024 | B=Mount Auburn Hospital | C=100 | D=Teaching Hospital | E=Beth Israel Lahey Health | F=Commercial (self and fully insured) | G=0.9 | H=0.96 | I=0.01193368563 | J=33 | K=2 | L=0.9277274271 | M=34 | N=2 | O=4894
+r57: A=2024 | B=Southcoast Hospitals Group | C=3113 | D=Community-High Public Payer Hospital | E=Southcoast Health System | F=Commercial (self and fully insured) | G=0.85 | H=0.93 | I=0.01905565647 | J=22 | K=1 | L=1.029840841 | M=60 | N=3 | O=5971
+r58: A=2024 | B=Nashoba Valley Medical Center | C=11467 | D=Community-High Public Payer Hospital | E=Steward Health Care | F=Commercial (self and fully insured) | G=0.93 | H=0.93 | I=0.0009655409791 | J=47 | K=2 | L=0.881237043 | M=24 | N=1 | O=174
+r59: A=2024 | B=Boston Medical Center - South | C=8701 | D=Community-High Public Payer Hospital | E=Steward Health Care | F=Commercial (self and fully insured) | G=0.99 | H=0.93 | I=0.004370569577 | J=67 | K=3 | L=1.079146324 | M=76 | N=4 | O=1569
+r60: A=2024 | B=Winchester Hospital | C=138 | D=Community Hospital | E=Beth Israel Lahey Health | F=Commercial (self and fully insured) | G=0.88 | H=0.91 | I=0.01484182687 | J=31 | K=2 | L=1.087167729 | M=79 | N=4 | O=7422
+
+### Sheet "B - Inpatient S-RP Quartile": 13 rows x 5 columns (Excel rows 1..13, columns A..E)
+(whole sheet shown; Excel row numbers)
+r1: A=DataYear | B=Inpatient SRP Quartile | C=Total Discharges * | D=Percent of Payments | E=Percent of Discharges
+r2: A=2022 | B=1 | C=16784 | D=0.03639434074 | E=0.08540171984
+r3: A=2022 | B=2 | C=55511 | D=0.1535106279 | E=0.2824556047
+r4: A=2022 | B=3 | C=44193 | D=0.1619431311 | E=0.2248664326
+r5: A=2022 | B=4 | C=80042 | D=0.6481519003 | E=0.4072762428
+r6: A=2023 | B=1 | C=19816 | D=0.06748271647 | E=0.1016278092
+r7: A=2023 | B=2 | C=44028 | D=0.1101772421 | E=0.2258008267
+r8: A=2023 | B=3 | C=46003 | D=0.145018286 | E=0.2359297591
+r9: A=2023 | B=4 | C=85139 | D=0.6773217554 | E=0.436641605
+r10: A=2024 | B=1 | C=20249 | D=0.04083298277 | E=0.1038042949
+r11: A=2024 | B=2 | C=26271 | D=0.06639567898 | E=0.1346754225
+r12: A=2024 | B=3 | C=56755 | D=0.2078647693 | E=0.2909483311
+r13: A=2024 | B=4 | C=91794 | D=0.684906569 | E=0.4705719515
+
+### Sheet "C - Hospital RP": 7544 rows x 18 columns (Excel rows 1..7544, columns A..R)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Data Year | B=Payer Name | C=Payer OrgID | D=Hospital | E=Hospital OrgID | F=Hospital Cohort | G=Hospital System | H=Hospital Type | I=Insurance Category | J=Product Type | K=Inpatient RP | L=Inpatient Percent of Hospital Payments | M=Outpatient RP | N=Outpatient Percent of Hospital Payments | O=Blended RP | P=Blended RP Percentile | Q=Blended RP Quartile | R=Percent of Total Network Payments
+r2: A=2024 | B=Aetna | C=290 | D=Brigham and Women's Hospital | E=22 | F=Academic Medical Center | G=Mass General Brigham | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=1.38 | L=0.5095072916 | M=1.19 | N=0.4904927084 | O=1.25 | P=87 | Q=4 | R=0.140307928
+r3: A=2024 | B=Aetna | C=290 | D=Holy Family Hospital | E=75 | F=Community-High Public Payer Hospital | G=Steward Health Care | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.88 | L=0.4919727658 | M=0.65 | N=0.5080272342 | O=0.73 | P=6 | Q=1 | R=0.002004728862
+r4: A=2024 | B=Aetna | C=290 | D=Newton-Wellesley Hospital | E=105 | F=Community Hospital | G=Mass General Brigham | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.77 | L=0.2865795452 | M=0.81 | N=0.7134204548 | O=0.8 | P=24 | Q=1 | R=0.03601961888
+r5: A=2024 | B=Aetna | C=290 | D=Northeast Hospital | E=3112 | F=Community-High Public Payer Hospital | G=Beth Israel Lahey Health | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.83 | L=0.3022226731 | M=0.76 | N=0.6977773269 | O=0.78 | P=13 | Q=1 | R=0.009209431021
+r6: A=2024 | B=Aetna | C=290 | D=Saint Anne's Hospital | E=114 | F=Community-High Public Payer Hospital | G=Steward Health Care | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.84 | L=0.1466689557 | M=0.76 | N=0.8533310443 | O=0.79 | P=17 | Q=1 | R=0.003432872775
+r7: A=2024 | B=Aetna | C=290 | D=Beth Israel Deaconess Hospital - Needham | E=53 | F=Community Hospital | G=Beth Israel Lahey Health | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.79 | L=0.08996811914 | M=1.23 | N=0.9100318809 | O=1.08 | P=69 | Q=3 | R=0.004000482431
+r8: A=2024 | B=Aetna | C=290 | D=Marlborough Hospital | E=133 | F=Community-High Public Payer Hospital | G=UMass Memorial Health Care | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.9 | L=0.06227578699 | M=1.37 | N=0.937724213 | O=1.21 | P=85 | Q=4 | R=0.003807703977
+r9: A=2024 | B=Aetna | C=290 | D=Lahey Hospital and Medical Center | E=6546 | F=Teaching Hospital | G=Beth Israel Lahey Health | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=1.72 | L=0.3148322673 | M=0.85 | N=0.6851677327 | O=1.14 | P=76 | Q=4 | R=0.02356378209
+r10: A=2024 | B=Aetna | C=290 | D=MelroseWakefield Healthcare (formerly Hallmark Health) | E=3111 | F=Community-High Public Payer Hospital | G=Tufts Medicine | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.81 | L=0.2281279454 | M=1.14 | N=0.7718720546 | O=1.03 | P=65 | Q=3 | R=0.004983359329
+r11: A=2024 | B=Aetna | C=290 | D=Morton Hospital | E=99 | F=Community-High Public Payer Hospital | G=Steward Health Care | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.86 | L=0.2564749432 | M=0.94 | N=0.7435250568 | O=0.91 | P=50 | Q=3 | R=0.001575300722
+r12: A=2024 | B=Aetna | C=290 | D=Boston Medical Center - South | E=126 | F=Teaching Hospital | G=Steward Health Care | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=1.34 | L=0.4937060843 | M=0.87 | N=0.5062939157 | O=1.02 | P=63 | Q=3 | R=0.003795859865
+r13: A=2024 | B=Aetna | C=290 | D=Southcoast Hospitals Group | E=3113 | F=Community-High Public Payer Hospital | G=Southcoast Health System | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.94 | L=0.2662086778 | M=1.09 | N=0.7337913222 | O=1.04 | P=67 | Q=3 | R=0.0193225929
+r14: A=2024 | B=Aetna | C=290 | D=Athol Memorial Hospital | E=2 | F=Community-High Public Payer Hospital | G=Heywood Healthcare | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.8 | L=0.07181554912 | M=1.35 | N=0.9281844509 | O=1.17 | P=81 | Q=4 | R=0.000184025161
+r15: A=2024 | B=Aetna | C=290 | D=Berkshire Medical Center | E=6309 | F=Community-High Public Payer Hospital | G=Berkshire Health Systems | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=1.05 | L=0.202666114 | M=1.23 | N=0.797333886 | O=1.17 | P=81 | Q=4 | R=0.00526038732
+r16: A=2024 | B=Aetna | C=290 | D=Falmouth Hospital | E=40 | F=Community-High Public Payer Hospital | G=Cape Cod Healthcare | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.89 | L=0.1239591209 | M=1.26 | N=0.8760408791 | O=1.14 | P=76 | Q=4 | R=0.004950000605
+r17: A=2024 | B=Aetna | C=290 | D=New England Baptist Hospital | E=103 | F=Specialty Hospital | G=Beth Israel Lahey Health | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=2.48 | L=0.1411421994 | M=0.98 | N=0.8588578006 | O=1.48 | P=94 | Q=4 | R=0.002830082593
+r18: A=2024 | B=Aetna | C=290 | D=Emerson Hospital | E=57 | F=Community Hospital | G=Emerson Health System Inc. and Subsid. | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.9 | L=0.1894763141 | M=0.67 | N=0.8105236859 | O=0.75 | P=7 | Q=1 | R=0.01007917024
+r19: A=2024 | B=Aetna | C=290 | D=Signature Healthcare Brockton Hospital | E=25 | F=Community-High Public Payer Hospital | G=Signature Healthcare Corporation | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.77 | L=0.1159016963 | M=0.69 | N=0.8840983037 | O=0.72 | P=2 | Q=1 | R=0.001862185318
+r20: A=2024 | B=Aetna | C=290 | D=Mercy Medical Center | E=6547 | F=Community-High Public Payer Hospital | G=Trinity Health | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.9 | L=0.2161139397 | M=0.84 | N=0.7838860603 | O=0.86 | P=39 | Q=2 | R=0.004570487788
+r21: A=2024 | B=Aetna | C=290 | D=Lawrence General Hospital | E=83 | F=Community-High Public Payer Hospital | G=Lawrence General Hospital and Affiliates | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=1.01 | L=0.3291217502 | M=0.69 | N=0.6708782498 | O=0.79 | P=17 | Q=1 | R=0.003282256054
+r22: A=2024 | B=Aetna | C=290 | D=Boston Medical Center | E=3107 | F=Academic Medical Center | G=Boston Medical Center Health System | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=1.67 | L=0.351843201 | M=2.57 | N=0.648156799 | O=2.27 | P=100 | Q=4 | R=0.009745615954
+r23: A=2024 | B=Aetna | C=290 | D=Cooley Dickinson Hospital | E=50 | F=Community-High Public Payer Hospital | G=Mass General Brigham | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.8 | L=0.1394159145 | M=1.03 | N=0.8605840855 | O=0.95 | P=54 | Q=3 | R=0.005317991491
+r24: A=2024 | B=Aetna | C=290 | D=Shriners Hospitals for Children - Boston | E=6963 | F=Specialty Hospital | G=Shriners Hospital for Children | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | L=0 | M=0.38 | N=1 | R=5.766677295e-05
+r25: A=2024 | B=Aetna | C=290 | D=Beth Israel Deaconess Hospital - Plymouth | E=79 | F=Community-High Public Payer Hospital | G=Beth Israel Lahey Health | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.85 | L=0.1504182885 | M=0.82 | N=0.8495817115 | O=0.83 | P=31 | Q=2 | R=0.005874661902
+r26: A=2024 | B=Aetna | C=290 | D=Heywood Hospital | E=73 | F=Community-High Public Payer Hospital | G=Heywood Healthcare | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.81 | L=0.1349196944 | M=0.59 | N=0.8650803056 | O=0.66 | P=0 | Q=1 | R=0.001623908111
+r27: A=2024 | B=Aetna | C=290 | D=Lowell General Hospital | E=85 | F=Community-High Public Payer Hospital | G=Tufts Medicine | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=1.01 | L=0.3499739791 | M=0.73 | N=0.6500260209 | O=0.83 | P=31 | Q=2 | R=0.009679279668
+r28: A=2024 | B=Aetna | C=290 | D=Fairview Hospital | E=8 | F=Community-High Public Payer Hospital | G=Berkshire Health Systems | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.77 | L=0.01648683381 | M=2.32 | N=0.9835131662 | O=1.8 | P=98 | Q=4 | R=0.001046199151
+r29: A=2024 | B=Aetna | C=290 | D=North Shore Medical Center | E=345 | F=Community-High Public Payer Hospital | G=Mass General Brigham | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.84 | L=0.217105059 | M=0.75 | N=0.782894941 | O=0.78 | P=13 | Q=1 | R=0.01514045314
+r30: A=2024 | B=Aetna | C=290 | D=Beth Israel Deaconess Hospital - Milton | E=98 | F=Community Hospital | G=Beth Israel Lahey Health | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=1.05 | L=0.1362931545 | M=0.69 | N=0.8637068455 | O=0.81 | P=26 | Q=2 | R=0.001685296155
+r31: A=2024 | B=Aetna | C=290 | D=Nantucket Cottage Hospital | E=101 | F=Community Hospital | G=Mass General Brigham | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.83 | L=0.05027950556 | M=1.09 | N=0.9497204944 | O=1.01 | P=59 | Q=3 | R=0.001012749976
+r32: A=2024 | B=Aetna | C=290 | D=Beth Israel Deaconess Medical Center | E=8702 | F=Academic Medical Center | G=Beth Israel Lahey Health | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=1.18 | L=0.4355893051 | M=0.93 | N=0.5644106949 | O=1.01 | P=59 | Q=3 | R=0.04406615354
+r33: A=2024 | B=Aetna | C=290 | D=Harrington Memorial Hospital | E=68 | F=Community-High Public Payer Hospital | G=UMass Memorial Health Care | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.89 | L=0.08312580759 | M=1.05 | N=0.9168741924 | O=1 | P=57 | Q=3 | R=0.004445889262
+r34: A=2024 | B=Aetna | C=290 | D=Martha's Vineyard Hospital | E=88 | F=Community Hospital | G=Mass General Brigham | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.48 | L=0.09573857193 | M=1.08 | N=0.9042614281 | O=0.88 | P=41 | Q=2 | R=0.00223147189
+r35: A=2024 | B=Aetna | C=290 | D=Saint Vincent Hospital | E=127 | F=Teaching Hospital | G=Tenet Healthcare | H=Acute Hospital | I=Commercial (self and fully insured) | J=All Product | K=0.9 | L=0.3653144669 | M=1.47 | N=0.6346855331 | O=1.28 | P=89 | Q=4 | R=0.01161825455
+... sampled rows:
+r1186: A=2024 | B=THP | C=308 | D=Lawrence General Hospital | E=83 | F=Community-High Public Payer Hospital | G=Lawrence General Hospital and Affiliates | H=Acute Hospital | I=Commercial (self and fully insured) | J=HMO and POS | K=0.75 | L=0.3221004891 | M=0.87 | N=0.6778995109 | O=0.83 | P=29 | Q=2 | R=0.004559558414
+r1462: A=2024 | B=UniCare | C=310 | D=Athol Memorial Hospital | E=2 | F=Community-High Public Payer Hospital | G=Heywood Healthcare | H=Acute Hospital | I=Commercial (self and fully insured) | J=Indemnity | L=0 | M=0.37 | N=1 | R=0.0005293422835
+r1510: A=2024 | B=UniCare | C=310 | D=Beth Israel Deaconess Hospital - Plymouth | E=79 | F=Community-High Public Payer Hospital | G=Beth Israel Lahey Health | H=Acute Hospital | I=Commercial (self and fully insured) | J=Indemnity | K=0.68 | L=0.2901144947 | M=0.57 | N=0.7098855053 | O=0.61 | P=12 | Q=1 | R=0.008888950334
+r1909: A=2024 | B=Cigna | C=11474 | D=Lahey Hospital and Medical Center | E=6546 | F=Teaching Hospital | G=Beth Israel Lahey Health | H=Acute Hospital | I=Commercial (self and fully insured) | J=PPO | K=0.77 | L=0.4572658839 | M=0.84 | N=0.5427341161 | O=0.81 | P=43 | Q=2 | R=0.03058373539
+r2486: A=2024 | B=BMCHP | C=11226 | D=Nashoba Valley Medical Center | E=11467 | F=Community-High Public Payer Hospital | G=Steward Health Care | H=Acute Hospital | I=Medicaid MCO/ACPP | J=HMO and POS | K=0.83 | L=0.3962134488 | M=0.98 | N=0.6037865512 | O=0.91 | P=17 | Q=1 | R=0.0002074800249
+r2650: A=2024 | B=HNE | C=301 | D=Nantucket Cottage Hospital | E=101 | F=Community Hospital | G=Mass General Brigham | H=Acute Hospital | I=Medicaid MCO/ACPP | J=HMO and POS | L=0 | N=1 | R=2.032880504e-06
+r2716: A=2024 | B=Aetna | C=290 | D=Carney Hospital | E=42 | F=Teaching Hospital | G=Steward Health Care | H=Acute Hospital | I=Medicare Advantage | J=All Product | K=0.76 | L=0.4422662271 | M=1.19 | N=0.5577337729 | O=0.99 | P=54 | Q=3 | R=0.001501792153
+r2722: A=2024 | B=Aetna | C=290 | D=MetroWest Medical Center | E=3110 | F=Community-High Public Payer Hospital | G=Tenet Healthcare | H=Acute Hospital | I=Medicare Advantage | J=All Product | K=0.89 | L=0.6773065254 | M=0.79 | N=0.3226934746 | O=0.84 | P=17 | Q=1 | R=0.007689418619
+r2918: A=2024 | B=CCA | C=10728 | D=Southcoast Hospitals Group | E=3113 | F=Community-High Public Payer Hospital | G=Southcoast Health System | H=Acute Hospital | I=Medicare Advantage | J=All Product | K=1.04 | L=0.5797644447 | M=0.89 | N=0.4202355553 | O=0.98 | P=70 | Q=3 | R=0.1055802053
+r3092: A=2024 | B=United Medicare | C=10926 | D=Carney Hospital | E=42 | F=Teaching Hospital | G=Steward Health Care | H=Acute Hospital | I=Medicare Advantage | J=All Product | K=1.1 | L=0.5054386053 | M=0.47 | N=0.4945613947 | O=0.76 | P=21 | Q=1 | R=0.001246143213
+r3318: A=2024 | B=Fallon | C=296 | D=Boston Medical Center - South | E=126 | F=Teaching Hospital | G=Steward Health Care | H=Acute Hospital | I=Medicare Advantage | J=HMO and POS | K=0.8 | L=0.7552659328 | M=1.23 | N=0.2447340672 | O=1.02 | P=75 | Q=4 | R=0.009351521253
+r3333: A=2024 | B=HNE | C=301 | D=Beth Israel Deaconess Hospital - Plymouth | E=79 | F=Community-High Public Payer Hospital | G=Beth Israel Lahey Health | H=Acute Hospital | I=Medicare Advantage | J=HMO and POS | L=0 | N=1 | R=3.476831558e-05
+r3704: A=2024 | B=HNE | C=301 | D=Fairview Hospital | E=8 | F=Community-High Public Payer Hospital | G=Berkshire Health Systems | H=Acute Hospital | I=Medicare Advantage | J=PPO | K=1.03 | L=0.05596298096 | M=1.5 | N=0.944037019 | O=1.33 | P=100 | Q=4 | R=0.06457841433
+r3896: A=2024 | B=THPP | C=11227 | D=Holyoke Medical Center | E=77 | F=Community-High Public Payer Hospital | G=Valley Health System | H=Acute Hospital | I=OneCare | J=All Product | K=1.18 | L=0.8628887292 | M=0.98 | N=0.1371112708 | O=1.11 | P=80 | Q=4 | R=0.0007200047028
+r4390: A=2024 | B=Tufts Medicare | C=12103 | D=Baystate Medical Center | E=4 | F=Teaching Hospital | G=Baystate Health | H=Acute Hospital | I=SCO | J=All Product | K=0.8 | L=0.7264681876 | M=1 | N=0.2735318124 | O=0.89 | P=43 | Q=2 | R=0.003671619397
+r4404: A=2024 | B=Tufts Medicare | C=12103 | D=Harrington Memorial Hospital | E=68 | F=Community-High Public Payer Hospital | G=UMass Memorial Health Care | H=Acute Hospital | I=SCO | J=All Product | L=0 | M=1 | N=1 | R=0.0004552329341
+r4503: A=2024 | B=BMCHP | C=11226 | D=Holyoke Medical Center | E=77 | F=Community-High Public Payer Hospital | G=Valley Health System | H=Acute Hospital | I=SCO | J=HMO and POS | L=0 | M=1.05 | N=1 | R=0.0006721706433
+r4620: A=2024 | B=United SCO | C=12814 | D=Massachusetts General Hospital | E=91 | F=Academic Medical Center | G=Mass General Brigham | H=Acute Hospital | I=SCO | J=HMO and POS | K=1.09 | L=0.4606153259 | M=0.88 | N=0.5393846741 | O=0.98 | P=50 | Q=3 | R=0.1190163355
+r4675: A=2024 | B=CCA | C=10728 | D=Milford Regional Medical Center | E=97 | F=Community Hospital | G=Milford Regional Medical Ctr, Inc. & Affil. | H=Acute Hospital | I=SCO | J=Other | K=0.86 | L=0.7644703997 | M=1.14 | N=0.2355296003 | O=0.97 | P=59 | Q=3 | R=0.001645275073
+r4897: A=2024 | B=Fallon | C=296 | D=Spaulding Hospital Cambridge | E=405 | H=Chronic Hospital | I=Medicaid MCO/ACPP | J=All Product | K=0.92 | L=0.9983746578 | N=0.001625342206 | R=0.09230371646
+r5316: A=2024 | B=UniCare | C=310 | D=Northeast Hospital | E=3112 | F=Community-High Public Payer Hospital | G=Beth Israel Lahey Health | H=Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only | I=Commercial (self and fully insured) | J=All Product | K=0.47 | L=1 | N=0 | R=0.0131574593
+r5452: A=2024 | B=BCBS | C=291 | D=Cape Cod Hospital | E=39 | F=Community-High Public Payer Hospital | G=Cape Cod Healthcare | H=Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only | I=Commercial (self and fully insured) | J=HMO and POS | L=0 | M=1.32 | N=1 | R=0.01254960505
+r5770: A=2024 | B=United | C=312 | D=Tufts Medical Center | E=104 | F=Academic Medical Center | G=Tufts Medicine | H=Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only | I=Commercial (self and fully insured) | J=Other | K=0.71 | L=0.4526572889 | M=1.47 | N=0.5473427111 | O=0.86 | P=53 | Q=3 | R=0.01287992077
+r5916: A=2024 | B=BCBS | C=291 | D=Cambridge Health Alliance | E=3108 | F=Teaching Hospital | G=Cambridge Health Alliance | H=Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only | I=Commercial (self and fully insured) | J=PPO | L=0 | M=0.88 | N=1 | R=0.03253170768
+r5968: A=2024 | B=AllWays | C=3735 | D=Beth Israel Deaconess Hospital - Plymouth | E=79 | F=Community-High Public Payer Hospital | G=Beth Israel Lahey Health | H=Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only | I=Medicaid MCO/ACPP | J=All Product | K=1.87 | L=0.9929348125 | N=0.007065187479 | R=0.0007364617198
+r5994: A=2024 | B=AllWays | C=3735 | D=Arbour Hospital | E=442 | H=Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only | I=Medicaid MCO/ACPP | J=All Product | K=0.87 | L=0.7907631015 | M=1.72 | N=0.2092368985 | O=0.94 | P=67 | Q=3 | R=0.04189410344
+r6015: A=2024 | B=Fallon | C=296 | D=Baystate Medical Center | E=4 | F=Teaching Hospital | G=Baystate Health | H=Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only | I=Medicaid MCO/ACPP | J=All Product | K=1.68 | L=0.7508984863 | M=0.98 | N=0.2491015137 | O=1.54 | P=95 | Q=4 | R=0.01201368726
+r6636: A=2024 | B=BCBS | C=291 | D=Walden Behavioral Care | E=8880 | H=Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only | I=Medicare Advantage | J=PPO | L=0 | M=1.07 | N=1 | R=0.005234511043
+r6692: A=2024 | B=CCA | C=10728 | D=Baystate Wing Hospital | E=139 | F=Community-High Public Payer Hospital | G=Baystate Health | H=Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only | I=OneCare | J=All Product | L=0 | M=0.82 | N=1 | R=0.001808787908
+r6908: A=2024 | B=Fallon | C=296 | D=Cambridge Health Alliance | E=3108 | F=Teaching Hospital | G=Cambridge Health Alliance | H=Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only | I=SCO | J=All Product | K=0.48 | L=0.9290299991 | N=0.07097000086 | R=0.01010407635
+... last rows:
+r7537: A=2024 | B=Fallon | C=296 | D=Whittier Rehab Hospital Bradford | E=449 | H=Rehabilitation Hospital | I=SCO | J=Other | K=1.23 | L=1 | N=0 | R=0.0279572416
+r7538: A=2024 | B=Fallon | C=296 | D=Healthsouth Fairlawn Rehabilitation Hospital | E=447 | H=Rehabilitation Hospital | I=SCO | J=Other | K=1.33 | L=1 | N=0 | R=0.5370478583
+r7539: A=2024 | B=Fallon | C=296 | D=Spaulding Rehabilitation Hospital Cape Cod | E=1471 | H=Rehabilitation Hospital | I=SCO | J=Other | K=1.1 | L=0.5221395044 | M=0.99 | N=0.4778604956 | O=1.1 | P=0 | Q=1 | R=0.01824644307
+r7540: A=2024 | B=Fallon | C=296 | D=Whittier Rehab Hospital Westborough | E=4062 | H=Rehabilitation Hospital | I=SCO | J=Other | K=0.57 | L=0.9844401797 | N=0.01555982031 | R=0.06737192234
+r7541: A=2024 | B=Fallon | C=296 | D=Spaulding Rehabilitation Hospital Boston | E=450 | H=Rehabilitation Hospital | I=SCO | J=Other | K=1.21 | L=0.8741955915 | M=1.01 | N=0.1258044085 | O=1.2 | P=100 | Q=4 | R=0.06969292895
+r7542: A=2024 | B=Fallon | C=296 | D=New Bedford Rehabilitation Hospital | E=6749 | H=Rehabilitation Hospital | I=SCO | J=Other | K=0.41 | L=1 | N=0 | R=0.09869474987
+r7543: A=2024 | B=Fallon | C=296 | D=Braintree Rehabilitation Hospital | E=452 | H=Rehabilitation Hospital | I=SCO | J=Other | K=1.36 | L=0.9855186615 | N=0.0144813385 | R=0.09292354485
+r7544: A=2024 | B=Fallon | C=296 | D=New England Rehabilitation Hospital | E=451 | H=Rehabilitation Hospital | I=SCO | J=Other | K=0.79 | L=1 | N=0 | R=0.08806531103
+... column profiles (data rows below Excel row 1):
+  A [Data Year]: {"non_empty": 7543, "numeric": 7543, "min": "2024", "max": "2024", "sum": "15267032", "distinct": 1, "value_counts": {"2024": 7543}}
+  B [Payer Name]: {"non_empty": 7543, "distinct": 16, "value_counts": {"Fallon": 954, "BCBS": 842, "CCA": 828, "AllWays": 794, "Aetna": 544, "THPP": 504, "HNE": 498, "United": 465, "Tufts Medicare": 440, "BMCHP": 336, "Cigna": 286, "THP": 283, "UniCare": 228, "HPHC": 218, "United Medicare": 197, "United SCO": 126}}
+  C [Payer OrgID]: {"non_empty": 7543, "numeric": 7543, "min": "290", "max": "12814", "sum": "34855976", "distinct": 16, "value_counts": {"296": 954, "291": 842, "10728": 828, "3735": 794, "290": 544, "11227": 504, "301": 498, "312": 465, "12103": 440, "11226": 336, "11474": 286, "308": 283, "310": 228, "300": 218, "10926": 197, "12814": 126}}
+  D [Hospital]: {"non_empty": 7543, "distinct": 110, "top_values": {"Holyoke Medical Center": 134, "UMass Memorial Medical Center": 133, "Beth Israel Deaconess Medical Center": 125, "Heywood Hospital": 125, "North Shore Medical Center": 125, "Northeast Hospital": 125}}
+  E [Hospital OrgID]: {"non_empty": 7543, "numeric": 7543, "min": "1", "max": "16580", "sum": "15407441", "distinct": 110, "top_values": {"77": 134, "3115": 133, "3112": 125, "345": 125, "73": 125, "8702": 125}}
+  F [Hospital Cohort]: {"non_empty": 5973, "distinct": 5, "value_counts": {"Community-High Public Payer Hospital": 3337, "Teaching Hospital": 905, "Community Hospital": 703, "Academic Medical Center": 658, "Specialty Hospital": 370}}
+  G [Hospital System]: {"non_empty": 5973, "distinct": 24, "value_counts": {"Beth Israel Lahey Health": 996, "Mass General Brigham": 897, "Steward Health Care": 742, "UMass Memorial Health Care": 475, "Baystate Health": 423, "Tufts Medicine": 326, "Tenet Healthcare": 247, "Heywood Healthcare": 207, "Cape Cod Healthcare": 187, "Berkshire Health Systems": 179, "Valley Health System": 134, "Cambridge Health Alliance": 120, "Emerson Health System Inc. and Subsid.": 114, "Trinity Health": 113, "Signature Healthcare Corporation": 98, "Milford Regional Medical Ctr, Inc. & Affil.": 91, "Boston Children's Hospital and Subsid.": 90, "Boston Medical Center Health System": 88, "Dana-Farber Cancer Institute and Subsid.": 87, "Sturdy Memorial Foundation": 87, "South Shore Health System": 86, "Lawrence General Hospital and Affiliates": 83, "Southcoast Health System": 76, "Shriners Hospital for Children": 27}}
+  H [Hospital Type]: {"non_empty": 7543, "distinct": 4, "value_counts": {"Acute Hospital": 4744, "Psychiatric or Substance Abuse Hospital or Acute Hospital Behavioral Health only": 1996, "Rehabilitation Hospital": 486, "Chronic Hospital": 317}}
+  I [Insurance Category]: {"non_empty": 7543, "distinct": 6, "value_counts": {"Commercial (self and fully insured)": 3379, "Medicare Advantage": 1786, "Medicaid MCO/ACPP": 906, "SCO": 826, "OneCare": 410, "Other": 236}}
+  J [Product Type]: {"non_empty": 7543, "distinct": 5, "value_counts": {"All Product": 3052, "HMO and POS": 2212, "PPO": 1131, "Other": 793, "Indemnity": 355}}
+  K [Inpatient RP]: {"non_empty": 5560, "numeric": 5560, "min": "0.08", "max": "7.84", "sum": "5559.59", "distinct": 265, "top_values": {"1": 140, "0.96": 118, "0.99": 107, "0.98": 101, "0.8": 97, "0.89": 97}}
+  L [Inpatient Percent of Hospital Payments]: {"non_empty": 7543, "numeric": 7543, "min": "0", "max": "1", "sum": "3370.769329", "distinct": 3642, "top_values": {"0": 1661, "1": 944, "0.977896338": 7, "0.9785478469": 7, "0.5": 4, "0.008739953253": 2}}
+  M [Outpatient RP]: {"non_empty": 5564, "numeric": 5564, "min": "0.06", "max": "7.82", "sum": "5562.77", "distinct": 251, "top_values": {"1": 461, "0.99": 282, "0.98": 186, "0.88": 113, "0.93": 109, "0.95": 109}}
+  N [Outpatient Percent of Hospital Payments]: {"non_empty": 7543, "numeric": 7543, "min": "0", "max": "1", "sum": "4172.230671", "distinct": 3642, "top_values": {"1": 1661, "0": 944, "0.02145215309": 7, "0.02210366201": 7, "0.5": 4, "0.0002331201338": 2}}
+  O [Blended RP]: {"non_empty": 4446, "numeric": 4446, "min": "0.13", "max": "5.22", "sum": "4407.85", "distinct": 210, "top_values": {"0.91": 128, "0.98": 111, "0.89": 108, "0.97": 107, "0.96": 106, "1": 101}}
+  P [Blended RP Percentile]: {"non_empty": 4446, "numeric": 4446, "min": "0", "max": "100", "sum": "219432", "distinct": 99, "top_values": {"100": 211, "0": 179, "50": 101, "43": 86, "2": 84, "17": 78}}
+  Q [Blended RP Quartile]: {"non_empty": 4446, "numeric": 4446, "min": "1", "max": "4", "sum": "11098", "distinct": 4, "value_counts": {"4": 1183, "1": 1177, "2": 1069, "3": 1017}}
+  R [Percent of Total Network Payments]: {"non_empty": 7543, "numeric": 7543, "min": "1.790206171e-07", "max": "1", "sum": "329", "distinct": 5792, "top_values": {"1": 19, "0.006621130714": 6, "0.002212230249": 4, "0.0114100794": 4, "0.01329589967": 4, "0.1121748735": 4}}
+
+### Sheet "D - Physician Group RP": 2613 rows x 11 columns (Excel rows 1..2613, columns A..K)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Data Year | B=Payer Name | C=Payer OrgID | D=Provider Group Name | E=Provider Group OrgID | F=Insurance Category | G=Product Type | H=Physician Group RP | I=Physician Group RP Percentile | J=Quartile | K=Percent of Total Network Payments
+r2: A=2024 | B=Aetna | C=290 | D=East Boston Neighborhood Health Center | E=19 | F=Commercial (self and fully insured) | G=All Product | H=1.35 | I=100 | J=4 | K=0.0269
+r3: A=2024 | B=Aetna | C=290 | D=Harrington Physician Services | E=348 | F=Commercial (self and fully insured) | G=All Product | H=0.91 | I=14 | J=1 | K=0.0073
+r4: A=2024 | B=Aetna | C=290 | D=Aggregate Physicians Paid on a Fee Schedule | E=999999 | F=Commercial (self and fully insured) | G=All Product | K=0.2374
+r5: A=2024 | B=Aetna | C=290 | D=Harvard Vanguard Medical Associates | E=4932 | F=Commercial (self and fully insured) | G=All Product | H=1.1 | I=79 | J=4 | K=0.0246
+r6: A=2024 | B=Aetna | C=290 | D=Lahey Hospital and Medical Center | E=6546 | F=Commercial (self and fully insured) | G=All Product | H=0.91 | I=14 | J=1 | K=0.0287
+r7: A=2024 | B=Aetna | C=290 | D=UMass Memorial Health Care | E=6755 | F=Commercial (self and fully insured) | G=All Product | H=1.03 | I=57 | J=3 | K=0.0604
+r8: A=2024 | B=Aetna | C=290 | D=Baycare Health Partners | E=8643 | F=Commercial (self and fully insured) | G=All Product | H=1.02 | I=50 | J=3 | K=0.0325
+r9: A=2024 | B=Aetna | C=290 | D=Northeast PHO (NEPHO) | E=8646 | F=Commercial (self and fully insured) | G=All Product | H=0.64 | I=0 | J=1 | K=0.0153
+r10: A=2024 | B=Aetna | C=290 | D=Partners Community Physician Organization | E=8745 | F=Commercial (self and fully insured) | G=All Product | H=1.14 | I=93 | J=4 | K=0.2735
+r11: A=2024 | B=Aetna | C=290 | D=Harvard Medical Faculty Physicians at Beth Israel Deaconess Medical Center | E=9914 | F=Commercial (self and fully insured) | G=All Product | H=1.05 | I=64 | J=3 | K=0.015
+r12: A=2024 | B=Aetna | C=290 | D=New England Quality Care Alliance (NEQCA) | E=9916 | F=Commercial (self and fully insured) | G=All Product | H=1 | I=43 | J=2 | K=0.051
+r13: A=2024 | B=Aetna | C=290 | D=Atrius Health | E=9995 | F=Commercial (self and fully insured) | G=All Product | H=1.07 | I=71 | J=3 | K=0.0656
+r14: A=2024 | B=Aetna | C=290 | D=Beth Israel Deaconess Care Organization (BIDCO) | E=10968 | F=Commercial (self and fully insured) | G=All Product | H=0.94 | I=29 | J=2 | K=0.039
+r15: A=2024 | B=Aetna | C=290 | D=Lowell General PHO | E=10978 | F=Commercial (self and fully insured) | G=All Product | H=1.1 | I=79 | J=4 | K=0.0139
+r16: A=2024 | B=Aetna | C=290 | D=The Childrens Hospital Corporation | E=11018 | F=Commercial (self and fully insured) | G=All Product | H=0.98 | I=36 | J=2 | K=0.0904
+r17: A=2024 | B=Aetna | C=290 | D=Steward Network Services | E=11058 | F=Commercial (self and fully insured) | G=All Product | H=0.75 | I=7 | J=1 | K=0.0185
+r18: A=2024 | B=Aetna | C=290 | D=Beth Israel Deaconess Care Organization (BIDCO) | E=10968 | F=Commercial (self and fully insured) | G=HMO and POS | H=0.57 | I=0 | J=1 | K=0.0271
+r19: A=2024 | B=Aetna | C=290 | D=The Childrens Hospital Corporation | E=11018 | F=Commercial (self and fully insured) | G=HMO and POS | H=2.08 | I=100 | J=4 | K=0.0451
+r20: A=2024 | B=Aetna | C=290 | D=Partners Community Physician Organization | E=8745 | F=Commercial (self and fully insured) | G=HMO and POS | H=0.76 | I=67 | J=3 | K=0.188
+r21: A=2024 | B=Aetna | C=290 | D=New England Quality Care Alliance (NEQCA) | E=9916 | F=Commercial (self and fully insured) | G=HMO and POS | H=0.6 | I=33 | J=2 | K=0.0971
+r22: A=2024 | B=Aetna | C=290 | D=Aggregate Physicians Paid on a Fee Schedule | E=999999 | F=Commercial (self and fully insured) | G=HMO and POS | K=0.6427
+r23: A=2024 | B=Aetna | C=290 | D=Aggregate Physicians Paid on a Fee Schedule | E=999999 | F=Commercial (self and fully insured) | G=Indemnity | K=1
+r24: A=2024 | B=Aetna | C=290 | D=Partners Community Physician Organization | E=8745 | F=Commercial (self and fully insured) | G=Other | H=1.15 | I=75 | J=4 | K=0.1258
+r25: A=2024 | B=Aetna | C=290 | D=Aggregate Physicians Paid on a Fee Schedule | E=999999 | F=Commercial (self and fully insured) | G=Other | K=0.5874
+r26: A=2024 | B=Aetna | C=290 | D=The Childrens Hospital Corporation | E=11018 | F=Commercial (self and fully insured) | G=Other | H=1.17 | I=100 | J=4 | K=0.0616
+r27: A=2024 | B=Aetna | C=290 | D=Steward Network Services | E=11058 | F=Commercial (self and fully insured) | G=Other | H=0.81 | I=0 | J=1 | K=0.0603
+r28: A=2024 | B=Aetna | C=290 | D=Baycare Health Partners | E=8643 | F=Commercial (self and fully insured) | G=Other | H=0.89 | I=25 | J=2 | K=0.0341
+r29: A=2024 | B=Aetna | C=290 | D=New England Quality Care Alliance (NEQCA) | E=9916 | F=Commercial (self and fully insured) | G=Other | H=0.97 | I=50 | J=3 | K=0.1308
+r30: A=2024 | B=Aetna | C=290 | D=Steward Network Services | E=11058 | F=Commercial (self and fully insured) | G=PPO | H=0.75 | I=7 | J=1 | K=0.0184
+r31: A=2024 | B=Aetna | C=290 | D=The Childrens Hospital Corporation | E=11018 | F=Commercial (self and fully insured) | G=PPO | H=0.98 | I=36 | J=2 | K=0.0907
+r32: A=2024 | B=Aetna | C=290 | D=Aggregate Physicians Paid on a Fee Schedule | E=999999 | F=Commercial (self and fully insured) | G=PPO | K=0.235
+r33: A=2024 | B=Aetna | C=290 | D=Atrius Health | E=9995 | F=Commercial (self and fully insured) | G=PPO | H=1.07 | I=71 | J=3 | K=0.0659
+r34: A=2024 | B=Aetna | C=290 | D=UMass Memorial Health Care | E=6755 | F=Commercial (self and fully insured) | G=PPO | H=1.03 | I=57 | J=3 | K=0.0608
+r35: A=2024 | B=Aetna | C=290 | D=Beth Israel Deaconess Care Organization (BIDCO) | E=10968 | F=Commercial (self and fully insured) | G=PPO | H=0.94 | I=29 | J=2 | K=0.0392
+... sampled rows:
+r611: A=2024 | B=BMCHP | C=11226 | D=Mercy Medical Group | E=14424 | F=SCO | G=All Product | H=0.97 | I=0 | J=1 | K=0.0039
+r665: A=2024 | B=BMCHP | C=11226 | D=South Shore Medical Center | E=10965 | F=SCO | G=HMO and POS | K=0
+r700: A=2024 | B=CCA | C=10728 | D=Brigham and Women's Physicians Organization | E=10996 | F=Medicare Advantage | G=All Product | H=0.96 | I=41 | J=2 | K=0.0154
+r749: A=2024 | B=CCA | C=10728 | D=Tufts Medical Center Physician Organization | E=10991 | F=Medicare Advantage | G=Other | H=0.67 | I=14 | J=1 | K=0.0053
+r751: A=2024 | B=CCA | C=10728 | D=Reliant Medical Group | E=10972 | F=Medicare Advantage | G=Other | H=1.36 | I=91 | J=4 | K=0.04
+r773: A=2024 | B=CCA | C=10728 | D=Mount Auburn Professional Services | E=11404 | F=OneCare | G=All Product | H=1.28 | I=85 | J=4 | K=0.0026
+r878: A=2024 | B=CCA | C=10728 | D=Circle Health Physicians Inc | E=14420 | F=Other | G=Other | K=0.0015
+r881: A=2024 | B=CCA | C=10728 | D=Harvard Medical Faculty Physicians at Beth Israel Deaconess Medical Center | E=9914 | F=Other | G=Other | K=0.0027
+r948: A=2024 | B=CCA | C=10728 | D=Harvard Medical Faculty Physicians at Beth Israel Deaconess Medical Center | E=9914 | F=SCO | G=All Product | H=0.77 | I=23 | J=1 | K=0.0047
+r972: A=2024 | B=CCA | C=10728 | D=Berkshire Health Systems | E=3106 | F=SCO | G=Other | K=0
+r1119: A=2024 | B=Cigna | C=11474 | D=Massachusetts General Physicians Organization | E=9324 | F=Commercial (self and fully insured) | G=PPO | H=1.51 | I=92 | J=4 | K=0.2038
+r1261: A=2024 | B=Fallon | C=296 | D=Baystate Medical Practice | E=11490 | F=Medicaid MCO/ACPP | G=All Product | H=0.85 | I=68 | J=3 | K=0.0037
+r1343: A=2024 | B=Fallon | C=296 | D=Southcoast Physicians Network | E=11016 | F=Medicare Advantage | G=All Product | H=0.74 | I=19 | J=1 | K=0.0039
+r1376: A=2024 | B=Fallon | C=296 | D=Steward Medical Group | E=11400 | F=Medicare Advantage | G=All Product | K=0.0006
+r1379: A=2024 | B=Fallon | C=296 | D=Saint Vincent Medical Company | E=14427 | F=Medicare Advantage | G=All Product | H=0.71 | I=0 | J=1 | K=0.0009
+r1477: A=2024 | B=Fallon | C=296 | D=Heywood Medical Group | E=10976 | F=Other | G=Other | H=0.91 | I=27 | J=2 | K=0.0124
+r1564: A=2024 | B=Fallon | C=296 | D=Harvard Medical Faculty Physicians at Beth Israel Deaconess Medical Center | E=9914 | F=SCO | G=Other | H=0.93 | I=67 | J=3 | K=0.0146
+r1677: A=2024 | B=HNE | C=301 | D=Berkshire Health Systems | E=3106 | F=Medicare Advantage | G=All Product | H=1.08 | I=62 | J=3 | K=0.0568
+r1684: A=2024 | B=HNE | C=301 | D=Valley Medical Group, P.C. | E=10960 | F=Medicare Advantage | G=All Product | H=1.2 | I=88 | J=4 | K=0.0645
+r1870: A=2024 | B=THPP | C=11227 | D=Sturdy Memorial Associates | E=11397 | F=Commercial (self and fully insured) | G=All Product | H=1.04 | I=67 | J=3 | K=0.0054
+r1966: A=2024 | B=THPP | C=11227 | D=Sturdy Memorial Associates | E=11397 | F=Medicaid MCO/ACPP | G=HMO and POS | H=0.84 | I=41 | J=2 | K=0.0003
+r2071: A=2024 | B=Tufts Medicare | C=12103 | D=South Shore Medical Center | E=10965 | F=Medicare Advantage | G=All Product | H=0.93 | I=80 | J=4 | K=0.016
+r2213: A=2024 | B=UniCare | C=310 | D=South Shore Medical Center | E=10965 | F=Commercial (self and fully insured) | G=Indemnity | H=0.74 | I=32 | J=2 | K=0.0148
+r2220: A=2024 | B=UniCare | C=310 | D=Steward Network Services | E=11058 | F=Commercial (self and fully insured) | G=Indemnity | H=1.11 | I=64 | J=3 | K=0.0852
+r2254: A=2024 | B=United | C=312 | D=Lahey Clinic | E=14421 | F=Commercial (self and fully insured) | G=All Product | H=0.44 | I=44 | J=2 | K=0.0094
+r2269: A=2024 | B=United | C=312 | D=UMass Memorial Health Care | E=6755 | F=Commercial (self and fully insured) | G=All Product | H=1.6 | I=78 | J=4 | K=0.0286
+r2328: A=2024 | B=United | C=312 | D=Partners Community Physician Organization | E=8745 | F=Commercial (self and fully insured) | G=HMO and POS | H=0.54 | I=53 | J=3 | K=0.0075
+r2349: A=2024 | B=United | C=312 | D=Hallmark Health Medical Associates | E=7895 | F=Commercial (self and fully insured) | G=HMO and POS | H=0.54 | I=53 | J=3 | K=0.0016
+r2355: A=2024 | B=United | C=312 | D=Northeast Medical Practice | E=11408 | F=Commercial (self and fully insured) | G=Indemnity | K=0.0058
+r2466: A=2024 | B=United | C=312 | D=Massachusetts Eye and Ear Associates, Inc | E=14423 | F=Commercial (self and fully insured) | G=PPO | H=0.06 | I=0 | J=1 | K=0.0026
+... last rows:
+r2606: A=2024 | B=United SCO | C=12814 | D=Northeast PHO (NEPHO) | E=8646 | F=SCO | G=HMO and POS | H=0.96 | I=31 | J=2 | K=0.0285
+r2607: A=2024 | B=United SCO | C=12814 | D=Harvard Vanguard Medical Associates | E=4932 | F=SCO | G=HMO and POS | H=0.94 | I=15 | J=1 | K=0.0014
+r2608: A=2024 | B=United SCO | C=12814 | D=New England Quality Care Alliance (NEQCA) | E=9916 | F=SCO | G=HMO and POS | H=0.96 | I=31 | J=2 | K=0.1042
+r2609: A=2024 | B=United SCO | C=12814 | D=Beth Israel Deaconess Care Organization (BIDCO) | E=10968 | F=SCO | G=HMO and POS | H=1.03 | I=92 | J=4 | K=0.0944
+r2610: A=2024 | B=United SCO | C=12814 | D=Harrington Physician Services | E=348 | F=SCO | G=HMO and POS | H=1.01 | I=85 | J=4 | K=0.0019
+r2611: A=2024 | B=United SCO | C=12814 | D=East Boston Neighborhood Health Center | E=19 | F=SCO | G=HMO and POS | H=0.88 | I=0 | J=1 | K=0.0217
+r2612: A=2024 | B=United SCO | C=12814 | D=Aggregate Physicians Paid on a Fee Schedule | E=999999 | F=SCO | G=HMO and POS | K=0.2513
+r2613: A=2024 | B=United SCO | C=12814 | D=Aggregate Physicians Paid on a Fee Schedule | E=999999 | F=SCO | G=PPO | K=1
+... column profiles (data rows below Excel row 1):
+  A [Data Year]: {"non_empty": 2612, "numeric": 2612, "min": "2024", "max": "2024", "sum": "5286688", "distinct": 1, "value_counts": {"2024": 2612}}
+  B [Payer Name]: {"non_empty": 2612, "distinct": 16, "value_counts": {"Fallon": 472, "CCA": 318, "United": 289, "BMCHP": 238, "AllWays": 219, "THPP": 210, "Cigna": 137, "BCBS": 132, "HNE": 109, "Tufts Medicare": 107, "Aetna": 86, "HPHC": 72, "THP": 69, "UniCare": 62, "United Medicare": 61, "United SCO": 31}}
+  C [Payer OrgID]: {"non_empty": 2612, "numeric": 2612, "min": "290", "max": "12814", "sum": "13577719", "distinct": 16, "value_counts": {"296": 472, "10728": 318, "312": 289, "11226": 238, "3735": 219, "11227": 210, "11474": 137, "291": 132, "301": 109, "12103": 107, "290": 86, "300": 72, "308": 69, "310": 62, "10926": 61, "12814": 31}}
+  D [Provider Group Name]: {"non_empty": 2612, "distinct": 98, "top_values": {"Aggregate Physicians Paid on a Fee Schedule": 84, "Partners Community Physician Organization": 74, "Atrius Health": 72, "Baycare Health Partners": 67, "Signature Healthcare Medical Group": 65, "Reliant Medical Group": 61}}
+  E [Provider Group OrgID]: {"non_empty": 2612, "numeric": 2612, "min": "11", "max": "999999", "sum": "127891334", "distinct": 98, "top_values": {"999999": 84, "8745": 74, "9995": 72, "8643": 67, "10327": 65, "10972": 61}}
+  F [Insurance Category]: {"non_empty": 2612, "distinct": 6, "value_counts": {"Commercial (self and fully insured)": 1149, "Medicare Advantage": 516, "Medicaid MCO/ACPP": 330, "SCO": 315, "OneCare": 154, "Other": 148}}
+  G [Product Type]: {"non_empty": 2612, "distinct": 5, "value_counts": {"All Product": 1078, "HMO and POS": 738, "PPO": 352, "Other": 339, "Indemnity": 105}}
+  H [Physician Group RP]: {"non_empty": 1966, "numeric": 1966, "min": "0.06", "max": "6.98", "sum": "1966.43", "distinct": 218, "top_values": {"0.89": 78, "1": 61, "0.97": 57, "0.83": 42, "0.91": 39, "0.93": 39}}
+  I [Physician Group RP Percentile]: {"non_empty": 1966, "numeric": 1966, "min": "0", "max": "100", "sum": "92639", "distinct": 99, "top_values": {"0": 195, "100": 86, "53": 42, "62": 40, "32": 39, "55": 38}}
+  J [Quartile]: {"non_empty": 1966, "numeric": 1966, "min": "1", "max": "4", "sum": "4787", "distinct": 4, "value_counts": {"1": 606, "4": 509, "3": 443, "2": 408}}
+  K [Percent of Total Network Payments]: {"non_empty": 2612, "numeric": 2612, "min": "0", "max": "1", "sum": "89.9969", "distinct": 655, "top_values": {"0.0001": 133, "0.0002": 109, "0": 105, "0.0003": 82, "0.0004": 52, "0.0007": 48}}

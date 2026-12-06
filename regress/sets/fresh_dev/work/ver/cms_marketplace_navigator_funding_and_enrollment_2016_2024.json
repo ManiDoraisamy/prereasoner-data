@@ -1,0 +1,60 @@
+{
+ "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024",
+ "answers": [
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#3",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx', sheet_name='2019-2020 Data', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('Navigator Grantee Organization').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\nqhp_col = [c for c in data.columns if 'Enrolled Consumers' in str(c)][0]\ndata[qhp_col] = pd.to_numeric(data[qhp_col], errors='coerce')\nresult = int((data[qhp_col] >= 1000).sum())"
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#5",
+   "answer": "[\"University of South Florida\", \"Legal Aid of North Carolina, Inc.\", \"Community Council of Greater Dallas\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx', sheet_name='2017-2018 Data', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('Navigator Grantee', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\norg_col = [c for c in data.columns if 'Organization' in str(c) or 'Grantees' in str(c)][0]\naward_col = [c for c in data.columns if 'Award Amount' in str(c)][0]\ndata[award_col] = pd.to_numeric(data[award_col], errors='coerce')\ntop3 = data.dropna(subset=[org_col, award_col]).nlargest(3, award_col)\nresult = top3[org_col].tolist()"
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#7",
+   "answer": "3405954",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx', sheet_name='2016-2017 Data', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Navigator Grantee Organization', na=False)].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\n\nnc_data = data[data['State'].astype(str).str.strip() == 'NC']\nresult = int(pd.to_numeric(nc_data['2016-2017 Funding']).sum())"
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#8",
+   "answer": "464",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx', sheet_name='2022-2023 Data ', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Navigator Grantee Organization', na=False)].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\n\nmo_data = data[data['State'].astype(str).str.strip() == 'MO']\nqhp_col = [c for c in headers if 'QHP' in c or 'Count of Enrolled' in c][0]\nresult = pd.to_numeric(mo_data[qhp_col]).mean()"
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#9",
+   "answer": "33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx', sheet_name='2023-2024 Data ', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Navigator Grantee Organization', na=False)].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\n\naward_col = [c for c in headers if 'Grant Award Amount' in c][0]\ndata = data[pd.to_numeric(data[award_col], errors='coerce').notna()]\nresult = int((pd.to_numeric(data[award_col]) >= 1000000).sum())"
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#10",
+   "answer": "2158",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx', sheet_name='2017-2018 Data', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Navigator', na=False)].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\n\nga_data = data[data['State'].astype(str).str.strip() == 'GA']\nmedicaid_col = [c for c in headers if 'Medicaid' in c][0]\nresult = int(pd.to_numeric(ga_data[medicaid_col]).sum())"
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#11",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx', sheet_name='2016-2017 Data', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Navigator Grantee Organization', na=False)].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\n\nqhp_col = [c for c in headers if 'QHP' in c][0]\nfl_total = pd.to_numeric(data[data['State'].astype(str).str.strip() == 'FL'][qhp_col]).sum()\ntx_total = pd.to_numeric(data[data['State'].astype(str).str.strip() == 'TX'][qhp_col]).sum()\nresult = 'yes' if fl_total > tx_total else 'no'"
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#12",
+   "answer": "[\"University of South Florida\", \"Foundation Communities Inc.\", \"Legal Aid of North Carolina\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx', sheet_name='2023-2024 Data ', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('Navigator Grantee Organization', na=False)].index[0]\nheaders = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\n\nqhp_col = [c for c in headers if 'QHP' in c][0]\norg_col = headers[0]\ndata = data[pd.to_numeric(data[qhp_col], errors='coerce').notna()].copy()\ndata['enrollments'] = pd.to_numeric(data[qhp_col])\ntop3 = data.sort_values(by='enrollments', ascending=False).head(3)\nresult = top3[org_col].tolist()"
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#1",
+   "answer": "1356297",
+   "program": "import pandas as pd\n\nexcel = pd.ExcelFile('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx')\nsheet = [s for s in excel.sheet_names if '2018-2019' in s][0]\ndf = pd.read_excel(excel, sheet_name=sheet, header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    row_strs = [str(val).strip() for val in row if pd.notna(val)]\n    if any('Navigator Grantee' in s for s in row_strs) and any('State' in s for s in row_strs):\n        header_row_idx = idx\n        break\n\nheader = df.iloc[header_row_idx]\nstate_col = [c for c in df.columns if str(header[c]).strip() == 'State'][0]\nfunding_col = [c for c in df.columns if 'Funding' in str(header[c]) or 'Award Amount' in str(header[c])][0]\n\ndata_df = df.iloc[header_row_idx + 1:].copy()\ntx_rows = data_df[data_df[state_col].astype(str).str.strip().str.upper() == 'TX']\nresult = int(pd.to_numeric(tx_rows[funding_col], errors='coerce').sum())"
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#4",
+   "answer": "14737",
+   "program": "import pandas as pd\n\nexcel = pd.ExcelFile('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx')\nsheet = [s for s in excel.sheet_names if '2023-2024' in s][0]\ndf = pd.read_excel(excel, sheet_name=sheet, header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    row_strs = [str(val).strip() for val in row if pd.notna(val)]\n    if any('Navigator Grantee' in s for s in row_strs) and any('State' in s for s in row_strs):\n        header_row_idx = idx\n        break\n\nheader = df.iloc[header_row_idx]\nstate_col = [c for c in df.columns if str(header[c]).strip() == 'State'][0]\nmedicaid_col = [c for c in df.columns if 'Medicaid' in str(header[c])][0]\n\ndata_df = df.iloc[header_row_idx + 1:].copy()\nfl_rows = data_df[data_df[state_col].astype(str).str.strip().str.upper() == 'FL']\nresult = int(pd.to_numeric(fl_rows[medicaid_col], errors='coerce').sum())"
+  },
+  {
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024#6",
+   "answer": "TX",
+   "program": "import pandas as pd\n\nexcel = pd.ExcelFile('cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx')\nsheet = [s for s in excel.sheet_names if '2022-2023' in s][0]\ndf = pd.read_excel(excel, sheet_name=sheet, header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    row_strs = [str(val).strip() for val in row if pd.notna(val)]\n    if any('Navigator Grantee' in s for s in row_strs) and any('State' in s for s in row_strs):\n        header_row_idx = idx\n        break\n\nheader = df.iloc[header_row_idx]\nstate_col = [c for c in df.columns if str(header[c]).strip() == 'State'][0]\nqhp_col = [c for c in df.columns if 'Enrolled' in str(header[c]) or 'QHP' in str(header[c])][0]\n\ndata_df = df.iloc[header_row_idx + 1:].copy()\ndata_df[qhp_col] = pd.to_numeric(data_df[qhp_col], errors='coerce')\ndata_df = data_df.dropna(subset=[state_col, qhp_col])\ndata_df = data_df[data_df[state_col].astype(str).str.len() == 2]\n\nstate_totals = data_df.groupby(state_col)[qhp_col].sum()\nresult = str(state_totals.idxmax())"
+  }
+ ]
+}

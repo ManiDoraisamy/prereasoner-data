@@ -1,0 +1,96 @@
+{
+ "file": "mt_dli_lmi_job_projections.xlsx",
+ "sheets": [
+  {
+   "name": "Disclosable Projections",
+   "rows": 917,
+   "cols": 88,
+   "shown_whole": false
+  },
+  {
+   "name": "Major Occupation Groups",
+   "rows": 28,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Montana",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Bachelors or Higher",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Less Than a Bachelors",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Pay over $45K",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Pay over $65K",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Healthcare Occs",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Apprenticeable Occs",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "STEM Occs",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Northwest",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Southwest",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "North Central",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "South Central",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Eastern",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  }
+ ],
+ "chars": 96261
+}

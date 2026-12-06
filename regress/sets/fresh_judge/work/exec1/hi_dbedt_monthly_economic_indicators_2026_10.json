@@ -1,0 +1,94 @@
+{
+ "id": "hi_dbedt_monthly_economic_indicators_2026_10",
+ "file": "hi_dbedt_monthly_economic_indicators_2026_10.xlsx",
+ "questions": [
+  {
+   "question": "What is the total number of single-family home resales across all four counties (Honolulu, Hawaii, Maui, and Kauai) in October 2026?",
+   "sheet": "MEI 2026-10 ADA2 State",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "499",
+   "program": "import pandas as pd\n\nsheets = ['MEI 2026-10 ADA2 Hono', 'MEI 2026-10 ADA2 Hawaii', 'MEI 2026-10 ADA2 Maui', 'MEI 2026-10 ADA2 Kauai']\ntot = 0\nfor s in sheets:\n    df = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name=s, header=None)\n    row = df[df[0].astype(str).str.contains('Single-family home resales', case=False, na=False)]\n    tot += float(row.iloc[0, 2])\nresult = int(tot)",
+   "qid": "hi_dbedt_monthly_economic_indicators_2026_10#1",
+   "pass1": true,
+   "result": 500,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average county surcharge collected across honolulu, hawaii, maui, and kauai for oct 2026 (in $1,000)",
+   "sheet": "MEI 2026-10 ADA2 FY",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "12510.59925",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name='MEI 2026-10 ADA2 FY', header=None)\ncounties = ['Honolulu', 'Hawaii County', 'Maui', 'Kauai']\nvals = []\nfor c in counties:\n    mask = (df[0] == c) & (df[1].astype(str).str.contains('County surcharges', case=False, na=False))\n    vals.append(float(df[mask].iloc[0, 3]))\nresult = sum(vals) / len(vals)",
+   "qid": "hi_dbedt_monthly_economic_indicators_2026_10#2",
+   "pass1": true,
+   "result": 12510.59925,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many level 4 private-sector job categories in honolulu saw positive year-to-date percent growth through october 2026?",
+   "sheet": "MEI 2026-10 ADA2 Hono",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name='MEI 2026-10 ADA2 Hono', header=None)\n# Level 4 categories under Private sector (rows 11 to 24 in Excel, index 10 to 23)\n# Specifically: Natural Resources/Mining/Constr, Manufacturing, Wholesale Trade, Retail Trade, \n# Transportation/Warehousing, Information, Financial Activities, Prof. & Business Svcs, Educational Services, \n# Health Care/Social Assist., Arts/Entert/Recreation, Other Services\n# Note Accommodation and Food Services are Level 5.\nmask = df[0].astype(str).str.contains(r'\\(Level 4\\)', na=False) & (df.index >= 10) & (df.index <= 24)\nsub = df[mask]\n# Column G is index 6, YTD Percentage Change\ncount = (pd.to_numeric(sub[6], errors='coerce') > 0).sum()\nresult = int(count)",
+   "qid": "hi_dbedt_monthly_economic_indicators_2026_10#3",
+   "pass1": false,
+   "result": 7,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "total private building permit value across honolulu, hawaii, maui, and kauai for october 2026 in thousands of dollars",
+   "sheet": "MEI 2026-10 ADA2 State",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "277268.25252",
+   "program": "import pandas as pd\n\nsheets = ['MEI 2026-10 ADA2 Hono', 'MEI 2026-10 ADA2 Hawaii', 'MEI 2026-10 ADA2 Maui', 'MEI 2026-10 ADA2 Kauai']\ntot = 0.0\nfor s in sheets:\n    df = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name=s, header=None)\n    row = df[df[0].astype(str).str.contains('Private Building Permits', case=False, na=False)]\n    tot += float(row.iloc[0, 2])\nresult = tot",
+   "qid": "hi_dbedt_monthly_economic_indicators_2026_10#4",
+   "pass1": true,
+   "result": 277268.25253000006,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three private-sector Level 4 industries in the State non-seasonally adjusted job data had the highest month-over-month percentage growth in October 2026?",
+   "sheet": "MEI 2026-10 ADA2 State",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Arts, Entert. Recreation (Level 4)\", \"Educational Services (Level 4)\", \"Health Care/Social Assist. (Level 4)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name='MEI 2026-10 ADA2 State', header=None)\n# Private sector rows are between row 10 and row 24 (index 10 to 23)\nmask = df[0].astype(str).str.contains(r'\\(Level 4\\)', na=False) & (df.index >= 10) & (df.index <= 24)\nsub = df[mask].copy()\nsub[3] = pd.to_numeric(sub[3], errors='coerce')\ntop3 = sub.sort_values(by=3, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "hi_dbedt_monthly_economic_indicators_2026_10#5",
+   "pass1": true,
+   "result": [
+    "Arts, Entert. Recreation (Level 4) ",
+    "Educational Services (Level 4) ",
+    "Health Care/Social Assist. (Level 4) "
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In October 2026, did Honolulu have a higher non-seasonally adjusted unemployment rate than Kauai County?",
+   "sheet": "MEI 2026-10 ADA2 Hono",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf_hono = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name='MEI 2026-10 ADA2 Hono', header=None)\ndf_kauai = pd.read_excel('hi_dbedt_monthly_economic_indicators_2026_10.xlsx', sheet_name='MEI 2026-10 ADA2 Kauai', header=None)\n\nhono_rate = float(df_hono[df_hono[0].astype(str).str.contains('Unemployment rate', case=False, na=False)].iloc[0, 2])\nkauai_rate = float(df_kauai[df_kauai[0].astype(str).str.contains('Unemployment rate', case=False, na=False)].iloc[0, 2])\n\nresult = 'yes' if hono_rate > kauai_rate else 'no'",
+   "qid": "hi_dbedt_monthly_economic_indicators_2026_10#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

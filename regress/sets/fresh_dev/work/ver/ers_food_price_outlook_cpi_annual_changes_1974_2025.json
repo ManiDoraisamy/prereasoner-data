@@ -1,0 +1,35 @@
+{
+ "id": "ers_food_price_outlook_cpi_annual_changes_1974_2025",
+ "answers": [
+  {
+   "id": "ers_food_price_outlook_cpi_annual_changes_1974_2025#1",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\nheader_row = df.iloc[1]\ncol_2022 = header_row[header_row.astype(str).str.startswith('2022')].index[0]\n\ncategories = ['Beef and veal', 'Pork', 'Other meats', 'Poultry', 'Fish and seafood']\nsub_df = df[df[0].astype(str).str.strip().isin(categories)]\nvalues = pd.to_numeric(sub_df[col_2022], errors='coerce')\nresult = int((values > 10).sum())"
+  },
+  {
+   "id": "ers_food_price_outlook_cpi_annual_changes_1974_2025#2",
+   "answer": "7.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\nheader_row = df.iloc[1]\ncol_2024 = header_row[header_row.astype(str).str.startswith('2024')].index[0]\n\ncategories = ['Beef and veal', 'Pork', 'Other meats', 'Poultry', 'Fish and seafood']\nsub_df = df[df[0].astype(str).str.strip().isin(categories)]\nvalues = pd.to_numeric(sub_df[col_2024], errors='coerce')\nresult = float(values[values > 0].sum())"
+  },
+  {
+   "id": "ers_food_price_outlook_cpi_annual_changes_1974_2025#3",
+   "answer": "9.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\nheader_row = df.iloc[1]\ncol_2022 = header_row[header_row.astype(str).str.startswith('2022')].index[0]\n\ncategories = ['Beef and veal', 'Pork', 'Other meats']\nsub_df = df[df[0].astype(str).str.strip().isin(categories)]\nvalues = pd.to_numeric(sub_df[col_2022], errors='coerce')\nresult = float(round(values.mean(), 2))"
+  },
+  {
+   "id": "ers_food_price_outlook_cpi_annual_changes_1974_2025#4",
+   "answer": "3.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\nheader_row = df.iloc[1]\ncol_2023 = header_row[header_row.astype(str).str.startswith('2023')].index[0]\n\ncategories = ['Fresh fruits', 'Fresh vegetables', 'Processed fruits and vegetables']\nsub_df = df[df[0].astype(str).str.strip().isin(categories)]\nvalues = pd.to_numeric(sub_df[col_2023], errors='coerce')\nresult = float(round(values.mean(), 2))"
+  },
+  {
+   "id": "ers_food_price_outlook_cpi_annual_changes_1974_2025#5",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\nheader_row = df.iloc[1]\neggs_row = df[df[0].astype(str).str.strip().str.lower() == 'eggs'].iloc[0]\n\nyear_cols = {}\nfor col_idx, val in header_row.items():\n    val_str = str(val).split('.')[0].strip()\n    if val_str.isdigit():\n        year = int(val_str[:4])\n        if 2000 <= year <= 2024:\n            year_cols[year] = pd.to_numeric(eggs_row[col_idx], errors='coerce')\n\nseries = pd.Series(year_cols)\nresult = str(series.idxmax())"
+  },
+  {
+   "id": "ers_food_price_outlook_cpi_annual_changes_1974_2025#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx', sheet_name='CPI Percent Changes', header=None)\nheader_row = df.iloc[1]\ncol_2024 = header_row[header_row.astype(str).str.startswith('2024')].index[0]\n\nfafh = pd.to_numeric(df[df[0].astype(str).str.strip().str.lower() == 'food away from home'][col_2024].iloc[0])\nfah = pd.to_numeric(df[df[0].astype(str).str.strip().str.lower() == 'food at home'][col_2024].iloc[0])\n\nresult = 'yes' if fafh > fah else 'no'"
+  }
+ ]
+}

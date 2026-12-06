@@ -1,0 +1,60 @@
+{
+ "file": "cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx",
+ "sheets": [
+  {
+   "name": "Data Notes",
+   "rows": 20,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "2016-2017 Data",
+   "rows": 107,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "2017-2018 Data",
+   "rows": 94,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "2018-2019 Data ",
+   "rows": 44,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "2019-2020 Data",
+   "rows": 44,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2020-2021 Data",
+   "rows": 39,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2021-2022 Data",
+   "rows": 67,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "2022-2023 Data ",
+   "rows": 66,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "2023-2024 Data ",
+   "rows": 62,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 60557
+}

@@ -1,0 +1,35 @@
+{
+ "id": "ma_chia_relative_price_databook_cy2024",
+ "answers": [
+  {
+   "id": "ma_chia_relative_price_databook_cy2024#1",
+   "answer": "44916",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='A - S-RP')\nmgb_df = df[df['Hospital System'] == 'Mass General Brigham']\nresult = int(mgb_df['Inpatient Discharges *'].sum())"
+  },
+  {
+   "id": "ma_chia_relative_price_databook_cy2024#2",
+   "answer": "0.955",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='A - S-RP')\nteaching_df = df[df['Hospital Cohort'] == 'Teaching Hospital']\nresult = float(teaching_df['Statewide (Cross-Payer) RP'].mean())"
+  },
+  {
+   "id": "ma_chia_relative_price_databook_cy2024#3",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='A - S-RP')\nbilh_df = df[df['Hospital System'] == 'Beth Israel Lahey Health']\nresult = int(bilh_df['Hospital'].nunique())"
+  },
+  {
+   "id": "ma_chia_relative_price_databook_cy2024#4",
+   "answer": "195069",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='B - Inpatient S-RP Quartile')\ndf_2024 = df[df['DataYear'] == 2024]\nresult = int(df_2024['Total Discharges *'].sum())"
+  },
+  {
+   "id": "ma_chia_relative_price_databook_cy2024#5",
+   "answer": "[\"Nantucket Cottage Hospital\", \"Dana-Farber Cancer Institute\", \"Martha's Vineyard Hospital\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='A - S-RP')\ntop3 = df.sort_values(by='Statewide (Cross-Payer) RP', ascending=False).head(3)\nresult = top3['Hospital'].tolist()"
+  },
+  {
+   "id": "ma_chia_relative_price_databook_cy2024#6",
+   "answer": "Falmouth Hospital",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_chia_relative_price_databook_cy2024.xlsx', sheet_name='A - S-RP')\nsubset = df[df['Hospital'].isin(['Falmouth Hospital', 'Cape Cod Hospital'])]\nresult = subset.sort_values(by='Statewide (Cross-Payer) RP', ascending=False).iloc[0]['Hospital']"
+  }
+ ]
+}

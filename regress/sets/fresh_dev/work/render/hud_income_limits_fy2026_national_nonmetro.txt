@@ -1,0 +1,11 @@
+FILE hud_income_limits_fy2026_national_nonmetro.xlsx (Excel workbook) with 1 sheet(s): ["Sheet 1"]
+
+### Sheet "Sheet 1": 6 rows x 9 columns (Excel rows 1..6, columns A..I)
+merged cells: A1:I1, A6:I6
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2026 National Non-Metro Very Low-Income (50%) Limit (VLIL)
+r2: (blank)
+r3: A=Median | B=1 Person | C=2 Person | D=3 Person | E=4 Person | F=5 Person | G=6 Person | H=7 Person | I=8 Person
+r4: A=84700 | B=29650 | C=33900 | D=38150 | E=42350 | F=45750 | G=49150 | H=52550 | I=55950
+r5: (blank)
+r6: A=Limits may not equal 50% of Median because of the limits on annual increases and decreases

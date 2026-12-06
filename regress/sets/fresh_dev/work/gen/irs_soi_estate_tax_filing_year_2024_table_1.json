@@ -1,0 +1,66 @@
+{
+ "id": "irs_soi_estate_tax_filing_year_2024_table_1",
+ "file": "irs_soi_estate_tax_filing_year_2024_table_1.xlsx",
+ "questions": [
+  {
+   "question": "total net estate tax in thousands of dollars for taxable returns with gross estates of $10 million or more",
+   "sheet": "24es01fy.xls ",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "23071240",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name='24es01fy.xls ', header=None)\ntaxable_idx = df[df[0].astype(str).str.contains('All taxable returns', case=False, na=False)].index[0]\ntaxable_rows = df.iloc[taxable_idx + 1:taxable_idx + 5]\ntaxable_10m_plus = taxable_rows[~taxable_rows[0].astype(str).str.contains('Under', case=False, na=False)]\nresult = int(taxable_10m_plus[90].sum())",
+   "qid": "irs_soi_estate_tax_filing_year_2024_table_1#1"
+  },
+  {
+   "question": "average number of returns per gross estate size bracket among nontaxable returns",
+   "sheet": "24es01fy.xls ",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1133",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name='24es01fy.xls ', header=None)\nnontaxable_idx = df[df[0].astype(str).str.contains('All nontaxable returns', case=False, na=False)].index[0]\nnontaxable_rows = df.iloc[nontaxable_idx + 1:nontaxable_idx + 5]\nresult = int(nontaxable_rows[1].mean())",
+   "qid": "irs_soi_estate_tax_filing_year_2024_table_1#2"
+  },
+  {
+   "question": "How many estate size categories for taxable returns reported more than $10 billion in total gross estate value?",
+   "sheet": "24es01fy.xls ",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name='24es01fy.xls ', header=None)\ntaxable_idx = df[df[0].astype(str).str.contains('All taxable returns', case=False, na=False)].index[0]\ntaxable_rows = df.iloc[taxable_idx + 1:taxable_idx + 5]\nresult = int((taxable_rows[2] > 10000000).sum())",
+   "qid": "irs_soi_estate_tax_filing_year_2024_table_1#3"
+  },
+  {
+   "question": "Across the four gross estate size categories of all returns, what was the total charitable deduction amount in thousands of dollars?",
+   "sheet": "24es01fy.xls ",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "37510658",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name='24es01fy.xls ', header=None)\nall_returns_idx = df[df[0].astype(str).str.strip().str.lower() == 'all returns'].index[0]\nsize_rows = df.iloc[all_returns_idx + 1:all_returns_idx + 5]\ncharity_col = None\nfor col in range(df.shape[1]):\n    val_r5 = str(df.iloc[4, col]).strip()\n    if 'Charitable deduction' in val_r5:\n        charity_col = col + 1\n        break\nresult = int(size_rows[charity_col].sum())",
+   "qid": "irs_soi_estate_tax_filing_year_2024_table_1#4"
+  },
+  {
+   "question": "did taxable returns report a higher total net worth than nontaxable returns?",
+   "sheet": "24es01fy.xls ",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name='24es01fy.xls ', header=None)\ntaxable_nw = df.loc[df[0].astype(str).str.contains('All taxable returns', case=False, na=False), 4].values[0]\nnontaxable_nw = df.loc[df[0].astype(str).str.contains('All nontaxable returns', case=False, na=False), 4].values[0]\nresult = 'yes' if taxable_nw > nontaxable_nw else 'no'",
+   "qid": "irs_soi_estate_tax_filing_year_2024_table_1#5"
+  },
+  {
+   "question": "Among taxable returns, which two gross estate size categories accounted for the highest amounts of net estate tax?",
+   "sheet": "24es01fy.xls ",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"$50 million or more\", \"$20 million < $50 million\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('irs_soi_estate_tax_filing_year_2024_table_1.xlsx', sheet_name='24es01fy.xls ', header=None)\ntaxable_idx = df[df[0].astype(str).str.contains('All taxable returns', case=False, na=False)].index[0]\ntaxable_rows = df.iloc[taxable_idx + 1:taxable_idx + 5].copy()\ntop2 = taxable_rows.sort_values(by=90, ascending=False).head(2)\nresult = top2[0].tolist()",
+   "qid": "irs_soi_estate_tax_filing_year_2024_table_1#6"
+  }
+ ]
+}

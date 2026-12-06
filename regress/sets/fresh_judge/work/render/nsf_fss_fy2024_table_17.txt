@@ -1,0 +1,89 @@
+FILE nsf_fss_fy2024_table_17.xlsx (Excel workbook) with 1 sheet(s): ["Table 17"]
+
+### Sheet "Table 17": 1130 rows x 8 columns (Excel rows 1..1130, columns A..H)
+merged cells: A2:H2
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Table 17
+r2: A=Federal obligations for science and engineering to universities and colleges, ranked by to...
+r3: A=(Dollars in thousands)
+r4: A=Institution | B=Rank | C=All federal obligations | D=R&D | E=R&D plant | F=Facilities and equipment for instruction in S&E | G=S&E fellowships, traineeships, and training grants | H=Other general support for S&E
+r5: A=All institutions | B=- | C=46854308 | D=43907552 | E=433587 | F=6678 | G=2114719 | H=391772
+r6: A=Johns Hopkins U. | B=1 | C=2327109 | D=2280256 | E=7 | F=0 | G=44219 | H=2627
+r7: A=U. Michigan | B=2 | C=940790 | D=894732 | E=8617 | F=0 | G=33646 | H=3795
+r8: A=U. Washington | B=3 | C=912077 | D=842546 | E=1033 | F=0 | G=53284 | H=15214
+r9: A=U. California, San Diego | B=4 | C=882317 | D=850510 | E=5424 | F=0 | G=25846 | H=538
+r10: A=Columbia U. in the City of New York | B=5 | C=871322 | D=830745 | E=4346 | F=0 | G=30757 | H=5474
+r11: A=U. California, San Francisco | B=6 | C=866917 | D=812022 | E=7974 | F=0 | G=45672 | H=1249
+r12: A=U. Colorado Boulder | B=7 | C=819742 | D=766733 | E=2540 | F=0 | G=44486 | H=5983
+r13: A=Vanderbilt U. | B=8 | C=817042 | D=779193 | E=0 | F=0 | G=32574 | H=5275
+r14: A=U. Pittsburgh | B=9 | C=777658 | D=746190 | E=309 | F=0 | G=28484 | H=2675
+r15: A=Washington U., Saint Louis | B=10 | C=776436 | D=747143 | E=0 | F=0 | G=26454 | H=2840
+r16: A=U. Pennsylvania | B=11 | C=770184 | D=731710 | E=375 | F=0 | G=37229 | H=870
+r17: A=Stanford U. | B=12 | C=747863 | D=724706 | E=0 | F=0 | G=20068 | H=3089
+r18: A=Duke U. | B=13 | C=716997 | D=700360 | E=182 | F=0 | G=15769 | H=686
+r19: A=Yale U. | B=14 | C=692085 | D=663047 | E=2500 | F=0 | G=24077 | H=2461
+r20: A=U. California, Los Angeles | B=15 | C=666243 | D=642215 | E=0 | F=0 | G=22572 | H=1455
+r21: A=New York U. | B=16 | C=631341 | D=613482 | E=3330 | F=0 | G=11462 | H=3066
+r22: A=Cornell U., Ithaca | B=17 | C=628717 | D=595449 | E=16215 | F=202 | G=15836 | H=1016
+r23: A=U. North Carolina, The, Chapel Hill | B=18 | C=611298 | D=574436 | E=1386 | F=0 | G=34958 | H=519
+r24: A=Northwestern U., Evanston | B=19 | C=579466 | D=560052 | E=697 | F=0 | G=15727 | H=2990
+r25: A=U. Minnesota | B=20 | C=578786 | D=553222 | E=677 | F=0 | G=23645 | H=1242
+r26: A=U. Texas, The, Austin | B=21 | C=562977 | D=542859 | E=11113 | F=0 | G=9005 | H=0
+r27: A=Pennsylvania State U. | B=22 | C=522263 | D=505013 | E=1840 | F=0 | G=11916 | H=3493
+r28: A=Emory U. | B=23 | C=515238 | D=488308 | E=4000 | F=0 | G=22182 | H=749
+r29: A=U. Wisconsin-Madison | B=24 | C=514384 | D=478819 | E=7285 | F=0 | G=26272 | H=2008
+r30: A=Harvard U. | B=25 | C=507878 | D=483053 | E=421 | F=0 | G=23511 | H=893
+r31: A=Icahn School of Medicine at Mount Sinai | B=26 | C=502554 | D=490212 | E=0 | F=0 | G=10341 | H=2000
+r32: A=U. Southern California | B=27 | C=456352 | D=448129 | E=0 | F=0 | G=7640 | H=583
+r33: A=Ohio State U., The | B=28 | C=435982 | D=422298 | E=1236 | F=0 | G=11803 | H=645
+r34: A=U. Florida | B=29 | C=428338 | D=414000 | E=982 | F=0 | G=12151 | H=1206
+r35: A=U. California, Davis | B=30 | C=410323 | D=393257 | E=536 | F=0 | G=14317 | H=2213
+... sampled rows:
+r140: A=U. Hawaii, System Office | B=135 | C=78643 | D=75235 | E=0 | F=0 | G=3408 | H=0
+r171: A=Lehigh U. | B=166 | C=49171 | D=46391 | E=2298 | F=0 | G=224 | H=257
+r184: A=Michigan Technological U. | B=179 | C=38680 | D=37226 | E=432 | F=0 | G=696 | H=326
+r203: A=U. Toledo, The | B=198 | C=28436 | D=27656 | E=0 | F=0 | G=131 | H=649
+r323: A=Alcorn State U. | B=318 | C=8209 | D=8139 | E=0 | F=0 | G=70 | H=0
+r350: A=San Juan Bautista School of Medicine | B=345 | C=6311 | D=0 | E=6311 | F=0 | G=0 | H=0
+r368: A=Sonoma State U. | B=363 | C=5189 | D=5141 | E=0 | F=0 | G=48 | H=0
+r392: A=Dine C. | B=387 | C=3870 | D=1486 | E=0 | F=0 | G=1151 | H=1233
+r393: A=Hofstra U. | B=388 | C=3864 | D=988 | E=0 | F=0 | G=2875 | H=2
+r404: A=CUNY, Graduate Center | B=399 | C=3550 | D=502 | E=0 | F=0 | G=3048 | H=0
+r415: A=Duquesne U. | B=410 | C=3217 | D=2573 | E=0 | F=0 | G=644 | H=0
+r457: A=Fayetteville State U. | B=452 | C=2325 | D=1197 | E=0 | F=0 | G=1129 | H=0
+r458: A=York C., City U. New York | B=453 | C=2317 | D=2317 | E=0 | F=0 | G=0 | H=0
+r492: A=Loyola Marymount U. | B=487 | C=2004 | D=2004 | E=0 | F=0 | G=0 | H=0
+r504: A=Seattle Colleges | B=499 | C=1882 | D=1103 | E=0 | F=0 | G=631 | H=147
+r577: A=Pennsylvania C. Technology | B=572 | C=1498 | D=375 | E=0 | F=0 | G=1124 | H=0
+r648: A=Connecticut Board of Regents for Higher Education | B=643 | C=1044 | D=261 | E=0 | F=0 | G=783 | H=0
+r663: A=Elizabeth City State U. | B=658 | C=980 | D=980 | E=0 | F=0 | G=0 | H=0
+r689: A=CUNY, Baruch C. | B=684 | C=854 | D=854 | E=0 | F=0 | G=0 | H=0
+r706: A=U. Hawaii, Hilo | B=701 | C=791 | D=791 | E=0 | F=0 | G=0 | H=0
+r707: A=Eastern Michigan U. | B=702 | C=786 | D=315 | E=0 | F=0 | G=471 | H=0
+r756: A=C. Canyons | B=751 | C=646 | D=129 | E=0 | F=0 | G=517 | H=0
+r800: A=Colorado C. | B=795 | C=532 | D=495 | E=0 | F=0 | G=37 | H=0
+r829: A=Ramapo C. New Jersey | B=824 | C=473 | D=436 | E=0 | F=0 | G=38 | H=0
+r856: A=Babson C. | B=851 | C=421 | D=421 | E=0 | F=0 | G=0 | H=0
+r860: A=Scripps C. | B=855 | C=403 | D=403 | E=0 | F=0 | G=0 | H=0
+r953: A=El Paso Community C. | B=948 | C=262 | D=0 | E=0 | F=0 | G=262 | H=0
+r1001: A=St. Lawrence U. | B=996 | C=179 | D=171 | E=0 | F=0 | G=8 | H=0
+r1023: A=Juniata C. | B=1018 | C=136 | D=136 | E=0 | F=0 | G=0 | H=0
+r1053: A=Texas C. | B=1047 | C=100 | D=100 | E=0 | F=0 | G=0 | H=0
+... last rows:
+r1123: A=U. Maryland, Global Campus | B=1118 | C=8 | D=8 | E=0 | F=0 | G=0 | H=0
+r1124: A=Waynesburg U. | B=1119 | C=8 | D=8 | E=0 | F=0 | G=0 | H=0
+r1125: A=Graduate School USA | B=1120 | C=7 | D=7 | E=0 | F=0 | G=0 | H=0
+r1126: A=Wilkes U. | B=1121 | C=5 | D=5 | E=0 | F=0 | G=0 | H=0
+r1127: A=Redlands Community C. | B=1122 | C=5 | D=5 | E=0 | F=0 | G=0 | H=0
+r1128: A=Bellevue C. | B=1123 | C=5 | D=0 | E=0 | F=0 | G=5 | H=0
+r1129: A=Northwest Florida State C. | B=1124 | C=4 | D=4 | E=0 | F=0 | G=0 | H=0
+r1130: A=Liberty U. | B=1125 | C=4 | D=4 | E=0 | F=0 | G=0 | H=0
+... column profiles (data rows below Excel row 4):
+  A [Institution]: {"non_empty": 1126, "distinct": 1126, "top_values": {"A.T. Still U.": 1, "Aaniiih Nakoda C.": 1, "Abilene Christian U.": 1, "Academic Consortium for Integrative Medicine and Health, Inc.": 1, "Adelphi U.": 1, "Adler School of Professional Psychology": 1}}
+  B [Rank]: {"non_empty": 1126, "numeric": 1125, "min": "1", "max": "1125", "sum": "633335", "distinct": 1099, "top_values": {"562": 4, "742": 4, "879": 4, "972": 4, "1047": 3, "1000": 2}}
+  C [All federal obligations]: {"non_empty": 1126, "numeric": 1126, "min": "4", "max": "46854308", "sum": "93708615", "distinct": 960, "top_values": {"350": 13, "200": 8, "650": 8, "750": 7, "1500": 6, "300": 6}}
+  D [R&D]: {"non_empty": 1126, "numeric": 1126, "min": "0", "max": "43907552", "sum": "87815090", "distinct": 831, "top_values": {"0": 119, "375": 15, "70": 14, "187": 9, "130": 6, "200": 6}}
+  E [R&D plant]: {"non_empty": 1126, "numeric": 1125, "min": "0", "max": "433587", "sum": "867177", "distinct": 180, "top_values": {"0": 942, "13": 2, "16": 2, "210": 2, "420": 2, "548": 2}}
+  F [Facilities and equipment for instruction in S&E]: {"non_empty": 1126, "numeric": 1126, "min": "0", "max": "6678", "sum": "13356", "distinct": 7, "value_counts": {"0": 1115, "1000": 6, "189": 1, "201": 1, "202": 1, "6678": 1, "86": 1}}
+  G [S&E fellowships, traineeships, and training grants]: {"non_empty": 1126, "numeric": 1124, "min": "0", "max": "2114719", "sum": "4229439", "distinct": 653, "top_values": {"0": 307, "1125": 15, "280": 11, "40": 8, "24": 7, "1124": 6}}
+  H [Other general support for S&E]: {"non_empty": 1126, "numeric": 1126, "min": "0", "max": "391772", "sum": "783544", "distinct": 236, "top_values": {"0": 849, "172": 6, "2000": 5, "135": 4, "250": 4, "750": 4}}

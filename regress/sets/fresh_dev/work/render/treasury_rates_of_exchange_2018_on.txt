@@ -1,0 +1,92 @@
+FILE treasury_rates_of_exchange_2018_on.csv (CSV). pandas.read_csv gives 6432 data rows x 13 columns.
+Columns and pandas dtypes: record_date (str); country (str); currency (str); country_currency_desc (str); exchange_rate (float64); effective_date (str); src_line_nbr (int64); record_fiscal_year (int64); record_fiscal_quarter (int64); record_calendar_year (int64); record_calendar_quarter (int64); record_calendar_month (int64); record_calendar_day (int64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=record_date | B=country | C=currency | D=country_currency_desc | E=exchange_rate | F=effective_date | G=src_line_nbr | H=record_fiscal_year | I=record_fiscal_quarter | J=record_calendar_year | K=record_calendar_quarter | L=record_calendar_month | M=record_calendar_day
+r2: A=2018-03-31 | B=Afghanistan | C=Afghani | D=Afghanistan-Afghani | E=69 | F=2018-03-31 | G=1 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r3: A=2018-03-31 | B=Albania | C=Lek | D=Albania-Lek | E=105.35 | F=2018-03-31 | G=2 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r4: A=2018-03-31 | B=Algeria | C=Dinar | D=Algeria-Dinar | E=113.798 | F=2018-03-31 | G=3 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r5: A=2018-03-31 | B=Angola | C=Kwanza | D=Angola-Kwanza | E=215 | F=2018-03-31 | G=4 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r6: A=2018-03-31 | B=Antigua & Barbuda | C=East Caribbean Dollar | D=Antigua & Barbuda-East Caribbean Dollar | E=2.7 | F=2018-03-31 | G=5 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r7: A=2018-03-31 | B=Argentina | C=Peso | D=Argentina-Peso | E=20.11 | F=2018-03-31 | G=6 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r8: A=2018-03-31 | B=Armenia | C=Dram | D=Armenia-Dram | E=480 | F=2018-03-31 | G=7 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r9: A=2018-03-31 | B=Australia | C=Dollar | D=Australia-Dollar | E=1.299 | F=2018-03-31 | G=8 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r10: A=2018-03-31 | B=Austria | C=Euro | D=Austria-Euro | E=0.811 | F=2018-03-31 | G=9 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r11: A=2018-03-31 | B=Azerbaijan | C=New Manat | D=Azerbaijan-New Manat | E=1.7 | F=2018-03-31 | G=10 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r12: A=2018-03-31 | B=Bahamas | C=Dollar | D=Bahamas-Dollar | E=1 | F=2018-03-31 | G=11 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r13: A=2018-03-31 | B=Bahrain | C=Dinar | D=Bahrain-Dinar | E=0.377 | F=2018-03-31 | G=12 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r14: A=2018-03-31 | B=Bangladesh | C=Taka | D=Bangladesh-Taka | E=82 | F=2018-03-31 | G=13 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r15: A=2018-03-31 | B=Barbados | C=Dollar | D=Barbados-Dollar | E=2.02 | F=2018-03-31 | G=14 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r16: A=2018-03-31 | B=Belarus | C=New Ruble | D=Belarus-New Ruble | E=1.951 | F=2018-03-31 | G=15 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r17: A=2018-03-31 | B=Belgium | C=Euro | D=Belgium-Euro | E=0.811 | F=2018-03-31 | G=16 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r18: A=2018-03-31 | B=Belize | C=Dollar | D=Belize-Dollar | E=2 | F=2018-03-31 | G=17 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r19: A=2018-03-31 | B=Benin | C=Cfa Franc | D=Benin-Cfa Franc | E=529.3 | F=2018-03-31 | G=18 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r20: A=2018-03-31 | B=Bermuda | C=Dollar | D=Bermuda-Dollar | E=1 | F=2018-03-31 | G=19 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r21: A=2018-03-31 | B=Bolivia | C=Boliviano | D=Bolivia-Boliviano | E=6.86 | F=2018-03-31 | G=20 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r22: A=2018-03-31 | B=Bosnia Hercegovina | C=Marka | D=Bosnia Hercegovina-Marka | E=1.586 | F=2018-03-31 | G=21 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r23: A=2018-03-31 | B=Botswana | C=Pula | D=Botswana-Pula | E=9.524 | F=2018-03-31 | G=22 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r24: A=2018-03-31 | B=Brazil | C=Real | D=Brazil-Real | E=3.305 | F=2018-03-31 | G=23 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r25: A=2018-03-31 | B=Brunei | C=Dollar | D=Brunei-Dollar | E=1.31 | F=2018-03-31 | G=24 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r26: A=2018-03-31 | B=Bulgaria | C=Lev | D=Bulgaria-Lev | E=1.586 | F=2018-03-31 | G=25 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r27: A=2018-03-31 | B=Burkina Faso | C=Cfa Franc | D=Burkina Faso-Cfa Franc | E=529.3 | F=2018-03-31 | G=26 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r28: A=2018-03-31 | B=Burma Myanmar | C=Kyat | D=Burma Myanmar-Kyat | E=1320 | F=2018-03-31 | G=27 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r29: A=2018-03-31 | B=Burundi | C=Franc | D=Burundi-Franc | E=1750 | F=2018-03-31 | G=28 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r30: A=2018-03-31 | B=Cambodia (Khmer) | C=Riel | D=Cambodia (Khmer)-Riel | E=4103 | F=2018-03-31 | G=29 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r31: A=2018-03-31 | B=Cameroon | C=Cfa Franc | D=Cameroon-Cfa Franc | E=551.68 | F=2018-03-31 | G=30 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r32: A=2018-03-31 | B=Canada | C=Dollar | D=Canada-Dollar | E=1.288 | F=2018-03-31 | G=31 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r33: A=2018-03-31 | B=Cape Verde | C=Escudo | D=Cape Verde-Escudo | E=88.711 | F=2018-03-31 | G=32 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r34: A=2018-03-31 | B=Cayman Islands | C=Dollar | D=Cayman Islands-Dollar | E=0.82 | F=2018-03-31 | G=33 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+r35: A=2018-03-31 | B=Central African Republic | C=Cfa Franc | D=Central African Republic-Cfa Franc | E=551.68 | F=2018-03-31 | G=34 | H=2018 | I=2 | J=2018 | K=1 | L=3 | M=31
+... sampled rows:
+r1186: A=2019-09-30 | B=Congo | C=Cfa Franc | D=Congo-Cfa Franc | E=618.63 | F=2019-09-30 | G=40 | H=2019 | I=4 | J=2019 | K=3 | L=9 | M=30
+r1462: A=2019-12-31 | B=Uganda | C=Shilling | D=Uganda-Shilling | E=3660 | F=2019-12-31 | G=179 | H=2020 | I=1 | J=2019 | K=4 | L=12 | M=31
+r1466: A=2019-12-31 | B=Switzerland | C=Franc | D=Switzerland-Franc | E=0.966 | F=2019-12-31 | G=166 | H=2020 | I=1 | J=2019 | K=4 | L=12 | M=31
+r1510: A=2019-12-31 | B=Bermuda | C=Dollar | D=Bermuda-Dollar | E=1 | F=2019-12-31 | G=19 | H=2020 | I=1 | J=2019 | K=4 | L=12 | M=31
+r1861: A=2020-06-30 | B=Papua New Guinea | C=Kina | D=Papua New Guinea-Kina | E=3.373 | F=2020-06-30 | G=134 | H=2020 | I=3 | J=2020 | K=2 | L=6 | M=30
+r1909: A=2020-06-30 | B=Vanuatu | C=Vatu | D=Vanuatu-Vatu | E=114.41 | F=2020-06-30 | G=185 | H=2020 | I=3 | J=2020 | K=2 | L=6 | M=30
+r2486: A=2021-06-30 | B=Bahamas | C=Dollar | D=Bahamas-Dollar | E=1 | F=2021-06-30 | G=11 | H=2021 | I=3 | J=2021 | K=2 | L=6 | M=30
+r2650: A=2021-09-30 | B=Sweden | C=Krona | D=Sweden-Krona | E=8.786 | F=2021-09-30 | G=169 | H=2021 | I=4 | J=2021 | K=3 | L=9 | M=30
+r2716: A=2021-09-30 | B=Armenia | C=Dram | D=Armenia-Dram | E=490 | F=2021-09-30 | G=8 | H=2021 | I=4 | J=2021 | K=3 | L=9 | M=30
+r2722: A=2021-09-30 | B=Kazakhstan | C=Tenge | D=Kazakhstan-Tenge | E=425.83 | F=2021-09-30 | G=93 | H=2021 | I=4 | J=2021 | K=3 | L=9 | M=30
+r2918: A=2021-12-31 | B=Ghana | C=Cedi | D=Ghana-Cedi | E=7 | F=2022-03-15 | G=73 | H=2022 | I=1 | J=2021 | K=4 | L=12 | M=31
+r3092: A=2022-03-31 | B=Georgia | C=Lari | D=Georgia-Lari | E=3.03 | F=2022-03-31 | G=60 | H=2022 | I=2 | J=2022 | K=1 | L=3 | M=31
+r3318: A=2022-06-30 | B=Mali | C=Cfa Franc | D=Mali-Cfa Franc | E=621.25 | F=2022-06-30 | G=98 | H=2022 | I=3 | J=2022 | K=2 | L=6 | M=30
+r3333: A=2022-06-30 | B=Niger | C=Cfa Franc | D=Niger-Cfa Franc | E=621.25 | F=2022-06-30 | G=113 | H=2022 | I=3 | J=2022 | K=2 | L=6 | M=30
+r3704: A=2022-12-31 | B=Pakistan | C=Rupee | D=Pakistan-Rupee | E=267.48 | F=2023-01-31 | G=120 | H=2023 | I=1 | J=2022 | K=4 | L=12 | M=31
+r3896: A=2023-03-31 | B=Russia | C=Ruble | D=Russia-Ruble | E=77.646 | F=2023-03-31 | G=132 | H=2023 | I=2 | J=2023 | K=1 | L=3 | M=31
+r4390: A=2023-12-31 | B=Lebanon | C=Pound | D=Lebanon-Pound | E=15000 | F=2023-12-31 | G=87 | H=2024 | I=1 | J=2023 | K=4 | L=12 | M=31
+r4404: A=2023-12-31 | B=Moldova | C=Leu | D=Moldova-Leu | E=17.25 | F=2023-12-31 | G=101 | H=2024 | I=1 | J=2023 | K=4 | L=12 | M=31
+r4503: A=2024-03-31 | B=Cambodia | C=Riel | D=Cambodia-Riel | E=4051 | F=2024-03-31 | G=25 | H=2024 | I=2 | J=2024 | K=1 | L=3 | M=31
+r4620: A=2024-03-31 | B=Suriname | C=Dollar | D=Suriname-Dollar | E=35.059 | F=2024-03-31 | G=142 | H=2024 | I=2 | J=2024 | K=1 | L=3 | M=31
+r4675: A=2024-06-30 | B=Cambodia | C=Riel | D=Cambodia-Riel | E=4051 | F=2024-06-30 | G=26 | H=2024 | I=3 | J=2024 | K=2 | L=6 | M=30
+r4897: A=2024-09-30 | B=Hungary | C=Forint | D=Hungary-Forint | E=354.55 | F=2024-09-30 | G=71 | H=2024 | I=4 | J=2024 | K=3 | L=9 | M=30
+r5316: A=2025-03-31 | B=Maldives | C=Rufiyaa | D=Maldives-Rufiyaa | E=15.42 | F=2025-03-31 | G=113 | H=2025 | I=2 | J=2025 | K=1 | L=3 | M=31
+r5452: A=2025-06-30 | B=Ecuador | C=Dolares | D=Ecuador-Dolares | E=1 | F=2025-06-30 | G=48 | H=2025 | I=3 | J=2025 | K=2 | L=6 | M=30
+r5770: A=2025-12-31 | B=Bulgaria | C=Lev New | D=Bulgaria-Lev New | E=0.86 | F=2026-01-15 | G=23 | H=2026 | I=1 | J=2025 | K=4 | L=12 | M=31
+r5916: A=2025-12-31 | B=Vietnam | C=Dong | D=Vietnam-Dong | E=26295 | F=2025-12-31 | G=169 | H=2026 | I=1 | J=2025 | K=4 | L=12 | M=31
+r5968: A=2026-03-31 | B=Ecuador | C=Dolares | D=Ecuador-Dolares | E=1 | F=2026-03-31 | G=47 | H=2026 | I=2 | J=2026 | K=1 | L=3 | M=31
+r5994: A=2026-03-31 | B=Iraq | C=Dinar | D=Iraq-Dinar | E=1309.52 | F=2026-03-31 | G=73 | H=2026 | I=2 | J=2026 | K=1 | L=3 | M=31
+r6005: A=2026-03-31 | B=Laos | C=Kip | D=Laos-Kip | E=21906 | F=2026-03-31 | G=84 | H=2026 | I=2 | J=2026 | K=1 | L=3 | M=31
+r6015: A=2026-03-31 | B=Marshall Islands | C=U.S. Dollar | D=Marshall Islands-U.S. Dollar | E=1 | F=2026-03-31 | G=94 | H=2026 | I=2 | J=2026 | K=1 | L=3 | M=31
+... last rows:
+r6426: A=2026-09-30 | B=Vanuatu | C=Vatu | D=Vanuatu-Vatu | E=117.1 | F=2026-09-30 | G=163 | H=2026 | I=4 | J=2026 | K=3 | L=9 | M=30
+r6427: A=2026-09-30 | B=Venezuela | C=Bolivar Soberano | D=Venezuela-Bolivar Soberano | E=621.465 | F=2026-09-30 | G=164 | H=2026 | I=4 | J=2026 | K=3 | L=9 | M=30
+r6428: A=2026-09-30 | B=Venezuela | C=Bolivar Soberano | D=Venezuela-Bolivar Soberano | E=876.925 | F=2026-10-15 | G=165 | H=2026 | I=4 | J=2026 | K=3 | L=9 | M=30
+r6429: A=2026-09-30 | B=Vietnam | C=Dong | D=Vietnam-Dong | E=25959 | F=2026-09-30 | G=166 | H=2026 | I=4 | J=2026 | K=3 | L=9 | M=30
+r6430: A=2026-09-30 | B=Western Samoa | C=Tala | D=Western Samoa-Tala | E=2.665 | F=2026-09-30 | G=167 | H=2026 | I=4 | J=2026 | K=3 | L=9 | M=30
+r6431: A=2026-09-30 | B=Yemen | C=Rial | D=Yemen-Rial | E=528 | F=2026-09-30 | G=168 | H=2026 | I=4 | J=2026 | K=3 | L=9 | M=30
+r6432: A=2026-09-30 | B=Zambia | C=New Kwacha | D=Zambia-New Kwacha | E=19.535 | F=2026-09-30 | G=169 | H=2026 | I=4 | J=2026 | K=3 | L=9 | M=30
+r6433: A=2026-09-30 | B=Zimbabwe | C=Gold | D=Zimbabwe-Gold | E=25.337 | F=2026-09-30 | G=170 | H=2026 | I=4 | J=2026 | K=3 | L=9 | M=30
+... column profiles (data rows below Excel row 1):
+  A [record_date]: {"non_empty": 6432, "distinct": 35, "top_values": {"2021-12-31": 205, "2025-03-31": 201, "2021-09-30": 199, "2024-12-31": 198, "2018-12-31": 196, "2020-09-30": 193}}
+  B [country]: {"non_empty": 6432, "distinct": 201, "top_values": {"Venezuela": 83, "Cuba": 59, "Zimbabwe": 50, "Sierra Leone": 47, "South Sudan": 47, "Zambia": 47}}
+  C [currency]: {"non_empty": 6432, "distinct": 110, "top_values": {"Dollar": 787, "Cfa Franc": 488, "Euro": 375, "Peso": 285, "Dinar": 282, "Franc": 234}}
+  D [country_currency_desc]: {"non_empty": 6432, "distinct": 233, "top_values": {"Venezuela-Bolivar Soberano": 51, "South Sudan-Sudanese Pound": 47, "Russia-Ruble": 44, "Zambia-New Kwacha": 44, "Argentina-Peso": 43, "Ghana-Cedi": 43}}
+  E [exchange_rate]: {"non_empty": 6432, "numeric": 6432, "min": "0", "max": "4171327.382", "sum": "39826799.76", "distinct": 3619, "top_values": {"1": 364, "2.7": 106, "0.89": 46, "15": 43, "177": 38, "2.02": 36}}
+  F [effective_date]: {"non_empty": 6432, "distinct": 119, "top_values": {"2018-12-31": 196, "2024-12-31": 195, "2025-03-31": 195, "2020-09-30": 193, "2019-06-30": 192, "2019-09-30": 192}}
+  G [src_line_nbr]: {"non_empty": 6432, "numeric": 6432, "min": "1", "max": "205", "sum": "596043", "distinct": 205, "top_values": {"1": 35, "10": 35, "100": 35, "101": 35, "102": 35, "103": 35}}
+  H [record_fiscal_year]: {"non_empty": 6432, "numeric": 6432, "min": "2018", "max": "2026", "sum": "13005758", "distinct": 9, "value_counts": {"2019": 770, "2020": 769, "2022": 757, "2025": 742, "2021": 719, "2023": 719, "2024": 702, "2026": 686, "2018": 568}}
+  I [record_fiscal_quarter]: {"non_empty": 6432, "numeric": 6432, "min": "1", "max": "4", "sum": "16311", "distinct": 4, "value_counts": {"2": 1661, "4": 1652, "3": 1631, "1": 1488}}
+  J [record_calendar_year]: {"non_empty": 6432, "numeric": 6432, "min": "2018", "max": "2026", "sum": "13004270", "distinct": 9, "value_counts": {"2019": 766, "2018": 764, "2021": 756, "2020": 745, "2022": 732, "2024": 725, "2025": 718, "2023": 714, "2026": 512}}
+  K [record_calendar_quarter]: {"non_empty": 6432, "numeric": 6432, "min": "1", "max": "4", "sum": "15831", "distinct": 4, "value_counts": {"1": 1661, "3": 1652, "2": 1631, "4": 1488}}
+  L [record_calendar_month]: {"non_empty": 6432, "numeric": 6432, "min": "3", "max": "12", "sum": "47493", "distinct": 4, "value_counts": {"3": 1661, "9": 1652, "6": 1631, "12": 1488}}
+  M [record_calendar_day]: {"non_empty": 6432, "numeric": 6432, "min": "30", "max": "31", "sum": "196109", "distinct": 2, "value_counts": {"30": 3283, "31": 3149}}

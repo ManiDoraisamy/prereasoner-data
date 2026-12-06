@@ -1,0 +1,65 @@
+FILE va_compensation_and_pension_by_state_fy2019.xlsx (Excel workbook) with 1 sheet(s): ["FY 2019 Disability Pension Reci"]
+
+### Sheet "FY 2019 Disability Pension Reci": 61 rows x 4 columns (Excel rows 1..61, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2019 VA Disability Pension Recipients by State
+r2: A=Source: VA Department of Veterans Affairs, Office of Data Governance and Analytics, United...
+r3: A=Prepared by the National Center for Veterans Analysis and Statistics, www.va.gov/vetdata
+r4: A=** Small cell counts have been suppressed to protect the privacy and identity of individua...
+r5: (blank)
+r6: A=State | B=Total | C=Male | D=Female
+r7: B=239108 | C=227586 | D=11522
+r8: A=Alabama | B=6280 | C=5943 | D=337
+r9: A=Alaska | B=290 | C=274 | D=16
+r10: A=Arizona | B=5190 | C=4884 | D=306
+r11: A=Arkansas | B=3158 | C=3033 | D=125
+r12: A=California | B=23303 | C=22196 | D=1107
+r13: A=Colorado | B=3418 | C=3222 | D=196
+r14: A=Connecticut | B=1608 | C=1511 | D=97
+r15: A=Delaware | B=413 | C=381 | D=32
+r16: A=District of Columbia | B=543 | C=526 | D=17
+r17: A=Florida | B=20769 | C=19680 | D=1089
+r18: A=Georgia | B=8841 | C=8341 | D=500
+r19: A=Hawaii | B=618 | C=586 | D=32
+r20: A=Idaho | B=1248 | C=1169 | D=79
+r21: A=Illinois | B=7393 | C=7103 | D=290
+r22: A=Indiana | B=4254 | C=4053 | D=201
+r23: A=Iowa | B=2349 | C=2227 | D=122
+r24: A=Kansas | B=2134 | C=2031 | D=103
+r25: A=Kentucky | B=4098 | C=3909 | D=189
+r26: A=Louisiana | B=5074 | C=4863 | D=211
+r27: A=Maine | B=1238 | C=1181 | D=57
+r28: A=Maryland | B=2902 | C=2753 | D=149
+r29: A=Massachusetts | B=2855 | C=2714 | D=141
+r30: A=Michigan | B=8144 | C=7810 | D=334
+r31: A=Minnesota | B=2850 | C=2711 | D=139
+r32: A=Mississippi | B=2960 | C=2828 | D=132
+r33: A=Missouri | B=5671 | C=5415 | D=256
+r34: A=Montana | B=1102 | C=1054 | D=48
+r35: A=Nebraska | B=1071 | C=1028 | D=43
+r36: A=Nevada | B=2679 | C=2524 | D=155
+r37: A=New Hampshire | B=685 | C=633 | D=52
+r38: A=New Jersey | B=2779 | C=2657 | D=122
+r39: A=New Mexico | B=2018 | C=1904 | D=114
+r40: A=New York | B=9737 | C=9351 | D=386
+r41: A=North Carolina | B=6770 | C=6408 | D=362
+r42: A=North Dakota | B=403 | C=384 | D=19
+r43: A=Ohio | B=12171 | C=11547 | D=624
+r44: A=Oklahoma | B=3366 | C=3228 | D=138
+r45: A=Oregon | B=4438 | C=4202 | D=236
+r46: A=Pennsylvania | B=10269 | C=9786 | D=483
+r47: A=Puerto Rico | B=6208 | C=6172 | D=36
+r48: A=Rhode Island | B=683 | C=655 | D=28
+r49: A=South Carolina | B=4422 | C=4206 | D=216
+r50: A=South Dakota | B=796 | C=752 | D=44
+r51: A=Tennessee | B=6338 | C=6066 | D=272
+r52: A=Texas | B=17695 | C=16815 | D=880
+r53: A=Utah | B=1359 | C=1283 | D=76
+r54: A=Vermont | B=332 | C=312 | D=20
+r55: A=Virginia | B=4818 | C=4540 | D=278
+r56: A=Washington | B=4821 | C=4482 | D=339
+r57: A=West Virginia | B=2029 | C=1958 | D=71
+r58: A=Wisconsin | B=4061 | C=3858 | D=203
+r59: A=Wyoming | B=316 | C=299 | D=17
+r60: A=US Territories | B=105 | C=** | D=**
+r61: A=Other Foreign Countries | B=34 | C=** | D=**

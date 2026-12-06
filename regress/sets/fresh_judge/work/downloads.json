@@ -190,5 +190,126 @@
   "bytes": 6181,
   "sha256": "8b079fa2c89ee1395ec5590cc9b54e5dcee5951eece9e50caf184150189a7fb0",
   "retrieved_utc": "2026-11-30T09:10:08Z"
+ },
+ "eia_refinery_capacity_by_refinery_2026": {
+  "file": "eia_refinery_capacity_by_refinery_2026.xlsx",
+  "bytes": 159911,
+  "sha256": "5b3c06f37b2924a6924e7643cc7ad529ebdb85fd6049e780f5883f88dfb17eb4",
+  "retrieved_utc": "2026-12-05T21:18:43Z"
+ },
+ "epa_smm_facts_and_figures_historical_1960_2018": {
+  "file": "epa_smm_facts_and_figures_historical_1960_2018.xlsx",
+  "bytes": 22070,
+  "sha256": "37520d90d57d4e3161ca26467e31cc025d92623ddab70785b949a27e31567ace",
+  "retrieved_utc": "2026-12-05T21:18:48Z"
+ },
+ "faa_ga_part135_survey_cy2024_chapter_5": {
+  "file": "faa_ga_part135_survey_cy2024_chapter_5.xlsx",
+  "bytes": 23112,
+  "sha256": "1de33f662b91baebdb56da5687e571d1e19c0e7cf98232ff96730b6e8f680676",
+  "retrieved_utc": "2026-12-05T21:18:51Z"
+ },
+ "nsf_fss_fy2024_table_17": {
+  "file": "nsf_fss_fy2024_table_17.xlsx",
+  "bytes": 82336,
+  "sha256": "f3859db4c345f7a4976e767a1c957b869fb87bae2f43cd05e6661b02d567d127",
+  "retrieved_utc": "2026-12-05T21:18:53Z"
+ },
+ "doe_afdc_crude_oil_imports_by_country": {
+  "file": "doe_afdc_crude_oil_imports_by_country.xlsx",
+  "bytes": 46319,
+  "sha256": "8bc71b2ff43f38ec1a424b07578b7322c3962c5f5114ccbbdbce295ff533d446",
+  "retrieved_utc": "2026-12-05T21:18:57Z"
+ },
+ "hrsa_health_center_hypertension_control_2019_2024": {
+  "file": "hrsa_health_center_hypertension_control_2019_2024.xlsx",
+  "bytes": 335221,
+  "sha256": "e138073fb0d10747ac9db1dcbd4b1ceb38fe7dc09a45975e507d6ce28a9bdf24",
+  "retrieved_utc": "2026-12-05T21:19:01Z"
+ },
+ "hrsa_star_lrp_applicant_metrics_fy2025": {
+  "file": "hrsa_star_lrp_applicant_metrics_fy2025.xlsx",
+  "bytes": 26430,
+  "sha256": "ab844902fb1d48c61707f6d671f2e95ecd5f52012b183bb981e9f131b1e64441",
+  "retrieved_utc": "2026-12-05T21:19:02Z"
+ },
+ "va_compensation_and_pension_by_state_fy2019": {
+  "file": "va_compensation_and_pension_by_state_fy2019.xlsx",
+  "bytes": 15052,
+  "sha256": "f40f276d6aac492ab1f84523fe4993118adeef020f83319302e4dc6076715ba0",
+  "retrieved_utc": "2026-12-05T21:19:06Z"
+ },
+ "acf_ccdf_fy2023_data_tables_final": {
+  "file": "acf_ccdf_fy2023_data_tables_final.xlsx",
+  "bytes": 147194,
+  "sha256": "909f54a3fcd9fdcc60572fc954870a3f3532e175c00c0164efca8a5e3c27cfa3",
+  "retrieved_utc": "2026-12-05T21:19:07Z"
+ },
+ "hi_dbedt_monthly_economic_indicators_2026_10": {
+  "file": "hi_dbedt_monthly_economic_indicators_2026_10.xlsx",
+  "bytes": 74790,
+  "sha256": "7d0526496363d6521075a8bdfa55d611ea231feb1e75f10fc53499fa9a59a666",
+  "retrieved_utc": "2026-12-05T21:19:09Z"
+ },
+ "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025": {
+  "file": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx",
+  "bytes": 26347,
+  "sha256": "c792be9c5beb59b36889bd333ae0158df9367e1dc26d38166f82e9be9a2959aa",
+  "retrieved_utc": "2026-12-05T21:19:15Z"
+ },
+ "nc_dhhs_medicaid_annual_report_tables_sfy2025": {
+  "file": "nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx",
+  "bytes": 340275,
+  "sha256": "fc31e409375a010656827e0b131826dab21da79bc3919afcc5e53f056c8107d9",
+  "retrieved_utc": "2026-12-05T21:19:17Z"
+ },
+ "nc_dor_sales_and_use_tax_monthly_2026_09": {
+  "file": "nc_dor_sales_and_use_tax_monthly_2026_09.xlsx",
+  "bytes": 33127,
+  "sha256": "85ac18b8abcb45edbd458e0f2af63ac971c80080f899413ede42d29fc0c88aac",
+  "retrieved_utc": "2026-12-05T21:19:18Z"
+ },
+ "nj_taxation_directors_ratio_history": {
+  "file": "nj_taxation_directors_ratio_history.xlsx",
+  "bytes": 152104,
+  "sha256": "9cf0498370fde8adfadb1466358a92ed5c7bfbb9cb804c593e920a62a99d5f8b",
+  "retrieved_utc": "2026-12-05T21:19:20Z"
+ },
+ "oh_odjfs_lmi_long_term_industry_projections_2032": {
+  "file": "oh_odjfs_lmi_long_term_industry_projections_2032.xlsx",
+  "bytes": 39958,
+  "sha256": "0bdd76c91a326c881be821a1d390a3f90e91db3513463cd5ad3588e0dadf3038",
+  "retrieved_utc": "2026-12-05T21:20:14Z",
+  "fetched_with": "curl (Windows certificate store): the host sends no intermediate certificate, which Python's certifi bundle cannot complete"
+ },
+ "nv_tax_taxable_sales_2026_09": {
+  "file": "nv_tax_taxable_sales_2026_09.xlsx",
+  "bytes": 151071,
+  "sha256": "c9408c2df0bf2f7026cf4753ea47a1c09ceb253ea83fc5cdd834aeda671b83b6",
+  "retrieved_utc": "2026-12-05T21:19:27Z"
+ },
+ "nv_tax_general_distribution_statistics_fy2026": {
+  "file": "nv_tax_general_distribution_statistics_fy2026.xlsx",
+  "bytes": 83185,
+  "sha256": "35d997ef1efe053d36fd94870b2218f8176c0155d29787c10bf34c706c81e4a3",
+  "retrieved_utc": "2026-12-05T21:19:28Z"
+ },
+ "nd_tax_taxable_sales_and_purchases": {
+  "file": "nd_tax_taxable_sales_and_purchases.xlsx",
+  "bytes": 263939,
+  "sha256": "8aa2c53ad9e4832013ba2ed0c620285f6738d70dbe435d580f8ba3592888cd42",
+  "retrieved_utc": "2026-12-05T21:19:33Z"
+ },
+ "or_oha_hospital_financial_summary_2025": {
+  "file": "or_oha_hospital_financial_summary_2025.xlsx",
+  "bytes": 126690,
+  "sha256": "8f8e13dcb34ec043c3b596c40ae8ad2918cfdb5cc0648afe0c7815dd92f95ea5",
+  "retrieved_utc": "2026-12-05T21:19:35Z"
+ },
+ "ms_dor_gross_retail_sales_by_county_2026_10": {
+  "file": "ms_dor_gross_retail_sales_by_county_2026_10.xlsx",
+  "bytes": 17190,
+  "sha256": "2dc8feb1091247da597dbda976bcdf0649e0a94b1a84b32ce4bc7667254eaa52",
+  "retrieved_utc": "2026-12-05T21:19:38Z"
  }
 }

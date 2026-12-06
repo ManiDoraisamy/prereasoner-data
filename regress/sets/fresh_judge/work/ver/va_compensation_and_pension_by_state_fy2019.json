@@ -1,0 +1,35 @@
+{
+ "id": "va_compensation_and_pension_by_state_fy2019",
+ "answers": [
+  {
+   "id": "va_compensation_and_pension_by_state_fy2019#1",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'state'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['State'].notna()]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\nresult = int((data['Total'] >= 5000).sum())"
+  },
+  {
+   "id": "va_compensation_and_pension_by_state_fy2019#2",
+   "answer": "16841.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'state'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['State'].notna()]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\nresult = float(data[data['Total'] > 10000]['Total'].mean())"
+  },
+  {
+   "id": "va_compensation_and_pension_by_state_fy2019#3",
+   "answer": "1248",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'state'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['State'].notna()]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\ndata['Female'] = pd.to_numeric(data['Female'], errors='coerce')\nfiltered = data[(data['Total'] >= 2000) & (data['Total'] <= 3000)]\nresult = int(filtered['Female'].sum())"
+  },
+  {
+   "id": "va_compensation_and_pension_by_state_fy2019#4",
+   "answer": "105526",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'state'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['State'].notna()]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\ndata['Male'] = pd.to_numeric(data['Male'], errors='coerce')\nfiltered = data[data['Total'] >= 8000]\nresult = int(filtered['Male'].sum())"
+  },
+  {
+   "id": "va_compensation_and_pension_by_state_fy2019#5",
+   "answer": "[\"California\", \"Florida\", \"Texas\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'state'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['State'].notna()]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\ntop3 = data.sort_values(by='Total', ascending=False).head(3)\nresult = top3['State'].tolist()"
+  },
+  {
+   "id": "va_compensation_and_pension_by_state_fy2019#6",
+   "answer": "California",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('va_compensation_and_pension_by_state_fy2019.xlsx', sheet_name='FY 2019 Disability Pension Reci', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'state'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['State'].notna()]\ndata['Female'] = pd.to_numeric(data['Female'], errors='coerce')\ncf = data[data['State'].isin(['California', 'Florida'])].set_index('State')['Female']\nresult = cf.idxmax()"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "oh_odjfs_lmi_long_term_industry_projections_2032",
+ "file": "oh_odjfs_lmi_long_term_industry_projections_2032.xlsx",
+ "questions": [
+  {
+   "question": "number of top growth industries projected to add at least 2,000 jobs",
+   "sheet": "Industry Growth",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('oh_odjfs_lmi_long_term_industry_projections_2032.xlsx', sheet_name='Industry Growth', header=None)\nchange = pd.to_numeric(df[4], errors='coerce')\nresult = int((change >= 2000).sum())",
+   "qid": "oh_odjfs_lmi_long_term_industry_projections_2032#1",
+   "pass1": true,
+   "result": 14,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top growth industries with projected growth of 20% or more: total 2022 employment",
+   "sheet": "Industry Growth",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "57880",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('oh_odjfs_lmi_long_term_industry_projections_2032.xlsx', sheet_name='Industry Growth', header=None)\nemp = pd.to_numeric(df[2], errors='coerce')\npct = pd.to_numeric(df[5], errors='coerce')\nresult = int(emp[pct >= 0.20].sum())",
+   "qid": "oh_odjfs_lmi_long_term_industry_projections_2032#2",
+   "pass1": true,
+   "result": 57880,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average projected change in employment from 2022 to 2032 across the individual goods-producing industry sectors in Ohio?",
+   "sheet": "Industry Division",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "-4967",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('oh_odjfs_lmi_long_term_industry_projections_2032.xlsx', sheet_name='Industry Division', header=None)\ngoods_industries = [\n    'Agriculture, Forestry, Fishing, and Hunting',\n    'Mining',\n    'Construction',\n    'Manufacturing'\n]\nsub_df = df[df[0].isin(goods_industries)]\nresult = int(pd.to_numeric(sub_df[3]).mean())",
+   "qid": "oh_odjfs_lmi_long_term_industry_projections_2032#3",
+   "pass1": false,
+   "result": null,
+   "error": "ValueError: cannot convert float NaN to integer",
+   "reject1": "program failed"
+  },
+  {
+   "question": "Among Ohio's top industries for job creation, what is the combined projected job increase for all industries expected to add at least 5,000 positions between 2022 and 2032?",
+   "sheet": "Industry New Jobs",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "49079",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('oh_odjfs_lmi_long_term_industry_projections_2032.xlsx', sheet_name='Industry New Jobs', header=None)\nchange = pd.to_numeric(df[4], errors='coerce')\nresult = int(change[change >= 5000].sum())",
+   "qid": "oh_odjfs_lmi_long_term_industry_projections_2032#4",
+   "pass1": true,
+   "result": 49079,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three industries in Ohio are projected to experience the highest percentage growth in employment between 2022 and 2032?",
+   "sheet": "Industry Growth",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Other Electrical Equipment and Component Manufacturing\", \"Educational Support Services\", \"Local Messengers and Local Delivery\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('oh_odjfs_lmi_long_term_industry_projections_2032.xlsx', sheet_name='Industry Growth', header=None)\npct = pd.to_numeric(df[5], errors='coerce')\nsub = df[pct.notna()].copy()\nsub['pct'] = pd.to_numeric(sub[5])\nresult = sub.sort_values(by='pct', ascending=False).iloc[:3][1].tolist()",
+   "qid": "oh_odjfs_lmi_long_term_industry_projections_2032#5",
+   "pass1": true,
+   "result": [
+    "Other Electrical Equipment and Component Manufacturing",
+    "Educational Support Services",
+    "Local Messengers and Local Delivery"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "higher projected 2032 employment: retail trade or wholesale trade?",
+   "sheet": "Industry Division",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Retail Trade",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('oh_odjfs_lmi_long_term_industry_projections_2032.xlsx', sheet_name='Industry Division', header=None)\nrt_val = float(df[df[0] == 'Retail Trade'][2].iloc[0])\nwt_val = float(df[df[0] == 'Wholesale Trade'][2].iloc[0])\nresult = 'Retail Trade' if rt_val > wt_val else 'Wholesale Trade'",
+   "qid": "oh_odjfs_lmi_long_term_industry_projections_2032#6",
+   "pass1": false,
+   "result": null,
+   "error": "IndexError: single positional indexer is out-of-bounds",
+   "reject1": "program failed"
+  }
+ ]
+}

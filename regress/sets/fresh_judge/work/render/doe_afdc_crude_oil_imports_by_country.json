@@ -1,0 +1,18 @@
+{
+ "file": "doe_afdc_crude_oil_imports_by_country.xlsx",
+ "sheets": [
+  {
+   "name": "Crude Oil Imports",
+   "rows": 65,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Condensed",
+   "rows": 55,
+   "cols": 10,
+   "shown_whole": true
+  }
+ ],
+ "chars": 13167
+}

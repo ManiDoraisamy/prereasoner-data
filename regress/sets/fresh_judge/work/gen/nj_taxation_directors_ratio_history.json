@@ -1,0 +1,66 @@
+{
+ "id": "nj_taxation_directors_ratio_history",
+ "file": "nj_taxation_directors_ratio_history.xlsx",
+ "questions": [
+  {
+   "question": "how many atlantic county districts had a 2026 ratio of at least 60?",
+   "sheet": "Director's Ratio History",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\"nj_taxation_directors_ratio_history.xlsx\", sheet_name=\"Director's Ratio History\", header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == \"COUNTY\"].index[0]\nheaders = [str(val).strip() for val in df.iloc[header_idx]]\ncol_2026_idx = [i for i, h in enumerate(headers) if \"2026\" in h][0]\ndata = df.iloc[header_idx + 1:].copy()\natlantic = data[data.iloc[:, 0].astype(str).str.strip().str.upper() == \"ATLANTIC\"]\nvals = pd.to_numeric(atlantic.iloc[:, col_2026_idx], errors=\"coerce\")\nresult = int((vals >= 60).sum())",
+   "qid": "nj_taxation_directors_ratio_history#1"
+  },
+  {
+   "question": "total 2026 ratio for atlantic county districts with ratio under 50",
+   "sheet": "Director's Ratio History",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "284.64",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\"nj_taxation_directors_ratio_history.xlsx\", sheet_name=\"Director's Ratio History\", header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == \"COUNTY\"].index[0]\nheaders = [str(val).strip() for val in df.iloc[header_idx]]\ncol_2026_idx = [i for i, h in enumerate(headers) if \"2026\" in h][0]\ndata = df.iloc[header_idx + 1:].copy()\natlantic = data[data.iloc[:, 0].astype(str).str.strip().str.upper() == \"ATLANTIC\"]\nvals = pd.to_numeric(atlantic.iloc[:, col_2026_idx], errors=\"coerce\")\nresult = float(round(vals[vals < 50].sum(), 2))",
+   "qid": "nj_taxation_directors_ratio_history#2"
+  },
+  {
+   "question": "What was the average 2026 Director's ratio across all townships in Atlantic County?",
+   "sheet": "Director's Ratio History",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "55.14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\"nj_taxation_directors_ratio_history.xlsx\", sheet_name=\"Director's Ratio History\", header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == \"COUNTY\"].index[0]\nheaders = [str(val).strip() for val in df.iloc[header_idx]]\ncol_2026_idx = [i for i, h in enumerate(headers) if \"2026\" in h][0]\ncol_dist_idx = [i for i, h in enumerate(headers) if \"DISTRICT\" in h.upper()][0]\n\ndata = df.iloc[header_idx + 1:].copy()\natlantic = data[data.iloc[:, 0].astype(str).str.strip().str.upper() == \"ATLANTIC\"].copy()\ntwps = atlantic[atlantic.iloc[:, col_dist_idx].astype(str).str.strip().str.endswith(\"TWP\")]\nvals = pd.to_numeric(twps.iloc[:, col_2026_idx], errors=\"coerce\")\nresult = float(round(vals.mean(), 2))",
+   "qid": "nj_taxation_directors_ratio_history#3"
+  },
+  {
+   "question": "What is the combined 2026 Director's ratio for all boroughs located in Atlantic County?",
+   "sheet": "Director's Ratio History",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "171.85",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\"nj_taxation_directors_ratio_history.xlsx\", sheet_name=\"Director's Ratio History\", header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == \"COUNTY\"].index[0]\nheaders = [str(val).strip() for val in df.iloc[header_idx]]\ncol_2026_idx = [i for i, h in enumerate(headers) if \"2026\" in h][0]\ncol_dist_idx = [i for i, h in enumerate(headers) if \"DISTRICT\" in h.upper()][0]\n\ndata = df.iloc[header_idx + 1:].copy()\natlantic = data[data.iloc[:, 0].astype(str).str.strip().str.upper() == \"ATLANTIC\"].copy()\nboros = atlantic[atlantic.iloc[:, col_dist_idx].astype(str).str.strip().str.endswith(\"BORO\")]\nvals = pd.to_numeric(boros.iloc[:, col_2026_idx], errors=\"coerce\")\nresult = float(round(vals.sum(), 2))",
+   "qid": "nj_taxation_directors_ratio_history#4"
+  },
+  {
+   "question": "Which county contains the greatest number of taxing districts in the report?",
+   "sheet": "Director's Ratio History",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "BERGEN",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\"nj_taxation_directors_ratio_history.xlsx\", sheet_name=\"Director's Ratio History\", header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == \"COUNTY\"].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ncounty_col = data.iloc[:, 0].dropna().astype(str).str.strip()\ncounty_col = county_col[county_col.str.upper() != \"COUNTY\"]\nresult = str(county_col.value_counts().idxmax())",
+   "qid": "nj_taxation_directors_ratio_history#5"
+  },
+  {
+   "question": "atlantic county districts with the 2 lowest 2026 ratios",
+   "sheet": "Director's Ratio History",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"MARGATE CITY CITY\", \"VENTNOR CITY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\"nj_taxation_directors_ratio_history.xlsx\", sheet_name=\"Director's Ratio History\", header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == \"COUNTY\"].index[0]\nheaders = [str(val).strip() for val in df.iloc[header_idx]]\ncol_2026_idx = [i for i, h in enumerate(headers) if \"2026\" in h][0]\ncol_dist_idx = [i for i, h in enumerate(headers) if \"DISTRICT\" in h.upper()][0]\n\ndata = df.iloc[header_idx + 1:].copy()\natlantic = data[data.iloc[:, 0].astype(str).str.strip().str.upper() == \"ATLANTIC\"].copy()\natlantic[\"ratio\"] = pd.to_numeric(atlantic.iloc[:, col_2026_idx], errors=\"coerce\")\nbottom2 = atlantic.sort_values(by=\"ratio\").head(2)\nresult = bottom2.iloc[:, col_dist_idx].astype(str).str.strip().tolist()",
+   "qid": "nj_taxation_directors_ratio_history#6"
+  }
+ ]
+}

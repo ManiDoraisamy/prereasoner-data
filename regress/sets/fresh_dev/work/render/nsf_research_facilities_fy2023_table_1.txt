@@ -1,0 +1,24 @@
+FILE nsf_research_facilities_fy2023_table_1.xlsx (Excel workbook) with 1 sheet(s): ["Table 1"]
+
+### Sheet "Table 1": 19 rows x 10 columns (Excel rows 1..19, columns A..J)
+merged cells: A2:J2
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1
+r2: A=Science and engineering research space in academic institutions, by field, medical school ...
+r3: A=(Net assignable square feet in millions)
+r4: A=Field, medical school space, and research animal space | B=FY 2007 | C=FY 2009 | D=FY 2011 | E=FY 2013 | F=FY 2015 | G=FY 2017 | H=FY 2019 | I=FY 2021 | J=FY 2023
+r5: A=All research space | B=187.9 | C=196.1 | D=202.2 | E=211.8 | F=214.5 | G=221.2 | H=226.9 | I=236.1 | J=240.2
+r6: A=Agricultural sciences | B=27.9 | C=29.5 | D=27.6 | E=30.5 | F=28.3 | G=29 | H=28.4 | I=32.4 | J=31.5
+r7: A=Biological and biomedical sciences | B=44.8 | C=50.3 | D=53.7 | E=57.2 | F=55.9 | G=57.7 | H=58.3 | I=60 | J=61.2
+r8: A=Computer and information sciences | B=4.8 | C=5.2 | D=5 | E=4.3 | F=4.3 | G=4.2 | H=4.6 | I=4.6 | J=5
+r9: A=Engineering | B=28.4 | C=30.2 | D=31.7 | E=33.4 | F=34.2 | G=35.2 | H=38.3 | I=40.5 | J=42
+r10: A=Geosciences, atmospheric sciences, and ocean sciences | B=8.4 | C=8 | D=7.8 | E=7.8 | F=8.1 | G=8.5 | H=8.6 | I=9 | J=9.2
+r11: A=Health sciences | B=37 | C=36.3 | D=36.7 | E=38 | F=39.2 | G=39.8 | H=41.1 | I=40.3 | J=40
+r12: A=Mathematics and statistics | B=1.6 | C=1.5 | D=1.5 | E=1.7 | F=1.8 | G=1.8 | H=1.8 | I=1.8 | J=1.9
+r13: A=Natural resources and conservation | B=na | C=na | D=na | E=na | F=3.5 | G=4.3 | H=4.7 | I=4.9 | J=5.1
+r14: A=Physical sciences | B=20.3 | C=20.5 | D=21.8 | E=22.9 | F=22.7 | G=23.2 | H=23.5 | I=23.9 | J=24.7
+r15: A=Psychology | B=4.9 | C=5.2 | D=5.5 | E=5.5 | F=5.5 | G=5.6 | H=5.9 | I=5.8 | J=6.1
+r16: A=Social sciences | B=6 | C=5.5 | D=5.7 | E=5.7 | F=6 | G=6.1 | H=6.4 | I=6.7 | J=6.7
+r17: A=Other fields of S&E | B=3.7 | C=3.9 | D=5.2 | E=4.8 | F=4.9 | G=5.8 | H=5.3 | I=6.2 | J=6.8
+r18: A=Medical school spacea | B=43.8 | C=44.3 | D=47.6 | E=48.6 | F=48.6 | G=47.5 | H=49.7 | I=51.5 | J=52.2
+r19: A=Research animal spaceb | B=17.8 | C=18.1 | D=18.4 | E=18.9 | F=19.2 | G=19.2 | H=18.9 | I=19.2 | J=19.8

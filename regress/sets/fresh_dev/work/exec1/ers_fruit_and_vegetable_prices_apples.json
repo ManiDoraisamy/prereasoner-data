@@ -1,0 +1,93 @@
+{
+ "id": "ers_fruit_and_vegetable_prices_apples",
+ "file": "ers_fruit_and_vegetable_prices_apples.xlsx",
+ "questions": [
+  {
+   "question": "how many apple products cost less than 50 cents per cup equivalent?",
+   "sheet": "Apples ",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_fruit_and_vegetable_prices_apples.xlsx', sheet_name='Apples ', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.startswith('Form')].index[0]\ndata = df.iloc[header_idx + 1:header_idx + 5].copy()\nresult = int((pd.to_numeric(data.iloc[:, 6]) < 0.50).sum())",
+   "qid": "ers_fruit_and_vegetable_prices_apples#1",
+   "pass1": true,
+   "result": 2,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the combined retail price per pound of all apple products that are priced by the pound?",
+   "sheet": "Apples ",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.069030377",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_fruit_and_vegetable_prices_apples.xlsx', sheet_name='Apples ', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.startswith('Form')].index[0]\ndata = df.iloc[header_idx + 1:header_idx + 5].copy()\npound_mask = data.iloc[:, 2].astype(str).str.contains('pound', case=False)\nresult = float(pd.to_numeric(data.loc[pound_mask, 1]).sum())",
+   "qid": "ers_fruit_and_vegetable_prices_apples#2",
+   "pass1": true,
+   "result": 3.06903037730984,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average price per cup equivalent across all apple forms",
+   "sheet": "Apples ",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "0.490767043975",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_fruit_and_vegetable_prices_apples.xlsx', sheet_name='Apples ', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.startswith('Form')].index[0]\ndata = df.iloc[header_idx + 1:header_idx + 5].copy()\nresult = float(pd.to_numeric(data.iloc[:, 6]).mean())",
+   "qid": "ers_fruit_and_vegetable_prices_apples#3",
+   "pass1": true,
+   "result": 0.4907670439580993,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average retail price per pint for apple products sold in pints?",
+   "sheet": "Apples ",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1.8097246174",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_fruit_and_vegetable_prices_apples.xlsx', sheet_name='Apples ', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.startswith('Form')].index[0]\ndata = df.iloc[header_idx + 1:header_idx + 5].copy()\npint_mask = data.iloc[:, 2].astype(str).str.contains('pint', case=False)\nresult = float(pd.to_numeric(data.loc[pint_mask, 1]).mean())",
+   "qid": "ers_fruit_and_vegetable_prices_apples#4",
+   "pass1": true,
+   "result": 1.8097246175179265,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between ready-to-drink apple juice and fresh apples, which form has the higher average retail price per cup equivalent?",
+   "sheet": "Apples ",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Fresh1",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_fruit_and_vegetable_prices_apples.xlsx', sheet_name='Apples ', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.startswith('Form')].index[0]\ndata = df.iloc[header_idx + 1:header_idx + 5].copy()\nfresh_row = data[data.iloc[:, 0].astype(str).str.contains('Fresh', case=False)].iloc[0]\njuice_row = data[data.iloc[:, 0].astype(str).str.contains('ready to drink', case=False)].iloc[0]\nresult = str(fresh_row[0] if float(fresh_row[6]) > float(juice_row[6]) else juice_row[0])",
+   "qid": "ers_fruit_and_vegetable_prices_apples#5",
+   "pass1": true,
+   "result": "Fresh1",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "two apple forms with the lowest cost per cup equivalent",
+   "sheet": "Apples ",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Juice, frozen4\", \"Juice, ready to drink3\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ers_fruit_and_vegetable_prices_apples.xlsx', sheet_name='Apples ', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.startswith('Form')].index[0]\ndata = df.iloc[header_idx + 1:header_idx + 5].copy()\ndata[6] = pd.to_numeric(data[6])\nresult = data.nsmallest(2, 6)[0].tolist()",
+   "qid": "ers_fruit_and_vegetable_prices_apples#6",
+   "pass1": true,
+   "result": [
+    "Juice, frozen4",
+    "Juice, ready to drink3"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

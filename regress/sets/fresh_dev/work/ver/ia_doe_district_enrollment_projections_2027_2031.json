@@ -1,0 +1,35 @@
+{
+ "id": "ia_doe_district_enrollment_projections_2027_2031",
+ "answers": [
+  {
+   "id": "ia_doe_district_enrollment_projections_2027_2031#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = df[df.iloc[:, 5].astype(str).str.strip() == 'District Name'].index[0]\ndf.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['District Name'].astype(str).str.contains('State Total|Total', case=False, na=False)]\ndata['2025-26'] = pd.to_numeric(data['2025-26'], errors='coerce')\nresult = int((data['2025-26'] > 10000).sum())"
+  },
+  {
+   "id": "ia_doe_district_enrollment_projections_2027_2031#2",
+   "answer": "17933.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = df[df.iloc[:, 5].astype(str).str.strip() == 'District Name'].index[0]\ndf.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['District Name'].astype(str).str.contains('State Total|Total', case=False, na=False)]\ndata['2025-26'] = pd.to_numeric(data['2025-26'], errors='coerce')\nbh = data[data['County Name'].astype(str).str.strip().str.lower() == 'black hawk']\nresult = float(round(bh['2025-26'].sum(), 2))"
+  },
+  {
+   "id": "ia_doe_district_enrollment_projections_2027_2031#3",
+   "answer": "914.76",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = df[df.iloc[:, 5].astype(str).str.strip() == 'District Name'].index[0]\ndf.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['District Name'].astype(str).str.contains('State Total|Total', case=False, na=False)]\ndata['2025-26'] = pd.to_numeric(data['2025-26'], errors='coerce')\nbv = data[data['County Name'].astype(str).str.strip().str.lower() == 'buena vista']\nresult = float(round(bv['2025-26'].mean(), 2))"
+  },
+  {
+   "id": "ia_doe_district_enrollment_projections_2027_2031#4",
+   "answer": "25919.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = df[df.iloc[:, 5].astype(str).str.strip() == 'District Name'].index[0]\ndf.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['District Name'].astype(str).str.contains('State Total|Total', case=False, na=False)]\ndata['2030-31'] = pd.to_numeric(data['2030-31'], errors='coerce')\ndallas = data[data['County Name'].astype(str).str.strip().str.lower() == 'dallas']\nresult = float(round(dallas['2030-31'].sum(), 2))"
+  },
+  {
+   "id": "ia_doe_district_enrollment_projections_2027_2031#5",
+   "answer": "[\"Des Moines Independent Comm School District\", \"Waukee Comm School District\", \"Cedar Rapids Comm School District\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = df[df.iloc[:, 5].astype(str).str.strip() == 'District Name'].index[0]\ndf.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['District Name'].astype(str).str.contains('State Total|Total', case=False, na=False)]\ndata['2030-31'] = pd.to_numeric(data['2030-31'], errors='coerce')\ntop3 = data.nlargest(3, '2030-31')\nresult = list(top3['District Name'].str.strip())"
+  },
+  {
+   "id": "ia_doe_district_enrollment_projections_2027_2031#6",
+   "answer": "Cedar Rapids Comm School District",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ia_doe_district_enrollment_projections_2027_2031.xlsx', sheet_name='Dist_Proj_27to31', header=None)\nheader_idx = df[df.iloc[:, 5].astype(str).str.strip() == 'District Name'].index[0]\ndf.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata['2025-26'] = pd.to_numeric(data['2025-26'], errors='coerce')\nsub = data[data['District Name'].astype(str).str.strip().isin(['Waukee Comm School District', 'Cedar Rapids Comm School District'])]\nresult = str(sub.loc[sub['2025-26'].idxmax(), 'District Name']).strip()"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "file": "ma_chia_hospital_financial_performance_databook_hfy2025.xlsx",
+ "sheets": [
+  {
+   "name": "Cover",
+   "rows": 0,
+   "cols": 0,
+   "shown_whole": true
+  },
+  {
+   "name": "Acute Hospital+HHS Financials",
+   "rows": 145,
+   "cols": 84,
+   "shown_whole": false
+  },
+  {
+   "name": "Non Acute Hospital Financials",
+   "rows": 34,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Temporary Labor",
+   "rows": 119,
+   "cols": 15,
+   "shown_whole": true
+  }
+ ],
+ "chars": 120279
+}

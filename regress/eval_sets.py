@@ -12,11 +12,13 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
   wtq_test_sample(n, seed, exclude)  a seeded sample of the test ids, leaving out the ids already sampled
   databench(split)            DataBench train 001-049, dev 050-065 (graded as the dev measurement graded), test 066-080
                               (graded by databench_eval's own default_compare: regress/databench_compare.py)
-  fresh_dev()                 our 507 questions on 103 public US government workbooks (sets/fresh_dev; its second
+  fresh_dev()                 our 622 questions on 123 public US government workbooks (sets/fresh_dev; its second
                               round, FD-0209 on: 144 on 27 workbooks of other publications, 2026-11-29; its third,
-                              FD-0353 on: 187 on 32 workbooks, the find half of 2026-11-30)
-  fresh_judge()               the third round's judge half: 186 questions on 32 workbooks, read for totals only by
-                              regress/run_frozen.py --set judge, never for development
+                              FD-0353 on: 187 on 32 workbooks, the find half of 2026-11-30; its fourth, FD-0540 on: 115
+                              on 20 workbooks, the find half of 2026-12-05)
+  fresh_judge()               the third and fourth rounds' judge halves: 296 questions on 52 workbooks (186 on 32, then
+                              110 on 20 from FJ-0187), read for totals only by regress/run_frozen.py --set judge, never
+                              for development
   fresh_frozen(), fresh_unseen()  the frozen sets on other such workbooks, read only by regress/run_frozen.py
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
   semtab_2t()                 SemTab's Tough Tables, Wikidata version (180 tables, cell and column ground truth, the
@@ -798,9 +800,9 @@ def fresh_frozen() -> list[Item]:
 
 
 def fresh_judge() -> list[Item]:
-    """The judge half of fresh dev's third round (sets/fresh_judge, 2026-11-30): questions on 32 public US government
-    workbooks built as the find half was (fresh_dev, FD-0353 on) and split from it by workbook, so that a change written
-    from the find half is judged on workbooks it was not written for. Graded by the fresh sets' rules, by the key alone.
+    """The judge halves of fresh dev's third and fourth rounds (sets/fresh_judge, 2026-11-30 and 2026-12-05): questions
+    on 52 public US government workbooks built as the find halves were (fresh_dev, FD-0353 on) and split from them by
+    workbook, so that a change written from a find half is judged on workbooks it was not written for. Graded by the fresh sets' rules, by the key alone.
     Read for totals only (regress/run_frozen.py --set judge) and never for development: nothing else loads it."""
     items = []
     with open(FRESH_JUDGE / "questions.jsonl", encoding="utf-8") as source:

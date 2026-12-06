@@ -1,0 +1,35 @@
+{
+ "id": "ar_dese_annual_statistical_report_2024_25",
+ "answers": [
+  {
+   "id": "ar_dese_annual_statistical_report_2024_25#1",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol_idx = None\nfor col in range(df.shape[1]):\n    val4 = str(df.iloc[3, col])\n    val5 = str(df.iloc[4, col])\n    val6 = str(df.iloc[5, col])\n    if 'Per Pupil Expenditures' in val4 and 'Actual' in val5 and '2024/2025' in val6:\n        col_idx = col\n        break\n\ndistricts_df = df.iloc[6:240]\nppe = pd.to_numeric(districts_df[col_idx], errors='coerce')\nresult = 'yes' if (ppe > 25000).any() else 'no'"
+  },
+  {
+   "id": "ar_dese_annual_statistical_report_2024_25#2",
+   "answer": "FAYETTEVILLE SCHOOL DISTRICT",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol_idx = None\nfor col in range(df.shape[1]):\n    val4 = str(df.iloc[3, col])\n    val5 = str(df.iloc[4, col])\n    val6 = str(df.iloc[5, col])\n    if 'Revenue' in val4 and 'Actual' in val5 and '2024/2025' in val6:\n        col_idx = col\n        break\n\ndistricts = df[df[1].astype(str).str.contains('ROGERS SCHOOL DISTRICT|FAYETTEVILLE SCHOOL DISTRICT', case=False, na=False)]\ntop_district = districts.loc[pd.to_numeric(districts[col_idx], errors='coerce').idxmax(), 1]\nresult = str(top_district).strip()"
+  },
+  {
+   "id": "ar_dese_annual_statistical_report_2024_25#3",
+   "answer": "4257454.48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol_idx = None\nfor col in range(df.shape[1]):\n    val4 = str(df.iloc[3, col])\n    val5 = str(df.iloc[4, col])\n    val6 = str(df.iloc[5, col])\n    if 'Adult Education' in val4 and 'Actual' in val5 and '2024/2025' in val6:\n        col_idx = col\n        break\n\ndistricts_df = df.iloc[6:240]\nadult_ed = pd.to_numeric(districts_df[col_idx], errors='coerce').fillna(0)\nresult = float(adult_ed[adult_ed > 500000].sum())"
+  },
+  {
+   "id": "ar_dese_annual_statistical_report_2024_25#4",
+   "answer": "6022205.74",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol_idx = None\nfor col in range(df.shape[1]):\n    val4 = str(df.iloc[3, col])\n    val5 = str(df.iloc[4, col])\n    val6 = str(df.iloc[5, col])\n    if 'QZAB' in val4 and 'Actual' in val5 and '2024/2025' in val6:\n        col_idx = col\n        break\n\ndistricts_df = df.iloc[6:240]\nqzab = pd.to_numeric(districts_df[col_idx], errors='coerce').fillna(0)\nnonzero = qzab[qzab > 0]\nresult = float(nonzero.mean())"
+  },
+  {
+   "id": "ar_dese_annual_statistical_report_2024_25#5",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol_idx = None\nfor col in range(df.shape[1]):\n    val4 = str(df.iloc[3, col])\n    val5 = str(df.iloc[4, col])\n    val6 = str(df.iloc[5, col])\n    if 'Adult Education' in val4 and 'Actual' in val5 and '2024/2025' in val6:\n        col_idx = col\n        break\n\ndistricts_df = df.iloc[6:240]\nadult_ed = pd.to_numeric(districts_df[col_idx], errors='coerce').fillna(0)\nresult = int((adult_ed > 0).sum())"
+  },
+  {
+   "id": "ar_dese_annual_statistical_report_2024_25#6",
+   "answer": "22075278.84",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol_idx = None\nfor col in range(df.shape[1]):\n    val4 = str(df.iloc[3, col])\n    val5 = str(df.iloc[4, col])\n    val6 = str(df.iloc[5, col])\n    if 'fund 5' in val4.lower() and 'actual' in val5.lower() and '2024/2025' in val6:\n        col_idx = col\n        break\n\ndistricts_df = df.iloc[6:240]\nfund5 = pd.to_numeric(districts_df[col_idx], errors='coerce').fillna(0)\nresult = float(fund5[fund5 >= 1000000].sum())"
+  }
+ ]
+}

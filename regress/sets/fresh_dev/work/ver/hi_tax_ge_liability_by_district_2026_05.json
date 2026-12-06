@@ -1,0 +1,35 @@
+{
+ "id": "hi_tax_ge_liability_by_district_2026_05",
+ "answers": [
+  {
+   "id": "hi_tax_ge_liability_by_district_2026_05#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\n# Activities are in rows 6 to 23 (0-indexed 5 to 22), excluding subtotals and blank rows\nact_df = df.iloc[5:23].dropna(subset=[0])\nact_df = act_df[~act_df[0].str.contains('SUB-TOTAL', case=False, na=False)]\nresult = int((pd.to_numeric(act_df[9], errors='coerce') < 0).sum())"
+  },
+  {
+   "id": "hi_tax_ge_liability_by_district_2026_05#2",
+   "answer": "209113911.8406",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\nact_df = df.iloc[5:23].dropna(subset=[0])\nact_df = act_df[~act_df[0].str.contains('SUB-TOTAL', case=False, na=False)]\npos_growth = act_df[pd.to_numeric(act_df[9], errors='coerce') > 0]\nresult = float(pd.to_numeric(pos_growth[1], errors='coerce').sum())"
+  },
+  {
+   "id": "hi_tax_ge_liability_by_district_2026_05#3",
+   "answer": "67424000.274",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\nact_df = df.iloc[5:23].dropna(subset=[0])\nact_df = act_df[~act_df[0].str.contains('SUB-TOTAL', case=False, na=False)]\nmay_2026 = pd.to_numeric(act_df[5], errors='coerce')\nresult = float(may_2026[may_2026 > 20000000].mean())"
+  },
+  {
+   "id": "hi_tax_ge_liability_by_district_2026_05#4",
+   "answer": "101043.015385",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\nact_df = df.iloc[5:23].dropna(subset=[0])\nact_df = act_df[~act_df[0].str.contains('SUB-TOTAL', case=False, na=False)]\nstatewide = pd.to_numeric(act_df[5], errors='coerce')\nhawaii = pd.to_numeric(act_df[3], errors='coerce')\nresult = float(hawaii[statewide < 1000000].sum())"
+  },
+  {
+   "id": "hi_tax_ge_liability_by_district_2026_05#5",
+   "answer": "OAHU",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\n# Row 24 (Excel row 25) is GRAND TOTAL; columns 1 to 4 are districts\ndistrict_names = [str(df.iloc[3, c]).strip() for c in range(1, 5)]\ngrand_totals = [pd.to_numeric(df.iloc[24, c], errors='coerce') for c in range(1, 5)]\nresult = district_names[grand_totals.index(max(grand_totals))]"
+  },
+  {
+   "id": "hi_tax_ge_liability_by_district_2026_05#6",
+   "answer": "[\"Retailing\", \"Services\", \"Contracting\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\nact_df = df.iloc[5:23].dropna(subset=[0]).copy()\nact_df = act_df[~act_df[0].str.contains('SUB-TOTAL', case=False, na=False)]\nact_df['fy2026'] = pd.to_numeric(act_df[7], errors='coerce')\ntop3 = act_df.sort_values(by='fy2026', ascending=False).head(3)\nresult = top3[0].str.strip().tolist()"
+  }
+ ]
+}

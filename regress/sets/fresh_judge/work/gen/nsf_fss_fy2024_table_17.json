@@ -1,0 +1,66 @@
+{
+ "id": "nsf_fss_fy2024_table_17",
+ "file": "nsf_fss_fy2024_table_17.xlsx",
+ "questions": [
+  {
+   "question": "total federal r&d obligations for the top 5 ranked institutions in fy 2024",
+   "sheet": "Table 17",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5698789",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Institution').any() and row.astype(str).str.contains('Rank').any():\n        header_idx = idx\n        break\n\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Rank'].astype(str).str.strip().str.isdigit()]\ndata['Rank'] = data['Rank'].astype(int)\ndata['R&D'] = pd.to_numeric(data['R&D'], errors='coerce')\ntop5 = data[data['Rank'] <= 5]\nresult = int(top5['R&D'].sum())",
+   "qid": "nsf_fss_fy2024_table_17#1"
+  },
+  {
+   "question": "What was the average total federal science and engineering support obligated to the ten highest-ranked universities in FY 2024?",
+   "sheet": "Table 17",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1009141",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Institution').any() and row.astype(str).str.contains('Rank').any():\n        header_idx = idx\n        break\n\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Rank'].astype(str).str.strip().str.isdigit()]\ndata['Rank'] = data['Rank'].astype(int)\nall_fed_col = [c for c in data.columns if 'All federal obligations' in str(c)][0]\ndata[all_fed_col] = pd.to_numeric(data[all_fed_col], errors='coerce')\ntop10 = data[data['Rank'] <= 10]\nresult = int(top10[all_fed_col].mean())",
+   "qid": "nsf_fss_fy2024_table_17#2"
+  },
+  {
+   "question": "how many higher education institutions received federal obligations for s&e instructional facilities and equipment in fy 2024",
+   "sheet": "Table 17",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Institution').any() and row.astype(str).str.contains('Rank').any():\n        header_idx = idx\n        break\n\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Rank'].astype(str).str.strip().str.isdigit()]\nfac_col = [c for c in data.columns if 'Facilities and equipment' in str(c)][0]\ndata[fac_col] = pd.to_numeric(data[fac_col], errors='coerce').fillna(0)\nresult = int((data[fac_col] > 0).sum())",
+   "qid": "nsf_fss_fy2024_table_17#3"
+  },
+  {
+   "question": "What was the combined federal obligation for science and engineering fellowships, traineeships, and training grants awarded to the top five universities in FY 2024?",
+   "sheet": "Table 17",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "187752",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Institution').any() and row.astype(str).str.contains('Rank').any():\n        header_idx = idx\n        break\n\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Rank'].astype(str).str.strip().str.isdigit()]\ndata['Rank'] = data['Rank'].astype(int)\nfellow_col = [c for c in data.columns if 'fellowships' in str(c).lower()][0]\ndata[fellow_col] = pd.to_numeric(data[fellow_col], errors='coerce')\ntop5 = data[data['Rank'] <= 5]\nresult = int(top5[fellow_col].sum())",
+   "qid": "nsf_fss_fy2024_table_17#4"
+  },
+  {
+   "question": "top 3 institutions by total federal science and engineering obligations in fy 2024",
+   "sheet": "Table 17",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Johns Hopkins U.\", \"U. Michigan\", \"U. Washington\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Institution').any() and row.astype(str).str.contains('Rank').any():\n        header_idx = idx\n        break\n\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Rank'].astype(str).str.strip().str.isdigit()]\ndata['Rank'] = data['Rank'].astype(int)\ntop3 = data.sort_values('Rank').head(3)\ninst_col = [c for c in data.columns if 'Institution' in str(c)][0]\nresult = top3[inst_col].tolist()",
+   "qid": "nsf_fss_fy2024_table_17#5"
+  },
+  {
+   "question": "Between Johns Hopkins U. and U. Washington, which institution received more federal obligations for science and engineering fellowships, traineeships, and training grants in FY 2024?",
+   "sheet": "Table 17",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "U. Washington",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Institution').any() and row.astype(str).str.contains('Rank').any():\n        header_idx = idx\n        break\n\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ninst_col = [c for c in data.columns if 'Institution' in str(c)][0]\nfellow_col = [c for c in data.columns if 'fellowships' in str(c).lower()][0]\n\njhu_val = pd.to_numeric(data[data[inst_col] == 'Johns Hopkins U.'][fellow_col].values[0])\nuw_val = pd.to_numeric(data[data[inst_col] == 'U. Washington'][fellow_col].values[0])\nresult = 'Johns Hopkins U.' if jhu_val > uw_val else 'U. Washington'",
+   "qid": "nsf_fss_fy2024_table_17#6"
+  }
+ ]
+}

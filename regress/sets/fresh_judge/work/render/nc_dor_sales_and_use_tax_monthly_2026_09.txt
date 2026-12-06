@@ -1,0 +1,245 @@
+FILE nc_dor_sales_and_use_tax_monthly_2026_09.xlsx (Excel workbook) with 4 sheet(s): ["Table of Contents", "County Report", "Business Report", "Notes"]
+
+### Sheet "Table of Contents": 8 rows x 1 columns (Excel rows 1..8, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Monthly Report of State Sales and Use Tax Gross Collections and Taxable Sales for Septembe...
+r2: A=As a full member state in compliance with the Streamlined Sales and Use Tax Agreement, Nor...
+r3: A=Note: State sales and use tax statistics do not include county sales and use taxes. Data a...
+r4: A=Table of Contents
+r5: A=County Report
+r6: A=Business Report
+r7: A=Notes
+r8: A=End of worksheet
+
+### Sheet "County Report": 114 rows x 4 columns (Excel rows 1..114, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Monthly Report of State Sales and Use Tax Gross Collections and Taxable Sales for Septembe...
+r2: A=This report contains two tables presented vertically with one blank row between them.
+r3: A=Some columns and rows refer to notes that can be found in the Notes tab.
+r4: A=Table 1. County Report
+r5: A=County | B=Gross Collections\n[Notes 1,2] | C=Taxable Sales and Purchases\n[Notes 1,2]
+r6: A=Alamance | B=15973263.67 | C=334340656.2
+r7: A=Alexander | B=1555069.95 | C=32806232.23
+r8: A=Alleghany | B=785808.5 | C=16090185.2
+r9: A=Anson | B=985556.36 | C=20654215.42
+r10: A=Ashe | B=2300287.12 | C=47248070.13
+r11: A=Avery | B=2631407.98 | C=55217476.4
+r12: A=Beaufort | B=3051217.99 | C=63914718.81
+r13: A=Bertie | B=634934.54 | C=13285290.52
+r14: A=Bladen | B=1323958.08 | C=27816054.24
+r15: A=Brunswick | B=18058439.24 | C=378892631.1
+r16: A=Buncombe | B=31467311.85 | C=658298607.2
+r17: A=Burke | B=4962823.68 | C=103689255
+r18: A=Cabarrus | B=23345397.98 | C=489933201.5
+r19: A=Caldwell | B=4374995.64 | C=91764397.92
+r20: A=Camden | B=561254.87 | C=11739547.62
+r21: A=Carteret | B=10032606.25 | C=210270448.1
+r22: A=Caswell | B=761049.36 | C=15974390.45
+r23: A=Catawba | B=16909556 | C=355728660.2
+r24: A=Chatham | B=5537112.08 | C=115737803
+r25: A=Cherokee | B=2415809.94 | C=50380105.76
+r26: A=Chowan | B=968011.87 | C=19822145.61
+r27: A=Clay | B=797378.03 | C=16699651.84
+r28: A=Cleveland | B=8087823.32 | C=168553967.4
+r29: A=Columbus | B=2364389.03 | C=49497510.39
+r30: A=Craven | B=7445798.74 | C=155223311.8
+r31: A=Cumberland | B=24839968.05 | C=520758245.9
+r32: A=Currituck | B=7020857.72 | C=147271414.5
+r33: A=Dare | B=16415487.98 | C=345155961
+r34: A=Davidson | B=10238822.94 | C=213675674.4
+r35: A=Davie | B=2699879.99 | C=56865481.48
+r36: A=Duplin | B=2811437.3 | C=58592414.5
+r37: A=Durham | B=46671910.3 | C=978577215
+r38: A=Edgecombe | B=2398003.99 | C=50077795.07
+r39: A=Forsyth | B=34700152.89 | C=725577891.5
+r40: A=Franklin | B=4040615.31 | C=84237565.65
+r41: A=Gaston | B=16688475.71 | C=348974141.1
+r42: A=Gates | B=370553.05 | C=7704822.39
+r43: A=Graham | B=563248.79 | C=11884760.94
+r44: A=Granville | B=2842516.16 | C=59391470.02
+r45: A=Greene | B=565776.87 | C=11863468.87
+r46: A=Guilford | B=45487893.24 | C=952975273.7
+r47: A=Halifax | B=3223836.83 | C=67593271.6
+r48: A=Harnett | B=7670817.3 | C=160966527.2
+r49: A=Haywood | B=5616320.27 | C=117643602.7
+r50: A=Henderson | B=9564222.59 | C=201716449.8
+r51: A=Hertford | B=1257402.31 | C=26344297.07
+r52: A=Hoke | B=2162840.42 | C=45393862.14
+r53: A=Hyde | B=654268.03 | C=13600103.13
+r54: A=Iredell | B=17143665.82 | C=360264802.9
+r55: A=Jackson | B=5079909.78 | C=106566328.4
+r56: A=Johnston | B=16200463.23 | C=340129558.7
+r57: A=Jones | B=333177.58 | C=6966111.22
+r58: A=Lee | B=5847708.16 | C=123635134.8
+r59: A=Lenoir | B=3470461.39 | C=72342900.96
+r60: A=Lincoln | B=7727516.19 | C=161181566.9
+r61: A=Macon | B=4604216.41 | C=96764352.38
+r62: A=Madison | B=1206833.79 | C=25263272.39
+r63: A=Martin | B=1133472.94 | C=23750700.22
+r64: A=McDowell | B=2636348.85 | C=54967904.54
+r65: A=Mecklenburg | B=180068970.4 | C=3763882077
+r66: A=Mitchell | B=989384.97 | C=20592750.01
+r67: A=Montgomery | B=1381652.7 | C=28821182.47
+r68: A=Moore | B=10969079.17 | C=229508016.8
+r69: A=Nash | B=6792210.15 | C=142215616.2
+r70: A=New Hanover | B=33266780.95 | C=697214678.1
+r71: A=Northampton | B=665462.33 | C=13960454.32
+r72: A=Onslow | B=15513553.75 | C=324319278
+r73: A=Orange | B=12625528.12 | C=263969677.9
+r74: A=Pamlico | B=642462.2 | C=13516999.63
+r75: A=Pasquotank | B=3660521.48 | C=76547459.73
+r76: A=Pender | B=5236462.61 | C=109469028.1
+r77: A=Perquimans | B=496446.23 | C=10420972.47
+r78: A=Person | B=2340272.78 | C=48998914.61
+r79: A=Pitt | B=16105811.73 | C=337793685.1
+r80: A=Polk | B=1193631.25 | C=24994468.06
+r81: A=Randolph | B=8857636.64 | C=184787498.5
+r82: A=Richmond | B=3366534.5 | C=70688326.38
+r83: A=Robeson | B=6772715.81 | C=141410432.4
+r84: A=Rockingham | B=5777762.78 | C=121166935.9
+r85: A=Rowan | B=10049588.93 | C=210021527.9
+r86: A=Rutherford | B=4533495.64 | C=94585176.24
+r87: A=Sampson | B=3140664.94 | C=65808147.14
+r88: A=Scotland | B=1958233.39 | C=41112148.24
+r89: A=Stanly | B=4925434.3 | C=102858233.2
+r90: A=Stokes | B=1959208.48 | C=41172362.47
+r91: A=Surry | B=5926479.76 | C=124084216.9
+r92: A=Swain | B=1191371.7 | C=24871499.17
+r93: A=Transylvania | B=2872803.45 | C=60387129.88
+r94: A=Tyrrell | B=250692.56 | C=5140340.99
+r95: A=Union | B=16199683.83 | C=339492076.4
+r96: A=Vance | B=2773118.41 | C=58532619.16
+r97: A=Wake | B=127962773 | C=2678985046
+r98: A=Warren | B=730349.19 | C=15315372.52
+r99: A=Washington | B=482852.15 | C=10142884.33
+r100: A=Watauga | B=6895131.66 | C=144747943.5
+r101: A=Wayne | B=8981962.04 | C=188393599.2
+r102: A=Wilkes | B=4104325.35 | C=85866021
+r103: A=Wilson | B=6613606.24 | C=138720613.5
+r104: A=Yadkin | B=1567130.51 | C=32895418.21
+r105: A=Yancey | B=1053838.38 | C=22053613.57
+r106: A=Foreign | B=47678085.05 | C=1007698293
+r107: (blank)
+r108: A=Table 2. Report Totals
+r109: A=Subtotal | B=Gross Collections\n[Notes 1,2] | C=Taxable Sales and Purchases\n[Notes 1,2] | D=Notes
+r110: A=Statewide Totals | B=1059794054 | C=2.219941561e+10 | D=3
+r111: A=Combined\n   General Rate | B=144083748.2 | C=#N/A | D=7
+r112: A=Motor Vehicle Lease\n   (Short-term)\n   and Subscription | B=11131103.45 | C=#N/A | D=7
+r113: A=Grand Total | B=1215008905 | C=2.219941561e+10 | D=3
+r114: A=End of worksheet
+
+### Sheet "Business Report": 99 rows x 5 columns (Excel rows 1..99, columns A..E)
+(whole sheet shown; Excel row numbers)
+r1: A=Monthly Report of State Sales and Use Tax Gross Collections and Taxable Sales for Septembe...
+r2: A=This report contains two tables presented vertically with one blank row between them.
+r3: A=Some columns and rows refer to notes that can be found in the Notes tab.
+r4: A=Table 3. Business Report
+r5: A=Major Business Group | B=Type of Business | C=Gross Collections\n[Notes 1,4] | D=Taxable Sales\nand Purchases\n[Notes 1,4] | E=Notes
+r6: A=3% and 4.75% Tax | B=Group Total | C=3015158.87 | D=77928353.19 | E=3
+r7: A=3% and 4.75% Tax | B=002 Boats - 3% | C=1178243.82 | D=39274793.98 | E=None
+r8: A=3% and 4.75% Tax | B=004, 001 Modular and manufactured homes - 4.75% | C=1836915.05 | D=38653559.21 | E=None
+r9: A=Apparel - 4.75% | B=Group Total | C=38533347.49 | D=808332253.7 | E=3
+r10: A=Apparel - 4.75% | B=101 Boot and shoe stores | C=6195073.86 | D=130392489.7 | E=None
+r11: A=Apparel - 4.75% | B=102 Clothing and accessory stores | C=30891829.91 | D=647889968.9 | E=None
+r12: A=Apparel - 4.75% | B=103 Furriers (suppressed) | C=#N/A | D=#N/A | E=5
+r13: A=Apparel - 4.75% | B=104 Men's clothing and accessory stores | C=61710.18 | D=1299161.65 | E=None
+r14: A=Apparel - 4.75% | B=105 Women's clothing and accessory stores | C=46034.85 | D=964984.65 | E=None
+r15: A=Apparel - 4.75% | B=106 Shoe repair shops | C=344630.63 | D=7248914.56 | E=None
+r16: A=Apparel - 4.75% | B=107 Others | C=994068.06 | D=20536734.2 | E=None
+r17: A=Automotive - 4.75% | B=Group Total | C=60924598.04 | D=1272472490 | E=3
+r18: A=Automotive - 4.75% | B=201 Motor vehicle dealers | C=13836745.84 | D=290061498.2 | E=None
+r19: A=Automotive - 4.75% | B=202 Service stations | C=6057072.44 | D=126547881.7 | E=None
+r20: A=Automotive - 4.75% | B=203 Garages | C=11776338.65 | D=243955868.9 | E=None
+r21: A=Automotive - 4.75% | B=204 Motorcycle and bicycle dealers | C=1488493.51 | D=31239104.21 | E=None
+r22: A=Automotive - 4.75% | B=205 Automotive supply stores | C=14092778.9 | D=294324275.1 | E=None
+r23: A=Automotive - 4.75% | B=206 Others | C=2345572.87 | D=48747387.28 | E=None
+r24: A=Automotive - 4.75% | B=207 Oil and petroleum products dealers | C=3666697.26 | D=77276539.66 | E=None
+r25: A=Automotive - 4.75% | B=208 Tire dealers, recappers and repairers | C=7251071.28 | D=151732572 | E=None
+r26: A=Automotive - 4.75% | B=209 Manufactured home (mobile home) dealers | C=409827.29 | D=8587363.09 | E=None
+r27: A=Food - 4.75% | B=Group Total | C=184195850.9 | D=3845629953 | E=3
+r28: A=Food - 4.75% | B=301 Bakeries | C=2941819.22 | D=60160707.42 | E=None
+r29: A=Food - 4.75% | B=302 Candy and confectionery stores | C=673197.94 | D=13589147.4 | E=None
+r30: A=Food - 4.75% | B=303 Dairies and dairy bars | C=1728441 | D=35842150.11 | E=None
+r31: A=Food - 4.75% | B=304 Grocery stores, meat markets, etc. | C=52036035.1 | D=1087749167 | E=None
+r32: A=Food - 4.75% | B=305 Vending machine operators; drink stands | C=2901485.45 | D=60824749.34 | E=None
+r33: A=Food - 4.75% | B=306 Restaurants, cafeterias, grills, snack bars, etc. | C=116285239.1 | D=2430436408 | E=None
+r34: A=Food - 4.75% | B=307 Others | C=1963313.31 | D=41133176.88 | E=None
+r35: A=Food - 4.75% | B=308 Taverns, nightclubs, etc. | C=5666319.8 | D=115894447.7 | E=None
+r36: A=Furniture - 4.75% | B=Group Total | C=24715715.78 | D=516686313.7 | E=3
+r37: A=Furniture - 4.75% | B=401 Furniture stores | C=10676849.27 | D=224107659.7 | E=None
+r38: A=Furniture - 4.75% | B=402 Household appliance dealers and repair services | C=4424859.84 | D=91640020.12 | E=None
+r39: A=Furniture - 4.75% | B=403 Musical merchandise dealers | C=315138.44 | D=6626358.06 | E=None
+r40: A=Furniture - 4.75% | B=404 Industrial, office and store furniture and fixture dealers | C=1973894.94 | D=41331666.68 | E=None
+r41: A=Furniture - 4.75% | B=405 Others | C=1310733.82 | D=27163998.62 | E=None
+r42: A=Furniture - 4.75% | B=406 Awning and blinds dealers | C=300436.43 | D=6324832.75 | E=None
+r43: A=Furniture - 4.75% | B=407 Antique dealers; interior decorators | C=2378804.66 | D=49703935.6 | E=None
+r44: A=Furniture - 4.75% | B=408 Upholstery shops; floor covering dealers | C=3334998.38 | D=69787842.19 | E=None
+r45: A=General Merchandise - 4.75% | B=Group Total | C=305351501.1 | D=6395420138 | E=3
+r46: A=General Merchandise - 4.75% | B=501 Department stores | C=28459403.6 | D=598824154 | E=None
+r47: A=General Merchandise - 4.75% | B=502 Drugstores; drug and medical supply houses | C=10823049.1 | D=227487943.3 | E=None
+r48: A=General Merchandise - 4.75% | B=503 Dry goods stores; fabric and yarn shops | C=673141.37 | D=14086934.41 | E=None
+r49: A=General Merchandise - 4.75% | B=504 Farm implement and supply stores | C=8174729.84 | D=161762341.7 | E=None
+r50: A=General Merchandise - 4.75% | B=505 Discount stores; general stores | C=49597275.29 | D=1042846900 | E=None
+r51: A=General Merchandise - 4.75% | B=506 Hardware stores | C=6374697.03 | D=133124469.1 | E=None
+r52: A=General Merchandise - 4.75% | B=507 Jewelry stores; watch and clock repair shops | C=3815131.11 | D=79975761.92 | E=None
+r53: A=General Merchandise - 4.75% | B=508 Leather and leather goods stores | C=481897.63 | D=10143621.39 | E=None
+r54: A=General Merchandise - 4.75% | B=509 Industrial machinery and supply dealers | C=8625971.98 | D=178907184.9 | E=None
+r55: A=General Merchandise - 4.75% | B=510 Secondhand goods stores; flea markets | C=2264551.35 | D=47284143.17 | E=None
+r56: A=General Merchandise - 4.75% | B=511 Sporting goods stores; toy shops | C=8319007.73 | D=174202025.7 | E=None
+r57: A=General Merchandise - 4.75% | B=512 Variety stores; 5 & 10 specialty stores | C=6256560.86 | D=131331318.7 | E=None
+r58: A=General Merchandise - 4.75% | B=513 Others | C=156376865.5 | D=3278600977 | E=None
+r59: A=General Merchandise - 4.75% | B=514 Paint, wallpaper, and glass stores | C=3490426.79 | D=73464895.96 | E=None
+r60: A=General Merchandise - 4.75% | B=515 Pawn shops; army surplus stores, etc. | C=1410705.33 | D=29630016.06 | E=None
+r61: A=General Merchandise - 4.75% | B=516 Road building equipment and supply dealers | C=7398978.29 | D=155412605.3 | E=None
+r62: A=General Merchandise - 4.75% | B=517 Gift and novelty shops; coin dealers | C=2809108.23 | D=58334845.42 | E=None
+r63: A=Lumber & Building Material - 4.75% | B=Group Total | C=112167260.3 | D=2353965641 | E=3
+r64: A=Lumber & Building Material - 4.75% | B=601 Sheet metal shops; steel fabricators | C=5143146.68 | D=108279095.5 | E=None
+r65: A=Lumber & Building Material - 4.75% | B=602 Building hardware and machine stores | C=1255687.77 | D=26168576.85 | E=None
+r66: A=Lumber & Building Material - 4.75% | B=603 Building material dealers | C=74902361.93 | D=1574880298 | E=None
+r67: A=Lumber & Building Material - 4.75% | B=604 Cabinet shops | C=1866451.93 | D=39012590.49 | E=None
+r68: A=Lumber & Building Material - 4.75% | B=605 Electrical, plumbing and heating supply dealers | C=21704598.78 | D=453382175 | E=None
+r69: A=Lumber & Building Material - 4.75% | B=606 Monument and tombstone dealers | C=96757.59 | D=2037001.96 | E=None
+r70: A=Lumber & Building Material - 4.75% | B=607 Others | C=4307220.67 | D=90007377.6 | E=None
+r71: A=Lumber & Building Material - 4.75% | B=608 Storm window and door dealers | C=2891034.99 | D=60198524.73 | E=None
+r72: A=Unclassified - 4.75% | B=Group Total | C=330890621.3 | D=6928980469 | E=3
+r73: A=Unclassified - 4.75% | B=701 Beauty and barber shops and supply dealers | C=2877742.5 | D=59694256.27 | E=None
+r74: A=Unclassified - 4.75% | B=702 Bookstores, school supply stores | C=4489122.84 | D=94319922.16 | E=None
+r75: A=Unclassified - 4.75% | B=703 Newsstands, smoke shops and cigar stores | C=3274294.59 | D=67657616.84 | E=None
+r76: A=Unclassified - 4.75% | B=704 Coal, wood, fuel oil, and bottled gas dealers | C=3076252.39 | D=64118059.79 | E=None
+r77: A=Unclassified - 4.75% | B=705 Feed stores, millers, hatcheries | C=485720 | D=10131409.01 | E=None
+r78: A=Unclassified - 4.75% | B=706 Florists and nurseries | C=2533324.6 | D=51128362.29 | E=None
+r79: A=Unclassified - 4.75% | B=707 Airplane dealers and aviation services | C=296933.01 | D=6241133.66 | E=None
+r80: A=Unclassified - 4.75% | B=708 Hotels, motels, cottage rentals, etc. | C=46442758.54 | D=975468218 | E=None
+r81: A=Unclassified - 4.75% | B=709 Office machine and supply dealers | C=16106680.46 | D=338318175 | E=None
+r82: A=Unclassified - 4.75% | B=710 Funeral homes | C=870040.08 | D=17570615.22 | E=None
+r83: A=Unclassified - 4.75% | B=711 Others | C=211612877.4 | D=4434697949 | E=6
+r84: A=Unclassified - 4.75% | B=712 Photographers, artists, photofinishers | C=8182612.78 | D=171477179.7 | E=None
+r85: A=Unclassified - 4.75% | B=713 Printers, publishers, blueprinters, engravers, etc. | C=4735678.98 | D=98949752.16 | E=None
+r86: A=Unclassified - 4.75% | B=714 Laundries, dry cleaners, etc. | C=1678822.56 | D=34433119.6 | E=None
+r87: A=Unclassified - 4.75% | B=715 Hospitals, physicians, veterinarians, etc. | C=7642040.21 | D=160463288.9 | E=None
+r88: A=Unclassified - 4.75% | B=716 Boat and marine supply dealers | C=1461450.94 | D=29881741.8 | E=None
+r89: A=Unclassified - 4.75% | B=717 Pet, hobby and craft shops | C=7796041.94 | D=162425527.3 | E=None
+r90: A=Unclassified - 4.75% | B=718 Chemical, janitorial supplies and paper products dealers | C=4875575.06 | D=102209120.3 | E=None
+r91: A=Unclassified - 4.75% | B=719 Machine shops; locksmiths, etc. | C=2452652.34 | D=49795022.4 | E=None
+r92: (blank)
+r93: A=Table 4. Report Totals
+r94: A=Total Type | B=Major Business Group | C=Gross Collections\n[Notes 1,2] | D=Taxable Sales and Purchases\n[Notes 1,2] | E=Notes
+r95: A=Subtotal | B=Retail Group Totals | C=1059794054 | D=2.219941561e+10 | E=3
+r96: A=Subtotal | B=Combined General Rate - 7% | C=144083748.2 | D=#N/A | E=7
+r97: A=Subtotal | B=Motor Vehicle Lease (Short-term) and Subscription - 8%/5% | C=11131103.45 | D=#N/A | E=7
+r98: A=Grand Total | B=N/A | C=1215008905 | D=2.219941561e+10 | E=3
+r99: A=End of worksheet
+
+### Sheet "Notes": 11 rows x 2 columns (Excel rows 1..11, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Monthly Report of State Sales and Use Tax Gross Collections and Taxable Sales for Septembe...
+r2: A=Notes
+r3: A=Note Number | B=Note Text
+r4: A=1 | B=Amounts shown are gross collections of sales and use tax (including collections of penalti...
+r5: A=2 | B=Data include sales and purchases for use of aircraft, boats, and modular and manufactured ...
+r6: A=3 | B=Detail may not add to totals due to rounding.
+r7: A=4 | B=Beginning October 1, 2015, the sales price of each aircraft sold at retail or purchased fo...
+r8: A=5 | B=Amounts suppressed to protect taxpayer confidentiality.
+r9: A=6 | B=Includes amounts suppressed to protect taxpayer confidentiality.
+r10: A=7 | B=Sales not tabulated. Gross receipts derived from piped natural gas, electricity, telecommu...
+r11: A=End of Report

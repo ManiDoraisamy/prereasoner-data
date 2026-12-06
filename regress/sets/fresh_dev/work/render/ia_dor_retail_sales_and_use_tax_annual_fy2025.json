@@ -1,0 +1,54 @@
+{
+ "file": "ia_dor_retail_sales_and_use_tax_annual_fy2025.xlsx",
+ "sheets": [
+  {
+   "name": "Retail Sales by County",
+   "rows": 108,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Retail Sales by County and City",
+   "rows": 923,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Retail Sales County and Group",
+   "rows": 1297,
+   "cols": 8,
+   "shown_whole": false
+  },
+  {
+   "name": "Retail Sales by Business Class",
+   "rows": 127,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Retailer's Use Business Class",
+   "rows": 128,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Consumer's Use Business Class",
+   "rows": 127,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Remote Sales Business Class",
+   "rows": 128,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "Local Hotel Motel Tax Receipts",
+   "rows": 222,
+   "cols": 7,
+   "shown_whole": null
+  }
+ ],
+ "chars": 143762
+}

@@ -1,0 +1,35 @@
+{
+ "id": "doe_afdc_crude_oil_imports_by_country",
+ "answers": [
+  {
+   "id": "doe_afdc_crude_oil_imports_by_country#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', skiprows=2)\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['Mexico'] = pd.to_numeric(df['Mexico'], errors='coerce')\nfiltered = df[(df['Year'] >= 1990) & (df['Year'] <= 1999)]\nresult = int((filtered['Mexico'] > 1000).sum())"
+  },
+  {
+   "id": "doe_afdc_crude_oil_imports_by_country#2",
+   "answer": "1119.002",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', skiprows=2)\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['Mexico'] = pd.to_numeric(df['Mexico'], errors='coerce')\nfiltered = df[(df['Year'] >= 1973) & (df['Year'] <= 1979)]\nresult = float(filtered['Mexico'].sum())"
+  },
+  {
+   "id": "doe_afdc_crude_oil_imports_by_country#3",
+   "answer": "4062.2196",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', skiprows=2)\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['Canada'] = pd.to_numeric(df['Canada'], errors='coerce')\nfiltered = df[(df['Year'] >= 2015) & (df['Year'] <= 2019)]\nresult = float(filtered['Canada'].mean())"
+  },
+  {
+   "id": "doe_afdc_crude_oil_imports_by_country#4",
+   "answer": "3145.401",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', skiprows=2)\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['Russia'] = pd.to_numeric(df['Russia'], errors='coerce')\nfiltered = df[(df['Year'] >= 2000) & (df['Year'] <= 2009)]\nresult = float(filtered['Russia'].sum())"
+  },
+  {
+   "id": "doe_afdc_crude_oil_imports_by_country#5",
+   "answer": "1991",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', skiprows=2)\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['Saudi Arabia'] = pd.to_numeric(df['Saudi Arabia'], errors='coerce')\ndf = df.dropna(subset=['Year', 'Saudi Arabia'])\nmax_row = df.loc[df['Saudi Arabia'].idxmax()]\nresult = str(int(max_row['Year']))"
+  },
+  {
+   "id": "doe_afdc_crude_oil_imports_by_country#6",
+   "answer": "Saudi Arabia",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', skiprows=2)\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\nrow_1980 = df[df['Year'] == 1980].iloc[0]\nsaudi = float(row_1980['Saudi Arabia'])\nvenezuela = float(row_1980['Venezuela'])\nresult = 'Saudi Arabia' if saudi > venezuela else 'Venezuela'"
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "date": "2026-12-05",
+ "rule": "the fourth round's surviving sources sorted by the sha256 hex of their id; even positions (0, 2, 4, ...) the find half, odd positions the judge half; where the halves' health workbooks differ by more than three, adjacent pairs (positions 2k, 2k+1) with one health workbook on the heavier side are swapped, lowest position first, until they do not",
+ "survivors": 40,
+ "find": 20,
+ "judge": 20,
+ "health": {
+  "find": 4,
+  "judge": 5
+ },
+ "swaps": [],
+ "dropped": {},
+ "order": [
+  {
+   "position": 0,
+   "sha256": "04c549bea06a3f3c79a69f4d3c04462dcd4f7ce177251555b33ca04862efd648",
+   "id": "cms_marketplace_navigator_funding_and_enrollment_2016_2024",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 1,
+   "sha256": "13a0b134ded6ee1e8d49fcd9e52806584926ccb5fd751ce613733e16028f5310",
+   "id": "acf_ccdf_fy2023_data_tables_final",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 2,
+   "sha256": "155606872d2b5029f656a0df73bb3418876a96c2bc01581b78c94bf621d8a21b",
+   "id": "irs_soi_estate_tax_filing_year_2024_table_1",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 3,
+   "sha256": "21e5b7d3e0c1a932692fda02a216e25794a9e1bb8062fa5773eeab31ed65d35f",
+   "id": "hrsa_health_center_hypertension_control_2019_2024",
+   "domain": "health",
+   "half": "judge"
+  },
+  {
+   "position": 4,
+   "sha256": "24c7e20e9795a6b9d1ab8a16a72ae123ac55e0d6a18754599f8f53be89de152d",
+   "id": "eia_umar_2025_table_3_purchases_by_origin_country",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 5,
+   "sha256": "35b678bd41e30b813addb94f0574c12944e866327c2a13e01aaaa384b16689cf",
+   "id": "va_compensation_and_pension_by_state_fy2019",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 6,
+   "sha256": "377c6cc565012c8a0a257f28086c0781cfd7a985e95652f9f3da00145e859f8c",
+   "id": "ia_doe_district_enrollment_projections_2027_2031",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 7,
+   "sha256": "3a402df18e953f903875ece88681d9c776a9ce2dad802efd37b82b613ce6a34c",
+   "id": "nj_taxation_directors_ratio_history",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 8,
+   "sha256": "3b824dbf7e4d4ad3d9f374fda91a6503a6eb26993b51742b6fdaf844a0254f9b",
+   "id": "mt_dli_lmi_job_projections",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 9,
+   "sha256": "3f4ee041c5967499028ca6fb8337d1377d13f4e4fe333472695473fca229848d",
+   "id": "nd_tax_taxable_sales_and_purchases",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 10,
+   "sha256": "48143e7915484bf185d4e8d9a8741ed51af3c10e83c2cc72af8c90d5520c32ad",
+   "id": "ma_chia_hospital_financial_performance_databook_hfy2025",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 11,
+   "sha256": "52fa03db25fca54ac8c6a3b07c5a310fe30a1f7dc9539f2ace77ab75e07753c1",
+   "id": "doe_afdc_crude_oil_imports_by_country",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 12,
+   "sha256": "5e70e54183c691049eaa255bfbd3c10797872dcb2af9a138faec97170155aaf5",
+   "id": "treasury_rates_of_exchange_2018_on",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 13,
+   "sha256": "5f9e0e6887221bbf98d17578bbfa661153e2572ffa8ddd2e99c19182fd457723",
+   "id": "hi_dbedt_monthly_economic_indicators_2026_10",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 14,
+   "sha256": "600ae2f6679208ea8829deab75549771084e9c940324efdcc88f1ef1496fd6db",
+   "id": "ma_dese_chapter70_fy2027_regional_districts",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 15,
+   "sha256": "63afcb02195f6df90c09b36038e8fd1449d23b6fabf8a409900337752b26288c",
+   "id": "oh_odjfs_lmi_long_term_industry_projections_2032",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 16,
+   "sha256": "6ee3a15e3eb2a782a10cc5e416fc7671ac15a3e63cfb8fa4e4948af3ec6b9ceb",
+   "id": "or_oha_community_benefit_supplemental_tables_fy2024",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 17,
+   "sha256": "80ebbbd0e6ddb93093a2bc73da7ae145af0c16be4bbbfde28a1363bb63e96c88",
+   "id": "nc_dhhs_medicaid_annual_report_tables_sfy2025",
+   "domain": "health",
+   "half": "judge"
+  },
+  {
+   "position": 18,
+   "sha256": "8bbaa18d4277ae78476123cbfd90423a988be773d490798d0c42b0f34f047ad8",
+   "id": "pa_pde_statewide_enrollment_projections_2024_25",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 19,
+   "sha256": "8c43aa99c99ecd201c74e98890d71bf966f74054d1ea1061dcba635932cfdb4f",
+   "id": "eia_refinery_capacity_by_refinery_2026",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 20,
+   "sha256": "8d934a322328691f807c727fb7f09deae2827f1125910f146e6479c2c20a2838",
+   "id": "ers_food_price_outlook_cpi_annual_changes_1974_2025",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 21,
+   "sha256": "a1facc2f65713021b9dad5bfb1aff7df721dde5430b8e003c2b2a7b67de494f0",
+   "id": "nsf_fss_fy2024_table_17",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 22,
+   "sha256": "ab3e40f953999f1e531d114b98737bb0a34de8160ae8e4d2385e45984023444f",
+   "id": "ia_dor_retail_sales_and_use_tax_annual_fy2025",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 23,
+   "sha256": "ad622f979d15834b2cc044077440b5f8b1f68a36d870d12c1160b10a0caa95de",
+   "id": "nv_tax_taxable_sales_2026_09",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 24,
+   "sha256": "b66bddbd5b90ccc608c747823995c3f24203afef8cf5156de740f65ab3174d18",
+   "id": "hi_tax_ge_liability_by_district_2026_05",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 25,
+   "sha256": "b7f009544e6360b5a8c81aa46cb383142912081caaf436edb57385ee197d794b",
+   "id": "nc_dor_sales_and_use_tax_monthly_2026_09",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 26,
+   "sha256": "b8ab6e38e52223a5434666b2c9f78c72154a29895fbb9daf5f19f0ca98e567d6",
+   "id": "hud_income_limits_fy2026_national_nonmetro",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 27,
+   "sha256": "c0ab9f7d3a2e576e464b30e71ec8c92fb7f2cb24ceb0b50a7a3f7180f9cf0123",
+   "id": "ms_dor_gross_retail_sales_by_county_2026_10",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 28,
+   "sha256": "c1e464de1cfc477895525578d5bab3ce333e327b7e05a0f3e519e1512d8455bc",
+   "id": "census_cps_fertility_2022_table_1",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 29,
+   "sha256": "c5c3d08c08efdeb220ee984827055a63d4e9a51508791dfa9930e3d1e7a0097b",
+   "id": "or_oha_hospital_financial_summary_2025",
+   "domain": "health",
+   "half": "judge"
+  },
+  {
+   "position": 30,
+   "sha256": "ccda9b5e67bc9828f7a789da30f64910094b042b12cab23a0aecc65e811129ca",
+   "id": "nsf_research_facilities_fy2023_table_1",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 31,
+   "sha256": "ce39fa0e404938ca01f752a85c960be7ac78207281b425c9182ec6805fde090a",
+   "id": "faa_ga_part135_survey_cy2024_chapter_5",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 32,
+   "sha256": "d4c0c97351ea3eb401bb1cfff4fa8bd8ebc6d1f0cfa30585f110bd4ed6faa9a1",
+   "id": "ers_fruit_and_vegetable_prices_apples",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 33,
+   "sha256": "d92cde7c3692c768687e03ff6966a9a18c3a7a2d7dc1eb0c32bb2a751e91a2b1",
+   "id": "nv_tax_general_distribution_statistics_fy2026",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 34,
+   "sha256": "d9362113a9b81f016203beb0979c69f647f93acd7f5e64893e93808b93b3a6b7",
+   "id": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 35,
+   "sha256": "e36461a78f55069e75559eddd4f73507e33974dca6e6e49d05d876eba208d9c5",
+   "id": "epa_smm_facts_and_figures_historical_1960_2018",
+   "domain": "other",
+   "half": "judge"
+  },
+  {
+   "position": 36,
+   "sha256": "e514b2508d7866cec29d2452f1a5153a77823dc748e487d61e03abe57876ab13",
+   "id": "ma_chia_relative_price_databook_cy2024",
+   "domain": "health",
+   "half": "find"
+  },
+  {
+   "position": 37,
+   "sha256": "eb3c80f628c02caf7f8e069396fadb559882103b13f611065d694b0bea2f5ed6",
+   "id": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025",
+   "domain": "health",
+   "half": "judge"
+  },
+  {
+   "position": 38,
+   "sha256": "f3cbadefd6e077691df50f3a512a8f95107249044042e1a1d004c047bf5cf197",
+   "id": "ar_dese_annual_statistical_report_2024_25",
+   "domain": "other",
+   "half": "find"
+  },
+  {
+   "position": 39,
+   "sha256": "f9947422ee8b125472a0cbad001d1f24cb3f7ab7ad4bc28b36cc555e3b48f9fe",
+   "id": "hrsa_star_lrp_applicant_metrics_fy2025",
+   "domain": "health",
+   "half": "judge"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "mt_dli_lmi_job_projections",
+ "answers": [
+  {
+   "id": "mt_dli_lmi_job_projections#1",
+   "answer": "1090",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Major Occupation Groups', header=None)\n# Header row has 'Occupation'\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Occupation'].index[0]\ndata = df.iloc[header_idx + 1:].dropna(subset=[0, 1]).copy()\ndata = data[pd.to_numeric(data.iloc[:, 0], errors='coerce').notnull()]\n\nnew_jobs = pd.to_numeric(data.iloc[:, 2])\nmedian_wage = pd.to_numeric(data.iloc[:, 6])\n\nresult = int(new_jobs[median_wage >= 70000].sum())"
+  },
+  {
+   "id": "mt_dli_lmi_job_projections#2",
+   "answer": "133310",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Healthcare Occs', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Occupation'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[pd.to_numeric(data.iloc[:, 0], errors='coerce').notnull()]\n\nmasters_df = data[data.iloc[:, 2].astype(str).str.strip() == 'Masters']\nwages = pd.to_numeric(masters_df.iloc[:, 8])\nresult = float(wages.mean())"
+  },
+  {
+   "id": "mt_dli_lmi_job_projections#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Montana', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Occupation'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[pd.to_numeric(data.iloc[:, 0], errors='coerce').notnull()]\n\nnew_jobs = pd.to_numeric(data.iloc[:, 4])\nresult = int((new_jobs < 0).sum())"
+  },
+  {
+   "id": "mt_dli_lmi_job_projections#4",
+   "answer": "27250",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Major Occupation Groups', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Occupation'].index[0]\ndata = df.iloc[header_idx + 1:].dropna(subset=[0, 1]).copy()\ndata = data[pd.to_numeric(data.iloc[:, 0], errors='coerce').notnull()]\n\ntotal_openings = pd.to_numeric(data.iloc[:, 5])\nmedian_wage = pd.to_numeric(data.iloc[:, 6])\n\nresult = int(total_openings[median_wage < 40000].sum())"
+  },
+  {
+   "id": "mt_dli_lmi_job_projections#5",
+   "answer": "[\"Pharmacists\", \"Nurse Practitioners\", \"Physician Assistants\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Healthcare Occs', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Occupation'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[pd.to_numeric(data.iloc[:, 0], errors='coerce').notnull()]\n\ndata['wage'] = pd.to_numeric(data.iloc[:, 8])\ntop3 = data.sort_values(by='wage', ascending=False).head(3)\nresult = top3.iloc[:, 1].str.strip().tolist()"
+  },
+  {
+   "id": "mt_dli_lmi_job_projections#6",
+   "answer": "Construction and Extraction Occupations",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Major Occupation Groups', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Occupation'].index[0]\ndata = df.iloc[header_idx + 1:].dropna(subset=[0, 1]).copy()\ndata = data[pd.to_numeric(data.iloc[:, 0], errors='coerce').notnull()]\n\ntargets = data[data.iloc[:, 1].astype(str).str.contains('Management|Construction and Extraction', case=False, regex=True)].copy()\ntargets['openings'] = pd.to_numeric(targets.iloc[:, 5])\nresult = targets.sort_values(by='openings', ascending=False).iloc[0, 1].strip()"
+  }
+ ]
+}

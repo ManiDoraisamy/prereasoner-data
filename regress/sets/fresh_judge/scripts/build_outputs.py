@@ -1,7 +1,7 @@
 """Write the judge half's questions.jsonl, manifest.json and verify.html from its own work files: every candidate that
 passed both checks, at most six a workbook. The shared functions (the gold's form, select_third, the usage count, the
-review page) are regress/sets/fresh_dev/scripts/build_outputs.py's own text, so both halves of the third round are built
-alike; ids run FJ-0001 onward.
+review page) are regress/sets/fresh_dev/scripts/build_outputs.py's own text, so both halves of the third and fourth
+rounds are built alike; ids run FJ-0001 onward, the third round's first.
 Usage: python -I scripts/build_outputs.py   (prints counts only)"""
 import hashlib
 import html
@@ -12,7 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import ROOT  # noqa: E402
-from sources import records  # noqa: E402
+from sources import FOURTH_ROUND_FROM, fourth_round, records  # noqa: E402
 
 THIRD_ROUND_PER_WORKBOOK = 6    # at most six a workbook
 AGGREGATES = ("filtered_sum", "average", "filtered_count")   # the kinds over a set of lines the round is weighted to
@@ -127,11 +127,16 @@ def main():
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-    def count(key):
+    def count(key, among=None):
         out = {}
-        for r in rows:
+        for r in (rows if among is None else among):
             out[r[key]] = out.get(r[key], 0) + 1
         return dict(sorted(out.items()))
+
+    fourth_ids = {s["id"] for s in src_list if fourth_round(s["id"])}
+    fourth_rows = [r for r in rows if r["candidate_id"].split("#")[0] in fourth_ids]
+    fourth_split = json.load(open(os.path.join(ROOT, "work", "fourth_round_split.json"), encoding="utf-8"))
+    fourth_usage = usage_of(os.path.join(ROOT, "work", "usage_fourth_round.jsonl"))
 
     wb_by_domain = {}
     for s in src_list:
@@ -140,9 +145,9 @@ def main():
     usage = usage_of(os.path.join(ROOT, "work", "usage_third_round.jsonl"))
     manifest = {
         "name": "fresh-judge-20261130",
-        "purpose": "the judge half of fresh dev's third round: read for totals only and never for development, so that "
-                   "a change written from the find half (regress/sets/fresh_dev, FD-0353 on) is judged on workbooks it "
-                   "was not written for",
+        "purpose": "the judge half of fresh dev's third and fourth rounds: read for totals only and never for "
+                   "development, so that a change written from the find halves (regress/sets/fresh_dev, FD-0353 on) is "
+                   "judged on workbooks it was not written for",
         "date": DATE,
         "description": "Questions over real public US government spreadsheets (public domain or open-portal terms). "
                        "Questions and pandas programs written by Gemini from a text rendering of each sheet; gold = the "
@@ -185,6 +190,21 @@ def main():
                    "on (which the unseen set, by its README, does not; the second round's were checked by its owner), "
                    "and on no other federal host. work/used_sources.json lists this set's hosts, urls and landing "
                    "pages for later rounds to avoid",
+        "fourth_round": {
+            "date": "2026-12-05",
+            "sources": f"from {FOURTH_ROUND_FROM} to the end of scripts/sources.py",
+            "approved": "the owner approved the round's 40 files by name before any was downloaded",
+            "built_in": "regress/sets/fresh_dev, as one list with the find half, then split by workbook and moved here "
+                        "before any of its questions was read",
+            "workbooks": len(fourth_ids),
+            "questions": len(fourth_rows), "first_id": fourth_rows[0]["id"] if fourth_rows else None,
+            "questions_by_kind": count("kind", fourth_rows), "questions_by_style": count("style", fourth_rows),
+            "questions_by_domain": count("domain", fourth_rows),
+            "gemini_usage": fourth_usage,
+            "split": {k: fourth_split[k] for k in ("date", "rule", "survivors", "find", "judge", "health", "swaps")} |
+                     {"order": "work/fourth_round_split.json"},
+            "overlap": "as fresh dev's fourth round (its manifest's fourth_round.overlap)",
+        },
         "sources": src_list,
     }
     with open(os.path.join(ROOT, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:

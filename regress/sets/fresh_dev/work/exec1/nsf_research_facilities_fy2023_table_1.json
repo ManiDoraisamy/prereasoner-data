@@ -1,0 +1,94 @@
+{
+ "id": "nsf_research_facilities_fy2023_table_1",
+ "file": "nsf_research_facilities_fy2023_table_1.xlsx",
+ "questions": [
+  {
+   "question": "number of s&e fields with at least 20 million net assignable square feet in fy 2023",
+   "sheet": "Table 1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nfield_rows = df.iloc[5:17]\nvals = pd.to_numeric(field_rows[9], errors='coerce')\nresult = int((vals >= 20.0).sum())",
+   "qid": "nsf_research_facilities_fy2023_table_1#1",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In FY 2023, what was the combined research space in millions of net assignable square feet across all science and engineering fields that each had less than 10 million square feet?",
+   "sheet": "Table 1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "40.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nfield_rows = df.iloc[5:17]\nvals = pd.to_numeric(field_rows[9], errors='coerce')\nresult = round(float(vals[vals < 10.0].sum()), 1)",
+   "qid": "nsf_research_facilities_fy2023_table_1#2",
+   "pass1": true,
+   "result": 40.8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average research space per field in millions of net assignable square feet across all science and engineering fields in FY 2023, rounded to two decimal places?",
+   "sheet": "Table 1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "20.02",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nfield_rows = df.iloc[5:17]\nvals = pd.to_numeric(field_rows[9], errors='coerce')\nresult = round(float(vals.mean()), 2)",
+   "qid": "nsf_research_facilities_fy2023_table_1#3",
+   "pass1": true,
+   "result": 20.02,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total fy 2023 research space for s&e fields with over 30 million square feet",
+   "sheet": "Table 1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "174.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nfield_rows = df.iloc[5:17]\nvals = pd.to_numeric(field_rows[9], errors='coerce')\nresult = round(float(vals[vals > 30.0].sum()), 1)",
+   "qid": "nsf_research_facilities_fy2023_table_1#4",
+   "pass1": true,
+   "result": 174.7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 s&e fields by research space in fy 2023",
+   "sheet": "Table 1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Biological and biomedical sciences\", \"Engineering\", \"Health sciences\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nfield_rows = df.iloc[5:17].copy()\nfield_rows[9] = pd.to_numeric(field_rows[9], errors='coerce')\ntop3 = field_rows.sort_values(by=9, ascending=False).head(3)\nresult = top3[0].str.strip().tolist()",
+   "qid": "nsf_research_facilities_fy2023_table_1#5",
+   "pass1": true,
+   "result": [
+    "Biological and biomedical sciences",
+    "Engineering",
+    "Health sciences"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between engineering and health sciences, which research field occupied more net assignable square feet in FY 2023?",
+   "sheet": "Table 1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Engineering",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_research_facilities_fy2023_table_1.xlsx', sheet_name='Table 1', header=None)\nlabels = df[0].astype(str).str.strip()\neng_val = float(df.loc[labels == 'Engineering', 9].iloc[0])\nhealth_val = float(df.loc[labels == 'Health sciences', 9].iloc[0])\nresult = 'Engineering' if eng_val > health_val else 'Health sciences'",
+   "qid": "nsf_research_facilities_fy2023_table_1#6",
+   "pass1": true,
+   "result": "Engineering",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

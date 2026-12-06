@@ -1,0 +1,12 @@
+{
+ "file": "epa_smm_facts_and_figures_historical_1960_2018.xlsx",
+ "sheets": [
+  {
+   "name": "generation, management",
+   "rows": 89,
+   "cols": 10,
+   "shown_whole": true
+  }
+ ],
+ "chars": 6378
+}

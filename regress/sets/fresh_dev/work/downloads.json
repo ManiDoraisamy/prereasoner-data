@@ -664,5 +664,126 @@
   "bytes": 41525,
   "sha256": "2aa6655068748101e85b15f15c06dc936c3f370fee350f93c76875ecab172ac2",
   "retrieved_utc": "2026-11-30T09:11:46Z"
+ },
+ "eia_umar_2025_table_3_purchases_by_origin_country": {
+  "file": "eia_umar_2025_table_3_purchases_by_origin_country.xlsx",
+  "bytes": 32575,
+  "sha256": "0f054e92ab7bcdac287d78a6f3cea5cbc9c66345b8771474c3cfe0ca9659edb7",
+  "retrieved_utc": "2026-12-05T21:18:41Z"
+ },
+ "census_cps_fertility_2022_table_1": {
+  "file": "census_cps_fertility_2022_table_1.xlsx",
+  "bytes": 41179,
+  "sha256": "33a5d257367ec9e2b64211ec6bcdfa06b6d91fae5dfc1236948b3dbec4ae2deb",
+  "retrieved_utc": "2026-12-05T21:18:44Z"
+ },
+ "ers_food_price_outlook_cpi_annual_changes_1974_2025": {
+  "file": "ers_food_price_outlook_cpi_annual_changes_1974_2025.xlsx",
+  "bytes": 19945,
+  "sha256": "393b88430f6c9798c89d5c832aaca296e519759fdd63eaeb34f2a2306496a0f1",
+  "retrieved_utc": "2026-12-05T21:18:46Z"
+ },
+ "ers_fruit_and_vegetable_prices_apples": {
+  "file": "ers_fruit_and_vegetable_prices_apples.xlsx",
+  "bytes": 14692,
+  "sha256": "3ba9782783931e8b6de2de1e2de39e51023bcaeda7cdc67f9e72d9702d21886b",
+  "retrieved_utc": "2026-12-05T21:18:47Z"
+ },
+ "hud_income_limits_fy2026_national_nonmetro": {
+  "file": "hud_income_limits_fy2026_national_nonmetro.xlsx",
+  "bytes": 14928,
+  "sha256": "d9e690ae6fae16169090a8771ffc39b36774775f61eefb154b294f88b28da848",
+  "retrieved_utc": "2026-12-05T21:18:49Z"
+ },
+ "nsf_research_facilities_fy2023_table_1": {
+  "file": "nsf_research_facilities_fy2023_table_1.xlsx",
+  "bytes": 7507,
+  "sha256": "63bd87347c12e48ce7aeadf9e919611df10f285b68ee2cbcdf02db6c53dd512e",
+  "retrieved_utc": "2026-12-05T21:18:53Z"
+ },
+ "irs_soi_estate_tax_filing_year_2024_table_1": {
+  "file": "irs_soi_estate_tax_filing_year_2024_table_1.xlsx",
+  "bytes": 34819,
+  "sha256": "1999dc8eacebef4ef3c35d46ffb2c5db8e49903256fb13cf83787effe5e0f5e0",
+  "retrieved_utc": "2026-12-05T21:18:55Z"
+ },
+ "treasury_rates_of_exchange_2018_on": {
+  "file": "treasury_rates_of_exchange_2018_on.csv",
+  "bytes": 712757,
+  "sha256": "2e4181a412810e660046d9b0a92660e3cce7bc097719885b36a11b4e3ef99d6e",
+  "retrieved_utc": "2026-12-05T21:18:58Z"
+ },
+ "cms_marketplace_navigator_funding_and_enrollment_2016_2024": {
+  "file": "cms_marketplace_navigator_funding_and_enrollment_2016_2024.xlsx",
+  "bytes": 76799,
+  "sha256": "3c795bf463329108ccebf6572e879b1ca503a253e9299f02678793996b35a94f",
+  "retrieved_utc": "2026-12-05T21:19:03Z"
+ },
+ "hi_tax_ge_liability_by_district_2026_05": {
+  "file": "hi_tax_ge_liability_by_district_2026_05.xlsx",
+  "bytes": 18153,
+  "sha256": "c47e597d81d4c33b5a1aa53f3d5fad2b28462570aceb5249ba001eac7ad4fa4c",
+  "retrieved_utc": "2026-12-05T21:19:08Z"
+ },
+ "ia_dor_retail_sales_and_use_tax_annual_fy2025": {
+  "file": "ia_dor_retail_sales_and_use_tax_annual_fy2025.xlsx",
+  "bytes": 267511,
+  "sha256": "996ca13fac0b31f75925cba69e4ac8bb7ff3950f595e4632355eb52403617f0f",
+  "retrieved_utc": "2026-12-05T21:19:11Z"
+ },
+ "ia_doe_district_enrollment_projections_2027_2031": {
+  "file": "ia_doe_district_enrollment_projections_2027_2031.xlsx",
+  "bytes": 51946,
+  "sha256": "0f83e2cd1c2859638ee1136fc8537b29609ab6a5f1e4480b08f99d32d69b8b6c",
+  "retrieved_utc": "2026-12-05T21:19:12Z"
+ },
+ "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024": {
+  "file": "ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024.xlsx",
+  "bytes": 20030,
+  "sha256": "0be8cbbaa92470f6e96180b4c722ff3e84ecb9ad2354296728143939ed849c35",
+  "retrieved_utc": "2026-12-05T21:19:13Z"
+ },
+ "mt_dli_lmi_job_projections": {
+  "file": "mt_dli_lmi_job_projections.xlsx",
+  "bytes": 357553,
+  "sha256": "921b7fdda3beb54e820c5557c9e118fa1d2ace9b88d54c671b6397a732069184",
+  "retrieved_utc": "2026-12-05T21:19:25Z"
+ },
+ "ma_chia_hospital_financial_performance_databook_hfy2025": {
+  "file": "ma_chia_hospital_financial_performance_databook_hfy2025.xlsx",
+  "bytes": 233148,
+  "sha256": "b81f5ad91ee1e1b59ab7ef91f6e6f6b852ee1660684df7c84462d0e9c5fb3942",
+  "retrieved_utc": "2026-12-05T21:19:29Z"
+ },
+ "ma_chia_relative_price_databook_cy2024": {
+  "file": "ma_chia_relative_price_databook_cy2024.xlsx",
+  "bytes": 1136992,
+  "sha256": "032738ba9a29901355fa3653823f70d82c507d508f4e3db819c8c20d8a7c5d17",
+  "retrieved_utc": "2026-12-05T21:19:31Z"
+ },
+ "ma_dese_chapter70_fy2027_regional_districts": {
+  "file": "ma_dese_chapter70_fy2027_regional_districts.xlsx",
+  "bytes": 75099,
+  "sha256": "4097c5bf25135fbe0a8da8aa45c30bf5d54de72f921e130b3ef45f518b844780",
+  "retrieved_utc": "2026-12-05T21:19:32Z"
+ },
+ "pa_pde_statewide_enrollment_projections_2024_25": {
+  "file": "pa_pde_statewide_enrollment_projections_2024_25.xlsx",
+  "bytes": 17414,
+  "sha256": "b883973d40f118c1ae49c703b7ec0eec109e9de24122a005835b53594ccda78c",
+  "retrieved_utc": "2026-12-05T21:19:34Z"
+ },
+ "or_oha_community_benefit_supplemental_tables_fy2024": {
+  "file": "or_oha_community_benefit_supplemental_tables_fy2024.xlsx",
+  "bytes": 111674,
+  "sha256": "7ae91c5f9a171509a211a2e9252e2f3bad668d12edc8aed8d0aeef2bdbcb2910",
+  "retrieved_utc": "2026-12-05T21:19:36Z"
+ },
+ "ar_dese_annual_statistical_report_2024_25": {
+  "file": "ar_dese_annual_statistical_report_2024_25.xlsx",
+  "bytes": 406349,
+  "sha256": "1997909e28ce679f997ca2d567628f602e197b6251da20ac859ee4fdd25a2e27",
+  "retrieved_utc": "2026-12-05T21:20:14Z",
+  "fetched_with": "curl (Windows certificate store): the host sends no intermediate certificate, which Python's certifi bundle cannot complete"
  }
 }

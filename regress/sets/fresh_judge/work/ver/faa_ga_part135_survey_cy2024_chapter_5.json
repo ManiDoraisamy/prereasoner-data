@@ -1,0 +1,35 @@
+{
+ "id": "faa_ga_part135_survey_cy2024_chapter_5",
+ "answers": [
+  {
+   "id": "faa_ga_part135_survey_cy2024_chapter_5#1",
+   "answer": "1965244.1343",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_ga_part135_survey_cy2024_chapter_5.xlsx', sheet_name='5.1', header=None)\ndata = df.iloc[3:11].copy()\ndata[0] = data[0].astype(str).str.strip()\nfixed_wing = data[data[0].str.startswith('Fixed Wing:')]\nresult = float(pd.to_numeric(fixed_wing[11]).sum())"
+  },
+  {
+   "id": "faa_ga_part135_survey_cy2024_chapter_5#2",
+   "answer": "111.9337281175",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_ga_part135_survey_cy2024_chapter_5.xlsx', sheet_name='5.1', header=None)\ndata = df.iloc[3:11].copy()\nrates = pd.to_numeric(data[10], errors='coerce')\nresult = float(rates[rates > 20].mean())"
+  },
+  {
+   "id": "faa_ga_part135_survey_cy2024_chapter_5#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_ga_part135_survey_cy2024_chapter_5.xlsx', sheet_name='5.1', header=None)\ndata = df.iloc[3:11].copy()\nrates = pd.to_numeric(data[10], errors='coerce')\nresult = int((rates >= 50).sum())"
+  },
+  {
+   "id": "faa_ga_part135_survey_cy2024_chapter_5#4",
+   "answer": "37573.828181",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_ga_part135_survey_cy2024_chapter_5.xlsx', sheet_name='5.1', header=None)\ndata = df.iloc[3:11].copy()\nfuel_use = pd.to_numeric(data[11], errors='coerce')\nresult = float(fuel_use[fuel_use < 100000].sum())"
+  },
+  {
+   "id": "faa_ga_part135_survey_cy2024_chapter_5#5",
+   "answer": "Fixed Wing: Turbojet",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_ga_part135_survey_cy2024_chapter_5.xlsx', sheet_name='5.1', header=None)\ndata = df.iloc[3:11].copy()\ndata['rate'] = pd.to_numeric(data[10], errors='coerce')\nresult = str(data.loc[data['rate'].idxmax(), 0])"
+  },
+  {
+   "id": "faa_ga_part135_survey_cy2024_chapter_5#6",
+   "answer": "[\"Fixed Wing: Turbojet\", \"Fixed Wing: Turboprop\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('faa_ga_part135_survey_cy2024_chapter_5.xlsx', sheet_name='5.1', header=None)\ndata = df.iloc[3:11].copy()\ndata['fuel'] = pd.to_numeric(data[11], errors='coerce')\nresult = data.nlargest(2, 'fuel')[0].tolist()"
+  }
+ ]
+}

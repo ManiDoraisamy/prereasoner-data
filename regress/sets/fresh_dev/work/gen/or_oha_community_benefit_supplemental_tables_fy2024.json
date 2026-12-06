@@ -1,0 +1,127 @@
+{
+ "id": "or_oha_community_benefit_supplemental_tables_fy2024",
+ "file": "or_oha_community_benefit_supplemental_tables_fy2024.xlsx",
+ "questions": [
+  {
+   "question": "2024 total spending across community benefit categories with over 100 million dollars each",
+   "sheet": "Spending by category",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2127688828.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Spending by category', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('Metric', case=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_idx].tolist()\ncol_2024 = [i for i, val in enumerate(headers) if str(val).strip() in ['2024', '2024.0']][0]\nmetric_col = [i for i, val in enumerate(headers) if 'metric' in str(val).strip().lower()][0]\ntotal_idx = df[df[metric_col].astype(str).str.contains('Total Community Benefit', case=False)].index[0]\ncat_df = df.iloc[header_idx + 1:total_idx]\ns = pd.to_numeric(cat_df[col_2024], errors='coerce')\nresult = float(s[s > 100000000].sum())",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#1"
+  },
+  {
+   "question": "number of community benefit categories with spending below 50 million in 2024",
+   "sheet": "Spending by category",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Spending by category', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('Metric', case=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_idx].tolist()\ncol_2024 = [i for i, val in enumerate(headers) if str(val).strip() in ['2024', '2024.0']][0]\nmetric_col = [i for i, val in enumerate(headers) if 'metric' in str(val).strip().lower()][0]\ntotal_idx = df[df[metric_col].astype(str).str.contains('Total Community Benefit', case=False)].index[0]\ncat_df = df.iloc[header_idx + 1:total_idx]\ns = pd.to_numeric(cat_df[col_2024], errors='coerce')\nresult = int((s < 50000000).sum())",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#2"
+  },
+  {
+   "question": "What was the average annual spending on health research by Oregon hospitals across the eight reported years from 2017 to 2024?",
+   "sheet": "Spending by category",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "52576805.225",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Spending by category', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('Metric', case=False).any(), axis=1)].index[0]\nrow_idx = df[df.apply(lambda row: row.astype(str).str.strip().str.lower() == 'research', axis=1)].index[0]\nyear_cols = []\nfor col_idx, val in enumerate(df.iloc[header_idx]):\n    try:\n        y = int(float(str(val).strip()))\n        if 2017 <= y <= 2024:\n            year_cols.append(col_idx)\n    except ValueError:\n        pass\nvals = pd.to_numeric(df.iloc[row_idx, year_cols], errors='coerce')\nresult = float(vals.mean())",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#3"
+  },
+  {
+   "question": "What was the total statewide spending on community building activities across the five years from 2020 through 2024?",
+   "sheet": "Spending by category",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "46376764.365",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Spending by category', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('Metric', case=False).any(), axis=1)].index[0]\nrow_idx = df[df.apply(lambda row: row.astype(str).str.contains('Community Building Activities', case=False).any(), axis=1)].index[0]\nyear_cols = []\nfor col_idx, val in enumerate(df.iloc[header_idx]):\n    try:\n        y = int(float(str(val).strip()))\n        if 2020 <= y <= 2024:\n            year_cols.append(col_idx)\n    except ValueError:\n        pass\nvals = pd.to_numeric(df.iloc[row_idx, year_cols], errors='coerce')\nresult = float(vals.sum())",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#4"
+  },
+  {
+   "question": "year with the highest statewide charity care spending between 2017 and 2024",
+   "sheet": "Charity care ratio trends",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2024",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Charity care ratio trends', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('Metric', case=False).any(), axis=1)].index[0]\nrow_idx = df[df.apply(lambda row: row.astype(str).str.contains('Statewide total charity care', case=False).any(), axis=1)].index[0]\nyear_map = {}\nfor col_idx, val in enumerate(df.iloc[header_idx]):\n    try:\n        y = int(float(str(val).strip()))\n        if 2017 <= y <= 2024:\n            year_map[str(y)] = float(df.iloc[row_idx, col_idx])\n    except ValueError:\n        pass\nresult = max(year_map, key=year_map.get)",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#5"
+  },
+  {
+   "question": "Between health systems and individual hospitals, which group reported higher direct spending in fiscal year 2024?",
+   "sheet": "System vs hospital trends",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Individual hospitals",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='System vs hospital trends', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('Metric', case=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_idx].tolist()\ncol_2024 = [i for i, val in enumerate(headers) if str(val).strip() in ['2024', '2024.0']][0]\nhs_val = None\nih_val = None\ncurrent_group = None\nfor idx, row in df.iterrows():\n    text = str(row[1]).strip()\n    if text == 'Health systems':\n        current_group = 'Health systems'\n    elif text == 'Individual hospitals':\n        current_group = 'Individual hospitals'\n    elif text == 'Statewide totals':\n        current_group = None\n    elif text == 'Direct spending':\n        if current_group == 'Health systems':\n            hs_val = float(row[col_2024])\n        elif current_group == 'Individual hospitals':\n            ih_val = float(row[col_2024])\nresult = 'Health systems' if hs_val > ih_val else 'Individual hospitals'",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#6"
+  },
+  {
+   "question": "how many years from 2017 to 2024 did hospital medicaid shortfalls top 900 million dollars",
+   "sheet": "Spending by category",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Spending by category', header=None)\nmedicaid_row = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'medicaid'].index[0]\nvals = pd.to_numeric(df.iloc[medicaid_row, 2:10], errors='coerce')\nresult = int((vals > 900_000_000).sum())",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#7"
+  },
+  {
+   "question": "What was the average annual statewide expenditure on social determinants of health from 2017 to 2024?",
+   "sheet": "Direct spending and SDOH trends",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "40136946.5875",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Direct spending and SDOH trends', header=None)\nsdoh_row = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'SDOH'].index[0]\nvals = pd.to_numeric(df.iloc[sdoh_row, 2:10], errors='coerce')\nresult = float(vals.mean())",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#8"
+  },
+  {
+   "question": "total unreimbursed care for individual hospitals from 2021 through 2024",
+   "sheet": "System vs hospital trends",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1913582626.1",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='System vs hospital trends', header=None)\nheader_row = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'metric'].index[0]\nyears = df.iloc[header_row, 2:10].astype(str).str.strip()\ncols = [i + 2 for i, y in enumerate(years) if y in ['2021', '2022', '2023', '2024']]\nindiv_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Individual hospitals'].index[0]\nunreimb_idx = indiv_idx + 2\nvals = pd.to_numeric(df.iloc[unreimb_idx, cols], errors='coerce')\nresult = float(vals.sum())",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#9"
+  },
+  {
+   "question": "How much did Oregon hospitals spend in total on health professions education from 2021 through 2024?",
+   "sheet": "Spending by category",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1133452265.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Spending by category', header=None)\nrow_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Health Professions Education'].index[0]\nheader_row = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'metric'].index[0]\ncols = [c for c in range(2, 10) if str(df.iloc[header_row, c]).strip() in ['2021', '2022', '2023', '2024']]\nresult = float(pd.to_numeric(df.iloc[row_idx, cols]).sum())",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#10"
+  },
+  {
+   "question": "Did health systems spend more than one billion dollars in total community benefit during 2019?",
+   "sheet": "System vs hospital trends",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='System vs hospital trends', header=None)\nhs_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Health systems'].index[0]\ntotal_row = hs_idx + 5\nheader_row = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'metric'].index[0]\ncol_2019 = [c for c in range(2, 10) if str(df.iloc[header_row, c]).strip() == '2019'][0]\nval = float(df.iloc[total_row, col_2019])\nresult = 'yes' if val > 1_000_000_000 else 'no'",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#11"
+  },
+  {
+   "question": "what year saw the lowest statewide direct community benefit spending from 2017 to 2024",
+   "sheet": "Direct spending and SDOH trends",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2017",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Direct spending and SDOH trends', header=None)\nheader_row = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'metric'].index[0]\nyears = df.iloc[header_row, 2:10].astype(str).str.strip().tolist()\nrow_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Direct spending'].index[0]\nvals = pd.to_numeric(df.iloc[row_idx, 2:10], errors='coerce').values\nresult = str(years[vals.argmin()])",
+   "qid": "or_oha_community_benefit_supplemental_tables_fy2024#12"
+  }
+ ],
+ "rounds": 2
+}

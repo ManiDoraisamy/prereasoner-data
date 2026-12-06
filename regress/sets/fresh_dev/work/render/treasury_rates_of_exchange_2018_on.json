@@ -1,0 +1,13 @@
+{
+ "file": "treasury_rates_of_exchange_2018_on.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 6432,
+   "cols": 13,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 13566
+}

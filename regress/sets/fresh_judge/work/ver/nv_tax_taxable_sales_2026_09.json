@@ -1,0 +1,50 @@
+{
+ "id": "nv_tax_taxable_sales_2026_09",
+ "answers": [
+  {
+   "id": "nv_tax_taxable_sales_2026_09#1",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_taxable_sales_2026_09.xlsx', sheet_name='SEPT 2026 COUNTY SUMMARY')\ndf = df.dropna(subset=['County'])\nresult = int((df['9/30/2026 Taxable Sales'] < df['9/30/2025 Taxable Sales']).sum())"
+  },
+  {
+   "id": "nv_tax_taxable_sales_2026_09#2",
+   "answer": "[\"WHITE PINE\", \"STOREY\", \"MINERAL\", \"ESMERALDA\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_taxable_sales_2026_09.xlsx', sheet_name='SEPT 2026 COUNTY SUMMARY')\ndf = df.dropna(subset=['County'])\nresult = df[df['% Change Period'] > 100]['County'].tolist()"
+  },
+  {
+   "id": "nv_tax_taxable_sales_2026_09#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_taxable_sales_2026_09.xlsx', sheet_name='SEPT 2026 COUNTY SUMMARY')\nfilings = df.dropna(subset=['County']).set_index('County')['Filing']\nwashoe = filings.loc['WASHOE']\ncombined = filings.loc[['CARSON CITY', 'DOUGLAS', 'LYON']].sum()\nresult = 'yes' if washoe > combined else 'no'"
+  },
+  {
+   "id": "nv_tax_taxable_sales_2026_09#7",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_taxable_sales_2026_09.xlsx', sheet_name='SEPT 2026 COUNTY SUMMARY')\ndf = df.dropna(subset=['County'])\ncounties = df[~df['County'].astype(str).str.upper().str.contains('TOTAL')]\nresult = int((counties['Fiscal YTD Taxable Sales'] >= 1e9).sum())"
+  },
+  {
+   "id": "nv_tax_taxable_sales_2026_09#8",
+   "answer": "69350693.43",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_taxable_sales_2026_09.xlsx', sheet_name='SEPT 2026 COUNTY SUMMARY')\ndf = df.dropna(subset=['County'])\ncounties = df[~df['County'].astype(str).str.upper().str.contains('TOTAL')]\nneg_growth = counties[counties['% Change Period'] < 0]\nresult = float(neg_growth['9/30/2026 Taxable Sales'].mean())"
+  },
+  {
+   "id": "nv_tax_taxable_sales_2026_09#9",
+   "answer": "938169789.04",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_taxable_sales_2026_09.xlsx', sheet_name='SEPT 2026 NAICS SUMMARY')\ndf = df.dropna(subset=['NAICS'])\nwholesale = df[df['NAICS'].astype(str).str.startswith('42')]\nresult = float(wholesale['9/30/2026 Taxable Sales'].sum())"
+  },
+  {
+   "id": "nv_tax_taxable_sales_2026_09#10",
+   "answer": "10383711245.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_taxable_sales_2026_09.xlsx', sheet_name='SEPT 2026 COUNTY SUMMARY')\ndf = df.dropna(subset=['County'])\ncounties = df[~df['County'].astype(str).str.upper().str.contains('TOTAL')]\nresult = float(counties[counties['Filing'] > 20000]['Fiscal YTD Taxable Sales'].mean())"
+  },
+  {
+   "id": "nv_tax_taxable_sales_2026_09#11",
+   "answer": "[\"CLARK\", \"WASHOE\", \"STOREY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_taxable_sales_2026_09.xlsx', sheet_name='SEPT 2026 COUNTY SUMMARY')\ndf = df.dropna(subset=['County'])\ncounties = df[~df['County'].astype(str).str.upper().str.contains('TOTAL')]\nresult = counties.sort_values(by='9/30/2026 Taxable Sales', ascending=False)['County'].head(3).tolist()"
+  },
+  {
+   "id": "nv_tax_taxable_sales_2026_09#12",
+   "answer": "ELKO",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_taxable_sales_2026_09.xlsx', sheet_name='SEPT 2026 COUNTY SUMMARY')\ndf = df.dropna(subset=['County'])\nsubset = df[df['County'].astype(str).str.upper().isin(['ELKO', 'CARSON CITY'])]\nresult = subset.sort_values(by='9/30/2026 Taxable Sales', ascending=False)['County'].iloc[0]"
+  }
+ ]
+}

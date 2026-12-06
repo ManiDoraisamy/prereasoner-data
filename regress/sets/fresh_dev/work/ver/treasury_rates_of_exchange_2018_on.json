@@ -1,0 +1,35 @@
+{
+ "id": "treasury_rates_of_exchange_2018_on",
+ "answers": [
+  {
+   "id": "treasury_rates_of_exchange_2018_on#1",
+   "answer": "83",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_rates_of_exchange_2018_on.csv')\nresult = int((df['country'].str.strip().str.lower() == 'venezuela').sum())"
+  },
+  {
+   "id": "treasury_rates_of_exchange_2018_on#2",
+   "answer": "39826799.76",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_rates_of_exchange_2018_on.csv')\nresult = float(df[df['exchange_rate'] > 0]['exchange_rate'].sum())"
+  },
+  {
+   "id": "treasury_rates_of_exchange_2018_on#3",
+   "answer": "6191.98",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_rates_of_exchange_2018_on.csv')\nresult = round(float(df['exchange_rate'].mean()), 2)"
+  },
+  {
+   "id": "treasury_rates_of_exchange_2018_on#4",
+   "answer": "364",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_rates_of_exchange_2018_on.csv')\nresult = float(df[df['exchange_rate'] == 1.0]['exchange_rate'].sum())"
+  },
+  {
+   "id": "treasury_rates_of_exchange_2018_on#5",
+   "answer": "[\"Venezuela\", \"Cuba\", \"Zimbabwe\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_rates_of_exchange_2018_on.csv')\nresult = df['country'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "treasury_rates_of_exchange_2018_on#6",
+   "answer": "Australia",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('treasury_rates_of_exchange_2018_on.csv')\nsub = df[(df['record_date'] == '2018-03-31') & (df['country'].isin(['Australia', 'Canada']))]\nresult = str(sub.sort_values(by='exchange_rate', ascending=False).iloc[0]['country'])"
+  }
+ ]
+}

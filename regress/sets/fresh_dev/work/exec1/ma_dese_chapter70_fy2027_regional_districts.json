@@ -1,0 +1,94 @@
+{
+ "id": "ma_dese_chapter70_fy2027_regional_districts",
+ "file": "ma_dese_chapter70_fy2027_regional_districts.xlsx",
+ "questions": [
+  {
+   "question": "What is the average required contribution among the member towns in the Frontier regional school district?",
+   "sheet": "regional summary",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1446203",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\ndf.columns = [str(c).strip() for c in df.iloc[3]]\ndata = df.iloc[4:].copy()\nsubset = data[(data['District'] == 'Frontier') & (data['Member city or town'] != 'Total')]\nresult = round(float(subset['Required contribution'].astype(float).mean()))",
+   "qid": "ma_dese_chapter70_fy2027_regional_districts#1",
+   "pass1": true,
+   "result": 1446203,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "in mohawk trail, how many member towns have a foundation budget of at least $1,000,000?",
+   "sheet": "regional summary",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\ndf.columns = [str(c).strip() for c in df.iloc[3]]\ndata = df.iloc[4:].copy()\nsubset = data[(data['District'] == 'Mohawk Trail') & (data['Member city or town'] != 'Total')]\nresult = int((subset['Foundation budget'].astype(float) >= 1000000).sum())",
+   "qid": "ma_dese_chapter70_fy2027_regional_districts#2",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "central berkshire total required contribution for towns with required contribution over 1000000",
+   "sheet": "regional summary",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10995074",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\ndf.columns = [str(c).strip() for c in df.iloc[3]]\ndata = df.iloc[4:].copy()\nsubset = data[(data['District'] == 'Central Berkshire') & (data['Member city or town'] != 'Total')]\nvals = subset['Required contribution'].astype(float)\nresult = int(vals[vals > 1000000].sum())",
+   "qid": "ma_dese_chapter70_fy2027_regional_districts#3",
+   "pass1": true,
+   "result": 10995074,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across the member municipalities of the Tantasqua regional school district, what is the average foundation enrollment?",
+   "sheet": "regional summary",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "292",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\ndf.columns = [str(c).strip() for c in df.iloc[3]]\ndata = df.iloc[4:].copy()\nsubset = data[(data['District'] == 'Tantasqua') & (data['Member city or town'] != 'Total')]\nresult = round(float(subset['Foundation enrollment'].astype(float).mean()))",
+   "qid": "ma_dese_chapter70_fy2027_regional_districts#4",
+   "pass1": true,
+   "result": 292,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three member communities have the highest required contribution in the Wachusett regional district?",
+   "sheet": "regional summary",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Holden\", \"Rutland\", \"Sterling\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\ndf.columns = [str(c).strip() for c in df.iloc[3]]\ndata = df.iloc[4:].copy()\nsubset = data[(data['District'] == 'Wachusett') & (data['Member city or town'] != 'Total')].copy()\nsubset['Required contribution'] = subset['Required contribution'].astype(float)\nresult = subset.sort_values(by='Required contribution', ascending=False).head(3)['Member city or town'].tolist()",
+   "qid": "ma_dese_chapter70_fy2027_regional_districts#5",
+   "pass1": true,
+   "result": [
+    "Holden                       ",
+    "Rutland                      ",
+    "Sterling                     "
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "which town has a higher required contribution in acton boxborough, acton or boxborough?",
+   "sheet": "regional summary",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Acton",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ma_dese_chapter70_fy2027_regional_districts.xlsx', sheet_name='regional summary', header=None)\ndf.columns = [str(c).strip() for c in df.iloc[3]]\ndata = df.iloc[4:].copy()\nsubset = data[(data['District'] == 'Acton Boxborough') & (data['Member city or town'].isin(['Acton', 'Boxborough']))].copy()\nsubset['Required contribution'] = subset['Required contribution'].astype(float)\nresult = subset.sort_values(by='Required contribution', ascending=False).iloc[0]['Member city or town']",
+   "qid": "ma_dese_chapter70_fy2027_regional_districts#6",
+   "pass1": false,
+   "result": null,
+   "error": "IndexError: single positional indexer is out-of-bounds",
+   "reject1": "program failed"
+  }
+ ]
+}

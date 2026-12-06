@@ -1,0 +1,90 @@
+{
+ "file": "nd_tax_taxable_sales_and_purchases.xlsx",
+ "sheets": [
+  {
+   "name": "Definition of Terms",
+   "rows": 25,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "County Overview",
+   "rows": 57,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "County Detail",
+   "rows": 57,
+   "cols": 91,
+   "shown_whole": true
+  },
+  {
+   "name": "County % Change",
+   "rows": 58,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "County % Change Annual",
+   "rows": 57,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "City Overview",
+   "rows": 55,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "City Detail",
+   "rows": 55,
+   "cols": 91,
+   "shown_whole": null
+  },
+  {
+   "name": "City % Change",
+   "rows": 56,
+   "cols": 31,
+   "shown_whole": null
+  },
+  {
+   "name": "City % Change (Annual)",
+   "rows": 55,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "City Top 200",
+   "rows": 205,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "City Top 200 % Change (Annual)",
+   "rows": 205,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "Industry Detail",
+   "rows": 17,
+   "cols": 31,
+   "shown_whole": null
+  },
+  {
+   "name": "Industry % Change",
+   "rows": 18,
+   "cols": 31,
+   "shown_whole": null
+  },
+  {
+   "name": "Industry % Change (Annual)",
+   "rows": 17,
+   "cols": 15,
+   "shown_whole": null
+  }
+ ],
+ "chars": 171949
+}

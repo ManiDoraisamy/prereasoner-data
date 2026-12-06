@@ -1,0 +1,30 @@
+{
+ "id": "or_oha_community_benefit_supplemental_tables_fy2024",
+ "answers": [
+  {
+   "id": "or_oha_community_benefit_supplemental_tables_fy2024#1",
+   "answer": "2127688828.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Spending by category', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Metric', case=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_idx].values\nmetric_col = [i for i, val in enumerate(headers) if str(val).strip() == 'Metric'][0]\ncol_2024 = [i for i, val in enumerate(headers) if str(val).split('.')[0].strip() == '2024'][0]\n\nvals = []\nfor i in range(header_idx + 1, len(df)):\n    metric = str(df.iloc[i, metric_col]).strip()\n    if 'Total' in metric:\n        break\n    if metric and metric != 'nan':\n        val = pd.to_numeric(df.iloc[i, col_2024], errors='coerce')\n        if pd.notna(val):\n            vals.append(val)\n\nresult = sum(v for v in vals if v > 100000000)"
+  },
+  {
+   "id": "or_oha_community_benefit_supplemental_tables_fy2024#2",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Spending by category', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Metric', case=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_idx].values\nmetric_col = [i for i, val in enumerate(headers) if str(val).strip() == 'Metric'][0]\ncol_2024 = [i for i, val in enumerate(headers) if str(val).split('.')[0].strip() == '2024'][0]\n\nvals = []\nfor i in range(header_idx + 1, len(df)):\n    metric = str(df.iloc[i, metric_col]).strip()\n    if 'Total' in metric:\n        break\n    if metric and metric != 'nan':\n        val = pd.to_numeric(df.iloc[i, col_2024], errors='coerce')\n        if pd.notna(val):\n            vals.append(val)\n\nresult = sum(1 for v in vals if v < 50000000)"
+  },
+  {
+   "id": "or_oha_community_benefit_supplemental_tables_fy2024#4",
+   "answer": "46376764.365",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Spending by category', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Metric', case=False).any(), axis=1)].index[0]\nheaders = df.iloc[header_idx].values\nmetric_col = [i for i, val in enumerate(headers) if str(val).strip() == 'Metric'][0]\nyears = [2020, 2021, 2022, 2023, 2024]\nyear_cols = {int(str(val).split('.')[0]): i for i, val in enumerate(headers) if str(val).split('.')[0].strip().isdigit()}\n\nrow_idx = df[df[metric_col].astype(str).str.strip().str.lower().str.contains('community building activities')].index[0]\nresult = sum(float(pd.to_numeric(df.iloc[row_idx, year_cols[y]])) for y in years)"
+  },
+  {
+   "id": "or_oha_community_benefit_supplemental_tables_fy2024#7",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Spending by category', header=None)\nrow = df[df[1].astype(str).str.strip().str.lower() == 'medicaid'].iloc[0]\nyears_data = pd.to_numeric(row[2:10], errors='coerce')\nresult = int((years_data > 900000000).sum())"
+  },
+  {
+   "id": "or_oha_community_benefit_supplemental_tables_fy2024#8",
+   "answer": "40136946.5875",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('or_oha_community_benefit_supplemental_tables_fy2024.xlsx', sheet_name='Direct spending and SDOH trends', header=None)\nrow = df[df[1].astype(str).str.strip().str.lower() == 'sdoh'].iloc[0]\nyears_data = pd.to_numeric(row[2:10], errors='coerce')\nresult = float(years_data.mean())"
+  }
+ ]
+}

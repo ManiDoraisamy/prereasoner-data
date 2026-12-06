@@ -1,0 +1,55 @@
+{
+ "id": "epa_smm_facts_and_figures_historical_1960_2018",
+ "answers": [
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018#1",
+   "answer": "1236820",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_smm_facts_and_figures_historical_1960_2018.xlsx', sheet_name='generation, management', header=None)\n\n# Find the header row\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any('Landfill' in str(v) for v in row.values):\n        header_row_idx = idx\n        break\n\nheader = df.iloc[header_row_idx]\nyear_col = 0\nlandfill_col = [col for col, val in enumerate(header) if 'Landfill' in str(val)][0]\n\ndata = df.iloc[header_row_idx + 1:].copy()\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[landfill_col] = pd.to_numeric(data[landfill_col], errors='coerce')\n\nfiltered = data[(data[year_col] >= 2010) & (data[year_col] <= 2018)]\nresult = int(filtered[landfill_col].sum())\n"
+  },
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018#2",
+   "answer": "58270",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_smm_facts_and_figures_historical_1960_2018.xlsx', sheet_name='generation, management', header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any('Recycling' in str(v) for v in row.values):\n        header_row_idx = idx\n        break\n\nheader = df.iloc[header_row_idx]\nyear_col = 0\nrecycling_col = [col for col, val in enumerate(header) if 'Recycling' in str(val)][0]\n\ndata = df.iloc[header_row_idx + 1:].copy()\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[recycling_col] = pd.to_numeric(data[recycling_col], errors='coerce')\n\nfiltered = data[(data[year_col] >= 2000) & (data[year_col] <= 2009)]\nresult = float(filtered[recycling_col].mean())\n"
+  },
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018#5",
+   "answer": "2018",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_smm_facts_and_figures_historical_1960_2018.xlsx', sheet_name='generation, management', header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any('lb/person/day' in str(v) for v in row.values):\n        header_row_idx = idx\n        break\n\nheader = df.iloc[header_row_idx]\nyear_col = 0\nper_capita_col = [col for col, val in enumerate(header) if 'lb/person/day' in str(val)][0]\n\ndata = df.iloc[header_row_idx + 1:65].copy()  # before footnote/population section\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[per_capita_col] = pd.to_numeric(data[per_capita_col], errors='coerce')\n\ndata = data.dropna(subset=[year_col, per_capita_col])\nmax_row = data.loc[data[per_capita_col].idxmax()]\nresult = str(int(max_row[year_col]))\n"
+  },
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_smm_facts_and_figures_historical_1960_2018.xlsx', sheet_name='generation, management', header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any('Landfill' in str(v) for v in row.values):\n        header_row_idx = idx\n        break\n\nheader = df.iloc[header_row_idx]\nyear_col = 0\nlandfill_col = [col for col, val in enumerate(header) if 'Landfill' in str(val)][0]\nrecycling_col = [col for col, val in enumerate(header) if 'Recycling' in str(val)][0]\n\ndata = df.iloc[header_row_idx + 1:].copy()\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\n\nrow_2018 = data[data[year_col] == 2018].iloc[0]\nrecycled = float(row_2018[recycling_col])\nlandfilled = float(row_2018[landfill_col])\n\nresult = 'yes' if recycled > landfilled else 'no'\n"
+  },
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018#13",
+   "answer": "13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_smm_facts_and_figures_historical_1960_2018.xlsx', sheet_name='generation, management', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Recycling', case=False).any(), axis=1)].index[0]\nrec_col = df.iloc[header_row][df.iloc[header_row].astype(str).str.contains('Recycling', case=False)].index[0]\n\ndata = df[pd.to_numeric(df[0], errors='coerce').between(1960, 2018)].copy()\nresult = int((pd.to_numeric(data[rec_col], errors='coerce') > 60000).sum())"
+  },
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018#14",
+   "answer": "22150",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_smm_facts_and_figures_historical_1960_2018.xlsx', sheet_name='generation, management', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Composting', case=False).any(), axis=1)].index[0]\ncomp_col = df.iloc[header_row][df.iloc[header_row].astype(str).str.contains('Composting', case=False)].index[0]\n\ndata = df[pd.to_numeric(df[0], errors='coerce').between(2011, 2015)].copy()\nresult = float(pd.to_numeric(data[comp_col], errors='coerce').mean())"
+  },
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018#15",
+   "answer": "1338840",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_smm_facts_and_figures_historical_1960_2018.xlsx', sheet_name='generation, management', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Landfill', case=False).any(), axis=1)].index[0]\nlandfill_col = df.iloc[header_row][df.iloc[header_row].astype(str).str.contains('Landfill', case=False)].index[0]\n\ndata = df[pd.to_numeric(df[0], errors='coerce').between(1980, 1989)].copy()\nresult = float(pd.to_numeric(data[landfill_col], errors='coerce').sum())"
+  },
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018#16",
+   "answer": "1027810",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_smm_facts_and_figures_historical_1960_2018.xlsx', sheet_name='generation, management', header=None)\nheader_row = df[df.apply(lambda r: (r.astype(str).str.strip().str.lower() == 'generation').any(), axis=1)].index[0]\ngen_col = df.iloc[header_row][df.iloc[header_row].astype(str).str.strip().str.lower() == 'generation'].index[0]\n\ndata = df[pd.to_numeric(df[0], errors='coerce').between(1960, 1969)].copy()\nresult = float(pd.to_numeric(data[gen_col], errors='coerce').sum())"
+  },
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018#17",
+   "answer": "1990",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_smm_facts_and_figures_historical_1960_2018.xlsx', sheet_name='generation, management', header=None)\nheader_row = df[df.apply(lambda r: (r.astype(str).str.strip().str.lower() == 'generation').any(), axis=1)].index[0]\ngen_col = df.iloc[header_row][df.iloc[header_row].astype(str).str.strip().str.lower() == 'generation'].index[0]\n\ndata = df[pd.to_numeric(df[0], errors='coerce').between(1960, 2018)].copy()\ndata['year'] = data[0].astype(int)\ndata['gen'] = pd.to_numeric(data[gen_col], errors='coerce')\nsurpassed = data[data['gen'] > 200000]\nresult = str(surpassed['year'].iloc[0])"
+  },
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018#18",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('epa_smm_facts_and_figures_historical_1960_2018.xlsx', sheet_name='generation, management', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Composting', case=False).any(), axis=1)].index[0]\ncomp_col = df.iloc[header_row][df.iloc[header_row].astype(str).str.contains('Composting', case=False)].index[0]\nrec_col = df.iloc[header_row][df.iloc[header_row].astype(str).str.contains('Recycling', case=False)].index[0]\n\nrow_2018 = df[df[0] == 2018].iloc[0]\ncompost_val = float(row_2018[comp_col])\nrec_val = float(row_2018[rec_col])\nresult = 'yes' if compost_val > rec_val else 'no'"
+  }
+ ]
+}

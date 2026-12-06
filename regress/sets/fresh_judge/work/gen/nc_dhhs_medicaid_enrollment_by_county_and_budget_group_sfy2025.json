@@ -1,0 +1,66 @@
+{
+ "id": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025",
+ "file": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx",
+ "questions": [
+  {
+   "question": "how many nc counties had at least 100,000 total medicaid enrollees in sfy 2025?",
+   "sheet": "EJA752 SFY2025 by County",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\ncounties = df[df['COUNTY NAME'] != 'GRAND TOTAL'].copy()\ncounties['COUNTY TOTAL'] = pd.to_numeric(counties['COUNTY TOTAL'], errors='coerce')\nresult = int((counties['COUNTY TOTAL'] >= 100000).sum())",
+   "qid": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#1"
+  },
+  {
+   "question": "Which three North Carolina counties had the highest total Medicaid enrollment in state fiscal year 2025?",
+   "sheet": "EJA752 SFY2025 by County",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"MECKLENBURG\", \"WAKE\", \"GUILFORD\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\ncounties = df[df['COUNTY NAME'] != 'GRAND TOTAL'].copy()\ncounties['COUNTY TOTAL'] = pd.to_numeric(counties['COUNTY TOTAL'], errors='coerce')\nresult = counties.sort_values(by='COUNTY TOTAL', ascending=False).head(3)['COUNTY NAME'].tolist()",
+   "qid": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#2"
+  },
+  {
+   "question": "average medicaid expansion enrollment per county in sfy 2025",
+   "sheet": "EJA752 SFY2025 by County",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7700.33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\ncounties = df[df['COUNTY NAME'] != 'GRAND TOTAL'].copy()\ncounties['MEDICAID EXPANSION'] = pd.to_numeric(counties['MEDICAID EXPANSION'], errors='coerce')\nresult = round(float(counties['MEDICAID EXPANSION'].mean()), 2)",
+   "qid": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#3"
+  },
+  {
+   "question": "expansion enrollment total for counties with at least 100,000 total medicaid enrollees in sfy 2025",
+   "sheet": "EJA752 SFY2025 by County",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "253479",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\ncounties = df[df['COUNTY NAME'] != 'GRAND TOTAL'].copy()\ncounties['COUNTY TOTAL'] = pd.to_numeric(counties['COUNTY TOTAL'], errors='coerce')\ncounties['MEDICAID EXPANSION'] = pd.to_numeric(counties['MEDICAID EXPANSION'], errors='coerce')\nresult = int(counties[counties['COUNTY TOTAL'] >= 100000]['MEDICAID EXPANSION'].sum())",
+   "qid": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#4"
+  },
+  {
+   "question": "In state fiscal year 2025, what was the total number of aged Medicaid enrollees across all North Carolina counties with fewer than 5,000 total enrollees?",
+   "sheet": "EJA752 SFY2025 by County",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3668",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\ncounties = df[df['COUNTY NAME'] != 'GRAND TOTAL'].copy()\ncounties['COUNTY TOTAL'] = pd.to_numeric(counties['COUNTY TOTAL'], errors='coerce')\ncounties['AGED'] = pd.to_numeric(counties['AGED'], errors='coerce')\nresult = int(counties[counties['COUNTY TOTAL'] < 5000]['AGED'].sum())",
+   "qid": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#5"
+  },
+  {
+   "question": "Between Cumberland and Durham counties, which had a higher number of infants and children enrolled in Medicaid during state fiscal year 2025?",
+   "sheet": "EJA752 SFY2025 by County",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "CUMBERLAND",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx', sheet_name='EJA752 SFY2025 by County')\nsub = df[df['COUNTY NAME'].isin(['CUMBERLAND', 'DURHAM'])].copy()\nsub['INFANTS AND CHILDREN'] = pd.to_numeric(sub['INFANTS AND CHILDREN'], errors='coerce')\nresult = str(sub.sort_values(by='INFANTS AND CHILDREN', ascending=False).iloc[0]['COUNTY NAME'])",
+   "qid": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025#6"
+  }
+ ]
+}

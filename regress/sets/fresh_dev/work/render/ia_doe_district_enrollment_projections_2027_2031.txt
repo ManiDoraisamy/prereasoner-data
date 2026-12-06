@@ -1,0 +1,341 @@
+FILE ia_doe_district_enrollment_projections_2027_2031.xlsx (Excel workbook) with 1 sheet(s): ["Dist_Proj_27to31"]
+
+### Sheet "Dist_Proj_27to31": 336 rows x 16 columns (Excel rows 1..336, columns A..P)
+merged cells: L9:P9, G9:K9
+(whole sheet shown; Excel row numbers)
+r1: A=2021-22 to 2025-26 Iowa Public School Certified Enrollment and 2026-27 to 2030-31 Certifie...
+r2: A=Source: Iowa Department of Education, Bureau of Performance and Analytics calculations usi...
+r3: A=Notes:
+r4: A=Enrollment projections are based upon trends observed in the number of students moving fro...
+r5: A=The Grade Progression Rate Method was used to project enrollment counts for first through ...
+r6: A=Kindergarten enrollment counts are projected using historical ratios of past estimates of ...
+r7: A=For national public school enrollment projections, you can visit https://nces.ed.gov/progr...
+r8: (blank)
+r9: G=Actual Certified Enrollment | L=Projected Certified Enrollment
+r10: A=AEA Code | B=AEA Name | C=County Code | D=County Name | E=District Code | F=District Name | G=2021-22 | H=2022-23 | I=2023-24 | J=2024-25 | K=2025-26 | L=2026-27 | M=2027-28 | N=2028-29 | O=2029-30 | P=2030-31
+r11: A=07 | B=Central Rivers | C=42 | D=Hardin | E=0009 | F=AGWSR Comm School District | G=680.1 | H=686.4 | I=709.2 | J=704.3 | K=692.6 | L=697.3 | M=695.5 | N=699.8 | O=693.2 | P=709.3
+r12: A=11 | B=Heartland | C=39 | D=Guthrie | E=0018 | F=Adair-Casey Comm School District | G=309.9 | H=306.3 | I=284.4 | J=294.1 | K=293.2 | L=287.6 | M=283.4 | N=279.4 | O=276.8 | P=274.5
+r13: A=11 | B=Heartland | C=25 | D=Dallas | E=0027 | F=Adel DeSoto Minburn Comm School District | G=2054.8 | H=2130.9 | I=2165.5 | J=2171 | K=2192.4 | L=2225.6 | M=2247.3 | N=2290.8 | O=2318.6 | P=2343.7
+r14: A=12 | B=Northwest | C=75 | D=Plymouth | E=0063 | F=Akron Westfield Comm School District | G=556 | H=555.2 | I=537.5 | J=527.4 | K=515.2 | L=513.4 | M=512.9 | N=501.4 | O=491 | P=494.4
+r15: A=05 | B=Prairie Lakes | C=11 | D=Buena Vista | E=0072 | F=Albert City-Truesdale Comm School District | G=195.3 | H=209.6 | I=198.3 | J=206.3 | K=192.3 | L=188.6 | M=185.9 | N=183.2 | O=181.5 | P=180.1
+r16: A=15 | B=Great Prairie | C=68 | D=Monroe | E=0081 | F=Albia Comm School District | G=1142.7 | H=1099.4 | I=1081.1 | J=1080.8 | K=1074.2 | L=1063.9 | M=1057.8 | N=1061.7 | O=1064.7 | P=1077.4
+r17: A=10 | B=Grant Wood | C=57 | D=Linn | E=0099 | F=Alburnett Comm School District | G=518.8 | H=526.5 | I=542.1 | J=541.5 | K=526.3 | L=521.4 | M=511.9 | N=513.4 | O=508.9 | P=510.3
+r18: A=07 | B=Central Rivers | C=42 | D=Hardin | E=0108 | F=Alden Comm School District | G=280.8 | H=273.7 | I=267.3 | J=253.4 | K=243.2 | L=238.5 | M=235.1 | N=231.8 | O=229.6 | P=227.7
+r19: A=05 | B=Prairie Lakes | C=55 | D=Kossuth | E=0126 | F=Algona Comm School District | G=1449.5 | H=1446.4 | I=1411.5 | J=1447.2 | K=1422.1 | L=1422.5 | M=1412 | N=1416.6 | O=1396.4 | P=1389.7
+r20: A=01 | B=Keystone | C=03 | D=Allamakee | E=0135 | F=Allamakee Comm School District | G=1048.7 | H=1087.4 | I=1109.8 | J=1104.7 | K=1090.5 | L=1104.8 | M=1123.6 | N=1125.5 | O=1148.4 | P=1187.8
+r21: A=07 | B=Central Rivers | C=12 | D=Butler | E=0153 | F=North Butler Comm School District | G=568.6 | H=536.6 | I=515.3 | J=522.9 | K=504 | L=486.5 | M=474 | N=472.5 | O=473.1 | P=466.6
+r22: A=05 | B=Prairie Lakes | C=11 | D=Buena Vista | E=0171 | F=Alta-Aurelia Comm School District | G=856.1 | H=872.8 | I=840.7 | J=855.6 | K=887.3 | L=895 | M=903.1 | N=885.2 | O=895.4 | P=883.4
+r23: A=11 | B=Heartland | C=85 | D=Story | E=0225 | F=Ames Comm School District | G=4484.4 | H=4439.6 | I=4546.5 | J=4534 | K=4468.9 | L=4421.3 | M=4374.8 | N=4360.4 | O=4322.6 | P=4279.6
+r24: A=10 | B=Grant Wood | C=53 | D=Jones | E=0234 | F=Anamosa Comm School District | G=1268.4 | H=1256.1 | I=1256.8 | J=1202.2 | K=1199.7 | L=1157.8 | M=1137.6 | N=1104.5 | O=1080.6 | P=1075.4
+r25: A=09 | B=Mississippi Bend | C=49 | D=Jackson | E=0243 | F=Andrew Comm School District | G=223 | H=233 | I=222 | J=217.3 | K=219 | L=214.9 | M=211.7 | N=208.6 | O=206.7 | P=205
+r26: A=11 | B=Heartland | C=77 | D=Polk | E=0261 | F=Ankeny Comm School District | G=12512.2 | H=12671.4 | I=12637.2 | J=12753.8 | K=12682 | L=12587.5 | M=12547.5 | N=12487.9 | O=12441.8 | P=12432.9
+r27: A=07 | B=Central Rivers | C=12 | D=Butler | E=0279 | F=Aplington-Parkersburg Comm School District | G=814.8 | H=813.2 | I=793.9 | J=794.2 | K=775 | L=758.2 | M=745.4 | N=745.7 | O=727.1 | P=701.3
+r28: A=05 | B=Prairie Lakes | C=32 | D=Emmet | E=0333 | F=North Union Comm School District | G=402 | H=402 | I=397 | J=391 | K=371 | L=363.6 | M=357.2 | N=359.9 | O=362.5 | P=356.1
+r29: A=12 | B=Northwest | C=24 | D=Crawford | E=0355 | F=Ar-We-Va Comm School District | G=279.2 | H=276.2 | I=292.7 | J=281.7 | K=267.6 | L=262.5 | M=258.7 | N=255 | O=252.6 | P=250.5
+r30: A=13 | B=Green Hills | C=15 | D=Cass | E=0387 | F=Atlantic Comm School District | G=1375.2 | H=1401.9 | I=1414.2 | J=1452.3 | K=1375.2 | L=1362.5 | M=1377.1 | N=1376.7 | O=1365.5 | P=1378.8
+r31: A=11 | B=Heartland | C=05 | D=Audubon | E=0414 | F=Audubon Comm School District | G=523.8 | H=510.6 | I=510.5 | J=494.5 | K=521.1 | L=524.4 | M=523.9 | N=530.3 | O=528.9 | P=536.2
+r32: A=13 | B=Green Hills | C=78 | D=Pottawattamie | E=0441 | F=AHSTW Comm School District | G=765.3 | H=792.6 | I=780.7 | J=788.2 | K=763.2 | L=757.2 | M=765.4 | N=752.6 | O=746 | P=743.1
+r33: A=11 | B=Heartland | C=85 | D=Story | E=0472 | F=Ballard Comm School District | G=1700 | H=1759.2 | I=1733.2 | J=1767.4 | K=1767.7 | L=1775.1 | M=1760.3 | N=1745.5 | O=1728 | P=1734.9
+r34: A=11 | B=Heartland | C=50 | D=Jasper | E=0513 | F=Baxter Comm School District | G=359.2 | H=360.7 | I=338.6 | J=341.1 | K=347.1 | L=351.6 | M=359.2 | N=353.9 | O=355.6 | P=341.2
+r35: A=07 | B=Central Rivers | C=38 | D=Grundy | E=0540 | F=BCLUW Comm School District | G=486.9 | H=461.6 | I=445.7 | J=443 | K=431.1 | L=415.6 | M=406.1 | N=393.8 | O=389.4 | P=388
+r36: A=13 | B=Green Hills | C=87 | D=Taylor | E=0549 | F=Bedford Comm School District | G=486.7 | H=501.8 | I=511 | J=498.5 | K=511.3 | L=522.4 | M=529.9 | N=537.3 | O=536.8 | P=535.2
+r37: A=10 | B=Grant Wood | C=06 | D=Benton | E=0576 | F=Belle Plaine Comm School District | G=471.3 | H=472.7 | I=474 | J=466.6 | K=462.3 | L=462.5 | M=454 | N=447.6 | O=434.2 | P=425.8
+r38: A=09 | B=Mississippi Bend | C=49 | D=Jackson | E=0585 | F=Bellevue Comm School District | G=623.1 | H=631.7 | I=621.3 | J=603.7 | K=611.2 | L=605.4 | M=601.7 | N=602.1 | O=606.6 | P=610.8
+r39: A=07 | B=Central Rivers | C=99 | D=Wright | E=0594 | F=Belmond-Klemme Comm School District | G=756 | H=740.1 | I=747.1 | J=705.4 | K=713.6 | L=673.3 | M=678.6 | N=676.9 | O=672.3 | P=670.5
+r40: A=09 | B=Mississippi Bend | C=16 | D=Cedar | E=0603 | F=Bennett Comm School District | G=185.1 | H=175.2 | I=160.3 | J=165.1 | K=155.4 | L=152.4 | M=150.2 | N=148 | O=146.7 | P=145.4
+r41: A=10 | B=Grant Wood | C=06 | D=Benton | E=0609 | F=Benton Comm School District | G=1510.7 | H=1537.7 | I=1482 | J=1475.6 | K=1426.1 | L=1420.5 | M=1388.1 | N=1361.7 | O=1332.6 | P=1297.2
+r42: A=09 | B=Mississippi Bend | C=82 | D=Scott | E=0621 | F=Bettendorf Comm School District | G=4044.3 | H=4017.2 | I=3952.5 | J=3825.6 | K=3776.9 | L=3664.1 | M=3573.5 | N=3506 | O=3452.1 | P=3374.3
+r43: A=15 | B=Great Prairie | C=90 | D=Wapello | E=0657 | F=Eddyville-Blakesburg- Fremont CSD | G=864.7 | H=835.6 | I=794.9 | J=789.1 | K=786.2 | L=762.2 | M=735.4 | N=695.8 | O=662.3 | P=633.7
+r44: A=11 | B=Heartland | C=77 | D=Polk | E=0720 | F=Bondurant-Farrar Comm School District | G=2423.7 | H=2514.9 | I=2559.9 | J=2662.4 | K=2636.4 | L=2664.1 | M=2662.4 | N=2659.7 | O=2699.1 | P=2715.8
+r45: A=11 | B=Heartland | C=08 | D=Boone | E=0729 | F=Boone Comm School District | G=2020.2 | H=2037.5 | I=1996.2 | J=1984 | K=1999.6 | L=1993.9 | M=1987.8 | N=1979.8 | O=1979 | P=1982.6
+r46: A=12 | B=Northwest | C=84 | D=Sioux | E=0747 | F=Boyden-Hull Comm School District | G=572.2 | H=568.5 | I=563.6 | J=546.7 | K=531.2 | L=542.4 | M=544.9 | N=556.3 | O=560.7 | P=575
+r47: A=07 | B=Central Rivers | C=41 | D=Hancock | E=0819 | F=West Hancock Comm School District | G=563.6 | H=559.3 | I=580.5 | J=587.9 | K=598.9 | L=609.3 | M=617.7 | N=627 | O=637.4 | P=646.6
+r48: A=07 | B=Central Rivers | C=79 | D=Poweshiek | E=0846 | F=Brooklyn-Guernsey-Malcom Comm School District | G=531.8 | H=514.7 | I=512.5 | J=518.4 | K=490 | L=477.5 | M=470 | N=455.6 | O=450.2 | P=436.7
+r49: A=07 | B=Central Rivers | C=95 | D=Winnebago | E=0873 | F=North Iowa Comm School District | G=443.8 | H=483.5 | I=471.9 | J=455.8 | K=448.2 | L=441.5 | M=427.1 | N=430.7 | O=414.3 | P=401.9
+r50: A=15 | B=Great Prairie | C=29 | D=Des Moines | E=0882 | F=Burlington Comm School District | G=3916.8 | H=3860.2 | I=3796.6 | J=3673.1 | K=3560.2 | L=3460.3 | M=3356.9 | N=3297.7 | O=3191.1 | P=3139.6
+r51: A=13 | B=Green Hills | C=15 | D=Cass | E=0914 | F=CAM Comm School District | G=466.3 | H=463.9 | I=447.6 | J=419.4 | K=395.7 | L=393.6 | M=376.2 | N=366.9 | O=359.5 | P=355.1
+r52: A=07 | B=Central Rivers | C=35 | D=Franklin | E=0916 | F=CAL Comm School District | G=269.6 | H=280.8 | I=284.9 | J=277.1 | K=270.9 | L=265.7 | M=261.8 | N=258.2 | O=255.7 | P=253.6
+r53: A=09 | B=Mississippi Bend | C=23 | D=Clinton | E=0918 | F=Calamus-Wheatland Comm School District | G=384.3 | H=381.3 | I=362.3 | J=350.6 | K=375 | L=360.6 | M=358.2 | N=348.9 | O=344.6 | P=343.2
+r54: A=09 | B=Mississippi Bend | C=23 | D=Clinton | E=0936 | F=Camanche Comm School District | G=845.1 | H=854.3 | I=822.3 | J=808.3 | K=746.4 | L=724.2 | M=697.5 | N=670.9 | O=658.3 | P=651.6
+r55: A=15 | B=Great Prairie | C=90 | D=Wapello | E=0977 | F=Cardinal Comm School District | G=581.1 | H=573.5 | I=540.3 | J=546.7 | K=536.9 | L=524.4 | M=526.9 | N=527.4 | O=525.9 | P=528.2
+r56: A=11 | B=Heartland | C=91 | D=Warren | E=0981 | F=Carlisle Comm School District | G=1978.2 | H=2011 | I=1984.8 | J=1927.2 | K=1883.8 | L=1850 | M=1830.1 | N=1808.3 | O=1799.7 | P=1795.6
+r57: A=11 | B=Heartland | C=14 | D=Carroll | E=0999 | F=Carroll Comm School District | G=1670.6 | H=1644.7 | I=1613.7 | J=1549.1 | K=1464.7 | L=1419.5 | M=1369.1 | N=1330.8 | O=1277.8 | P=1235.5
+r58: A=07 | B=Central Rivers | C=07 | D=Black Hawk | E=1044 | F=Cedar Falls Comm School District | G=5565.8 | H=5520.1 | I=5525.2 | J=5464.8 | K=5395.1 | L=5344.3 | M=5291.8 | N=5216.7 | O=5139.3 | P=5048.6
+r59: A=10 | B=Grant Wood | C=57 | D=Linn | E=1053 | F=Cedar Rapids Comm School District | G=16086.2 | H=15959.3 | I=16139.5 | J=16120.7 | K=15901.2 | L=15677.2 | M=15484.3 | N=15352 | O=15307.2 | P=15216.4
+r60: A=10 | B=Grant Wood | C=57 | D=Linn | E=1062 | F=Center Point-Urbana Comm School District | G=1254.9 | H=1201.9 | I=1174.2 | J=1131.2 | K=1080.1 | L=1041.9 | M=999.9 | N=958 | O=937.2 | P=911.2
+r61: A=15 | B=Great Prairie | C=04 | D=Appanoose | E=1071 | F=Centerville Comm School District | G=1325.4 | H=1331.8 | I=1330.5 | J=1264.1 | K=1206.1 | L=1145.8 | M=1109.7 | N=1076.6 | O=1042.8 | P=995.8
+r62: A=15 | B=Great Prairie | C=56 | D=Lee | E=1079 | F=Central Lee Comm School District | G=777.9 | H=803.1 | I=811.5 | J=844.8 | K=830.3 | L=840.1 | M=848.2 | N=851.3 | O=851.6 | P=851.5
+r63: A=01 | B=Keystone | C=22 | D=Clayton | E=1080 | F=Central Comm School District | G=437.3 | H=451.7 | I=467.3 | J=456.1 | K=452.3 | L=463.5 | M=485 | N=491.5 | O=507.9 | P=527.2
+r64: A=09 | B=Mississippi Bend | C=23 | D=Clinton | E=1082 | F=Central DeWitt School District | G=1460.6 | H=1452.9 | I=1472.6 | J=1460.4 | K=1448.3 | L=1450.4 | M=1461.9 | N=1462.4 | O=1457.1 | P=1452.4
+r65: A=10 | B=Grant Wood | C=57 | D=Linn | E=1089 | F=Central City Comm School District | G=464.6 | H=434.4 | I=420.9 | J=411.3 | K=390.6 | L=393.6 | M=389.2 | N=376.8 | O=371.5 | P=368.1
+r66: A=13 | B=Green Hills | C=27 | D=Decatur | E=1093 | F=Central Decatur Comm School District | G=643.8 | H=642.7 | I=632.4 | J=601.5 | K=562.2 | L=548.4 | M=538.9 | N=527.4 | O=534.8 | P=534.2
+r67: A=12 | B=Northwest | C=60 | D=Lyon | E=1095 | F=Central Lyon Comm School District | G=759.6 | H=765.1 | I=759.4 | J=732.8 | K=710.7 | L=708.2 | M=696.5 | N=680.9 | O=674.3 | P=668.5
+r68: A=15 | B=Great Prairie | C=59 | D=Lucas | E=1107 | F=Chariton Comm School District | G=1252.3 | H=1271.3 | I=1310.3 | J=1322.6 | K=1297.1 | L=1304.6 | M=1326.2 | N=1335.8 | O=1339.6 | P=1345
+r69: A=07 | B=Central Rivers | C=34 | D=Floyd | E=1116 | F=Charles City Comm School District | G=1554.5 | H=1489.8 | I=1469.4 | J=1420.8 | K=1320.2 | L=1258.6 | M=1192.5 | N=1168.3 | O=1142.4 | P=1108.2
+r70: A=12 | B=Northwest | C=24 | D=Crawford | E=1134 | F=Charter Oak-Ute Comm School District | G=275.8 | H=287.2 | I=278.2 | J=288.4 | K=263.5 | L=258.5 | M=254.7 | N=251.1 | O=248.7 | P=246.7
+r71: A=12 | B=Northwest | C=18 | D=Cherokee | E=1152 | F=Cherokee Comm School District | G=1037.1 | H=1035.3 | I=1039.3 | J=1002 | K=1026.8 | L=1026.9 | M=1015.9 | N=1007.8 | O=1014.9 | P=1012.7
+r72: A=13 | B=Green Hills | C=73 | D=Page | E=1197 | F=Clarinda Comm School District | G=968.2 | H=989.1 | I=958.7 | J=966.3 | K=918.6 | L=893 | M=878.1 | N=866.3 | O=848.6 | P=833.6
+r73: A=05 | B=Prairie Lakes | C=99 | D=Wright | E=1206 | F=Clarion-Goldfield-Dows Comm School District | G=985 | H=1011.1 | I=975.6 | J=972 | K=982.4 | L=973 | M=986.9 | N=1008.8 | O=1023.9 | P=1036.6
+r74: A=13 | B=Green Hills | C=20 | D=Clarke | E=1211 | F=Clarke Comm School District | G=1407.5 | H=1442.5 | I=1429.1 | J=1477.4 | K=1435.2 | L=1427.5 | M=1431 | N=1441.5 | O=1431.2 | P=1448.4
+r75: A=07 | B=Central Rivers | C=12 | D=Butler | E=1215 | F=Clarksville Comm School District | G=286.2 | H=289.4 | I=280.6 | J=272.6 | K=263.9 | L=258.8 | M=255.1 | N=251.5 | O=249.1 | P=247.1
+r76: A=05 | B=Prairie Lakes | C=21 | D=Clay | E=1218 | F=Clay Central-Everly Comm School District | G=294 | H=290.1 | I=265 | J=268 | K=301.1 | L=291.7 | M=291.4 | N=285.1 | O=278.9 | P=271.6
+r77: A=10 | B=Grant Wood | C=52 | D=Johnson | E=1221 | F=Clear Creek Amana Comm School District | G=2797.8 | H=2937.9 | I=3035.9 | J=3122.5 | K=3204.4 | L=3275.5 | M=3351.9 | N=3397.4 | O=3433.1 | P=3440
+r78: A=07 | B=Central Rivers | C=17 | D=Cerro Gordo | E=1233 | F=Clear Lake Comm School District | G=1187.1 | H=1173.1 | I=1159.2 | J=1140.4 | K=1077.9 | L=1024.9 | M=993.9 | N=957 | O=923.3 | P=896.3
+r79: A=09 | B=Mississippi Bend | C=23 | D=Clinton | E=1278 | F=Clinton Comm School District | G=3612.4 | H=3604.2 | I=3558.4 | J=3584.2 | K=3614.9 | L=3600.1 | M=3549.5 | N=3529 | O=3515.8 | P=3477.8
+r80: A=11 | B=Heartland | C=50 | D=Jasper | E=1332 | F=Colfax-Mingo Comm School District | G=726.5 | H=707.2 | I=710.6 | J=684.5 | K=663.4 | L=636.3 | M=630.7 | N=628 | O=627.5 | P=630.7
+r81: A=10 | B=Grant Wood | C=57 | D=Linn | E=1337 | F=College Comm School District | G=5130.9 | H=5147.9 | I=5075.2 | J=5113.8 | K=5026.6 | L=4959.7 | M=4877.7 | N=4809 | O=4745.8 | P=4695.4
+r82: A=11 | B=Heartland | C=85 | D=Story | E=1350 | F=Collins-Maxwell Comm School District | G=466 | H=463.9 | I=441.7 | J=418.1 | K=422 | L=403.6 | M=394.2 | N=386.8 | O=374.5 | P=358.1
+r83: A=11 | B=Heartland | C=85 | D=Story | E=1359 | F=Colo-NESCO  Comm School District | G=482 | H=452.9 | I=454.9 | J=452 | K=440.5 | L=430.5 | M=430.1 | N=427.7 | O=418.3 | P=416.8
+r84: A=09 | B=Mississippi Bend | C=58 | D=Louisa | E=1368 | F=Columbus Comm School District | G=756.8 | H=741.9 | I=757.2 | J=762.5 | K=738.2 | L=718.2 | M=702.5 | N=680.9 | O=677.3 | P=658.6
+r85: A=11 | B=Heartland | C=14 | D=Carroll | E=1413 | F=Coon Rapids-Bayard Comm School District | G=427 | H=425 | I=435 | J=440.4 | K=440 | L=435.5 | M=434.1 | N=433.6 | O=430.3 | P=428.8
+r86: A=13 | B=Green Hills | C=02 | D=Adams | E=1431 | F=Corning Comm School District | G=412.4 | H=382.1 | I=376.2 | J=396.1 | K=388 | L=383.6 | M=378.2 | N=358.9 | O=351.6 | P=346.2
+r87: A=13 | B=Green Hills | C=78 | D=Pottawattamie | E=1476 | F=Council Bluffs Comm School District | G=8688.1 | H=8707.7 | I=8632.4 | J=8458.1 | K=8309.3 | L=8160.2 | M=7977.2 | N=7807.6 | O=7708.9 | P=7572.4
+r88: A=13 | B=Green Hills | C=88 | D=Union | E=1503 | F=Creston Comm School District | G=1402 | H=1397 | I=1369.4 | J=1330.5 | K=1285.7 | L=1249.7 | M=1232.4 | N=1218.2 | O=1226.1 | P=1227.6
+r89: A=11 | B=Heartland | C=25 | D=Dallas | E=1576 | F=Dallas Center-Grimes Comm School District | G=3394.1 | H=3478 | I=3501.5 | J=3446.3 | K=3404.7 | L=3405.3 | M=3366.9 | N=3294.7 | O=3260.8 | P=3226.1
+r90: A=15 | B=Great Prairie | C=29 | D=Des Moines | E=1602 | F=Danville  Comm School District | G=468.9 | H=432.4 | I=442.1 | J=419.9 | K=419.6 | L=401.6 | M=392.2 | N=382.8 | O=377.5 | P=379
+r91: A=09 | B=Mississippi Bend | C=82 | D=Scott | E=1611 | F=Davenport Comm School District | G=14412.6 | H=14164.5 | I=13786.1 | J=13566.8 | K=13370.5 | L=12981.1 | M=12656.3 | N=12487.9 | O=12272.5 | P=12121.6
+r92: A=15 | B=Great Prairie | C=26 | D=Davis | E=1619 | F=Davis County Comm School District | G=1182.5 | H=1148.7 | I=1117.9 | J=1079.2 | K=1030.7 | L=987.9 | M=957 | N=938.1 | O=915.3 | P=895.3
+r93: A=01 | B=Keystone | C=96 | D=Winneshiek | E=1638 | F=Decorah Community School District | G=1530.5 | H=1522.6 | I=1508.6 | J=1450.4 | K=1427.9 | L=1399.5 | M=1394.1 | N=1371.7 | O=1367.5 | P=1373.8
+r94: A=09 | B=Mississippi Bend | C=23 | D=Clinton | E=1675 | F=Delwood Comm School District | G=190 | H=200 | I=183 | J=172 | K=172 | L=168.7 | M=166.2 | N=163.9 | O=162.3 | P=161.1
+r95: A=12 | B=Northwest | C=24 | D=Crawford | E=1701 | F=Denison Comm School District | G=2044.8 | H=2026.3 | I=1958.5 | J=1977 | K=1946.4 | L=1910.9 | M=1888 | N=1867.2 | O=1841.6 | P=1818.5
+r96: A=07 | B=Central Rivers | C=09 | D=Bremer | E=1719 | F=Denver Comm School District | G=863.6 | H=862.9 | I=864.3 | J=872.2 | K=866.6 | L=859.1 | M=851.2 | N=845.4 | O=828.7 | P=795.8
+r97: A=11 | B=Heartland | C=77 | D=Polk | E=1737 | F=Des Moines Independent Comm School District | G=31023.8 | H=30773.9 | I=30801.7 | J=30836.3 | K=30159.7 | L=29717.1 | M=29469.8 | N=29229.6 | O=29069.6 | P=28939.6
+r98: A=13 | B=Green Hills | C=80 | D=Ringgold | E=1782 | F=Diagonal Comm School District | G=109 | H=112 | I=87 | J=90 | K=97 | L=95.2 | M=93.7 | N=92.4 | O=91.5 | P=90.8
+r99: A=07 | B=Central Rivers | C=38 | D=Grundy | E=1791 | F=Dike-New Hartford Comm School District | G=875.7 | H=876.2 | I=872.5 | J=851.6 | K=832.1 | L=820.1 | M=815.3 | N=793.5 | O=783.8 | P=768
+r100: A=01 | B=Keystone | C=31 | D=Dubuque | E=1863 | F=Dubuque Comm School District | G=10120.3 | H=10064.1 | I=9996 | J=9862.9 | K=9665.7 | L=9455.9 | M=9294.4 | N=9184.3 | O=9068.4 | P=8953.2
+r101: A=07 | B=Central Rivers | C=07 | D=Black Hawk | E=1908 | F=Dunkerton Comm School District | G=381.1 | H=366.1 | I=359.4 | J=344.5 | K=331.4 | L=321.7 | M=316.3 | N=315 | O=310.7 | P=307.4
+r102: A=13 | B=Green Hills | C=43 | D=Harrison | E=1917 | F=Boyer Valley Comm School District | G=396.7 | H=379.2 | I=385.6 | J=387.2 | K=395.3 | L=385.6 | M=378.2 | N=375.8 | O=374.5 | P=374
+r103: A=09 | B=Mississippi Bend | C=16 | D=Cedar | E=1926 | F=Durant Comm School District | G=531 | H=503.5 | I=490.3 | J=470.7 | K=443.7 | L=433.5 | M=416.1 | N=403.7 | O=394.4 | P=390
+r104: A=05 | B=Prairie Lakes | C=99 | D=Wright | E=1944 | F=Eagle Grove Comm School District | G=972 | H=952 | I=979.8 | J=975.1 | K=913.7 | L=890 | M=893.1 | N=894.2 | O=888.4 | P=896.3
+r105: A=11 | B=Heartland | C=61 | D=Madison | E=1953 | F=Earlham Comm School District | G=580.8 | H=562.3 | I=576.6 | J=573.8 | K=573.4 | L=560.4 | M=560.8 | N=569.2 | O=576.7 | P=569
+r106: A=07 | B=Central Rivers | C=10 | D=Buchanan | E=1963 | F=East Buchanan Comm School District | G=552.5 | H=541.9 | I=534.5 | J=509.2 | K=484.9 | L=469.5 | M=458 | N=441.6 | O=438.2 | P=424.8
+r107: A=09 | B=Mississippi Bend | C=49 | D=Jackson | E=1965 | F=Easton Valley Comm School District | G=558.9 | H=549.6 | I=554.3 | J=531.6 | K=519.1 | L=519.4 | M=514.9 | N=523.4 | O=520.9 | P=523.3
+r108: A=07 | B=Central Rivers | C=64 | D=Marshall | E=1968 | F=East Marshall Comm School District | G=567.2 | H=525.2 | I=511.5 | J=489.2 | K=486.2 | L=469.5 | M=454 | N=438.6 | O=426.3 | P=410.9
+r109: A=13 | B=Green Hills | C=88 | D=Union | E=1970 | F=East Union Comm School District | G=482 | H=472.5 | I=435.5 | J=449 | K=444.8 | L=418.6 | M=405.1 | N=394.8 | O=379.5 | P=368.1
+r110: A=01 | B=Keystone | C=03 | D=Allamakee | E=1972 | F=Eastern Allamakee Comm School District | G=330.3 | H=331.3 | I=301.3 | J=307 | K=305 | L=291.7 | M=293.4 | N=290.1 | O=287.8 | P=291.5
+r111: A=12 | B=Northwest | C=97 | D=Woodbury | E=1975 | F=River Valley Comm School District | G=371.2 | H=372.4 | I=371.1 | J=362.1 | K=335 | L=331.6 | M=331.3 | N=325 | O=328.7 | P=320.3
+r112: A=01 | B=Keystone | C=22 | D=Clayton | E=1989 | F=Edgewood-Colesburg Comm School District | G=399 | H=401 | I=392 | J=378 | K=382 | L=372.6 | M=376.2 | N=369.8 | O=368.5 | P=361.1
+r113: A=07 | B=Central Rivers | C=42 | D=Hardin | E=2007 | F=Eldora-New Providence Comm School District | G=532.1 | H=560.7 | I=540.8 | J=528.8 | K=515.7 | L=506.5 | M=488 | N=491.5 | O=498 | P=473.5
+r114: A=05 | B=Prairie Lakes | C=74 | D=Palo Alto | E=2088 | F=Emmetsburg Comm School District | G=649.4 | H=665.2 | I=642.3 | J=603.6 | K=584.7 | L=577.4 | M=562.8 | N=555.3 | O=551.8 | P=545.1
+r115: A=10 | B=Grant Wood | C=48 | D=Iowa | E=2097 | F=English Valleys Comm School District | G=481.4 | H=462 | I=449.4 | J=443.4 | K=440.5 | L=421.5 | M=404.1 | N=398.8 | O=393.4 | P=378
+r116: A=13 | B=Green Hills | C=73 | D=Page | E=2113 | F=Essex Comm School District | G=183.4 | H=185.5 | I=176.2 | J=163 | K=178.1 | L=174.7 | M=172.1 | N=169.7 | O=168.1 | P=166.7
+r117: A=05 | B=Prairie Lakes | C=32 | D=Emmet | E=2124 | F=Estherville Lincoln Central Comm School District | G=1222.1 | H=1202 | I=1168.1 | J=1147.7 | K=1151.3 | L=1117.8 | M=1123.6 | N=1125.5 | O=1143.4 | P=1154
+r118: A=11 | B=Heartland | C=83 | D=Shelby | E=2151 | F=Exira-Elk Horn-Kimballton Comm School District | G=407 | H=426.5 | I=417 | J=423.5 | K=400.8 | L=402.6 | M=404.1 | N=417.7 | O=418.3 | P=424.8
+r119: A=15 | B=Great Prairie | C=51 | D=Jefferson | E=2169 | F=Fairfield Comm School District | G=1607.4 | H=1568.3 | I=1525.8 | J=1479.7 | K=1484 | L=1451.4 | M=1415 | N=1372.7 | O=1358.5 | P=1342
+r120: A=07 | B=Central Rivers | C=95 | D=Winnebago | E=2295 | F=Forest City Comm School District | G=1058 | H=1055.4 | I=1055.7 | J=1018.8 | K=1055.2 | L=1062.9 | M=1039.8 | N=1026.8 | O=1012.9 | P=1006.7
+r121: A=05 | B=Prairie Lakes | C=94 | D=Webster | E=2313 | F=Fort Dodge Comm School District | G=3655.8 | H=3561 | I=3521.8 | J=3422.9 | K=3331.3 | L=3261.5 | M=3157.3 | N=3079.4 | O=3005.9 | P=2909.8
+r122: A=15 | B=Great Prairie | C=56 | D=Lee | E=2322 | F=Fort Madison Comm School District | G=2046.4 | H=2102.1 | I=2064.6 | J=2080.5 | K=2038.6 | L=2032.8 | M=2012.8 | N=1998.7 | O=1970 | P=1930.9
+r123: A=13 | B=Green Hills | C=36 | D=Fremont | E=2369 | F=Fremont-Mills Comm School District | G=436 | H=434 | I=445.1 | J=440 | K=437 | L=425.5 | M=417.1 | N=413.7 | O=413.3 | P=412.8
+r124: A=12 | B=Northwest | C=47 | D=Ida | E=2376 | F=Galva-Holstein Comm School District | G=472 | H=464 | I=458 | J=470.4 | K=452.7 | L=446.5 | M=453 | N=439.6 | O=450.2 | P=443.7
+r125: A=07 | B=Central Rivers | C=41 | D=Hancock | E=2403 | F=Garner-Hayfield-Ventura Comm School District | G=836.4 | H=850 | I=845.1 | J=824.3 | K=825.4 | L=820.1 | M=821.3 | N=808.5 | O=817.7 | P=816.7
+r126: A=12 | B=Northwest | C=60 | D=Lyon | E=2457 | F=George-Little Rock Comm School District | G=455.7 | H=454.7 | I=454 | J=413.2 | K=405.2 | L=405.6 | M=395.2 | N=387.8 | O=377.5 | P=372.1
+r127: A=11 | B=Heartland | C=85 | D=Story | E=2466 | F=Gilbert Comm School District | G=1562.7 | H=1586.7 | I=1607.6 | J=1590.5 | K=1593 | L=1590.3 | M=1592.6 | N=1580.1 | O=1565.7 | P=1563.8
+r128: A=05 | B=Prairie Lakes | C=46 | D=Humboldt | E=2493 | F=Gilmore City-Bradgate Comm School District | G=164 | H=174 | I=159.4 | J=158.1 | K=164 | L=160.8 | M=158.5 | N=156.3 | O=154.8 | P=153.5
+r129: A=07 | B=Central Rivers | C=38 | D=Grundy | E=2502 | F=Gladbrook-Reinbeck Comm School District | G=616.8 | H=617.3 | I=614.3 | J=615.5 | K=657.9 | L=662.3 | M=661.6 | N=681.9 | O=687.2 | P=682.4
+r130: A=13 | B=Green Hills | C=65 | D=Mills | E=2511 | F=Glenwood Comm School District | G=1933.5 | H=1918.9 | I=1928.5 | J=1864.1 | K=1906 | L=1888 | M=1867.1 | N=1870.2 | O=1835.6 | P=1821.5
+r131: A=11 | B=Heartland | C=14 | D=Carroll | E=2520 | F=Glidden-Ralston Comm School District | G=279 | H=296 | I=307.3 | J=313.3 | K=302.3 | L=293.7 | M=298.4 | N=298.1 | O=293.8 | P=287.5
+r132: A=05 | B=Prairie Lakes | C=74 | D=Palo Alto | E=2556 | F=Graettinger-Terril Comm School District | G=385.2 | H=378 | I=375.6 | J=376.3 | K=376.5 | L=374.6 | M=379.2 | N=379.8 | O=383.5 | P=395.9
+r133: A=13 | B=Green Hills | C=01 | D=Adair | E=2673 | F=Nodaway Valley Comm School District | G=615.5 | H=626.5 | I=664.3 | J=635.1 | K=656.7 | L=749.59 | M=751.63 | N=760.67 | O=753.26 | P=750.74
+r134: A=07 | B=Central Rivers | C=86 | D=Tama | E=2682 | F=GMG Comm School District | G=255.2 | H=254.5 | I=246.3 | J=249.3 | K=230.1 | L=225.8 | M=222.4 | N=219.3 | O=217.2 | P=215.4
+r135: A=07 | B=Central Rivers | C=79 | D=Poweshiek | E=2709 | F=Grinnell-Newburg Comm School District | G=1521.9 | H=1498.3 | I=1495.4 | J=1502.2 | K=1467.7 | L=1457.4 | M=1436 | N=1398.6 | O=1399.4 | P=1403.7
+r136: A=13 | B=Green Hills | C=15 | D=Cass | E=2718 | F=Griswold Comm School District | G=456.7 | H=447.8 | I=459.7 | J=443.1 | K=415.6 | L=402.6 | M=400.2 | N=404.7 | O=411.3 | P=412.8
+r137: A=07 | B=Central Rivers | C=38 | D=Grundy | E=2727 | F=Grundy Center Comm School District | G=668.2 | H=679.3 | I=670.2 | J=681 | K=661.1 | L=645.3 | M=642.6 | N=649 | O=643.4 | P=649.6
+r138: A=11 | B=Heartland | C=39 | D=Guthrie | E=2754 | F=Guthrie Center Comm School District | G=396.2 | H=400.1 | I=395.4 | J=388.2 | K=384.9 | L=382.6 | M=384.2 | N=382.8 | O=386.4 | P=381
+r139: A=01 | B=Keystone | C=22 | D=Clayton | E=2763 | F=Clayton Ridge Comm School District | G=601.8 | H=641.9 | I=628 | J=638 | K=625.1 | L=644.3 | M=666.6 | N=675.9 | O=683.2 | P=689.4
+r140: A=10 | B=Grant Wood | C=48 | D=Iowa | E=2766 | F=H-L-V Comm School District | G=326.4 | H=313.3 | I=315.8 | J=308 | K=308 | L=299.7 | M=294.4 | N=288.1 | O=288.8 | P=290.5
+r141: A=13 | B=Green Hills | C=36 | D=Fremont | E=2772 | F=Hamburg Comm School District | G=227 | H=226 | I=208 | J=203 | K=215 | L=210.9 | M=207.8 | N=204.9 | O=203 | P=201.2
+r142: A=07 | B=Central Rivers | C=35 | D=Franklin | E=2781 | F=Hampton-Dumont Comm School District | G=1108.3 | H=1119.5 | I=1091.1 | J=1087.8 | K=1044.5 | L=1030.9 | M=1030.8 | N=1018.8 | O=1016.9 | P=1019.7
+r143: A=13 | B=Green Hills | C=83 | D=Shelby | E=2826 | F=Harlan Comm School District | G=1351.6 | H=1375.3 | I=1364.2 | J=1346.7 | K=1292.1 | L=1273.6 | M=1245.4 | N=1228.2 | O=1223.1 | P=1197.7
+r144: A=05 | B=Prairie Lakes | C=30 | D=Dickinson | E=2846 | F=Harris-Lake Park Comm School District | G=293 | H=294 | I=298 | J=299 | K=284 | L=278.6 | M=274.5 | N=270.7 | O=268 | P=265.9
+r145: A=12 | B=Northwest | C=71 | D=O'Brien | E=2862 | F=Hartley-Melvin-Sanborn Comm School District | G=642.8 | H=641.7 | I=636.6 | J=633.1 | K=606.1 | L=616.3 | M=603.7 | N=603.1 | O=618.5 | P=643.6
+r146: A=10 | B=Grant Wood | C=92 | D=Washington | E=2977 | F=Highland  Comm School District | G=588.1 | H=583 | I=589.2 | J=553.8 | K=563.7 | L=558.4 | M=552.8 | N=562.2 | O=563.7 | P=557.1
+r147: A=12 | B=Northwest | C=75 | D=Plymouth | E=2988 | F=Hinton Comm School District | G=557.2 | H=557.1 | I=562.1 | J=572.3 | K=559.7 | L=569.4 | M=582.8 | N=583.2 | O=579.7 | P=582
+r148: A=01 | B=Keystone | C=45 | D=Howard | E=3029 | F=Howard-Winneshiek Comm School District | G=1155 | H=1151.7 | I=1135 | J=1147 | K=1124.3 | L=1115.8 | M=1113.6 | N=1110.5 | O=1135.4 | P=1144
+r149: A=07 | B=Central Rivers | C=42 | D=Hardin | E=3033 | F=Hubbard-Radcliffe Comm School District | G=409.1 | H=411.8 | I=411.3 | J=408.3 | K=388.4 | L=383.6 | M=382.2 | N=378.8 | O=364.5 | P=365.1
+r150: A=07 | B=Central Rivers | C=07 | D=Black Hawk | E=3042 | F=Hudson Comm School District | G=678.2 | H=714.7 | I=725.7 | J=776.5 | K=767.9 | L=784.2 | M=801.3 | N=834.4 | O=848.6 | P=865.5
+r151: A=05 | B=Prairie Lakes | C=46 | D=Humboldt | E=3060 | F=Humboldt Comm School District | G=1236.4 | H=1246.8 | I=1214.7 | J=1199.2 | K=1166 | L=1153.8 | M=1168.5 | N=1143.4 | O=1135.4 | P=1112.2
+r152: A=07 | B=Central Rivers | C=10 | D=Buchanan | E=3105 | F=Independence Comm School District | G=1406.7 | H=1383.7 | I=1377.7 | J=1354.8 | K=1335.3 | L=1304.6 | M=1256.3 | N=1239.1 | O=1207.1 | P=1178.8
+r153: A=11 | B=Heartland | C=91 | D=Warren | E=3114 | F=Indianola Comm School District | G=3474.5 | H=3436.6 | I=3422.7 | J=3430.2 | K=3337.8 | L=3269.5 | M=3241.2 | N=3190 | O=3188.1 | P=3172.4
+r154: A=11 | B=Heartland | C=61 | D=Madison | E=3119 | F=Interstate 35 Comm School District | G=847.3 | H=838.8 | I=825 | J=820.3 | K=798.9 | L=774.2 | M=763.4 | N=751.6 | O=736 | P=738.1
+r155: A=10 | B=Grant Wood | C=52 | D=Johnson | E=3141 | F=Iowa City Comm School District | G=14395 | H=14439.8 | I=14378.7 | J=14550.6 | K=14369.6 | L=14225.7 | M=14144.2 | N=13980.3 | O=13835.1 | P=13720.2
+r156: A=07 | B=Central Rivers | C=42 | D=Hardin | E=3150 | F=Iowa Falls Comm School District | G=1015.1 | H=1002.3 | I=1003.7 | J=965.8 | K=974.7 | L=976 | M=969 | N=963 | O=983 | P=982.9
+r157: A=10 | B=Grant Wood | C=48 | D=Iowa | E=3154 | F=Iowa Valley Comm School District | G=496 | H=500 | I=504.7 | J=484.8 | K=484.9 | L=492.5 | M=491 | N=499.4 | O=495 | P=495.4
+r158: A=13 | B=Green Hills | C=14 | D=Carroll | E=3168 | F=IKM-Manning Comm School District | G=682 | H=666.1 | I=672.4 | J=674.7 | K=711.5 | L=720.2 | M=736.4 | N=749.7 | O=758.9 | P=764
+r159: A=07 | B=Central Rivers | C=09 | D=Bremer | E=3186 | F=Janesville Consolidated School District | G=437.9 | H=440.9 | I=428.7 | J=443.1 | K=430.2 | L=442.5 | M=431.1 | N=430.7 | O=427.3 | P=426.8
+r160: A=05 | B=Prairie Lakes | C=37 | D=Greene | E=3195 | F=Greene County Comm School District | G=1187.4 | H=1185 | I=1182.3 | J=1199.2 | K=1173.2 | L=1167.7 | M=1156.6 | N=1139.4 | O=1148.4 | P=1146
+r161: A=07 | B=Central Rivers | C=10 | D=Buchanan | E=3204 | F=Jesup Comm School District | G=913.3 | H=894.1 | I=873.7 | J=869.7 | K=826.6 | L=812.1 | M=790.3 | N=775.6 | O=760.9 | P=738.1
+r162: A=11 | B=Heartland | C=77 | D=Polk | E=3231 | F=Johnston Comm School District | G=6986.9 | H=6984.8 | I=6838.4 | J=6737.5 | K=6673 | L=6570.9 | M=6424.4 | N=6321.2 | O=6227.9 | P=6120
+r163: A=15 | B=Great Prairie | C=56 | D=Lee | E=3312 | F=Keokuk Comm School District | G=1877.4 | H=1850 | I=1824.3 | J=1788.3 | K=1746.3 | L=1708.2 | M=1660.5 | N=1621.9 | O=1603.5 | P=1564.8
+r164: A=15 | B=Great Prairie | C=54 | D=Keokuk | E=3330 | F=Keota Comm School District | G=346.7 | H=360.7 | I=346.4 | J=331.5 | K=337.7 | L=330.6 | M=327.3 | N=318 | O=313.7 | P=319.3
+r165: A=12 | B=Northwest | C=75 | D=Plymouth | E=3348 | F=Kingsley-Pierson Comm School District | G=463.5 | H=471.1 | I=465 | J=461.2 | K=461.1 | L=449.5 | M=460 | N=459.6 | O=454.2 | P=453.6
+r166: A=11 | B=Heartland | C=63 | D=Marion | E=3375 | F=Knoxville Comm School District | G=1754.1 | H=1761.2 | I=1717.4 | J=1719.4 | K=1628.1 | L=1611.3 | M=1574.7 | N=1542.2 | O=1542.8 | P=1534
+r167: A=07 | B=Central Rivers | C=95 | D=Winnebago | E=3420 | F=Lake Mills Comm School District | G=574.3 | H=565.1 | I=560.8 | J=552.9 | K=544.5 | L=538.4 | M=537.9 | N=535.3 | O=523.9 | P=521.3
+r168: A=13 | B=Green Hills | C=27 | D=Decatur | E=3465 | F=Lamoni Comm School District | G=313.4 | H=336.8 | I=305.4 | J=290.3 | K=288.9 | L=283.4 | M=279.2 | N=275.3 | O=272.7 | P=270.5
+r169: A=05 | B=Prairie Lakes | C=76 | D=Pocahontas | E=3537 | F=Laurens-Marathon Comm School District | G=277.8 | H=299.3 | I=316 | J=315 | K=280 | L=274.7 | M=270.6 | N=266.9 | O=264.3 | P=262.1
+r170: A=12 | B=Northwest | C=97 | D=Woodbury | E=3555 | F=Lawton-Bronson Comm School District | G=616.1 | H=611.5 | I=612.4 | J=601.3 | K=601.2 | L=601.4 | M=593.7 | N=599.1 | O=582.6 | P=582.9
+r171: A=12 | B=Northwest | C=75 | D=Plymouth | E=3600 | F=Le Mars Comm School District | G=2235.8 | H=2235.3 | I=2199 | J=2152.9 | K=2146.1 | L=2117.7 | M=2092.6 | N=2103.4 | O=2101.5 | P=2079.1
+r172: A=13 | B=Green Hills | C=87 | D=Taylor | E=3609 | F=Lenox Comm School District | G=450.3 | H=450.4 | I=461.5 | J=453.4 | K=424.1 | L=420.5 | M=426.1 | N=415.7 | O=414.3 | P=418.8
+r173: A=13 | B=Green Hills | C=78 | D=Pottawattamie | E=3645 | F=Lewis Central Comm School District | G=2627.1 | H=2655.6 | I=2672.4 | J=2616.4 | K=2557.4 | L=2501.3 | M=2437.9 | N=2366.6 | O=2305.7 | P=2271.1
+r174: A=10 | B=Grant Wood | C=16 | D=Cedar | E=3691 | F=North Cedar Comm School District | G=718 | H=725.8 | I=701.8 | J=703.9 | K=676.1 | L=670.3 | M=643.6 | N=641 | O=647.4 | P=643.6
+r175: A=10 | B=Grant Wood | C=57 | D=Linn | E=3715 | F=Linn-Mar Comm School District | G=7579.3 | H=7685.5 | I=7566.6 | J=7493.7 | K=7448.7 | L=7338.1 | M=7225.8 | N=7091.8 | O=6970.9 | P=6867.1
+r176: A=10 | B=Grant Wood | C=57 | D=Linn | E=3744 | F=Lisbon Comm School District | G=658.7 | H=671.1 | I=681.4 | J=678.4 | K=670.7 | L=659.3 | M=648.6 | N=639 | O=654.4 | P=644.6
+r177: A=13 | B=Green Hills | C=43 | D=Harrison | E=3798 | F=Logan-Magnolia Comm School District | G=574.7 | H=602.9 | I=588.5 | J=586 | K=554.4 | L=544.4 | M=533.9 | N=527.4 | O=514.9 | P=518.3
+r178: A=10 | B=Grant Wood | C=52 | D=Johnson | E=3816 | F=Lone Tree Comm School District | G=335.4 | H=316.8 | I=308 | J=299.8 | K=286.4 | L=280.9 | M=276.8 | N=272.9 | O=270.3 | P=268.1
+r179: A=09 | B=Mississippi Bend | C=58 | D=Louisa | E=3841 | F=Louisa-Muscatine Comm School District | G=692.5 | H=687.2 | I=675.5 | J=669 | K=645.6 | L=635.3 | M=618.7 | N=598.1 | O=582.6 | P=573
+r180: A=11 | B=Heartland | C=50 | D=Jasper | E=3906 | F=Lynnville-Sully Comm School District | G=450.8 | H=450 | I=437.5 | J=425.8 | K=427.7 | L=418.6 | M=413.1 | N=405.7 | O=404.4 | P=387
+r181: A=11 | B=Heartland | C=08 | D=Boone | E=3942 | F=Madrid Comm School District | G=652.9 | H=670 | I=643.7 | J=619.5 | K=620.1 | L=619.3 | M=612.7 | N=596.1 | O=593.6 | P=585.9
+r182: A=13 | B=Green Hills | C=65 | D=Mills | E=3978 | F=East Mills Comm School District | G=527.1 | H=528.5 | I=542.1 | J=550 | K=527 | L=507.5 | M=513.9 | N=509.4 | O=521.9 | P=513.3
+r183: A=05 | B=Prairie Lakes | C=13 | D=Calhoun | E=4023 | F=Manson Northwest Webster Comm School District | G=650.4 | H=655.6 | I=661.5 | J=660.3 | K=641.3 | L=639.3 | M=634.7 | N=633 | O=619.5 | P=618.8
+r184: A=12 | B=Northwest | C=67 | D=Monona | E=4033 | F=Maple Valley-Anthon Oto Comm School District | G=611.7 | H=593.8 | I=574.5 | J=560.3 | K=535.5 | L=512.5 | M=504.9 | N=495.5 | O=490 | P=496.4
+r185: A=09 | B=Mississippi Bend | C=49 | D=Jackson | E=4041 | F=Maquoketa Comm School District | G=1245.2 | H=1200 | I=1234.9 | J=1201.3 | K=1134.6 | L=1105.8 | M=1092.7 | N=1077.6 | O=1072.7 | P=1056.5
+r186: A=01 | B=Keystone | C=28 | D=Delaware | E=4043 | F=Maquoketa Valley Comm School District | G=677.6 | H=663.1 | I=674.3 | J=671.9 | K=673 | L=666.3 | M=653.6 | N=649 | O=651.4 | P=644.6
+r187: A=12 | B=Northwest | C=18 | D=Cherokee | E=4068 | F=Marcus-Meriden-Cleghorn Comm School District | G=452.2 | H=465.2 | I=465.3 | J=444.8 | K=454.3 | L=449.5 | M=443.1 | N=434.6 | O=442.2 | P=443.7
+r188: A=10 | B=Grant Wood | C=57 | D=Linn | E=4086 | F=Marion Independent School District | G=1867.4 | H=1797.6 | I=1750.4 | J=1706.9 | K=1704.6 | L=1640.2 | M=1592.6 | N=1537.2 | O=1522.9 | P=1479.3
+r189: A=07 | B=Central Rivers | C=64 | D=Marshall | E=4104 | F=Marshalltown Comm School District | G=5287.4 | H=5374.9 | I=5352.3 | J=5380.3 | K=5297.2 | L=5240.4 | M=5162.1 | N=5134.9 | O=5102.4 | P=5077.4
+r190: A=11 | B=Heartland | C=91 | D=Warren | E=4122 | F=Martensdale-St Marys Comm School District | G=507 | H=511.4 | I=487.5 | J=474 | K=466.8 | L=468.5 | M=466 | N=449.6 | O=458.2 | P=444.7
+r191: A=07 | B=Central Rivers | C=17 | D=Cerro Gordo | E=4131 | F=Mason City Comm School District | G=3403.8 | H=3404.6 | I=3351 | J=3280.2 | K=3286.8 | L=3215.5 | M=3163.3 | N=3132.2 | O=3102.5 | P=3079.9
+r192: A=12 | B=Northwest | C=84 | D=Sioux | E=4149 | F=MOC-Floyd Valley Comm School District | G=1534.8 | H=1516.1 | I=1506.3 | J=1529.5 | K=1491.6 | L=1470.4 | M=1443 | N=1438.5 | O=1442.2 | P=1439.5
+r193: A=15 | B=Great Prairie | C=29 | D=Des Moines | E=4203 | F=Mediapolis Comm School District | G=856.6 | H=875.3 | I=885.9 | J=870.6 | K=861.1 | L=844.1 | M=818.3 | N=804.5 | O=796.8 | P=774
+r194: A=11 | B=Heartland | C=63 | D=Marion | E=4212 | F=Melcher-Dallas Comm School District | G=320 | H=307.7 | I=283.4 | J=287.4 | K=291.2 | L=285.7 | M=281.4 | N=277.5 | O=274.9 | P=272.6
+r195: A=10 | B=Grant Wood | C=53 | D=Jones | E=4269 | F=Midland Comm School District | G=514.5 | H=501.8 | I=489.6 | J=493.7 | K=478.5 | L=463.5 | M=452 | N=446.6 | O=443.2 | P=446.7
+r196: A=10 | B=Grant Wood | C=92 | D=Washington | E=4271 | F=Mid-Prairie Comm School District | G=1258.5 | H=1227.9 | I=1194.1 | J=1154.6 | K=1150.1 | L=1127.8 | M=1088.7 | N=1073.6 | O=1039.8 | P=1024.6
+r197: A=13 | B=Green Hills | C=43 | D=Harrison | E=4356 | F=Missouri Valley Comm School District | G=772.3 | H=762.6 | I=725.8 | J=732.6 | K=713.3 | L=693.3 | M=675.6 | N=666.9 | O=665.3 | P=651.6
+r198: A=01 | B=Keystone | C=22 | D=Clayton | E=4419 | F=MFL MarMac Comm School District | G=802.8 | H=806.5 | I=812.3 | J=794.9 | K=800.1 | L=789.2 | M=784.3 | N=777.6 | O=773.9 | P=771
+r199: A=07 | B=Central Rivers | C=79 | D=Poweshiek | E=4437 | F=Montezuma Comm School District | G=493.5 | H=469.1 | I=465.7 | J=454.4 | K=447.9 | L=444.5 | M=448.1 | N=436.6 | O=431.3 | P=435.7
+r200: A=10 | B=Grant Wood | C=53 | D=Jones | E=4446 | F=Monticello Comm School District | G=957.6 | H=969.2 | I=968.6 | J=967.6 | K=952.2 | L=959 | M=977.9 | N=985.9 | O=992 | P=1002.8
+r201: A=15 | B=Great Prairie | C=04 | D=Appanoose | E=4491 | F=Moravia Comm School District | G=338.4 | H=345.5 | I=319.9 | J=304.4 | K=301.1 | L=283.7 | M=279.4 | N=275.1 | O=270.9 | P=264.6
+r202: A=13 | B=Green Hills | C=93 | D=Wayne | E=4505 | F=Mormon Trail Comm School District | G=219.3 | H=211.6 | I=221.3 | J=206.4 | K=210.9 | L=206.9 | M=203.9 | N=201 | O=199.1 | P=197.5
+r203: A=15 | B=Great Prairie | C=58 | D=Louisa | E=4509 | F=Morning Sun Comm School District | G=179.2 | H=194 | I=199 | J=191 | K=194 | L=190.3 | M=187.5 | N=184.8 | O=183.2 | P=181.6
+r204: A=15 | B=Great Prairie | C=04 | D=Appanoose | E=4518 | F=Moulton-Udell Comm School District | G=185.3 | H=184.9 | I=194.6 | J=203.8 | K=201 | L=197.2 | M=194.3 | N=191.5 | O=189.7 | P=188.2
+r205: A=13 | B=Green Hills | C=80 | D=Ringgold | E=4527 | F=Mount Ayr Comm School District | G=595.8 | H=598.3 | I=598.4 | J=587.3 | K=562.5 | L=555.4 | M=534.9 | N=520.4 | O=526.9 | P=521.3
+r206: A=15 | B=Great Prairie | C=44 | D=Henry | E=4536 | F=Mount Pleasant Comm School District | G=1830 | H=1791.9 | I=1733.3 | J=1757.1 | K=1705.2 | L=1669.2 | M=1654.5 | N=1615.9 | O=1594.6 | P=1571.8
+r207: A=10 | B=Grant Wood | C=57 | D=Linn | E=4554 | F=Mount Vernon Comm School District | G=1119.5 | H=1111.2 | I=1097.6 | J=1080.3 | K=1085.1 | L=1055.9 | M=1044.8 | N=1042.7 | O=1025.9 | P=1027.6
+r208: A=13 | B=Green Hills | C=20 | D=Clarke | E=4572 | F=Murray Comm School District | G=224.9 | H=221.8 | I=220.4 | J=219.4 | K=213.3 | L=209.3 | M=206.2 | N=203.3 | O=201.3 | P=199.7
+r209: A=09 | B=Mississippi Bend | C=70 | D=Muscatine | E=4581 | F=Muscatine Comm School District | G=4604.5 | H=4574.8 | I=4422.8 | J=4315.9 | K=4239.3 | L=4083.6 | M=3957.6 | N=3862.9 | O=3788.7 | P=3742.4
+r210: A=07 | B=Central Rivers | C=19 | D=Chickasaw | E=4599 | F=Nashua-Plainfield Comm School District | G=595.7 | H=592.6 | I=593.8 | J=573.6 | K=583.6 | L=564.4 | M=564.8 | N=544.3 | O=541.8 | P=550.1
+r211: A=11 | B=Heartland | C=85 | D=Story | E=4617 | F=Nevada Comm School District | G=1404.3 | H=1399.4 | I=1385.9 | J=1398.9 | K=1350.3 | L=1337.6 | M=1336.2 | N=1321.9 | O=1324.7 | P=1314.1
+r212: A=05 | B=Prairie Lakes | C=11 | D=Buena Vista | E=4644 | F=Newell-Fonda Comm School District | G=476.2 | H=495.9 | I=476.5 | J=451.9 | K=429.7 | L=423.5 | M=424.1 | N=418.7 | O=403.4 | P=403.9
+r213: A=01 | B=Keystone | C=19 | D=Chickasaw | E=4662 | F=New Hampton Comm School District | G=922.2 | H=930 | I=970.6 | J=992.8 | K=979.3 | L=1013.9 | M=1030.8 | N=1062.7 | O=1101.6 | P=1106.2
+r214: A=15 | B=Great Prairie | C=44 | D=Henry | E=4689 | F=New London Comm School District | G=533 | H=542 | I=533.1 | J=544.9 | K=521.4 | L=509.5 | M=505.9 | N=495.5 | O=491 | P=485.5
+r215: A=11 | B=Heartland | C=50 | D=Jasper | E=4725 | F=Newton Comm School District | G=2939.9 | H=2957.6 | I=2911.7 | J=2843.8 | K=2808.5 | L=2773 | M=2720.3 | N=2679.6 | O=2679.2 | P=2658.1
+r216: A=07 | B=Central Rivers | C=98 | D=Worth | E=4772 | F=Central Springs Comm School District | G=797.8 | H=805.3 | I=782.8 | J=766.6 | K=727.1 | L=704.2 | M=692.5 | N=682.9 | O=660.3 | P=646.6
+r217: A=09 | B=Mississippi Bend | C=23 | D=Clinton | E=4773 | F=Northeast Comm School District | G=514.4 | H=527 | I=506.6 | J=491 | K=467.2 | L=457.5 | M=445.1 | N=437.6 | O=413.3 | P=410.9
+r218: A=01 | B=Keystone | C=33 | D=Fayette | E=4774 | F=North Fayette Valley Comm School District | G=1113.2 | H=1138 | I=1106.6 | J=1108.4 | K=1081.2 | L=1072.8 | M=1057.8 | N=1048.7 | O=1062.7 | P=1054.5
+r219: A=15 | B=Great Prairie | C=62 | D=Mahaska | E=4776 | F=North Mahaska Comm School District | G=498.2 | H=488.5 | I=471.5 | J=471.6 | K=439.6 | L=422.5 | M=415.1 | N=407.7 | O=384.4 | P=375
+r220: A=10 | B=Grant Wood | C=57 | D=Linn | E=4777 | F=North Linn Comm School District | G=548.6 | H=556.9 | I=545.2 | J=558.5 | K=560.4 | L=548.4 | M=554.8 | N=558.3 | O=572.7 | P=581
+r221: A=05 | B=Prairie Lakes | C=55 | D=Kossuth | E=4778 | F=North Kossuth Comm School District | G=255.8 | H=236.4 | I=243.2 | J=231.5 | K=225.1 | L=220.8 | M=217.5 | N=214.5 | O=212.4 | P=210.7
+r222: A=11 | B=Heartland | C=77 | D=Polk | E=4779 | F=North Polk Comm School District | G=1946 | H=2093.1 | I=2145.5 | J=2191.7 | K=2156.9 | L=2194.6 | M=2236.3 | N=2274.9 | O=2298.7 | P=2305.9
+r223: A=09 | B=Mississippi Bend | C=82 | D=Scott | E=4784 | F=North Scott Comm School District | G=3112.5 | H=3097.6 | I=3018.2 | J=2991.3 | K=2928.1 | L=2887.9 | M=2833 | N=2759.4 | O=2694.1 | P=2646.2
+r224: A=07 | B=Central Rivers | C=86 | D=Tama | E=4785 | F=North Tama County Comm School District | G=455 | H=453 | I=450.2 | J=452.1 | K=461.3 | L=461.5 | M=458 | N=455.6 | O=462.1 | P=448.7
+r225: A=07 | B=Central Rivers | C=98 | D=Worth | E=4788 | F=Northwood-Kensett Comm School District | G=503 | H=511 | I=512.6 | J=489.6 | K=512.6 | L=512.5 | M=522.9 | N=535.3 | O=537.8 | P=545.1
+r226: A=11 | B=Heartland | C=91 | D=Warren | E=4797 | F=Norwalk Comm School District | G=3350.5 | H=3425.3 | I=3430.8 | J=3454.2 | K=3494.8 | L=3509.2 | M=3528.6 | N=3551.9 | O=3566.6 | P=3570.3
+r227: A=12 | B=Northwest | C=47 | D=Ida | E=4860 | F=Odebolt Arthur Battle Creek Ida Grove Comm School District | G=924.9 | H=925.2 | I=903.5 | J=907 | K=873.2 | L=857.1 | M=851.2 | N=833.4 | O=836.6 | P=835.6
+r228: A=01 | B=Keystone | C=33 | D=Fayette | E=4869 | F=Oelwein Comm School District | G=1340.2 | H=1326 | I=1318.9 | J=1269.8 | K=1229 | L=1188.7 | M=1178.5 | N=1149.4 | O=1147.4 | P=1127.1
+r229: A=11 | B=Heartland | C=08 | D=Boone | E=4878 | F=Ogden Comm School District | G=601.9 | H=589.8 | I=590.3 | J=551 | K=521.2 | L=490.5 | M=474 | N=457.6 | O=439.2 | P=441.7
+r230: A=05 | B=Prairie Lakes | C=30 | D=Dickinson | E=4890 | F=Okoboji Comm School District | G=1043.2 | H=1065.8 | I=1024.4 | J=1015.4 | K=976.7 | L=968 | M=954 | N=945 | O=941.2 | P=941.1
+r231: A=10 | B=Grant Wood | C=53 | D=Jones | E=4905 | F=Olin Consolidated School District | G=214 | H=215.5 | I=193.6 | J=193.9 | K=181.9 | L=178.4 | M=175.8 | N=173.4 | O=171.7 | P=170.3
+r232: A=13 | B=Green Hills | C=01 | D=Adair | E=4978 | F=Orient-Macksburg Comm School District | G=176.9 | H=178.1 | I=163.9 | J=137 | K=100
+r233: A=07 | B=Central Rivers | C=66 | D=Mitchell | E=4995 | F=Osage Comm School District | G=902.2 | H=892.7 | I=902.1 | J=878.4 | K=876.6 | L=875.1 | M=879.1 | N=868.3 | O=867.5 | P=869.5
+r234: A=15 | B=Great Prairie | C=62 | D=Mahaska | E=5013 | F=Oskaloosa Comm School District | G=2208.6 | H=2254.6 | I=2221.8 | J=2196 | K=2197.8 | L=2155.7 | M=2113.5 | N=2093.5 | O=2085.6 | P=2063.2
+r235: A=15 | B=Great Prairie | C=90 | D=Wapello | E=5049 | F=Ottumwa Comm School District | G=4871.8 | H=5067.1 | I=5113.4 | J=5124.3 | K=4994.1 | L=4976.7 | M=4954.5 | N=4977.4 | O=4955 | P=4992.9
+r236: A=11 | B=Heartland | C=39 | D=Guthrie | E=5121 | F=Panorama Comm School District | G=686.6 | H=642.9 | I=642.5 | J=643.5 | K=634.9 | L=617.3 | M=593.7 | N=583.2 | O=568.7 | P=573
+r237: A=05 | B=Prairie Lakes | C=37 | D=Greene | E=5139 | F=Paton-Churdan Comm School District | G=183 | H=186.7 | I=188.2 | J=188 | K=181 | L=177.5 | M=174.9 | N=172.5 | O=170.8 | P=169.4
+r238: A=11 | B=Heartland | C=50 | D=Jasper | E=5160 | F=PCM Comm School District | G=1022.9 | H=1032.1 | I=999.3 | J=990.1 | K=944.1 | L=913 | M=880.1 | N=854.3 | O=844.6 | P=831.6
+r239: A=15 | B=Great Prairie | C=51 | D=Jefferson | E=5163 | F=Pekin Comm School District | G=575.3 | H=549.1 | I=530.7 | J=527.2 | K=514.8 | L=493.5 | M=479 | N=470.5 | O=455.2 | P=447.7
+r240: A=11 | B=Heartland | C=63 | D=Marion | E=5166 | F=Pella Comm School District | G=2174.2 | H=2179.7 | I=2135.9 | J=2135.7 | K=2103.5 | L=2076.8 | M=2023.7 | N=1998.7 | O=1974 | P=1944.8
+r241: A=11 | B=Heartland | C=25 | D=Dallas | E=5184 | F=Perry Comm School District | G=1830.9 | H=1854.1 | I=1918.7 | J=1809.4 | K=1796.4 | L=1793.1 | M=1814.2 | N=1820.3 | O=1829.6 | P=1844.3
+r242: A=09 | B=Mississippi Bend | C=82 | D=Scott | E=5250 | F=Pleasant Valley Comm School District | G=5423.6 | H=5556.8 | I=5537.9 | J=5497.5 | K=5413.2 | L=5381.2 | M=5328.8 | N=5226.7 | O=5137.3 | P=5005.8
+r243: A=11 | B=Heartland | C=63 | D=Marion | E=5256 | F=Pleasantville Comm School District | G=675.4 | H=711.8 | I=693 | J=699.9 | K=685.4 | L=686.3 | M=692.5 | N=680.9 | O=675.3 | P=666.5
+r244: A=05 | B=Prairie Lakes | C=76 | D=Pocahontas | E=5283 | F=Pocahontas Area Comm School District | G=671.6 | H=669.8 | I=650 | J=659.8 | K=657.1 | L=639.3 | M=642.6 | N=627 | O=614.5 | P=605.8
+r245: A=01 | B=Keystone | C=03 | D=Allamakee | E=5310 | F=Postville Comm School District | G=675.6 | H=693.1 | I=757.3 | J=738.5 | K=704.5 | L=710.2 | M=719.5 | N=726.7 | O=735 | P=758
+r246: A=13 | B=Green Hills | C=69 | D=Montgomery | E=5463 | F=Red Oak Comm School District | G=1073.1 | H=1034.9 | I=1059.6 | J=972.9 | K=951.5 | L=925 | M=887.1 | N=871.3 | O=868.5 | P=850.5
+r247: A=12 | B=Northwest | C=75 | D=Plymouth | E=5486 | F=Remsen-Union Comm School District | G=330 | H=334 | I=317 | J=331.1 | K=316.2 | L=314.7 | M=317.3 | N=316 | O=318.7 | P=328.3
+r248: A=01 | B=Keystone | C=45 | D=Howard | E=5508 | F=Riceville Comm School District | G=332.5 | H=331.5 | I=344.2 | J=354.1 | K=354.1 | L=357.6 | M=360.2 | N=355.9 | O=366.5 | P=364.1
+r249: A=13 | B=Green Hills | C=78 | D=Pottawattamie | E=5510 | F=Riverside Comm School District | G=694.2 | H=716.2 | I=710.4 | J=727 | K=723 | L=722.2 | M=713.5 | N=700.8 | O=683.2 | P=674.5
+r250: A=12 | B=Northwest | C=84 | D=Sioux | E=5607 | F=Rock Valley Comm School District | G=853.9 | H=851.2 | I=820.8 | J=788.7 | K=779.7 | L=771.2 | M=769.4 | N=764.6 | O=757.9 | P=743.1
+r251: A=11 | B=Heartland | C=85 | D=Story | E=5643 | F=Roland-Story Comm School District | G=986.9 | H=1004.2 | I=983.2 | J=1007.6 | K=1001.9 | L=1012.9 | M=1001.9 | N=1017.8 | O=1016.9 | P=1031.6
+r252: A=07 | B=Central Rivers | C=34 | D=Floyd | E=5697 | F=Rudd-Rockford-Marble Rk Comm School District | G=394 | H=426 | I=420 | J=403 | K=385 | L=374.6 | M=384.2 | N=382.8 | O=379.5 | P=375
+r253: A=05 | B=Prairie Lakes | C=74 | D=Palo Alto | E=5724 | F=Ruthven-Ayrshire Comm School District | G=200 | H=193 | I=177 | J=185 | K=185 | L=181.5 | M=178.8 | N=176.2 | O=174.6 | P=173.2
+r254: A=07 | B=Central Rivers | C=66 | D=Mitchell | E=5751 | F=St Ansgar Comm School District | G=561.1 | H=570.7 | I=574.2 | J=612.3 | K=615.7 | L=626.3 | M=645.6 | N=654 | O=667.3 | P=675.5
+r255: A=11 | B=Heartland | C=77 | D=Polk | E=5805 | F=Saydel Comm School District | G=1067.3 | H=1067 | I=1023 | J=1016.4 | K=998.9 | L=955 | M=940 | N=928.1 | O=923.3 | P=899.3
+r256: A=05 | B=Prairie Lakes | C=81 | D=Sac | E=5823 | F=Schaller-Crestland Comm School District | G=372 | H=356 | I=365 | J=351 | K=363.1 | L=365.6 | M=371.2 | N=368.8 | O=375.5 | P=385
+r257: A=12 | B=Northwest | C=24 | D=Crawford | E=5832 | F=Schleswig Comm School District | G=226 | H=216 | I=238 | J=231.1 | K=230.1 | L=225.8 | M=222.4 | N=219.3 | O=217.2 | P=215.4
+r258: A=12 | B=Northwest | C=97 | D=Woodbury | E=5877 | F=Sergeant Bluff-Luton Comm School District | G=1407.7 | H=1423.6 | I=1437.7 | J=1420.1 | K=1371.7 | L=1362.5 | M=1366.1 | N=1331.8 | O=1330.6 | P=1311.1
+r259: A=15 | B=Great Prairie | C=93 | D=Wayne | E=5895 | F=Seymour Comm School District | G=254.6 | H=237 | I=233.2 | J=222 | K=219.3 | L=215.2 | M=212 | N=208.9 | O=207 | P=205.3
+r260: A=07 | B=Central Rivers | C=17 | D=Cerro Gordo | E=5922 | F=West Fork Comm School District | G=749.9 | H=763.8 | I=750.2 | J=748.6 | K=737.4 | L=736.2 | M=734.5 | N=726.7 | O=712.1 | P=692.4
+r261: A=12 | B=Northwest | C=71 | D=O'Brien | E=5949 | F=Sheldon Comm School District | G=1116.4 | H=1102.6 | I=1122.7 | J=1141.3 | K=1114.2 | L=1144.8 | M=1143.6 | N=1147.4 | O=1174.3 | P=1216.6
+r262: A=13 | B=Green Hills | C=73 | D=Page | E=5976 | F=Shenandoah Comm School District | G=1037.1 | H=1050.3 | I=1057 | J=1060.1 | K=1043.7 | L=1006.9 | M=988.9 | N=967 | O=949.2 | P=949
+r263: A=12 | B=Northwest | C=72 | D=Osceola | E=5994 | F=Sibley-Ocheyedan Comm School District | G=710 | H=689 | I=648.8 | J=669.3 | K=623.6 | L=603.4 | M=603.7 | N=600.1 | O=602.6 | P=609.8
+r264: A=13 | B=Green Hills | C=36 | D=Fremont | E=6003 | F=Sidney Comm School District | G=370.8 | H=386 | I=389 | J=367.2 | K=337.2 | L=323.7 | M=314.3 | N=303.1 | O=290.8 | P=287.5
+r265: A=15 | B=Great Prairie | C=54 | D=Keokuk | E=6012 | F=Sigourney Comm School District | G=538.6 | H=552.3 | I=564.3 | J=559 | K=553.9 | L=564.4 | M=561.8 | N=559.3 | O=559.7 | P=556.1
+r266: A=12 | B=Northwest | C=84 | D=Sioux | E=6030 | F=Sioux Center Comm School District | G=1478.5 | H=1500.4 | I=1493.5 | J=1538 | K=1476.1 | L=1472.4 | M=1458.9 | N=1440.5 | O=1444.2 | P=1430.5
+r267: A=05 | B=Prairie Lakes | C=11 | D=Buena Vista | E=6035 | F=Sioux Central Comm School District | G=430 | H=441.3 | I=436 | J=422.5 | K=446.3 | L=440.5 | M=454 | N=456.6 | O=457.2 | P=451.6
+r268: A=12 | B=Northwest | C=97 | D=Woodbury | E=6039 | F=Sioux City Comm School District | G=14868.6 | H=14839.5 | I=14588.6 | J=14482.1 | K=14181.4 | L=13993 | M=13824.8 | N=13704.1 | O=13616 | P=13540.1
+r269: A=05 | B=Prairie Lakes | C=13 | D=Calhoun | E=6091 | F=South Central Calhoun Comm School District | G=895.6 | H=928.5 | I=926.1 | J=888.3 | K=927.4 | L=925 | M=909.1 | N=906.2 | O=902.4 | P=903.3
+r270: A=10 | B=Grant Wood | C=52 | D=Johnson | E=6093 | F=Solon Comm School District | G=1429.8 | H=1451.3 | I=1442.4 | J=1427.7 | K=1464.7 | L=1451.4 | M=1435 | N=1435.5 | O=1437.2 | P=1441.5
+r271: A=11 | B=Heartland | C=91 | D=Warren | E=6094 | F=Southeast Warren Comm School District | G=531.5 | H=505.7 | I=487.8 | J=488.9 | K=470 | L=451.5 | M=442.1 | N=433.6 | O=428.3 | P=431.7
+r272: A=05 | B=Prairie Lakes | C=40 | D=Hamilton | E=6095 | F=South Hamilton Comm School District | G=631.3 | H=626.7 | I=608.5 | J=609.6 | K=625.2 | L=609.3 | M=604.7 | N=607.1 | O=614.5 | P=615.8
+r273: A=05 | B=Prairie Lakes | C=94 | D=Webster | E=6096 | F=Southeast Valley Community School District | G=1098.8 | H=1093.7 | I=1104.6 | J=1105.1 | K=1045 | L=1030.9 | M=1020.8 | N=1012.8 | O=1010.9 | P=1001.8
+r274: A=13 | B=Green Hills | C=73 | D=Page | E=6097 | F=South Page Comm School District | G=203.1 | H=193.4 | I=197.3 | J=188.3 | K=165.6 | L=162.4 | M=160.1 | N=157.8 | O=156.3 | P=155
+r275: A=07 | B=Central Rivers | C=86 | D=Tama | E=6098 | F=South Tama County | G=1453.4 | H=1447.4 | I=1400.5 | J=1365.4 | K=1328.5 | L=1289.6 | M=1256.3 | N=1223.2 | O=1191.2 | P=1165.9
+r276: A=12 | B=Northwest | C=71 | D=O'Brien | E=6099 | F=South O'Brien  Comm School District | G=546.9 | H=561.5 | I=579 | J=575.8 | K=578.1 | L=592.4 | M=607.7 | N=627 | O=651.4 | P=660.5
+r277: A=01 | B=Keystone | C=96 | D=Winneshiek | E=6100 | F=South Winneshiek Comm School District | G=507.2 | H=516.7 | I=532.9 | J=538.8 | K=518.2 | L=516.4 | M=526.9 | N=537.3 | O=533.8 | P=541.2
+r278: A=11 | B=Heartland | C=77 | D=Polk | E=6101 | F=Southeast Polk Comm School District | G=7024.1 | H=7211 | I=7199.6 | J=7288.6 | K=7299.6 | L=7279.2 | M=7346.5 | N=7338 | O=7401.1 | P=7439.1
+r279: A=05 | B=Prairie Lakes | C=21 | D=Clay | E=6102 | F=Spencer Comm School District | G=2002.4 | H=2025.3 | I=2011.9 | J=1947.2 | K=1863.9 | L=1820 | M=1770.3 | N=1738.6 | O=1692.2 | P=1643.4
+r280: A=05 | B=Prairie Lakes | C=30 | D=Dickinson | E=6120 | F=Spirit Lake Comm School District | G=1145.9 | H=1167.9 | I=1170.7 | J=1149.9 | K=1125.7 | L=1126.8 | M=1130.6 | N=1129.5 | O=1135.4 | P=1119.1
+r281: A=10 | B=Grant Wood | C=57 | D=Linn | E=6138 | F=Springville Comm School District | G=401.1 | H=406.7 | I=411.1 | J=404 | K=403.5 | L=404.6 | M=408.1 | N=397.8 | O=398.4 | P=394.9
+r282: A=13 | B=Green Hills | C=69 | D=Montgomery | E=6165 | F=Stanton Comm School District | G=194.5 | H=197 | I=187.1 | J=198.1 | K=184.2 | L=180.7 | M=178 | N=175.6 | O=173.9 | P=172.4
+r283: A=01 | B=Keystone | C=33 | D=Fayette | E=6175 | F=Starmont Comm School District | G=604.6 | H=584.6 | I=574.9 | J=540 | K=527.9 | L=517.4 | M=493 | N=473.5 | O=458.2 | P=448.7
+r284: A=05 | B=Prairie Lakes | C=11 | D=Buena Vista | E=6219 | F=Storm Lake Comm School District | G=2570.2 | H=2531.7 | I=2582.1 | J=2662 | K=2618.2 | L=2641.2 | M=2620.5 | N=2587.9 | O=2592.5 | P=2590.4
+r285: A=05 | B=Prairie Lakes | C=40 | D=Hamilton | E=6246 | F=Stratford Comm School District | G=126.4 | H=132.8 | I=145.9 | J=137.1 | K=142.1 | L=139.4 | M=137.3 | N=135.4 | O=134.2 | P=133
+r286: A=11 | B=Heartland | C=39 | D=Guthrie | E=6264 | F=West Central Valley Comm School District | G=934.7 | H=947.2 | I=940.8 | J=954.6 | K=938.9 | L=940 | M=950 | N=945 | O=945.2 | P=952
+r287: A=07 | B=Central Rivers | C=09 | D=Bremer | E=6273 | F=Sumner-Fredericksburg Comm School District | G=790.9 | H=769.6 | I=777.3 | J=759 | K=737.3 | L=717.2 | M=713.5 | N=706.8 | O=711.1 | P=699.3
+r288: A=10 | B=Grant Wood | C=16 | D=Cedar | E=6408 | F=Tipton Comm School District | G=848.5 | H=828.7 | I=809.8 | J=756.5 | K=752.7 | L=718.2 | M=685.6 | N=660.9 | O=646.4 | P=626.7
+r289: A=13 | B=Green Hills | C=78 | D=Pottawattamie | E=6453 | F=Treynor Comm School District | G=591.2 | H=575.2 | I=573.3 | J=578.7 | K=593.9 | L=586.4 | M=586.8 | N=576.2 | O=564.7 | P=564
+r290: A=13 | B=Green Hills | C=78 | D=Pottawattamie | E=6460 | F=Tri-Center Comm School District | G=667.1 | H=656.1 | I=655.5 | J=665.7 | K=666.2 | L=650.3 | M=645.6 | N=640 | O=644.4 | P=646.6
+r291: A=15 | B=Great Prairie | C=54 | D=Keokuk | E=6462 | F=Tri-County Comm School District | G=268.4 | H=265.8 | I=256.8 | J=239.8 | K=226.3 | L=222 | M=218.7 | N=215.6 | O=213.6 | P=211.9
+r292: A=07 | B=Central Rivers | C=09 | D=Bremer | E=6471 | F=Tripoli Comm School District | G=382.4 | H=380.7 | I=381.3 | J=383 | K=372.3 | L=371.6 | M=375.2 | N=374.8 | O=379.5 | P=379
+r293: A=01 | B=Keystone | C=96 | D=Winneshiek | E=6509 | F=Turkey Valley Comm School District | G=356.2 | H=354.8 | I=356.3 | J=356.9 | K=365.1 | L=360.6 | M=358.2 | N=366.9 | O=380.5 | P=378
+r294: A=11 | B=Heartland | C=63 | D=Marion | E=6512 | F=Twin Cedars Comm School District | G=317.8 | H=323 | I=314.2 | J=291.8 | K=273.8 | L=268.6 | M=264.6 | N=260.9 | O=258.5 | P=256.4
+r295: A=05 | B=Prairie Lakes | C=46 | D=Humboldt | E=6516 | F=Twin Rivers Comm School District | G=161 | H=160 | I=156 | J=162 | K=152 | L=149.1 | M=146.9 | N=144.8 | O=143.4 | P=142.3
+r296: A=13 | B=Green Hills | C=78 | D=Pottawattamie | E=6534 | F=Underwood Comm School District | G=765.2 | H=764.7 | I=734.3 | J=725.2 | K=706.5 | L=695.3 | M=688.5 | N=657.9 | O=653.4 | P=636.7
+r297: A=07 | B=Central Rivers | C=07 | D=Black Hawk | E=6536 | F=Union Comm School District | G=993.4 | H=965.5 | I=944.8 | J=908.9 | K=915 | L=896 | M=886.1 | N=889.2 | O=886.4 | P=880.4
+r298: A=11 | B=Heartland | C=08 | D=Boone | E=6561 | F=United Comm School District | G=373.3 | H=385.9 | I=363.5 | J=364.7 | K=314.2 | L=308.7 | M=297.4 | N=295.1 | O=285.8 | P=282.5
+r299: A=11 | B=Heartland | C=77 | D=Polk | E=6579 | F=Urbandale Comm School District | G=3424.5 | H=3448 | I=3441.5 | J=3457.3 | K=3339.6 | L=3266.5 | M=3231.2 | N=3192 | O=3147.3 | P=3124.6
+r300: A=15 | B=Great Prairie | C=89 | D=Van Buren | E=6592 | F=Van Buren County Comm School District | G=963.1 | H=967.1 | I=959.7 | J=952.3 | K=945.3 | L=937 | M=947 | N=934.1 | O=922.3 | P=913.2
+r301: A=11 | B=Heartland | C=25 | D=Dallas | E=6615 | F=Van Meter Comm School District | G=858.5 | H=894.5 | I=935.9 | J=960.5 | K=983.8 | L=1009.9 | M=1035.8 | N=1056.7 | O=1090.6 | P=1110.2
+r302: A=13 | B=Green Hills | C=69 | D=Montgomery | E=6651 | F=Villisca Comm School District | G=281 | H=311.1 | I=282 | J=272 | K=278 | L=272.7 | M=268.7 | N=264.9 | O=262.4 | P=260.2
+r303: A=10 | B=Grant Wood | C=06 | D=Benton | E=6660 | F=Vinton-Shellsburg Comm School District | G=1617.2 | H=1621.5 | I=1612.4 | J=1625 | K=1600.6 | L=1583.3 | M=1573.7 | N=1549.2 | O=1532.8 | P=1507.1
+r304: A=15 | B=Great Prairie | C=44 | D=Henry | E=6700 | F=WACO Comm School District | G=477 | H=489.4 | I=459.6 | J=482.9 | K=481.6 | L=470.5 | M=462 | N=457.6 | O=440.2 | P=445.7
+r305: A=05 | B=Prairie Lakes | C=81 | D=Sac | E=6741 | F=East Sac County Comm School District | G=809.4 | H=835.5 | I=844.4 | J=807 | K=787.1 | L=786.2 | M=771.4 | N=767.6 | O=771.9 | P=770
+r306: A=15 | B=Great Prairie | C=58 | D=Louisa | E=6759 | F=Wapello Comm School District | G=544.1 | H=534.4 | I=506.8 | J=523.3 | K=506.3 | L=482.5 | M=478 | N=464.5 | O=464.1 | P=460.6
+r307: A=07 | B=Central Rivers | C=09 | D=Bremer | E=6762 | F=Wapsie Valley Comm School District | G=673.6 | H=657.7 | I=639.9 | J=586.1 | K=598.1 | L=569.4 | M=549.8 | N=542.3 | O=531.9 | P=525.3
+r308: A=10 | B=Grant Wood | C=92 | D=Washington | E=6768 | F=Washington Comm School District | G=1617.2 | H=1626 | I=1648 | J=1610.1 | K=1577 | L=1571.3 | M=1561.7 | N=1558.1 | O=1545.8 | P=1525
+r309: A=07 | B=Central Rivers | C=07 | D=Black Hawk | E=6795 | F=Waterloo Comm School District | G=10679.9 | H=10672.3 | I=10731.7 | J=10812.4 | K=10524.2 | L=10428.8 | M=10360.1 | N=10270.9 | O=10209.8 | P=10175.8
+r310: A=11 | B=Heartland | C=25 | D=Dallas | E=6822 | F=Waukee Comm School District | G=12615.8 | H=13153.9 | I=13674 | J=14016.7 | K=14411.6 | L=14812.1 | M=15222.9 | N=15545.4 | O=15900.8 | P=16197.2
+r311: A=07 | B=Central Rivers | C=09 | D=Bremer | E=6840 | F=Waverly-Shell Rock Comm School District | G=2168.2 | H=2197.8 | I=2183.7 | J=2167.6 | K=2054.9 | L=2001.9 | M=1947.9 | N=1910 | O=1872.4 | P=1829.4
+r312: A=15 | B=Great Prairie | C=93 | D=Wayne | E=6854 | F=Wayne Comm School District | G=576.4 | H=574.5 | I=570.8 | J=548.4 | K=577.2 | L=570.4 | M=564.8 | N=576.2 | O=572.7 | P=569
+r313: A=05 | B=Prairie Lakes | C=40 | D=Hamilton | E=6867 | F=Webster City Comm School District | G=1763.4 | H=1729.2 | I=1756.7 | J=1745.2 | K=1731.4 | L=1722.2 | M=1724.4 | N=1750.5 | O=1777.8 | P=1784.7
+r314: A=05 | B=Prairie Lakes | C=74 | D=Palo Alto | E=6921 | F=West Bend-Mallard Comm School District | G=318 | H=328.1 | I=340.1 | J=329.2 | K=336.4 | L=343.6 | M=348.3 | N=358.9 | O=369.5 | P=381
+r315: A=10 | B=Grant Wood | C=16 | D=Cedar | E=6930 | F=West Branch Comm School District | G=769.4 | H=785.9 | I=779.5 | J=795.9 | K=818.2 | L=811.1 | M=804.3 | N=811.5 | O=812.7 | P=801.8
+r316: A=15 | B=Great Prairie | C=29 | D=Des Moines | E=6937 | F=West Burlington Ind School District | G=426 | H=405 | I=384 | J=386 | K=395 | L=397.6 | M=386.2 | N=384.8 | O=382.5 | P=387
+r317: A=01 | B=Keystone | C=33 | D=Fayette | E=6943 | F=West Central Comm School District | G=255.2 | H=268.2 | I=254.3 | J=265.6 | K=250.6 | L=245.8 | M=242.2 | N=238.9 | O=236.5 | P=234.6
+r318: A=01 | B=Keystone | C=28 | D=Delaware | E=6950 | F=West Delaware County Comm School District | G=1394 | H=1363.5 | I=1327.5 | J=1329.3 | K=1279.4 | L=1253.7 | M=1238.4 | N=1234.1 | O=1215.1 | P=1206.7
+r319: A=11 | B=Heartland | C=77 | D=Polk | E=6957 | F=West Des Moines Comm School District | G=8774.5 | H=8678.6 | I=8614.2 | J=8525.8 | K=8249.4 | L=8080.3 | M=7910.3 | N=7791.6 | O=7707.9 | P=7600.2
+r320: A=01 | B=Keystone | C=31 | D=Dubuque | E=6961 | F=Western Dubuque Comm School District | G=3196.5 | H=3200.2 | I=3189.7 | J=3184.6 | K=3125 | L=3092.7 | M=3072.5 | N=3016.6 | O=2985.9 | P=2984.4
+r321: A=13 | B=Green Hills | C=43 | D=Harrison | E=6969 | F=West Harrison Comm School District | G=350.6 | H=356.3 | I=350.7 | J=335.1 | K=343 | L=340.6 | M=345.3 | N=352.9 | O=350.6 | P=353.2
+r322: A=09 | B=Mississippi Bend | C=70 | D=Muscatine | E=6975 | F=West Liberty Comm School District | G=1235.1 | H=1235.1 | I=1250.4 | J=1236.1 | K=1237.1 | L=1226.7 | M=1194.5 | N=1176.3 | O=1160.3 | P=1145
+r323: A=12 | B=Northwest | C=60 | D=Lyon | E=6983 | F=West Lyon Comm School District | G=934.4 | H=938.4 | I=949.5 | J=947.4 | K=916.2 | L=926 | M=931 | N=931.1 | O=939.2 | P=945.1
+r324: A=07 | B=Central Rivers | C=64 | D=Marshall | E=6985 | F=West Marshall Comm School District | G=813.6 | H=786.7 | I=757.6 | J=729.5 | K=706.9 | L=677.3 | M=664.6 | N=648 | O=630.5 | P=607.8
+r325: A=12 | B=Northwest | C=67 | D=Monona | E=6987 | F=West Monona Comm School District | G=614.8 | H=601.8 | I=578.8 | J=571.9 | K=566.2 | L=561.4 | M=568.8 | N=575.2 | O=587.6 | P=594.9
+r326: A=12 | B=Northwest | C=84 | D=Sioux | E=6990 | F=West Sioux Comm School District | G=809.8 | H=795.1 | I=757.3 | J=733.1 | K=714.5 | L=703.2 | M=695.5 | N=676.9 | O=661.3 | P=649.6
+r327: A=12 | B=Northwest | C=97 | D=Woodbury | E=6992 | F=Westwood Comm School District | G=521.5 | H=531.7 | I=532.9 | J=498.9 | K=489.5 | L=470.5 | M=475 | N=469.5 | O=468.1 | P=469.5
+r328: A=12 | B=Northwest | C=67 | D=Monona | E=7002 | F=Whiting Comm School District | G=193 | H=184.4 | I=192.7 | J=171.7 | K=157.4 | L=154.4 | M=152.2 | N=150 | O=148.6 | P=147.3
+r329: A=10 | B=Grant Wood | C=48 | D=Iowa | E=7029 | F=Williamsburg Comm School District | G=1133.3 | H=1160.2 | I=1151 | J=1104.5 | K=1101.8 | L=1061.9 | M=1053.8 | N=1045.7 | O=1042.8 | P=1015.7
+r330: A=09 | B=Mississippi Bend | C=70 | D=Muscatine | E=7038 | F=Wilton Comm School District | G=843.3 | H=851.9 | I=851.5 | J=815.4 | K=774.2 | L=757.2 | M=732.5 | N=709.8 | O=674.3 | P=656.6
+r331: A=15 | B=Great Prairie | C=44 | D=Henry | E=7047 | F=Winfield-Mt Union Comm School District | G=315.1 | H=306.2 | I=316.6 | J=302.6 | K=305.2 | L=297.7 | M=293.4 | N=284.1 | O=281.9 | P=280.5
+r332: A=11 | B=Heartland | C=61 | D=Madison | E=7056 | F=Winterset Comm School District | G=1702.4 | H=1667.3 | I=1667.8 | J=1645.8 | K=1630.6 | L=1630.11 | M=1644.27 | N=1644.43 | O=1650.84 | P=1634.86
+r333: A=13 | B=Green Hills | C=43 | D=Harrison | E=7092 | F=Woodbine Comm School District | G=478.4 | H=466 | I=507 | J=512.5 | K=532.5 | L=539.4 | M=541.9 | N=547.3 | O=564.7 | P=581
+r334: A=12 | B=Northwest | C=97 | D=Woodbury | E=7098 | F=Woodbury Central Comm School District | G=525.6 | H=516.5 | I=509.2 | J=515.9 | K=517.6 | L=510.5 | M=515.9 | N=510.4 | O=511.9 | P=523.3
+r335: A=11 | B=Heartland | C=25 | D=Dallas | E=7110 | F=Woodward-Granger Comm School District | G=1037.2 | H=1062.9 | I=1078.6 | J=1106.4 | K=1114.3 | L=1134.8 | M=1153.6 | N=1175.3 | O=1188.2 | P=1197.7
+r336: F=State Total | G=485630.4 | H=486475.5 | I=483698.7 | J=480665.4 | K=473329.4 | L=467641.3 | M=463234.9 | N=459143.6 | O=456384.9 | P=453473.8

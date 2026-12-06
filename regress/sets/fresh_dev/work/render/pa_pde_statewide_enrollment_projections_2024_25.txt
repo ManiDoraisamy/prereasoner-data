@@ -1,0 +1,89 @@
+FILE pa_pde_statewide_enrollment_projections_2024_25.xlsx (Excel workbook) with 3 sheet(s): ["Introduction", "Actual Enrollments", "Projected Enrollments"]
+
+### Sheet "Introduction": 20 rows x 1 columns (Excel rows 1..20, columns A..A)
+merged cells: A8:Q11, A3:Q6, A13:Q16
+(whole sheet shown; Excel row numbers)
+r1: A=Pennsylvania Department of Education Statewide Enrollment Projections SY 2024-25
+r2: (blank)
+r3: A=The following enrollment projections are based on the calculation of school district enrol...
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: A=The Grade Progression Model is used to project enrollments for Grades 2-12. Using five yea...
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: A=The modified Enrollment Rate model used birth data supplied by the Pennsylvania Department...
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: A=Questions should be directed to the Office of Data Quality, RA-ddqdatacollection@pa.gov
+r19: (blank)
+r20: A=10/29/25 AM
+
+### Sheet "Actual Enrollments": 30 rows x 15 columns (Excel rows 1..30, columns A..O)
+merged cells: A30:O30
+(whole sheet shown; Excel row numbers)
+r1: A=Actual Pennsylvanian Enrollments, SY 2020-21 through SY 2024-25
+r2: (blank)
+r3: B=K | C=001 | D=002 | E=003 | F=004 | G=005 | H=006 | I=007 | J=008 | K=009 | L=010 | M=011 | N=012 | O=Total
+r4: A=2020 - 2021
+r5: A=Public | B=111305 | C=123467 | D=123919 | E=124929 | F=127342 | G=128084 | H=131909 | I=136863 | J=137310 | K=140893 | L=137280 | M=133221 | N=131166 | O=1687688
+r6: A=PNPE | B=17157 | C=15950 | D=15620 | E=15406 | F=15340 | G=15630 | H=15764 | I=17654 | J=17775 | K=16753 | L=16789 | M=16991 | N=17211 | O=214040
+r7: A=Total | B=128462 | C=139417 | D=139539 | E=140335 | F=142682 | G=143714 | H=147673 | I=154517 | J=155085 | K=157646 | L=154069 | M=150212 | N=148377 | O=1901728
+r8: (blank)
+r9: A=2021 - 2022
+r10: A=Public | B=120214 | C=118372 | D=123326 | E=124052 | F=125067 | G=127477 | H=128475 | I=132764 | J=136449 | K=146494 | L=136186 | M=130574 | N=132212 | O=1681662
+r11: A=PNPE | B=18523 | C=17103 | D=16577 | E=16232 | F=15983 | G=16036 | H=16318 | I=18289 | J=18398 | K=17175 | L=16932 | M=16639 | N=17093 | O=221298
+r12: A=Total | B=138737 | C=135475 | D=139903 | E=140284 | F=141050 | G=143513 | H=144793 | I=151053 | J=154847 | K=163669 | L=153118 | M=147213 | N=149305 | O=1902960
+r13: (blank)
+r14: A=2022 - 2023
+r15: A=Public | B=116977 | C=125177 | D=119962 | E=124505 | F=125145 | G=126148 | H=128311 | I=130073 | J=133415 | K=146134 | L=140500 | M=130454 | N=130866 | O=1677667
+r16: A=PNPE | B=18123 | C=17199 | D=16454 | E=16150 | F=15932 | G=15976 | H=15933 | I=17987 | J=18202 | K=17226 | L=16947 | M=16234 | N=16218 | O=218581
+r17: A=Total | B=135100 | C=142376 | D=136416 | E=140655 | F=141077 | G=142124 | H=144244 | I=148060 | J=151617 | K=163360 | L=157447 | M=146688 | N=147084 | O=1896248
+r18: (blank)
+r19: A=2023 - 2024
+r20: A=Public | B=115679 | C=121084 | D=126469 | E=121338 | F=126020 | G=126557 | H=127645 | I=130125 | J=131119 | K=143165 | L=140880 | M=134090 | N=133022 | O=1677193
+r21: A=PNPE | B=18427 | C=17426 | D=17116 | E=16478 | F=16277 | G=16240 | H=16500 | I=29837 | J=30206 | K=29775 | L=29407 | M=28386 | N=28079 | O=294154
+r22: A=Total | B=134106 | C=138510 | D=143585 | E=137816 | F=142297 | G=142797 | H=144145 | I=159962 | J=161325 | K=172940 | L=170287 | M=162476 | N=161101 | O=1971347
+r23: (blank)
+r24: A=2024 - 2025
+r25: A=Public | B=114387 | C=119579 | D=122361 | E=127861 | F=122938 | G=127462 | H=127970 | I=129641 | J=131439 | K=140762 | L=138510 | M=136162 | N=136107 | O=1675179
+r26: A=PNPE | B=18235 | C=17447 | D=16946 | E=16907 | F=16237 | G=16262 | H=16274 | I=30065 | J=29845 | K=29493 | L=29769 | M=29283 | N=28631 | O=295394
+r27: A=Total | B=132622 | C=137026 | D=139307 | E=144768 | F=139175 | G=143724 | H=144244 | I=159706 | J=161284 | K=170255 | L=168279 | M=165445 | N=164738 | O=1970573
+r28: (blank)
+r29: (blank)
+r30: A=Non-graded elementary and secondary students (PNPE) are prorated across grades before rete...
+
+### Sheet "Projected Enrollments": 27 rows x 15 columns (Excel rows 1..27, columns A..O)
+(whole sheet shown; Excel row numbers)
+r1: A=Projected Pennsylvanian Enrollments, SY 2025-26 through SY 2029-30
+r2: (blank)
+r3: B=K | C=001 | D=002 | E=003 | F=004 | G=005 | H=006 | I=007 | J=008 | K=009 | L=010 | M=011 | N=012 | O=Total
+r4: A=2025 - 2026
+r5: A=Public | B=111619 | C=118958 | D=121169 | E=124166 | F=129818 | G=124343 | H=129286 | I=130318 | J=131188 | K=141028 | L=135677 | M=133700 | N=137776 | O=1669046
+r6: A=PNPE | B=17520 | C=17263 | D=17312 | E=16957 | F=16958 | G=16494 | H=16556 | I=26022 | J=30444 | K=28642 | L=29467 | M=29231 | N=29180 | O=292046
+r7: A=Total | B=129139 | C=136221 | D=138481 | E=141123 | F=146776 | G=140837 | H=145842 | I=156340 | J=161632 | K=169670 | L=165144 | M=162931 | N=166956 | O=1961092
+r8: (blank)
+r9: A=2026 - 2027
+r10: A=Public | B=114232 | C=115960 | D=120537 | E=122977 | F=126064 | G=131306 | H=126141 | I=131640 | J=131947 | K=140895 | L=135942 | M=130949 | N=135221 | O=1663811
+r11: A=PNPE | B=17829 | C=16810 | D=17129 | E=17323 | F=17008 | G=17226 | H=16793 | I=26473 | J=26349 | K=29216 | L=28616 | M=28933 | N=29127 | O=288832
+r12: A=Total | B=132061 | C=132770 | D=137666 | E=140300 | F=143072 | G=148532 | H=142934 | I=158113 | J=158296 | K=170111 | L=164558 | M=159882 | N=164348 | O=1952643
+r13: (blank)
+r14: A=2027 - 2028
+r15: A=Public | B=111794 | C=118959 | D=117509 | E=122317 | F=124864 | G=127513 | H=133181 | I=128466 | J=133304 | K=141747 | L=135837 | M=131314 | N=132477 | O=1659282
+r16: A=PNPE | B=17464 | C=17106 | D=16679 | E=17140 | F=17376 | G=17277 | H=17538 | I=26852 | J=26806 | K=25286 | L=29189 | M=28098 | N=28830 | O=285641
+r17: A=Total | B=129258 | C=136065 | D=134188 | E=139457 | F=142240 | G=144790 | H=150719 | I=155318 | J=160110 | K=167033 | L=165026 | M=159412 | N=161307 | O=1944923
+r18: (blank)
+r19: A=2028 - 2029
+r20: A=Public | B=109199 | C=116322 | D=120593 | E=119262 | F=124200 | G=126305 | H=129352 | I=135606 | J=130091 | K=143177 | L=136671 | M=131223 | N=132858 | O=1654859
+r21: A=PNPE | B=17024 | C=16756 | D=16973 | E=16690 | F=17192 | G=17651 | H=17590 | I=28043 | J=27189 | K=25725 | L=25263 | M=28660 | N=27998 | O=282754
+r22: A=Total | B=126223 | C=133078 | D=137566 | E=135952 | F=141392 | G=143956 | H=146942 | I=163649 | J=157280 | K=168902 | L=161934 | M=159883 | N=160856 | O=1937613
+r23: (blank)
+r24: A=2029 - 2030
+r25: A=Public | B=107811 | C=113543 | D=117925 | E=122435 | F=121119 | G=125617 | H=128091 | I=131735 | J=137300 | K=139684 | L=138077 | M=132051 | N=132794 | O=1648182
+r26: A=PNPE | B=16794 | C=16334 | D=16626 | E=16984 | F=16741 | G=17464 | H=17971 | I=28126 | J=28395 | K=26092 | L=25701 | M=24805 | N=28558 | O=280591
+r27: A=Total | B=124605 | C=129877 | D=134551 | E=139419 | F=137860 | G=143081 | H=146062 | I=159861 | J=165695 | K=165776 | L=163778 | M=156856 | N=161352 | O=1928773

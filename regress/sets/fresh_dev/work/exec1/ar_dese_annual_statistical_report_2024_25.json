@@ -1,0 +1,90 @@
+{
+ "id": "ar_dese_annual_statistical_report_2024_25",
+ "file": "ar_dese_annual_statistical_report_2024_25.xlsx",
+ "questions": [
+  {
+   "question": "Did any Arkansas school district have an actual per pupil expenditure exceeding $25,000 for the 2024/2025 school year?",
+   "sheet": "School Districts",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol = [c for c in df.columns if 'Per Pupil Expenditures' in str(df.iloc[3, c]) and 'Actual' in str(df.iloc[4, c])][0]\ndistricts = df.iloc[6:].copy()\ndistricts = districts[districts[1].astype(str).str.strip().str.lower() != 'totals']\nvals = pd.to_numeric(districts[col], errors='coerce')\nresult = 'yes' if (vals > 25000).any() else 'no'",
+   "qid": "ar_dese_annual_statistical_report_2024_25#1",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between the Rogers School District and the Fayetteville School District, which district had the higher actual total revenue for 2024/2025?",
+   "sheet": "School Districts",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "FAYETTEVILLE SCHOOL DISTRICT",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol_mask = (df.iloc[3].astype(str).str.strip() == 'Revenue') & (df.iloc[4].astype(str).str.contains('Actual', case=False, na=False))\nrev_col = col_mask.idxmax()\n\nrogers_val = float(df.loc[df[1].astype(str).str.contains('ROGERS SCHOOL DISTRICT', case=False, na=False), rev_col].values[0])\nfay_val = float(df.loc[df[1].astype(str).str.contains('FAYETTEVILLE SCHOOL DISTRICT', case=False, na=False), rev_col].values[0])\n\nresult = 'FAYETTEVILLE SCHOOL DISTRICT' if fay_val > rogers_val else 'ROGERS SCHOOL DISTRICT'",
+   "qid": "ar_dese_annual_statistical_report_2024_25#2",
+   "pass1": true,
+   "result": "FAYETTEVILLE SCHOOL DISTRICT",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total 2024/2025 actual adult education revenue received across all school districts that received more than $500,000 from this source?",
+   "sheet": "School Districts",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4257454.48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol = [c for c in df.columns if '25 Adult Education' in str(df.iloc[3, c]) and 'Actual' in str(df.iloc[4, c])][0]\ndistricts = df.iloc[6:].copy()\ndistricts = districts[districts[1].astype(str).str.strip().str.lower() != 'totals']\nvals = pd.to_numeric(districts[col], errors='coerce')\nresult = float(vals[vals > 500000].sum())",
+   "qid": "ar_dese_annual_statistical_report_2024_25#3",
+   "pass1": true,
+   "result": 4257454.4799999995,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average 2024/2025 actual qzab deposit among districts with a non-zero balance",
+   "sheet": "School Districts",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6022205.74",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol = [c for c in df.columns if 'Deposits With Paying Agents' in str(df.iloc[3, c]) and 'Actual' in str(df.iloc[4, c])][0]\ndistricts = df.iloc[6:].copy()\ndistricts = districts[districts[1].astype(str).str.strip().str.lower() != 'totals']\nvals = pd.to_numeric(districts[col], errors='coerce')\nresult = float(vals[vals > 0].mean())",
+   "qid": "ar_dese_annual_statistical_report_2024_25#4",
+   "pass1": true,
+   "result": 6022205.74,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of districts with actual adult ed revenue in 2024/2025",
+   "sheet": "School Districts",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol = [c for c in df.columns if '25 Adult Education' in str(df.iloc[3, c]) and 'Actual' in str(df.iloc[4, c])][0]\ndistricts = df.iloc[6:].copy()\ndistricts = districts[districts[1].astype(str).str.strip().str.lower() != 'totals']\nvals = pd.to_numeric(districts[col], errors='coerce')\nresult = int((vals > 0).sum())",
+   "qid": "ar_dese_annual_statistical_report_2024_25#5",
+   "pass1": true,
+   "result": 9,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "sum of fund 5 capital outlay balances for districts with at least 1m",
+   "sheet": "School Districts",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "22075278.84",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('ar_dese_annual_statistical_report_2024_25.xlsx', sheet_name='School Districts', header=None)\ncol = [c for c in df.columns if '89 Capital Outlay Balance' in str(df.iloc[3, c]) and 'Actual' in str(df.iloc[4, c])][0]\ndistricts = df.iloc[6:].copy()\ndistricts = districts[districts[1].astype(str).str.strip().str.lower() != 'totals']\nvals = pd.to_numeric(districts[col], errors='coerce')\nresult = float(vals[vals >= 1000000].sum())",
+   "qid": "ar_dese_annual_statistical_report_2024_25#6",
+   "pass1": true,
+   "result": 22075278.84,
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

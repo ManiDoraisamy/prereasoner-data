@@ -1,0 +1,48 @@
+{
+ "file": "nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx",
+ "sheets": [
+  {
+   "name": "Table 3 Providers",
+   "rows": 41,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 4 Sources",
+   "rows": 26,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 5 Pgrm & Admin Expend",
+   "rows": 44,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 6 Eligibility History",
+   "rows": 63,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 7 Elig. & Prgm Payments",
+   "rows": 118,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 8 Exp by Type of Service",
+   "rows": 87,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 10 Exp by Service Categ",
+   "rows": 90,
+   "cols": 18,
+   "shown_whole": true
+  }
+ ],
+ "chars": 52537
+}

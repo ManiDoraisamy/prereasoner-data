@@ -1,6 +1,6 @@
 {
- "questions_sha256": "1df5e1d5349609eb13d6a9c6aa8d3df9444e6e16c9d30501ca1568107490352b",
- "covers": "FD-0001 to FD-0208, the first round; the second round (FD-0209 to FD-0352, 2026-11-29) and the third round's find half (FD-0353 to FD-0539, 2026-11-30) have no review and are graded by their keys alone",
+ "questions_sha256": "36681712876e33487689f116fd6a9f2746a9da780ecc7f47fe334bf084f6796a",
+ "covers": "FD-0001 to FD-0208, the first round; the second round (FD-0209 to FD-0352, 2026-11-29), the third round's find half (FD-0353 to FD-0539, 2026-11-30) and the fourth's (FD-0540 to FD-0654, 2026-12-05) have no review and are graded by their keys alone",
  "source": "regress/sets/reviews/2026-11-28/fresh_dev_review.json (its proposals; fresh_dev_review.csv holds the owner's verdict column)",
  "status": "proposed by the review of 2026-11-28, applied 2026-11-28; the owner's verdict overrides: an id removed here is graded by its key alone again",
  "also_accept": {

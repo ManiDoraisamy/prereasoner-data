@@ -1,0 +1,42 @@
+{
+ "file": "or_oha_hospital_financial_summary_2025.xlsx",
+ "sheets": [
+  {
+   "name": "About",
+   "rows": 4,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "FY25 FR-3 Data",
+   "rows": 61,
+   "cols": 32,
+   "shown_whole": true
+  },
+  {
+   "name": "FY24 vs. FY25 YoY Change",
+   "rows": 63,
+   "cols": 40,
+   "shown_whole": true
+  },
+  {
+   "name": "Definitions",
+   "rows": 17,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Hospital Information",
+   "rows": 60,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Release Notes",
+   "rows": 9,
+   "cols": 1,
+   "shown_whole": true
+  }
+ ],
+ "chars": 80708
+}

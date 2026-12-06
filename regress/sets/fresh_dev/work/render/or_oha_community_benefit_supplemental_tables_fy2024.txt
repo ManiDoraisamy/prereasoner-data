@@ -1,0 +1,112 @@
+FILE or_oha_community_benefit_supplemental_tables_fy2024.xlsx (Excel workbook) with 5 sheet(s): ["Data tables", "Spending by category", "Charity care ratio trends", "Direct spending and SDOH trends", "System vs hospital trends"]
+
+### Sheet "Data tables": 18 rows x 9 columns (Excel rows 1..18, columns A..I)
+merged cells: B6:J6, B4:J4
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: B=Fiscal Year 2024 Oregon Hospital Community Benefit Supplemental Data Tables
+r3: (blank)
+r4: B=These data tables accompany the 2024 Oregon Hospital Community Benefit Data Brief and Dash...
+r5: (blank)
+r6: B=This report is based on data received and validated by September 19, 2025. These data are ...
+r7: (blank)
+r8: B=For more information, visit the Hospital Reporting Program website.
+r9: B=Questions or comments, contact HDD.Admin@ODHSOHA.Oregon.gov.
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: I=End of worksheet
+
+### Sheet "Spending by category": 22 rows x 10 columns (Excel rows 1..22, columns A..J)
+(whole sheet shown; Excel row numbers)
+r1: A=Oregon hospital community benefit spending by category, 2024
+r2: (blank)
+r3: A=Top table shows statewide spending trends in all ten reportable categories and the total s...
+r4: A=Table below shows statewide hospital operating expenses and statewide community benefit sp...
+r5: (blank)
+r6: (blank)
+r7: B=Metric | C=2017 | D=2018 | E=2019 | F=2020 | G=2021 | H=2022 | I=2023 | J=2024
+r8: B=Cash and InKind | C=30913000 | D=34472181.5 | E=43269706 | F=29535848 | G=27962966.83 | H=23582053.05 | I=23089673.1 | J=28128212.43
+r9: B=Community Building Activities | C=12076191 | D=10635548.42 | E=11053428 | F=11633684 | G=8977014.2 | H=6458910.96 | I=9205681.345 | J=10101473.86
+r10: B=Community Health Improvement | C=43644866 | D=52240523.38 | E=49280201 | F=94828000 | G=65309683.51 | H=52380840.46 | I=49111648.62 | J=52294350.2
+r11: B=Research | C=63813289 | D=65724013 | E=34016250 | F=24993287 | G=45612963.8 | H=48321882 | I=33814336.8 | J=104318420.2
+r12: B=Health Professions Education | C=216260492 | D=228878462.1 | E=256909805 | F=227868514 | G=257651625 | H=292686024.1 | I=269398759.5 | J=313715856.8
+r13: B=Community Benefit Operations | C=6176252 | D=7799992.894 | E=12637315 | F=10922206 | G=20264364.52 | H=17913300.83 | I=15388486.81 | J=17315133.59
+r14: B=Charity care | C=197448181 | D=233483072.9 | E=276911343 | F=279138782.2 | G=246891327.6 | H=251691730.5 | I=230913339.7 | J=299323625.1
+r15: B=Medicaid | C=763799517 | D=824040226.3 | E=819205283 | F=863289495.2 | G=936526905.6 | H=1124837747 | I=990275539.2 | J=991918510.8
+r16: B=Subsidizied Health Services | C=72988623 | D=72850656.59 | E=76751893 | F=141958745 | G=173288422.6 | H=252597217.3 | I=255375565 | J=308714106.6
+r17: B=Other Public Programs | C=31717996 | D=23020556.42 | E=41543705 | F=59409345 | G=71980681 | H=107891132.1 | I=118018717.3 | J=109698309.2
+r18: B=Total Community Benefit | C=1438838407 | D=1553145233 | E=1621578929 | F=1743577906 | G=1854465955 | H=2178360838 | I=1994591747 | J=2235527999
+r19: B=Total statewide hospitals operating expenses | C=12810747047 | D=13502055645 | E=14139572656 | F=1.454567061e+10 | G=1.554252604e+10 | H=1.740785203e+10 | I=1.850590821e+10 | J=1.9864288e+10
+r20: B=Total community benefit as a percent of statewide operating expenses | C=0.1123149494 | D=0.1150302794 | E=0.1146837297 | F=0.1198692005 | G=0.1193156087 | H=0.1251366817 | I=0.1077813488 | J=0.1125400517
+r21: (blank)
+r22: J=End of worksheet
+
+### Sheet "Charity care ratio trends": 12 rows x 10 columns (Excel rows 1..12, columns A..J)
+merged cells: A3:J4
+(whole sheet shown; Excel row numbers)
+r1: A=Charity care as a ratio trends
+r2: (blank)
+r3: A=Table shows statewide overall spending trend, 2017 - 2024 for charity care: as a percentag...
+r4: (blank)
+r5: (blank)
+r6: B=Metric | C=2017 | D=2018 | E=2019 | F=2020 | G=2021 | H=2022 | I=2023 | J=2024
+r7: B=Charity care as % of total community benefit | C=0.1372274885 | D=0.1503291951 | E=0.1707664906 | F=0.1600953884 | G=0.1331333838 | H=0.1155417992 | I=0.1157697258 | J=0.1338939281
+r8: B=Charity care as % of direct spending | C=0.5295162392 | D=0.5840716738 | E=0.6800932876 | F=0.6982282946 | G=0.5798584459 | H=0.5702859772 | I=0.5772709577 | J=0.5691932665
+r9: B=Charity care as % of operating expense | C=0.0154 | D=0.0173 | E=0.0196 | F=0.0192 | G=0.0159 | H=0.0145 | I=0.0125 | J=0.0151
+r10: B=Statewide total charity care | C=197448181 | D=233483072.9 | E=276911343 | F=279138782.2 | G=246891327.6 | H=251691730.5 | I=230913339.7 | J=299323625.1
+r11: (blank)
+r12: J=End of worksheet
+
+### Sheet "Direct spending and SDOH trends": 16 rows x 10 columns (Excel rows 1..16, columns A..J)
+merged cells: A6:J6, A5:J5, A7:J7, A3:J3
+(whole sheet shown; Excel row numbers)
+r1: A=Direct spending and Social Determinants of Health spending trends
+r2: (blank)
+r3: A=Table shows three key metrics of community benefit spending trends, 2017 - 2024: OHA's two...
+r4: (blank)
+r5: A=Direct spending is the portion of community benefit for proactive actions to improve healt...
+r6: A=Social determinants of health (SDOH) are the social, economic and environmental conditions...
+r7: A=Unreimbursed care is the health care services provided to patients where the hospital was ...
+r8: (blank)
+r9: B=Metric | C=2017 | D=2018 | E=2019 | F=2020 | G=2021 | H=2022 | I=2023 | J=2024
+r10: B=Direct spending | C=372884090 | D=399750721.2 | E=407166705 | F=399781539 | G=425778617.8 | H=441343011.4 | I=400008586.2 | J=525873447.1
+r11: B=Unreimbursed care | C=1065954317 | D=1153394512 | E=1214412224 | F=1343796367 | G=1428687337 | H=1737017827 | I=1594583161 | J=1709654552
+r12: B=Cash and InKind | C=30913000 | D=34472181.5 | E=43269706 | F=29535848 | G=27962966.83 | H=23582053.05 | I=23089673.1 | J=28128212.43
+r13: B=Community Building Activities | C=12076191 | D=10635548.42 | E=11053428 | F=11633684 | G=8977014.2 | H=6458910.96 | I=9205681.345 | J=10101473.86
+r14: B=SDOH | C=42989191 | D=45107729.92 | E=54323134 | F=41169532 | G=36939981.03 | H=30040964.01 | I=32295354.45 | J=38229686.29
+r15: (blank)
+r16: J=End of worksheet
+
+### Sheet "System vs hospital trends": 24 rows x 10 columns (Excel rows 1..24, columns A..J)
+merged cells: A3:J3
+(whole sheet shown; Excel row numbers)
+r1: A=Health system versus individual hospital community benefit trends
+r2: (blank)
+r3: A=Table shows key community benefit spending trends metrics grouped by health system and ind...
+r4: (blank)
+r5: B=Metric | C=2017 | D=2018 | E=2019 | F=2020 | G=2021 | H=2022 | I=2023 | J=2024
+r6: B=Health systems
+r7: B=Direct spending | C=103127219 | D=119087054 | E=132750042 | F=161799991 | G=154347012 | H=135958081.9 | I=150227075 | J=154898341
+r8: B=Unreimbursed care | C=740485287 | D=826023367.3 | E=838267025 | F=924483075 | G=1043655922 | H=1218273849 | I=1112466512 | J=1181963968
+r9: B=Medicaid | C=545460855 | D=607041302.1 | E=569561890 | F=588286771 | G=713722580.4 | H=806387781.1 | I=717855831.7 | J=714985454.9
+r10: B=Subsidized health services | C=31689842 | D=32079036.59 | E=32596756 | F=101796059 | G=114302978.1 | H=170027834.6 | I=155854800 | J=204177216
+r11: B=Total community benefit | C=843612506 | D=945110421.3 | E=971017067 | F=1086283066 | G=1198002934 | H=1354231931 | I=1262693587 | J=1336862309
+r12: B=Individual hospitals
+r13: B=Direct spending | C=269756871 | D=280663667.2 | E=274416663 | F=237981548 | G=271431605.8 | H=305384929.5 | I=249781511.2 | J=370975106.1
+r14: B=Unreimbursed care | C=325469030 | D=327371144.9 | E=376145199 | F=419313292.4 | G=385031415.3 | H=518743977.7 | I=482116649.1 | J=527690584
+r15: B=Medicaid | C=218338662 | D=216998924.2 | E=249643393 | F=275002724.2 | G=222804325.2 | H=318449966 | I=272419707.6 | J=276933056
+r16: B=Subsidized health services | C=41298781 | D=40771620 | E=44155137 | F=40162686 | G=58985444.48 | H=82569382.71 | I=99520764.96 | J=104536890.6
+r17: B=Total community benefit | C=595225901 | D=608034812.2 | E=650561862 | F=657294840.4 | G=656463021.1 | H=824128907.2 | I=731898160.3 | J=898665690.2
+r18: B=Statewide totals
+r19: B=Direct spending | C=372884090 | D=399750721.2 | E=407166705 | F=399781539 | G=425778617.8 | H=441343011.4 | I=400008586.2 | J=525873447.1
+r20: B=Unreimbursed care | C=1065954317 | D=1153394512 | E=1214412224 | F=1343796367 | G=1428687337 | H=1737017827 | I=1594583161 | J=1709654552
+r21: B=Medicaid | C=763799517 | D=824040226.3 | E=819205283 | F=863289495.2 | G=936526905.6 | H=1124837747 | I=990275539.2 | J=991918510.8
+r22: B=Subsidized health services | C=72988623 | D=72850656.59 | E=76751893 | F=141958745 | G=173288422.6 | H=252597217.3 | I=255375565 | J=308714106.6
+r23: B=Total community benefit | C=1438838407 | D=1553145233 | E=1621578929 | F=1743577906 | G=1854465955 | H=2178360838 | I=1994591747 | J=2235527999
+r24: J=End of worksheet

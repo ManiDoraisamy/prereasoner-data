@@ -1,0 +1,469 @@
+FILE hi_dbedt_monthly_economic_indicators_2026_10.xlsx (Excel workbook) with 8 sheet(s): ["MEI 2026-10  ADA2 TOC", "MEI 2026-10 ADA2 SA", "MEI 2026-10 ADA2 State", "MEI 2026-10 ADA2 Hono", "MEI 2026-10 ADA2 Hawaii", "MEI 2026-10 ADA2 Maui", "MEI 2026-10 ADA2 Kauai", "MEI 2026-10 ADA2 FY"]
+
+### Sheet "MEI 2026-10  ADA2 TOC": 10 rows x 2 columns (Excel rows 1..10, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=MONTHLY ECONOMIC INDICATORS: _DECEMBER 2, 2026
+r2: A=MONTH OF OCTOBER 2026
+r3: A=Table | B=Table Name
+r4: A=Seas-Adj. | B=SEASONALLY ADJUSTED EMPLOYMENT AND JOB DATA
+r5: A=State | B=EMPLOYMENT AND JOB DATA:  State
+r6: A=Honolulu | B=EMPLOYMENT AND JOB DATA:  Honolulu
+r7: A=Hawaii | B=EMPLOYMENT AND JOB DATA:  Hawaii County
+r8: A=Maui | B=EMPLOYMENT AND JOB DATA:  Maui County
+r9: A=Kauai | B=EMPLOYMENT AND JOB DATA:  Kauai County
+r10: A=Tax Data, by Fiscal Year | B=TAX DATA, BY FISCAL YEAR:  State and counties
+
+### Sheet "MEI 2026-10 ADA2 SA": 50 rows x 7 columns (Excel rows 1..50, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=SEASONALLY ADJUSTED EMPLOYMENT AND JOB DATA:  DECEMBER 2, 2026
+r2: A=MONTH OF OCTOBER 2026
+r3: A=SERIES for State of Hawaii unless otherwise indicated | B=SEPTEMBER 2026 | C=OCTOBER 2026 | D=Month Percentage Change | E=January 2026 through September 2026 YTD | F=January 2026 through October 2026 YTD | G=YTD Percentage Change
+r4: A=Civilian labor force SA, persons (Level 1) [a] | B=694850 | C=697450 | D=0.374181478 | E=689950 | F=690700 | G=0.1087035292
+r5: A=Civilian employed SA (Level 2) [a] | B=675450 | C=677800 | D=0.347916204 | E=672650 | F=673150 | G=0.07433286256
+r6: A=Civilian unemployed SA (Level 2) [a] | B=19400 | C=19650 | D=1.288659794 | E=17300 | F=17550 | G=1.445086705
+r7: A=Unemployment rate SA [a and b] | B=2.8 | C=2.8 | D=0 | E=2.5 | F=2.5 | G=0
+r8: A=Total non-agriculture wage and salary jobs SA  (Level 1) [a] | B=641800 | C=642800 | D=0.1558117794 | E=643300 | F=643200 | G=-0.01554484688
+r9: A=Mining Logging & Construction (Level 2) | B=40100 | C=40600 | D=1.246882793 | E=41100 | F=41000 | G=-0.2433090024
+r10: A=Manufacturing (Level 2) | B=12500 | C=12600 | D=0.8 | E=12900 | F=12900 | G=0
+r11: A=Durable Goods (Level 3) | B=3300 | C=3400 | D=3.03030303 | E=3400 | F=3400 | G=0
+r12: A=Non-Durable Goods | B=9200 | C=9200 | D=0 | E=9400 | F=9400 | G=0
+r13: A=Trade, Transp. & Utilities (Level 2) | B=115800 | C=115600 | D=-0.1727115717 | E=115800 | F=115800 | G=0
+r14: A=Wholesale Trade (Level 3) | B=17200 | C=17200 | D=0 | E=17400 | F=17400 | G=0
+r15: A=Retail Trade (Level 3) | B=63500 | C=63700 | D=0.3149606299 | E=63800 | F=63800 | G=0
+r16: A=Transportation, Warehousing, & Utilities | B=35100 | C=34700 | D=-1.13960114 | E=34600 | F=34600 | G=0
+r17: A=Information (Level 2) | B=7000 | C=7000 | D=0 | E=7000 | F=7000 | G=0
+r18: A=Financial Activities (Level 2) | B=26500 | C=26300 | D=-0.7547169811 | E=26500 | F=26500 | G=0
+r19: A=Finance & Insurance (Level 3) | B=15000 | C=14900 | D=-0.6666666667 | E=15000 | F=15000 | G=0
+r20: A=Real Estate, Rental & Leasing (Level 3) | B=11500 | C=11400 | D=-0.8695652174 | E=11500 | F=11500 | G=0
+r21: A=Prof. & Business Svcs. (Level 2) | B=72500 | C=72500 | D=0 | E=72700 | F=72700 | G=0
+r22: A=Prof. Scient.& Tech Svcs. (Level 2) | B=26700 | C=26500 | D=-0.7490636704 | E=27200 | F=27100 | G=-0.3676470588
+r23: A=Mgmt of Companies & Enterprises | B=8400 | C=8400 | D=0 | E=8400 | F=8400 | G=0
+r24: A=Admin. & Support & Waste Mgmt & Remediation | B=37400 | C=37600 | D=0.5347593583 | E=37100 | F=37100 | G=0
+r25: A=Educational & Health Services (Level 2) | B=93500 | C=93700 | D=0.2139037433 | E=93300 | F=93300 | G=0
+r26: A=Educational Services (Level 3) | B=14800 | C=15000 | D=1.351351351 | E=14600 | F=14700 | G=0.6849315068
+r27: A=Health Care/Social Assist. (Level 3) | B=78700 | C=78700 | D=0 | E=78600 | F=78700 | G=0.1272264631
+r28: A=Leisure & Hospitality (Level 2) | B=122100 | C=122700 | D=0.4914004914 | E=122000 | F=122100 | G=0.08196721311
+r29: A=Arts, Entert. Recreation (Level 3) | B=13800 | C=14100 | D=2.173913043 | E=13600 | F=13700 | G=0.7352941176
+r30: A=Accommod. & Food Svcs (Level 3) | B=108300 | C=108600 | D=0.2770083102 | E=108400 | F=108400 | G=0
+r31: A=Other Services (Level 2) | B=26800 | C=26700 | D=-0.3731343284 | E=26800 | F=26800 | G=0
+r32: A=Government (Level 2) | B=125000 | C=125100 | D=0.08 | E=125200 | F=125200 | G=0
+r33: A=Federal Gov't (Level 3) | B=32100 | C=32100 | D=0 | E=32400 | F=32300 | G=-0.3086419753
+r34: A=State Gov't (Level 3) | B=73100 | C=73300 | D=0.2735978112 | E=73000 | F=73000 | G=0
+r35: A=Local Gov't (Level 3) | B=19800 | C=19700 | D=-0.5050505051 | E=19900 | F=19800 | G=-0.5025125628
+r36: A=Honolulu Civilian labor force SA, persons  (Level 1) [a] | B=479600 | C=481000 | D=0.2919099249 | E=477150 | F=477550 | G=0.08383108037
+r37: A=Honolulu Civilian employed SA (Level 2) [a] | B=466850 | C=468100 | D=0.2677519546 | E=465750 | F=465950 | G=0.04294149222
+r38: A=Honolulu Civilian unemployed SA (Level 2) [a] | B=12750 | C=12850 | D=0.7843137255 | E=11400 | F=11550 | G=1.315789474
+r39: A=Honolulu Unemployment rate SA [a and b] | B=2.7 | C=2.7 | D=0 | E=2.4 | F=2.4 | G=0
+r40: A=Honolulu Total Job Count | B=459000 | C=461400 | D=0.522875817 | E=461900 | F=461800 | G=-0.02164970773
+r41: A=Maui Civilian labor force SA, persons  (Level 1) [a] | B=83350 | C=83700 | D=0.4199160168 | E=82550 | F=82650 | G=0.1211387038
+r42: A=Maui Civilian employed SA (Level 2) [a] | B=81000 | C=81300 | D=0.3703703704 | E=80350 | F=80450 | G=0.1244555072
+r43: A=Maui Civilian unemployed SA (Level 2) [a] | B=2350 | C=2400 | D=2.127659574 | E=2150 | F=2200 | G=2.325581395
+r44: A=Maui Unemployment rate SA [a and b] | B=2.8 | C=2.8 | D=0 | E=2.6 | F=2.7 | G=0.1
+r45: A=Maui Total Job Count | B=74900 | C=75300 | D=0.5340453939 | E=75000 | F=75100 | G=0.1333333333
+r46: A=[a]  Labor force and job averages are based on monthly rounded data. SA Seasonally Adjuste...
+r47: A=See Hawaii DBEDT <http://dbedt.hawaii.gov/economic/unemployment-statistics/> and <http://d...
+r48: A=[b]  Change represents absolute change in rates rather than percentage change in rates.
+r49: A=Source: Hawaii Department of Business, Economic Development & Tourism and U.S. Bureau of L...
+r50: A=Final tables compiled by Statistics & Data Support Branch, READ, DBEDT
+
+### Sheet "MEI 2026-10 ADA2 State": 67 rows x 7 columns (Excel rows 1..67, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=MONTHLY ECONOMIC INDICATORS: STATE OF HAWAII_NOVEMBER 30, 2026
+r2: A=MONTH OF OCTOBER 2026
+r3: A=Category | B=OCTOBER 2025 | C=OCTOBER 2026 | D=Month Percentage Change | E=January 2025 through October 2025 YTD | F=January 2026 through October 2026 YTD | G=YTD Percentage Change
+r4: A=Civilian labor force NSA, persons  (Level 1) [a] | B=(NA) | C=702250 | D=(NA) | E=(NA) | F=692900 | G=(NA)
+r5: A=Civilian employed NSA (Level 2) [a] | B=(NA) | C=682900 | D=(NA) | E=(NA) | F=674500 | G=(NA)
+r6: A=Civilian unemployed NSA (Level 2) [a] | B=(NA) | C=19350 | D=(NA) | E=(NA) | F=18450 | G=(NA)
+r7: A=Unemployment rate NSA [a and b] | B=(NA) | C=2.8 | D=(NA) | E=(NA) | F=2.7 | G=(NA)
+r8: A=Total wage and salary jobs NSA  (Level 1) [a] | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r9: A=Total non-agriculture wage and salary jobs NSA (Level 2) | B=643000 | C=643000 | D=0 | E=641200 | F=641800 | G=0.09357454772
+r10: A=Private sector (Level 3) | B=517600 | C=517300 | D=-0.05795981453 | E=514700 | F=517200 | G=0.4857198368
+r11: A=Natural Resources, Mining, Constr. (Level 4) | B=40300 | C=40400 | D=0.2481389578 | E=40100 | F=41000 | G=2.244389027
+r12: A=Manufacturing (Level 4) | B=13100 | C=12700 | D=-3.053435115 | E=13000 | F=12800 | G=-1.538461538
+r13: A=Wholesale Trade (Level 4) | B=17300 | C=17200 | D=-0.5780346821 | E=17200 | F=17400 | G=1.162790698
+r14: A=Retail Trade (Level 4) | B=64200 | C=63500 | D=-1.090342679 | E=63900 | F=63400 | G=-0.7824726135
+r15: A=Transportation, Warehousing, & Utilities (Level 4) | B=34700 | C=34900 | D=0.5763688761 | E=35000 | F=34500 | G=-1.428571429
+r16: A=Information (Level 4) | B=7100 | C=7000 | D=-1.408450704 | E=6900 | F=7000 | G=1.449275362
+r17: A=Financial Activities (Level 4) | B=27100 | C=26500 | D=-2.21402214 | E=27000 | F=26400 | G=-2.222222222
+r18: A=Prof. & Business Svcs. (Level 4) | B=72800 | C=72700 | D=-0.1373626374 | E=72600 | F=72500 | G=-0.1377410468
+r19: A=Educational Services (Level 4) | B=14600 | C=15200 | D=4.109589041 | E=14600 | F=14600 | G=0
+r20: A=Health Care/Social Assist. (Level 4) | B=78100 | C=79000 | D=1.152368758 | E=76600 | F=78600 | G=2.610966057
+r21: A=Arts, Entert. Recreation (Level 4) | B=13100 | C=14000 | D=6.870229008 | E=13300 | F=13700 | G=3.007518797
+r22: A=Accommodation (Level 5) | B=40500 | C=40700 | D=0.4938271605 | E=40100 | F=40700 | G=1.496259352
+r23: A=Food Services & Drinking Places (Level 5) | B=67500 | C=67000 | D=-0.7407407407 | E=67300 | F=67600 | G=0.4457652303
+r24: A=Other Services (Level 4) | B=27200 | C=26500 | D=-2.573529412 | E=27200 | F=26900 | G=-1.102941176
+r25: A=Government (Level 3) | B=125400 | C=125700 | D=0.2392344498 | E=126500 | F=124700 | G=-1.422924901
+r26: A=Federal Gov't (Level 4) | B=32900 | C=32300 | D=-1.823708207 | E=35000 | F=32300 | G=-7.714285714
+r27: A=State Gov't (Level 4) | B=73200 | C=73900 | D=0.956284153 | E=72300 | F=72600 | G=0.4149377593
+r28: A=Local Gov't (Level 4) | B=19300 | C=19500 | D=1.03626943 | E=19200 | F=19800 | G=3.125
+r29: A=Agriculture wage and salary jobs NSA (Level 2) (Note 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r30: A=State general fund tax revenues (Level 1) ($1,000) | B=768027.844 | C=(NA) | D=(NA) | E=8008399.063 | F=(NA) | G=(NA)
+r31: A=General excise & use tax rev. (Level 2) ($1,000) | B=394811.319 | C=412816.802 | D=4.56052857 | E=4009220.831 | F=4190962.852 | G=4.533100776
+r32: A=Income-individual ($1,000) (Level 2) | B=260027.69 | C=224159.586 | D=-13.79395556 | E=2595069.514 | F=2590397.04 | G=-0.1800519791
+r33: A=Declaration estimated taxes (Level 4) | B=39370.497 | C=28821.003 | D=-26.79543009 | E=863983.968 | F=894293.931 | G=3.508162661
+r34: A=Payment w/returns (Level 4) | B=51097.097 | C=45727.892 | D=-10.50784744 | E=421450.67 | F=424950.544 | G=0.8304350258
+r35: A=WH tax on wages (Level 4) | B=232442.964 | C=218723.107 | D=-5.902461733 | E=2148332.691 | F=2062320.727 | G=-4.003661271
+r36: A=Refunds ('-' is relative to State) (Level 4) | B=-62882.868 | C=-69112.416 | D=-9.906590138 | E=-838697.815 | F=-791168.162 | G=5.667077238
+r37: A=Transient accommodations tax (Level 2) ($1,000) | B=56890.655 | C=60240.99 | D=5.889077916 | E=703428.791 | F=779158.717 | G=10.7658269
+r38: A=County surcharges ($1,000) (Level 2) [c] | B=48677.733 | C=50042.397 | D=2.803466628 | E=483648.249 | F=497281.8044 | G=2.818898949
+r39: A=Private Building Permits ($1,000) (Level 1) [d and e] | B=237112.0974 | C=277268.2525 | D=16.93551513 | E=3995017.725 | F=3680786.339 | G=-7.865581793
+r40: A=Residential (Level 2) [d and e] | B=83755.69614 | C=93357.77721 | D=11.46439169 | E=2136396.112 | F=1606109.42 | G=-24.82155292
+r41: A=Commercial & industrial (Level 2) [d, e, and f] | B=10084.8 | C=13625.139 | D=35.10569372 | E=461789.4195 | F=593726.0282 | G=28.57073011
+r42: A=Additions & alterations (Level 2) [d, e, and f] | B=143271.6013 | C=170285.3363 | D=18.8549125 | E=1396832.194 | F=1480950.89 | G=6.0221046
+r43: A=Single-family home resales (Level 1) | B=559 | C=500 | D=-10.55456172 | E=5030 | F=5013 | G=-0.337972167
+r44: A=Median selling price (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r45: A=Inventory (aver. units on market) (Level 2) [g] | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r46: A=Condo/Apt/Townhouse units resales (Level 1) | B=567 | C=466 | D=-17.81305115 | E=4995 | F=4835 | G=-3.203203203
+r47: A=Median price (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r48: A=Inventory (aver. units on market) (Level 2) [g] | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r49: A=Total visitor days by air (Level 1) | B=6161545.532 | C=5457969.952 | D=-11.41881653 | E=68826300.53 | F=63924416.51 | G=-7.122108814
+r50: A=Domestic visitor days by air (Level 2) | B=5099785.168 | C=4477044.809 | D=-12.21110966 | E=57675377.86 | F=53379687.65 | G=-7.448048651
+r51: A=International visitor days by air (Level 2) | B=1061760.364 | C=980925.1434 | D=-7.613320584 | E=11150922.67 | F=10544728.86 | G=-5.436265967
+r52: A=Visitor arrivals by air (Level 1) | B=732466.0855 | C=706447.3283 | D=-3.552213241 | E=7902459.305 | F=7957298.469 | G=0.6939506061
+r53: A=Domestic visitors (Level 2) | B=591414.0855 | C=581646.3283 | D=-1.651593615 | E=6558849.305 | F=6679198.469 | G=1.834912782
+r54: A=International visitors (Level 2) | B=141052 | C=124801 | D=-11.52128293 | E=1343610 | F=1278100 | G=-4.875670768
+r55: A=Visitor expenditures by air ($1,000) | B=1730157.348 | C=1577257.294 | D=-8.837349626 | E=17843931.61 | F=18149914.05 | G=1.714770268
+r56: A=[a]  Labor force and job averages are based on monthly rounded data. NSA Not Seasonally Ad...
+r57: A=See Hawaii DBEDT <http://dbedt.hawaii.gov/economic/unemployment-statistics/> and <http://d...
+r58: A=[b]  Change represents absolute change in rates rather than percentage change in rates.
+r59: A=[c]  0.5% added to the general excise tax to pay for O‘ahu‘s mass transit system and took ...
+r60: A=Includes taxpayers who have business activities on Oahu but whose businesses are located o...
+r61: A=[d]  Due transition to MAPPS, Maui County did not issue permits April 1 to April 17, 2022.
+r62: A=[e]  Total includes only residential for Kauai.
+r63: A=[f]  Kauai data unavailable.
+r64: A=[g]  Inventory available only for Honolulu and Maui County.
+r65: A=Source: Hawaii Department of Business, Economic Development and Tourism; Hawaii Department...
+r66: A=Honolulu Board of REALTORS, Hawaii Information Service, Hawaii Realtors, Kauai Board of Re...
+r67: A=Hawaii. Final tables compiled by Statistics & Data Support Branch, READ, DBEDT
+
+### Sheet "MEI 2026-10 ADA2 Hono": 67 rows x 7 columns (Excel rows 1..67, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=MONTHLY ECONOMIC INDICATORS: HONOLULU_NOVEMBER 30, 2026
+r2: A=MONTH OF OCTOBER 2026
+r3: A=SERIES | B=OCTOBER 2025 | C=OCTOBER 2026 | D=Month Percentage Change | E=January 2025 through October 2025 YTD | F=January 2026 through October 2026 YTD | G=YTD Percentage Change
+r4: A=Civilian labor force NSA, persons  (Level 1) [a] | B=(NA) | C=485800 | D=(NA) | E=(NA) | F=478850 | G=(NA)
+r5: A=Civilian employed NSA (Level 2) [a] | B=(NA) | C=473400 | D=(NA) | E=(NA) | F=466650 | G=(NA)
+r6: A=Civilian unemployed NSA (Level 2) [a] | B=(NA) | C=12450 | D=(NA) | E=(NA) | F=12200 | G=(NA)
+r7: A=Unemployment rate NSA [a and b] | B=(NA) | C=2.6 | D=(NA) | E=(NA) | F=2.6 | G=(NA)
+r8: A=Total wage and salary jobs NSA  (Level 1) [a] | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r9: A=Total non-agriculture wage and salary jobs NSA (Level 2) | B=463300 | C=462200 | D=-0.237427153 | E=461300 | F=460700 | G=-0.1300672014
+r10: A=Private sector (Level 3) | B=367400 | C=366500 | D=-0.2449646162 | E=364100 | F=365800 | G=0.4669046965
+r11: A=Natural Resources, Mining, Constr. (Level 4) | B=28800 | C=28700 | D=-0.3472222222 | E=28900 | F=29400 | G=1.730103806
+r12: A=Manufacturing (Level 4) | B=9900 | C=9600 | D=-3.03030303 | E=9700 | F=9700 | G=0
+r13: A=Wholesale Trade (Level 4) | B=13700 | C=13600 | D=-0.7299270073 | E=13600 | F=13800 | G=1.470588235
+r14: A=Retail Trade (Level 4) | B=41500 | C=41300 | D=-0.4819277108 | E=41400 | F=41000 | G=-0.9661835749
+r15: A=Transportation, Warehousing, & Utilities (Level 4) | B=25700 | C=25800 | D=0.3891050584 | E=25800 | F=25600 | G=-0.7751937984
+r16: A=Information (Level 4) | B=5700 | C=5600 | D=-1.754385965 | E=5600 | F=5700 | G=1.785714286
+r17: A=Financial Activities (Level 4) | B=20800 | C=20200 | D=-2.884615385 | E=20600 | F=20100 | G=-2.427184466
+r18: A=Prof. & Business Svcs. (Level 4) | B=56600 | C=56900 | D=0.5300353357 | E=56200 | F=56400 | G=0.3558718861
+r19: A=Educational Services (Level 4) | B=11700 | C=12400 | D=5.982905983 | E=11600 | F=11700 | G=0.8620689655
+r20: A=Health Care/Social Assist. (Level 4) | B=58700 | C=59200 | D=0.8517887564 | E=57500 | F=58800 | G=2.260869565
+r21: A=Arts, Entert. Recreation (Level 4) | B=8300 | C=9000 | D=8.43373494 | E=8300 | F=8600 | G=3.614457831
+r22: A=Accommodation (Level 5) | B=18600 | C=18700 | D=0.5376344086 | E=18300 | F=18700 | G=2.18579235
+r23: A=Food Services & Drinking Places (Level 5) | B=47200 | C=45800 | D=-2.966101695 | E=46400 | F=46400 | G=0
+r24: A=Other Services (Level 4) | B=20200 | C=19700 | D=-2.475247525 | E=20200 | F=20000 | G=-0.9900990099
+r25: A=Government (Level 3) | B=95900 | C=95700 | D=-0.2085505735 | E=97100 | F=94900 | G=-2.265705458
+r26: A=Federal Gov't (Level 4) | B=30400 | C=29800 | D=-1.973684211 | E=32300 | F=29800 | G=-7.73993808
+r27: A=State Gov't (Level 4) | B=53400 | C=53800 | D=0.7490636704 | E=52700 | F=52700 | G=0
+r28: A=Local Gov't (Level 4) | B=12100 | C=12100 | D=0 | E=12100 | F=12400 | G=2.479338843
+r29: A=Agriculture wage and salary jobs NSA (Level 2) (Note 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r30: A=State general fund tax revenues | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r31: A=General excise & use tax rev. ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r32: A=Income-individual ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r33: A=Declaration estimated taxes (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r34: A=Payment w/returns (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r35: A=WH tax on wages (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r36: A=Refunds ('-' is relative to State) (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r37: A=Transient accommodations tax ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r38: A=County surcharges ($1,000) (Level 1) [c] | B=32100.128 | C=33567.649 | D=4.571698281 | E=310004.5131 | F=315311.4207 | G=1.711880765
+r39: A=Private Building Permits ($1,000) (Level 1) [d and e] | B=136818.5006 | C=187392.9817 | D=36.9646509 | E=2493416.116 | F=2459376.652 | G=-1.365173825
+r40: A=Residential (Level 2) [d and e] | B=31838.2376 | C=33323.668 | D=4.665554729 | E=1195551.746 | F=884084.1252 | G=-26.05220742
+r41: A=Commercial & industrial (Level 2) [d, e, and f] | B=560 | C=13200.139 | D=2257.167679 | E=220871.3935 | F=473678.7078 | G=114.459057
+r42: A=Additions & alterations (Level 2) [d, e, and f] | B=104420.263 | C=140869.1747 | D=34.90597578 | E=1076992.977 | F=1101613.819 | G=2.286072673
+r43: A=Single-family home resales (Level 1) | B=261 | C=239 | D=-8.429118774 | E=2379 | F=2482 | G=4.329550231
+r44: A=Median selling price (Level 2) | B=1162500 | C=1150000 | D=-1.075268817 | E=1150000 | F=1180000 | G=2.608695652
+r45: A=Inventory (aver. units on market) (Level 2) [g] | B=775 | C=805 | D=3.870967742 | E=793.4 | F=738.8888889 | G=-6.8705711
+r46: A=Condo/Apt/Townhouse units resales (Level 1) | B=443 | C=339 | D=-23.47629797 | E=3732 | F=3548 | G=-4.930332262
+r47: A=Median price (Level 2) | B=535000 | C=499000 | D=-6.728971963 | E=510000 | F=510000 | G=0
+r48: A=Inventory (aver. units on market) (Level 2) [g] | B=2341 | C=2506 | D=7.04826997 | E=2369.9 | F=2402.222222 | G=1.363864392
+r49: A=Total visitor days by air (Level 1) | B=2997129.129 | C=2652151.252 | D=-11.51027742 | E=32948176.56 | F=32014907.44 | G=-2.832536499
+r50: A=Domestic visitor days by air (Level 2) | B=2147038.836 | C=1901303.945 | D=-11.44529322 | E=24383491.51 | F=23885208.91 | G=-2.043524408
+r51: A=International visitor days by air (Level 2) | B=850090.2938 | C=750847.3066 | D=-11.6744054 | E=8564685.051 | F=8129698.525 | G=-5.078838554
+r52: A=Visitor arrivals by air (Level 1) | B=454554.3181 | C=416863.8087 | D=-8.291750381 | E=4740255.936 | F=4692077.115 | G=-1.016375939
+r53: A=Domestic visitors (Level 2) | B=321013.8788 | C=302025.3523 | D=-5.91517306 | E=3522429.515 | F=3505166.07 | G=-0.4901004945
+r54: A=International visitors (Level 2) | B=133540.4393 | C=114838.4564 | D=-14.00473372 | E=1217826.421 | F=1186911.045 | G=-2.538570012
+r55: A=Visitor expenditures by air ($1,000) | B=746553.449 | C=687927.1921 | D=-7.852921579 | E=7849363.178 | F=8147656.351 | G=3.800221315
+r56: A=[a]  Labor force and job averages are based on monthly rounded data. NSA Not Seasonally Ad...
+r57: A=See Hawaii DBEDT <http://dbedt.hawaii.gov/economic/unemployment-statistics/> and <http://d...
+r58: A=[b]  Change represents absolute change in rates rather than percentage change in rates.
+r59: A=[c]  0.5% added to the general excise tax to pay for O‘ahu‘s mass transit system and took ...
+r60: A=Includes taxpayers who have business activities on Oahu but whose businesses are located o...
+r61: A=[d]  Due transition to MAPPS, Maui County did not issue permits April 1 to April 17, 2022.
+r62: A=[e]  Total includes only residential for Kauai.
+r63: A=[f]  Kauai data unavailable.
+r64: A=[g]  Inventory available only for Honolulu and Maui County.
+r65: A=Source: Hawaii Department of Business, Economic Development and Tourism; Hawaii Department...
+r66: A=Honolulu Board of REALTORS, Hawaii Information Service, Hawaii Realtors, Kauai Board of Re...
+r67: A=Hawaii. Final tables compiled by Statistics & Data Support Branch, READ, DBEDT
+
+### Sheet "MEI 2026-10 ADA2 Hawaii": 67 rows x 7 columns (Excel rows 1..67, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=MONTHLY ECONOMIC INDICATORS: HAWAII COUNTY_NOVEMBER 30, 2026
+r2: A=MONTH OF OCTOBER 2026
+r3: A=SERIES | B=OCTOBER 2025 | C=OCTOBER 2026 | D=Month Percentage Change | E=January 2025 through October 2025 YTD | F=January 2026 through October 2026 YTD | G=YTD Percentage Change
+r4: A=Civilian labor force NSA, persons  (Level 1) (Note 1) | B=(NA) | C=94100 | D=(NA) | E=(NA) | F=92900 | G=(NA)
+r5: A=Civilian employed NSA (Level 2) (Note 1) | B=(NA) | C=91300 | D=(NA) | E=(NA) | F=90050 | G=(NA)
+r6: A=Civilian unemployed NSA (Level 2) (Note 1) | B=(NA) | C=2850 | D=(NA) | E=(NA) | F=2900 | G=(NA)
+r7: A=Unemployment rate NSA [a and b] | B=(NA) | C=3 | D=(NA) | E=(NA) | F=3.1 | G=(NA)
+r8: A=Total wage and salary jobs NSA  (Level 1) (Note 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r9: A=Total non-agriculture wage and salary jobs NSA (Level 2) | B=73000 | C=73800 | D=1.095890411 | E=72800 | F=73200 | G=0.5494505495
+r10: A=Private sector (Level 3) | B=57500 | C=58100 | D=1.043478261 | E=57500 | F=57700 | G=0.347826087
+r11: A=Natural Resources, Mining, Constr. (Level 4) | B=4200 | C=4200 | D=0 | E=4100 | F=4200 | G=2.43902439
+r12: A=Manufacturing (Level 4) | B=1600 | C=1600 | D=0 | E=1700 | F=1600 | G=-5.882352941
+r13: A=Wholesale Trade (Level 4) | B=1800 | C=1800 | D=0 | E=1800 | F=1800 | G=0
+r14: A=Retail Trade (Level 4) | B=10200 | C=10200 | D=0 | E=10100 | F=10200 | G=0.9900990099
+r15: A=Transportation, Warehousing, & Utilities (Level 4) | B=3300 | C=3200 | D=-3.03030303 | E=3300 | F=3200 | G=-3.03030303
+r16: A=Information (Level 4) | B=700 | C=600 | D=-14.28571429 | E=600 | F=600 | G=0
+r17: A=Financial Activities (Level 4) | B=2600 | C=2600 | D=0 | E=2600 | F=2600 | G=0
+r18: A=Prof. & Business Svcs. (Level 4) | B=6200 | C=6000 | D=-3.225806452 | E=6200 | F=6100 | G=-1.612903226
+r19: A=Educational Services (Level 4) | B=1300 | C=1300 | D=0 | E=1400 | F=1300 | G=-7.142857143
+r20: A=Health Care/Social Assist. (Level 4) | B=8300 | C=8500 | D=2.409638554 | E=8100 | F=8400 | G=3.703703704
+r21: A=Arts, Entert. Recreation (Level 4) | B=1700 | C=1600 | D=-5.882352941 | E=1700 | F=1700 | G=0
+r22: A=Accommodation (Level 5) | B=6400 | C=6500 | D=1.5625 | E=6500 | F=6500 | G=0
+r23: A=Food Services & Drinking Places (Level 5) | B=6700 | C=7200 | D=7.462686567 | E=6900 | F=7000 | G=1.449275362
+r24: A=Other Services (Level 4) | B=2500 | C=2500 | D=0 | E=2500 | F=2500 | G=0
+r25: A=Government (Level 3) | B=15500 | C=15700 | D=1.290322581 | E=15400 | F=15500 | G=0.6493506494
+r26: A=Federal Gov't (Level 4) | B=1300 | C=1200 | D=-7.692307692 | E=1400 | F=1200 | G=-14.28571429
+r27: A=State Gov't (Level 4) | B=11300 | C=11600 | D=2.654867257 | E=11100 | F=11300 | G=1.801801802
+r28: A=Local Gov't (Level 4) | B=2900 | C=2900 | D=0 | E=2800 | F=2900 | G=3.571428571
+r29: A=Agriculture wage and salary jobs NSA (Level 2) (Note 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r30: A=State general fund tax revenues | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r31: A=General excise & use tax rev. ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r32: A=Income-individual ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r33: A=Declaration estimated taxes (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r34: A=Payment w/returns (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r35: A=WH tax on wages (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r36: A=Refunds ('-' is relative to State) (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r37: A=Transient accommodations tax ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r38: A=County surcharges ($1,000) (Level 1) (Note 3) | B=6397.771 | C=6365.033 | D=-0.5117094688 | E=65672.46965 | F=69334.96605 | G=5.576912852
+r39: A=Private Building Permits ($1,000) (Level 1) [d and e] | B=64777.1398 | C=57524.05882 | D=-11.19697628 | E=801251.8659 | F=710210.482 | G=-11.36239274
+r40: A=Residential (Level 2) [d and e] | B=24774.17754 | C=35580.21021 | D=43.61812881 | E=499351.9422 | F=390790.8538 | G=-21.74039575
+r41: A=Commercial & industrial (Level 2) [d, e, and f] | B=8942.8 | C=0 | D=(NA) | E=72731.999 | F=52133.658 | G=-28.32087841
+r42: A=Additions & alterations (Level 2) [d, e, and f] | B=31060.16226 | C=21943.84861 | D=-29.35050234 | E=229167.9246 | F=267285.9702 | G=16.63323769
+r43: A=Single-family home resales (Level 1) | B=187 | C=171 | D=-8.556149733 | E=1715 | F=1646 | G=-4.023323615
+r44: A=Median selling price (Level 2) | B=498000 | C=509000 | D=2.208835341 | E=555000 | F=550000 | G=-0.9009009009
+r45: A=Inventory (aver. units on market) (Level 2) [g] | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r46: A=Condo/Apt/Townhouse units resales (Level 1) | B=39 | C=38 | D=-2.564102564 | E=445 | F=417 | G=-6.292134831
+r47: A=Median price (Level 2) | B=615000 | C=535000 | D=-13.00813008 | E=630000 | F=615000 | G=-2.380952381
+r48: A=Inventory (aver. units on market) (Level 2) [g] | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r49: A=Total visitor days by air (Level 1) | B=928319.8815 | C=835139.5509 | D=-10.03752397 | E=10740295.36 | F=9370131.889 | G=-12.75722335
+r50: A=Domestic visitor days by air (Level 2) | B=841003.9866 | C=753573.0761 | D=-10.39601618 | E=9826270.912 | F=8620936.282 | G=-12.26645021
+r51: A=International visitor days by air (Level 2) | B=87315.89488 | C=81566.4748 | D=-6.584620233 | E=914024.4452 | F=749195.6071 | G=-18.03330742
+r52: A=Visitor arrivals by air (Level 1) | B=126593.0468 | C=128041.8644 | D=1.144468603 | E=1427915.374 | F=1451070.44 | G=1.621599332
+r53: A=Domestic visitors (Level 2) | B=108070.456 | C=110584.6244 | D=2.326416046 | E=1255615.749 | F=1290814.877 | G=2.803335993
+r54: A=International visitors (Level 2) | B=18522.59077 | C=17457.24001 | D=-5.751629293 | E=172299.6254 | F=160255.5634 | G=-6.990184697
+r55: A=Visitor expenditures by air ($1,000) | B=258030.8508 | C=230929.6034 | D=-10.50310351 | E=2586387.259 | F=2544444.647 | G=-1.621667895
+r56: A=[a]  Labor force and job averages are based on monthly rounded data. NSA Not Seasonally Ad...
+r57: A=See Hawaii DBEDT <http://dbedt.hawaii.gov/economic/unemployment-statistics/> and <http://d...
+r58: A=[b]  Change represents absolute change in rates rather than percentage change in rates.
+r59: A=[c]  0.5% added to the general excise tax to pay for O‘ahu‘s mass transit system and took ...
+r60: A=Includes taxpayers who have business activities on Oahu but whose businesses are located o...
+r61: A=[d]  Due transition to MAPPS, Maui County did not issue permits April 1 to April 17, 2022.
+r62: A=[e]  Total includes only residential for Kauai.
+r63: A=[f]  Kauai data unavailable.
+r64: A=[g]  Inventory available only for Honolulu and Maui County.
+r65: A=Source: Hawaii Department of Business, Economic Development and Tourism; Hawaii Department...
+r66: A=Honolulu Board of REALTORS, Hawaii Information Service, Hawaii Realtors, Kauai Board of Re...
+r67: A=Hawaii. Final tables compiled by Statistics & Data Support Branch, READ, DBEDT
+
+### Sheet "MEI 2026-10 ADA2 Maui": 67 rows x 7 columns (Excel rows 1..67, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=MONTHLY ECONOMIC INDICATORS: MAUI COUNTY_NOVEMBER 30, 2026
+r2: A=MONTH OF OCTOBER 2026
+r3: A=SERIES | B=OCTOBER 2025 | C=OCTOBER 2026 | D=Month Percentage Change | E=January 2025 through October 2025 YTD | F=January 2026 through October 2026 YTD | G=YTD Percentage Change
+r4: A=Civilian labor force NSA, persons  (Level 1) (Note 1) | B=(NA) | C=83950 | D=(NA) | E=(NA) | F=83100 | G=(NA)
+r5: A=Civilian employed NSA (Level 2) (Note 1) | B=(NA) | C=81600 | D=(NA) | E=(NA) | F=80850 | G=(NA)
+r6: A=Civilian unemployed NSA (Level 2) (Note 1) | B=(NA) | C=2350 | D=(NA) | E=(NA) | F=2300 | G=(NA)
+r7: A=Unemployment rate NSA [a and b] | B=(NA) | C=2.8 | D=(NA) | E=(NA) | F=2.7 | G=(NA)
+r8: A=Total wage and salary jobs NSA  (Level 1) (Note 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r9: A=Total non-agriculture wage and salary jobs NSA (Level 2) | B=74200 | C=74800 | D=0.8086253369 | E=73900 | F=75000 | G=1.48849797
+r10: A=Private sector (Level 3) | B=65100 | C=65700 | D=0.9216589862 | E=65000 | F=65900 | G=1.384615385
+r11: A=Natural Resources, Mining, Constr. (Level 4) | B=5000 | C=5100 | D=2 | E=4900 | F=5100 | G=4.081632653
+r12: A=Manufacturing (Level 4) | B=1000 | C=1000 | D=0 | E=1000 | F=1000 | G=0
+r13: A=Wholesale Trade (Level 4) | B=1400 | C=1400 | D=0 | E=1400 | F=1400 | G=0
+r14: A=Retail Trade (Level 4) | B=8500 | C=8500 | D=0 | E=8500 | F=8500 | G=0
+r15: A=Transportation, Warehousing, & Utilities (Level 4) | B=4000 | C=4100 | D=2.5 | E=4100 | F=4000 | G=-2.43902439
+r16: A=Information (Level 4) | B=500 | C=500 | D=0 | E=500 | F=500 | G=0
+r17: A=Financial Activities (Level 4) | B=2700 | C=2600 | D=-3.703703704 | E=2700 | F=2700 | G=0
+r18: A=Prof. & Business Svcs. (Level 4) | B=7100 | C=7200 | D=1.408450704 | E=7100 | F=7100 | G=0
+r19: A=Educational Services (Level 4) | B=1300 | C=1300 | D=0 | E=1300 | F=1300 | G=0
+r20: A=Health Care/Social Assist. (Level 4) | B=8300 | C=8400 | D=1.204819277 | E=8200 | F=8300 | G=1.219512195
+r21: A=Arts, Entert. Recreation (Level 4) | B=2100 | C=2200 | D=4.761904762 | E=2000 | F=2300 | G=15
+r22: A=Accommodation (Level 5) | B=10800 | C=10800 | D=0 | E=10700 | F=10900 | G=1.869158879
+r23: A=Food Services & Drinking Places (Level 5) | B=9100 | C=9400 | D=3.296703297 | E=9300 | F=9500 | G=2.150537634
+r24: A=Other Services (Level 4) | B=3300 | C=3200 | D=-3.03030303 | E=3300 | F=3300 | G=0
+r25: A=Government (Level 3) | B=9100 | C=9100 | D=0 | E=9000 | F=9100 | G=1.111111111
+r26: A=Federal Gov't (Level 4) | B=800 | C=800 | D=0 | E=800 | F=800 | G=0
+r27: A=State Gov't (Level 4) | B=5400 | C=5400 | D=0 | E=5300 | F=5300 | G=0
+r28: A=Local Gov't (Level 4) | B=2900 | C=2900 | D=0 | E=2800 | F=3000 | G=7.142857143
+r29: A=Agriculture wage and salary jobs NSA (Level 2) (Note 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r30: A=State general fund tax revenues | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r31: A=General excise & use tax rev. ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r32: A=Income-individual ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r33: A=Declaration estimated taxes (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r34: A=Payment w/returns (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r35: A=WH tax on wages (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r36: A=Refunds ('-' is relative to State) (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r37: A=Transient accommodations tax ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r38: A=County surcharges ($1,000) (Level 1) (Note 3) | B=6844.513 | C=7296.326 | D=6.601097843 | E=74774.59301 | F=78667.80418 | G=5.206596269
+r39: A=Private Building Permits ($1,000) (Level 1) [d and e] | B=32216.831 | C=22941.663 | D=-28.78982107 | E=607687.0177 | F=412260.9268 | G=-32.15900376
+r40: A=Residential (Level 2) [d and e] | B=23843.655 | C=15044.35 | D=-36.90417849 | E=348829.6977 | F=232296.1633 | G=-33.40699921
+r41: A=Commercial & industrial (Level 2) [d, e, and f] | B=582 | C=425 | D=-26.97594502 | E=168186.027 | F=67913.66244 | G=-59.61991394
+r42: A=Additions & alterations (Level 2) [d, e, and f] | B=7791.176 | C=7472.313 | D=-4.092617084 | E=90671.29303 | F=112051.1011 | G=23.5794675
+r43: A=Single-family home resales (Level 1) | B=64 | C=59 | D=-7.8125 | E=591 | F=596 | G=0.8460236887
+r44: A=Median selling price (Level 2) | B=1245000 | C=1179000 | D=-5.301204819 | E=1300000 | F=1211500 | G=-6.807692308
+r45: A=Inventory (aver. units on market) (Level 2) [g] | B=445 | C=445 | D=0 | E=440.3 | F=464.6 | G=5.518964342
+r46: A=Condo/Apt/Townhouse units resales (Level 1) | B=61 | C=68 | D=11.47540984 | E=573 | F=688 | G=20.06980803
+r47: A=Median price (Level 2) | B=637500 | C=634500 | D=-0.4705882353 | E=700000 | F=651250 | G=-6.964285714
+r48: A=Inventory (aver. units on market) (Level 2) [g] | B=852 | C=818 | D=-3.990610329 | E=872.6 | F=901.4 | G=3.30048132
+r49: A=Total visitor days by air (Level 1) | B=1484355.614 | C=(NA) | D=(NA) | E=16433286.32 | F=(NA) | G=(NA)
+r50: A=Domestic visitor days by air (Level 2) | B=1379601.518 | C=(NA) | D=(NA) | E=15088980.02 | F=(NA) | G=(NA)
+r51: A=International visitor days by air (Level 2) | B=104754.0964 | C=(NA) | D=(NA) | E=1344306.308 | F=(NA) | G=(NA)
+r52: A=Visitor arrivals by air (Level 1) | B=194672.2477 | C=(NA) | D=(NA) | E=2123264.678 | F=(NA) | G=(NA)
+r53: A=Domestic visitors (Level 2) | B=177711.355 | C=(NA) | D=(NA) | E=1933411.104 | F=(NA) | G=(NA)
+r54: A=International visitors (Level 2) | B=16960.89276 | C=(NA) | D=(NA) | E=189853.5732 | F=(NA) | G=(NA)
+r55: A=Visitor expenditures by air ($1,000) | B=496867.2091 | C=(NA) | D=(NA) | E=4974384.543 | F=(NA) | G=(NA)
+r56: A=[a]  Labor force and job averages are based on monthly rounded data. NSA Not Seasonally Ad...
+r57: A=See Hawaii DBEDT <http://dbedt.hawaii.gov/economic/unemployment-statistics/> and <http://d...
+r58: A=[b]  Change represents absolute change in rates rather than percentage change in rates.
+r59: A=[c]  0.5% added to the general excise tax to pay for O‘ahu‘s mass transit system and took ...
+r60: A=Includes taxpayers who have business activities on Oahu but whose businesses are located o...
+r61: A=[d]  Due transition to MAPPS, Maui County did not issue permits April 1 to April 17, 2022.
+r62: A=[e]  Total includes only residential for Kauai.
+r63: A=[f]  Kauai data unavailable.
+r64: A=[g]  Inventory available only for Honolulu and Maui County.
+r65: A=Source: Hawaii Department of Business, Economic Development and Tourism; Hawaii Department...
+r66: A=Honolulu Board of REALTORS, Hawaii Information Service, Hawaii Realtors, Kauai Board of Re...
+r67: A=Hawaii. Final tables compiled by Statistics & Data Support Branch, READ, DBEDT
+
+### Sheet "MEI 2026-10 ADA2 Kauai": 67 rows x 7 columns (Excel rows 1..67, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=MONTHLY ECONOMIC INDICATORS: KAUAI COUNTY_NOVEMBER 30, 2026
+r2: A=MONTH OF OCTOBER 2026
+r3: A=SERIES | B=OCTOBER 2025 | C=OCTOBER 2026 | D=Month Percentage Change | E=January 2025 through October 2025 YTD | F=January 2026 through October 2026 YTD | G=YTD Percentage Change
+r4: A=Civilian labor force NSA, persons  (Level 1) (Note 1) | B=(NA) | C=38400 | D=(NA) | E=(NA) | F=38050 | G=(NA)
+r5: A=Civilian employed NSA (Level 2) (Note 1) | B=(NA) | C=36650 | D=(NA) | E=(NA) | F=36950 | G=(NA)
+r6: A=Civilian unemployed NSA (Level 2) (Note 1) | B=(NA) | C=1750 | D=(NA) | E=(NA) | F=1100 | G=(NA)
+r7: A=Unemployment rate NSA [a and b] | B=(NA) | C=4.5 | D=(NA) | E=(NA) | F=2.9 | G=(NA)
+r8: A=Total wage and salary jobs NSA  (Level 1) (Note 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r9: A=Total non-agriculture wage and salary jobs NSA (Level 2) | B=33000 | C=32300 | D=-2.121212121 | E=33000 | F=33000 | G=0
+r10: A=Private sector (Level 3) | B=27900 | C=27200 | D=-2.508960573 | E=27900 | F=27900 | G=0
+r11: A=Natural Resources, Mining, Constr. (Level 4) | B=2300 | C=2400 | D=4.347826087 | E=2200 | F=2300 | G=4.545454545
+r12: A=Manufacturing (Level 4) | B=600 | C=500 | D=-16.66666667 | E=600 | F=600 | G=0
+r13: A=Wholesale Trade (Level 4) | B=500 | C=500 | D=0 | E=500 | F=500 | G=0
+r14: A=Retail Trade (Level 4) | B=3800 | C=3800 | D=0 | E=3800 | F=3800 | G=0
+r15: A=Transportation, Warehousing, & Utilities (Level 4) | B=1800 | C=1800 | D=0 | E=1800 | F=1800 | G=0
+r16: A=Information (Level 4) | B=200 | C=200 | D=0 | E=200 | F=200 | G=0
+r17: A=Financial Activities (Level 4) | B=1100 | C=1100 | D=0 | E=1100 | F=1100 | G=0
+r18: A=Prof. & Business Svcs. (Level 4) | B=2900 | C=2900 | D=0 | E=3000 | F=3000 | G=0
+r19: A=Educational Services (Level 4) | B=300 | C=300 | D=0 | E=300 | F=300 | G=0
+r20: A=Health Care/Social Assist. (Level 4) | B=2800 | C=2800 | D=0 | E=2700 | F=2800 | G=3.703703704
+r21: A=Arts, Entert. Recreation (Level 4) | B=1200 | C=1100 | D=-8.333333333 | E=1200 | F=1300 | G=8.333333333
+r22: A=Accommodation (Level 5) | B=4700 | C=4400 | D=-6.382978723 | E=4600 | F=4600 | G=0
+r23: A=Food Services & Drinking Places (Level 5) | B=4500 | C=4300 | D=-4.444444444 | E=4700 | F=4500 | G=-4.255319149
+r24: A=Other Services (Level 4) | B=1200 | C=1300 | D=8.333333333 | E=1200 | F=1300 | G=8.333333333
+r25: A=Government (Level 3) | B=5100 | C=5100 | D=0 | E=5100 | F=5100 | G=0
+r26: A=Federal Gov't (Level 4) | B=500 | C=500 | D=0 | E=600 | F=500 | G=-16.66666667
+r27: A=State Gov't (Level 4) | B=3100 | C=3200 | D=3.225806452 | E=3100 | F=3200 | G=3.225806452
+r28: A=Local Gov't (Level 4) | B=1500 | C=1400 | D=-6.666666667 | E=1400 | F=1400 | G=0
+r29: A=Agriculture wage and salary jobs NSA (Level 2) (Note 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r30: A=State general fund tax revenues | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r31: A=General excise & use tax rev. ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r32: A=Income-individual ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r33: A=Declaration estimated taxes (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r34: A=Payment w/returns (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r35: A=WH tax on wages (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r36: A=Refunds ('-' is relative to State) (Level 2) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r37: A=Transient accommodations tax ($1,000) (Level 1) | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r38: A=County surcharges ($1,000) (Level 1) (Note 3) | B=3335.322 | C=2813.389 | D=-15.64865401 | E=33196.67374 | F=33967.6115 | G=2.322334358
+r39: A=Private Building Permits ($1,000) (Level 1) [d and e] | B=3299.626 | C=9409.549 | D=185.1701678 | E=92662.726 | F=98938.278 | G=6.772466418
+r40: A=Residential (Level 2) [d and e] | B=3299.626 | C=9409.549 | D=185.1701678 | E=92662.726 | F=98938.278 | G=6.772466418
+r41: A=Commercial & industrial (Level 2) [d, e, and f] | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r42: A=Additions & alterations (Level 2) [d, e, and f] | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r43: A=Single-family home resales (Level 1) | B=47 | C=31 | D=-34.04255319 | E=345 | F=289 | G=-16.23188406
+r44: A=Median selling price (Level 2) | B=1595000 | C=1300000 | D=-18.49529781 | E=1225000 | F=1300000 | G=6.12244898
+r45: A=Inventory (aver. units on market) (Level 2) [g] | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r46: A=Condo/Apt/Townhouse units resales (Level 1) | B=24 | C=21 | D=-12.5 | E=245 | F=182 | G=-25.71428571
+r47: A=Median price (Level 2) | B=656500 | C=734000 | D=11.80502666 | E=800000 | F=827000 | G=3.375
+r48: A=Inventory (aver. units on market) (Level 2) [g] | B=(NA) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA)
+r49: A=Total visitor days by air (Level 1) | B=751740.9067 | C=564808.995 | D=-24.86653447 | E=8704542.284 | F=7084381.702 | G=-18.61281764
+r50: A=Domestic visitor days by air (Level 2) | B=732140.828 | C=545248.997 | D=-25.52675986 | E=8376635.415 | F=6817136.496 | G=-18.61724716
+r51: A=International visitor days by air (Level 2) | B=19600.07866 | C=19559.99806 | D=-0.2044920646 | E=327906.8684 | F=267245.2058 | G=-18.4996621
+r52: A=Visitor arrivals by air (Level 1) | B=104168.2859 | C=89497.49782 | D=-14.0837376 | E=1177512.925 | F=1138804.703 | G=-3.287286364
+r53: A=Domestic visitors (Level 2) | B=97698.39045 | C=85101.82062 | D=-12.8933238 | E=1104546.431 | F=1077771.253 | G=-2.424088026
+r54: A=International visitors (Level 2) | B=6469.895408 | C=4395.677198 | D=-32.05953233 | E=72966.49382 | F=61033.44979 | G=-16.35414203
+r55: A=Visitor expenditures by air ($1,000) | B=228705.8387 | C=171366.6882 | D=-25.07113542 | E=2433796.631 | F=2251516.291 | G=-7.489546918
+r56: A=[a]  Labor force and job averages are based on monthly rounded data. NSA Not Seasonally Ad...
+r57: A=See Hawaii DBEDT <http://dbedt.hawaii.gov/economic/unemployment-statistics/> and <http://d...
+r58: A=[b]  Change represents absolute change in rates rather than percentage change in rates.
+r59: A=[c]  0.5% added to the general excise tax to pay for O‘ahu‘s mass transit system and took ...
+r60: A=Includes taxpayers who have business activities on Oahu but whose businesses are located o...
+r61: A=[d]  Due transition to MAPPS, Maui County did not issue permits April 1 to April 17, 2022.
+r62: A=[e]  Total includes only residential for Kauai.
+r63: A=[f]  Kauai data unavailable.
+r64: A=[g]  Inventory available only for Honolulu and Maui County.
+r65: A=Source: Hawaii Department of Business, Economic Development and Tourism; Hawaii Department...
+r66: A=Honolulu Board of REALTORS, Hawaii Information Service, Hawaii Realtors, Kauai Board of Re...
+r67: A=Hawaii. Final tables compiled by Statistics & Data Support Branch, READ, DBEDT
+
+### Sheet "MEI 2026-10 ADA2 FY": 49 rows x 8 columns (Excel rows 1..49, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=MONTHLY ECONOMIC INDICATORS: BY MONTH AND FISCAL YEAR_NOVEMBER 30, 2026
+r2: A=MONTH OF OCTOBER 2026
+r3: A=GEOGRAPHY | B=Category | C=OCTOBER 2025 | D=OCTOBER 2026 | E=Month Percentage Change | F=July 2025 through September 2025 FISCAL YEAR YTD | G=July 2026 through September 2026 FISCAL YEAR YTD | H=FISCAL YEAR YTD Percentage Change
+r4: A=State | B=State general fund tax revenues ($1,000) | C=768027.844 | D=(NA) | E=(NA) | F=3112565.323 | G=(NA) | H=(NA)
+r5: A=State | B=General excise & use tax rev.  ($1,000) | C=394811.319 | D=412816.802 | E=4.56052857 | F=1591950.836 | G=1711306.294 | H=7.497433671
+r6: A=State | B=Income-individual ($1,000) | C=260027.69 | D=224159.586 | E=-13.79395556 | F=999577.671 | G=976892.779 | H=-2.269447654
+r7: A=State | B=Declaration estimated taxes | C=39370.497 | D=28821.003 | E=-26.79543009 | F=217112.146 | G=226986.529 | H=4.548056468
+r8: A=State | B=Payment w/returns | C=51097.097 | D=45727.892 | E=-10.50784744 | F=94301.029 | G=90298.448 | H=-4.244472242
+r9: A=State | B=WH tax on wages | C=232442.964 | D=218723.107 | E=-5.902461733 | F=853905.148 | G=836303.722 | H=-2.061285851
+r10: A=State | B=Refunds ('-' is relative to State) | C=-62882.868 | D=-69112.416 | E=-9.906590138 | F=-165740.652 | G=-176695.92 | H=6.609885908
+r11: A=State | B=Transient accommodations tax ($1,000) | C=56890.655 | D=60240.99 | E=5.889077916 | F=273908.656 | G=305670.536 | H=11.59579272
+r12: A=State | B=County surcharges ($1,000) (Note 1) | C=48677.733 | D=50042.397 | E=2.803466628 | F=193699.85 | G=206220.808 | H=6.464103096
+r13: A=Honolulu | B=General excise & use tax rev.  ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r14: A=Honolulu | B=Income-individual ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r15: A=Honolulu | B=Declaration estimated taxes | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r16: A=Honolulu | B=Payment w/returns | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r17: A=Honolulu | B=WH tax on wages | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r18: A=Honolulu | B=Refunds ('-' is relative to State) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r19: A=Honolulu | B=Transient accommodations tax ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r20: A=Honolulu | B=County surcharges ($1,000) (Note 1) | C=32100.128 | D=33567.649 | E=4.571698281 | F=125932.8942 | G=133881.902 | H=6.312098082
+r21: A=Hawaii County | B=General excise & use tax rev.  ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r22: A=Hawaii County | B=Income-individual ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r23: A=Hawaii County | B=Declaration estimated taxes | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r24: A=Hawaii County | B=Payment w/returns | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r25: A=Hawaii County | B=WH tax on wages | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r26: A=Hawaii County | B=Refunds ('-' is relative to State) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r27: A=Hawaii County | B=Transient accommodations tax ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r28: A=Hawaii County | B=County surcharges ($1,000) (Note 1) | C=6397.771 | D=6365.033 | E=-0.5117094688 | F=25893.67326 | G=27543.167 | H=6.370257798
+r29: A=Maui | B=General excise & use tax rev.  ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r30: A=Maui | B=Income-individual ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r31: A=Maui | B=Declaration estimated taxes | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r32: A=Maui | B=Payment w/returns | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r33: A=Maui | B=WH tax on wages | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r34: A=Maui | B=Refunds ('-' is relative to State) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r35: A=Maui | B=Transient accommodations tax ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r36: A=Maui | B=County surcharges ($1,000) (Note 1) | C=6844.513 | D=7296.326 | E=6.601097843 | F=28354.02339 | G=30989.444 | H=9.294697171
+r37: A=Kauai | B=General excise & use tax rev.  ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r38: A=Kauai | B=Income-individual ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r39: A=Kauai | B=Declaration estimated taxes | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r40: A=Kauai | B=Payment w/returns | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r41: A=Kauai | B=WH tax on wages | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r42: A=Kauai | B=Refunds ('-' is relative to State) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r43: A=Kauai | B=Transient accommodations tax ($1,000) | C=(NA) | D=(NA) | E=(NA) | F=(NA) | G=(NA) | H=(NA)
+r44: A=Kauai | B=County surcharges ($1,000) (Note 1) | C=3335.322 | D=2813.389 | E=-15.64865401 | F=13519.26015 | G=13806.294 | H=2.123147619
+r45: A=Note 1.  0.5% added to the general excise tax to pay for O‘ahu‘s mass transit system and t...
+r46: A=Includes taxpayers who have business activities on Oahu but whose businesses are located o...
+r47: A=Source: Hawaii Department of Business, Economic Development and Tourism; Hawaii Department...
+r48: A=Honolulu Board of REALTORS, Hawaii Information Service, Hawaii Realtors, Kauai Board of Re...
+r49: A=Hawaii. Final tables compiled by Statistics & Data Support Branch, READ, DBEDT

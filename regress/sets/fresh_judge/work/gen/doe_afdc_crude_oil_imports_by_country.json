@@ -1,0 +1,66 @@
+{
+ "id": "doe_afdc_crude_oil_imports_by_country",
+ "file": "doe_afdc_crude_oil_imports_by_country.xlsx",
+ "questions": [
+  {
+   "question": "how many years from 1990 to 1999 did crude imports from mexico exceed 1,000 thousand barrels per day",
+   "sheet": "Crude Oil Imports",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', header=None)\nhdr_idx = df[df.isin(['Year']).any(axis=1)].index[0]\ndf_data = df.iloc[hdr_idx + 1:].copy()\ndf_data.columns = df.iloc[hdr_idx]\ndf_data = df_data.dropna(subset=['Year'])\ndf_data['Year'] = pd.to_numeric(df_data['Year'], errors='coerce')\ndf_data = df_data[(df_data['Year'] >= 1990) & (df_data['Year'] <= 1999)]\nmexico_imports = pd.to_numeric(df_data['Mexico'], errors='coerce')\nresult = int((mexico_imports > 1000).sum())",
+   "qid": "doe_afdc_crude_oil_imports_by_country#1"
+  },
+  {
+   "question": "total crude oil imports from mexico from 1973 through 1979",
+   "sheet": "Crude Oil Imports",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1119.002",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', header=None)\nhdr_idx = df[df.isin(['Year']).any(axis=1)].index[0]\ndf_data = df.iloc[hdr_idx + 1:].copy()\ndf_data.columns = df.iloc[hdr_idx]\ndf_data = df_data.dropna(subset=['Year'])\ndf_data['Year'] = pd.to_numeric(df_data['Year'], errors='coerce')\ndf_data = df_data[(df_data['Year'] >= 1973) & (df_data['Year'] <= 1979)]\nresult = round(float(pd.to_numeric(df_data['Mexico'], errors='coerce').sum()), 3)",
+   "qid": "doe_afdc_crude_oil_imports_by_country#2"
+  },
+  {
+   "question": "Between 2015 and 2019, what was the average daily volume of crude oil imported from Canada, in thousand barrels per day?",
+   "sheet": "Crude Oil Imports",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4062.2196",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', header=None)\nhdr_idx = df[df.isin(['Year']).any(axis=1)].index[0]\ndf_data = df.iloc[hdr_idx + 1:].copy()\ndf_data.columns = df.iloc[hdr_idx]\ndf_data = df_data.dropna(subset=['Year'])\ndf_data['Year'] = pd.to_numeric(df_data['Year'], errors='coerce')\ndf_data = df_data[(df_data['Year'] >= 2015) & (df_data['Year'] <= 2019)]\nresult = round(float(pd.to_numeric(df_data['Canada'], errors='coerce').mean()), 4)",
+   "qid": "doe_afdc_crude_oil_imports_by_country#3"
+  },
+  {
+   "question": "What was the total volume of U.S. crude oil imports from Russia from 2000 through 2009, in thousand barrels per day?",
+   "sheet": "Crude Oil Imports",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3145.401",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', header=None)\nhdr_idx = df[df.isin(['Year']).any(axis=1)].index[0]\ndf_data = df.iloc[hdr_idx + 1:].copy()\ndf_data.columns = df.iloc[hdr_idx]\ndf_data = df_data.dropna(subset=['Year'])\ndf_data['Year'] = pd.to_numeric(df_data['Year'], errors='coerce')\ndf_data = df_data[(df_data['Year'] >= 2000) & (df_data['Year'] <= 2009)]\nresult = round(float(pd.to_numeric(df_data['Russia'], errors='coerce').sum()), 3)",
+   "qid": "doe_afdc_crude_oil_imports_by_country#4"
+  },
+  {
+   "question": "In which year did U.S. crude oil imports from Saudi Arabia reach their highest recorded daily average?",
+   "sheet": "Crude Oil Imports",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "1991",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', header=None)\nhdr_idx = df[df.isin(['Year']).any(axis=1)].index[0]\ndf_data = df.iloc[hdr_idx + 1:].copy()\ndf_data.columns = df.iloc[hdr_idx]\ndf_data['Year'] = pd.to_numeric(df_data['Year'], errors='coerce')\ndf_data['Saudi Arabia'] = pd.to_numeric(df_data['Saudi Arabia'], errors='coerce')\ndf_data = df_data.dropna(subset=['Saudi Arabia', 'Year'])\nmax_row = df_data.loc[df_data['Saudi Arabia'].idxmax()]\nresult = str(int(max_row['Year']))",
+   "qid": "doe_afdc_crude_oil_imports_by_country#5"
+  },
+  {
+   "question": "higher crude imports in 1980, saudi arabia or venezuela",
+   "sheet": "Crude Oil Imports",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Saudi Arabia",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('doe_afdc_crude_oil_imports_by_country.xlsx', sheet_name='Crude Oil Imports', header=None)\nhdr_idx = df[df.isin(['Year']).any(axis=1)].index[0]\ndf_data = df.iloc[hdr_idx + 1:].copy()\ndf_data.columns = df.iloc[hdr_idx]\ndf_data['Year'] = pd.to_numeric(df_data['Year'], errors='coerce')\nrow_1980 = df_data[df_data['Year'] == 1980].iloc[0]\nsa = float(row_1980['Saudi Arabia'])\nven = float(row_1980['Venezuela'])\nresult = 'Saudi Arabia' if sa > ven else 'Venezuela'",
+   "qid": "doe_afdc_crude_oil_imports_by_country#6"
+  }
+ ]
+}

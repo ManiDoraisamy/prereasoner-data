@@ -1,0 +1,36 @@
+{
+ "file": "or_oha_community_benefit_supplemental_tables_fy2024.xlsx",
+ "sheets": [
+  {
+   "name": "Data tables",
+   "rows": 18,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Spending by category",
+   "rows": 22,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Charity care ratio trends",
+   "rows": 12,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Direct spending and SDOH trends",
+   "rows": 16,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "System vs hospital trends",
+   "rows": 24,
+   "cols": 10,
+   "shown_whole": true
+  }
+ ],
+ "chars": 8891
+}

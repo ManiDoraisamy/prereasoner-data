@@ -1,0 +1,30 @@
+{
+ "id": "nv_tax_general_distribution_statistics_fy2026",
+ "answers": [
+  {
+   "id": "nv_tax_general_distribution_statistics_fy2026#2",
+   "answer": "1442089119.26",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='Sales 2%', header=None)\nnevada_counties = [\n    'CHURCHILL', 'CLARK', 'DOUGLAS', 'ELKO', 'ESMERALDA', 'EUREKA',\n    'HUMBOLDT', 'LANDER', 'LINCOLN', 'LYON', 'MINERAL', 'NYE',\n    'CARSON', 'PERSHING', 'STOREY', 'WASHOE', 'WHITE PINE'\n]\ncounty_rows = df[df[0].astype(str).str.strip().isin(nevada_counties)]\ntotals = county_rows[13].astype(float)\nresult = float(totals[totals > 50000000].sum())"
+  },
+  {
+   "id": "nv_tax_general_distribution_statistics_fy2026#3",
+   "answer": "5864092.809166667",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='New Taxes', header=None)\nrow = df[df[0].astype(str).str.strip() == 'RETAIL CANNABIS'].iloc[0]\nmonthly_values = pd.to_numeric(row[1:13])\nresult = float(monthly_values.mean())"
+  },
+  {
+   "id": "nv_tax_general_distribution_statistics_fy2026#4",
+   "answer": "7593693.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='Unitary Secured', header=None)\nheader_idx = df[df[0].astype(str).str.strip() == 'COUNTY'].index[0]\ntotal_idx = df[df[0].astype(str).str.strip() == 'TOTAL COUNTY DISTRIBUTION'].index[0]\ncounty_df = df.iloc[header_idx + 1:total_idx].dropna(subset=[0])\nresult = float(pd.to_numeric(county_df[10]).mean())"
+  },
+  {
+   "id": "nv_tax_general_distribution_statistics_fy2026#5",
+   "answer": "[\"CLARK\", \"WASHOE\", \"STOREY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='Unit Unsecured | Carlines', header=None)\nheader_idx = df[df[0].astype(str).str.strip() == 'COUNTY'].index[0]\ntotal_idx = df[df[0].astype(str).str.strip() == 'TOTAL COUNTY DISTRIBUTION'].index[0]\ncounty_df = df.iloc[header_idx + 1:total_idx].dropna(subset=[0]).copy()\ncounty_df['val'] = pd.to_numeric(county_df[9])\ntop3 = county_df.sort_values(by='val', ascending=False).head(3)\nresult = top3[0].astype(str).str.strip().tolist()"
+  },
+  {
+   "id": "nv_tax_general_distribution_statistics_fy2026#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nv_tax_general_distribution_statistics_fy2026.xlsx', sheet_name='LSST', header=None)\nin_state = pd.to_numeric(df[df[0].astype(str).str.strip() == 'IN STATE'].iloc[0, 1:13])\nout_state = pd.to_numeric(df[df[0].astype(str).str.strip() == 'OUT OF STATE'].iloc[0, 1:13])\nresult = 'yes' if (in_state > out_state).all() else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "acf_ccdf_fy2023_data_tables_final",
+ "file": "acf_ccdf_fy2023_data_tables_final.xlsx",
+ "questions": [
+  {
+   "question": "Which three states had the highest average monthly number of children served through CCDF in fiscal year 2023?",
+   "sheet": "1. Children Served",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"California\", \"Texas\", \"Florida\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='1. Children Served', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('State/Territory', case=False).any():\n        header_idx = i\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['state', 'families', 'children']\ndata = data[data['state'].notna()]\ndata = data[~data['state'].str.startswith(('National', 'Notes', '1.', '2.', '3.', '4.', '5.', '6.', '7.', '-'))]\ndata = data[data['children'].apply(lambda x: str(x).strip() not in ['-', ''])]\ndata['children'] = pd.to_numeric(data['children'])\nresult = data.sort_values(by='children', ascending=False).head(3)['state'].tolist()",
+   "qid": "acf_ccdf_fy2023_data_tables_final#1"
+  },
+  {
+   "question": "Between New York and Pennsylvania, which state served a higher average monthly number of children in FY 2023?",
+   "sheet": "1. Children Served",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "New York",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='1. Children Served', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('State/Territory', case=False).any():\n        header_idx = i\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['state', 'families', 'children']\ndata = data[data['state'].isin(['New York', 'Pennsylvania'])]\ndata['children'] = pd.to_numeric(data['children'])\nresult = str(data.loc[data['children'].idxmax(), 'state'])",
+   "qid": "acf_ccdf_fy2023_data_tables_final#2"
+  },
+  {
+   "question": "how many states and territories used mass media for consumer education in fy 2023",
+   "sheet": "8. Consumer Education",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "37",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='8. Consumer Education', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('State/Territory', case=False).any():\n        header_idx = i\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['state', 'print', 'counseling', 'mass_media', 'electronic', 'estimated_families']\ndata = data[data['state'].notna()]\ndata = data[~data['state'].str.startswith(('Total', 'Notes', '1.', '2.', '3.', '4.', '5.', '-'))]\nresult = int((data['mass_media'].astype(str).str.strip().str.upper() == 'Y').sum())",
+   "qid": "acf_ccdf_fy2023_data_tables_final#3"
+  },
+  {
+   "question": "total monthly children served in states with at least 50k families served, fy 2023",
+   "sheet": "1. Children Served",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "681000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='1. Children Served', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('State/Territory', case=False).any():\n        header_idx = i\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['state', 'families', 'children']\ndata = data[data['state'].notna()]\ndata = data[~data['state'].str.startswith(('National', 'Notes', '1.', '2.', '3.', '4.', '5.', '6.', '7.', '-'))]\ndata = data[data['families'].apply(lambda x: str(x).strip() not in ['-', ''])]\ndata['families'] = pd.to_numeric(data['families'])\ndata['children'] = pd.to_numeric(data['children'])\nresult = int(data[data['families'] >= 50000]['children'].sum())",
+   "qid": "acf_ccdf_fy2023_data_tables_final#4"
+  },
+  {
+   "question": "What was the average monthly hours of center care across the five age groups under 5 years old in FY 2023?",
+   "sheet": "14. Avg Hrs by Age & Care Type",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "183.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='14. Avg Hrs by Age & Care Type', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('Age Group', case=False).any():\n        header_idx = i\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['age_group', 'childs_home', 'family_home', 'group_home', 'center', 'weighted_avg']\ntarget_groups = ['0 to < 1 yr', '1 to < 2 yrs', '2 to < 3 yrs', '3 to < 4 yrs', '4 to < 5 yrs']\nsubset = data[data['age_group'].astype(str).str.strip().isin(target_groups)]\nresult = float(pd.to_numeric(subset['center']).mean())",
+   "qid": "acf_ccdf_fy2023_data_tables_final#5"
+  },
+  {
+   "question": "total monthly families served in jurisdictions with under 5,000 children served, fy 2023",
+   "sheet": "1. Children Served",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "21900",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('acf_ccdf_fy2023_data_tables_final.xlsx', sheet_name='1. Children Served', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('State/Territory', case=False).any():\n        header_idx = i\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['state', 'families', 'children']\ndata = data[data['state'].notna()]\ndata = data[~data['state'].str.startswith(('National', 'Notes', '1.', '2.', '3.', '4.', '5.', '6.', '7.', '-'))]\ndata = data[data['children'].apply(lambda x: str(x).strip() not in ['-', ''])]\ndata['families'] = pd.to_numeric(data['families'])\ndata['children'] = pd.to_numeric(data['children'])\nresult = int(data[data['children'] < 5000]['families'].sum())",
+   "qid": "acf_ccdf_fy2023_data_tables_final#6"
+  }
+ ]
+}

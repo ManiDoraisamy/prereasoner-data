@@ -1,0 +1,35 @@
+{
+ "id": "nc_dhhs_medicaid_annual_report_tables_sfy2025",
+ "answers": [
+  {
+   "id": "nc_dhhs_medicaid_annual_report_tables_sfy2025#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 7 Elig. & Prgm Payments', header=None)\nheader_row = 7\ndata = df.iloc[header_row + 1:108].copy()\ndata.columns = [c.strip() if isinstance(c, str) else c for c in df.iloc[header_row]]\ncounties_over_100k = data[pd.to_numeric(data['Number of Medicaid Eligibles'], errors='coerce') > 100000]\nresult = len(counties_over_100k)"
+  },
+  {
+   "id": "nc_dhhs_medicaid_annual_report_tables_sfy2025#2",
+   "answer": "76152",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 3 Providers', header=None)\ndata = df.iloc[8:34, [0, 1]].copy()\ndata.columns = ['Provider Type', 'Count']\ndata['Count'] = pd.to_numeric(data['Count'], errors='coerce')\nresult = int(data[data['Count'] > 10000]['Count'].sum())"
+  },
+  {
+   "id": "nc_dhhs_medicaid_annual_report_tables_sfy2025#3",
+   "answer": "3100825.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 6 Eligibility History', header=None)\nheader_row = 7\ndata = df.iloc[header_row + 1:55].copy()\ndata.columns = df.iloc[header_row]\nyears = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25']\nsubset = data[data['Fiscal Year'].isin(years)]\nresult = float(pd.to_numeric(subset['Unduplicated Total']).mean())"
+  },
+  {
+   "id": "nc_dhhs_medicaid_annual_report_tables_sfy2025#4",
+   "answer": "9642646272.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 7 Elig. & Prgm Payments', header=None)\nheader_row = 7\ndata = df.iloc[header_row + 1:108].copy()\ndata.columns = [c.strip() if isinstance(c, str) else c for c in df.iloc[header_row]]\ndata['Population'] = pd.to_numeric(data['2024 Est. County Population'], errors='coerce')\ndata['Expenditures'] = pd.to_numeric(data['Total Expenditures'], errors='coerce')\nsubset = data[data['Population'] >= 300000]\nresult = float(subset['Expenditures'].sum())"
+  },
+  {
+   "id": "nc_dhhs_medicaid_annual_report_tables_sfy2025#5",
+   "answer": "[\"Swain\", \"Robeson\", \"Vance\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 7 Elig. & Prgm Payments', header=None)\nheader_row = 7\ndata = df.iloc[header_row + 1:108].copy()\ndata.columns = [c.strip() if isinstance(c, str) else c for c in df.iloc[header_row]]\ndata['Per Capita'] = pd.to_numeric(data['Per Capita Expenditure'], errors='coerce')\ntop3 = data.sort_values(by='Per Capita', ascending=False).head(3)\nresult = top3['COUNTY'].tolist()"
+  },
+  {
+   "id": "nc_dhhs_medicaid_annual_report_tables_sfy2025#6",
+   "answer": "Mecklenburg",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx', sheet_name='Table 7 Elig. & Prgm Payments', header=None)\nheader_row = 7\ndata = df.iloc[header_row + 1:108].copy()\ndata.columns = [c.strip() if isinstance(c, str) else c for c in df.iloc[header_row]]\ndata['Eligibles'] = pd.to_numeric(data['Number of Medicaid Eligibles'], errors='coerce')\nmeck_elig = data[data['COUNTY'] == 'Mecklenburg']['Eligibles'].values[0]\nwake_elig = data[data['COUNTY'] == 'Wake']['Eligibles'].values[0]\nresult = 'Mecklenburg' if meck_elig > wake_elig else 'Wake'"
+  }
+ ]
+}

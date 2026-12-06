@@ -23,6 +23,10 @@ def page(domain, view_id):
     return f"https://{domain}/d/{view_id}"
 
 
+def state(name, home):
+    return (f"State of {name} government work (no license named)", home)
+
+
 # (id, domain, publisher, kind, url, zip member or None, landing page, license, license_url)
 SOURCES = [
     # ---------------- health ----------------
@@ -349,6 +353,74 @@ SOURCES = [
     ("va_vetpop2023_national_table_1l", "other", "U.S. Department of Veterans Affairs (NCVAS, Veteran Population Projection Model 2023, table 1L)", "direct",
      "https://www.va.gov/vetdata/docs/Demographics/New_Vetpop_Model/1L_VetPop2023_National_NCVAS.xlsx", None,
      "https://www.va.gov/vetdata/veteran_population.asp", *FED),
+    # ---------------- fourth round (2026-12-05): 40 workbooks the owner approved by name, of publications no earlier round, the frozen set or the judge half holds; split by workbook as the third round was (regress/sets/fresh_judge holds the other half) ----------------
+    # federal: hosts fresh dev's first two rounds draw on, other publications
+    ("eia_umar_2025_table_3_purchases_by_origin_country", "other", "U.S. Energy Information Administration (2025 Uranium Marketing Annual Report, table 3)", "direct",
+     "https://www.eia.gov/uranium/marketing/xls/umartable3figure5.xlsx", None,
+     "https://www.eia.gov/uranium/marketing/", *FED),
+    ("census_cps_fertility_2022_table_1", "other", "U.S. Census Bureau (Fertility of Women in the United States: 2022, CPS table 1)", "direct",
+     CENSUS + "demo/tables/fertility/2022/am-women-fertility/t1.xlsx", None,
+     "https://www.census.gov/data/tables/2022/demo/fertility/women-fertility.html", *FED),
+    ("ers_food_price_outlook_cpi_annual_changes_1974_2025", "other", "USDA Economic Research Service (Food Price Outlook, annual percent changes in selected Consumer Price Indexes)", "direct",
+     ERS + "media/6461/annual-percent-changes-in-selected-consumer-price-indexes-1974-through-2025.xlsx?v=90220", None,
+     "https://www.ers.usda.gov/data-products/food-price-outlook", *FED),
+    ("ers_fruit_and_vegetable_prices_apples", "other", "USDA Economic Research Service (Fruit and Vegetable Prices, apples)", "direct",
+     ERS + "media/6211/apples-average-retail-price-per-pound-or-pint-and-per-cup-equivalent.xlsx?v=65947", None,
+     "https://www.ers.usda.gov/data-products/fruit-and-vegetable-prices", *FED),
+    ("hud_income_limits_fy2026_national_nonmetro", "other", "HUD (FY 2026 Income Limits, national and non-metropolitan very low income limits)", "direct",
+     "https://www.huduser.gov/portal/datasets/il/il26/FY2026-National-Non-Met-Very-Low-Income-Limits.xlsx", None,
+     "https://www.huduser.gov/portal/datasets/il.html", *FED),
+    ("nsf_research_facilities_fy2023_table_1", "other", "NSF NCSES (Survey of Science and Engineering Research Facilities FY 2023, table 1)", "direct",
+     "https://ncses.nsf.gov/pubs/nsf25319/assets/data-tables/tables/nsf25319-tab001.xlsx", None,
+     "https://ncses.nsf.gov/surveys/science-engineering-research-facilities", *FED),
+    ("irs_soi_estate_tax_filing_year_2024_table_1", "other", "IRS Statistics of Income (Estate Tax Filing Year Tables 2024, table 1)", "direct",
+     "https://www.irs.gov/pub/irs-soi/24es01fy.xlsx", None,
+     "https://www.irs.gov/statistics/soi-tax-stats-estate-tax-filing-year-tables", *FED),
+    ("treasury_rates_of_exchange_2018_on", "other", "U.S. Treasury Bureau of the Fiscal Service (Treasury Reporting Rates of Exchange, from 2018)", "csv",
+     FISCAL + "v1/accounting/od/rates_of_exchange?format=csv&filter=record_date:gte:2018-01-01&page[size]=10000", None,
+     "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/", *FED),
+    ("cms_marketplace_navigator_funding_and_enrollment_2016_2024", "health", "CMS (Marketplace data resources, Navigator funding and enrollment data 2016-2024)", "direct",
+     "https://www.cms.gov/marketplace/resources/data/2016-2024_navigator_funding_and_enrollment_data.xlsx", None,
+     "https://www.cms.gov/marketplace/resources/data", *FED),
+    # state government sites
+    ("hi_tax_ge_liability_by_district_2026_05", "other", "Hawaii Department of Taxation (monthly tax collection reports, general excise and use tax liability by district, May 2026)", "direct",
+     "https://files.hawaii.gov/tax/stats/monthly/202605liab-by-d_ge.xlsx", None,
+     "https://tax.hawaii.gov/stats/a5_3txcolrpt/", *state("Hawaii", "https://tax.hawaii.gov/")),
+    ("ia_dor_retail_sales_and_use_tax_annual_fy2025", "other", "Iowa Department of Revenue (Retail Sales and Use Tax Annual Report FY 2025, data tables)", "direct",
+     "https://revenue.iowa.gov/media/4461/download?inline", None,
+     "https://revenue.iowa.gov/resources/reports?field_topic_target_id=59", *state("Iowa", "https://revenue.iowa.gov/")),
+    ("ia_doe_district_enrollment_projections_2027_2031", "other", "Iowa Department of Education (district certified enrollment projections 2026-27 to 2030-31)", "direct",
+     "https://educate.iowa.gov/media/12762/download?inline", None,
+     "https://educate.iowa.gov/pk-12/data/education-statistics", *state("Iowa", "https://educate.iowa.gov/")),
+    ("ok_osde_state_enrollment_by_ethnicity_and_gender_sy2024", "other", "Oklahoma State Department of Education (enrollment totals SY 2023-24, state totals by ethnicity and gender)", "direct",
+     "https://oklahoma.gov/content/dam/ok/en/osde/documents/services/student-information/state-public-enrollment-totals/State%20Total%20by%20Ethnicity%20and%20Gender%20SY2024.xlsx", None,
+     "https://oklahoma.gov/education/services/student-information/achieved-years-enrollment-totals.html", *state("Oklahoma", "https://oklahoma.gov/education.html")),
+    ("mt_dli_lmi_job_projections", "other", "Montana Department of Labor and Industry, Labor Market Information (job projections)", "direct",
+     "https://lmi.mt.gov/_docs/Spreadsheets/DisclosableProjections.xlsx", None,
+     "https://lmi.mt.gov/Publications/", *state("Montana", "https://dli.mt.gov/")),
+    ("ma_chia_hospital_financial_performance_databook_hfy2025", "health", "Massachusetts Center for Health Information and Analysis (hospital and health system financial performance databook, HFY 2025)", "direct",
+     "https://www.chiamass.gov/wp-content/uploads/2026-annual-hospital-financial-performance-databook-hfy-2025.xlsx", None,
+     "https://www.chiamass.gov/insights-analysis/provider-financial-data/hospital-and-hospital-health-system-annual-performance/",
+     "Commonwealth of Massachusetts government work (no license named)", "https://www.chiamass.gov/"),
+    ("ma_chia_relative_price_databook_cy2024", "health", "Massachusetts Center for Health Information and Analysis (relative price and provider price variation databook, CY 2024)", "direct",
+     "https://www.chiamass.gov/wp-content/uploads/2026-relative-price-databook-cy-2024.xlsx", None,
+     "https://www.chiamass.gov/relative-price-and-provider-price-variation/",
+     "Commonwealth of Massachusetts government work (no license named)", "https://www.chiamass.gov/"),
+    ("ma_dese_chapter70_fy2027_regional_districts", "other", "Massachusetts Department of Elementary and Secondary Education (Chapter 70 FY 2027, summary for regional districts)", "direct",
+     "https://www.doe.mass.edu/finance/chapter70/fy2027/chapter-2027-reg.xlsx", None,
+     "https://www.doe.mass.edu/finance/chapter70/fy2027/chapter-2027.html",
+     "Commonwealth of Massachusetts government work (no license named)", "https://www.doe.mass.edu/"),
+    ("pa_pde_statewide_enrollment_projections_2024_25", "other", "Pennsylvania Department of Education (statewide enrollment projections, 2024-25)", "direct",
+     "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/enrollment/enrollment-projections/statewide%20enrollment%20projections.xlsx", None,
+     "https://www.pa.gov/agencies/education/data-and-reporting/enrollment",
+     "Commonwealth of Pennsylvania government work (no license named)", "https://www.pa.gov/agencies/education"),
+    ("or_oha_community_benefit_supplemental_tables_fy2024", "health", "Oregon Health Authority (hospital community benefit report FY 2024, supplemental data tables)", "direct",
+     "https://www.oregon.gov/oha/HPA/ANALYTICS/HospitalReporting/FY24%20CB%20Supplemental%20Data%20Tables.xlsx", None,
+     "https://www.oregon.gov/oha/HPA/ANALYTICS/Pages/Hospital-Community-Benefit-Reporting.aspx", *state("Oregon", "https://www.oregon.gov/oha")),
+    ("ar_dese_annual_statistical_report_2024_25", "other", "Arkansas Division of Elementary and Secondary Education (Annual Statistical Report 2024-25, Excel grid)", "direct",
+     "https://dese-admin.ade.arkansas.gov/Files/Annual_Statistics_Report_Excel_Grid_(actual_Budget)_2024_25_10_21_2025_FAS.xlsx", None,
+     "https://dese.ade.arkansas.gov/Offices/fiscal-and-administrative-services/publication-and-reports/annual-statistical-reports",
+     *state("Arkansas", "https://dese.ade.arkansas.gov/")),
 ]
 
 KEYS = ("id", "domain", "publisher", "kind", "url", "member", "landing_page", "license", "license_url")
@@ -356,6 +428,7 @@ KEYS = ("id", "domain", "publisher", "kind", "url", "member", "landing_page", "l
 
 SECOND_ROUND_FROM = "eia_epa_summary_statistics"     # the first source of the second round (2026-11-29)
 THIRD_ROUND_FROM = "census_susb_enterprise_employment_size_2022"     # the first source of the third round (2026-11-30)
+FOURTH_ROUND_FROM = "eia_umar_2025_table_3_purchases_by_origin_country"     # the first source of the fourth round (2026-12-05)
 
 
 def records():
@@ -375,4 +448,17 @@ def third_round(sid: str) -> bool:
     "style"); budgeted and logged apart. The round was split by workbook: this list holds its find half, and the judge
     half is the set regress/sets/fresh_judge (work/third_round_split.json)."""
     ids = [s[0] for s in SOURCES]
-    return ids.index(sid) >= ids.index(THIRD_ROUND_FROM)
+    return ids.index(THIRD_ROUND_FROM) <= ids.index(sid) < ids.index(FOURTH_ROUND_FROM)
+
+
+def fourth_round(sid: str) -> bool:
+    """Whether a source belongs to the fourth round (2026-12-05): candidates of the third round's shape, budgeted and
+    logged apart, and the round split by workbook as the third was (work/fourth_round_split.json)."""
+    ids = [s[0] for s in SOURCES]
+    return ids.index(sid) >= ids.index(FOURTH_ROUND_FROM)
+
+
+def aggregate_round(sid: str) -> bool:
+    """Whether a source's candidates take the third round's shape: four aggregates over a set of lines among six, three
+    worded tersely (the third and fourth rounds)."""
+    return third_round(sid) or fourth_round(sid)

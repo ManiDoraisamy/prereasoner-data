@@ -1,0 +1,94 @@
+{
+ "id": "nc_dor_sales_and_use_tax_monthly_2026_09",
+ "file": "nc_dor_sales_and_use_tax_monthly_2026_09.xlsx",
+ "questions": [
+  {
+   "question": "number of nc counties with gross collections over $10 million in september 2026",
+   "sheet": "County Report",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='County Report', header=None)\nstart_idx = df[df[0] == 'Alamance'].index[0]\nend_idx = df[df[0] == 'Foreign'].index[0]\ncounties_df = df.iloc[start_idx:end_idx].copy()\ncounties_df[1] = pd.to_numeric(counties_df[1], errors='coerce')\nresult = int((counties_df[1] > 10000000).sum())",
+   "qid": "nc_dor_sales_and_use_tax_monthly_2026_09#1",
+   "pass1": true,
+   "result": 24,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total gross collections for nc counties with taxable sales under $10 million in september 2026",
+   "sheet": "County Report",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "954423.19",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='County Report', header=None)\nstart_idx = df[df[0] == 'Alamance'].index[0]\nend_idx = df[df[0] == 'Foreign'].index[0]\ncounties_df = df.iloc[start_idx:end_idx].copy()\ncounties_df[1] = pd.to_numeric(counties_df[1], errors='coerce')\ncounties_df[2] = pd.to_numeric(counties_df[2], errors='coerce')\nfiltered = counties_df[counties_df[2] < 10000000]\nresult = round(float(filtered[1].sum()), 2)",
+   "qid": "nc_dor_sales_and_use_tax_monthly_2026_09#2",
+   "pass1": true,
+   "result": 954423.19,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all eight business types in the furniture category, what was the average gross collections in September 2026, rounded to two decimal places?",
+   "sheet": "Business Report",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3089464.47",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='Business Report', header=None)\nfurniture_df = df[(df[0] == 'Furniture - 4.75%') & (df[1] != 'Group Total')].copy()\nfurniture_df[2] = pd.to_numeric(furniture_df[2], errors='coerce')\nresult = round(float(furniture_df[2].mean()), 2)",
+   "qid": "nc_dor_sales_and_use_tax_monthly_2026_09#3",
+   "pass1": true,
+   "result": 3089464.47,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total taxable sales for North Carolina counties that each generated over $40 million in gross tax collections in September 2026?",
+   "sheet": "County Report",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "8374419611.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='County Report', header=None)\nstart_idx = df[df[0] == 'Alamance'].index[0]\nend_idx = df[df[0] == 'Foreign'].index[0]\ncounties_df = df.iloc[start_idx:end_idx].copy()\ncounties_df[1] = pd.to_numeric(counties_df[1], errors='coerce')\ncounties_df[2] = pd.to_numeric(counties_df[2], errors='coerce')\nfiltered = counties_df[counties_df[1] > 40000000]\nresult = round(float(filtered[2].sum()), 2)",
+   "qid": "nc_dor_sales_and_use_tax_monthly_2026_09#4",
+   "pass1": true,
+   "result": 8374419611.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 nc counties by gross collections in september 2026",
+   "sheet": "County Report",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Mecklenburg\", \"Wake\", \"Durham\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='County Report', header=None)\nstart_idx = df[df[0] == 'Alamance'].index[0]\nend_idx = df[df[0] == 'Foreign'].index[0]\ncounties_df = df.iloc[start_idx:end_idx].copy()\ncounties_df[1] = pd.to_numeric(counties_df[1], errors='coerce')\ntop3 = counties_df.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nc_dor_sales_and_use_tax_monthly_2026_09#5",
+   "pass1": true,
+   "result": [
+    "Mecklenburg",
+    "Wake",
+    "Durham"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did gross sales and use tax collections in Wake County exceed $150 million in September 2026?",
+   "sheet": "County Report",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nc_dor_sales_and_use_tax_monthly_2026_09.xlsx', sheet_name='County Report', header=None)\nwake_row = df[df[0] == 'Wake']\ncollections = float(wake_row[1].values[0])\nresult = 'yes' if collections > 150000000 else 'no'",
+   "qid": "nc_dor_sales_and_use_tax_monthly_2026_09#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "file": "ar_dese_annual_statistical_report_2024_25.xlsx",
+ "sheets": [
+  {
+   "name": "School Districts",
+   "rows": 241,
+   "cols": 170,
+   "shown_whole": false
+  },
+  {
+   "name": "Charters",
+   "rows": 33,
+   "cols": 170,
+   "shown_whole": null
+  },
+  {
+   "name": "Co-ops",
+   "rows": 22,
+   "cols": 170,
+   "shown_whole": null
+  }
+ ],
+ "chars": 195305
+}

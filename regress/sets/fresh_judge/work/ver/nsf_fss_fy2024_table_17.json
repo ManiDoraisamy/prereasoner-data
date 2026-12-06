@@ -1,0 +1,30 @@
+{
+ "id": "nsf_fss_fy2024_table_17",
+ "answers": [
+  {
+   "id": "nsf_fss_fy2024_table_17#1",
+   "answer": "5698789",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\n# Header is at row index 3 (Excel row 4)\nheader_row = df.iloc[3].tolist()\nrd_col = [i for i, h in enumerate(header_row) if str(h).strip() == 'R&D'][0]\n# Data starts at row index 5 (Excel row 6) for ranked institutions\ntop_5_rd = df.iloc[5:10, rd_col].astype(float)\nresult = int(top_5_rd.sum())"
+  },
+  {
+   "id": "nsf_fss_fy2024_table_17#3",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\nheader_row = df.iloc[3].tolist()\nfac_col = [i for i, h in enumerate(header_row) if 'instruction' in str(h).lower()][0]\n# Row 5 (Excel row 6) onwards are individual institutions, row 4 (Excel row 5) is 'All institutions'\ninst_data = pd.to_numeric(df.iloc[5:, fac_col], errors='coerce').fillna(0)\nresult = int((inst_data > 0).sum())"
+  },
+  {
+   "id": "nsf_fss_fy2024_table_17#4",
+   "answer": "187752",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\nheader_row = df.iloc[3].tolist()\nfellow_col = [i for i, h in enumerate(header_row) if 'fellowships' in str(h).lower()][0]\ntop_5_fellow = pd.to_numeric(df.iloc[5:10, fellow_col], errors='coerce')\nresult = int(top_5_fellow.sum())"
+  },
+  {
+   "id": "nsf_fss_fy2024_table_17#5",
+   "answer": "[\"Johns Hopkins U.\", \"U. Michigan\", \"U. Washington\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\n# Excel rows 6 to 8 correspond to rank 1, 2, 3\nresult = df.iloc[5:8, 0].tolist()"
+  },
+  {
+   "id": "nsf_fss_fy2024_table_17#6",
+   "answer": "U. Washington",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nsf_fss_fy2024_table_17.xlsx', sheet_name='Table 17', header=None)\nheader_row = df.iloc[3].tolist()\nfellow_col = [i for i, h in enumerate(header_row) if 'fellowships' in str(h).lower()][0]\ninst_col = 0\n\njhu_val = pd.to_numeric(df[df[inst_col] == 'Johns Hopkins U.'][fellow_col].values[0])\nuw_val = pd.to_numeric(df[df[inst_col] == 'U. Washington'][fellow_col].values[0])\nresult = 'Johns Hopkins U.' if jhu_val > uw_val else 'U. Washington'"
+  }
+ ]
+}

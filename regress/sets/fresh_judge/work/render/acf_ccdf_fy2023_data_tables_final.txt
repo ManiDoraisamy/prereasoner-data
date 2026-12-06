@@ -1,0 +1,1435 @@
+FILE acf_ccdf_fy2023_data_tables_final.xlsx (Excel workbook) with 22 sheet(s): ["1. Children Served", "2. Types of Payments", "3. Care by Type", "4. Regulated vs Non-Regulated", "5. Relative Care", "6. Setting Detail", "7. Provider Summary", "8. Consumer Education", "9. Age of Children", "10. Reasons for Care", "11. Children by Racial Group", "12. Children by Latino", "12a. Children by Race & Ethnic", "13. Care by Age & Care Type", "14. Avg Hrs by Age & Care Type", "15. Avg Sub by Age & Care Type", "16. TANF Source Income", "17. Copayment as % Fam Income", "18. Head of Household", "19. Family Homeless Status", "20. Language Spoken at Home", "21. Children with Disability"]
+
+### Sheet "1. Children Served": 67 rows x 3 columns (Excel rows 1..67, columns A..C)
+merged cells: A1:C1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 1 - Average Monthly Adjusted Number of Families and Children Serv...
+r2: A=State/Territory | B=Average Number of Families | C=Average Number of Children
+r3: A=Alabama | B=23400 | C=41100
+r4: A=Alaska | B=1500 | C=2200
+r5: A=American Samoa | B=- | C=-
+r6: A=Arizona | B=18300 | C=27800
+r7: A=Arkansas | B=11100 | C=16600
+r8: A=California | B=143800 | C=232500
+r9: A=Colorado | B=10600 | C=16800
+r10: A=Connecticut | B=13700 | C=19100
+r11: A=Delaware | B=4300 | C=6800
+r12: A=District of Columbia | B=800 | C=1100
+r13: A=Florida | B=76200 | C=112900
+r14: A=Georgia | B=41900 | C=73400
+r15: A=Guam | B=1500 | C=2400
+r16: A=Hawaii | B=2500 | C=3500
+r17: A=Idaho | B=3600 | C=6400
+r18: A=Illinois | B=34600 | C=59200
+r19: A=Indiana | B=24700 | C=44100
+r20: A=Iowa | B=6500 | C=11400
+r21: A=Kansas | B=7300 | C=12400
+r22: A=Kentucky | B=14100 | C=24100
+r23: A=Louisiana | B=12300 | C=18300
+r24: A=Maine | B=3000 | C=4700
+r25: A=Maryland | B=16200 | C=24800
+r26: A=Massachusetts | B=14500 | C=20700
+r27: A=Michigan | B=22200 | C=37800
+r28: A=Minnesota | B=10600 | C=20600
+r29: A=Mississippi | B=15000 | C=25900
+r30: A=Missouri | B=15700 | C=22700
+r31: A=Montana | B=2300 | C=3400
+r32: A=Nebraska | B=4800 | C=8800
+r33: A=Nevada | B=4100 | C=6800
+r34: A=New Hampshire | B=1900 | C=2700
+r35: A=New Jersey | B=24100 | C=37100
+r36: A=New Mexico | B=9800 | C=15500
+r37: A=New York | B=53500 | C=91500
+r38: A=North Carolina | B=26200 | C=39400
+r39: A=North Dakota | B=2700 | C=4400
+r40: A=Northern Mariana Islands | B=500 | C=800
+r41: A=Ohio | B=26100 | C=50500
+r42: A=Oklahoma | B=18000 | C=29100
+r43: A=Oregon | B=10100 | C=16500
+r44: A=Pennsylvania | B=50700 | C=85700
+r45: A=Puerto Rico | B=10700 | C=13800
+r46: A=Rhode Island | B=3300 | C=5400
+r47: A=South Carolina | B=15400 | C=22400
+r48: A=South Dakota | B=2000 | C=3000
+r49: A=Tennessee | B=15900 | C=22100
+r50: A=Texas | B=91900 | C=158400
+r51: A=Utah | B=7800 | C=14700
+r52: A=Vermont | B=1600 | C=2200
+r53: A=Virgin Islands | B=- | C=-
+r54: A=Virginia | B=21100 | C=33500
+r55: A=Washington | B=15100 | C=24500
+r56: A=West Virginia | B=6500 | C=10900
+r57: A=Wisconsin | B=16200 | C=27800
+r58: A=Wyoming | B=1600 | C=2500
+r59: A=National Total | B=993800 | C=1622700
+r60: A=Notes applicable to this table: | C=Data as of: 7-FEB-2026
+r61: A=1.The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All counts are "adjusted" numbers of families and children, unless otherwise indicated....
+r63: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r64: A=4. At the time of publication, American Samoa and Virgin Islands had not yet reported any ...
+r65: A=5. The reported results shown above have been rounded to the nearest 100. The National num...
+r66: A=6. The top 5 states/territories with the highest numbers of families served are California...
+r67: A=7.  "-" indicates data not reported.
+
+### Sheet "2. Types of Payments": 64 rows x 5 columns (Excel rows 1..64, columns A..E)
+merged cells: A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 2 - Percent of Children Served by Payment Method
+r2: A=State/Territory | B=Grants/Contracts % | C=Certificates % | D=Cash % | E=Total
+r3: A=Alabama | B=0 | C=1 | D=0 | E=58046
+r4: A=Alaska | B=0 | C=1 | D=0 | E=4017
+r5: A=American Samoa | B=- | C=- | D=- | E=-
+r6: A=Arizona | B=0 | C=1 | D=0 | E=45667
+r7: A=Arkansas | B=0 | C=1 | D=0 | E=28772
+r8: A=California | B=0.1522 | C=0.8478 | D=0 | E=204837
+r9: A=Colorado | B=0 | C=1 | D=0 | E=25737
+r10: A=Connecticut | B=0 | C=1 | D=0 | E=27569
+r11: A=Delaware | B=0 | C=1 | D=0 | E=10351
+r12: A=District of Columbia | B=0 | C=1 | D=0 | E=1529
+r13: A=Florida | B=0 | C=1 | D=0 | E=163824
+r14: A=Georgia | B=0 | C=1 | D=0 | E=107699
+r15: A=Guam | B=0 | C=0.5861 | D=0.4139 | E=3542
+r16: A=Hawaii | B=0 | C=0 | D=1 | E=6663
+r17: A=Idaho | B=0 | C=1 | D=0 | E=10320
+r18: A=Illinois | B=0 | C=1 | D=0 | E=92672
+r19: A=Indiana | B=0.0034 | C=0.9966 | D=0 | E=62422
+r20: A=Iowa | B=0 | C=1 | D=0 | E=19358
+r21: A=Kansas | B=0 | C=1 | D=0 | E=18945
+r22: A=Kentucky | B=0 | C=1 | D=0 | E=37494
+r23: A=Louisiana | B=0 | C=1 | D=0 | E=26635
+r24: A=Maine | B=0 | C=1 | D=0 | E=6653
+r25: A=Maryland | B=0 | C=1 | D=0 | E=38241
+r26: A=Massachusetts | B=0.3475 | C=0.6525 | D=0 | E=27833
+r27: A=Michigan | B=0 | C=0.8554 | D=0.1446 | E=53600
+r28: A=Minnesota | B=0 | C=0.9994 | D=0.0006 | E=30153
+r29: A=Mississippi | B=0 | C=1 | D=0 | E=39802
+r30: A=Missouri | B=0 | C=1 | D=0 | E=37754
+r31: A=Montana | B=0 | C=0.993 | D=0.007 | E=5815
+r32: A=Nebraska | B=0 | C=1 | D=0 | E=13937
+r33: A=Nevada | B=0.132 | C=0.868 | D=0 | E=14350
+r34: A=New Hampshire | B=0 | C=1 | D=0 | E=4295
+r35: A=New Jersey | B=0 | C=1 | D=0 | E=60864
+r36: A=New Mexico | B=0 | C=1 | D=0 | E=28586
+r37: A=New York | B=0.3011 | C=0.6989 | D=0 | E=137728
+r38: A=North Carolina | B=0 | C=1 | D=0 | E=72692
+r39: A=North Dakota | B=0 | C=1 | D=0 | E=6931
+r40: A=Northern Mariana Islands | B=0 | C=1 | D=0 | E=1120
+r41: A=Ohio | B=0 | C=1 | D=0 | E=78689
+r42: A=Oklahoma | B=0 | C=1 | D=0 | E=48644
+r43: A=Oregon | B=0.0017 | C=0.9983 | D=0 | E=25551
+r44: A=Pennsylvania | B=0 | C=1 | D=0 | E=119237
+r45: A=Puerto Rico | B=0.2016 | C=0.7984 | D=0 | E=19905
+r46: A=Rhode Island | B=0 | C=1 | D=0 | E=7694
+r47: A=South Carolina | B=0 | C=1 | D=0 | E=38076
+r48: A=South Dakota | B=0.0074 | C=0.9926 | D=0 | E=4653
+r49: A=Tennessee | B=0 | C=1 | D=0 | E=33130
+r50: A=Texas | B=0.0002 | C=0.9998 | D=0 | E=218240
+r51: A=Utah | B=0 | C=1 | D=0 | E=20566
+r52: A=Vermont | B=0 | C=1 | D=0 | E=3039
+r53: A=Virgin Islands | B=0 | C=1 | D=0 | E=434
+r54: A=Virginia | B=0 | C=1 | D=0 | E=49226
+r55: A=Washington | B=0 | C=1 | D=0 | E=50368
+r56: A=West Virginia | B=0 | C=1 | D=0 | E=21679
+r57: A=Wisconsin | B=0.0016 | C=0.9984 | D=0 | E=42768
+r58: A=Wyoming | B=0 | C=1 | D=0 | E=4174
+r59: A=National Total | B=0.0382 | C=0.955 | D=0.0069 | E=2322526
+r60: A=Notes applicable to this table: | E=Data as of: 7-FEB-2026
+r61: A=1. The source for this table is ACF-800 data for FY 2023.  The ACF-800 is based on an annu...
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. A "0%" indication often means the value is less than 0.5% rather than actually zero.  I...
+r64: A=4. At the time of publication, American Samoa had not submitted any ACF-800 data for FY 20...
+
+### Sheet "3. Care by Type": 68 rows x 7 columns (Excel rows 1..68, columns A..G)
+merged cells: A1:G1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 3 - Average Monthly Percentages of Children Served by Types of Ca...
+r2: A=State/Territory | B=Child's Home | C=Family Home | D=Group Home | E=Center | F=Invalid/Not Reported | G=Total
+r3: A=Alabama | B=0.0002 | C=0.0364 | D=0.0265 | E=0.9369 | F=0 | G=1
+r4: A=Alaska | B=0 | C=0.1711 | D=0.0796 | E=0.7336 | F=0.016 | G=1.0003
+r5: A=American Samoa | B=- | C=- | D=- | E=- | F=- | G=-
+r6: A=Arizona | B=0.0204 | C=0.0475 | D=0.0337 | E=0.8984 | F=0 | G=1
+r7: A=Arkansas | B=0 | C=0.0321 | D=0 | E=0.9449 | F=0.0229 | G=0.9999
+r8: A=California | B=0.0302 | C=0.386 | D=0.2181 | E=0.3536 | F=0.0122 | G=1.0001
+r9: A=Colorado | B=0.0033 | C=0.0694 | D=0 | E=0.9097 | F=0.0175 | G=0.9999
+r10: A=Connecticut | B=0.2222 | C=0.2095 | D=0.0068 | E=0.5606 | F=0.0009 | G=1
+r11: A=Delaware | B=0.0001 | C=0.0831 | D=0.0325 | E=0.8844 | F=0 | G=1.0001
+r12: A=District of Columbia | B=0 | C=0.0275 | D=0 | E=0.9725 | F=0 | G=1
+r13: A=Florida | B=0 | C=0.038 | D=0 | E=0.937 | F=0.0249 | G=0.9999
+r14: A=Georgia | B=0 | C=0.0207 | D=0 | E=0.7657 | F=0.2135 | G=0.9999
+r15: A=Guam | B=0.0046 | C=0.0596 | D=0 | E=0.9063 | F=0.0294 | G=0.9999
+r16: A=Hawaii | B=0.2277 | C=0.1104 | D=0.0017 | E=0.4133 | F=0.2469 | G=1
+r17: A=Idaho | B=0.0063 | C=0.0935 | D=0.1309 | E=0.7657 | F=0.0036 | G=1
+r18: A=Illinois | B=0.0759 | C=0.3674 | D=0.0451 | E=0.5089 | F=0.0027 | G=1
+r19: A=Indiana | B=0.0002 | C=0.3293 | D=0 | E=0.6705 | F=0 | G=1
+r20: A=Iowa | B=0 | C=0.2354 | D=0.0833 | E=0.6646 | F=0.0168 | G=1.0001
+r21: A=Kansas | B=0.0086 | C=0.4114 | D=0 | E=0.5798 | F=0.0002 | G=1
+r22: A=Kentucky | B=0.001 | C=0.0223 | D=0.0066 | E=0.9701 | F=0 | G=1
+r23: A=Louisiana | B=0.0005 | C=0.0291 | D=0 | E=0.9389 | F=0.0315 | G=1
+r24: A=Maine | B=0.0036 | C=0.2154 | D=0 | E=0.7743 | F=0.0068 | G=1.0001
+r25: A=Maryland | B=0.0044 | C=0.1784 | D=0 | E=0.7424 | F=0.0748 | G=1
+r26: A=Massachusetts | B=0 | C=0.0103 | D=0.1207 | E=0.507 | F=0.3621 | G=1.0001
+r27: A=Michigan | B=0.0526 | C=0.1902 | D=0.1483 | E=0.6051 | F=0.0039 | G=1.0001
+r28: A=Minnesota | B=0.0006 | C=0.1088 | D=0 | E=0.8887 | F=0.0019 | G=1
+r29: A=Mississippi | B=0.0007 | C=0.0054 | D=0 | E=0.951 | F=0.0429 | G=1
+r30: A=Missouri | B=0.0051 | C=0.0834 | D=0.0215 | E=0.8857 | F=0.0043 | G=1
+r31: A=Montana | B=0.0061 | C=0.0961 | D=0.3431 | E=0.5535 | F=0.0012 | G=1
+r32: A=Nebraska | B=0.003 | C=0.1171 | D=0.0733 | E=0.8042 | F=0.0025 | G=1.0001
+r33: A=Nevada | B=0.085 | C=0.088 | D=0.013 | E=0.7625 | F=0.0512 | G=0.9997
+r34: A=New Hampshire | B=0.0034 | C=0.0487 | D=0 | E=0.945 | F=0.003 | G=1.0001
+r35: A=New Jersey | B=0.004 | C=0.0678 | D=0 | E=0.9279 | F=0.0002 | G=0.9999
+r36: A=New Mexico | B=0 | C=0.0654 | D=0.0598 | E=0.8623 | F=0.0125 | G=1
+r37: A=New York | B=0.0634 | C=0.0908 | D=0.3539 | E=0.4837 | F=0.0083 | G=1.0001
+r38: A=North Carolina | B=0 | C=0.0622 | D=0 | E=0.9375 | F=0.0002 | G=0.9999
+r39: A=North Dakota | B=0 | C=0 | D=0 | E=0 | F=1 | G=1
+r40: A=Northern Mariana Islands | B=0.0144 | C=0.108 | D=0.0012 | E=0.8764 | F=0 | G=1
+r41: A=Ohio | B=0.0002 | C=0.1064 | D=0.0366 | E=0.8484 | F=0.0084 | G=1
+r42: A=Oklahoma | B=0.0002 | C=0.1151 | D=0 | E=0.8357 | F=0.049 | G=1
+r43: A=Oregon | B=0.0794 | C=0.2858 | D=0.2571 | E=0.3776 | F=0.0001 | G=1
+r44: A=Pennsylvania | B=0.0003 | C=0.0907 | D=0.0426 | E=0.8653 | F=0.0011 | G=1
+r45: A=Puerto Rico | B=0.0003 | C=0.5657 | D=0.0002 | E=0.4321 | F=0.0018 | G=1.0001
+r46: A=Rhode Island | B=0.0002 | C=0.2365 | D=0.0017 | E=0.7616 | F=0 | G=1
+r47: A=South Carolina | B=0.0022 | C=0.0119 | D=0.0098 | E=0.9759 | F=0 | G=0.9998
+r48: A=South Dakota | B=0.009 | C=0.2376 | D=0.0123 | E=0.7411 | F=0.0003 | G=1.0003
+r49: A=Tennessee | B=0 | C=0.0455 | D=0.0435 | E=0.9094 | F=0.0016 | G=1
+r50: A=Texas | B=0 | C=0.0144 | D=0.0182 | E=0.9651 | F=0.0023 | G=1
+r51: A=Utah | B=0.009 | C=0.3078 | D=0 | E=0.683 | F=0.0002 | G=1
+r52: A=Vermont | B=0 | C=0.2101 | D=0 | E=0.7899 | F=0 | G=1
+r53: A=Virgin Islands | B=- | C=- | D=- | E=- | F=- | G=-
+r54: A=Virginia | B=0 | C=0.0946 | D=0 | E=0.9021 | F=0.0033 | G=1
+r55: A=Washington | B=0.0019 | C=0.171 | D=0 | E=0.3111 | F=0.5159 | G=0.9999
+r56: A=West Virginia | B=0 | C=0.1979 | D=0.1121 | E=0.6901 | F=0 | G=1.0001
+r57: A=Wisconsin | B=0.0001 | C=0.2295 | D=0 | E=0.767 | F=0.0034 | G=1
+r58: A=Wyoming | B=0.0111 | C=0.1981 | D=0.105 | E=0.6811 | F=0.0048 | G=1.0001
+r59: A=National Total | B=0.0174 | C=0.1559 | D=0.0759 | E=0.7163 | F=0.0343 | G=0.9998
+r60: A=Notes applicable to this table: | F=Data as of: 7-FEB-2026
+r61: A=1. The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. A "0%" indication often means the value is less than 0.5% rather than actually zero.  I...
+r64: A=4. At the time of publication, American Samoa and Virgin Islands had not yet reported any ...
+r65: A=5. Some children are reported to have multiple settings for the same month. Children in mo...
+r66: A=6. For consistency between related reports involving setting data, children with invalid o...
+r67: A=7. The states/territories with the highest percentages of 'Invalid/Not Reported' data are ...
+r68: A=8. "-" indicates data not reported.
+
+### Sheet "4. Regulated vs Non-Regulated": 68 rows x 5 columns (Excel rows 1..68, columns A..E)
+merged cells: A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 4 - Average Monthly Percentages of Children Served in Regulated S...
+r2: A=State/Territory | B=Licensed/\nRegulated | C=Legally Operating\nWithout Regulation | D=Invalid/\nNot Reported | E=Total
+r3: A=Alabama | B=0.9793 | C=0.0207 | D=0 | E=1
+r4: A=Alaska | B=0.9794 | C=0.005 | D=0.016 | E=1.0004
+r5: A=American Samoa | B=- | C=- | D=- | E=-
+r6: A=Arizona | B=0.9523 | C=0.0477 | D=0 | E=1
+r7: A=Arkansas | B=0.9767 | C=0.0004 | D=0.0229 | E=1
+r8: A=California | B=0.7351 | C=0.2527 | D=0.0122 | E=1
+r9: A=Colorado | B=0.9744 | C=0.0081 | D=0.0175 | E=1
+r10: A=Connecticut | B=0.7535 | C=0.2457 | D=0.0009 | E=1.0001
+r11: A=Delaware | B=0.9997 | C=0.0003 | D=0.0009 | E=1.0009
+r12: A=District of Columbia | B=1 | C=0 | D=0 | E=1
+r13: A=Florida | B=0.9025 | C=0.0726 | D=0.0249 | E=1
+r14: A=Georgia | B=0.7846 | C=0.0019 | D=0.2135 | E=1
+r15: A=Guam | B=0.9063 | C=0.0643 | D=0.0294 | E=1
+r16: A=Hawaii | B=0.4665 | C=0.2866 | D=0.2469 | E=1
+r17: A=Idaho | B=0.8966 | C=0.0998 | D=0.0036 | E=1
+r18: A=Illinois | B=0.743 | C=0.2543 | D=0.0027 | E=1
+r19: A=Indiana | B=0.7276 | C=0.2724 | D=0.0009 | E=1.0009
+r20: A=Iowa | B=0.9752 | C=0.008 | D=0.0168 | E=1
+r21: A=Kansas | B=0.9412 | C=0.0587 | D=0.0002 | E=1.0001
+r22: A=Kentucky | B=0.9975 | C=0.0025 | D=0 | E=1
+r23: A=Louisiana | B=0.9388 | C=0.0297 | D=0.0315 | E=1
+r24: A=Maine | B=0.9329 | C=0.0604 | D=0.0068 | E=1.0001
+r25: A=Maryland | B=0.9169 | C=0.0083 | D=0.0748 | E=1
+r26: A=Massachusetts | B=0.6379 | C=0 | D=0.3621 | E=1
+r27: A=Michigan | B=0.8096 | C=0.1865 | D=0.0039 | E=1
+r28: A=Minnesota | B=0.898 | C=0.1 | D=0.0019 | E=0.9999
+r29: A=Mississippi | B=0.951 | C=0.0062 | D=0.0429 | E=1.0001
+r30: A=Missouri | B=0.8374 | C=0.1583 | D=0.0043 | E=1
+r31: A=Montana | B=0.954 | C=0.0449 | D=0.0012 | E=1.0001
+r32: A=Nebraska | B=0.9749 | C=0.0227 | D=0.0025 | E=1.0001
+r33: A=Nevada | B=0.6517 | C=0.2971 | D=0.0512 | E=1
+r34: A=New Hampshire | B=0.9792 | C=0.0178 | D=0.003 | E=1
+r35: A=New Jersey | B=0.9802 | C=0.0196 | D=0.0002 | E=1
+r36: A=New Mexico | B=0.9875 | C=0 | D=0.0125 | E=1
+r37: A=New York | B=0.7095 | C=0.2822 | D=0.0083 | E=1
+r38: A=North Carolina | B=0.995 | C=0.0047 | D=0.0002 | E=0.9999
+r39: A=North Dakota | B=0 | C=0 | D=1 | E=1
+r40: A=Northern Mariana Islands | B=0.8776 | C=0.1224 | D=0.0002 | E=1.0002
+r41: A=Ohio | B=0.9916 | C=0 | D=0.0084 | E=1
+r42: A=Oklahoma | B=0.951 | C=0 | D=0.049 | E=1
+r43: A=Oregon | B=0.7927 | C=0.2072 | D=0.0001 | E=1
+r44: A=Pennsylvania | B=0.9473 | C=0.0515 | D=0.0011 | E=0.9999
+r45: A=Puerto Rico | B=0.4389 | C=0.5592 | D=0.0018 | E=0.9999
+r46: A=Rhode Island | B=0.9981 | C=0.0019 | D=0.0002 | E=1.0002
+r47: A=South Carolina | B=0.9621 | C=0.0379 | D=0 | E=1
+r48: A=South Dakota | B=0.921 | C=0.079 | D=0.0003 | E=1.0003
+r49: A=Tennessee | B=0.9975 | C=0.0009 | D=0.0016 | E=1
+r50: A=Texas | B=0.9938 | C=0.0039 | D=0.0023 | E=1
+r51: A=Utah | B=0.9729 | C=0.0269 | D=0.0002 | E=1
+r52: A=Vermont | B=1 | C=0 | D=0.0002 | E=1.0002
+r53: A=Virgin Islands | B=- | C=- | D=- | E=-
+r54: A=Virginia | B=0.9936 | C=0.0031 | D=0.0033 | E=1
+r55: A=Washington | B=0.4821 | C=0.0019 | D=0.5159 | E=0.9999
+r56: A=West Virginia | B=1 | C=0 | D=0 | E=1
+r57: A=Wisconsin | B=0.9966 | C=0 | D=0.0034 | E=1
+r58: A=Wyoming | B=0.9085 | C=0.0867 | D=0.0048 | E=1
+r59: A=National Total | B=0.8599 | C=0.1058 | D=0.0343 | E=1
+r60: A=Notes applicable to this table: | E=Data as of:  7-FEB-2026
+r61: A=1. The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. A "0%" indication often means the value is less than 0.5% rather than actually zero. In...
+r64: A=4. At the time of publication, American Samoa and  Virgin Islands had not yet reported ACF...
+r65: A=5. Some children are reported to have multiple settings for the same month. Children in mo...
+r66: A=6. For consistency between related reports involving setting data, children with invalid o...
+r67: A=7. North Dakota, Washington, Hawaii, Massachusetts, and Georgia reported high percentages ...
+r68: A=8. "-" indicates data not reported.
+
+### Sheet "5. Relative Care": 68 rows x 5 columns (Excel rows 1..68, columns A..E)
+merged cells: A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 5 - Children in Settings Legally Operating Without Regulation,\nA...
+r2: A=State/Territory | B=Relative | C=Non-Relative | D=Total % | E=Total Count
+r3: A=Alabama | B=1 | C=0 | D=1 | E=849
+r4: A=Alaska | B=1 | C=0 | D=1 | E=11
+r5: A=American Samoa | B=- | C=- | D=- | E=0
+r6: A=Arizona | B=1 | C=0 | D=1 | E=1325
+r7: A=Arkansas | B=0 | C=1 | D=1 | E=7
+r8: A=California | B=0.7563273875 | C=0.2436726125 | D=1 | E=60491
+r9: A=Colorado | B=0.9338235294 | C=0.06617647059 | D=1 | E=136
+r10: A=Connecticut | B=1 | C=0 | D=1 | E=4240
+r11: A=Delaware | B=1 | C=0 | D=1 | E=3
+r12: A=District of Columbia | B=NA | C=NA | D=NA | E=0
+r13: A=Florida | B=NA | C=NA | D=NA | E=0
+r14: A=Georgia | B=0.6642335766 | C=0.3357664234 | D=1 | E=137
+r15: A=Guam | B=0.954248366 | C=0.04575163399 | D=1 | E=153
+r16: A=Hawaii | B=0.8535353535 | C=0.1464646465 | D=1 | E=990
+r17: A=Idaho | B=0.328100471 | C=0.671899529 | D=1 | E=637
+r18: A=Illinois | B=0.8380533178 | C=0.1619466822 | D=1 | E=12041
+r19: A=Indiana | B=0.2781065089 | C=0.7218934911 | D=1 | E=169
+r20: A=Iowa | B=0.02197802198 | C=0.978021978 | D=1 | E=91
+r21: A=Kansas | B=0.9010989011 | C=0.0989010989 | D=1 | E=728
+r22: A=Kentucky | B=0.4754098361 | C=0.5245901639 | D=1 | E=61
+r23: A=Louisiana | B=0.1525735294 | C=0.8474264706 | D=1 | E=544
+r24: A=Maine | B=0.5863309353 | C=0.4136690647 | D=1 | E=278
+r25: A=Maryland | B=0.896713615 | C=0.103286385 | D=1 | E=213
+r26: A=Massachusetts | B=NA | C=NA | D=NA | E=0
+r27: A=Michigan | B=0.6810775932 | C=0.3189224068 | D=1 | E=6199
+r28: A=Minnesota | B=0.8101265823 | C=0.1898734177 | D=1 | E=158
+r29: A=Mississippi | B=0.0375 | C=0.9625 | D=1 | E=160
+r30: A=Missouri | B=0.2260869565 | C=0.7739130435 | D=1 | E=1150
+r31: A=Montana | B=0.6623376623 | C=0.3376623377 | D=1 | E=154
+r32: A=Nebraska | B=0.6169154229 | C=0.3830845771 | D=1 | E=201
+r33: A=Nevada | B=0.7396335583 | C=0.2603664417 | D=1 | E=1037
+r34: A=New Hampshire | B=0.7714285714 | C=0.2285714286 | D=1 | E=35
+r35: A=New Jersey | B=0.6083086053 | C=0.3916913947 | D=1 | E=337
+r36: A=New Mexico | B=NA | C=NA | D=NA | E=0
+r37: A=New York | B=0.7938241781 | C=0.2061758219 | D=1 | E=9521
+r38: A=North Carolina | B=NA | C=NA | D=NA | E=0
+r39: A=North Dakota | B=NA | C=NA | D=NA | E=0
+r40: A=Northern Mariana Islands | B=0.2647058824 | C=0.7352941176 | D=1 | E=102
+r41: A=Ohio | B=NA | C=NA | D=NA | E=0
+r42: A=Oklahoma | B=NA | C=NA | D=NA | E=0
+r43: A=Oregon | B=0.5305995651 | C=0.4694004349 | D=1 | E=3219
+r44: A=Pennsylvania | B=1 | C=0 | D=1 | E=4418
+r45: A=Puerto Rico | B=0.9822676676 | C=0.01773233238 | D=1 | E=7726
+r46: A=Rhode Island | B=1 | C=0 | D=1 | E=10
+r47: A=South Carolina | B=0.843003413 | C=0.156996587 | D=1 | E=293
+r48: A=South Dakota | B=0.7226890756 | C=0.2773109244 | D=1 | E=238
+r49: A=Tennessee | B=0 | C=1 | D=1 | E=4
+r50: A=Texas | B=1 | C=0 | D=1 | E=624
+r51: A=Utah | B=0.01101928375 | C=0.9889807163 | D=1 | E=363
+r52: A=Vermont | B=NA | C=NA | D=NA | E=0
+r53: A=Virgin Islands | B=- | C=- | D=- | E=-
+r54: A=Virginia | B=0 | C=1 | D=1 | E=64
+r55: A=Washington | B=1 | C=0 | D=1 | E=51
+r56: A=West Virginia | B=NA | C=NA | D=NA | E=0
+r57: A=Wisconsin | B=NA | C=NA | D=NA | E=0
+r58: A=Wyoming | B=0.3486238532 | C=0.6513761468 | D=1 | E=218
+r59: A=National Total | B=0.7805262144 | C=0.2194737856 | D=1 | E=119381
+r60: A=Notes applicable to this table: | E=Data as of: 7-FEB-2026
+r61: A=1. The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. A "0%" indication often means the value is less than 0.5% rather than actually zero.  I...
+r64: A=4. In some States there were no children served in unregulated settings and thus the perce...
+r65: A=5. At the time of publication, American Samoa and Virgin Islands had not yet reported any ...
+r66: A=6. Some children are reported to have multiple settings for the same month. Children in mo...
+r67: A=7. For consistency between related reports involving setting data, children with invalid o...
+r68: A=8. "-" indicates data not reported.
+
+### Sheet "6. Setting Detail": 68 rows x 14 columns (Excel rows 1..68, columns A..N)
+merged cells: A1:N1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 6 - Average Monthly Percentages of Children Served in All Types o...
+r2: A=State/Territory | B=Total % of Children | C=Child's Home (Licensed or Regulated Providers) | D=Family Home (Licensed or Regulated Providers) | E=Group Home (Licensed or Regulated Providers) | F=Center (Licensed or Regulated Providers) | G=Child's Home - Relative (Providers Legally Operating without Regulation) | H=Child's Home - Non-Relative (Providers Legally Operating without Regulation) | I=Family Home - Relative (Providers Legally Operating without Regulation) | J=Family Home - Non-Relative (Providers Legally Operating without Regulation) | K=Group Home - Relative (Providers Legally Operating without Regulation) | L=Group Home - Non-Relative (Providers Legally Operating without Regulation) | M=Center (Providers Legally Operating without Regulation) | N=Invalid/ Not Reported
+r3: A=Alabama | B=1 | C=0 | D=0.0159 | E=0.0265 | F=0.9369 | G=0.0002 | H=0 | I=0.0205 | J=0 | K=0 | L=0 | M=0 | N=0
+r4: A=Alaska | B=1 | C=0 | D=0.1661 | E=0.0796 | F=0.7336 | G=0 | H=0 | I=0.005 | J=0 | K=0 | L=0 | M=0 | N=0.016
+r5: A=American Samoa | B=- | C=- | D=- | E=- | F=- | G=- | H=- | I=- | J=- | K=- | L=- | M=- | N=-
+r6: A=Arizona | B=1 | C=0.0006 | D=0.0196 | E=0.0337 | F=0.8984 | G=0.0198 | H=0 | I=0.0279 | J=0 | K=0 | L=0 | M=0 | N=0
+r7: A=Arkansas | B=1 | C=0 | D=0.0317 | E=0 | F=0.9449 | G=0 | H=0 | I=0 | J=0.0004 | K=0 | L=0 | M=0 | N=0.0229
+r8: A=California | B=1 | C=0 | D=0.2037 | E=0.2181 | F=0.3133 | G=0.0164 | H=0.0138 | I=0.1443 | J=0.038 | K=0 | L=0 | M=0.0403 | N=0.0122
+r9: A=Colorado | B=1 | C=0 | D=0.0648 | E=0 | F=0.9096 | G=0.003 | H=0.0003 | I=0.0044 | J=0.0002 | K=0 | L=0 | M=0.0001 | N=0.0175
+r10: A=Connecticut | B=1 | C=0 | D=0.2095 | E=0.0068 | F=0.5371 | G=0.2222 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0.0235 | N=0.0009
+r11: A=Delaware | B=1 | C=0 | D=0.0828 | E=0.0325 | F=0.8844 | G=0.0001 | H=0 | I=0.0003 | J=0 | K=0 | L=0 | M=0 | N=0
+r12: A=District of Columbia | B=1 | C=0 | D=0.0275 | E=0 | F=0.9725 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r13: A=Florida | B=1 | C=0 | D=0.038 | E=0 | F=0.8644 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0.0726 | N=0.0249
+r14: A=Georgia | B=1 | C=0 | D=0.0189 | E=0 | F=0.7657 | G=0 | H=0 | I=0.0012 | J=0.0006 | K=0 | L=0 | M=0 | N=0.2135
+r15: A=Guam | B=1 | C=0 | D=0 | E=0 | F=0.9063 | G=0.0046 | H=0 | I=0.0567 | J=0.0029 | K=0 | L=0 | M=0 | N=0.0294
+r16: A=Hawaii | B=1 | C=0 | D=0.0549 | E=0.0017 | F=0.4099 | G=0.1954 | H=0.0323 | I=0.0463 | J=0.0092 | K=0 | L=0 | M=0.0034 | N=0.2469
+r17: A=Idaho | B=1 | C=0 | D=0 | E=0.1309 | F=0.7657 | G=0.0052 | H=0.0011 | I=0.0276 | J=0.0659 | K=0 | L=0 | M=0 | N=0.0036
+r18: A=Illinois | B=1 | C=0 | D=0.2406 | E=0.0451 | F=0.4574 | G=0.0632 | H=0.0127 | I=0.1067 | J=0.0201 | K=0 | L=0 | M=0.0515 | N=0.0027
+r19: A=Indiana | B=1 | C=0 | D=0.3256 | E=0 | F=0.402 | G=0 | H=0.0002 | I=0.0011 | J=0.0026 | K=0 | L=0 | M=0.2685 | N=0
+r20: A=Iowa | B=1 | C=0 | D=0.2274 | E=0.0833 | F=0.6646 | G=0 | H=0 | I=0.0002 | J=0.0078 | K=0 | L=0 | M=0 | N=0.0168
+r21: A=Kansas | B=1 | C=0 | D=0.3614 | E=0 | F=0.5798 | G=0.0028 | H=0.0058 | I=0.05 | J=0 | K=0 | L=0 | M=0 | N=0.0002
+r22: A=Kentucky | B=1 | C=0 | D=0.0208 | E=0.0066 | F=0.9701 | G=0.0005 | H=0.0005 | I=0.0007 | J=0.0008 | K=0 | L=0 | M=0 | N=0
+r23: A=Louisiana | B=1 | C=0 | D=0 | E=0 | F=0.9388 | G=0.0002 | H=0.0003 | I=0.0043 | J=0.0248 | K=0 | L=0 | M=0.0001 | N=0.0315
+r24: A=Maine | B=1 | C=0 | D=0.1601 | E=0 | F=0.7728 | G=0.0036 | H=0 | I=0.0309 | J=0.0244 | K=0 | L=0 | M=0.0015 | N=0.0068
+r25: A=Maryland | B=1 | C=0 | D=0.1749 | E=0 | F=0.742 | G=0.0037 | H=0.0007 | I=0.0034 | J=0.0001 | K=0 | L=0 | M=0.0004 | N=0.0748
+r26: A=Massachusetts | B=1 | C=0 | D=0.0103 | E=0.1207 | F=0.507 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0.3621
+r27: A=Michigan | B=1 | C=0 | D=0.0792 | E=0.1483 | F=0.5822 | G=0.0004 | H=0.0522 | I=0.111 | J=0 | K=0 | L=0 | M=0.0229 | N=0.0039
+r28: A=Minnesota | B=1 | C=0 | D=0.1017 | E=0 | F=0.7963 | G=0.0005 | H=0.0001 | I=0.0057 | J=0.0014 | K=0 | L=0 | M=0.0924 | N=0.0019
+r29: A=Mississippi | B=1 | C=0 | D=0 | E=0 | F=0.951 | G=0 | H=0.0007 | I=0.0002 | J=0.0052 | K=0 | L=0 | M=0 | N=0.0429
+r30: A=Missouri | B=1 | C=0 | D=0.038 | E=0.0215 | F=0.7779 | G=0.0038 | H=0.0013 | I=0.0076 | J=0.0378 | K=0 | L=0 | M=0.1078 | N=0.0043
+r31: A=Montana | B=1 | C=0 | D=0.0574 | E=0.3431 | F=0.5535 | G=0.0035 | H=0.0026 | I=0.0262 | J=0.0125 | K=0 | L=0 | M=0 | N=0.0012
+r32: A=Nebraska | B=1 | C=0 | D=0.0974 | E=0.0733 | F=0.8042 | G=0.0021 | H=0.0009 | I=0.0119 | J=0.0078 | K=0 | L=0 | M=0 | N=0.0025
+r33: A=Nevada | B=1 | C=0 | D=0.0195 | E=0.013 | F=0.6191 | G=0.0595 | H=0.0255 | I=0.054 | J=0.0145 | K=0 | L=0 | M=0.1434 | N=0.0512
+r34: A=New Hampshire | B=1 | C=0 | D=0.039 | E=0 | F=0.9402 | G=0.003 | H=0.0004 | I=0.0071 | J=0.0026 | K=0 | L=0 | M=0.0048 | N=0.003
+r35: A=New Jersey | B=1 | C=0 | D=0.0628 | E=0 | F=0.9174 | G=0.0025 | H=0.0015 | I=0.003 | J=0.002 | K=0 | L=0 | M=0.0105 | N=0.0002
+r36: A=New Mexico | B=1 | C=0 | D=0.0654 | E=0.0598 | F=0.8623 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0.0125
+r37: A=New York | B=1 | C=0 | D=0.0465 | E=0.3539 | F=0.3091 | G=0.0502 | H=0.0132 | I=0.0353 | J=0.009 | K=0 | L=0 | M=0.1746 | N=0.0083
+r38: A=North Carolina | B=1 | C=0 | D=0.0622 | E=0 | F=0.9328 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0.0047 | N=0.0002
+r39: A=North Dakota | B=1 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=1
+r40: A=Northern Mariana Islands | B=1 | C=0 | D=0 | E=0.0012 | F=0.8764 | G=0.0036 | H=0.0108 | I=0.0288 | J=0.0792 | K=0 | L=0 | M=0 | N=0
+r41: A=Ohio | B=1 | C=0.0002 | D=0.1064 | E=0.0366 | F=0.8484 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0.0084
+r42: A=Oklahoma | B=1 | C=0.0002 | D=0.1151 | E=0 | F=0.8357 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0.049
+r43: A=Oregon | B=1 | C=0.0005 | D=0.17 | E=0.2571 | F=0.3651 | G=0.0171 | H=0.0618 | I=0.0862 | J=0.0296 | K=0 | L=0 | M=0.0125 | N=0.0001
+r44: A=Pennsylvania | B=1 | C=0 | D=0.0394 | E=0.0426 | F=0.8653 | G=0.0003 | H=0 | I=0.0513 | J=0 | K=0 | L=0 | M=0 | N=0.0011
+r45: A=Puerto Rico | B=1 | C=0 | D=0.0069 | E=0 | F=0.4321 | G=0.0001 | H=0.0002 | I=0.5493 | J=0.0095 | K=0 | L=0.0002 | M=0 | N=0.0018
+r46: A=Rhode Island | B=1 | C=0 | D=0.2348 | E=0.0017 | F=0.7616 | G=0.0002 | H=0 | I=0.0017 | J=0 | K=0 | L=0 | M=0 | N=0
+r47: A=South Carolina | B=1 | C=0 | D=0.0011 | E=0.0098 | F=0.9511 | G=0.0014 | H=0.0008 | I=0.0096 | J=0.0012 | K=0 | L=0 | M=0.0248 | N=0
+r48: A=South Dakota | B=1 | C=0 | D=0.1676 | E=0.0123 | F=0.7411 | G=0 | H=0.009 | I=0.0571 | J=0.0129 | K=0 | L=0 | M=0 | N=0.0003
+r49: A=Tennessee | B=1 | C=0 | D=0.0453 | E=0.0435 | F=0.9087 | G=0 | H=0 | I=0 | J=0.0002 | K=0 | L=0 | M=0.0007 | N=0.0016
+r50: A=Texas | B=1 | C=0 | D=0.0105 | E=0.0182 | F=0.9651 | G=0 | H=0 | I=0.0039 | J=0 | K=0 | L=0 | M=0 | N=0.0023
+r51: A=Utah | B=1 | C=0 | D=0.2921 | E=0 | F=0.6808 | G=0.0002 | H=0.0088 | I=0.0001 | J=0.0156 | K=0 | L=0 | M=0.0022 | N=0.0002
+r52: A=Vermont | B=1 | C=0 | D=0.2101 | E=0 | F=0.7899 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r53: A=Virgin Islands | B=- | C=- | D=- | E=- | F=- | G=- | H=- | I=- | J=- | K=- | L=- | M=- | N=-
+r54: A=Virginia | B=1 | C=0 | D=0.0927 | E=0 | F=0.9009 | G=0 | H=0 | I=0 | J=0.0019 | K=0 | L=0 | M=0.0012 | N=0.0033
+r55: A=Washington | B=1 | C=0 | D=0.171 | E=0 | F=0.3111 | G=0.0019 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0.5159
+r56: A=West Virginia | B=1 | C=0 | D=0.1979 | E=0.1121 | F=0.6901 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r57: A=Wisconsin | B=1 | C=0.0001 | D=0.2295 | E=0 | F=0.767 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0.0034
+r58: A=Wyoming | B=1 | C=0 | D=0.1225 | E=0.105 | F=0.6811 | G=0.0083 | H=0.0028 | I=0.0219 | J=0.0537 | K=0 | L=0 | M=0 | N=0.0048
+r59: A=National Total | B=1 | C=0 | D=0.1022 | E=0.0759 | F=0.6817 | G=0.0117 | H=0.0057 | I=0.0438 | J=0.0099 | K=0 | L=0 | M=0.0346 | N=0.0343
+r60: A=Notes applicable to this table: | M=Data as of: 7-FEB-2026
+r61: A=1. The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. A "0%" indication often means the value is less than 0.5% rather than actually zero. In...
+r64: A=4. At the time of publication, American Samoa and Virgin Islands had not yet reported any ...
+r65: A=5. Some children are reported to have multiple settings for the same month. Children in mo...
+r66: A=6. For consistency between related reports involving setting data, children with invalid o...
+r67: A=7. North Dakota, Washington, Massachusetts, Georgia, Hawaii, and Maryland have high percen...
+r68: A=8. "-" indicates data not reported.
+
+### Sheet "7. Provider Summary": 65 rows x 13 columns (Excel rows 1..65, columns A..M)
+merged cells: A1:M1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 7 - Number of Child Care Providers Receiving CCDF Funds
+r2: A=State/Territory | B=Total Number of Providers | C=Child's Home (Licensed or Regulated Providers) | D=Family Home (Licensed or Regulated Providers) | E=Group Home (Licensed or Regulated Providers) | F=Center (Licensed or Regulated Providers) | G=Child's Home - Relative (Providers Legally Operating without Regulation) | H=Child's Home - Non-Relative (Providers Legally Operating without Regulation) | I=Family Home - Relative (Providers Legally Operating without Regulation) | J=Family Home - Non-Relative (Providers Legally Operating without Regulation) | K=Group Home - Relative (Providers Legally Operating without Regulation) | L=Group Home - Non-Relative (Providers Legally Operating without Regulation) | M=Center (Providers Legally Operating without Regulation)
+r3: A=Alabama | B=1865 | C=0 | D=170 | E=151 | F=1031 | G=2 | H=1 | I=481 | J=0 | K=0 | L=0 | M=29
+r4: A=Alaska | B=332 | C=0 | D=115 | E=49 | F=163 | G=0 | H=0 | I=5 | J=0 | K=0 | L=0 | M=0
+r5: A=American Samoa | B=- | C=- | D=- | E=- | F=- | G=- | H=- | I=- | J=- | K=- | L=- | M=-
+r6: A=Arizona | B=2326 | C=8 | D=193 | E=170 | F=1195 | G=265 | H=0 | I=495 | J=0 | K=0 | L=0 | M=0
+r7: A=Arkansas | B=823 | C=0 | D=98 | E=0 | F=725 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r8: A=California | B=63449 | C=0 | D=12316 | E=8284 | F=3810 | G=3727 | H=2469 | I=24568 | J=7528 | K=0 | L=0 | M=747
+r9: A=Colorado | B=2053 | C=0 | D=368 | E=0 | F=1562 | G=40 | H=6 | I=69 | J=6 | K=0 | L=0 | M=2
+r10: A=Connecticut | B=5559 | C=0 | D=1073 | E=20 | F=968 | G=265 | H=0 | I=3136 | J=0 | K=0 | L=0 | M=97
+r11: A=Delaware | B=713 | C=0 | D=237 | E=57 | F=402 | G=7 | H=0 | I=10 | J=0 | K=0 | L=0 | M=0
+r12: A=District of Columbia | B=247 | C=0 | D=35 | E=0 | F=212 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r13: A=Florida | B=6827 | C=0 | D=1153 | E=0 | F=4808 | G=0 | H=0 | I=0 | J=56 | K=0 | L=0 | M=810
+r14: A=Georgia | B=3140 | C=0 | D=488 | E=0 | F=2336 | G=0 | H=0 | I=48 | J=46 | K=0 | L=0 | M=222
+r15: A=Guam | B=155 | C=0 | D=0 | E=0 | F=61 | G=6 | H=0 | I=83 | J=5 | K=0 | L=0 | M=0
+r16: A=Hawaii | B=1581 | C=0 | D=208 | E=4 | F=220 | G=664 | H=182 | I=215 | J=82 | K=0 | L=0 | M=6
+r17: A=Idaho | B=827 | C=0 | D=0 | E=198 | F=460 | G=11 | H=3 | I=47 | J=108 | K=0 | L=0 | M=0
+r18: A=Illinois | B=25572 | C=0 | D=4180 | E=481 | F=2241 | G=5213 | H=1263 | I=9151 | J=2139 | K=0 | L=0 | M=904
+r19: A=Indiana | B=3346 | C=0 | D=1834 | E=0 | F=587 | G=0 | H=3 | I=26 | J=58 | K=0 | L=0 | M=838
+r20: A=Iowa | B=2508 | C=0 | D=1028 | E=323 | F=1073 | G=0 | H=0 | I=1 | J=83 | K=0 | L=0 | M=0
+r21: A=Kansas | B=2384 | C=0 | D=1168 | E=0 | F=705 | G=70 | H=0 | I=441 | J=0 | K=0 | L=0 | M=0
+r22: A=Kentucky | B=1636 | C=0 | D=146 | E=28 | F=1410 | G=8 | H=12 | I=15 | J=17 | K=0 | L=0 | M=0
+r23: A=Louisiana | B=1172 | C=0 | D=0 | E=0 | F=921 | G=3 | H=4 | I=52 | J=191 | K=0 | L=0 | M=1
+r24: A=Maine | B=1054 | C=0 | D=311 | E=0 | F=506 | G=21 | H=8 | I=134 | J=73 | K=0 | L=0 | M=1
+r25: A=Maryland | B=3595 | C=0 | D=1685 | E=0 | F=1749 | G=72 | H=22 | I=66 | J=1 | K=0 | L=0 | M=0
+r26: A=Massachusetts | B=5342 | C=0 | D=247 | E=2798 | F=1976 | G=119 | H=13 | I=189 | J=0 | K=0 | L=0 | M=0
+r27: A=Michigan | B=6869 | C=0 | D=877 | E=972 | F=2062 | G=1025 | H=19 | I=1910 | J=0 | K=0 | L=0 | M=4
+r28: A=Minnesota | B=3219 | C=0 | D=1372 | E=0 | F=1210 | G=7 | H=2 | I=33 | J=90 | K=0 | L=0 | M=505
+r29: A=Mississippi | B=1126 | C=0 | D=0 | E=0 | F=1063 | G=0 | H=7 | I=2 | J=54 | K=0 | L=0 | M=0
+r30: A=Missouri | B=2314 | C=0 | D=216 | E=71 | F=1112 | G=46 | H=14 | I=77 | J=432 | K=0 | L=0 | M=346
+r31: A=Montana | B=893 | C=0 | D=127 | E=334 | F=264 | G=11 | H=12 | I=94 | J=51 | K=0 | L=0 | M=0
+r32: A=Nebraska | B=1520 | C=0 | D=337 | E=230 | F=693 | G=47 | H=26 | I=140 | J=47 | K=0 | L=0 | M=0
+r33: A=Nevada | B=1686 | C=0 | D=62 | E=34 | F=312 | G=323 | H=157 | I=326 | J=144 | K=0 | L=0 | M=328
+r34: A=New Hampshire | B=501 | C=0 | D=56 | E=0 | F=417 | G=4 | H=1 | I=7 | J=6 | K=0 | L=0 | M=10
+r35: A=New Jersey | B=4865 | C=0 | D=1051 | E=0 | F=3336 | G=133 | H=88 | I=141 | J=116 | K=0 | L=0 | M=0
+r36: A=New Mexico | B=1342 | C=0 | D=581 | E=129 | F=632 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r37: A=New York | B=20931 | C=0 | D=1810 | E=6864 | F=3608 | G=3219 | H=812 | I=3169 | J=1250 | K=0 | L=0 | M=199
+r38: A=North Carolina | B=4558 | C=0 | D=1028 | E=0 | F=3530 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r39: A=North Dakota | B=1016 | C=0 | D=139 | E=330 | F=417 | G=1 | H=0 | I=106 | J=23 | K=0 | L=0 | M=0
+r40: A=Northern Mariana Islands | B=69 | C=0 | D=5 | E=0 | F=16 | G=0 | H=0 | I=48 | J=0 | K=0 | L=0 | M=0
+r41: A=Ohio | B=5234 | C=22 | D=2254 | E=0 | F=2958 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r42: A=Oklahoma | B=3929 | C=0 | D=460 | E=566 | F=1133 | G=1759 | H=0 | I=0 | J=0 | K=0 | L=0 | M=11
+r43: A=Oregon | B=3399 | C=0 | D=716 | E=577 | F=439 | G=467 | H=143 | I=747 | J=282 | K=0 | L=0 | M=28
+r44: A=Pennsylvania | B=9084 | C=0 | D=810 | E=546 | F=4417 | G=16 | H=0 | I=3295 | J=0 | K=0 | L=0 | M=0
+r45: A=Puerto Rico | B=8133 | C=0 | D=30 | E=0 | F=319 | G=1 | H=3 | I=7652 | J=128 | K=0 | L=0 | M=0
+r46: A=Rhode Island | B=658 | C=0 | D=328 | E=3 | F=321 | G=0 | H=0 | I=6 | J=0 | K=0 | L=0 | M=0
+r47: A=South Carolina | B=1401 | C=0 | D=241 | E=40 | F=748 | G=27 | H=5 | I=215 | J=38 | K=0 | L=0 | M=87
+r48: A=South Dakota | B=710 | C=0 | D=214 | E=23 | F=313 | G=0 | H=13 | I=133 | J=14 | K=0 | L=0 | M=0
+r49: A=Tennessee | B=1841 | C=0 | D=184 | E=219 | F=1432 | G=0 | H=0 | I=0 | J=1 | K=0 | L=0 | M=5
+r50: A=Texas | B=8203 | C=0 | D=556 | E=722 | F=6454 | G=0 | H=0 | I=471 | J=0 | K=0 | L=0 | M=0
+r51: A=Utah | B=1573 | C=0 | D=763 | E=0 | F=378 | G=48 | H=79 | I=107 | J=169 | K=0 | L=0 | M=29
+r52: A=Vermont | B=874 | C=0 | D=322 | E=0 | F=501 | G=10 | H=0 | I=41 | J=0 | K=0 | L=0 | M=0
+r53: A=Virgin Islands | B=46 | C=0 | D=0 | E=6 | F=33 | G=5 | H=0 | I=0 | J=2 | K=0 | L=0 | M=0
+r54: A=Virginia | B=2402 | C=0 | D=715 | E=0 | F=1445 | G=0 | H=1 | I=27 | J=76 | K=0 | L=0 | M=138
+r55: A=Washington | B=6867 | C=1944 | D=3216 | E=0 | F=1707 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r56: A=West Virginia | B=1274 | C=0 | D=709 | E=171 | F=394 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r57: A=Wisconsin | B=3456 | C=3 | D=1427 | E=0 | F=2026 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r58: A=Wyoming | B=468 | C=0 | D=116 | E=54 | F=179 | G=16 | H=6 | I=51 | J=46 | K=0 | L=0 | M=0
+r59: A=National Total | B=246967 | C=1977 | D=47775 | E=24454 | F=72990 | G=17658 | H=5374 | I=58030 | J=13362 | K=0 | L=0 | M=5347
+r60: A=Notes applicable to this table: | K=Data as of: 7-FEB-2026
+r61: A=1. The source for this table is ACF-800 data for FY 2023, an unduplicated annual count.
+r62: A=2. This data has not been adjusted by the pooling factor (unadjusted data) because ACF-800...
+r63: A=3. Note that this table reports the number of providers (not the number of children).  A p...
+r64: A=4. At the time of publication, American Samoa had not submitted any ACF-800 data for FY 20...
+r65: A=5. "-" indicates data not reported.
+
+### Sheet "8. Consumer Education": 65 rows x 6 columns (Excel rows 1..65, columns A..F)
+merged cells: A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 8 - Consumer Education Strategies Summary
+r2: A=State/Territory | B=Print Materials (Method) | C=Counseling from Resource and Referral Agencies (Method) | D=Mass Media (Method) | E=Electronic Media (Method) | F=Estimated Number of Families Receiving Consumer Education
+r3: A=Alabama | B=Y | C=Y | D=N | E=N | F=32331
+r4: A=Alaska | B=Y | C=Y | D=Y | E=Y | F=21198
+r5: A=American Samoa | C=- | D=- | E=- | F=-
+r6: A=Arizona | B=Y | C=Y | D=Y | E=Y | F=73872
+r7: A=Arkansas | B=Y | C=Y | D=N | E=Y | F=25957
+r8: A=California | B=Y | C=Y | D=Y | E=Y | F=2365860
+r9: A=Colorado | B=Y | C=Y | D=Y | E=Y | F=255644
+r10: A=Connecticut | B=Y | C=Y | D=N | E=Y | F=36000
+r11: A=Delaware | B=Y | C=Y | D=Y | E=Y | F=12911
+r12: A=District of Columbia | B=Y | C=Y | D=Y | E=Y | F=13858
+r13: A=Florida | B=Y | C=Y | D=Y | E=Y | F=257327
+r14: A=Georgia | B=N | C=Y | D=N | E=N | F=50540
+r15: A=Guam | B=Y | C=N | D=N | E=Y | F=41606
+r16: A=Hawaii | B=Y | C=Y | D=N | E=Y | F=4599
+r17: A=Idaho | B=Y | C=Y | D=N | E=Y | F=933
+r18: A=Illinois | B=Y | C=Y | D=Y | E=Y | F=26246
+r19: A=Indiana | B=Y | C=Y | D=Y | E=Y | F=36574
+r20: A=Iowa | B=Y | C=Y | D=N | E=Y | F=6455
+r21: A=Kansas | B=Y | C=Y | D=Y | E=Y | F=91927
+r22: A=Kentucky | B=Y | C=Y | D=Y | E=Y | F=3261
+r23: A=Louisiana | B=Y | C=Y | D=Y | E=Y | F=12024
+r24: A=Maine | B=Y | C=Y | D=Y | E=Y | F=4205
+r25: A=Maryland | B=Y | C=Y | D=N | E=Y | F=215665
+r26: A=Massachusetts | B=Y | C=Y | D=Y | E=Y | F=63243
+r27: A=Michigan | B=Y | C=Y | D=Y | E=Y | F=232974
+r28: A=Minnesota | B=Y | C=Y | D=N | E=Y | F=393773
+r29: A=Mississippi | B=Y | C=Y | D=Y | E=Y | F=797222
+r30: A=Missouri | B=Y | C=N | D=N | E=N | F=5653
+r31: A=Montana | B=Y | C=Y | D=Y | E=Y | F=18323
+r32: A=Nebraska | B=Y | C=Y | D=Y | E=Y | F=11468
+r33: A=Nevada | B=Y | C=Y | D=Y | E=Y | F=12258
+r34: A=New Hampshire | B=Y | C=Y | D=Y | E=Y | F=2952
+r35: A=New Jersey | B=Y | C=Y | D=Y | E=Y | F=357070
+r36: A=New Mexico | B=Y | C=Y | D=Y | E=Y | F=23533
+r37: A=New York | B=Y | C=Y | D=Y | E=Y | F=1295999
+r38: A=North Carolina | B=Y | C=Y | D=Y | E=Y | F=214682
+r39: A=North Dakota | B=N | C=Y | D=N | E=Y | F=40741
+r40: A=Northern Mariana Islands | B=Y | C=Y | D=Y | E=Y | F=52263
+r41: A=Ohio | B=Y | C=Y | D=N | E=Y | F=73204
+r42: A=Oklahoma | B=Y | C=Y | D=Y | E=Y | F=102440
+r43: A=Oregon | B=Y | C=Y | D=N | E=Y | F=365426
+r44: A=Pennsylvania | B=Y | C=Y | D=N | E=Y | F=5356
+r45: A=Puerto Rico | B=Y | C=Y | D=Y | E=Y | F=15131
+r46: A=Rhode Island | B=Y | C=Y | D=Y | E=Y | F=5333
+r47: A=South Carolina | B=Y | C=Y | D=Y | E=Y | F=345629
+r48: A=South Dakota | B=Y | C=Y | D=Y | E=Y | F=105933
+r49: A=Tennessee | B=Y | C=Y | D=N | E=Y | F=21206
+r50: A=Texas | B=Y | C=Y | D=Y | E=Y | F=122007
+r51: A=Utah | B=Y | C=Y | D=Y | E=Y | F=10976
+r52: A=Vermont | B=Y | C=Y | D=Y | E=Y | F=6926
+r53: A=Virgin Islands | B=Y | C=Y | D=Y | E=Y | F=1
+r54: A=Virginia | B=Y | C=Y | D=N | E=Y | F=30137
+r55: A=Washington | B=Y | C=Y | D=N | E=Y | F=15254
+r56: A=West Virginia | B=Y | C=Y | D=Y | E=Y | F=6226
+r57: A=Wisconsin | B=Y | C=Y | D=Y | E=Y | F=172596
+r58: A=Wyoming | B=Y | C=Y | D=Y | E=Y | F=72313
+r59: A=Total Yes | B=53 | C=53 | D=37 | E=52 | F=8587241
+r60: A=Notes applicable to this table: | F=Data as of: 7-FEB-2026
+r61: A=1. The source for this table is ACF-800 data for FY 2023, an unduplicated annual count.
+r62: A=2. This data has not been adjusted by the pooling factor (unadjusted data) because it is i...
+r63: A=3. Beginning FY 2016, States and Territories are only required to report the Methods of co...
+r64: A=4. At the time of publication, American Samoa had not completed submitting ACF-800 data fo...
+r65: A=5. "-" indicates data not reported.
+
+### Sheet "9. Age of Children": 67 rows x 11 columns (Excel rows 1..67, columns A..K)
+merged cells: A1:K1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 9 - Average Monthly Percentages of Children In Care By Age Group
+r2: A=State/Territory | B=0 to < 1 yr | C=1 yr to < 2 yrs | D=2 yrs to < 3 yrs | E=3 yrs to < 4 yrs | F=4 yrs to < 5 yrs | G=5 yrs to < 6 yrs | H=6 yrs to < 13 yrs | I=13+ yrs | J=Invalid/Not Reported | K=Total
+r3: A=Alabama | B=0.0612 | C=0.1207 | D=0.1477 | E=0.1577 | F=0.1342 | G=0.0934 | H=0.2781 | I=0.007 | J=0 | K=1
+r4: A=Alaska | B=0.0503 | C=0.0989 | D=0.1373 | E=0.1432 | F=0.1524 | G=0.1121 | H=0.3053 | I=0.0005 | J=0 | K=1
+r5: A=American Samoa | B=- | C=- | D=- | E=- | F=- | G=- | H=- | I=- | J=- | K=-
+r6: A=Arizona | B=0.0519 | C=0.1025 | D=0.1288 | E=0.1442 | F=0.1427 | G=0.1047 | H=0.3234 | I=0.0018 | J=0 | K=1
+r7: A=Arkansas | B=0.061 | C=0.1314 | D=0.1552 | E=0.1649 | F=0.1549 | G=0.1123 | H=0.2194 | I=0.0009 | J=0 | K=1
+r8: A=California | B=0.0321 | C=0.0854 | D=0.128 | E=0.1141 | F=0.0968 | G=0.0866 | H=0.4353 | I=0.0217 | J=0 | K=1
+r9: A=Colorado | B=0.0412 | C=0.0911 | D=0.1306 | E=0.1517 | F=0.1462 | G=0.1102 | H=0.3268 | I=0.0023 | J=0 | K=1
+r10: A=Connecticut | B=0.0642 | C=0.1424 | D=0.1688 | E=0.1589 | F=0.1345 | G=0.0734 | H=0.2469 | I=0.0108 | J=0.0001 | K=1
+r11: A=Delaware | B=0.0494 | C=0.0998 | D=0.1232 | E=0.135 | F=0.1309 | G=0.1034 | H=0.3538 | I=0.0046 | J=0 | K=1
+r12: A=District of Columbia | B=0.0749 | C=0.1848 | D=0.2398 | E=0.1905 | F=0.0834 | G=0.0493 | H=0.1716 | I=0.0047 | J=0.0009 | K=1
+r13: A=Florida | B=0.0399 | C=0.1053 | D=0.1443 | E=0.1627 | F=0.1525 | G=0.11 | H=0.2822 | I=0.0005 | J=0.0025 | K=1
+r14: A=Georgia | B=0.042 | C=0.1017 | D=0.1268 | E=0.1404 | F=0.1293 | G=0.1002 | H=0.3489 | I=0.0106 | J=0.0001 | K=1
+r15: A=Guam | B=0.0664 | C=0.1416 | D=0.1563 | E=0.1702 | F=0.1613 | G=0.0962 | H=0.2034 | I=0.0046 | J=0 | K=1
+r16: A=Hawaii | B=0.0303 | C=0.0959 | D=0.1491 | E=0.2103 | F=0.2143 | G=0.1082 | H=0.184 | I=0.008 | J=0 | K=1
+r17: A=Idaho | B=0.0497 | C=0.0999 | D=0.1248 | E=0.1393 | F=0.1411 | G=0.1167 | H=0.3241 | I=0.0044 | J=0 | K=1
+r18: A=Illinois | B=0.0482 | C=0.0951 | D=0.1163 | E=0.1232 | F=0.118 | G=0.0974 | H=0.3833 | I=0.0181 | J=0.0004 | K=1
+r19: A=Indiana | B=0.0471 | C=0.0983 | D=0.125 | E=0.1423 | F=0.1565 | G=0.1194 | H=0.3029 | I=0.0085 | J=0.0001 | K=1
+r20: A=Iowa | B=0.0075 | C=0.0477 | D=0.1143 | E=0.1405 | F=0.143 | G=0.1204 | H=0.4192 | I=0.0074 | J=0 | K=1
+r21: A=Kansas | B=0.0517 | C=0.1033 | D=0.1353 | E=0.1429 | F=0.1379 | G=0.1095 | H=0.3124 | I=0.007 | J=0 | K=1
+r22: A=Kentucky | B=0.0657 | C=0.1178 | D=0.1428 | E=0.1495 | F=0.1349 | G=0.1053 | H=0.2821 | I=0.002 | J=0 | K=1
+r23: A=Louisiana | B=0.0592 | C=0.1477 | D=0.189 | E=0.1909 | F=0.1417 | G=0.0753 | H=0.194 | I=0.0021 | J=0.0001 | K=1
+r24: A=Maine | B=0.0546 | C=0.0998 | D=0.1251 | E=0.1415 | F=0.1445 | G=0.1006 | H=0.3294 | I=0.0045 | J=0 | K=1
+r25: A=Maryland | B=0.0382 | C=0.094 | D=0.128 | E=0.1464 | F=0.137 | G=0.107 | H=0.3462 | I=0.0025 | J=0.0007 | K=1
+r26: A=Massachusetts | B=0.0387 | C=0.0988 | D=0.1294 | E=0.1461 | F=0.1382 | G=0.1004 | H=0.3424 | I=0.0061 | J=0 | K=1
+r27: A=Michigan | B=0.0478 | C=0.1002 | D=0.1289 | E=0.1474 | F=0.133 | G=0.0946 | H=0.3382 | I=0.0099 | J=0 | K=1
+r28: A=Minnesota | B=0.0502 | C=0.0969 | D=0.1173 | E=0.1317 | F=0.126 | G=0.1044 | H=0.3701 | I=0.0031 | J=0.0001 | K=1
+r29: A=Mississippi | B=0.0437 | C=0.0934 | D=0.1182 | E=0.1352 | F=0.1277 | G=0.1048 | H=0.3688 | I=0.0081 | J=0.0002 | K=1
+r30: A=Missouri | B=0.0604 | C=0.1133 | D=0.1476 | E=0.1613 | F=0.1488 | G=0.0999 | H=0.264 | I=0.0048 | J=0 | K=1
+r31: A=Montana | B=0.0522 | C=0.1041 | D=0.1364 | E=0.1527 | F=0.1495 | G=0.1154 | H=0.2874 | I=0.0023 | J=0 | K=1
+r32: A=Nebraska | B=0.0592 | C=0.0993 | D=0.1171 | E=0.1229 | F=0.124 | G=0.1037 | H=0.3653 | I=0.0084 | J=0.0001 | K=1
+r33: A=Nevada | B=0.0458 | C=0.1003 | D=0.1256 | E=0.1404 | F=0.1403 | G=0.1004 | H=0.3394 | I=0.0074 | J=0.0003 | K=1
+r34: A=New Hampshire | B=0.0428 | C=0.0919 | D=0.1402 | E=0.1759 | F=0.1804 | G=0.1261 | H=0.2406 | I=0.0022 | J=0 | K=1
+r35: A=New Jersey | B=0.0486 | C=0.1179 | D=0.1435 | E=0.1448 | F=0.1274 | G=0.0933 | H=0.3171 | I=0.0073 | J=0 | K=1
+r36: A=New Mexico | B=0.0464 | C=0.0976 | D=0.1242 | E=0.1385 | F=0.1286 | G=0.103 | H=0.3566 | I=0.005 | J=0.0001 | K=1
+r37: A=New York | B=0.0423 | C=0.1085 | D=0.1309 | E=0.1387 | F=0.1095 | G=0.0843 | H=0.3741 | I=0.0118 | J=0 | K=1
+r38: A=North Carolina | B=0.0443 | C=0.1116 | D=0.1443 | E=0.1592 | F=0.1471 | G=0.1049 | H=0.2844 | I=0.004 | J=0.0001 | K=1
+r39: A=North Dakota | B=0.0672 | C=0.1141 | D=0.1337 | E=0.1431 | F=0.1451 | G=0.1135 | H=0.2809 | I=0.0023 | J=0 | K=1
+r40: A=Northern Mariana Islands | B=0.0445 | C=0.0842 | D=0.0975 | E=0.1276 | F=0.1095 | G=0.1119 | H=0.4079 | I=0.0024 | J=0.0144 | K=1
+r41: A=Ohio | B=0.0522 | C=0.0973 | D=0.1178 | E=0.1311 | F=0.127 | G=0.1043 | H=0.3607 | I=0.0013 | J=0.0083 | K=1
+r42: A=Oklahoma | B=0.0641 | C=0.1176 | D=0.1441 | E=0.1529 | F=0.1281 | G=0.0929 | H=0.296 | I=0.004 | J=0.0001 | K=1
+r43: A=Oregon | B=0.0412 | C=0.0901 | D=0.1112 | E=0.1274 | F=0.1308 | G=0.1128 | H=0.3707 | I=0.0156 | J=0.0002 | K=1
+r44: A=Pennsylvania | B=0.0439 | C=0.0957 | D=0.1178 | E=0.1316 | F=0.1278 | G=0.1049 | H=0.3689 | I=0.0094 | J=0 | K=1
+r45: A=Puerto Rico | B=0.0335 | C=0.1072 | D=0.1386 | E=0.1367 | F=0.1209 | G=0.0722 | H=0.3476 | I=0.0406 | J=0.0028 | K=1
+r46: A=Rhode Island | B=0.0352 | C=0.088 | D=0.1118 | E=0.1262 | F=0.1278 | G=0.0997 | H=0.4055 | I=0.0058 | J=0 | K=1
+r47: A=South Carolina | B=0.0522 | C=0.1236 | D=0.1688 | E=0.1842 | F=0.1468 | G=0.0929 | H=0.2294 | I=0.0021 | J=0 | K=1
+r48: A=South Dakota | B=0.0508 | C=0.0936 | D=0.1102 | E=0.1291 | F=0.14 | G=0.1171 | H=0.3534 | I=0.006 | J=0 | K=1
+r49: A=Tennessee | B=0.0706 | C=0.1596 | D=0.2001 | E=0.2121 | F=0.1804 | G=0.0994 | H=0.0767 | I=0.001 | J=0 | K=1
+r50: A=Texas | B=0.0486 | C=0.1099 | D=0.1386 | E=0.1469 | F=0.1253 | G=0.0952 | H=0.3309 | I=0.0047 | J=0 | K=1
+r51: A=Utah | B=0.0472 | C=0.0877 | D=0.1071 | E=0.1227 | F=0.1309 | G=0.1109 | H=0.3875 | I=0.006 | J=0 | K=1
+r52: A=Vermont | B=0.0471 | C=0.0992 | D=0.1275 | E=0.1563 | F=0.1531 | G=0.1083 | H=0.3058 | I=0.0027 | J=0 | K=1
+r53: A=Virgin Islands | B=- | C=- | D=- | E=- | F=- | G=- | H=- | I=- | J=- | K=-
+r54: A=Virginia | B=0.0487 | C=0.1084 | D=0.1488 | E=0.1613 | F=0.1392 | G=0.1013 | H=0.2899 | I=0.0024 | J=0 | K=1
+r55: A=Washington | B=0.042 | C=0.0973 | D=0.1218 | E=0.133 | F=0.13 | G=0.1073 | H=0.3584 | I=0.0085 | J=0.0018 | K=1
+r56: A=West Virginia | B=0.0491 | C=0.0929 | D=0.1145 | E=0.1319 | F=0.1217 | G=0.1002 | H=0.3876 | I=0.002 | J=0 | K=1
+r57: A=Wisconsin | B=0.0596 | C=0.105 | D=0.1279 | E=0.1418 | F=0.1266 | G=0.0953 | H=0.337 | I=0.0068 | J=0 | K=1
+r58: A=Wyoming | B=0.0567 | C=0.1098 | D=0.1369 | E=0.1553 | F=0.1541 | G=0.1146 | H=0.2703 | I=0.0024 | J=0 | K=1
+r59: A=National | B=0.0458 | C=0.1032 | D=0.1337 | E=0.1421 | F=0.1286 | G=0.0983 | H=0.339 | I=0.0088 | J=0.0005 | K=1
+r60: A=Notes applicable to this report: | J=Data as of: 7-FEB-2026
+r61: A=1.The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r64: A=4. A "0%" indication often means the value is less than 0.5% rather than actually zero. In...
+r65: A=5. At the time of publication, American Samoa and Virgin Islands had not yet reported any ...
+r66: A=6. The Invalid/Not Reported category only includes children with an invalid year/month of ...
+r67: A=7. "-" indicates data not reported.
+
+### Sheet "10. Reasons for Care": 70 rows x 7 columns (Excel rows 1..70, columns A..G)
+merged cells: A1:G1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 10 - Reasons for Receiving Care, Average Monthly Percentage of Fa...
+r2: A=State/Territory | B=Employment | C=Training/ Education | D=Both Employment &\nTraining/Education | E=Protective Services | F=Invalid/Not Reported | G=Total
+r3: A=Alabama | B=0.8809 | C=0.0306 | D=0.0162 | E=0.0723 | F=0 | G=1
+r4: A=Alaska | B=0.674 | C=0.0085 | D=0.0704 | E=0 | F=0.247 | G=1
+r5: A=American Samoa | B=- | C=- | D=- | E=- | F=- | G=-
+r6: A=Arizona | B=0.6796 | C=0.0007 | D=0.0068 | E=0.3129 | F=0 | G=1
+r7: A=Arkansas | B=0.8661 | C=0.0312 | D=0.0304 | E=0.0383 | F=0.034 | G=1
+r8: A=California | B=0.8193 | C=0.1384 | D=0.0217 | E=0.0206 | F=0 | G=1
+r9: A=Colorado | B=0.8266 | C=0.062 | D=0.1114 | E=0 | F=0 | G=1
+r10: A=Connecticut | B=0.9597 | C=0.0312 | D=0.0019 | E=0.0002 | F=0.007 | G=1
+r11: A=Delaware | B=0.8771 | C=0.0065 | D=0.0075 | E=0.1086 | F=0.0003 | G=1
+r12: A=District of Columbia | B=0.77 | C=0.0251 | D=0.1613 | E=0.0435 | F=0.0001 | G=1
+r13: A=Florida | B=0.7759 | C=0.0421 | D=0.0256 | E=0.1563 | F=0.0001 | G=1
+r14: A=Georgia | B=0.4654 | C=0.0303 | D=0.0166 | E=0.4876 | F=0 | G=1
+r15: A=Guam | B=0.9401 | C=0.0121 | D=0.0162 | E=0.0316 | F=0 | G=1
+r16: A=Hawaii | B=0.6971 | C=0.0213 | D=0.0355 | E=0.246 | F=0 | G=1
+r17: A=Idaho | B=0.8598 | C=0.0412 | D=0.099 | E=0 | F=0 | G=1
+r18: A=Illinois | B=0.976 | C=0 | D=0 | E=0 | F=0.024 | G=1
+r19: A=Indiana | B=0.9198 | C=0.0499 | D=0.0286 | E=0.0018 | F=0 | G=1
+r20: A=Iowa | B=0.963 | C=0.0112 | D=0 | E=0.0258 | F=0 | G=1
+r21: A=Kansas | B=0.6713 | C=0.0146 | D=0.0569 | E=0.2572 | F=0 | G=1
+r22: A=Kentucky | B=0.7552 | C=0.04 | D=0.108 | E=0.0968 | F=0 | G=1
+r23: A=Louisiana | B=0.806 | C=0.0414 | D=0.0713 | E=0.0812 | F=0 | G=1
+r24: A=Maine | B=0.9076 | C=0.0102 | D=0.0628 | E=0 | F=0.0195 | G=1
+r25: A=Maryland | B=0.9427 | C=0.0221 | D=0.0353 | E=0 | F=0 | G=1
+r26: A=Massachusetts | B=0.6239 | C=0.1511 | D=0 | E=0.225 | F=0 | G=1
+r27: A=Michigan | B=0.8962 | C=0.0049 | D=0.0873 | E=0.0116 | F=0 | G=1
+r28: A=Minnesota | B=0.8872 | C=0.0312 | D=0.0816 | E=0 | F=0 | G=1
+r29: A=Mississippi | B=0.6936 | C=0.0667 | D=0.0304 | E=0.2093 | F=0 | G=1
+r30: A=Missouri | B=0.5549 | C=0.0459 | D=0.0306 | E=0.3686 | F=0 | G=1
+r31: A=Montana | B=0.6157 | C=0.0455 | D=0.0736 | E=0.2651 | F=0 | G=1
+r32: A=Nebraska | B=0.8103 | C=0.0177 | D=0.0385 | E=0.1335 | F=0 | G=1
+r33: A=Nevada | B=0.9126 | C=0.0059 | D=0.0064 | E=0.0752 | F=0 | G=1
+r34: A=New Hampshire | B=0.8859 | C=0.0952 | D=0 | E=0 | F=0.0189 | G=1
+r35: A=New Jersey | B=0.8686 | C=0.0553 | D=0.0304 | E=0.0458 | F=0 | G=1
+r36: A=New Mexico | B=0.7724 | C=0.0338 | D=0.1938 | E=0 | F=0 | G=1
+r37: A=New York | B=0.8896 | C=0.0513 | D=0.0061 | E=0.0529 | F=0 | G=1
+r38: A=North Carolina | B=0.8874 | C=0.0234 | D=0.038 | E=0.0392 | F=0.012 | G=1
+r39: A=North Dakota | B=0.854 | C=0.0961 | D=0.0499 | E=0 | F=0 | G=1
+r40: A=Northern Mariana Islands | B=0.9602 | C=0.0158 | D=0.0192 | E=0.0048 | F=0 | G=1
+r41: A=Ohio | B=0.7601 | C=0.0127 | D=0.227 | E=0 | F=0.0001 | G=1
+r42: A=Oklahoma | B=0.9331 | C=0.0415 | D=0.0204 | E=0.005 | F=0 | G=1
+r43: A=Oregon | B=0.9813 | C=0.0001 | D=0.0186 | E=0 | F=0 | G=1
+r44: A=Pennsylvania | B=0.8972 | C=0.0238 | D=0.0643 | E=0 | F=0.0147 | G=1
+r45: A=Puerto Rico | B=0.0001 | C=0.9909 | D=0 | E=0.009 | F=0 | G=1
+r46: A=Rhode Island | B=0.8127 | C=0.1354 | D=0 | E=0 | F=0.0519 | G=1
+r47: A=South Carolina | B=0.8827 | C=0.0437 | D=0.0099 | E=0.0637 | F=0 | G=1
+r48: A=South Dakota | B=0.6822 | C=0.0377 | D=0.0448 | E=0.2353 | F=0 | G=1
+r49: A=Tennessee | B=0.6861 | C=0.086 | D=0.1241 | E=0.1031 | F=0.0007 | G=1
+r50: A=Texas | B=0.7954 | C=0.0369 | D=0.0312 | E=0.1173 | F=0.0191 | G=1
+r51: A=Utah | B=0.9617 | C=0.0017 | D=0.03 | E=0 | F=0.0065 | G=1
+r52: A=Vermont | B=0.6142 | C=0.1232 | D=0 | E=0.2613 | F=0.0013 | G=1
+r53: A=Virgin Islands | B=- | C=- | D=- | E=- | F=- | G=-
+r54: A=Virginia | B=0.8785 | C=0.0297 | D=0.0918 | E=0 | F=0 | G=1
+r55: A=Washington | B=0.1634 | C=0.0842 | D=0.6432 | E=0 | F=0.1092 | G=1
+r56: A=West Virginia | B=0.6582 | C=0.0197 | D=0.0237 | E=0.2985 | F=0 | G=1
+r57: A=Wisconsin | B=0.8107 | C=0.0004 | D=0.0143 | E=0.1009 | F=0.0737 | G=1
+r58: A=Wyoming | B=0.9849 | C=0.0148 | D=0.0003 | E=0 | F=0 | G=1
+r59: A=National | B=0.7861 | C=0.0604 | D=0.0478 | E=0.0853 | F=0.0076 | G=1
+r60: A=Notes applicable to this report: | F=Data as of: 7-FEB-2026
+r61: A=1.The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r64: A=4. A "0%" indication often means the value is less than 0.5% rather than actually zero. In...
+r65: A=5. At the time of publication, American Samoa and Virgin Islands had not yet reported any ...
+r66: A=6. Alaska and Washington reported higher values of Invalid/Not Reported data. The Invalid/...
+r67: A=7. Several States only capture the primary reason for receiving services and therefore do ...
+r68: A=8. OCC has observed some issues with income reporting across most States to varying degree...
+r69: A=9. Beginning FY 2011, States and Territories were no longer allowed to report "Other" as a...
+r70: A=10. "-" indicates data not reported.
+
+### Sheet "11. Children by Racial Group": 69 rows x 9 columns (Excel rows 1..69, columns A..I)
+merged cells: A1:I1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 11 - Average Monthly Percentages of Children by Racial Group
+r2: A=State/Territory | B=Native American / Alaska Native | C=Asian | D=Black/        African American | E=Native Hawaiian/ Pacific Islander | F=White | G=Multi-\nRacial | H=Invalid/Not \nReported | I=Total
+r3: A=Alabama | B=0.0015 | C=0.0024 | D=0.7657 | E=0.0002 | F=0.2145 | G=0.0157 | H=0 | I=1
+r4: A=Alaska | B=0.1016 | C=0.0201 | D=0.0773 | E=0.0247 | F=0.4451 | G=0.2676 | H=0.0636 | I=1
+r5: A=American Samoa | B=- | C=- | D=- | E=- | F=- | G=- | H=- | I=-
+r6: A=Arizona | B=0.0361 | C=0.0048 | D=0.1791 | E=0.0057 | F=0.5808 | G=0.091 | H=0.1025 | I=1
+r7: A=Arkansas | B=0.0034 | C=0.0045 | D=0.3973 | E=0.0022 | F=0.4737 | G=0.0301 | H=0.0888 | I=1
+r8: A=California | B=0.014 | C=0.0376 | D=0.2126 | E=0.0036 | F=0.7109 | G=0.0212 | H=0 | I=1
+r9: A=Colorado | B=0.0141 | C=0.0064 | D=0.1345 | E=0.0039 | F=0.3906 | G=0.0696 | H=0.3808 | I=1
+r10: A=Connecticut | B=0.0045 | C=0.0126 | D=0.2949 | E=0.0028 | F=0.2055 | G=0 | H=0.4797 | I=1
+r11: A=Delaware | B=0.0013 | C=0.0097 | D=0.6878 | E=0.0024 | F=0.2983 | G=0 | H=0.0004 | I=1
+r12: A=District of Columbia | B=0.0114 | C=0.0028 | D=0.8321 | E=0.0047 | F=0.1442 | G=0.0019 | H=0.0028 | I=1
+r13: A=Florida | B=0.0052 | C=0.0035 | D=0.4665 | E=0.0014 | F=0.4167 | G=0.026 | H=0.0806 | I=1
+r14: A=Georgia | B=0.0018 | C=0.0005 | D=0.6566 | E=0.0004 | F=0.1371 | G=0 | H=0.2036 | I=1
+r15: A=Guam | B=0.0013 | C=0.1743 | D=0.0025 | E=0.7753 | F=0.0059 | G=0.0407 | H=0 | I=1
+r16: A=Hawaii | B=0.0009 | C=0.1534 | D=0.0106 | E=0.2149 | F=0.1044 | G=0.3731 | H=0.1428 | I=1
+r17: A=Idaho | B=0 | C=0.003 | D=0.0952 | E=0.0016 | F=0.7953 | G=0.0208 | H=0.0841 | I=1
+r18: A=Illinois | B=0.002 | C=0.0167 | D=0.4346 | E=0.0016 | F=0.176 | G=0.0421 | H=0.327 | I=1
+r19: A=Indiana | B=0.0021 | C=0.0041 | D=0.4965 | E=0.0007 | F=0.293 | G=0.0729 | H=0.1306 | I=1
+r20: A=Iowa | B=0.004 | C=0.0036 | D=0.1924 | E=0.001 | F=0.5141 | G=0.0893 | H=0.1956 | I=1
+r21: A=Kansas | B=0.0055 | C=0.0023 | D=0.177 | E=0.001 | F=0.5203 | G=0.212 | H=0.0819 | I=1
+r22: A=Kentucky | B=0.0007 | C=0.0017 | D=0.3009 | E=0.0008 | F=0.5784 | G=0.0745 | H=0.043 | I=1
+r23: A=Louisiana | B=0.0054 | C=0.0022 | D=0.6816 | E=0.0011 | F=0.2635 | G=0.043 | H=0.0032 | I=1
+r24: A=Maine | B=0.003 | C=0.0036 | D=0.052 | E=0.0011 | F=0.6704 | G=0.032 | H=0.2379 | I=1
+r25: A=Maryland | B=0.0033 | C=0.0091 | D=0.7322 | E=0.0013 | F=0.1885 | G=0.0657 | H=0 | I=1
+r26: A=Massachusetts | B=0.0022 | C=0.0194 | D=0.1901 | E=0.0024 | F=0.2566 | G=0.0172 | H=0.5121 | I=1
+r27: A=Michigan | B=0.0063 | C=0.0012 | D=0.5298 | E=0 | F=0.4081 | G=0.0252 | H=0.0294 | I=1
+r28: A=Minnesota | B=0.01 | C=0.0099 | D=0.5371 | E=0.0003 | F=0.28 | G=0.0839 | H=0.0788 | I=1
+r29: A=Mississippi | B=0.0008 | C=0.0014 | D=0.7994 | E=0.0004 | F=0.1564 | G=0.0284 | H=0.0132 | I=1
+r30: A=Missouri | B=0.0037 | C=0.002 | D=0.4732 | E=0.0011 | F=0.3704 | G=0.0136 | H=0.1361 | I=1
+r31: A=Montana | B=0.1713 | C=0.0055 | D=0.0283 | E=0.0032 | F=0.6952 | G=0.0554 | H=0.0411 | I=1
+r32: A=Nebraska | B=0.0286 | C=0.0101 | D=0.2839 | E=0.0022 | F=0.4481 | G=0.1229 | H=0.1042 | I=1
+r33: A=Nevada | B=0.0098 | C=0.0182 | D=0.4433 | E=0.0142 | F=0.3987 | G=0.0234 | H=0.0923 | I=1
+r34: A=New Hampshire | B=0.0033 | C=0.0041 | D=0.0424 | E=0.0004 | F=0.7279 | G=0.0673 | H=0.1546 | I=1
+r35: A=New Jersey | B=0.0025 | C=0.0118 | D=0.4237 | E=0.0125 | F=0.4587 | G=0.0101 | H=0.0806 | I=1
+r36: A=New Mexico | B=0.0735 | C=0.0062 | D=0.0482 | E=0.0019 | F=0.692 | G=0 | H=0.178 | I=1
+r37: A=New York | B=0.0091 | C=0.0168 | D=0.3015 | E=0.011 | F=0.4735 | G=0.0656 | H=0.1225 | I=1
+r38: A=North Carolina | B=0.0179 | C=0.0022 | D=0.5996 | E=0.0008 | F=0.3369 | G=0.042 | H=0.0007 | I=1
+r39: A=North Dakota | B=0.1012 | C=0.0068 | D=0.1426 | E=0.0032 | F=0.7056 | G=0.0406 | H=0 | I=1
+r40: A=Northern Mariana Islands | B=0 | C=0.2668 | D=0.0048 | E=0.5084 | F=0 | G=0.2175 | H=0.0024 | I=1
+r41: A=Ohio | B=0.0029 | C=0.0033 | D=0.559 | E=0.001 | F=0.3201 | G=0.0357 | H=0.0779 | I=1
+r42: A=Oklahoma | B=0.0386 | C=0.0035 | D=0.2691 | E=0.0018 | F=0.566 | G=0.121 | H=0 | I=1
+r43: A=Oregon | B=0.0211 | C=0.0082 | D=0.0882 | E=0.0073 | F=0.6176 | G=0.0994 | H=0.1582 | I=1
+r44: A=Pennsylvania | B=0.0015 | C=0.0116 | D=0.4563 | E=0.0022 | F=0.3086 | G=0.0274 | H=0.1923 | I=1
+r45: A=Puerto Rico | B=0.0077 | C=0.0029 | D=0.0687 | E=0.003 | F=0.9177 | G=0 | H=0 | I=1
+r46: A=Rhode Island | B=0.0078 | C=0.0015 | D=0.1459 | E=0.0002 | F=0.2423 | G=0.0063 | H=0.5959 | I=1
+r47: A=South Carolina | B=0.0027 | C=0.0026 | D=0.6105 | E=0.0003 | F=0.2733 | G=0.0912 | H=0.0193 | I=1
+r48: A=South Dakota | B=0.2065 | C=0.0037 | D=0.0538 | E=0.0043 | F=0.5876 | G=0.1441 | H=0 | I=1
+r49: A=Tennessee | B=0.0031 | C=0.0047 | D=0.6365 | E=0.0015 | F=0.3542 | G=0 | H=0 | I=1
+r50: A=Texas | B=0.0045 | C=0.0038 | D=0.3256 | E=0.0011 | F=0.4903 | G=0.0241 | H=0.1508 | I=1
+r51: A=Utah | B=0.0131 | C=0.0008 | D=0.0178 | E=0.0016 | F=0.0847 | G=0.0017 | H=0.8803 | I=1
+r52: A=Vermont | B=0.0041 | C=0.0114 | D=0.0539 | E=0.0009 | F=0.5777 | G=0 | H=0.3519 | I=1
+r53: A=Virgin Islands | B=- | C=- | D=- | E=- | F=- | G=- | H=- | I=-
+r54: A=Virginia | B=0.0067 | C=0.0226 | D=0.6273 | E=0.0044 | F=0.3375 | G=0 | H=0.0015 | I=1
+r55: A=Washington | B=0.043 | C=0.0271 | D=0.2171 | E=0.0085 | F=0.495 | G=0 | H=0.2093 | I=1
+r56: A=West Virginia | B=0.0019 | C=0.0015 | D=0.0955 | E=0.0005 | F=0.7505 | G=0.1252 | H=0.0249 | I=1
+r57: A=Wisconsin | B=0.0096 | C=0.0074 | D=0.4219 | E=0.001 | F=0.1895 | G=0.0468 | H=0.3237 | I=1
+r58: A=Wyoming | B=0.0228 | C=0.0016 | D=0.0395 | E=0.0028 | F=0.8207 | G=0 | H=0.1126 | I=1
+r59: A=National | B=0.0099 | C=0.0122 | D=0.3917 | E=0.0047 | F=0.4265 | G=0.0376 | H=0.1174 | I=1
+r60: A=Notes applicable to this report: | H=Data as of: 7-FEB-2026
+r61: A=1.The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r64: A=4. A "0%" indication often means the value is less than 0.5% rather than actually zero. In...
+r65: A=5. At the time of publication, American Samoa and  Virgin Islands had not yet reported ACF...
+r66: A=6. The multi-racial category includes any child where more than one race was answered Yes ...
+r67: A=7. The Invalid/Not Reported category includes children where one or more race fields had a...
+r68: A=8. Several States and Territories are still reporting ethnicity (Latino/Hispanic) as a rac...
+r69: A=9. "-" indicates data not reported.
+
+### Sheet "12. Children by Latino": 67 rows x 5 columns (Excel rows 1..67, columns A..E)
+merged cells: A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 12 - Average Monthly Percentages of Children by Latino Ethnicity
+r2: A=State/Territory | B=Latino | C=Not Latino | D=Invalid/Not Reported | E=Total
+r3: A=Alabama | B=0.0125 | C=0.9875 | D=0 | E=1
+r4: A=Alaska | B=0.1337 | C=0.8663 | D=0 | E=1
+r5: A=American Samoa | B=- | C=- | D=- | E=-
+r6: A=Arizona | B=0.3604 | C=0.5377 | D=0.1 | E=1
+r7: A=Arkansas | B=0.0603 | C=0.9397 | D=0 | E=1
+r8: A=California | B=0.5573 | C=0.4427 | D=0 | E=1
+r9: A=Colorado | B=0.3056 | C=0.2757 | D=0.42 | E=1
+r10: A=Connecticut | B=0.3189 | C=0.5923 | D=0.09 | E=1
+r11: A=Delaware | B=0.1334 | C=0.8665 | D=0 | E=1
+r12: A=District of Columbia | B=0.1731 | C=0.8257 | D=0 | E=1
+r13: A=Florida | B=0.3038 | C=0.6962 | D=0 | E=1
+r14: A=Georgia | B=0.2306 | C=0.7694 | D=0 | E=1
+r15: A=Guam | B=0.0009 | C=0.9991 | D=0 | E=1
+r16: A=Hawaii | B=0.1027 | C=0.8202 | D=0.08 | E=1
+r17: A=Idaho | B=0.2508 | C=0.7143 | D=0.03 | E=1
+r18: A=Illinois | B=0.2301 | C=0.6045 | D=0.17 | E=1
+r19: A=Indiana | B=0.0878 | C=0.8036 | D=0.11 | E=1
+r20: A=Iowa | B=0.1146 | C=0.8854 | D=0 | E=1
+r21: A=Kansas | B=0.1785 | C=0.6656 | D=0.16 | E=1
+r22: A=Kentucky | B=0.0575 | C=0.9425 | D=0 | E=1
+r23: A=Louisiana | B=0.0246 | C=0.9722 | D=0 | E=1
+r24: A=Maine | B=0.0313 | C=0.5107 | D=0.46 | E=1
+r25: A=Maryland | B=0.0844 | C=0.9156 | D=0 | E=1
+r26: A=Massachusetts | B=0.3887 | C=0.436 | D=0.18 | E=1
+r27: A=Michigan | B=0.057 | C=0.9427 | D=0 | E=1
+r28: A=Minnesota | B=0.0628 | C=0.9334 | D=0 | E=1
+r29: A=Mississippi | B=0.0151 | C=0.9582 | D=0.03 | E=1
+r30: A=Missouri | B=0.0551 | C=0.8224 | D=0.12 | E=1
+r31: A=Montana | B=0.0935 | C=0.8278 | D=0.08 | E=1
+r32: A=Nebraska | B=0.1952 | C=0.8048 | D=0 | E=1
+r33: A=Nevada | B=0.2998 | C=0.6522 | D=0.05 | E=1
+r34: A=New Hampshire | B=0.1175 | C=0.6562 | D=0.23 | E=1
+r35: A=New Jersey | B=0.4096 | C=0.5904 | D=0 | E=1
+r36: A=New Mexico | B=0.6019 | C=0.1594 | D=0.24 | E=1
+r37: A=New York | B=0.2886 | C=0.6353 | D=0.08 | E=1
+r38: A=North Carolina | B=0.0484 | C=0.9516 | D=0 | E=1
+r39: A=North Dakota | B=0 | C=1 | D=0 | E=1
+r40: A=Northern Mariana Islands | B=0.0024 | C=0.9976 | D=0 | E=1
+r41: A=Ohio | B=0.0501 | C=0.8781 | D=0.07 | E=1
+r42: A=Oklahoma | B=0.1455 | C=0.8545 | D=0 | E=1
+r43: A=Oregon | B=0.2968 | C=0.7032 | D=0 | E=1
+r44: A=Pennsylvania | B=0.1969 | C=0.7915 | D=0.01 | E=1
+r45: A=Puerto Rico | B=1 | C=0 | D=0 | E=1
+r46: A=Rhode Island | B=0.2268 | C=0.7732 | D=0 | E=1
+r47: A=South Carolina | B=0.049 | C=0.951 | D=0 | E=1
+r48: A=South Dakota | B=0.0622 | C=0.9378 | D=0 | E=1
+r49: A=Tennessee | B=0.0356 | C=0.9597 | D=0 | E=1
+r50: A=Texas | B=0.4441 | C=0.4932 | D=0.06 | E=1
+r51: A=Utah | B=0.0554 | C=0.224 | D=0.72 | E=1
+r52: A=Vermont | B=0.0312 | C=0.8652 | D=0.1 | E=1
+r53: A=Virgin Islands | B=- | C=- | D=- | E=-
+r54: A=Virginia | B=0.0968 | C=0.9032 | D=0 | E=1
+r55: A=Washington | B=0.335 | C=0.665 | D=0 | E=1
+r56: A=West Virginia | B=0.0268 | C=0.9732 | D=0 | E=1
+r57: A=Wisconsin | B=0.1133 | C=0.6772 | D=0.21 | E=1
+r58: A=Wyoming | B=0.1062 | C=0.8938 | D=0 | E=1
+r59: A=National | B=0.2677 | C=0.6823 | D=0.05 | E=1
+r60: A=Notes applicable to this report: | D=Data as of: 7-FEB-2026
+r61: A=1.The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r64: A=4. A "0%" indication often means the value is less than 0.5% rather than actually zero.  I...
+r65: A=5.At the time of publication, American Samoa and  Virgin Islands had not yet reported ACF-...
+r66: A=6. Utah, Maine, and Colorado reported higher values of Invalid/Not Reported data. The Inva...
+r67: A=7. "-" indicates data not reported.
+
+### Sheet "12a. Children by Race & Ethnic": 66 rows x 16 columns (Excel rows 1..66, columns A..P)
+merged cells: A1:P1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 12a - Average Monthly Percent of Children In Care By Race and Eth...
+r2: A=State/Territory | B=Native American/Alaska Native Hispanic | C=Native American/Alaska Native Non-Hispanic | D=Asian Hispanic | E=Asian Non-Hispanic | F=Black/African American Hispanic | G=Black/African American Non-Hispanic | H=Native Hawaiian/Pacific Islander Hispanic | I=Native Hawaiian/Pacific Islander Non-Hispanic | J=White Hispanic | K=White Non-Hispanic | L=Multi-Racial Hispanic | M=Multi-Racial Non-Hispanic | N=Invalid Race Hispanic | O=Invalid Race Non-Hispanic | P=Total
+r3: A=Alabama | B=0.0003 | C=0.0012 | D=0.0002 | E=0.0022 | F=0.0018 | G=0.7638 | H=0 | I=0.0002 | J=0.0095 | K=0.205 | L=0.0006 | M=0.015 | N=0 | O=0 | P=1
+r4: A=Alaska | B=0.0064 | C=0.0952 | D=0.0014 | E=0.0188 | F=0.0082 | G=0.0691 | H=0.0018 | I=0.0229 | J=0.0576 | K=0.3875 | L=0.0293 | M=0.2383 | N=0.0293 | O=0.0343 | P=1
+r5: A=American Samoa | B=- | C=- | D=- | E=- | F=- | G=- | H=- | I=- | J=- | K=- | L=- | M=- | N=- | O=- | P=-
+r6: A=Arizona | B=0.0057 | C=0.0345 | D=0.0012 | E=0.0041 | F=0.023 | G=0.1765 | H=0.0033 | I=0.003 | J=0.3497 | K=0.297 | L=0.0182 | M=0.0831 | N=0.0001 | O=0.0006 | P=1
+r7: A=Arkansas | B=0.0001 | C=0.0034 | D=0.0004 | E=0.004 | F=0.0039 | G=0.3934 | H=0.0003 | I=0.0019 | J=0.0166 | K=0.4571 | L=0.0011 | M=0.0289 | N=0.0378 | O=0.051 | P=1
+r8: A=California | B=0.0107 | C=0.0033 | D=0.003 | E=0.0346 | F=0.0144 | G=0.1982 | H=0.001 | I=0.0026 | J=0.5213 | K=0.1896 | L=0.0069 | M=0.0143 | N=0 | O=0 | P=1
+r9: A=Colorado | B=0.0126 | C=0.007 | D=0.0023 | E=0.0054 | F=0.0367 | G=0.1266 | H=0.0032 | I=0.0017 | J=0.281 | K=0.2573 | L=0.1901 | M=0.0761 | N=0 | O=0 | P=1
+r10: A=Connecticut | B=0.0024 | C=0.0021 | D=0.0041 | E=0.009 | F=0.0735 | G=0.2388 | H=0.002 | I=0.0007 | J=0.092 | K=0.1215 | L=0.176 | M=0.2778 | N=0 | O=0 | P=1
+r11: A=Delaware | B=0.0003 | C=0.001 | D=0.0009 | E=0.0088 | F=0.0359 | G=0.652 | H=0.0013 | I=0.001 | J=0.0948 | K=0.2035 | L=0 | M=0 | N=0.0003 | O=0.0001 | P=1
+r12: A=District of Columbia | B=0.0104 | C=0.0019 | D=0 | E=0.0028 | F=0.0237 | G=0.8076 | H=0.0028 | I=0.0019 | J=0.1355 | K=0.0085 | L=0.0009 | M=0.0038 | N=0 | O=0 | P=1
+r13: A=Florida | B=0.0011 | C=0.0042 | D=0.0006 | E=0.003 | F=0.0307 | G=0.4359 | H=0.0007 | I=0.0007 | J=0.2223 | K=0.1944 | L=0.0485 | M=0.058 | N=0 | O=0.0001 | P=1
+r14: A=Georgia | B=0.0009 | C=0.001 | D=0.0002 | E=0.0004 | F=0.0754 | G=0.5812 | H=0.0002 | I=0.0002 | J=0.032 | K=0.1051 | L=0 | M=0 | N=0.1221 | O=0.0814 | P=1
+r15: A=Guam | B=0.0004 | C=0.0008 | D=0 | E=0.1743 | F=0 | G=0.0025 | H=0.0004 | I=0.7749 | J=0 | K=0.0059 | L=0.0004 | M=0.0403 | N=0 | O=0 | P=1
+r16: A=Hawaii | B=0.0003 | C=0.0006 | D=0.0068 | E=0.1547 | F=0.0015 | G=0.0096 | H=0.013 | I=0.2179 | J=0.0167 | K=0.0945 | L=0.0725 | M=0.4117 | N=0 | O=0 | P=1
+r17: A=Idaho | B=0 | C=0 | D=0.0008 | E=0.0022 | F=0.0047 | G=0.0905 | H=0.0003 | I=0.0013 | J=0.2148 | K=0.5803 | L=0.0038 | M=0.0172 | N=0.0265 | O=0.0576 | P=1
+r18: A=Illinois | B=0.0007 | C=0.0013 | D=0.0008 | E=0.0159 | F=0.0134 | G=0.4212 | H=0.0007 | I=0.0009 | J=0.049 | K=0.127 | L=0.0039 | M=0.0382 | N=0.1616 | O=0.1654 | P=1
+r19: A=Indiana | B=0.001 | C=0.0013 | D=0.0003 | E=0.0043 | F=0.0138 | G=0.5418 | H=0.0004 | I=0.0004 | J=0.0539 | K=0.2742 | L=0.0291 | M=0.0795 | N=0 | O=0 | P=1
+r20: A=Iowa | B=0.0011 | C=0.0029 | D=0.0004 | E=0.0033 | F=0.0092 | G=0.1832 | H=0.0001 | I=0.0009 | J=0.0814 | K=0.4327 | L=0.0086 | M=0.0808 | N=0.0138 | O=0.1817 | P=1
+r21: A=Kansas | B=0.0013 | C=0.0042 | D=0.0007 | E=0.0014 | F=0.0159 | G=0.1619 | H=0.0004 | I=0.0007 | J=0.1329 | K=0.4066 | L=0.0602 | M=0.2139 | N=0 | O=0 | P=1
+r22: A=Kentucky | B=0.0003 | C=0.0005 | D=0 | E=0.0017 | F=0.0051 | G=0.2959 | H=0.0001 | I=0.0007 | J=0.0438 | K=0.5345 | L=0.0037 | M=0.0708 | N=0.0045 | O=0.0386 | P=1
+r23: A=Louisiana | B=0.0004 | C=0.005 | D=0.0001 | E=0.0021 | F=0.0053 | G=0.6763 | H=0.0002 | I=0.0009 | J=0.0157 | K=0.2478 | L=0.0029 | M=0.0401 | N=0 | O=0.0032 | P=1
+r24: A=Maine | B=0.0004 | C=0.0008 | D=0.0004 | E=0.0008 | F=0.0008 | G=0.0228 | H=0.0004 | I=0 | J=0.0307 | K=0.4534 | L=0.0252 | M=0.4644 | N=0 | O=0 | P=1
+r25: A=Maryland | B=0.0015 | C=0.0018 | D=0.0007 | E=0.0084 | F=0.0259 | G=0.7063 | H=0.0006 | I=0.0008 | J=0.0459 | K=0.1426 | L=0.0099 | M=0.0558 | N=0 | O=0 | P=1
+r26: A=Massachusetts | B=0.0009 | C=0.0014 | D=0.0008 | E=0.0219 | F=0.0461 | G=0.1756 | H=0.0021 | I=0.0006 | J=0.1214 | K=0.1748 | L=0.0067 | M=0.0136 | N=0.2934 | O=0.1408 | P=1
+r27: A=Michigan | B=0.0005 | C=0.0058 | D=0.0001 | E=0.0012 | F=0.0126 | G=0.5172 | H=0 | I=0 | J=0.0392 | K=0.3689 | L=0.0026 | M=0.0225 | N=0.002 | O=0.0274 | P=1
+r28: A=Minnesota | B=0.0006 | C=0.0094 | D=0.0003 | E=0.0096 | F=0.0052 | G=0.5319 | H=0 | I=0.0003 | J=0.0417 | K=0.2382 | L=0.0088 | M=0.0751 | N=0.006 | O=0.0728 | P=1
+r29: A=Mississippi | B=0.0002 | C=0.0007 | D=0.0002 | E=0.0012 | F=0.0051 | G=0.7942 | H=0.0004 | I=0.0001 | J=0.0067 | K=0.1497 | L=0.0013 | M=0.0271 | N=0.0013 | O=0.012 | P=1
+r30: A=Missouri | B=0.0003 | C=0.0015 | D=0.0001 | E=0.0018 | F=0.0176 | G=0.4313 | H=0.0001 | I=0.0008 | J=0.0188 | K=0.2203 | L=0.0241 | M=0.2704 | N=0.0011 | O=0.0119 | P=1
+r31: A=Montana | B=0.0164 | C=0.1524 | D=0.0003 | E=0.0051 | F=0.0025 | G=0.0237 | H=0.0006 | I=0.0022 | J=0.0648 | K=0.6252 | L=0.0168 | M=0.0898 | N=0 | O=0 | P=1
+r32: A=Nebraska | B=0.0097 | C=0.0189 | D=0.0005 | E=0.0096 | F=0.0148 | G=0.2691 | H=0.0008 | I=0.0012 | J=0.1133 | K=0.3348 | L=0.0189 | M=0.1041 | N=0.0371 | O=0.067 | P=1
+r33: A=Nevada | B=0.0036 | C=0.0063 | D=0.0031 | E=0.0152 | F=0.0375 | G=0.407 | H=0.0019 | I=0.0124 | J=0.2196 | K=0.1803 | L=0.007 | M=0.0195 | N=0.0284 | O=0.0584 | P=1
+r34: A=New Hampshire | B=0.0007 | C=0.0026 | D=0.0007 | E=0.0037 | F=0.0063 | G=0.036 | H=0 | I=0.0004 | J=0.0721 | K=0.6555 | L=0.0067 | M=0.0606 | N=0.0308 | O=0.1237 | P=1
+r35: A=New Jersey | B=0.0016 | C=0.0008 | D=0.0039 | E=0.0079 | F=0.0566 | G=0.3671 | H=0.0084 | I=0.0041 | J=0.2633 | K=0.1954 | L=0.0028 | M=0.0073 | N=0.0729 | O=0.0077 | P=1
+r36: A=New Mexico | B=0.0192 | C=0.0485 | D=0.0018 | E=0.0047 | F=0.0241 | G=0.0287 | H=0.0013 | I=0.0007 | J=0.6733 | K=0.1161 | L=0.0271 | M=0.0054 | N=0.0439 | O=0.0053 | P=1
+r37: A=New York | B=0.0066 | C=0.0028 | D=0.0018 | E=0.0162 | F=0.0659 | G=0.2573 | H=0.0086 | I=0.0029 | J=0.1527 | K=0.3543 | L=0.0748 | M=0.054 | N=0.0018 | O=0.0002 | P=1
+r38: A=North Carolina | B=0.0003 | C=0.0175 | D=0.0001 | E=0.0021 | F=0.007 | G=0.5926 | H=0.0002 | I=0.0006 | J=0.0386 | K=0.2983 | L=0.0021 | M=0.0399 | N=0.0002 | O=0.0005 | P=1
+r39: A=North Dakota | B=0 | C=0.1012 | D=0 | E=0.0068 | F=0 | G=0.1426 | H=0 | I=0.0032 | J=0 | K=0.7056 | L=0 | M=0.0406 | N=0 | O=0 | P=1
+r40: A=Northern Mariana Islands | B=0 | C=0 | D=0 | E=0.2668 | F=0 | G=0.0048 | H=0 | I=0.5084 | J=0 | K=0 | L=0.0024 | M=0.2151 | N=0 | O=0.0024 | P=1
+r41: A=Ohio | B=0.0003 | C=0.0026 | D=0.0003 | E=0.003 | F=0.0074 | G=0.5516 | H=0.0004 | I=0.0006 | J=0.0312 | K=0.289 | L=0.0044 | M=0.0313 | N=0.0061 | O=0.0718 | P=1
+r42: A=Oklahoma | B=0.0044 | C=0.0341 | D=0.0005 | E=0.003 | F=0.011 | G=0.2581 | H=0.0004 | I=0.0014 | J=0.1169 | K=0.4491 | L=0.0121 | M=0.1088 | N=0 | O=0 | P=1
+r43: A=Oregon | B=0.0083 | C=0.0127 | D=0.0017 | E=0.0066 | F=0.0112 | G=0.077 | H=0.0016 | I=0.0057 | J=0.2535 | K=0.364 | L=0.0204 | M=0.079 | N=0 | O=0.1582 | P=1
+r44: A=Pennsylvania | B=0.0005 | C=0.0011 | D=0.0004 | E=0.0113 | F=0.0239 | G=0.4356 | H=0.0015 | I=0.0007 | J=0.0615 | K=0.2494 | L=0.1115 | M=0.1028 | N=0 | O=0 | P=1
+r45: A=Puerto Rico | B=0.0077 | C=0 | D=0.0029 | E=0 | F=0.0687 | G=0 | H=0.003 | I=0 | J=0.9177 | K=0 | L=0 | M=0 | N=0 | O=0 | P=1
+r46: A=Rhode Island | B=0.0006 | C=0.0073 | D=0.0004 | E=0.0011 | F=0.0226 | G=0.1232 | H=0.0002 | I=0 | J=0.061 | K=0.1815 | L=0.0017 | M=0.0047 | N=0.1405 | O=0.4554 | P=1
+r47: A=South Carolina | B=0.0004 | C=0.0024 | D=0.0004 | E=0.0023 | F=0.0115 | G=0.5989 | H=0 | I=0.0003 | J=0.0183 | K=0.255 | L=0.0073 | M=0.084 | N=0.0112 | O=0.0081 | P=1
+r48: A=South Dakota | B=0.006 | C=0.2006 | D=0.0003 | E=0.0033 | F=0.0013 | G=0.0525 | H=0.002 | I=0.0023 | J=0.0438 | K=0.544 | L=0.0086 | M=0.1352 | N=0 | O=0 | P=1
+r49: A=Tennessee | B=0.001 | C=0.002 | D=0.0014 | E=0.0034 | F=0.0112 | G=0.6255 | H=0.0008 | I=0.0007 | J=0.0213 | K=0.3326 | L=0 | M=0 | N=0 | O=0 | P=1
+r50: A=Texas | B=0.0025 | C=0.0022 | D=0.0008 | E=0.0032 | F=0.0267 | G=0.3154 | H=0.0005 | I=0.0006 | J=0.3959 | K=0.1247 | L=0.0474 | M=0.0801 | N=0 | O=0 | P=1
+r51: A=Utah | B=0.0009 | C=0.0123 | D=0.0001 | E=0.0007 | F=0.0016 | G=0.0162 | H=0.0005 | I=0.0012 | J=0.0138 | K=0.0708 | L=0.0004 | M=0.0012 | N=0.0383 | O=0.842 | P=1
+r52: A=Vermont | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0.0313 | M=0.9688 | N=0 | O=0 | P=1
+r53: A=Virgin Islands | B=- | C=- | D=- | E=- | F=- | G=- | H=- | I=- | J=- | K=- | L=- | M=- | N=- | O=- | P=-
+r54: A=Virginia | B=0.0012 | C=0.0056 | D=0.0017 | E=0.0209 | F=0.027 | G=0.6004 | H=0.0015 | I=0.0029 | J=0.0654 | K=0.2721 | L=0.0001 | M=0.0012 | N=0 | O=0.0001 | P=1
+r55: A=Washington | B=0.0132 | C=0.0297 | D=0.0051 | E=0.0219 | F=0.028 | G=0.1891 | H=0.0018 | I=0.0066 | J=0.1576 | K=0.3374 | L=0 | M=0 | N=0.1291 | O=0.0802 | P=1
+r56: A=West Virginia | B=0.0013 | C=0.0006 | D=0.0004 | E=0.0011 | F=0 | G=0.0955 | H=0.0004 | I=0.0002 | J=0 | K=0.7505 | L=0.0004 | M=0.1248 | N=0.0245 | O=0.0004 | P=1
+r57: A=Wisconsin | B=0.0012 | C=0.0058 | D=0.0004 | E=0.0046 | F=0.0144 | G=0.3737 | H=0 | I=0.0002 | J=0.0225 | K=0.1401 | L=0.0494 | M=0.1928 | N=0.0554 | O=0.1393 | P=1
+r58: A=Wyoming | B=0 | C=0.0228 | D=0 | E=0.0016 | F=0 | G=0.0395 | H=0 | I=0.0028 | J=0 | K=0.8207 | L=0 | M=0 | N=0.1062 | O=0.0064 | P=1
+r59: A=National | B=0.0035 | C=0.0063 | D=0.0012 | E=0.0112 | F=0.0245 | G=0.3758 | H=0.0014 | I=0.0034 | J=0.1968 | K=0.2359 | L=0.0269 | M=0.0562 | N=0.0228 | O=0.0342 | P=1
+r60: A=Notes applicable to this report: | O=Data as of: 7-FEB-2026
+r61: A=1.The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All numbers are "adjusted" numbers of children, unless otherwise indicated. These "adju...
+r63: A=3. All States provide an actual unadjusted count of children served each month. For States...
+r64: A=4. At the time of publication, American Samoa and Virgin Islands had not yet reported ACF-...
+r65: A=5. For the purposes of this report, cases with missing ethnicity information are considere...
+r66: A=6. "-" indicates data not reported.
+
+### Sheet "13. Care by Age & Care Type": 17 rows x 7 columns (Excel rows 1..17, columns A..G)
+merged cells: A1:G1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 13 - Average Monthly Percentages of Children in Child Care by Age...
+r2: A=Age Group | B=Child's Home | C=Family Home | D=Group Home | E=Center | F=Invalid Setting | G=Total
+r3: A=Infants (0 to <1 yr) | B=0.0008 | C=0.0074 | D=0.0028 | E=0.0327 | F=0.0021 | G=0.0458
+r4: A=Toddlers (1 yr to <3 yrs) | B=0.003 | C=0.0318 | D=0.0186 | E=0.1727 | F=0.0108 | G=0.2369
+r5: A=Preschool (3 yrs to <6 yrs) | B=0.0036 | C=0.0438 | D=0.0238 | E=0.2832 | F=0.0147 | G=0.3691
+r6: A=School Age (6 yrs to <13 yrs) | B=0.0091 | C=0.0617 | D=0.0262 | E=0.2346 | F=0.0073 | G=0.3389
+r7: A=13 years and older | B=0.0006 | C=0.0039 | D=0.001 | E=0.003 | F=0.0002 | G=0.0087
+r8: A=Invalid Age | B=0 | C=0.0001 | D=0 | E=0.0004 | F=0 | G=0.0005
+r9: A=All Ages | B=0.0171 | C=0.1488 | D=0.0724 | E=0.7265 | F=0.0351 | G=0.9999
+r10: A=Notes applicable to this report: | F=Data as of: 7-FEB-2026
+r11: A=1.The source for this table is ACF-801 data for FY 2023.
+r12: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r13: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r14: A=4. A "0%" indication often means the value is less than 0.5% rather than actually zero.  I...
+r15: A=5.At the time of publication, American Samoa and  Virgin Islands had not yet reported ACF-...
+r16: A=6. The National values were determined by multiplying each State's percentage by the adjus...
+r17: A=7. Some children are reported to have multiple settings for the same month. Children in mo...
+
+### Sheet "14. Avg Hrs by Age & Care Type": 20 rows x 6 columns (Excel rows 1..20, columns A..F)
+merged cells: A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 14 - Average Monthly Hours for Children In Care By Age Group and ...
+r2: A=Age Group | B=Child's Home | C=Family Home | D=Group Home | E=Center | F=Weighted Averages
+r3: A=0 to < 1 yr | B=169 | C=165 | D=175 | E=179 | F=177
+r4: A=1 to < 2 yrs | B=172 | C=171 | D=184 | E=187 | F=185
+r5: A=2 to < 3 yrs | B=175 | C=172 | D=185 | E=188 | F=186
+r6: A=3 to < 4 yrs | B=176 | C=171 | D=183 | E=186 | F=184
+r7: A=4 to < 5 yrs | B=174 | C=165 | D=176 | E=178 | F=177
+r8: A=5 to < 6 yrs | B=162 | C=148 | D=152 | E=151 | F=151
+r9: A=6 to < 13 yrs | B=157 | C=135 | D=134 | E=122 | F=125
+r10: A=13+ yrs | B=168 | C=142 | D=143 | E=125 | F=136
+r11: A=All Ages | B=163 | C=153 | D=164 | E=161 | F=160
+r12: A=Notes applicable to this report: | E=Data as of: 7-FEB-2026
+r13: A=1.The source for this table is ACF-801 data for FY 2023.
+r14: A=2. Nationally, 3.43% of the children served with CCDF funds were excluded from the above t...
+r15: A=3. Average hours per month were based on sums of hours per month in categories divided by ...
+r16: A=4. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r17: A=5. All States provide an actual unadjusted count of families served each month. For States...
+r18: A=6. At the time of publication, American Samoa and  Virgin Islands had not yet reported ACF...
+r19: A=7. For children served by multiple providers, the child's count is proportioned based on t...
+r20: A=8. Some States have been reporting the maximum number of hours authorized rather than the ...
+
+### Sheet "15. Avg Sub by Age & Care Type": 21 rows x 6 columns (Excel rows 1..21, columns A..F)
+merged cells: A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 15 - Average Monthly Subsidy Paid to Provider by Age Group and Ca...
+r2: A=Age Group | B=Child's Home | C=Family Home | D=Group Home | E=Center | F=Weighted Averages
+r3: A=0 to < 1 yr | B=485 | C=695 | D=1030 | E=971 | F=930
+r4: A=1 to < 2 yrs | B=501 | C=699 | D=1065 | E=940 | F=909
+r5: A=2 to < 3 yrs | B=507 | C=671 | D=976 | E=862 | F=842
+r6: A=3 to < 4 yrs | B=517 | C=624 | D=898 | E=764 | F=753
+r7: A=4 to < 5 yrs | B=506 | C=599 | D=882 | E=730 | F=720
+r8: A=5 to < 6 yrs | B=472 | C=542 | D=796 | E=623 | F=617
+r9: A=6 to < 13 yrs | B=465 | C=490 | D=684 | E=498 | F=501
+r10: A=13+ yrs | B=537 | C=517 | D=766 | E=539 | F=538
+r11: A=All Ages | B=482 | C=576 | D=861 | E=701 | F=687
+r12: A=Notes applicable to this report: | E=Data as of:  7-FEB-2026
+r13: A=1.The source for this table is ACF-801 data for FY 2023.
+r14: A=2. Nationally, 3.43% of the children served with CCDF funds were excluded from the above t...
+r15: A=3. Subsidy is the amount paid directly to the provider by the State or Territory.  It does...
+r16: A=4. Average subsidy per month is based on sums of subsidies per month in categories divided...
+r17: A=5. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r18: A=6. All States provide an actual unadjusted count of families served each month. For States...
+r19: A=7. At the time of publication, American Samoa and Virgin Islands had not yet reported any ...
+r20: A=8. For children served by multiple providers, the child's count is proportioned based on t...
+r21: A=9. Some States have been reporting the maximum number of hours authorized and/or dollars a...
+
+### Sheet "16. TANF Source Income": 66 rows x 5 columns (Excel rows 1..66, columns A..E)
+merged cells: A1:E1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 16 - Average Monthly Percent of Families Reporting Income from TA...
+r2: A=State/Territory | B=TANF (% Yes) | C=TANF (% No) | D=Invalid/Not Reported | E=Total
+r3: A=Alabama | B=0.0356 | C=0.9644 | D=0 | E=1
+r4: A=Alaska | B=0.0382 | C=0.9614 | D=0.0004 | E=1
+r5: A=American Samoa | B=- | C=- | D=- | E=-
+r6: A=Arizona | B=0.0231 | C=0.9769 | D=0 | E=1
+r7: A=Arkansas | B=0.0024 | C=0.9976 | D=0 | E=1
+r8: A=California | B=0.0861 | C=0.9139 | D=0 | E=1
+r9: A=Colorado | B=0.1891 | C=0.8109 | D=0 | E=1
+r10: A=Connecticut | B=0.0237 | C=0.9763 | D=0 | E=1
+r11: A=Delaware | B=0.1005 | C=0.8995 | D=0 | E=1
+r12: A=District of Columbia | B=0.3258 | C=0.2859 | D=0.3884 | E=1
+r13: A=Florida | B=0.0168 | C=0.9832 | D=0 | E=1
+r14: A=Georgia | B=0.2178 | C=0.7822 | D=0 | E=1
+r15: A=Guam | B=0.0082 | C=0.9918 | D=0 | E=1
+r16: A=Hawaii | B=0.0476 | C=0.9524 | D=0 | E=1
+r17: A=Idaho | B=0.0137 | C=0.9863 | D=0 | E=1
+r18: A=Illinois | B=0.0121 | C=0.9879 | D=0 | E=1
+r19: A=Indiana | B=0.0037 | C=0.9963 | D=0 | E=1
+r20: A=Iowa | B=0 | C=1 | D=0 | E=1
+r21: A=Kansas | B=0.0054 | C=0.9946 | D=0 | E=1
+r22: A=Kentucky | B=0.0089 | C=0.9911 | D=0 | E=1
+r23: A=Louisiana | B=0.0054 | C=0.9015 | D=0.0931 | E=1
+r24: A=Maine | B=0.0248 | C=0.9751 | D=0.0002 | E=1
+r25: A=Maryland | B=0.0493 | C=0.9507 | D=0 | E=1
+r26: A=Massachusetts | B=0 | C=1 | D=0 | E=1
+r27: A=Michigan | B=0.0508 | C=0.9492 | D=0 | E=1
+r28: A=Minnesota | B=0.1533 | C=0.8467 | D=0 | E=1
+r29: A=Mississippi | B=0.0065 | C=0.9935 | D=0 | E=1
+r30: A=Missouri | B=0.0168 | C=0.6255 | D=0.3576 | E=1
+r31: A=Montana | B=0.069 | C=0.931 | D=0 | E=1
+r32: A=Nebraska | B=0.0745 | C=0.9255 | D=0 | E=1
+r33: A=Nevada | B=0.7669 | C=0.2331 | D=0 | E=1
+r34: A=New Hampshire | B=0.1416 | C=0.8584 | D=0 | E=1
+r35: A=New Jersey | B=0.0167 | C=0.9833 | D=0 | E=1
+r36: A=New Mexico | B=0.0578 | C=0.9422 | D=0 | E=1
+r37: A=New York | B=0.1978 | C=0.8022 | D=0 | E=1
+r38: A=North Carolina | B=0.0372 | C=0.9628 | D=0 | E=1
+r39: A=North Dakota | B=0.0132 | C=0.9868 | D=0 | E=1
+r40: A=Northern Mariana Islands | B=0 | C=1 | D=0 | E=1
+r41: A=Ohio | B=0.0005 | C=0.9995 | D=0 | E=1
+r42: A=Oklahoma | B=0.0226 | C=0.9774 | D=0 | E=1
+r43: A=Oregon | B=0.0518 | C=0.9482 | D=0 | E=1
+r44: A=Pennsylvania | B=0.0531 | C=0.9469 | D=0 | E=1
+r45: A=Puerto Rico | B=0 | C=1 | D=0 | E=1
+r46: A=Rhode Island | B=0.1798 | C=0.8202 | D=0 | E=1
+r47: A=South Carolina | B=0.0115 | C=0.9885 | D=0 | E=1
+r48: A=South Dakota | B=0.0493 | C=0.9507 | D=0 | E=1
+r49: A=Tennessee | B=0.1277 | C=0.8723 | D=0 | E=1
+r50: A=Texas | B=0.0142 | C=0.9207 | D=0.0652 | E=1
+r51: A=Utah | B=0.0213 | C=0.9787 | D=0 | E=1
+r52: A=Vermont | B=0.012 | C=0.988 | D=0 | E=1
+r53: A=Virgin Islands | B=- | C=- | D=- | E=-
+r54: A=Virginia | B=0.2173 | C=0.7827 | D=0 | E=1
+r55: A=Washington | B=0.1061 | C=0.8939 | D=0 | E=1
+r56: A=West Virginia | B=0.0243 | C=0.9757 | D=0 | E=1
+r57: A=Wisconsin | B=0.0797 | C=0.9203 | D=0 | E=1
+r58: A=Wyoming | B=0.0005 | C=0.9995 | D=0 | E=1
+r59: A=National | B=0.0646 | C=0.9222 | D=0.0132 | E=1
+r60: A=Notes applicable to this report: | D=Data as of: 7-FEB-2026
+r61: A=1.The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r64: A=4. A "0%" indication often means the value is less than 0.5% rather than actually zero. In...
+r65: A=5.At the time of publication, American Samoa and  Virgin Islands had not yet reported ACF-...
+r66: A=6. "-" indicates data not reported.
+
+### Sheet "17. Copayment as % Fam Income": 71 rows x 7 columns (Excel rows 1..71, columns A..G)
+merged cells: A1:G1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 17 - Average Monthly Mean Family Co-payment as a Percent of Famil...
+r2: A=State/Territory | B=Families with $0 Income; Headed by a Child; In Protective Services; Invalid CoPay or Incom... | C=Families with\n$0 CoPay\n(and not in\nCategory A) (Percent of Families) | D=Families with CoPay > $0 (and not in Category A) (Percent of Families) | E=Total of All Families (Percent of Families) | F=Including\nFamilies\nwith\n$0 CoPay (Mean CoPay as a Percent of Income) | G=Excluding\nFamilies\nwith\n$0 CoPay (Mean CoPay as a Percent of Income)
+r3: A=Alabama | B=0.1674 | C=0.8287 | D=0.0039 | E=1 | F=0.0001 | G=0.025
+r4: A=Alaska | B=0.2982 | C=0.0002 | D=0.7016 | E=1 | F=0.0615 | G=0.0615
+r5: A=American Samoa | B=- | C=- | D=- | E=- | F=- | G=-
+r6: A=Arizona | B=0.5282 | C=0.0573 | D=0.4145 | E=1 | F=0.0226 | G=0.0258
+r7: A=Arkansas | B=0.4026 | C=0.2274 | D=0.37 | E=1 | F=0.0071 | G=0.0114
+r8: A=California | B=0.108 | C=0.7334 | D=0.1587 | E=1 | F=0.0119 | G=0.0667
+r9: A=Colorado | B=0.1842 | C=0.1201 | D=0.6958 | E=1 | F=0.0358 | G=0.042
+r10: A=Connecticut | B=0.0291 | C=0.0519 | D=0.919 | E=1 | F=0.0527 | G=0.0557
+r11: A=Delaware | B=0.1529 | C=0.8225 | D=0.0245 | E=1 | F=0.0022 | G=0.0759
+r12: A=District of Columbia | B=0.4617 | C=0.0966 | D=0.4418 | E=1 | F=0.0239 | G=0.0291
+r13: A=Florida | B=0.1925 | C=0.0031 | D=0.8043 | E=1 | F=0.0421 | G=0.0423
+r14: A=Georgia | B=0.5339 | C=0.0212 | D=0.445 | E=1 | F=0.0562 | G=0.0589
+r15: A=Guam | B=0.0847 | C=0.9138 | D=0.0015 | E=1 | F=0.0001 | G=0.0263
+r16: A=Hawaii | B=0.268 | C=0.1989 | D=0.5332 | E=1 | F=0.0089 | G=0.0122
+r17: A=Idaho | B=0.1089 | C=0.0064 | D=0.8847 | E=1 | F=0.0331 | G=0.0334
+r18: A=Illinois | B=0.0548 | C=0.0238 | D=0.9214 | E=1 | F=0.0322 | G=0.0331
+r19: A=Indiana | B=0.1266 | C=0.5989 | D=0.2745 | E=1 | F=0.0251 | G=0.0797
+r20: A=Iowa | B=0.2497 | C=0.3948 | D=0.3555 | E=1 | F=0.0233 | G=0.0491
+r21: A=Kansas | B=0.4139 | C=0.2439 | D=0.3422 | E=1 | F=0.0164 | G=0.0282
+r22: A=Kentucky | B=0.1605 | C=0.2919 | D=0.5476 | E=1 | F=0.061 | G=0.0935
+r23: A=Louisiana | B=0.1769 | C=0.0301 | D=0.793 | E=1 | F=0.1499 | G=0.1556
+r24: A=Maine | B=0.036 | C=0.0237 | D=0.9403 | E=1 | F=0.0818 | G=0.0839
+r25: A=Maryland | B=0.0967 | C=0.9017 | D=0.0015 | E=1 | F=0.0002 | G=0.0281
+r26: A=Massachusetts | B=0.2703 | C=0.3479 | D=0.3818 | E=1 | F=0.0158 | G=0.0303
+r27: A=Michigan | B=0.1452 | C=0.8443 | D=0.0105 | E=1 | F=0.0001 | G=0.0047
+r28: A=Minnesota | B=0.0325 | C=0.3069 | D=0.6607 | E=1 | F=0.0238 | G=0.0349
+r29: A=Mississippi | B=0.4 | C=0.598 | D=0.002 | E=1 | F=0.0246 | G=0.3799
+r30: A=Missouri | B=0.4267 | C=0.1554 | D=0.4179 | E=1 | F=0.0373 | G=0.0512
+r31: A=Montana | B=0.2806 | C=0 | D=0.7194 | E=1 | F=0.0701 | G=0.0701
+r32: A=Nebraska | B=0.2153 | C=0.4614 | D=0.3232 | E=1 | F=0.0277 | G=0.0672
+r33: A=Nevada | B=0.0865 | C=0.7009 | D=0.2126 | E=1 | F=0.0148 | G=0.0637
+r34: A=New Hampshire | B=0.1341 | C=0.0459 | D=0.82 | E=1 | F=0.0817 | G=0.0862
+r35: A=New Jersey | B=0.0792 | C=0.9181 | D=0.0027 | E=1 | F=0.0001 | G=0.022
+r36: A=New Mexico | B=0.063 | C=0.074 | D=0.863 | E=1 | F=0.061 | G=0.0662
+r37: A=New York | B=0.1893 | C=0.1109 | D=0.6998 | E=1 | F=0.0058 | G=0.0067
+r38: A=North Carolina | B=0.2258 | C=0.0018 | D=0.7724 | E=1 | F=0.0932 | G=0.0934
+r39: A=North Dakota | B=0.0584 | C=0.7684 | D=0.1731 | E=1 | F=0.0406 | G=0.0766
+r40: A=Northern Mariana Islands | B=0.4523 | C=0.0005 | D=0.5472 | E=1 | F=0.0163 | G=0.0163
+r41: A=Ohio | B=0.0975 | C=0.7969 | D=0.1056 | E=1 | F=0.0153 | G=0.0661
+r42: A=Oklahoma | B=0.2191 | C=0.407 | D=0.3739 | E=1 | F=0.0326 | G=0.068
+r43: A=Oregon | B=0.0618 | C=0.284 | D=0.6542 | E=1 | F=0.0042 | G=0.006
+r44: A=Pennsylvania | B=0.0622 | C=0.0119 | D=0.9259 | E=1 | F=0.0498 | G=0.0505
+r45: A=Puerto Rico | B=0.0403 | C=0.8253 | D=0.1344 | E=1 | F=0.003 | G=0.0216
+r46: A=Rhode Island | B=0.2889 | C=0.2672 | D=0.4439 | E=1 | F=0.0335 | G=0.0537
+r47: A=South Carolina | B=0.1282 | C=0.8708 | D=0.001 | E=1 | F=0 | G=0.0408
+r48: A=South Dakota | B=0.3177 | C=0.5405 | D=0.1418 | E=1 | F=0.0012 | G=0.006
+r49: A=Tennessee | B=0.1121 | C=0.1332 | D=0.7548 | E=1 | F=0.0609 | G=0.0716
+r50: A=Texas | B=0.2084 | C=0.0401 | D=0.7516 | E=1 | F=0.0577 | G=0.0611
+r51: A=Utah | B=0.0334 | C=0.7739 | D=0.1927 | E=1 | F=0.011 | G=0.0371
+r52: A=Vermont | B=0.3134 | C=0.3755 | D=0.3111 | E=1 | F=0.0294 | G=0.0649
+r53: A=Virgin Islands | B=- | C=- | D=- | E=- | F=- | G=-
+r54: A=Virginia | B=0.1877 | C=0.3753 | D=0.437 | E=1 | F=0.0231 | G=0.0332
+r55: A=Washington | B=0.1669 | C=0.2365 | D=0.5966 | E=1 | F=0.0236 | G=0.0329
+r56: A=West Virginia | B=0.393 | C=0.0293 | D=0.5777 | E=1 | F=0.0706 | G=0.0742
+r57: A=Wisconsin | B=0.2166 | C=0.0003 | D=0.7831 | E=1 | F=0.0484 | G=0.0484
+r58: A=Wyoming | B=0.5934 | C=0.1184 | D=0.2882 | E=1 | F=0.0539 | G=0.076
+r59: A=National | B=0.1835 | C=0.3329 | D=0.4837 | E=1 | F=0.0372 | G=0.0529
+r60: A=Notes applicable to this report: | G=Data as of:  7-FEB-2026
+r61: A=1.The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r64: A=4. A "0%" indication often means the value is less than 0.5% rather than actually zero.  I...
+r65: A=5. At the time of publication, American Samoa and Virgin Islands had not yet reported ACF-...
+r66: A=6. The "Mean Copay/Income" columns exclude families with zero income because dividing by z...
+r67: A=7. The column labeled as "Category A" includes: families with zero income; families in Pro...
+r68: A=8. The "Families with $0 Copay …" category is the percentage of families that had a $0 co-...
+r69: A=9. The results shown under "Mean Copay/Income" feature two different statistics, "Includin...
+r70: A=10. The National weighted values were determined by multiplying each State's average co-pa...
+r71: A=11. "-" indicates data not reported.
+
+### Sheet "18. Head of Household": 66 rows x 6 columns (Excel rows 1..66, columns A..F)
+merged cells: A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 18 - Average Monthly Percentages of Head of Family Status
+r2: A=State/Territory | B=Single | C=Not Single | D=Headed by a Child (Protective Services) | E=Invalid/Not Reported | F=Total
+r3: A=Alabama | B=0.9549 | C=0.0451 | D=0 | E=0 | F=1
+r4: A=Alaska | B=0.9041 | C=0.0955 | D=0 | E=0.0004 | F=1
+r5: A=American Samoa | B=- | C=- | D=- | E=- | F=-
+r6: A=Arizona | B=0.631 | C=0.0708 | D=0.2982 | E=0 | F=1
+r7: A=Arkansas | B=0.7456 | C=0.2544 | D=0 | E=0 | F=1
+r8: A=California | B=0.7476 | C=0.1765 | D=0.0078 | E=0.0682 | F=1
+r9: A=Colorado | B=0.8606 | C=0.1394 | D=0 | E=0 | F=1
+r10: A=Connecticut | B=0.8807 | C=0.0879 | D=0.0002 | E=0.0312 | F=1
+r11: A=Delaware | B=0.901 | C=0.099 | D=0 | E=0 | F=1
+r12: A=District of Columbia | B=0.918 | C=0.082 | D=0 | E=0 | F=1
+r13: A=Florida | B=0.8805 | C=0.1195 | D=0 | E=0 | F=1
+r14: A=Georgia | B=0.82 | C=0.052 | D=0.1278 | E=0.0002 | F=1
+r15: A=Guam | B=0.4195 | C=0.5489 | D=0.0316 | E=0 | F=1
+r16: A=Hawaii | B=0.589 | C=0.411 | D=0 | E=0 | F=1
+r17: A=Idaho | B=0.8564 | C=0.1436 | D=0 | E=0 | F=1
+r18: A=Illinois | B=0.932 | C=0.0439 | D=0 | E=0.024 | F=1
+r19: A=Indiana | B=0.9154 | C=0.0846 | D=0 | E=0 | F=1
+r20: A=Iowa | B=0.6964 | C=0.3036 | D=0 | E=0 | F=1
+r21: A=Kansas | B=0.6456 | C=0.3544 | D=0 | E=0 | F=1
+r22: A=Kentucky | B=0.8646 | C=0.1354 | D=0 | E=0 | F=1
+r23: A=Louisiana | B=0.8883 | C=0.0305 | D=0.0812 | E=0 | F=1
+r24: A=Maine | B=0.5687 | C=0.4313 | D=0 | E=0 | F=1
+r25: A=Maryland | B=0.8128 | C=0.1872 | D=0 | E=0 | F=1
+r26: A=Massachusetts | B=0.6602 | C=0.1149 | D=0.225 | E=0 | F=1
+r27: A=Michigan | B=0.6059 | C=0.3941 | D=0 | E=0 | F=1
+r28: A=Minnesota | B=0.825 | C=0.175 | D=0 | E=0 | F=1
+r29: A=Mississippi | B=0.771 | C=0.0476 | D=0.0005 | E=0.181 | F=1
+r30: A=Missouri | B=0.6231 | C=0.0193 | D=0.3576 | E=0 | F=1
+r31: A=Montana | B=0.6127 | C=0.1569 | D=0.2304 | E=0 | F=1
+r32: A=Nebraska | B=0.7324 | C=0.2676 | D=0 | E=0 | F=1
+r33: A=Nevada | B=0.8213 | C=0.0902 | D=0.0752 | E=0.0133 | F=1
+r34: A=New Hampshire | B=0 | C=1 | D=0 | E=0 | F=1
+r35: A=New Jersey | B=0.8724 | C=0.0818 | D=0.0458 | E=0 | F=1
+r36: A=New Mexico | B=0.8773 | C=0.1227 | D=0 | E=0 | F=1
+r37: A=New York | B=0.7759 | C=0.1711 | D=0.0529 | E=0 | F=1
+r38: A=North Carolina | B=0.9252 | C=0 | D=0.0055 | E=0.0693 | F=1
+r39: A=North Dakota | B=0.7557 | C=0.2442 | D=0 | E=0.0001 | F=1
+r40: A=Northern Mariana Islands | B=0.5132 | C=0.4804 | D=0.0048 | E=0.0015 | F=1
+r41: A=Ohio | B=0.9336 | C=0.0664 | D=0 | E=0 | F=1
+r42: A=Oklahoma | B=0.8145 | C=0.1204 | D=0 | E=0.0651 | F=1
+r43: A=Oregon | B=0.8855 | C=0.1145 | D=0 | E=0 | F=1
+r44: A=Pennsylvania | B=0.9217 | C=0.0783 | D=0 | E=0 | F=1
+r45: A=Puerto Rico | B=0.7446 | C=0.2554 | D=0 | E=0 | F=1
+r46: A=Rhode Island | B=0.799 | C=0.1994 | D=0 | E=0.0016 | F=1
+r47: A=South Carolina | B=0.8664 | C=0.0893 | D=0.0443 | E=0 | F=1
+r48: A=South Dakota | B=0.6378 | C=0.1269 | D=0.2353 | E=0 | F=1
+r49: A=Tennessee | B=0.8108 | C=0.1892 | D=0 | E=0 | F=1
+r50: A=Texas | B=0.8745 | C=0.059 | D=0.0652 | E=0.0013 | F=1
+r51: A=Utah | B=0.8947 | C=0.1053 | D=0 | E=0 | F=1
+r52: A=Vermont | B=0.5311 | C=0.328 | D=0.1409 | E=0 | F=1
+r53: A=Virgin Islands | B=- | C=- | D=- | E=- | F=-
+r54: A=Virginia | B=0.6631 | C=0.3369 | D=0 | E=0 | F=1
+r55: A=Washington | B=0.8459 | C=0.1268 | D=0 | E=0.0273 | F=1
+r56: A=West Virginia | B=0.8107 | C=0.1893 | D=0 | E=0 | F=1
+r57: A=Wisconsin | B=0.8892 | C=0.0099 | D=0.1009 | E=0 | F=1
+r58: A=Wyoming | B=0.7766 | C=0.1327 | D=0 | E=0.0906 | F=1
+r59: A=National Total | B=0.8183 | C=0.128 | D=0.036 | E=0.0176 | F=1
+r60: A=Notes applicable to this table: | E=Data as of: 7-FEB-2026
+r61: A=1. The source for this table is ACF-801 data for FY 2023.
+r62: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r63: A=3. A "0%" indication often means the value is less than 0.5% rather than actually zero.  I...
+r64: A=4. At the time of publication, American Samoa and Virgin Islands had not yet reported ACF-...
+r65: A=5. The ACF-801 single status definition is as follows: A single parent/adult living with a...
+r66: A=6. "-" indicates data not reported.
+
+### Sheet "19. Family Homeless Status": 71 rows x 5 columns (Excel rows 1..71, columns A..E)
+merged cells: A2:E2, A1:E1, A3:E3
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 19 - Average Monthly Percentages of Families by Homeless Status
+r2: A=This table provides a snapshot of the progress States are making in reporting this data, a...
+r3: A=Family Homeless Status Definition: Agencies must use the term homeless as defined in secti...
+r4: A=State/Territory | B=Not Homeless | C=Homeless | D=Invalid/Not Reported | E=Total
+r5: A=Alabama | B=0.9968 | C=0.0032 | D=0 | E=1
+r6: A=Alaska | B=0.9812 | C=0.0181 | D=0.0006 | E=1
+r7: A=American Samoa | B=- | C=- | D=- | E=-
+r8: A=Arizona | B=0.908 | C=0.0163 | D=0.0757 | E=1
+r9: A=Arkansas | B=0.9984 | C=0.0016 | D=0 | E=1
+r10: A=California | B=0 | C=0 | D=1 | E=1
+r11: A=Colorado | B=0.9767 | C=0.0233 | D=0 | E=1
+r12: A=Connecticut | B=0.9977 | C=0.0023 | D=0 | E=1
+r13: A=Delaware | B=0.9879 | C=0.0111 | D=0.0009 | E=1
+r14: A=District of Columbia | B=0.948 | C=0.052 | D=0 | E=1
+r15: A=Florida | B=0.9794 | C=0.0206 | D=0 | E=1
+r16: A=Georgia | B=0.8514 | C=0.1486 | D=0 | E=1
+r17: A=Guam | B=0.9987 | C=0.0013 | D=0 | E=1
+r18: A=Hawaii | B=0.9984 | C=0.0016 | D=0 | E=1
+r19: A=Idaho | B=0.9958 | C=0.0042 | D=0 | E=1
+r20: A=Illinois | B=0.9981 | C=0.0019 | D=0 | E=1
+r21: A=Indiana | B=0.8682 | C=0.1318 | D=0 | E=1
+r22: A=Iowa | B=0.9963 | C=0.0037 | D=0 | E=1
+r23: A=Kansas | B=0.9992 | C=0.0008 | D=0 | E=1
+r24: A=Kentucky | B=0.9944 | C=0.0056 | D=0 | E=1
+r25: A=Louisiana | B=0.8955 | C=0.0232 | D=0.0812 | E=1
+r26: A=Maine | B=0.9929 | C=0.0061 | D=0.001 | E=1
+r27: A=Maryland | B=0.9839 | C=0.0161 | D=0 | E=1
+r28: A=Massachusetts | B=0.9586 | C=0.0414 | D=0 | E=1
+r29: A=Michigan | B=0.9853 | C=0.0147 | D=0 | E=1
+r30: A=Minnesota | B=0.8833 | C=0.0808 | D=0.0358 | E=1
+r31: A=Mississippi | B=0.9984 | C=0.0016 | D=0 | E=1
+r32: A=Missouri | B=0.9812 | C=0.0188 | D=0 | E=1
+r33: A=Montana | B=0.9636 | C=0.0321 | D=0.0043 | E=1
+r34: A=Nebraska | B=0.9727 | C=0.0273 | D=0 | E=1
+r35: A=Nevada | B=0.9417 | C=0.0371 | D=0.0212 | E=1
+r36: A=New Hampshire | B=1 | C=0 | D=0 | E=1
+r37: A=New Jersey | B=0.9764 | C=0.0236 | D=0 | E=1
+r38: A=New Mexico | B=1 | C=0 | D=0 | E=1
+r39: A=New York | B=0.9871 | C=0.0129 | D=0 | E=1
+r40: A=North Carolina | B=1 | C=0 | D=0 | E=1
+r41: A=North Dakota | B=0.9833 | C=0.0167 | D=0 | E=1
+r42: A=Northern Mariana Islands | B=0 | C=0 | D=1 | E=1
+r43: A=Ohio | B=0.9904 | C=0.0096 | D=0 | E=1
+r44: A=Oklahoma | B=0.9933 | C=0.0067 | D=0 | E=1
+r45: A=Oregon | B=0.9912 | C=0.0088 | D=0 | E=1
+r46: A=Pennsylvania | B=0.9704 | C=0.0069 | D=0.0228 | E=1
+r47: A=Puerto Rico | B=1 | C=0 | D=0 | E=1
+r48: A=Rhode Island | B=0.9919 | C=0.0081 | D=0 | E=1
+r49: A=South Carolina | B=0.988 | C=0.012 | D=0 | E=1
+r50: A=South Dakota | B=0.9844 | C=0.0156 | D=0 | E=1
+r51: A=Tennessee | B=0.9857 | C=0.0143 | D=0 | E=1
+r52: A=Texas | B=0.9686 | C=0.0314 | D=0 | E=1
+r53: A=Utah | B=0.9299 | C=0.0701 | D=0 | E=1
+r54: A=Vermont | B=0.9781 | C=0.0219 | D=0 | E=1
+r55: A=Virgin Islands | B=- | C=- | D=- | E=-
+r56: A=Virginia | B=0.9875 | C=0.0125 | D=0 | E=1
+r57: A=Washington | B=0.9443 | C=0.0557 | D=0 | E=1
+r58: A=West Virginia | B=0.9982 | C=0.0018 | D=0 | E=1
+r59: A=Wisconsin | B=0.9475 | C=0.0525 | D=0 | E=1
+r60: A=Wyoming | B=0.995 | C=0.005 | D=0 | E=1
+r61: A=National | B=0.8276 | C=0.0232 | D=0.1492 | E=1
+r62: A=Notes applicable to this report: | D=Data as of: 7-FEB-2026
+r63: A=1.The source for this table is ACF-801 data for FY 2023.
+r64: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r65: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r66: A=4. A "0%" indication often means the value is less than 0.5% rather than actually zero. In...
+r67: A=5. At the time of publication, American Samoa and  Virgin Islands had not yet reported ACF...
+r68: A=6. The Invalid/Not Reported column only includes family records with an invalid or missing...
+r69: A=7. Agencies must use the term homeless as defined in section 725 of subtitle VII-B of the ...
+r70: A=8. California and Northern Mariana Islands reported high percentages of Invalid/Not Report...
+r71: A=9. "-" indicates data not reported.
+
+### Sheet "20. Language Spoken at Home": 70 rows x 6 columns (Excel rows 1..70, columns A..F)
+merged cells: A2:F2, A1:F1
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 20 - Average Monthly Percentages of Primary Language Spoken at Ho...
+r2: A=This table provides a snapshot of the progress States are making in reporting this data, a...
+r3: A=State/Territory | B=English | C=Spanish | D=Other | E=Unspecified/Invalid | F=Total
+r4: A=Alabama | B=0 | C=0 | D=0 | E=1 | F=1
+r5: A=Alaska | B=0.9489 | C=0.0181 | D=0.0116 | E=0.0213 | F=1
+r6: A=American Samoa | B=- | C=- | D=- | E=- | F=-
+r7: A=Arizona | B=0.9663 | C=0.0337 | D=0 | E=0 | F=1
+r8: A=Arkansas | B=0.9712 | C=0.0261 | D=0.0025 | E=0.0002 | F=1
+r9: A=California | B=0.8281 | C=0.1307 | D=0.0412 | E=0 | F=1
+r10: A=Colorado | B=0.9186 | C=0.0532 | D=0.0088 | E=0.0195 | F=1
+r11: A=Connecticut | B=0.7709 | C=0.1436 | D=0.0161 | E=0.0694 | F=1
+r12: A=Delaware | B=0.9445 | C=0.043 | D=0.0053 | E=0.0072 | F=1
+r13: A=District of Columbia | B=0.1765 | C=0.0314 | D=0.0048 | E=0.7872 | F=1
+r14: A=Florida | B=0.6636 | C=0.1305 | D=0.0152 | E=0.1907 | F=1
+r15: A=Georgia | B=0.9843 | C=0.0072 | D=0.0085 | E=0 | F=1
+r16: A=Guam | B=0.9942 | C=0 | D=0.0045 | E=0.0013 | F=1
+r17: A=Hawaii | B=0.9537 | C=0.002 | D=0.0427 | E=0.0016 | F=1
+r18: A=Idaho | B=0.9404 | C=0.0194 | D=0.0227 | E=0.0175 | F=1
+r19: A=Illinois | B=0.8689 | C=0.1091 | D=0 | E=0.022 | F=1
+r20: A=Indiana | B=0.9553 | C=0.0283 | D=0.0145 | E=0.002 | F=1
+r21: A=Iowa | B=0 | C=0 | D=0 | E=1 | F=1
+r22: A=Kansas | B=0.9699 | C=0.0256 | D=0.0045 | E=0 | F=1
+r23: A=Kentucky | B=0.9789 | C=0.0163 | D=0.0048 | E=0 | F=1
+r24: A=Louisiana | B=0.912 | C=0.0049 | D=0.001 | E=0.0821 | F=1
+r25: A=Maine | B=0.9557 | C=0.002 | D=0.0402 | E=0.002 | F=1
+r26: A=Maryland | B=0.9603 | C=0.0163 | D=0.0097 | E=0.0137 | F=1
+r27: A=Massachusetts | B=0.7679 | C=0.1713 | D=0.0607 | E=0.0002 | F=1
+r28: A=Michigan | B=0.9969 | C=0.0022 | D=0.0009 | E=0 | F=1
+r29: A=Minnesota | B=0.8558 | C=0.0099 | D=0.1336 | E=0.0008 | F=1
+r30: A=Mississippi | B=0.802 | C=0.002 | D=0.0007 | E=0.1952 | F=1
+r31: A=Missouri | B=0.9856 | C=0.0055 | D=0.0045 | E=0.0044 | F=1
+r32: A=Montana | B=0.9337 | C=0.0026 | D=0.0108 | E=0.0529 | F=1
+r33: A=Nebraska | B=0.9278 | C=0.0338 | D=0.013 | E=0.0254 | F=1
+r34: A=Nevada | B=0.9441 | C=0.0487 | D=0.0012 | E=0.006 | F=1
+r35: A=New Hampshire | B=0.971 | C=0.015 | D=0.0134 | E=0.0005 | F=1
+r36: A=New Jersey | B=0.8769 | C=0.1049 | D=0.0058 | E=0.0124 | F=1
+r37: A=New Mexico | B=0.92 | C=0.0772 | D=0.0027 | E=0.0002 | F=1
+r38: A=New York | B=0.7278 | C=0.1284 | D=0.0273 | E=0.1165 | F=1
+r39: A=North Carolina | B=0.9744 | C=0.0239 | D=0.0016 | E=0 | F=1
+r40: A=North Dakota | B=0.9967 | C=0.0019 | D=0.0011 | E=0.0004 | F=1
+r41: A=Northern Mariana Islands | B=0 | C=0 | D=0 | E=1 | F=1
+r42: A=Ohio | B=0.9649 | C=0.0153 | D=0.0198 | E=0 | F=1
+r43: A=Oklahoma | B=0.9165 | C=0.0258 | D=0.0018 | E=0.0558 | F=1
+r44: A=Oregon | B=0 | C=0 | D=0 | E=1 | F=1
+r45: A=Pennsylvania | B=0.9088 | C=0.066 | D=0.0253 | E=0 | F=1
+r46: A=Puerto Rico | B=0 | C=0.9866 | D=0.0123 | E=0.0011 | F=1
+r47: A=Rhode Island | B=0.8275 | C=0.1656 | D=0.0063 | E=0.0006 | F=1
+r48: A=South Carolina | B=0.9894 | C=0.0103 | D=0.0003 | E=0 | F=1
+r49: A=South Dakota | B=0.996 | C=0.001 | D=0.0015 | E=0.0015 | F=1
+r50: A=Tennessee | B=0.872 | C=0.0037 | D=0.0056 | E=0.1187 | F=1
+r51: A=Texas | B=0.8973 | C=0.036 | D=0.0012 | E=0.0655 | F=1
+r52: A=Utah | B=0.9306 | C=0.0443 | D=0.025 | E=0.0001 | F=1
+r53: A=Vermont | B=0.7751 | C=0.0025 | D=0.0181 | E=0.2042 | F=1
+r54: A=Virgin Islands | B=- | C=- | D=- | E=- | F=-
+r55: A=Virginia | B=0.9535 | C=0.0364 | D=0.0093 | E=0.0009 | F=1
+r56: A=Washington | B=0.9043 | C=0.0645 | D=0.031 | E=0.0002 | F=1
+r57: A=West Virginia | B=0.9937 | C=0.0028 | D=0.0011 | E=0.0025 | F=1
+r58: A=Wisconsin | B=0.9569 | C=0.0388 | D=0.0043 | E=0 | F=1
+r59: A=Wyoming | B=0.7459 | C=0.01 | D=0.0006 | E=0.2434 | F=1
+r60: A=National | B=0.8309 | C=0.0739 | D=0.0162 | E=0.0789 | F=1
+r61: A=Notes applicable to this report: | E=Data as of: 7-FEB-2026
+r62: A=1.The source for this table is ACF-801 data for FY 2023.
+r63: A=2. All counts are based on "adjusted" numbers of families and children, unless otherwise i...
+r64: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r65: A=4. A "0%" indication often means the value is less than 0.5% rather than actually zero. In...
+r66: A=5. At the time of publication, American Samoa and  Virgin Islands had not yet reported ACF...
+r67: A=6. The  Unspecified / Invalid column only includes family records with unspecified code (u...
+r68: A=7. Languages reported under "Other"  include: Native Central, South American, and Mexican ...
+r69: A=9. Alabama, Iowa, Northern Mariana Islands, Oregon, District of Columbia, Wyoming, Mississ...
+r70: A=8. "-" indicates data not reported.
+
+### Sheet "21. Children with Disability": 72 rows x 5 columns (Excel rows 1..72, columns A..E)
+merged cells: A2:E2, A1:E1, A3:E3
+(whole sheet shown; Excel row numbers)
+r1: A=FY 2023 Final Data Table 21 - Average Monthly Percentages of Children With a Disability
+r2: A=This table provides a snapshot of the progress States are making in reporting this data, a...
+r3: A=Child With a Disability Definition: Refer to footnote #7 for the definition
+r4: A=State/Territory | B=No Disability | C=Has Disability | D=Invalid/Not Reported | E=Total
+r5: A=Alabama | B=0.9928 | C=0.0072 | D=0 | E=1
+r6: A=Alaska | B=1 | C=0 | D=0 | E=1
+r7: A=American Samoa | B=- | C=- | D=- | E=-
+r8: A=Arizona | B=1 | C=0 | D=0 | E=1
+r9: A=Arkansas | B=0.9996 | C=0.0004 | D=0 | E=1
+r10: A=California | B=0 | C=0.0136 | D=0.9864 | E=1
+r11: A=Colorado | B=0.9947 | C=0.0053 | D=0 | E=1
+r12: A=Connecticut | B=0.9998 | C=0.0002 | D=0 | E=1
+r13: A=Delaware | B=0.98 | C=0.02 | D=0 | E=1
+r14: A=District of Columbia | B=0.9384 | C=0.0616 | D=0 | E=1
+r15: A=Florida | B=1 | C=0 | D=0 | E=1
+r16: A=Georgia | B=0.8457 | C=0.1543 | D=0 | E=1
+r17: A=Guam | B=0.9979 | C=0.0021 | D=0 | E=1
+r18: A=Hawaii | B=0.9986 | C=0.0014 | D=0 | E=1
+r19: A=Idaho | B=0.9861 | C=0.0139 | D=0 | E=1
+r20: A=Illinois | B=0.9674 | C=0.0326 | D=0 | E=1
+r21: A=Indiana | B=0.9796 | C=0.0204 | D=0 | E=1
+r22: A=Iowa | B=0.9619 | C=0.0381 | D=0 | E=1
+r23: A=Kansas | B=1 | C=0 | D=0 | E=1
+r24: A=Kentucky | B=0.9803 | C=0.0197 | D=0 | E=1
+r25: A=Louisiana | B=0.9843 | C=0.0157 | D=0 | E=1
+r26: A=Maine | B=0.961 | C=0.039 | D=0 | E=1
+r27: A=Maryland | B=0.9821 | C=0.0179 | D=0 | E=1
+r28: A=Massachusetts | B=0.9899 | C=0.0101 | D=0 | E=1
+r29: A=Michigan | B=0.9628 | C=0.0372 | D=0 | E=1
+r30: A=Minnesota | B=0 | C=0.0118 | D=0.9882 | E=1
+r31: A=Mississippi | B=0.9861 | C=0.0139 | D=0 | E=1
+r32: A=Missouri | B=0.9576 | C=0.0424 | D=0 | E=1
+r33: A=Montana | B=0.935 | C=0.0507 | D=0.0143 | E=1
+r34: A=Nebraska | B=0.9617 | C=0.0383 | D=0 | E=1
+r35: A=Nevada | B=0.992 | C=0.008 | D=0 | E=1
+r36: A=New Hampshire | B=0.9907 | C=0.0093 | D=0 | E=1
+r37: A=New Jersey | B=0.9896 | C=0.0104 | D=0 | E=1
+r38: A=New Mexico | B=0.9938 | C=0.0062 | D=0 | E=1
+r39: A=New York | B=0.9804 | C=0.0186 | D=0.001 | E=1
+r40: A=North Carolina | B=1 | C=0 | D=0 | E=1
+r41: A=North Dakota | B=0.9925 | C=0.0075 | D=0 | E=1
+r42: A=Northern Mariana Islands | B=0 | C=0 | D=1 | E=1
+r43: A=Ohio | B=0.9945 | C=0.0055 | D=0 | E=1
+r44: A=Oklahoma | B=0.9848 | C=0.0152 | D=0 | E=1
+r45: A=Oregon | B=1 | C=0 | D=0 | E=1
+r46: A=Pennsylvania | B=0.9858 | C=0.0142 | D=0 | E=1
+r47: A=Puerto Rico | B=0.8709 | C=0.1291 | D=0 | E=1
+r48: A=Rhode Island | B=0.9981 | C=0.0019 | D=0 | E=1
+r49: A=South Carolina | B=0.9893 | C=0.0107 | D=0 | E=1
+r50: A=South Dakota | B=0.9857 | C=0.0143 | D=0 | E=1
+r51: A=Tennessee | B=0.9908 | C=0.0092 | D=0 | E=1
+r52: A=Texas | B=0.9753 | C=0.0247 | D=0 | E=1
+r53: A=Utah | B=1 | C=0 | D=0 | E=1
+r54: A=Vermont | B=1 | C=0 | D=0 | E=1
+r55: A=Virgin Islands | B=- | C=- | D=- | E=-
+r56: A=Virginia | B=0.9926 | C=0.0074 | D=0 | E=1
+r57: A=Washington | B=1 | C=0 | D=0 | E=1
+r58: A=West Virginia | B=0.9959 | C=0.0041 | D=0 | E=1
+r59: A=Wisconsin | B=0.9971 | C=0.0029 | D=0 | E=1
+r60: A=Wyoming | B=0.9968 | C=0.0032 | D=0 | E=1
+r61: A=National | B=0.8244 | C=0.0212 | D=0.1545 | E=1
+r62: D=Data as of: 7-FEB-2026
+r63: A=Notes applicable to this table
+r64: A=1.The source for this table is ACF-801 data for FY 2023.
+r65: A=2. All percentages are based on "adjusted" numbers of families and children, unless otherw...
+r66: A=3. All States provide an actual unadjusted count of families served each month. For States...
+r67: A=4. A "0%" indication often means the value is less than 0.5% rather than actually zero.  I...
+r68: A=5. At the time of publication, American Samoa and  Virgin Islands had not yet reported ACF...
+r69: A=6. The Invalid/Not Reported column only includes child records with an invalid or missing ...
+r70: A=7. Child with a disability is defined to include: \nA. a child with a disability, as defin...
+r71: A=8. Northern Mariana Islands, California, and Minnesota reported high percentages of Invali...
+r72: A=9. "-" indicates data not reported.

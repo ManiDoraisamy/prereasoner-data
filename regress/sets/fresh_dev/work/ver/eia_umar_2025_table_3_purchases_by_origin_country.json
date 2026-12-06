@@ -1,0 +1,35 @@
+{
+ "id": "eia_umar_2025_table_3_purchases_by_origin_country",
+ "answers": [
+  {
+   "id": "eia_umar_2025_table_3_purchases_by_origin_country#1",
+   "answer": "[\"Canada\", \"Kazakhstan\", \"Australia\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\n\n# Table 3 rows: 10 to 31 (0-indexed 9 to 30)\n# 2024 purchases is column H (index 7)\nsub = df.iloc[9:31, [0, 7]].copy()\nsub.columns = ['country', 'purchases_2024']\nsub = sub[sub['country'].str.strip().str.lower() != 'unknown']\nsub['purchases_2024'] = pd.to_numeric(sub['purchases_2024'], errors='coerce')\ntop3 = sub.nlargest(3, 'purchases_2024')\nresult = top3['country'].tolist()"
+  },
+  {
+   "id": "eia_umar_2025_table_3_purchases_by_origin_country#2",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\n\n# Foreign countries are rows 10 to 31 (0-indexed 9 to 30)\nsub = df.iloc[9:31, [0, 7]].copy()\nsub.columns = ['country', 'purchases_2024']\nsub = sub[sub['country'].str.strip().str.lower() != 'unknown']\nsub['purchases_2024'] = pd.to_numeric(sub['purchases_2024'], errors='coerce')\nresult = int((sub['purchases_2024'] > 1000).sum())"
+  },
+  {
+   "id": "eia_umar_2025_table_3_purchases_by_origin_country#3",
+   "answer": "36491",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\n\n# 2021 purchases is column B (index 1), rows 10 to 31 (0-indexed 9 to 30)\nsub = df.iloc[9:31, [0, 1]].copy()\nsub.columns = ['country', 'purchases_2021']\nsub = sub[sub['country'].str.strip().str.lower() != 'unknown']\nsub['purchases_2021'] = pd.to_numeric(sub['purchases_2021'], errors='coerce')\nresult = int(sub[sub['purchases_2021'] > 5000]['purchases_2021'].sum())"
+  },
+  {
+   "id": "eia_umar_2025_table_3_purchases_by_origin_country#4",
+   "answer": "5233.375",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\n\n# 2025 purchases is column J (index 9), rows 10 to 31 (0-indexed 9 to 30)\nsub = df.iloc[9:31, [0, 9]].copy()\nsub.columns = ['country', 'purchases_2025']\nsub = sub[sub['country'].str.strip().str.lower() != 'unknown']\nsub['purchases_2025'] = pd.to_numeric(sub['purchases_2025'], errors='coerce')\nnon_zero = sub[sub['purchases_2025'] > 0]['purchases_2025']\nresult = float(non_zero.mean())"
+  },
+  {
+   "id": "eia_umar_2025_table_3_purchases_by_origin_country#5",
+   "answer": "12874",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\n\n# 2023 purchases is column F (index 5), price is column G (index 6)\nsub = df.iloc[9:31, [0, 5, 6]].copy()\nsub.columns = ['country', 'purchases_2023', 'price_2023']\nsub = sub[sub['country'].str.strip().str.lower() != 'unknown']\nsub['purchases_2023'] = pd.to_numeric(sub['purchases_2023'], errors='coerce')\nsub['price_2023'] = pd.to_numeric(sub['price_2023'], errors='coerce')\nresult = int(sub[sub['price_2023'] > 45]['purchases_2023'].sum())"
+  },
+  {
+   "id": "eia_umar_2025_table_3_purchases_by_origin_country#6",
+   "answer": "Canada",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_umar_2025_table_3_purchases_by_origin_country.xlsx', sheet_name='Table 3 and Figure 5', header=None)\n\n# 2022 purchases is column D (index 3)\nsub = df.iloc[9:31, [0, 3]].copy()\nsub.columns = ['country', 'purchases_2022']\nsub['purchases_2022'] = pd.to_numeric(sub['purchases_2022'], errors='coerce')\nsub = sub[sub['country'].isin(['Canada', 'Kazakhstan'])]\nresult = sub.sort_values(by='purchases_2022', ascending=False).iloc[0]['country']"
+  }
+ ]
+}

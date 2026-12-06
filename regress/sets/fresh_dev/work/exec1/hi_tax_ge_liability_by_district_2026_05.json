@@ -1,0 +1,94 @@
+{
+ "id": "hi_tax_ge_liability_by_district_2026_05",
+ "file": "hi_tax_ge_liability_by_district_2026_05.xlsx",
+ "questions": [
+  {
+   "question": "how many business categories had negative year-over-year change in cumulative fy 2026 tax liability?",
+   "sheet": "GE May '26 TxLiab_FY26",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\nrows = list(range(5, 14)) + list(range(16, 22))\nyoy = pd.to_numeric(df.iloc[rows, 9], errors='coerce')\nresult = int((yoy < 0).sum())",
+   "qid": "hi_tax_ge_liability_by_district_2026_05#1",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total may 2026 oahu tax liability for categories with positive year-over-year growth",
+   "sheet": "GE May '26 TxLiab_FY26",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "209113911.8406",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\nrows = list(range(5, 14)) + list(range(16, 22))\nsub = df.iloc[rows].copy()\noahu = pd.to_numeric(sub.iloc[:, 1], errors='coerce')\nyoy = pd.to_numeric(sub.iloc[:, 9], errors='coerce')\nresult = float(oahu[yoy > 0].sum())",
+   "qid": "hi_tax_ge_liability_by_district_2026_05#2",
+   "pass1": true,
+   "result": 209113911.862454,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "mean may 2026 all-districts tax liability for activities exceeding $20 million",
+   "sheet": "GE May '26 TxLiab_FY26",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "67424000.274",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\nrows = list(range(5, 14)) + list(range(16, 22))\nall_districts = pd.to_numeric(df.iloc[rows, 5], errors='coerce')\nresult = float(all_districts[all_districts > 20000000].mean())",
+   "qid": "hi_tax_ge_liability_by_district_2026_05#3",
+   "pass1": true,
+   "result": 67424000.2720792,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In the Hawaii district, what was the total May 2026 tax liability across all business activities that had less than $1 million in liability statewide?",
+   "sheet": "GE May '26 TxLiab_FY26",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "101043.015385",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\nrows = list(range(5, 14)) + list(range(16, 22))\nsub = df.iloc[rows].copy()\nall_districts = pd.to_numeric(sub.iloc[:, 5], errors='coerce')\nhawaii = pd.to_numeric(sub.iloc[:, 3], errors='coerce')\nresult = float(hawaii[all_districts < 1000000].sum())",
+   "qid": "hi_tax_ge_liability_by_district_2026_05#4",
+   "pass1": true,
+   "result": 101043.015385,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which tax district incurred the highest grand total general excise and use tax liability in May 2026?",
+   "sheet": "GE May '26 TxLiab_FY26",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "OAHU",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\ntotals = pd.to_numeric(df.iloc[24, 1:5], errors='coerce')\nmax_col = totals.idxmax()\nresult = str(df.iloc[3, max_col]).strip()",
+   "qid": "hi_tax_ge_liability_by_district_2026_05#5",
+   "pass1": true,
+   "result": "OAHU",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three business activities generated the largest cumulative general excise tax liabilities statewide for fiscal year 2026 through May?",
+   "sheet": "GE May '26 TxLiab_FY26",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Retailing\", \"Services\", \"Contracting\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('hi_tax_ge_liability_by_district_2026_05.xlsx', sheet_name=\"GE May '26 TxLiab_FY26\", header=None)\nrows = list(range(5, 14)) + list(range(16, 22))\nsub = df.iloc[rows].copy()\nsub['activity'] = sub.iloc[:, 0].astype(str).str.strip()\nsub['fy26'] = pd.to_numeric(sub.iloc[:, 7], errors='coerce')\ntop3 = sub.sort_values(by='fy26', ascending=False).head(3)\nresult = top3['activity'].tolist()",
+   "qid": "hi_tax_ge_liability_by_district_2026_05#6",
+   "pass1": true,
+   "result": [
+    "Retailing",
+    "Services",
+    "Contracting"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

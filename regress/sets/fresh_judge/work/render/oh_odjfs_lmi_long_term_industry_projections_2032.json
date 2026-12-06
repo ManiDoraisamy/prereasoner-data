@@ -1,0 +1,30 @@
+{
+ "file": "oh_odjfs_lmi_long_term_industry_projections_2032.xlsx",
+ "sheets": [
+  {
+   "name": "Industry Division",
+   "rows": 27,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Industry Growth",
+   "rows": 34,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Industry New Jobs",
+   "rows": 34,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Industry Detail",
+   "rows": 224,
+   "cols": 6,
+   "shown_whole": true
+  }
+ ],
+ "chars": 30757
+}

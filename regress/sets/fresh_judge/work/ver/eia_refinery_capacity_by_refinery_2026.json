@@ -1,0 +1,35 @@
+{
+ "id": "eia_refinery_capacity_by_refinery_2026",
+ "answers": [
+  {
+   "id": "eia_refinery_capacity_by_refinery_2026#1",
+   "answer": "204",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\nresult = int((df['PADD'].astype(str) == '1').sum())"
+  },
+  {
+   "id": "eia_refinery_capacity_by_refinery_2026#2",
+   "answer": "10900",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\ncorp_mask = df['CORPORATION'].str.upper().str.contains('AMERICAN REFINING GROUP', na=False)\nsupply_mask = df['SUPPLY'].str.contains('Downstream Charge Capacity, Current Year.*stream day', case=False, regex=True, na=False)\nresult = int(df[corp_mask & supply_mask]['QUANTITY'].astype(float).sum())"
+  },
+  {
+   "id": "eia_refinery_capacity_by_refinery_2026#3",
+   "answer": "4350",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\ncorp_mask = df['CORPORATION'].str.upper().str.contains('AMERICAN REFINING GROUP', na=False)\nprod_mask = df['PRODUCT'].str.startswith('DESULFURIZATION', na=False)\nsupply_mask = df['SUPPLY'].str.contains('Downstream Charge Capacity, Current Year.*stream day', case=False, regex=True, na=False)\nresult = float(df[corp_mask & prod_mask & supply_mask]['QUANTITY'].astype(float).mean())"
+  },
+  {
+   "id": "eia_refinery_capacity_by_refinery_2026#4",
+   "answer": "4285",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\nsite_mask = (df['CORPORATION'].str.upper().str.contains('AMERICAN REFINING GROUP', na=False)) & (df['SITE'].str.upper() == 'BRADFORD')\nsupply_mask = df['SUPPLY'].str.contains('Production Capacity, Current Year', case=False, regex=True, na=False)\nresult = int(df[site_mask & supply_mask]['QUANTITY'].astype(float).sum())"
+  },
+  {
+   "id": "eia_refinery_capacity_by_refinery_2026#5",
+   "answer": "[\"Texas\", \"Louisiana\", \"California\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\nresult = df['STATE_NAME'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "eia_refinery_capacity_by_refinery_2026#6",
+   "answer": "Oklahoma",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('eia_refinery_capacity_by_refinery_2026.xlsx', sheet_name='refcap26')\nok_count = (df['STATE_NAME'] == 'Oklahoma').sum()\nil_count = (df['STATE_NAME'] == 'Illinois').sum()\nresult = 'Oklahoma' if ok_count > il_count else 'Illinois'"
+  }
+ ]
+}

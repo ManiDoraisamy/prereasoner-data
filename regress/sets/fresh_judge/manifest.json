@@ -1,6 +1,6 @@
 {
  "name": "fresh-judge-20261130",
- "purpose": "the judge half of fresh dev's third round: read for totals only and never for development, so that a change written from the find half (regress/sets/fresh_dev, FD-0353 on) is judged on workbooks it was not written for",
+ "purpose": "the judge half of fresh dev's third and fourth rounds: read for totals only and never for development, so that a change written from the find halves (regress/sets/fresh_dev, FD-0353 on) is judged on workbooks it was not written for",
  "date": "2026-11-30",
  "description": "Questions over real public US government spreadsheets (public domain or open-portal terms). Questions and pandas programs written by Gemini from a text rendering of each sheet; gold = the program's result, kept only when it matched Gemini's stated answer and a second, independent Gemini pass (no first answer shown) computed the same value with its own program.",
  "method": {
@@ -17,56 +17,57 @@
  },
  "questions_file": {
   "path": "questions.jsonl",
-  "sha256": "bce926a971636c1fe5ceca88f2f319ee6ed0c9401a1f11ea768be39cc11352bd",
-  "count": 186
+  "sha256": "d57732d988faba7ee82d041b4bb42307c59ab236041fcf6a3c21c88b916f601a",
+  "count": 296
  },
  "counts": {
-  "workbooks": 32,
+  "workbooks": 52,
   "workbooks_by_domain": {
-   "other": 25,
-   "health": 7
+   "other": 40,
+   "health": 12
   },
-  "workbooks_with_questions": 32,
+  "workbooks_with_questions": 52,
   "questions_by_domain": {
-   "health": 40,
-   "other": 146
+   "health": 68,
+   "other": 228
   },
   "questions_by_answer_type": {
-   "date": 9,
-   "list": 15,
-   "name": 19,
-   "number": 125,
-   "yes_no": 18
+   "date": 12,
+   "list": 32,
+   "name": 32,
+   "number": 193,
+   "yes_no": 27
   },
   "questions_by_kind": {
-   "average": 36,
-   "comparison": 14,
-   "date_period": 10,
-   "filtered_count": 33,
-   "filtered_sum": 56,
-   "group_by": 3,
+   "average": 54,
+   "comparison": 28,
+   "date_period": 13,
+   "filtered_count": 49,
+   "filtered_sum": 90,
+   "group_by": 6,
    "lookup": 1,
-   "top_n": 15,
-   "yes_no": 18
+   "top_n": 32,
+   "yes_no": 23
   },
   "questions_by_style": {
-   "full": 93,
-   "terse": 93
+   "full": 148,
+   "terse": 148
   },
   "pipeline": {
-   "generated": 234,
-   "pass_program_vs_stated": 199,
-   "pass_independent_check": 197,
-   "kept": 186,
+   "generated": 384,
+   "pass_program_vs_stated": 320,
+   "pass_independent_check": 311,
+   "kept": 296,
    "reject_reasons_first": {
-    "kept": 199,
-    "program failed": 16,
-    "disagrees with stated answer": 18,
+    "kept": 320,
+    "program failed": 22,
+    "disagrees with stated answer": 41,
     "list size": 1
    },
    "reject_reasons_second": {
-    "kept": 197,
-    "check disagrees with gold": 2
+    "kept": 311,
+    "check disagrees with gold": 8,
+    "check program failed": 1
    }
   }
  },
@@ -116,6 +117,79 @@
   "order": "work/split.json"
  },
  "overlap": "every source differs from fresh dev's by publication (all three rounds) and passes check_overlap.py against the frozen set (work/overlap_check.json). The unseen set's folder is not read: each candidate's url and landing page were put to a blind test against its work/used_sources.json (collides or clear, nothing else). The verdicts match, on 71 of the 72 candidates and 206 of 211 federal hosts tried, whether the host is one fresh dev's first round or the frozen set draws on, and a site the unseen set is known to draw on (www.uscourts.gov, fresh_dev/work/rejected_downloads.json) tests clear: the file lists the hosts the unseen set kept away from, not its own, so a collision marks a host the unseen set did not use and a clear verdict does not rule one out. Colliding candidates were therefore kept, and the round draws only on state sites (the unseen set is federal workbooks) and on federal hosts fresh dev's first two rounds draw on (which the unseen set, by its README, does not; the second round's were checked by its owner), and on no other federal host. work/used_sources.json lists this set's hosts, urls and landing pages for later rounds to avoid",
+ "fourth_round": {
+  "date": "2026-12-05",
+  "sources": "from eia_refinery_capacity_by_refinery_2026 to the end of scripts/sources.py",
+  "approved": "the owner approved the round's 40 files by name before any was downloaded",
+  "built_in": "regress/sets/fresh_dev, as one list with the find half, then split by workbook and moved here before any of its questions was read",
+  "workbooks": 20,
+  "questions": 110,
+  "first_id": "FJ-0187",
+  "questions_by_kind": {
+   "average": 18,
+   "comparison": 14,
+   "date_period": 3,
+   "filtered_count": 16,
+   "filtered_sum": 34,
+   "group_by": 3,
+   "top_n": 17,
+   "yes_no": 5
+  },
+  "questions_by_style": {
+   "full": 55,
+   "terse": 55
+  },
+  "questions_by_domain": {
+   "health": 28,
+   "other": 82
+  },
+  "gemini_usage": {
+   "calls": 51,
+   "failed_calls": 0,
+   "prompt_tokens": 1570445,
+   "output_tokens": 68403,
+   "thinking_tokens": 339297,
+   "by_step": {
+    "generate": {
+     "calls": 20,
+     "prompt_tokens": 519896,
+     "output_plus_thinking_tokens": 199643
+    },
+    "verify": {
+     "calls": 26,
+     "prompt_tokens": 818496,
+     "output_plus_thinking_tokens": 124164
+    },
+    "generate_more": {
+     "calls": 5,
+     "prompt_tokens": 232053,
+     "output_plus_thinking_tokens": 83893
+    }
+   },
+   "model": "gemini-3.8-flash",
+   "client": "engine/llm.py generate_text (temperature 0, seed 0)",
+   "assumed_price_usd_per_million": {
+    "input": 1.0,
+    "output_and_thinking": 6.0
+   },
+   "estimated_cost_usd": 4.02,
+   "note": "Estimate from usage_metadata token counts at assumed prices above Flash-class list prices; not a billing figure."
+  },
+  "split": {
+   "date": "2026-12-05",
+   "rule": "the fourth round's surviving sources sorted by the sha256 hex of their id; even positions (0, 2, 4, ...) the find half, odd positions the judge half; where the halves' health workbooks differ by more than three, adjacent pairs (positions 2k, 2k+1) with one health workbook on the heavier side are swapped, lowest position first, until they do not",
+   "survivors": 40,
+   "find": 20,
+   "judge": 20,
+   "health": {
+    "find": 4,
+    "judge": 5
+   },
+   "swaps": [],
+   "order": "work/fourth_round_split.json"
+  },
+  "overlap": "as fresh dev's fourth round (its manifest's fourth_round.overlap)"
+ },
  "sources": [
   {
    "id": "census_state_local_government_finances_2022",
@@ -595,6 +669,306 @@
    "bytes": 17312,
    "sha256": "88ee5269267e5a84e7cf6f006895e94d2853fd4c428e82e79b5bf786944df9e2",
    "retrieved_utc": "2026-11-30T09:11:44Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "eia_refinery_capacity_by_refinery_2026",
+   "file": "workbooks/eia_refinery_capacity_by_refinery_2026.xlsx",
+   "domain": "other",
+   "publisher": "U.S. Energy Information Administration (Refinery Capacity Report 2026, capacity by individual refinery)",
+   "url": "https://www.eia.gov/petroleum/refinerycapacity/refcap26.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.eia.gov/petroleum/refinerycapacity/",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 159911,
+   "sha256": "5b3c06f37b2924a6924e7643cc7ad529ebdb85fd6049e780f5883f88dfb17eb4",
+   "retrieved_utc": "2026-12-05T21:18:43Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "epa_smm_facts_and_figures_historical_1960_2018",
+   "file": "workbooks/epa_smm_facts_and_figures_historical_1960_2018.xlsx",
+   "domain": "other",
+   "publisher": "U.S. EPA (Advancing Sustainable Materials Management: Facts and Figures, summary data 1960-2018)",
+   "url": "https://www.epa.gov/sites/default/files/2021-01/historical_ff_data_1960-2018_12312020.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/studies-summary-tables-and-data-related",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 22070,
+   "sha256": "37520d90d57d4e3161ca26467e31cc025d92623ddab70785b949a27e31567ace",
+   "retrieved_utc": "2026-12-05T21:18:48Z",
+   "questions_kept": 4
+  },
+  {
+   "id": "faa_ga_part135_survey_cy2024_chapter_5",
+   "file": "workbooks/faa_ga_part135_survey_cy2024_chapter_5.xlsx",
+   "domain": "other",
+   "publisher": "FAA (General Aviation and Part 135 Activity Survey CY 2024, chapter 5: fuel consumption)",
+   "url": "https://www.faa.gov/data_research/aviation_data_statistics/general_aviation/cy2024/2024GASurveyCh5.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.faa.gov/data_research/aviation_data_statistics/general_aviation/cy2024",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 23112,
+   "sha256": "1de33f662b91baebdb56da5687e571d1e19c0e7cf98232ff96730b6e8f680676",
+   "retrieved_utc": "2026-12-05T21:18:51Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "nsf_fss_fy2024_table_17",
+   "file": "workbooks/nsf_fss_fy2024_table_17.xlsx",
+   "domain": "other",
+   "publisher": "NSF NCSES (Survey of Federal Science and Engineering Support to Universities, Colleges, and Nonprofit Institutions FY 2024, table 17)",
+   "url": "https://ncses.nsf.gov/pubs/nsf26320/assets/data-tables/tables/nsf26320-tab017.xlsx",
+   "zip_member": null,
+   "landing_page": "https://ncses.nsf.gov/surveys/federal-support-survey",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 82336,
+   "sha256": "f3859db4c345f7a4976e767a1c957b869fb87bae2f43cd05e6661b02d567d127",
+   "retrieved_utc": "2026-12-05T21:18:53Z",
+   "questions_kept": 5
+  },
+  {
+   "id": "doe_afdc_crude_oil_imports_by_country",
+   "file": "workbooks/doe_afdc_crude_oil_imports_by_country.xlsx",
+   "domain": "other",
+   "publisher": "U.S. Department of Energy (Alternative Fuels Data Center, U.S. crude oil imports by country of origin)",
+   "url": "https://afdc.energy.gov/files/u/data/data_source/10621/10621_crude_imports_2-3-26.xlsx",
+   "zip_member": null,
+   "landing_page": "https://afdc.energy.gov/data/10621",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 46319,
+   "sha256": "8bc71b2ff43f38ec1a424b07578b7322c3962c5f5114ccbbdbce295ff533d446",
+   "retrieved_utc": "2026-12-05T21:18:57Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "hrsa_health_center_hypertension_control_2019_2024",
+   "file": "workbooks/hrsa_health_center_hypertension_control_2019_2024.xlsx",
+   "domain": "health",
+   "publisher": "HRSA (data.hrsa.gov, Health Center Hypertension Control Data 2019-2024, UDS)",
+   "url": "https://data.hrsa.gov/DataDownload/StaticDocuments/Hypertension_NHCI_UDS_2019-2024.xlsx",
+   "zip_member": null,
+   "landing_page": "https://data.hrsa.gov/data/download",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 335221,
+   "sha256": "e138073fb0d10747ac9db1dcbd4b1ceb38fe7dc09a45975e507d6ce28a9bdf24",
+   "retrieved_utc": "2026-12-05T21:19:01Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "hrsa_star_lrp_applicant_metrics_fy2025",
+   "file": "workbooks/hrsa_star_lrp_applicant_metrics_fy2025.xlsx",
+   "domain": "health",
+   "publisher": "HRSA (data.hrsa.gov, STAR Loan Repayment Program applicant metrics FY 2025)",
+   "url": "https://data.hrsa.gov/DataDownload/StaticDocuments/FY2025%20STAR%20LRP%20Program%20Applicant%20Metrics.xlsx",
+   "zip_member": null,
+   "landing_page": "https://data.hrsa.gov/data/download",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 26430,
+   "sha256": "ab844902fb1d48c61707f6d671f2e95ecd5f52012b183bb981e9f131b1e64441",
+   "retrieved_utc": "2026-12-05T21:19:02Z",
+   "questions_kept": 4
+  },
+  {
+   "id": "va_compensation_and_pension_by_state_fy2019",
+   "file": "workbooks/va_compensation_and_pension_by_state_fy2019.xlsx",
+   "domain": "other",
+   "publisher": "U.S. Department of Veterans Affairs (NCVAS special reports, Compensation and Pension by State FY 2019)",
+   "url": "https://www.va.gov/vetdata/docs/SpecialReports/Comp_n_Pen_by_State_2019.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.va.gov/vetdata/report.asp",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 15052,
+   "sha256": "f40f276d6aac492ab1f84523fe4993118adeef020f83319302e4dc6076715ba0",
+   "retrieved_utc": "2026-12-05T21:19:06Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "acf_ccdf_fy2023_data_tables_final",
+   "file": "workbooks/acf_ccdf_fy2023_data_tables_final.xlsx",
+   "domain": "other",
+   "publisher": "HHS ACF Office of Child Care (FY 2023 CCDF Data Tables, final)",
+   "url": "https://acf.gov/system/files/documents/occ/FY2023-ccdf-data-tables-final.xlsx",
+   "zip_member": null,
+   "landing_page": "https://acf.gov/occ/data/fy-2023-ccdf-data-tables-final",
+   "license": "Public domain: U.S. Government work (17 U.S.C. 105)",
+   "license_url": "https://www.usa.gov/government-works",
+   "bytes": 147194,
+   "sha256": "909f54a3fcd9fdcc60572fc954870a3f3532e175c00c0164efca8a5e3c27cfa3",
+   "retrieved_utc": "2026-12-05T21:19:07Z",
+   "questions_kept": 5
+  },
+  {
+   "id": "hi_dbedt_monthly_economic_indicators_2026_10",
+   "file": "workbooks/hi_dbedt_monthly_economic_indicators_2026_10.xlsx",
+   "domain": "other",
+   "publisher": "Hawaii Department of Business, Economic Development and Tourism (Monthly Economic Indicators, data tables through October 2026)",
+   "url": "https://files.hawaii.gov/dbedt/economic/data_reports/mei/mei-10p-2026.xlsx",
+   "zip_member": null,
+   "landing_page": "https://dbedt.hawaii.gov/economic/mei/",
+   "license": "State of Hawaii government work (no license named)",
+   "license_url": "https://dbedt.hawaii.gov/",
+   "bytes": 74790,
+   "sha256": "7d0526496363d6521075a8bdfa55d611ea231feb1e75f10fc53499fa9a59a666",
+   "retrieved_utc": "2026-12-05T21:19:09Z",
+   "questions_kept": 5
+  },
+  {
+   "id": "nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025",
+   "file": "workbooks/nc_dhhs_medicaid_enrollment_by_county_and_budget_group_sfy2025.xlsx",
+   "domain": "health",
+   "publisher": "North Carolina Department of Health and Human Services, NC Medicaid (enrollment reports, SFY 2025 annual unduplicated enrollment by county and budget group)",
+   "url": "https://medicaid.ncdhhs.gov/sfy2025annualunduplicatedenrollmentcountsbycountyandbudgetgroupver0xlsx/download?attachment",
+   "zip_member": null,
+   "landing_page": "https://medicaid.ncdhhs.gov/reports/nc-medicaid-enrollment-reports",
+   "license": "State of North Carolina government work (no license named)",
+   "license_url": "https://medicaid.ncdhhs.gov/",
+   "bytes": 26347,
+   "sha256": "c792be9c5beb59b36889bd333ae0158df9367e1dc26d38166f82e9be9a2959aa",
+   "retrieved_utc": "2026-12-05T21:19:15Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "nc_dhhs_medicaid_annual_report_tables_sfy2025",
+   "file": "workbooks/nc_dhhs_medicaid_annual_report_tables_sfy2025.xlsx",
+   "domain": "health",
+   "publisher": "North Carolina Department of Health and Human Services, NC Medicaid (annual report tables, SFY 2025)",
+   "url": "https://medicaid.ncdhhs.gov/state-fiscal-year-2025-annual-report-tablesjuly-1-2024-june-30-2025/download?attachment",
+   "zip_member": null,
+   "landing_page": "https://medicaid.ncdhhs.gov/reports/annual-reports-and-tables",
+   "license": "State of North Carolina government work (no license named)",
+   "license_url": "https://medicaid.ncdhhs.gov/",
+   "bytes": 340275,
+   "sha256": "fc31e409375a010656827e0b131826dab21da79bc3919afcc5e53f056c8107d9",
+   "retrieved_utc": "2026-12-05T21:19:17Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "nc_dor_sales_and_use_tax_monthly_2026_09",
+   "file": "workbooks/nc_dor_sales_and_use_tax_monthly_2026_09.xlsx",
+   "domain": "other",
+   "publisher": "North Carolina Department of Revenue (monthly state sales and use tax gross collections and taxable sales, September 2026)",
+   "url": "https://www.ncdor.gov/documents/reports/monthly-report-state-sales-and-use-tax-gross-collections-and-taxable-sales-september-2026xlsx/open",
+   "zip_member": null,
+   "landing_page": "https://www.ncdor.gov/news/reports-and-statistics/monthly-sales-and-use-tax-statistics/monthly-state-sales-and-use-tax-statistics-september-2026",
+   "license": "State of North Carolina government work (no license named)",
+   "license_url": "https://www.ncdor.gov/",
+   "bytes": 33127,
+   "sha256": "85ac18b8abcb45edbd458e0f2af63ac971c80080f899413ede42d29fc0c88aac",
+   "retrieved_utc": "2026-12-05T21:19:18Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "nj_taxation_directors_ratio_history",
+   "file": "workbooks/nj_taxation_directors_ratio_history.xlsx",
+   "domain": "other",
+   "publisher": "New Jersey Department of the Treasury, Division of Taxation (local property tax, Director's ratio history)",
+   "url": "https://www.nj.gov/treasury/taxation/lpt/tev/DirRatios.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.nj.gov/treasury/taxation/lpt/statdata.shtml",
+   "license": "State of New Jersey government work (no license named)",
+   "license_url": "https://www.nj.gov/treasury/taxation/",
+   "bytes": 152104,
+   "sha256": "9cf0498370fde8adfadb1466358a92ed5c7bfbb9cb804c593e920a62a99d5f8b",
+   "retrieved_utc": "2026-12-05T21:19:20Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "oh_odjfs_lmi_long_term_industry_projections_2032",
+   "file": "workbooks/oh_odjfs_lmi_long_term_industry_projections_2032.xlsx",
+   "domain": "other",
+   "publisher": "Ohio Department of Job and Family Services, Labor Market Information (Ohio Job Outlook 2022-2032, long-term industry tables)",
+   "url": "https://ohiolmi.com/_docs/PROJ/Ohio/IndOH32.xlsx",
+   "zip_member": null,
+   "landing_page": "https://ohiolmi.com/",
+   "license": "State of Ohio government work (no license named)",
+   "license_url": "https://jfs.ohio.gov/",
+   "bytes": 39958,
+   "sha256": "0bdd76c91a326c881be821a1d390a3f90e91db3513463cd5ad3588e0dadf3038",
+   "retrieved_utc": "2026-12-05T21:20:14Z",
+   "questions_kept": 4
+  },
+  {
+   "id": "nv_tax_taxable_sales_2026_09",
+   "file": "workbooks/nv_tax_taxable_sales_2026_09.xlsx",
+   "domain": "other",
+   "publisher": "Nevada Department of Taxation (taxable sales statistics, September 2026)",
+   "url": "https://tax.nv.gov/wp-content/uploads/2026/11/Sept2026-Taxable-Sales-Statistics_Snapshot-1.xlsx",
+   "zip_member": null,
+   "landing_page": "https://tax.nv.gov/news-publications/statistics/",
+   "license": "State of Nevada government work (no license named)",
+   "license_url": "https://tax.nv.gov/",
+   "bytes": 151071,
+   "sha256": "c9408c2df0bf2f7026cf4753ea47a1c09ceb253ea83fc5cdd834aeda671b83b6",
+   "retrieved_utc": "2026-12-05T21:19:27Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "nv_tax_general_distribution_statistics_fy2026",
+   "file": "workbooks/nv_tax_general_distribution_statistics_fy2026.xlsx",
+   "domain": "other",
+   "publisher": "Nevada Department of Taxation (general distribution statistics 2026)",
+   "url": "https://tax.nv.gov/wp-content/uploads/2026/07/Statistical_26_WEB.xlsx",
+   "zip_member": null,
+   "landing_page": "https://tax.nv.gov/news-publications/statistics/",
+   "license": "State of Nevada government work (no license named)",
+   "license_url": "https://tax.nv.gov/",
+   "bytes": 83185,
+   "sha256": "35d997ef1efe053d36fd94870b2218f8176c0155d29787c10bf34c706c81e4a3",
+   "retrieved_utc": "2026-12-05T21:19:28Z",
+   "questions_kept": 5
+  },
+  {
+   "id": "nd_tax_taxable_sales_and_purchases",
+   "file": "workbooks/nd_tax_taxable_sales_and_purchases.xlsx",
+   "domain": "other",
+   "publisher": "North Dakota Office of State Tax Commissioner (sales and use tax statistics, taxable sales and purchases)",
+   "url": "https://www.tax.nd.gov/sites/default/files/documents/Data/taxable-sales-and-purchases-excel.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.tax.nd.gov/data",
+   "license": "State of North Dakota government work (no license named)",
+   "license_url": "https://www.tax.nd.gov/",
+   "bytes": 263939,
+   "sha256": "8aa2c53ad9e4832013ba2ed0c620285f6738d70dbe435d580f8ba3592888cd42",
+   "retrieved_utc": "2026-12-05T21:19:33Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "or_oha_hospital_financial_summary_2025",
+   "file": "workbooks/or_oha_hospital_financial_summary_2025.xlsx",
+   "domain": "health",
+   "publisher": "Oregon Health Authority (hospital audited financials, 2025 FR-3 summary)",
+   "url": "https://www.oregon.gov/oha/HPA/ANALYTICS/HospitalReporting/2025%20FR-3%20Summary.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.oregon.gov/oha/HPA/ANALYTICS/Pages/Hospital-Audited-Financials.aspx",
+   "license": "State of Oregon government work (no license named)",
+   "license_url": "https://www.oregon.gov/oha",
+   "bytes": 126690,
+   "sha256": "8f8e13dcb34ec043c3b596c40ae8ad2918cfdb5cc0648afe0c7815dd92f95ea5",
+   "retrieved_utc": "2026-12-05T21:19:35Z",
+   "questions_kept": 6
+  },
+  {
+   "id": "ms_dor_gross_retail_sales_by_county_2026_10",
+   "file": "workbooks/ms_dor_gross_retail_sales_by_county_2026_10.xlsx",
+   "domain": "other",
+   "publisher": "Mississippi Department of Revenue (gross retail sales by county totals, October 2026)",
+   "url": "https://www.dor.ms.gov/sites/default/files/statistics/stats_172summary1026_3COL.xlsx",
+   "zip_member": null,
+   "landing_page": "https://www.dor.ms.gov/forms-resources/statistics-publications/gross-retail-sales-county-totals",
+   "license": "State of Mississippi government work (no license named)",
+   "license_url": "https://www.dor.ms.gov/",
+   "bytes": 17190,
+   "sha256": "2dc8feb1091247da597dbda976bcdf0649e0a94b1a84b32ce4bc7667254eaa52",
+   "retrieved_utc": "2026-12-05T21:19:38Z",
    "questions_kept": 6
   }
  ]

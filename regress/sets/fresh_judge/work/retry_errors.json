@@ -8,5 +8,11 @@
  "id_sde_all_staff_salary_summary_2024_25#4": "TypeError: argument of type 'float' is not a container or iterable",
  "id_sde_all_staff_salary_summary_2024_25#5": "TypeError: argument of type 'float' is not a container or iterable",
  "id_sde_all_staff_salary_summary_2024_25#6": "TypeError: argument of type 'float' is not a container or iterable",
- "census_cps_educational_attainment_2024_table_3#6": "IndexError: index 0 is out of bounds for axis 0 with size 0"
+ "census_cps_educational_attainment_2024_table_3#6": "IndexError: index 0 is out of bounds for axis 0 with size 0",
+ "acf_ccdf_fy2023_data_tables_final#5": "IndexError: list index out of range",
+ "nj_taxation_directors_ratio_history#1": "KeyError: '2026'",
+ "nj_taxation_directors_ratio_history#2": "KeyError: '2026'",
+ "nj_taxation_directors_ratio_history#3": "KeyError: '2026'",
+ "nj_taxation_directors_ratio_history#4": "KeyError: '2026'",
+ "nj_taxation_directors_ratio_history#6": "KeyError: '2026'"
 }

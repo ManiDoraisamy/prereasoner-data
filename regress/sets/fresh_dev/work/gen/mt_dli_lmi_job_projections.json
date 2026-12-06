@@ -1,0 +1,66 @@
+{
+ "id": "mt_dli_lmi_job_projections",
+ "file": "mt_dli_lmi_job_projections.xlsx",
+ "questions": [
+  {
+   "question": "total annual new jobs across major occupation groups with median pay of at least $70,000",
+   "sheet": "Major Occupation Groups",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1090",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Major Occupation Groups', header=None)\nheader_idx = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if any('Occupation' in v for v in row_vals) and any('Median' in v for v in row_vals):\n        header_idx = i\n        break\n\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & data[0].apply(lambda x: str(x).strip().isdigit())]\n\nnew_jobs_col = [c for c in data.columns if 'New' in str(headers[c])][0]\nwage_col = [c for c in data.columns if 'Median' in str(headers[c])][0]\n\ndata[new_jobs_col] = pd.to_numeric(data[new_jobs_col])\ndata[wage_col] = pd.to_numeric(data[wage_col])\n\nfiltered = data[data[wage_col] >= 70000]\nresult = int(filtered[new_jobs_col].sum())",
+   "qid": "mt_dli_lmi_job_projections#1"
+  },
+  {
+   "question": "What is the average 2024 median annual wage among the top healthcare occupations that require a master's degree?",
+   "sheet": "Healthcare Occs",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "133310",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Healthcare Occs', header=None)\nheader_idx = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if any('Occupation' in v for v in row_vals) and any('Education' in v for v in row_vals):\n        header_idx = i\n        break\n\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & data[0].apply(lambda x: str(x).strip().isdigit())]\n\nedu_col = [c for c in data.columns if 'Education' in str(headers[c])][0]\nwage_col = [c for c in data.columns if 'Median' in str(headers[c])][0]\n\ndata[wage_col] = pd.to_numeric(data[wage_col])\nfiltered = data[data[edu_col].str.strip() == 'Masters']\nresult = int(filtered[wage_col].mean())",
+   "qid": "mt_dli_lmi_job_projections#2"
+  },
+  {
+   "question": "in montana's top 20 occupations, how many have negative projected new jobs?",
+   "sheet": "Montana",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Montana', header=None)\nheader_idx = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if any('Occupation' in v for v in row_vals) and any('New' in v for v in row_vals):\n        header_idx = i\n        break\n\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & data[0].apply(lambda x: str(x).strip().isdigit())]\n\nnew_jobs_col = [c for c in data.columns if 'New' in str(headers[c])][0]\ndata[new_jobs_col] = pd.to_numeric(data[new_jobs_col])\n\nresult = int((data[new_jobs_col] < 0).sum())",
+   "qid": "mt_dli_lmi_job_projections#3"
+  },
+  {
+   "question": "For major occupation groups with a 2024 median wage below $40,000, what is the combined total of projected annual openings?",
+   "sheet": "Major Occupation Groups",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "27250",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Major Occupation Groups', header=None)\nheader_idx = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if any('Occupation' in v for v in row_vals) and any('Median' in v for v in row_vals):\n        header_idx = i\n        break\n\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & data[0].apply(lambda x: str(x).strip().isdigit())]\n\nopenings_col = [c for c in data.columns if 'Total' in str(headers[c])][0]\nwage_col = [c for c in data.columns if 'Median' in str(headers[c])][0]\n\ndata[openings_col] = pd.to_numeric(data[openings_col])\ndata[wage_col] = pd.to_numeric(data[wage_col])\n\nfiltered = data[data[wage_col] < 40000]\nresult = int(filtered[openings_col].sum())",
+   "qid": "mt_dli_lmi_job_projections#4"
+  },
+  {
+   "question": "Which three occupations in the healthcare list have the highest 2024 median annual wages?",
+   "sheet": "Healthcare Occs",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Pharmacists\", \"Nurse Practitioners\", \"Physician Assistants\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Healthcare Occs', header=None)\nheader_idx = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if any('Occupation' in v for v in row_vals) and any('Median' in v for v in row_vals):\n        header_idx = i\n        break\n\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & data[0].apply(lambda x: str(x).strip().isdigit())]\n\nocc_col = [c for c in data.columns if 'Occupation' in str(headers[c])][0]\nwage_col = [c for c in data.columns if 'Median' in str(headers[c])][0]\n\ndata[wage_col] = pd.to_numeric(data[wage_col])\ntop3 = data.sort_values(by=wage_col, ascending=False).head(3)\nresult = top3[occ_col].str.strip().tolist()",
+   "qid": "mt_dli_lmi_job_projections#5"
+  },
+  {
+   "question": "between management and construction and extraction, which major group has more annual openings?",
+   "sheet": "Major Occupation Groups",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Construction and Extraction Occupations",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('mt_dli_lmi_job_projections.xlsx', sheet_name='Major Occupation Groups', header=None)\nheader_idx = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if any('Occupation' in v for v in row_vals) and any('Total' in v for v in row_vals):\n        header_idx = i\n        break\n\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & data[0].apply(lambda x: str(x).strip().isdigit())]\n\nocc_col = [c for c in data.columns if 'Occupation' in str(headers[c])][0]\nopenings_col = [c for c in data.columns if 'Total' in str(headers[c])][0]\n\ndata[openings_col] = pd.to_numeric(data[openings_col])\n\nmgt = data[data[occ_col].str.strip() == 'Management Occupations'][openings_col].values[0]\nconst = data[data[occ_col].str.strip() == 'Construction and Extraction Occupations'][openings_col].values[0]\n\nresult = 'Construction and Extraction Occupations' if const > mgt else 'Management Occupations'",
+   "qid": "mt_dli_lmi_job_projections#6"
+  }
+ ]
+}

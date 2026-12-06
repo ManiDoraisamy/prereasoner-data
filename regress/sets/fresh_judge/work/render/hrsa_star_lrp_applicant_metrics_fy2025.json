@@ -1,0 +1,18 @@
+{
+ "file": "hrsa_star_lrp_applicant_metrics_fy2025.xlsx",
+ "sheets": [
+  {
+   "name": "Applicant Information",
+   "rows": 98,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Applicant Site Information",
+   "rows": 58,
+   "cols": 9,
+   "shown_whole": true
+  }
+ ],
+ "chars": 9798
+}

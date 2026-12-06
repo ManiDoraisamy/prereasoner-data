@@ -1,5 +1,5 @@
 """Clear checks whose independent program crashed, so the verify step re-asks them with the error text.
-Usage: python -I scripts/reset_failed_checks.py   (prints counts only)"""
+Usage: python -I scripts/reset_failed_checks.py [ids...]   (the named sources only, or every source; prints counts only)"""
 import glob
 import json
 import os
@@ -11,8 +11,11 @@ from common import ROOT  # noqa: E402
 
 errs_path = os.path.join(ROOT, "work", "retry_errors.json")
 errors = json.load(open(errs_path, encoding="utf-8")) if os.path.exists(errs_path) else {}
+ids = set(sys.argv[1:])
 n = 0
 for p in sorted(glob.glob(os.path.join(ROOT, "work", "exec2", "*.json"))):
+    if ids and os.path.basename(p)[:-5] not in ids:
+        continue
     g = json.load(open(p, encoding="utf-8"))
     failed = {q["qid"]: q.get("check_error") for q in g["questions"] if q.get("reject2") == "check program failed"}
     if not failed:

@@ -1,0 +1,590 @@
+FILE mt_dli_lmi_job_projections.xlsx (Excel workbook) with 15 sheet(s): ["Disclosable Projections", "Major Occupation Groups", "Montana", "Bachelors or Higher", "Less Than a Bachelors", "Pay over $45K", "Pay over $65K", "Healthcare Occs", "Apprenticeable Occs", "STEM Occs", "Northwest", "Southwest", "North Central", "South Central", "Eastern"]
+
+### Sheet "Disclosable Projections": 917 rows x 88 columns (Excel rows 1..917, columns A..CJ)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=soccode | B=soctitle | C=soclevel | D=jobtrainingvalue | E=mt_24 | F=mt_34 | G=mt_10yr_gr | H=mt_exit_34 | I=mt_transfers_34 | J=mt_change_34 | K=mt_totalopenings_34 | L=mt_10yr_exits | M=mt_10yr_transfers | N=mt_10yr_change | O=mt_10yr_totalopenings | P=mtflag | Q=r1_24 | R=r1_34 | S=r1_10yr_gr | T=r1_exit_34 | U=r1_transfers_34 | V=r1_change_34 | W=r1_totalopenings_34 | X=r1_10yr_exits | Y=r1_10yr_transfers | Z=r1_10yr_change | AA=r1_10yr_totalopenings | AB=r1flag | AC=r2_24 | AD=r2_34 | AE=r2_10yr_gr | AF=r2_exit_34 | AG=r2_transfers_34 | AH=r2_change_34 | AI=r2_totalopenings_34 | AJ=r2_10yr_exits | AK=r2_10yr_transfers | AL=r2_10yr_change | AM=r2_10yr_totalopenings | AN=r2flag | AO=r3_24 | AP=r3_34 | AQ=r3_10yr_gr | AR=r3_exit_34 | AS=r3_transfers_34 | AT=r3_change_34 | AU=r3_totalopenings_34 | AV=r3_10yr_exits | AW=r3_10yr_transfers | AX=r3_10yr_change | AY=r3_10yr_totalopenings | AZ=r3flag | BA=r4_24 | BB=r4_34 | BC=r4_10yr_gr | BD=r4_exit_34 | BE=r4_transfers_34 | BF=r4_change_34 | BG=r4_totalopenings_34 | BH=r4_10yr_exits | BI=r4_10yr_transfers | BJ=r4_10yr_change | BK=r4_10yr_totalopenings | BL=r4flag | BM=r5_24 | BN=r5_34 | BO=r5_10yr_gr | BP=r5_exit_34 | BQ=r5_transfers_34 | BR=r5_change_34 | BS=r5_totalopenings_34 | BT=r5_10yr_exits | BU=r5_10yr_transfers | BV=r5_10yr_change | BW=r5_10yr_totalopenings | BX=r5flag | BY=nd_meanann | BZ=nd_entryann | CA=nd_expann | CB=nd_p50ann | CC=wageflag | CD=stem | CE=apprenticeable | CF=mt_apprenticeable | CG=workexperience | CH=education | CI=ed_level | CJ=ed_name
+r2: A=00-0000 | B=Total, All Occupations | C=1 | E=561472 | F=592725 | G=0.00543156186 | H=261619 | I=372462 | J=31253 | K=665334 | L=26161.9 | M=37246.2 | N=3125.3 | O=66533.4 | P=0 | Q=178230 | R=189178 | S=0.005979156195 | T=83920 | U=118175 | V=10948 | W=213043 | X=8392 | Y=11817.5 | Z=1094.8 | AA=21304.3 | AB=0 | AC=169010 | AD=181267 | AE=0.007025886305 | AF=79511 | AG=114388 | AH=12257 | AI=206156 | AJ=7951.1 | AK=11438.8 | AL=1225.7 | AM=20615.6 | AN=0 | AO=67174 | AP=68625 | AQ=0.00213934834 | AR=31189 | AS=43167 | AT=1451 | AU=75807 | AV=3118.9 | AW=4316.7 | AX=145.1 | AY=7580.7 | AZ=0 | BA=110940 | BB=117098 | BC=0.00541678566 | BD=52156 | BE=74116 | BF=6158 | BG=132430 | BH=5215.6 | BI=7411.6 | BJ=615.8 | BK=13243 | BL=0 | BM=36110 | BN=36558 | BO=0.001233781003 | BP=16230 | BQ=22879 | BR=448 | BS=39557 | BT=1623 | BU=2287.9 | BV=44.8 | BW=3955.7 | BX=0 | BY=58160 | BZ=36150 | CA=67900 | CB=47360 | CC=0
+r3: A=11-0000 | B=Management Occupations | C=2 | E=38486 | F=41521 | G=0.007619359163 | H=12152 | I=20088 | J=3035 | K=35275 | L=1215.2 | M=2008.8 | N=303.5 | O=3527.5 | P=0 | Q=13159 | R=14239 | S=0.007919065601 | T=4476 | U=6749 | V=1080 | W=12305 | X=447.6 | Y=674.9 | Z=108 | AA=1230.5 | AB=0 | AC=11664 | AD=12879 | AE=0.009958347864 | AF=3397 | AG=6322 | AH=1215 | AI=10934 | AJ=339.7 | AK=632.2 | AL=121.5 | AM=1093.4 | AN=0 | AO=4688 | AP=4899 | AQ=0.004412210301 | AR=1607 | AS=2340 | AT=211 | AU=4158 | AV=160.7 | AW=234 | AX=21.1 | AY=415.8 | AZ=0 | BA=6004 | BB=6552 | BC=0.00877269983 | BD=1655 | BE=3248 | BF=548 | BG=5451 | BH=165.5 | BI=324.8 | BJ=54.8 | BK=545.1 | BL=0 | BM=2774 | BN=2880 | BO=0.003757037262 | BP=960 | BQ=1368 | BR=106 | BS=2434 | BT=96 | BU=136.8 | BV=10.6 | BW=243.4 | BX=0 | BY=110810 | BZ=68810 | CA=131860 | CB=97550 | CC=0
+r4: A=11-1000 | B=Top Executives | C=3 | E=12943 | F=13870 | G=0.006941293158 | H=3084 | I=7513 | J=927 | K=11524 | L=308.4 | M=751.3 | N=92.7 | O=1152.4 | P=0 | Q=3868 | R=4173 | S=0.007618637654 | T=927 | U=2242 | V=305 | W=3474 | X=92.7 | Y=224.2 | Z=30.5 | AA=347.4 | AB=0 | AC=4646 | AD=5076 | AE=0.00889098362 | AF=1109 | AG=2749 | AH=430 | AI=4288 | AJ=110.9 | AK=274.9 | AL=43 | AM=428.8 | AN=0 | AO=1332 | AP=1387 | AQ=0.004054353666 | AR=318 | AS=750 | AT=55 | AU=1123 | AV=31.8 | AW=75 | AX=5.5 | AY=112.3 | AZ=0 | BA=2320 | BB=2489 | BC=0.007056161991 | BD=549 | BE=1361 | BF=169 | BG=2079 | BH=54.9 | BI=136.1 | BJ=16.9 | BK=207.9 | BL=0 | BM=860 | BN=893 | BO=0.00377251726 | BP=208 | BQ=477 | BR=33 | BS=718 | BT=20.8 | BU=47.7 | BV=3.3 | BW=71.8 | BX=0 | CC=0
+r5: A=11-1011 | B=Chief Executives | C=4 | D=None | E=962 | F=1013 | G=0.005179070618 | H=279 | I=374 | J=51 | K=704 | L=27.9 | M=37.4 | N=5.1 | O=70.4 | P=0 | Q=371 | R=392 | S=0.005521163472 | T=108 | U=144 | V=21 | W=273 | X=10.8 | Y=14.4 | Z=2.1 | AA=27.3 | AB=0 | AC=245 | AD=264 | AE=0.007497052484 | AF=72 | AG=96 | AH=19 | AI=187 | AJ=7.2 | AK=9.6 | AL=1.9 | AM=18.7 | AN=0 | AO=139 | AP=143 | AQ=0.002841098004 | AR=40 | AS=53 | AT=4 | AU=97 | AV=4 | AW=5.3 | AX=0.4 | AY=9.7 | AZ=0 | BA=107 | BB=112 | BC=0.004577448339 | BD=31 | BE=41 | BF=5 | BG=77 | BH=3.1 | BI=4.1 | BJ=0.5 | BK=7.7 | BL=0 | BM=92 | BN=96 | BO=0.004265030908 | BP=27 | BQ=36 | BR=4 | BS=67 | BT=2.7 | BU=3.6 | BV=0.4 | BW=6.7 | BX=0 | BY=233880 | BZ=123510 | CB=194460 | CC=0 | CD=0 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r6: A=11-1021 | B=General and Operations Managers | C=4 | D=None | E=11588 | F=12442 | G=0.007136118221 | H=2691 | I=6951 | J=854 | K=10496 | L=269.1 | M=695.1 | N=85.4 | O=1049.6 | P=0 | Q=3440 | R=3720 | S=0.00785591674 | T=802 | U=2071 | V=280 | W=3153 | X=80.2 | Y=207.1 | Z=28 | AA=315.3 | AB=0 | AC=4309 | AD=4709 | AE=0.008916488417 | AF=1010 | AG=2608 | AH=400 | AI=4018 | AJ=101 | AK=260.8 | AL=40 | AM=401.8 | AN=0 | AO=1118 | AP=1166 | AQ=0.004212619561 | AR=256 | AS=661 | AT=48 | AU=965 | AV=25.6 | AW=66.1 | AX=4.8 | AY=96.5 | AZ=0 | BA=2140 | BB=2301 | BC=0.007280170725 | BD=497 | BE=1285 | BF=161 | BG=1943 | BH=49.7 | BI=128.5 | BJ=16.1 | BK=194.3 | BL=0 | BM=674 | BN=700 | BO=0.003792194657 | BP=154 | BQ=397 | BR=26 | BS=577 | BT=15.4 | BU=39.7 | BV=2.6 | BW=57.7 | BX=0 | BY=101530 | BZ=62700 | CA=124840 | CB=85240 | CC=0 | CD=0 | CE=1 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r7: A=11-1031 | B=Legislators | C=4 | D=None | E=393 | F=415 | G=0.005461752116 | H=114 | I=188 | J=22 | K=324 | L=11.4 | M=18.8 | N=2.2 | O=32.4 | P=0 | Q=57 | R=61 | S=0.006805311241 | T=17 | U=27 | V=4 | W=48 | X=1.7 | Y=2.7 | Z=0.4 | AA=4.8 | AB=0 | AC=92 | AD=103 | AE=0.01135805958 | AF=27 | AG=45 | AH=11 | AI=83 | AJ=2.7 | AK=4.5 | AL=1.1 | AM=8.3 | AN=0 | AO=75 | AP=78 | AQ=0.003929772702 | AR=22 | AS=36 | AT=3 | AU=61 | AV=2.2 | AW=3.6 | AX=0.3 | AY=6.1 | AZ=0 | BA=73 | BB=76 | BC=0.004035510747 | BD=21 | BE=35 | BF=3 | BG=59 | BH=2.1 | BI=3.5 | BJ=0.3 | BK=5.9 | BL=0 | BM=94 | BN=97 | BO=0.003146559682 | BP=27 | BQ=44 | BR=3 | BS=74 | BT=2.7 | BU=4.4 | BV=0.3 | BW=7.4 | BX=0 | BY=61870 | BZ=22170 | CA=75860 | CB=50710 | CC=0 | CD=0 | CG=<5 yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r8: A=11-2000 | B=Advertising, Marketing, Promotions, Public Relations, and Sales Managers | C=3 | E=1225 | F=1299 | G=0.005882624446 | H=265 | I=686 | J=74 | K=1025 | L=26.5 | M=68.6 | N=7.4 | O=102.5 | P=0 | Q=323 | R=350 | S=0.008060394594 | T=70 | U=184 | V=27 | W=281 | X=7 | Y=18.4 | Z=2.7 | AA=28.1 | AB=0 | AC=383 | AD=425 | AE=0.0104597426 | AF=85 | AG=219 | AH=42 | AI=346 | AJ=8.5 | AK=21.9 | AL=4.2 | AM=34.6 | AN=0 | AO=89 | AP=91 | AQ=0.002224784848 | AR=20 | AS=50 | AT=2 | AU=72 | AV=2 | AW=5 | AX=0.2 | AY=7.2 | AZ=0 | BA=268 | BB=287 | BC=0.006873035162 | BD=59 | BE=150 | BF=19 | BG=228 | BH=5.9 | BI=15 | BJ=1.9 | BK=22.8 | BL=0 | BX=1 | CC=0
+r9: A=11-2011 | B=Advertising and Promotions Managers | C=4 | D=None | E=38 | F=39 | G=0.002600925193 | H=7 | I=25 | J=1 | K=33 | L=0.7 | M=2.5 | N=0.1 | O=3.3 | P=0 | AB=1 | AN=1 | AZ=1 | BL=1 | CC=0 | CD=0 | CG=<5 yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r10: A=11-2021 | B=Marketing Managers | C=4 | D=None | E=449 | F=478 | G=0.006278411592 | H=94 | I=268 | J=29 | K=391 | L=9.4 | M=26.8 | N=2.9 | O=39.1 | P=0 | Q=120 | R=130 | S=0.008036390584 | T=25 | U=72 | V=10 | W=107 | X=2.5 | Y=7.2 | Z=1 | AA=10.7 | AB=0 | AC=154 | AD=170 | AE=0.00993359732 | AF=33 | AG=94 | AH=16 | AI=143 | AJ=3.3 | AK=9.4 | AL=1.6 | AM=14.3 | AN=0 | AZ=1 | BA=84 | BB=92 | BC=0.009138682907 | BD=18 | BE=51 | BF=8 | BG=77 | BH=1.8 | BI=5.1 | BJ=0.8 | BK=7.7 | BL=0 | BX=1 | BY=145700 | BZ=101440 | CA=174510 | CB=132180 | CC=0 | CD=0 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r11: A=11-2022 | B=Sales Managers | C=4 | D=None | E=562 | F=595 | G=0.005722265536 | H=128 | I=306 | J=33 | K=467 | L=12.8 | M=30.6 | N=3.3 | O=46.7 | P=0 | Q=138 | R=150 | S=0.008373020178 | T=32 | U=76 | V=12 | W=120 | X=3.2 | Y=7.6 | Z=1.2 | AA=12 | AB=0 | AC=156 | AD=173 | AE=0.01039723825 | AF=37 | AG=87 | AH=17 | AI=141 | AJ=3.7 | AK=8.7 | AL=1.7 | AM=14.1 | AN=0 | AO=40 | AP=42 | AQ=0.004890938199 | AR=9 | AS=22 | AT=2 | AU=33 | AV=0.9 | AW=2.2 | AX=0.2 | AY=3.3 | AZ=0 | BA=127 | BB=134 | BC=0.005379690193 | BD=29 | BE=69 | BF=7 | BG=105 | BH=2.9 | BI=6.9 | BJ=0.7 | BK=10.5 | BL=0 | BX=1 | BY=138210 | BZ=87240 | CA=167720 | CB=125170 | CC=0 | CD=0 | CG=<5 yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r12: A=11-2032 | B=Public Relations Managers | C=4 | D=None | E=81 | F=86 | G=0.006007788966 | H=17 | I=40 | J=5 | K=62 | L=1.7 | M=4 | N=0.5 | O=6.2 | P=0 | AB=1 | AC=37 | AD=41 | AE=0.01031828554 | AF=8 | AG=19 | AH=4 | AI=31 | AJ=0.8 | AK=1.9 | AL=0.4 | AM=3.1 | AN=0 | AZ=1 | BL=1 | BX=1 | BY=125950 | BZ=80870 | CA=120180 | CB=101700 | CC=0 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r13: A=11-2033 | B=Fundraising Managers | C=4 | D=None | E=95 | F=101 | G=0.006143154776 | H=19 | I=47 | J=6 | K=72 | L=1.9 | M=4.7 | N=0.6 | O=7.2 | P=0 | AB=1 | AN=1 | AZ=1 | BL=1 | BY=115550 | BZ=81910 | CA=129990 | CB=103040 | CC=0 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r14: A=11-3000 | B=Operations Specialties Managers | C=3 | E=3937 | F=4374 | G=0.0105814831 | H=975 | I=1975 | J=437 | K=3387 | L=97.5 | M=197.5 | N=43.7 | O=338.7 | P=0 | Q=1183 | R=1356 | S=0.01374212725 | T=288 | U=602 | V=173 | W=1063 | X=28.8 | Y=60.2 | Z=17.3 | AA=106.3 | AB=0 | AC=1276 | AD=1448 | AE=0.01272560092 | AF=320 | AG=645 | AH=172 | AI=1137 | AJ=32 | AK=64.5 | AL=17.2 | AM=113.7 | AN=0 | AO=405 | AP=434 | AQ=0.006939715698 | AR=103 | AS=198 | AT=29 | AU=330 | AV=10.3 | AW=19.8 | AX=2.9 | AY=33 | AZ=0 | BA=817 | BB=922 | BC=0.0121639998 | BD=208 | BE=414 | BF=105 | BG=727 | BH=20.8 | BI=41.4 | BJ=10.5 | BK=72.7 | BL=0 | BX=1 | CC=0
+r15: A=11-3012 | B=Administrative Services Managers | C=4 | D=None | E=287 | F=305 | G=0.006101494833 | H=91 | I=145 | J=18 | K=254 | L=9.1 | M=14.5 | N=1.8 | O=25.4 | P=0 | Q=69 | R=73 | S=0.005651201791 | T=22 | U=35 | V=4 | W=61 | X=2.2 | Y=3.5 | Z=0.4 | AA=6.1 | AB=0 | AC=137 | AD=143 | AE=0.004295570069 | AF=43 | AG=68 | AH=6 | AI=117 | AJ=4.3 | AK=6.8 | AL=0.6 | AM=11.7 | AN=0 | AO=31 | AP=32 | AQ=0.003179915069 | AR=10 | AS=15 | AT=1 | AU=26 | AV=1 | AW=1.5 | AX=0.1 | AY=2.6 | AZ=0 | BA=41 | BB=46 | BC=0.0115733924 | BD=13 | BE=21 | BF=5 | BG=39 | BH=1.3 | BI=2.1 | BJ=0.5 | BK=3.9 | BL=0 | BX=1 | BY=131670 | BZ=99400 | CA=139410 | CB=112770 | CC=0 | CF=1 | CG=<5 yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r16: A=11-3013 | B=Facilities Managers | C=4 | D=None | E=288 | F=305 | G=0.005751606988 | H=104 | I=137 | J=17 | K=258 | L=10.4 | M=13.7 | N=1.7 | O=25.8 | P=0 | Q=80 | R=87 | S=0.008423427488 | T=29 | U=39 | V=7 | W=75 | X=2.9 | Y=3.9 | Z=0.7 | AA=7.5 | AB=0 | AC=74 | AD=81 | AE=0.00907937588 | AF=27 | AG=36 | AH=7 | AI=70 | AJ=2.7 | AK=3.6 | AL=0.7 | AM=7 | AN=0 | AO=37 | AP=37 | AQ=0 | AR=13 | AS=17 | AT=0 | AU=30 | AV=1.3 | AW=1.7 | AX=0 | AY=3 | AZ=0 | BA=65 | BB=72 | BC=0.01028036851 | BD=24 | BE=32 | BF=7 | BG=63 | BH=2.4 | BI=3.2 | BJ=0.7 | BK=6.3 | BL=0 | BX=1 | BY=96080 | BZ=72280 | CA=117190 | CB=92600 | CC=0 | CE=1 | CF=1 | CG=<5 yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r17: A=11-3021 | B=Computer and Information Systems Managers | C=4 | D=None | E=1073 | F=1229 | G=0.01366678493 | H=200 | I=560 | J=156 | K=916 | L=20 | M=56 | N=15.6 | O=91.6 | P=0 | Q=426 | R=515 | S=0.01915388184 | T=82 | U=229 | V=89 | W=400 | X=8.2 | Y=22.9 | Z=8.9 | AA=40 | AB=0 | AC=336 | AD=394 | AE=0.01605143709 | AF=64 | AG=178 | AH=58 | AI=300 | AJ=6.4 | AK=17.8 | AL=5.8 | AM=30 | AN=0 | AO=67 | AP=77 | AQ=0.01400849236 | AR=13 | AS=35 | AT=10 | AU=58 | AV=1.3 | AW=3.5 | AX=1 | AY=5.8 | AZ=0 | BA=162 | BB=195 | BC=0.01871326124 | BD=31 | BE=87 | BF=33 | BG=151 | BH=3.1 | BI=8.7 | BJ=3.3 | BK=15.1 | BL=0 | BX=1 | CC=0 | CD=1 | CF=1 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r18: A=11-3031 | B=Financial Managers | C=4 | D=None | E=1185 | F=1372 | G=0.01476055217 | H=305 | I=559 | J=187 | K=1051 | L=30.5 | M=55.9 | N=18.7 | O=105.1 | P=0 | Q=337 | R=397 | S=0.01652031084 | T=88 | U=160 | V=60 | W=308 | X=8.8 | Y=16 | Z=6 | AA=30.8 | AB=0 | AC=416 | AD=488 | AE=0.01609110413 | AF=108 | AG=198 | AH=72 | AI=378 | AJ=10.8 | AK=19.8 | AL=7.2 | AM=37.8 | AN=0 | AO=134 | AP=148 | AQ=0.00998678578 | AR=34 | AS=62 | AT=14 | AU=110 | AV=3.4 | AW=6.2 | AX=1.4 | AY=11 | AZ=0 | BA=249 | BB=294 | BC=0.01675144509 | BD=65 | BE=119 | BF=45 | BG=229 | BH=6.5 | BI=11.9 | BJ=4.5 | BK=22.9 | BL=0 | BM=82 | BN=91 | BO=0.01046844062 | BP=21 | BQ=38 | BR=9 | BS=68 | BT=2.1 | BU=3.8 | BV=0.9 | BW=6.8 | BX=0 | BY=143990 | BZ=97490 | CA=170870 | CB=126190 | CC=0 | CD=0 | CE=1 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r19: A=11-3051 | B=Industrial Production Managers | C=4 | D=None | E=256 | F=273 | G=0.006450148256 | H=61 | I=125 | J=17 | K=203 | L=6.1 | M=12.5 | N=1.7 | O=20.3 | P=0 | Q=63 | R=65 | S=0.003130143049 | T=15 | U=30 | V=2 | W=47 | X=1.5 | Y=3 | Z=0.2 | AA=4.7 | AB=0 | AC=65 | AD=71 | AE=0.008868353606 | AF=16 | AG=32 | AH=6 | AI=54 | AJ=1.6 | AK=3.2 | AL=0.6 | AM=5.4 | AN=0 | AO=38 | AP=40 | AQ=0.00514250697 | AR=9 | AS=18 | AT=2 | AU=29 | AV=0.9 | AW=1.8 | AX=0.2 | AY=2.9 | AZ=0 | BA=78 | BB=83 | BC=0.006232519939 | BD=19 | BE=38 | BF=5 | BG=62 | BH=1.9 | BI=3.8 | BJ=0.5 | BK=6.2 | BL=0 | BX=1 | BY=128930 | BZ=91610 | CA=155480 | CB=119990 | CC=0 | CD=0 | CE=1 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r20: A=11-3061 | B=Purchasing Managers | C=4 | D=None | E=88 | F=94 | G=0.00661759695 | H=23 | I=43 | J=6 | K=72 | L=2.3 | M=4.3 | N=0.6 | O=7.2 | P=0 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=135760 | BZ=121090 | CA=167390 | CB=129000 | CC=0 | CD=0 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r21: A=11-3071 | B=Transportation, Storage, and Distribution Managers | C=4 | D=None | E=297 | F=314 | G=0.005581604141 | H=80 | I=166 | J=17 | K=263 | L=8 | M=16.6 | N=1.7 | O=26.3 | P=0 | Q=59 | R=64 | S=0.008167739406 | T=16 | U=33 | V=5 | W=54 | X=1.6 | Y=3.3 | Z=0.5 | AA=5.4 | AB=0 | AC=56 | AD=63 | AE=0.01184794092 | AF=16 | AG=32 | AH=7 | AI=55 | AJ=1.6 | AK=3.2 | AL=0.7 | AM=5.5 | AN=0 | AO=41 | AP=44 | AQ=0.007086749722 | AR=11 | AS=23 | AT=3 | AU=37 | AV=1.1 | AW=2.3 | AX=0.3 | AY=3.7 | AZ=0 | BA=83 | BB=88 | BC=0.005866763108 | BD=22 | BE=46 | BF=5 | BG=73 | BH=2.2 | BI=4.6 | BJ=0.5 | BK=7.3 | BL=0 | BX=1 | BY=101950 | BZ=82350 | CA=121190 | CB=102480 | CC=0 | CD=0 | CE=1 | CG=5+ yrs | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r22: A=11-3111 | B=Compensation and Benefits Managers | C=4 | D=None | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | CC=0 | CD=0 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r23: A=11-3121 | B=Human Resources Managers | C=4 | D=None | E=403 | F=415 | G=0.002938504794 | H=97 | I=208 | J=12 | K=317 | L=9.7 | M=20.8 | N=1.2 | O=31.7 | P=0 | Q=119 | R=122 | S=0.002492857176 | T=29 | U=61 | V=3 | W=93 | X=2.9 | Y=6.1 | Z=0.3 | AA=9.3 | AB=0 | AC=132 | AD=141 | AE=0.00661759695 | AF=32 | AG=69 | AH=9 | AI=110 | AJ=3.2 | AK=6.9 | AL=0.9 | AM=11 | AN=0 | AZ=1 | BA=103 | BB=107 | BC=0.003817251841 | BD=25 | BE=53 | BF=4 | BG=82 | BH=2.5 | BI=5.3 | BJ=0.4 | BK=8.2 | BL=0 | BX=1 | BY=119690 | BZ=95680 | CA=138250 | CB=108370 | CC=0 | CD=0 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r24: A=11-3131 | B=Training and Development Managers | C=4 | D=None | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=109860 | BZ=84090 | CA=109480 | CB=93950 | CC=0 | CD=0 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r25: A=11-9000 | B=Other Management Occupations | C=3 | E=20381 | F=21978 | G=0.007572412668 | H=7828 | I=9914 | J=1597 | K=19339 | L=782.8 | M=991.4 | N=159.7 | O=1933.9 | P=0 | Q=7785 | R=8360 | S=0.007151412266 | T=3191 | U=3721 | V=575 | W=7487 | X=319.1 | Y=372.1 | Z=57.5 | AA=748.7 | AB=0 | AC=5359 | AD=5930 | AE=0.01017611026 | AF=1883 | AG=2709 | AH=571 | AI=5163 | AJ=188.3 | AK=270.9 | AL=57.1 | AM=516.3 | AN=0 | AO=2862 | AP=2987 | AQ=0.004284036169 | AR=1166 | AS=1342 | AT=125 | AU=2633 | AV=116.6 | AW=134.2 | AX=12.5 | AY=263.3 | AZ=0 | BA=2599 | BB=2854 | BC=0.009403413207 | BD=839 | BE=1323 | BF=255 | BG=2417 | BH=83.9 | BI=132.3 | BJ=25.5 | BK=241.7 | BL=0 | BM=1698 | BN=1760 | BO=0.003592710484 | BP=697 | BQ=785 | BR=62 | BS=1544 | BT=69.7 | BU=78.5 | BV=6.2 | BW=154.4 | BX=0 | CC=0
+r26: A=11-9013 | B=Farmers, Ranchers, and Other Agricultural Managers | C=4 | D=None | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=87970 | BZ=60070 | CA=106010 | CB=92760 | CC=0 | CD=0 | CE=1 | CG=5+ yrs | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r27: A=11-9021 | B=Construction Managers | C=4 | D=Moderate-term on-the-job training | E=2527 | F=2861 | G=0.01249121009 | H=651 | I=1378 | J=334 | K=2363 | L=65.1 | M=137.8 | N=33.4 | O=236.3 | P=0 | Q=820 | R=929 | S=0.01255864555 | T=211 | U=447 | V=109 | W=767 | X=21.1 | Y=44.7 | Z=10.9 | AA=76.7 | AB=0 | AC=893 | AD=1037 | AE=0.01506237391 | AF=233 | AG=494 | AH=144 | AI=871 | AJ=23.3 | AK=49.4 | AL=14.4 | AM=87.1 | AN=0 | AO=280 | AP=308 | AQ=0.009576582777 | AR=71 | AS=150 | AT=28 | AU=249 | AV=7.1 | AW=15 | AX=2.8 | AY=24.9 | AZ=0 | BA=384 | BB=442 | BC=0.01416613498 | BD=100 | BE=211 | BF=58 | BG=369 | BH=10 | BI=21.1 | BJ=5.8 | BK=36.9 | BL=0 | BM=162 | BN=177 | BO=0.008894664247 | BP=41 | BQ=87 | BR=15 | BS=143 | BT=4.1 | BU=8.7 | BV=1.5 | BW=14.3 | BX=0 | BY=116870 | BZ=87070 | CA=134180 | CB=102820 | CC=0 | CD=0 | CG=MT OJT | CH=Bach | CI=6 | CJ=Bachelor's degree
+r28: A=11-9031 | B=Education and Childcare Administrators, Preschool and Daycare | C=4 | D=None | E=179 | F=167 | G=-0.006915178692 | H=42 | I=73 | J=-12 | K=103 | L=4.2 | M=7.3 | N=-1.2 | O=10.3 | P=0 | Q=66 | R=67 | S=0.001504918992 | T=16 | U=28 | V=1 | W=45 | X=1.6 | Y=2.8 | Z=0.1 | AA=4.5 | AB=0 | AC=53 | AD=53 | AE=0 | AF=13 | AG=22 | AH=0 | AI=35 | AJ=1.3 | AK=2.2 | AL=0 | AM=3.5 | AN=0 | AZ=1 | BL=1 | BX=1 | BY=53910 | BZ=42440 | CA=59740 | CB=52300 | CC=0 | CD=0 | CG=<5 yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r29: A=11-9032 | B=Education Administrators, Kindergarten through Secondary | C=4 | D=None | E=808 | F=820 | G=0.001475315382 | H=199 | I=341 | J=12 | K=552 | L=19.9 | M=34.1 | N=1.2 | O=55.2 | P=0 | Q=214 | R=217 | S=0.00139310332 | T=53 | U=90 | V=3 | W=146 | X=5.3 | Y=9 | Z=0.3 | AA=14.6 | AB=0 | AC=201 | AD=204 | AE=0.001482606555 | AF=49 | AG=85 | AH=3 | AI=137 | AJ=4.9 | AK=8.5 | AL=0.3 | AM=13.7 | AN=0 | AO=133 | AP=136 | AQ=0.002233065336 | AR=33 | AS=56 | AT=3 | AU=92 | AV=3.3 | AW=5.6 | AX=0.3 | AY=9.2 | AZ=0 | BA=173 | BB=174 | BC=0.0005765366051 | BD=42 | BE=73 | BF=1 | BG=116 | BH=4.2 | BI=7.3 | BJ=0.1 | BK=11.6 | BL=0 | BM=88 | BN=89 | BO=0.001130594166 | BP=22 | BQ=37 | BR=1 | BS=60 | BT=2.2 | BU=3.7 | BV=0.1 | BW=6 | BX=0 | BY=96430 | BZ=82330 | CA=110050 | CB=97380 | CC=0 | CD=0 | CE=1 | CG=5+ yrs | CH=Masters | CI=7 | CJ=Master's degree
+r30: A=11-9033 | B=Education Administrators, Postsecondary | C=4 | D=None | E=349 | F=366 | G=0.004767469512 | H=87 | I=150 | J=17 | K=254 | L=8.7 | M=15 | N=1.7 | O=25.4 | P=0 | Q=144 | R=151 | S=0.00475793693 | T=36 | U=62 | V=7 | W=105 | X=3.6 | Y=6.2 | Z=0.7 | AA=10.5 | AB=0 | AC=107 | AD=113 | AE=0.005470808943 | AF=27 | AG=46 | AH=6 | AI=79 | AJ=2.7 | AK=4.6 | AL=0.6 | AM=7.9 | AN=0 | AO=38 | AP=40 | AQ=0.00514250697 | AR=10 | AS=16 | AT=2 | AU=28 | AV=1 | AW=1.6 | AX=0.2 | AY=2.8 | AZ=0 | BL=1 | BX=1 | BY=111650 | BZ=79060 | CA=135380 | CB=102150 | CC=0 | CD=0 | CG=<5 yrs | CH=Masters | CI=7 | CJ=Master's degree
+r31: A=11-9039 | B=Education Administrators, All Other | C=4 | D=None | E=44 | F=44 | G=0 | H=11 | I=18 | J=0 | K=29 | L=1.1 | M=1.8 | N=0 | O=2.9 | P=0 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=72270 | BZ=61720 | CA=77370 | CB=65210 | CC=0 | CD=0 | CG=<5 yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r32: A=11-9041 | B=Architectural and Engineering Managers | C=4 | D=None | E=483 | F=526 | G=0.008564926795 | H=95 | I=228 | J=43 | K=366 | L=9.5 | M=22.8 | N=4.3 | O=36.6 | P=0 | Q=127 | R=140 | S=0.009793175969 | T=25 | U=60 | V=13 | W=98 | X=2.5 | Y=6 | Z=1.3 | AA=9.8 | AB=0 | AC=199 | AD=215 | AE=0.007763299692 | AF=39 | AG=94 | AH=16 | AI=149 | AJ=3.9 | AK=9.4 | AL=1.6 | AM=14.9 | AN=0 | AZ=1 | BA=128 | BB=139 | BC=0.008278445301 | BD=25 | BE=60 | BF=11 | BG=96 | BH=2.5 | BI=6 | BJ=1.1 | BK=9.6 | BL=0 | BX=1 | BY=139500 | BZ=108480 | CA=159120 | CB=128680 | CC=0 | CD=1 | CG=5+ yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r33: A=11-9051 | B=Food Service Managers | C=4 | D=Short-term on-the-job training | E=1357 | F=1373 | G=0.001172861858 | H=452 | I=1060 | J=16 | K=1528 | L=45.2 | M=106 | N=1.6 | O=152.8 | P=0 | Q=504 | R=506 | S=0.0003961185559 | T=167 | U=392 | V=2 | W=561 | X=16.7 | Y=39.2 | Z=0.2 | AA=56.1 | AB=0 | AC=395 | AD=414 | AE=0.004709073895 | AF=134 | AG=314 | AH=19 | AI=467 | AJ=13.4 | AK=31.4 | AL=1.9 | AM=46.7 | AN=0 | AO=180 | AP=176 | AQ=-0.002244762329 | AR=59 | AS=138 | AT=-4 | AU=193 | AV=5.9 | AW=13.8 | AX=-0.4 | AY=19.3 | AZ=0 | BA=218 | BB=230 | BC=0.005372806647 | BD=74 | BE=174 | BF=12 | BG=260 | BH=7.4 | BI=17.4 | BJ=1.2 | BK=26 | BL=0 | BX=1 | BY=65210 | BZ=53320 | CA=72850 | CB=63370 | CC=0 | CD=0 | CE=1 | CG=ST OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r34: A=11-9071 | B=Gambling Managers | C=4 | D=None | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | CC=0 | CD=0 | CG=<5 yrs | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r35: A=11-9072 | B=Entertainment And Recreation Managers, Except Gambling | C=4 | D=None | E=40 | F=46 | G=0.01407431784 | H=17 | I=33 | J=6 | K=56 | L=1.7 | M=3.3 | N=0.6 | O=5.6 | P=0 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=78070 | BZ=57450 | CA=87450 | CB=74450 | CC=0 | CG=<5 yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+... sampled rows:
+r179: A=19-3099 | B=Social Scientists and Related Workers, All Other | C=4 | D=None | E=176 | F=183 | G=0.00390783152 | H=27 | I=123 | J=7 | K=157 | L=2.7 | M=12.3 | N=0.7 | O=15.7 | P=0 | AB=1 | AC=103 | AD=106 | AE=0.002875135886 | AF=16 | AG=72 | AH=3 | AI=91 | AJ=1.6 | AK=7.2 | AL=0.3 | AM=9.1 | AN=0 | AZ=1 | BL=1 | BX=1 | BY=81600 | BZ=63800 | CA=94310 | CB=78770 | CC=0 | CD=1 | CH=Bach | CI=6 | CJ=Bachelor's degree
+r214: A=21-2099 | B=Religious Workers, All Other | C=4 | D=None | E=184 | F=190 | G=0.003213985266 | H=127 | I=118 | J=6 | K=251 | L=12.7 | M=11.8 | N=0.6 | O=25.1 | P=0 | Q=66 | R=68 | S=0.002989756749 | T=45 | U=42 | V=2 | W=89 | X=4.5 | Y=4.2 | Z=0.2 | AA=8.9 | AB=0 | AC=81 | AD=85 | AE=0.004831846083 | AF=56 | AG=52 | AH=4 | AI=112 | AJ=5.6 | AK=5.2 | AL=0.4 | AM=11.2 | AN=0 | AZ=1 | BL=1 | BX=1 | BY=40020 | BZ=29310 | CA=45750 | CB=35740 | CC=0 | CD=0 | CE=1 | CH=Bach | CI=6 | CJ=Bachelor's degree
+r220: A=23-1022 | B=Arbitrators, Mediators, and Conciliators | C=4 | D=Moderate-term on-the-job training | E=55 | F=59 | G=0.007045126827 | H=11 | I=9 | J=4 | K=24 | L=1.1 | M=0.9 | N=0.4 | O=2.4 | P=0 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | CC=0 | CD=0 | CF=1 | CG=MT OJT | CH=Bach | CI=6 | CJ=Bachelor's degree
+r270: A=25-2023 | B=Career/Technical Education Teachers, Middle School | C=4 | D=None | E=58 | F=58 | G=0 | H=18 | I=20 | J=0 | K=38 | L=1.8 | M=2 | N=0 | O=3.8 | P=0 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=60690 | BZ=49270 | CA=79920 | CB=62320 | CC=0 | CD=0 | CG=<5 yrs | CH=Bach | CI=6 | CJ=Bachelor's degree
+r342: A=29-0000 | B=Healthcare Practitioners and Technical Occupations | C=2 | E=33384 | F=38025 | G=0.01310179563 | H=10088 | I=9330 | J=4641 | K=24059 | L=1008.8 | M=933 | N=464.1 | O=2405.9 | P=0 | Q=10291 | R=11534 | S=0.01146820825 | T=3035 | U=2816 | V=1243 | W=7094 | X=303.5 | Y=281.6 | Z=124.3 | AA=709.4 | AB=0 | AC=8467 | AD=9566 | AE=0.01227866037 | AF=2530 | AG=2344 | AH=1099 | AI=5973 | AJ=253 | AK=234.4 | AL=109.9 | AM=597.3 | AN=0 | AO=4452 | AP=4710 | AQ=0.005649345166 | AR=1321 | AS=1267 | AT=258 | AU=2846 | AV=132.1 | AW=126.7 | AX=25.8 | AY=284.6 | AZ=0 | BA=8111 | BB=8960 | BC=0.0100046211 | BD=2422 | BE=2190 | BF=849 | BG=5461 | BH=242.2 | BI=219 | BJ=84.9 | BK=546.1 | BL=0 | BM=1905 | BN=1971 | BO=0.003411708634 | BP=549 | BQ=527 | BR=66 | BS=1142 | BT=54.9 | BU=52.7 | BV=6.6 | BW=114.2 | BX=0 | BY=98640 | BZ=61590 | CA=103560 | CB=79850 | CC=0
+r362: A=29-1129 | B=Therapists, All Other | C=4 | D=None | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=89910 | BZ=81600 | CA=103000 | CB=82070 | CC=0 | CD=1 | CH=Bach | CI=6 | CJ=Bachelor's degree
+r371: A=29-1213 | B=Dermatologists | C=4 | D=Internship/residency | E=152 | F=173 | G=0.01302520588 | H=31 | I=8 | J=21 | K=60 | L=3.1 | M=0.8 | N=2.1 | O=6 | P=0 | Q=80 | R=89 | S=0.01071800417 | T=16 | U=4 | V=9 | W=29 | X=1.6 | Y=0.4 | Z=0.9 | AA=2.9 | AB=0 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=358880 | BZ=217600 | CC=0 | CG=Internship | CH=Phd or Prof | CI=8 | CJ=Doctoral or Prof. degree
+r396: A=29-2042 | B=Emergency Medical Technicians | C=4 | D=None | E=867 | F=955 | G=0.00971411504 | H=218 | I=452 | J=88 | K=758 | L=21.8 | M=45.2 | N=8.8 | O=75.8 | P=0 | Q=292 | R=319 | S=0.008882951368 | T=73 | U=152 | V=27 | W=252 | X=7.3 | Y=15.2 | Z=2.7 | AA=25.2 | AB=0 | AC=225 | AD=247 | AE=0.009372442261 | AF=56 | AG=117 | AH=22 | AI=195 | AJ=5.6 | AK=11.7 | AL=2.2 | AM=19.5 | AN=0 | AO=149 | AP=155 | AQ=0.003955684245 | AR=36 | AS=75 | AT=6 | AU=117 | AV=3.6 | AW=7.5 | AX=0.6 | AY=11.7 | AZ=0 | BA=102 | BB=109 | BC=0.006659583962 | BD=25 | BE=52 | BF=7 | BG=84 | BH=2.5 | BI=5.2 | BJ=0.7 | BK=8.4 | BL=0 | BM=101 | BN=104 | BO=0.002931326189 | BP=24 | BQ=51 | BR=3 | BS=78 | BT=2.4 | BU=5.1 | BV=0.3 | BW=7.8 | BX=0 | BY=36250 | BZ=30560 | CA=38970 | CB=34900 | CC=0 | CE=1 | CF=1 | CH=PS ND | CI=4 | CJ=Postsecondary award
+r418: A=31-1120 | B=Home Health and Personal Care Aides | C=4 | D=Short-term on-the-job training | E=8999 | F=10418 | G=0.0147498835 | H=7548 | I=6592 | J=1419 | K=15559 | L=754.8 | M=659.2 | N=141.9 | O=1555.9 | P=0 | Q=3307 | R=4102 | S=0.02177705538 | T=2880 | U=2515 | V=795 | W=6190 | X=288 | Y=251.5 | Z=79.5 | AA=619 | AB=0 | AC=2423 | AD=3041 | AE=0.02297801568 | AF=2124 | AG=1855 | AH=618 | AI=4597 | AJ=212.4 | AK=185.5 | AL=61.8 | AM=459.7 | AN=0 | AO=1276 | AP=1495 | AQ=0.01596571366 | AR=1077 | AS=941 | AT=219 | AU=2237 | AV=107.7 | AW=94.1 | AX=21.9 | AY=223.7 | AZ=0 | BA=1512 | BB=1864 | BC=0.02114969434 | BD=1312 | BE=1146 | BF=352 | BG=2810 | BH=131.2 | BI=114.6 | BJ=35.2 | BK=281 | BL=0 | BX=1 | BY=33270 | BZ=29120 | CA=36960 | CB=33150 | CC=0 | CG=ST OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r446: A=33-2021 | B=Fire Inspectors and Investigators | C=4 | D=Moderate-term on-the-job training | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | CC=0 | CD=0 | CE=1 | CG=MT OJT | CH=PS ND | CI=4 | CJ=Postsecondary award
+r448: A=33-3000 | B=Law Enforcement Workers | C=3 | E=3986 | F=4032 | G=0.001148089449 | H=1077 | I=2094 | J=46 | K=3217 | L=107.7 | M=209.4 | N=4.6 | O=321.7 | P=0 | Q=981 | R=1004 | S=0.00232017151 | T=265 | U=517 | V=23 | W=805 | X=26.5 | Y=51.7 | Z=2.3 | AA=80.5 | AB=0 | AC=1110 | AD=1143 | AE=0.002933932529 | AF=311 | AG=594 | AH=33 | AI=938 | AJ=31.1 | AK=59.4 | AL=3.3 | AM=93.8 | AN=0 | AO=731 | AP=736 | AQ=0.0006818982849 | AR=190 | AS=380 | AT=5 | AU=575 | AV=19 | AW=38 | AX=0.5 | AY=57.5 | AZ=0 | BA=684 | BB=686 | BC=0.000292013638 | BD=183 | BE=358 | BF=2 | BG=543 | BH=18.3 | BI=35.8 | BJ=0.2 | BK=54.3 | BL=0 | BM=504 | BN=498 | BO=-0.001196902245 | BP=134 | BQ=263 | BR=-6 | BS=391 | BT=13.4 | BU=26.3 | BV=-0.6 | BW=39.1 | BX=0 | CC=0
+r494: A=37-2021 | B=Pest Control Workers | C=4 | D=Moderate-term on-the-job training | E=88 | F=95 | G=0.007683374506 | H=24 | I=88 | J=7 | K=119 | L=2.4 | M=8.8 | N=0.7 | O=11.9 | P=0 | Q=42 | R=45 | S=0.006923142059 | T=12 | U=42 | V=3 | W=57 | X=1.2 | Y=4.2 | Z=0.3 | AA=5.7 | AB=0 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=45960 | BZ=38790 | CA=47510 | CB=44820 | CC=0 | CD=0 | CE=1 | CG=MT OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r518: A=39-4011 | B=Embalmers | C=4 | D=Long-term on-the-job training | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | CC=0 | CD=0 | CE=1 | CG=LT OJT | CH=Associate | CI=5 | CJ=Associate degree
+r580: A=43-4000 | B=Information and Record Clerks | C=3 | E=16398 | F=16361 | G=-0.0002258667056 | H=8226 | I=12291 | J=-37 | K=20480 | L=822.6 | M=1229.1 | N=-3.7 | O=2048 | P=0 | Q=4713 | R=4724 | S=0.0002331522151 | T=2354 | U=3504 | V=11 | W=5869 | X=235.4 | Y=350.4 | Z=1.1 | AA=586.9 | AB=0 | AC=4823 | AD=4886 | AE=0.00129862566 | AF=2475 | AG=3713 | AH=63 | AI=6251 | AJ=247.5 | AK=371.3 | AL=6.3 | AM=625.1 | AN=0 | AO=1919 | AP=1861 | AQ=-0.003064319297 | AR=940 | AS=1362 | AT=-58 | AU=2244 | AV=94 | AW=136.2 | AX=-5.8 | AY=224.4 | AZ=0 | BA=3304 | BB=3280 | BC=-0.0007287776388 | BD=1626 | BE=2433 | BF=-24 | BG=4035 | BH=162.6 | BI=243.3 | BJ=-2.4 | BK=403.5 | BL=0 | BM=908 | BN=896 | BO=-0.001329511977 | BP=446 | BQ=644 | BR=-12 | BS=1078 | BT=44.6 | BU=64.4 | BV=-1.2 | BW=107.8 | BX=0 | CC=0
+r582: A=43-4021 | B=Correspondence Clerks | C=4 | D=Short-term on-the-job training | P=1 | AB=1 | CC=0 | CD=0 | CG=ST OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r594: A=43-4161 | B=Human Resources Assistants, Except Payroll and Timekeeping | C=4 | D=None | E=192 | F=182 | G=-0.005334588769 | H=68 | I=135 | J=-10 | K=193 | L=6.8 | M=13.5 | N=-1 | O=19.3 | P=0 | Q=36 | R=35 | S=-0.002813123429 | T=13 | U=26 | V=-1 | W=38 | X=1.3 | Y=2.6 | Z=-0.1 | AA=3.8 | AB=0 | AC=74 | AD=72 | AE=-0.002736147326 | AF=27 | AG=53 | AH=-2 | AI=78 | AJ=2.7 | AK=5.3 | AL=-0.2 | AM=7.8 | AN=0 | AZ=1 | BA=57 | BB=54 | BC=-0.005392132112 | BD=20 | BE=40 | BF=-3 | BG=57 | BH=2 | BI=4 | BJ=-0.3 | BK=5.7 | BL=0 | BX=1 | BY=48820 | BZ=44120 | CA=52290 | CB=48710 | CC=0 | CD=0 | CE=1 | CH=Associate | CI=5 | CJ=Associate degree
+r609: A=43-5111 | B=Weighers, Measurers, Checkers, and Samplers, Recordkeeping | C=4 | D=Short-term on-the-job training | E=660 | F=554 | G=-0.01735514877 | H=299 | I=436 | J=-106 | K=629 | L=29.9 | M=43.6 | N=-10.6 | O=62.9 | P=0 | Q=284 | R=231 | S=-0.02044378602 | T=127 | U=185 | V=-53 | W=259 | X=12.7 | Y=18.5 | Z=-5.3 | AA=25.9 | AB=0 | AC=143 | AD=125 | AE=-0.01336300093 | AF=66 | AG=96 | AH=-18 | AI=144 | AJ=6.6 | AK=9.6 | AL=-1.8 | AM=14.4 | AN=0 | AZ=1 | BA=59 | BB=51 | BC=-0.01446553521 | BD=27 | BE=40 | BF=-8 | BG=59 | BH=2.7 | BI=4 | BJ=-0.8 | BK=5.9 | BL=0 | BX=1 | BY=41540 | BZ=37390 | CA=45920 | CB=41260 | CC=0 | CD=0 | CG=ST OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r615: A=43-9000 | B=Other Office and Administrative Support Workers | C=3 | E=14817 | F=14249 | G=-0.003901214554 | H=7642 | I=9054 | J=-568 | K=16128 | L=764.2 | M=905.4 | N=-56.8 | O=1612.8 | P=0 | Q=4575 | R=4435 | S=-0.003103083749 | T=2374 | U=2807 | V=-140 | W=5041 | X=237.4 | Y=280.7 | Z=-14 | AA=504.1 | AB=0 | AC=5117 | AD=5002 | AE=-0.002270468315 | AF=2656 | AG=3157 | AH=-115 | AI=5698 | AJ=265.6 | AK=315.7 | AL=-11.5 | AM=569.8 | AN=0 | AO=1605 | AP=1490 | AQ=-0.007407194174 | AR=813 | AS=959 | AT=-115 | AU=1657 | AV=81.3 | AW=95.9 | AX=-11.5 | AY=165.7 | AZ=0 | BA=3046 | BB=2928 | BC=-0.003943171041 | BD=1577 | BE=1861 | BF=-118 | BG=3320 | BH=157.7 | BI=186.1 | BJ=-11.8 | BK=332 | BL=0 | BM=791 | BN=733 | BO=-0.007586304213 | BP=404 | BQ=477 | BR=-58 | BS=823 | BT=40.4 | BU=47.7 | BV=-5.8 | BW=82.3 | BX=0 | CC=0
+r643: A=45-4023 | B=Log Graders and Scalers | C=4 | D=Moderate-term on-the-job training | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | CC=0 | CD=0 | CG=MT OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r696: A=47-5011 | B=Derrick Operators, Oil and Gas | C=4 | D=Short-term on-the-job training | P=1 | AZ=1 | BX=1 | CC=0 | CD=0 | CG=ST OJT | CH=<HS | CI=1 | CJ=Less than High School
+r713: A=49-2000 | B=Electrical and Electronic Equipment Mechanics, Installers, and Repairers | C=3 | E=1602 | F=1599 | G=-0.0001874239134 | H=506 | I=964 | J=-3 | K=1467 | L=50.6 | M=96.4 | N=-0.3 | O=146.7 | P=0 | Q=517 | R=509 | S=-0.00155827043 | T=161 | U=314 | V=-8 | W=467 | X=16.1 | Y=31.4 | Z=-0.8 | AA=46.7 | AB=0 | AC=424 | AD=421 | AE=-0.0007098101205 | AF=131 | AG=256 | AH=-3 | AI=384 | AJ=13.1 | AK=25.6 | AL=-0.3 | AM=38.4 | AN=0 | AO=187 | AP=168 | AQ=-0.01065726833 | AR=54 | AS=110 | AT=-19 | AU=145 | AV=5.4 | AW=11 | AX=-1.9 | AY=14.5 | AZ=0 | BA=336 | BB=338 | BC=0.0005936496923 | BD=114 | BE=196 | BF=2 | BG=312 | BH=11.4 | BI=19.6 | BJ=0.2 | BK=31.2 | BL=0 | BM=172 | BN=143 | BO=-0.01829555129 | BP=48 | BQ=93 | BR=-29 | BS=112 | BT=4.8 | BU=9.3 | BV=-2.9 | BW=11.2 | BX=0 | CC=0
+r752: A=49-9063 | B=Musical Instrument Repairers and Tuners | C=4 | D=Apprenticeship | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | CC=0 | CD=0 | CE=1 | CG=Apprenticeship | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r771: A=51-2041 | B=Structural Metal Fabricators and Fitters | C=4 | D=Moderate-term on-the-job training | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | CC=0 | CD=0 | CE=1 | CG=MT OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r777: A=51-3022 | B=Meat, Poultry, and Fish Cutters and Trimmers | C=4 | D=Short-term on-the-job training | P=1 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=37090 | BZ=33880 | CA=39520 | CB=37950 | CC=0 | CD=0 | CG=ST OJT | CH=<HS | CI=1 | CJ=Less than High School
+r780: A=51-3092 | B=Food Batchmakers | C=4 | D=Moderate-term on-the-job training | E=128 | F=133 | G=0.003839237494 | H=71 | I=109 | J=5 | K=185 | L=7.1 | M=10.9 | N=0.5 | O=18.5 | P=0 | Q=45 | R=51 | S=0.01259497118 | T=26 | U=40 | V=6 | W=72 | X=2.6 | Y=4 | Z=0.6 | AA=7.2 | AB=0 | AN=1 | AZ=1 | BA=41 | BB=47 | BC=0.01375124393 | BD=24 | BE=37 | BF=6 | BG=67 | BH=2.4 | BI=3.7 | BJ=0.6 | BK=6.7 | BL=0 | BX=1 | BY=41320 | BZ=35520 | CA=45710 | CB=42640 | CC=0 | CD=0 | CE=1 | CF=1 | CG=MT OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r782: A=51-3099 | B=Food Processing Workers, All Other | C=4 | D=Moderate-term on-the-job training | E=47 | F=50 | G=0.006206722743 | H=17 | I=30 | J=3 | K=50 | L=1.7 | M=3 | N=0.3 | O=5 | P=0 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=43480 | BZ=37330 | CA=45860 | CB=41200 | CC=0 | CD=0 | CG=MT OJT | CH=<HS | CI=1 | CJ=Less than High School
+r783: A=51-4000 | B=Metal Workers and Plastic Workers | C=3 | E=3139 | F=3404 | G=0.008137625219 | H=1040 | I=2182 | J=265 | K=3487 | L=104 | M=218.2 | N=26.5 | O=348.7 | P=0 | Q=1017 | R=1036 | S=0.00185271684 | T=332 | U=682 | V=19 | W=1033 | X=33.2 | Y=68.2 | Z=1.9 | AA=103.3 | AB=0 | AC=907 | AD=970 | AE=0.00673796074 | AF=310 | AG=616 | AH=63 | AI=989 | AJ=31 | AK=61.6 | AL=6.3 | AM=98.9 | AN=0 | AO=240 | AP=247 | AQ=0.002879077936 | AR=72 | AS=168 | AT=7 | AU=247 | AV=7.2 | AW=16.8 | AX=0.7 | AY=24.7 | AZ=0 | BA=677 | BB=722 | BC=0.006456138189 | BD=211 | BE=475 | BF=45 | BG=731 | BH=21.1 | BI=47.5 | BJ=4.5 | BK=73.1 | BL=0 | BM=146 | BN=143 | BO=-0.002074045334 | BP=42 | BQ=100 | BR=-3 | BS=139 | BT=4.2 | BU=10 | BV=-0.3 | BW=13.9 | BX=0 | CC=0
+r861: A=51-9193 | B=Cooling and Freezing Equipment Operators and Tenders | C=4 | D=Moderate-term on-the-job training | P=1 | AB=1 | AN=1 | CC=0 | CD=0 | CE=1 | CG=MT OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r868: A=53-1000 | B=Supervisors of Transportation and Material Moving Workers | C=3 | E=1940 | F=2074 | G=0.006701468696 | H=601 | I=1358 | J=134 | K=2093 | L=60.1 | M=135.8 | N=13.4 | O=209.3 | P=0 | Q=438 | R=471 | S=0.007290364615 | T=136 | U=307 | V=33 | W=476 | X=13.6 | Y=30.7 | Z=3.3 | AA=47.6 | AB=0 | AC=497 | AD=541 | AE=0.00851900724 | AF=155 | AG=351 | AH=44 | AI=550 | AJ=15.5 | AK=35.1 | AL=4.4 | AM=55 | AN=0 | AO=268 | AP=280 | AQ=0.004389869637 | AR=82 | AS=185 | AT=12 | AU=279 | AV=8.2 | AW=18.5 | AX=1.2 | AY=27.9 | AZ=0 | BA=590 | BB=633 | BC=0.007059590775 | BD=183 | BE=414 | BF=43 | BG=640 | BH=18.3 | BI=41.4 | BJ=4.3 | BK=64 | BL=0 | BM=165 | BN=170 | BO=0.002989756749 | BP=51 | BQ=113 | BR=5 | BS=169 | BT=5.1 | BU=11.3 | BV=0.5 | BW=16.9 | BX=0 | CC=0
+r895: A=53-6000 | B=Other Transportation Workers | C=3 | E=782 | F=828 | G=0.005732207973 | H=396 | I=733 | J=46 | K=1175 | L=39.6 | M=73.3 | N=4.6 | O=117.5 | P=0 | Q=223 | R=235 | S=0.005255134301 | T=116 | U=214 | V=12 | W=342 | X=11.6 | Y=21.4 | Z=1.2 | AA=34.2 | AB=0 | AC=254 | AD=266 | AE=0.00462687526 | AF=128 | AG=237 | AH=12 | AI=377 | AJ=12.8 | AK=23.7 | AL=1.2 | AM=37.7 | AN=0 | AO=97 | AP=100 | AQ=0.003050564278 | AR=47 | AS=87 | AT=3 | AU=137 | AV=4.7 | AW=8.7 | AX=0.3 | AY=13.7 | AZ=0 | BA=221 | BB=229 | BC=0.003562260024 | BD=112 | BE=210 | BF=8 | BG=330 | BH=11.2 | BI=21 | BJ=0.8 | BK=33 | BL=0 | BM=37 | BN=37 | BO=0 | BP=18 | BQ=32 | BR=0 | BS=50 | BT=1.8 | BU=3.2 | BV=0 | BW=5 | BX=0 | CC=0
+... last rows:
+r910: A=53-7064 | B=Packers and Packagers, Hand | C=4 | D=Short-term on-the-job training | E=1082 | F=998 | G=-0.008048752241 | H=576 | I=869 | J=-84 | K=1361 | L=57.6 | M=86.9 | N=-8.4 | O=136.1 | P=0 | Q=361 | R=333 | S=-0.008041043288 | T=192 | U=290 | V=-28 | W=454 | X=19.2 | Y=29 | Z=-2.8 | AA=45.4 | AB=0 | AC=297 | AD=271 | AE=-0.009119494651 | AF=157 | AG=237 | AH=-26 | AI=368 | AJ=15.7 | AK=23.7 | AL=-2.6 | AM=36.8 | AN=0 | AO=116 | AP=103 | AQ=-0.01181575941 | AR=61 | AS=92 | AT=-13 | AU=140 | AV=6.1 | AW=9.2 | AX=-1.3 | AY=14 | AZ=0 | BA=173 | BB=163 | BC=-0.00593644861 | BD=93 | BE=140 | BF=-10 | BG=223 | BH=9.3 | BI=14 | BJ=-1 | BK=22.3 | BL=0 | BM=68 | BN=62 | BO=-0.009194798927 | BP=36 | BQ=54 | BR=-6 | BS=84 | BT=3.6 | BU=5.4 | BV=-0.6 | BW=8.4 | BX=0 | BY=34550 | BZ=26720 | CA=39990 | CB=34040 | CC=0 | CD=0 | CG=ST OJT | CH=<HS | CI=1 | CJ=Less than High School
+r911: A=53-7065 | B=Stockers and Order Fillers | C=4 | D=Short-term on-the-job training | E=9742 | F=11027 | G=0.01246711204 | H=6140 | I=10374 | J=1285 | K=17799 | L=614 | M=1037.4 | N=128.5 | O=1779.9 | P=0 | Q=2249 | R=2557 | S=0.01291762322 | T=1421 | U=2401 | V=308 | W=4130 | X=142.1 | Y=240.1 | Z=30.8 | AA=413 | AB=0 | AC=2119 | AD=2403 | AE=0.01265679548 | AF=1337 | AG=2259 | AH=284 | AI=3880 | AJ=133.7 | AK=225.9 | AL=28.4 | AM=388 | AN=0 | AO=796 | AP=872 | AQ=0.009160728777 | AR=493 | AS=833 | AT=76 | AU=1402 | AV=49.3 | AW=83.3 | AX=7.6 | AY=140.2 | AZ=0 | BA=1351 | BB=1475 | BC=0.00881996174 | BD=836 | BE=1412 | BF=124 | BG=2372 | BH=83.6 | BI=141.2 | BJ=12.4 | BK=237.2 | BL=0 | BM=423 | BN=464 | BO=0.009294162282 | BP=262 | BQ=443 | BR=41 | BS=746 | BT=26.2 | BU=44.3 | BV=4.1 | BW=74.6 | BX=0 | BY=39610 | BZ=35780 | CA=44560 | CB=38500 | CC=0 | CG=ST OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r912: A=53-7071 | B=Gas Compressor and Gas Pumping Station Operators | C=4 | D=Moderate-term on-the-job training | P=1 | AN=1 | AZ=1 | BX=1 | BY=79990 | BZ=67930 | CA=87980 | CB=73540 | CC=0 | CD=0 | CG=MT OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r913: A=53-7072 | B=Pump Operators, Except Wellhead Pumpers | C=4 | D=Moderate-term on-the-job training | E=74 | F=72 | G=-0.002736147326 | H=22 | I=54 | J=-2 | K=74 | L=2.2 | M=5.4 | N=-0.2 | O=7.4 | P=0 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | BY=70700 | BZ=56520 | CA=81790 | CB=71550 | CC=0 | CD=0 | CG=MT OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r914: A=53-7073 | B=Wellhead Pumpers | C=4 | D=Moderate-term on-the-job training | E=146 | F=156 | G=0.006646932001 | H=46 | I=112 | J=10 | K=168 | L=4.6 | M=11.2 | N=1 | O=16.8 | P=0 | AB=1 | AN=1 | AO=36 | AP=33 | AQ=-0.008663392355 | AR=10 | AS=26 | AT=-3 | AU=33 | AV=1 | AW=2.6 | AX=-0.3 | AY=3.3 | AZ=0 | BL=1 | BX=1 | BY=65240 | BZ=46970 | CA=76610 | CB=61780 | CC=0 | CD=0 | CG=MT OJT | CH=HSE | CI=2 | CJ=HS Diploma or Equivalent
+r915: A=53-7081 | B=Refuse and Recyclable Material Collectors | C=4 | D=Short-term on-the-job training | E=464 | F=495 | G=0.006488279312 | H=187 | I=377 | J=31 | K=595 | L=18.7 | M=37.7 | N=3.1 | O=59.5 | P=0 | Q=156 | R=162 | S=0.003781163428 | T=62 | U=125 | V=6 | W=193 | X=6.2 | Y=12.5 | Z=0.6 | AA=19.3 | AB=0 | AC=140 | AD=152 | AE=0.008257718236 | AF=57 | AG=115 | AH=12 | AI=184 | AJ=5.7 | AK=11.5 | AL=1.2 | AM=18.4 | AN=0 | AO=92 | AP=91 | AQ=-0.001092310048 | AR=36 | AS=72 | AT=-1 | AU=107 | AV=3.6 | AW=7.2 | AX=-0.1 | AY=10.7 | AZ=0 | BA=48 | BB=50 | BC=0.004090542978 | BD=19 | BE=38 | BF=2 | BG=59 | BH=1.9 | BI=3.8 | BJ=0.2 | BK=5.9 | BL=0 | BM=42 | BN=43 | BO=0.002355820335 | BP=17 | BQ=33 | BR=1 | BS=51 | BT=1.7 | BU=3.3 | BV=0.1 | BW=5.1 | BX=0 | BY=49670 | BZ=44420 | CA=55570 | CB=51230 | CC=0 | CD=0 | CG=ST OJT | CH=<HS | CI=1 | CJ=Less than High School
+r916: A=53-7121 | B=Tank Car, Truck, and Ship Loaders | C=4 | D=Short-term on-the-job training | E=32 | F=33 | G=0.003081905202 | H=12 | I=22 | J=1 | K=35 | L=1.2 | M=2.2 | N=0.1 | O=3.5 | P=0 | AB=1 | AN=1 | AZ=1 | BL=1 | BX=1 | CC=0 | CD=0 | CE=1 | CG=ST OJT | CH=<HS | CI=1 | CJ=Less than High School
+r917: A=53-7199 | B=Material Moving Workers, All Other | C=4 | D=Short-term on-the-job training | E=1460 | F=1553 | G=0.006194316767 | H=570 | I=1008 | J=93 | K=1671 | L=57 | M=100.8 | N=9.3 | O=167.1 | P=0 | Q=678 | R=724 | S=0.006586003409 | T=265 | U=469 | V=46 | W=780 | X=26.5 | Y=46.9 | Z=4.6 | AA=78 | AB=0 | AC=247 | AD=267 | AE=0.007816422147 | AF=97 | AG=172 | AH=20 | AI=289 | AJ=9.7 | AK=17.2 | AL=2 | AM=28.9 | AN=0 | AZ=1 | BL=1 | BM=190 | BN=201 | BO=0.005643951006 | BP=74 | BQ=131 | BR=11 | BS=216 | BT=7.4 | BU=13.1 | BV=1.1 | BW=21.6 | BX=0 | BY=55460 | BZ=45580 | CA=60120 | CB=56430 | CC=0 | CD=0 | CG=ST OJT | CH=<HS | CI=1 | CJ=Less than High School
+... column profiles (data rows below Excel row 1):
+  A [soccode]: {"non_empty": 916, "distinct": 916, "top_values": {"00-0000": 1, "11-0000": 1, "11-1000": 1, "11-1011": 1, "11-1021": 1, "11-1031": 1}}
+  B [soctitle]: {"non_empty": 916, "distinct": 914, "top_values": {"Fishing and Hunting Workers": 2, "Tour and Travel Guides": 2, "Accountants and Auditors": 1, "Actors": 1, "Actuaries": 1, "Acupuncturists": 1}}
+  C [soclevel]: {"non_empty": 916, "numeric": 916, "min": "1", "max": "4", "sum": "3522", "distinct": 4, "value_counts": {"4": 798, "3": 95, "2": 22, "1": 1}}
+  D [jobtrainingvalue]: {"non_empty": 798, "distinct": 6, "value_counts": {"None": 317, "Moderate-term on-the-job training": 208, "Short-term on-the-job training": 169, "Long-term on-the-job training": 55, "Internship/residency": 35, "Apprenticeship": 14}}
+  E [mt_24]: {"non_empty": 708, "numeric": 708, "min": "1", "max": "561472", "sum": "2227657", "distinct": 547, "top_values": {"296": 5, "120": 4, "134": 4, "159": 4, "176": 4, "51": 4}}
+  F [mt_34]: {"non_empty": 708, "numeric": 708, "min": "0", "max": "592725", "sum": "2352181", "distinct": 565, "top_values": {"98": 5, "132": 4, "144": 4, "179": 4, "305": 4, "36": 4}}
+  G [mt_10yr_gr]: {"non_empty": 708, "numeric": 708, "min": "-1", "max": "0.04227830832", "sum": "2.68843529", "distinct": 644, "top_values": {"0": 24, "0.006080876098": 4, "0.002821059417": 3, "0.00514250697": 3, "0.005421364827": 3, "0.005732207973": 3}}
+  H [mt_exit_34]: {"non_empty": 708, "numeric": 708, "min": "0", "max": "261619", "sum": "1037768", "distinct": 447, "top_values": {"13": 10, "14": 8, "23": 8, "40": 7, "54": 7, "11": 6}}
+  I [mt_transfers_34]: {"non_empty": 708, "numeric": 708, "min": "1", "max": "372462", "sum": "1479043", "distinct": 490, "top_values": {"26": 6, "63": 6, "30": 5, "32": 5, "47": 5, "109": 4}}
+  J [mt_change_34]: {"non_empty": 708, "numeric": 708, "min": "-736", "max": "31253", "sum": "124524", "distinct": 272, "top_values": {"0": 24, "5": 24, "3": 23, "4": 18, "11": 17, "2": 17}}
+  K [mt_totalopenings_34]: {"non_empty": 708, "numeric": 708, "min": "0", "max": "665334", "sum": "2641335", "distinct": 552, "top_values": {"34": 5, "72": 5, "127": 4, "251": 4, "50": 4, "51": 4}}
+  L [mt_10yr_exits]: {"non_empty": 708, "numeric": 708, "min": "0", "max": "26161.9", "sum": "103776.8", "distinct": 447, "top_values": {"1.3": 10, "1.4": 8, "2.3": 8, "4": 7, "5.4": 7, "1.1": 6}}
+  M [mt_10yr_transfers]: {"non_empty": 708, "numeric": 708, "min": "0.1", "max": "37246.2", "sum": "147904.3", "distinct": 490, "top_values": {"2.6": 6, "6.3": 6, "3": 5, "3.2": 5, "4.7": 5, "10.9": 4}}
+  N [mt_10yr_change]: {"non_empty": 708, "numeric": 708, "min": "-73.6", "max": "3125.3", "sum": "12452.4", "distinct": 272, "top_values": {"0": 24, "0.5": 24, "0.3": 23, "0.4": 18, "0.2": 17, "0.9": 17}}
+  O [mt_10yr_totalopenings]: {"non_empty": 708, "numeric": 708, "min": "0", "max": "66533.4", "sum": "264133.5", "distinct": 552, "top_values": {"3.4": 5, "7.2": 5, "12.7": 4, "25.1": 4, "5": 4, "5.1": 4}}
+  P [mtflag]: {"non_empty": 916, "numeric": 916, "min": "0", "max": "1", "sum": "208", "distinct": 2, "value_counts": {"0": 708, "1": 208}}
+  Q [r1_24]: {"non_empty": 537, "numeric": 537, "min": "2", "max": "178230", "sum": "699108", "distinct": 370, "top_values": {"36": 8, "143": 6, "45": 6, "117": 5, "37": 5, "39": 5}}
+  R [r1_34]: {"non_empty": 537, "numeric": 537, "min": "2", "max": "189178", "sum": "742450", "distinct": 381, "top_values": {"39": 8, "119": 6, "37": 5, "48": 5, "59": 5, "78": 5}}
+  S [r1_10yr_gr]: {"non_empty": 537, "numeric": 537, "min": "-0.02329657844", "max": "0.0390020623", "sum": "3.091541582", "distinct": 468, "top_values": {"0": 12, "0.008036390584": 8, "0.009576582777": 6, "0.007438325132": 5, "0.00873910263": 4, "0.001361491194": 3}}
+  T [r1_exit_34]: {"non_empty": 537, "numeric": 537, "min": "1", "max": "83920", "sum": "329313", "distinct": 306, "top_values": {"16": 10, "10": 8, "14": 8, "15": 8, "11": 7, "29": 7}}
+  U [r1_transfers_34]: {"non_empty": 537, "numeric": 537, "min": "1", "max": "118175", "sum": "464353", "distinct": 330, "top_values": {"25": 11, "67": 8, "21": 7, "19": 6, "33": 6, "35": 6}}
+  V [r1_change_34]: {"non_empty": 537, "numeric": 537, "min": "-186", "max": "10948", "sum": "43342", "distinct": 181, "top_values": {"2": 29, "3": 22, "1": 20, "6": 18, "7": 18, "4": 17}}
+  W [r1_totalopenings_34]: {"non_empty": 537, "numeric": 537, "min": "2", "max": "213043", "sum": "837008", "distinct": 396, "top_values": {"32": 6, "59": 6, "68": 6, "36": 5, "42": 5, "63": 5}}
+  X [r1_10yr_exits]: {"non_empty": 537, "numeric": 537, "min": "0.1", "max": "8392", "sum": "32931.3", "distinct": 306, "top_values": {"1.6": 10, "1": 8, "1.4": 8, "1.5": 8, "1.1": 7, "2.9": 7}}
+  Y [r1_10yr_transfers]: {"non_empty": 537, "numeric": 537, "min": "0.1", "max": "11817.5", "sum": "46435.3", "distinct": 330, "top_values": {"2.5": 11, "6.7": 8, "2.1": 7, "1.9": 6, "3.3": 6, "3.5": 6}}
+  Z [r1_10yr_change]: {"non_empty": 537, "numeric": 537, "min": "-18.6", "max": "1094.8", "sum": "4334.2", "distinct": 181, "top_values": {"0.2": 29, "0.3": 22, "0.1": 20, "0.6": 18, "0.7": 18, "0.4": 17}}
+  AA [r1_10yr_totalopenings]: {"non_empty": 537, "numeric": 537, "min": "0.2", "max": "21304.3", "sum": "83700.8", "distinct": 396, "top_values": {"3.2": 6, "5.9": 6, "6.8": 6, "3.6": 5, "4.2": 5, "6.3": 5}}
+  AB [r1flag]: {"non_empty": 882, "numeric": 882, "min": "0", "max": "1", "sum": "345", "distinct": 2, "value_counts": {"0": 537, "1": 345}}
+  AC [r2_24]: {"non_empty": 542, "numeric": 542, "min": "1", "max": "169010", "sum": "663489", "distinct": 377, "top_values": {"95": 6, "133": 5, "43": 5, "57": 5, "79": 5, "96": 5}}
+  AD [r2_34]: {"non_empty": 542, "numeric": 542, "min": "1", "max": "181267", "sum": "711886", "distinct": 389, "top_values": {"42": 6, "127": 5, "85": 5, "144": 4, "152": 4, "41": 4}}
+  AE [r2_10yr_gr]: {"non_empty": 542, "numeric": 542, "min": "-0.02698884591", "max": "0.04048623385", "sum": "3.674613108", "distinct": 487, "top_values": {"0": 12, "0.00873910263": 6, "0.007438325132": 3, "0.007978073705": 3, "0.008257718236": 3, "0.009576582777": 3}}
+  AF [r2_exit_34]: {"non_empty": 542, "numeric": 542, "min": "0", "max": "79511", "sum": "312719", "distinct": 283, "top_values": {"16": 9, "19": 9, "27": 9, "15": 8, "10": 7, "11": 7}}
+  AG [r2_transfers_34]: {"non_empty": 542, "numeric": 542, "min": "0", "max": "114388", "sum": "449720", "distinct": 339, "top_values": {"32": 7, "51": 7, "19": 6, "35": 6, "37": 6, "56": 6}}
+  AH [r2_change_34]: {"non_empty": 542, "numeric": 542, "min": "-182", "max": "12257", "sum": "48397", "distinct": 177, "top_values": {"5": 25, "3": 21, "1": 17, "11": 17, "6": 17, "2": 16}}
+  AI [r2_totalopenings_34]: {"non_empty": 542, "numeric": 542, "min": "0", "max": "206156", "sum": "810836", "distinct": 386, "top_values": {"64": 6, "117": 5, "137": 5, "65": 5, "106": 4, "46": 4}}
+  AJ [r2_10yr_exits]: {"non_empty": 542, "numeric": 542, "min": "0", "max": "7951.1", "sum": "31271.9", "distinct": 283, "top_values": {"1.6": 9, "1.9": 9, "2.7": 9, "1.5": 8, "1": 7, "1.1": 7}}
+  AK [r2_10yr_transfers]: {"non_empty": 542, "numeric": 542, "min": "0", "max": "11438.8", "sum": "44972", "distinct": 339, "top_values": {"3.2": 7, "5.1": 7, "1.9": 6, "3.5": 6, "3.7": 6, "5.6": 6}}
+  AL [r2_10yr_change]: {"non_empty": 542, "numeric": 542, "min": "-18.2", "max": "1225.7", "sum": "4839.7", "distinct": 177, "top_values": {"0.5": 25, "0.3": 21, "0.1": 17, "0.6": 17, "1.1": 17, "0.2": 16}}
+  AM [r2_10yr_totalopenings]: {"non_empty": 542, "numeric": 542, "min": "0", "max": "20615.6", "sum": "81083.6", "distinct": 386, "top_values": {"6.4": 6, "11.7": 5, "13.7": 5, "6.5": 5, "10.6": 4, "4.6": 4}}
+  AN [r2flag]: {"non_empty": 883, "numeric": 883, "min": "0", "max": "1", "sum": "341", "distinct": 2, "value_counts": {"0": 542, "1": 341}}
+  AO [r3_24]: {"non_empty": 372, "numeric": 372, "min": "1", "max": "67174", "sum": "254919", "distinct": 250, "top_values": {"128": 6, "35": 6, "89": 6, "36": 5, "60": 5, "106": 4}}
+  AP [r3_34]: {"non_empty": 372, "numeric": 372, "min": "1", "max": "68625", "sum": "260660", "distinct": 252, "top_values": {"32": 5, "91": 5, "245": 4, "37": 4, "41": 4, "42": 4}}
+  AQ [r3_10yr_gr]: {"non_empty": 372, "numeric": 372, "min": "-0.03973549921", "max": "0.03539989422", "sum": "0.8166846352", "distinct": 307, "top_values": {"0": 24, "0.004890938199": 4, "0.0009394150091": 3, "0.001551621174": 3, "0.002107558706": 3, "0.002224784848": 3}}
+  AR [r3_exit_34]: {"non_empty": 372, "numeric": 372, "min": "0", "max": "31189", "sum": "119320", "distinct": 207, "top_values": {"10": 12, "13": 8, "16": 8, "20": 8, "22": 8, "61": 7}}
+  AS [r3_transfers_34]: {"non_empty": 372, "numeric": 372, "min": "0", "max": "43167", "sum": "164925", "distinct": 228, "top_values": {"36": 9, "23": 7, "53": 7, "41": 6, "16": 5, "28": 5}}
+  AT [r3_change_34]: {"non_empty": 372, "numeric": 372, "min": "-352", "max": "1451", "sum": "5741", "distinct": 100, "top_values": {"2": 34, "1": 26, "0": 24, "3": 23, "5": 18, "4": 17}}
+  AU [r3_totalopenings_34]: {"non_empty": 372, "numeric": 372, "min": "0", "max": "75807", "sum": "289986", "distinct": 268, "top_values": {"93": 5, "2": 4, "26": 4, "279": 4, "30": 4, "35": 4}}
+  AV [r3_10yr_exits]: {"non_empty": 372, "numeric": 372, "min": "0", "max": "3118.9", "sum": "11932", "distinct": 207, "top_values": {"1": 12, "1.3": 8, "1.6": 8, "2": 8, "2.2": 8, "6.1": 7}}
+  AW [r3_10yr_transfers]: {"non_empty": 372, "numeric": 372, "min": "0", "max": "4316.7", "sum": "16492.5", "distinct": 228, "top_values": {"3.6": 9, "2.3": 7, "5.3": 7, "4.1": 6, "1.6": 5, "2.8": 5}}
+  AX [r3_10yr_change]: {"non_empty": 372, "numeric": 372, "min": "-35.2", "max": "145.1", "sum": "574.1", "distinct": 100, "top_values": {"0.2": 34, "0.1": 26, "0": 24, "0.3": 23, "0.5": 18, "0.4": 17}}
+  AY [r3_10yr_totalopenings]: {"non_empty": 372, "numeric": 372, "min": "0", "max": "7580.7", "sum": "28998.6", "distinct": 268, "top_values": {"9.3": 5, "0.2": 4, "2.6": 4, "27.9": 4, "3": 4, "3.5": 4}}
+  AZ [r3flag]: {"non_empty": 831, "numeric": 831, "min": "0", "max": "1", "sum": "459", "distinct": 2, "value_counts": {"1": 459, "0": 372}}
+  BA [r4_24]: {"non_empty": 466, "numeric": 466, "min": "1", "max": "110940", "sum": "431841", "distinct": 312, "top_values": {"61": 7, "49": 6, "128": 5, "173": 5, "35": 5, "48": 5}}
+  BB [r4_34]: {"non_empty": 466, "numeric": 466, "min": "1", "max": "117098", "sum": "456135", "distinct": 319, "top_values": {"51": 6, "52": 6, "66": 6, "47": 5, "69": 5, "128": 4}}
+  BC [r4_10yr_gr]: {"non_empty": 466, "numeric": 466, "min": "-0.022567326", "max": "0.0391425379", "sum": "2.672574084", "distinct": 406, "top_values": {"0": 19, "0.0105917512": 4, "0.005960032786": 3, "0.007909201571": 3, "-0.002894556358": 2, "-0.002980844749": 2}}
+  BD [r4_exit_34]: {"non_empty": 466, "numeric": 466, "min": "0", "max": "52156", "sum": "203861", "distinct": 242, "top_values": {"23": 11, "29": 9, "15": 8, "19": 8, "10": 7, "12": 7}}
+  BE [r4_transfers_34]: {"non_empty": 466, "numeric": 466, "min": "0", "max": "74116", "sum": "288707", "distinct": 281, "top_values": {"17": 9, "35": 7, "25": 6, "28": 6, "37": 6, "60": 6}}
+  BF [r4_change_34]: {"non_empty": 466, "numeric": 466, "min": "-209", "max": "6158", "sum": "24294", "distinct": 140, "top_values": {"5": 22, "2": 21, "3": 21, "6": 20, "0": 19, "7": 17}}
+  BG [r4_totalopenings_34]: {"non_empty": 466, "numeric": 466, "min": "0", "max": "132430", "sum": "516862", "distinct": 325, "top_values": {"59": 6, "108": 5, "158": 5, "42": 5, "123": 4, "33": 4}}
+  BH [r4_10yr_exits]: {"non_empty": 466, "numeric": 466, "min": "0", "max": "5215.6", "sum": "20386.1", "distinct": 242, "top_values": {"2.3": 11, "2.9": 9, "1.5": 8, "1.9": 8, "1": 7, "1.2": 7}}
+  BI [r4_10yr_transfers]: {"non_empty": 466, "numeric": 466, "min": "0", "max": "7411.6", "sum": "28870.7", "distinct": 281, "top_values": {"1.7": 9, "3.5": 7, "2.5": 6, "2.8": 6, "3.7": 6, "6": 6}}
+  BJ [r4_10yr_change]: {"non_empty": 466, "numeric": 466, "min": "-20.9", "max": "615.8", "sum": "2429.4", "distinct": 140, "top_values": {"0.5": 22, "0.2": 21, "0.3": 21, "0.6": 20, "0": 19, "0.7": 17}}
+  BK [r4_10yr_totalopenings]: {"non_empty": 466, "numeric": 466, "min": "0", "max": "13243", "sum": "51686.2", "distinct": 325, "top_values": {"5.9": 6, "10.8": 5, "15.8": 5, "4.2": 5, "12.3": 4, "3.3": 4}}
+  BL [r4flag]: {"non_empty": 857, "numeric": 857, "min": "0", "max": "1", "sum": "391", "distinct": 2, "value_counts": {"0": 466, "1": 391}}
+  BM [r5_24]: {"non_empty": 262, "numeric": 262, "min": "1", "max": "36110", "sum": "130692", "distinct": 187, "top_values": {"77": 5, "2": 4, "33": 4, "36": 4, "39": 4, "43": 4}}
+  BN [r5_34]: {"non_empty": 262, "numeric": 262, "min": "1", "max": "36558", "sum": "132306", "distinct": 190, "top_values": {"1": 5, "36": 4, "37": 4, "43": 4, "55": 4, "70": 4}}
+  BO [r5_10yr_gr]: {"non_empty": 262, "numeric": 262, "min": "-0.06696700846", "max": "0.03197152486", "sum": "0.1786415446", "distinct": 214, "top_values": {"0": 31, "0.002743654368": 4, "-0.0009341496521": 2, "-0.001129317366": 2, "-0.002736147326": 2, "-0.006232532389": 2}}
+  BP [r5_exit_34]: {"non_empty": 262, "numeric": 262, "min": "0", "max": "16230", "sum": "59509", "distinct": 150, "top_values": {"11": 10, "17": 7, "27": 7, "36": 7, "18": 6, "28": 6}}
+  BQ [r5_transfers_34]: {"non_empty": 262, "numeric": 262, "min": "0", "max": "22879", "sum": "83420", "distinct": 171, "top_values": {"38": 7, "1": 6, "51": 6, "21": 5, "22": 4, "31": 4}}
+  BR [r5_change_34]: {"non_empty": 262, "numeric": 262, "min": "-167", "max": "448", "sum": "1614", "distinct": 75, "top_values": {"0": 31, "1": 24, "2": 20, "5": 14, "4": 13, "3": 12}}
+  BS [r5_totalopenings_34]: {"non_empty": 262, "numeric": 262, "min": "0", "max": "39557", "sum": "144543", "distinct": 195, "top_values": {"60": 5, "1": 4, "51": 4, "81": 4, "111": 3, "143": 3}}
+  BT [r5_10yr_exits]: {"non_empty": 262, "numeric": 262, "min": "0", "max": "1623", "sum": "5950.9", "distinct": 150, "top_values": {"1.1": 10, "1.7": 7, "2.7": 7, "3.6": 7, "1.8": 6, "2.8": 6}}
+  BU [r5_10yr_transfers]: {"non_empty": 262, "numeric": 262, "min": "0", "max": "2287.9", "sum": "8342", "distinct": 171, "top_values": {"3.8": 7, "0.1": 6, "5.1": 6, "2.1": 5, "2.2": 4, "3.1": 4}}
+  BV [r5_10yr_change]: {"non_empty": 262, "numeric": 262, "min": "-16.7", "max": "44.8", "sum": "161.4", "distinct": 75, "top_values": {"0": 31, "0.1": 24, "0.2": 20, "0.5": 14, "0.4": 13, "0.3": 12}}
+  BW [r5_10yr_totalopenings]: {"non_empty": 262, "numeric": 262, "min": "0", "max": "3955.7", "sum": "14454.3", "distinct": 195, "top_values": {"6": 5, "0.1": 4, "5.1": 4, "8.1": 4, "11.1": 3, "14.3": 3}}
+  BX [r5flag]: {"non_empty": 773, "numeric": 773, "min": "0", "max": "1", "sum": "511", "distinct": 2, "value_counts": {"1": 511, "0": 262}}
+  BY [nd_meanann]: {"non_empty": 630, "numeric": 630, "min": "22440", "max": "459360", "sum": "41751870", "distinct": 608, "top_values": {"36660": 3, "100840": 2, "37560": 2, "41310": 2, "41380": 2, "42520": 2}}
+  BZ [nd_entryann]: {"non_empty": 629, "numeric": 629, "min": "21420", "max": "217600", "sum": "32074070", "distinct": 582, "top_values": {"41600": 4, "39560": 3, "59950": 3, "101440": 2, "21420": 2, "21990": 2}}
+  CA [nd_expann]: {"non_empty": 622, "numeric": 622, "min": "22550", "max": "208130", "sum": "45511800", "distinct": 597, "top_values": {"45920": 3, "65590": 3, "127520": 2, "42190": 2, "45740": 2, "46490": 2}}
+  CB [nd_p50ann]: {"non_empty": 624, "numeric": 624, "min": "22220", "max": "235410", "sum": "37730040", "distinct": 593, "top_values": {"35360": 3, "62920": 3, "63330": 3, "29160": 2, "29260": 2, "35000": 2}}
+  CC [wageflag]: {"non_empty": 916, "numeric": 916, "min": "0", "max": "0", "sum": "0", "distinct": 1, "value_counts": {"0": 916}}
+  CD [stem]: {"non_empty": 687, "numeric": 687, "min": "0", "max": "1", "sum": "145", "distinct": 2, "value_counts": {"0": 542, "1": 145}}
+  CE [apprenticeable]: {"non_empty": 346, "numeric": 346, "min": "1", "max": "1", "sum": "346", "distinct": 1, "value_counts": {"1": 346}}
+  CF [mt_apprenticeable]: {"non_empty": 105, "numeric": 105, "min": "1", "max": "1", "sum": "105", "distinct": 1, "value_counts": {"1": 105}}
+  CG [workexperience]: {"non_empty": 563, "distinct": 7, "value_counts": {"MT OJT": 208, "ST OJT": 169, "<5 yrs": 59, "LT OJT": 55, "Internship": 35, "5+ yrs": 23, "Apprenticeship": 14}}
+  CH [education]: {"non_empty": 798, "distinct": 8, "value_counts": {"HSE": 305, "Bach": 176, "<HS": 104, "Phd or Prof": 72, "Associate": 47, "PS ND": 47, "Masters": 40, "SC ND": 7}}
+  CI [ed_level]: {"non_empty": 798, "numeric": 798, "min": "1", "max": "8", "sum": "3070", "distinct": 8, "value_counts": {"2": 305, "6": 176, "1": 104, "8": 72, "4": 47, "5": 47, "7": 40, "3": 7}}
+  CJ [ed_name]: {"non_empty": 798, "distinct": 8, "value_counts": {"HS Diploma or Equivalent": 305, "Bachelor's degree": 176, "Less than High School": 104, "Doctoral or Prof. degree": 72, "Associate degree": 47, "Postsecondary award": 47, "Master's degree": 40, "Some college, no degree": 7}}
+
+### Sheet "Major Occupation Groups": 28 rows x 7 columns (Excel rows 1..28, columns A..G)
+merged cells: A3:B3, A1:G1, A28:G28, C3:F3
+(whole sheet shown; Excel row numbers)
+r1: A=Annual Projected Occupation Demand by Major Occupation Group, 2024-2034
+r2: (blank)
+r3: C=Annual Openings
+r4: B=Occupation | C=New Jobs | D=Exits | E=Transfers | F=Total\nOpenings | G=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Food Preparation and Serving Related Occupations | C=250 | D=4430 | E=6070 | F=10750 | G=29960
+r6: A=2 | B=Office and Administrative Support Occupations | C=-70 | D=3190 | E=4030 | F=7150 | G=44120
+r7: A=3 | B=Sales and Related Occupations | C=110 | D=2900 | E=3840 | F=6850 | G=37230
+r8: A=4 | B=Transportation and Material Moving Occupations | C=310 | D=2070 | E=3220 | F=5610 | G=44880
+r9: A=5 | B=Construction and Extraction Occupations | C=340 | D=1200 | E=2060 | F=3600 | G=59200
+r10: A=6 | B=Healthcare Support Occupations | C=300 | D=1470 | E=1810 | F=3580 | G=37880
+r11: A=7 | B=Management Occupations | C=300 | D=1220 | E=2010 | F=3530 | G=97550
+r12: A=8 | B=Building and Grounds Cleaning and Maintenance Occupations | C=100 | D=1420 | E=1780 | F=3300 | G=37390
+r13: A=9 | B=Personal Care and Service Occupations | C=100 | D=990 | E=1690 | F=2770 | G=32080
+r14: A=10 | B=Educational Instruction and Library Occupations | C=60 | D=1170 | E=1340 | F=2570 | G=48040
+r15: A=11 | B=Business and Financial Operations Occupations | C=200 | D=840 | E=1510 | F=2550 | G=70620
+r16: A=12 | B=Installation, Maintenance, and Repair Occupations | C=170 | D=910 | E=1330 | F=2420 | G=55610
+r17: A=13 | B=Healthcare Practitioners and Technical Occupations | C=460 | D=1010 | E=930 | F=2410 | G=79850
+r18: A=14 | B=Production Occupations | C=100 | D=820 | E=1360 | F=2270 | G=46910
+r19: A=15 | B=Computer and Mathematical Occupations | C=30 | D=430 | E=720 | F=1180 | G=79100
+r20: A=16 | B=Community and Social Service Occupations | C=100 | D=430 | E=600 | F=1130 | G=47860
+r21: A=17 | B=Protective Service Occupations | C=20 | D=420 | E=590 | F=1040 | G=58560
+r22: A=18 | B=Arts, Design, Entertainment, Sports, and Media Occupations | C=40 | D=370 | E=550 | F=970 | G=46220
+r23: A=19 | B=Farming, Fishing, and Forestry Occupations | C=30 | D=370 | E=540 | F=950 | G=46060
+r24: A=20 | B=Life, Physical, and Social Science Occupations | C=60 | D=150 | E=680 | F=890 | G=63330
+r25: A=21 | B=Architecture and Engineering Occupations | C=80 | D=250 | E=420 | F=750 | G=78980
+r26: A=22 | B=Legal Occupations | C=20 | D=120 | E=160 | F=300 | G=74330
+r27: (blank)
+r28: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "Montana": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Montana: Top 20 Detailed Occupations with the Most Job Openings, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New Jobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Fast Food and Counter Workers | C=<HS | D=ST OJT | E=70 | F=1710 | G=2050 | H=3820 | I=29280
+r6: A=2 | B=Retail Salespersons | C=<HS | D=ST OJT | E=50 | F=960 | G=1240 | H=2240 | I=35000
+r7: A=3 | B=Cashiers | C=<HS | D=ST OJT | E=-30 | F=1020 | G=1110 | H=2110 | I=30620
+r8: A=4 | B=Stockers and Order Fillers | C=HSE | D=ST OJT | E=130 | F=610 | G=1040 | H=1780 | I=38500
+r9: A=5 | B=Waiters and Waitresses | C=<HS | D=ST OJT | E=0 | F=650 | G=990 | H=1630 | I=22630
+r10: A=6 | B=Home Health and Personal Care Aides | C=HSE | D=ST OJT | E=140 | F=750 | G=660 | H=1560 | I=33150
+r11: A=7 | B=Office Clerks, General | C=HSE | D=ST OJT | E=-40 | F=690 | G=800 | H=1440 | I=44100
+r12: A=8 | B=Janitors and Cleaners, Except Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=40 | F=600 | G=680 | H=1320 | I=37390
+r13: A=9 | B=Cooks, Restaurant | C=<HS | D=MT OJT | E=110 | F=500 | G=630 | H=1240 | I=36830
+r14: A=10 | B=General and Operations Managers | C=Bach | D=5+ yrs | E=90 | F=270 | G=700 | H=1050 | I=85240
+r15: A=11 | B=Bartenders | C=<HS | D=ST OJT | E=40 | F=290 | G=690 | H=1030 | I=22840
+r16: A=12 | B=Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=-10 | F=490 | G=490 | H=970 | I=34020
+r17: A=13 | B=Bookkeeping, Accounting, and Auditing Clerks | C=SC ND | D=MT OJT | E=-20 | F=470 | G=430 | H=880 | I=45600
+r18: A=14 | B=First-Line Supervisors of Food Preparation and Serving Workers | C=HSE | D=<5 yrs | E=30 | F=260 | G=530 | H=820 | I=42050
+r19: A=15 | B=Heavy and Tractor-Trailer Truck Drivers | C=PS ND | D=ST OJT | E=50 | F=300 | G=450 | H=800 | I=59060
+r20: A=16 | B=Nursing Assistants | C=PS ND | E=40 | F=300 | G=410 | H=750 | I=39300
+r21: A=17 | B=Registered Nurses | C=Bach | E=120 | F=320 | G=240 | H=690 | I=81560
+r22: A=18 | B=Customer Service Representatives | C=HSE | D=ST OJT | E=-20 | F=270 | G=430 | H=680 | I=43820
+r23: A=19 | B=First-Line Supervisors of Retail Sales Workers | C=HSE | D=<5 yrs | E=0 | F=230 | G=400 | H=640 | I=47970
+r24: A=20 | B=Laborers and Freight, Stock, and Material Movers, Hand | C=<HS | D=ST OJT | E=20 | F=220 | G=400 | H=640 | I=40810
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "Bachelors or Higher": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Highest Projected Job Openings that Require a Bachelor's Degree or Higher, 2024-2034
+r2: (blank)
+r3: C=Minimum\nRequirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New\nJobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=General and Operations Managers | C=Bach | D=5+ yrs | E=90 | F=270 | G=700 | H=1050 | I=85240
+r6: A=2 | B=Registered Nurses | C=Bach | E=120 | F=320 | G=240 | H=690 | I=81560
+r7: A=3 | B=Accountants and Auditors | C=Bach | E=30 | F=140 | G=230 | H=400 | I=74400
+r8: A=4 | B=Business Operations Specialists, All Other | C=Bach | E=20 | F=120 | G=230 | H=370 | I=72690
+r9: A=5 | B=Managers, All Other | C=Bach | D=<5 yrs | E=20 | F=110 | G=180 | H=310 | I=105840
+r10: A=6 | B=Elementary School Teachers, Except Special Education | C=Bach | E=10 | F=140 | G=150 | H=300 | I=56200
+r11: A=7 | B=Medical and Health Services Managers | C=Bach | D=<5 yrs | E=90 | F=70 | G=130 | H=290 | I=104590
+r12: A=8 | B=Construction Managers | C=Bach | D=MT OJT | E=30 | F=70 | G=140 | H=240 | I=102820
+r13: A=9 | B=Substance Abuse, Behavioral Disorder, and Mental Health Counselors | C=Masters | D=Internship | E=40 | F=80 | G=110 | H=230 | I=58660
+r14: A=10 | B=Human Resources Specialists | C=Bach | E=20 | F=70 | G=140 | H=230 | I=61860
+r15: A=11 | B=Secondary School Teachers, Except Special and Career/Technical Education | C=Bach | E=0 | F=100 | G=120 | H=220 | I=58730
+r16: A=12 | B=Market Research Analysts and Marketing Specialists | C=Bach | E=20 | F=50 | G=120 | H=180 | I=66840
+r17: A=13 | B=Project Management Specialists | C=Bach | E=20 | F=50 | G=110 | H=180 | I=85140
+r18: A=14 | B=Software Developers | C=Bach | E=40 | F=40 | G=90 | H=180 | I=100190
+r19: A=15 | B=Buyers and Purchasing Agents | C=Bach | D=MT OJT | E=20 | F=60 | G=90 | H=170 | I=60620
+r20: A=16 | B=Coaches and Scouts | C=Bach | E=10 | F=60 | G=80 | H=160 | I=38140
+r21: A=17 | B=Management Analysts | C=Bach | D=<5 yrs | E=20 | F=50 | G=80 | H=140 | I=85760
+r22: A=18 | B=Middle School Teachers, Except Special and Career/Technical Education | C=Bach | E=0 | F=60 | G=70 | H=130 | I=61460
+r23: A=19 | B=Training and Development Specialists | C=Bach | D=<5 yrs | E=20 | F=30 | G=70 | H=120 | I=59900
+r24: A=20 | B=Substitute Teachers, Short-Term | C=Bach | E=10 | F=60 | G=60 | H=120 | I=28410
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "Less Than a Bachelors": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Highest Projected Job Openings that Require Less than a Bachelor's Degree, 2024-2034
+r2: (blank)
+r3: C=Minimum\nRequirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New\nJobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Bookkeeping, Accounting, and Auditing Clerks | C=SC ND | D=MT OJT | E=-20 | F=470 | G=430 | H=880 | I=45600
+r6: A=2 | B=Heavy and Tractor-Trailer Truck Drivers | C=PS ND | D=ST OJT | E=50 | F=300 | G=450 | H=800 | I=59060
+r7: A=3 | B=Nursing Assistants | C=PS ND | E=40 | F=300 | G=410 | H=750 | I=39300
+r8: A=4 | B=Teaching Assistants, Except Postsecondary | C=SC ND | E=0 | F=240 | G=300 | H=530 | I=33720
+r9: A=5 | B=Computer User Support Specialists | C=SC ND | D=MT OJT | E=-40 | F=190 | G=320 | H=480 | I=53410
+r10: A=6 | B=Medical Assistants | C=PS ND | E=50 | F=120 | G=230 | H=410 | I=45440
+r11: A=7 | B=Automotive Service Technicians and Mechanics | C=PS ND | D=ST OJT | E=10 | F=90 | G=150 | H=250 | I=57060
+r12: A=8 | B=Dental Assistants | C=PS ND | E=20 | F=80 | G=140 | H=250 | I=45820
+r13: A=9 | B=Hairdressers, Hairstylists, and Cosmetologists | C=PS ND | E=10 | F=90 | G=120 | H=220 | I=38230
+r14: A=10 | B=Forest and Conservation Technicians | C=Associate | E=0 | F=30 | G=150 | H=180 | I=54310
+r15: A=11 | B=Licensed Practical and Licensed Vocational Nurses | C=PS ND | E=10 | F=80 | G=80 | H=180 | I=59750
+r16: A=12 | B=Preschool Teachers, Except Special Education | C=Associate | E=0 | F=60 | G=100 | H=160 | I=35590
+r17: A=13 | B=Heating, Air Conditioning, and Refrigeration Mechanics and Installers | C=PS ND | D=LT OJT | E=20 | F=50 | G=90 | H=160 | I=58600
+r18: A=14 | B=Computer Network Support Specialists | C=Associate | D=MT OJT | E=-10 | F=50 | G=90 | H=130 | I=57500
+r19: A=15 | B=Paralegals and Legal Assistants | C=Associate | E=0 | F=40 | G=80 | H=120 | I=54230
+r20: A=16 | B=Massage Therapists | C=PS ND | E=10 | F=50 | G=50 | H=110 | I=52000
+r21: A=17 | B=Firefighters | C=PS ND | D=LT OJT | E=10 | F=20 | G=60 | H=90 | I=64020
+r22: A=18 | B=Veterinary Technologists and Technicians | C=Associate | E=10 | F=20 | G=50 | H=90 | I=39690
+r23: A=19 | B=Medical Records Specialists | C=PS ND | E=10 | F=40 | G=30 | H=90 | I=49930
+r24: A=20 | B=Dental Hygienists | C=Associate | E=10 | F=40 | G=30 | H=90 | I=94740
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "Pay over $45K": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Highest Projected Job Openings that have a Median Wage Over $45,000, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New\nJobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=General and Operations Managers | C=Bach | D=5+ yrs | E=90 | F=270 | G=700 | H=1050 | I=85240
+r6: A=2 | B=Bookkeeping, Accounting, and Auditing Clerks | C=SC ND | D=MT OJT | E=-20 | F=470 | G=430 | H=880 | I=45600
+r7: A=3 | B=Heavy and Tractor-Trailer Truck Drivers | C=PS ND | D=ST OJT | E=50 | F=300 | G=450 | H=800 | I=59060
+r8: A=4 | B=Registered Nurses | C=Bach | E=120 | F=320 | G=240 | H=690 | I=81560
+r9: A=5 | B=First-Line Supervisors of Retail Sales Workers | C=HSE | D=<5 yrs | E=0 | F=230 | G=400 | H=640 | I=47970
+r10: A=6 | B=Construction Laborers | C=<HS | D=ST OJT | E=70 | F=180 | G=310 | H=570 | I=49230
+r11: A=7 | B=Maintenance and Repair Workers, General | C=HSE | D=MT OJT | E=40 | F=240 | G=270 | H=550 | I=45710
+r12: A=8 | B=First-Line Supervisors of Construction Trades and Extraction Workers | C=HSE | D=5+ yrs | E=50 | F=170 | G=270 | H=490 | I=74990
+r13: A=9 | B=Computer User Support Specialists | C=SC ND | D=MT OJT | E=-40 | F=190 | G=320 | H=480 | I=53410
+r14: A=10 | B=Carpenters | C=HSE | D=Apprenticeship | E=50 | F=160 | G=270 | H=470 | I=58110
+r15: A=11 | B=Light Truck Drivers | C=HSE | D=ST OJT | E=40 | F=160 | G=240 | H=440 | I=46220
+r16: A=12 | B=Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Produc... | C=HSE | D=MT OJT | E=20 | F=140 | G=250 | H=410 | I=60300
+r17: A=13 | B=Medical Assistants | C=PS ND | E=50 | F=120 | G=230 | H=410 | I=45440
+r18: A=14 | B=Accountants and Auditors | C=Bach | E=30 | F=140 | G=230 | H=400 | I=74400
+r19: A=15 | B=Business Operations Specialists, All Other | C=Bach | E=20 | F=120 | G=230 | H=370 | I=72690
+r20: A=16 | B=First-Line Supervisors of Office and Administrative Support Workers | C=HSE | D=<5 yrs | E=-10 | F=150 | G=230 | H=360 | I=60560
+r21: A=17 | B=Electricians | C=HSE | D=Apprenticeship | E=50 | F=100 | G=200 | H=350 | I=68980
+r22: A=18 | B=Operating Engineers and Other Construction Equipment Operators | C=HSE | D=MT OJT | E=20 | F=110 | G=200 | H=330 | I=60130
+r23: A=19 | B=Managers, All Other | C=Bach | D=<5 yrs | E=20 | F=110 | G=180 | H=310 | I=105840
+r24: A=20 | B=Elementary School Teachers, Except Special Education | C=Bach | E=10 | F=140 | G=150 | H=300 | I=56200
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "Pay over $65K": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Highest Projected Job Openings that have a Median Wage Over $65,000, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New\nJobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=General and Operations Managers | C=Bach | D=5+ yrs | E=90 | F=270 | G=700 | H=1050 | I=85240
+r6: A=2 | B=Registered Nurses | C=Bach | E=120 | F=320 | G=240 | H=690 | I=81560
+r7: A=3 | B=First-Line Supervisors of Construction Trades and Extraction Workers | C=HSE | D=5+ yrs | E=50 | F=170 | G=270 | H=490 | I=74990
+r8: A=4 | B=Accountants and Auditors | C=Bach | E=30 | F=140 | G=230 | H=400 | I=74400
+r9: A=5 | B=Business Operations Specialists, All Other | C=Bach | E=20 | F=120 | G=230 | H=370 | I=72690
+r10: A=6 | B=Electricians | C=HSE | D=Apprenticeship | E=50 | F=100 | G=200 | H=350 | I=68980
+r11: A=7 | B=Managers, All Other | C=Bach | D=<5 yrs | E=20 | F=110 | G=180 | H=310 | I=105840
+r12: A=8 | B=Medical and Health Services Managers | C=Bach | D=<5 yrs | E=90 | F=70 | G=130 | H=290 | I=104590
+r13: A=9 | B=Construction Managers | C=Bach | D=MT OJT | E=30 | F=70 | G=140 | H=240 | I=102820
+r14: A=10 | B=First-Line Supervisors of Mechanics, Installers, and Repairers | C=HSE | D=<5 yrs | E=10 | F=90 | G=120 | H=220 | I=75960
+r15: A=11 | B=Plumbers, Pipefitters, and Steamfitters | C=HSE | D=Apprenticeship | E=20 | F=60 | G=120 | H=200 | I=77930
+r16: A=12 | B=First-Line Supervisors of Production and Operating Workers | C=HSE | D=<5 yrs | E=10 | F=60 | G=120 | H=190 | I=65140
+r17: A=13 | B=Market Research Analysts and Marketing Specialists | C=Bach | E=20 | F=50 | G=120 | H=180 | I=66840
+r18: A=14 | B=Police and Sheriff's Patrol Officers | C=HSE | D=MT OJT | E=10 | F=50 | G=120 | H=180 | I=69910
+r19: A=15 | B=Project Management Specialists | C=Bach | E=20 | F=50 | G=110 | H=180 | I=85140
+r20: A=16 | B=Software Developers | C=Bach | E=40 | F=40 | G=90 | H=180 | I=100190
+r21: A=17 | B=Management Analysts | C=Bach | D=<5 yrs | E=20 | F=50 | G=80 | H=140 | I=85760
+r22: A=18 | B=Mobile Heavy Equipment Mechanics, Except Engines | C=HSE | D=LT OJT | E=20 | F=40 | G=70 | H=120 | I=71440
+r23: A=19 | B=Civil Engineers | C=Bach | E=10 | F=40 | G=70 | H=120 | I=80390
+r24: A=20 | B=Lawyers | C=Phd or Prof | E=20 | F=60 | G=50 | H=120 | I=100750
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "Healthcare Occs": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Highest Projected Job Openings for Healthcare Occupations, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New Jobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Home Health and Personal Care Aides | C=HSE | D=ST OJT | E=140 | F=750 | G=660 | H=1560 | I=33150
+r6: A=2 | B=Nursing Assistants | C=PS ND | E=40 | F=300 | G=410 | H=750 | I=39300
+r7: A=3 | B=Registered Nurses | C=Bach | E=120 | F=320 | G=240 | H=690 | I=81560
+r8: A=4 | B=Medical Assistants | C=PS ND | E=50 | F=120 | G=230 | H=410 | I=45440
+r9: A=5 | B=Dental Assistants | C=PS ND | E=20 | F=80 | G=140 | H=250 | I=45820
+r10: A=6 | B=Licensed Practical and Licensed Vocational Nurses | C=PS ND | E=10 | F=80 | G=80 | H=180 | I=59750
+r11: A=7 | B=Pharmacy Technicians | C=HSE | D=MT OJT | E=20 | F=50 | G=80 | H=150 | I=46980
+r12: A=8 | B=Veterinary Assistants and Laboratory Animal Caretakers | C=HSE | D=ST OJT | E=10 | F=30 | G=90 | H=140 | I=37060
+r13: A=9 | B=Massage Therapists | C=PS ND | E=10 | F=50 | G=50 | H=110 | I=52000
+r14: A=10 | B=Nurse Practitioners | C=Masters | E=50 | F=30 | G=30 | H=110 | I=133640
+r15: A=11 | B=Clinical Laboratory Technologists and Technicians | C=Bach | E=10 | F=40 | G=40 | H=90 | I=65290
+r16: A=12 | B=Veterinary Technologists and Technicians | C=Associate | E=10 | F=20 | G=50 | H=90 | I=39690
+r17: A=13 | B=Medical Records Specialists | C=PS ND | E=10 | F=40 | G=30 | H=90 | I=49930
+r18: A=14 | B=Dental Hygienists | C=Associate | E=10 | F=40 | G=30 | H=90 | I=94740
+r19: A=15 | B=Phlebotomists | C=PS ND | E=10 | F=30 | G=50 | H=80 | I=46040
+r20: A=16 | B=Physical Therapists | C=Phd or Prof | E=30 | F=30 | G=20 | H=80 | I=92910
+r21: A=17 | B=Emergency Medical Technicians | C=PS ND | E=10 | F=20 | G=50 | H=80 | I=34900
+r22: A=18 | B=Physical Therapist Assistants | C=Associate | E=10 | F=20 | G=40 | H=70 | I=62540
+r23: A=19 | B=Physician Assistants | C=Masters | E=30 | F=20 | G=30 | H=70 | I=132980
+r24: A=20 | B=Pharmacists | C=Phd or Prof | E=10 | F=30 | G=20 | H=60 | I=137230
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "Apprenticeable Occs": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Highest Projected Job Openings for Apprenticeable Occupations, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New\nJobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Office Clerks, General | C=HSE | D=ST OJT | E=-40 | F=690 | G=800 | H=1440 | I=44100
+r6: A=2 | B=Janitors and Cleaners, Except Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=40 | F=600 | G=680 | H=1320 | I=37390
+r7: A=3 | B=Cooks, Restaurant | C=<HS | D=MT OJT | E=110 | F=500 | G=630 | H=1240 | I=36830
+r8: A=4 | B=General and Operations Managers | C=Bach | D=5+ yrs | E=90 | F=270 | G=700 | H=1050 | I=85240
+r9: A=5 | B=Bartenders | C=<HS | D=ST OJT | E=40 | F=290 | G=690 | H=1030 | I=22840
+r10: A=6 | B=Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=-10 | F=490 | G=490 | H=970 | I=34020
+r11: A=7 | B=Bookkeeping, Accounting, and Auditing Clerks | C=SC ND | D=MT OJT | E=-20 | F=470 | G=430 | H=880 | I=45600
+r12: A=8 | B=Heavy and Tractor-Trailer Truck Drivers | C=PS ND | D=ST OJT | E=50 | F=300 | G=450 | H=800 | I=59060
+r13: A=9 | B=Nursing Assistants | C=PS ND | E=40 | F=300 | G=410 | H=750 | I=39300
+r14: A=10 | B=Registered Nurses | C=Bach | E=120 | F=320 | G=240 | H=690 | I=81560
+r15: A=11 | B=Customer Service Representatives | C=HSE | D=ST OJT | E=-20 | F=270 | G=430 | H=680 | I=43820
+r16: A=12 | B=First-Line Supervisors of Retail Sales Workers | C=HSE | D=<5 yrs | E=0 | F=230 | G=400 | H=640 | I=47970
+r17: A=13 | B=Laborers and Freight, Stock, and Material Movers, Hand | C=<HS | D=ST OJT | E=20 | F=220 | G=400 | H=640 | I=40810
+r18: A=14 | B=Landscaping and Groundskeeping Workers | C=<HS | D=ST OJT | E=40 | F=200 | G=340 | H=570 | I=39530
+r19: A=15 | B=Construction Laborers | C=<HS | D=ST OJT | E=70 | F=180 | G=310 | H=570 | I=49230
+r20: A=16 | B=Maintenance and Repair Workers, General | C=HSE | D=MT OJT | E=40 | F=240 | G=270 | H=550 | I=45710
+r21: A=17 | B=Medical Secretaries and Administrative Assistants | C=HSE | D=MT OJT | E=50 | F=220 | G=260 | H=530 | I=39870
+r22: A=18 | B=Secretaries and Administrative Assistants, Except Legal, Medical, and Executive | C=HSE | D=ST OJT | E=0 | F=250 | G=260 | H=520 | I=41720
+r23: A=19 | B=Computer User Support Specialists | C=SC ND | D=MT OJT | E=-40 | F=190 | G=320 | H=480 | I=53410
+r24: A=20 | B=Hotel, Motel, and Resort Desk Clerks | C=HSE | D=ST OJT | E=10 | F=170 | G=290 | H=470 | I=35160
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "STEM Occs": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Highest Projected Job Openings for STEM Occupations, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New Jobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Registered Nurses | C=Bach | E=120 | F=320 | G=240 | H=690 | I=81560
+r6: A=2 | B=Medical and Health Services Managers | C=Bach | D=<5 yrs | E=90 | F=70 | G=130 | H=290 | I=104590
+r7: A=3 | B=Licensed Practical and Licensed Vocational Nurses | C=PS ND | E=10 | F=80 | G=80 | H=180 | I=59750
+r8: A=4 | B=Pharmacy Technicians | C=HSE | D=MT OJT | E=20 | F=50 | G=80 | H=150 | I=46980
+r9: A=5 | B=Civil Engineers | C=Bach | E=10 | F=40 | G=70 | H=120 | I=80390
+r10: A=6 | B=Nurse Practitioners | C=Masters | E=50 | F=30 | G=30 | H=110 | I=133640
+r11: A=7 | B=Computer and Information Systems Managers | C=Bach | D=5+ yrs | E=20 | F=20 | G=60 | H=90
+r12: A=8 | B=Veterinary Technologists and Technicians | C=Associate | E=10 | F=20 | G=50 | H=90 | I=39690
+r13: A=9 | B=Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products | C=Bach | D=MT OJT | E=0 | F=30 | G=50 | H=80 | I=81270
+r14: A=10 | B=Physical Therapists | C=Phd or Prof | E=30 | F=30 | G=20 | H=80 | I=92910
+r15: A=11 | B=Biological Technicians | C=Bach | E=0 | F=10 | G=60 | H=70 | I=47090
+r16: A=12 | B=Surveying and Mapping Technicians | C=HSE | D=MT OJT | E=0 | F=20 | G=50 | H=70 | I=49310
+r17: A=13 | B=Physician Assistants | C=Masters | E=30 | F=20 | G=30 | H=70 | I=132980
+r18: A=14 | B=Landscape Architects | C=Bach | D=Internship | E=10 | F=30 | G=30 | H=60 | I=66280
+r19: A=15 | B=Pharmacists | C=Phd or Prof | E=10 | F=30 | G=20 | H=60 | I=137230
+r20: A=16 | B=Radiologic Technologists and Technicians | C=Associate | E=10 | F=30 | G=20 | H=60 | I=75280
+r21: A=17 | B=Mechanical Engineers | C=Bach | E=10 | F=10 | G=20 | H=50 | I=99250
+r22: A=18 | B=Architectural and Civil Drafters | C=Associate | E=0 | F=20 | G=30 | H=50 | I=68010
+r23: A=19 | B=Environmental Scientists and Specialists, Including Health | C=Bach | E=0 | F=10 | G=30 | H=40 | I=78510
+r24: A=20 | B=Ophthalmic Medical Technicians | C=PS ND | E=10 | F=20 | G=20 | H=40 | I=47110
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "Northwest": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Northwest: Top 20 Detailed Occupations with the Most Job Openings, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New Jobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Fast Food and Counter Workers | C=<HS | D=ST OJT | E=30 | F=570 | G=680 | H=1280 | I=29280
+r6: A=2 | B=Cashiers | C=<HS | D=ST OJT | E=-20 | F=370 | G=400 | H=750 | I=30620
+r7: A=3 | B=Retail Salespersons | C=<HS | D=ST OJT | E=30 | F=310 | G=400 | H=740 | I=35000
+r8: A=4 | B=Home Health and Personal Care Aides | C=HSE | D=ST OJT | E=80 | F=290 | G=250 | H=620 | I=33150
+r9: A=5 | B=Waiters and Waitresses | C=<HS | D=ST OJT | E=0 | F=200 | G=310 | H=520 | I=22630
+r10: A=6 | B=Office Clerks, General | C=HSE | D=ST OJT | E=-10 | F=220 | G=250 | H=460 | I=44100
+r11: A=7 | B=Stockers and Order Fillers | C=HSE | D=ST OJT | E=30 | F=140 | G=240 | H=410 | I=38500
+r12: A=8 | B=Cooks, Restaurant | C=<HS | D=MT OJT | E=40 | F=160 | G=200 | H=390 | I=36830
+r13: A=9 | B=Janitors and Cleaners, Except Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=10 | F=170 | G=200 | H=380 | I=37390
+r14: A=10 | B=Bartenders | C=<HS | D=ST OJT | E=20 | F=90 | G=210 | H=320 | I=22840
+r15: A=11 | B=General and Operations Managers | C=Bach | D=5+ yrs | E=30 | F=80 | G=210 | H=320 | I=85240
+r16: A=12 | B=Bookkeeping, Accounting, and Auditing Clerks | C=SC ND | D=MT OJT | E=-10 | F=150 | G=140 | H=280 | I=45600
+r17: A=13 | B=First-Line Supervisors of Food Preparation and Serving Workers | C=HSE | D=<5 yrs | E=10 | F=80 | G=170 | H=250 | I=42050
+r18: A=14 | B=Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=0 | F=130 | G=130 | H=250 | I=34020
+r19: A=15 | B=Heavy and Tractor-Trailer Truck Drivers | C=PS ND | D=ST OJT | E=20 | F=90 | G=130 | H=230 | I=59060
+r20: A=16 | B=Computer User Support Specialists | C=SC ND | D=MT OJT | E=-10 | F=90 | G=150 | H=220 | I=53410
+r21: A=17 | B=First-Line Supervisors of Retail Sales Workers | C=HSE | D=<5 yrs | E=0 | F=80 | G=140 | H=220 | I=47970
+r22: A=18 | B=Landscaping and Groundskeeping Workers | C=<HS | D=ST OJT | E=10 | F=70 | G=120 | H=210 | I=39530
+r23: A=19 | B=Nursing Assistants | C=PS ND | E=10 | F=80 | G=110 | H=200 | I=39300
+r24: A=20 | B=Construction Laborers | C=<HS | D=ST OJT | E=30 | F=60 | G=110 | H=190 | I=49230
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "Southwest": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Southwest: Top 20 Detailed Occupations with the Most Job Openings, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New Jobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Fast Food and Counter Workers | C=<HS | D=ST OJT | E=20 | F=490 | G=580 | H=1090 | I=29280
+r6: A=2 | B=Retail Salespersons | C=<HS | D=ST OJT | E=30 | F=290 | G=370 | H=690 | I=35000
+r7: A=3 | B=Cashiers | C=<HS | D=ST OJT | E=-20 | F=330 | G=360 | H=680 | I=30620
+r8: A=4 | B=Waiters and Waitresses | C=<HS | D=ST OJT | E=0 | F=250 | G=380 | H=640 | I=22630
+r9: A=5 | B=Office Clerks, General | C=HSE | D=ST OJT | E=0 | F=230 | G=270 | H=500 | I=44100
+r10: A=6 | B=Home Health and Personal Care Aides | C=HSE | D=ST OJT | E=60 | F=210 | G=190 | H=460 | I=33150
+r11: A=7 | B=Cooks, Restaurant | C=<HS | D=MT OJT | E=40 | F=180 | G=230 | H=450 | I=36830
+r12: A=8 | B=Janitors and Cleaners, Except Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=20 | F=190 | G=210 | H=430 | I=37390
+r13: A=9 | B=General and Operations Managers | C=Bach | D=5+ yrs | E=40 | F=100 | G=260 | H=400 | I=85240
+r14: A=10 | B=Stockers and Order Fillers | C=HSE | D=ST OJT | E=30 | F=130 | G=230 | H=390 | I=38500
+r15: A=11 | B=Bartenders | C=<HS | D=ST OJT | E=20 | F=110 | G=250 | H=380 | I=22840
+r16: A=12 | B=Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=0 | F=170 | G=160 | H=330 | I=34020
+r17: A=13 | B=First-Line Supervisors of Food Preparation and Serving Workers | C=HSE | D=<5 yrs | E=10 | F=90 | G=190 | H=290 | I=42050
+r18: A=14 | B=Bookkeeping, Accounting, and Auditing Clerks | C=SC ND | D=MT OJT | E=0 | F=140 | G=130 | H=260 | I=45600
+r19: A=15 | B=Heavy and Tractor-Trailer Truck Drivers | C=PS ND | D=ST OJT | E=20 | F=80 | G=130 | H=230 | I=59060
+r20: A=16 | B=Landscaping and Groundskeeping Workers | C=<HS | D=ST OJT | E=20 | F=70 | G=120 | H=210 | I=39530
+r21: A=17 | B=First-Line Supervisors of Retail Sales Workers | C=HSE | D=<5 yrs | E=10 | F=60 | G=110 | H=180 | I=47970
+r22: A=18 | B=Customer Service Representatives | C=HSE | D=ST OJT | E=0 | F=70 | G=110 | H=180 | I=43820
+r23: A=19 | B=Maintenance and Repair Workers, General | C=HSE | D=MT OJT | E=20 | F=80 | G=90 | H=180 | I=45710
+r24: A=20 | B=Business Operations Specialists, All Other | C=Bach | E=10 | F=60 | G=110 | H=170 | I=72690
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "North Central": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=North Central: Top 20 Detailed Occupations with the Most Job Openings, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New Jobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Fast Food and Counter Workers | C=<HS | D=ST OJT | E=0 | F=220 | G=260 | H=480 | I=29280
+r6: A=2 | B=Cashiers | C=<HS | D=ST OJT | E=-10 | F=140 | G=150 | H=280 | I=30620
+r7: A=3 | B=Retail Salespersons | C=<HS | D=ST OJT | E=0 | F=100 | G=130 | H=240 | I=35000
+r8: A=4 | B=Home Health and Personal Care Aides | C=HSE | D=ST OJT | E=20 | F=110 | G=90 | H=220 | I=33150
+r9: A=5 | B=Janitors and Cleaners, Except Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=0 | F=80 | G=80 | H=160 | I=37390
+r10: A=6 | B=Waiters and Waitresses | C=<HS | D=ST OJT | E=0 | F=60 | G=100 | H=160 | I=22630
+r11: A=7 | B=Office Clerks, General | C=HSE | D=ST OJT | E=-10 | F=70 | G=80 | H=150 | I=44100
+r12: A=8 | B=Stockers and Order Fillers | C=HSE | D=ST OJT | E=10 | F=50 | G=80 | H=140 | I=38500
+r13: A=9 | B=Cooks, Restaurant | C=<HS | D=MT OJT | E=10 | F=50 | G=70 | H=130 | I=36830
+r14: A=10 | B=Bartenders | C=<HS | D=ST OJT | E=0 | F=40 | G=80 | H=120 | I=22840
+r15: A=11 | B=Bookkeeping, Accounting, and Auditing Clerks | C=SC ND | D=MT OJT | E=-10 | F=60 | G=60 | H=120 | I=45600
+r16: A=12 | B=Heavy and Tractor-Trailer Truck Drivers | C=PS ND | D=ST OJT | E=0 | F=40 | G=60 | H=100 | I=59060
+r17: A=13 | B=General and Operations Managers | C=Bach | D=5+ yrs | E=0 | F=30 | G=70 | H=100 | I=85240
+r18: A=14 | B=Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=0 | F=50 | G=50 | H=90 | I=34020
+r19: A=15 | B=First-Line Supervisors of Food Preparation and Serving Workers | C=HSE | D=<5 yrs | E=0 | F=30 | G=60 | H=90 | I=42050
+r20: A=16 | B=Teaching Assistants, Except Postsecondary | C=SC ND | E=0 | F=40 | G=50 | H=80 | I=33720
+r21: A=17 | B=Computer User Support Specialists | C=SC ND | D=MT OJT | E=-10 | F=30 | G=50 | H=80 | I=53410
+r22: A=18 | B=Registered Nurses | C=Bach | E=0 | F=40 | G=30 | H=80 | I=81560
+r23: A=19 | B=First-Line Supervisors of Retail Sales Workers | C=HSE | D=<5 yrs | E=0 | F=30 | G=50 | H=80 | I=47970
+r24: A=20 | B=Construction Laborers | C=<HS | D=ST OJT | E=10 | F=30 | G=40 | H=70 | I=49230
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "South Central": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=South Central: Top 20 Detailed Occupations with the Most Job Openings, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New Jobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Fast Food and Counter Workers | C=<HS | D=ST OJT | E=20 | F=400 | G=480 | H=900 | I=29280
+r6: A=2 | B=Retail Salespersons | C=<HS | D=ST OJT | E=10 | F=210 | G=270 | H=490 | I=35000
+r7: A=3 | B=Cashiers | C=<HS | D=ST OJT | E=-20 | F=220 | G=240 | H=450 | I=30620
+r8: A=4 | B=Waiters and Waitresses | C=<HS | D=ST OJT | E=0 | F=120 | G=190 | H=310 | I=22630
+r9: A=5 | B=Office Clerks, General | C=HSE | D=ST OJT | E=-10 | F=140 | G=170 | H=300 | I=44100
+r10: A=6 | B=Janitors and Cleaners, Except Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=10 | F=130 | G=150 | H=280 | I=37390
+r11: A=7 | B=Home Health and Personal Care Aides | C=HSE | D=ST OJT | E=40 | F=130 | G=110 | H=280 | I=33150
+r12: A=8 | B=Cooks, Restaurant | C=<HS | D=MT OJT | E=20 | F=100 | G=130 | H=260 | I=36830
+r13: A=9 | B=Heavy and Tractor-Trailer Truck Drivers | C=PS ND | D=ST OJT | E=10 | F=90 | G=140 | H=250 | I=59060
+r14: A=10 | B=Stockers and Order Fillers | C=HSE | D=ST OJT | E=10 | F=80 | G=140 | H=240 | I=38500
+r15: A=11 | B=Laborers and Freight, Stock, and Material Movers, Hand | C=<HS | D=ST OJT | E=10 | F=70 | G=130 | H=200 | I=40810
+r16: A=12 | B=General and Operations Managers | C=Bach | D=5+ yrs | E=20 | F=50 | G=130 | H=190 | I=85240
+r17: A=13 | B=Bookkeeping, Accounting, and Auditing Clerks | C=SC ND | D=MT OJT | E=-10 | F=100 | G=90 | H=180 | I=45600
+r18: A=14 | B=Registered Nurses | C=Bach | E=20 | F=90 | G=70 | H=180 | I=81560
+r19: A=15 | B=Bartenders | C=<HS | D=ST OJT | E=10 | F=50 | G=120 | H=170 | I=22840
+r20: A=16 | B=First-Line Supervisors of Food Preparation and Serving Workers | C=HSE | D=<5 yrs | E=10 | F=50 | G=110 | H=170 | I=42050
+r21: A=17 | B=Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=0 | F=80 | G=80 | H=150 | I=34020
+r22: A=18 | B=Customer Service Representatives | C=HSE | D=ST OJT | E=0 | F=60 | G=90 | H=140 | I=43820
+r23: A=19 | B=First-Line Supervisors of Retail Sales Workers | C=HSE | D=<5 yrs | E=0 | F=50 | G=80 | H=130 | I=47970
+r24: A=20 | B=Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Produc... | C=HSE | D=MT OJT | E=0 | F=40 | G=80 | H=120 | I=60300
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
+
+### Sheet "Eastern": 26 rows x 9 columns (Excel rows 1..26, columns A..I)
+merged cells: E3:H3, A1:I1, C3:D3, A3:B3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=Eastern: Top 20 Detailed Occupations with the Most Job Openings, 2024-2034
+r2: (blank)
+r3: C=Minimum Requirements | E=Annual Openings
+r4: B=Occupation | C=Education | D=Work\nExperience | E=New Jobs | F=Exits | G=Transfers | H=Total\nOpenings | I=2024 MT\nAnnual\nMedian\nWage
+r5: A=1 | B=Fast Food and Counter Workers | C=<HS | D=ST OJT | E=0 | F=80 | G=100 | H=190 | I=29280
+r6: A=2 | B=Cashiers | C=<HS | D=ST OJT | E=-10 | F=90 | G=100 | H=190 | I=30620
+r7: A=3 | B=Retail Salespersons | C=<HS | D=ST OJT | E=0 | F=40 | G=50 | H=90 | I=35000
+r8: A=4 | B=Janitors and Cleaners, Except Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=0 | F=40 | G=40 | H=90 | I=37390
+r9: A=5 | B=Heavy and Tractor-Trailer Truck Drivers | C=PS ND | D=ST OJT | E=0 | F=30 | G=50 | H=80 | I=59060
+r10: A=6 | B=Bartenders | C=<HS | D=ST OJT | E=0 | F=20 | G=50 | H=80 | I=22840
+r11: A=7 | B=Office Clerks, General | C=HSE | D=ST OJT | E=0 | F=40 | G=40 | H=80 | I=44100
+r12: A=8 | B=Stockers and Order Fillers | C=HSE | D=ST OJT | E=0 | F=30 | G=40 | H=70 | I=38500
+r13: A=9 | B=Waiters and Waitresses | C=<HS | D=ST OJT | E=0 | F=30 | G=50 | H=70 | I=22630
+r14: A=10 | B=Nursing Assistants | C=PS ND | E=0 | F=30 | G=40 | H=70 | I=39300
+r15: A=11 | B=Bookkeeping, Accounting, and Auditing Clerks | C=SC ND | D=MT OJT | E=0 | F=40 | G=30 | H=70 | I=45600
+r16: A=12 | B=General and Operations Managers | C=Bach | D=5+ yrs | E=0 | F=20 | G=40 | H=60 | I=85240
+r17: A=13 | B=Cooks, Restaurant | C=<HS | D=MT OJT | E=0 | F=20 | G=30 | H=60 | I=36830
+r18: A=14 | B=Teaching Assistants, Except Postsecondary | C=SC ND | E=0 | F=20 | G=30 | H=50 | I=33720
+r19: A=15 | B=Maids and Housekeeping Cleaners | C=<HS | D=ST OJT | E=0 | F=30 | G=30 | H=50 | I=34020
+r20: A=16 | B=Computer User Support Specialists | C=SC ND | D=MT OJT | E=0 | F=20 | G=30 | H=50 | I=53410
+r21: A=17 | B=Construction Laborers | C=<HS | D=ST OJT | E=0 | F=10 | G=20 | H=40 | I=49230
+r22: A=18 | B=Secretaries and Administrative Assistants, Except Legal, Medical, and Executive | C=HSE | D=ST OJT | E=0 | F=20 | G=20 | H=40 | I=41720
+r23: A=19 | B=Landscaping and Groundskeeping Workers | C=<HS | D=ST OJT | E=0 | F=10 | G=20 | H=40 | I=39530
+r24: A=20 | B=Elementary School Teachers, Except Special Education | C=Bach | E=0 | F=20 | G=20 | H=30 | I=56200
+r25: (blank)
+r26: A=Source: Montana Department of Labor and Industry Employment Projections. 2024-2034.
