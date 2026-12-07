@@ -261,6 +261,26 @@
    "restore": "archive",
    "weights": "all"
   },
+  "gate-42546f25": {
+   "bytes": 181208,
+   "exclude": [],
+   "files": 7,
+   "note": "the Chrome-gate record of release 42546f25 (2026-12-07), driven in the desktop app's browser: the README (the passes, every answer as b046dc57's, the real file's turn in 128 s), each pass's captures (relay/PX.json existing, relay/PF.json fresh: conversation, records, thread), the worker-timer script (fast_timers.js), and the relay and its pages that carried the files; the file asked is regress/sets/fresh_dev/workbooks/nydoh_child_adult_care_food_program.csv",
+   "packed": "2026-12-07",
+   "packed_from": [
+    "prereasoner-scratch/gate-42546f25"
+   ],
+   "parts": [
+    {
+     "bytes": 12478,
+     "path": "gate-42546f25/part-0000.tar.zst",
+     "revision": "a63b951c213cff6f1c9d649f554a4914428c4eff",
+     "sha256": "f7875b3a2bacb828d0fe03ce2191d00ba656a346f0a41807d0ca0aea696f6dea"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "gate-43ffd4b3": {
    "bytes": 170310,
    "exclude": [],
@@ -382,6 +402,26 @@
    ],
    "restore": "archive",
    "weights": "none"
+  },
+  "ident-20261207": {
+   "bytes": 359736,
+   "exclude": [],
+   "files": 9,
+   "note": "2026-12-07: one answer however its values are written (engine/program/closed.py answer_keys), measured on the keep gate and not kept: the diff on 6e082b43 + the read columns (ident_full.diff, with its tests), the gate chain and its logs, WikiTableQuestions dev's listed-not-picked notes that found the class (wtq_notpicked.txt, listing.py)",
+   "packed": "2026-12-07",
+   "packed_from": [
+    "prereasoner-scratch/ident-20261207"
+   ],
+   "parts": [
+    {
+     "bytes": 40511,
+     "path": "ident-20261207/part-0000.tar.zst",
+     "revision": "6d723f35aee82a0069460346e8fb4893af1c6479",
+     "sha256": "55cd115fb74eda2ae9d796312643b4477fd5a860e65a5de39ae3e52cf06e1abb"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
   },
   "injection-test": {
    "bytes": 407535027,

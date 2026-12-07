@@ -9,6 +9,40 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release 42546f25: the choice shown the columns its readings read, with 1ff71c94's review fixes; every gate answer as b046dc57's, the real file in 128 s (2026-12-07)
+
+- **42546f25** (the read columns, entry below; 1ff71c94's fixes and 6e082b43's decimal digits with it): engine
+  `prereasoner-api-00479-yug` (Cloud Build a40a4c1d: build, regress-offline, runtime smoke, live product suite), smoke
+  job `prereasoner-api-release-smoke-kkd2w`, 100% through `infra/shift_traffic.sh`, both engine jobs on the image;
+  chat and Hosting unchanged. Chrome gate in the desktop app's browser: existing conversations 78 of 78 answers as
+  b046dc57's, fresh 102 of 102, none failed. The real 2.0 MB file (fresh dev's
+  `nydoh_child_adult_care_food_program.csv`) asked "How many participating sites statewide are certified as
+  breastfeeding-friendly?": 627, right; the engine's total 128.3 s (preparation wait 94.5 s), against 177.0 s at
+  b046dc57's gate and 203 s at 605293b5's.
+- Records: the archive's group `gate-42546f25` (README, each pass's captures).
+
+## One answer however its values are written, not kept: 3 answers won and none lost on questions never read, but unmarked wrong 243 -> 249 (2026-12-07)
+
+- **The change** (not landed): the choice's probability summed over the listings of one answer however its values are
+  written (`engine/program/closed.py` `answer_keys`): numbers however written, to 12 significant digits, spacing
+  collapsed; a one-line answer pooled with the shortest listed one-line answer that begins it; a many-line answer
+  whatever its lines' order. Found on WikiTableQuestions dev's 31 right readings listed and not picked: one answer
+  split over its written forms (nt-725's 20, 20.0 and "20"; nt-12248's ship named alone and with its date; nt-11119).
+  No Decisions body changes: every call is the base's.
+- **The keep gate** (`regress/run_public.py --gate 2026-12-07-gate-proj600 2026-12-07-gate-ident`, the judge half by
+  `regress/run_frozen.py --set judge --upload`, totals only; record `regress/sets/gates/2026-12-07-2026-12-07-gate-ident.json`):
+
+  | Set, never read | the read columns | the change | Won / lost | Unmarked and wrong |
+  |---|---|---|---|---|
+  | wtq-fresh3 (1,000) | 762 | 762 | 0 / 0 | 119 -> 124 |
+  | DataBench training's unread (368) | 284 | 285 | 1 / 0 | 50 -> 50 |
+  | hitab-judge (296) | 229 | 231 | 2 / 0 | 23 -> 23 |
+  | The judge half (296), first / after the owed retry | 191 / 217 | 191 / 217 | 0 / 0 | 51 -> 52 |
+  | **All** | | | **3 / 0** | **243 -> 249** |
+
+  Not kept: the pooled answer is surer, the wrong ones too, and six more wrong answers are served without a warning.
+  The diff, its tests and the gate's logs: the archive's group `ident-20261207`.
+
 ## A workbook too large to show whole shown to the choice in the columns its readings read: kept, no accuracy gain claimed (3 answers won and 2 lost on questions never read; the judge half's first answers 189 -> 191, after the owed retry 211 -> 217), unmarked wrong 243 both; a workbook of up to 6,000 cells shown whole not kept (2026-12-07)
 
 - **The change** (DECISIONS, same date): where a workbook is too large to show whole, the choice is given every line of

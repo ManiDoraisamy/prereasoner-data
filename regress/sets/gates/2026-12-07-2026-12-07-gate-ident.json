@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-07",
+ "base": "2026-12-07-gate-proj600",
+ "candidate": "2026-12-07-gate-ident",
+ "judge": [
+  "C:/work/prereasoner-scratch/worktrees/gate-proj2/regress/results/frozen/gate-proj600/progress.jsonl",
+  "C:/work/prereasoner-scratch/worktrees/gate-ident/regress/results/frozen/gate-ident/progress.jsonl"
+ ],
+ "commit": "6e082b432d1bd7846e5086f6210c90b4c8894a5a",
+ "dirty": true,
+ "engine_hash": "218a25af71a4d965160944c48e213e084d33418ca52927ed7a4c4d34f3f195c9",
+ "hashed": "as its runs began",
+ "base_engine_hash": "8470b785b590c49777427b574e485b469899a1ea6f7dab21dd3a6ac1e11b7b95",
+ "sets": {
+  "wtq-fresh3": {
+   "questions": 1000,
+   "expected": 1000,
+   "right": [
+    762,
+    762
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    119,
+    124
+   ]
+  },
+  "databench-unread": {
+   "questions": 368,
+   "expected": 368,
+   "right": [
+    284,
+    285
+   ],
+   "wins": 1,
+   "losses": 0,
+   "unmarked wrong": [
+    50,
+    50
+   ]
+  },
+  "hitab-judge": {
+   "questions": 296,
+   "expected": 296,
+   "right": [
+    229,
+    231
+   ],
+   "wins": 2,
+   "losses": 0,
+   "unmarked wrong": [
+    23,
+    23
+   ]
+  },
+  "judge half": {
+   "questions": 296,
+   "read": [
+    296,
+    296
+   ],
+   "right": [
+    191,
+    191
+   ],
+   "served right": [
+    217,
+    217
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    51,
+    52
+   ],
+   "expected": 296
+  }
+ },
+ "wins": 3,
+ "losses": 0,
+ "sign_test_p": 0.25,
+ "unmarked wrong": [
+  243,
+  249
+ ],
+ "served right": [
+  217,
+  217
+ ],
+ "every set whole": true,
+ "verdict": "not kept"
+}
