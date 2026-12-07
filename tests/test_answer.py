@@ -774,6 +774,32 @@ def test_the_reading_and_the_choice_read_a_small_workbook_whole() -> None:
     assert whole_tables(two) == {}, "the cells are counted over the workbook: it is shown whole or by its examples"
 
 
+def test_a_workbook_too_large_to_show_whole_is_shown_in_the_columns_its_readings_read() -> None:
+    """A government table of thirty columns holds too many cells to show whole, so the choice saw its examples only and
+    two readings whose answers only the lines tell apart (the records' total or the total line's figure) read alike to
+    it. Its lines are shown in the columns the options read and the table's first, each column by its id and header;
+    where those lines are still too many, the choice keeps the examples only, as with no programs."""
+    from engine.program.closed import CHOICE_INSTRUCTION, CHOICE_INSTRUCTION_READ, WHOLE_CELLS, read_tables
+    from engine.program.language import Agg, Col
+    from engine.program.names import COUNT, SUM
+    count = WHOLE_CELLS // 31 + 2
+    wide = [["Key"] + [f"c{at}" for at in range(30)]] + [[f"k{line}"] + [line + at for at in range(30)] for line in range(count)]
+    large = Catalog.from_model(compile_workbook(workbook_from_json({"name": "b", "tabs": [{"name": "Big", "rows": wide}]})))
+    table = large.tables[0]
+    total, counted = Agg(SUM, Col(table.id, 3), table.id), Agg(COUNT, None, table.id)
+    state, questions = choice_record(large, "q", [("r", [(1,)]), ("s", [(2,)])], None, [total, counted])
+    shown = state["lines"][table.id]
+    assert [column["id"] for column in shown["columns"]] == [f"{table.id}.0", f"{table.id}.3"] and shown["columns"][1]["header"] == "c2", shown["columns"]
+    assert len(shown["lines"]) == len(table.lines) and shown["lines"][1] == [table.written[0][1], table.written[3][1]], shown["lines"][:2]
+    assert questions["reading"]["instructions"] == CHOICE_INSTRUCTION_READ != CHOICE_INSTRUCTION
+    assert read_tables(large, [counted]) == {table.id: {"columns": [{"id": f"{table.id}.0", "header": "Key"}], "lines": [[row[0]] for row in wide[1:]]}}, \
+        "a reading that names no column shows its table in the first"
+    every = [Agg(SUM, Col(table.id, at), table.id) for at in range(1, 31)]
+    state, questions = choice_record(large, "q", [("r", [(1,)])], None, every)
+    assert "lines" not in state and questions["reading"]["instructions"] == CHOICE_INSTRUCTION, "too many cells even in the columns read: the examples only"
+    assert "lines" not in choice_record(large, "q", [("r", [(1,)])])[0], "no programs, no lines"
+
+
 def test_choice_record_lists_each_candidate_with_its_answer_and_none() -> None:
     catalog = _catalog()
     listed = [(f"reading {at}", [(at, "x")] * (at + 1)) for at in range(CHOOSE_K + 5)]
@@ -1119,6 +1145,7 @@ def test_a_warmed_reader_owns_its_weights_and_reads_the_same() -> None:
 
 TESTS = [
     test_the_reading_and_the_choice_read_a_small_workbook_whole,
+    test_a_workbook_too_large_to_show_whole_is_shown_in_the_columns_its_readings_read,
     test_a_warmed_reader_owns_its_weights_and_reads_the_same,
     test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_ties_go_to_the_earlier_listing, test_thresholds_err_warn_and_answer,
     test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals,

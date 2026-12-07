@@ -9,6 +9,53 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A workbook too large to show whole shown to the choice in the columns its readings read: kept, no accuracy gain claimed (3 answers won and 2 lost on questions never read; the judge half's first answers 189 -> 191, after the owed retry 211 -> 217), unmarked wrong 243 both; a workbook of up to 6,000 cells shown whole not kept (2026-12-07)
+
+- **The change** (DECISIONS, same date): where a workbook is too large to show whole, the choice is given every line of
+  each table its listed readings read, in the columns they read and the table's first, where those lines hold at
+  most 600 cells together (`engine/program/closed.py` `read_tables`); otherwise it keeps the examples, as before. The
+  reading call is unchanged. On fresh dev the right reading was listed and not picked on 26 questions of workbooks
+  between 600 and 6,000 cells and more (2026-12-06's size scan): the choice had only three example cells a column to
+  tell their readings apart.
+- **The keep gate** (`regress/run_public.py --gate 2026-12-06-gate-whole 2026-12-07-gate-proj600`, the judge half by
+  `regress/run_frozen.py --set judge --upload`, totals only; record
+  `regress/sets/gates/2026-12-07-2026-12-07-gate-proj600.json`, engine_hash 8470b785..., main's 6e082b43 with the
+  change; this commit carries it onto 1ff71c94, whose change moves no recorded answer): the engine's first answers
+
+  | Set, never read | d7fa92b3 (whole) | the change | Won / lost | Unmarked and wrong |
+  |---|---|---|---|---|
+  | wtq-fresh3 (1,000) | 763 | 762 | 0 / 1 | 118 -> 119 |
+  | DataBench training's unread (368) | 284 | 284 | 0 / 0 | 50 -> 50 |
+  | hitab-judge (296) | 229 | 229 | 0 / 0 | 23 -> 23 |
+  | The judge half (296), first / after the owed retry | 189 / 211 | 191 / 217 | 3 / 1 | 52 -> 51 |
+  | **All** | | | **3 / 2** | **243 -> 243** |
+
+  Kept, no accuracy gain claimed. The public samples' tables are nearly all either shown whole already
+  (WikiTableQuestions) or far longer than 600 cells in the columns read (DataBench), so the change reaches them
+  barely; the judge half's government workbooks are where it reads.
+- **Cost**: a choice call the change alters carries 9,501 input tokens on average (the judge half's 168 new choice
+  bodies); every other call is byte for byte as before.
+- **The landing replay** (read sets, not a measure of the gain; `python -m regress.run_dev_decisions --sets
+  freshdev,wtq,databench,messy,demo --record --keep --gate ...`, calls `regress/sets/calls/2026-12-07-land-proj600-*`):
+  fresh dev 466 -> 469 of 622 (won FD-0111, FD-0152, FD-0441, FD-0646; lost FD-0641; a right reading listed 516
+  both), WikiTableQuestions dev 238 -> 239 (won nt-10442), DataBench dev 262 -> 263 (won question 10), messy 106 and
+  the demo 87 unchanged. Fresh dev's unmarked wrong rose 58 -> 62: shown the lines, the choice held six wrong answers
+  surer, above the warning (FD-0106, FD-0443, FD-0476, FD-0575, FD-0619, FD-0642), and two less sure (FD-0552,
+  FD-0640). On the judge half, never read, it fell 52 -> 51.
+- **A workbook of up to 6,000 cells shown whole, not kept** (b046dc57 with WHOLE_CELLS 600 -> 6,000 and 6e082b43's
+  superscript fix; run 2026-12-06-gate-whole6k against 2026-12-06-gate-whole; record
+  `regress/sets/gates/2026-12-07-2026-12-06-gate-whole6k.json`, its calls `regress/sets/calls/2026-12-06-gate-whole6k-*`
+  and the judge half's totals `regress/sets/frozen_reads/2026-12-07-gate-whole6k.json`): wtq-fresh3 763 -> 763 (2 won, 2 lost),
+  DataBench training's unread 284 -> 284 (0, 0), hitab-judge 229 -> 229 (0, 0), the judge half's first answers 189 ->
+  195 (9, 3), after the retry 211 -> 213; 11 won and 5 lost (p 0.21), unmarked wrong 243 -> 250. On the judge half's
+  government workbooks the wins came with seven more wrong answers given unmarked. The 40-question fresh dev probe
+  sent the larger bodies without an error.
+- **Classes looked for and not found on three workbooks** (owner's rule of 2026-12-06: a mechanism only for a class
+  on three workbooks or more): a total printed over a single line of its block, which the totals check needs two lines
+  to tie (EIA's coal table: Alaska over its one Surface line, Texas, Wyoming and seven more states), is on 2 of the
+  485 readable dev and HiTab dev workbooks (`prereasoner-scratch/round5/scan_single_child.py`: the coal table and the
+  Iowa sales table's group of one class); no rule.
+
 ## The review's fixes kept, no answer moves; one value however its columns split it, with a cell read by the name its link reaches, not kept: 1 answer won and 2 lost on questions never read (the judge half's first answers 189 -> 188), unmarked wrong 243 both; the typed column head's third run not kept (2026-12-06)
 
 - **The review's fixes** (this commit; DECISIONS, same date): a key or a table preparation derived while a Decisions

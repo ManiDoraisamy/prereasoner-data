@@ -202,7 +202,8 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     probabilities = None
     if listed:
         with span("decisions_choose"):
-            state, questions = choice_record(catalog, question, [(line, candidate.rows) for line, candidate in zip(lines, listed)], in_view)
+            state, questions = choice_record(catalog, question, [(line, candidate.rows) for line, candidate in zip(lines, listed)], in_view,
+                                             [candidate.verified.scored.program for candidate in listed])
             choice = decide(state, questions)
         probabilities, tokens = choice.fields["reading"], tokens + choice.tokens
     worded = tuple(in_header_words(candidate.verified.scored.program, catalog) for candidate in listed)

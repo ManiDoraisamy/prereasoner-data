@@ -5,6 +5,28 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A workbook too large to show whole is shown to the choice in the columns its readings read (2026-12-07)
+
+A workbook of more than 600 cells was shown to the choice as its columns' headers and three example cells each
+(`engine/program/closed.py` `sheet_state`): readings whose answers only the lines tell apart read alike to it, the
+defect the small workbook shown whole (2026-12-06) fixed below that size. The choice tells its readings apart by the
+lines of the columns they read, not by the columns no reading reads.
+
+- **Shown in the columns read** (`engine/program/closed.py` `read_tables`, `CHOICE_INSTRUCTION_READ`): where the
+  workbook is too large to show whole, the choice record (`choice_record`, given the listed candidates' programs by
+  `engine/program/answer.py`) carries `lines`: every line of each data table the listed programs read, in the columns
+  any of them reads there (`language.columns_of`; a section is no column) and the table's first, each column by its id
+  and header, each cell as the sheet wrote it (to 40 characters), and each line with the headings it stands under where
+  the sheet prints any (`_table_lines`, shared with `whole_tables`). The lines are shown only where they hold at most
+  `WHOLE_CELLS` (600) cells together; a larger read keeps the examples, as before.
+- The reading's record is unchanged: before the decoder lists any program there are no columns read to show.
+- Nothing else changes: the engine builds every candidate, the Decisions API returns probabilities over them, the
+  answer's mark is the choice's own probability.
+- Measured with the limit at 6,000 and not kept (the workbook up to 6,000 cells shown whole): 11 answers won and 5 lost
+  on questions never read, but unmarked wrong 243 -> 250.
+- **Measured** (the keep gate, questions never read: kept, no accuracy gain claimed): spider/results/RESULTS.md, same
+  date.
+
 ## What a failed Decisions call left out serves its own request alone; one join rule for serving and the datatype readout (2026-12-06)
 
 A review of the keys, joins and typed column head (2026-12-06) found two defects of ownership and one of caching.
