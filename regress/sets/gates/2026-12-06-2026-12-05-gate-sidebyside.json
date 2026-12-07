@@ -4,10 +4,10 @@
  "candidate": "2026-12-05-gate-sidebyside",
  "judge": [
   "C:/work/prereasoner-scratch/worktrees/gatebase/regress/results/frozen/gate-605293b5/progress.jsonl",
-  "C:/work/prereasoner-data/.claude/worktrees/elastic-kepler-a2352e/regress/results/frozen/gate-sidebyside/progress.jsonl"
+  "C:/work/prereasoner-scratch/links-20261205/stamp-tree/regress/results/frozen/gate-sidebyside/progress.jsonl"
  ],
- "commit": "d9c20995485a1f1787217218c913a7c1be830a63",
- "dirty": true,
+ "commit": "ff630e4557f0a12a506e52ad7984964ba07120d6",
+ "dirty": false,
  "engine_hash": "8ed1336673342ba9e236208ac7d52fa738cf47f3dba9d2a028a9fef6e9ac497d",
  "sets": {
   "wtq-fresh3": {

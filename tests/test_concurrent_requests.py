@@ -235,6 +235,48 @@ def test_two_questions_over_one_table_prepare_it_once():
     print("  PASS  two questions over one table prepare it once")
 
 
+def test_a_preparation_a_failed_call_left_short_is_prepared_again():
+    """engine/kb_columns.py decide_cells reads a Decisions call that fails as no answer: the cells it asked about match
+    no word, and a column can fall under half and miss its table. The preparation computed so was cached for the
+    process and stored for the conversation, so every later question there read the table without its join, unmarked,
+    while another conversation's joined it (review of 2026-12-06). A preparation computed while a call went unanswered
+    is its own request's alone; the next prepares it again and keeps what it reads."""
+    import engine.llm as llm
+    from engine import prepared
+    from engine.kb_columns import decide_cells
+
+    calls, computed, stored = [], [], []
+
+    def transport(payload):
+        calls.append(payload)
+        if len(calls) == 1:
+            raise llm.LLMUnavailable("Decisions call failed (TimeoutError)")
+        return {"answers": {"c0": {"probabilities": {"w1": 1.0, "none": 0.0}}}, "tokens": 0}
+
+    class Resolver:
+        def prepare_table(self, table):
+            computed.append(table["name"])
+            chosen = decide_cells("city", {"Pariss": ["Paris"]})
+            return {"routes": [[table["name"], "town", "city"]] if chosen.get("Pariss") == "Paris" else []}
+
+    preparations = prepared.Preparations()
+    table = {"name": "branches", "columns": ["town"], "rows": [["Pariss"], ["Lyon"]]}
+    held = llm.DECISIONS_TRANSPORT
+    llm.DECISIONS_TRANSPORT = transport
+    try:
+        with patch.object(prepared.Knowledge, "versions", lambda self: ("world", "entity")), \
+                patch.object(prepared, "read_stored_records", lambda conversation, keys, version: {}), \
+                patch.object(prepared, "store_record", lambda conversation, key, version, blob: stored.append(key)):
+            first = preparations.get(Resolver(), table, "conv-1")
+            assert first.routes == {} and stored == [], "the short preparation is neither stored nor kept"
+            second = preparations.get(Resolver(), table, "conv-1")
+            assert second.routes == {("branches", "town"): "city"} and len(stored) == 1
+            assert preparations.get(Resolver(), table, "conv-1") is second and computed == ["branches", "branches"]
+    finally:
+        llm.DECISIONS_TRANSPORT = held
+    print("  PASS  a preparation a failed call left short is prepared again")
+
+
 
 
 class _CountingTokenizer:
@@ -483,6 +525,7 @@ TESTS = [
     test_a_request_local_value_is_never_read_through_a_reused_id,
     test_a_request_closes_the_resolution_connection_it_opened,
     test_two_questions_over_one_table_prepare_it_once,
+    test_a_preparation_a_failed_call_left_short_is_prepared_again,
     test_the_shared_tokenizer_is_called_one_at_a_time,
     test_another_requests_eviction_never_fails_a_cache_hit,
     test_a_finished_program_never_lifts_a_running_programs_escalation,

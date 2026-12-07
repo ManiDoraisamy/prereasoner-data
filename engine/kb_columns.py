@@ -7,9 +7,13 @@ A column joins knowledgebase table T when both of two checks pass:
    U.S. state, human, politician, business, sports team ...; engine/data/kb_table_head.npz, its types, thresholds,
    order and tables in kb_table_head.json; training/kb_tables), reads the column's header and a sample of its cells as
    one text (``typing_text``: a composite cell by its head field) and fires every type at or over its threshold. The
-   column's type is the most specific fired type (``most_specific``: politician, not human); the table it may join is
-   that of the most specific fired type that has one (``KbColumns.tables``). A column no type fires on joins nothing:
-   no other model is asked.
+   column's type is the most specific fired type (``most_specific``: politician, not human). The tables it may join are
+   listed the likeliest first (``KbColumns.candidates``): that of the most specific fired type that has one, then those
+   of the types under a fired type, whatever their own sigmoid, then those of the other fired types; it joins the first
+   whose words pass check 2 (``join_columns``). For a table under a fired type the head's check is the fired type over
+   it: a misspelled or headerless column of cities fires administrative territorial entity alone, and a column of
+   counties joins the cities so (spider/results/RESULTS.md, 2026-12-05). A column no type fires on joins nothing: no
+   other model is asked.
 2. Words. CELL_SHARE or more of the column's distinct cells (CHECK_CELLS at most, a seeded draw: ``shares``) have a word
    of T at T's floor or more, by the cosine of their bge-m3 vectors (engine/data/kb_words/: every distinct surface of
    knowledgebase."words" a table, vectors.npy int8 with scale.npy a row's scale, words.json each table's rows, their
@@ -506,6 +510,33 @@ def kb_columns() -> KbColumns:
         return _COLUMNS
 
 
+def join_columns(reader, columns: list[tuple[str, list[str]]], listed: dict[int, list[tuple[str, float]]],
+                 splits: dict) -> dict[int, tuple[str, float, float]]:
+    """Which listed table each column joins, the one rule serving's preparation (engine/knowledge_query.py
+    ``_route_table``) and the datatype readout (engine/dimension.py) read: for each column ``i`` of ``columns`` (header,
+    cells) with tables ``listed[i]`` (``KbColumns.candidates``, the likeliest first), (table, its sigmoid, share) of the
+    first table of which CELL_SHARE of the column's cells have a word (``reader.shares``: serving's ``KbColumns.shares``,
+    or the readout's by meaning alone), else its likeliest with its share, unjoined. A composite cell is read by its field
+    of that table where its row type (``splits``, column index -> ``read_split``) has one, else by its head field. Each
+    column's tables are tried in turn, all columns' next ones at once."""
+
+    def member(cell, split, table):
+        field = next((value for kind, value in split.get("qualifiers", {}).get(cell, ()) if kind == table), None)
+        return field or split.get("heads", {}).get(cell, cell)
+
+    best, pending = {}, {i: list(found) for i, found in listed.items() if found}
+    while pending:
+        tried = [(i, pending[i].pop(0)) for i in sorted(pending)]
+        shares = reader.shares([([member(cell, splits.get(i) or {}, table) for cell in columns[i][1]], table)
+                                for i, (table, _score) in tried])
+        for (i, (table, score)), share in zip(tried, shares):
+            if i not in best or share >= CELL_SHARE:
+                best[i] = (table, score, share)
+            if share >= CELL_SHARE or not pending[i]:
+                del pending[i]
+    return best
+
+
 def decide_cells(table: str, options: dict[str, list[str]], context=()) -> dict[str, str | None]:
     """The Decisions API's entity of ``table`` for each cell, among the cell's options (its nearest entities by
     meaning, by canonical name) and none. The question asks whether the cell IS one of them: asked which state
@@ -551,5 +582,5 @@ def decide_cells(table: str, options: dict[str, list[str]], context=()) -> dict[
 
 
 __all__ = ["CELL_SHARE", "KbColumns", "SQL_TYPES", "cell_parts", "column_text", "check_sample", "decide_cells",
-           "field_types", "head_field", "kb_columns", "key_role", "most_specific", "read_split", "sql_type",
+           "field_types", "head_field", "join_columns", "kb_columns", "key_role", "most_specific", "read_split", "sql_type",
            "sql_type_shares", "typing_text"]

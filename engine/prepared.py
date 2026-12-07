@@ -1278,7 +1278,10 @@ class Preparations:
 
     def get(self, resolver, table, conversation=None):
         """The preparation of ``table``: cached, stored for ``conversation``, else computed by ``resolver`` (the
-        world planner, whose models and PostgreSQL reads type and match the cells) and stored."""
+        world planner, whose models and PostgreSQL reads type and match the cells) and stored. One computed while a
+        Decisions call went unanswered (engine/llm.py ``unanswered``: cells the API was not asked about count as
+        matching no word, and a column can miss its table) is this request's alone: neither cached nor stored."""
+        from engine.llm import unanswered
         key = table_key(table)
         _world, version = knowledge().versions()
         version = f"{PREPARATION_FORMAT}|{version}"
@@ -1305,9 +1308,13 @@ class Preparations:
             try:
                 preparation = self._read_stored(conversation, key, version)
                 if preparation is None:
+                    before = unanswered()
                     with request_timing.span("prepare_table"):
                         preparation = TablePreparation(key, version, resolver.prepare_table(table))
                     request_timing.count("prepared_computed")
+                    if unanswered() != before:
+                        request_timing.count("prepared_unanswered")
+                        return preparation
                     if conversation:
                         self._store(conversation, preparation)
                 else:

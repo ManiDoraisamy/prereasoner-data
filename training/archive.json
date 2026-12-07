@@ -676,6 +676,35 @@
    "restore": "archive",
    "weights": "all"
   },
+  "links-20261206": {
+   "bytes": 20778235,
+   "exclude": [
+    "bundle-codes",
+    "bundle-head3",
+    "bundle-run3",
+    "base-tree",
+    "codes/parts",
+    "codes/words",
+    "codes/words_dry.jsonl.gz",
+    "variants-A3.log"
+   ],
+   "files": 174,
+   "note": "working records of 2026-12-06 (NOTE.md's second section; restores over group links-20261205): the review fixes' keep gate, the typed column head's third run beside run 5, columns of state codes, the alias and value identity on fresh dev's 248 questions, their losses probed, and their keep gate with its candidate's diff",
+   "packed": "2026-12-06",
+   "packed_from": [
+    "prereasoner-scratch/links-20261205"
+   ],
+   "parts": [
+    {
+     "bytes": 2372689,
+     "path": "links-20261206/part-0000.tar.zst",
+     "revision": "c3f9cacb82fec4d7ef8c6db7d50eda9364b553a2",
+     "sha256": "8936d4707d9b8812735e3203bdd059e7053a61be16d1dea8deb022c9c411aca1"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "local-code": {
    "bytes": 18576005,
    "exclude": [],

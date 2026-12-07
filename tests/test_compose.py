@@ -456,6 +456,45 @@ def test_a_figure_named_first_by_a_column_of_both_tabs_is_no_key():
     assert not relations._side_by_side([employee, department], "department", "mgr_ssn", "employee", "ssn")
 
 
+def test_a_key_the_api_left_unanswered_is_asked_again_by_the_next_request():
+    """engine/relations.py discover_fks: a Decisions call that fails leaves the children it asked about keyless, and the
+    process kept that keyless result by the tables' content (``memoized``), so every later question on the workbook went
+    without the key until the result aged out, while an instance whose call was answered joined it, unmarked (review of
+    2026-12-06). A result derived while a call went unanswered stands for its own request alone: within it the keys
+    stand as read, and the next request asks again and takes the key. An answered result is kept: a third request asks
+    nothing."""
+    import json
+
+    import engine.llm as llm
+    from engine import relations
+    accounts = {"name": "accounts", "columns": ["custid", "name"], "rows": [[n, f"Holder {n}"] for n in range(11, 20)]}
+    savings = {"name": "savings", "columns": ["balance", "custid"], "rows": [[100 * n + 3, n] for n in range(11, 20)]}
+    tables = [accounts, savings]
+    edge = ("savings", "custid", "accounts", "custid")
+    calls = []
+
+    def transport(payload):
+        calls.append(payload)
+        if len(calls) == 1:
+            raise llm.LLMUnavailable("Decisions call failed (URLError)")
+        questions = json.loads(payload.decode("utf-8"))["questions"]
+        return {"answers": {name: {"probabilities": {option: float(option == "p1") for option in question["criteria"]}}
+                            for name, question in questions.items()}, "tokens": 0}
+
+    real = relations.key_probabilities, llm.DECISIONS_TRANSPORT
+    relations.key_probabilities, llm.DECISIONS_TRANSPORT = (lambda _tables: {edge: (0.5, 1.0, 1.0)}), transport
+    try:
+        with relations.request_memo():
+            assert relations.discover_fks(tables) == [] and relations.discover_fks(tables) == [] and len(calls) == 1
+        for _request in range(2):
+            with relations.request_memo():
+                keys = [tuple(fk[k] for k in ("from_table", "from_col", "to_table", "to_col")) for fk in relations.discover_fks(tables)]
+            assert keys == [edge], keys
+        assert len(calls) == 2, "the answered result is kept: the third request asks nothing"
+    finally:
+        relations.key_probabilities, llm.DECISIONS_TRANSPORT = real
+
+
 def test_a_figure_two_tabs_repeat_is_no_key_between_them():
     """The repeated totals of two tabs about the same states, through discover_fks: the state relates the tabs (a key
     between two columns of distinct values is listed both ways, and relate keeps one) and no total is a key (on
@@ -1285,6 +1324,7 @@ TESTS = [
     test_a_keys_mapping_names_each_cells_parent_by_value_format_and_meaning,
     test_keys_that_pair_the_same_rows_are_one_relation,
     test_a_figure_named_first_by_a_column_of_both_tabs_is_no_key,
+    test_a_key_the_api_left_unanswered_is_asked_again_by_the_next_request,
     test_a_figure_two_tabs_repeat_is_no_key_between_them,
 ]
 

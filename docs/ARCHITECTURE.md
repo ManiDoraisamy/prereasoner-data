@@ -174,7 +174,9 @@ other column, the entity each of that column's cells names, and the knowledgebas
 labels those reach. Preparation reads PostgreSQL and the models; it starts in the background when a client syncs
 its sheets (`/api/conversation/sync`), else the first question computes it, and a question that arrives meanwhile
 waits for it instead of preparing again. It is kept in `chat.prepared_table` for the conversation (the newest 64
-records per conversation, deleted with it, not counted against the user's storage) and cached in the process. The
+records per conversation, deleted with it, not counted against the user's storage) and cached in the process; a
+preparation computed while a Decisions call went unanswered (`engine.llm.unanswered`: the cells it asked about match
+no word) serves its own request alone and is prepared again by the next. The
 same background step first encodes the stock reading's vectors of each table's targets (`keep_sheet_vectors`: bge-m3
 over its cells, column names and labels, about 18 texts a second on 8 threads and 7.5 on 4) and keeps them there under
 their own key, by the table's content and the stock model alone, so a knowledgebase refresh keeps them; a question on
@@ -314,7 +316,8 @@ replay. The legacy Wikidata schema migration is still pending.
    is how a join compares a column's keys.
    Discovery, the planner's schema and the schema graph are each derived once for equal cells
    (`engine.relations.memoized`), and each process keeps the latest across requests, bounded by cells and by time
-   since use.
+   since use, except a result derived while a Decisions call went unanswered (a key left unasked): it stands for its
+   own request alone.
 5. `engine.server` resolves the conversation id and verifies ownership before selecting its working schema.
    Uploaded data changes advance a monotonic dataset version and mark prior analyses stale. `engine.pg` hashes
    each materialized working table and leaves unchanged uploaded, private-reference, and enrichment tables in place.
@@ -597,7 +600,11 @@ only when two checks pass:
    U.S. state, human, politician, business, sports team ...), a linear layer on bge-m3's vector of the column's header
    and twelve of its cells, a composite cell read by its head field ("Rock Island County, Illinois" is a county). A
    type fires at or over its threshold; the column's type is the most specific fired type (politician, not human:
-   `engine/type_order.py`), and T is the table of the most specific fired type that has one. A column no such type
+   `engine/type_order.py`). The tables T may be are listed the likeliest first (`KbColumns.candidates`): the most
+   specific fired type's that has one, then those of the types under a fired type whatever their own sigmoid, then the
+   other fired types'; the column joins the first whose words pass check 2 (`join_columns`). For a table under a fired
+   type the head's check is the fired type over it: a misspelled or headerless column of cities fires administrative
+   territorial entity alone, and a column of counties joins the cities so. A column no such type
    fires on joins nothing, and no other model is asked: on SemTab's Tough Tables the head names 158 of 300 columns
    right and 59 wrong where the Decisions API's column question named 156 and 67 (spider/results/RESULTS.md,
    2026-12-03).

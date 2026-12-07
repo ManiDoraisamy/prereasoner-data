@@ -9,6 +9,84 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The review's fixes kept, no answer moves; one value however its columns split it, with a cell read by the name its link reaches, not kept: 1 answer won and 2 lost on questions never read (the judge half's first answers 189 -> 188), unmarked wrong 243 both; the typed column head's third run not kept (2026-12-06)
+
+- **The review's fixes** (this commit; DECISIONS, same date): a key or a table preparation derived while a Decisions
+  call went unanswered is no longer kept by the workbook's content or stored for the conversation (`engine/llm.py`
+  `unanswered`, `engine/relations.py` `memoized`, `engine/prepared.py` `Preparations.get`); `engine/kb_columns.py`
+  `join_columns` is the one rule for which listed table a column joins, read by the preparation and the datatype
+  readout. Recorded calls never fail and `join_columns` is the preparation's loop moved, so no measured answer can
+  move, and none did. The keep gate against the side-by-side key rule's runs
+  (`regress/sets/gates/2026-12-06-2026-12-06-gate-ab.json`): wtq-fresh3 742 / 742, DataBench training's unread 284 /
+  284, hitab-judge 220 / 220 (engine alone), the judge half's 296 as the Sheets sidebar sends them 190 / 190 first and
+  210 / 210 after the owed retry; 0 won, 0 lost, unmarked wrong 262 / 262. Kept, no accuracy gain claimed. SemTab's
+  Tough Tables as served, unchanged: 351,554 cells right, 51 columns named exactly. Measured on f7bbeb30, the same
+  change on 37220bf0 (not pushed); this commit carries it onto 6e082b43 unchanged.
+- **The typed column head's third run of 2026-12-04** (`training/kb_tables/data/experiments/kbcols-20261203-clean/run3`,
+  no cut under 0.501) in place of run 5, production's, on the same code: FD-0278's preparation 96.0 -> 80.5 s (typing
+  53.7 -> 44.9 s; 26 -> 16 columns typed, 4 -> 3 joined: FAC_PAR_CORP_STATE no longer joins U.S. state); SemTab's
+  Tough Tables as served 351,554 -> 351,975 cells right (+421), columns named 105.6 -> 87.6 (exact 51 -> 30), 791 ->
+  869 s; the judge half's 296 no answer won or lost (190 first, 210 after the retry, both), unmarked wrong 53 -> 54,
+  every Retry clicked 226 -> 224 (`regress/sets/frozen_reads/2026-12-06-gate-ab-head3.json`). Run 3 never fires U.S.
+  state: the names are split by their spelling, and of the fifty states one (Virginia) falls in calibration, so no
+  validation column of them can be drawn and its cut is never. A column of states joins the state table through
+  `state`, the type over it, which fires on fresh dev's columns of state names and of codes at 0.997 to 1.0 (cut
+  0.867); FD-0278's FAC_PAR_CORP_STATE, codes among figures and a title line, it reads at 0.24 where run 5's U.S. state
+  reads 0.979 (`state_head_probe.py`). Not kept: one more answer unmarked wrong, and SemTab's columns named exactly 51
+  -> 30.
+- **Columns of state codes** (the lead of 2026-12-06: fresh dev's CMS navigator workbook FD-0586..0591, USPS codes).
+  Read on the 44 fresh dev questions of the nine workbooks with a column of state codes, as the Sheets sidebar sends
+  them through the served entry, against the same commit and data (`served_runs/2026-12-06-codes-base`, f7bbeb30):
+  the codes already join the state table, through the Decisions API's choice where the vectors leave a cell, so the
+  codes were not the defect. (a) The codes as words of the state vectors (`build_words --state-codes`): the state
+  floor rose 0.89 -> 0.94 and its recall fell to 5 of 197 held names; exact matches alone (`codes-dry2`): first answers
+  32 -> 33 of 44 (FD-0016, a donor question no code touches: a fresh Decisions call), unmarked wrong 6 -> 5; not
+  applied. (b) The state's name reached as a column ("State → name" beside the codes, `names-44`): first answers 32 ->
+  28 (FD-0091, FD-0146, FD-0178, FD-0588 answered "Texas" where the gold and the sheet say "TX"), after the owed retry
+  35 -> 32; not kept. (c) The defect is the reading's: "in Florida" has no cell to match beside "FL", so FD-0587 read
+  the grantees whose names hold "florida". (d) The alias: a cell a place link reads is also read by the name the link
+  reaches ("Florida" reads the cell "FL"), recorded on the table, no column added (`aliases-44`). Alone it moved
+  no first answer (32 -> 32; after the retry 35 -> 34): "in Florida" was then 0.96 on State = 'fl' summed over eight
+  tabs and the family that merges them, 0.134 on the tab asked, and each copy under one half.
+- **One value however its columns or its wording split it** (value identity): the same text in a key and the column it
+  keys into, in a family and the tabs it merges, or in options the value question words alike is one value, its
+  probability pooled and asked once in the value sets. On fresh dev's 248 questions of its 45 workbooks of two tabs or
+  more and the nine with a column of state codes (232 graded), served as the Sheets sidebar sends them, against the
+  base on the same commit and data (`served_runs/2026-12-06-base-248`): identity alone (`identonly-248`) first 170 ->
+  170 (won FD-0474, FD-0586, FD-0628; lost FD-0265, FD-0426, FD-0602), after the owed retry 191 -> 187, unmarked wrong
+  21 -> 21; with the alias (`ident-248`) first 170 -> 171 (the alias's one win over identity alone: FD-0587, read as
+  State is "FL", with a stray condition, the grantee's name holds "of", that drops no line), after the retry 191 -> 189
+  (FD-0240 and FD-0461 marked likely wrong where they were very likely wrong, so no retry is owed), unmarked wrong 21
+  -> 20.
+- **The keep gate** (`regress/sets/gates/2026-12-06-2026-12-06-gate-links.json`): the review's fixes, the alias and
+  value identity on d7fa92b3, run 5's data, against d7fa92b3's runs (`2026-12-06-gate-whole`, the judge half's
+  `gate-whole296`): wtq-fresh3 763 / 763, DataBench training's unread 284 / 284, hitab-judge 229 / 229 (engine alone,
+  no answer won or lost: no link reaches a single table, and value identity moved one mark, wtq-fresh3's unmarked wrong
+  118 -> 117); the judge half's 296 first 189 -> 188 (1 won, 2 lost), after the owed retry 211 -> 210, unmarked wrong
+  52 -> 53. In all 1 won, 2 lost, unmarked wrong 243 / 243: **not kept**, the code is not landed.
+- **Why it lost, on the find half's three** (the probes print each Decisions question's top options): FD-0426, read
+  before as the region and state of the 3 lines with the highest vehicle-miles under "west", right, very likely; with
+  each state's copies pooled, the named states rose over one half and the reading took "Region And State is
+  California or Washington or Wyoming", very likely wrong. FD-0265: the choice took the reversed comparison ("below")
+  at 0.57, likely wrong. FD-0602: the readings reshuffled and the engine asked back (the named measure is not
+  numeric). Each loss is marked. Pooling lifts a heading's members to named values where the question names the
+  heading: that class (a word naming a set of values read as its members) is to be built before the alias is measured
+  again.
+- **The landing replay** (`regress/run_dev_decisions`, the five sets' 1,433 questions, run 5's data, this commit on
+  6e082b43): 1,429 at parity in the first full run. nt-4265 (WikiTableQuestions dev, right in the reference) misses
+  its first call, its workbook shown whole: the same body on this commit, on 6e082b43 and on d7fa92b3, the reference's
+  own commit, with run 5's data or the main checkout's, so the reference's body is not reproduced in this environment
+  whatever the code. FD-0510, FD-0620 and messy31 differed in that run alone: each is at parity replayed by itself on
+  this commit and on 6e082b43, the full fresh dev and messy runs of 6e082b43 and a second of this commit are at parity
+  (622 and 120, 0 missed, 0 mismatched), and FD-0510's reading took the calls recorded on 2026-12-01
+  (`2026-12-01-final-keep-wtq_freshdev`) where the reference holds those of 2026-11-30: their bodies vary with the
+  run's order. This commit acts only where `decide` raises, and a replayed call never does.
+- Records: the served runs `regress/sets/dev_decisions/served_runs/2026-12-06-*` and their calls
+  (`regress/sets/calls/2026-12-06-*`, `regress/sets/retry_calls/2026-12-06-*`), the gates' records and the judge half's
+  totals (`regress/sets/frozen_reads/2026-12-06-gate-{ab,ab-head3,links}.json`), SemTab's calls for run 3
+  (`regress/sets/semtab/calls/2026-12-06-head3-22368.jsonl.gz`); the gate candidate's code (its diff over d7fa92b3,
+  `gate-links-candidate.patch`), the probes and the wrappers in the archive's group `links-20261206`.
+
 ## Releases 61449995 and b046dc57: a small workbook shown whole, served; 61449995's gate lost two answers to a long follow-up revising a decomposed analysis, b046dc57 took them back; every gate answer as 605293b5's but one, now right (2026-12-06)
 
 - **d7fa92b3** (the whole tables, entry below) did not deploy: Cloud Build eacd649a failed its live product suite, which

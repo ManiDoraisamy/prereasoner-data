@@ -662,15 +662,20 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         knowledgebase type}; each composite column's row type, {column: ``read_split``}). Read at preparation.
 
         A column of three or more cells that is no surrogate key (engine/kb_columns.py ``key_role``) and whose distinct
-        cells are CELL_SHARE or more TEXT (``names_entities``) is read by the typed column head (``KbColumns.tables``:
-        the table of the most specific fired type that has one); a column it names no table for joins nothing, and no
-        other model is asked. A composite column it names a table for is read as an SQL row type (``read_split``); one
-        it names none for is not split, its fields qualifying no entity (a hospital report's 66 columns were split for
-        the 7 a table names, 2026-12-02). A column joins the table named only when CELL_SHARE of its distinct cells have
-        a word of that table (engine/kb_columns.py
-        ``shares``): a composite cell by its field of that table where it has one, else by its head field. A
+        cells are CELL_SHARE or more TEXT (``names_entities``) is read by the typed column head, which lists the tables
+        it may join, the likeliest first (``KbColumns.candidates``): the table of the most specific fired type that has
+        one; then the tables of the types under a fired type, by their own sigmoid but whatever it is; then those of
+        the other fired types. A column it lists no table for joins nothing, and no other model is asked. A composite
+        column it lists a table for is read as an SQL row type by the first (``read_split``); one it lists none for is
+        not split, its fields qualifying no entity (a hospital report's 66 columns were split for the 7 a table names,
+        2026-12-02). The column joins the first listed table of which CELL_SHARE of its distinct cells have a word
+        (engine/kb_columns.py ``shares``): a composite cell by its field of that table where it has one, else by its
+        head field. A table under a fired type is so joined on its cells alone, the head's check being the fired type
+        over it: a misspelled or headerless column of cities fires administrative territorial entity and scores city
+        near zero, and trying such a table only at its own sigmoid's half lost SemTab's served cells 351,554 -> 347,932
+        right (spider/results/RESULTS.md, 2026-12-05), while a column of counties is joined to cities the same way. A
         synthesized measure-currency column holds an ISO code the engine wrote, never an entity."""
-        from engine.kb_columns import CELL_SHARE, kb_columns, key_role, names_entities, read_split, sql_type_shares
+        from engine.kb_columns import CELL_SHARE, join_columns, kb_columns, key_role, names_entities, read_split, sql_type_shares
         columns, typing, keys = [], [], []
         for ci, col in enumerate(table["columns"]):
             if is_synthetic_currency_column(col):
@@ -696,23 +701,8 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                     splits[col] = split
         routes, entity_tables = {}, {}
         with request_timing.span("membership"):
-            def member(cell, split, found):
-                """The value of ``cell`` that would be an entity of ``found``: its field of that type, else its head."""
-                field = next((value for kind, value in split.get("qualifiers", {}).get(cell, ()) if kind == found), None)
-                return field or split.get("heads", {}).get(cell, cell)
-            # each column's tables are read the likeliest first, all columns' next ones at once, until one holds half its
-            # cells as words: the first that does is the column's, else its likeliest is recorded as named, unjoined
-            best, pending = {}, {i: list(found) for i, found in decided.items()}
-            while pending:
-                tried = [(i, pending[i].pop(0)) for i in sorted(pending)]
-                shares = reader.shares([([member(cell, splits.get(columns[i][0]) or {}, kind) for cell in columns[i][1]], kind)
-                                        for i, (kind, _score) in tried])
-                for (i, (kind, score)), share in zip(tried, shares):
-                    if i not in best or share >= CELL_SHARE:
-                        best[i] = ("head", kind, score, share)
-                    if share >= CELL_SHARE or not pending[i]:
-                        del pending[i]
-            for i, (source, found, score, share) in sorted(best.items()):
+            fields = {i: splits[columns[i][0]] for i in decided if columns[i][0] in splits}
+            for i, (found, score, share) in sorted(join_columns(reader, columns, decided, fields).items()):
                 col, _cells = columns[i]
                 split = splits.get(col) or {}
                 joined = share >= CELL_SHARE
@@ -722,7 +712,7 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                         routes[(table["name"], col)] = friendly
                 elif joined:
                     entity_tables[col] = found
-                typing.append({"table": table["name"], "column": col, "kind": "knowledgebase_table", "named_by": source,
+                typing.append({"table": table["name"], "column": col, "kind": "knowledgebase_table", "named_by": "head",
                                "table_named": found, "score": None if score is None else round(score, 4),
                                "cell_share": round(share, 4), "joined": joined,
                                "grounded_to": friendly if joined and friendly else found if joined else None,

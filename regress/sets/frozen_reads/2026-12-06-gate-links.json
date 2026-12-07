@@ -1,0 +1,144 @@
+{
+ "calls_batch": "2026-12-06-gate-links-freshjudge-18344",
+ "commit": "d7fa92b31ddea6a375898508e6f00818dceef924",
+ "date": "2026-12-06",
+ "dirty": true,
+ "engine_hash": "fe70eebdd626764dd47a1a9c3419efca05d14715d8561f68277f4bf496fd2e36",
+ "questions": 296,
+ "retry_tokens_sent": [
+  87970,
+  17132
+ ],
+ "seconds": 3017.9,
+ "set": "fresh_judge",
+ "tag": "gate-links",
+ "totals": {
+  "clicked_right": 226,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 53
+   },
+   "other": {
+    "n": 228,
+    "right": 157
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 286,
+    "right": 210
+   },
+   "asked": {
+    "n": 4,
+    "right": 0
+   },
+   "error": {
+    "n": 6,
+    "right": 0
+   }
+  },
+  "final_right": 210,
+  "first": {
+   "answer": {
+    "n": 288,
+    "right": 188
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 7,
+    "right": 0
+   }
+  },
+  "first_right": 188,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 37
+   },
+   "comparison": {
+    "n": 28,
+    "right": 19
+   },
+   "date_period": {
+    "n": 13,
+    "right": 12
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 32
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 60
+   },
+   "group_by": {
+    "n": 6,
+    "right": 6
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 26
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 17
+   }
+  },
+  "level": {
+   "None": {
+    "n": 7,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 165,
+    "right": 116
+   },
+   "likely_wrong": {
+    "n": 34,
+    "right": 12
+   },
+   "very_likely_correct": {
+    "n": 61,
+    "right": 57
+   },
+   "very_likely_wrong": {
+    "n": 29,
+    "right": 3
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 267,
+    "right": 185
+   },
+   "True": {
+    "n": 29,
+    "right": 25
+   }
+  },
+  "route": {
+   "None": {
+    "n": 6,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 289,
+    "right": 188
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}

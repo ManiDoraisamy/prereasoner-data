@@ -106,7 +106,9 @@ def memoized(kind, key, compute, cells):
     """``compute()``, or within `request_memo` the result an equal ``key()`` of the same kind already computed,
     in this request or one before it (``cells``: how many cells of tables the result holds, for the process's
     bound). A key that cannot be hashed (an unhashable cell) computes afresh. A result is shared: callers do not
-    change it."""
+    change it. A result computed while a Decisions call went unanswered (engine/llm.py ``unanswered``: a key left
+    unasked) stands for its own request alone: a later request computes it again."""
+    from engine.llm import unanswered
     memo = _MEMO.get()
     if memo is None:
         return compute()
@@ -118,8 +120,10 @@ def memoized(kind, key, compute, cells):
     if found is _MISSING:
         found = _kept(slot)
         if found is _MISSING:
+            before = unanswered()
             found = compute()
-            _keep(slot, found, cells)
+            if unanswered() == before:
+                _keep(slot, found, cells)
         memo[slot] = found
     return found
 

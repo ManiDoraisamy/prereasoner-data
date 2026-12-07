@@ -1,0 +1,144 @@
+{
+ "calls_batch": "2026-12-06-gate-ab-freshjudge-22876",
+ "commit": "f7bbeb30aa44833a75b4fe51c08726bddde91bca",
+ "date": "2026-12-06",
+ "dirty": false,
+ "engine_hash": "102c4c43fb2cd942d74c8758eccb8f25906d58d42680fe5a9777b2145e6a2507",
+ "questions": 296,
+ "retry_tokens_sent": [
+  109285,
+  12841
+ ],
+ "seconds": 3903.7,
+ "set": "fresh_judge",
+ "tag": "gate-ab",
+ "totals": {
+  "clicked_right": 226,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 51
+   },
+   "other": {
+    "n": 228,
+    "right": 159
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 286,
+    "right": 210
+   },
+   "asked": {
+    "n": 4,
+    "right": 0
+   },
+   "error": {
+    "n": 6,
+    "right": 0
+   }
+  },
+  "final_right": 210,
+  "first": {
+   "answer": {
+    "n": 288,
+    "right": 190
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 7,
+    "right": 0
+   }
+  },
+  "first_right": 190,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 35
+   },
+   "comparison": {
+    "n": 28,
+    "right": 20
+   },
+   "date_period": {
+    "n": 13,
+    "right": 12
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 32
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 61
+   },
+   "group_by": {
+    "n": 6,
+    "right": 6
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 26
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 17
+   }
+  },
+  "level": {
+   "None": {
+    "n": 7,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 172,
+    "right": 122
+   },
+   "likely_wrong": {
+    "n": 33,
+    "right": 12
+   },
+   "very_likely_correct": {
+    "n": 56,
+    "right": 53
+   },
+   "very_likely_wrong": {
+    "n": 28,
+    "right": 3
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 268,
+    "right": 187
+   },
+   "True": {
+    "n": 28,
+    "right": 23
+   }
+  },
+  "route": {
+   "None": {
+    "n": 6,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 289,
+    "right": 190
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}

@@ -5,6 +5,28 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## What a failed Decisions call left out serves its own request alone; one join rule for serving and the datatype readout (2026-12-06)
+
+A review of the keys, joins and typed column head (2026-12-06) found two defects of ownership and one of caching.
+
+- **A result read from an unanswered call is not kept.** A key's or a cell's Decisions question that fails reads as no
+  answer (`engine/relations.py` `decide_keys`, `engine/kb_columns.py` `decide_cells`): the child stays keyless, the
+  cell matches no word and its column can fall under half and miss its table. The process kept that keyless result by
+  the workbook's content (`memoized`), and the conversation stored that table's preparation
+  (`chat.prepared_table`), so one workbook had other links on another instance and on every later question there,
+  with no mark. `engine/llm.py` counts the calls it leaves unanswered (`unanswered`); a result derived while the count
+  rose serves its own request and is derived again by the next (`memoized`, `Preparations.get`). A call another
+  request left unanswered meanwhile counts too: that result is only derived again. Recorded calls never fail, so no
+  measured answer moves; tests/test_compose.py and tests/test_concurrent_requests.py fail on the old code.
+- **One join rule.** `engine/dimension.py` (POST /api/dimension) re-implemented the preparation's choice of a
+  column's table with a share of its own, its composite cells read whole. Both now call
+  `engine/kb_columns.py` `join_columns`: the first listed table of which half the column's cells are words, a
+  composite cell by its field of that table. The readout still asks no outside model (its share is by meaning
+  alone), and no served answer reads it.
+- **The documents say what the code does.** `_route_table`, `kb_columns`' module, docs/ARCHITECTURE.md and
+  regress/run_semtab.py described a column joining only its most specific fired type's table; the code tries the
+  tables under a fired type too, whatever their own sigmoid (the entry below says why it stays).
+
 ## A long question that revises a decomposed analysis is decomposed again (2026-12-06)
 
 Release 61449995's Chrome gate, both passes: after "Find the top 2 products by revenue and the top 3 customers by

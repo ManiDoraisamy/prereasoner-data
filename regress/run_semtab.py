@@ -3,9 +3,10 @@ knowledgebase join as served, scored by SemTab 2020's own precision, recall and 
 ``semtab_cea_score``, ``semtab_cta_score``).
 
 Each table is read as a client's CSV gives it (engine/tables.py csv_table, normalize_tables) and prepared as serving
-prepares a request's table (engine/knowledge_query.py KnowledgeQuery.prepare_table): the typed column head names
-each column's table (engine/kb_columns.py KbColumns.tables: that of the most specific type it fires that has one),
-the column joins that table when half its cells have a word of it (``shares``), and each cell of a
+prepares a request's table (engine/knowledge_query.py KnowledgeQuery.prepare_table): the typed column head lists
+each column's tables (engine/kb_columns.py KbColumns.candidates: that of the most specific type it fires that has one,
+then those of the types under a fired type, then those of the other fired types), the column joins the first of them
+half of whose cells have a word of it (``join_columns``, ``shares``), and each cell of a
 joined column takes its word (``match``: nearest by meaning, else the Decisions API's choice among its nearest
 entities) and the knowledgebase rows that word names (engine/entities.py _nearest_rows, engine/knowledge_query.py
 _resolve_world_qids).

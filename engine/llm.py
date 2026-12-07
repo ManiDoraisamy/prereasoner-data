@@ -228,17 +228,40 @@ def write_query(system: str, prompt: str) -> WrittenQuery:
                         int(usage.get("candidatesTokenCount") or 0) + int(usage.get("thoughtsTokenCount") or 0))
 
 
+# The Decisions calls this process has left unanswered (``decide`` raised LLMUnavailable). A caller that reads a failed
+# call as "no answer" (a key's or a cell's question, engine/relations.py decide_keys, engine/kb_columns.py decide_cells)
+# derives a result its request alone may use: the process kept a workbook's keyless result by its content and a
+# conversation stored a table's preparation without the cells the call left out, so one workbook got other links on
+# another instance and every later question on this one, unmarked (review of 2026-12-06). What was derived while the
+# count rose is neither kept nor stored (engine/relations.py memoized, engine/prepared.py Preparations.get), and the next
+# request asks again. A call another request left unanswered meanwhile counts too: that result is derived again.
+_UNANSWERED = [0]
+_UNANSWERED_LOCK = threading.Lock()
+
+
+def unanswered() -> int:
+    """How many Decisions calls this process has left unanswered so far."""
+    with _UNANSWERED_LOCK:
+        return _UNANSWERED[0]
+
+
 def decide(state: dict, questions: dict) -> Decision:
     """One closed-choice call: ``questions`` maps a name to {"instructions", "criteria": {option: description}}.
-    Returns each question's probabilities over exactly its options. Raises LLMUnavailable and nothing else."""
-    payload = decisions_payload(state, questions)
-    answer = DECISIONS_TRANSPORT(payload)
-    fields = {}
-    for name, question in questions.items():
-        probabilities = ((answer.get("answers") or {}).get(name) or {}).get("probabilities")
-        if not isinstance(probabilities, dict) or set(probabilities) != set(question["criteria"]):
-            raise LLMUnavailable(f"Decisions answer for {name} does not hold its options")
-        fields[name] = {option: float(value) for option, value in probabilities.items()}
+    Returns each question's probabilities over exactly its options. Raises LLMUnavailable and nothing else, and counts
+    each call it leaves unanswered (``unanswered``)."""
+    try:
+        payload = decisions_payload(state, questions)
+        answer = DECISIONS_TRANSPORT(payload)
+        fields = {}
+        for name, question in questions.items():
+            probabilities = ((answer.get("answers") or {}).get(name) or {}).get("probabilities")
+            if not isinstance(probabilities, dict) or set(probabilities) != set(question["criteria"]):
+                raise LLMUnavailable(f"Decisions answer for {name} does not hold its options")
+            fields[name] = {option: float(value) for option, value in probabilities.items()}
+    except LLMUnavailable:
+        with _UNANSWERED_LOCK:
+            _UNANSWERED[0] += 1
+        raise
     return Decision(fields, int(answer.get("tokens") or 0))
 
 def _client():
