@@ -149,11 +149,37 @@ def test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes():
                 os.environ["PREREASONER_DATA_DIR"] = held_env
 
 
+def test_a_model_alone_reads_each_question_on_its_own_payload():
+    """The models' columns (run_frontier, run_reader) read what the engine reads: a question of our own sets on its own
+    payload (under the sidebar's, its own tab in view first), not its workbook's first question's (the 2026-12-08
+    review: 17 of fresh dev's 622 questions are on a tab the first question's eight tabs do not hold). A public set's
+    questions share their one table, read once; a refused workbook refuses each of its questions."""
+    from types import SimpleNamespace
+
+    reads = []
+
+    def read(item):
+        reads.append(item.id)
+        if item.book == "refused":
+            raise ValueError("over the limit")
+        return [{"name": f"tab of {item.id}"}]
+
+    own = [SimpleNamespace(id=f"fd/FD-{n}", book="w") for n in (1, 2)]
+    got = list(public.item_payloads(own, read))
+    assert [tables[0]["name"] for _, tables, _ in got] == ["tab of fd/FD-1", "tab of fd/FD-2"] and reads == ["fd/FD-1", "fd/FD-2"]
+    reads.clear()
+    shared = [SimpleNamespace(id=f"nu-{n}", book="csv/1.csv") for n in (1, 2)]
+    got = list(public.item_payloads(shared, read))
+    assert reads == ["nu-1"] and got[0][1] is got[1][1], "a public set's table is read once"
+    refused = list(public.item_payloads([SimpleNamespace(id="nu-3", book="refused"), SimpleNamespace(id="nu-4", book="refused")], read))
+    assert all(tables is None and isinstance(error, ValueError) for _, tables, error in refused)
+
+
 TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
          test_the_judge_half_is_counted_from_two_reads, test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
          test_what_production_serves_is_reported, test_the_hash_covers_the_data_files_the_engine_loads,
-         test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes]
+         test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes, test_a_model_alone_reads_each_question_on_its_own_payload]
 
 
 def main():

@@ -517,12 +517,36 @@ def items_of(name: str, size: int | None, skip: int) -> tuple[list, dict, dict]:
     raise SystemExit(f"unknown set {name}")
 
 
+def own_upload(item) -> str | None:
+    """How a client sends the workbook of a question of our own sets (OWN_SETS, FROZEN_UPLOADS), or None for a public
+    set's question."""
+    return next((upload for prefix, upload in (*OWN_SETS.values(), *FROZEN_UPLOADS.items()) if item.id.startswith(prefix)), None)
+
+
+def item_payloads(group, read=None):
+    """Each question of one workbook with the tables a client sends with it (raw_tables) and None, or None and the error
+    that refused them. A question of our own sets carries its own payload: under the sidebar's, its own tab in view
+    first, as the engine reads it (until 2026-12-08 a model alone read every question on its workbook's first
+    question's payload, so a question on a later tab could be missing its tab: the 2026-12-08 review). A public set's
+    questions share their workbook's one table."""
+    read = read or raw_tables
+    held = {}
+    for item in group:
+        key = item.id if own_upload(item) is not None else item.book
+        if key not in held:
+            try:
+                held[key] = (read(item), None)
+            except Exception as error:     # a workbook the clients refuse (a worksheet over their limits): no model reads it
+                held[key] = (None, error)
+        yield (item, *held[key])
+
+
 def raw_tables(item) -> list[dict]:
     """The question's table as its dataset ships it, one SQL table: a DataBench dataset's all.parquet named by its tab,
     or a WikiTableQuestions csv named "table"; a blank header is "column N", a repeated one "name (2)". A workbook of
     our own sets (OWN_SETS): the tables a client sends for it, one per worksheet."""
     import csv
-    own = next((upload for prefix, upload in (*OWN_SETS.values(), *FROZEN_UPLOADS.items()) if item.id.startswith(prefix)), None)
+    own = own_upload(item)
     if own is not None:     # a workbook of ours: its worksheets as a client sends them, each one table under its first line
         import regress.run_dev_decisions as dev
         return [{"name": table["name"], "columns": table["columns"], "rows": table["rows"]} for table in dev.tables_of(item, own)]
@@ -699,17 +723,15 @@ def run_frontier(system: str, items, sink, done, ledger: Ledger, batch: str, thr
         for group in groups.values():
             if ledger.stopped:
                 break
-            try:
-                tables = raw_tables(group[0])
-            except Exception as error:     # a workbook the clients refuse (a worksheet over their limits): no model reads it
-                for item in group:
+            for item, tables, error in item_payloads(group):
+                if error is not None:
                     sink.write(json.dumps({"id": item.id, "book": item.book, "question": item.question, "outcome": "refused", "right": False,
                                            "error": f"{type(error).__name__}: {str(error)[:200]}"}, ensure_ascii=False) + "\n")
-                sink.flush()
-                continue
-            pending.extend((item, pool.submit(one, item, tables)) for item in group)
-            while len(pending) > threads * 3:
-                keep(*pending.pop(0))
+                    sink.flush()
+                    continue
+                pending.append((item, pool.submit(one, item, tables)))
+                while len(pending) > threads * 3:
+                    keep(*pending.pop(0))
         while pending:
             keep(*pending.pop(0))
 
@@ -733,17 +755,18 @@ def run_reader(system: str, items, sink, done, ledger: Ledger, batch: str, threa
                 print(f"{system} {count[0]} done, {round(time.time() - started)}s, spend ${ledger.total():.2f}", flush=True)
 
     def group(items_of_book) -> None:
-        try:
-            text = read_tables_text(raw_tables(items_of_book[0]))
-        except Exception as error:     # a workbook the clients refuse: no model reads it
-            for item in items_of_book:
-                write({"id": item.id, "book": item.book, "question": item.question, "outcome": "refused", "right": False,
-                       "error": f"{type(error).__name__}: {str(error)[:200]}"})
-            return
-        estimate = round(len(text) / READ_CHARS_PER_TOKEN)
-        for item in items_of_book:
+        texts = {}
+        for item, tables, error in item_payloads(items_of_book):
             if ledger.stopped:
                 return
+            if error is not None:     # a workbook the clients refuse: no model reads it
+                write({"id": item.id, "book": item.book, "question": item.question, "outcome": "refused", "right": False,
+                       "error": f"{type(error).__name__}: {str(error)[:200]}"})
+                continue
+            if id(tables) not in texts:
+                texts[id(tables)] = (tables, read_tables_text(tables))
+            text = texts[id(tables)][1]
+            estimate = round(len(text) / READ_CHARS_PER_TOKEN)
             clock = time.perf_counter()
             row = {"id": item.id, "book": item.book, "question": item.question, "estimated_tokens": estimate}
             if estimate > READ_TOKENS:
