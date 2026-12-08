@@ -176,7 +176,6 @@ def ledger_of(world, capture, recorded, book, tables, as_of, verdicts) -> tuple[
                                     "score": record.get("score"),
                                     "cell_share": record.get("cell_share"), "joined": bool(record.get("joined")),
                                     "grounded_to": record.get("grounded_to"), "row_type": record.get("row_type"),
-                                    "low_cuts": sorted(t for t in fired if cut[t] < 0.5),
                                     "place": None if place is None else {"type": place.world_type, "cells": place.cells, "matched": place.matched},
                                     "entity": None if entity is None else {"label": entity.label, "table": entity.entity_table,
                                                                            "matched": entity.matched}})
@@ -254,7 +253,6 @@ def summary_of(books: int, columns: list[dict], keys: list[dict], answers: list[
         "joined_named_by": dict(Counter(c.get("named_by") or "head" for c in joined)),
         "distinct_columns": len(distinct), "distinct_joined": sum(c["joined"] for c in distinct.values()),
         "joined_by_table": dict(Counter(c["grounded_to"] for c in joined).most_common()),
-        "joined_on_a_cut_under_half": sum(bool(c["low_cuts"]) and c["table_named"] is not None for c in joined),
         "keys": len(keys), "keys_by": dict(Counter(k["by"] for k in keys)),
         "keys_judged": dict(Counter(k["verdict"] or "unjudged" for k in keys)),
         "answers_on_linked_workbooks": compared(answers),

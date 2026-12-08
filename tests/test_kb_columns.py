@@ -229,6 +229,31 @@ def test_the_head_names_a_table_only_at_its_threshold():
     assert named[1] == (None, 0.0), named
 
 
+def test_a_type_fires_at_one_half_whatever_its_fitted_cut():
+    """The head in production holds cuts down to 3.7e-25: element's, 4.1e-13, fired element on the demo's customer
+    tier (Bronze, Gold, Silver) at a sigmoid of 5e-6, and the tier joined the chemical elements (2026-12-08). A type
+    fires at its cut, one half at least (engine/type_order.py fires_at): under one half the column is more likely not
+    the type. A cut over one half stands as fitted."""
+    from engine.type_order import fires_at
+    with tempfile.TemporaryDirectory() as folder, _Installed():
+        data = _data(Path(folder))
+        meta = json.loads((data / "kb_table_head.json").read_text(encoding="utf-8"))
+        meta["thresholds"] = {"country": 4.1e-13, "human": 0.9}
+        (data / "kb_table_head.json").write_text(json.dumps(meta), encoding="utf-8")
+        weight = np.zeros((4, 2), dtype=np.float32)
+        weight[3, 0] = 25.0                   # the cities' text scores country sigmoid(25 - 24.5) = .62; the customers' 6e-6
+        np.savez(data / "kb_table_head.npz", weight=weight, bias=np.array([-24.5, -50.0], dtype=np.float32))
+        columns = kb.KbColumns(data)
+        scores = columns.scores([("Customer", ["Ava", "Ben", "Cleo"])])[0]
+        assert 1e-6 < scores["country"] < 1e-5, scores
+        assert columns.fired([("Customer", ["Ava", "Ben", "Cleo"])]) == [{}]
+        assert columns.candidates([("Customer", ["Ava", "Ben", "Cleo"])]) == [[]]
+        assert columns.types_of([("Customer", ["Ava", "Ben", "Cleo"])]) == [None]
+        assert columns.leans([("Customer", ["Ava", "Ben", "Cleo"])]) == [{}]
+        assert columns.types_of([("Ville", ["Paris", "Lyon"])]) == ["country"]
+    assert fires_at(4.1e-13) == 0.5 and fires_at(0.97) == 0.97
+
+
 def test_a_column_takes_the_most_specific_type_that_fires():
     """'Herculano Borges; Hermann Helewegh' fires human and politician: politician lies under human, so the column is a
     politician's. Between unrelated types the higher sigmoid names it."""
@@ -341,8 +366,8 @@ def test_a_column_the_head_leans_on_is_asked_of_the_decisions_api():
 
 
 def test_the_head_leans_to_a_type_under_its_cut_at_one_half_or_more():
-    """``leans``: the types with a table whose sigmoid is LEAN or more and under the type's cut. A type that fires is
-    no lean, and a type with no table (human here) is never one."""
+    """``leans``: the types with a table whose sigmoid is LIKELY (one half) or more and under the type's cut. A type
+    that fires is no lean, and a type with no table (human here) is never one."""
     with tempfile.TemporaryDirectory() as folder, _Installed():
         data = _data(Path(folder))
         meta = json.loads((data / "kb_table_head.json").read_text(encoding="utf-8"))
@@ -1179,8 +1204,8 @@ def test_the_links_ledger_reads_every_answer_its_links_can_move_alike_on_both_si
 
     flagged = {"label": "flagged_right", "listed_answer": ["7"], "listed_right": [True], "choose_p": {"r00": 0.6}}
     assert right_of(flagged) is True and right_of({"first_right": False}) is False and right_of({"miss": True}) is None
-    columns = [{"book": "b", "tab": "T", "column": "City", "joined": True, "grounded_to": "city", "table_named": "city", "low_cuts": []},
-               {"book": "b", "tab": "T", "column": "Note", "joined": False, "grounded_to": None, "table_named": None, "low_cuts": []}]
+    columns = [{"book": "b", "tab": "T", "column": "City", "joined": True, "grounded_to": "city", "table_named": "city"},
+               {"book": "b", "tab": "T", "column": "Note", "joined": False, "grounded_to": None, "table_named": None}]
     records = {"q1": {"read_as": "the total of Sales where City → country is France", "first_right": True},
                "q2": {"read_as": "the number of lines where Store is Lyon", "first_right": False}}
     linkless = {"q1": flagged, "q2": {"label": "asked", "listed_answer": ["3", "4"], "listed_right": [False, True],
@@ -1208,6 +1233,7 @@ TESTS = [
     test_a_floor_is_its_tables_own,
     test_a_cells_nearest_word_is_computed_once,
     test_the_head_names_a_table_only_at_its_threshold,
+    test_a_type_fires_at_one_half_whatever_its_fitted_cut,
     test_a_column_takes_the_most_specific_type_that_fires,
     test_a_column_joins_when_both_checks_pass,
     test_a_column_the_head_leans_on_is_asked_of_the_decisions_api,

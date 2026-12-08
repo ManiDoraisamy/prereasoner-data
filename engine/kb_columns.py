@@ -6,7 +6,8 @@ A column joins knowledgebase table T when both of two checks pass:
 1. Named dimensions. The typed column head, one sigmoid per user-defined type of the knowledgebase (54: city, country,
    U.S. state, human, politician, business, sports team ...; engine/data/kb_table_head.npz, its types, thresholds,
    order and tables in kb_table_head.json; training/kb_tables), reads the column's header and a sample of its cells as
-   one text (``typing_text``: a composite cell by its head field) and fires every type at or over its threshold. The
+   one text (``typing_text``: a composite cell by its head field) and fires every type at or over its threshold, one
+   half at least (engine/type_order.py ``fires_at``: a sigmoid under one half fires nothing, whatever the fit's cut). The
    column's type is the most specific fired type (``most_specific``: politician, not human). The tables it may join are
    listed the likeliest first (``KbColumns.candidates``): that of the most specific fired type that has one, then those
    of the types under a fired type, whatever their own sigmoid, then those of the other fired types; it joins the first
@@ -14,7 +15,7 @@ A column joins knowledgebase table T when both of two checks pass:
    it: a misspelled or headerless column of cities fires administrative territorial entity alone, and a column of
    counties joins the cities so (spider/results/RESULTS.md, 2026-12-05). The head decides first; the Decisions API is
    its fallback where it is unsure: a column it lists no table for but leans to (``leans``: a type with a table at a
-   sigmoid of LEAN or more, under the type's cut, more likely than not and short of the precision it fires at) is
+   sigmoid of LIKELY or more, under the type's cut, more likely than not and short of the precision it fires at) is
    asked of the API, which names the column's type among every type with a table and none (``decide_types``); the
    column is listed that type's table when the API names one the head leans to, the two readers agreeing. Over the
    frozen test columns (regress/sets/kb_types, the API's recorded answers) this names 8 more right and 1 wrong with the
@@ -58,7 +59,7 @@ from engine.config import DATA_DIR
 from engine.embeddings import normalize_surface, same_name
 from engine.sheet.names import P_DAY, P_MONTH
 from engine.sheet.values import _TIME_MARK, parse_number, parse_period
-from engine.type_order import most_specific
+from engine.type_order import LIKELY, fires_at, most_specific
 
 HEAD_TOKENS = 128          # tokens of a column's text the head reads (as it was fitted: training/kb_tables/typed_head.py)
 SAMPLE_CELLS = 12          # distinct cells of a column its text shows
@@ -78,7 +79,6 @@ SPLIT_LEAST = 3            # distinct cells a written form must hold for the col
 SPLIT_FORMS = 4            # the written forms of a column read for a split, the most cells first
 KEY_SHARE = 0.9            # the share of a surrogate key's cells that are codes
 CANDIDATE_TABLES = 4       # the knowledgebase tables a column's join is read on at most, the likeliest first
-LEAN = 0.5                 # a type's sigmoid the head leans to it at, under its cut: more likely than not
 TYPE_BATCH = 30            # columns one Decisions call asks the type of
 SCORED_TEXTS = 4_096       # column texts whose sigmoids a process keeps (``scores``)
 SQL_TYPES = ("INTEGER", "NUMERIC", "DATE", "TIMESTAMP", "BOOLEAN", "TEXT")
@@ -309,7 +309,7 @@ class KbColumns:
         self.types: list[str] = list(meta["types"])
         self.weight = head["weight"].astype(np.float32)
         self.bias = head["bias"].astype(np.float32)
-        self.thresholds = np.array([meta["thresholds"][name] for name in self.types], dtype=np.float32)
+        self.thresholds = np.array([fires_at(meta["thresholds"][name]) for name in self.types], dtype=np.float32)
         self.under: dict[str, list[str]] = {t: list(meta["hierarchy"].get(t, ())) for t in self.types}
         self.table_of: dict[str, str] = dict(meta["tables"])          # a type -> the knowledgebase table of its words
         words = json.loads((data / WORDS.name / "words.json").read_text(encoding="utf-8"))
@@ -390,9 +390,9 @@ class KbColumns:
 
     def leans(self, header_cells: list[tuple[str, list]]) -> list[dict[str, float]]:
         """For each (header, cells): the types with a table the head leans to without firing them, each with its sigmoid:
-        LEAN or more, under the type's cut. A column of 'Gondwana; Laurasia' may score city .6 under city's cut .9."""
+        LIKELY or more, under the type's cut. A column of 'Gondwana; Laurasia' may score city .6 under city's cut .9."""
         return [{t: score for t, score in row.items()
-                 if t in self.table_of and LEAN <= score < self.thresholds[self.types.index(t)]}
+                 if t in self.table_of and LIKELY <= score < self.thresholds[self.types.index(t)]}
                 for row in self.scores(header_cells)]
 
     def tables(self, header_cells: list[tuple[str, list]]) -> list[tuple[str | None, float]]:

@@ -601,8 +601,9 @@ only when two checks pass:
    tables in `kb_table_head.json`) is one sigmoid per user-defined type of the knowledgebase (54: city, country,
    U.S. state, human, politician, business, sports team ...), a linear layer on bge-m3's vector of the column's header
    and twelve of its cells, a composite cell read by its head field ("Rock Island County, Illinois" is a county). A
-   type fires at or over its threshold; the column's type is the most specific fired type (politician, not human:
-   `engine/type_order.py`). The tables T may be are listed the likeliest first (`KbColumns.candidates`): the most
+   type fires at or over its threshold, one half at least (`engine/type_order.py` `fires_at`: the head in production
+   was fitted with 24 of its 54 cuts under one half, element's at 4e-13, and such a type fired on every column); the
+   column's type is the most specific fired type (politician, not human: `engine/type_order.py`). The tables T may be are listed the likeliest first (`KbColumns.candidates`): the most
    specific fired type's that has one, then those of the types under a fired type whatever their own sigmoid, then the
    other fired types'; the column joins the first whose words pass check 2 (`join_columns`). For a table under a fired
    type the head's check is the fired type over it: a misspelled or headerless column of cities fires administrative

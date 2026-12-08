@@ -69,7 +69,7 @@ def test_a_type_never_fires_under_one_half():
     assert cuts.cut(scores, labels, np.ones(55), 0.95) == 0.99            # not 1e-20, where the last three lie
     assert cuts.cut(scores[12:], labels[12:], np.ones(43), 0.95) == cuts.NEVER
     assert cuts.cut(np.array([0.9] * 9), np.ones(9), np.ones(9), 0.95) == cuts.NEVER      # nine right: too few
-    assert cuts.FLOOR == 0.5 and np.exp(-cuts.CLIP) > 7.75e-28
+    assert cuts.LIKELY == 0.5 and np.exp(-cuts.CLIP) > 7.75e-28
 
 
 def test_a_types_precision_is_the_one_under_which_real_columns_are_typed_best():

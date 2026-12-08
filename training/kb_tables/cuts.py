@@ -1,25 +1,27 @@
 """The score each type of the typed column head fires at (training/kb_tables/typed_head.py chooses them on its
 validation columns with ``choose``; training/kb_tables/promote.py refuses a head whose cuts break the floor).
 
-A cut is the lowest score, FLOOR at least, at which a precision of the validation columns at or over it are the type's,
+A cut is the lowest score, one half at least (engine/type_order.py LIKELY), at which a precision of the validation columns at or over it are the type's,
 with FIRES_LEAST of them right. Without the floor the lowest such score lay wherever the last validation column of the
 type happened to score, however near zero: bank's was 7.75e-28 on the first audited set, under the least value
 serving's clipped sigmoid can give (CLIP), so bank fired on every column as served, while the scores kept in half
 precision hid it from the gates; the head in production had cuts at 3.7e-25, 1e-19 and 5.7e-13 (2026-12-03). A sigmoid
-under one half says the column is more likely not the type: it never fires."""
+under one half says the column is more likely not the type: it never fires, and serving reads any cut so
+(engine/type_order.py fires_at)."""
 from __future__ import annotations
 
 import numpy as np
 
+from engine.type_order import LIKELY
+
 FIRES_LEAST = 10           # right validation columns a type's cut must hold
-FLOOR = 0.5                # the least score any type fires at
 PRECISIONS = (0.95, 0.9, 0.85, 0.8)     # the precisions a type's cut may keep, the highest first (``choose``)
 CLIP = 60.0                # serving clips a logit to this before its sigmoid (engine/kb_columns.py KbColumns.scores)
 NEVER = 1.01               # the cut of a type that never fires
 
 
 def cut(scores: np.ndarray, labels: np.ndarray, weights: np.ndarray, target: float) -> float:
-    """The lowest score, FLOOR at least, at which ``target`` of the columns at or over it, each by its weight, are the
+    """The lowest score, LIKELY at least, at which ``target`` of the columns at or over it, each by its weight, are the
     type's, with FIRES_LEAST of them right; NEVER when none is: a type its validation shows too few columns of never
     fires (a cut read on three columns of polling organizations was 0.003, and it fired on every column of brands)."""
     if not len(scores):
@@ -28,7 +30,7 @@ def cut(scores: np.ndarray, labels: np.ndarray, weights: np.ndarray, target: flo
     right_weight = np.cumsum((labels * weights)[order])
     precision = right_weight / np.cumsum(weights[order])
     right = np.cumsum(labels[order])
-    ok = np.nonzero((precision >= target) & (right >= FIRES_LEAST) & (scores[order] >= FLOOR))[0]
+    ok = np.nonzero((precision >= target) & (right >= FIRES_LEAST) & (scores[order] >= LIKELY))[0]
     return float(scores[order[ok.max()]]) if len(ok) else NEVER
 
 

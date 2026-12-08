@@ -9,6 +9,49 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## No type fires under one half, whatever the fit's cut: the demo's customer tier no longer joins the chemical elements; kept as a correctness hardening, not an accuracy gain (no answer moved on any set never read; served SemTab 13 fewer columns named, precision 28.3% -> 29.1%, every cell and join unchanged) (2026-12-08)
+
+The change (DECISIONS.md, "No type fires under one half, whatever the fit's cut"): `engine/type_order.py` `fires_at`,
+a type's fitted cut and one half at least, the one floor serving, the fit's cuts, the promotion's check and the offline
+evaluation read. The head in production holds 24 of its 54 cuts under one half (element's 4.1e-13), and the demo's
+customer tier (Bronze, Gold, Silver) scored element 5e-6: it joined the elements, and the element's reach (23d59bef)
+offered "tier → atomic number", "tier → mass" and "tier → symbol" on three demo workbooks.
+
+The keep gate against main's landed engine (the c10-3b runs, engine 0dae076d…), on questions never read
+(`regress/sets/gates/2026-12-08-2026-12-08-cloud-c14-floor.json`, engine 7bb65d4a…):
+
+| set | base | candidate | won | lost | unmarked wrong |
+|---|---|---|---|---|---|
+| wtq-fresh3 (1,000) | 762 | 762 | 0 | 0 | 120 -> 120 |
+| DataBench training's unread (368) | 284 | 284 | 0 | 0 | 50 -> 50 |
+| hitab-judge (296) | 229 | 229 | 0 | 0 | 23 -> 23 |
+| the judge half (296), first answers | 192 | 192 | 0 | 0 | 52 -> 52 |
+| the judge half, after the owed retry | 215 | 215 | | | |
+
+Verdict "kept, no accuracy gain claimed" (the judge half's read `regress/sets/frozen_reads/2026-12-08-c14-floor.json`,
+seven new bodies in `regress/sets/calls/2026-12-08-c14-floor-freshjudge-41772.jsonl.gz`).
+
+Served SemTab (`regress.run_semtab`, 180 tables, against the landed tree c13's own run the same evening): the columns
+the head names 389 -> 376 (exact 54 -> 52, score 110.0 -> 109.4, precision 28.3% -> 29.1%, F1 0.237 -> 0.239); the
+joined columns (212, score 41.8) and the cells (351,719 right of 364,749 annotated; given the table 189,361 of
+194,444) unchanged (`regress/sets/semtab/calls/2026-12-08-floor-c14-46160.jsonl.gz`). On the frozen typed-head test
+columns (`training/kb_tables/typed_eval.py`, the head in production's recorded scores): wrong types SemTab concrete 59
+-> 53 and abstract 215 -> 210, headerless 69 -> 64, types fired on columns judged none 242 -> 208; right types SemTab
+concrete 158 -> 154, the judged real-workbook columns 56 -> 54, headerless 364 -> 366. Those scores are half precision,
+which hides a cut under 6e-8 (DECISIONS.md).
+
+Landing gates on the tree landed: the keyed offline regression passed (9 passed, 4 known limitations; its world tier
+skipped); the hermetic `tests.run_all` as CI runs it, 46 suites passed (the tests that need the model bundle skipped,
+as in CI); `tests.test_compose` 49 passed; through the served entry on the live knowledgebase, `tests.test_datasets`
+passed with every one of its answers as the landed tree's (its 14 `chat:` follow-ups are the Chrome gate's),
+`tests.test_geo` 71 of 71, `tests.test_world` 88 of 88. The demo, recorded and kept with the change: every label as
+before (86 right, 1 flagged right, 4 asked of 91; 87 picked, 0 won, 0 lost, none wrong unwarned); 14 listings differ,
+the tier's three workbooks (customer-orders, customers-orders, orders-tiers) no longer listing the element's readings;
+seven questions on two workbooks sent new bodies (`regress/sets/calls/2026-12-08-demo-keep-c14-demo-55440.jsonl.gz`),
+their columns' words checks now asking the bank table: procurement's "Limited" and "Ltd", and catering's events, which
+fired organism (0.493 over its fitted 0.328) and now fire business alone (0.998, the head's own error). Their answers
+are unchanged.
+
 ## No question's word routes it to the world, and a reached number the sheet measures itself is not offered: kept by the owner as a correctness hardening, not an accuracy gain; the keep gate does not keep it (the judge half's first answers 191 -> 192, 3 won and 2 lost; after the owed retry 217 -> 215; unmarked wrong 51 -> 52; the cloud sets unchanged) (2026-12-08)
 
 The change (DECISIONS.md, the two entries of 2026-12-08 on the world route and on reached measures): the word lists

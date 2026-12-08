@@ -1,0 +1,144 @@
+{
+ "calls_batch": "2026-12-08-c14-floor-freshjudge-41772",
+ "commit": "63574dcbe96af98dd9674a50b393ec0d1be7ad75",
+ "date": "2026-12-08",
+ "dirty": true,
+ "engine_hash": "7bb65d4ac127826563d370639d8da81f12ee635dce3de102513f75e6c4c4f9b7",
+ "questions": 296,
+ "retry_tokens_sent": [
+  0,
+  0
+ ],
+ "seconds": 3376.4,
+ "set": "fresh_judge",
+ "tag": "c14-floor",
+ "totals": {
+  "clicked_right": 229,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 53
+   },
+   "other": {
+    "n": 228,
+    "right": 162
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 286,
+    "right": 215
+   },
+   "asked": {
+    "n": 4,
+    "right": 0
+   },
+   "error": {
+    "n": 6,
+    "right": 0
+   }
+  },
+  "final_right": 215,
+  "first": {
+   "answer": {
+    "n": 288,
+    "right": 192
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 7,
+    "right": 0
+   }
+  },
+  "first_right": 192,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 38
+   },
+   "comparison": {
+    "n": 28,
+    "right": 21
+   },
+   "date_period": {
+    "n": 13,
+    "right": 12
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 33
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 59
+   },
+   "group_by": {
+    "n": 6,
+    "right": 6
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 26
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 19
+   }
+  },
+  "level": {
+   "None": {
+    "n": 7,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 175,
+    "right": 127
+   },
+   "likely_wrong": {
+    "n": 24,
+    "right": 8
+   },
+   "very_likely_correct": {
+    "n": 58,
+    "right": 54
+   },
+   "very_likely_wrong": {
+    "n": 32,
+    "right": 3
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 265,
+    "right": 189
+   },
+   "True": {
+    "n": 31,
+    "right": 26
+   }
+  },
+  "route": {
+   "None": {
+    "n": 6,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 289,
+    "right": 192
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}

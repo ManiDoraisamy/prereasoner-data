@@ -30,7 +30,7 @@ import numpy as np
 
 from engine.artifact_provenance import json_artifact_bytes, sha256_file, validate_weight_bundle
 from engine.config import DATA_DIR as RUNTIME_DIR
-from training.kb_tables.cuts import FLOOR
+from engine.type_order import LIKELY
 
 FILES = ("kb_table_head.npz", "kb_words/vectors.npy", "kb_words/scale.npy", "kb_words/words.json")
 COMMITTED = "kb_table_head.json"
@@ -83,9 +83,9 @@ def gate(head_dir: Path, words_dir: Path) -> list[str]:
         problems.append("the head has a hidden layer, which serving does not read")
     if set(meta["thresholds"]) != set(types):
         problems.append("a type has no threshold")
-    low = sorted(t for t, at in meta["thresholds"].items() if at < FLOOR)
+    low = sorted(t for t, at in meta["thresholds"].items() if at < LIKELY)
     if low:
-        problems.append(f"a cut under {FLOOR} (training/kb_tables/cuts.py): {', '.join(low)}")
+        problems.append(f"a cut under {LIKELY} (engine/type_order.py, training/kb_tables/cuts.py): {', '.join(low)}")
     if not set(meta["hierarchy"]) <= set(types) or any(not set(under) <= set(types) for under in meta["hierarchy"].values()):
         problems.append("the order names a type the head does not have")
     return problems + words_problems(words_dir)

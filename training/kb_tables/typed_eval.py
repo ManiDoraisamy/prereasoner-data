@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 
 from training.kb_tables import TABLES
-from engine.type_order import most_specific
+from engine.type_order import LIKELY, fires_at, most_specific
 from training.kb_tables.typed_columns import NEARLY_ALL, cells_of, fold
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -77,7 +77,7 @@ def score(exp: Path, words: bool = False) -> dict:
     out = exp / "out"
     meta = json.loads((out / "typed_head.json").read_text(encoding="utf-8"))
     types = meta["types"]
-    thresholds = np.array([meta["thresholds"][t] for t in types])
+    thresholds = np.array([fires_at(meta["thresholds"][t]) for t in types])      # as serving reads them
     implies = json.loads((SETS / "implies.json").read_text(encoding="utf-8"))       # the frozen test's own: what a type's items hold
     fitted = json.loads((exp / "implies_sure.json").read_text(encoding="utf-8"))    # the same of a type added since (state)
     below = {t: list(meta["hierarchy"].get(t, ())) for t in types}
@@ -115,8 +115,8 @@ def score(exp: Path, words: bool = False) -> dict:
 
     def leans(group):
         """For each column, the types with a table the head leans to without firing: a sigmoid of one half or more (more
-        likely than not) under the type's cut (the precision it fires at, one half at least: cuts.FLOOR)."""
-        return [{t for k, t in enumerate(types) if t in tabled and 0.5 <= row[k] < thresholds[k]}
+        likely than not) under the type's cut (the precision it fires at, one half at least: engine/type_order.py fires_at)."""
+        return [{t for k, t in enumerate(types) if t in tabled and LIKELY <= row[k] < thresholds[k]}
                 for row in scores[group].astype(np.float32)]
 
     def first(typed_name, listed, decided):

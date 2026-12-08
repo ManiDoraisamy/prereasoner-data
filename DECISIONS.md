@@ -5,6 +5,42 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## No type fires under one half, whatever the fit's cut (2026-12-08)
+
+The typed column head in production was fitted with 24 of its 54 cuts under one half, five under 1e-7 (element's
+4.1e-13, car model's 5.7e-13): the review of 2026-12-08 named it, and `training/kb_tables/promote.py` has refused such
+a head since 2026-12-03, but the installed head predates the rule and serving read its cuts as fitted. A type with such
+a cut fires on every column, so its table is a candidate for every column and only the words check stands between a
+column and a join. Landing the element's reach (23d59bef) showed what passes it: the demo's customer tier (Bronze,
+Gold, Silver; "tier" scores element 5e-6) joined the chemical elements, two of its three values being their words, and
+three demo workbooks were offered "tier → atomic number", "tier → mass" and "tier → symbol".
+
+- A type fires at its cut, one half at least (`engine/type_order.py` `fires_at`, LIKELY 0.5: a sigmoid under one half
+  says the column is more likely not the type). It is the one definition of the floor: serving
+  (`engine/kb_columns.py`), the fit's cuts (`training/kb_tables/cuts.py`), the promotion's check and the offline
+  evaluation (`typed_eval.py`, which now reads the cuts as serving does) import it. The links ledger's "low cuts" fields
+  are removed: no served cut is under one half.
+- The head's own weights and cuts are unchanged; a refit with cuts chosen over one half (run 3) was not kept and its
+  promotion is the owner's.
+- On the frozen test columns (`typed_eval.py`, the head in production's recorded scores): SemTab concrete columns
+  typed 158 right and 59 wrong -> 154 and 53, abstract 215 wrong -> 210; the headerless columns 364 right (317 exact)
+  and 69 wrong -> 366 (319) and 64; the judged real-workbook columns 56 right -> 54, their wrong types unchanged (41, 15
+  on columns judged none); the confusers 56 -> 57 typed nothing or their own type; types fired on columns judged none
+  242 -> 208. The scores those gates read are kept in half precision, which rounds a sigmoid under 6e-8 to zero: there
+  element fires on none of the 1,670 test columns, where served in single precision it fires on any column scoring over
+  4.1e-13 (the demo's tier, 5e-6). They understate what a cut under one half fires on as served.
+- Served, against main's landed engine (the c10-3b runs; `regress/sets/gates/2026-12-08-2026-12-08-cloud-c14-floor.json`):
+  no answer moved on any set never read, wtq-fresh3 762, DataBench training's unread 284, hitab-judge 229, the judge
+  half 192 first and 215 after the owed retry, 0 won and 0 lost, unmarked wrong 245 both: kept, no accuracy gain
+  claimed. Served SemTab (180 tables): 13 fewer columns named by the head (389 -> 376, 54 -> 52 exactly, precision
+  28.3% -> 29.1%), the joined columns (212) and every cell unchanged. The demo, recorded and kept with this change:
+  every label as before (86 right, 1 flagged right, 4 asked of 91; 87 picked, none wrong unwarned); the 14 listings on
+  the tier's three workbooks no longer list the element's readings. Two columns' words checks now ask the bank table
+  (seven questions' new bodies): procurement's "Limited" and "Ltd", and the catering events (Wine Dinner, Harvest
+  Feast), which scored organism 0.493, over its fitted cut 0.328, whose tables (human, musician, politician) were their
+  candidates; under the floor only business fires on them (0.998, the head's own error), and its tables, restaurant and
+  bank, are. No answer moved: the seven keep their labels, and `tests.test_datasets` answers as before.
+
 ## No word of a question decides that it needs the world: the reader's reading does (2026-12-08)
 
 Two English word lists decided, before the reader read anything, that a question needed the world: `WORLD_MEASURES`
