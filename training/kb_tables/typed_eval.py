@@ -91,16 +91,44 @@ def score(exp: Path, words: bool = False) -> dict:
     shares = json.loads((exp / "memberships.json").read_text(encoding="utf-8")) if words else {}
     parents = {t: {p for p in types if t in below.get(p, ())} for t in types}
 
-    def picks(group, allowed=None):
-        found = []
+    tabled = set(meta["tables"])                    # the fit's types with a knowledgebase table (typed_head.py writes them)
+
+    def fired_of(group, allowed=None):
+        out = []
         for at, row in enumerate(scores[group].astype(np.float32)):
             fired = {t: float(row[k]) for k, t in enumerate(types) if row[k] >= thresholds[k] and (allowed is None or t in allowed)}
             if words:
                 for t, share in shares[group][at].items():
                     if share >= CONFIRMED_SHARE and t in parents and (allowed is None or t in allowed) and parents[t] & set(fired):
                         fired[t] = max(fired.get(t, 0.0), float(row[types.index(t)]))
-            found.append(most_specific(fired, below))
-        return found
+            out.append(fired)
+        return out
+
+    def picks(group, allowed=None):
+        return [most_specific(fired, below) for fired in fired_of(group, allowed)]
+
+    def lists(group):
+        """Whether serving lists a table for each column (``KbColumns.candidates``): a fired type with a table, or a type
+        with a table under a fired type. A column it lists none for is the one the Decisions API is asked of when the head
+        leans to a table's type (``leans``)."""
+        return [any(t in tabled or any(u in tabled for u in below.get(t, ())) for t in fired) for fired in fired_of(group)]
+
+    def leans(group):
+        """For each column, the types with a table the head leans to without firing: a sigmoid of one half or more (more
+        likely than not) under the type's cut (the precision it fires at, one half at least: cuts.FLOOR)."""
+        return [{t for k, t in enumerate(types) if t in tabled and 0.5 <= row[k] < thresholds[k]}
+                for row in scores[group].astype(np.float32)]
+
+    def first(typed_name, listed, decided):
+        """The head's type where serving lists a table for the column, else the Decisions API's column question's (the
+        "first" system: the API's type taken on every column the head lists no table for)."""
+        return typed_name if listed else decided
+
+    def unsure(typed_name, listed, leaning, decided):
+        """The head's type, but where serving lists no table for the column and the head leans to a table's type, the
+        Decisions API's type when it is one of those (the "unsure" system, as served: the API asked only where the head is
+        unsure, and taken only where the head leans its way)."""
+        return decided if not listed and decided in leaning else typed_name
 
     report: dict = {}
     data = eval_sets.semtab_2t()
@@ -114,7 +142,7 @@ def score(exp: Path, words: bool = False) -> dict:
             held_row = json.loads(line)
             if held_row["split"] == "train":
                 trained.update(fold(cell) for cell in cells_of(held_row["text"])[1])
-    for col, row, got in zip(semtab, base["t3"], typed):
+    for col, row, got, listed, leaning in zip(semtab, base["t3"], typed, lists("t3"), leans("t3")):
         truth = data["cta"].get((col["table"], col["position"]))
         if truth is None:
             continue
@@ -123,8 +151,15 @@ def score(exp: Path, words: bool = False) -> dict:
         unseen = bucket == "concrete" and sum(v in trained for v in values) < 0.5 * max(1, len(values))
         g1[bucket, "n"] += 1
         g1["unseen", "n"] += unseen
+        for group in (bucket, "unseen") if unseen else (bucket,):
+            g1[group, "first", "by decisions"] += not listed
+            g1[group, "unsure", "asked"] += not listed and bool(leaning)
         credits = {}
-        for who, name in (("head", row["head"]), ("decisions", row["decisions"]), ("typed", got)):
+        for who, name in (("head", row["head"]), ("decisions", row["decisions"]), ("typed", got),
+                          ("first", first(got, listed, row["decisions"])),
+                          ("first by head" if listed else "first by decisions", first(got, listed, row["decisions"])),
+                          ("unsure", unsure(got, listed, leaning, row["decisions"])),
+                          *((("unsure by decisions", unsure(got, listed, leaning, row["decisions"])),) if not listed and leaning else ())):
             credit = eval_sets.semtab_cta_column(truth, qid_of[name], data["ancestors"], data["descendants"]) if name in qid_of else 0.0
             credits[who] = credit
             g1[bucket, who, "right"] += credit > 0
@@ -147,9 +182,12 @@ def score(exp: Path, words: bool = False) -> dict:
         return named == column_type or share >= NEARLY_ALL
 
     g2 = defaultdict(Counter)
-    for row, got in zip(base["t2"], picks("t2")):
+    for row, got, listed, leaning in zip(base["t2"], picks("t2"), lists("t2"), leans("t2")):
         g2[row["type"]]["n"] += 1
-        for who, name in (("head", row["head"]), ("decisions", row["decisions"]), ("typed", got)):
+        g2[row["type"]]["first by decisions"] += not listed
+        g2[row["type"]]["unsure asked"] += not listed and bool(leaning)
+        for who, name in (("head", row["head"]), ("decisions", row["decisions"]), ("typed", got),
+                          ("first", first(got, listed, row["decisions"])), ("unsure", unsure(got, listed, leaning, row["decisions"]))):
             g2[row["type"]][who] += name is not None and held(row["type"], name)
             g2[row["type"]][who + " exact"] += name == row["type"]
             g2[row["type"]][who + " wrong"] += name is not None and not held(row["type"], name)
@@ -158,11 +196,17 @@ def score(exp: Path, words: bool = False) -> dict:
     g3 = Counter()
     added = []
     every = picks("real")
-    for row, got, any_type, written in zip(base["real"], picks("real", old), every, texts["real"]):
+    for row, got, any_type, written, listed, leaning in zip(base["real"], picks("real", old), every, texts["real"], lists("real"), leans("real")):
         label = None if row["label"] == "none" else FROZEN_NAME.get(row["label"], row["label"])
         decided = FROZEN_NAME.get(row.get("decisions"), row.get("decisions"))
         decided = decided if decided in old else None                               # a type the judge was not asked: silent
-        for who, name in (("head", FROZEN_NAME.get(row["head"], row["head"])), ("decisions", decided), ("typed", got)):
+        g3["first", "by decisions"] += not listed
+        g3["unsure", "asked"] += not listed and bool(leaning & old)
+        for who, name in (("head", FROZEN_NAME.get(row["head"], row["head"])), ("decisions", decided), ("typed", got),
+                          ("first", first(got, listed, decided)),
+                          ("first by head" if listed else "first by decisions", first(got, listed, decided)),
+                          ("unsure", unsure(got, listed, leaning & old, decided)),
+                          *((("unsure by decisions", unsure(got, listed, leaning & old, decided)),) if not listed and leaning & old else ())):
             g3[who, "right" if name is not None and name == label else "silent on a typed column" if name is None and label
                else "silent on none" if name is None else "wrong (column is none)" if label is None else "wrong type"] += 1
             if name is not None and label is not None and name != label and implies.get(label, {}).get(name, 0.0) >= NEARLY_ALL:
@@ -180,9 +224,12 @@ def score(exp: Path, words: bool = False) -> dict:
     report["g4"] = dict(g4)
 
     g5 = Counter()
-    for row, got in zip(base["confusers"], picks("confusers")):
+    for row, got, listed, leaning in zip(base["confusers"], picks("confusers"), lists("confusers"), leans("confusers")):
         g5["n"] += 1
-        for who, name in (("head", row["head"]), ("decisions", row["decisions"]), ("typed", got)):
+        g5["first by decisions"] += not listed
+        g5["unsure asked"] += not listed and bool(leaning)
+        for who, name in (("head", row["head"]), ("decisions", row["decisions"]), ("typed", got),
+                          ("first", first(got, listed, row["decisions"])), ("unsure", unsure(got, listed, leaning, row["decisions"]))):
             g5[who] += name is None or name in row["holds"]
     report["g5"] = dict(g5)
     (out / ("evaluation_words.json" if words else "evaluation.json")).write_text(
@@ -190,12 +237,15 @@ def score(exp: Path, words: bool = False) -> dict:
 
     def total(who):
         return sum(v.get(who, 0) for v in report["g2"].values())
+    systems = ("head", "decisions", "typed", "first", "first by head", "first by decisions", "unsure", "unsure by decisions")
     for bucket in ("concrete", "unseen", "abstract"):
-        print(f"G1 SemTab {bucket} n={g1[bucket, 'n']}: " + "  ".join(
+        print(f"G1 SemTab {bucket} n={g1[bucket, 'n']} (the head lists no table on {g1[bucket, 'first', 'by decisions']}, "
+              f"leans to one on {g1[bucket, 'unsure', 'asked']}): " + "  ".join(
             f"{who} right {g1[bucket, who, 'right']} wrong {g1[bucket, who, 'wrong']} (credit {g1[bucket, who, 'credit']:.1f})"
-            for who in ("head", "decisions", "typed")))
-    print(f"G2 headerless columns n={total('n')}: " + "  ".join(
-        f"{who} right {total(who)} (exact {total(who + ' exact')}) wrong {total(who + ' wrong')}" for who in ("head", "decisions", "typed")))
+            for who in systems))
+    print(f"G2 headerless columns n={total('n')} (the head lists no table on {total('first by decisions')}, leans to one on "
+          f"{total('unsure asked')}): " + "  ".join(
+        f"{who} right {total(who)} (exact {total(who + ' exact')}) wrong {total(who + ' wrong')}" for who in ("head", "decisions", "typed", "first", "unsure")))
     print("G3 real validation columns:", report["g3"])
     print(f"   added types fired on columns judged none: {len(added)}", Counter(a["type"] for a in added).most_common(12))
     print("G4 multilingual held-out:", report["g4"])

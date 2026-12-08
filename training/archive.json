@@ -423,6 +423,26 @@
    "restore": "archive",
    "weights": "none"
   },
+  "headfirst-20261208": {
+   "bytes": 38279878,
+   "exclude": [],
+   "files": 31,
+   "note": "step 2 of 2026-12-08 (RESULTS.md's typed-head-first entry of that day): SemTab served with the Decisions API as the typed head's fallback on production's head and on run 3, the links ledger on fresh dev and messy on both, the cell floors' trade tables, and the scripts that print them; NOTE.md says what each holds",
+   "packed": "2026-12-08",
+   "packed_from": [
+    "prereasoner-scratch/headfirst-20261208/pack2"
+   ],
+   "parts": [
+    {
+     "bytes": 2645887,
+     "path": "headfirst-20261208/part-0000.tar.zst",
+     "revision": "9f6e51e803b1faec514479243e441a92d056e9df",
+     "sha256": "7b0ee466ae9c47c0daf92506bf775dbb5fc214ce4ce1dbdc171bc87c8fe5b07c"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "ident-20261207": {
    "bytes": 359736,
    "exclude": [],

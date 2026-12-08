@@ -604,10 +604,15 @@ only when two checks pass:
    specific fired type's that has one, then those of the types under a fired type whatever their own sigmoid, then the
    other fired types'; the column joins the first whose words pass check 2 (`join_columns`). For a table under a fired
    type the head's check is the fired type over it: a misspelled or headerless column of cities fires administrative
-   territorial entity alone, and a column of counties joins the cities so. A column no such type
-   fires on joins nothing, and no other model is asked: on SemTab's Tough Tables the head names 158 of 300 columns
-   right and 59 wrong where the Decisions API's column question named 156 and 67 (spider/results/RESULTS.md,
-   2026-12-03).
+   territorial entity alone, and a column of counties joins the cities so. The head decides first and the Decisions
+   API is its fallback: a column no such type fires on but which the head leans to (a type with a table at 0.5 or
+   more, under its cut: `KbColumns.leans`) is asked of the API, every such column of a request table in one closed
+   question among the types with a table and none (`decide_types`), and is listed the type it names when the head
+   leans to that type; a column the head neither lists nor leans on joins nothing, and no model is asked. On SemTab's
+   Tough Tables the head names 158 of 300 columns right and 59 wrong where the Decisions API's column question named
+   156 and 67 (spider/results/RESULTS.md, 2026-12-03); with the fallback, 5 more columns are named (3 exactly) and 165
+   more cells served right at the same precision, and on fresh dev's 604 columns the head names 597 and the API 7
+   (2026-12-08).
 2. **Words.** Half or more of the column's distinct cells have a word of T, read on 32 cells of a seeded draw and
    on 128 when those leave it between a fifth and four fifths (`shares`, the draws of all a table's columns encoded
    at once); a composite cell by its field of T where it has one, else by its head field.

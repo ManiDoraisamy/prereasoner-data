@@ -210,8 +210,8 @@ def test_a_cells_nearest_word_is_computed_once():
 
 def test_the_head_names_a_table_only_at_its_threshold():
     """A type fires at or over its threshold; the column's table is that of the most specific fired type that has one,
-    and a column no such type reaches names none (None): no other model is asked. A type with no table (human here)
-    is the column's type and joins nothing."""
+    and a column no such type reaches names none (None). A type with no table (human here) is the column's type and
+    joins nothing."""
     with tempfile.TemporaryDirectory() as folder, _Installed():
         data = _data(Path(folder))
         weight = np.zeros((4, 2), dtype=np.float32)
@@ -241,12 +241,16 @@ def test_a_column_takes_the_most_specific_type_that_fires():
 class _Route:
     """KbColumns as engine/knowledge_query.py _route_table reads it."""
 
-    def __init__(self, named, shares, more=None):
-        self.named, self.held, self.more, self.read, self.asked = named, shares, more or {}, [], []
+    def __init__(self, named, shares, more=None, lean=None):
+        self.named, self.held, self.more, self.lean, self.read, self.asked = named, shares, more or {}, lean or {}, [], []
+        self.table_of = {"city": "city", "country": "country", "hospital": "hospital", "human": "human", "school": "school"}
 
     def candidates(self, columns):
         self.read.extend(header for header, _cells in columns)
         return [[self.named[header], *self.more.get(header, ())] if header in self.named else [] for header, _cells in columns]
+
+    def leans(self, columns):
+        return [dict(self.lean.get(header, {})) for header, _cells in columns]
 
     def tables(self, columns):
         return [found[0] if found else (None, 0.0) for found in self.candidates(columns)]
@@ -258,8 +262,8 @@ class _Route:
 
 def test_a_column_joins_when_both_checks_pass():
     """Pays is named country by the head and 3 in 4 of its cells match: a place route. Hospital is named hospital and
-    3 in 5 match: a non-place join. Customer is silent: it joins nothing, and no other model is asked about it (the
-    Decisions API was, until the typed head named more columns right than it on SemTab, 2026-12-03). A numbers-only
+    3 in 5 match: a non-place join. Customer is silent and the head leans to no type: it joins nothing, and no other
+    model is asked about it (``test_a_column_the_head_leans_on_is_asked_of_the_decisions_api``). A numbers-only
     column and the engine's own currency column are never read."""
     from engine.knowledge_query import KnowledgeQuery
 
@@ -283,6 +287,80 @@ def test_a_column_joins_when_both_checks_pass():
     record = {item["column"]: item for item in typing}
     assert "Customer" not in record and record["Pays"]["named_by"] == "head", record
     assert record["Pays"]["grounded_to"] == "country" and record["Hospital"]["grounded_to"] == "hospital", record
+
+
+def test_a_column_the_head_leans_on_is_asked_of_the_decisions_api():
+    """The head decides first; the Decisions API is its fallback where it is unsure. Place lists no table but leans to
+    city (.62, under city's cut): the API, asked the column's type among every type with a table and none, names city,
+    so the column is listed city and joins it, named by "decisions". Thing leans to hospital and the API names school:
+    the two disagree, and Thing joins nothing. Customer neither fires nor leans: it is not asked. Pays fires country:
+    the head's alone. One call asks the two leaning columns; where the head leans on nothing no call is sent. Over the
+    frozen test columns, with the head in production, the API's type taken on every column the head lists no table for
+    named 12 more right and 13 wrong, taken where the head leans to it 8 more right and 1 wrong
+    (spider/results/RESULTS.md, 2026-12-08)."""
+    import engine.llm as llm
+    from engine.knowledge_query import KnowledgeQuery
+
+    sent = []
+
+    def decide(state, questions):
+        sent.append([column["text"].split(":")[0] for column in state["columns"]])
+        assert all(set(q["criteria"]) == {"city", "country", "hospital", "human", "school", "none"} for q in questions.values())
+        answers = {"Place": "city", "Thing": "school"}
+        out = {}
+        for column in state["columns"]:
+            best = answers[column["text"].split(":")[0]]
+            out[column["id"]] = {option: (0.9 if option == best else 0.02) for option in questions[column["id"]]["criteria"]}
+        return llm.Decision(out, 0)
+
+    def route(lean):
+        reader = _Route({"Pays": ("country", 0.99)}, {"country": 0.75, "city": 0.8, "hospital": 0.9, "school": 0.9}, lean=lean)
+        held, held_decide = kb.kb_columns, llm.decide
+        kb.kb_columns, llm.decide = (lambda: reader), decide
+        try:
+            q = KnowledgeQuery.__new__(KnowledgeQuery)
+            q.words = {"country": {}, "city": {}}
+            table = {"name": "t", "columns": ["Pays", "Place", "Thing", "Customer"],
+                     "rows": [["Inde", "Gilroy", "Mayo Clinic", "Ava"], ["Allemagne", "Morgantown", "Lake School", "Ben"],
+                              ["Japon", "Somerville", "Pine Office", "Cleo"]]}
+            return q._route_table(table), reader
+        finally:
+            kb.kb_columns, llm.decide = held, held_decide
+
+    (routes, typing, entity_tables, _splits), reader = route({"Place": {"city": 0.62}, "Thing": {"hospital": 0.55}})
+    assert routes == {("t", "Pays"): "country", ("t", "Place"): "city"}, routes
+    assert entity_tables == {}, entity_tables
+    record = {item["column"]: item for item in typing}
+    assert record["Place"]["named_by"] == "decisions" and record["Place"]["joined"], record["Place"]
+    assert record["Pays"]["named_by"] == "head" and "Thing" not in record and "Customer" not in record, record
+    assert sent == [["Place", "Thing"]], sent
+    assert reader.asked == ["country", "city"], reader.asked
+    sent.clear()
+    (routes, typing, _entities, _splits), _reader = route({})
+    assert routes == {("t", "Pays"): "country"} and sent == [], (routes, sent)
+
+
+def test_the_head_leans_to_a_type_under_its_cut_at_one_half_or_more():
+    """``leans``: the types with a table whose sigmoid is LEAN or more and under the type's cut. A type that fires is
+    no lean, and a type with no table (human here) is never one."""
+    with tempfile.TemporaryDirectory() as folder, _Installed():
+        data = _data(Path(folder))
+        meta = json.loads((data / "kb_table_head.json").read_text(encoding="utf-8"))
+        meta["thresholds"] = {"country": 0.9, "human": 0.9}
+        (data / "kb_table_head.json").write_text(json.dumps(meta), encoding="utf-8")
+        weight = np.zeros((4, 2), dtype=np.float32)
+        weight[3] = 1.0                       # the cities' text: both types at sigmoid(1 - 0.6) = .599
+        np.savez(data / "kb_table_head.npz", weight=weight, bias=np.array([-0.6, -0.6], dtype=np.float32))
+        columns = kb.KbColumns(data)
+        leaning = columns.leans([("Ville", ["Paris", "Lyon"]), ("Customer", ["Ava", "Ben", "Cleo"])])
+        assert columns.candidates([("Ville", ["Paris", "Lyon"])]) == [[]]
+        assert list(leaning[0]) == ["country"] and 0.59 < leaning[0]["country"] < 0.61, leaning
+        assert leaning[1] == {}, leaning                # the customers' text: sigmoid(.5 - .6) = .475, under one half
+        meta["thresholds"] = {"country": 0.55, "human": 0.9}
+        (data / "kb_table_head.json").write_text(json.dumps(meta), encoding="utf-8")
+        columns = kb.KbColumns(data)
+        assert columns.leans([("Ville", ["Paris", "Lyon"])]) == [{}]
+        assert columns.candidates([("Ville", ["Paris", "Lyon"])])[0][0][0] == "country"
 
 
 def test_a_column_joins_the_first_of_its_tables_whose_words_it_holds():
@@ -750,6 +828,9 @@ class _Parts:
     def candidates(self, columns):
         return [[found] if found[0] else [] for found in self.tables(columns)]
 
+    def leans(self, columns):
+        return [{} for _column in columns]
+
     def shares(self, columns):
         return [self.held.get(table, 0.0) for _cells, table in columns]
 
@@ -1049,35 +1130,44 @@ def test_semtab_scores_a_pinned_city_column_row_by_row():
 
 def test_semtab_given_the_table_lists_the_truths_table_on_its_typed_columns_alone():
     """SemTab's "given the table" ablation measures what a right table on the columns the ground truth types would
-    change: each is listed the truth's table alone (none where no table of ours scores for its types) and joins by
-    serving's own rule; every other column is listed the head's own tables, so the row keys beside them are as served.
-    It replaced ``tables`` while serving's preparation reads ``candidates`` (since d541ce25), so from 2026-12-03 the
-    head's own likeliest table joined, forced by a share of 1 (the review of 2026-12-08: 'Gilroy; Morgantown;
-    Somerville', given city, joined administrative territorial entity). Its first fix listed every other column
-    nothing, which dropped the keys and composite fields beside the typed columns: on the same 248,226 target cells
-    given 176,636 right of 189,026 annotated where serving's own tables got 189,638 of 194,558 (2026-12-08)."""
+    change: each is listed the truth's table alone (none where no table of ours scores for its types), leans nowhere,
+    and joins by serving's own rule; every other column is listed and leans as the head does, so the row keys beside
+    them are as served. It replaced ``tables`` while serving's preparation reads ``candidates`` (since d541ce25), so
+    from 2026-12-03 the head's own likeliest table joined, forced by a share of 1 (the review of 2026-12-08: 'Gilroy;
+    Morgantown; Somerville', given city, joined administrative territorial entity). Its first fix listed every other
+    column nothing, which dropped the keys and composite fields beside the typed columns: on the same 248,226 target
+    cells given 176,636 right of 189,026 annotated where serving's own tables got 189,638 of 194,558 (2026-12-08)."""
+    import engine.llm as llm
     from engine.knowledge_query import KnowledgeQuery
     from regress.run_semtab import given_head
 
+    sent = []
+
+    def decide(state, questions):
+        sent.append([column["text"].split(":")[0] for column in state["columns"]])
+        return llm.Decision({column["id"]: {option: (0.9 if option == "city" else 0.02) for option in questions[column["id"]]["criteria"]}
+                             for column in state["columns"]}, 0)
+
     reader = _Route({"Town": ("administrative territorial entity", 0.97), "Thing": ("hospital", 0.9), "Pays": ("country", 0.99)},
-                    {"administrative territorial entity": 0.0, "city": 0.8, "hospital": 0.6, "country": 0.9})
-    held = kb.kb_columns
-    kb.kb_columns = lambda: reader
+                    {"administrative territorial entity": 0.0, "city": 0.8, "hospital": 0.6, "country": 0.9},
+                    lean={"Thing": {"city": 0.6}, "Place": {"city": 0.62}})
+    held, held_decide = kb.kb_columns, llm.decide
+    kb.kb_columns, llm.decide = (lambda: reader), decide
     try:
         q = KnowledgeQuery.__new__(KnowledgeQuery)
         q.words = {"country": {}, "city": {}}
-        table = {"name": "t", "columns": ["Town", "Thing", "Pays"],
-                 "rows": [["Gilroy", "Mayo Clinic", "Inde"], ["Morgantown", "Lake School", "Japon"],
-                          ["Somerville", "Pine Office", "Inde"]]}
+        table = {"name": "t", "columns": ["Town", "Thing", "Pays", "Place"],
+                 "rows": [["Gilroy", "Mayo Clinic", "Inde", "Lyon"], ["Morgantown", "Lake School", "Japon", "Osaka"],
+                          ["Somerville", "Pine Office", "Inde", "Pune"]]}
         with given_head(None, {"Town": "city"}, {"Thing"}):
             routes, typing, entities, _splits = q._route_table(table)
-        assert "candidates" not in vars(reader), "the head is put back"
+        assert "candidates" not in vars(reader) and "leans" not in vars(reader), "the head is put back"
     finally:
-        kb.kb_columns = held
-    assert routes == {("t", "Town"): "city", ("t", "Pays"): "country"} and entities == {}, (routes, entities)
-    assert [(item["column"], item["table_named"], item["joined"]) for item in typing] == [
-        ("Town", "city", True), ("Pays", "country", True)], typing
-    assert sorted(reader.asked) == ["city", "country"], "a typed column is listed the truth's table alone, or none"
+        kb.kb_columns, llm.decide = held, held_decide
+    assert routes == {("t", "Town"): "city", ("t", "Pays"): "country", ("t", "Place"): "city"} and entities == {}, (routes, entities)
+    assert [(item["column"], item["table_named"], item["joined"], item["named_by"]) for item in typing] == [
+        ("Town", "city", True, "head"), ("Pays", "country", True, "head"), ("Place", "city", True, "decisions")], typing
+    assert sent == [["Place"]], "a typed column is asked nothing; another leans as served"
 
 
 def test_the_links_ledger_reads_every_answer_its_links_can_move_alike_on_both_sides():
@@ -1120,6 +1210,8 @@ TESTS = [
     test_the_head_names_a_table_only_at_its_threshold,
     test_a_column_takes_the_most_specific_type_that_fires,
     test_a_column_joins_when_both_checks_pass,
+    test_a_column_the_head_leans_on_is_asked_of_the_decisions_api,
+    test_the_head_leans_to_a_type_under_its_cut_at_one_half_or_more,
     test_a_column_joins_the_first_of_its_tables_whose_words_it_holds,
     test_a_column_of_values_under_a_title_is_never_read,
     test_a_column_no_table_names_is_not_split,

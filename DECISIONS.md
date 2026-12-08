@@ -5,6 +5,35 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The typed column head decides first; the Decisions API names only a column the head leans to (2026-12-08)
+
+The owner's decision (2026-12-08): "use typed head as much as possible and decision API as fallback, not make typed head
+as dummy also ran without any use model". Since 2026-12-03 the head alone listed the tables a column may join; a column
+it listed none for joined nothing and no model was asked (the Decisions API's column question was removed with
+`decide_tables`).
+
+- **The head first** (`engine/kb_columns.py` `KbColumns.candidates`, unchanged): a column the head lists a table for is
+  never asked of the API.
+- **The API where the head is unsure** (`KbColumns.leans`, `decide_types`; `engine/knowledge_query.py` `_route_table`):
+  a column the head lists no table for but leans to (a type with a table at a sigmoid of `LEAN` 0.5 or more, under the
+  type's cut) is asked of the API, every such column of a request table in one call (`TYPE_BATCH` 30 a call): a closed
+  choice among the types with a table and none. The column is listed the named type's table when the head leans to that
+  type, the two readers agreeing; its typing record is named by "decisions". A column the head neither lists nor leans
+  on is asked nothing. On the frozen test columns (`regress/sets/kb_types`, the API's recorded answers) the rule names
+  8 more right and 1 wrong; the API's type taken on every column the head lists none for named 12 right and 13 wrong.
+- **A cell's entity** stays meaning's at its table's floor and the API's below it (`KbColumns.match`, `decide_cells`).
+  The floors are not lowered: on SemTab's Test tables, the floors a rule on its Valid tables chooses (the lowest at which
+  the cells moved from the API to meaning add no wrong one) lose 2 right cells and add 52 wrong; where meaning is wrong
+  the API mostly declines (spider/results/RESULTS.md, 2026-12-08).
+- The head's sigmoids are kept per column text (`SCORED_TEXTS`), so the second read of a column (`leans` after
+  `candidates`) encodes nothing.
+- The ablation and the ledger name the decider: SemTab's served cells by decider (`KbColumns.chosen`: meaning or the
+  API), its "given the table" ablation blanks the leaning of the columns it gives, and the links ledger records each
+  column's `named_by`.
+
+The clean head (run 3: fitted on audited rows at HEAD, its cuts on validation) is measured with this rule and not
+promoted; promotion is the owner's (spider/results/RESULTS.md, 2026-12-08).
+
 ## The world layer's superseded router and keyword reader removed with their word lists (2026-12-08)
 
 The review of 2026-12-08 (spider/results/RESULTS.md, finding 6) named the English word lists that still decide the

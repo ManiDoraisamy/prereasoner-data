@@ -84,7 +84,8 @@ for component boundaries, denominators, and limitations.
 
 The bytes in this bundle are immutable and hash-verified. The shared encoder's historical training run has
 incompletely recorded source-corpus provenance; do not combine its metrics with another artifact's. A column
-the typed column head names no table for joins nothing.
+the typed column head names no table for joins nothing, unless the head leans to a type with a table and the
+Decisions API, asked as its fallback, names that type.
 
 ## Intended Use
 

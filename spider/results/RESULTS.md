@@ -9,6 +9,60 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The typed column head decides first and the Decisions API names only a column it leans to: on SemTab 5 more columns named (3 exactly) and 165 more cells right at the same precision; on fresh dev's 604 columns the head names 597 and the API 7, none of which joins; no served answer moves (2026-12-08)
+
+The owner's decision of 2026-12-08: the typed head as much as possible, the Decisions API its fallback, measured as the
+head's share of decisions against the API's at a stated precision on held-out SemTab and fresh dev's columns, raised
+where precision holds (DECISIONS.md, 2026-12-08).
+
+- **Columns.** A column the head lists no table for but leans to (a type with a table at 0.5 or more, under its cut) is
+  asked of the API, and listed the type it names when the head leans to that type. Offline, on the frozen test columns
+  with the API's recorded answers (`training/kb_tables/typed_eval.py`, listed by serving's rule):
+
+  | Head | SemTab | headerless | real | confusers | all, right / wrong |
+  |---|---|---|---|---|---|
+  | production (e9a2c57b), leaned rule | 4 / 0 | 3 / 1 | 1 / 0 | 0 / 0 | 8 / 1 |
+  | production, the API's type on every unlisted column | 6 / 5 | 4 / 1 | 2 / 6 | 0 / 1 | 12 / 13 |
+  | run 3 (clean), leaned rule | 1 / 0 | 5 / 0 | 0 / 0 | 0 / 0 | 6 / 0 |
+  | run 3, the API's type on every unlisted column | 11 / 7 | 7 / 1 | 3 / 8 | 0 / 1 | 21 / 17 |
+
+- **SemTab** (Tough Tables, both splits, 180 tables, served as serving prepares them; calls in
+  `regress/sets/semtab/calls`):
+
+  | Run | CTA named (annotated, exact, score) | CTA joined (score) | CEA served right / annotated (precision) |
+  |---|---|---|---|
+  | production head, no fallback | 384, 51, 105.6 | 41.0 | 351,554 / 364,581 (96.427%) |
+  | production head, the API where it leans | 389, 54, 110.0 | 41.8 | 351,719 / 364,749 (96.428%) |
+  | run 3, the API where it leans | 374, 30, 87.6 | 40.4 | 351,978 / 365,089 (96.409%) |
+
+  With production's head the API named 5 columns (3 exactly, its credit 0.888), of which 1 joined; with run 3 it named
+  none (run 3 lists them itself). Of the served cells with production's head, meaning decided 325,385 (313,981 right,
+  96.50%) and the API 39,364 (37,738 right, 95.87%): the head's share is 89.2% of the cell decisions.
+- **Cell floors.** On the cells serving sends the API (meaning's nearest word under its table's floor), a lower floor
+  trades the API's answer for meaning's (`semtab_floors.py`, the archive): where meaning is wrong the API mostly
+  declines (cities on Test at 0.90: meaning 16,620 right and 5,501 wrong, the API 18,565 right, 52 wrong and 3,504
+  declined). The floors a rule on Valid chooses (the lowest at which the moved cells add no wrong one: state 0.75,
+  country 0.85, city 0.97, administrative territorial entity 0.94) lose 2 right cells on Test and add 52 wrong (state 37,
+  country 4, city 11). No floor is lowered; the head's share of cells holds at 89%.
+- **Fresh dev and messy** (the links ledger, every answer on a linked workbook through the Decisions path with the
+  request's links, as the Sheets sidebar sends them; `--record`):
+
+  | Head | fresh dev columns read / by the head / by the API / joined (by the API) | messy | answers on linked workbooks, right |
+  |---|---|---|---|
+  | production | 604 / 597 / 7 / 331 (0) | 63 / 63 / 0 / 6 | fresh dev 228 of 259, messy 60 of 66 |
+  | run 3 | 454 / 449 / 5 / 330 (5) | 43 / 42 / 1 / 7 | fresh dev 228 of 259, messy 67 of 73 |
+
+  With production's head the API named 6 columns of Louisiana's nonpublic schools school (right; 6 to 13% of their
+  cells are the knowledgebase's words, so none joins) and New York's "Geography" (County; Statewide; DSRIP region)
+  administrative territorial entity (joins nothing). With run 3 it named 5, all joined and right: a CDC
+  jurisdiction column country, New York's radon counties under the header "Highest (pCi/L)" county, and eGRID's state
+  codes on three tabs state. No answer moves under either head (messy's 7 more answers are on the workbook run 3 links,
+  all right as before). Keys: 65 taken on fresh dev, 55 by the API, 10 by the head.
+- **Run 3 not promoted.** It is the clean head (rebuilt at HEAD from audited rows, its cuts on validation): it serves 259
+  more SemTab cells right and 81 more wrong, names fewer columns exactly (54 to 30: athlete and politician where
+  SemTab's truth is human) and moves no fresh dev or messy answer. Promotion is the owner's.
+- The runs' records, the floor tables and the scripts that print them are in the archive's group headfirst-20261208.
+
 ## The key head's two thresholds set on a third split: on the held-out half k10's features refit on today's labels and served at 0.70 find 1,943 keys right and 108 wrong where production's head finds 1,834 and 103; not promoted, the served gate next (2026-12-08)
 
 The review of 2026-12-08 named the key head's two thresholds as set where they were not measured: the one at which the

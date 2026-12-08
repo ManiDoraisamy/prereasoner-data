@@ -12,8 +12,15 @@ A column joins knowledgebase table T when both of two checks pass:
    of the types under a fired type, whatever their own sigmoid, then those of the other fired types; it joins the first
    whose words pass check 2 (``join_columns``). For a table under a fired type the head's check is the fired type over
    it: a misspelled or headerless column of cities fires administrative territorial entity alone, and a column of
-   counties joins the cities so (spider/results/RESULTS.md, 2026-12-05). A column no type fires on joins nothing: no
-   other model is asked.
+   counties joins the cities so (spider/results/RESULTS.md, 2026-12-05). The head decides first; the Decisions API is
+   its fallback where it is unsure: a column it lists no table for but leans to (``leans``: a type with a table at a
+   sigmoid of LEAN or more, under the type's cut, more likely than not and short of the precision it fires at) is
+   asked of the API, which names the column's type among every type with a table and none (``decide_types``); the
+   column is listed that type's table when the API names one the head leans to, the two readers agreeing. Over the
+   frozen test columns (regress/sets/kb_types, the API's recorded answers) this names 8 more right and 1 wrong with the
+   head in production, where the API's type taken on every column the head lists no table for names 12 more right and
+   13 wrong (spider/results/RESULTS.md, 2026-12-08). A column the head neither lists nor leans on joins nothing, and no
+   model is asked.
 2. Words. CELL_SHARE or more of the column's distinct cells (CHECK_CELLS at most, a seeded draw: ``shares``) have a word
    of T at T's floor or more, by the cosine of their bge-m3 vectors (engine/data/kb_words/: every distinct surface of
    knowledgebase."words" a table, vectors.npy int8 with scale.npy a row's scale, words.json each table's rows, their
@@ -71,6 +78,9 @@ SPLIT_LEAST = 3            # distinct cells a written form must hold for the col
 SPLIT_FORMS = 4            # the written forms of a column read for a split, the most cells first
 KEY_SHARE = 0.9            # the share of a surrogate key's cells that are codes
 CANDIDATE_TABLES = 4       # the knowledgebase tables a column's join is read on at most, the likeliest first
+LEAN = 0.5                 # a type's sigmoid the head leans to it at, under its cut: more likely than not
+TYPE_BATCH = 30            # columns one Decisions call asks the type of
+SCORED_TEXTS = 4_096       # column texts whose sigmoids a process keeps (``scores``)
 SQL_TYPES = ("INTEGER", "NUMERIC", "DATE", "TIMESTAMP", "BOOLEAN", "TEXT")
 SQL_FAMILIES = (("INTEGER", "NUMERIC"), ("DATE", "TIMESTAMP"), ("BOOLEAN",), ("TEXT",))   # each family narrowest first
 NONE = "none"
@@ -315,23 +325,35 @@ class KbColumns:
         self._row_of: dict[str, dict[str, int]] = {}                # table -> {surface: its row}, read on first use
         self._memo: OrderedDict = OrderedDict()        # (table, cell) -> its OPTIONS nearest words
         self._chosen: OrderedDict = OrderedDict()      # (table, cell) -> the Decisions API's word, or None
+        self._scored: OrderedDict = OrderedDict()      # a column's text -> its types' sigmoids
         self._memo_lock = threading.Lock()
 
     def scores(self, header_cells: list[tuple[str, list]]) -> list[dict[str, float]]:
-        """For each (header, cells): every type's sigmoid, the column read as its type is read (``typing_text``)."""
+        """For each (header, cells): every type's sigmoid, the column read as its type is read (``typing_text``); a
+        text's sigmoids are computed once a process (SCORED_TEXTS at most), so a second read of a column (``leans``
+        after ``candidates``) encodes nothing."""
         if not header_cells:
             return []
-        from engine import request_timing
-        from engine.program.stock import stock_reader
-        import torch
         texts = [typing_text(header, cells) for header, cells in header_cells]
-        with torch.inference_mode():
-            distinct, vectors = stock_reader().backbone.encode_texts(texts, max_tokens=HEAD_TOKENS, batch=16)
-        request_timing.count("kb_head_texts", len(distinct))
-        vectors = torch.nn.functional.normalize(vectors.float(), dim=-1).numpy()
-        at = {text: i for i, text in enumerate(distinct)}
-        scores = 1.0 / (1.0 + np.exp(-np.clip(np.stack([vectors[at[t]] for t in texts]) @ self.weight + self.bias, -60, 60)))
-        return [dict(zip(self.types, map(float, row))) for row in scores]
+        with self._memo_lock:
+            known = {text: self._scored[text] for text in texts if text in self._scored}
+        missing = sorted(set(texts) - set(known))
+        if missing:
+            from engine import request_timing
+            from engine.program.stock import stock_reader
+            import torch
+            with torch.inference_mode():
+                distinct, vectors = stock_reader().backbone.encode_texts(missing, max_tokens=HEAD_TOKENS, batch=16)
+            request_timing.count("kb_head_texts", len(distinct))
+            vectors = torch.nn.functional.normalize(vectors.float(), dim=-1).numpy()
+            rows = 1.0 / (1.0 + np.exp(-np.clip(vectors @ self.weight + self.bias, -60, 60)))
+            found = {text: dict(zip(self.types, map(float, row))) for text, row in zip(distinct, rows)}
+            with self._memo_lock:
+                self._scored.update(found)
+                while len(self._scored) > SCORED_TEXTS:
+                    self._scored.popitem(last=False)
+            known.update(found)
+        return [dict(known[text]) for text in texts]
 
     def fired(self, header_cells: list[tuple[str, list]]) -> list[dict[str, float]]:
         """For each (header, cells): the types whose sigmoid is at or over its threshold, with their sigmoids."""
@@ -365,6 +387,13 @@ class KbColumns:
                     tables.append((self.table_of[t], row[t]))
             out.append(tables[:CANDIDATE_TABLES])
         return out
+
+    def leans(self, header_cells: list[tuple[str, list]]) -> list[dict[str, float]]:
+        """For each (header, cells): the types with a table the head leans to without firing them, each with its sigmoid:
+        LEAN or more, under the type's cut. A column of 'Gondwana; Laurasia' may score city .6 under city's cut .9."""
+        return [{t: score for t, score in row.items()
+                 if t in self.table_of and LEAN <= score < self.thresholds[self.types.index(t)]}
+                for row in self.scores(header_cells)]
 
     def tables(self, header_cells: list[tuple[str, list]]) -> list[tuple[str | None, float]]:
         """For each (header, cells): its likeliest knowledgebase table (``candidates``), or (None, 0.0)."""
@@ -467,6 +496,12 @@ class KbColumns:
             found[i] = len(self.match(samples[i], columns[i][1])) / len(samples[i])
         return found
 
+    def chosen(self, table: str, cells) -> set[str]:
+        """Of ``cells``, those whose word of ``table`` is the Decisions API's choice (``match``), not their nearest by
+        meaning: the API's share of a column's cell decisions."""
+        with self._memo_lock:
+            return {cell for cell in (str(c).strip() for c in cells) if self._chosen.get((table, cell)) is not None}
+
     def _encode_cells(self, pairs: list[tuple[str, str]]) -> None:
         """Encode, in one batched encoding, the cells of ``pairs`` (table, cell) whose nearest words of their table are
         not yet known (``_top``), so the reads that follow find their vectors in the stock reader's cache."""
@@ -537,6 +572,34 @@ def join_columns(reader, columns: list[tuple[str, list[str]]], listed: dict[int,
     return best
 
 
+def decide_types(table_name: str, columns: list[tuple[str, list]], types: list[str]) -> list[str | None]:
+    """The Decisions API's type for each of ``columns`` (header, cells) of one request table: a closed choice among
+    ``types`` (every type with a table) and none, each column read as the head reads it (``typing_text``), TYPE_BATCH
+    columns a call. The API's likeliest option is its answer; a column of a call that cannot be answered is None (the
+    preparation is then not kept: engine/llm.py ``unanswered``)."""
+    from engine.llm import LLMUnavailable, decide
+    criteria = {name: f"a {name}" for name in types}
+    criteria[NONE] = "none of these kinds of thing"
+    out: list[str | None] = []
+    for start in range(0, len(columns), TYPE_BATCH):
+        batch = columns[start:start + TYPE_BATCH]
+        state = {"table": table_name,
+                 "columns": [{"id": f"c{i}", "text": typing_text(header, cells)} for i, (header, cells) in enumerate(batch)]}
+        questions = {f"c{i}": {"instructions": f"What kind of thing is each value of the column c{i}? Go by the values "
+                                               "first and the header second.", "criteria": criteria}
+                     for i in range(len(batch))}
+        try:
+            fields = decide(state, questions).fields
+        except LLMUnavailable:
+            out.extend([None] * len(batch))
+            continue
+        for i in range(len(batch)):
+            probabilities = fields[f"c{i}"]
+            best = max(sorted(probabilities), key=lambda option: probabilities[option])
+            out.append(None if best == NONE else best)
+    return out
+
+
 def decide_cells(table: str, options: dict[str, list[str]], context=()) -> dict[str, str | None]:
     """The Decisions API's entity of ``table`` for each cell, among the cell's options (its nearest entities by
     meaning, by canonical name) and none. The question asks whether the cell IS one of them: asked which state
@@ -581,6 +644,6 @@ def decide_cells(table: str, options: dict[str, list[str]], context=()) -> dict[
     return found
 
 
-__all__ = ["CELL_SHARE", "KbColumns", "SQL_TYPES", "cell_parts", "column_text", "check_sample", "decide_cells",
+__all__ = ["CELL_SHARE", "KbColumns", "SQL_TYPES", "cell_parts", "column_text", "check_sample", "decide_cells", "decide_types",
            "field_types", "head_field", "join_columns", "kb_columns", "key_role", "most_specific", "read_split", "sql_type",
            "sql_type_shares", "typing_text"]

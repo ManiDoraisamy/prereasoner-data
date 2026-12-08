@@ -5,14 +5,15 @@ knowledgebase join as served, scored by SemTab 2020's own precision, recall and 
 Each table is read as a client's CSV gives it (engine/tables.py csv_table, normalize_tables) and prepared as serving
 prepares a request's table (engine/knowledge_query.py KnowledgeQuery.prepare_table): the typed column head lists
 each column's tables (engine/kb_columns.py KbColumns.candidates: that of the most specific type it fires that has one,
-then those of the types under a fired type, then those of the other fired types), the column joins the first of them
-half of whose cells have a word of it (``join_columns``, ``shares``), and each cell of a
+then those of the types under a fired type, then those of the other fired types; where it lists none but leans to a
+type, the table of the Decisions API's type when the head leans to it: ``leans``, ``decide_types``), the column joins
+the first of them half of whose cells have a word of it (``join_columns``, ``shares``), and each cell of a
 joined column takes its word (``match``: nearest by meaning, else the Decisions API's choice among its nearest
 entities) and the knowledgebase rows that word names (engine/entities.py _nearest_rows, engine/knowledge_query.py
 _resolve_world_qids).
 
 * CTA, named: a target column's annotation is the Wikidata class (knowledgebase."types") of the table the head
-  names for it.
+  names for it (``named_by``: the columns the head named and those its fallback, the Decisions API, named).
 * CTA, joined: the same for the columns that join the table they are named (the share gate passed).
 * CEA, served: a target cell's QID is the entity serving joins its row to: in a city column whose rows hold a key
   column (a country or state column the knowledgebase's keys tie to it, engine/knowledge_query.py _row_context) the
@@ -21,6 +22,9 @@ _resolve_world_qids).
   that serving picks (_city_pairs, city_of); in a country or state column its canonical name's QID (_name_pairs,
   _canonical_names); in a column of any other table its word's QID (_resolve_world_qids); a cell of a column that
   joins nothing has none.
+* CEA, served, by decider: the served cells split by what chose each one's word (``decided_cells``): its nearest word
+  by meaning (the knowledgebase's word vectors at their floors) or, for a cell meaning left unmatched, the Decisions
+  API, the head's fallback; each part's precision is its own.
 * CEA, served, by cell: the same with one entity per city cell, the pick of most of its rows (_city_pairs), as the
   runs before 2026-12-02 scored every city column; kept to compare with them.
 * CEA, given the table (an oracle ablation, labelled so: it reads the ground truth's types): each column the ground
@@ -125,22 +129,26 @@ def coverage(world, data: dict, held: dict[str, str], given: dict) -> dict:
 @contextlib.contextmanager
 def given_head(world, named: dict[str, str], untyped: set[str] = frozenset()):
     """The ablation's head: each column the ground truth types is listed the table of ours its types score highest for
-    (``named``, {column: table}) alone, or none where no table of ours scores (``untyped``); every other column, a
-    composite column's fields among them, is listed what the head lists (``KbColumns.candidates``, which serving's
-    preparation reads). A listed table joins by serving's own rule (``join_columns``: CELL_SHARE of the column's cells
-    its words), so the ablation measures what a right table on the typed columns would change, the row keys and fields
-    beside them as served."""
+    (``named``, {column: table}) alone, or none where no table of ours scores (``untyped``), and leans nowhere (no
+    Decisions question names its type); every other column, a composite column's fields among them, is listed and leans
+    as the head lists and leans (``KbColumns.candidates``, ``leans``, which serving's preparation reads). A listed table
+    joins by serving's own rule (``join_columns``: CELL_SHARE of the column's cells its words), so the ablation measures
+    what a right table on the typed columns would change, the row keys and fields beside them as served."""
     reader = kb_columns_module.kb_columns()
-    own = reader.candidates
+    own, own_leans = reader.candidates, reader.leans
 
     def listed(header_cells):
         return [[(named[column], 1.0)] if column in named else [] if column in untyped else found
                 for (column, _cells), found in zip(header_cells, own(header_cells))]
-    reader.candidates = listed
+
+    def leaning(header_cells):
+        return [{} if column in named or column in untyped else lean
+                for (column, _cells), lean in zip(header_cells, own_leans(header_cells))]
+    reader.candidates, reader.leans = listed, leaning
     try:
         yield
     finally:
-        del reader.candidates
+        del reader.candidates, reader.leans
 
 
 def entities_of(world, table: dict, preparation: TablePreparation) -> tuple[dict[str, dict], dict[str, tuple]]:
@@ -171,6 +179,49 @@ def entities_of(world, table: dict, preparation: TablePreparation) -> tuple[dict
     return {column: {cell: qid for cell, qid in cells.items() if qid} for column, cells in out.items()}, pinned
 
 
+def decided_cells(table: dict, preparation: TablePreparation) -> dict[str, list[str]]:
+    """Each joined column's cells whose word the Decisions API chose (engine/kb_columns.py ``KbColumns.chosen``: a cell
+    meaning left unmatched), not their nearest by meaning, a cell read as itself or by its head field: {column:
+    [cell, ...]}. Read right after the table's preparation, while the process's memo holds its cells."""
+    from engine.kb_columns import head_field
+    reader = kb_columns_module.kb_columns()
+    kinds = {column: WORLD_TABLE_TYPE.get(world) for (_name, column), world in preparation.routes.items()}
+    kinds.update({column: held["label"] for column, held in preparation.nongeo.items()})
+    out = {}
+    for column, kind in sorted(kinds.items()):
+        at = table["columns"].index(column)
+        cells = {str(row[at]).strip() for row in table["rows"] if at < len(row) and str(row[at]).strip()}
+        chosen = reader.chosen(kind, cells | {head_field(cell) for cell in cells}) if kind else set()
+        picked = sorted(cell for cell in cells if cell in chosen or head_field(cell) in chosen)
+        if picked:
+            out[column] = picked
+    return out
+
+
+def asked_cells(table: dict, preparation: TablePreparation) -> list[list]:
+    """Each joined column's cells meaning left unmatched and the Decisions API was asked about (``KbColumns.match``), a
+    cell read as itself or by its head field: [column, cell, meaning's nearest entity (canonical name), its cosine, the
+    API's choice or None]. What a lower floor (``KbColumns.floors``) would let meaning decide, beside what the API chose.
+    Read right after the table's preparation, from the process's memo (a cell it has let go of is left out)."""
+    from engine.kb_columns import head_field
+    reader = kb_columns_module.kb_columns()
+    kinds = {column: WORLD_TABLE_TYPE.get(world) for (_name, column), world in preparation.routes.items()}
+    kinds.update({column: held["label"] for column, held in preparation.nongeo.items()})
+    out = []
+    for column, kind in sorted(kinds.items()):
+        if not kind:
+            continue
+        at = table["columns"].index(column)
+        cells = {str(row[at]).strip() for row in table["rows"] if at < len(row) and str(row[at]).strip()}
+        with reader._memo_lock:
+            for cell in sorted(cells | {head_field(cell) for cell in cells}):
+                top = reader._memo.get((kind, cell))
+                if (kind, cell) in reader._chosen and top:
+                    _surface, name, cosine = top[0]
+                    out.append([column, cell, name, round(float(cosine), 4), reader._chosen[(kind, cell)]])
+    return out
+
+
 def annotate(cells: dict, table: dict, targets: list, found: tuple[dict, dict], by_row: bool = True) -> dict[str, str]:
     """The targets' QIDs: {"row,column": QID} for each target (row counting the header as 0) whose cell has one; a
     pinned city column's (``entities_of``) by its row's pair unless ``by_row`` is off."""
@@ -199,6 +250,8 @@ def measure(world, tid: str, text: str, targets: list, given: dict, typed: list[
     found = entities_of(world, table, preparation)
     served = annotate(table["rows"], table, targets, found)
     by_cell = annotate(table["rows"], table, targets, found, by_row=False)
+    decided = {column: set(cells) for column, cells in decided_cells(table, preparation).items()}
+    asked = asked_cells(table, preparation)
     served_seconds = time.time() - started
     named = {table["columns"][column]: label for (_t, column), (label, _score) in given.items()}
     oracle = {}
@@ -206,8 +259,12 @@ def measure(world, tid: str, text: str, targets: list, given: dict, typed: list[
         with given_head(world, named, {table["columns"][column] for column in typed} - set(named)):
             record = world.prepare_table(table)
         oracle = annotate(table["rows"], table, targets, entities_of(world, table, TablePreparation("given", "given", record)))
+    by_api = sorted(key for key in served
+                    if str(table["rows"][int(key.split(",")[0]) - 1][int(key.split(",")[1])]).strip()
+                    in decided.get(table["columns"][int(key.split(",")[1])], ()))
     return {"table": tid, "typing": preparation.typing, "served": served, "served_by_cell": by_cell, "given": oracle,
-            "columns": table["columns"], "seconds": round(served_seconds, 2), "given_seconds": round(time.time() - started - served_seconds, 2)}
+            "served_by_decisions": by_api, "asked": asked, "columns": table["columns"], "seconds": round(served_seconds, 2),
+            "given_seconds": round(time.time() - started - served_seconds, 2)}
 
 
 def totals(data: dict, held: dict[str, str], given: dict, measured: list[dict]) -> dict:
@@ -215,8 +272,9 @@ def totals(data: dict, held: dict[str, str], given: dict, measured: list[dict]) 
     done = {row["table"] for row in measured}
     cea = {cell: entity for cell, entity in data["cea"].items() if cell[0] in done}
     cta = {column: types for column, types in data["cta"].items() if column[0] in done}
-    named, joined, sources, served, by_cell, oracle = {}, {}, Counter(), {}, {}, {}
+    named, joined, sources, served, by_cell, oracle, by_api = {}, {}, Counter(), {}, {}, {}, set()
     for row in measured:
+        by_api.update((row["table"], *map(int, key.split(","))) for key in row.get("served_by_decisions", ()))
         at = {name: index for index, name in enumerate(row["columns"])}
         for record in row["typing"]:
             column = (row["table"], at[record["column"]])
@@ -235,6 +293,9 @@ def totals(data: dict, held: dict[str, str], given: dict, measured: list[dict]) 
         "cta_named": eval_sets.semtab_cta_score(cta, named, data["ancestors"], data["descendants"]) | {"named_by": dict(sources)},
         "cta_joined": eval_sets.semtab_cta_score(cta, joined, data["ancestors"], data["descendants"]),
         "cea_served": eval_sets.semtab_cea_score(cea, served),
+        "cea_served_by_decider": {
+            "meaning": eval_sets.semtab_cea_score(cea, {cell: qid for cell, qid in served.items() if cell not in by_api}),
+            "decisions": eval_sets.semtab_cea_score(cea, {cell: qid for cell, qid in served.items() if cell in by_api})},
         "cea_served_by_cell": eval_sets.semtab_cea_score(cea, by_cell),
         "cea_given_table": eval_sets.semtab_cea_score(cea, oracle),
         "cea_given_table_on_its_columns": eval_sets.semtab_cea_score(given_cea, oracle),

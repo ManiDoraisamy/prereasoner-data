@@ -7,10 +7,12 @@ sidebar sends it, messy as a live host's grids, WikiTableQuestions and DataBench
 sends them), the world layer's links are built on a request database with the live knowledgebase, as a served request
 builds them, and recorded:
 
-* columns.jsonl: every column the typed column head reads (engine/knowledge_query.py ``_route_table``): its fired types
-  with each one's score and cut (kb_table_head.json), the table it was named and that type's score, the share of its
-  distinct cells that are words of that table, whether it joined and what it grounds to, and its place link's cells
-  and matched cells where it is one;
+* columns.jsonl: every column the typed column head lists a table for (engine/knowledge_query.py ``_route_table``),
+  as the head reads it (``text``): its fired types with each one's score and cut (kb_table_head.json), the table it
+  was named, what named it (``named_by``) and that type's score, the share of its distinct cells that are words of
+  that table, whether it joined and what it grounds to, its distinct cells and how many of them the Decisions API
+  matched (a cell meaning left unmatched: engine/kb_columns.py ``KbColumns.chosen``), and its place link's cells and
+  matched cells where it is one;
 * keys.jsonl: every key taken between the workbook's tables (engine/relations.py discover_fks through
   engine/prepared.py table_links), its probability, whether the key head took it (its probability at the head's
   threshold or more) or the Decisions API chose it, and its two judges' verdict where they read it
@@ -20,12 +22,14 @@ builds them, and recorded:
   regress.run_dev_decisions run of the same uploads with no links registered, its pick), with the links its read-as
   line takes (a column of the workbook's links followed by " → "); the summary counts them all and those apart.
 
-No call is sent. The Decisions API's answers are the recorded ones (regress/sets/calls, by body hash): a body they lack
-is counted (``misses``) and answered as a call that cannot be answered is (engine.llm.LLMUnavailable: a cell left
-unmatched, a key not chosen), so a column or a key the ledger shows short of production's is marked by its misses.
+No call is sent unless ``--record``. The Decisions API's answers are the recorded ones (regress/sets/calls, by body
+hash): a body they lack is counted (``misses``) and answered as a call that cannot be answered is (engine.llm.
+LLMUnavailable: a cell left unmatched, a key not chosen, a column the head leans on left unnamed), so a column or a key
+the ledger shows short of production's is marked by its misses; with ``--record`` it is sent and its answer kept. Each
+column's record says what named its table (``named_by``: the head, or the Decisions API where the head leaned).
 
 usage: python -X utf8 -m regress.link_ledger [--sets freshdev,messy,wtq,databench,demo] [--tag NAME] [--limit N]
-                                             [--served SET=PATH ...] [--linkless DIR]"""
+                                             [--served SET=PATH ...] [--linkless DIR] [--record]"""
 from __future__ import annotations
 
 import argparse
@@ -50,17 +54,26 @@ DEMO_AS_OF = "2026-11-18"
 
 
 class Recorded:
-    """engine.llm's Decisions transport over the recorded answers alone: a body the store lacks raises LLMUnavailable,
-    counted by the column or key being read (``misses``)."""
+    """engine.llm's Decisions transport over the recorded answers: a body the store lacks raises LLMUnavailable,
+    counted by the column or key being read (``misses``); with ``record`` it is sent through engine.llm's own transport
+    instead and its answer kept in the batch ``batch`` (``sent``), so the run can be replayed."""
 
-    def __init__(self):
+    def __init__(self, record: bool = False, batch: str = "link-ledger-never-written"):
+        import engine.llm as llm
         from regress import eval_sets
-        self.store = eval_sets.CallStore(eval_sets.CALLS, "link-ledger-never-written")
-        self.misses = 0
+        self.store = eval_sets.CallStore(eval_sets.CALLS, batch)
+        self.record, self.send = record, llm.DECISIONS_TRANSPORT
+        self.misses = self.sent = 0
 
     def __call__(self, payload: bytes) -> dict:
         import engine.llm as llm
-        held = self.store.get(llm.decision_hash(payload))
+        digest = llm.decision_hash(payload)
+        held = self.store.get(digest)
+        if held is None and self.record:
+            answer = self.send(payload)
+            held = {"answers": answer["answers"], "tokens": answer["tokens"]}
+            self.store.keep(digest, held)
+            self.sent += 1
         if held is None:
             self.misses += 1
             raise llm.LLMUnavailable("not recorded")
@@ -122,7 +135,8 @@ def judged() -> dict:
 
 def ledger_of(world, capture, recorded, book, tables, as_of, verdicts) -> tuple[list[dict], list[dict]]:
     """The columns and keys of one workbook's links."""
-    from engine.kb_columns import kb_columns
+    from engine.entities import WORLD_TABLE_TYPE
+    from engine.kb_columns import head_field, kb_columns, typing_text
     from engine.prepared import request_database
     from engine.relations import FEATURES, key_head, key_pairs, key_probabilities, request_memo
     from engine.request_state import request_scope
@@ -147,10 +161,19 @@ def ledger_of(world, capture, recorded, book, tables, as_of, verdicts) -> tuple[
                     fired = {t: [round(s, 4), cut[t]] for t, s in sorted(row.items(), key=lambda item: -item[1]) if s >= cut[t]}
                     place = places.get((tab[table["name"]], record["column"]))
                     entity = entities.get((tab[table["name"]], record["column"]))
+                    at = table["columns"].index(record["column"])
+                    cells = [row[at] for row in table["rows"] if at < len(row) and str(row[at] if row[at] is not None else "").strip()]
+                    distinct = {str(cell).strip() for cell in cells}
+                    kind = WORLD_TABLE_TYPE.get(record.get("grounded_to"), record.get("grounded_to"))
+                    by_api = reader.chosen(kind, distinct | {head_field(cell) for cell in distinct}) if kind else set()
                     columns.append({"book": str(book), "tab": tab[table["name"]], "column": record["column"],
+                                    "text": typing_text(record["column"], cells),
+                                    "cells": len(distinct),
+                                    "cells_by_decisions": sum(cell in by_api or head_field(cell) in by_api for cell in distinct),
                                     "fired": fired, "near": {t: [round(s, 4), cut[t]] for t, s in sorted(row.items(), key=lambda item: -item[1])[:6]
                                                              if t not in fired},
-                                    "table_named": record.get("table_named"), "score": record.get("score"),
+                                    "table_named": record.get("table_named"), "named_by": record.get("named_by"),
+                                    "score": record.get("score"),
                                     "cell_share": record.get("cell_share"), "joined": bool(record.get("joined")),
                                     "grounded_to": record.get("grounded_to"), "row_type": record.get("row_type"),
                                     "low_cuts": sorted(t for t in fired if cut[t] < 0.5),
@@ -227,6 +250,8 @@ def summary_of(books: int, columns: list[dict], keys: list[dict], answers: list[
         distinct.setdefault((c["book"].split("'")[1] if c["book"].startswith("(") else c["book"], c["tab"], c["column"]), c)
     return {
         "workbooks": books, "columns_read": len(columns), "columns_joined": len(joined),
+        "columns_named_by": dict(Counter(c.get("named_by") or "head" for c in columns if c["table_named"])),
+        "joined_named_by": dict(Counter(c.get("named_by") or "head" for c in joined)),
         "distinct_columns": len(distinct), "distinct_joined": sum(c["joined"] for c in distinct.values()),
         "joined_by_table": dict(Counter(c["grounded_to"] for c in joined).most_common()),
         "joined_on_a_cut_under_half": sum(bool(c["low_cuts"]) and c["table_named"] is not None for c in joined),
@@ -267,6 +292,7 @@ def main() -> int:
     parser.add_argument("--linkless", type=Path, help="a regress.run_dev_decisions results folder of the same uploads, no links")
     parser.add_argument("--rejoin", action="store_true", help="read the tag's columns and keys again and join the answers anew (no link is built)")
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--record", action="store_true", help="a body the recorded answers lack is sent to the Decisions API and kept in regress/sets/calls")
     args = parser.parse_args()
     out = ROOT / "regress" / "results" / "link_ledger" / args.tag
     out.mkdir(parents=True, exist_ok=True)
@@ -277,7 +303,10 @@ def main() -> int:
         from engine.kb_columns import kb_columns
         from engine.knowledge_query import KnowledgeQuery
         from engine.prepared import knowledge
-        recorded = Recorded()
+        import datetime
+        import os
+        recorded = Recorded(args.record, f"{datetime.date.today().isoformat()}-ledger-{args.tag}-{os.getpid()}"
+                            if args.record else "link-ledger-never-written")
         llm.DECISIONS_TRANSPORT = recorded
         capture = Capture()
         world = KnowledgeQuery()

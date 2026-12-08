@@ -669,7 +669,10 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         cells are CELL_SHARE or more TEXT (``names_entities``) is read by the typed column head, which lists the tables
         it may join, the likeliest first (``KbColumns.candidates``): the table of the most specific fired type that has
         one; then the tables of the types under a fired type, by their own sigmoid but whatever it is; then those of
-        the other fired types. A column it lists no table for joins nothing, and no other model is asked. A composite
+        the other fired types. A column it lists no table for but leans to (``KbColumns.leans``) is asked of the
+        Decisions API, the head's fallback (``decide_types``, every column so asked in one call), and is listed the
+        table of the type the API names when the head leans to that type; its typing record is named by "decisions".
+        A column the head neither lists nor leans on joins nothing, and no model is asked. A composite
         column it lists a table for is read as an SQL row type by the first (``read_split``); one it lists none for is
         not split, its fields qualifying no entity (a hospital report's 66 columns were split for the 7 a table names,
         2026-12-02). The column joins the first listed table of which CELL_SHARE of its distinct cells have a word
@@ -679,7 +682,8 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         near zero, and trying such a table only at its own sigmoid's half lost SemTab's served cells 351,554 -> 347,932
         right (spider/results/RESULTS.md, 2026-12-05), while a column of counties is joined to cities the same way. A
         synthesized measure-currency column holds an ISO code the engine wrote, never an entity."""
-        from engine.kb_columns import CELL_SHARE, join_columns, kb_columns, key_role, names_entities, read_split, sql_type_shares
+        from engine.kb_columns import (CELL_SHARE, decide_types, join_columns, kb_columns, key_role, names_entities, read_split,
+                                       sql_type_shares)
         columns, typing, keys = [], [], []
         for ci, col in enumerate(table["columns"]):
             if is_synthetic_currency_column(col):
@@ -695,6 +699,17 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         reader = kb_columns()
         with request_timing.span("typing"):
             named = reader.candidates(columns)
+            unlisted = [i for i, found in enumerate(named) if not found]
+            leaning = {i: lean for i, lean in zip(unlisted, reader.leans([columns[i] for i in unlisted]) if unlisted else ())
+                       if lean}
+        by_api = set()
+        if leaning:
+            with request_timing.span("kb_type_decisions"):
+                answered = decide_types(table["name"], [columns[i] for i in sorted(leaning)], sorted(reader.table_of))
+            for i, kind in zip(sorted(leaning), answered):
+                if kind in leaning[i]:
+                    named[i] = [(reader.table_of[kind], leaning[i][kind])]
+                    by_api.add(i)
         decided = {i: found for i, found in enumerate(named) if found}
         splits = {}
         with request_timing.span("typing"):
@@ -716,7 +731,8 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
                         routes[(table["name"], col)] = friendly
                 elif joined:
                     entity_tables[col] = found
-                typing.append({"table": table["name"], "column": col, "kind": "knowledgebase_table", "named_by": "head",
+                typing.append({"table": table["name"], "column": col, "kind": "knowledgebase_table",
+                               "named_by": "decisions" if i in by_api else "head",
                                "table_named": found, "score": None if score is None else round(score, 4),
                                "cell_share": round(share, 4), "joined": joined,
                                "grounded_to": friendly if joined and friendly else found if joined else None,
